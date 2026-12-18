@@ -95,10 +95,17 @@ async function getCountryCode(
   return countryCode
 }
 
+// Blomsterkollektivets egne sider har ikke landskode i adressen: forsiden, droppene og plantebiblioteket.
+const EGNE_SIDER = /^\/(?:$|(?:dropp|blomst)(?:\/|$))/
+
 /**
  * Middleware to handle region selection and onboarding status.
  */
 export async function middleware(request: NextRequest) {
+  if (EGNE_SIDER.test(request.nextUrl.pathname)) {
+    return NextResponse.next()
+  }
+
   // A file name only, like /robots.txt. A "." in an earlier segment, like /_2010_.html/store, is a page.
   if (/\.[a-z0-9]+$/i.test(request.nextUrl.pathname)) {
     return NextResponse.next()

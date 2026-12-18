@@ -1,0 +1,296 @@
+"use client"
+
+import { Brett, Dropp } from "@lib/bk/typer"
+import Bondemerke, { utsnitt } from "@modules/bk/felles/bondemerke"
+import Bunn from "@modules/bk/felles/bunn"
+import { dato, flere, kr } from "@modules/bk/felles/format"
+import Hode from "@modules/bk/felles/hode"
+import Link from "next/link"
+import { CSSProperties, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
+import Brettskuff, { Nivaa, Plass } from "./brettskuff"
+import { useBrett } from "./bruk-brett"
+import Hyller from "./hyller"
+import Merboks from "./merboks"
+
+type Props = { dropp: Dropp; startbrett: Brett | null; dagerIgjen: number | null }
+
+// PLASSEN. Skuffen står i høyre kant eller langs bunnen. Kunden bytter med knappen i skuffen, og valget huskes i nettleseren.
+// Uten et lagret valg står skuffen langs bunnen når vinduet er smalere enn 1280 px, for der dekker en skuff i kanten mange kort.
+const PLASS = "bk-brett-plass"
+const BYTTET = "bk-brett-plass-byttet"
+const lesPlass = (): Plass => {
+  const lagret = localStorage.getItem(PLASS)
+  return lagret === "hoyre" || lagret === "bunn" ? lagret : innerWidth < 1280 ? "bunn" : "hoyre"
+}
+const folgPlass = (meld: () => void) => {
+  addEventListener(BYTTET, meld)
+  addEventListener("storage", meld)
+  return () => {
+    removeEventListener(BYTTET, meld)
+    removeEventListener("storage", meld)
+  }
+}
+// Under 900 px er fliken byttet ut med linjen nederst, og skuffen dekker hele skjermen. Samme grense som i stilarket.
+const SMAL = "(max-width: 900px)"
+const folgSmal = (meld: () => void) => {
+  const sporring = matchMedia(SMAL)
+  sporring.addEventListener("change", meld)
+  return () => sporring.removeEventListener("change", meld)
+}
+
+// DROPPSIDEN: toppen med bildet bonden har valgt, hyllene med pakker og sorter, og brettet som en skuff over siden.
+// Stilarket styrer skuffen med data-brett og data-plass på <html>.
+export default function Droppside({ dropp, startbrett, dagerIgjen }: Props) {
+  const aapent = dropp.kan_bestilles
+  const { brett, antall, venter, feil, endre, lukkFeil } = useBrett(dropp, startbrett)
+  const [nivaa, setNivaa] = useState<Nivaa>("lukket")
+  const plass = useSyncExternalStore(folgPlass, lesPlass, (): Plass => "hoyre")
+  const smal = useSyncExternalStore(folgSmal, () => matchMedia(SMAL).matches, () => false)
+  const [apen, setApen] = useState<string | null>(null)
+  // Om nye ruter på brettet skal sprette inn, og hvor mange ganger fliken har dultet.
+  const [sprett, setSprett] = useState(true)
+  const [dult, setDult] = useState(0)
+  const harKommetUt = useRef(false)
+
+  // Når skuffen dekker siden (full, og alltid på mobil), er resten av siden satt ut av spill, og siden bak ruller ikke.
+  const dekker = nivaa === "full" || (nivaa === "vanlig" && smal)
+
+  useLayoutEffect(() => {
+    return () => {
+      const rot = document.documentElement
+      delete rot.dataset.brett
+      delete rot.dataset.plass
+      rot.classList.remove("laast", "harbunnlinje", "kommerut")
+    }
+  }, [])
+  const noe = Object.keys(antall).length > 0
+  useLayoutEffect(() => {
+    const rot = document.documentElement
+    rot.dataset.brett = nivaa
+    rot.dataset.plass = plass
+    rot.classList.toggle("laast", dekker)
+    rot.classList.toggle("harbunnlinje", noe)
+  }, [nivaa, plass, dekker, noe])
+
+  const settNivaa = useCallback(
+    (nytt: Nivaa) => {
+      harKommetUt.current = true
+      // Fra stort til vanlig tegnes rutene på nytt, én per sort. Da skal de ikke sprette som om de var nye.
+      setSprett(!(nivaa === "full" && nytt === "vanlig"))
+      setNivaa(nytt)
+    },
+    [nivaa]
+  )
+  // Escape går ett nivå ned: fra full til vanlig, fra vanlig til lukket. Boksen med mer informasjon lukker seg selv.
+  useEffect(() => {
+    const tast = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !apen && nivaa !== "lukket") {
+        settNivaa(nivaa === "full" ? "vanlig" : "lukket")
+      }
+    }
+    document.addEventListener("keydown", tast)
+    return () => document.removeEventListener("keydown", tast)
+  }, [apen, nivaa, settNivaa])
+
+  const byttPlass = () => {
+    localStorage.setItem(PLASS, plass === "bunn" ? "hoyre" : "bunn")
+    dispatchEvent(new Event(BYTTET))
+  }
+
+  // Skuffen er lukket fra start. Første gang noe legges til på bred skjerm, glir den ut, og pluggen spretter inn når
+  // skuffen er på plass (klassen kommerut forsinker spretten). Etter det står skuffen slik kunden setter den.
+  // Legges det til noe mens den er lukket, dulter fliken.
+  const endreOgVis = (vare_id: string, n: number) => {
+    const mer = n > (antall[vare_id] ?? 0)
+    endre(vare_id, n)
+    setSprett(true)
+    if (!mer || nivaa !== "lukket" || smal) {
+      return
+    }
+    if (!harKommetUt.current) {
+      harKommetUt.current = true
+      const rot = document.documentElement
+      rot.classList.add("kommerut")
+      setTimeout(() => rot.classList.remove("kommerut"), 1200)
+      setNivaa("vanlig")
+      return
+    }
+    setDult((antall) => antall + 1)
+  }
+
+  // Meldingen fra Medusa når en endring ikke gikk, blir borte av seg selv.
+  useEffect(() => {
+    if (feil) {
+      const t = setTimeout(lukkFeil, 7000)
+      return () => clearTimeout(t)
+    }
+  }, [feil, lukkFeil])
+
+  // Pluggene som er med i rabatten, slik brettet ser ut nå. Stigen i boksen merker trinnet man står på.
+  const teller = dropp.sorter.reduce((sum, sort) => sum + (sort.med_i_rabatt ? (antall[sort.id] ?? 0) : 0), 0)
+  const bonde = dropp.bonde
+  const topp = dropp.toppbilde
+
+  return (
+    <div className="droppside">
+      <div inert={dekker}>
+        <Hode />
+      </div>
+      <main inert={dekker}>
+        {/* TOPPEN. Bildet velger bonden selv for hvert dropp. Det dekker hele toppen, også bak logoen, og er duset ned
+            så teksten kan stå oppå. */}
+        <section className="dropptopp">
+          {topp && (
+            <figure className="toppbilde">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={topp.url}
+                alt=""
+                style={{ "--fokus": topp.fokus ?? undefined, "--speil": topp.speilet ? -1 : undefined } as CSSProperties}
+              />
+            </figure>
+          )}
+          <div className="bredde topptekst">
+            <Link className="tilbake" href="/#dropp">
+              <svg viewBox="0 0 32 16" aria-hidden="true">
+                <path d="M32 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              </svg>
+              <span>Alle dropp</span>
+            </Link>
+            {bonde && <Bondemerke bonde={bonde} />}
+            <h1>{dropp.navn}</h1>
+            <p className="ingress">{dropp.ingress}</p>
+            <ul className="tagger">
+              {dropp.tagger.map((tagg) => (
+                <li key={tagg}>{tagg}</li>
+              ))}
+              {dropp.levering.map((tagg) => (
+                <li key={tagg} className="levering">
+                  {tagg}
+                </li>
+              ))}
+            </ul>
+          </div>
+          {topp?.ki_generert && <p className="bildemerke paa-topp">Bildet er laget med KI</p>}
+        </section>
+        <div className="bredde toppfakta">
+          <dl className="nokkel">
+            {aapent && dropp.frist_at && dagerIgjen !== null && (
+              <div>
+                <dt>Bestill innen</dt>
+                <dd>{dato(dropp.frist_at)}</dd>
+                <dd className="mer">{flere(dagerIgjen, "dag", "dager")} igjen</dd>
+              </div>
+            )}
+            {!aapent && (
+              <div>
+                <dt>Bestilling</dt>
+                {dropp.status === "apent" || dropp.status === "pakkes" || dropp.status === "sendt" ? (
+                  <dd>Stengt</dd>
+                ) : (
+                  <dd>{dropp.apner_at ? `Åpner ${dato(dropp.apner_at)}` : "Ikke åpnet ennå"}</dd>
+                )}
+              </div>
+            )}
+            <div>
+              <dt>Sendes</dt>
+              <dd>{dropp.sendes}</dd>
+              <dd className="mer">Alt i droppet i samme forsendelse</dd>
+            </div>
+            <div>
+              <dt>Frakt</dt>
+              <dd>{kr(dropp.frakt)}</dd>
+              <dd className="mer">Per bestilling</dd>
+            </div>
+          </dl>
+        </div>
+
+        <Hyller dropp={dropp} antall={antall} aapent={aapent} endre={endreOgVis} apne={setApen} />
+
+        <section className="bredde praktisk">
+          <div>
+            <h3>Du betaler når du bestiller</h3>
+            <p>Alt du bestiller i droppet, sendes i samme forsendelse.</p>
+          </div>
+          <div>
+            <h3>Sendes {dropp.sendes.toLowerCase()}</h3>
+            <p>Pluggene kommer i posten, klare til å plantes ut når frosten er over.</p>
+          </div>
+          <div>
+            <h3>Hva er en plugg?</h3>
+            <p>
+              En ung plante med egen rotklump, drevet frem i brett.{" "}
+              <Link className="lenke" href="/#plugg">
+                Les mer
+              </Link>
+            </p>
+          </div>
+        </section>
+
+        {bonde && (
+          <section className="bredde ombonden">
+            {bonde.bilde && (
+              <span className="portrett">
+                {/* Den store rammen viser mer av bildet enn det lille merket i toppen. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={bonde.bilde}
+                  alt={bonde.navn}
+                  style={utsnitt(bonde, bonde.bilde_zoom ? Math.max(1, bonde.bilde_zoom / 2) : null)}
+                />
+              </span>
+            )}
+            <div>
+              <h2>Fra {bonde.merke}</h2>
+              {bonde.omtale && <p>{bonde.omtale}</p>}
+              {bonde.instagram && (
+                <a
+                  className="lenke"
+                  href={`https://www.instagram.com/${bonde.instagram}/`}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  @{bonde.instagram}
+                </a>
+              )}
+            </div>
+          </section>
+        )}
+      </main>
+      <div inert={dekker}>
+        <Bunn />
+      </div>
+
+      {aapent && (
+        <Brettskuff
+          dropp={dropp}
+          antall={antall}
+          brett={brett}
+          venter={venter}
+          nivaa={nivaa}
+          plass={plass}
+          smal={smal}
+          settNivaa={settNivaa}
+          byttPlass={byttPlass}
+          endre={endreOgVis}
+          sprett={sprett}
+          dult={dult}
+        />
+      )}
+      <Merboks
+        dropp={dropp}
+        antall={antall}
+        aapent={aapent}
+        teller={teller}
+        apen={apen}
+        lukk={() => setApen(null)}
+        endre={endreOgVis}
+      />
+      {feil && (
+        <p className="melding" role="alert">
+          {feil}
+        </p>
+      )}
+    </div>
+  )
+}

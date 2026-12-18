@@ -13,5 +13,9 @@ module.exports = defineConfig({
       cookieSecret: process.env.COOKIE_SECRET,
     }
   },
-  modules: [{ resolve: "./src/modules/plantebibliotek" }],
+  modules: [
+    { resolve: "./src/modules/plantebibliotek" },
+    { resolve: "./src/modules/bonde" },
+    { resolve: "./src/modules/dropp" },
+  ],
 })

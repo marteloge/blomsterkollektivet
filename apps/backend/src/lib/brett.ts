@@ -1,0 +1,259 @@
+import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
+import { ContainerRegistrationKeys, getVariantAvailability, MathBN, MedusaError } from "@medusajs/framework/utils"
+import DroppvareProdukt from "../links/droppvare-produkt"
+
+// BRETTET er kundens handlekurv i ett dropp. Her leses det, regnes ut og kontrolleres.
+// Endringene gjøres i arbeidsflytene i src/workflows/brett.
+//
+// Rabatten: pluggene kunden har valgt selv, telles sammen på tvers av sorter. Antallet avgjør hvilket rabattrinn
+// som gjelder. Pakker og sorter bonden har tatt ut av rabatten, teller ikke og får ikke avslag.
+
+const tall = (verdi: unknown) => MathBN.convert((verdi ?? 0) as BigNumberInput).toNumber()
+
+type Trinn = { fra: number; prosent: number; kampanjekode: string }
+
+// Trinnet som gjelder for så mange plugger, og det neste man kan nå.
+export const trinnFor = <T extends { fra: number }>(rabattrinn: T[], teller: number): T | null =>
+  rabattrinn.filter((trinn) => teller >= trinn.fra).sort((a, b) => b.fra - a.fra)[0] ?? null
+export const nesteTrinn = <T extends { fra: number }>(rabattrinn: T[], teller: number): T | null =>
+  rabattrinn.filter((trinn) => teller < trinn.fra).sort((a, b) => a.fra - b.fra)[0] ?? null
+
+export const kanBestilles = (dropp: { status: string; frist_at: Date | string | null }) =>
+  dropp.status === "apent" && (!dropp.frist_at || Date.now() <= new Date(dropp.frist_at).getTime())
+
+type Vare = {
+  id: string
+  type: "sort" | "pakke"
+  navn: string
+  med_i_rabatt: boolean
+  product_id: string
+  variant_id: string
+  // For en pakke: hvor mange plugger av hver sort den inneholder.
+  innhold: { vare_id: string; antall: number }[]
+}
+
+type Linje = { linje_id: string; vare: Vare; antall: number; sum: number; a_betale: number }
+
+export type Brettgrunnlag = {
+  id: string
+  ferdig: boolean
+  salgskanal_id: string | null
+  sum: number
+  a_betale: number
+  dropp: {
+    id: string
+    handle: string
+    status: string
+    frist_at: Date | string | null
+    enhet: number
+    frakt: number
+    rabattrinn: Trinn[]
+    varer: Vare[]
+  }
+  linjer: Linje[]
+  // Linjer som ikke er varer i droppet. Skal ikke forekomme.
+  fremmede: number
+  // Pluggene som er med i rabatten, trinnet de gir, og kodene som faktisk ligger på handlekurven.
+  teller: number
+  trinn: Trinn | null
+  koder: string[]
+}
+
+// Gir null hvis handlekurven ikke finnes, eller ikke er et brett i et dropp.
+export async function lesBrettgrunnlag(container: MedusaContainer, cart_id: string): Promise<Brettgrunnlag | null> {
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const { data: kurver } = await query.graph({
+    entity: "cart",
+    fields: [
+      "id", "completed_at", "sales_channel_id", "item_total", "original_item_total",
+      "items.id", "items.product_id", "items.quantity", "items.total", "items.original_total",
+      "promotions.code", "dropp.id",
+    ],
+    filters: { id: cart_id },
+  })
+  const kurv = kurver[0]
+  if (!kurv?.dropp) {
+    return null
+  }
+
+  const { data: droppene } = await query.graph({
+    entity: "dropp",
+    fields: [
+      "id", "handle", "status", "frist_at", "enhet", "frakt",
+      "rabattrinn.fra", "rabattrinn.prosent", "rabattrinn.kampanjekode",
+      "varer.id", "varer.type", "varer.med_i_rabatt", "varer.innhold.vare_id", "varer.innhold.antall",
+      "varer.product.id", "varer.product.title", "varer.product.variants.id",
+    ],
+    filters: { id: kurv.dropp.id },
+  })
+  const dropp = droppene[0]
+  const varer: Vare[] = dropp.varer.flatMap((vare) =>
+    vare?.product?.variants[0]
+      ? [
+          {
+            id: vare.id,
+            type: vare.type,
+            navn: vare.product.title,
+            med_i_rabatt: vare.med_i_rabatt,
+            product_id: vare.product.id,
+            variant_id: vare.product.variants[0].id,
+            innhold: vare.innhold.flatMap((linje) => (linje ? [{ vare_id: linje.vare_id, antall: linje.antall }] : [])),
+          },
+        ]
+      : []
+  )
+
+  const linjer: Linje[] = []
+  let fremmede = 0
+  for (const item of kurv.items ?? []) {
+    const vare = item && varer.find((v) => v.product_id === item.product_id)
+    if (item && vare) {
+      linjer.push({
+        linje_id: item.id,
+        vare,
+        antall: tall(item.quantity),
+        sum: tall(item.original_total),
+        a_betale: tall(item.total),
+      })
+    } else {
+      fremmede++
+    }
+  }
+
+  const rabattrinn = dropp.rabattrinn.flatMap((trinn) => (trinn ? [trinn] : []))
+  const teller = linjer
+    .filter((linje) => linje.vare.type === "sort" && linje.vare.med_i_rabatt)
+    .reduce((sum, linje) => sum + linje.antall, 0)
+
+  return {
+    id: kurv.id,
+    ferdig: !!kurv.completed_at,
+    salgskanal_id: kurv.sales_channel_id ?? null,
+    sum: tall(kurv.original_item_total),
+    a_betale: tall(kurv.item_total),
+    dropp: {
+      id: dropp.id,
+      handle: dropp.handle,
+      status: dropp.status,
+      frist_at: dropp.frist_at,
+      enhet: dropp.enhet,
+      frakt: tall(dropp.frakt),
+      rabattrinn,
+      varer,
+    },
+    linjer,
+    fremmede,
+    teller,
+    trinn: trinnFor(rabattrinn, teller),
+    koder: (kurv.promotions ?? []).flatMap((kampanje) => (kampanje?.code ? [kampanje.code] : [])),
+  }
+}
+
+// Brettet slik butikken får det. Navn og bilder har butikken fra droppet.
+export function tilBrett(g: Brettgrunnlag) {
+  const neste = nesteTrinn(g.dropp.rabattrinn, g.teller)
+  const pluggerI = (linje: Linje) =>
+    linje.vare.type === "sort" ? linje.antall : linje.antall * linje.vare.innhold.reduce((sum, i) => sum + i.antall, 0)
+  return {
+    id: g.id,
+    dropp: g.dropp.handle,
+    linjer: g.linjer.map((linje) => ({
+      vare_id: linje.vare.id,
+      type: linje.vare.type,
+      antall: linje.antall,
+      plugger: pluggerI(linje),
+      sum: linje.sum,
+      a_betale: linje.a_betale,
+    })),
+    // Plugger kunden har valgt selv, og antall pakker.
+    plugger: g.linjer.filter((l) => l.vare.type === "sort").reduce((sum, l) => sum + l.antall, 0),
+    pakker: g.linjer.filter((l) => l.vare.type === "pakke").reduce((sum, l) => sum + l.antall, 0),
+    rabatt: {
+      teller: g.teller,
+      prosent: g.trinn?.prosent ?? 0,
+      belop: Math.round((g.sum - g.a_betale) * 100) / 100,
+      neste: neste ? { fra: neste.fra, prosent: neste.prosent, mangler: neste.fra - g.teller } : null,
+    },
+    sum: g.sum,
+    frakt: g.dropp.frakt,
+    // Frakten er ikke lagt på handlekurven ennå. Det skjer i kassen.
+    a_betale: Math.round((g.a_betale + (g.linjer.length ? g.dropp.frakt : 0)) * 100) / 100,
+  }
+}
+
+export type Brett = ReturnType<typeof tilBrett>
+
+// Hvor mange plugger av hver sort som er igjen å selge, etter vare.
+export async function lesIgjen(container: MedusaContainer, g: Brettgrunnlag): Promise<Map<string, number>> {
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const sorter = g.dropp.varer.filter((vare) => vare.type === "sort")
+  if (!g.salgskanal_id || !sorter.length) {
+    return new Map()
+  }
+  const igjen = await getVariantAvailability(query, {
+    variant_ids: sorter.map((vare) => vare.variant_id),
+    sales_channel_id: g.salgskanal_id,
+  })
+  return new Map(sorter.map((vare) => [vare.id, igjen[vare.variant_id]?.availability ?? 0]))
+}
+
+// Hvor mange plugger av hver sort brettet bruker, når pakkenes innhold regnes med.
+export function pluggerPerSort(linjer: { vare: Vare; antall: number }[]): Map<string, number> {
+  const bruk = new Map<string, number>()
+  const legg = (vare_id: string, antall: number) => bruk.set(vare_id, (bruk.get(vare_id) ?? 0) + antall)
+  for (const linje of linjer) {
+    if (linje.vare.type === "sort") {
+      legg(linje.vare.id, linje.antall)
+    } else {
+      linje.vare.innhold.forEach((i) => legg(i.vare_id, i.antall * linje.antall))
+    }
+  }
+  return bruk
+}
+
+const ikkeLov = (melding: string) => new MedusaError(MedusaError.Types.NOT_ALLOWED, melding)
+
+// Kontrollen før et brett kan kjøpes. Brettet endres gjennom våre egne ruter, som holder reglene. Men handlekurven
+// kan også nås gjennom Medusas vanlige ruter, så alt kontrolleres på nytt her.
+export function kontrollerBrett(g: Brettgrunnlag) {
+  if (!kanBestilles(g.dropp)) {
+    throw ikkeLov("Droppet er ikke åpent for bestilling")
+  }
+  if (g.fremmede) {
+    throw ikkeLov("Brettet inneholder varer som ikke er med i droppet")
+  }
+  const skjev = g.linjer.find((linje) => linje.vare.type === "sort" && linje.antall % g.dropp.enhet !== 0)
+  if (skjev) {
+    throw ikkeLov(`${skjev.vare.navn} selges ${g.dropp.enhet} og ${g.dropp.enhet}`)
+  }
+  const riktige = g.trinn ? [g.trinn.kampanjekode] : []
+  if (g.koder.length !== riktige.length || g.koder.some((kode) => !riktige.includes(kode))) {
+    throw ikkeLov("Rabatten på brettet stemmer ikke med antall plugger")
+  }
+}
+
+// En handlekurv som ikke er et brett, kan ikke inneholde varer fra et dropp. Da gjelder ingen av reglene over.
+export async function kontrollerForKjop(container: MedusaContainer, cart_id: string) {
+  const g = await lesBrettgrunnlag(container, cart_id)
+  if (g) {
+    return kontrollerBrett(g)
+  }
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const { data: kurver } = await query.graph({
+    entity: "cart",
+    fields: ["items.product_id"],
+    filters: { id: cart_id },
+  })
+  const produkter = (kurver[0]?.items ?? []).flatMap((item) => (item?.product_id ? [item.product_id] : []))
+  if (!produkter.length) {
+    return
+  }
+  const { data: droppvarer } = await query.graph({
+    entity: DroppvareProdukt.entryPoint,
+    fields: ["product_id"],
+    filters: { product_id: produkter },
+  })
+  if (droppvarer.length) {
+    throw ikkeLov("Varer fra et dropp kan bare kjøpes fra brettet i droppet")
+  }
+}

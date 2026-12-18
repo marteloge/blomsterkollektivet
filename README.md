@@ -21,6 +21,7 @@ cp apps/backend/.env.template apps/backend/.env
 cd apps/backend
 pnpm exec medusa db:migrate        # tabeller, søkeindekser og grunndata
 pnpm exec medusa exec ./src/scripts/legg-inn-scoop.ts   # Scoop-sortene i plantebiblioteket
+pnpm exec medusa exec ./src/scripts/legg-inn-testdropp.ts   # testdata: en bonde og et lite dropp
 pnpm dev                           # http://localhost:9000, admin på /app
 ```
 
@@ -37,5 +38,5 @@ Skissene ses uten noe av dette: `python3 tools/forhandsvis.py`, og åpne http://
 
 ## Hvor langt det er kommet
 
-Se [`docs/medusa.md`](docs/medusa.md). Kort: grunnmuren og plantebiblioteket er på plass. Butikkfronten er fortsatt
-Medusas startmal, og databasen har Medusas eksempelvarer inntil Norge og NOK er satt opp.
+Se [`docs/medusa.md`](docs/medusa.md). Kort: forsiden, droppsiden med brettet og plantebiblioteket er bygget, med bonde,
+dropp, varer og rabatt i Medusa. Innlogging, bondens egne sider, kassen og Vipps er ikke bygget.

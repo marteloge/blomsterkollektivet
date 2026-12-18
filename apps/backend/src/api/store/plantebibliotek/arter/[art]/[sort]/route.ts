@@ -1,8 +1,9 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
+import { lesSelgesI } from "../../../../../../lib/dropp"
 
 // GET /store/plantebibliotek/arter/:art/:sort
-// Oppslaget for en sort, med arten og serien den hører til, og de godkjente bildene.
+// Oppslaget for en sort, med arten og serien den hører til, de godkjente bildene, og droppene den selges i.
 // Adressen er den samme som trykkes i QR-koden: art og sort, «scabiosa-atropurpurea/banana-scoop».
 export async function GET(req: MedusaRequest, res: MedusaResponse) {
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
@@ -37,6 +38,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
       bilder: sort.bilder
         .filter((bilde) => bilde?.status === "godkjent")
         .sort((a, b) => a!.rekkefolge - b!.rekkefolge),
+      selges_i: await lesSelgesI(req.scope, sort.id),
     },
   })
 }

@@ -129,3 +129,14 @@ Gamle botaniske plansjer til første utgave av retningen «Ark» (`design/ark/`)
 | `plansjer/cosmos-1897.webp` | En *Cosmos*. Favourite Flowers of Garden and Greenhouse, 1897. Hvilken art det er, har jeg ikke slått opp | `File:Favourite flowers of garden and greenhouse (10575182183).jpg` |
 
 Før lansering: åpne hver fil på Commons og les lisensfeltet selv. Jeg har bare lest det maskinelt.
+
+## Kopier i butikken
+
+Fra 2026-12-18 ligger kopier av noen av bildene i butikkfronten, `apps/storefront/public/`. Opphavet er det samme som over.
+
+| Mappe i `public/` | Kopiert fra | Merknad |
+|---|---|---|
+| `blaatrykk/` | `blaatrykk/blomster`, `blaatrykk/snittblomster`, `blaatrykk/plugg` | Martes tegninger. Pluggbildene er laget i ChatGPT |
+| `bibliotek/scabiosa-atropurpurea/` | `blaatrykk/hoder` og `scoop/*-stilker.webp` | Danzigers bilder. Rettigheten er ikke klarert, og de står som «uavklart» i plantebiblioteket |
+| `dropp/scoop/topp.webp` | `scoop/topp-rosa.webp` | Laget med KI. Merket «Bildet er laget med KI» på droppsiden |
+| `folk/marte.jpg` | `folk/marte.jpg` | Portrettet av Marte |

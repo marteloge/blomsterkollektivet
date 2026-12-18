@@ -1,4 +1,3 @@
-import { MedusaError } from "@medusajs/framework/utils"
 import {
   createStep,
   createWorkflow,
@@ -7,6 +6,7 @@ import {
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
 import { emitEventStep } from "@medusajs/medusa/core-flows"
+import { valider } from "../../lib/valider"
 import { PLANTEBIBLIOTEK_MODULE } from "../../modules/plantebibliotek"
 import type PlantebibliotekService from "../../modules/plantebibliotek/service"
 import { Art, ArtInn, artSkjema } from "./skjema"
@@ -15,14 +15,7 @@ import { Art, ArtInn, artSkjema } from "./skjema"
 // Går noe galt underveis, tas alt som ble opprettet, bort igjen. Arten må ikke finnes fra før.
 
 const validerPlanteartStep = createStep("valider-planteart", async (inn: ArtInn) => {
-  const svar = artSkjema.safeParse(inn)
-  if (!svar.success) {
-    throw new MedusaError(
-      MedusaError.Types.INVALID_DATA,
-      svar.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")
-    )
-  }
-  return new StepResponse(svar.data)
+  return new StepResponse(valider(artSkjema, inn))
 })
 
 type Opprettet = { art_id: string; serie_ids: string[]; sort_ids: string[]; bilde_ids: string[] }
