@@ -1,8 +1,94 @@
-# Teknisk skisse (Medusa)
+# Medusa: det som er bygget, og skissen videre
 
-Status: skisse før bygging. Ingenting er satt opp ennå. Punkter merket *verifiser* er ikke testet.
+Status 2026-12-18: grunnmuren og plantebiblioteket er bygget og kjører lokalt. Resten er skisse. Punkter merket *verifiser* er ikke testet.
 
-## Byggeklosser
+## Teknologi (landet 2026-12-18)
+
+| Del | Valg |
+|---|---|
+| Butikkmotor | Medusa 2.25, TypeScript, PostgreSQL 16 |
+| Butikkfront | Next.js-starteren til Medusa i `apps/storefront`, som skal få designet fra `design/blaatrykk/` |
+| Repo | Monorepo med pnpm og Turborepo: `apps/backend` og `apps/storefront` |
+| Lokalt | Node 22.24 (`.nvmrc`), Postgres i Docker på port 54330 (`docker-compose.yml`) |
+| Søk | Medusas søkemodul med Postgres. Ingen egen søketjeneste |
+| Betaling | Vipps, med hver bondes egne nøkler. Ikke bygget |
+| Innlogging | E-post med passord og Google fra start (innebygd i Medusa). Passkey og Vipps må skrives selv |
+| Drift | Ikke valgt |
+
+Slik kjører du det: se `README.md` i roten.
+
+## Bygget
+
+### Grunnmuren
+
+Medusa og butikkfronten er satt opp med `create-medusa-app` og flyttet inn i repoet. Backend svarer på http://localhost:9000, admin på `/app`, butikkfronten på http://localhost:8000.
+
+Ikke gjort ennå: databasen har Medusas eksempeldata (fire klesplagg, region Europa, euro), og butikkfronten er startmalen uendret. Norge, NOK og MVA settes opp når handelen bygges. MVA venter på svar om bonden er registrert.
+
+### Plantebiblioteket
+
+Egen modul, `apps/backend/src/modules/plantebibliotek`. Biblioteket er felles og eies av ingen bonde. Det er oppslagsverket, ikke varene: pris, lager og eier ligger på produktet en bonde lager når hun legger en sort i sitt dropp, og produktet peker på sorten her.
+
+```mermaid
+erDiagram
+  PLANTEART ||--o{ PLANTESERIE : "har"
+  PLANTEART ||--o{ PLANTESORT : "har"
+  PLANTESERIE ||--o{ PLANTESORT : "samler"
+  PLANTEART ||--o{ PLANTEBILDE : "har"
+  PLANTESORT ||--o{ PLANTEBILDE : "har"
+```
+
+| Modell | Hva | Viktige felt |
+|---|---|---|
+| `planteart` | Arten, for eksempel *Scabiosa atropurpurea*. Det som er likt for alle sortene, skrives én gang her | Adresse (latinsk navn), latinsk og norsk navn, andre navn, slekt, familie, levetid, bruk, lys, høyde, planteavstand, blomstring, herdighet, omtale, dyrkeråd |
+| `planteserie` | En gruppe sorter fra samme foredler: Scoop, Focal Scoop | Navn, omtale, foredler |
+| `plantesort` | Det kunden velger: 'Banana Scoop' | Adresse, navn og fullt navn, andre navn, farge med ord, fargegrupper, blomsterstørrelse, egenskaper, omtale |
+| `plantebilde` | Bilde av en sort eller en art | Rolle, kreditering, kilde, rettighet, merket for KI, rekkefølge |
+
+Regler som er bygget inn:
+
+- **Alt er kuratert.** Art, sort og bilde har status foreslått, godkjent eller avvist. Bare det som er godkjent, vises og kan søkes i.
+- **En godkjent sort må ha et portrett**, det frilagte blomsterhodet. Det er bildet som vises på pluggbrettet når man handler.
+- **Hvert bilde må ha rettighet og KI-merking.** Rettigheten er eget, tillatelse eller uavklart. Tillatelse krever kilde, og alt som er klarert, krever et navn å kreditere.
+- **Bildene er felles** (Marte 2026-12-18): den som legger inn et bilde, bidrar til biblioteket, og andre bønder kan velge det til sitt dropp. Det gjelder bare visning på Blomsterkollektivet. Hvem som la det inn, kobles til bonden når den modellen finnes.
+- **Adressene endres aldri.** Artens adresse er det latinske navnet, sortens er entydig innenfor arten. De trykkes i QR-koder (se [blomster.md](blomster.md)).
+- **Arten legges inn i ett løp** med serier, sorter og bilder. Feiler noe, tas alt bort igjen.
+
+API for butikken (krever butikkens publiserbare nøkkel):
+
+| Kall | Svar |
+|---|---|
+| `GET /store/plantebibliotek/sorter` | Søk og filter: `q`, `farge`, `levetid`, `bruk`, `serie`, `art`, `limit`, `offset`. Gir sortene, antall treff og hva man kan snevre inn på |
+| `GET /store/plantebibliotek/arter` | Alle arter med antall sorter |
+| `GET /store/plantebibliotek/arter/:art` | Arten med serier, sorter og bilder |
+| `GET /store/plantebibliotek/arter/:art/:sort` | Sorten med art, serie og bilder |
+
+Søket treffer på sortsnavn, serie, latinsk og norsk artsnavn, andre navn, farge og egenskaper. Det tåler ikke skrivefeil: «bananna» gir ingen treff. Det gjør bare Medusas betalte søk, eller en egen søketjeneste.
+
+Lagt inn: *Scabiosa atropurpurea* med fire serier, de tretten Scoop-sortene og to bilder per sort (`src/scripts/legg-inn-scoop.ts`). Høyde, lys og dyrkeråd er ikke lagt inn, for de er ikke kontrollert. Bildene er Danzigers og står som uavklart.
+
+Ikke bygget i biblioteket: at en bonde foreslår en plante eller laster opp et bilde, at administrator godkjenner, endring av det som ligger der, sider i butikken, og hvem som selger en sort.
+
+## Modellene som kommer
+
+Bestemt av Marte 2026-12-18:
+
+| Modell | Hva |
+|---|---|
+| Bruker og roller | Én innlogging kan være kunde, bonde og administrator. Alle er kunder. Bonde er noe man får i tillegg når man er godkjent |
+| Kunde | Medusas kundemodell: profil, adresser og bestillinger |
+| Bonde | Egen modell med egen innloggingsside. Bønder skal ikke inn i Medusa-admin. Har eget Vipps-salgssted |
+| Dropp | Hører til en bonde. Bonden sender en forespørsel, og Marte godkjenner |
+| Produkt i dropp | Et Medusa-produkt med egen id og bonden som eier, koblet til en sort i biblioteket. Har pris, lager og bildene bonden har valgt fra biblioteket |
+| Pakke | Hører til et dropp, med fast innhold og fast pris |
+
+Marte eier plattformen. Hun og Fjola registrerer seg selv, og ingen personer legges inn av skript.
+
+## Skissen fra før
+
+Skrevet før byggingen startet. Der den sier noe annet enn avsnittene over, gjelder avsnittene over. Særlig: art og sort er ikke lenger produktkategori og produkt, de ligger i plantebiblioteket, og produktet er bondens vare i et dropp.
+
+### Byggeklosser
 
 | Behov | Løsning |
 |---|---|

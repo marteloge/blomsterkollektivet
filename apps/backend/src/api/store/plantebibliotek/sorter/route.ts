@@ -1,0 +1,86 @@
+import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
+import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
+import { z } from "@medusajs/framework/zod"
+import { BRUK, FARGEGRUPPER, LEVETIDER } from "../../../../modules/plantebibliotek/models/felles"
+
+// GET /store/plantebibliotek/sorter
+// Søk og filter i plantebiblioteket. Svarer med godkjente sorter, hvor mange som traff, og hva man kan snevre inn på.
+//   q        fritekst: sortsnavn, serie, latinsk eller norsk artsnavn, farge
+//   farge    én eller flere fargegrupper, skilt med komma. Treffer sorter som har minst én av dem
+//   levetid  ettarig, toarig eller flerarig
+//   bruk     én eller flere, skilt med komma
+//   serie    serienavnet, «Focal Scoop»
+//   art      artens adresse, «scabiosa-atropurpurea»
+//   limit, offset
+
+const liste = <T extends readonly [string, ...string[]]>(verdier: T) =>
+  z.preprocess((v) => (typeof v === "string" && v ? v.split(",") : undefined), z.array(z.enum(verdier)).optional())
+
+const sporring = z.object({
+  q: z.string().trim().max(100).optional(),
+  farge: liste(FARGEGRUPPER),
+  bruk: liste(BRUK),
+  levetid: z.enum(LEVETIDER).optional(),
+  serie: z.string().max(100).optional(),
+  art: z.string().max(100).optional(),
+  limit: z.coerce.number().int().min(1).max(100).default(24),
+  offset: z.coerce.number().int().min(0).default(0),
+})
+
+export async function GET(req: MedusaRequest, res: MedusaResponse) {
+  const svar = sporring.safeParse(req.query)
+  if (!svar.success) {
+    throw new MedusaError(
+      MedusaError.Types.INVALID_DATA,
+      svar.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")
+    )
+  }
+  const { q, farge, bruk, levetid, serie, art, limit, offset } = svar.data
+  const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
+
+  // Søket gir treffene i riktig rekkefølge. Selve sortene leses fra databasen etterpå, så svaret har samme form
+  // som resten av biblioteket og ikke følger feltene i indeksen. (Søket legger feltene indeksen holder i
+  // search_result.hits, ikke i data.)
+  const { search_result } = await query.search({
+    entity: "plantesort",
+    fields: ["id"],
+    filters: {
+      ...(q ? { q } : {}),
+      ...(farge ? { fargegrupper: { $overlaps: farge } } : {}),
+      ...(bruk ? { bruk: { $overlaps: bruk } } : {}),
+      ...(levetid ? { levetid } : {}),
+      ...(serie ? { serie } : {}),
+      ...(art ? { art_handle: art } : {}),
+    },
+    // Uten søkeord står sortene alfabetisk. Med søkeord står beste treff først.
+    pagination: { skip: offset, take: limit, ...(q ? {} : { order: { fullt_navn: "ASC" } }) },
+    search_options: { facets: ["fargegrupper", "levetid", "bruk", "serie"] },
+  })
+
+  const ids = search_result.hits.map((treff) => treff.id)
+  const { data } = ids.length
+    ? await query.graph({
+        entity: "plantesort",
+        fields: [
+          "id", "handle", "navn", "fullt_navn", "farge", "fargegrupper", "blomst_cm_min", "blomst_cm_max", "egenskaper",
+          "art.handle", "art.latinsk_navn", "art.norsk_navn", "art.levetid",
+          "serie.handle", "serie.navn",
+          "bilder.url", "bilder.rolle", "bilder.alt", "bilder.kreditering", "bilder.rettighet", "bilder.ki_generert",
+          "bilder.rekkefolge", "bilder.status",
+        ],
+        filters: { id: ids },
+      })
+    : { data: [] }
+  const etterId = new Map(data.map((sort) => [sort.id, sort]))
+
+  res.json({
+    sorter: ids.flatMap((id) => {
+      const sort = etterId.get(id)
+      return sort ? [{ ...sort, bilder: sort.bilder.filter((bilde) => bilde?.status === "godkjent") }] : []
+    }),
+    count: search_result.metadata.count,
+    offset,
+    limit,
+    facets: search_result.facets,
+  })
+}

@@ -1,0 +1,39 @@
+import { model } from "@medusajs/framework/utils"
+import { LEVETIDER, STATUSER } from "./felles"
+import Plantebilde from "./plantebilde"
+import Planteserie from "./planteserie"
+import Plantesort from "./plantesort"
+
+// ART: øverste nivå i biblioteket, for eksempel Scabiosa atropurpurea (sørgeskabiosa).
+// Det som er likt for alle sortene av arten, står her og skrives én gang: levetid, høyde, lys og dyrkeråd.
+// Hagehybrider uten tydelig art, som georginer, bruker slektsnavnet på dette nivået (docs/blomster.md).
+const Planteart = model.define("planteart", {
+  id: model.id({ prefix: "part" }).primaryKey(),
+  // Adressen: det latinske navnet med bindestrek, «scabiosa-atropurpurea». Trykkes i QR-koder og endres aldri.
+  handle: model.text().unique(),
+  latinsk_navn: model.text().searchable(),
+  norsk_navn: model.text().searchable().nullable(),
+  // Andre navn folk søker på: eldre latinske navn, engelske navn, kallenavn.
+  andre_navn: model.array().default([]),
+  slekt: model.text().index(),
+  familie: model.text().nullable(),
+  levetid: model.enum([...LEVETIDER]),
+  bruk: model.array().default([]), // verdier fra BRUK
+  lys: model.array().default([]), // verdier fra LYS
+  hoyde_cm_min: model.number().nullable(),
+  hoyde_cm_max: model.number().nullable(),
+  planteavstand_cm: model.number().nullable(),
+  // Måneder, 1 til 12.
+  blomstring_fra: model.number().nullable(),
+  blomstring_til: model.number().nullable(),
+  // Herdighetssone for flerårige, slik den skrives i Norge («H5»).
+  herdighet: model.text().nullable(),
+  omtale: model.text().nullable(),
+  dyrkerad: model.text().nullable(),
+  status: model.enum([...STATUSER]).default("foreslatt"),
+  serier: model.hasMany(() => Planteserie, { mappedBy: "art" }),
+  sorter: model.hasMany(() => Plantesort, { mappedBy: "art" }),
+  bilder: model.hasMany(() => Plantebilde, { mappedBy: "art" }),
+})
+
+export default Planteart

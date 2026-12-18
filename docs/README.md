@@ -21,7 +21,7 @@ Arbeidsnavn for en felles nettbutikk for pluggplanter. Domene: `blomsterkollekti
 | [stilker.md](stilker.md) | Snitt: mine blomster, årshjul, ukeliste, forespørsel som dialog, priser og tilgang |
 | [designreview.md](designreview.md) | Gjennomgang av mockupen 2026-12-11: 23 funn med målinger |
 | [batch-og-fordeling.md](batch-og-fordeling.md) | Batcher og fordelingsnøkkel for salg per person |
-| [medusa.md](medusa.md) | Teknisk skisse: forhåndsbestilling, slipp, legg til i bestilling |
+| [medusa.md](medusa.md) | Teknologien som er valgt, det som er bygget i Medusa (grunnmur og plantebibliotek), modellene som kommer, og skissen fra før |
 | [betaling.md](betaling.md) | Trekk ved bestilling eller ved sending: hva som er vanlig og hva som må avklares |
 
 Designmockups ligger i [`../design/`](../design/). Se dem lokalt:
@@ -33,9 +33,9 @@ python3 tools/forhandsvis.py
 
 ## Rekkefølge
 
-1. Design: ingen retning er valgt etter elleve runder. Vi starter på ny fra andres sider, se `referanser.md` (pågår)
-2. Avklar åpne spørsmål i `konsept.md` og `medusa.md`
-3. Bygg nettbutikken i Medusa
+1. Design: retningen er Blåtrykk, `design/blaatrykk/`. Forsiden og droppsiden er tegnet
+2. Bygg nettbutikken i Medusa (pågår fra 2026-12-18, se `medusa.md`)
+3. Avklar det som står åpent underveis: Vipps og forskudd, MVA, rabattrinn, bilderettigheter
 
 ## Logg
 
@@ -212,3 +212,5 @@ Runde 4, samme dag:
 - Fra Marte: når brettet står i bunnen, la det få mer høyde hvis pakkene og pluggene ikke får plass i bredden. Gjort: rutene brytes til flere rader, og stripen vokser med dem, opp til 46 % av vinduet. Etter det ruller rutene. De tomme rutene vises bare mens brettet er tomt.
 - Fra Marte: skjul verktøyet «Skrift og farger» enn så lenge. Gjort: panelet er skjult på forsiden og droppsiden. Valgene hun har lagret, brukes fortsatt. `?lek` bak adressen tar det fram igjen.
 - Fra Marte: nok research, nå skal det bygges i Medusa, og teknologien må landes. Krav hun la til: kunder med profil og historikk, egne modeller for bonde, planter, pakker og dropp, alt betales med Vipps og hver bonde har sin egen Vipps, en bonde kan søke om å ha et dropp, en bruker kan ha flere roller, og innlogging med Google, passkey og e-post med passord, kanskje også Vipps. Gjort: forslag til teknologi, datamodell og rekkefølge lagt fram i samtalen. Ingenting er satt opp, og ingenting er bestemt før hun har svart.
+- Fra Marte, svar: planter og sorter skal være et bibliotek, og hver bonde legger en sort fra biblioteket inn i sitt dropp som et produkt med egen id og egen eier. Biblioteket skal være søkbart og kunne brukes som oppslagsverk, og man skal kunne se hvem som selger en plante. Bonden får egen innloggingsside og skal ikke inn i Medusa-admin. Marte eier plattformen. Hun og Fjola registrerer seg selv, så ingen personer legges inn. Commit skissene og alt arbeidet. Gjort: alt er committet (`5609b54`). Medusa 2.25 og butikkfronten er satt opp i `apps/`, med Postgres i Docker. Plantebiblioteket er bygget som egen modul med art, serie, sort og bilde, søk og oppslag i API-et, og Scoop-sortene lagt inn. Se [medusa.md](medusa.md). Node ble oppgradert fra 22.13.1 til 22.24.0 med nvm, fordi Medusa krever det.
+- Fra Marte, om bilder: den som legger inn bilder av en sort, bidrar til et felles bildebibliotek. Andre bønder kan velge bildene til sitt dropp, bare for visning på nettsiden, og med kreditering. Et godt bibliotek er en del av verdien, fordi det gjør det raskt å lage et dropp. Hver blomst må ha et frilagt blomsterhode til pluggbrettet. Bilder må ha tydelig rettighet, og det må merkes om de er laget med KI. Gjort: bildemodellen har kreditering, kilde, rettighet og KI-merking, og de to siste må oppgis for hvert bilde. En sort kan ikke godkjennes uten portrett. Opplasting og valg av bilder til et dropp er ikke bygget.

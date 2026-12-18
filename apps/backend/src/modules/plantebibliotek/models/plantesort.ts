@@ -1,0 +1,38 @@
+import { model } from "@medusajs/framework/utils"
+import { STATUSER } from "./felles"
+import Planteart from "./planteart"
+import Plantebilde from "./plantebilde"
+import Planteserie from "./planteserie"
+
+// SORT: det kunden velger, for eksempel 'Banana Scoop'. Fargen er en egenskap ved sorten.
+// Sorten er oppslaget i biblioteket, ikke en vare. Pris, lager og eier ligger på produktet en bonde lager
+// når hun legger sorten i et dropp, og produktet peker hit.
+const Plantesort = model
+  .define("plantesort", {
+    id: model.id({ prefix: "psort" }).primaryKey(),
+    // Adressen under arten: «banana-scoop». Sammen med arten er den entydig, og den endres aldri.
+    handle: model.text(),
+    // Navnet uten serie, slik det står på kortet under serienavnet: «Banana».
+    navn: model.text().searchable(),
+    // Hele sortsnavnet: «Banana Scoop», «Focal Scoop White».
+    fullt_navn: model.text().searchable(),
+    andre_navn: model.array().default([]),
+    // Fargen med ord, «lys gul». Fargegruppene er de grove fargene den hører til, verdier fra FARGEGRUPPER.
+    farge: model.text().nullable(),
+    fargegrupper: model.array().default([]),
+    blomst_cm_min: model.number().nullable(),
+    blomst_cm_max: model.number().nullable(),
+    // Bare når sorten avviker fra arten. Ellers gjelder artens høyde.
+    hoyde_cm_min: model.number().nullable(),
+    hoyde_cm_max: model.number().nullable(),
+    // Frie merkelapper: «fylt», «pollenfri», «tofarget», «duft».
+    egenskaper: model.array().default([]),
+    omtale: model.text().nullable(),
+    status: model.enum([...STATUSER]).default("foreslatt"),
+    art: model.belongsTo(() => Planteart, { mappedBy: "sorter" }),
+    serie: model.belongsTo(() => Planteserie, { mappedBy: "sorter" }).nullable(),
+    bilder: model.hasMany(() => Plantebilde, { mappedBy: "sort" }),
+  })
+  .indexes([{ on: ["art_id", "handle"], unique: true, where: "deleted_at IS NULL" }])
+
+export default Plantesort
