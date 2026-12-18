@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brettet ditt — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plukket.css">
+</head>
+<body>
+
+<section class="wrap sidetopp">
+  <div>
+    <span class="ui dus sti"><a href="slipp.html">Slipp</a> / <span id="stiNavn"></span></span>
+    <h1 id="tittel"></h1>
+  </div>
+  <p id="ingress"></p>
+</section>
+
+<section class="wrap butikk">
+  <aside class="brett" id="brettet">
+    <h2 id="brettTittel"></h2>
+    <span class="ui dus naar" id="naar"></span>
+    <div class="brett-rull">
+      <div class="eske" id="eske"></div>
+      <div class="forklaring ui" id="forklaring"></div>
+      <span class="ui dus eske-tittel" id="eskeTittel" hidden>Pakker</span>
+      <div id="pakkerPaBrett"></div>
+    </div>
+    <div class="brett-bunn">
+      <dl class="sum" id="sum"></dl>
+      <a class="knapp hel" href="#" id="knapp"></a>
+      <p class="lite" id="lite"></p>
+      <p class="lite"><a class="lenke" href="kurv.html">Se hele kurven</a></p>
+    </div>
+  </aside>
+  <!-- Forslag: fast linje nederst på mobil, så produktene kan stå først. -->
+  <a class="bunnlinje ui" href="#brettet" id="bunnlinje"></a>
+
+  <div class="liste">
+    <h2>Ferdige pakker</h2>
+    <p class="dus" style="margin-top:4px">Vi har satt sammen sorter som passer i samme bukett. Velg størrelse. Vil du sette sammen selv, plukker du enkeltplugger under.</p>
+    <div class="ferdige" id="ferdige"></div>
+
+    <div class="liste-topp del-topp">
+      <h2>Enkeltplugger</h2>
+      <div class="filter ui" id="filter"></div>
+    </div>
+    <div id="rader"></div>
+  </div>
+</section>
+
+<script src="plukket.js"></script>
+<script>
+ramme("brett");
+const s = finnSlipp(new URLSearchParams(location.search).get("slipp")) || slipp[0];
+const apent = s.status === "apent";
+const alle = hentBrett();
+const brett = (alle[s.id] ||= []);
+let sist = null; // innslaget som nettopp ble lagt til, for animasjonen
+
+document.title = `${s.navn} — Blomsterkollektivet`;
+document.getElementById("stiNavn").textContent = s.navn;
+document.getElementById("tittel").textContent = s.navn;
+document.getElementById("ingress").textContent = apent
+  ? `${s.om}. Alt du velger her sendes samlet ${s.sendes}. Du kan fylle på brettet helt til vi begynner å pakke, ${s.pakkes}.`
+  : `${s.om}. Åpner ${s.apner}, sendes ${s.sendes}. Planlegg nå, så sier vi fra når slippet åpner.`;
+document.getElementById("brettTittel").textContent = apent ? "Brettet ditt" : "Planen din";
+document.getElementById("naar").textContent = apent ? `Sendes ${s.sendes}` : `Åpner ${s.apner}`;
+
+function taBort(innslag) {
+  brett.splice(brett.indexOf(innslag), 1);
+  sist = null;
+  lagreBrett(alle);
+  tegn();
+}
+const tilstandTekst = { ...ORD, ny: FORSLAG ? ORD.ny : "ny" };
+
+const eske = document.getElementById("eske");
+const pakkerPaBrett = document.getElementById("pakkerPaBrett");
+function tegn() {
+  const pakker = brett.filter(x => "pakke" in x);
+  const enkle = brett.filter(x => !("pakke" in x));
+
+  // Ferdige pakker står under brettet, så brettet beholder fokus.
+  // I dag: én linje per pakke. Forslag: hver pakke som sitt eget lille brett med blomstene i.
+  pakkerPaBrett.innerHTML = "";
+  for (const x of pakker) {
+    const pakke = ferdigePakker[s.id][x.pakke];
+    const rad = document.createElement("div");
+    const hoyre = x.s === "bestilt" ? `<span class="dus">betalt</span>` : `${prisFor(s.id, x)} kr<button class="fjern ui" aria-label="Ta bort ${pakke.navn}">ta bort</button>`;
+    if (FORSLAG) {
+      rad.className = `minibrett ${x.s}` + (x === sist ? " sist" : "");
+      rad.innerHTML = `<div class="minibrett-topp"><div><b>${pakke.navn}</b><small class="ui">${x.n} plugger${x.s === "bestilt" ? "" : `, ${ORD[x.s]}`}</small></div><div class="hoyre">${hoyre}</div></div>
+        <div class="eske liten">${sorterI(s.id, x).map(id => `<span class="grop" title="${navn(finn(id))}"><img src="${bilde(id)}" alt=""></span>`).join("")}</div>`;
+    } else {
+      rad.className = `pakkerad ${x.s}` + (x === sist ? " sist" : "");
+      rad.innerHTML = `<div class="knippe">${pakke.ids.slice(0, 3).map(id => `<img src="${bilde(id)}" alt="">`).join("")}</div>
+        <div><b>${pakke.navn}</b><small class="ui">${x.s === "plan" ? "Planlagt · " : ""}${x.n} plugger: ${innholdTekst(s.id, x)}</small></div>
+        <div class="hoyre">${hoyre}</div>`;
+    }
+    rad.querySelector(".fjern")?.addEventListener("click", () => taBort(x));
+    pakkerPaBrett.append(rad);
+  }
+  document.getElementById("eskeTittel").hidden = !pakker.length;
+
+  // Brettet viser bare enkeltplugger. Forslag: et tomt brett er én rad, ikke to.
+  const groper = FORSLAG && !enkle.length ? 4 : Math.max(8, Math.ceil((enkle.length + 1) / 4) * 4);
+  eske.innerHTML = "";
+  for (let i = 0; i < groper; i++) {
+    const x = enkle[i];
+    const grop = document.createElement("button");
+    grop.className = "grop" + (x ? ` ${x.s}` : "") + (x && x === sist ? " sist" : "");
+    if (!x) grop.disabled = true;
+    else {
+      const sort = finn(x.id);
+      grop.innerHTML = `<img src="${bilde(sort.id)}" alt="">`;
+      grop.title = x.s === "bestilt" ? `${navn(sort)}, bestilt` : `Ta ${navn(sort)} av brettet`;
+      if (x.s !== "bestilt") grop.onclick = () => taBort(x);
+    }
+    eske.append(grop);
+  }
+
+  const t = tell(brett);
+  const nySum = brett.filter(x => x.s === "ny").reduce((sum, x) => sum + prisFor(s.id, x), 0);
+  const forste = t.bestilt === 0;
+  const linjer = [];
+  if (t.bestilt) linjer.push([`${t.bestilt} plugger ${ORD.bestilt}`, FORSLAG ? "" : "betalt", true]);
+  if (t.ny) linjer.push([FORSLAG ? `${t.ny} ${ORD.ny}` : `${t.ny} ${t.ny === 1 ? "ny" : "nye"}`, `${nySum} kr`]);
+  if (t.bestilt || t.ny) linjer.push(["Frakt, én gang per slipp", forste ? `${FRAKT} kr` : "betalt", !forste]);
+  if (t.plan) linjer.push([`${t.plan} planlagt`, "ikke bestilt", true]);
+  if (!linjer.length) linjer.push([apent ? "Brettet er tomt" : "Planen er tom", "", true]);
+  document.getElementById("sum").innerHTML = linjer.map(([a, b, dus]) => `<div class="${dus ? "dus" : ""}"><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  document.getElementById("forklaring").innerHTML = ["bestilt", "ny", "plan"].filter(k => enkle.some(x => x.s === k)).map(k => `<span class="${k}">${tilstandTekst[k]}</span>`).join("");
+
+  const knapp = document.getElementById("knapp");
+  const forFaa = forste && t.ny > 0 && t.ny < MINSTE;
+  knapp.setAttribute("aria-disabled", String(forFaa || (!t.ny && !t.plan)));
+  knapp.textContent = forFaa ? `Minst ${MINSTE} plugger i første bestilling`
+    : t.ny ? (forste ? `Forhåndsbestill · ${nySum + FRAKT} kr` : `Betal for ${t.ny} ${t.ny === 1 ? "ny" : "nye"} · ${nySum} kr`)
+    : t.plan ? "Lagre planen" : apent ? "Ingenting nytt å betale" : "Planlegg ved å plukke fra listen";
+  document.getElementById("lite").textContent = apent
+    ? `Beløpet trekkes når du bestiller. Alt på brettet sendes samlet ${s.sendes}.`
+    : "En plan er ikke en bestilling, og plantene er ikke satt av. Vi sender e-post når slippet åpner.";
+  document.getElementById("navAntall").textContent = antallPaBrett(alle);
+  const iAlt = t.bestilt + t.ny;
+  document.getElementById("bunnlinje").innerHTML = `<span>${iAlt ? `${iAlt} plugger${t.ny ? ` · ${nySum} kr å betale` : ""}` : apent ? "Brettet er tomt" : `${t.plan} planlagt`}</span><b>Se brettet</b>`;
+}
+
+// Ferdige pakker
+const ferdige = document.getElementById("ferdige");
+ferdige.innerHTML = (ferdigePakker[s.id] || []).map((pakke, i) => `<div class="ferdig">
+  <div class="knippe">${pakke.ids.slice(0, 5).map(id => `<img src="${bilde(id)}" alt="">`).join("")}</div>
+  <h3>${pakke.navn}</h3>
+  <p>${pakke.om}</p>
+  <div class="valg ui">${STORRELSER.map(n => `<button data-i="${i}" data-n="${n}" aria-label="${pakke.navn}, ${n} plugger"><b>${n}</b>${prisFor(s.id, { pakke: i, n })} kr</button>`).join("")}</div>
+</div>`).join("");
+ferdige.onclick = e => {
+  const valgt = e.target.closest("button");
+  if (!valgt) return;
+  sist = leggPakke(alle, s.id, Number(valgt.dataset.i), Number(valgt.dataset.n));
+  tegn();
+};
+
+// Enkeltplugger, gruppert på levetid
+const rader = document.getElementById("rader");
+const iSlippet = iSlipp(s.id);
+// I et åpent slipp er bare det som er sluppet et valg. Det som kommer senere i samme slipp vises som informasjon nederst.
+const senere = apent ? iSlippet.filter(x => !erSluppet(x, s)) : [];
+const innhold = iSlippet.filter(x => !kunIPakke(x) && !senere.includes(x));
+const baarePakke = iSlippet.filter(x => kunIPakke(x) && !senere.includes(x));
+for (const levetid of ["ettårig", "flerårig"]) {
+  const gruppe = innhold.filter(x => finnArt(x.art).levetid === levetid);
+  if (!gruppe.length) continue;
+  rader.insertAdjacentHTML("beforeend", `<h3 class="gruppe"><b>${levetid === "ettårig" ? "Ettårige" : "Flerårige"}</b>${levetid === "ettårig" ? "blomstrer i år" : "kommer igjen år etter år"}</h3>`);
+  for (const sort of gruppe) {
+    // Et slipp som ikke har åpnet kan bare planlegges.
+    const rad = document.createElement("div");
+    rad.className = "rad";
+    rad.dataset.tone = sort.tone;
+    rad.innerHTML = `<a href="${sortSide(sort)}"><img class="skygge" src="${bilde(sort.id)}" alt=""></a>
+      <div class="navn"><a href="${sortSide(sort)}">${navn(sort)}</a><small>${undertekst(sort)}</small></div>
+      <span class="hoyde dus">${finnArt(sort.art).hoyde}</span>
+      <span class="pris">${sort.pris} kr</span>
+      <span class="gjor">${apent ? `<button class="legg" aria-label="Legg ${navn(sort)}">+</button>` : FORSLAG ? `<button class="legg tekst ui" aria-label="Planlegg ${navn(sort)}">Planlegg</button>` : `planlegg<button class="legg plan" aria-label="Planlegg ${navn(sort)}">+</button>`}</span>`;
+    rad.querySelector(".legg").onclick = () => { sist = leggPaBrett(alle, s.id, sort.id); tegn(); };
+    rader.append(rad);
+  }
+}
+
+if (baarePakke.length) rader.insertAdjacentHTML("beforeend", `<p class="kun"><span class="knippe">${baarePakke.slice(0, 4).map(x => `<img src="${bilde(x.id)}" alt="">`).join("")}</span><span>${baarePakke[0].serie}-serien selges bare i pakke. <a class="lenke" href="#ferdige">Se pakkene</a></span></p>`);
+if (senere.length) rader.insertAdjacentHTML("afterend", `<div class="senere">
+  <h3 class="gruppe"><b>Kommer senere i ${s.navn}</b>sendes også ${s.sendes}</h3>
+  <div class="hoder">${senere.map(x => `<a href="${sortSide(x)}" class="venter"><img class="skygge" src="${bilde(x.id)}" alt="">${kortNavn(x)}<small>${x.slipp[s.id]}</small></a>`).join("")}</div>
+  <div class="slipp-bunn"><p>Legges ut når vi ser at de er klare. Da kan du fylle på brettet.</p><a class="knapp lys" href="#">Si fra til meg</a></div>
+</div>`);
+fargefilter(document.getElementById("filter"), rader, new Set(innhold.map(x => x.tone)));
+tegn();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runde 9: fire forslag</title>
+<style>
+  body { margin: 0; padding: 32px 24px 80px; background: #f4f2ee; color: #1d1b18; font: 17px/1.5 system-ui, sans-serif; }
+  main { max-width: 1280px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  h2 { font-size: 22px; margin: 0 0 4px; }
+  p { margin: 0 0 14px; max-width: 760px; }
+  .forslag { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 32px; margin-top: 32px; }
+  .bilder { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .bilder img { display: block; width: 100%; border: 1px solid #cfcac1; }
+  .lenker { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  a { color: inherit; }
+  @media (max-width: 800px) { .forslag { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Runde 9: fire forslag</h1>
+  <p>Fire designere fikk samme oppdrag og ingen føringer om utseende: en landingsside og en bestillingsside for pluggplanter, og en annerledes måte å selge og kjøpe på. Hver har skrevet et notat om valgene sine.</p>
+  <div class="forslag" id="forslag"></div>
+</main>
+<script>
+{
+  const forslag = [
+    ["a", "A: Kjøp en plass i brettet", "Slippet er et pluggbrett med én kolonne per sort. Du fyller ditt eget brett, og kan se det i april eller som blomst."],
+    ["b", "B: Hva vil du klippe i juli?", "Du legger bedet du vil stå i til sommeren. Hver pakke planter plugger i bedet, og de samme pluggene går ut av slippet."],
+    ["c", "C: Ta plass i bondens brett", "Slippene står som en liste med bondens navn. Hver sort viser hele beholdningen som ruter, én per plugg."],
+    ["d", "D: Kjøp våren før den finnes", "Et brett du kan dra gjennom tiden, fra tomme celler til blomst. Bestillingen ender i en planteetikett."],
+  ];
+  document.getElementById("forslag").innerHTML = forslag.map(([b, navn, om]) => `<section>
+      <h2>${navn}</h2>
+      <p>${om}</p>
+      <div class="bilder"><a href="${b}/index.html"><img src="${b}/skjerm/forside-1440.png" alt="Forsiden i forslag ${b.toUpperCase()}"></a><a href="${b}/bestill.html"><img src="${b}/skjerm/bestill-1440.png" alt="Bestillingssiden i forslag ${b.toUpperCase()}"></a></div>
+      <div class="lenker"><a href="${b}/index.html">Forsiden</a><a href="${b}/bestill.html">Bestillingen</a><a href="${b}/NOTAT.md">Notatet</a></div>
+    </section>`).join("");
+}
+</script>
+</body>
+</html>

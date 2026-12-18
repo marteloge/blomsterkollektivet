@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kari — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plukket.css">
+</head>
+<body>
+
+<!-- Skisse, designrunde 2, se docs/stilker.md. Siden til en bonde som dyrker snitt:
+     det hun har denne uken, sesongen gjennom året, ukelisten med filter, og deling. -->
+<section class="wrap sidetopp bondetopp">
+  <div>
+    <span class="ui dus sti">Blomsterbonde · snittblomster</span>
+    <h1 id="navn"></h1>
+  </div>
+  <div>
+    <p id="om"></p>
+    <p class="bondevalg ui"><button class="knapp lys" id="del">Del siden</button><span class="filter" id="rolle" aria-label="Se siden som"></span></p>
+  </div>
+</section>
+
+<section class="wrap ukebord">
+  <div class="liste-topp">
+    <h2>Denne uken <small class="ui dus" id="ukenr"></small></h2>
+    <span class="ui dus" id="uketall"></span>
+  </div>
+  <div class="bord" id="bord"></div>
+</section>
+
+<section class="wrap sesong">
+  <div class="liste-topp">
+    <h2>Sesongen</h2>
+    <div class="filter ui" id="visning"></div>
+  </div>
+  <div class="kalender ui" id="kalender"></div>
+  <div class="hjulboks" id="hjulboks" hidden><div class="hjul" id="hjul"></div></div>
+  <p class="lite">Omtrent når hver blomst finnes. Trykk på en måned for å se listen for den.</p>
+</section>
+
+<section class="wrap snittliste" id="liste">
+  <div class="liste">
+    <div class="liste-topp">
+      <h2 id="tittel"></h2>
+    </div>
+    <div class="filterlinje ui" id="filter"></div>
+    <div class="snitthode ui dus" id="hode"></div>
+    <div id="rader"></div>
+  </div>
+  <aside class="sideboks" id="boks"></aside>
+</section>
+
+<dialog class="info deling" id="deling">
+  <button class="lukk" id="delLukk" aria-label="Lukk">×</button>
+  <div id="delInnhold"></div>
+</dialog>
+
+<script src="plukket.js"></script>
+<script>
+ramme("");
+document.getElementById("navn").textContent = snittbonde.navn;
+document.getElementById("om").textContent = `${snittbonde.om} ${snittbonde.levering}`;
+document.getElementById("ukenr").textContent = `uke ${NAA.uke}`;
+
+// Tre måter å se siden på: besøkende uten bruker, butikk med bruker, og bonden selv.
+const roller = { besokende: "besøkende", butikk: "butikk", bonde: snittbonde.navn };
+let rolle = localStorage.getItem("bk-rolle") in roller ? localStorage.getItem("bk-rolle") : "butikk";
+let valgt = NAA.mnd;
+let visning = "kalender";
+let publisert = false;
+const filtervalg = {};
+const lagret = () => { try { return JSON.parse(localStorage.getItem(FORESPORSEL)); } catch { return null; } };
+// Privatpris med mva. Regelen er funnet på for skissen.
+const privat = stilk => Math.round(stilk * 1.5);
+const iMnd = m => snitt.filter(x => x.sesong.includes(m));
+// Én linje per art: første sort som bilde, og månedene noen av sortene finnes.
+const sesongarter = [...new Set(snitt.map(x => finn(x.id).art))].map(id => {
+  const sorter = snitt.filter(x => finn(x.id).art === id);
+  const mnd = sorter.flatMap(x => x.sesong);
+  return { art: finnArt(id), bilde: sorter[0].id, fra: Math.min(...mnd), til: Math.max(...mnd) };
+});
+
+// Denne uken: blomsterhodene lagt ut på bordet, større jo flere stilker bonden har.
+function tegnBord() {
+  const uka = iMnd(NAA.mnd).filter(x => x.antall);
+  document.getElementById("uketall").textContent = uka.length ? `${uka.length} sorter, omtrent ${uka.reduce((sum, x) => sum + x.antall, 0)} stilker` : "Ingenting denne uken";
+  document.getElementById("bord").innerHTML = uka.map(x => `<button class="bordblomst" data-id="${x.id}" style="--s:${Math.round(50 + Math.sqrt(x.antall) * 7)}px" aria-label="${navn(finn(x.id))}, omtrent ${x.antall} stilker">
+    <img src="${bilde(x.id)}" alt=""><b>${kortNavn(finn(x.id))}</b><small class="ui">ca. ${x.antall}</small></button>`).join("");
+}
+
+// Sesongen som kalender: én linje per art med en strek over månedene den finnes. Tåler så mange linjer det trengs.
+function tegnKalender() {
+  const kalender = document.getElementById("kalender");
+  kalender.style.setProperty("--m", valgt);
+  kalender.innerHTML = `<i class="kalvalgt"></i><div class="kalrad kalhode"><span></span>${MND.map((m, i) => `<button class="${i === valgt ? "on" : ""} ${i === NAA.mnd ? "naa" : ""}" data-m="${i}" aria-label="${MAANED[i]}, ${iMnd(i).length} sorter">${m}</button>`).join("")}</div>`
+    + sesongarter.map(a => `<div class="kalrad"><span class="kalnavn"><img src="${bilde(a.bilde)}" alt="">${a.art.norsk}</span><i class="strek" style="grid-column:${a.fra + 2} / ${a.til + 3}"></i></div>`).join("");
+}
+
+// Sesongen som hjul: tolv sektorer, hver art én gang i månedene den finnes. Er det flere enn plassene, står resten som et tall.
+const hjul = document.getElementById("hjul");
+const ringer = [[96, [0]], [140, [-8, 8]], [186, [-10, 0, 10]], [232, [-10, 0, 10]]];
+const plasser = ringer.flatMap(([r, vinkler]) => vinkler.map(v => [r, v]));
+const punkt = (r, grader) => {
+  const v = (grader * Math.PI) / 180;
+  return `left:${(50 + (r / 6) * Math.sin(v)).toFixed(2)}%;top:${(50 - (r / 6) * Math.cos(v)).toFixed(2)}%`;
+};
+function tegnHjul() {
+  hjul.innerHTML = `<div class="sektor" style="--fra:${valgt * 30}deg"></div>` + MND.map((m, i) => {
+    const her = sesongarter.filter(a => a.fra <= i && i <= a.til);
+    const vises = her.length > plasser.length ? plasser.length - 1 : her.length;
+    const sted = n => punkt(plasser[n][0], i * 30 + 15 + plasser[n][1]);
+    return `<button class="mnd ui ${i === valgt ? "on" : ""} ${i === NAA.mnd ? "naa" : ""}" style="${punkt(284, i * 30 + 15)}" data-m="${i}" aria-label="${MAANED[i]}, ${iMnd(i).length} sorter">${m}</button>`
+      + her.slice(0, vises).map((a, n) => `<img class="${i === valgt ? "" : "svak"}" style="${sted(n)}" src="${bilde(a.bilde)}" alt="" data-m="${i}">`).join("")
+      + (vises < her.length ? `<span class="flere ui" style="${sted(vises)}" data-m="${i}">+${her.length - vises}</span>` : "");
+  }).join("") + `<div class="hjulmidt"><b>${MAANED[valgt]}</b><span class="ui dus">${iMnd(valgt).length ? `${iMnd(valgt).length} sorter` : "ingenting"}</span></div>`;
+}
+function tegnSesong() {
+  document.getElementById("visning").innerHTML = [["kalender", "Kalender"], ["hjul", "Hjul"]].map(([id, tekst]) => `<button data-visning="${id}" class="${visning === id ? "on" : ""}">${tekst}</button>`).join("");
+  document.getElementById("kalender").hidden = visning !== "kalender";
+  document.getElementById("hjulboks").hidden = visning !== "hjul";
+  visning === "kalender" ? tegnKalender() : tegnHjul();
+}
+
+const rader = document.getElementById("rader");
+function tegnListe() {
+  const naa = valgt === NAA.mnd;
+  const sorter = iMnd(valgt);
+  const sendt = lagret()?.status === "sendt";
+  document.getElementById("tittel").innerHTML = naa ? `I sesong nå <small class="ui dus">uke ${NAA.uke}</small>` : `Vanligvis i ${MAANED[valgt]}`;
+  document.getElementById("rolle").innerHTML = `<span class="dus">Se som</span>` + Object.entries(roller).map(([id, tekst]) => `<button data-rolle="${id}" class="${rolle === id ? "on" : ""}">${tekst}</button>`).join("");
+  document.getElementById("hode").innerHTML = !sorter.length ? "" : rolle === "besokende" ? `<span>per stilk, med mva</span>` : `<span>per stilk</span><span>per bunt på ${snittbonde.bunt}</span><span></span>`;
+  rader.innerHTML = sorter.length ? "" : `<p class="tomt">Ingenting i ${MAANED[valgt]}.</p>`;
+  for (const x of sorter) {
+    const sort = finn(x.id);
+    const under = !naa ? `${MND[x.sesong[0]]} til ${MND[x.sesong.at(-1)]}` : x.antall ? `ca. ${x.antall} stilker denne uken` : "ikke denne uken";
+    const priser = x.priser.map(([stilk, bunt], s) => rolle === "besokende"
+      ? `<div><span class="sortering">${x.priser.length > 1 ? sorteringNavn(s) : ""}</span><span class="pris">${privat(stilk)} kr</span></div>`
+      : `<div><span class="sortering">${x.priser.length > 1 ? sorteringNavn(s) : ""}</span><span class="pris">${stilk} kr</span><span class="pris">${bunt} kr</span>${rolle === "butikk" && naa && x.antall && !sendt ? `<button class="legg" data-id="${x.id}" data-s="${s}" aria-label="Legg en bunt ${navn(sort)}, ${sorteringNavn(s)}, i forespørselen">+</button>` : "<span></span>"}</div>`).join("");
+    const rad = document.createElement("div");
+    rad.className = "rad snittrad" + (naa && !x.antall && rolle !== "bonde" ? " venter" : "");
+    rad.id = `rad-${x.id}`;
+    rad.dataset.tone = sort.tone;
+    rad.dataset.uke = naa && x.antall ? "ja" : "nei";
+    rad.innerHTML = `<a href="${sortSide(sort)}"><img class="skygge" src="${bilde(sort.id)}" alt=""></a>
+      <div class="navn"><a href="${sortSide(sort)}">${navn(sort)}</a><small>${sort.farge} · ${under}</small>${rolle === "bonde" && naa ? `<span class="teller ui"><button data-id="${x.id}" data-d="-10" aria-label="Ti færre ${navn(sort)}" ${x.antall ? "" : "disabled"}>−</button><span>${x.antall}</span><button data-id="${x.id}" data-d="10" aria-label="Ti flere ${navn(sort)}">+</button></span>` : ""}</div>
+      <div class="snittpriser ui ${rolle === "besokende" ? "en" : ""}">${priser}</div>`;
+    rader.append(rad);
+  }
+  const fasetter = [{ id: "tone", navn: "Farge", valg: toner.filter(([t]) => t && sorter.some(x => finn(x.id).tone === t)) }];
+  if (naa) fasetter.push({ id: "uke", navn: "Uken", valg: [["ja", "Finnes denne uken"]] });
+  if (!naa) filtervalg.uke?.clear();
+  filterlinje(document.getElementById("filter"), rader, fasetter, filtervalg);
+  tegnBoks();
+}
+
+// Boksen ved siden av listen: forespørselen for butikken, ukelisten for bonden, veien inn for besøkende.
+function tegnBoks() {
+  const f = lagret();
+  const boks = document.getElementById("boks");
+  if (rolle === "bonde") {
+    const resten = snitt.length - iMnd(NAA.mnd).length;
+    boks.innerHTML = `<h3>Ukelisten din</h3>
+      <p>${publisert ? `Uke ${NAA.uke} er publisert.` : "Sett omtrent antall på det du har denne uken. Listen foreslår alt som er i sesong."}</p>
+      <p class="ui dus">${resten} av blomstene dine er utenfor sesong og vises ikke i ukelisten.</p>
+      <button class="knapp hel" id="publiser" aria-disabled="${publisert}">${publisert ? "Publisert" : `Publiser uke ${NAA.uke}`}</button>`;
+  } else if (rolle === "besokende") {
+    boks.innerHTML = `<h3>Vil du bestille?</h3>
+      <p>Alle kan se hva ${snittbonde.navn} har. For å sende en forespørsel trenger du en bruker.</p>
+      <p class="ui dus">Butikker får egne priser uten mva. ${snittbonde.navn} kan sende deg en lenke som viser dem.</p>
+      <a class="knapp hel" href="#">Lag bruker</a>`;
+  } else if (f?.status === "sendt") {
+    boks.innerHTML = `<h3>Forespørselen din</h3><p>Du har en forespørsel hos ${snittbonde.navn}. Endringer gjør du i dialogen.</p><a class="knapp hel" href="foresporsel.html">Åpne forespørselen</a>`;
+  } else if (f?.status === "utkast" && f.linjer.length) {
+    boks.innerHTML = `<h3>Forespørselen din</h3>
+      <dl class="sum ui">${f.linjer.map(l => `<div><dt>${l.n} ${l.n === 1 ? "bunt" : "bunter"} ${kortNavn(finn(l.id))}${finnSnitt(l.id).priser.length > 1 ? `, ${l.s + 1}. sort.` : ""}</dt><dd>${linjePris(l)} kr</dd></div>`).join("")}
+        <div><dt>I alt uten mva og levering</dt><dd>${f.linjer.reduce((sum, l) => sum + linjePris(l), 0)} kr</dd></div></dl>
+      <a class="knapp hel" href="foresporsel.html">Åpne forespørselen</a>
+      <p class="lite">Antall, stilk eller bunt justerer du før du sender.</p>`;
+  } else {
+    boks.innerHTML = `<h3>Forespørselen din</h3><p>Legg bunter i en forespørsel med pluss. Resten avtaler du med ${snittbonde.navn} i dialogen.</p><a class="knapp lys hel" href="foresporsel.html">Se et eksempel</a>`;
+  }
+}
+
+// Deling. Ukelisten er åpen, så lenken til den kan gå til hvem som helst. Lenker med butikkpris er personlige.
+const deling = document.getElementById("deling");
+const lenker = [{ navn: "Blomsterverkstedet", kode: "h7k2m9", apnet: "åpnet i går" }, { navn: "Villblomst", kode: "q4x8t1", apnet: "ikke åpnet" }];
+function tegnDeling(kopiert) {
+  const adresse = `${DOMENE}/bonde/${slug(snittbonde.navn)}`;
+  document.getElementById("delInnhold").innerHTML = `<h2>Del siden</h2>
+    <p>Siden er åpen. Alle med lenken ser hva ${snittbonde.navn} har denne uken og gjennom året.</p>
+    <div class="lenkerad ui"><span>${adresse}/uke-${NAA.uke}</span><button class="knapp lys" data-kopier="${adresse}/uke-${NAA.uke}">${kopiert === `${adresse}/uke-${NAA.uke}` ? "Kopiert" : "Kopier"}</button></div>
+    ${rolle !== "bonde" ? "" : `<h3>Lenker med butikkpris</h3>
+    <p class="ui dus">Én lenke per butikk. Den som har lenken, ser butikkprisene dine uten å logge inn. Hun kan ikke sende forespørsel uten bruker, og du kan trekke lenken tilbake.</p>
+    ${lenker.map((l, i) => `<div class="lenkerad ui"><span><b>${l.navn}</b>${adresse}?b=${l.kode} · ${l.apnet}</span><button class="knapp lys" data-kopier="${adresse}?b=${l.kode}">${kopiert === `${adresse}?b=${l.kode}` ? "Kopiert" : "Kopier"}</button><button class="lenke" data-trekk="${i}">Trekk tilbake</button></div>`).join("") || `<p class="tomt">Ingen lenker.</p>`}
+    <form class="skriv ui" id="nyLenke"><input id="butikknavn" placeholder="Navn på butikken" aria-label="Navn på butikken" autocomplete="off"><button class="knapp lys">Lag lenke</button></form>`}`;
+}
+document.getElementById("del").onclick = () => { tegnDeling(); deling.showModal(); };
+document.getElementById("delLukk").onclick = () => deling.close();
+deling.onclick = e => {
+  if (e.target === deling) return deling.close();
+  const knapp = e.target.closest("button");
+  if (knapp?.dataset.kopier) {
+    navigator.clipboard?.writeText(`https://${knapp.dataset.kopier}`).catch(() => {});
+    tegnDeling(knapp.dataset.kopier);
+  } else if (knapp?.dataset.trekk) {
+    lenker.splice(Number(knapp.dataset.trekk), 1);
+    tegnDeling();
+  }
+};
+deling.onsubmit = e => {
+  e.preventDefault();
+  const felt = document.getElementById("butikknavn");
+  if (!felt.value.trim()) return;
+  lenker.push({ navn: felt.value.trim(), kode: Math.random().toString(36).slice(2, 8), apnet: "ikke åpnet" });
+  tegnDeling();
+};
+
+function velgMaaned(m) { valgt = m; tegnSesong(); tegnListe(); }
+function tegn() { tegnBord(); tegnSesong(); tegnListe(); }
+
+for (const id of ["kalender", "hjul"]) document.getElementById(id).onclick = e => {
+  const m = e.target.closest("[data-m]");
+  if (m) velgMaaned(Number(m.dataset.m));
+};
+document.getElementById("visning").onclick = e => {
+  if (!e.target.dataset.visning) return;
+  visning = e.target.dataset.visning;
+  tegnSesong();
+};
+document.getElementById("bord").onclick = e => {
+  const blomst = e.target.closest("[data-id]");
+  if (!blomst) return;
+  if (valgt !== NAA.mnd) velgMaaned(NAA.mnd);
+  document.getElementById(`rad-${blomst.dataset.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+};
+document.getElementById("rolle").onclick = e => {
+  const r = e.target.dataset.rolle;
+  if (!r) return;
+  rolle = r;
+  localStorage.setItem("bk-rolle", r);
+  tegnListe();
+};
+rader.onclick = e => {
+  const knapp = e.target.closest("button[data-id]");
+  if (!knapp) return;
+  if (knapp.dataset.d) {
+    // Bonden setter omtrent antall for uken.
+    const x = finnSnitt(knapp.dataset.id);
+    x.antall = Math.max(0, x.antall + Number(knapp.dataset.d));
+    publisert = false;
+    tegnBord();
+  } else {
+    // Butikken legger en bunt i et utkast. En avtalt forespørsel er avsluttet, så da starter en ny.
+    let f = lagret();
+    if (!f || f.status !== "utkast") f = { status: "utkast", versjon: 0, sendtAv: null, endringer: [], linjer: [], meldinger: [] };
+    const s = Number(knapp.dataset.s);
+    const linje = f.linjer.find(l => l.id === knapp.dataset.id && l.s === s && l.enhet === "bunt");
+    if (linje) linje.n++;
+    else f.linjer.push({ id: knapp.dataset.id, s, enhet: "bunt", n: 1 });
+    lagreForesporsel(f);
+  }
+  tegnListe();
+};
+document.getElementById("boks").onclick = e => {
+  if (e.target.id !== "publiser" || e.target.getAttribute("aria-disabled") === "true") return;
+  publisert = true;
+  tegnBoks();
+};
+tegn();
+</script>
+</body>
+</html>

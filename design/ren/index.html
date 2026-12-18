@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blomsterkollektivet — pluggplanter fra blomsterbønder</title>
+<meta name="description" content="Blomsterkollektivet formidler pluggplanter fra blomsterbønder. Du forhåndsbestiller fra et slipp, og bonden sender når plantene er klare.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ren.css">
+</head>
+<body>
+
+<!-- Retning «Ren», se docs/design.md runde 10.
+     Fra Marte 2026-12-16: rent og nordisk, ikke tegnede illustrasjoner. Blomsterkollektivet formidler andres produkter.
+     Fontene (Instrument Serif og Manrope) og kortet med rund pluss-knapp er hentet fra et skjermbilde hun pekte på.
+     Bildene er Danzigers produktbilder, frilagt, på en ensfarget flate. De er ikke klarert. Tekstene er forslag. -->
+<header class="bredde hode">
+  <a class="merke" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="#slipp">Slipp</a><a href="#bondene">Bøndene</a><a href="#for-bonder">For blomsterbønder</a></nav>
+</header>
+
+<main>
+<section class="bredde apning">
+  <h1>Pluggplanter fra blomsterbønder</h1>
+  <p>Blomsterkollektivet formidler pluggplanter fra blomsterbønder. Du forhåndsbestiller fra et slipp, og bonden sender når plantene er klare til å plantes ut.</p>
+  <div><a class="knapp" href="#slipp">Se slippet som er åpent</a><a class="lenke" href="#for-bonder">Har du planter å slippe?</a></div>
+</section>
+
+<section id="slipp">
+  <header class="bredde slipptopp">
+    <div>
+      <span class="merkelapp">Åpent for forhåndsbestilling</span>
+      <h2>Scoop <i>Scabiosa atropurpurea</i></h2>
+    </div>
+    <dl>
+      <div><dt>Fra</dt><dd>Fjola · Blom i vase</dd></div>
+      <div><dt>Sendes</dt><dd>April 2027</dd></div>
+      <div><dt>Pris</dt><dd id="pris"></dd></div>
+      <div><dt>Frakt</dt><dd id="frakt"></dd></div>
+    </dl>
+  </header>
+  <ul class="bredde kort" id="kort"></ul>
+</section>
+
+<section class="bredde seksjon" id="bondene">
+  <h2>Bøndene</h2>
+  <p>Hvert slipp har én bonde som pakker og sender. Plantene selges under hennes navn.</p>
+  <div class="bonder" id="bonder"></div>
+</section>
+
+<section class="bredde seksjon to" id="for-bonder">
+  <div>
+    <h2>Har du planter å slippe?</h2>
+    <p>Blomsterkollektivet er laget for flere enn oss. Driver du frem planter selv, eller tar du inn et parti, kan du ha ditt eget slipp her.</p>
+    <a class="knapp" id="kontakt">Ta kontakt</a>
+  </div>
+  <ul>
+    <li><b>Ditt navn</b><span>Slippet står under ditt navn og ditt merke.</span></li>
+    <li><b>Solgt før du pakker</b><span>Kundene forhåndsbestiller, så du vet hva som er solgt før plantene er klare.</span></li>
+    <li><b>Én sendeuke</b><span>Alt i slippet sendes samme uke.</span></li>
+  </ul>
+</section>
+</main>
+
+<footer class="bredde bunn">
+  <span>Blomsterkollektivet</span>
+  <nav><a href="#">Vilkår</a><a href="#">Personvern</a><a id="epost"></a></nav>
+</footer>
+
+<div class="bestilling" id="bestilling" hidden aria-live="polite"><span id="sum"></span><button type="button" id="videre">Til bestilling</button></div>
+
+<!-- plukket.js brukes bare for data: scoopSlipp, folk og KONTAKT. -->
+<script src="../plukket/plukket.js"></script>
+<script>
+{
+  const kr = n => `${n.toLocaleString("nb-NO")} kr`;
+  const stor = s => s[0].toUpperCase() + s.slice(1);
+  // Én linje om hver serie. Målene er Danzigers.
+  const omSerie = { "Scoop": "Blomster på 6–7 cm.", "Focal Scoop": "De største blomstene, 8–10 cm.", "Bon Bon Scoop": "Helt fylte og kulerunde. Slipper ikke pollen.", "Hoop Scoop": "Tofarget, 6 cm." };
+  const sorter = scoopSlipp.serier.flatMap(serie => serie.sorter.map(s => ({ ...s, serie: serie.navn, maks: Math.floor(s.brett * 104 / 3) * 3 })));
+  const valgt = {}; // id → antall plugger, alltid delelig på tre
+
+  // Pluggene selges i pakker på 3, 6 og 12 av samme sort. Antallet deles i størst mulige pakker.
+  const prisFor = n => { let sum = 0; for (const p of [12, 6, 3]) { sum += Math.floor(n / p) * scoopPakkepris(p); n %= p; } return sum; };
+
+  document.getElementById("pris").textContent = `${scoopSlipp.pris} kr per plugg`;
+  document.getElementById("frakt").textContent = kr(scoopSlipp.frakt);
+  const kort = document.getElementById("kort");
+  kort.innerHTML = sorter.map(s => `<li data-id="${s.id}">
+      <div class="bilde"><img src="../assets/scoop/${s.id}-stilker.webp" alt="Tre stilker av ${s.fulltNavn}" loading="lazy"><div class="legg"></div></div>
+      <div class="navn"><h3>${s.navn}</h3><b>${kr(scoopSlipp.pris)}</b></div>
+      <p class="serie">${s.serie}</p>
+      <p class="om">${stor(s.farge)}. ${omSerie[s.serie]}</p>
+      <div class="fakta"><span>Pakker på 3, 6 og 12</span><span>Sendes i april</span></div>
+    </li>`).join("");
+
+  const tegn = (s, fokus) => {
+    const n = valgt[s.id] || 0;
+    const legg = kort.querySelector(`[data-id="${s.id}"] .legg`);
+    legg.innerHTML = (n ? `<button type="button" data-d="-3" aria-label="Tre færre ${s.navn}">−</button><span>${n} plugger</span>` : "") +
+      `<button type="button" data-d="3" aria-label="Legg til tre plugger ${s.navn}" ${n >= s.maks ? "disabled" : ""}>+</button>`;
+    if (fokus) (legg.querySelector(`[data-d="${fokus}"]:not(:disabled)`) || legg.querySelector("button")).focus();
+  };
+  const tegnSum = () => {
+    const antall = Object.values(valgt).reduce((a, b) => a + b, 0);
+    const pris = Object.values(valgt).reduce((a, n) => a + prisFor(n), 0);
+    document.getElementById("bestilling").hidden = !antall;
+    document.getElementById("sum").innerHTML = `${antall} plugger · <b>${kr(pris + scoopSlipp.frakt)}</b> med frakt`;
+  };
+  sorter.forEach(s => tegn(s));
+  kort.addEventListener("click", e => {
+    const knapp = e.target.closest("button[data-d]");
+    if (!knapp) return;
+    const s = sorter.find(x => x.id === knapp.closest("li").dataset.id);
+    valgt[s.id] = Math.max(0, Math.min(s.maks, (valgt[s.id] || 0) + Number(knapp.dataset.d)));
+    tegn(s, knapp.dataset.d);
+    tegnSum();
+  });
+  // Kassen er ikke tegnet i denne retningen.
+  document.getElementById("videre").onclick = e => { e.target.textContent = "Kassen er ikke tegnet ennå"; };
+
+  document.getElementById("bonder").innerHTML = folk.map(f => `<figure>
+      <img src="../assets/folk/${f.id}.jpg" alt="${f.navn}" style="object-position:${f.fokus}" loading="lazy">
+      <figcaption><h3>${f.navn}</h3><p>${f.merke}. ${f.om}</p><a class="lenke" href="https://www.instagram.com/${f.insta}/" target="_blank" rel="noopener">@${f.insta}</a></figcaption>
+    </figure>`).join("") + `<a class="ledig" href="#for-bonder"><p>Ledig plass</p><h3>Din gård?</h3></a>`;
+  document.getElementById("kontakt").href = `mailto:${KONTAKT}?subject=${encodeURIComponent("Slipp i Blomsterkollektivet")}`;
+  const epost = document.getElementById("epost");
+  epost.href = `mailto:${KONTAKT}`;
+  epost.textContent = KONTAKT;
+}
+</script>
+</body>
+</html>

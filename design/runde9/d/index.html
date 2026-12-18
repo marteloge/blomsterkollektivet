@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blomsterkollektivet · Kjøp våren før den finnes</title>
+  <meta name="description" content="Pluggplanter fra blomsterbønder, forhåndsbestilt måneder før de er ferdige. Slipp 01: Scoop fra Fjola · Blom i vase, sendes april 2027.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Fragment+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <a class="hopp" href="#hoved">Hopp til innholdet</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="spire-liten" viewBox="0 0 40 40">
+      <path d="M20 35 C20 30 20 27 20 23" stroke="#7fae3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="14" cy="22" rx="6.5" ry="3.2" transform="rotate(-24 14 22)" fill="#9fd04f"/>
+      <ellipse cx="26" cy="22" rx="6.5" ry="3.2" transform="rotate(24 26 22)" fill="#8cc63f"/>
+    </symbol>
+    <symbol id="spire-stor" viewBox="0 0 40 40">
+      <path d="M20 36 C20 28 20 22 20 14" stroke="#6f9f2f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="13" cy="27" rx="6" ry="2.8" transform="rotate(-18 13 27)" fill="#8cc63f"/>
+      <ellipse cx="27" cy="27" rx="6" ry="2.8" transform="rotate(18 27 27)" fill="#7fb839"/>
+      <path d="M20 18 C14 18 7 14 5 8 C9 9 11 11 12 10 C13 13 16 12 17 14 C18 15 19 16 20 18Z" fill="#a6d957"/>
+      <path d="M20 18 C26 18 33 14 35 8 C31 9 29 11 28 10 C27 13 24 12 23 14 C22 15 21 16 20 18Z" fill="#94cb47"/>
+      <path d="M20 15 C18 11 18 7 20 4 C22 7 22 11 20 15Z" fill="#b5e163"/>
+    </symbol>
+  </svg>
+
+  <header class="topp">
+    <div class="innhold">
+      <a class="ordmerke" href="index.html">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#2b2018" stroke="#c8f04c" stroke-width="2"/><path d="M13 20 V12" stroke="#c8f04c" stroke-width="2" stroke-linecap="round"/><ellipse cx="9.5" cy="11" rx="3.6" ry="1.9" transform="rotate(-25 9.5 11)" fill="#c8f04c"/><ellipse cx="16.5" cy="11" rx="3.6" ry="1.9" transform="rotate(25 16.5 11)" fill="#c8f04c"/></svg>
+        Blomsterkollektivet
+      </a>
+      <nav aria-label="Hovedmeny">
+        <a class="topp-lenke" href="#slipp">Slik fungerer det</a>
+        <a class="topp-lenke" href="#bonder">Bøndene</a>
+        <a class="knapp" href="bestill.html">Bestill</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="hoved">
+    <!-- 1. Tidsbrettet -->
+    <section class="helt mork" aria-labelledby="tittel">
+      <div class="innhold">
+        <div>
+          <p class="mono overtittel"><span class="status-prikk" aria-hidden="true"></span>Slipp 01 er åpent for forhåndsbestilling</p>
+          <h1 id="tittel">Kjøp våren<br> <span>før den finnes.</span></h1>
+          <p class="ingress">Her kjøper du pluggplanter av blomsterbønder måneder før plantene er ferdige. Bonden dyrker dem videre, og alt i slippet sendes i posten samme uke.</p>
+          <div class="knapper">
+            <a class="knapp" href="bestill.html">Bygg brettet ditt</a>
+            <a class="knapp omriss" href="#slipp">Slik fungerer et slipp</a>
+          </div>
+        </div>
+
+        <figure class="tid-figur">
+          <div class="brettramme">
+            <div class="tidsbrett" id="tidsbrett" data-fase="0" role="img" aria-label="Tegning av et pluggbrett som går fra tomme celler til spirer, ferdige plugger og blomster i Scoop-sortene."></div>
+          </div>
+          <div class="tidsstyring">
+            <label class="mono" for="tid">Dra i tiden</label>
+            <input class="glidebryter" id="tid" type="range" min="0" max="3" step="1" value="0" aria-describedby="fasetekst">
+            <div class="faser mono" aria-hidden="true">
+              <span data-fase="0" style="left:0%">Nå</span>
+              <span data-fase="1" style="left:33.33%">Vinter</span>
+              <span data-fase="2" style="left:66.66%">April 2027</span>
+              <span data-fase="3" style="left:100%">Etter frosten</span>
+            </div>
+            <p class="fasetekst" id="fasetekst" aria-live="polite"><strong>Nå:</strong> du bestiller og betaler. Plantene er ikke ferdige ennå.</p>
+          </div>
+          <p class="klokke mono" id="klokke"></p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Slik fungerer et slipp -->
+    <section class="seksjon" id="slipp" aria-labelledby="slipp-tittel">
+      <div class="innhold">
+        <p class="mono etikett">Slik fungerer et slipp</p>
+        <h2 class="seksjon-tittel" id="slipp-tittel">Én bonde. Ett sett sorter. Én sendeuke.</h2>
+        <p class="seksjon-ingress">Plantene selges i slipp. Et slipp er sortene én bonde dyrker til en bestemt uke. Du bestiller før plantene er ferdige, og alle som har bestilt fra samme slipp, får plantene sendt samme uke.</p>
+
+        <ol class="slipp-steg">
+          <li>
+            <span class="naar mono">Først</span>
+            <h3>Bonden åpner et slipp</h3>
+            <p>Hun bestemmer sortene, hvor mange plugger det blir av hver, og hvilken uke de sendes.</p>
+          </li>
+          <li class="naa">
+            <span class="naar mono">Nå · der du er</span>
+            <h3>Du forhåndsbestiller</h3>
+            <p>Du velger sorter og pakker og betaler med Vipps. Pengene går til bonden som har slippet.</p>
+          </li>
+          <li>
+            <span class="naar mono">Fram til sending</span>
+            <h3>Plantene vokser videre</h3>
+            <p>Bonden dyrker pluggene videre til de er klare til å reise.</p>
+          </li>
+          <li>
+            <span class="naar mono">April 2027</span>
+            <h3>Alt sendes samme uke</h3>
+            <p>Hele slippet pakkes og sendes i posten i én og samme uke. For Scoop er det i april 2027. Uka er ikke satt ennå.</p>
+          </li>
+          <li>
+            <span class="naar mono">Etter frosten</span>
+            <h3>Du planter ut</h3>
+            <p>En plugg er en ung plante med egen rotklump. Den plantes ut når frosten er over.</p>
+          </li>
+        </ol>
+
+        <div class="to-sider">
+          <article class="side-kort">
+            <p class="mono etikett">For deg som selger</p>
+            <h3>Du selger før du har dyrket ferdig.</h3>
+            <ul>
+              <li><strong>Du vet hva du dyrker for.</strong>Kundene betaler når de bestiller, måneder før pluggene er klare.</li>
+              <li><strong>Butikken er felles. Slippet er ditt.</strong>Du selger under ditt eget navn og merke, og du pakker, sender og får betalt selv.</li>
+              <li><strong>Du bestemmer tempoet.</strong>Sortene, antallet og sendeuka er dine valg, slipp for slipp.</li>
+            </ul>
+          </article>
+          <article class="side-kort kjop">
+            <p class="mono etikett">For deg som kjøper</p>
+            <h3>Du bygger et brett, ikke en handlekurv.</h3>
+            <ul>
+              <li><strong>Du ser hva som finnes.</strong>Hver sort viser hvor mange plugger som er igjen. Når de er borte, er de borte.</li>
+              <li><strong>Du ser fargene du får.</strong>Pakke for pakke fylles brettet ditt med blomstene, så du ser blandingen før du betaler.</li>
+              <li><strong>Du vet hvem som dyrker.</strong>Hvert slipp har én bonde. Det er hun som sender plantene og får pengene.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Slipp 01 -->
+    <section class="seksjon mork scoop" id="scoop" aria-labelledby="scoop-tittel">
+      <div class="innhold">
+        <div class="scoop-topp">
+          <div>
+            <p class="mono etikett">Slipp 01 · åpent nå</p>
+            <h2 class="scoop-navn" id="scoop-tittel">Scoop<em>.</em></h2>
+            <dl class="fakta">
+              <dt class="mono">Art</dt><dd><i>Scabiosa atropurpurea</i><small>Tette, runde blomsterhoder.</small></dd>
+              <dt class="mono">Bonde</dt><dd>Fjola · Blom i vase<small>Blomstergård på Jæren</small></dd>
+              <dt class="mono">Sendes</dt><dd>April 2027<small>Uka er ikke satt ennå.</small></dd>
+              <dt class="mono">Sorter</dt><dd>13</dd>
+              <dt class="mono">Plugger</dt><dd><span id="igjen-totalt">1 664</span> igjen</dd>
+              <dt class="mono">Pris</dt><dd>75 kr per plugg<small>I pakker med 3, 6 eller 12 av samme sort.</small></dd>
+            </dl>
+            <figure class="plansje">
+              <img src="../../assets/plansjer/skabiosa-1793.webp" alt="Gammel botanisk tegning av en skabiosa med mørke blomsterhoder." width="96" height="154" loading="lazy">
+              <figcaption>Samme art, tegnet i The Botanical Magazine i 1793.</figcaption>
+            </figure>
+          </div>
+          <img class="stilker" src="../../assets/scoop/red-velvet-stilker.webp" alt="Tre stilker av Scoop Red Velvet med mørke lilla blomsterhoder." width="801" height="760" loading="lazy">
+        </div>
+
+        <div id="serier"></div>
+
+        <div class="scoop-bunn">
+          <a class="knapp" href="bestill.html">Bygg brettet ditt</a>
+          <p>Sortene er beskyttet. Du kan dyrke dem og plukke blomster, men ikke formere dem. I Norge dyrkes de som ettårige.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Bøndene -->
+    <section class="seksjon" id="bonder" aria-labelledby="bonder-tittel">
+      <div class="innhold">
+        <p class="mono etikett">Bøndene</p>
+        <h2 class="seksjon-tittel" id="bonder-tittel">Hver bonde selger i eget navn.</h2>
+        <p class="seksjon-ingress">Blomsterkollektivet er én butikk med flere blomsterbønder. Den som har slippet, pakker plantene, sender dem og får betalt.</p>
+
+        <div class="bonder">
+          <figure class="bonde">
+            <div class="portrett"><img src="../../assets/folk/fjola.jpg" alt="Fjola bøyer seg over blomsterbedet i kveldssol." width="603" height="804" loading="lazy"></div>
+            <figcaption>
+              <h3>Fjola · Blom i vase</h3>
+              <p>Blomstergård på Jæren. <a href="https://www.instagram.com/blomivase/">@blomivase</a></p>
+              <span class="slipp-merke mono">Slipp 01 · Scoop</span>
+            </figcaption>
+          </figure>
+          <figure class="bonde">
+            <div class="portrett"><img src="../../assets/folk/marte.jpg" alt="Marte smiler blant høye skjermblomster i hagen." width="2160" height="1212" loading="lazy" style="object-position:43% 30%"></div>
+            <figcaption>
+              <h3>Marte · Blomster i Byen</h3>
+              <p>Urban blomstergård i Stavanger. <a href="https://www.instagram.com/blomsteribyen/">@blomsteribyen</a></p>
+              <span class="slipp-merke ingen mono">Ingen åpne slipp nå</span>
+            </figcaption>
+          </figure>
+          <figure class="bonde ledig">
+            <div class="portrett" aria-hidden="true"><span>Plass<br>til deg?</span></div>
+            <figcaption>
+              <h3>Neste bonde</h3>
+              <p>Butikken er laget for flere. Dyrker du snittblomster og vil selge plugger?</p>
+              <a class="mono" href="#selg">Åpne ditt eget slipp</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Inviter bønder -->
+    <section class="seksjon bonde-seksjon" id="selg" aria-labelledby="selg-tittel">
+      <div class="innhold">
+        <div>
+          <p class="mono etikett">For blomsterbønder</p>
+          <h2 class="seksjon-tittel" id="selg-tittel">Åpne ditt eget slipp.</h2>
+          <p class="seksjon-ingress">Du dyrker, vi har butikken. Kundene bestiller og betaler før plantene er ferdige, og du sender alt samme uke.</p>
+          <ol class="punkter">
+            <li>Du velger sortene og hvor mange plugger det blir av hver.</li>
+            <li>Du velger uka plantene sendes.</li>
+            <li>Du selger under ditt eget navn og merke.</li>
+            <li>Du pakker og sender, og kundene betaler deg med Vipps.</li>
+          </ol>
+        </div>
+        <form class="skjema mork" id="bondeskjema" novalidate>
+          <h3>Si fra at du vil selge</h3>
+          <p>Fortell kort hvem du er. Dette er en skisse, så ingenting blir sendt.</p>
+          <div class="felt">
+            <label for="b-navn">Navnet ditt</label>
+            <input id="b-navn" name="navn" autocomplete="name" required aria-describedby="b-navn-feil">
+            <p class="feil" id="b-navn-feil"></p>
+          </div>
+          <div class="felt">
+            <label for="b-gard">Gård eller merke</label>
+            <input id="b-gard" name="gard" autocomplete="organization">
+          </div>
+          <div class="felt">
+            <label for="b-hva">Hva vil du dyrke for salg?</label>
+            <textarea id="b-hva" name="hva" rows="3"></textarea>
+          </div>
+          <button class="knapp" type="submit">Send</button>
+          <div id="bonde-svar" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. Det praktiske -->
+    <section class="seksjon" id="praktisk" aria-labelledby="praktisk-tittel">
+      <div class="innhold">
+        <p class="mono etikett">Det praktiske</p>
+        <h2 class="seksjon-tittel" id="praktisk-tittel">Alt du trenger å vite før du bestiller.</h2>
+        <dl class="praktisk">
+          <div><dt class="mono">Hva du får</dt><dd>Pluggplanter: unge planter med egen rotklump, dyrket i brett og sendt i posten.</dd></div>
+          <div><dt class="mono">Pris</dt><dd>75 kr per plugg, med mva.</dd></div>
+          <div>
+            <dt class="mono">Pakker</dt>
+            <dd>
+              <ul class="pakkeliste">
+                <li><span>3 plugger</span><span>225 kr</span></li>
+                <li><span>6 plugger, 5 % rabatt</span><span>427,50 kr</span></li>
+                <li><span>12 plugger, 10 % rabatt</span><span>810 kr</span></li>
+              </ul>
+              Hver pakke er én sort.
+            </dd>
+          </div>
+          <div><dt class="mono">Frakt</dt><dd>79 kr per bestilling.</dd></div>
+          <div><dt class="mono">Betaling</dt><dd>Med Vipps når du bestiller, til bonden som har slippet.</dd></div>
+          <div><dt class="mono">Sending</dt><dd>Alt i et slipp sendes samme uke. Slipp 01 sendes i april 2027. Uka er ikke satt ennå.</dd></div>
+          <div><dt class="mono">Utplanting</dt><dd>Når frosten er over.</dd></div>
+          <div><dt class="mono">Sortene</dt><dd>Beskyttet. Du kan ikke formere dem. I Norge dyrkes de som ettårige.</dd></div>
+          <div><dt class="mono">Hvem kjøper</dt><dd>Hobbydyrkere og små blomstergårder som dyrker snittblomster.</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bunn mork">
+    <div class="innhold">
+      <div>
+        <a class="ordmerke" href="index.html">Blomsterkollektivet</a>
+        <p style="margin-top:10px">Pluggplanter fra blomsterbønder.</p>
+      </div>
+      <div>
+        <h2>Bilder</h2>
+        <p>Scoop-bildene er produktbilder fra Danziger, foredleren. De er ikke klarert og står her bare i skissen. Fjolas portrett er fra hennes Instagram og er ikke klarert. Martes portrett er hennes eget. Plansjen er fra The Botanical Magazine, 1793, offentlig eie (Wikimedia Commons).</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="forside.js"></script>
+</body>
+</html>

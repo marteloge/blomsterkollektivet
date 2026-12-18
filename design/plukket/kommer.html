@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoop kommer — Blomsterkollektivet</title>
+<meta name="description" content="Scoop er skabiosa som ser ut som iskremkuler. Stem på sortene du vil ha, så sier vi fra når pluggene kan bestilles.">
+<meta property="og:title" content="Scoop kommer">
+<meta property="og:description" content="Stem på favorittene dine, så sier vi fra når pluggene kan bestilles.">
+<!-- Må være en full adresse når siden ligger ute. -->
+<meta property="og:image" content="../assets/scoop/topp-rosa.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plukket.css">
+</head>
+<body class="vente">
+
+<!-- Skisse, se docs/venteliste.md. Siden som ligger ute før første slipp åpner.
+     Toppen er utgave 7, valgt 2026-12-15 («Vi lander på version 7 av toppen»): bildet i full bredde, teksten nederst.
+     Bildet er det Marte sendte 2026-12-11. Det er laget med ChatGPT og er ikke et foto av en ekte sort, se design/assets/KILDER.md. -->
+<section class="bildetopp" style="--foto:url('../assets/scoop/topp-rosa.webp');--fy:25%">
+  <div class="wrap">
+    <h1>Scoop <i>kommer</i></h1>
+    <p class="ingress">Skabiosa som ser ut som iskremkuler. Vi tar inn pluggplanter til våren, og bruker stemmene når vi velger hvilke sorter det blir. Stem, så sier vi fra når pluggene kan bestilles.</p>
+    <div class="ctalinje ui"><a class="knapp" href="#stem">Stem på favorittene dine <span aria-hidden="true">↓</span></a></div>
+  </div>
+</section>
+
+<!-- Blomsten er bildet Marte sendte 2026-12-11. Den er laget med ChatGPT og er ikke et foto av en ekte sort. -->
+<section class="omstor">
+  <div class="wrap omscoop">
+    <div>
+      <h2>Runde som iskremkuler</h2>
+      <p>Scoop er skabiosa for snitt, med tette, runde blomster på lange stilker. Den finnes i fire typer og i farger fra hvit til nesten svart.</p>
+      <dl class="ui"><div><dt>6–10 cm</dt><dd>store blomster</dd></div><div><dt>11–21 dager</dt><dd>i vase, etter sort</dd></div></dl>
+    </div>
+  </div>
+  <img src="../assets/scoop/kule.webp" alt="">
+</section>
+
+<!-- Pluggen er bildet Marte sendte 2026-12-11. Det er laget med ChatGPT og er ikke et foto av en av pluggene våre. -->
+<section class="wrap plugg">
+  <img src="../assets/scoop/plugg.webp" alt="En ung plante med rotklump">
+  <div>
+    <h2>Slik ser en plugg ut</h2>
+    <p>En plugg er en ung plante med egen rotklump. Den er liten når den kommer, og klar til å plantes ut.</p>
+    <dl class="ui">
+      <div><dt>Fra Nederland</dt><dd>Pluggene kommer i pluggbrett med 104 celler.</dd></div>
+      <div><dt>I slutten av april</dt><dd>Da kommer plantene til oss. Vi pakker dem og sender dem videre.</dd></div>
+      <div><dt>Sterile planter</dt><dd>De setter ikke frø, og det er ikke lov å formere dem eller formidle dem videre.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap stem" id="stem">
+  <h2>Hvilke gleder du deg mest til?</h2>
+  <p class="stemtekst">Kryss av for favorittene dine og skriv deg på ventelisten, så får du beskjed når forhåndsbestillingen åpner. Vi har ikke bestilt plugger ennå, og bruker stemmene når vi velger hvilke sorter vi tar inn.</p>
+  <ul class="loefter ui">
+    <li>Du binder deg ikke til noe</li>
+    <li>Vi bruker stemmene når vi bestiller</li>
+    <li>Du får e-post når pluggene kan bestilles</li>
+  </ul>
+  <form id="skjema" novalidate>
+    <fieldset id="sorter"></fieldset>
+    <div class="send" id="send"></div>
+  </form>
+</section>
+
+<section class="wrap fire">
+  <h2>Slik blir det</h2>
+  <ol>
+    <li><b>Du stemmer</b><span>Kryss av for sortene du gleder deg til, og legg igjen e-postadressen.</span></li>
+    <li><b>Vi bestiller</b><span>Vi bruker stemmene når vi velger hvilke sorter vi tar inn.</span></li>
+    <li><b>Vi sier fra</b><span>Du får e-post når pluggene kan forhåndsbestilles.</span></li>
+    <li><b>Vi sender</b><span id="sendes"></span></li>
+  </ol>
+</section>
+
+<section class="wrap vi" id="vi" data-tekst="Vi står bak første slipp i Blomsterkollektivet, en felles nettbutikk for blomsterbønder. &lt;a class=&quot;fs-lenke&quot; href=&quot;index.html&quot;&gt;Les om kollektivet&lt;/a&gt;"></section>
+
+<div class="onskelinje ui" id="onskelinje" hidden></div>
+
+<script src="plukket.js"></script>
+<script>
+ramme("scoop", "for");
+
+// Plassholder: hvilke sorter som faktisk tas inn er ikke bestemt. Når forhåndsbestillingen åpner står ikke på siden.
+const april = finnSlipp("april");
+const ADRESSE = `${DOMENE}/scoop`;
+const SCOOP = "../assets/scoop/";
+// Alle Scoop-typene slik de står hos Danziger 2026-12-11. Fargeordene er oversatt fra deres beskrivelser.
+const serier = [
+  { navn: "Scoop", om: "Den vanlige. Blomster på 6–7 cm.", sorter: [
+    ["banana", "Banana", "lys gul"], ["coconut", "Coconut", "hvit"], ["milky", "Milky", "hvit"],
+    ["mascarpone", "Mascarpone", "lys lavendel, mot vanilje"], ["marshmallow", "Marshmallow", "rosa og hvit"],
+    ["candy", "Candy", "rosa"], ["lavender", "Lavender", "pastell lavendel"], ["blueberry", "Blueberry", "lys lavendelblå"],
+    ["raspberry", "Raspberry", "fuksia"], ["raspberry-ripple", "Raspberry Ripple", "klar rød"], ["red-apple", "Red Apple", "klar rød"],
+    ["dark-cherry", "Dark Cherry", "mørk rosa"], ["red-velvet", "Red Velvet", "mørk lilla"], ["sweet-cherry", "Sweet Cherry", "mørk lilla"],
+    ["blackberry", "Blackberry", "nesten svart"]] },
+  { navn: "Focal Scoop", om: "De største. Blomster på 8–10 cm.", sorter: [
+    ["focal-white", "White", "hvit"], ["focal-lilac", "Lilac", "pastell lilla"], ["focal-lavender", "Lavender", "pastell lavendel"],
+    ["focal-bicolor-pink", "Bicolor Pink", "mørk rosa og hvit"], ["focal-popsicle", "Popsicle", "sterk rosa"], ["focal-hot-pink", "Hot Pink", "klar rød"],
+    ["focal-berrybliss", "Berrybliss", "magenta"], ["focal-dark-purple", "Dark Purple", "lilla"], ["focal-purple-lace", "Purple Lace", "lilla og hvit"],
+    ["focal-sugarplum", "Sugarplum", "mørk lilla"], ["focal-cranberry", "Cranberry", "nesten svart"]] },
+  { navn: "Bon Bon Scoop", om: "Helt fylte og kulerunde, 6–10 cm. Slipper ikke pollen.", sorter: [
+    ["bonbon-french-vanilla", "French Vanilla", "hvit med rosa skjær"], ["bonbon-sweetness", "Sweetness", "lys lavendel"], ["bonbon-punch", "Punch", "rosa og hvit"],
+    ["bonbon-pink-peppermint", "Pink Peppermint", "pastell lilla"], ["bonbon-dark-lavender", "Dark Lavender", "mørk lavendel"], ["bonbon-teaberry", "Teaberry", "mørk lavendel"],
+    ["bonbon-ube", "Ube", "mørk lavendel"], ["bonbon-merlot", "Merlot", "burgunder"], ["bonbon-maraschino-cherry", "Maraschino Cherry", "nesten svart"]] },
+  { navn: "Hoop Scoop", om: "Tofarget, 6 cm.", sorter: [["hoop-strawberry", "Strawberry", "rosa og hvit"]] },
+].map(serie => ({ ...serie, sorter: serie.sorter.map(([id, navn, farge]) => ({ id, navn, farge, fulltNavn: serie.navn === "Scoop" ? navn : `${serie.navn} ${navn}` })) }));
+const alle = serier.flatMap(s => s.sorter);
+const sort = id => alle.find(s => s.id === id);
+const hode = id => `${SCOOP}${id}.webp`;
+document.getElementById("sendes").textContent = `Alle brettene sendes samlet ${april.sendes}, klare til å plantes ut.`;
+
+// Avstemningen er påmeldingen: minst én sort og en e-postadresse. Ingenting sendes noe sted i skissen.
+const skjema = document.getElementById("skjema");
+const liste = document.getElementById("sorter"); // `sorter` er allerede et navn i plukket.js
+const send = document.getElementById("send");
+const onskelinje = document.getElementById("onskelinje");
+const tilstand = { sendt: false, epost: "", mengde: "", mangler: false, kopiert: false };
+// Ett valgfritt spørsmål om omtrentlig mengde, så vi kan ta inn nok. Stegene følger pakkene på 3, 6 og 12.
+const MENGDER = [["3-6", "Noen få, 3–6"], ["12", "Rundt 12"], ["24", "24 eller flere"], ["vet-ikke", "Vet ikke ennå"]];
+liste.innerHTML = serier.map(serie => `<section class="serie">
+  <header><h3>${serie.navn}</h3><span class="ui">${serie.om}</span></header>
+  <ol>${serie.sorter.map(s => `<li><label class="linjevalg"><input type="checkbox" name="sort" value="${s.id}"><img src="${hode(s.id)}" alt=""><b>${s.navn}</b><small class="ui">${s.farge}</small></label></li>`).join("")}</ol>
+</section>`).join("");
+const valgte = () => [...liste.querySelectorAll("input:checked")].map(i => sort(i.value));
+const antallTekst = n => `${n} ${n === 1 ? "favoritt" : "favoritter"}`;
+const brikker = () => `<div class="valgte ui">${valgte().map(s => `<span><img src="${hode(s.id)}" alt="">${s.fulltNavn}</span>`).join("")}</div>`;
+
+// Hele panelet tegnes bare ved start, innsending og nullstilling, så det man har skrevet og krysset av, blir stående.
+function tegnSend() {
+  send.innerHTML = tilstand.sendt
+    ? `<header class="sendtopp"><h3>Du står på ventelisten</h3></header>
+      <div><h4>Takk for stemmen. Du gleder deg mest til</h4>${brikker()}${tilstand.mengde && tilstand.mengde !== "vet-ikke" ? `<p class="ui">Du ser for deg: ${MENGDER.find(([id]) => id === tilstand.mengde)[1].toLowerCase()} plugger.</p>` : ""}</div>
+      <div class="pamelding ui">
+        <p>Vi har sendt en e-post til ${tilstand.epost}. Trykk på lenken i den for å bekrefte adressen. Så sier vi fra når forhåndsbestillingen åpner.</p>
+        <p>Kjenner du noen som også vil stemme?</p>
+        <div class="lenkerad"><span>${ADRESSE}</span><button type="button" class="knapp" id="kopier">${tilstand.kopiert ? "Kopiert" : "Kopier lenken"}</button></div>
+        <p class="smatt"><button type="button" class="understrek" id="forfra">Start skissen på nytt</button></p>
+      </div>`
+    : `<header class="sendtopp">
+        <h3>Få beskjed når forhåndsbestillingen åpner</h3>
+      </header>
+      <div>
+        <div id="favoritter"></div>
+        <fieldset class="mengde ui">
+          <legend>Omtrent hvor mange plugger ser du for deg? <small>Valgfritt</small></legend>
+          <div>${MENGDER.map(([id, tekst]) => `<label><input type="radio" name="mengde" value="${id}">${tekst}</label>`).join("")}</div>
+          <p class="smatt">Bare så vi tar inn nok. Du bestiller ingenting nå.</p>
+        </fieldset>
+      </div>
+      <div class="pamelding ui">
+        <div class="skriv"><input type="email" id="epost" name="epost" required placeholder="E-postadressen din" aria-label="E-postadresse" autocomplete="email"><button class="knapp">Sett meg på ventelisten</button></div>
+        <label class="kryss"><input type="checkbox" id="nyheter" name="nyheter"> Si også fra om senere slipp</label>
+        <p class="smatt">Vi bruker adressen til å si fra når pluggene kan bestilles. Stemmen er ikke en bestilling, og du kan melde deg av i hver e-post.</p>
+      </div>`;
+  tegnFavoritter();
+}
+function tegnFavoritter() {
+  const boks = document.getElementById("favoritter");
+  if (!boks) return;
+  boks.innerHTML = valgte().length
+    ? `<h4>Dette gleder du deg mest til</h4>${brikker()}`
+    : `<h4${tilstand.mangler ? ` class="feil" role="alert"` : ""}>Kryss av for minst én sort</h4><p class="ui">${tilstand.mangler ? "Vi trenger minst én favoritt for å telle stemmen." : "Velg i listen over. Du kan velge så mange du vil."}</p>`;
+}
+function tegnLinje() {
+  const v = valgte();
+  onskelinje.hidden = tilstand.sendt || !v.length || sendSynlig;
+  onskelinje.innerHTML = `<span class="minikuler">${v.slice(-6).map(s => `<img src="${hode(s.id)}" alt="">`).join("")}</span><span>${antallTekst(v.length)}</span><a class="knapp" href="#send">Sett meg på ventelisten</a>`;
+}
+// Linjen nederst trengs bare så lenge e-postfeltet ikke er i syne.
+let sendSynlig = false;
+new IntersectionObserver(([e]) => { sendSynlig = e.isIntersecting; tegnLinje(); }, { threshold: .3 }).observe(send);
+
+liste.onchange = () => {
+  if (valgte().length) tilstand.mangler = false;
+  tegnFavoritter();
+  tegnLinje();
+};
+skjema.onsubmit = e => {
+  e.preventDefault();
+  const felt = document.getElementById("epost");
+  if (!valgte().length) {
+    tilstand.mangler = true;
+    tegnFavoritter();
+    document.getElementById("stem").scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  if (!felt.reportValidity()) return;
+  tilstand.epost = felt.value.trim();
+  tilstand.mengde = new FormData(skjema).get("mengde") ?? "";
+  tilstand.sendt = true;
+  liste.disabled = true;
+  tegnSend();
+  tegnLinje();
+};
+send.onclick = e => {
+  if (e.target.id === "kopier") { navigator.clipboard?.writeText(`https://${ADRESSE}`).catch(() => {}); tilstand.kopiert = true; }
+  else if (e.target.id === "forfra") {
+    Object.assign(tilstand, { sendt: false, epost: "", mengde: "", mangler: false, kopiert: false });
+    liste.disabled = false;
+    liste.querySelectorAll("input").forEach(i => { i.checked = false; });
+  } else return;
+  tegnSend();
+  tegnLinje();
+};
+tegnSend();
+// Kommer man inn med #stem eller #send i adressen, er ikke listen tegnet når nettleseren ruller. Derfor rulles det på nytt her.
+if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+</script>
+</body>
+</html>

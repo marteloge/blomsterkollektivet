@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bygg brettet ditt · Slipp 01 Scoop · Blomsterkollektivet</title>
+  <meta name="description" content="Forhåndsbestill Scoop-plugger fra Fjola · Blom i vase. Sendes april 2027.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Fragment+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body class="har-mobilbar">
+  <a class="hopp" href="#hoved">Hopp til innholdet</a>
+
+  <header class="topp">
+    <div class="innhold">
+      <a class="ordmerke" href="index.html">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#2b2018" stroke="#c8f04c" stroke-width="2"/><path d="M13 20 V12" stroke="#c8f04c" stroke-width="2" stroke-linecap="round"/><ellipse cx="9.5" cy="11" rx="3.6" ry="1.9" transform="rotate(-25 9.5 11)" fill="#c8f04c"/><ellipse cx="16.5" cy="11" rx="3.6" ry="1.9" transform="rotate(25 16.5 11)" fill="#c8f04c"/></svg>
+        Blomsterkollektivet
+      </a>
+      <nav aria-label="Hovedmeny">
+        <a href="index.html">Forsiden</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="hoved">
+    <section class="bestill-hode mork" aria-labelledby="bestill-tittel">
+      <div class="innhold">
+        <div class="rad">
+          <div>
+            <p class="mono" style="color:var(--spire)">Slipp 01 · Scoop · <i style="text-transform:none">Scabiosa atropurpurea</i></p>
+            <h1 id="bestill-tittel">Bygg brettet ditt</h1>
+            <p class="ingress">Velg sorter og pakker. Du betaler nå til Fjola · Blom i vase. Hun dyrker plantene videre, og alt sendes samme uke i april 2027.</p>
+          </div>
+          <ol class="reise mono" id="reise" aria-label="Tidslinje for bestillingen">
+            <li class="her"><b>Nå</b>du bestiller</li>
+            <li><b>Vinter</b>vokser hos Fjola</li>
+            <li><b>April 2027</b>sendes, uke ikke satt</li>
+            <li><b>Etter frosten</b>du planter ut</li>
+          </ol>
+        </div>
+        <ol class="stegliste mono" id="stegliste" aria-label="Steg">
+          <li data-steg="brett" aria-current="step">1 Brettet</li>
+          <li data-steg="levering">2 Levering</li>
+          <li data-steg="vipps">3 Vipps</li>
+          <li data-steg="ferdig">4 Ferdig</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Steg 1: brettet -->
+    <section class="steg-panel" id="steg-brett" aria-labelledby="sorter-tittel">
+      <div class="innhold byggeplass">
+        <div>
+          <h2 class="skjult" id="sorter-tittel" tabindex="-1">Sortene i slipp 01</h2>
+          <div id="sortliste"></div>
+        </div>
+        <aside class="brettpanel mork" id="brettpanel" aria-labelledby="brett-tittel">
+          <div class="brettpanel-hode">
+            <h2 id="brett-tittel" tabindex="-1">Ditt brett</h2>
+            <p class="mono" id="brett-teller">0 plugger</p>
+          </div>
+          <div id="panel-innhold"></div>
+          <button class="knapp" type="button" id="til-levering" disabled>Videre til levering</button>
+          <p class="liten-tekst">Du betaler med Vipps til Fjola · Blom i vase. Alt sendes samme uke i april 2027. Uka er ikke satt ennå.</p>
+          <div id="panel-linjer"></div>
+          <button class="lenkeknapp tom-knapp" type="button" id="tom-brett" hidden>Tøm brettet</button>
+        </aside>
+      </div>
+      <p class="skjult" id="melding" aria-live="polite"></p>
+    </section>
+
+    <!-- Steg 2: levering -->
+    <section class="steg-panel" id="steg-levering" hidden aria-labelledby="levering-tittel">
+      <div class="innhold to-kol">
+        <form class="skjema-lys" id="leveringsskjema" novalidate>
+          <h2 class="steg-tittel" id="levering-tittel" tabindex="-1">Hvor skal plantene?</h2>
+          <p class="seksjon-ingress" style="font-size:1.05rem">Fjola sender til denne adressen i april 2027. Mobilnummeret bruker vi til Vipps.</p>
+          <div class="felt">
+            <label for="f-navn">Navn</label>
+            <input id="f-navn" name="navn" autocomplete="name" aria-describedby="f-navn-feil">
+            <p class="feil" id="f-navn-feil"></p>
+          </div>
+          <div class="felt-rad to">
+            <div class="felt">
+              <label for="f-epost">E-post</label>
+              <input id="f-epost" name="epost" type="email" autocomplete="email" aria-describedby="f-epost-feil">
+              <p class="feil" id="f-epost-feil"></p>
+            </div>
+            <div class="felt">
+              <label for="f-mobil">Mobilnummer</label>
+              <input id="f-mobil" name="mobil" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="f-mobil-feil">
+              <p class="feil" id="f-mobil-feil"></p>
+            </div>
+          </div>
+          <div class="felt">
+            <label for="f-adresse">Adresse</label>
+            <input id="f-adresse" name="adresse" autocomplete="street-address" aria-describedby="f-adresse-feil">
+            <p class="feil" id="f-adresse-feil"></p>
+          </div>
+          <div class="felt-rad post">
+            <div class="felt">
+              <label for="f-postnr">Postnummer</label>
+              <input id="f-postnr" name="postnr" inputmode="numeric" autocomplete="postal-code" maxlength="4" aria-describedby="f-postnr-feil">
+              <p class="feil" id="f-postnr-feil"></p>
+            </div>
+            <div class="felt">
+              <label for="f-sted">Poststed</label>
+              <input id="f-sted" name="sted" autocomplete="address-level2" aria-describedby="f-sted-feil">
+              <p class="feil" id="f-sted-feil"></p>
+            </div>
+          </div>
+
+          <p class="mono" style="margin:12px 0 10px">To ting du sier ja til</p>
+          <label class="avkrysning" id="a-tid">
+            <input type="checkbox" name="tid">
+            <span>Jeg betaler nå, og plantene sendes i april 2027. Jeg vet at uka ikke er satt ennå.</span>
+          </label>
+          <label class="avkrysning" id="a-sort">
+            <input type="checkbox" name="sort">
+            <span>Jeg vet at sortene er beskyttet, og at jeg ikke kan formere dem.</span>
+          </label>
+          <p class="feil" id="avkrysning-feil" aria-live="polite"></p>
+
+          <div class="handlinger">
+            <button class="knapp morkt" type="submit">Til betaling</button>
+            <button class="lenkeknapp" type="button" data-til="brett">Tilbake til brettet</button>
+          </div>
+        </form>
+        <aside class="brettpanel mork" aria-labelledby="oppsum-tittel">
+          <div class="brettpanel-hode">
+            <h2 id="oppsum-tittel">Ditt brett</h2>
+            <p class="mono" id="oppsum-teller"></p>
+          </div>
+          <div id="oppsummering"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Steg 3: Vipps (står i stedet for betaling) -->
+    <section class="steg-panel" id="steg-vipps" hidden aria-labelledby="vipps-tittel">
+      <div class="innhold vipps-flate">
+        <div>
+          <h2 class="steg-tittel" id="vipps-tittel" tabindex="-1">Betal med Vipps</h2>
+          <p class="skisse-merknad">Her ville du blitt sendt videre til Vipps. Dette er en skisse: ingen penger trekkes, og ingenting blir sendt.</p>
+        </div>
+        <div class="telefon">
+          <div class="telefon-skjerm">
+            <div class="vipps-topp"><span class="merke">Vipps</span></div>
+            <div class="vipps-innhold">
+              <p>Betal til</p>
+              <p class="mottaker">Fjola · Blom i vase</p>
+              <p class="belop" id="vipps-belop"></p>
+              <p id="vipps-hva"></p>
+              <p id="vipps-mobil"></p>
+              <button class="vipps-knapp" type="button" id="vipps-betal">Betal</button>
+              <button class="lenkeknapp vipps-avbryt" type="button" data-til="levering">Avbryt og gå tilbake</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steg 4: bekreftet -->
+    <section class="steg-panel" id="steg-ferdig" hidden aria-labelledby="ferdig-tittel">
+      <div class="innhold ferdig">
+        <article class="lapp" id="lapp"></article>
+        <div class="ferdig-knapper">
+          <button class="knapp morkt" type="button" id="nytt-brett">Bygg et nytt brett</button>
+          <a class="knapp omriss" href="index.html">Til forsiden</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mobilbar" id="mobilbar">
+    <a href="#brettpanel" id="mobilbar-sum"><b>0 plugger</b><span>Brettet er tomt</span></a>
+    <button class="knapp" type="button" id="mobilbar-videre" disabled>Videre</button>
+  </div>
+
+  <footer class="bestill-bunn mork">
+    <div class="innhold">
+      <p>Skisse. Ingenting sendes, og ingen betaling skjer. Brettet og bestillingene lagres bare i denne nettleseren.</p>
+      <p>Scoop-bildene er produktbilder fra Danziger og er ikke klarert.</p>
+      <button class="lenkeknapp" type="button" id="nullstill" style="color:var(--dempet)">Nullstill skissen</button>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="bestill.js"></script>
+</body>
+</html>

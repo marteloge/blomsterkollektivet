@@ -1,0 +1,134 @@
+/* Retning «Ark», 2026-12-16: en stille katalog for pluggplanter fra flere bønder.
+   Butikken selv er papir, én serif og tynne linjer. Fargen og livet kommer fra frilagte blomsterhoder.
+   Se docs/design.md, runde 7 og 8. */
+:root {
+  --papir: #FAF7F2;
+  --blekk: #33291F;
+  --dus: #7B6C5D;
+  --linje: #DED5C7;
+  --rosa: #F0E2DC;
+  --skrift: "EB Garamond", "Garamond", Georgia, serif;
+  --skygge: drop-shadow(0 12px 12px rgba(60, 40, 30, .24));
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; background: var(--papir); color: var(--blekk); font: 400 20px/1.5 var(--skrift); font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, figure, ol, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 400; }
+ol, ul { list-style: none; }
+button, input { font: inherit; color: inherit; }
+.bredde { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+/* Små, sperrede versaler brukes til alt som er etikett: status, navn på merker, knapper. */
+.etikett { font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--dus); }
+.tekstlenke { border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.tekstlenke:hover, .hode nav a:hover { color: var(--dus); }
+.knapp { display: inline-block; padding: 15px 28px 14px; border: 1px solid var(--blekk); background: var(--blekk); color: var(--papir); font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+.knapp:hover { background: none; color: var(--blekk); }
+.knapp.lys { background: none; color: var(--blekk); }
+.knapp.lys:hover { background: var(--blekk); color: var(--papir); }
+
+/* varsel og topp: butikkens eget navn er lite. Det er bøndene og plantene som skal synes. */
+.varsel { display: block; padding: 11px 20px 10px; background: var(--rosa); text-align: center; font-size: 17px; }
+.varsel:hover span { margin-left: 4px; }
+.varsel span { display: inline-block; transition: margin .2s; }
+.hode { padding: 30px 32px 22px; text-align: center; border-bottom: 1px solid var(--linje); }
+.merke { font-size: 15px; letter-spacing: .3em; text-transform: uppercase; }
+.hode nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 34px; margin-top: 16px; font-size: 18px; }
+
+/* bordet: blomsterhoder av mange slag, lagt på rad fra lyst til mørkt. Raden går ut over kantene.
+   Hvert hode har --x og --y (midtpunkt i prosent), --s (bredde i prosent av bordet) og --r (vridning). */
+.bord { position: relative; height: clamp(280px, 28vw, 430px); margin-top: 6px; }
+.bord img { position: absolute; left: var(--x); top: var(--y); width: var(--s); max-width: none; transform: translate(-50%, -50%) translateY(var(--flytt, 0px)) rotate(var(--r)); filter: var(--skygge); will-change: transform; }
+.apning { max-width: 760px; margin: 0 auto; padding: 20px 32px 96px; text-align: center; }
+.apning h1 { font-size: clamp(40px, 5vw, 62px); line-height: 1.08; letter-spacing: -.01em; }
+.apning p { margin-top: 22px; font-size: 23px; line-height: 1.45; }
+.apning .valg { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 16px 30px; margin-top: 34px; font-size: 19px; }
+
+.seksjon { padding-top: 80px; padding-bottom: 90px; border-top: 1px solid var(--linje); scroll-margin-top: 10px; }
+.seksjonstopp { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: baseline; margin-bottom: 40px; }
+.seksjon h2 { font-size: clamp(34px, 3.6vw, 46px); line-height: 1.1; }
+.seksjonstopp p { max-width: 560px; }
+
+/* slippet som er åpent får plass: hodene stablet som kuler, og bonden i teksten */
+.apent { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 40px 0 46px; border-top: 1px solid var(--blekk); }
+.kuler { display: flex; flex-direction: column; align-items: center; max-width: 460px; margin: 0 auto; width: 100%; }
+.kuler div { display: flex; justify-content: center; margin-top: -7%; }
+.kuler div:first-child { margin-top: 0; }
+.kuler img { width: 23%; margin: 0 -1.6%; filter: var(--skygge); transition: transform .25s; }
+.apent:hover .kuler img { transform: translateY(-3px); }
+.apenttekst h3 { font-size: clamp(54px, 6.4vw, 88px); line-height: 1; margin: 10px 0 14px; letter-spacing: -.015em; }
+.apenttekst > p { font-size: 22px; max-width: 460px; }
+.apenttekst dl { margin: 26px 0 30px; border-top: 1px solid var(--linje); max-width: 460px; }
+.apenttekst dl div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 10px 0 11px; border-bottom: 1px solid var(--linje); }
+.apenttekst dt { color: var(--dus); }
+/* de andre slippene står som en liste: ett slipp per rad */
+.slippliste { border-top: 1px solid var(--linje); }
+.rad { display: grid; grid-template-columns: 1.3fr 2fr auto; gap: 32px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--linje); }
+a.rad:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.rad h3 { font-size: 32px; line-height: 1.1; margin: 4px 0 4px; }
+.rad p { color: var(--dus); }
+.rad .sist { justify-self: end; white-space: nowrap; }
+.epost { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 2 / -1; }
+.epost input { flex: 1 1 220px; min-width: 0; padding: 12px 14px 11px; border: 1px solid var(--linje); background: #fff; font-size: 18px; }
+.epost input::placeholder { color: var(--dus); }
+
+.steg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; border-top: 1px solid var(--blekk); padding-top: 30px; }
+.steg img { height: 74px; width: auto; margin-bottom: 18px; filter: var(--skygge); }
+.steg b { display: block; font-weight: 400; font-size: 26px; line-height: 1.15; margin-bottom: 8px; }
+.steg span { color: var(--dus); }
+
+.bonder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.bonder img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.bonder .ledig { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; aspect-ratio: 4 / 5; padding: 34px; border: 1px dashed var(--dus); }
+.bonder h3 { font-size: 30px; line-height: 1.1; margin: 16px 0 2px; }
+.bonder .ledig h3 { margin: 0; }
+.bonder p { margin-top: 8px; color: var(--dus); }
+.bonder .tekstlenke { display: inline-block; margin-top: 10px; font-size: 17px; }
+
+.forbonder { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; }
+.forbonder > div > p { margin: 18px 0 30px; max-width: 420px; }
+.forbonder dl { border-top: 1px solid var(--blekk); }
+.forbonder dl div { display: grid; grid-template-columns: 230px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--linje); }
+.forbonder dt { font-size: 23px; line-height: 1.2; }
+.forbonder dd { color: var(--dus); }
+
+.bunn { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px 30px; padding: 34px 32px 110px; border-top: 1px solid var(--linje); font-size: 17px; color: var(--dus); }
+.bunn nav { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+
+@media (max-width: 900px) {
+  body { font-size: 18.5px; }
+  .bredde { padding: 0 20px; }
+  .varsel { font-size: 15.5px; }
+  .hode { padding: 22px 20px 16px; }
+  .merke { font-size: 13px; letter-spacing: .24em; }
+  .hode nav { gap: 4px 20px; font-size: 16.5px; }
+  /* På mobil vises et utsnitt av bordet, forstørret. */
+  .bord { width: 250%; margin-left: -62%; height: 72vw; margin-top: 8px; }
+  .apning { padding: 10px 20px 64px; }
+  .apning p { font-size: 20px; }
+  .seksjon { padding-top: 52px; padding-bottom: 60px; }
+  .seksjonstopp { grid-template-columns: 1fr; gap: 12px; margin-bottom: 26px; }
+  .apent { grid-template-columns: 1fr; gap: 26px; padding: 30px 0 34px; }
+  .kuler { max-width: 340px; }
+  .apenttekst > p { font-size: 20px; }
+  .apenttekst .knapp { width: 100%; text-align: center; }
+  .rad { grid-template-columns: 1fr; gap: 12px; padding: 20px 0; }
+  .rad h3 { font-size: 27px; }
+  .rad .sist { justify-self: start; }
+  .epost { grid-column: 1; }
+  .steg { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+  .steg img { height: 58px; margin-bottom: 12px; }
+  .steg b { font-size: 23px; }
+  .bonder { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .bonder .ledig { grid-column: 1 / -1; aspect-ratio: auto; padding: 24px 20px; }
+  .bonder h3 { font-size: 26px; }
+  .forbonder { grid-template-columns: 1fr; gap: 28px; }
+  .forbonder dl div { grid-template-columns: 1fr; gap: 2px; }
+  .bunn { padding: 26px 20px 100px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .kuler img { transition: none; }
+}

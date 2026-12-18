@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="nb" data-fontprove>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fontprøver — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plukket.css">
+</head>
+<body>
+
+<!-- Mockup-verktøy, ikke en side i butikken. -->
+<section class="wrap sidetopp">
+  <div>
+    <h1>Fontprøver</h1>
+  </div>
+  <p>Samme tekst i hver font. Priser og beløp står i grotesk uansett, så de er like tydelige i alle. Velg én, så brukes den på alle sidene.</p>
+</section>
+
+<section class="wrap prover" id="prover"></section>
+
+<script src="plukket.js"></script>
+<script>
+ramme("");
+const prover = document.getElementById("prover");
+const eksempel = finn("kornblomst");
+for (const [id, f] of Object.entries(fonter)) {
+  if (f.last) document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${f.last}&display=swap">`);
+  const stil = [["--titler", f.titler], ["--tekst", f.tekst], ["--sans", f.sans], ["--grunn", f.grunn]].filter(([, v]) => v).map(([k, v]) => `${k}:${v.replaceAll('"', "'")}`).join(";");
+  prover.insertAdjacentHTML("beforeend", `<article class="prove" data-tema="${f.tema || id}" data-stil="${f.stil || ""}" style="${stil}">
+    <div class="prove-topp"><span class="ui dus">${f.navn}</span><a class="knapp lys ui" href="brett.html?slipp=april" data-font="${id}">${fontNavn() === id ? "I bruk" : "Bruk denne"}</a></div>
+    <h2>Plugger i april,<br><i>buketter i juli</i></h2>
+    <p>Vi slipper pluggplanter i puljer utover våren. Plukk det du vil ha, fyll på underveis, så sender vi alt samlet.</p>
+    <div class="rad"><img class="skygge" src="${bilde(eksempel.id)}" alt=""><div class="navn">${navn(eksempel)}<small>${eksempel.farge}</small></div><span class="pris">${eksempel.pris} kr</span><button class="legg" tabindex="-1">+</button></div>
+    <p class="tall">Tall i fonten: 39 kr · 246 kr · uke 17 · 2027</p>
+  </article>`);
+}
+prover.onclick = e => {
+  const valgt = e.target.dataset.font;
+  if (valgt) localStorage.setItem(FONTNOKKEL, valgt);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blomsterkollektivet — blomsterbønder slipper planter sammen</title>
+<meta name="description" content="En felles nettbutikk for blomsterbønder. Pluggplanter til snittblomsthagen, sluppet i små partier. Første slipp er Scoop, og det kan forhåndsbestilles nå.">
+<meta property="og:title" content="Blomsterkollektivet">
+<meta property="og:description" content="Blomsterbønder slipper planter sammen. Første slipp er Scoop.">
+<!-- Må være en full adresse når siden ligger ute. -->
+<meta property="og:image" content="../assets/scoop/topp-rosa.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plukket.css">
+</head>
+<body>
+
+<!-- Landingssiden. Første utgave 2026-12-15, skrevet om til forhåndsbestilling 2026-12-16, se docs/forste-versjon.md.
+     Den skal forklare Blomsterkollektivet, vise første slipp og invitere flere blomsterbønder. Tekstene er forslag.
+     Pluggene i toppen er de seks bildene Marte laget 2026-12-15. De, Scoop-pluggen lenger ned og bildet i Scoop-feltet er laget med ChatGPT, se design/assets/KILDER.md. -->
+<section class="fs-topp">
+  <div class="wrap">
+    <div class="fs-topptekst">
+      <h1>Blomsterbønder slipper planter sammen</h1>
+      <p class="ingress">Blomsterkollektivet er en felles nettbutikk for blomsterbønder. Vi slipper pluggplanter til snittblomsthagen i små partier, og hvert slipp har sin egen bonde. Første slipp er Scoop, og det kan forhåndsbestilles nå.</p>
+      <div class="ctalinje ui">
+        <a class="knapp frem" href="scoop.html">Forhåndsbestill Scoop <span aria-hidden="true">→</span></a>
+        <a class="fs-lenke" href="#bonder">Har du planter å slippe?</a>
+      </div>
+    </div>
+  </div>
+  <!-- En rad plugger på samme linje, fra lav til høy. Filene er skalert så rotklumpene er like brede, som om de kom fra samme brett.
+       --x er venstre kant og --b er bredden, i prosent av feltet, så raden skalerer med bredden. --y flytter en plugg ned når røtter henger under klumpen. -->
+  <div class="fs-bord" aria-hidden="true">
+    <img src="../assets/plugg/kimplante.webp" alt="" style="--x:-.4%;--b:17.9%;--y:-12.1%">
+    <img src="../assets/plugg/rosett.webp" alt="" style="--x:11.4%;--b:26.1%">
+    <img src="../assets/plugg/flikblad.webp" alt="" style="--x:27.8%;--b:23.5%">
+    <img src="../assets/plugg/smalblad.webp" alt="" style="--x:39.9%;--b:31.6%">
+    <img src="../assets/plugg/tagget.webp" alt="" style="--x:58%;--b:27%">
+    <img src="../assets/plugg/fjaerblad.webp" alt="" style="--x:72.3%;--b:29.5%">
+  </div>
+</section>
+
+<section class="wrap fs-forst" id="slipp">
+  <div class="fs-slipp" style="--slippfarge:var(--rosa)">
+    <div class="fs-slipptekst">
+      <span class="ui fs-merke">Første slipp · forhåndsbestilling</span>
+      <h2>Scoop</h2>
+      <p>Skabiosa som ser ut som iskremkuler: tette, runde blomster på lange stilker, i farger fra hvit til nesten svart.</p>
+      <div class="fs-hoder" id="hoder" aria-hidden="true"></div>
+      <dl class="ui">
+        <div><dt>Sorter</dt><dd id="antallSorter"></dd></div>
+        <div><dt>Pris</dt><dd id="pris"></dd></div>
+        <div><dt>Sendes</dt><dd>I april</dd></div>
+        <div><dt>Fra</dt><dd>Fjola · Blom i vase og Marte · Blomster i Byen</dd></div>
+      </dl>
+      <a class="knapp" href="scoop.html#sorter">Velg sorter</a>
+    </div>
+    <div class="fs-slippbilde"><img src="../assets/scoop/topp-rosa.webp" alt="Rosa skabiosa tett på"></div>
+  </div>
+  <div class="fs-neste">
+    <div class="fs-kort">
+      <span class="ui dus">Neste slipp</span>
+      <b>Ikke bestemt ennå</b>
+      <p>Legg igjen e-postadressen, så sier vi fra.</p>
+      <form class="fs-epost ui" id="varsel"><input type="email" required placeholder="E-postadressen din" aria-label="E-postadresse" autocomplete="email"><button class="knapp">Si fra til meg</button></form>
+    </div>
+    <a class="fs-kort ledig" href="#bonder">
+      <span class="ui dus">Ledig</span>
+      <b>Ditt slipp?</b>
+      <p>Har du planter å slippe, kan neste slipp være ditt.</p>
+    </a>
+  </div>
+</section>
+
+<section class="wrap fs-slik" id="slik">
+  <figure>
+    <img src="../assets/plugg/scoop.webp" alt="En ung plante med rotklump">
+    <figcaption class="ui">En plugg: en ung plante med egen rotklump</figcaption>
+  </figure>
+  <div>
+    <h2>Slik fungerer et slipp</h2>
+    <p class="fs-ingress">Et slipp er et lite parti pluggplanter med én sendeuke. Det er bonden som har slippet, som pakker og sender.</p>
+    <ol>
+      <li><b>Du forhåndsbestiller</b><span>Velg sorter i pakker på tre, seks eller tolv plugger. Slippet er åpent til det er utsolgt.</span></li>
+      <li><b>Pluggene dyrkes</b><span>De står hos gartneriet i Nederland til de er klare for reisen.</span></li>
+      <li><b>Bonden sender</b><span>Hun pakker og sender alt i slippet samme uke. Du får beskjed når pakken er på vei.</span></li>
+      <li><b>Du planter ut</b><span>Pluggene kan plantes ut når faren for frost er over.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap fs-forbonder" id="bonder">
+  <div class="fs-bonder">
+    <div>
+      <span class="ui fs-merke">For blomsterbønder</span>
+      <h2>Har du planter å slippe?</h2>
+      <p>Blomsterkollektivet er laget for flere enn oss. Driver du frem planter selv, eller vil du ta inn et parti sammen med andre, kan du ha ditt eget slipp her.</p>
+      <a class="knapp" id="kontakt">Ta kontakt</a>
+    </div>
+    <dl class="ui">
+      <div><dt>Ditt eget navn</dt><dd>Slippet står under ditt navn og ditt merke, ikke vårt.</dd></div>
+      <div><dt>Én ansvarlig bonde</dt><dd>Én bonde har slippet, tar imot betalingen og sender. Hun kan invitere med seg andre.</dd></div>
+      <div><dt>Solgt før du pakker</dt><dd>Slippet forhåndsbestilles, så du vet hva som er solgt før plantene kommer.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap vi" id="vi" data-tekst="Vi er to blomsterbønder i Rogaland. Vi står bak Blomsterkollektivet og det første slippet."></section>
+
+<script src="plukket.js"></script>
+<script>
+ramme("forside", "for");
+document.getElementById("hoder").innerHTML = scoopSorter.map(s => `<img src="${scoopHode(s.id)}" alt="">`).join("");
+document.getElementById("antallSorter").textContent = `${scoopSorter.length} sorter i ${scoopSlipp.serier.length} typer`;
+document.getElementById("pris").textContent = `${scoopSlipp.pris} kr per plugg. Rabatt på seks og tolv.`;
+// Ingenting sendes noe sted i skissen.
+document.getElementById("varsel").onsubmit = e => { e.preventDefault(); e.target.outerHTML = `<p class="ui fs-takk">Takk. Vi sier fra når neste slipp er bestemt.</p>`; };
+document.getElementById("kontakt").href = `mailto:${KONTAKT}?subject=${encodeURIComponent("Slipp i Blomsterkollektivet")}`;
+</script>
+</body>
+</html>

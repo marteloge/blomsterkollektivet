@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runde 11: logo, skrift og farger</title>
+<script src="varianter.js"></script>
+<script>document.write(`<link rel="stylesheet" href="${FONTLENKE}">`);</script>
+<link rel="stylesheet" href="stil.css">
+<style>
+  /* Oversikten er et arbeidsark, ikke en del av designet. */
+  body { background: #fff; color: #1a1a1a; font: 16px/1.5 system-ui, sans-serif; padding: 32px 24px 80px; }
+  main { max-width: 1400px; margin: 0 auto; }
+  main > h1 { font: 600 26px/1.2 system-ui, sans-serif; letter-spacing: 0; }
+  main > p { max-width: 720px; margin-top: 8px; color: #555; }
+  .ark { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 30px; }
+  .forslag > h2 { font: 600 18px/1.2 system-ui, sans-serif; letter-spacing: 0; margin-bottom: 10px; }
+  .flate { background: var(--bunn); color: var(--blekk); font-family: var(--tekst); border: 1px solid #ddd; }
+  .logoer { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; padding: 34px 28px; border-bottom: 1px solid var(--linje); }
+  .logoer .logo { font-size: calc(var(--logostr) * 1.5); }
+  .merker { display: flex; gap: 12px; align-items: center; }
+  .rundt { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; border-radius: 50%; background: var(--knapp); color: var(--knapptekst); text-align: center; }
+  .rundt .logo { font-size: 15px; }
+  .prove { padding: 26px 28px; border-bottom: 1px solid var(--linje); }
+  .prove h3 { font-size: 44px; }
+  .prove p { margin-top: 12px; color: var(--dus); font-size: 17px; line-height: 1.55; }
+  .prove .knapp { margin-top: 18px; }
+  .farger { display: flex; }
+  .farger span { flex: 1; height: 64px; display: flex; align-items: flex-end; padding: 6px; font: 10px/1 ui-monospace, monospace; }
+  .skrift { margin: 10px 0 14px; color: #555; font-size: 14px; }
+  .ramme { display: block; position: relative; width: 100%; aspect-ratio: 1440 / 2300; overflow: hidden; border: 1px solid #ddd; }
+  .ramme iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 2300px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  @media (max-width: 1000px) { .ark { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Runde 11: logo, skrift og farger</h1>
+  <p>Samme landingsside i tre forslag. Siden har tre deler: hva Blomsterkollektivet er, hva en plugg er, og åpne og kommende dropp. Trykk på et forslag for å se hele siden.</p>
+  <div class="ark" id="ark"></div>
+</main>
+<script>
+{
+  const ark = document.getElementById("ark");
+  ark.innerHTML = Object.entries(VARIANTER).map(([id, v]) => `<section class="forslag">
+      <h2>Forslag ${v.navn}</h2>
+      <div class="flate" data-v="${id}">
+        <div class="logoer"><span class="logo">${v.logo}</span><div class="merker"><span class="rundt"><span class="logo">${v.logoStablet}</span></span></div></div>
+        <div class="prove"><h3>Pluggplanter</h3><p>En plugg er en ung plante med egen rotklump. Du setter den rett i jorda når frosten er over.</p><span class="knapp">Se åpne dropp</span></div>
+        <div class="farger">${["bunn", "flate", "linje", "dus", "knapp", "blekk"].map(f => `<span data-farge="${f}" style="background:var(--${f})"></span>`).join("")}</div>
+      </div>
+      <p class="skrift">${v.skrift}</p>
+      <a class="ramme" href="side.html?v=${id}" aria-label="Åpne forslag ${v.navn}"><iframe src="side.html?v=${id}" title="Forslag ${v.navn}" tabindex="-1" loading="lazy"></iframe></a>
+    </section>`).join("");
+  // Fargekodene leses fra stilarket, så de ikke kan komme i utakt med siden.
+  ark.querySelectorAll("[data-farge]").forEach(e => {
+    const kode = getComputedStyle(e.closest("[data-v]")).getPropertyValue(`--${e.dataset.farge}`).trim();
+    e.textContent = kode;
+    e.style.color = ["dus", "knapp", "blekk"].includes(e.dataset.farge) ? "#fff" : "#333";
+  });
+  const skaler = () => ark.querySelectorAll(".ramme").forEach(r => { r.firstElementChild.style.transform = `scale(${r.clientWidth / 1440})`; });
+  skaler();
+  addEventListener("resize", skaler);
+}
+</script>
+</body>
+</html>

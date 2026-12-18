@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoop fra Blom i vase — Blomsterkollektivet</title>
+<meta name="description" content="Droppet Scoop fra Blom i vase: tretten sorter skabiosa som pluggplanter. Forhåndsbestill, så sendes de i april.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+</head>
+<body class="droppside">
+
+<!-- Droppsiden i retningen «Blåtrykk», tredje utgave 2026-12-18. Se docs/design.md, «Droppsiden».
+     Hit kommer man fra «Gå til droppet» på forsiden. Man legger til ferdige pakker og enkeltsorter, og ser dem på brettet til høyre.
+     Et trykk på en pakke eller en sort åpner mer informasjon, med rabattstigen.
+     Ekte: de tretten sortene, seriene og fargene, prisen (75 kr per plugg), at Scoop selges tre og tre av samme sort, og frakten (79 kr).
+     Fra Marte 2026-12-18: rabatten regnes av hvor mange plugger man har til sammen, pakker har ikke rabatt, og en sort kan tas ut av rabatten.
+     Ikke bestemt: trinnene i rabatten (her 5 % fra 6 og 10 % fra 12, tallene fra den gamle regelen per sort).
+     Funnet på for å vise designet: fristen, de tre ferdige pakkene med innhold og pris, at to sorter har få igjen,
+     og at Focal Scoop White er uten rabatt. Alle tekster er forslag. Bildet i toppen er laget med ChatGPT, se assets/KILDER.md.
+     Kassen er ikke tegnet. -->
+<header class="hode">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="index.html#plugg">Pluggplanter</a><a href="index.html#dropp">Dropp</a></nav>
+</header>
+
+<main>
+<!-- TOPPEN. Bildet velger bonden selv for hvert dropp. Det dekker hele toppen, også bak logoen, og er duset ned så teksten kan stå oppå.
+     Dette bildet er speilvendt (--speil), så blomstene står til høyre for teksten. -->
+<section class="dropptopp">
+  <figure class="toppbilde"><img src="../assets/scoop/topp-rosa.webp" alt="" style="--fokus:0% 45%;--speil:-1"></figure>
+  <div class="bredde topptekst">
+    <a class="tilbake" href="index.html#dropp"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M32 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Alle dropp</span></a>
+    <div class="bonde"><span class="portrett"><img src="../assets/folk/fjola.jpg" alt="" style="--fokus:66% 46%;--zoom:3.2"></span><span><b>Blom i vase</b>Fjola, Jæren</span></div>
+    <h1>Scoop</h1>
+    <p class="ingress">Skabiosa med tette, runde blomster på lange stilker. Tretten sorter, fra hvitt til nesten svart.</p>
+    <ul class="tagger"><li>Ettårige</li><li>Snittblomster</li><li class="levering">Sendes i Norge</li></ul>
+  </div>
+</section>
+<div class="bredde toppfakta">
+  <dl class="nokkel">
+    <div><dt>Bestill innen</dt><dd id="frist"></dd><dd class="mer" id="igjen"></dd></div>
+    <div><dt>Sendes</dt><dd>April 2027</dd><dd class="mer">Alt i droppet i samme forsendelse</dd></div>
+    <div><dt>Frakt</dt><dd id="frakt"></dd><dd class="mer">Per bestilling</dd></div>
+  </dl>
+</div>
+
+<div class="bredde butikk">
+  <div class="hyller">
+    <section id="pakker">
+      <h2>Ferdige pakker</h2>
+      <p class="under">Utvalg bonden har satt sammen. Du kan legge til samme pakke flere ganger.</p>
+      <ul class="pakkeliste" id="pakkeliste"></ul>
+    </section>
+    <section id="sorter">
+      <h2>Velg sortene selv</h2>
+      <p class="under" id="omsalg"></p>
+      <ul class="sortliste" id="sortliste"></ul>
+    </section>
+  </div>
+</div>
+
+<section class="bredde praktisk">
+  <div><h3>Du betaler når du bestiller</h3><p>Alt du bestiller i droppet, sendes i samme forsendelse.</p></div>
+  <div><h3>Sendes i april 2027</h3><p>Pluggene kommer i posten, klare til å plantes ut når frosten er over.</p></div>
+  <div><h3>Hva er en plugg?</h3><p>En ung plante med egen rotklump, drevet frem i brett. <a class="lenke" href="index.html#plugg">Les mer</a></p></div>
+</section>
+
+<section class="bredde ombonden">
+  <span class="portrett"><img src="../assets/folk/fjola.jpg" alt="Fjola" style="--fokus:66% 46%;--zoom:1.6"></span>
+  <div>
+    <h2>Fra Blom i vase</h2>
+    <p>Fjola driver blomstergård på Jæren og dyrker på lag med naturen, fra frø til vase.</p>
+    <a class="lenke" href="https://www.instagram.com/blomivase/" target="_blank" rel="noopener">@blomivase</a>
+  </div>
+</section>
+</main>
+
+<footer class="bunn">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <a href="mailto:hei@blomsterkollektivet.no">hei@blomsterkollektivet.no</a>
+</footer>
+
+<!-- BRETTET er en skuff som sitter fast i høyre kant av vinduet og ligger over siden. Den har tre nivåer (data-brett på <html>):
+     «lukket»: bare en flik i kanten med antall og sum, så hyllene har hele bredden.
+     «vanlig»: skuffen er ute, med en rute per sort, linjene og summen.
+     «full»:   skuffen er bred, med alle pluggene store til venstre, én rute per plugg, og linjene og summen til høyre.
+     Kunden velger selv om skuffen skal stå i høyre kant eller langs bunnen (data-plass på <html>, huskes i nettleseren).
+     Langs bunnen er «vanlig» en lav stripe med rutene, summen og knappen, så ingen kort er dekket.
+     På mobil er fliken byttet ut med linjen nederst på skjermen, og skuffen dekker hele skjermen. -->
+<button type="button" class="brettflik" id="brettflik" aria-controls="brett"></button>
+<button type="button" class="bunnlinje" id="bunnlinje" aria-controls="brett" hidden></button>
+<div class="brettslor" id="brettslor"></div>
+<aside class="brett" id="brett" aria-labelledby="bretttittel">
+  <div class="bretthode">
+    <h2 id="bretttittel">Brettet ditt</h2>
+    <div class="brettvalg"><button type="button" id="brettstort"></button><button type="button" class="ikon" id="brettplass"></button><button type="button" id="brettskjul"></button></div>
+  </div>
+  <!-- Alt i skuffen ruller sammen. Det som skal betales, dyttet og knappen står fast nederst. -->
+  <div class="brettkropp">
+    <p class="tomt" id="tomt">Brettet er tomt. Legg til en pakke eller en sort, så ser du pluggene her.</p>
+    <!-- Rutene er pynt: det samme står som tekst i linjene. -->
+    <div class="brettruter" aria-hidden="true">
+      <div class="rute" id="rute"></div>
+      <div id="pakkerute"></div>
+    </div>
+    <div class="brettside">
+      <ul class="linjer" id="linjer"></ul>
+      <dl class="sum" id="sum"></dl>
+      <div class="brettbunn">
+        <dl class="sum" id="betale"></dl>
+        <!-- Hvor lite som skal til for neste trinn på rabattstigen. -->
+        <p class="dytt" id="dytt" hidden></p>
+        <button type="button" class="knapp" id="videre" disabled>Til bestilling</button>
+        <p class="smatt">Du betaler når du bestiller. Pluggene sendes i april 2027.</p>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Mer om en pakke eller en sort. Åpnes når man trykker på kortet. Innholdet settes av skriptet. -->
+<dialog class="merboks" id="mer" aria-labelledby="mertittel"></dialog>
+
+<script>
+{
+  const DAG = 864e5;
+  const kr = n => `${n.toLocaleString("nb-NO")} kr`;
+  const kr2 = n => `${n.toLocaleString("nb-NO", Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kr`;
+  const pst = r => `${Math.round(r * 100)} %`;
+  const stor = s => s[0].toUpperCase() + s.slice(1);
+  const flere = (n, en, mange) => `${n} ${n === 1 ? en : mange}`;
+  const hode = id => `../assets/blaatrykk/hoder/${id}.webp`;
+  const stilker = id => `../assets/scoop/${id}-stilker.webp`;
+
+  // DROPPET, slik bonden setter det opp.
+  // enhet: hvor mange plugger av samme sort som selges sammen. For Scoop er det tre.
+  // stige: rabatten regnes av hvor mange plugger kunden har valgt selv til sammen, på tvers av sorter (Marte 2026-12-18).
+  //        Pakker har fast pris og teller ikke. Trinnene er IKKE BESTEMT: 6 og 12 er tallene fra den gamle regelen per sort.
+  // utenRabatt: sorter som ikke er med i rabatten. De teller ikke, og får ikke avslag. Funnet på at Focal Scoop White er en slik.
+  // Sortene, seriene og fargene er de samme som i bestillingen hos Kolster (docs/import-scoop.md). Siste tall er antall brett à 104 plugger.
+  // Fristen er funnet på og regnes fra i dag, som på forsiden.
+  const DROPP = {
+    pris: 75, frakt: 79, enhet: 3, stige: [[6, .05], [12, .1]], utenRabatt: ["focal-white"], frist: new Date(Date.now() + 12 * DAG), sendes: "April 2027",
+    serier: [
+      ["Scoop", "Blomster på 6–7 cm.", [["banana", "Banana", "lys gul", 1], ["marshmallow", "Marshmallow", "rosa og hvit", 2], ["candy", "Candy", "rosa", 1], ["lavender", "Lavender", "pastell lavendel", 1], ["raspberry-ripple", "Raspberry Ripple", "klar rød", 1], ["red-velvet", "Red Velvet", "mørk lilla", 1], ["sweet-cherry", "Sweet Cherry", "mørk lilla", 1]]],
+      ["Focal Scoop", "De største blomstene, 8–10 cm.", [["focal-white", "White", "hvit", 1], ["focal-popsicle", "Popsicle", "sterk rosa", 1]]],
+      ["Bon Bon Scoop", "Helt fylte og kulerunde. Slipper ikke pollen.", [["bonbon-french-vanilla", "French Vanilla", "hvit med rosa skjær", 3], ["bonbon-sweetness", "Sweetness", "lys lavendel", 1], ["bonbon-punch", "Punch", "rosa og hvit", 1]]],
+      ["Hoop Scoop", "Tofarget, 6 cm.", [["hoop-strawberry", "Strawberry", "rosa og hvit", 1]]],
+    ],
+  };
+  // Funnet på: to sorter er nesten utsolgt, så skissen viser hvordan «få igjen» ser ut. Resten har alt igjen.
+  const IGJEN = { "sweet-cherry": 9, "focal-popsicle": 21 };
+  const FAA = 24; // vis «få igjen» fra og med så mange
+  // Hver sort har sin egen pris, så den kan variere. I dette droppet er den lik for alle.
+  const sorter = DROPP.serier.flatMap(([serie, omSerie, liste]) => liste.map(([id, navn, farge, brett]) => {
+    const igjen = IGJEN[id] ?? brett * 104;
+    return { id, navn, farge, serie, omSerie, igjen, pris: DROPP.pris, rabatt: !DROPP.utenRabatt.includes(id), maks: Math.floor(igjen / DROPP.enhet) * DROPP.enhet, fulltNavn: serie === "Scoop" ? `${navn} Scoop` : `${serie} ${navn}` };
+  }));
+  const sort = id => sorter.find(s => s.id === id);
+  // Funnet på: tre ferdige pakker. En pakke har fast innhold og fast pris, og legges til så mange ganger man vil.
+  // Prisen her er antall plugger ganger 75 kr. Bonden setter den selv.
+  const PAKKER = [
+    { id: "alle", navn: "En av alle", tekst: "Én plugg av hver av de tretten sortene.", innhold: sorter.map(s => [s.id, 1]) },
+    { id: "lyse", navn: "De lyse", tekst: "Hvitt, lys gult og bleke toner.", innhold: [["bonbon-french-vanilla", 2], ["focal-white", 2], ["banana", 2], ["bonbon-sweetness", 2]] },
+    { id: "morke", navn: "De mørke", tekst: "Dype røde og lilla toner.", innhold: [["red-velvet", 2], ["sweet-cherry", 2], ["marshmallow", 2], ["raspberry-ripple", 2]] },
+  ].map(p => { const antall = p.innhold.reduce((a, [, n]) => a + n, 0); return { ...p, antall, pris: antall * DROPP.pris }; });
+  const pakke = id => PAKKER.find(p => p.id === id);
+  const iPakken = p => p.innhold.flatMap(([id, n]) => Array(n).fill(id));
+
+  // VALGENE. valgt: sort → antall plugger (alltid delelig på enheten). pakker: pakke → antall pakker.
+  // Kjent tak: en sort som ligger i en valgt pakke, trekkes ikke fra det som er igjen av sorten enkeltvis.
+  const valgt = {}, pakker = {};
+  const rabatt = n => DROPP.stige.reduce((r, [fra, p]) => n >= fra ? p : r, 0);
+  // teller: pluggene som er med i rabatten. Avslaget regnes av summen av dem og rundes til hele kroner.
+  const status = () => {
+    const enkle = sorter.filter(s => valgt[s.id]), mine = PAKKER.filter(p => pakker[p.id]), med = enkle.filter(s => s.rabatt);
+    const plugger = enkle.reduce((a, s) => a + valgt[s.id], 0), antallPakker = mine.reduce((a, p) => a + pakker[p.id], 0);
+    const varer = enkle.reduce((a, s) => a + valgt[s.id] * s.pris, 0) + mine.reduce((a, p) => a + pakker[p.id] * p.pris, 0);
+    const teller = med.reduce((a, s) => a + valgt[s.id], 0), sats = rabatt(teller);
+    const avslag = Math.round(med.reduce((a, s) => a + valgt[s.id] * s.pris, 0) * sats);
+    return { enkle, mine, plugger, antallPakker, varer, teller, sats, avslag, betale: varer - avslag + DROPP.frakt, utenfor: plugger > teller || antallPakker > 0 };
+  };
+  // «12 plugger og 2 pakker»
+  const hvaTekst = (plugger, antallPakker) => [plugger && flere(plugger, "plugg", "plugger"), antallPakker && flere(antallPakker, "pakke", "pakker")].filter(Boolean).join(" og ");
+
+  // TOPPEN. Prisen står ikke her. Den kan variere mellom sortene, og står på hvert kort.
+  const dager = Math.max(0, Math.ceil((DROPP.frist - Date.now()) / DAG));
+  document.getElementById("frist").textContent = DROPP.frist.toLocaleDateString("nb-NO", { day: "numeric", month: "long" });
+  document.getElementById("igjen").textContent = flere(dager, "dag", "dager") + " igjen";
+  document.getElementById("frakt").textContent = kr(DROPP.frakt);
+  document.getElementById("omsalg").textContent = `Selges ${DROPP.enhet} og ${DROPP.enhet} av samme sort. ${DROPP.stige.map(([fra, p], i) => i ? `${pst(p)} fra ${fra}` : `${pst(p)} rabatt når du har ${fra} plugger`).join(", ")}.`;
+
+  // ANTALL. Samme kontroll på kortet og i boksen med mer informasjon: «Legg til», og så minus og pluss.
+  // En sort går i steg på enheten. En pakke går i steg på én pakke. Prisen her er uten rabatt. Rabatten står samlet på brettet.
+  const kontroll = (type, id) => {
+    if (type === "p") {
+      const p = pakke(id), k = pakker[id] || 0;
+      return k ? `<div class="teller"><button type="button" data-d="-1" aria-label="Én færre av pakken ${p.navn}">−</button><span><b>${flere(k, "pakke", "pakker")}</b>${kr(k * p.pris)}</span><button type="button" data-d="1" aria-label="Én til av pakken ${p.navn}">+</button></div>`
+        : `<button type="button" class="leggtil" data-d="1" aria-label="Legg til pakken ${p.navn}, ${kr(p.pris)}">Legg til <span>${kr(p.pris)}</span></button>`;
+    }
+    const s = sort(id), n = valgt[id] || 0;
+    return n ? `<div class="teller"><button type="button" data-d="-1" aria-label="${DROPP.enhet} færre ${s.fulltNavn}">−</button><span><b>${n} plugger</b>${kr(n * s.pris)}</span><button type="button" data-d="1" aria-label="${DROPP.enhet} til ${s.fulltNavn}" ${n >= s.maks ? "disabled" : ""}>+</button></div>`
+      : `<button type="button" class="leggtil" data-d="1" aria-label="Legg til ${DROPP.enhet} ${s.fulltNavn}, ${kr(DROPP.enhet * s.pris)}">Legg til ${DROPP.enhet} <span>${kr(DROPP.enhet * s.pris)}</span></button>`;
+  };
+  const tegnVelg = (type, id) => document.querySelectorAll(`.velg[data-type="${type}"][data-id="${id}"]`).forEach(b => { b.innerHTML = kontroll(type, id); });
+  const endre = (type, id, d) => {
+    if (type === "p") { const k = Math.max(0, (pakker[id] || 0) + d); k ? pakker[id] = k : delete pakker[id]; }
+    else { const s = sort(id), n = Math.max(0, Math.min(s.maks, (valgt[id] || 0) + d * DROPP.enhet)); n ? valgt[id] = n : delete valgt[id]; }
+    tegnVelg(type, id); tegnBrett(); tegnStige();
+    if (d > 0) lagtTil();
+  };
+
+  // HYLLENE. Navnet på kortet er en knapp som åpner mer informasjon, og hele kortet over «Legg til» kan trykkes.
+  document.getElementById("pakkeliste").innerHTML = PAKKER.map(p => `<li class="pakke">
+      <div class="vifte">${[...new Set(iPakken(p))].slice(0, 5).map(id => `<img src="${hode(id)}" alt="" loading="lazy">`).join("")}</div>
+      <p class="serie">${p.antall} plugger</p>
+      <h3><button type="button" class="apne" data-mer="p:${p.id}">${p.navn}</button></h3>
+      <p class="om">${p.tekst}</p>
+      <div class="velg" data-type="p" data-id="${p.id}"></div>
+    </li>`).join("");
+  // Bildene er Danzigers, tre stilker av hver sort.
+  document.getElementById("sortliste").innerHTML = sorter.map(s => `<li class="sort">
+      <div class="bilde"><img src="${stilker(s.id)}" alt="Tre stilker av ${s.fulltNavn}" loading="lazy">${s.igjen <= FAA ? `<span class="faa">Få igjen: ${s.igjen}</span>` : ""}</div>
+      <p class="serie">${s.serie}</p>
+      <h3><button type="button" class="apne" data-mer="s:${s.id}">${s.navn}</button></h3>
+      <p class="om">${stor(s.farge)}${s.rabatt ? "" : " · uten rabatt"}</p>
+      <div class="velg" data-type="s" data-id="${s.id}"></div>
+    </li>`).join("");
+
+  // MER INFORMASJON om en pakke eller en sort, med rabattstigen.
+  const boks = document.getElementById("mer");
+  let apen = null; // "s:banana" eller "p:alle"
+  // Stigen viser prisen per plugg for denne sorten på hvert trinn. Trinnet man står på med det som ligger på brettet, er merket.
+  const stigeHTML = s => {
+    if (!s.rabatt) return `<p class="stigenote alene">Denne sorten er ikke med i rabatten.</p>`;
+    const rader = [[DROPP.enhet, 0], ...DROPP.stige], n = status().teller;
+    return `<table class="stige"><caption>Jo flere plugger på brettet, jo lavere pris</caption><tbody>${rader.map(([fra, p], i) => {
+      const til = rader[i + 1]?.[0];
+      return `<tr class="${n >= fra && (!til || n < til) ? "her" : ""}"><th scope="row">${til ? `${fra}–${til - 1} plugger` : `${fra} eller flere`}</th><td>${kr2(s.pris * (1 - p))} per plugg</td><td>${p ? `<em class="pst">−${pst(p)}</em>` : ""}</td></tr>`;
+    }).join("")}</tbody></table><p class="stigenote">Alle sortene du velger selv, telles sammen. Pakker har fast pris.</p>`;
+  };
+  const tegnStige = () => { if (apen?.startsWith("s:")) boks.querySelector(".stigeplass").innerHTML = stigeHTML(sort(apen.slice(2))); };
+  const apne = hva => {
+    apen = hva;
+    const [type, id] = hva.split(":");
+    const lukk = `<button type="button" class="lukk" data-lukk aria-label="Lukk">×</button>`;
+    if (type === "s") {
+      const s = sort(id);
+      boks.innerHTML = `${lukk}<div class="merinn">
+        <div class="merbilde"><img src="${stilker(s.id)}" alt="Tre stilker av ${s.fulltNavn}"></div>
+        <div>
+          <p class="serie">${s.serie}</p>
+          <h2 id="mertittel">${s.navn}</h2>
+          <p class="om">${stor(s.farge)}. ${s.omSerie}</p>
+          <dl class="fakta"><div><dt>Selges</dt><dd>${DROPP.enhet} og ${DROPP.enhet} av samme sort</dd></div><div><dt>Sendes</dt><dd>${DROPP.sendes}</dd></div>${s.igjen <= FAA ? `<div><dt>Igjen</dt><dd>${s.igjen} plugger</dd></div>` : ""}</dl>
+          <div class="stigeplass">${stigeHTML(s)}</div>
+          <div class="velg" data-type="s" data-id="${id}"></div>
+        </div></div>`;
+    } else {
+      const p = pakke(id);
+      boks.innerHTML = `${lukk}<div class="merinn">
+        <div class="merbilde hoder">${iPakken(p).map(i => `<img src="${hode(i)}" alt="">`).join("")}</div>
+        <div>
+          <p class="serie">Ferdig pakke · ${p.antall} plugger</p>
+          <h2 id="mertittel">${p.navn}</h2>
+          <p class="om">${p.tekst}</p>
+          <h3>I pakken</h3>
+          <ul class="ipakken">${p.innhold.map(([i, n]) => `<li><img src="${hode(i)}" alt=""><span>${n} × ${sort(i).fulltNavn}</span></li>`).join("")}</ul>
+          <dl class="fakta"><div><dt>Pris</dt><dd>${kr(p.pris)} per pakke</dd></div><div><dt>Rabatt</dt><dd>Fast pris, ikke med i rabatten</dd></div><div><dt>Sendes</dt><dd>${DROPP.sendes}</dd></div></dl>
+          <div class="velg" data-type="p" data-id="${id}"></div>
+        </div></div>`;
+    }
+    tegnVelg(type, id);
+    boks.showModal();
+  };
+  boks.addEventListener("click", e => { if (e.target === boks || e.target.closest("[data-lukk]")) boks.close(); }); // utenfor boksen, eller krysset
+  boks.addEventListener("close", () => { apen = null; });
+
+  // BRETTET. Enkeltsortene står samlet øverst, og hver pakke har sin egen flate med navn, så man ser hva som hører til hvilken pakke.
+  // Vanlig: én rute per sort, seks i bredden, med antall plugger i et lite tall oppe til høyre. En ny sort spretter inn,
+  //         og tallet spretter når antallet endres.
+  // Full:   én rute per plugg, store, så man ser hele brettet samlet. Under hver flate står hva som er i den.
+  const rot = document.documentElement, rute = document.getElementById("rute"), pakkerute = document.getElementById("pakkerute");
+  let forrige = {};
+  const hull = (id, n, nokkel, na) => {
+    const for_ = forrige[nokkel];
+    na[nokkel] = n;
+    return `<span class="hull fylt${for_ ? (for_ !== n ? " endret" : "") : " ny"}" title="${sort(id).fulltNavn}: ${flere(n, "plugg", "plugger")}"><img src="${hode(id)}" alt=""><b>${n}</b></span>`;
+  };
+  const alle = liste => liste.flatMap(([id, n]) => Array(n).fill(`<span class="hull fylt" title="${sort(id).fulltNavn}"><img src="${hode(id)}" alt=""></span>`)).join("");
+  const innhold = liste => `<p class="rutetekst">${liste.map(([id, n]) => `${n} ${sort(id).fulltNavn}`).join(" · ")}</p>`;
+  const tomme = n => `<span class="hull"></span>`.repeat(n);
+  const tegnBrett = () => {
+    const { enkle, mine, plugger, antallPakker, varer, teller, sats, avslag, betale, utenfor } = status();
+    const noe = plugger + antallPakker > 0, hva = noe ? stor(hvaTekst(plugger, antallPakker)) : "", full = rot.dataset.brett === "full";
+    const pakkenavn = p => `<p class="pakkenavn">Pakke: ${p.navn}${pakker[p.id] > 1 ? `, ${pakker[p.id]} pakker` : ""}</p>`;
+    rute.hidden = !enkle.length && mine.length > 0;
+    if (full) {
+      rute.innerHTML = alle(enkle.map(s => [s.id, valgt[s.id]]));
+      pakkerute.innerHTML = mine.map(p => { const liste = p.innhold.map(([id, n]) => [id, n * pakker[p.id]]); return `<div class="pakkegruppe">${pakkenavn(p)}<div class="rute">${alle(liste)}</div>${innhold(liste)}</div>`; }).join("");
+    } else {
+      const na = {};
+      rute.innerHTML = enkle.map(s => hull(s.id, valgt[s.id], s.id, na)).join("") + tomme(Math.max(6, Math.ceil(enkle.length / 6) * 6) - enkle.length);
+      pakkerute.innerHTML = mine.map(p => `<div class="pakkegruppe">${pakkenavn(p)}<div class="rute">${p.innhold.map(([id, n]) => hull(id, n * pakker[p.id], `${p.id}:${id}`, na)).join("")}</div></div>`).join("");
+      forrige = na;
+    }
+    document.getElementById("tomt").hidden = noe;
+    // Linjene. Antallet kan endres her også, med minus og pluss, og krysset tar bort hele linjen.
+    const linjevelg = (type, id, tekst, hva, maks) => `<span class="linjevelg" data-type="${type}" data-id="${id}"><button type="button" data-d="-1" aria-label="Færre ${hva}">−</button><span>${tekst}</span><button type="button" data-d="1" aria-label="Flere ${hva}" ${maks ? "disabled" : ""}>+</button></span>`;
+    document.getElementById("linjer").innerHTML =
+      mine.map(p => `<li><span><b>${p.navn}</b>${linjevelg("p", p.id, flere(pakker[p.id], "pakke", "pakker"), `av pakken ${p.navn}`)}<small>${pakker[p.id] * p.antall} plugger</small></span><span class="belop">${kr(pakker[p.id] * p.pris)}</span><button type="button" class="fjern" data-fjern="p:${p.id}" aria-label="Fjern pakken ${p.navn}">×</button></li>`).join("") +
+      enkle.map(s => `<li><span><b>${s.fulltNavn}</b>${linjevelg("s", s.id, `${valgt[s.id]} plugger`, s.fulltNavn, valgt[s.id] >= s.maks)}${s.rabatt ? "" : "<small>Uten rabatt</small>"}</span><span class="belop">${kr(valgt[s.id] * s.pris)}</span><button type="button" class="fjern" data-fjern="s:${s.id}" aria-label="Fjern ${s.fulltNavn}">×</button></li>`).join("");
+    // Rabatten står samlet, som en egen linje: prosenten, hvor mange plugger den regnes av, og avslaget.
+    document.getElementById("sum").innerHTML = noe ? `<div><dt>${hva}</dt><dd>${kr(varer)}</dd></div>${avslag ? `<div class="spart"><dt><em class="pst">−${pst(sats)}</em> Du har ${teller} plugger</dt><dd>−${kr(avslag)}</dd></div>` : ""}<div><dt>Frakt</dt><dd>${kr(DROPP.frakt)}</dd></div>` : "";
+    document.getElementById("betale").innerHTML = noe ? `<div class="alt"><dt>Å betale</dt><dd>${kr(betale)}</dd></div>` : "";
+    // Dyttet: hvor mange plugger som mangler til neste trinn. Vises når det ligger minst én plugg som teller, på brettet.
+    const neste = teller > 0 && DROPP.stige.find(([fra]) => teller < fra), dytt = document.getElementById("dytt");
+    dytt.hidden = !neste;
+    if (neste) dytt.innerHTML = `Du har ${teller} plugger. <b>Bare ${neste[0] - teller} til</b>, så får du ${pst(neste[1])} rabatt${sats ? ` i stedet for ${pst(sats)}` : ""}.${utenfor ? " Pakker og sorter uten rabatt teller ikke." : ""}`;
+    document.getElementById("videre").disabled = !noe;
+    // Det korte sammendraget: i fliken i kanten når skuffen er lukket, og i linjen nederst på mobil.
+    flik.innerHTML = `<b>Brettet ditt</b><span>${noe ? `${hva} · ${kr(betale)}` : "Tomt"}</span>`;
+    linje.hidden = !noe;
+    linje.innerHTML = `<span>${hva} · <b>${kr(betale)}</b></span><span class="se">Se brettet</span>`;
+    rot.classList.toggle("harbunnlinje", noe);
+  };
+
+  // DE TRE NIVÅENE. Skuffen er lukket fra start. Første gang noe legges til på bred skjerm, glir den ut, og pluggen spretter
+  // inn når skuffen er på plass (klassen kommerut forsinker spretten). Etter det står skuffen slik kunden setter den.
+  // Legges det til noe mens den er lukket, dulter fliken.
+  // Når skuffen dekker siden (full, og alltid på mobil), er resten av siden satt ut av spill, og siden bak ruller ikke.
+  const smal = matchMedia("(max-width: 900px)"), flik = document.getElementById("brettflik"), linje = document.getElementById("bunnlinje");
+  const brettstort = document.getElementById("brettstort"), brettskjul = document.getElementById("brettskjul");
+  const bakom = document.querySelectorAll(".hode, main, .bunn");
+  const settBrett = nivaa => {
+    rot.dataset.brett = nivaa;
+    const dekker = nivaa === "full" || (nivaa === "vanlig" && smal.matches);
+    bakom.forEach(e => { e.inert = dekker; });
+    rot.classList.toggle("laast", dekker);
+    brettstort.textContent = nivaa === "full" ? "Mindre" : "Se stort";
+    brettskjul.textContent = smal.matches ? "Lukk" : "Skjul";
+    [flik, linje].forEach(k => k.setAttribute("aria-expanded", nivaa !== "lukket"));
+    tegnBrett(); // rutene tegnes per sort eller per plugg
+  };
+  const lukkBrett = () => { settBrett("lukket"); (smal.matches ? linje : flik).focus(); };
+  let harKommetUt = false;
+  const lagtTil = () => {
+    if (rot.dataset.brett !== "lukket" || smal.matches) return;
+    if (!harKommetUt) {
+      harKommetUt = true;
+      forrige = {}; // så det som nettopp ble lagt til, tegnes som nytt når skuffen er ute
+      rot.classList.add("kommerut");
+      setTimeout(() => rot.classList.remove("kommerut"), 1200);
+      return settBrett("vanlig");
+    }
+    flik.classList.remove("dult"); void flik.offsetWidth; flik.classList.add("dult"); // start animasjonen på nytt
+  };
+  [flik, linje].forEach(k => k.addEventListener("click", () => { harKommetUt = true; settBrett("vanlig"); brettskjul.focus(); }));
+  brettskjul.addEventListener("click", lukkBrett);
+  brettstort.addEventListener("click", () => settBrett(rot.dataset.brett === "full" ? "vanlig" : "full"));
+  document.getElementById("brettslor").addEventListener("click", () => settBrett("vanlig"));
+  // Escape går ett nivå ned: fra full til vanlig, fra vanlig til lukket.
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape" || boks.open || rot.dataset.brett === "lukket") return;
+    rot.dataset.brett === "full" ? settBrett("vanlig") : lukkBrett();
+  });
+  smal.addEventListener("change", () => settBrett(rot.dataset.brett));
+
+  // PLASSEN. Skuffen står i høyre kant eller langs bunnen. Kunden bytter med knappen i skuffen, og valget huskes.
+  // Uten et lagret valg står den langs bunnen når vinduet er smalere enn 1280 px, for der dekker en skuff i kanten mange kort.
+  const PLASS = "bk-brett-plass", brettplass = document.getElementById("brettplass");
+  const settPlass = plass => {
+    const tilBunn = plass === "hoyre", hva = tilBunn ? "Flytt brettet til bunnen" : "Flytt brettet til høyre kant";
+    rot.dataset.plass = plass;
+    // Ikonet viser hvor skuffen havner: en ramme med en fylt stripe nederst eller til høyre.
+    brettplass.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect ${tilBunn ? 'x="2.5" y="11" width="15" height="5.5"' : 'x="11" y="3.5" width="6.5" height="13"'} rx="2" fill="currentColor"/></svg>`;
+    brettplass.setAttribute("aria-label", hva);
+    brettplass.title = hva;
+  };
+  brettplass.addEventListener("click", () => { const plass = rot.dataset.plass === "bunn" ? "hoyre" : "bunn"; settPlass(plass); localStorage.setItem(PLASS, plass); });
+  settPlass(localStorage.getItem(PLASS) || (innerWidth < 1280 ? "bunn" : "hoyre"));
+  // Stripen langs bunnen blir høyere når rutene brytes til flere rader. Siden trenger høyden for å gi luft nederst.
+  new ResizeObserver(([{ target }]) => rot.style.setProperty("--bretthoyde", `${target.offsetHeight}px`)).observe(document.getElementById("brett"));
+
+  PAKKER.forEach(p => tegnVelg("p", p.id));
+  sorter.forEach(s => tegnVelg("s", s.id));
+  settBrett("lukket");
+
+  // Ett sted for trykkene i hyllene, i boksen og på linjene: åpne mer informasjon, endre antall og fjerne en linje.
+  document.addEventListener("click", e => {
+    const k = e.target.closest("button");
+    if (!k) return;
+    if (k.dataset.mer) return apne(k.dataset.mer);
+    if (k.dataset.d) {
+      const velg = k.closest("[data-type]"), { type, id } = velg.dataset, d = Number(k.dataset.d), iLinje = velg.matches(".linjevelg");
+      endre(type, id, d);
+      // Knappen er tegnet på nytt. Linjene i brettet tegnes helt på nytt, så der må den finnes igjen.
+      const ny = iLinje ? document.querySelector(`.linjevelg[data-type="${type}"][data-id="${id}"]`) : velg;
+      (ny?.querySelector(`[data-d="${d}"]:not(:disabled)`) || ny?.querySelector("button:not(:disabled)"))?.focus();
+    } else if (k.dataset.fjern) {
+      const [type, id] = k.dataset.fjern.split(":");
+      endre(type, id, -1e6);
+    }
+  });
+  // Kassen er ikke tegnet ennå.
+  document.getElementById("videre").addEventListener("click", e => { e.target.textContent = "Kassen er ikke tegnet ennå"; });
+}
+</script>
+<script src="lek.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sort — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plukket.css">
+</head>
+<body>
+
+<!-- I butikken: /blomst/<art>/<sort> -->
+<section class="wrap plansje">
+  <div class="galleri">
+    <div class="hovedbilde" id="hovedbilde"><img id="hode" alt=""></div>
+    <div class="bildevalg ui" id="bildevalg"></div>
+  </div>
+  <div>
+    <span class="ui dus sti"><a href="blomst.html">Blomster</a> / <a id="stiArt"></a></span>
+    <h1 id="navn"></h1>
+    <p class="latin"><span id="latin"></span><span class="tagg ui" id="levetid"></span></p>
+    <p id="tekst"></p>
+    <dl class="fakta" id="fakta"></dl>
+
+    <div class="del">
+      <h2>Med i slipp</h2>
+      <div id="islipp"></div>
+    </div>
+
+    <div class="del" id="soskenDel">
+      <h2 id="soskenTittel"></h2>
+      <div class="sosken" id="sosken"></div>
+    </div>
+
+    <div class="del">
+      <h2>Slik kommer den</h2>
+      <div class="plugg-bilde"><img class="skygge" src="../assets/blomst/plugger-2.webp" alt=""><span>En rotet plugg, klar til å plantes ut. <a class="lenke" id="raadLenke"></a></span></div>
+    </div>
+
+    <div class="del">
+      <h2>Merkelappen</h2>
+      <div class="merkelapp" id="merkelapp"></div>
+      <p class="lite">Følger med pluggene. QR-koden peker til denne siden.</p>
+    </div>
+  </div>
+</section>
+
+<script src="plukket.js"></script>
+<script>
+ramme("blomst");
+const sort = finn(new URLSearchParams(location.search).get("id")) || sorter[0];
+const art = finnArt(sort.art);
+const alle = hentBrett();
+const sett = (id, tekst) => (document.getElementById(id).textContent = tekst);
+
+document.title = `${navn(sort)} — Blomsterkollektivet`;
+// Portrettet er det som brukes i slipp, på brettet og i pakker. De andre bildene finnes bare her.
+const bilder = [
+  { navn: "Portrett", src: bilde(sort.id) },
+  { navn: "Hele planten", src: plantebilde(art), foto: true },
+  { navn: "Pluggen", src: bilde("plugger-2") },
+];
+const hovedbilde = document.getElementById("hovedbilde");
+const bildevalg = document.getElementById("bildevalg");
+function visBilde(i) {
+  hovedbilde.className = "hovedbilde" + (bilder[i].foto ? " foto" : "");
+  document.getElementById("hode").src = bilder[i].src;
+  document.getElementById("hode").alt = `${navn(sort)}, ${bilder[i].navn.toLowerCase()}`;
+  for (const [n, b] of [...bildevalg.children].entries()) b.classList.toggle("on", n === i);
+}
+bildevalg.innerHTML = bilder.map((b, i) => b.src
+  ? `<button data-i="${i}" class="${b.foto ? "foto" : ""}"><img src="${b.src}" alt="">${b.navn}</button>`
+  : `<button disabled><span class="tom"></span>${b.navn}<small>kommer</small></button>`).join("");
+bildevalg.onclick = e => { const valgt = e.target.closest("button[data-i]"); if (valgt) visBilde(Number(valgt.dataset.i)); };
+visBilde(0);
+const stiArt = document.getElementById("stiArt");
+stiArt.textContent = art.norsk;
+stiArt.href = artSide(art);
+sett("navn", navn(sort));
+sett("latin", art.latin);
+sett("levetid", art.levetid);
+sett("tekst", `${sort.tekst} ${art.om}`);
+document.getElementById("fakta").innerHTML = [["Farge", sort.farge], sort.serie && ["Serie", sort.serie], ["Høyde", art.hoyde], ["Blomstrer", "juli til oktober"], ["Selges som", "plugg"], ["Pris", `${sort.pris} kr per plugg`]]
+  .filter(Boolean).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+
+const islipp = document.getElementById("islipp");
+for (const sid of Object.keys(sort.slipp)) {
+  const s = finnSlipp(sid);
+  const klar = erSluppet(sort, s);
+  const naar = klar ? "sluppet" : s.status === "apent" ? `kommer i ${sort.slipp[sid]}` : `åpner ${s.apner}`;
+  const rad = document.createElement("div");
+  rad.className = "islipp";
+  if (kunIPakke(sort)) {
+    rad.innerHTML = `<div><b>${s.navn}</b><span class="ui dus">Sendes ${s.sendes} · ${naar} · selges bare i pakke</span></div><a class="knapp lys" href="brett.html?slipp=${sid}#ferdige">Se pakkene</a>`;
+    islipp.append(rad);
+    continue;
+  }
+  if (!klar && s.status === "apent") {
+    // Ikke sluppet ennå i et åpent slipp: kan ikke velges, bare varsles om.
+    rad.innerHTML = `<div><b>${s.navn}</b><span class="ui dus">Sendes ${s.sendes} · ${naar}</span></div><a href="#" class="knapp lys">Si fra til meg</a>`;
+    rad.querySelector(".knapp").onclick = e => { e.preventDefault(); e.target.outerHTML = `<span class="ui dus">Vi sier fra når den slippes</span>`; };
+    islipp.append(rad);
+    continue;
+  }
+  rad.innerHTML = `<div><b>${s.navn}</b><span class="ui dus">Sendes ${s.sendes} · ${naar}</span></div><a href="#" class="knapp ${klar ? "" : "lys"}">${klar ? "Legg på brettet" : "Planlegg"}</a>`;
+  const knapp = rad.querySelector(".knapp");
+  knapp.onclick = e => {
+    e.preventDefault();
+    leggPaBrett(alle, sid, sort.id);
+    document.getElementById("navAntall").textContent = antallPaBrett(alle);
+    knapp.outerHTML = `<a class="lenke" href="brett.html?slipp=${sid}">${klar ? "Lagt på brettet" : "Planlagt"}. Se ${klar ? "brettet" : "planen"}</a>`;
+  };
+  islipp.append(rad);
+}
+
+const sosken = sorter.filter(x => x.art === sort.art && x.id !== sort.id);
+if (!sosken.length) document.getElementById("soskenDel").remove();
+else {
+  sett("soskenTittel", `Flere sorter av ${art.norsk.toLowerCase()}`);
+  document.getElementById("sosken").innerHTML = sosken.map(x => `<a href="${sortSide(x)}"><img class="skygge" src="${bilde(x.id)}" alt="">${kortNavn(x)}</a>`).join("");
+}
+
+const raadLenke = document.getElementById("raadLenke");
+raadLenke.textContent = `Slik planter du ${art.norsk.toLowerCase()}`;
+raadLenke.href = artSide(art);
+document.getElementById("merkelapp").innerHTML = merkelapp(navn(sort), art.latin, sortSti(sort));
+</script>
+</body>
+</html>

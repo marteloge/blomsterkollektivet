@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blomsterkollektivet · Pluggplanter fra blomsterbønder</title>
+  <meta name="description" content="Pluggplanter fra blomsterbønder, solgt i slipp. Bestill nå, få pluggene i posten samme uke som resten av slippet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+
+  <header class="topp">
+    <div class="ramme topp-indre">
+      <a class="merke" href="index.html" aria-label="Blomsterkollektivet, forsiden">
+        <svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#0d0b0a"/><g fill="#3a2c22"><rect x="2" y="2" width="8" height="7" rx="1.5"/><rect x="11" y="2" width="8" height="7" rx="1.5"/><rect x="20" y="2" width="8" height="7" rx="1.5"/><rect x="2" y="11" width="8" height="7" rx="1.5"/><rect x="11" y="11" width="8" height="7" rx="1.5"/><rect x="20" y="11" width="8" height="7" rx="1.5"/></g><circle cx="24" cy="14.5" r="3.4" fill="#ff5c9a"/><path d="M6 8 6 4M6 5.5 3.6 3.8M6 5 8.4 3.6" stroke="#a8d66c" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Blomsterkollektivet
+      </a>
+      <nav aria-label="Hovedmeny">
+        <ul>
+          <li class="bare-bred"><a href="#slippet">Slippet</a></li>
+          <li class="bare-bred"><a href="#slik">Slik virker det</a></li>
+          <li class="bare-bred"><a href="#bondene">Bøndene</a></li>
+          <li><a class="knapp" href="bestill.html">Bestill</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="innhold">
+    <section class="helt" aria-labelledby="tittel">
+      <div class="ramme helt-indre">
+        <div class="helt-tekst">
+          <p class="mono">Pluggplanter fra blomsterbønder</p>
+          <h1 id="tittel">Kjøp en plass i <em>brettet</em>.</h1>
+          <p class="ingress">Her selger blomsterbønder unge planter i <strong>slipp</strong>. Du bestiller og betaler nå, måneder før plantene er ferdige plugger. Bonden dyrker dem fram, og alt i slippet sendes samme uke.</p>
+          <div class="handlinger">
+            <a class="knapp stor" href="bestill.html">Velg fra Scoop-slippet</a>
+            <a class="knapp strek stor" href="#slik">Slik virker et slipp</a>
+          </div>
+          <p class="slipp-lapp">
+            <span class="lampe" aria-hidden="true"></span>
+            <span><b>Åpent nå: Scoop</b>, 13 sorter scabiosa</span>
+            <span>Fra Fjola · Blom i vase. Sendes april 2027.</span>
+          </p>
+        </div>
+
+        <div class="helt-brett">
+          <div class="tagger" aria-hidden="true"></div>
+          <div class="brett" data-steg="0" role="img" aria-label="Tegning av et pluggbrett med én kolonne for hver av de 13 sortene i Scoop-slippet."></div>
+          <ol class="tid" aria-label="Brettet gjennom året">
+            <li><button type="button" data-steg="0" aria-pressed="true"><b>Nå</b><span>Du velger plass</span></button></li>
+            <li><button type="button" data-steg="1" aria-pressed="false"><b>April 2027</b><span>Pluggene sendes</span></button></li>
+            <li><button type="button" data-steg="2" aria-pressed="false"><b>Etter frosten</b><span>Blomster til vasen</span></button></li>
+          </ol>
+          <p class="brett-tekst" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seksjon" id="slippet" aria-labelledby="slippet-tittel">
+      <div class="ramme">
+        <div class="slipp-topp">
+          <div>
+            <p class="kicker mono">Åpent slipp</p>
+            <h2 id="slippet-tittel">Scoop, fra Fjola</h2>
+            <p class="ingress">Scabiosa med tette, runde blomsterhoder, i 13 sorter. Fjola på Blom i vase har satt opp slippet. Det er hun som pakker, sender og får betalingen.</p>
+          </div>
+          <div class="etikett">
+            <dl>
+              <dt>Art</dt><dd><i>Scabiosa atropurpurea</i></dd>
+              <dt>Bonde</dt><dd>Fjola · Blom i vase, Jæren</dd>
+              <dt>Plugger</dt><dd><span data-ledige-totalt>1 664</span> ledige i 13 sorter</dd>
+              <dt>Sendes</dt><dd>April 2027. Uka er ikke satt.</dd>
+              <dt>Pris</dt><dd>75 kr per plugg, i pakker på 3, 6 eller 12</dd>
+            </dl>
+          </div>
+        </div>
+
+        <ul class="sorter" data-sorter></ul>
+
+        <div class="under-sorter">
+          <a class="knapp stor" href="bestill.html">Velg sorter og pakker</a>
+          <p>Hver pakke er én sort. Når en sort er tom, er den tom for dette slippet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seksjon" aria-labelledby="plugg-tittel">
+      <div class="ramme plugg">
+        <div>
+          <p class="kicker mono">Hva du får i posten</p>
+          <h2 id="plugg-tittel">En ung plante med egen rotklump.</h2>
+          <p class="ingress">En pluggplante er dyrket fram i brett, med en rotklump som holder sammen. Den sendes i posten, og du planter den ut når frosten er over. Du slipper å så selv.</p>
+          <p class="ingress">Kjøperne er hobbygartnere og små blomstergårder som dyrker snittblomster.</p>
+        </div>
+        <figure>
+          <img src="../../assets/blomst/plugger-2.webp" width="1000" height="964" loading="lazy" alt="To unge planter med hver sin rotklump av jord og hvite røtter, foran en plantetag.">
+          <figcaption>Pluggplanter av zinnia, ikke Scoop. Foto: S.G.S., CC BY-SA 4.0, Wikimedia Commons.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="seksjon" id="slik" aria-labelledby="slik-tittel">
+      <div class="ramme">
+        <p class="kicker mono">Slik virker et slipp</p>
+        <h2 id="slik-tittel">Ett slipp, én bonde, én senduke.</h2>
+        <p class="ingress">Et slipp er et sett sorter fra én bonde, med et fast antall plugger og én uke da alt sendes. Når pluggene i en sort er bestilt, er sorten tom.</p>
+        <ol class="lop">
+          <li>
+            <div class="brett mini" aria-hidden="true" data-mini="tom"></div>
+            <h3>Slippet åpner</h3>
+            <p>Bonden legger ut sortene og hvor mange plugger det er av hver.</p>
+          </li>
+          <li>
+            <div class="brett mini" aria-hidden="true" data-mini="merket"></div>
+            <h3>Du tar plass</h3>
+            <p>Du velger pakker og betaler med Vipps. Pengene går til bonden.</p>
+          </li>
+          <li>
+            <div class="brett mini" aria-hidden="true" data-mini="spirer"></div>
+            <h3>Bonden dyrker</h3>
+            <p>Plantene vokser fram hos bonden i månedene fram mot sending.</p>
+          </li>
+          <li>
+            <div class="brett mini" aria-hidden="true" data-mini="spirer"></div>
+            <h3>Alt sendes samme uke</h3>
+            <p>Bonden pakker og sender hele slippet i én og samme uke.</p>
+          </li>
+          <li>
+            <div class="brett mini" aria-hidden="true" data-mini="blomst"></div>
+            <h3>Du planter ut</h3>
+            <p>Når frosten er over, går pluggene i jorda.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="seksjon" aria-labelledby="sider-tittel">
+      <div class="ramme">
+        <p class="kicker mono">To sider av samme brett</p>
+        <h2 id="sider-tittel">Annerledes å kjøpe. Annerledes å selge.</h2>
+        <div class="sider">
+          <div class="side kjoper">
+            <h3>Når du kjøper</h3>
+            <ul>
+              <li><span><b>Du kjøper av en bonde med navn,</b> ikke fra et lager. Hvert slipp viser hvem som dyrker, pakker og sender.</span></li>
+              <li><span><b>Du ser hva som er igjen.</b> Hver sort har et fast antall plugger. Tallet går ned når andre bestiller.</span></li>
+              <li><span><b>Du ser brettet ditt.</b> Pluggene du velger, fyller rutene i ditt eget brett, som plugger eller som blomster.</span></li>
+              <li><span><b>Større pakke, lavere pris.</b> 6 plugger gir 5&nbsp;% rabatt, 12 gir 10&nbsp;%.</span></li>
+            </ul>
+            <a class="knapp stor" href="bestill.html">Gå til slippet</a>
+          </div>
+          <div class="side bonde">
+            <h3>Når du dyrker</h3>
+            <ul>
+              <li><span><b>Du selger under ditt eget navn og merke,</b> side om side med andre bønder.</span></li>
+              <li><span><b>Du får betalt når kunden bestiller,</b> måneder før du sender. Da vet du hva som er solgt før plantene er ferdige.</span></li>
+              <li><span><b>Hvert slipp har én bonde.</b> Hun pakker, sender og tar imot betalingen.</span></li>
+              <li><span><b>Alt går ut samme uke.</b> Du pakker hele slippet på én gang.</span></li>
+            </ul>
+            <a class="knapp strek stor" href="#bondene">Bli med som bonde</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seksjon" id="bondene" aria-labelledby="bonder-tittel">
+      <div class="ramme">
+        <p class="kicker mono">Bøndene</p>
+        <h2 id="bonder-tittel">Hvert slipp har en bonde.</h2>
+        <p class="ingress">Blomsterkollektivet er én butikk der flere blomsterbønder selger, hver under sitt eget navn.</p>
+        <ul class="bonder">
+          <li>
+            <div class="bilde"><img src="../../assets/folk/fjola.jpg" width="603" height="804" loading="lazy" alt="Fjola bøyer seg ned blant blomster i et frodig bed i kveldssol."></div>
+            <h3>Fjola · Blom i vase</h3>
+            <p>Blomstergård på Jæren. <a href="https://www.instagram.com/blomivase/">@blomivase</a></p>
+            <p class="status">Slipp åpent: Scoop</p>
+          </li>
+          <li>
+            <div class="bilde"><img src="../../assets/folk/marte.jpg" width="2160" height="1212" loading="lazy" style="object-position: 45% 50%" alt="Marte smiler mellom høye hvite skjermplanter i en hage i byen."></div>
+            <h3>Marte · Blomster i Byen</h3>
+            <p>Byblomstergård i Stavanger. <a href="https://www.instagram.com/blomsteribyen/">@blomsteribyen</a></p>
+            <p class="status av">Ingen slipp åpent nå</p>
+          </li>
+          <li class="ledig">
+            <div class="bilde"><span>Ledig plass</span></div>
+            <h3>Du som dyrker</h3>
+            <p>Flere bønder skal inn. Har du plugger du vil selge i et slipp? Send en melding til Fjola eller Marte på Instagram.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seksjon" aria-labelledby="praktisk-tittel">
+      <div class="ramme">
+        <p class="kicker mono">Praktisk</p>
+        <h2 id="praktisk-tittel">Priser og vilkår i Scoop-slippet</h2>
+        <div class="praktisk">
+          <div>
+            <h3>Pakker</h3>
+            <dl class="priser">
+              <dt>3 plugger</dt><dd>225 kr</dd>
+              <dt>6 plugger <small>5&nbsp;% rabatt</small></dt><dd>427,50 kr</dd>
+              <dt>12 plugger <small>10&nbsp;% rabatt</small></dt><dd>810 kr</dd>
+              <dt>Frakt per bestilling</dt><dd>79 kr</dd>
+            </dl>
+            <p>75 kr per plugg med mva. Alle plugger i en pakke er av samme sort.</p>
+          </div>
+          <div>
+            <h3>Betaling</h3>
+            <p>Du betaler med Vipps når du bestiller. Betalingen går til bonden som har slippet.</p>
+          </div>
+          <div>
+            <h3>Sortene er beskyttet</h3>
+            <p>Du kan ikke formere plantene selv. I Norge dyrkes de som ettårige.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bunn">
+    <div class="ramme rad">
+      <div>
+        <h2>Blomsterkollektivet</h2>
+        <p>Pluggplanter fra blomsterbønder.<br>Dette er en prototype. Ingenting sendes.</p>
+      </div>
+      <div>
+        <h2>Bilder</h2>
+        <ul>
+          <li>Blomsterhoder: produktbilder fra Danziger, ikke klarert for bruk.</li>
+          <li>Pluggplanter av zinnia: S.G.S., CC BY-SA 4.0, Wikimedia Commons.</li>
+          <li>Portretter: Fjola (fotograf ikke bekreftet) og Marte.</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="slipp.js"></script>
+  <script src="forside.js"></script>
+</body>
+</html>

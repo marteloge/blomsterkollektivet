@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blomster — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plukket.css">
+</head>
+<body>
+
+<!-- I butikken: /blomst -->
+<section class="wrap sidetopp">
+  <div>
+    <h1>Blomster</h1>
+    <p style="margin-top:20px">Alt vi driver frem, ordnet etter art. Hver art og hver sort har sin egen side, og det er dit QR-koden på pluggene peker.</p>
+  </div>
+  <div class="filter ui" id="filter"></div>
+</section>
+
+<section class="wrap katalog" style="padding-bottom:110px">
+  <div id="rader"></div>
+</section>
+
+<script src="plukket.js"></script>
+<script>
+ramme("blomst");
+const rader = document.getElementById("rader");
+for (const art of [...arter].sort(alfabetisk)) {
+  const egne = sorter.filter(s => s.art === art.id);
+  rader.insertAdjacentHTML("beforeend", `<h3 class="gruppe"><b><a href="${artSide(art)}">${art.norsk}</a></b>${art.latin} · ${art.levetid}</h3>${egne.map(katalogRad).join("")}`);
+}
+fargefilter(document.getElementById("filter"), rader, new Set(sorter.map(s => s.tone)));
+</script>
+</body>
+</html>

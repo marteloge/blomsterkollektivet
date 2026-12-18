@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legg bedet ditt · Scoop fra Fjola · Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="bestill">
+<a class="hopp" href="#innhold">Hopp til innholdet</a>
+
+<header class="topp">
+  <div class="ramme topp-indre">
+    <a class="merke" href="index.html" aria-label="Blomsterkollektivet, forsiden">
+      <span class="merke-brett" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      Blomsterkollektivet
+    </a>
+    <ol class="stegliste" id="stegliste" aria-label="Steg i bestillingen">
+      <li data-steg="bed">Bedet</li>
+      <li data-steg="levering">Levering</li>
+      <li data-steg="vipps">Vipps</li>
+      <li data-steg="ferdig">Ferdig</li>
+    </ol>
+  </div>
+</header>
+
+<main id="innhold" class="ramme bestill-rutenett">
+
+
+  <div class="hovud">
+    <!-- Steg 1: bedet -->
+    <section class="steg" id="steg-bed" aria-labelledby="t-bed">
+      <p class="stikk stikk-mork">Slipp: Scoop · Fjola · Blom i vase</p>
+      <h1 id="t-bed" class="stor" tabindex="-1">Legg bedet ditt</h1>
+      <p class="ingress ingress-mork">Velg sorter fra slippet. Hver pakke blir plasser i bedet ditt, og du ser det i april og i sommer før du betaler. Sendes april 2027. Uka er ikke satt ennå.</p>
+
+      <section class="forslag" aria-labelledby="t-forslag">
+        <h2 id="t-forslag" class="mal">Start med et forslag. Du kan endre alt etterpå.</h2>
+        <div class="forslag-rad" id="forslag"></div>
+      </section>
+
+      <div class="filter" role="group" aria-label="Vis sorter etter farge" id="filter">
+        <button type="button" data-gruppe="alle" aria-pressed="true">Alle 13</button>
+        <button type="button" data-gruppe="lys" aria-pressed="false">Lyse</button>
+        <button type="button" data-gruppe="rosa" aria-pressed="false">Rosa</button>
+        <button type="button" data-gruppe="lavendel" aria-pressed="false">Lavendel</button>
+        <button type="button" data-gruppe="mork" aria-pressed="false">Rødt og mørkt</button>
+      </div>
+
+      <div id="sorter"></div>
+    </section>
+
+    <!-- Steg 2: levering -->
+    <section class="steg" id="steg-levering" aria-labelledby="t-levering" hidden>
+      <p class="stikk stikk-mork">Steg 2 av 3</p>
+      <h1 id="t-levering" class="stor" tabindex="-1">Hvor skal pluggene?</h1>
+      <p class="ingress ingress-mork">Fjola sender pluggene i posten i april 2027. Hele slippet sendes samme uke, men uka er ikke satt ennå.</p>
+      <form class="skjema" id="skjema" novalidate>
+        <div class="felt felt-hel"><label for="f-navn">Navn</label><input id="f-navn" name="navn" autocomplete="name" required></div>
+        <div class="felt felt-hel"><label for="f-adresse">Adresse</label><input id="f-adresse" name="adresse" autocomplete="street-address" required></div>
+        <div class="felt"><label for="f-postnr">Postnummer</label><input id="f-postnr" name="postnr" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{4}" maxlength="4" required></div>
+        <div class="felt"><label for="f-sted">Poststed</label><input id="f-sted" name="sted" autocomplete="address-level2" required></div>
+        <div class="felt"><label for="f-mobil">Mobil (for Vipps)</label><input id="f-mobil" name="mobil" type="tel" inputmode="numeric" autocomplete="tel-national" required></div>
+        <div class="felt"><label for="f-epost">E-post</label><input id="f-epost" name="epost" type="email" autocomplete="email" required></div>
+        <div class="merknad felt-hel">
+          <strong>Før du betaler</strong>
+          <p>Scoop-sortene er beskyttet. Du kan ikke formere dem. I Norge dyrkes de som ettårige.</p>
+        </div>
+        <p class="feil felt-hel" id="skjema-feil" role="alert" hidden></p>
+        <div class="knapperad felt-hel">
+          <button type="button" class="knapp knapp-strek" data-til="bed"><span aria-hidden="true">←</span> Tilbake til bedet</button>
+          <button type="submit" class="knapp knapp-mork">Til betaling med Vipps <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Steg 3: Vipps (stedfortreder) -->
+    <section class="steg" id="steg-vipps" aria-labelledby="t-vipps" hidden>
+      <p class="stikk stikk-mork">Steg 3 av 3</p>
+      <h1 id="t-vipps" class="stor" tabindex="-1">Betal med Vipps</h1>
+      <p class="ingress ingress-mork">Her ville Vipps åpnet seg på telefonen din. I prototypen godkjenner du her. Ingenting betales.</p>
+      <div class="vipps">
+        <div class="telefon" role="group" aria-labelledby="vipps-belop">
+          <p class="telefon-topp">Vipps</p>
+          <p class="telefon-til">Betaling til</p>
+          <p class="telefon-mottaker">Fjola · Blom i vase</p>
+          <p class="telefon-belop" id="vipps-belop">0 kr</p>
+          <p class="telefon-hva" id="vipps-hva">Scoop-plugger</p>
+          <p class="telefon-mobil" id="vipps-mobil"></p>
+          <button type="button" class="knapp vipps-betal" id="vipps-betal">Betal</button>
+          <button type="button" class="vipps-avbryt" data-til="levering">Avbryt</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steg 4: ferdig -->
+    <section class="steg" id="steg-ferdig" aria-labelledby="t-ferdig" hidden>
+      <p class="stikk stikk-mork" id="ordrenr">Bestilling</p>
+      <h1 id="t-ferdig" class="stor" tabindex="-1">Plassene i bedet er dine.</h1>
+      <p class="ingress ingress-mork" id="ferdig-ingress"></p>
+      <ol class="veien">
+        <li class="gjort"><span class="mal">I dag</span>Bestilt og betalt.</li>
+        <li><span class="mal">Månedene som kommer</span>Fjola dyrker pluggene fram.</li>
+        <li><span class="mal">April 2027</span>Hele slippet sendes samme uke. Uka er ikke satt ennå.</li>
+        <li><span class="mal">Etter frosten</span>Du planter ut.</li>
+        <li><span class="mal">Sommer</span>Du står i bedet og klipper.</li>
+      </ol>
+      <div class="kvittering" id="kvittering"></div>
+      <p class="merknad">Scoop-sortene er beskyttet. Du kan ikke formere dem. I Norge dyrkes de som ettårige.</p>
+      <div class="knapperad">
+        <button type="button" class="knapp knapp-mork" id="nytt-bed">Legg et nytt bed</button>
+        <a class="knapp knapp-strek" href="index.html">Til forsiden</a>
+      </div>
+    </section>
+  </div>
+
+  <aside class="bedpanel" id="bedpanel" aria-labelledby="bed-tittel">
+    <div class="bedpanel-hode">
+      <h2 id="bed-tittel" class="bedpanel-tittel">Bedet ditt</h2>
+      <p class="mal bed-tall" id="bed-tall">Tomt</p>
+    </div>
+
+    <div class="bryter-rad">
+      <fieldset class="bryter" id="stadier">
+        <legend class="skjult">Vis bedet</legend>
+      </fieldset>
+    </div>
+
+    <div class="bed bed-bestill" id="bed" role="img" aria-label="Bedet ditt er tomt."></div>
+    <div class="bed-under">
+      <p class="bed-stadium" id="bed-stadium">Sommer: Du står i bedet og klipper.</p>
+      <fieldset class="bryter bryter-smal" id="oppsett">
+        <legend class="skjult">Plassering</legend>
+        <label><input type="radio" name="oppsett" value="rader" checked><span>I rader</span></label>
+        <label><input type="radio" name="oppsett" value="blandet"><span>Blandet</span></label>
+      </fieldset>
+    </div>
+    <p class="bed-tomt" id="bed-tomt">Tomt ennå. Velg en sort, eller start med et forslag.</p>
+
+    <ul class="bed-forklaring" id="bed-forklaring"></ul>
+
+    <dl class="regning" id="regning">
+      <div><dt>Plugger</dt><dd id="r-plugger">0</dd></div>
+      <div><dt>75 kr per plugg</dt><dd id="r-brutto">0 kr</dd></div>
+      <div><dt>Rabatt på 6- og 12-pakker</dt><dd id="r-rabatt">0 kr</dd></div>
+      <div><dt>Frakt</dt><dd id="r-frakt">0 kr</dd></div>
+      <div class="regning-sum"><dt>Å betale</dt><dd id="r-total">0 kr</dd></div>
+    </dl>
+    <p class="bed-mottaker">Betales med Vipps til Fjola · Blom i vase. Sendes april 2027, uka er ikke satt.</p>
+    <div class="bed-handling" id="bed-handling">
+      <button type="button" class="knapp knapp-lime knapp-bred" id="til-levering" disabled>Gå videre til levering <span aria-hidden="true">→</span></button>
+      <button type="button" class="lenke-knapp" id="tom-bed" hidden>Tøm bedet</button>
+    </div>
+  </aside>
+</main>
+
+<div class="bunnlinje" id="bunnlinje" hidden>
+  <div class="bunnlinje-hoder" id="bunnlinje-hoder" aria-hidden="true"></div>
+  <p><strong id="bunnlinje-plugger">0 plugger</strong> <span id="bunnlinje-total">0 kr</span></p>
+  <a class="knapp knapp-lime knapp-liten" href="#bedpanel">Se bedet</a>
+</div>
+
+<p class="skjult" id="melding" aria-live="polite"></p>
+
+<footer class="bunn bunn-lys">
+  <div class="ramme bunn-indre">
+    <p class="mal">Prototype. Ingenting sendes, ingenting betales. Bilder av Scoop-sortene: Danziger, ikke klarert for bruk.</p>
+    <button type="button" class="lenke-knapp" id="nullstill">Nullstill prototypen</button>
+  </div>
+</footer>
+
+<script src="felles.js"></script>
+<script src="bestill.js"></script>
+</body>
+</html>

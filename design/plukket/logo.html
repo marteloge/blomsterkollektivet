@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plukket.css">
+</head>
+<body>
+
+<!-- Mockup-verktøy, ikke en side i butikken. -->
+<section class="wrap sidetopp">
+  <div>
+    <h1>Logo</h1>
+  </div>
+  <p>Lek med ordmerket i Allo. Hver variant vises stor, på farge og i liten størrelse. Velg én, så står den i toppen på alle sidene.</p>
+</section>
+
+<section class="wrap logoer" id="logoer"></section>
+
+<script src="plukket.js"></script>
+<script>
+ramme("");
+const kort = document.getElementById("logoer");
+const runder = {
+  2: ["Runde 2: det Allo selv kan", "Rundhet, vekt i bevegelse, alternative bokstaver, hevede tall, piler og symboler fra fonten."],
+  1: ["Runde 1", "Ordmerket med vekt, blomst og brett."],
+};
+// Numrene følger rekkefølgen forsøkene ble laget i, så de står fast selv om nyeste runde vises øverst.
+const alle = Object.entries(logoer).filter(([id]) => id !== "standard").map(([id, l], i) => ({ id, nr: i + 1, ...l }));
+for (const runde of [2, 1]) {
+  kort.insertAdjacentHTML("beforeend", `<div class="logorunde"><h2>${runder[runde][0]}</h2><p>${runder[runde][1]}</p></div>`);
+  for (const l of alle.filter(x => (x.runde || 1) === runde)) {
+    // Blomsten i logoen byttes mellom flatene, for å vise at den kan variere.
+    const antall = logoBlomster.length;
+    const [a, b, c] = [logoBlomster[l.nr % antall], logoBlomster[(l.nr + 1) % antall], logoBlomster[(l.nr + 2) % antall]];
+    kort.insertAdjacentHTML("beforeend", `<article class="logokort">
+      <div class="prove-topp"><span class="ui dus">${l.nr} · ${l.navn}</span>${l.topp ? `<a class="knapp lys ui" href="index.html" data-logo="${l.id}">${logoNavn() === l.id ? "I bruk" : "Bruk i toppen"}</a>` : ""}</div>
+      <div class="logoflate">${logo(l.id, a)}</div>
+      <div class="logoflate mork">${logo(l.id, b)}</div>
+      <div class="logosmaa">${logo(l.id, c)}${logo(l.id, c)}</div>
+      <p>${l.hvorfor}${l.bruker ? `<span class="ui dus bruker">Fra fonten: ${l.bruker}</span>` : ""}</p>
+    </article>`);
+  }
+  if (alle.filter(x => (x.runde || 1) === runde).length % 2) kort.insertAdjacentHTML("beforeend", "<span></span>");
+}
+kort.insertAdjacentHTML("beforeend", `<article class="logokort"><div class="prove-topp"><span class="ui dus">Tilbake</span><a class="knapp lys ui" href="index.html" data-logo="standard">Bruk ordmerket som nå</a></div></article>`);
+kort.onclick = e => {
+  const valgt = e.target.dataset.logo;
+  if (valgt) localStorage.setItem("bk-logo", valgt);
+};
+</script>
+</body>
+</html>

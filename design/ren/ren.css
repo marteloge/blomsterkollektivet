@@ -1,0 +1,115 @@
+/* Retning «Ren», 2026-12-16. Fonter og kort etter en referanse Marte pekte på (docs/kilder/referanse-kort-2026-12-16.png):
+   Instrument Serif i overskrifter og navnetrekk, Manrope i alt annet. Fargene er målt i skjermbildet.
+   Ingen tegninger og ingen pynt: fotografier, luft og tynne linjer. Se docs/design.md runde 10. */
+:root {
+  --bunn: #FAF8EE;
+  --blekk: #17311E;
+  --gronn: #1C4026;
+  --dus: #566552;
+  --linje: #CDD2C0;
+  --flate: #E2DACA;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Manrope", system-ui, sans-serif;
+  --rund: 28px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bunn); color: var(--blekk); font: 400 18px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, figure, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3 { font: 400 1em/1.05 var(--serif); letter-spacing: -.005em; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.bredde { max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+.dus { color: var(--dus); }
+.lenke { border-bottom: 1px solid currentColor; padding-bottom: 1px; font-weight: 500; }
+.lenke:hover { color: var(--dus); }
+.knapp { display: inline-block; padding: 15px 28px; border: 0; border-radius: 999px; background: var(--gronn); color: var(--bunn); font-weight: 600; font-size: 16px; }
+.knapp:hover { background: var(--blekk); }
+:focus-visible { outline: 2px solid var(--gronn); outline-offset: 3px; }
+
+.hode { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 32px; padding-top: 28px; padding-bottom: 24px; }
+.merke { font: 400 30px/1 var(--serif); }
+.hode nav { display: flex; flex-wrap: wrap; gap: 6px 32px; font-size: 16px; font-weight: 500; }
+.hode nav a:hover { color: var(--dus); }
+
+.apning { padding-top: 90px; padding-bottom: 110px; }
+.apning h1 { max-width: 900px; font-size: clamp(50px, 7vw, 100px); }
+.apning p { max-width: 600px; margin: 30px 0 38px; font-size: 21px; color: var(--dus); }
+.apning div { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 30px; }
+
+/* slippet: navn og bonde til venstre, det praktiske til høyre */
+.slipptopp { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px 60px; padding-top: 44px; padding-bottom: 44px; border-top: 1px solid var(--linje); }
+.slipptopp .merkelapp { font-size: 15px; font-weight: 600; color: var(--dus); }
+.slipptopp h2 { font-size: clamp(46px, 5vw, 68px); margin-top: 8px; }
+.slipptopp h2 i { font-size: .5em; color: var(--dus); margin-left: 10px; }
+.slipptopp dl { display: flex; flex-wrap: wrap; gap: 14px 44px; font-size: 16px; }
+.slipptopp dt { color: var(--dus); }
+.slipptopp dd { font-weight: 600; }
+
+.kort { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px 40px; padding-bottom: 120px; }
+.bilde { position: relative; aspect-ratio: 5 / 4; border-radius: var(--rund); background: var(--flate); overflow: hidden; }
+.bilde img { position: absolute; left: 50%; top: 9%; height: 118%; max-width: none; transform: translateX(-50%); }
+.legg { position: absolute; right: 18px; bottom: 18px; display: flex; align-items: center; height: 52px; border-radius: 999px; background: var(--gronn); color: var(--bunn); font-weight: 600; font-size: 15px; }
+.legg button { width: 52px; height: 52px; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 26px; font-weight: 300; line-height: 1; }
+.legg button:hover:not(:disabled) { background: var(--blekk); }
+.legg button:disabled { opacity: .35; cursor: default; }
+.legg span { padding: 0 4px; white-space: nowrap; }
+.navn { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 22px; }
+.navn h3 { font-size: 38px; }
+.navn b { font-weight: 600; font-size: 17px; white-space: nowrap; }
+.serie { font-weight: 500; color: var(--dus); margin-top: 2px; }
+.om { color: var(--dus); margin-top: 12px; }
+.fakta { display: flex; justify-content: space-between; gap: 16px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--linje); font-size: 15px; font-weight: 500; color: var(--dus); }
+
+.seksjon { padding-top: 90px; padding-bottom: 110px; border-top: 1px solid var(--linje); }
+.seksjon > h2 { font-size: clamp(40px, 4.4vw, 60px); }
+.seksjon > p { max-width: 600px; margin-top: 18px; color: var(--dus); }
+.bonder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 50px; }
+.bonder img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--rund); }
+.bonder h3 { font-size: 34px; margin-top: 20px; }
+.bonder p { color: var(--dus); margin: 8px 0 12px; }
+.bonder .ledig { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; aspect-ratio: 4 / 5; padding: 32px; border-radius: var(--rund); border: 1px solid var(--linje); }
+.bonder .ledig h3 { margin: 0; }
+.to { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 80px; }
+.to h2 { font-size: clamp(40px, 4.4vw, 60px); }
+.to ul { border-top: 1px solid var(--linje); }
+.to li { padding: 18px 0; border-bottom: 1px solid var(--linje); }
+.to li b { display: block; font-weight: 600; }
+.to li span { color: var(--dus); }
+.to p { margin: 18px 0 30px; color: var(--dus); max-width: 480px; }
+
+.bunn { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; padding-top: 32px; padding-bottom: 120px; border-top: 1px solid var(--linje); font-size: 15px; color: var(--dus); }
+.bunn nav { display: flex; flex-wrap: wrap; gap: 6px 28px; }
+
+/* bestillingen ligger nederst på skjermen når noe er valgt */
+.bestilling { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 24px; width: max-content; max-width: calc(100% - 24px); padding: 10px 10px 10px 28px; border-radius: 999px; background: var(--gronn); color: var(--bunn); font-size: 16px; font-weight: 500; box-shadow: 0 10px 30px rgba(23, 49, 30, .25); }
+.bestilling[hidden] { display: none; }
+.bestilling b { font-weight: 700; }
+.bestilling button { padding: 12px 24px; border: 0; border-radius: 999px; background: var(--bunn); color: var(--blekk); font-weight: 600; font-size: 15px; white-space: nowrap; }
+
+@media (max-width: 1000px) {
+  .kort { grid-template-columns: 1fr 1fr; gap: 48px 24px; }
+}
+@media (max-width: 700px) {
+  body { font-size: 17px; }
+  .bredde { padding: 0 20px; }
+  .hode { padding-top: 20px; padding-bottom: 16px; }
+  .merke { font-size: 26px; }
+  .hode nav { gap: 4px 22px; font-size: 15px; }
+  .apning { padding-top: 48px; padding-bottom: 64px; }
+  .apning p { font-size: 18.5px; margin: 22px 0 28px; }
+  .slipptopp { padding-top: 30px; padding-bottom: 30px; }
+  .slipptopp dl { gap: 12px 28px; }
+  .kort { grid-template-columns: 1fr; gap: 44px; padding-bottom: 80px; }
+  .navn h3 { font-size: 34px; }
+  .seksjon { padding-top: 56px; padding-bottom: 68px; }
+  .bonder { grid-template-columns: 1fr 1fr; gap: 28px 16px; margin-top: 32px; }
+  .bonder h3 { font-size: 28px; }
+  .bonder .ledig { grid-column: 1 / -1; aspect-ratio: auto; padding: 24px; }
+  .to { grid-template-columns: 1fr; }
+  .bestilling { gap: 12px; padding-left: 20px; font-size: 14.5px; bottom: 12px; }
+  .bestilling button { padding: 11px 16px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="nb" data-v="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blomsterkollektivet — planter og blomster fra blomsterbønder</title>
+<meta name="description" content="En felles nettbutikk der blomsterbønder selger pluggplanter og blomster til hager i hele Norge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="varianter.js"></script>
+<script>
+  // Forslaget velges med ?v=a, b eller c. Settes før siden tegnes, så den ikke blinker.
+  const v = new URLSearchParams(location.search).get("v");
+  if (VARIANTER[v]) document.documentElement.dataset.v = v;
+  document.write(`<link rel="stylesheet" href="${FONTLENKE}">`);
+</script>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<!-- Runde 11, se docs/design.md. Marte 2026-12-16: landingssiden skal ha tre ting og ikke mer.
+     1. En topp som sier hva siden er: en felles side der blomsterbønder selger planter og blomster til hele Norge, store og små.
+     2. En seksjon med en plugg: hva det er, og hvorfor kjøpe det.
+     3. En liste med åpne og kommende dropp.
+     Tekstene er forslag. Bildene er plassholdere. -->
+<header class="bredde hode">
+  <a class="logo" href="#" data-logo></a>
+  <nav><a href="#plugg">Hva er en plugg?</a><a href="#dropp">Dropp</a></nav>
+</header>
+
+<main>
+<section class="bredde topp">
+  <div>
+    <h1 id="h1"></h1>
+    <div class="valg" data-hvis="a"><a class="knapp" href="#dropp">Se åpne dropp</a><a class="lenke" href="#plugg">Hva er en plugg?</a></div>
+  </div>
+  <div data-hvis="bc">
+    <p class="ingress">Blomsterkollektivet er en felles nettbutikk for blomsterbønder. Her selger vi pluggplanter og blomster til hager i hele Norge, store som små.</p>
+    <div class="valg"><a class="knapp" href="#dropp">Se åpne dropp</a><a class="lenke" href="#plugg">Hva er en plugg?</a></div>
+  </div>
+  <div class="bildeplass" id="bildeplass"></div>
+  <div class="plugger" id="plugger" aria-hidden="true"></div>
+</section>
+
+<section class="bredde seksjon plugg" id="plugg">
+  <figure><img src="../assets/plugg/rosett.webp" alt="En pluggplante med blader og rotklump"></figure>
+  <div>
+    <h2>Hva er en plugg?</h2>
+    <p class="ingress">En plugg er en ung plante med egen rotklump. Bonden har drevet den frem i brett. Du får den i posten og setter den rett i jorda når frosten er over.</p>
+    <ol>
+      <li><b>Du slipper forkultiveringen</b><span>Ingen såbrett, plantelys eller prikling i vinduskarmen.</span></li>
+      <li><b>Blomstene kommer tidligere</b><span>Planten har flere ukers forsprang på frø som sås ute.</span></li>
+      <li><b>Sorter som ikke finnes som frø</b><span>Noen sorter formeres med stiklinger, og selges bare som planter.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bredde seksjon dropp" id="dropp">
+  <h2>Åpne og kommende dropp</h2>
+  <p>Et dropp er et parti planter fra én bonde. Du forhåndsbestiller, og alt i droppet sendes samme uke.</p>
+  <ul>
+    <li><a class="rad" href="../ren/index.html#slipp">
+      <div class="mini"><img src="../assets/scoop/bonbon-french-vanilla-stilker.webp" alt=""></div>
+      <div><span class="status">Åpent nå</span><h3>Scoop</h3><p>Skabiosa med tette, runde blomster. 13 sorter.</p></div>
+      <dl><dt>Fra</dt><dd>Fjola · Blom i vase</dd><dt>Sendes</dt><dd>April 2027</dd><dt>Pris</dt><dd>75 kr per plugg</dd></dl>
+      <span class="knapp">Bestill</span>
+    </a></li>
+    <li class="rad">
+      <div class="mini"></div>
+      <div><span class="status kommer">Kommer</span><h3>Neste dropp</h3><p>Ikke bestemt ennå.</p></div>
+      <form class="epost" id="varsel"><input type="email" required placeholder="E-postadressen din" aria-label="E-postadresse" autocomplete="email"><button class="knapp">Si fra til meg</button></form>
+    </li>
+  </ul>
+  <p class="selger">Er du blomsterbonde og vil ha et dropp her? <a class="lenke" href="mailto:hei@blomsterkollektivet.no">Ta kontakt</a></p>
+</section>
+</main>
+
+<footer class="bredde bunn">
+  <span class="logo" data-logo></span>
+  <a href="mailto:hei@blomsterkollektivet.no">hei@blomsterkollektivet.no</a>
+</footer>
+
+<nav class="bytt" id="bytt" aria-label="Bytt forslag"></nav>
+
+<script>
+{
+  const id = document.documentElement.dataset.v;
+  const variant = VARIANTER[id];
+  document.querySelectorAll("[data-logo]").forEach(e => { e.innerHTML = variant.logo; e.setAttribute("aria-label", "Blomsterkollektivet"); });
+  document.getElementById("h1").textContent = variant.h1;
+  // I A står ingressen under overskriften i samme spalte. I B og C er den en egen blokk.
+  const egen = document.querySelector('[data-hvis="bc"]');
+  if (id === "a") { document.getElementById("h1").after(egen.querySelector(".ingress")); egen.remove(); }
+  else document.querySelector('[data-hvis="a"]').remove();
+  if (variant.bilde) document.getElementById("bildeplass").innerHTML = `<img class="bilde" src="../assets/${variant.bilde}" alt="${variant.alt}">`;
+  else document.getElementById("bildeplass").remove();
+  if (id === "b") document.getElementById("plugger").innerHTML = ["kimplante", "smalblad", "rosett", "fjaerblad", "flikblad", "tagget"].map(p => `<img src="../assets/plugg/${p}.webp" alt="">`).join("");
+  document.getElementById("bytt").innerHTML = Object.entries(VARIANTER).map(([k, x]) => `<a href="?v=${k}" ${k === id ? 'aria-current="page"' : ""}>${x.navn}</a>`).join("");
+  if (self !== top) document.getElementById("bytt").hidden = true; // skjules i forhåndsvisningen på oversikten
+  // Ingenting sendes noe sted i skissen.
+  document.getElementById("varsel").onsubmit = e => { e.preventDefault(); e.target.outerHTML = `<p class="epost">Takk. Vi sier fra når neste dropp er bestemt.</p>`; };
+}
+</script>
+</body>
+</html>

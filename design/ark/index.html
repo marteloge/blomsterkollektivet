@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blomsterkollektivet — pluggplanter fra blomsterbønder</title>
+<meta name="description" content="En felles nettbutikk der blomsterbønder slipper små partier med pluggplanter til snittblomsthagen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ark.css">
+</head>
+<body>
+
+<!-- Retning «Ark», se docs/design.md runde 7 og 8.
+     Fra Marte 2026-12-16: siden skal handle om pluggplanter generelt og ikke om Scoop, butikken skal ta lite plass fordi flere bønder
+     selger her, og den skal ikke se KI-laget ut. Første utgave med gamle plansjer var «litt flat». Det hun har likt best, er blomsterhodene.
+     Derfor bærer hodene siden nå: et bord med mange planteslag øverst, og Scoop stablet som kuler i slippet.
+     Ingen KI-bilder. Hodene er fotografier, frilagt. Ingen av dem er klarert, se design/assets/KILDER.md. Tekstene er forslag. -->
+<a class="varsel" href="../plukket/scoop.html">Første slipp er åpent for forhåndsbestilling: Scoop fra Fjola · Blom i vase <span aria-hidden="true">→</span></a>
+
+<header class="hode">
+  <a class="merke" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="#slipp">Slipp</a><a href="#slik">Slik fungerer det</a><a href="#bondene">Bøndene</a><a href="#for-bonder">For blomsterbønder</a></nav>
+</header>
+
+<main>
+<div class="bord" id="bord" aria-hidden="true"></div>
+
+<section class="apning">
+  <h1>Pluggplanter fra blomsterbønder</h1>
+  <p>Blomsterkollektivet er en felles nettbutikk der blomsterbønder slipper små partier med pluggplanter. Du forhåndsbestiller, og bonden sender når plantene er klare til å plantes ut.</p>
+  <div class="valg"><a class="knapp" href="#slipp">Se slippene</a><a class="tekstlenke" href="#for-bonder">Har du planter å slippe?</a></div>
+</section>
+
+<section class="bredde seksjon" id="slipp">
+  <header class="seksjonstopp">
+    <h2>Slipp</h2>
+    <p>Et slipp er et lite parti pluggplanter med én sendeuke. Hvert slipp har sin egen bonde, som pakker og sender.</p>
+  </header>
+  <a class="apent" href="../plukket/scoop.html">
+    <div class="kuler" id="kuler" aria-hidden="true"></div>
+    <div class="apenttekst">
+      <span class="etikett">Åpent for forhåndsbestilling</span>
+      <h3>Scoop</h3>
+      <p>Skabiosa som ser ut som iskremkuler: tette, runde blomster på lange stilker.</p>
+      <dl>
+        <div><dt>Fra</dt><dd>Fjola · Blom i vase</dd></div>
+        <div><dt>Sorter</dt><dd id="antall"></dd></div>
+        <div><dt>Pris</dt><dd id="pris"></dd></div>
+        <div><dt>Sendes</dt><dd>I april</dd></div>
+      </dl>
+      <span class="knapp">Se slippet</span>
+    </div>
+  </a>
+  <ol class="slippliste">
+    <li class="rad">
+      <div><span class="etikett">Neste slipp</span><h3>Ikke bestemt ennå</h3><p>Legg igjen e-postadressen, så sier vi fra.</p></div>
+      <form class="epost" id="varsel"><input type="email" required placeholder="E-postadressen din" aria-label="E-postadresse" autocomplete="email"><button class="knapp lys">Si fra til meg</button></form>
+    </li>
+    <li><a class="rad" href="#for-bonder">
+      <div><span class="etikett">Ledig</span><h3>Ditt slipp?</h3></div>
+      <p>For blomsterbønder med planter å slippe.</p>
+      <span class="tekstlenke sist">Les mer</span>
+    </a></li>
+  </ol>
+</section>
+
+<section class="bredde seksjon" id="slik">
+  <header class="seksjonstopp">
+    <h2>Slik fungerer det</h2>
+    <p>Plantene bestilles før de er klare. Da vet bonden hvor mange hun skal drive frem, og du er sikret de sortene du vil ha.</p>
+  </header>
+  <ol class="steg">
+    <li><img src="../assets/blomst/kornblomst.webp" alt=""><b>Du forhåndsbestiller</b><span>Velg planter fra et slipp som er åpent.</span></li>
+    <li><img src="../assets/blomst/ringblomst.webp" alt=""><b>Plantene dyrkes frem</b><span>De står hos gartneriet eller bonden til de er store nok.</span></li>
+    <li><img src="../assets/blomst/sensation.webp" alt=""><b>Bonden sender</b><span>Alt i slippet sendes samme uke. Du får beskjed når pakken er på vei.</span></li>
+    <li><img src="../assets/blomst/zinnia-queen.webp" alt=""><b>Du planter ut</b><span>Pluggene kan plantes ut når faren for frost er over.</span></li>
+  </ol>
+</section>
+
+<section class="bredde seksjon" id="bondene">
+  <header class="seksjonstopp">
+    <h2>Bøndene</h2>
+    <p>Hvert slipp står under bondens eget navn. Vi er to som har startet, og det er plass til flere.</p>
+  </header>
+  <div class="bonder" id="bonder"></div>
+</section>
+
+<section class="bredde seksjon forbonder" id="for-bonder">
+  <div>
+    <h2>Har du planter å slippe?</h2>
+    <p>Blomsterkollektivet er laget for flere enn oss. Driver du frem planter selv, eller vil du ta inn et parti sammen med andre, kan du ha ditt eget slipp her.</p>
+    <a class="knapp" id="kontakt">Ta kontakt</a>
+  </div>
+  <dl>
+    <div><dt>Ditt eget navn</dt><dd>Slippet står under ditt navn og ditt merke, ikke vårt.</dd></div>
+    <div><dt>Én ansvarlig bonde</dt><dd>Én bonde har slippet, tar imot betalingen og sender. Hun kan invitere med seg andre.</dd></div>
+    <div><dt>Solgt før du pakker</dt><dd>Slippet forhåndsbestilles, så du vet hva som er solgt før plantene er klare.</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer class="bunn">
+  <span class="merke">Blomsterkollektivet</span>
+  <nav><a href="#for-bonder">For blomsterbønder</a><a href="#">Vilkår</a><a href="#">Personvern</a><a id="epostlenke"></a></nav>
+</footer>
+
+<!-- plukket.js brukes bare for data: scoopSlipp, folk og KONTAKT. Rammen og fontvelgeren derfra er ikke i bruk her. -->
+<script src="../plukket/plukket.js"></script>
+<script>
+{
+  // Bordet øverst: hoder av mange planteslag, fra lyst via varmt og rødt til blått. [fil, bredde i % av bordet, midtpunkt i høyden i %, vridning].
+  // Hodene står jevnt fordelt bortover og ligger litt over hverandre. De ytterste går ut over kanten.
+  const BORD = [
+    ["scoop/focal-white", 13, 36, -8], ["blomst/purity", 12, 70, 10], ["scoop/banana", 12, 30, 6], ["blomst/ringblomst", 13.5, 66, -12],
+    ["blomst/solhatt", 11.5, 32, 14], ["blomst/zinnia-korall", 13, 70, -6], ["scoop/candy", 12.5, 34, 5], ["blomst/evighet", 12, 68, 12],
+    ["scoop/bonbon-french-vanilla", 14, 30, -5], ["blomst/sensation", 12.5, 68, 8], ["scoop/focal-popsicle", 13, 34, 7], ["blomst/zinnia-queen", 13.5, 70, -10],
+    ["scoop/raspberry-ripple", 12.5, 32, -6], ["blomst/asters-rod", 12.5, 68, 9], ["blomst/knautia", 11.5, 34, 12], ["scoop/red-velvet", 13, 70, -7],
+    ["scoop/sweet-cherry", 12.5, 30, 6], ["blomst/asters-lilla", 12.5, 68, -9], ["scoop/lavender", 13, 34, 5], ["blomst/fama", 12.5, 70, 11],
+    ["blomst/kornblomst", 12, 32, -10], ["blomst/nigella", 12.5, 68, 8], ["scoop/bonbon-sweetness", 13, 36, -6],
+  ];
+  const bord = document.getElementById("bord");
+  bord.innerHTML = BORD.map(([fil, s, y, r], i) => `<img src="../assets/${fil}.webp" alt="" style="--x:${(-2 + i * 104 / (BORD.length - 1)).toFixed(1)}%;--y:${y}%;--s:${s}%;--r:${r}deg" data-fart="${((i % 5) - 2) * .035}">`).join("");
+  // Hodene flytter seg litt i ulik fart når man ruller, så bordet får dybde. Slås av for dem som har bedt om mindre bevegelse.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const hoder = [...bord.children];
+    let venter = false;
+    addEventListener("scroll", () => {
+      if (venter) return;
+      venter = true;
+      requestAnimationFrame(() => { for (const h of hoder) h.style.setProperty("--flytt", `${(scrollY * h.dataset.fart).toFixed(1)}px`); venter = false; });
+    }, { passive: true });
+  }
+
+  // Scoop stablet som kuler: én øverst, så tre, fire og fem.
+  const rader = [["bonbon-french-vanilla"], ["focal-white", "banana", "marshmallow"], ["candy", "focal-popsicle", "hoop-strawberry", "bonbon-punch"], ["lavender", "bonbon-sweetness", "raspberry-ripple", "red-velvet", "sweet-cherry"]];
+  document.getElementById("kuler").innerHTML = rader.map(rad => `<div>${rad.map(id => `<img src="${scoopHode(id)}" alt="">`).join("")}</div>`).join("");
+  document.getElementById("antall").textContent = `${scoopSorter.length} sorter`;
+  document.getElementById("pris").textContent = `${scoopSlipp.pris} kr per plugg`;
+
+  document.getElementById("bonder").innerHTML = folk.map(f => `<figure>
+      <img src="../assets/folk/${f.id}.jpg" alt="${f.navn}" style="object-position:${f.fokus}">
+      <figcaption><h3>${f.navn}</h3><span class="etikett">${f.merke}</span><p>${f.om}</p><a class="tekstlenke" href="https://www.instagram.com/${f.insta}/" target="_blank" rel="noopener">@${f.insta}</a></figcaption>
+    </figure>`).join("") + `<a class="ledig" href="#for-bonder"><span class="etikett">Ledig</span><h3>Din gård?</h3><span class="tekstlenke">Les mer</span></a>`;
+  document.getElementById("kontakt").href = `mailto:${KONTAKT}?subject=${encodeURIComponent("Slipp i Blomsterkollektivet")}`;
+  const epost = document.getElementById("epostlenke");
+  epost.href = `mailto:${KONTAKT}`;
+  epost.textContent = KONTAKT;
+  // Ingenting sendes noe sted i skissen.
+  document.getElementById("varsel").onsubmit = e => { e.preventDefault(); e.target.outerHTML = `<p style="grid-column:2 / -1">Takk. Vi sier fra når neste slipp er bestemt.</p>`; };
+}
+</script>
+</body>
+</html>

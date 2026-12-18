@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurven — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plukket.css">
+</head>
+<body>
+
+<!-- Skisse av en idé, se docs/blomsterbonder.md. Én kurv, men frakt og betaling per slipp. -->
+<section class="wrap sidetopp">
+  <div>
+    <h1>Kurven</h1>
+  </div>
+  <p>Én kurv, delt etter slipp. Hvert slipp har sin egen frakt og sendedato, og betales for seg til bonden som har det.</p>
+</section>
+
+<section class="wrap" id="kurv"></section>
+
+<script src="plukket.js"></script>
+<script>
+ramme("kurv");
+const alle = hentBrett();
+const linjeFra = (sid, x) => ({
+  bilder: [...new Set(sorterI(sid, x))].slice(0, 4),
+  tekst: "pakke" in x ? `${ferdigePakker[sid][x.pakke].navn}, ${x.n} plugger` : navn(finn(x.id)),
+  under: "pakke" in x ? innholdTekst(sid, x) : undertekst(finn(x.id)),
+  pris: prisFor(sid, x),
+  n: pluggerI(x),
+  betalt: x.s === "bestilt",
+});
+const plugg = id => ({ bilder: [id], tekst: navn(finn(id)), under: undertekst(finn(id)), pris: finn(id).pris, n: 1, betalt: false });
+
+// Eksempeldata for skissen. Hvem som har hvert slipp, slippet fra en tredje bonde og fraktprisene er funnet på.
+// Aprilslippet viser det som faktisk ligger på brettet. Frø er skjult i første versjon, se docs/fro.md.
+const grupper = [
+  { tittel: "Aprilslippet", fra: "Marte og Fjola", selger: "Marte", naar: "Sendes uke 17", frakt: FRAKT, lenke: "brett.html?slipp=april", lenketekst: "Se brettet",
+    linjer: (alle.april || []).filter(x => x.s !== "plan").map(x => linjeFra("april", x)) },
+  { tittel: "Staudeslippet", fra: "Kari", selger: "Kari", naar: "Sendes uke 19", frakt: FRAKT, merke: "Eksempel på et slipp fra en annen bonde",
+    linjer: ["knautia", "fama", "fama"].map(plugg) },
+];
+const plan = (alle.mai || []).filter(x => x.s === "plan");
+
+const kurv = document.getElementById("kurv");
+function tegn() {
+  let iAlt = 0;
+  let betalinger = 0;
+  kurv.innerHTML = grupper.filter(g => g.linjer.length).map((g, i) => {
+    const nye = g.linjer.filter(l => !l.betalt);
+    const fraktBetalt = g.linjer.some(l => l.betalt);
+    const sum = nye.reduce((s, l) => s + l.pris, 0) + (nye.length && !fraktBetalt ? g.frakt : 0);
+    if (sum) { iAlt += sum; betalinger++; }
+    const linjer = [];
+    const antall = liste => liste.reduce((s, l) => s + l.n, 0);
+    const enhet = n => (n === 1 ? "plugg" : "plugger");
+    const betalte = antall(g.linjer) - antall(nye);
+    if (betalte) linjer.push([`${betalte} ${enhet(betalte)} betalt`, "", true]);
+    if (nye.length) linjer.push([`${antall(nye)} ${antall(nye) === 1 ? "ny" : "nye"} ${enhet(antall(nye))}`, `${nye.reduce((s, l) => s + l.pris, 0)} kr`]);
+    linjer.push([`Frakt for ${g.tittel.toLowerCase()}`, fraktBetalt ? "betalt" : `${g.frakt} kr`, fraktBetalt]);
+    return `<article class="kurvgruppe">
+      <div>
+        <span class="ui dus">${g.naar}${g.merke ? ` · ${g.merke}` : ""}</span>
+        <h2>${g.tittel}${g.fra ? ` <small>fra ${g.fra}</small>` : ""}</h2>
+        ${g.linjer.map(l => `<div class="pakkerad"><div class="knippe">${l.bilder.map(id => `<img src="${bilde(id)}" alt="">`).join("")}</div><div><b>${l.tekst}</b><small class="ui">${l.under}</small></div><div class="hoyre">${l.betalt ? `<span class="dus">betalt</span>` : `${l.pris} kr`}</div></div>`).join("")}
+        ${g.lenke ? `<a class="lenke" href="${g.lenke}">${g.lenketekst}</a>` : ""}
+      </div>
+      <aside>
+        <dl class="sum">${linjer.map(([a, b, dus]) => `<div class="${dus ? "dus" : ""}"><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+        <button class="knapp hel" data-gruppe="${i}" aria-disabled="${!sum}">${sum ? `Betal ${sum} kr${g.selger ? ` til ${g.selger}` : ""}` : "Ingenting nytt å betale"}</button>
+        <p class="lite">${sum ? (fraktBetalt ? "Frakten er betalt. Det nye legges på samme sending." : "Frakten betales én gang per slipp. Du kan legge til mer senere uten ny frakt.") : `Alt er betalt. ${g.naar}.`}</p>
+      </aside>
+    </article>`;
+  }).join("") + `<div class="kurvbunn">
+    <p><b>${iAlt ? `${iAlt} kr å betale, i ${betalinger} ${betalinger === 1 ? "betaling" : "betalinger"}` : "Alt i kurven er betalt"}</b>${betalinger > 1 ? "Hvert slipp betales for seg, fordi pengene går rett til bonden som har slippet." : ""}</p>
+    ${plan.length ? `<p class="dus">Planlagt, ikke i kurven: ${tell(plan).plan} plugger fra Maislippet. Slippet åpner 1. mars. <a class="lenke" href="brett.html?slipp=mai">Se planen</a></p>` : ""}
+  </div>`;
+}
+kurv.onclick = e => {
+  const valgt = e.target.closest("button[data-gruppe]");
+  if (!valgt || valgt.getAttribute("aria-disabled") === "true") return;
+  // I butikken åpner dette Vipps for akkurat dette slippet. Her merkes linjene bare som betalt.
+  for (const l of grupper.filter(g => g.linjer.length)[Number(valgt.dataset.gruppe)].linjer) l.betalt = true;
+  tegn();
+};
+tegn();
+</script>
+</body>
+</html>

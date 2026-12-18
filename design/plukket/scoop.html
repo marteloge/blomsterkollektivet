@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoop — første slipp i Blomsterkollektivet</title>
+<meta name="description" content="Scoop som pluggplanter: tretten sorter skabiosa til snittblomsthagen. Forhåndsbestill nå, sendes i april.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plukket.css">
+</head>
+<body>
+
+<!-- Scoop-slippet, første utgave 2026-12-16. Erstatter ventesiden (kommer.html) nå som vi går rett på forhåndsbestilling.
+     Sortene, prisen og rabattene ligger i scoopSlipp i plukket.js. Tekstene er forslag.
+     Ikke bestemt: sendeuke og om beløpet trekkes ved bestilling. Kassen er ikke tegnet. -->
+<section class="wrap sc-topp">
+  <div>
+    <span class="ui fs-merke">Første slipp · forhåndsbestilling</span>
+    <h1>Scoop</h1>
+    <p class="sc-ingress">Skabiosa som ser ut som iskremkuler: tette, runde blomster på lange stilker. Tretten sorter som pluggplanter, sendt i april.</p>
+  </div>
+  <dl class="ui sc-fakta">
+    <div><dt>Pris</dt><dd id="prislinje"></dd></div>
+    <div><dt>Pakker</dt><dd>3, 6 eller 12 plugger av samme sort</dd></div>
+    <div><dt>Sendes</dt><dd>I april</dd></div>
+    <div><dt>Frakt</dt><dd id="fraktlinje"></dd></div>
+    <div><dt>Fra</dt><dd>Fjola · Blom i vase</dd></div>
+  </dl>
+</section>
+
+<div class="wrap sc-sorter" id="sorter"></div>
+
+<!-- Pluggen er bildet Marte sendte 2026-12-11. Det er laget med ChatGPT og er ikke et foto av en av pluggene våre. -->
+<section class="wrap plugg">
+  <img src="../assets/scoop/plugg.webp" alt="En ung plante med rotklump">
+  <div>
+    <h2>Slik ser en plugg ut</h2>
+    <p>En plugg er en ung plante med egen rotklump. Den er liten når den kommer, og klar til å plantes ut.</p>
+    <dl class="ui">
+      <div><dt>Fra Nederland</dt><dd>Pluggene dyrkes frem i pluggbrett hos gartneriet.</dd></div>
+      <div><dt>I april</dt><dd>Da kommer plantene til oss. Vi pakker dem og sender dem videre samme uke.</dd></div>
+      <div><dt>Sterile planter</dt><dd>De setter ikke frø, og det er ikke lov å formere dem.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap sc-bestilling" id="bestilling"></section>
+
+<div class="onskelinje ui" id="linje" hidden></div>
+
+<script src="plukket.js"></script>
+<script>
+ramme("scoop", "for");
+// Alt står i en blokk, så navnene ikke kolliderer med plukket.js.
+{
+  // Hva kunden har valgt: sortens id og pakkestørrelsen. Ligger bare i minnet i skissen.
+  const valg = new Map();
+  // Eksempel på en sort som nesten er utsolgt. I butikken kommer dette fra lageret.
+  const faIgjen = new Set(["hoop-strawberry"]);
+  const kr = n => `${n.toLocaleString("nb-NO")} kr`;
+  const liste = document.getElementById("sorter");
+  const bestilling = document.getElementById("bestilling");
+  const linje = document.getElementById("linje");
+
+  document.getElementById("prislinje").textContent = `${scoopSlipp.pris} kr per plugg. 5 % rabatt på seks og 10 % på tolv.`;
+  document.getElementById("fraktlinje").textContent = `${scoopSlipp.frakt} kr per bestilling`;
+  liste.innerHTML = scoopSlipp.serier.map(serie => `<section class="sc-serie">
+    <header><h2>${serie.navn}</h2><span class="ui">${serie.om}</span></header>
+    <div class="sc-rutenett">${serie.sorter.map(s => `<article class="sc-kort" data-id="${s.id}">
+      ${faIgjen.has(s.id) ? `<span class="sc-merke">Få igjen</span>` : ""}
+      <img class="skygge" src="${scoopHode(s.id)}" alt="">
+      <h3>${s.navn}</h3><small class="ui">${s.farge}</small>
+      <div class="sc-valg" role="group" aria-label="Antall plugger av ${s.fulltNavn}">${STORRELSER.map(n => `<button type="button" data-n="${n}" aria-pressed="false"><b>${n}</b>${kr(scoopPakkepris(n))}</button>`).join("")}</div>
+    </article>`).join("")}</div>
+  </section>`).join("");
+
+  const valgte = () => scoopSorter.filter(s => valg.has(s.id)).map(s => ({ ...s, n: valg.get(s.id), pris: scoopPakkepris(valg.get(s.id)) }));
+  function tegn() {
+    const v = valgte();
+    const plugger = v.reduce((sum, s) => sum + s.n, 0);
+    const sum = v.reduce((sum, s) => sum + s.pris, 0);
+    for (const kort of liste.querySelectorAll(".sc-kort")) {
+      kort.classList.toggle("valgt", valg.has(kort.dataset.id));
+      for (const knapp of kort.querySelectorAll("button")) knapp.setAttribute("aria-pressed", valg.get(kort.dataset.id) === +knapp.dataset.n);
+    }
+    bestilling.innerHTML = `<div>
+        <h2>Bestillingen din</h2>
+        <p>${v.length ? "Alt sendes samlet i april, klart til å plantes ut." : "Velg en pakke på tre, seks eller tolv under sortene du vil ha."}</p>
+      </div>
+      <div>${v.length ? `<ul class="sc-linjer">${v.map(s => `<li><img src="${scoopHode(s.id)}" alt=""><span><b>${s.fulltNavn}</b><small class="ui">${s.n} plugger</small></span><span class="ui">${kr(s.pris)}</span></li>`).join("")}</ul>
+        <dl class="sc-sum ui">
+          <div><dt>${plugger} plugger</dt><dd>${kr(sum)}</dd></div>
+          <div><dt>Frakt</dt><dd>${kr(scoopSlipp.frakt)}</dd></div>
+          <div class="sc-tot"><dt>I alt</dt><dd>${kr(sum + scoopSlipp.frakt)}</dd></div>
+        </dl>
+        <a class="knapp" aria-disabled="true">Til kassen</a>
+        <p class="ui sc-smatt">Kassen er ikke tegnet ennå: adresse, frakt og betaling med Vipps.</p>` : `<p class="ui sc-tomt">Du har ikke valgt noe ennå. <a class="fs-lenke" href="#sorter">Se sortene</a></p>`}</div>`;
+    linje.hidden = !v.length || bestillingSynlig;
+    linje.innerHTML = `<span class="minikuler">${v.slice(-6).map(s => `<img src="${scoopHode(s.id)}" alt="">`).join("")}</span><span>${plugger} plugger · ${kr(sum)}</span><a class="knapp" href="#bestilling">Se bestillingen</a>`;
+  }
+  // Linjen nederst trengs bare så lenge bestillingen ikke er i syne.
+  let bestillingSynlig = false;
+  new IntersectionObserver(([e]) => { bestillingSynlig = e.isIntersecting; tegn(); }, { threshold: .15 }).observe(bestilling);
+
+  // Ett trykk velger pakken. Et trykk til på samme pakke tar den bort.
+  liste.onclick = e => {
+    const knapp = e.target.closest(".sc-valg button");
+    if (!knapp) return;
+    const id = knapp.closest(".sc-kort").dataset.id;
+    valg.get(id) === +knapp.dataset.n ? valg.delete(id) : valg.set(id, +knapp.dataset.n);
+    tegn();
+  };
+  tegn();
+}
+</script>
+</body>
+</html>

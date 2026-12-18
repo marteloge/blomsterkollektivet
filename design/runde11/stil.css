@@ -1,0 +1,135 @@
+/* Runde 11: én landingsside med tre seksjoner (hva siden er, hva en plugg er, åpne og kommende dropp),
+   i tre forslag til logo, skrift og farger. Alt som skiller forslagene, står i [data-v]-blokkene. */
+[data-v="a"] {
+  --bunn: #FAF8EE; --blekk: #17311E; --dus: #566552; --linje: #CDD2C0; --flate: #E6DFCF; --knapp: #1C4026; --knapptekst: #FAF8EE;
+  --tittel: "Instrument Serif", Georgia, serif; --tittelvekt: 400; --tittelspor: -.005em;
+  --tekst: "Manrope", system-ui, sans-serif;
+  --logofont: var(--tittel); --logovekt: 400; --logospor: 0; --logostr: 30px;
+  --rund: 28px; --knapprund: 999px; --h1: clamp(46px, 6.2vw, 92px);
+}
+[data-v="b"] {
+  --bunn: #F6F5F1; --blekk: #171714; --dus: #66655E; --linje: #D9D7CF; --flate: #EAE8E0; --knapp: #171714; --knapptekst: #F6F5F1;
+  --tittel: "Host Grotesk", system-ui, sans-serif; --tittelvekt: 500; --tittelspor: -.04em;
+  --tekst: "Host Grotesk", system-ui, sans-serif;
+  --logofont: var(--tittel); --logovekt: 600; --logospor: -.035em; --logostr: 24px;
+  --rund: 14px; --knapprund: 10px; --h1: clamp(44px, 6.8vw, 100px);
+}
+[data-v="c"] {
+  --bunn: #F4EFE7; --blekk: #2A2521; --dus: #70675D; --linje: #D9D0C2; --flate: #E5DDD0; --knapp: #3D5166; --knapptekst: #F4EFE7;
+  --tittel: "Hedvig Letters Serif", Georgia, serif; --tittelvekt: 400; --tittelspor: -.02em;
+  --tekst: "Hedvig Letters Sans", system-ui, sans-serif;
+  --logofont: var(--tittel); --logovekt: 400; --logospor: -.01em; --logostr: 23px;
+  --rund: 3px; --knapprund: 3px; --h1: clamp(42px, 5.6vw, 82px);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bunn); color: var(--blekk); font: 400 18px/1.6 var(--tekst); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--tittel); font-weight: var(--tittelvekt); letter-spacing: var(--tittelspor); line-height: 1.04; }
+ul, ol { list-style: none; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.bredde { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+.dus { color: var(--dus); }
+.lenke { border-bottom: 1px solid currentColor; padding-bottom: 1px; font-weight: 500; }
+.lenke:hover, .hode nav a:hover { color: var(--dus); }
+.knapp { display: inline-block; padding: 15px 28px; border: 0; border-radius: var(--knapprund); background: var(--knapp); color: var(--knapptekst); font-weight: 600; font-size: 16px; cursor: pointer; white-space: nowrap; }
+.knapp:hover { opacity: .86; }
+
+.logo { display: inline-block; font-family: var(--logofont); font-weight: var(--logovekt); letter-spacing: var(--logospor); font-size: var(--logostr); line-height: .95; }
+.hode { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 32px; padding-top: 26px; padding-bottom: 22px; }
+.hode nav { display: flex; flex-wrap: wrap; gap: 6px 32px; font-size: 16px; font-weight: 500; }
+
+/* toppen: hva siden er */
+.topp h1 { font-size: var(--h1); text-wrap: balance; }
+.topp .ingress { max-width: 560px; margin-top: 26px; font-size: 20px; color: var(--dus); }
+.topp .valg { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 30px; margin-top: 34px; }
+.topp .bilde { width: 100%; object-fit: cover; border-radius: var(--rund); }
+.topp .plugger { display: none; }
+/* A: tekst til venstre, stående bilde til høyre */
+[data-v="a"] .topp { display: grid; grid-template-columns: 1.15fr .85fr; gap: 70px; align-items: center; padding-top: 50px; padding-bottom: 100px; }
+[data-v="a"] .topp .bilde { aspect-ratio: 4 / 5; }
+/* B: midtstilt tekst, og plantene selv på rad under */
+[data-v="b"] .topp { padding-top: 90px; text-align: center; }
+[data-v="b"] .topp h1 { max-width: 1000px; margin: 0 auto; }
+[data-v="b"] .topp .ingress { margin-left: auto; margin-right: auto; }
+[data-v="b"] .topp .valg { justify-content: center; }
+[data-v="b"] .topp .plugger { display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 3vw, 44px); margin-top: 70px; border-bottom: 1px solid var(--linje); }
+[data-v="b"] .topp .plugger img { height: clamp(120px, 20vw, 290px); width: auto; min-width: 0; }
+/* C: overskrift og ingress på én linje, liggende bilde i full bredde under */
+[data-v="c"] .topp { display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px 70px; align-items: end; padding-top: 60px; padding-bottom: 100px; }
+[data-v="c"] .topp .ingress { margin-top: 0; }
+[data-v="c"] .topp .bildeplass { grid-column: 1 / -1; margin-top: 30px; }
+[data-v="c"] .topp .bilde { aspect-ratio: 21 / 9; }
+
+/* pluggen: hva det er og hvorfor */
+.seksjon { padding-top: 100px; padding-bottom: 110px; }
+.plugg { display: grid; grid-template-columns: .85fr 1.15fr; gap: 80px; align-items: center; }
+.plugg figure { display: flex; justify-content: center; align-items: flex-end; aspect-ratio: 4 / 5; padding: 9% 12% 0; border-radius: var(--rund); background: var(--flate); overflow: hidden; }
+.plugg figure img { max-height: 100%; width: auto; }
+.plugg h2, .dropp h2 { font-size: clamp(38px, 4.4vw, 62px); }
+.plugg .ingress { max-width: 540px; margin-top: 22px; font-size: 20px; }
+.plugg ol { margin-top: 38px; border-top: 1px solid var(--linje); max-width: 680px; }
+.plugg li { display: grid; grid-template-columns: 280px 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--linje); }
+.plugg li b { font-weight: 600; }
+.plugg li span { color: var(--dus); }
+
+/* droppene: ett dropp per rad */
+.dropp { border-top: 1px solid var(--linje); }
+.dropp > p { max-width: 560px; margin-top: 18px; color: var(--dus); }
+.dropp ul { margin-top: 48px; border-top: 1px solid var(--blekk); }
+.rad { display: grid; grid-template-columns: 130px 1.5fr 1.1fr auto; gap: 36px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--linje); }
+.rad .mini { display: flex; justify-content: center; align-items: flex-end; aspect-ratio: 1; padding-top: 10%; border-radius: calc(var(--rund) / 2); background: var(--flate); overflow: hidden; }
+.rad .mini img { height: 118%; width: auto; max-width: none; align-self: flex-start; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--knapp); }
+.status.kommer::before { background: none; border: 1px solid var(--dus); }
+.rad h3 { font-size: 36px; margin-top: 6px; }
+.rad h3 + p { margin-top: 4px; color: var(--dus); }
+.rad dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; font-size: 16px; }
+.rad dt { color: var(--dus); }
+.rad dd { font-weight: 500; }
+.epost { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 3 / -1; }
+.epost input { flex: 1 1 200px; min-width: 0; padding: 13px 16px; border: 1px solid var(--linje); border-radius: var(--knapprund); background: #fff; font-size: 16px; }
+.epost input::placeholder { color: var(--dus); }
+.selger { margin-top: 30px; color: var(--dus); }
+
+.bunn { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 32px; padding-top: 30px; padding-bottom: 90px; border-top: 1px solid var(--linje); font-size: 15px; color: var(--dus); }
+.bunn .logo { color: var(--blekk); font-size: calc(var(--logostr) * .8); }
+
+/* Verktøy i skissen, ikke en del av designet: bytt mellom forslagene. */
+.bytt { position: fixed; right: 14px; bottom: 14px; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #111; font: 600 13px system-ui, sans-serif; z-index: 9; }
+.bytt a { padding: 6px 12px; border-radius: 999px; color: #fff; }
+.bytt a[aria-current] { background: #fff; color: #111; }
+.bytt[hidden] { display: none; }
+
+/* Hedvig Letters finnes bare i én vekt. Da skilles det på farge og ikke på fet skrift. */
+[data-v="c"] :is(b, .knapp, .lenke, .status, .rad dd, .hode nav) { font-weight: 400; }
+
+@media (max-width: 900px) {
+  body { font-size: 17px; }
+  .bredde { padding: 0 20px; }
+  .hode { padding-top: 18px; padding-bottom: 14px; }
+  .hode nav { gap: 4px 22px; font-size: 15px; }
+  [data-v="a"] .topp, [data-v="c"] .topp { grid-template-columns: 1fr; gap: 0; padding-top: 34px; padding-bottom: 60px; }
+  [data-v="a"] .topp .bildeplass { margin-top: 44px; }
+  [data-v="c"] .topp .ingress { margin-top: 22px; }
+  [data-v="c"] .topp .bildeplass { margin-top: 40px; }
+  [data-v="c"] .topp .bilde { aspect-ratio: 4 / 3; }
+  [data-v="b"] .topp { padding-top: 44px; }
+  [data-v="b"] .topp .plugger { margin-top: 44px; }
+  .topp .ingress, .plugg .ingress { font-size: 18.5px; }
+  .seksjon { padding-top: 60px; padding-bottom: 68px; }
+  .plugg { grid-template-columns: 1fr; gap: 36px; }
+  .plugg figure { aspect-ratio: 1; }
+  .plugg li { grid-template-columns: 1fr; gap: 2px; padding: 16px 0; }
+  .dropp ul { margin-top: 30px; }
+  .rad { grid-template-columns: 84px 1fr; gap: 14px 18px; padding: 22px 0; }
+  .rad h3 { font-size: 30px; }
+  .rad dl, .rad .knapp, .epost { grid-column: 1 / -1; }
+  .rad .knapp { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

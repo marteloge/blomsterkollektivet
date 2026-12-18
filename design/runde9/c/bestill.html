@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bestill fra Fjolas slipp · Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+<link rel="icon" href="merke.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="hopp" href="#innhold">Hopp til innholdet</a>
+
+<header class="topp">
+  <div class="ramme">
+    <a class="merke" href="index.html" aria-label="Blomsterkollektivet, til forsiden">
+      <img src="merke.svg" width="28" height="28" alt="">
+      <span class="merke-tekst">Blomsterkollektivet</span>
+    </a>
+    <nav aria-label="Steg i bestillingen" style="min-width:0">
+      <ol class="steg-liste" id="steg">
+        <li data-steg="velg"><span>1</span><b>Velg</b></li>
+        <li data-steg="levering"><span>2</span><b>Levering</b></li>
+        <li data-steg="vipps"><span>3</span><b>Betal</b></li>
+        <li data-steg="kvittering"><span>4</span><b>Ferdig</b></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<p class="sr" aria-live="polite" id="lyd"></p>
+
+<main id="innhold">
+
+  <!-- ===== 1 Velg ===== -->
+  <div data-vy="velg">
+    <div class="ramme handel">
+      <div>
+    <div class="bestill-topp">
+      <p class="over">Slipp 01 · Scoop · åpent for forhåndsbestilling</p>
+      <h1 tabindex="-1">Ta plass i <em>Fjolas</em> brett.</h1>
+      <p class="ingress">Hver rute er én plugg i slippet. Velg sort og pakke, og se rutene bli dine. Plantene dyrkes fram nå og sendes samme uke i april 2027. Uka er ikke satt ennå.</p>
+      <div class="selger">
+        <img src="../../assets/folk/fjola.jpg" alt="" width="52" height="52">
+        <p><b>Fjola · Blom i vase</b><br>Blomstergård på Jæren. Hun pakker, sender og får betalingen.</p>
+      </div>
+    </div>
+        <div class="slipp-status">
+          <strong class="tall" id="status-tall">1664 plugger i slippet</strong>
+          <span id="status-din">Du har ikke valgt noe ennå.</span>
+        </div>
+        <p class="forklar" aria-hidden="true">
+          <span><i class="ledig"></i>Ledig plugg</span>
+          <span><i class="din"></i>Din plugg (i sortens farge)</span>
+          <span>Pakker: 3 for 225 kr · 6 for 427,50 kr · 12 for 810 kr</span>
+        </p>
+        <div id="sorter"></div>
+      </div>
+
+      <aside class="kurv" id="kurv" aria-labelledby="h-kurv">
+        <h2 id="h-kurv">Ditt brett</h2>
+        <p class="hvem">Fra <b>Fjola · Blom i vase</b>. Sendes april 2027.</p>
+        <div data-kurv></div>
+        <button class="knapp videre" type="button" data-til="levering">Videre til levering <span class="pil" aria-hidden="true">→</span></button>
+        <p class="notis">Du kan endre valgene helt til du betaler.</p>
+      </aside>
+    </div>
+
+    <div class="bunnlinje" id="bunnlinje" hidden>
+      <div class="info">
+        <b class="tall" id="bl-sum"></b>
+        <a href="#kurv">Se brettet ditt</a>
+      </div>
+      <button class="knapp" type="button" data-til="levering">Videre</button>
+    </div>
+  </div>
+
+  <!-- ===== 2 Levering ===== -->
+  <div data-vy="levering" hidden>
+    <div class="ramme bestill-topp">
+      <p class="over">Steg 2 av 4</p>
+      <h1 tabindex="-1">Hvor skal <em>plantene</em>?</h1>
+      <p class="ingress">Plantene sendes med posten i april 2027. Mobilnummeret bruker vi til Vipps.</p>
+    </div>
+    <div class="ramme to-kol">
+      <form class="skjema" id="skjema" novalidate>
+        <div class="felt">
+          <label for="f-navn">Navn</label>
+          <input id="f-navn" name="navn" autocomplete="name" required>
+        </div>
+        <div class="felt">
+          <label for="f-epost">E-post</label>
+          <input id="f-epost" name="epost" type="email" autocomplete="email" required>
+        </div>
+        <div class="felt">
+          <label for="f-mobil">Mobilnummer</label>
+          <input id="f-mobil" name="mobil" type="tel" inputmode="numeric" autocomplete="tel-national" required aria-describedby="h-mobil">
+          <p class="hjelp" id="h-mobil">8 siffer. Det samme nummeret som du bruker i Vipps.</p>
+        </div>
+        <div class="felt">
+          <label for="f-adresse">Adresse</label>
+          <input id="f-adresse" name="adresse" autocomplete="street-address" required>
+        </div>
+        <div class="par">
+          <div class="felt">
+            <label for="f-postnr">Postnummer</label>
+            <input id="f-postnr" name="postnr" inputmode="numeric" autocomplete="postal-code" required maxlength="4">
+          </div>
+          <div class="felt">
+            <label for="f-sted">Poststed</label>
+            <input id="f-sted" name="sted" autocomplete="address-level2" required>
+          </div>
+        </div>
+        <div class="felt">
+          <div class="avkryss">
+            <input id="f-beskyttet" name="beskyttet" type="checkbox" required>
+            <label for="f-beskyttet">Jeg vet at sortene er beskyttet, og at jeg ikke skal formere dem.</label>
+          </div>
+        </div>
+        <div class="knapper">
+          <button class="knapp" type="submit">Til betaling med Vipps <span class="pil" aria-hidden="true">→</span></button>
+          <button class="tilbake" type="button" data-til="velg">Tilbake og endre plugger</button>
+        </div>
+      </form>
+
+      <aside class="kurv" aria-labelledby="h-kurv2">
+        <h2 id="h-kurv2">Ditt brett</h2>
+        <p class="hvem">Fra <b>Fjola · Blom i vase</b>. Sendes april 2027.</p>
+        <div data-kurv data-les></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===== 3 Vipps (stand-in) ===== -->
+  <div data-vy="vipps" hidden>
+    <div class="vipps-flate">
+      <div class="telefon" id="telefon">
+        <span class="vipps-merke"><i aria-hidden="true"></i>Vipps</span>
+        <p class="proto">Her åpner Vipps seg. I prototypen skjer ingen betaling.</p>
+        <h1 tabindex="-1" class="sr">Betal med Vipps</h1>
+        <p class="til">Betaling til<b>Fjola · Blom i vase</b></p>
+        <p class="belop" id="v-belop"></p>
+        <p class="nr" id="v-nr"></p>
+        <button class="knapp godkjenn" type="button" id="godkjenn">Godkjenn betaling</button>
+        <button class="knapp avbryt" type="button" data-til="levering">Avbryt</button>
+        <div class="venter" role="status"><div class="spinn" aria-hidden="true"></div>Betaler …</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 4 Kvittering ===== -->
+  <div data-vy="kvittering" hidden>
+    <div class="ramme kvittering">
+      <span class="pinne"><span class="prikk" aria-hidden="true"></span>Forhåndsbestilt</span>
+      <h1 tabindex="-1">Plassen din i <em>Fjolas</em> brett er tatt.</h1>
+      <p class="ingress" id="kv-ingress"></p>
+      <div class="kv-grid">
+        <div>
+          <h2 class="over" style="line-height:1.5">Dine plugger</h2>
+          <ul class="pinner" id="kv-pinner"></ul>
+          <div class="dittbrett" id="kv-brett" style="margin-top:28px" role="img"></div>
+        </div>
+        <div class="neste">
+          <h2>Hva skjer nå</h2>
+          <ol>
+            <li>Fjola dyrker plantene fram til ferdige plugger.</li>
+            <li>Hele slippet sendes samme uke i april 2027. Uka er ikke satt ennå.</li>
+            <li>Du planter ut når frosten er over.</li>
+          </ol>
+          <div class="sum"><span>Betalt til Fjola</span><span class="tall" id="kv-sum"></span></div>
+          <p class="proto">Dette er en prototype. Ingenting er betalt eller sendt, og ingen har fått beskjed.</p>
+          <button class="knapp" type="button" id="ny">Start en ny bestilling</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="data.js"></script>
+<script src="bestill.js"></script>
+</body>
+</html>

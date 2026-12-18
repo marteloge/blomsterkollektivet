@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frø — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plukket.css">
+</head>
+<body>
+
+<!-- Skisse av en idé, se docs/fro.md. Frø går i vanlig handlekurv, ikke i slipp. -->
+<section class="wrap sidetopp">
+  <div>
+    <h1>Frø</h1>
+  </div>
+  <p>Plukk og miks. Små poser til deg som bare trenger litt, store til deg som sår mye. Frø sendes med en gang.</p>
+</section>
+
+<section class="wrap butikk">
+  <aside class="brett">
+    <h2>Kurven din</h2>
+    <span class="ui dus naar" id="naar"></span>
+    <div class="poser" id="poser"></div>
+    <dl class="sum" id="sum"></dl>
+    <a class="knapp hel" href="#" id="knapp"></a>
+    <p class="lite" id="lite"></p>
+  </aside>
+
+  <div class="liste">
+    <div class="liste-topp">
+      <h2>Plukk frø</h2>
+    </div>
+    <div class="filterlinje ui" id="filter"></div>
+    <div id="rader"></div>
+  </div>
+</section>
+
+<!-- Mer om en sort, uten å forlate siden. Åpnes fra listen og fra posene i kurven. -->
+<dialog class="info" id="info">
+  <button class="lukk" id="infoLukk" aria-label="Lukk">×</button>
+  <img class="skygge" id="infoBilde" alt="">
+  <div>
+    <span class="ui dus" id="infoArt"></span>
+    <h2 id="infoNavn" tabindex="-1" autofocus></h2>
+    <p class="latin" id="infoLatin"></p>
+    <p id="infoTekst"></p>
+    <dl class="fakta" id="infoFakta"></dl>
+    <div class="infovalg ui" id="infoValg"></div>
+    <a class="lenke" id="infoLenke">Se hele siden</a>
+  </div>
+</dialog>
+
+<script src="plukket.js"></script>
+<script>
+ramme("fro");
+// Plassholdere: priser, antall frø og pakkepris er ikke bestemt.
+const POSER = { liten: { navn: "Liten", fro: 15, pris: 35 }, stor: { navn: "Stor", fro: 60, pris: 59 } };
+const MIKS = { antall: 10, pris: 290 };
+// Scoop formeres med stiklinger og selges ikke som frø.
+const froSorter = sorter.filter(s => !s.serie).sort((a, b) => alfabetisk(finnArt(a.art), finnArt(b.art)));
+// Én linje per sort og størrelse, med antall.
+const kurv = [["kornblomst", "liten", 2], ["ringblomst", "liten", 1], ["purity", "liten", 1], ["nigella", "liten", 1], ["zinnia-korall", "stor", 1], ["sensation", "liten", 1]].map(([id, str, n]) => ({ id, str, n }));
+const antall = str => kurv.filter(x => x.str === str).reduce((sum, x) => sum + x.n, 0);
+const iKurv = (id, str) => kurv.find(x => x.id === id && x.str === str);
+let sist = null;
+
+// Endrer antallet av én pose. Null eller mindre tar den ut av kurven.
+function endre(id, str, delta) {
+  let linje = iKurv(id, str);
+  if (!linje) kurv.push((linje = { id, str, n: 0 }));
+  linje.n += delta;
+  if (linje.n <= 0) kurv.splice(kurv.indexOf(linje), 1);
+  sist = delta > 0 ? linje : null;
+  tegn();
+}
+
+const poser = document.getElementById("poser");
+function tegn() {
+  poser.innerHTML = kurv.length ? "" : `<p class="tomt">Kurven er tom. Plukk frø fra listen.</p>`;
+  kurv.forEach((x, i) => {
+    const sort = finn(x.id);
+    const pose = document.createElement("div");
+    pose.className = `pose ${x.str}` + (x === sist ? " sist" : "");
+    pose.style.setProperty("--r", `${((i * 37) % 7) - 3}deg`);
+    pose.innerHTML = `<button class="pose-apne" aria-label="Mer om ${navn(sort)}"><img src="${bilde(sort.id)}" alt=""><b>${kortNavn(sort)}</b><small>${x.n} × ${POSER[x.str].navn.toLowerCase()}</small></button>
+      <button class="pose-fjern" aria-label="Ta ${navn(sort)} ut av kurven">×</button>`;
+    pose.querySelector(".pose-apne").onclick = () => visInfo(sort);
+    pose.querySelector(".pose-fjern").onclick = () => endre(x.id, x.str, -x.n);
+    poser.append(pose);
+  });
+
+  const smaa = antall("liten");
+  const store = antall("stor");
+  const sett = Math.floor(smaa / MIKS.antall);
+  const smaaPris = sett * MIKS.pris + (smaa % MIKS.antall) * POSER.liten.pris;
+  const spart = smaa * POSER.liten.pris - smaaPris;
+  const igjen = MIKS.antall - (smaa % MIKS.antall);
+  const linjer = [];
+  if (smaa) linjer.push([`${smaa} ${smaa === 1 ? "liten pose" : "små poser"}`, `${smaaPris} kr`]);
+  if (store) linjer.push([`${store} ${store === 1 ? "stor pose" : "store poser"}`, `${store * POSER.stor.pris} kr`]);
+  if (spart) linjer.push(["Plukk og miks", `−${spart} kr`, true]);
+  if (!linjer.length) linjer.push(["Ingen poser ennå", "", true]);
+  document.getElementById("sum").innerHTML = linjer.map(([a, b, dus]) => `<div class="${dus ? "dus" : ""}"><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  document.getElementById("naar").textContent = smaa % MIKS.antall === 0 && smaa ? `${smaa} små poser. Pakkeprisen er med.` : `${smaa % MIKS.antall} av ${MIKS.antall} små poser. ${igjen} til, så koster ti ${MIKS.pris} kr.`;
+  const knapp = document.getElementById("knapp");
+  knapp.setAttribute("aria-disabled", String(!kurv.length));
+  knapp.textContent = kurv.length ? `Til kassen · ${smaaPris + store * POSER.stor.pris} kr` : "Kurven er tom";
+  document.getElementById("lite").textContent = `${MIKS.antall} små poser for ${MIKS.pris} kr. Bland som du vil.`;
+  if (info.open) tegnInfoValg();
+}
+
+// Infovinduet
+const info = document.getElementById("info");
+let infoSort = null;
+function tegnInfoValg() {
+  document.getElementById("infoValg").innerHTML = Object.entries(POSER).map(([str, p]) => {
+    const n = iKurv(infoSort.id, str)?.n || 0;
+    return `<div class="infolinje"><span><b>${p.navn} pose</b>${p.fro} frø · ${p.pris} kr</span>
+      <span class="teller"><button data-str="${str}" data-d="-1" aria-label="Én færre ${p.navn.toLowerCase()} pose" ${n ? "" : "disabled"}>−</button><span>${n}</span><button data-str="${str}" data-d="1" aria-label="Én til ${p.navn.toLowerCase()} pose">+</button></span></div>`;
+  }).join("");
+}
+function visInfo(sort) {
+  infoSort = sort;
+  const art = finnArt(sort.art);
+  const sett = (id, tekst) => (document.getElementById(id).textContent = tekst);
+  document.getElementById("infoBilde").src = bilde(sort.id);
+  sett("infoArt", `${art.norsk} · ${art.levetid}`);
+  sett("infoNavn", navn(sort));
+  sett("infoLatin", art.latin);
+  sett("infoTekst", `${sort.tekst} ${art.om}`);
+  document.getElementById("infoFakta").innerHTML = [["Farge", sort.farge], ["Høyde", art.hoyde], ["Planteavstand", art.avstand]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  document.getElementById("infoLenke").href = sortSide(sort);
+  tegnInfoValg();
+  info.showModal();
+}
+document.getElementById("infoValg").onclick = e => {
+  const valgt = e.target.closest("button");
+  if (valgt) endre(infoSort.id, valgt.dataset.str, Number(valgt.dataset.d));
+};
+document.getElementById("infoLukk").onclick = () => info.close();
+info.onclick = e => { if (e.target === info) info.close(); }; // klikk utenfor lukker
+
+// Høyden hentes fra arten. «Passer til» er funnet på for skissen og må fylles inn av noen som dyrker.
+const hoydeklasse = art => { const topp = Number(art.hoyde.match(/(\d+) cm/)[1]); return topp <= 60 ? "lav" : topp <= 90 ? "middels" : "hoy"; };
+const PASSER = {
+  "centaurea-cyanus": ["lett", "direkte", "bier"],
+  "calendula-officinalis": ["lett", "direkte", "bier"],
+  "nigella-damascena": ["direkte", "torking"],
+  "cosmos-bipinnatus": ["lett", "bier"],
+  "zinnia-elegans": [],
+  "xerochrysum-bracteatum": ["torking"],
+  "rudbeckia-hirta": ["bier"],
+  "callistephus-chinensis": [],
+  "knautia-macedonica": ["bier"],
+  "scabiosa-caucasica": ["bier"],
+};
+const rader = document.getElementById("rader");
+for (const levetid of ["ettårig", "flerårig"]) {
+  const gruppe = froSorter.filter(x => finnArt(x.art).levetid === levetid);
+  if (!gruppe.length) continue;
+  rader.insertAdjacentHTML("beforeend", `<h3 class="gruppe"><b>${levetid === "ettårig" ? "Ettårige" : "Flerårige"}</b>${levetid === "ettårig" ? "blomstrer i år" : "kommer igjen år etter år"}</h3>`);
+  for (const sort of gruppe) {
+    const rad = document.createElement("div");
+    rad.className = "rad frorad";
+    const art = finnArt(sort.art);
+    rad.dataset.tone = sort.tone;
+    rad.dataset.levetid = art.levetid;
+    rad.dataset.hoyde = hoydeklasse(art);
+    rad.dataset.passer = (PASSER[art.id] || []).join(" ");
+    rad.innerHTML = `<button class="vis" aria-label="Mer om ${navn(sort)}"><img class="skygge" src="${bilde(sort.id)}" alt=""></button>
+      <button class="vis navn">${navn(sort)}<small>${sort.farge} · ${finnArt(sort.art).hoyde} høy</small><small class="om">${finnArt(sort.art).om}</small></button>
+      <span class="kjop ui">${Object.entries(POSER).map(([str, p]) => `<div><span class="str">${p.navn} <span>· ${p.fro} frø</span></span><span class="pris">${p.pris} kr</span><button class="legg" data-str="${str}" aria-label="Legg ${navn(sort)}, ${p.navn.toLowerCase()} pose, i kurven">+</button></div>`).join("")}</span>`;
+    for (const vis of rad.querySelectorAll(".vis")) vis.onclick = () => visInfo(sort);
+    rad.querySelector(".kjop").onclick = e => {
+      const valgt = e.target.closest("button");
+      if (valgt) endre(sort.id, valgt.dataset.str, 1);
+    };
+    rader.append(rad);
+  }
+}
+
+filterlinje(document.getElementById("filter"), rader, [
+  { id: "tone", navn: "Farge", valg: toner.filter(([t]) => t && froSorter.some(x => x.tone === t)) },
+  { id: "levetid", navn: "Levetid", valg: [["ettårig", "Ettårig"], ["flerårig", "Flerårig"]] },
+  { id: "hoyde", navn: "Høyde", valg: [["lav", "Under 60 cm"], ["middels", "60 til 90 cm"], ["hoy", "Over 90 cm"]] },
+  { id: "passer", navn: "Passer til", valg: [["lett", "Lett å lykkes med"], ["direkte", "Kan sås rett ute"], ["bier", "Bier og humler"], ["torking", "Tørking"]] },
+]);
+tegn();
+</script>
+</body>
+</html>

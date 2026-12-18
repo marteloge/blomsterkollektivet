@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blomsterkollektivet — planter og blomster fra blomsterbønder</title>
+<meta name="description" content="En felles nettbutikk der blomsterbønder selger pluggplanter og blomster til hager i hele Norge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<!-- Retning «Blåtrykk», se docs/design.md runde 12.
+     Tegningene er Martes, fra mappen blaatrykk i Downloads 2026-12-17. Hver blomst er skilt ut i sin egen fil i design/assets/blaatrykk/blomster/.
+     Skrift (Gloock og Manrope) og farger er valgt av Marte i lekepanelet 2026-12-17. Trykket er blått.
+     Tekstene er forslag. Pluggbildene er laget i ChatGPT.
+     Funnet på for å vise designet: fristen på Scoop, hele droppet «Sommerblomster», og taggene. -->
+<div class="toppen" id="toppen">
+<div class="fast" id="fast">
+  <div class="lag" aria-hidden="true">
+    <div class="stykke venstre"><span class="blomst b-blad-1"></span><span class="blomst b-kosmos"></span><span class="blomst b-blad-2"></span><span class="blomst b-knopp"></span><span class="blomst b-skabiosa"></span></div>
+    <div class="stykke topp"><span class="blomst b-erteblomst"></span></div>
+    <div class="stykke hoyre"><span class="blomst b-revebjelle"></span><span class="blomst b-valmue"></span><span class="blomst b-kosmos-2"></span><span class="blomst b-saks"></span></div>
+    <!-- Vises bare på smale, høye skjermer, der feltet over de to stykkene ellers står tomt (se blaatrykk.css). -->
+    <div class="stykke hoyt">
+      <span class="blomst b-georgine-hode"></span><span class="blomst b-ranunkel"></span><span class="blomst b-tulipan"></span>
+      <span class="blomst b-pion feltet"></span><span class="blomst b-ranunkel-hode feltet"></span><span class="blomst b-aster-hode svaert"></span>
+    </div>
+  </div>
+  <header class="hode">
+    <a class="logo" href="#">Blomsterkollektivet</a>
+    <nav><a href="#plugg">Pluggplanter</a><a href="#dropp" data-hopp>Dropp</a></nav>
+  </header>
+  <section class="midt">
+    <div>
+      <h1>Planter og blomster fra blomsterbønder</h1>
+      <p>En felles nettbutikk der blomsterbønder selger pluggplanter og blomster til hager i hele Norge, store som små.</p>
+      <div class="valg"><a class="knapp" href="#dropp" data-hopp>Se åpne dropp</a><a class="lenke" href="#plugg">Hva er en plugg?</a></div>
+    </div>
+  </section>
+</div>
+</div>
+
+<main>
+<section class="plugg" id="plugg" aria-label="Om pluggplanter">
+  <div class="scene" data-overgang="sent">
+    <ol class="pluggrad" id="pluggrad">
+      <li>
+        <figure class="motiv">
+          <img class="foto" src="../assets/blaatrykk/plugg/01.webp" alt="Liten plugg med synlige røtter under jordklumpen">
+          <span class="strek"></span>
+          <svg class="dekor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(70 12)"><path pathLength="1" stroke-dasharray="1 1" d="M113 301 C108 332 79 319 76 347 S48 360 40 379"/><path pathLength="1" stroke-dasharray="1 1" d="M76 348 Q64 346 60 336"/><path pathLength="1" stroke-dasharray="1 1" d="M93 325 Q86 322 82 313"/><path pathLength="1" stroke-dasharray="1 1" d="M172 303 C182 326 203 322 202 343 S228 365 224 380"/><path pathLength="1" stroke-dasharray="1 1" d="M202 341 Q218 341 222 330"/><path pathLength="1" stroke-dasharray="1 1" d="M191 325 Q201 323 203 314"/><path pathLength="1" stroke-dasharray="1 1" d="M128 365 Q147 380 141 406"/><path pathLength="1" stroke-dasharray="1 1" d="M141 393 Q153 398 160 393"/><path pathLength="1" stroke-dasharray="1 1" d="M-40 271 Q-26 317 50 308"/><path pathLength="1" stroke-dasharray="1 1" d="M34 299 L52 308 38 320"/></g></svg>
+        </figure>
+        <b>En ung plante med egen rotklump</b><span>Det er en plugg. Bonden har drevet den frem i brett.</span>
+      </li>
+      <li>
+        <figure class="motiv">
+          <img class="foto" src="../assets/blaatrykk/plugg/02.webp" alt="Plugg med brede blader over en tegnet plantegrop">
+          <span class="strek"></span>
+          <svg class="dekor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+            <g id="spade">
+              <path d="M310 330 Q312 312 341 275 C347 267 352 280 360 275 L371 258 Q369 254 375 249 C383 239 394 207 407 203 C418 199 429 208 424 220 C419 232 398 241 390 255 Q390 265 383 266 L374 281 Q370 288 384 291 Q392 293 386 300 L365 320"/>
+              <path d="M371 258 Q379 257 383 266 M374 251 Q384 249 390 258 M409 215 c5 -8 12 -2 5 3 c-4 3 -8 0 -5 -3Z" stroke-width="2.3"/>
+              <path fill="currentColor" stroke="none" d="M391 239 Q413 225 420 212 Q419 224 391 239 M355 280 Q337 305 326 314 Q346 288 348 283Z M366 286 Q351 295 340 314 Q354 301 366 286 M376 296 Q372 305 360 312Z M371 260 Q357 283 354 287 Q364 280 371 260"/>
+            </g>
+            <g id="jord">
+              <path d="M12 339 Q28 337 40 338 Q44 331 55 333 C58 323 68 321 75 325 Q80 312 93 317 C103 302 119 315 120 323 Q133 320 138 335 Q145 335 149 352 C158 388 164 395 210 397 C264 401 282 390 290 360 Q294 334 307 334 Q317 325 329 328 C331 318 339 315 348 319 C352 307 367 309 372 322 Q384 321 390 332 Q400 329 405 337 Q414 338 429 338"/>
+              <path stroke-width="2.1" d="M75 325 Q82 328 83 332 M93 317 Q98 318 99 322 M348 319 Q352 321 353 324 M358 333 q8 -10 16 0Z M100 336 q9 -13 18 -1Z M58 346 q4 -7 9 0 Z M308 351 q5 -8 10 -1Z"/>
+              <path stroke="none" fill="currentColor" d="M12 339 Q46 336 72 339 Q32 341 12 339 M127 339 Q145 337 145 354 Q138 340 127 339 M140 359 Q145 377 158 389 Q142 379 140 359 M158 395 Q171 406 205 405 Q177 402 158 395 M231 407 Q263 401 277 395 Q267 405 231 407 M287 385 Q299 372 301 352 Q304 374 287 385 M373 339 Q393 334 423 338Z M86 359 q7 -6 11 1 q-8 3 -11 -1 M329 367 q4 -8 9 -4 q-1 4 -9 4 M377 349 q3 -5 7 0Z"/>
+            </g>
+          </svg>
+        </figure>
+        <b>Rett i jorda</b><span>Du får den i posten og planter den ut når frosten er over.</span>
+      </li>
+      <li>
+        <figure class="motiv">
+          <img class="foto" src="../assets/blaatrykk/plugg/03.webp" alt="Grønn plugg omgitt av små tegnede blomster">
+          <span class="strek"></span>
+          <span class="blom blom-1"></span><span class="blom blom-2"></span><span class="blom blom-3"></span>
+        </figure>
+        <b>Blomstrer tidligere</b><span>Planten har flere ukers forsprang på frø som sås ute.</span>
+      </li>
+    </ol>
+    <a class="knapp" href="#dropp">Se kommende dropp</a>
+  </div>
+</section>
+
+<section class="dropp" id="dropp">
+  <div class="bredde" data-overgang>
+    <h2>Åpne og kommende dropp</h2>
+    <p>Et dropp er et parti planter fra én bonde. Du forhåndsbestiller, og alt du bestiller i et dropp, sendes i samme forsendelse.</p>
+    <ul class="droppliste" id="droppliste"></ul>
+    <div class="varsle" data-vis>
+      <p>Vil du ha beskjed når et nytt dropp åpner?</p>
+      <form class="epost" id="varsel"><input type="email" required placeholder="E-postadressen din" aria-label="E-postadresse" autocomplete="email"><button class="knapp">Si fra til meg</button></form>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="slutt" id="slutt">
+  <!-- Blomstereng langs bunnen av siden: enkeltblomstene fra tegningene, høyest ytterst og lavere inn mot midten, der bunnteksten står.
+       --x er avstanden fra venstre kant (fra høyre for .h), --h er høyden i andel av engen. --xm og --hm gjelder på mobil, og .bred vises bare på bred skjerm.
+       Blomstene står ved siden av hverandre uten å gå oppå hverandre, og .speil snur annenhver så de ikke vender samme vei. -->
+  <div class="eng" aria-hidden="true">
+    <span class="blomst b-lovemunn" style="--x:1%;--h:100%;--ar:52/150;--xm:1%;--hm:100%;--i:0"></span>
+    <span class="blomst b-revebjelle bred speil" style="--x:10.5%;--h:72%;--ar:74/150;--i:1"></span>
+    <span class="blomst b-kosmos" style="--x:20%;--h:50%;--ar:110/150;--xm:19%;--hm:62%;--i:2"></span>
+    <span class="blomst b-skabiosa" style="--x:30.5%;--h:30%;--ar:152/150;--xm:42%;--hm:30%;--i:3"></span>
+    <span class="blomst b-valmue h speil" style="--x:1%;--h:84%;--ar:98/150;--xm:1%;--hm:78%;--i:0"></span>
+    <span class="blomst b-kosmos-2 h" style="--x:17.5%;--h:50%;--ar:116/150;--xm:26%;--hm:40%;--i:1"></span>
+    <span class="blomst b-matrem h bred speil" style="--x:29.5%;--h:28%;--ar:158/150;--i:2"></span>
+  </div>
+  <div data-overgang>
+    <section class="bredde tekst">
+      <h2 data-vis>Er du blomsterbonde og vil ha et dropp her?</h2>
+      <p data-vis style="--i:1">Blomsterkollektivet er laget for flere enn oss. Droppet står under ditt eget navn.</p>
+      <a class="knapp" data-vis style="--i:2" href="mailto:hei@blomsterkollektivet.no?subject=Dropp%20i%20Blomsterkollektivet">Ta kontakt</a>
+    </section>
+    <footer class="bunn">
+      <span class="logo">Blomsterkollektivet</span>
+      <a href="mailto:hei@blomsterkollektivet.no">hei@blomsterkollektivet.no</a>
+    </footer>
+  </div>
+</div>
+
+<script>
+{
+  const DAG = 864e5;
+  const omDager = n => new Date(Date.now() + n * DAG);
+  const dato = d => d.toLocaleDateString("nb-NO", { day: "numeric", month: "long" });
+  const dagerTil = d => Math.max(0, Math.ceil((d - Date.now()) / DAG));
+
+  // DROPPENE. Bonden fyller ut navn, en kort tekst, tagger, levering, sendetid og frist.
+  // Scoop er et ekte dropp, men fristen er funnet på. «Sommerblomster» er et eksempel og finnes ikke.
+  // Datoene regnes fra i dag, så skissen alltid viser et dropp som haster og ett som ikke har åpnet.
+  const BONDER = {
+    fjola: { merke: "Blom i vase", hvem: "Fjola, Jæren", bilde: "fjola.jpg", fokus: "66% 46%", zoom: 3.2 },
+    marte: { merke: "Blomster i Byen", hvem: "Marte, Stavanger", bilde: "marte.jpg", fokus: "47% 32%", zoom: 1.7 },
+  };
+  const DROPP = [
+    { navn: "Scoop", bonde: "fjola", frist: omDager(12), sendes: "April 2027", lenke: "dropp.html", per: 5,
+      tekst: "Skabiosa med tette, runde blomster på lange stilker. Tretten sorter, fra hvitt til nesten svart.",
+      tagger: ["Ettårige", "Snittblomster"], levering: ["Sendes i Norge"],
+      hoder: [["focal-white", "White", "Focal Scoop · hvit"], ["banana", "Banana", "Scoop · lys gul"], ["bonbon-french-vanilla", "French Vanilla", "Bon Bon Scoop · hvit med rosa skjær"], ["marshmallow", "Marshmallow", "Scoop · rosa og hvit"], ["candy", "Candy", "Scoop · rosa"],
+        ["focal-popsicle", "Popsicle", "Focal Scoop · sterk rosa"], ["hoop-strawberry", "Strawberry", "Hoop Scoop · rosa og hvit"], ["bonbon-punch", "Punch", "Bon Bon Scoop · rosa og hvit"], ["raspberry-ripple", "Raspberry Ripple", "Scoop · klar rød"], ["red-velvet", "Red Velvet", "Scoop · mørk lilla"],
+        ["sweet-cherry", "Sweet Cherry", "Scoop · mørk lilla"], ["lavender", "Lavender", "Scoop · pastell lavendel"], ["bonbon-sweetness", "Sweetness", "Bon Bon Scoop · lys lavendel"]].map(([h, ...om]) => [`blaatrykk/hoder/${h}`, ...om]) },
+    { navn: "Sommerblomster", bonde: "marte", apner: omDager(46), sendes: "Mai 2027", lenke: "#dropp", per: 4,
+      tekst: "Kosmos, zinnia, kornblomst og andre sommerblomster til å klippe av hele sesongen.",
+      tagger: ["Ettårige", "Snittblomster"], levering: ["Sendes i Norge", "Lokal henting"],
+      hoder: [["purity", "Kosmos", "hvit"], ["ringblomst", "Ringblomst", "oransje"], ["zinnia-korall", "Zinnia", "korall"], ["sensation", "Kosmos", "rosa"], ["zinnia-queen", "Zinnia", "rød og lime"], ["evighet", "Evighetsblomst", "rosa"], ["kornblomst", "Kornblomst", "blå"], ["nigella", "Jomfru i det grønne", "lys blå"]].map(([h, ...om]) => [`blaatrykk/hoder/${h}`, ...om]) },
+  ];
+  document.getElementById("droppliste").innerHTML = DROPP.map((d, i) => {
+    const b = BONDER[d.bonde];
+    const igjen = d.frist ? dagerTil(d.frist) : null, til = d.apner ? dagerTil(d.apner) : null;
+    // Merkelappen sier hvor mye det haster.
+    const lapp = d.apner ? `Åpner om ${til} dager` : igjen === null ? "Åpent nå" : `${igjen} ${igjen === 1 ? "dag" : "dager"} igjen å bestille`;
+    const nar = d.apner ? `<span><i>Åpner</i><b>${dato(d.apner)}</b></span>` : d.frist ? `<span><i>Bestill innen</i><b>${dato(d.frist)}</b></span>` : "";
+    // Hold over en blomst (eller trykk på den) for å se hva den heter. Lenken øverst til høyre går til droppet (nederst på mobil).
+    return `<li data-vis style="--i:${i}"><article class="droppkort">
+      <div class="hoder" style="--per:${d.per}">${d.hoder.map(([fil, hva, mer]) => `<button type="button" class="hodeknapp" aria-label="${hva}, ${mer}"><img src="../assets/${fil}.webp" alt="" loading="lazy"><span class="navn"><b>${hva}</b>${mer}</span></button>`).join("")}<span class="merkelapp">${lapp}</span></div>
+      <div class="kortinfo">
+        <div class="kortopp"><div class="bonde"><span class="portrett"><img src="../assets/folk/${b.bilde}" alt="" style="--fokus:${b.fokus};--zoom:${b.zoom}"></span><span><b>${b.merke}</b>${b.hvem}</span></div>
+          <a class="tildropp" href="${d.lenke}"><span>${d.apner ? "Se droppet" : "Gå til droppet"}</span><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M0 8h30M23 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+        <h3>${d.navn}</h3>
+        <p class="omdropp">${d.tekst}</p>
+        <ul class="tagger">${d.tagger.map(t => `<li>${t}</li>`).join("")}${d.levering.map(t => `<li class="levering">${t}</li>`).join("")}</ul>
+        <div class="nar">${nar}<span><i>Sendes</i><b>${d.sendes}</b></span></div>
+      </div>
+    </article></li>`;
+  }).join("");
+  // Navnet på en blomst skyves inn hvis det ellers ville gått ut over kanten av skjermen.
+  const skyvInn = e => {
+    const k = e.target.closest?.(".hodeknapp");
+    if (!k) return;
+    const s = k.querySelector(".navn"), kant = 10;
+    const maal = () => {
+      const r = s.getBoundingClientRect(), fra = parseFloat(s.style.getPropertyValue("--skyv")) || 0;
+      s.style.setProperty("--skyv", `${Math.round(fra + (r.left < kant ? kant - r.left : r.right > innerWidth - kant ? innerWidth - kant - r.right : 0))}px`);
+    };
+    s.style.setProperty("--skyv", "0px");
+    maal();
+    setTimeout(maal, 300); // en gang til når blomsten har løftet seg ferdig
+  };
+  document.getElementById("droppliste").addEventListener("mouseover", skyvInn);
+  document.getElementById("droppliste").addEventListener("focusin", skyvInn);
+
+  // PLUGGEN. Tre plugger på rad. Hver starter som blå strektegning og blir til foto nedenfra og opp mens man ruller.
+  // Så tegnes røttene, spaden graver og pluggen senkes i gropen, og tre blomster åpner seg etter tur. Ruller man opp, går alt baklengs.
+  // Tegninger, bilder og bevegelser er fra Martes «Blomsterkollektivet-v5» (assets/blaatrykk/plugg/).
+  const rot = document.documentElement, toppen = document.getElementById("toppen"), plugg = document.getElementById("plugg");
+  const fast = document.getElementById("fast"), scene = plugg.querySelector(".scene"), pluggkort = [...document.querySelectorAll("#pluggrad li")];
+  const klem = v => Math.max(0, Math.min(1, v));
+  const mykt = v => { v = klem(v); return v * v * (3 - 2 * v); };
+  const rolig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const festes = matchMedia("(min-width: 901px) and (min-height: 680px)"); // samme grense som i stilarket: her står raden fast
+  const rotter = [...pluggkort[0].querySelectorAll(".dekor path")], jord = document.getElementById("jord"), spade = document.getElementById("spade");
+  const knopper = [...pluggkort[2].querySelectorAll(".blom")];
+  const ROTSTART = [.35, .51, .48, .38, .57, .49, .58, .75, .65, .83]; // når hver rotstrek begynner å tegnes
+  // mal er hvor langt man har rullet gjennom den festede seksjonen (0–1). vist følger etter med litt treghet, så det glir også med musehjul.
+  let mal = 0, vist = null, glir = false;
+  // Forløpet spilles én gang. Et kort som er spilt ferdig, blir stående som foto, også når man ruller opp igjen.
+  const ferdig = pluggkort.map(() => false);
+  let spilt = false;
+  const tegnPlugger = () => {
+    if (spilt) return;
+    const vh = innerHeight, festet = festes.matches;
+    pluggkort.forEach((k, i) => {
+      const topp = k.getBoundingClientRect().top;
+      // t er kortets egen tidslinje, 0–1. Festet: de tre starter på 0, 29 og 58 % av rullingen. Ellers: etter hvor kortet står i vinduet.
+      // Uten festing starter den når kortet er midt i vinduet (demoen starter ved 79 %, men da er tegningen ferdig byttet før den er kommet til syne).
+      let t = festet ? (vist - .29 * i) / .37 : (vh * .55 - topp) / (vh * .5);
+      if (t >= 1) ferdig[i] = true;
+      if (ferdig[i]) t = 1;
+      const fram = mykt(t / .67);
+      k.style.setProperty("--kom", ferdig[i] ? "1" : mykt((vh - topp) / (vh * .43) - .09 * i).toFixed(3));
+      k.style.setProperty("--strek", `${(106 - 112 * fram).toFixed(2)}%`);
+      k.style.setProperty("--foto", `${((106 - 112 * fram - 2.72727) * 1.1).toFixed(2)}%`);
+      if (i === 0) {
+        rotter.forEach((p, j) => { const u = mykt((t - ROTSTART[j]) / .17); p.style.strokeDashoffset = 1 - u; p.style.opacity = klem(12 * u); });
+      } else if (i === 1) {
+        const grav = mykt((t - .28) / .48), sett = mykt((t - .5) / .43);
+        jord.style.clipPath = `inset(0 0 0 ${(100 - 100 * grav).toFixed(2)}%)`;
+        spade.style.opacity = klem(grav * 3);
+        spade.style.transform = `translate(${14 * (1 - grav)}px, ${-42 * (1 - grav)}px) rotate(${16 * (1 - grav) - 8 * Math.sin(Math.PI * grav)}deg)`;
+        k.style.setProperty("--senk", `${(-26 * (1 - sett) * mykt(t / .26)).toFixed(2)}px`);
+      } else {
+        const enhet = k.firstElementChild.offsetWidth / 440; // tegningen er laget i en rute på 440
+        knopper.forEach((b, j) => {
+          const u = klem((t - .36 - .14 * j) / .32);
+          b.style.opacity = klem(u * 4);
+          b.style.translate = `0 ${((1 - u) * 75 * enhet).toFixed(1)}px`;
+          b.style.scale = 1 + 2.38 * (u - 1) ** 3 + 1.38 * (u - 1) ** 2; // spretter litt over full størrelse før den faller til ro
+          b.style.setProperty("--vri", `${(j === 1 ? 1 : -1) * 32 * (1 - u)}deg`);
+        });
+      }
+    });
+    if (ferdig.every(Boolean)) {
+      // Alle tre er spilt. Seksjonen blir én skjerm høy og festes ikke mer, så man slipper å rulle gjennom den igjen.
+      // Rullingen flyttes like langt som raden flytter seg, så ingenting hopper på skjermen.
+      spilt = true;
+      const for_ = scene.getBoundingClientRect().top;
+      plugg.classList.add("spilt");
+      const flyttet = scene.getBoundingClientRect().top - for_;
+      if (flyttet) scrollBy({ top: flyttet, behavior: "instant" });
+      // Nettleseren kan igjen holde innholdet i ro selv når noe over endrer høyde.
+      requestAnimationFrame(() => requestAnimationFrame(() => { rot.style.overflowAnchor = ""; }));
+    }
+  };
+  if (!rolig) {
+    rot.classList.add("fester"); // toppen står fast mot skjermen mens blomstene faller ut
+    rot.style.overflowAnchor = "none"; // til pluggene er spilt: da krymper seksjonen, og rullingen flyttes for hånd (se tegnPlugger)
+    const overganger = [...document.querySelectorAll("[data-overgang]")];
+    let venter = false;
+    const glid = () => {
+      vist += (mal - vist) * .16;
+      if (Math.abs(mal - vist) < .0005) vist = mal;
+      tegnPlugger();
+      if (vist !== mal && !spilt) requestAnimationFrame(glid); else glir = false;
+    };
+    const oppdater = () => {
+      venter = false;
+      const vh = innerHeight;
+      // Toppen: --rull går fra 0 til 1 mens man ruller forbi den. Stilarket bruker tallet til å la blomstene vike én og én.
+      // Innholdet i toppen står fast mot skjermen. Blomstene er falt helt ut når tre firedeler av toppen er rullet forbi.
+      const rull = klem(scrollY / (toppen.offsetHeight * .75));
+      toppen.style.setProperty("--rull", rull.toFixed(3));
+      fast.classList.toggle("ute", rull >= 1);
+      fast.classList.toggle("falmet", rull > .4); // teksten er usynlig, så lenkene i den skal ikke kunne trykkes
+      // Pluggene: hvor langt man har rullet gjennom seksjonen mens raden står fast.
+      if (!spilt) {
+        const r = plugg.getBoundingClientRect();
+        mal = klem(-r.top / Math.max(1, r.height - scene.offsetHeight));
+        if (vist === null || !festes.matches) vist = mal;
+        tegnPlugger();
+        if (!glir && vist !== mal) { glir = true; requestAnimationFrame(glid); }
+      }
+      // Overganger: hver seksjon toner inn mens den kommer opp, og ut mens den forlater bildet.
+      for (const e of overganger) {
+        const s = e.parentElement.getBoundingClientRect();
+        // Pluggseksjonen venter («sent») til blomstene i toppen er på vei ut, så de to ikke ligger oppå hverandre.
+        // En seksjon er helt inne når toppen er kommet 60 % opp i vinduet. Den siste kommer ikke så langt på en høy skjerm, så der er den helt inne når siden er rullet til bunns.
+        const igjen = rot.scrollHeight - scrollY - s.top; // fra seksjonens topp til sidens slutt
+        e.style.setProperty("--inn", (e.dataset.overgang === "sent" ? klem((vh * .55 - s.top) / (vh * .45)) : klem((vh - s.top) / Math.max(1, Math.min(vh * .6, igjen - 1)))).toFixed(3));
+        e.style.setProperty("--ut", klem((vh * .55 - s.bottom) / (vh * .45)).toFixed(3));
+      }
+    };
+    addEventListener("scroll", () => { if (!venter) { venter = true; requestAnimationFrame(oppdater); } }, { passive: true });
+    addEventListener("resize", oppdater);
+    oppdater();
+
+    // Lenker til noe nedenfor pluggene (og sider som lastes med en slik adresse): forløpet regnes som spilt før nettleseren ruller.
+    // Ellers ruller den gjennom den festede strekningen, og rullingen blir avbrutt når seksjonen krymper underveis.
+    const nedenfor = id => { const e = id && document.getElementById(id); return !!e && !plugg.contains(e) && !!(plugg.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING); };
+    const fullfor = () => { if (!spilt) { ferdig.fill(true); tegnPlugger(); } };
+    document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a && nedenfor(a.getAttribute("href").slice(1))) fullfor(); }, true);
+    if (nedenfor(location.hash.slice(1))) fullfor();
+  }
+
+  // Lenkene i toppen går rett til droppene, uten å rulle gjennom pluggseksjonen på veien.
+  // Siden toner kort ut, hopper, og toner inn igjen.
+  document.querySelectorAll("[data-hopp]").forEach(a => a.addEventListener("click", e => {
+    const dit = document.querySelector(a.getAttribute("href"));
+    if (!dit) return;
+    e.preventDefault();
+    const hopp = () => { vist = null; scrollTo({ top: dit.getBoundingClientRect().top + scrollY, behavior: "instant" }); history.replaceState(null, "", a.getAttribute("href")); };
+    if (rolig) return hopp();
+    rot.classList.add("hopper");
+    setTimeout(() => { hopp(); rot.classList.remove("hopper"); }, 220);
+  }));
+
+  // Overskriften i toppen står i en smal spalte mellom tegningene. Er det lengste ordet for bredt i den valgte skriften, krympes den til det får plass.
+  const h1 = document.querySelector(".midt h1");
+  const tilpass = () => { h1.style.fontSize = ""; let s = parseFloat(getComputedStyle(h1).fontSize); while (h1.scrollWidth > h1.clientWidth + 1 && s > 26) { s -= 1; h1.style.fontSize = `${s}px`; } };
+  window.tilpassTittel = tilpass; // lekepanelet kaller den når skriften byttes
+  addEventListener("resize", tilpass);
+  document.fonts.addEventListener("loadingdone", tilpass);
+  document.fonts.ready.then(tilpass);
+
+  // Kort og tekst toner inn første gang de kommer til syne.
+  const ser = new IntersectionObserver(treff => treff.forEach(t => { if (t.isIntersecting) { t.target.classList.add("inne"); ser.unobserve(t.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll("[data-vis], #slutt").forEach(e => ser.observe(e));
+
+  // Ingenting sendes noe sted i skissen.
+  document.getElementById("varsel").onsubmit = e => { e.preventDefault(); e.target.outerHTML = `<p class="epost">Takk. Vi sier fra når neste dropp åpner.</p>`; };
+}
+</script>
+<!-- Lekepanel for skrift og farger. Et verktøy i skissen, ikke en del av designet. Fjern linjen for å ta det bort. -->
+<script src="lek.js"></script>
+</body>
+</html>

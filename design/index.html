@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designretninger — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Instrument+Sans:wght@400;500&family=Jost:wght@300;400&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #222; font: 400 15px/1.55 system-ui, -apple-system, sans-serif; }
+a { color: inherit; }
+main { max-width: 1280px; margin: 0 auto; padding: 48px 28px 96px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 6px; }
+.lead { max-width: 720px; color: #555; margin: 0 0 8px; }
+.warn { display: inline-block; background: #FFF6D6; border-radius: 6px; padding: 6px 10px; font-size: 13px; margin: 8px 0 36px; }
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.ny { display: grid; grid-template-columns: 3fr 2fr; border: 1px solid #1c1c1c; border-radius: 10px; overflow: hidden; margin-bottom: 56px; }
+.ny .shot { height: auto; min-height: 470px; border-bottom: 0; border-right: 1px solid #e4e4e4; }
+.ny .shot iframe { position: absolute; left: 0; top: 0; width: 1365px; height: 1400px; transform: scale(.548); }
+.eldre { font-size: 18px; font-weight: 600; margin: 0 0 16px; }
+@media (max-width: 980px) { .ny { grid-template-columns: 1fr; } .ny .shot { min-height: 0; border-right: 0; border-bottom: 1px solid #e4e4e4; } .ny .shot iframe { width: 320%; height: 320%; transform: scale(.3125); } }
+.dir { border: 1px solid #e4e4e4; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.shot { display: block; height: 300px; overflow: hidden; border-bottom: 1px solid #e4e4e4; position: relative; }
+.shot iframe { width: 1280px; height: 960px; border: 0; transform: scale(.3125); transform-origin: 0 0; pointer-events: none; }
+.body { padding: 22px 22px 26px; flex: 1; display: flex; flex-direction: column; }
+.num { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #888; }
+h2 { font-size: 20px; margin: 2px 0 8px; }
+.body p { margin: 0 0 16px; color: #444; }
+h3 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #888; margin: 14px 0 8px; font-weight: 600; }
+.pal { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.pal div { aspect-ratio: 1; border-radius: 4px; border: 1px solid rgba(0,0,0,.07); }
+.hex { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; font: 10px ui-monospace, monospace; color: #777; margin-top: 4px; }
+.spec { border: 1px solid #eee; border-radius: 6px; padding: 14px 16px; }
+.spec small { display: block; font: 11px system-ui, sans-serif; color: #888; letter-spacing: 0; text-transform: none; margin-top: 8px; }
+ul { margin: 0 0 18px; padding-left: 18px; color: #444; }
+.open { margin-top: auto; display: block; text-align: center; background: #1c1c1c; color: #fff; text-decoration: none; padding: 12px; border-radius: 6px; font-weight: 500; }
+@media (max-width: 980px) { .cols { grid-template-columns: 1fr; } .shot { height: auto; aspect-ratio: 4 / 3; } .shot iframe { width: 320%; height: 320%; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Blomsterkollektivet — designretninger</h1>
+  <p class="lead">Plukket er retningen vi jobber videre med. Den er nå flere sider bygget rundt slipp. De tre første retningene ligger under.</p>
+  <span class="warn">Bilder, tekster, priser, datoer og plantefakta er plassholdere. Blomstene er frilagt fra Wikimedia Commons og er ikke Scoop-sortene.</span>
+
+  <section class="ny">
+    <a class="shot" href="plukket/index.html"><iframe src="plukket/index.html" loading="lazy" title="Plukket"></iframe></a>
+    <div class="body">
+      <span class="num">Retning 4 · runde 3</span>
+      <h2>Plukket</h2>
+      <p>Frilagte blomster på papir. Butikken er bygget rundt slipp: hvert slipp har sine plugger og sin sendedato, og pakken er åpen til pakkingen starter.</p>
+      <h3>Sider</h3>
+      <ul>
+        <li><a href="plukket/index.html">Forside</a></li>
+        <li><a href="plukket/slipp.html">Slipp</a>: hva som er sluppet og hva som kommer</li>
+        <li><a href="plukket/brett.html?slipp=april">Aprilslippet</a>: ferdige pakker eller enkeltplugger</li>
+        <li><a href="plukket/brett.html?slipp=mai">Maislippet</a>: planlegg før det åpner</li>
+        <li><a href="plukket/blomst.html">Blomster</a>: alt ordnet etter art</li>
+        <li><a href="plukket/art.html?id=scabiosa-atropurpurea">Én art</a>: alle sortene, dyrkeråd, QR</li>
+        <li><a href="plukket/sort.html?id=kornblomst">Én sort</a>: siden QR-koden på pluggen peker til</li>
+        <li><a href="plukket/kommer.html">Ventesiden</a>: skisse av siden før første slipp, med påmelding og ønsker</li>
+        <li><a href="plukket/kurv.html">Kurven</a>: skisse av én kurv med frakt og betaling per slipp</li>
+        <li>Skjult i første versjon, det lenkes ikke til dem fra butikken: <a href="plukket/fro.html">Frø</a>, <a href="plukket/bonde.html">Bonden</a> (snitt) og <a href="plukket/foresporsel.html">Forespørselen</a> (snitt)</li>
+        <li><a href="plukket/fonter.html">Fontprøver</a>: ni fontvalg side om side, to av dem med Allo</li>
+        <li><a href="plukket/logo.html?font=allo">Logo</a>: åtte forsøk på logo i Allo</li>
+      </ul>
+      <h3>Farger</h3>
+      <div class="pal"><div style="background:#F5F1E8"></div><div style="background:#E9DFCB"></div><div style="background:#DAD2C3"></div><div style="background:#8A8175"></div><div style="background:#6B2138"></div><div style="background:#26221E"></div></div>
+      <div class="hex"><span>F5F1E8</span><span>E9DFCB</span><span>DAD2C3</span><span>8A8175</span><span>6B2138</span><span>26221E</span></div>
+      <h3>Typografi</h3>
+      <div class="spec" style="background:#F5F1E8;color:#26221E">
+        <div style="font:400 30px/1.05 'Sorts Mill Goudy',serif">Plugger i april, <i>buketter i juli</i></div>
+        <small>Sorts Mill Goudy + Schibsted Grotesk (små etiketter)</small>
+      </div>
+      <a class="open" href="plukket/index.html">Åpne Plukket →</a>
+    </div>
+  </section>
+
+  <p class="eldre">Runde 1</p>
+
+  <div class="cols">
+    <section class="dir">
+      <a class="shot" href="1-herbarium.html"><iframe src="1-herbarium.html" loading="lazy" title="Herbarium"></iframe></a>
+      <div class="body">
+        <span class="num">Retning 1</span>
+        <h2>Herbarium</h2>
+        <p>Romantisk og klassisk, som en botanisk plansje. Sperret serif i versaler, varm brun tekst og én tung terrakottaflate. Nærmest Aesme og Alma Proust.</p>
+        <h3>Farger</h3>
+        <div class="pal"><div style="background:#FBF8F2"></div><div style="background:#EFE7DA"></div><div style="background:#C8A49B"></div><div style="background:#8C947D"></div><div style="background:#6F463A"></div><div style="background:#3F2A22"></div></div>
+        <div class="hex"><span>FBF8F2</span><span>EFE7DA</span><span>C8A49B</span><span>8C947D</span><span>6F463A</span><span>3F2A22</span></div>
+        <h3>Typografi</h3>
+        <div class="spec" style="background:#FBF8F2;color:#3F2A22">
+          <div style="font:300 24px/1.2 'Cormorant Garamond',serif;letter-spacing:.14em;text-transform:uppercase">Blackberry Scoop</div>
+          <div style="font:italic 400 18px 'Cormorant Garamond',serif;color:#6F463A">Scabiosa atropurpurea</div>
+          <small>Cormorant Garamond + Instrument Sans (etiketter)</small>
+        </div>
+        <h3>Passer hvis</h3>
+        <ul><li>Dere vil ha et håndverkspreg og et rolig tempo</li><li>Bildene er myke og dempede</li></ul>
+        <a class="open" href="1-herbarium.html">Åpne Herbarium →</a>
+      </div>
+    </section>
+
+    <section class="dir">
+      <a class="shot" href="2-lysning.html"><iframe src="2-lysning.html" loading="lazy" title="Lysning"></iframe></a>
+      <div class="body">
+        <span class="num">Retning 2</span>
+        <h2>Lysning</h2>
+        <p>Stram nordisk minimalisme. Én lett grotesk, kalkhvitt og havre, tynne linjer og kvadratiske bilder kant i kant. Nærmest Zetas, New Botanic og Botania.</p>
+        <h3>Farger</h3>
+        <div class="pal"><div style="background:#FAF8F4"></div><div style="background:#F0EADC"></div><div style="background:#DEDAD0"></div><div style="background:#8B877E"></div><div style="background:#56614A"></div><div style="background:#1E1E1C"></div></div>
+        <div class="hex"><span>FAF8F4</span><span>F0EADC</span><span>DEDAD0</span><span>8B877E</span><span>56614A</span><span>1E1E1C</span></div>
+        <h3>Typografi</h3>
+        <div class="spec" style="background:#FAF8F4;color:#1E1E1C">
+          <div style="font:300 24px/1.2 Jost,sans-serif">Skabiosa ‘Blackberry Scoop’</div>
+          <div style="font:400 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8B877E;margin-top:4px">Scabiosa atropurpurea</div>
+          <small>Jost i lett og normal vekt</small>
+        </div>
+        <h3>Passer hvis</h3>
+        <ul><li>Bildene skal bære alt, designet skal forsvinne</li><li>Sortimentet vokser og trenger filtre og oversikt</li></ul>
+        <a class="open" href="2-lysning.html">Åpne Lysning →</a>
+      </div>
+    </section>
+
+    <section class="dir">
+      <a class="shot" href="3-fargekart.html"><iframe src="3-fargekart.html" loading="lazy" title="Fargekart"></iframe></a>
+      <div class="body">
+        <span class="num">Retning 3</span>
+        <h2>Fargekart</h2>
+        <p>Moderne og leken. Fargene hentes fra blomstene (bjørnebær, marshmallow, lavendel, kokos), hver sort får sin egen flate. Stor serif, runde former. Spiller på is-navnene i Scoop-serien.</p>
+        <h3>Farger</h3>
+        <div class="pal"><div style="background:#F7F2E8"></div><div style="background:#F0D4CF"></div><div style="background:#CDC4E3"></div><div style="background:#F1DE9C"></div><div style="background:#2E4A3B"></div><div style="background:#4A1C33"></div></div>
+        <div class="hex"><span>F7F2E8</span><span>F0D4CF</span><span>CDC4E3</span><span>F1DE9C</span><span>2E4A3B</span><span>4A1C33</span></div>
+        <h3>Typografi</h3>
+        <div class="spec" style="background:#F0D4CF;color:#4A1C33">
+          <div style="font:400 30px/1.05 'Instrument Serif',serif">Blackberry <i>Scoop</i></div>
+          <div style="font:500 12px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">Scabiosa atropurpurea</div>
+          <small>Instrument Serif + DM Sans</small>
+        </div>
+        <h3>Passer hvis</h3>
+        <ul><li>Dere vil skille dere ut og bygge en tydelig merkevare</li><li>Farge er hovedinngangen til sortimentet</li></ul>
+        <a class="open" href="3-fargekart.html">Åpne Fargekart →</a>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forespørsel — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plukket.css">
+</head>
+<body>
+
+<!-- Skisse av en idé, se docs/stilker.md. En forespørsel er en dialog: begge kan endre og sende endringen,
+     og det er avtalt når begge har godtatt samme versjon. -->
+<section class="wrap sidetopp">
+  <div>
+    <span class="ui dus sti"><a href="bonde.html" id="tilbake"></a></span>
+    <h1>Forespørsel</h1>
+  </div>
+  <p id="ingress"></p>
+</section>
+
+<section class="wrap dialogside">
+  <div class="dialog">
+    <div class="liste-topp">
+      <h2>Dialog</h2>
+      <div class="filter ui" id="rolle" aria-label="Se siden som"></div>
+    </div>
+    <div class="meldinger" id="meldinger"></div>
+    <form class="skriv ui" id="skriv">
+      <input id="tekst" placeholder="Skriv en melding" aria-label="Melding" autocomplete="off">
+      <button class="knapp lys">Send</button>
+    </form>
+    <div class="epost" id="epost"></div>
+  </div>
+
+  <aside class="avtale">
+    <h2>Forespørselen</h2>
+    <div class="godtatt ui" id="godtatt"></div>
+    <div id="linjer"></div>
+    <dl class="sum" id="sum"></dl>
+    <p class="ui oppsummering" id="oppsummering"></p>
+    <button class="knapp hel" id="knapp"></button>
+    <p class="lite" id="lite"></p>
+    <p class="lite"><button class="lenke" id="angre" hidden>Angre endringene</button> <button class="lenke" id="nullstill">Start eksempelet på nytt</button></p>
+  </aside>
+</section>
+
+<script src="plukket.js"></script>
+<script>
+ramme("");
+const roller = { butikk: "butikk", bonde: snittbonde.navn };
+let rolle = localStorage.getItem("bk-rolle") in roller ? localStorage.getItem("bk-rolle") : "butikk";
+let f = hentForesporsel();
+// Endringer som ikke er sendt ennå, per part. De ligger bare her til «Send endring».
+const kladd = { butikk: null, bonde: null };
+document.getElementById("tilbake").textContent = `${snittbonde.navn}, ${snittbonde.sted}`;
+document.getElementById("ingress").textContent = `Til ${snittbonde.navn}, for uke ${NAA.uke}. Begge kan endre og sende endringen. Når begge har godtatt samme versjon, er avtalen bindende, og ${snittbonde.navn} sender faktura etterpå.`;
+
+const hvem = r => (r === "bonde" ? snittbonde.navn : "Butikken");
+const annen = r => (r === "bonde" ? "butikk" : "bonde");
+const enhetTekst = (enhet, n) => (enhet === "bunt" ? (n === 1 ? "bunt" : "bunter") : n === 1 ? "stilk" : "stilker");
+const mengde = l => `${l.n} ${enhetTekst(l.enhet, l.n)}`;
+const noekkel = l => `${l.id}/${l.s}`;
+const sumAv = linjer => linjer.reduce((sum, l) => sum + linjePris(l), 0);
+const viste = () => kladd[rolle] || f.linjer;
+// Hva som skiller kladden fra siste sendte versjon, som tekst.
+function forskjell(nye) {
+  const ut = [];
+  for (const gammel of f.linjer) {
+    const ny = nye.find(l => noekkel(l) === noekkel(gammel));
+    const sort = navn(finn(gammel.id));
+    if (!ny) ut.push(`${sort}: tatt bort`);
+    else if (ny.n !== gammel.n || ny.enhet !== gammel.enhet) ut.push(`${sort}: ${gammel.enhet === ny.enhet ? gammel.n : mengde(gammel)} til ${mengde(ny)}`);
+  }
+  return ut;
+}
+const usendt = () => (f.status === "sendt" && kladd[rolle] ? forskjell(kladd[rolle]) : []);
+function lagre() { lagreForesporsel(f); tegn(); }
+
+function tegn() {
+  const avtalt = f.status === "avtalt";
+  const endringer = usendt();
+  document.getElementById("rolle").innerHTML = `<span class="dus">Se som</span>` + Object.entries(roller).map(([id, tekst]) => `<button data-rolle="${id}" class="${rolle === id ? "on" : ""}">${tekst}</button>`).join("");
+  document.getElementById("meldinger").innerHTML = f.meldinger.length
+    ? f.meldinger.map(m => m.fra === "system" ? `<p class="system ui">${m.tekst}</p>` : `<div class="melding ${m.fra === rolle ? "min" : ""}"><span class="ui dus">${hvem(m.fra)}</span><p>${m.tekst}</p></div>`).join("")
+    : `<p class="tomt">Ingen meldinger ennå.</p>`;
+
+  // Hvem som har godtatt siste versjon. Den som sendte den, har godtatt ved å sende.
+  const har = r => avtalt || f.sendtAv === r;
+  document.getElementById("godtatt").innerHTML = f.status === "utkast" ? `<span>Ikke sendt ennå</span>`
+    : ["butikk", "bonde"].map(r => `<span class="${har(r) ? "ja" : ""}">${hvem(r)}: ${har(r) ? "godtatt" : "ikke godtatt ennå"}</span>`).join("") + `<span class="dus">versjon ${f.versjon}</span>`;
+
+  const linjer = viste();
+  document.getElementById("linjer").innerHTML = linjer.length ? linjer.map((l, i) => {
+    const x = finnSnitt(l.id);
+    const sendt = f.linjer.find(g => noekkel(g) === noekkel(l));
+    const ny = f.status === "sendt" && sendt && (sendt.n !== l.n || sendt.enhet !== l.enhet);
+    return `<div class="avtalelinje ${ny ? "usendt" : ""}">
+      <img class="skygge" src="${bilde(l.id)}" alt="">
+      <div class="hva"><b>${navn(finn(l.id))}</b><small class="ui">${x.priser.length > 1 ? `${sorteringNavn(l.s)} · ` : ""}${x.priser[l.s][l.enhet === "bunt" ? 1 : 0]} kr per ${l.enhet}${ny ? ` · <span class="endring">var ${mengde(sendt)}, ikke sendt</span>` : ""}</small></div>
+      <div class="hvor ui">
+        <span class="teller"><button data-i="${i}" data-d="-1" aria-label="Én færre" ${avtalt ? "disabled" : ""}>−</button><span>${l.n}</span><button data-i="${i}" data-d="1" aria-label="Én til" ${avtalt ? "disabled" : ""}>+</button></span>
+        <button class="enhet" data-i="${i}" data-enhet ${avtalt ? "disabled" : ""} aria-label="Bytt mellom stilk og bunt">${enhetTekst(l.enhet, l.n)}</button>
+      </div>
+      <span class="pris">${linjePris(l)} kr</span>
+    </div>`;
+  }).join("") : `<p class="tomt">Ingen linjer. Legg til fra <a class="lenke" href="bonde.html">ukelisten</a>.</p>`;
+
+  const varer = sumAv(linjer);
+  const antall = enhet => linjer.filter(l => l.enhet === enhet).reduce((sum, l) => sum + l.n, 0);
+  const deler = ["bunt", "stilk"].filter(antall).map(e => `${antall(e)} ${enhetTekst(e, antall(e))}`);
+  document.getElementById("sum").innerHTML = [["Blomster", `${varer} kr`], [`Utkjøring, satt av ${snittbonde.navn}`, `${snittbonde.utkjoring} kr`], ["I alt uten mva", `${varer + snittbonde.utkjoring} kr`]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  document.getElementById("oppsummering").textContent = deler.length ? `${deler.join(" og ")} · ${varer + snittbonde.utkjoring} kr uten mva · utkjøring torsdag` : "";
+
+  const den = hvem(annen(rolle));
+  const [tekst, handling, forklaring] =
+    avtalt ? ["Avtalt", "", `Begge har godtatt versjon ${f.versjon}. Avtalen er bindende, og ${snittbonde.navn} sender faktura etter levering.`]
+    : !linjer.length ? ["Ingenting å sende", "", ""]
+    : f.status === "utkast" ? (rolle === "butikk" ? [`Send forespørselen til ${snittbonde.navn}`, "send", `${snittbonde.navn} får e-post. Du binder deg først når dere begge har godtatt.`] : ["Ikke sendt ennå", "", "Butikken har ikke sendt forespørselen."])
+    : endringer.length ? ["Send endring", "send", `Endringene dine er ikke sendt. ${den} får e-post og må godta dem.`]
+    : f.sendtAv !== rolle ? ["Godta", "godta", `Godtar du, er dere enige og avtalen bindende. Vil du ha det annerledes, endrer du og sender tilbake.`]
+    : [`Venter på ${den}`, "", `Du har godtatt denne versjonen ved å sende den. ${den} har fått e-post.`];
+  const knapp = document.getElementById("knapp");
+  knapp.textContent = tekst;
+  knapp.dataset.handling = handling;
+  knapp.setAttribute("aria-disabled", String(!handling));
+  document.getElementById("lite").textContent = forklaring;
+  document.getElementById("angre").hidden = !endringer.length;
+  tegnEpost();
+}
+
+// E-posten som gikk ut sist. Hver sending og hver endring gir e-post til den andre, med en knapp for å godta.
+function tegnEpost() {
+  const boks = document.getElementById("epost");
+  if (f.status === "utkast") { boks.innerHTML = ""; return; }
+  const avtalt = f.status === "avtalt";
+  const til = avtalt ? "Butikken og " + snittbonde.navn : hvem(annen(f.sendtAv));
+  const emne = avtalt ? `Avtalt: stilker fra ${snittbonde.navn}, uke ${NAA.uke}` : f.versjon === 1 ? `Ny forespørsel fra Butikken, uke ${NAA.uke}` : `${hvem(f.sendtAv)} har endret forespørselen, uke ${NAA.uke}`;
+  boks.innerHTML = `<span class="ui dus">E-posten som gikk ut sist</span>
+    <div class="brev">
+      <dl class="ui"><div><dt>Til</dt><dd>${til}</dd></div><div><dt>Emne</dt><dd>${emne}</dd></div></dl>
+      <p>${avtalt ? `Dere har begge godtatt versjon ${f.versjon}. Dette er avtalen:` : f.versjon === 1 ? "Butikken har sendt en forespørsel:" : `${hvem(f.sendtAv)} har sendt en endring:`}</p>
+      ${!avtalt && f.endringer.length ? `<ul class="brevendring">${f.endringer.map(e => `<li>${e}</li>`).join("")}</ul>` : ""}
+      <table class="ui">${f.linjer.map(l => `<tr><td>${navn(finn(l.id))}${finnSnitt(l.id).priser.length > 1 ? `, ${sorteringNavn(l.s)}` : ""}</td><td>${mengde(l)}</td><td>${linjePris(l)} kr</td></tr>`).join("")}
+        <tr><td>Utkjøring torsdag</td><td></td><td>${snittbonde.utkjoring} kr</td></tr>
+        <tr class="ialt"><td>I alt uten mva</td><td></td><td>${sumAv(f.linjer) + snittbonde.utkjoring} kr</td></tr></table>
+      ${avtalt ? `<p class="ui dus">${snittbonde.navn} sender faktura etter levering.</p>` : `<p class="brevknapper"><button class="knapp" id="brevGodta">Godta</button><a class="lenke" href="#skriv">Åpne dialogen</a></p>
+      <p class="ui dus">Knappen åpner en side som viser nøyaktig denne versjonen, og der godtar du. Blir forespørselen endret i mellomtiden, gjelder ikke lenken lenger.</p>`}
+    </div>`;
+}
+
+// Sender kladden som ny versjon. Den som sender, har godtatt den.
+function send() {
+  if (f.status === "utkast") {
+    f.status = "sendt";
+    f.versjon = 1;
+    f.endringer = [];
+    f.meldinger.push({ fra: "system", tekst: "Butikken sendte forespørselen." });
+  } else {
+    f.endringer = forskjell(kladd[rolle]);
+    f.linjer = kladd[rolle];
+    f.versjon++;
+    f.meldinger.push({ fra: "system", tekst: `${hvem(rolle)} sendte en endring. ${f.endringer.join(". ")}.` });
+  }
+  f.sendtAv = rolle;
+  kladd.butikk = kladd.bonde = null;
+  lagre();
+}
+function godta(av) {
+  f.status = "avtalt";
+  kladd.butikk = kladd.bonde = null;
+  f.meldinger.push({ fra: "system", tekst: `${hvem(av)} godtok. Dere er enige.` });
+  lagre();
+}
+
+document.getElementById("rolle").onclick = e => {
+  const r = e.target.dataset.rolle;
+  if (!r) return;
+  rolle = r;
+  localStorage.setItem("bk-rolle", r);
+  tegn();
+};
+document.getElementById("linjer").onclick = e => {
+  const knapp = e.target.closest("button[data-i]");
+  if (!knapp || f.status === "avtalt") return;
+  // Et utkast endres direkte. Etter at det er sendt, går endringer i en kladd til de sendes.
+  const linjer = f.status === "utkast" ? f.linjer : (kladd[rolle] ||= structuredClone(f.linjer));
+  const l = linjer[Number(knapp.dataset.i)];
+  if ("enhet" in knapp.dataset) l.enhet = l.enhet === "bunt" ? "stilk" : "bunt";
+  else l.n = Math.max(0, l.n + Number(knapp.dataset.d));
+  if (l.n === 0) linjer.splice(linjer.indexOf(l), 1);
+  if (kladd[rolle] && !forskjell(kladd[rolle]).length) kladd[rolle] = null;
+  f.status === "utkast" ? lagre() : tegn();
+};
+document.getElementById("skriv").onsubmit = e => {
+  e.preventDefault();
+  const felt = document.getElementById("tekst");
+  if (!felt.value.trim() || f.status === "avtalt") return;
+  f.meldinger.push({ fra: rolle, tekst: felt.value.trim() });
+  felt.value = "";
+  lagre();
+};
+document.getElementById("knapp").onclick = e => {
+  const handling = e.target.dataset.handling;
+  if (handling === "send") send();
+  if (handling === "godta") godta(rolle);
+};
+// Knappen i e-posten godtar på vegne av mottakeren, uansett hvem man ser siden som.
+document.getElementById("epost").onclick = e => {
+  if (e.target.id === "brevGodta") godta(annen(f.sendtAv));
+};
+document.getElementById("angre").onclick = () => { kladd[rolle] = null; tegn(); };
+document.getElementById("nullstill").onclick = () => {
+  localStorage.removeItem(FORESPORSEL);
+  kladd.butikk = kladd.bonde = null;
+  f = hentForesporsel();
+  tegn();
+};
+tegn();
+</script>
+</body>
+</html>

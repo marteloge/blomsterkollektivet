@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referanser: 30 nettsider</title>
+<style>
+  /* Et arbeidsark for å samle hva Marte liker. Ikke en del av designet. */
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 24px 120px; background: #fff; color: #1a1a1a; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 1500px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0; }
+  h2 { font-size: 19px; margin: 48px 0 4px; }
+  p { margin: 6px 0 0; max-width: 760px; color: #555; }
+  .rutenett { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; margin-top: 18px; }
+  .kort img { display: block; width: 100%; aspect-ratio: 1440 / 1300; object-fit: cover; object-position: top; border: 1px solid #ddd; }
+  .kort h3 { font-size: 17px; margin: 10px 0 0; }
+  .kort h3 span { font-weight: 400; color: #777; }
+  .kort p { font-size: 15px; margin-top: 2px; }
+  .kort a { color: inherit; }
+  .svar { display: flex; gap: 10px; align-items: flex-start; margin-top: 8px; }
+  .svar label { display: flex; gap: 6px; align-items: center; padding: 7px 10px; border: 1px solid #bbb; border-radius: 6px; font-size: 14px; cursor: pointer; white-space: nowrap; }
+  .svar label:has(:checked) { background: #1c4026; border-color: #1c4026; color: #fff; }
+  .svar textarea { flex: 1; min-height: 36px; padding: 7px 10px; border: 1px solid #bbb; border-radius: 6px; font: inherit; font-size: 14px; resize: vertical; }
+  .ferdig { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 16px; align-items: center; justify-content: center; padding: 12px 20px; background: #1a1a1a; color: #fff; font-size: 15px; }
+  .ferdig button { padding: 9px 18px; border: 0; border-radius: 6px; background: #fff; color: #1a1a1a; font: inherit; font-weight: 600; cursor: pointer; }
+  #tekst { display: block; width: 100%; max-width: 760px; min-height: 200px; margin-top: 12px; padding: 10px; font: 14px/1.5 ui-monospace, monospace; }
+  #tekst[hidden] { display: none; }
+  @media (max-width: 1100px) { .rutenett { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) { .rutenett { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Referanser: 30 nettsider</h1>
+  <p>Kryss av for dem du liker, og skriv gjerne hva det er du liker: skriften, fargene, bildene, luften, oppsettet. Det er like nyttig å skrive hva du ikke liker. Trykk på et bilde for å åpne siden. Bildene er tatt 17. desember, så mange har julekampanje øverst.</p>
+  <div id="grupper"></div>
+  <textarea id="tekst" hidden readonly aria-label="Svarene dine"></textarea>
+</main>
+<div class="ferdig"><span id="antall"></span><button type="button" id="kopier">Kopier svarene</button></div>
+<script>
+{
+  // [id, navn, land, lenke, hva som kjennetegner siden]. Beskrivelsene er det jeg så i skjermbildene, ikke en vurdering.
+  const GRUPPER = [
+    ["Blomster, planter og frø", "Butikker og gårder som selger det samme slaget ting som dere.", [
+      ["floret", "Floret", "USA", "https://www.floretflowers.com/", "Hvit bunn, håndskrevet logo, store bilder fra gården, sperrede versaler."],
+      ["milliproust", "Milli Proust", "England", "https://www.milliproust.com/garden-studio", "Botaniske trykk øverst, serif, midtstilt tekst. Den du nevnte tidligere."],
+      ["patch", "Patch", "England", "https://www.patchplants.com/", "Kremfarget bunn, serif-overskrift, mye luft og få knapper."],
+      ["piccolo", "Piccolo Seeds", "Italia", "https://piccoloseeds.com/collections/all", "Fargesterke frøposer bærer siden. Resten er hvitt og enkelt."],
+      ["tableau", "Tableau", "Danmark", "https://www.tableau-cph.com/", "To store bilder side om side, nesten ingen tekst."],
+      ["poppykalas", "Poppykalas", "Danmark", "https://www.poppykalas.dk/", "Sperret logo i rosa, lys bunn, bilder i rutenett."],
+      ["floramuse", "FloraMuse", "Norge", "https://floramuse.no/collections/all", "Tynn logo, hvit bunn, plantebilder med mørk bakgrunn i rutenett."],
+      ["landgardeners", "The Land Gardeners", "England", "https://www.thelandgardeners.com/shop", "Lys grå bunn, liten tekst, bilder av folk i arbeid."],
+      ["rosendal", "Rosendals Trädgård", "Sverige", "https://www.rosendalstradgard.se/", "Store bilder, smal versalskrift, grønn stripe øverst."],
+      ["zetas", "Zetas Trädgård", "Sverige", "https://zetas.se/collections/all", "Nøktern, små versaler, bilder med mørk bakgrunn."],
+      ["runaberg", "Runåbergs fröer", "Sverige", "https://www.runabergsfroer.se/", "Tegnede frø og grønnsaker, rødt og krem."],
+      ["solhatt", "Solhatt", "Norge", "https://solhatt.no/", "Enkel norsk frøbutikk. Hvit, med blå knapper."],
+    ]],
+    ["De som selger plugger og forhåndsbestilling", "Ikke valgt for utseendet, men fordi de gjør det samme som dere.", [
+      ["fearless", "Fearless Flower Farmers", "Sverige", "https://www.fearlessflowerfarmers.com/", "Selger Scoop som plugger. Vanlig butikkoppsett med rutenett."],
+      ["syverud", "Syverud Gaard", "Norge", "https://www.syverudgaard.no/", "Forhåndsbestilling til våren. Stort blomsterbilde og håndskrift."],
+    ]],
+    ["Nordiske merkevarer", "Ikke blomster, men lyse og rolige sider fra Norden.", [
+      ["tangent", "Tangent GC", "Sverige", "https://tangentgc.com/collections/all", "Hvit, sperret logo, skrivemaskinskrift, produktene på grå flate."],
+      ["labruket", "L:A Bruket", "Sverige", "https://www.labruket.com/en-eu", "Lyst, produktbilder sammen med akvarell."],
+      ["frama", "Frama", "Danmark", "https://framacph.com/collections/all", "Nesten bare produkter, frilagt på hvitt. Liten tekst."],
+      ["aiayu", "Aiayu", "Danmark", "https://aiayu.com/", "Rosa logo, bilder i ulike størrelser tett i tett."],
+      ["tekla", "Tekla", "Danmark", "https://teklafabrics.com/", "To store bilder, nesten ingen meny."],
+      ["skall", "Skall Studio", "Danmark", "https://skallstudio.com/", "Ett stort bilde, liten meny øverst."],
+      ["humdakin", "Humdakin", "Danmark", "https://humdakin.com/collections/all", "Produkter i rutenett, serif-overskrift."],
+      ["kollekted", "Kollekted by", "Norge", "https://kollektedby.no/collections/all", "Håndskrevet logo, produktbilder i varme tretoner."],
+      ["skandinavisk", "Skandinavisk", "Danmark", "https://www.skandinavisk.com/en-no", "Hvit, produkter i rutenett, bilder av natur."],
+      ["roros", "Røros Tweed", "Norge", "https://www.rorostweed.com/no", "Kremhvit bunn, ett bilde med luft rundt, liten serif-logo."],
+      ["rudolph", "Rudolph Care", "Danmark", "https://www.rudolphcare.com/", "Ett stort bilde med kursiv serif over."],
+      ["audo", "Audo", "Danmark", "https://audocph.com/", "Bilde over hele skjermen, kursiv tittel."],
+    ]],
+    ["Norsk mat og drikke", "Små produsenter med enkle sider.", [
+      ["villbrygg", "Villbrygg", "Norge", "https://villbrygg.com/", "Stor tekst rett på hvit bunn, så bilder."],
+      ["balholm", "Balholm", "Norge", "https://www.balholm.no/", "Hvit, serif-overskrift, ett bilde og to knapper."],
+    ]],
+    ["Mange produsenter i én butikk", "Sider som formidler andres varer, slik Blomsterkollektivet skal.", [
+      ["dyrket", "Dyrket", "Norge", "https://www.dyrket.no/", "Lokal mat fra mange produsenter. Kremgul bunn, grønne merkelapper, produsentene med bilde."],
+      ["crowdfarming", "CrowdFarming", "Spania", "https://www.crowdfarming.com/en", "Bønder selger direkte. Bildefliser med tekst, og «velg din bonde»."],
+    ]],
+  ];
+  const lager = JSON.parse(localStorage.getItem("bk-referanser") || "{}");
+  let nr = 0;
+  document.getElementById("grupper").innerHTML = GRUPPER.map(([tittel, om, sider]) => `<h2>${tittel}</h2><p>${om}</p><div class="rutenett">${sider.map(([id, navn, land, lenke, hva]) => `<article class="kort" data-id="${id}" data-nr="${++nr}" data-navn="${navn}">
+      <a href="${lenke}" target="_blank" rel="noopener"><img src="skjerm/${id}.jpg" alt="Skjermbilde av ${navn}" loading="lazy"></a>
+      <h3>${nr}. <a href="${lenke}" target="_blank" rel="noopener">${navn}</a> <span>· ${land}</span></h3>
+      <p>${hva}</p>
+      <div class="svar"><label><input type="checkbox" ${lager[id]?.liker ? "checked" : ""}> Liker</label><textarea placeholder="Hva liker du, eller ikke?" aria-label="Notat om ${navn}">${lager[id]?.notat || ""}</textarea></div>
+    </article>`).join("")}</div>`).join("");
+
+  const kort = [...document.querySelectorAll(".kort")];
+  const les = () => kort.map(k => ({ id: k.dataset.id, nr: k.dataset.nr, navn: k.dataset.navn, liker: k.querySelector("input").checked, notat: k.querySelector("textarea").value.trim() }));
+  const oppdater = () => {
+    const svar = les();
+    localStorage.setItem("bk-referanser", JSON.stringify(Object.fromEntries(svar.map(s => [s.id, { liker: s.liker, notat: s.notat }]))));
+    document.getElementById("antall").textContent = `${svar.filter(s => s.liker).length} av ${svar.length} krysset av. Svarene lagres i nettleseren.`;
+  };
+  document.addEventListener("input", oppdater);
+  oppdater();
+  document.getElementById("kopier").onclick = async e => {
+    const svar = les();
+    const linje = s => `${s.nr}. ${s.navn}${s.notat ? `: ${s.notat}` : ""}`;
+    const tekst = `LIKER\n${svar.filter(s => s.liker).map(linje).join("\n") || "(ingen)"}\n\nNOTATER PÅ ANDRE\n${svar.filter(s => !s.liker && s.notat).map(linje).join("\n") || "(ingen)"}`;
+    const felt = document.getElementById("tekst");
+    felt.value = tekst;
+    felt.hidden = false;
+    try { await navigator.clipboard.writeText(tekst); e.target.textContent = "Kopiert. Lim inn i samtalen"; }
+    catch { felt.scrollIntoView(); felt.select(); e.target.textContent = "Merk teksten og kopier"; }
+  };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slipp — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plukket.css">
+</head>
+<body>
+
+<section class="wrap sidetopp">
+  <div>
+    <h1>Slipp</h1>
+    <p style="margin-top:20px">Vi slipper plugger i puljer. Hvert slipp har sin egen sendedato, og brettet ditt er åpent helt til vi begynner å pakke.</p>
+  </div>
+  <div>
+    <span class="ui dus" style="display:block;margin-bottom:10px">Sist sluppet</span>
+    <ul class="nytt">
+      <li><time>12. februar</time><span>Kornblomst, ringblomst og jomfru i det grønne lagt til i Aprilslippet</span></li>
+      <li><time>15. januar</time><span>Aprilslippet åpnet med seks Scoop-sorter og skabiosa ‘Fama’</span></li>
+      <li><time>Kommer</time><span>Fire sorter til i Aprilslippet i mars. Maislippet åpner 1. mars.</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap" id="slippene"></div>
+
+<!-- Et ledig slipp sist i listen, så andre blomsterbønder ser at de kan ha sitt eget. Peker til landingssiden. -->
+<section class="wrap fs-ledig">
+  <a class="fs-kort ledig" href="index.html#bonder">
+    <span class="ui dus">Ledig</span>
+    <b>Ditt slipp?</b>
+    <p>Er du blomsterbonde og har planter å slippe, kan neste slipp være ditt.</p>
+  </a>
+</section>
+
+<script src="plukket.js"></script>
+<script>
+ramme("slipp");
+const alle = hentBrett();
+document.getElementById("slippene").innerHTML = slipp.map(s => slippBlokk(s, alle)).join("");
+</script>
+</body>
+</html>
