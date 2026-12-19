@@ -1,6 +1,7 @@
 import { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { z } from "@medusajs/framework/zod"
-import { lesBondeForKunde, tilHandle } from "../../../../lib/bonde"
+import { lesBondeForKunde } from "../../../../lib/bonde"
+import { tilHandle } from "../../../../lib/handle"
 import { opprettBondeWorkflow, soknadSkjema } from "../../../../workflows/bonde/opprett-bonde"
 
 // POST /store/bonde/soknad   { merke, navn, sted, omtale?, instagram? }

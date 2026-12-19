@@ -49,5 +49,5 @@ Skissene ses uten noe av dette: `python3 tools/forhandsvis.py`, og åpne http://
 ## Hvor langt det er kommet
 
 Se [`docs/medusa.md`](docs/medusa.md). Kort: forsiden, droppsiden med brettet og plantebiblioteket er bygget, med bonde,
-dropp, varer og rabatt i Medusa. Man kan lage konto, logge inn og søke om å bli bonde, og administrator godkjenner i
-admin. Bondens sider for å sette opp dropp, kassen og Vipps er ikke bygget.
+dropp, varer og rabatt i Medusa. Man kan lage konto, logge inn og søke om å bli bonde. En bonde kan søke om et dropp,
+sette det opp selv og få det lagt ut, og administrator godkjenner i admin. Kassen og Vipps er ikke bygget.

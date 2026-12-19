@@ -1,6 +1,6 @@
 # Medusa: det som er bygget, og skissen videre
 
-Status 2026-12-19: grunnmuren, plantebiblioteket, bonde, dropp, brett, innlogging og bonderollen er bygget og kjører lokalt. Forsiden, droppsiden, plantebiblioteket og kontosidene er bygget i butikkfronten. Bondens sider for å sette opp dropp, kassen og Vipps er ikke bygget. Punkter merket *verifiser* er ikke testet.
+Status 2026-12-19: grunnmuren, plantebiblioteket, bonde, dropp, brett, innlogging, bonderollen og bondens dropp-sider er bygget og kjører lokalt. En bonde kan søke om et dropp, sette det opp og få det lagt ut uten at noen kjører et skript. Kassen og Vipps er ikke bygget, så ingenting kan kjøpes. Punkter merket *verifiser* er ikke testet.
 
 ## Teknologi (landet 2026-12-18)
 
@@ -172,6 +172,61 @@ Ikke løst, og må løses før noen andre slipper inn:
 
 Prøvd i nettleser 2026-12-19 med testkontoer som er slettet etterpå: ny konto, feil passord, innlogging, utlogging, glemt passord, søknad, godkjenning i admin, bondens side, og at en vanlig kunde ikke kommer inn på `/bonde`.
 
+### Bondens dropp-sider
+
+Bygget 2026-12-19. Marte godkjenner to ganger: først søknaden, så det ferdige droppet.
+
+```mermaid
+stateDiagram-v2
+  [*] --> soknad: bonden søker
+  soknad --> avvist: Marte avviser
+  soknad --> utkast: Marte godkjenner
+  utkast --> til_godkjenning: bonden sender
+  til_godkjenning --> utkast: bonden trekker, eller Marte sender tilbake
+  til_godkjenning --> lagt_ut: Marte legger ut
+  lagt_ut --> [*]
+```
+
+| Steg | Hvor | Hva |
+|---|---|---|
+| Søknad | `/bonde/dropp/ny` | Navn, hva droppet skal inneholde, og når det sendes |
+| Godkjenne søknaden | Admin, siden «Dropp» | Godkjenn eller avvis, med en beskjed til bonden |
+| Oppsett | `/bonde/dropp/<id>` | Tekst, frist, salgsenhet, frakt, merkelapper, bildet i toppen, sorter fra plantebiblioteket med pris og antall, rabattrinn og ferdige pakker. Lagres som et utkast, og kan være halvferdig |
+| Forhåndsvisning | `/forhandsvis/<id>?nokkel=…` | Droppsiden bygget av utkastet. Den som har lenken, kan se den uten å logge inn |
+| Send til godkjenning | `/bonde/dropp/<id>` | Utkastet kontrolleres og låses. Bonden kan trekke det tilbake |
+| Legge ut | Admin, siden «Dropp» | Marte ser hele oppsettet og forhåndsvisningen, og legger ut eller sender tilbake med en beskjed |
+| Åpne og stenge | `/bonde` | Droppet legges ut som annonsert. Bonden åpner det for bestilling selv, og kan stenge det igjen |
+
+Slik er det bygget:
+
+- **Utkastet er bare tekst og tall** (`droppsoknad.utkast`, som JSON). Ingenting lages i Medusa før Marte legger ut droppet. Da kjøres den samme arbeidsflyten som testdroppet ble laget med (`opprett-dropp.ts`): produkter, lager på bondens lagersted, pakker og kampanjer i ett løp. Feiler noe, tas alt bort igjen, og søknaden står som før.
+- **Kontrollen skjer når bonden sender**, ikke når hun lagrer. Meldingene er skrevet for henne: «Velg siste dag for bestilling.», «Alle sortene må ha en pris.» Navnet på droppet blir adressen (`/dropp/sommerbrett`), og må være ledig. Sortene må være godkjent i plantebiblioteket og ha portrett.
+- **Bildet i toppen lastes opp** til Medusas fillager (jpeg, png eller webp, høyst 8 MB). Innholdet i filen kontrolleres, ikke bare navnet. Bare bilder som er lastet opp her, godtas: en adresse til et annet nettsted kunne byttet innhold etter godkjenningen. Bonden blir ikke spurt om bildet er laget med KI (Marte 2026-12-19).
+- **Bonden ser bare sitt eget.** Rutene finner bonden ut fra den innloggede kontoen, og svarer «fant ikke» på andres søknader og dropp.
+
+Ikke bygget:
+
+- **Endre et dropp som er lagt ut.** Pris, sorter, antall og pakker står fast. Bonden kan bare åpne og stenge.
+- **Foreslå en sort** som ikke finnes i plantebiblioteket. Bonden velger blant de 13 Scoop-sortene.
+- **Forhåndsvisningen viser droppet før det åpner**, altså uten priser og knapper på kortene. Prisene står i oppsummeringen bonden og Marte ser.
+- **Pakking og sending** (statusene «pakkes» og «sendt»). De kommer sammen med bestillingene.
+- **Avgiften til plattformen** (200 kr og 4 %, se [blomsterbonder.md](blomsterbonder.md)).
+- **Fillager i drift.** Lokalt ligger bildene i `apps/backend/static/`. I drift må Medusa få et fillager, og `FILADRESSE` må settes til adressen bildene får der.
+- **Ingen e-post** når en søknad er behandlet. Bonden ser det på sidene sine.
+
+| Kall | Svar |
+|---|---|
+| `GET` / `POST /store/bonde/droppsoknader` | Bondens søknader, og ny søknad: `{ navn, innhold, sendes }` |
+| `GET` / `POST /store/bonde/droppsoknader/:id` | Søknaden med utkastet, og lagring av utkastet: `{ utkast }` |
+| `POST /store/bonde/droppsoknader/:id/send` og `/trekk` | Sender til godkjenning, og trekker tilbake |
+| `POST /store/bonde/bilder` | Laster opp et bilde: `{ filnavn, type, innhold }` med filen som base64. Svarer med adressen |
+| `POST /store/bonde/dropp/:handle/status` | Åpner eller stenger bondens eget dropp: `{ status }` |
+| `GET /store/forhandsvisning/:id?nokkel=` | Utkastet i samme form som `/store/dropp/:handle` |
+| `GET /admin/droppsoknader` | Alle søknadene. De som venter på Marte, står først |
+| `POST /admin/droppsoknader/:id` | `{ handling, merknad? }`: godkjenn, avvis, legg_ut eller send_tilbake |
+
+Prøvd i nettleser 2026-12-19, hele løpet: søknad, godkjenning i admin, oppsett med opplastet bilde, tre sorter, to rabattrinn og en pakke, lagring og ny lasting, forhåndsvisning, sendt til godkjenning, sendt tilbake med beskjed, sendt på nytt, lagt ut, åpnet av bonden, og lagt på brettet av en kunde som ikke var logget inn. Også på en 390 px bred telefon. Testbonden, de to testdroppene og kontoene er slettet etterpå. Sidene i butikken og siden «Dropp» i admin er skrevet av to hjelpeagenter mot en avtalt kontrakt, og gått gjennom i nettleseren etterpå.
+
 ### Butikkfronten
 
 Blomsterkollektivets egne sider ligger i `apps/storefront/src/app/(butikk)`, med stilarket fra skissen (`src/styles/blaatrykk.css`). Sidene som fulgte med Medusas startmal, ligger i `(starter)` og har landskode i adressen (`/no/account`). De er ikke tilpasset og er ikke i bruk.
@@ -185,7 +240,9 @@ Blomsterkollektivets egne sider ligger i `apps/storefront/src/app/(butikk)`, med
 | `/logg-inn`, `/ny-konto`, `/glemt-passord`, `/nytt-passord` | Innlogging. Ikke tegnet i skissen |
 | `/konto` | Min side: navnet, og hvor man står som bonde. Ikke tegnet i skissen |
 | `/konto/bli-bonde` | Søknaden om å bli bonde, og svaret på den. Ikke tegnet i skissen |
-| `/bonde` | Bondens side med droppene hennes. Ikke tegnet i skissen |
+| `/bonde` | Bondens side med droppene, søknadene og utkastene hennes. Ikke tegnet i skissen |
+| `/bonde/dropp/ny`, `/bonde/dropp/<id>` | Søknaden om et dropp, og oppsettet av det. Ikke tegnet i skissen |
+| `/forhandsvis/<id>` | Forhåndsvisningen av et utkast, med en stripe øverst |
 
 Toppen har fått lenken «Min side». Den er den samme enten man er logget inn eller ikke: `/konto` sender videre til innloggingen. På mobil var det ikke plass til tre lenker og logoen, så der er «Min side» en figur, og logoen krymper under 420 px bredde (21,8 px på en 390 px bred telefon, mot 25 px før). Dette er ikke gjort i skissen i `design/blaatrykk/`.
 
@@ -207,7 +264,8 @@ Bestemt av Marte 2026-12-18, ikke bygget:
 |---|---|
 | Innlogging | Passkey og Vipps må skrives selv. E-post må kobles på for glemt passord og bekreftelse av adresser |
 | Kunde | Adresser og bestillinger på «Min side». Kommer med kassen |
-| Bondens sider | Søke om dropp, sette opp dropp, velge bilder, se bestillinger. Bønder skal ikke inn i Medusa-admin |
+| Bondens sider | Endre et dropp som er lagt ut, velge bilder fra biblioteket, se bestillinger |
+| Plantebiblioteket | At bønder foreslår sorter og laster opp bilder, og at Marte godkjenner |
 | Kasse og Vipps | Hver bonde har sitt eget Vipps-salgssted |
 | Søk | Semantisk søk er ønsket, men ikke startet |
 

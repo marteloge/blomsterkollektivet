@@ -178,3 +178,36 @@ export type Sortoppslag = {
   bilder: Biblioteksbilde[]
   selges_i: SelgesI[]
 }
+
+// Bondens søknader om dropp. Se livsløpet i Medusa: soknad → utkast → til_godkjenning → lagt_ut, eller avvist.
+export type Soknadsstatus = "soknad" | "avvist" | "utkast" | "til_godkjenning" | "lagt_ut"
+
+// Oppsettet bonden redigerer. Kan være ufullstendig mens det er et utkast. art og sort er adressene i plantebiblioteket.
+export type Utkast = {
+  navn: string
+  ingress: string
+  sendes: string
+  frist: string | null
+  enhet: number
+  frakt: number
+  tagger: string[]
+  levering: string[]
+  toppbilde: { url: string; speilet: boolean } | null
+  rabattrinn: { fra: number; prosent: number }[]
+  varer: { art: string; sort: string; pris: number; antall: number; med_i_rabatt: boolean }[]
+  pakker: { navn: string; tekst: string; pris: number; innhold: { art: string; sort: string; antall: number }[] }[]
+}
+
+export type Droppsoknad = {
+  id: string
+  navn: string
+  innhold: string
+  sendes: string
+  status: Soknadsstatus
+  merknad: string | null
+  utkast: Utkast | null
+  nokkel: string
+  dropp: string | null
+  created_at: string
+  updated_at: string
+}

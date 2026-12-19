@@ -1,4 +1,5 @@
 import { z } from "@medusajs/framework/zod"
+import { tilHandle } from "../../lib/handle"
 import { DROPPSTATUSER } from "../../modules/dropp/models/felles"
 
 const handle = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Bare små bokstaver, tall og bindestrek")
@@ -20,8 +21,8 @@ export const droppSkjema = z
         url: z.string().min(1),
         fokus: z.string().optional(),
         speilet: z.boolean().default(false),
-        // Må oppgis, som for bildene i plantebiblioteket.
-        ki_generert: z.boolean(),
+        // Vises som «Bildet er laget med KI» på droppsiden. Bonden blir ikke spurt (Marte 2026-12-19).
+        ki_generert: z.boolean().default(false),
       })
       .optional(),
     status: z.enum(DROPPSTATUSER).default("planlagt"),
@@ -72,3 +73,118 @@ export const droppSkjema = z
 
 export type DroppInn = z.input<typeof droppSkjema>
 export type NyttDropp = z.output<typeof droppSkjema>
+
+// SØKNADEN om et dropp: det bonden skriver før noe er satt opp.
+export const droppsoknadSkjema = z.object({
+  navn: z.string().trim().min(2).max(60),
+  innhold: z.string().trim().min(1).max(1000),
+  sendes: z.string().trim().min(1).max(60),
+})
+
+// UTKASTET: oppsettet bonden redigerer etter at søknaden er godkjent. Det lagres som det er, også halvferdig:
+// tomme tekster og ingen sorter er lov. Her kontrolleres bare form og størrelse. Om det kan legges ut,
+// kontrolleres når hun sender det til godkjenning (manglerIUtkast under, og reglene for et dropp over).
+export const utkastSkjema = z.object({
+  navn: z.string().trim().max(60),
+  ingress: z.string().trim().max(400),
+  sendes: z.string().trim().max(60),
+  // Siste dag for bestilling: «2027-01-31».
+  frist: z.iso.date().nullable(),
+  enhet: z.number().int().min(0).max(100),
+  frakt: z.number().min(0).max(10000),
+  tagger: z.array(z.string().trim().min(1).max(40)).max(8),
+  levering: z.array(z.string().trim().min(1).max(40)).max(4),
+  toppbilde: z.object({ url: z.string().min(1).max(500), speilet: z.boolean() }).nullable(),
+  rabattrinn: z.array(z.object({ fra: z.number().int().min(0), prosent: z.number().min(0).max(100) })).max(6),
+  varer: z
+    .array(
+      z.object({ ...sortref, pris: z.number().min(0), antall: z.number().int().min(0), med_i_rabatt: z.boolean() })
+    )
+    .max(200),
+  pakker: z
+    .array(
+      z.object({
+        navn: z.string().trim().max(60),
+        tekst: z.string().trim().max(400),
+        pris: z.number().min(0),
+        innhold: z.array(z.object({ ...sortref, antall: z.number().int().min(1) })).max(200),
+      })
+    )
+    .max(20),
+})
+
+export type Utkast = z.output<typeof utkastSkjema>
+
+export const lagreUtkastSkjema = z.object({ utkast: utkastSkjema })
+
+// Utkastet bonden starter med når søknaden er godkjent.
+export const tomtUtkast = (soknad: { navn: string; sendes: string }): Utkast => ({
+  navn: soknad.navn,
+  ingress: "",
+  sendes: soknad.sendes,
+  frist: null,
+  enhet: 1,
+  frakt: 0,
+  tagger: [],
+  levering: [],
+  toppbilde: null,
+  rabattrinn: [],
+  varer: [],
+  pakker: [],
+})
+
+// Fristen er ut den dagen bonden har valgt, norsk tid. Norge er én eller to timer foran UTC, etter årstiden.
+export function sluttenAvDagen(dato: string) {
+  const klokka = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Oslo", hour: "2-digit", hourCycle: "h23" })
+  const sommer = new Date(`${dato}T23:59:59+02:00`)
+  return klokka.format(sommer) === "23" ? sommer : new Date(`${dato}T23:59:59+01:00`)
+}
+
+// Det som mangler før utkastet kan sendes til godkjenning, skrevet for bonden. Tom liste betyr at det er klart.
+export function manglerIUtkast(utkast: Utkast, naa = new Date()): string[] {
+  const mangler: string[] = []
+  if (utkast.navn.length < 2) mangler.push("Droppet mangler navn.")
+  if (!utkast.ingress) mangler.push("Skriv en kort tekst om droppet.")
+  if (!utkast.sendes) mangler.push("Skriv når droppet sendes.")
+  if (!utkast.frist) mangler.push("Velg siste dag for bestilling.")
+  else if (sluttenAvDagen(utkast.frist) <= naa) mangler.push("Siste dag for bestilling er allerede passert.")
+  if (utkast.enhet < 1) mangler.push("Salgsenheten må være minst 1.")
+  if (!utkast.varer.length) mangler.push("Legg til minst én sort.")
+  if (utkast.varer.some((vare) => vare.pris <= 0)) mangler.push("Alle sortene må ha en pris.")
+  if (utkast.varer.some((vare) => vare.antall < utkast.enhet))
+    mangler.push(`Alle sortene må ha minst ${utkast.enhet} ${utkast.enhet === 1 ? "plugg" : "plugger"} å selge.`)
+  if (utkast.rabattrinn.some((trinn) => trinn.fra < 1 || trinn.prosent <= 0))
+    mangler.push("Et rabattrinn mangler antall plugger eller prosent.")
+  if (utkast.pakker.some((pakke) => !pakke.navn)) mangler.push("En pakke mangler navn.")
+  if (utkast.pakker.some((pakke) => pakke.pris <= 0)) mangler.push("Alle pakkene må ha en pris.")
+  if (utkast.pakker.some((pakke) => !pakke.innhold.length)) mangler.push("En pakke er tom.")
+  return mangler
+}
+
+// Utkastet slik arbeidsflyten som oppretter et dropp, tar det imot. Droppet legges ut som annonsert:
+// det vises, men kan ikke bestilles før bonden åpner det.
+export function tilDroppInn(utkast: Utkast, bonde: string): DroppInn {
+  return {
+    bonde,
+    handle: tilHandle(utkast.navn),
+    navn: utkast.navn,
+    ingress: utkast.ingress,
+    toppbilde: utkast.toppbilde ?? undefined,
+    status: "kommer",
+    frist_at: utkast.frist ? sluttenAvDagen(utkast.frist) : undefined,
+    sendes: utkast.sendes,
+    enhet: utkast.enhet,
+    frakt: utkast.frakt,
+    tagger: utkast.tagger,
+    levering: utkast.levering,
+    rabattrinn: utkast.rabattrinn,
+    varer: utkast.varer,
+    pakker: utkast.pakker.map((pakke) => ({
+      handle: tilHandle(pakke.navn),
+      navn: pakke.navn,
+      tekst: pakke.tekst || undefined,
+      pris: pakke.pris,
+      innhold: pakke.innhold,
+    })),
+  }
+}

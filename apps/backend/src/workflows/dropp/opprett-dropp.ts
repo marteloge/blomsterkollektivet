@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto"
-import type { LinkDefinition } from "@medusajs/framework/types"
+import type { LinkDefinition, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MedusaError, Modules, ProductStatus } from "@medusajs/framework/utils"
 import {
   createStep,
@@ -46,7 +46,9 @@ type Grunnlag = {
 
 const ugyldig = (melding: string) => new MedusaError(MedusaError.Types.INVALID_DATA, melding)
 
-const finnGrunnlagForDroppStep = createStep("finn-grunnlag-for-dropp", async (inn: DroppInn, { container }) => {
+// Kontrollerer at droppet kan opprettes, og finner det som trengs for å gjøre det. Endrer ingenting.
+// Brukes også når bonden sender et utkast til godkjenning, så feilene kommer før administrator ser på det.
+export async function finnGrunnlagForDropp(container: MedusaContainer, inn: DroppInn): Promise<Grunnlag> {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const dropp = valider(droppSkjema, inn)
 
@@ -114,7 +116,7 @@ const finnGrunnlagForDroppStep = createStep("finn-grunnlag-for-dropp", async (in
     throw ugyldig(`Disse sortene er ikke godkjent i plantebiblioteket, eller mangler portrett: ${mangler.join(", ")}`)
   }
 
-  const grunnlag: Grunnlag = {
+  return {
     dropp,
     bonde_id: bonde.id,
     lagersted_id: bonde.stock_location.id,
@@ -122,7 +124,10 @@ const finnGrunnlagForDroppStep = createStep("finn-grunnlag-for-dropp", async (in
     salgskanal_id,
     sorter,
   }
-  return new StepResponse(grunnlag)
+}
+
+const finnGrunnlagForDroppStep = createStep("finn-grunnlag-for-dropp", async (inn: DroppInn, { container }) => {
+  return new StepResponse(await finnGrunnlagForDropp(container, inn))
 })
 
 type Trinn = { fra: number; prosent: number; kampanjekode: string }

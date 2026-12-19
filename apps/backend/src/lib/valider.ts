@@ -8,7 +8,8 @@ export function valider<Skjema extends z.ZodType>(skjema: Skjema, inn: unknown):
   if (!svar.success) {
     throw new MedusaError(
       MedusaError.Types.INVALID_DATA,
-      svar.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")
+      // Regler som gjelder helheten, har ingen sti.
+      svar.error.issues.map((i) => (i.path.length ? `${i.path.join(".")}: ${i.message}` : i.message)).join("; ")
     )
   }
   return svar.data

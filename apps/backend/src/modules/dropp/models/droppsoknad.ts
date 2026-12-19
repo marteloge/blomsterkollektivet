@@ -1,0 +1,24 @@
+import { model } from "@medusajs/framework/utils"
+import { SOKNADSSTATUSER } from "./felles"
+
+// DROPPSØKNAD: veien fram til et dropp. Bonden søker, administrator godkjenner, bonden setter opp droppet som et
+// utkast, og administrator legger det ut. Først da lages selve droppet, med produkter og lager.
+// Bonden er lenket hit (src/links/bonde-droppsoknad.ts).
+const Droppsoknad = model.define("droppsoknad", {
+  id: model.id({ prefix: "dsok" }).primaryKey(),
+  // Det bonden skrev da hun søkte: hva droppet heter, hva det skal inneholde og når det sendes.
+  navn: model.text(),
+  innhold: model.text(),
+  sendes: model.text(),
+  status: model.enum([...SOKNADSSTATUSER]).default("soknad"),
+  // Beskjed fra administrator til bonden, når søknaden avvises eller utkastet sendes tilbake.
+  merknad: model.text().nullable(),
+  // Oppsettet bonden redigerer (utkastSkjema i src/workflows/dropp/skjema.ts). Tomt til søknaden er godkjent.
+  utkast: model.json().nullable(),
+  // Den som har nøkkelen, kan se forhåndsvisningen uten å logge inn. Slik ser administrator det kundene vil se.
+  nokkel: model.text(),
+  // Adressen til droppet, når det er lagt ut.
+  dropp_handle: model.text().nullable(),
+})
+
+export default Droppsoknad

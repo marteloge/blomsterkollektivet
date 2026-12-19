@@ -8,6 +8,10 @@ import { behandlingSkjema } from "../workflows/bonde/behandle-bonde"
 import { medlemSkjema } from "../workflows/bonde/medlemmer"
 import { soknadSkjema } from "../workflows/bonde/opprett-bonde"
 import { antallSkjema } from "../workflows/brett/sett-antall-pa-brett"
+import { behandlingSkjema as droppbehandlingSkjema } from "../workflows/dropp/droppsoknad"
+import { droppstatusSkjema } from "../workflows/dropp/sett-droppstatus"
+import { droppsoknadSkjema, lagreUtkastSkjema } from "../workflows/dropp/skjema"
+import { bildeSkjema } from "./store/bonde/bilder/route"
 import { varselSkjema } from "../workflows/dropp/meld-pa-varsel"
 
 // The product index declares filterable `status` and `sales_channel_ids`, so
@@ -35,8 +39,35 @@ export default defineMiddlewares({
     // Bondens ruter krever en innlogget kunde. Om kontoen hører til en bonde, avgjør rutene selv.
     { matcher: "/store/bonde*", middlewares: [authenticate("customer", ["session", "bearer"])] },
     { method: ["POST"], matcher: "/store/bonde/soknad", middlewares: [validateAndTransformBody(soknadSkjema)] },
+    {
+      method: ["POST"],
+      matcher: "/store/bonde/droppsoknader",
+      middlewares: [validateAndTransformBody(droppsoknadSkjema)],
+    },
+    {
+      method: ["POST"],
+      matcher: "/store/bonde/droppsoknader/:id",
+      middlewares: [validateAndTransformBody(lagreUtkastSkjema)],
+    },
+    {
+      method: ["POST"],
+      matcher: "/store/bonde/dropp/:handle/status",
+      middlewares: [validateAndTransformBody(droppstatusSkjema)],
+    },
+    // Et bilde på 8 MB blir rundt 11 MB som base64. Vanlig grense for en forespørsel er mye lavere.
+    {
+      method: ["POST"],
+      matcher: "/store/bonde/bilder",
+      bodyParser: { sizeLimit: "12mb" },
+      middlewares: [validateAndTransformBody(bildeSkjema)],
+    },
     // Alt under /admin krever en innlogget administrator fra før.
     { method: ["POST"], matcher: "/admin/bonder/:id", middlewares: [validateAndTransformBody(behandlingSkjema)] },
     { method: ["POST"], matcher: "/admin/bonder/:id/medlemmer", middlewares: [validateAndTransformBody(medlemSkjema)] },
+    {
+      method: ["POST"],
+      matcher: "/admin/droppsoknader/:id",
+      middlewares: [validateAndTransformBody(droppbehandlingSkjema)],
+    },
   ],
 })

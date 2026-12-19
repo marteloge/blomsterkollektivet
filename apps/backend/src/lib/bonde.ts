@@ -1,19 +1,8 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
-import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 
 // BØNDENE slik bondens egne sider og administrator ser dem. Her leses det bare.
 // Endringer gjøres i arbeidsflytene i src/workflows/bonde.
-
-// Adressen til en bonde lages av merkenavnet: «Blomster i Byen» blir «blomster-i-byen».
-export const tilHandle = (merke: string) =>
-  merke
-    .toLowerCase()
-    .replace(/æ/g, "ae")
-    .replace(/ø/g, "o")
-    .replace(/å/g, "a")
-    .normalize("NFD")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
 
 const BONDEFELT = [
   "id", "handle", "merke", "navn", "sted", "omtale", "bilde", "bilde_fokus", "bilde_zoom", "instagram", "status",
@@ -67,6 +56,21 @@ export async function lesBondeForKunde(container: MedusaContainer, kunde_id: str
   }
   const [bonde] = await lesRader(container, { id })
   return bonde ? felles(bonde) : null
+}
+
+// Bondens ruter for dropp gjelder bare kontoer som hører til en godkjent bonde.
+export async function krevGodkjentBonde(container: MedusaContainer, kunde_id: string) {
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const { data } = await query.graph({
+    entity: "customer",
+    fields: ["bonde.id", "bonde.handle", "bonde.status"],
+    filters: { id: kunde_id },
+  })
+  const bonde = data[0]?.bonde
+  if (bonde?.status !== "godkjent") {
+    throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "Kontoen hører ikke til en godkjent bonde")
+  }
+  return { id: bonde.id, handle: bonde.handle }
 }
 
 // Alle bøndene, for administrator: søknadene først, og hvem som har tilgang til hver av dem.

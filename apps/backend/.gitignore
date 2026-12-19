@@ -24,3 +24,5 @@ build
 !.yarn/versions
 
 .medusa
+# Bilder bønder laster opp, lagres her lokalt.
+/static

@@ -1,6 +1,7 @@
 import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, getVariantAvailability, MathBN, QueryContext } from "@medusajs/framework/utils"
 import PlantesortDroppvare from "../links/plantesort-droppvare"
+import { sluttenAvDagen, sortnokkel, Utkast } from "../workflows/dropp/skjema"
 import { kanBestilles } from "./brett"
 import { SYNLIGE_DROPP } from "../modules/dropp/models/felles"
 import { VALUTA } from "./butikk"
@@ -87,6 +88,97 @@ const sortvarer = (dropp: Dropprad) =>
   varerI(dropp).flatMap((vare) =>
     vare.type === "sort" && vare.plantesort ? [{ ...vare, plantesort: vare.plantesort }] : []
   )
+
+// Forhåndsvisningen: droppsiden slik den blir, bygget av et utkast. Ingenting er laget i Medusa ennå, så prisene og
+// antallene er de bonden har skrevet. Den kan aldri bestilles fra.
+export async function lesForhandsvisning(container: MedusaContainer, utkast: Utkast, bonde_id: string | null) {
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const { data: bonder } = bonde_id
+    ? await query.graph({
+        entity: "bonde",
+        fields: ["handle", "merke", "navn", "sted", "omtale", "bilde", "bilde_fokus", "bilde_zoom", "instagram"],
+        filters: { id: bonde_id },
+      })
+    : { data: [] }
+  const { data: funnet } = utkast.varer.length
+    ? await query.graph({
+        entity: "plantesort",
+        fields: [
+          "handle", "navn", "fullt_navn", "farge", "status",
+          "art.handle", "art.latinsk_navn", "art.norsk_navn", "serie.navn", "serie.omtale", "bilder.*",
+        ],
+        filters: { handle: utkast.varer.map((vare) => vare.sort), status: "godkjent" },
+      })
+    : { data: [] }
+  const sort = new Map(funnet.map((s) => [sortnokkel({ art: s.art.handle, sort: s.handle }), s]))
+  const antall = new Map(utkast.varer.map((vare) => [sortnokkel(vare), vare.antall]))
+  const bonde = bonder[0]
+
+  return {
+    handle: "forhandsvisning",
+    navn: utkast.navn,
+    ingress: utkast.ingress,
+    status: "kommer" as const,
+    apner_at: null,
+    frist_at: utkast.frist ? sluttenAvDagen(utkast.frist) : null,
+    sendes: utkast.sendes,
+    tagger: utkast.tagger,
+    levering: utkast.levering,
+    bonde: bonde
+      ? {
+          handle: bonde.handle,
+          merke: bonde.merke,
+          navn: bonde.navn,
+          sted: bonde.sted,
+          omtale: bonde.omtale,
+          bilde: bonde.bilde,
+          bilde_fokus: bonde.bilde_fokus,
+          bilde_zoom: bonde.bilde_zoom,
+          instagram: bonde.instagram,
+        }
+      : null,
+    kan_bestilles: false,
+    enhet: utkast.enhet,
+    frakt: utkast.frakt,
+    toppbilde: utkast.toppbilde ? { ...utkast.toppbilde, fokus: null, ki_generert: false } : null,
+    rabattrinn: [...utkast.rabattrinn].sort((a, b) => a.fra - b.fra),
+    // Varene har ikke fått noen id ennå. Adressen til sorten gjør nytten.
+    sorter: utkast.varer.flatMap((vare) => {
+      const s = sort.get(sortnokkel(vare))
+      return s
+        ? [
+            {
+              id: sortnokkel(vare),
+              navn: s.navn,
+              fullt_navn: s.fullt_navn,
+              farge: s.farge,
+              serie: s.serie?.navn ?? null,
+              serieomtale: s.serie?.omtale ?? null,
+              art: { handle: s.art.handle, latinsk_navn: s.art.latinsk_navn, norsk_navn: s.art.norsk_navn },
+              sort: s.handle,
+              portrett: bildeMedRolle(s.bilder, "portrett"),
+              stilker: bildeMedRolle(s.bilder, "stilker"),
+              pris: vare.pris,
+              igjen: vare.antall,
+              med_i_rabatt: vare.med_i_rabatt,
+            },
+          ]
+        : []
+    }),
+    pakker: utkast.pakker.map((pakke, i) => ({
+      id: `pakke-${i}`,
+      navn: pakke.navn,
+      tekst: pakke.tekst || null,
+      pris: pakke.pris,
+      plugger: pakke.innhold.reduce((sum, linje) => sum + linje.antall, 0),
+      // Så mange pakker rekker pluggene til, når ingen sorter selges enkeltvis.
+      igjen: pakke.innhold.length
+        ? Math.min(...pakke.innhold.map((linje) => Math.floor((antall.get(sortnokkel(linje)) ?? 0) / linje.antall)))
+        : 0,
+      innhold: pakke.innhold.map((linje) => ({ vare_id: sortnokkel(linje), antall: linje.antall })),
+    })),
+  }
+}
 
 // Forsiden: droppene som er annonsert eller åpne, med blomsterhodene til sortene.
 export async function lesDroppliste(container: MedusaContainer) {

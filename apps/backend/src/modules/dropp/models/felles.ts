@@ -11,3 +11,11 @@ export const SYNLIGE_DROPP = ["planlagt", "kommer", "apent"] as const
 
 // En vare i et dropp er enten en sort fra plantebiblioteket eller en ferdig pakke med fast innhold.
 export const VARETYPER = ["sort", "pakke"] as const
+
+// Veien fram til et dropp (models/droppsoknad.ts):
+//   soknad:          bonden har søkt, administrator har ikke svart
+//   avvist:          administrator sa nei
+//   utkast:          søknaden er godkjent, bonden setter opp droppet
+//   til_godkjenning: bonden er ferdig, utkastet er låst til administrator har sett på det
+//   lagt_ut:         droppet finnes
+export const SOKNADSSTATUSER = ["soknad", "avvist", "utkast", "til_godkjenning", "lagt_ut"] as const

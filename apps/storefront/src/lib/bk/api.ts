@@ -3,7 +3,7 @@ import { sdk } from "@lib/config"
 import { getAuthHeaders } from "@lib/data/cookies"
 import { FetchError } from "@medusajs/js-sdk"
 import { HttpTypes } from "@medusajs/types"
-import { Dropp, Droppkort, MinBonde, Sokesvar, Sortoppslag } from "./typer"
+import { Dropp, Droppkort, Droppsoknad, MinBonde, Sokesvar, Sortoppslag } from "./typer"
 
 // Leser fra Blomsterkollektivets egne ruter i Medusa. Bare på serveren.
 // Ingenting mellomlagres: lager og frister skal være ferske.
@@ -49,6 +49,33 @@ export const hentKunde = async () =>
 
 // Bonden kontoen hører til, med droppene hennes. Null hvis kontoen ikke hører til noen bonde.
 export const hentMinBonde = async () => (await hentSomKunde<{ bonde: MinBonde | null }>("/store/bonde/meg"))?.bonde ?? null
+
+// Bondens søknader om dropp, nyeste først. Null når ingen er logget inn.
+export const hentSoknader = async () =>
+  (await hentSomKunde<{ soknader: Droppsoknad[] }>("/store/bonde/droppsoknader"))?.soknader ?? null
+
+// Én søknad. Null når den ikke finnes eller ikke er bondens (Medusa svarer 404), eller når ingen er logget inn.
+export const hentSoknad = async (id: string) => {
+  try {
+    return (
+      (await hentSomKunde<{ soknad: Droppsoknad }>(`/store/bonde/droppsoknader/${encodeURIComponent(id)}`))?.soknad ??
+      null
+    )
+  } catch (feil) {
+    if (feil instanceof FetchError && feil.status === 404) {
+      return null
+    }
+    throw feil
+  }
+}
+
+// Forhåndsvisningen av et utkast, med nøkkelen fra søknaden. Krever ingen innlogging.
+export const hentForhandsvisning = async (id: string, nokkel: string) =>
+  (
+    await hentEllerNull<{ dropp: Dropp }>(
+      `/store/forhandsvisning/${encodeURIComponent(id)}?nokkel=${encodeURIComponent(nokkel)}`
+    )
+  )?.dropp ?? null
 
 // Innlogging med Google vises bare når Medusa er satt opp med nøkler fra Google.
 export const harGoogle = async () =>

@@ -6,13 +6,14 @@ import Bunn from "@modules/bk/felles/bunn"
 import { dato, flere, kr } from "@modules/bk/felles/format"
 import Hode from "@modules/bk/felles/hode"
 import Link from "next/link"
-import { CSSProperties, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
+import { CSSProperties, ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 import Brettskuff, { Nivaa, Plass } from "./brettskuff"
 import { useBrett } from "./bruk-brett"
 import Hyller from "./hyller"
 import Merboks from "./merboks"
 
-type Props = { dropp: Dropp; startbrett: Brett | null; dagerIgjen: number | null }
+// banner står over hele siden, for eksempel stripen i bondens forhåndsvisning.
+type Props = { dropp: Dropp; startbrett: Brett | null; dagerIgjen: number | null; banner?: ReactNode }
 
 // PLASSEN. Skuffen står i høyre kant eller langs bunnen. Kunden bytter med knappen i skuffen, og valget huskes i nettleseren.
 // Uten et lagret valg står skuffen langs bunnen når vinduet er smalere enn 1280 px, for der dekker en skuff i kanten mange kort.
@@ -40,7 +41,7 @@ const folgSmal = (meld: () => void) => {
 
 // DROPPSIDEN: toppen med bildet bonden har valgt, hyllene med pakker og sorter, og brettet som en skuff over siden.
 // Stilarket styrer skuffen med data-brett og data-plass på <html>.
-export default function Droppside({ dropp, startbrett, dagerIgjen }: Props) {
+export default function Droppside({ dropp, startbrett, dagerIgjen, banner }: Props) {
   const aapent = dropp.kan_bestilles
   const { brett, antall, venter, feil, endre, lukkFeil } = useBrett(dropp, startbrett)
   const [nivaa, setNivaa] = useState<Nivaa>("lukket")
@@ -133,6 +134,7 @@ export default function Droppside({ dropp, startbrett, dagerIgjen }: Props) {
 
   return (
     <div className="droppside">
+      {banner}
       <div inert={dekker}>
         <Hode />
       </div>
