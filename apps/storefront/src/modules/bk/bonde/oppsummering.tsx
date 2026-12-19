@@ -52,6 +52,8 @@ export default function Oppsummering({ utkast, sorter }: { utkast: Utkast; sorte
           <li key={`${vare.art}/${vare.sort}`}>
             {navn(vare.art, vare.sort)}: {flere(vare.antall, "plugg", "plugger")}, {kr(vare.pris)} per plugg
             {vare.med_i_rabatt ? ", med i rabatten" : ""}
+            {sorter[`${vare.art}/${vare.sort}`]?.venter && <small className="bonde-venter">Venter på godkjenning</small>}
+            {sorter[`${vare.art}/${vare.sort}`]?.avvist && <small className="bonde-venter">Ikke godkjent</small>}
           </li>
         ))}
       </ul>

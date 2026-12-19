@@ -1,0 +1,71 @@
+"use client"
+
+import { InputHTMLAttributes, ReactNode, useState } from "react"
+
+// Feltene som går igjen i søknaden, oppsettet og forslagene til plantebiblioteket.
+
+export function Linje(props: { tittel: string; hjelp?: string; rad?: boolean; children: ReactNode }) {
+  return (
+    <label className={props.rad ? "konto-felt bonde-felt-rad" : "konto-felt"}>
+      <span>{props.tittel}</span>
+      {props.children}
+      {props.hjelp && <small>{props.hjelp}</small>}
+    </label>
+  )
+}
+
+// Et tallfelt som lar henne viske ut tallet mens hun skriver, uten at det hopper til 0.
+// Null vises som et tomt felt. Ellers ble «6» til «06» når hun skrev i et felt som sto på 0.
+// «hele» er for antall: plugger selges ikke i halve.
+export function Tall({
+  verdi,
+  endre,
+  hele = false,
+  ...felt
+}: { verdi: number; endre: (tall: number) => void; hele?: boolean } & Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "value" | "onChange"
+>) {
+  const somTekst = (tall: number) => (tall ? String(tall) : "")
+  const [tekst, settTekst] = useState(somTekst(verdi))
+  const vist = Number(tekst) === verdi ? tekst : somTekst(verdi)
+  return (
+    <input
+      type="number"
+      inputMode={hele ? "numeric" : "decimal"}
+      step={hele ? 1 : "any"}
+      placeholder="0"
+      {...felt}
+      value={vist}
+      onBlur={() => settTekst(somTekst(verdi))}
+      onChange={(e) => {
+        settTekst(e.target.value)
+        const tall = Number(e.target.value)
+        endre(Number.isFinite(tall) ? (hele ? Math.round(tall) : tall) : 0)
+      }}
+    />
+  )
+}
+
+export function Portrett({ url, navn }: { url: string | null; navn: string }) {
+  return (
+    <span className="bonde-portrett">
+      {url && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={url} alt={`Blomsterhodet til ${navn}`} loading="lazy" />
+      )}
+    </span>
+  )
+}
+
+// Navnet på en sort i en liste, med merket når sorten ikke er godkjent i plantebiblioteket ennå. En avvist sort
+// kan aldri bli med i et dropp, så den får beskjed om å tas bort i stedet for å stå som om den ventet.
+export function Sortnavn({ navn, venter, avvist }: { navn: string; venter: boolean; avvist?: boolean }) {
+  return (
+    <span className="bonde-treffnavn">
+      <strong>{navn}</strong>
+      {venter && <small className="bonde-venter">Venter på godkjenning</small>}
+      {avvist && <small className="bonde-venter">Ikke godkjent. Ta den bort.</small>}
+    </span>
+  )
+}

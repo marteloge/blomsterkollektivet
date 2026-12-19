@@ -1,20 +1,28 @@
 "use client"
 
-import { lagreUtkast, sendTilGodkjenning, sokISorter } from "@lib/bk/bonde"
-import { Sorttreff, Utkast } from "@lib/bk/typer"
-import { bildeMedRolle } from "@modules/bk/bibliotek/tekster"
+import { lagreUtkast, sendTilGodkjenning } from "@lib/bk/bonde"
+import { Sortforslag, Utkast, Valgbarart } from "@lib/bk/typer"
 import { flere } from "@modules/bk/felles/format"
-import { ChangeEvent, FormEvent, InputHTMLAttributes, ReactNode, useState, useTransition } from "react"
+import { ChangeEvent, FormEvent, useState, useTransition } from "react"
+import { Linje, Portrett, Sortnavn, Tall } from "./felter"
+import { BILDETYPER, lastOppBilde } from "./last-opp-bilde"
+import Sortvelger, { Sortvalg } from "./sortvelger"
 
 // OPPSETTET: bonden redigerer hele utkastet her i nettleseren og lagrer alt samlet. Medusa kontrollerer det som lagres.
 
 // Navn og portrett for en sort, etter «art/sort». Utkastet har bare adressene.
-export type Sortinfo = { navn: string; portrett: string | null }
+// venter er sant når sorten er bondens eget forslag og ikke er godkjent i plantebiblioteket ennå.
+// avvist er sant når forslaget er avvist. Da må sorten ut av droppet.
+export type Sortinfo = { navn: string; portrett: string | null; venter: boolean; avvist?: boolean }
 
-type Props = { id: string; nokkel: string; start: Utkast; sorter: Record<string, Sortinfo> }
-
-const TYPER = ["image/jpeg", "image/png", "image/webp"]
-const MAKS = 8 * 1024 * 1024
+type Props = {
+  id: string
+  nokkel: string
+  start: Utkast
+  sorter: Record<string, Sortinfo>
+  forslag: Sortforslag[]
+  arter: Valgbarart[]
+}
 
 const nokkelFor = (del: { art: string; sort: string }) => `${del.art}/${del.sort}`
 const liste = (tekst: string) =>
@@ -23,7 +31,7 @@ const liste = (tekst: string) =>
     .map((del) => del.trim())
     .filter(Boolean)
 
-export default function Oppsett({ id, nokkel, start, sorter: startsorter }: Props) {
+export default function Oppsett({ id, nokkel, start, sorter: startsorter, forslag, arter }: Props) {
   const [utkast, settUtkast] = useState<Utkast>(start)
   // Merkelappene og leveringen skrives som tekst med komma, og blir lister når utkastet lagres.
   const [tagger, settTagger] = useState(start.tagger.join(", "))
@@ -35,6 +43,8 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter }: Prop
 
   const ferdig: Utkast = { ...utkast, tagger: liste(tagger), levering: liste(levering) }
   const endret = JSON.stringify(ferdig) !== lagret
+  const venterPaSorter = utkast.varer.some((vare) => sorter[nokkelFor(vare)]?.venter)
+  const harAvvistSort = utkast.varer.some((vare) => sorter[nokkelFor(vare)]?.avvist)
 
   const endre = <K extends keyof Utkast>(felt: K, verdi: Utkast[K]) => settUtkast((u) => ({ ...u, [felt]: verdi }))
 
@@ -85,16 +95,15 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter }: Prop
   }
 
   // SORTENE
-  const leggTil = (treff: Sorttreff) => {
-    const ny = { art: treff.art.handle, sort: treff.handle }
-    if (utkast.varer.some((vare) => nokkelFor(vare) === nokkelFor(ny))) {
-      return
-    }
-    settSorter((s) => ({
-      ...s,
-      [nokkelFor(ny)]: { navn: treff.fullt_navn, portrett: bildeMedRolle(treff.bilder, "portrett")?.url ?? null },
-    }))
-    endre("varer", [...utkast.varer, { ...ny, pris: 0, antall: 0, med_i_rabatt: true }])
+  const leggTil = (valg: Sortvalg) => {
+    const ny = { art: valg.art, sort: valg.sort }
+    settSorter((s) => ({ ...s, [nokkelFor(ny)]: { navn: valg.navn, portrett: valg.bilde, venter: valg.venter } }))
+    // Funksjonsformen, fordi et nytt forslag legges til rett etter at skjemaet for det er lukket.
+    settUtkast((u) =>
+      u.varer.some((vare) => nokkelFor(vare) === nokkelFor(ny))
+        ? u
+        : { ...u, varer: [...u.varer, { ...ny, pris: 0, antall: 0, med_i_rabatt: true }] }
+    )
   }
   const endreVare = (i: number, endring: Partial<Utkast["varer"][number]>) =>
     endre(
@@ -179,7 +188,12 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter }: Prop
 
       <section>
         <h2>Sortene</h2>
-        <Sortsok valgt={new Set(utkast.varer.map(nokkelFor))} leggTil={leggTil} />
+        <Sortvelger
+          valgt={new Set(utkast.varer.map(nokkelFor))}
+          leggTil={leggTil}
+          forslag={forslag}
+          arter={arter}
+        />
         {utkast.varer.length === 0 && <p>Ingen sorter er valgt ennå.</p>}
         <ul className="bonde-sorter">
           {utkast.varer.map((vare, i) => {
@@ -188,7 +202,7 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter }: Prop
               <li key={nokkelFor(vare)} className="bonde-kort">
                 <div className="bonde-sorthode">
                   <Portrett url={info?.portrett ?? null} navn={info?.navn ?? vare.sort} />
-                  <strong>{info?.navn ?? vare.sort}</strong>
+                  <Sortnavn navn={info?.navn ?? vare.sort} venter={info?.venter ?? false} avvist={info?.avvist} />
                 </div>
                 <div className="konto-rad">
                   <Linje tittel="Pris per plugg i kroner">
@@ -349,6 +363,17 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter }: Prop
           </p>
         )}
         {endret && <p className="bonde-ulagret">Du har endringer som ikke er lagret.</p>}
+        {venterPaSorter && (
+          <p>
+            Noen av sortene venter på godkjenning i plantebiblioteket. Du kan sende droppet til godkjenning, men det kan
+            ikke legges ut før sortene er godkjent.
+          </p>
+        )}
+        {harAvvistSort && (
+          <p>
+            Minst én av sortene er ikke godkjent i plantebiblioteket. Ta den bort, ellers kan droppet ikke legges ut.
+          </p>
+        )}
         <div className="bonde-knapper">
           <button className="knapp konto-kontur" disabled={venter}>
             Lagre utkast
@@ -365,114 +390,6 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter }: Prop
   )
 }
 
-function Linje(props: { tittel: string; hjelp?: string; rad?: boolean; children: ReactNode }) {
-  return (
-    <label className={props.rad ? "konto-felt bonde-felt-rad" : "konto-felt"}>
-      <span>{props.tittel}</span>
-      {props.children}
-      {props.hjelp && <small>{props.hjelp}</small>}
-    </label>
-  )
-}
-
-// Et tallfelt som lar henne viske ut tallet mens hun skriver, uten at det hopper til 0.
-// Null vises som et tomt felt. Ellers ble «6» til «06» når hun skrev i et felt som sto på 0.
-// «hele» er for antall: plugger selges ikke i halve.
-function Tall({
-  verdi,
-  endre,
-  hele = false,
-  ...felt
-}: { verdi: number; endre: (tall: number) => void; hele?: boolean } & Omit<
-  InputHTMLAttributes<HTMLInputElement>,
-  "value" | "onChange"
->) {
-  const somTekst = (tall: number) => (tall ? String(tall) : "")
-  const [tekst, settTekst] = useState(somTekst(verdi))
-  const vist = Number(tekst) === verdi ? tekst : somTekst(verdi)
-  return (
-    <input
-      type="number"
-      inputMode={hele ? "numeric" : "decimal"}
-      step={hele ? 1 : "any"}
-      placeholder="0"
-      {...felt}
-      value={vist}
-      onBlur={() => settTekst(somTekst(verdi))}
-      onChange={(e) => {
-        settTekst(e.target.value)
-        const tall = Number(e.target.value)
-        endre(Number.isFinite(tall) ? (hele ? Math.round(tall) : tall) : 0)
-      }}
-    />
-  )
-}
-
-function Portrett({ url, navn }: { url: string | null; navn: string }) {
-  return (
-    <span className="bonde-portrett">
-      {url && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt={`Blomsterhodet til ${navn}`} loading="lazy" />
-      )}
-    </span>
-  )
-}
-
-function Sortsok(props: { valgt: Set<string>; leggTil: (treff: Sorttreff) => void }) {
-  const [q, settQ] = useState("")
-  const [treff, settTreff] = useState<Sorttreff[] | null>(null)
-  const [soker, startSok] = useTransition()
-
-  const sok = () => startSok(async () => settTreff(await sokISorter(q)))
-
-  return (
-    <div className="bonde-sok">
-      <div className="bonde-sokefelt">
-        <Linje tittel="Søk i plantebiblioteket">
-          <input
-            type="search"
-            value={q}
-            maxLength={100}
-            onChange={(e) => settQ(e.target.value)}
-            onKeyDown={(e) => {
-              // Enter søker i stedet for å lagre hele utkastet.
-              if (e.key === "Enter") {
-                e.preventDefault()
-                sok()
-              }
-            }}
-          />
-        </Linje>
-        <button type="button" className="knapp konto-kontur" disabled={soker || !q.trim()} onClick={sok}>
-          Søk
-        </button>
-      </div>
-      {treff && treff.length === 0 && <p>Fant ingen sorter.</p>}
-      {treff && treff.length > 0 && (
-        <ul className="bonde-treff">
-          {treff.map((sort) => {
-            const nokkel = `${sort.art.handle}/${sort.handle}`
-            return (
-              <li key={nokkel} className="bonde-kort">
-                <Portrett url={bildeMedRolle(sort.bilder, "portrett")?.url ?? null} navn={sort.fullt_navn} />
-                <span className="bonde-treffnavn">{sort.fullt_navn}</span>
-                {props.valgt.has(nokkel) ? (
-                  <span className="bonde-valgt">Lagt til</span>
-                ) : (
-                  <button type="button" className="bonde-tekstknapp" onClick={() => props.leggTil(sort)}>
-                    Legg til
-                  </button>
-                )}
-              </li>
-            )
-          })}
-        </ul>
-      )}
-    </div>
-  )
-}
-
 function Toppbilde(props: { toppbilde: Utkast["toppbilde"]; endre: (bilde: Utkast["toppbilde"]) => void }) {
   const [feil, settFeil] = useState<string | null>(null)
   const [laster, startLast] = useTransition()
@@ -483,28 +400,13 @@ function Toppbilde(props: { toppbilde: Utkast["toppbilde"]; endre: (bilde: Utkas
     if (!fil) {
       return
     }
-    if (!TYPER.includes(fil.type)) {
-      settFeil("Bildet må være jpeg, png eller webp.")
-      return
-    }
-    if (fil.size > MAKS) {
-      settFeil("Bildet kan være høyst 8 MB.")
-      return
-    }
     settFeil(null)
     startLast(async () => {
-      const skjema = new FormData()
-      skjema.append("fil", fil)
-      try {
-        const svar = await fetch("/bonde/bilde", { method: "POST", body: skjema })
-        const data: { url?: string; feil?: string } = await svar.json()
-        if (data.url) {
-          props.endre({ url: data.url, speilet: props.toppbilde?.speilet ?? false })
-        } else {
-          settFeil(data.feil ?? "Bildet ble ikke lastet opp. Prøv igjen.")
-        }
-      } catch {
-        settFeil("Bildet ble ikke lastet opp. Prøv igjen.")
+      const svar = await lastOppBilde(fil)
+      if ("feil" in svar) {
+        settFeil(svar.feil)
+      } else {
+        props.endre({ url: svar.url, speilet: props.toppbilde?.speilet ?? false })
       }
     })
   }
@@ -522,7 +424,7 @@ function Toppbilde(props: { toppbilde: Utkast["toppbilde"]; endre: (bilde: Utkas
         </figure>
       )}
       <Linje tittel={props.toppbilde ? "Bytt bildet" : "Velg et bilde"} hjelp="Jpeg, png eller webp, høyst 8 MB.">
-        <input type="file" accept={TYPER.join(",")} disabled={laster} onChange={velg} />
+        <input type="file" accept={BILDETYPER.join(",")} disabled={laster} onChange={velg} />
       </Linje>
       {laster && <p role="status">Laster opp bildet.</p>}
       {feil && (

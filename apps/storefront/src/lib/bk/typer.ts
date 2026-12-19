@@ -208,6 +208,89 @@ export type Droppsoknad = {
   utkast: Utkast | null
   nokkel: string
   dropp: string | null
+  // Sortene fra søknaden.
+  sorter: { art: string; sort: string }[]
+  // «art/sort» for sortene i søknaden eller utkastet som ikke er godkjent i plantebiblioteket ennå.
+  venter: string[]
   created_at: string
   updated_at: string
+}
+
+// Sorter bonden foreslår til plantebiblioteket. Administrator retter og godkjenner dem i Medusa-admin.
+export type Fargegruppe = "hvit" | "gul" | "oransje" | "rosa" | "rod" | "lilla" | "bla" | "gronn" | "brun" | "svart"
+export type Levetid = "ettarig" | "toarig" | "flerarig"
+export type Bruk = "snittblomst" | "torkeblomst" | "bed" | "krukke" | "pollinator" | "spiselig"
+export type Lys = "sol" | "halvskygge" | "skygge"
+export type Bilderolle = "portrett" | "stilker" | "plante" | "bukett" | "plugg" | "annet"
+export type Forslagsstatus = "foreslatt" | "godkjent" | "avvist"
+
+export type Sortfakta = {
+  fullt_navn: string
+  serie: string | null
+  farge: string
+  fargegrupper: Fargegruppe[]
+  blomst_cm_min: number | null
+  blomst_cm_max: number | null
+  // Bare når sorten avviker fra arten.
+  hoyde_cm_min: number | null
+  hoyde_cm_max: number | null
+  egenskaper: string[]
+  omtale: string | null
+}
+
+export type Artfakta = {
+  latinsk_navn: string
+  norsk_navn: string | null
+  levetid: Levetid
+  bruk: Bruk[]
+  lys: Lys[]
+  hoyde_cm_min: number | null
+  hoyde_cm_max: number | null
+  planteavstand_cm: number | null
+  // Måned, 1–12.
+  blomstring_fra: number | null
+  blomstring_til: number | null
+  herdighet: string | null
+  omtale: string | null
+  dyrkerad: string | null
+}
+
+// Et bilde bonden har lastet opp. kilde er hvem som har gitt tillatelsen, og må være med når rettighet er «tillatelse».
+export type Forslagsbilde = {
+  url: string
+  rettighet: "eget" | "tillatelse"
+  kilde: string | null
+  kreditering: string
+  ki_generert: boolean
+}
+
+// POST /store/bonde/sortforslag: nøyaktig én av art og ny_art.
+export type Sortinnsending = {
+  art?: string
+  ny_art?: Artfakta
+  sort: Sortfakta
+  bilder: Forslagsbilde[]
+}
+
+export type Sortforslag = {
+  id: string
+  // art og sort er adressene, og nøkkelen i utkast og søknad.
+  art: string
+  sort: string
+  fullt_navn: string
+  artsnavn: string
+  status: Forslagsstatus
+  merknad: string | null
+  // Portrettet om det finnes, ellers det første bildet.
+  bilde: string | null
+  created_at: string
+}
+
+// Artene bonden kan velge for en ny sort: de godkjente, og dem hun selv har foreslått.
+export type Valgbarart = {
+  handle: string
+  latinsk_navn: string
+  norsk_navn: string | null
+  status: "godkjent" | "foreslatt"
+  serier: string[]
 }

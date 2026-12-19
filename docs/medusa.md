@@ -189,7 +189,7 @@ stateDiagram-v2
 
 | Steg | Hvor | Hva |
 |---|---|---|
-| Søknad | `/bonde/dropp/ny` | Navn, hva droppet skal inneholde, og når det sendes |
+| Søknad | `/bonde/dropp/ny` | Navn, når det sendes, og sortene, søkt opp i plantebiblioteket. Mangler en sort, legger bonden den til der og da (se «Sorter bonden foreslår») |
 | Godkjenne søknaden | Admin, siden «Dropp» | Godkjenn eller avvis, med en beskjed til bonden |
 | Oppsett | `/bonde/dropp/<id>` | Tekst, frist, salgsenhet, frakt, merkelapper, bildet i toppen, sorter fra plantebiblioteket med pris og antall, rabattrinn og ferdige pakker. Lagres som et utkast, og kan være halvferdig |
 | Forhåndsvisning | `/forhandsvis/<id>?nokkel=…` | Droppsiden bygget av utkastet. Den som har lenken, kan se den uten å logge inn |
@@ -200,14 +200,13 @@ stateDiagram-v2
 Slik er det bygget:
 
 - **Utkastet er bare tekst og tall** (`droppsoknad.utkast`, som JSON). Ingenting lages i Medusa før Marte legger ut droppet. Da kjøres den samme arbeidsflyten som testdroppet ble laget med (`opprett-dropp.ts`): produkter, lager på bondens lagersted, pakker og kampanjer i ett løp. Feiler noe, tas alt bort igjen, og søknaden står som før.
-- **Kontrollen skjer når bonden sender**, ikke når hun lagrer. Meldingene er skrevet for henne: «Velg siste dag for bestilling.», «Alle sortene må ha en pris.» Navnet på droppet blir adressen (`/dropp/sommerbrett`), og må være ledig. Sortene må være godkjent i plantebiblioteket og ha portrett.
+- **Kontrollen skjer når bonden sender**, ikke når hun lagrer. Meldingene er skrevet for henne: «Velg siste dag for bestilling.», «Alle sortene må ha en pris.» Navnet på droppet blir adressen (`/dropp/sommerbrett`), og må være ledig. Sortene må finnes i plantebiblioteket. Bondens egne forslag kan være med selv om de venter på godkjenning, men droppet kan ikke legges ut før alle sortene er godkjent og har portrett.
 - **Bildet i toppen lastes opp** til Medusas fillager (jpeg, png eller webp, høyst 8 MB). Innholdet i filen kontrolleres, ikke bare navnet. Bare bilder som er lastet opp her, godtas: en adresse til et annet nettsted kunne byttet innhold etter godkjenningen. Bonden blir ikke spurt om bildet er laget med KI (Marte 2026-12-19).
 - **Bonden ser bare sitt eget.** Rutene finner bonden ut fra den innloggede kontoen, og svarer «fant ikke» på andres søknader og dropp.
 
 Ikke bygget:
 
 - **Endre et dropp som er lagt ut.** Pris, sorter, antall og pakker står fast. Bonden kan bare åpne og stenge.
-- **Foreslå en sort** som ikke finnes i plantebiblioteket. Bonden velger blant de 13 Scoop-sortene.
 - **Forhåndsvisningen viser droppet før det åpner**, altså uten priser og knapper på kortene. Prisene står i oppsummeringen bonden og Marte ser.
 - **Pakking og sending** (statusene «pakkes» og «sendt»). De kommer sammen med bestillingene.
 - **Avgiften til plattformen** (200 kr og 4 %, se [blomsterbonder.md](blomsterbonder.md)).
@@ -216,7 +215,7 @@ Ikke bygget:
 
 | Kall | Svar |
 |---|---|
-| `GET` / `POST /store/bonde/droppsoknader` | Bondens søknader, og ny søknad: `{ navn, innhold, sendes }` |
+| `GET` / `POST /store/bonde/droppsoknader` | Bondens søknader, og ny søknad: `{ navn, sendes, sorter?, innhold? }`. Minst én sort eller en tekst. Svarene har `sorter` og `venter` (sortene som ikke er godkjent ennå) |
 | `GET` / `POST /store/bonde/droppsoknader/:id` | Søknaden med utkastet, og lagring av utkastet: `{ utkast }` |
 | `POST /store/bonde/droppsoknader/:id/send` og `/trekk` | Sender til godkjenning, og trekker tilbake |
 | `POST /store/bonde/bilder` | Laster opp et bilde: `{ filnavn, type, innhold }` med filen som base64. Svarer med adressen |
@@ -226,6 +225,45 @@ Ikke bygget:
 | `POST /admin/droppsoknader/:id` | `{ handling, merknad? }`: godkjenn, avvis, legg_ut eller send_tilbake |
 
 Prøvd i nettleser 2026-12-19, hele løpet: søknad, godkjenning i admin, oppsett med opplastet bilde, tre sorter, to rabattrinn og en pakke, lagring og ny lasting, forhåndsvisning, sendt til godkjenning, sendt tilbake med beskjed, sendt på nytt, lagt ut, åpnet av bonden, og lagt på brettet av en kunde som ikke var logget inn. Også på en 390 px bred telefon. Testbonden, de to testdroppene og kontoene er slettet etterpå. Sidene i butikken og siden «Dropp» i admin er skrevet av to hjelpeagenter mot en avtalt kontrakt, og gått gjennom i nettleseren etterpå.
+
+### Sorter bonden foreslår
+
+Bygget 2026-12-19. Finner bonden ikke sorten i plantebiblioteket når hun søker om et dropp eller setter det opp, legger hun den til selv. Marte retter og godkjenner før sorten vises for andre.
+
+| Steg | Hvor | Hva |
+|---|---|---|
+| Foreslå | «Finner du ikke sorten? Legg den til» i søknaden og i oppsettet | Art (fra listen, eller en ny med latinsk navn og levetid), navn, farge, fargegrupper og minst ett bilde. Resten er valgfritt |
+| Bruke | Søknaden og utkastet | Sorten kan velges med en gang, merket «Venter på godkjenning». Bare bonden selv ser den |
+| Godkjenne | Admin, siden «Plantebibliotek» | Marte retter fakta og adresse, gir bildene roller, laster opp det frilagte blomsterhodet og godkjenner. Eller avviser med en beskjed |
+| Følge med | `/bonde`, «Sorter du har foreslått» | Venter, godkjent eller ikke godkjent, med beskjeden fra Marte |
+
+Slik er det bygget:
+
+- **Forslaget er en vanlig sort med status `foreslatt`**, lenket til bonden som foreslo den (`src/links/bonde-plantesort.ts`). Søket, oppslaget og droppene viser bare godkjente sorter, så forslaget er usynlig for alle andre til det er godkjent. En ny art følger sorten: den godkjennes sammen med den første sorten sin.
+- **Bonden laster opp vanlige bilder, ikke det frilagte hodet** (Marte 2026-12-19). For hvert bilde sier hun om hun har tatt det selv eller har tillatelse (og da fra hvem), hvem som skal krediteres, og om det er laget med KI. Bildene får rollen «annet» til Marte gir dem en rolle.
+- **En sort kan ikke godkjennes uten det frilagte blomsterhodet.** Marte laster det opp på godkjenningssiden, eller gir et av bondens bilder den rollen. Rettighet og kreditering følger bondens første bilde. Det er en forenkling: lager Marte utsnittet av et annet bilde enn det første, står feil navn ved det.
+- **Adressen kan rettes fram til godkjenningen**, og står fast etterpå. Rettes den, følger søknadene og utkastene som bruker sorten med.
+- **Et avvist forslag** kan ikke brukes. Står det i et utkast, får bonden beskjed om å ta sorten bort, og droppet kan ikke legges ut før hun har gjort det.
+
+Ikke bygget:
+
+- **Rette et forslag etter at det er sendt.** Bonden kan ikke endre eller trekke det. Marte retter ved godkjenningen.
+- **Rette en sort som er godkjent**, og legge til flere bilder på den. Det finnes ingen side for det, verken for bonden eller Marte.
+- **Velge blant bildene i biblioteket** til sitt eget dropp. Droppet viser portrettet og bildet med rollen «stilker».
+- **Ingen e-post** når et forslag er behandlet.
+- **«Fullt navn» og «Navn uten serie» rettes hver for seg** på godkjenningssiden. Rettes bare det ene, står det andre igjen i søketreffene.
+
+| Kall | Svar |
+|---|---|
+| `GET /store/bonde/sortforslag` | Bondens forslag med status og beskjed, og artene hun kan velge (godkjente, og hennes egne forslag) |
+| `POST /store/bonde/sortforslag` | Nytt forslag: sorten, `art_handle` eller en ny `art`, og `bilder` med rettighet og kreditering |
+| `GET /admin/plantebibliotek/forslag` | Alle forslagene. De som venter på Marte, står først |
+| `POST /admin/plantebibliotek/forslag/:id` | `{ handling: "godkjenn", sort, art?, bilder, portrett? }` eller `{ handling: "avvis", merknad }` |
+| `POST /admin/plantebibliotek/bilder` | Laster opp det frilagte blomsterhodet. Samme form som `/store/bonde/bilder` |
+
+Prøvd i nettleser 2026-12-19: bonden søkte om et dropp, fant én sort i biblioteket og la til én som manglet, med ny art og opplastet bilde. Marte rettet navn og adresse, lastet opp blomsterhodet og godkjente. Sorten kom i søket og fikk eget oppslag, og søknaden fulgte den nye adressen. Et dropp med en avvist sort kunne ikke legges ut før bonden tok sorten bort, og ble lagt ut etterpå. Forslagsskjemaet er prøvd på 390 px bredde. Testdataene er slettet etterpå.
+
+Skjermbilder: `docs/bilder/butikk-sok-om-dropp.png` og `docs/bilder/admin-plantebibliotek.png`.
 
 ### Butikkfronten
 
@@ -240,7 +278,7 @@ Blomsterkollektivets egne sider ligger i `apps/storefront/src/app/(butikk)`, med
 | `/logg-inn`, `/ny-konto`, `/glemt-passord`, `/nytt-passord` | Innlogging. Ikke tegnet i skissen |
 | `/konto` | Min side: navnet, og hvor man står som bonde. Ikke tegnet i skissen |
 | `/konto/bli-bonde` | Søknaden om å bli bonde, og svaret på den. Ikke tegnet i skissen |
-| `/bonde` | Bondens side med droppene, søknadene og utkastene hennes. Ikke tegnet i skissen |
+| `/bonde` | Bondens side med droppene, søknadene, utkastene og sortene hun har foreslått. Ikke tegnet i skissen |
 | `/bonde/dropp/ny`, `/bonde/dropp/<id>` | Søknaden om et dropp, og oppsettet av det. Ikke tegnet i skissen |
 | `/forhandsvis/<id>` | Forhåndsvisningen av et utkast, med en stripe øverst |
 
@@ -265,7 +303,7 @@ Bestemt av Marte 2026-12-18, ikke bygget:
 | Innlogging | Passkey og Vipps må skrives selv. E-post må kobles på for glemt passord og bekreftelse av adresser |
 | Kunde | Adresser og bestillinger på «Min side». Kommer med kassen |
 | Bondens sider | Endre et dropp som er lagt ut, velge bilder fra biblioteket, se bestillinger |
-| Plantebiblioteket | At bønder foreslår sorter og laster opp bilder, og at Marte godkjenner |
+| Plantebiblioteket | Rette sorter som er godkjent, og legge flere bilder på dem. Bonden kan ikke rette et forslag hun har sendt |
 | Kasse og Vipps | Hver bonde har sitt eget Vipps-salgssted |
 | Søk | Semantisk søk er ønsket, men ikke startet |
 

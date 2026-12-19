@@ -52,6 +52,9 @@ type AdminSoknad = {
   navn: string;
   innhold: string;
   sendes: string;
+  // Sortene fra søknaden, og nøklene (art/sort) til dem som ikke er godkjent i plantebiblioteket ennå.
+  sorter: { art: string; sort: string }[];
+  venter: string[];
   status: Soknadsstatus;
   merknad: string | null;
   utkast: Utkast | null;
@@ -299,8 +302,22 @@ function Soknadskort({ soknad }: { soknad: AdminSoknad }) {
         <StatusBadge color={status.farge}>{status.tekst}</StatusBadge>
       </div>
 
-      <Felt navn="Hva droppet skal inneholde">{soknad.innhold}</Felt>
+      {/* Når utkastet finnes, er det sortene der som gjelder. De står i tabellen under. */}
+      {!soknad.utkast && soknad.sorter.length > 0 && (
+        <Felt navn="Sortene i søknaden">
+          {soknad.sorter
+            .map((sort) => soknad.sortnavn[`${sort.art}/${sort.sort}`] ?? `${sort.art}/${sort.sort}`)
+            .join(", ")}
+        </Felt>
+      )}
+      {soknad.innhold && <Felt navn="Fra bonden">{soknad.innhold}</Felt>}
       <Felt navn="Sendes">{soknad.sendes}</Felt>
+      {soknad.venter.length > 0 && (
+        <Felt navn="Venter på godkjenning i plantebiblioteket">
+          {soknad.venter.map((nokkel) => soknad.sortnavn[nokkel] ?? nokkel).join(", ")}. Droppet kan ikke legges ut
+          før sortene er godkjent på siden Plantebibliotek.
+        </Felt>
+      )}
       {soknad.merknad && (
         <Felt navn="Beskjed til bonden">{soknad.merknad}</Felt>
       )}

@@ -1,15 +1,17 @@
-import { sokOmDropp } from "@lib/bk/bonde"
+import { hentSortforslag } from "@lib/bk/api"
+import Soknadsskjema from "@modules/bk/bonde/soknadsskjema"
 import { krevBonde } from "@modules/bk/bonde/vakt"
-import { Felt, Skjema, Tekstfelt } from "@modules/bk/konto/skjema"
 import { Metadata } from "next"
 import Link from "next/link"
+import "styles/bonde.css"
 
 export const metadata: Metadata = { title: "Søk om nytt dropp" }
 
 export default async function NyttDropp() {
   await krevBonde("/bonde/dropp/ny")
+  const sortforslag = await hentSortforslag()
   return (
-    <div className="konto-smal">
+    <div className="bonde-side">
       <Link className="tilbake" href="/bonde">
         <svg viewBox="0 0 32 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
           <path d="M32 8H1M8 1 1 8l7 7" />
@@ -20,16 +22,7 @@ export default async function NyttDropp() {
       <p className="konto-ingress">
         Fortell kort hva droppet skal være. Når søknaden er godkjent, setter du opp droppet selv.
       </p>
-      <Skjema handling={sokOmDropp} knapp="Send søknaden">
-        <Felt tittel="Navn på droppet" name="navn" minLength={2} maxLength={60} required />
-        <Tekstfelt
-          tittel="Hva skal droppet inneholde"
-          name="innhold"
-          maxLength={2000}
-          hjelp="Sorter, omtrent hvor mange plugger, og om det blir ferdige pakker."
-        />
-        <Felt tittel="Når sendes det" name="sendes" maxLength={60} required placeholder="April 2027" />
-      </Skjema>
+      <Soknadsskjema forslag={sortforslag?.forslag ?? []} arter={sortforslag?.arter ?? []} />
     </div>
   )
 }

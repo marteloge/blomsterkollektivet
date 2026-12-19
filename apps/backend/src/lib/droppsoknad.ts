@@ -1,12 +1,14 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { sortnokkel, Utkast } from "../workflows/dropp/skjema"
+import { lesSortstatus } from "./sortforslag"
 
 // SØKNADENE om dropp slik bonden og administrator ser dem. Her leses det bare.
 // Endringer gjøres i arbeidsflytene i src/workflows/dropp/droppsoknad.ts.
 
 const SOKNADSFELT = [
-  "id", "navn", "innhold", "sendes", "status", "merknad", "utkast", "nokkel", "dropp_handle", "created_at", "updated_at",
+  "id", "navn", "innhold", "sendes", "sorter", "status", "merknad", "utkast", "nokkel", "dropp_handle",
+  "created_at", "updated_at",
   "bonde.id", "bonde.handle", "bonde.merke",
 ]
 
@@ -21,19 +23,32 @@ type Soknadsrad = Awaited<ReturnType<typeof lesRader>>[number]
 // Utkastet lagres som JSON, og er alltid skrevet gjennom utkastSkjema (lagreUtkastWorkflow).
 const utkastI = (rad: Soknadsrad) => (rad.utkast as Utkast | null) ?? null
 
-const tilSoknad = (rad: Soknadsrad) => ({
+const sorterI = (rad: Soknadsrad) => (rad.sorter as { art: string; sort: string }[] | null) ?? []
+// Sortene søknaden gjelder: de fra søknaden til utkastet finnes, så de i utkastet.
+const gjeldende = (rad: Soknadsrad) => utkastI(rad)?.varer ?? sorterI(rad)
+
+type Sortstatus = Awaited<ReturnType<typeof lesSortstatus>>
+
+const tilSoknad = (rad: Soknadsrad, status: Sortstatus) => ({
   id: rad.id,
   navn: rad.navn,
   innhold: rad.innhold,
   sendes: rad.sendes,
+  sorter: sorterI(rad),
   status: rad.status,
   merknad: rad.merknad,
   utkast: utkastI(rad),
+  // Sortene som ikke er godkjent i plantebiblioteket ennå. Droppet kan ikke legges ut før de er det.
+  venter: rad.status === "lagt_ut" ? [] : gjeldende(rad).map(sortnokkel).filter((nokkel) => !status.get(nokkel)?.klar),
   nokkel: rad.nokkel,
   dropp: rad.dropp_handle,
   created_at: rad.created_at,
   updated_at: rad.updated_at,
 })
+
+// Én spørring for alle sortene i søknadene som skal vises.
+const statusFor = (container: MedusaContainer, rader: Soknadsrad[]) =>
+  lesSortstatus(container, rader.flatMap(gjeldende))
 
 const nyesteForst = (a: Soknadsrad, b: Soknadsrad) =>
   new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
@@ -50,13 +65,15 @@ export async function lesSoknaderForBonde(container: MedusaContainer, bonde_id: 
   if (!ids.length) {
     return []
   }
-  return (await lesRader(container, { id: ids })).sort(nyesteForst).map(tilSoknad)
+  const rader = await lesRader(container, { id: ids })
+  const status = await statusFor(container, rader)
+  return rader.sort(nyesteForst).map((rad) => tilSoknad(rad, status))
 }
 
 // Én søknad, bare hvis den er bondens.
 export async function lesSoknadForBonde(container: MedusaContainer, id: string, bonde_id: string) {
   const [rad] = await lesRader(container, { id })
-  return rad?.bonde?.id === bonde_id ? tilSoknad(rad) : null
+  return rad?.bonde?.id === bonde_id ? tilSoknad(rad, await statusFor(container, [rad])) : null
 }
 
 // Søknaden med utkastet og bonden, for forhåndsvisningen. Gir null uten riktig nøkkel.
@@ -67,36 +84,26 @@ export async function lesSoknadMedNokkel(container: MedusaContainer, id: string,
 
 // Alle søknadene, for administrator. De som venter på henne, står først.
 export async function lesSoknaderForAdmin(container: MedusaContainer) {
-  const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const config = container.resolve(ContainerRegistrationKeys.CONFIG_MODULE)
   const rader = await lesRader(container, {})
   const venter = (rad: Soknadsrad) => (rad.status === "soknad" || rad.status === "til_godkjenning" ? 0 : 1)
-
-  // Utkastene har bare adressene til sortene. Administrator skal se navnene.
-  const sorter = [...new Set(rader.flatMap((rad) => utkastI(rad)?.varer.map((vare) => vare.sort) ?? []))]
-  const { data: funnet } = sorter.length
-    ? await query.graph({
-        entity: "plantesort",
-        fields: ["handle", "fullt_navn", "art.handle"],
-        filters: { handle: sorter },
-      })
-    : { data: [] }
-  const navn = new Map(funnet.map((sort) => [sortnokkel({ art: sort.art.handle, sort: sort.handle }), sort.fullt_navn]))
+  // Søknadene og utkastene har bare adressene til sortene. Administrator skal se navnene.
+  const status = await statusFor(container, rader)
 
   return rader
     .sort((a, b) => venter(a) - venter(b) || nyesteForst(a, b))
     .map((rad) => {
       const utkast = utkastI(rad)
       return {
-        ...tilSoknad(rad),
+        ...tilSoknad(rad, status),
         bonde: rad.bonde ? { id: rad.bonde.id, handle: rad.bonde.handle, merke: rad.bonde.merke } : null,
         forhandsvisning: utkast
           ? `${config.admin.storefrontUrl}/forhandsvis/${rad.id}?nokkel=${encodeURIComponent(rad.nokkel)}`
           : null,
         sortnavn: Object.fromEntries(
-          (utkast?.varer ?? []).flatMap((vare) => {
-            const fullt = navn.get(sortnokkel(vare))
-            return fullt ? [[sortnokkel(vare), fullt]] : []
+          gjeldende(rad).flatMap((sort) => {
+            const fullt = status.get(sortnokkel(sort))?.fullt_navn
+            return fullt ? [[sortnokkel(sort), fullt]] : []
           })
         ),
       }

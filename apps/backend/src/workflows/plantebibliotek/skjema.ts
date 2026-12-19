@@ -14,10 +14,10 @@ import {
 // så det er her de holdes til de faste verdiene.
 
 // Adresser er små bokstaver, tall og bindestrek. De trykkes i QR-koder, så de må tåle å stå i en lenke.
-const handle = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Bare små bokstaver, tall og bindestrek")
-const cm = z.number().int().positive().max(1000)
-const maaned = z.number().int().min(1).max(12)
-const fraTil = (fra: string, til: string) => (v: Record<string, unknown>) =>
+export const handle = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Bare små bokstaver, tall og bindestrek")
+export const cm = z.number().int().positive().max(1000)
+export const maaned = z.number().int().min(1).max(12)
+export const fraTil = (fra: string, til: string) => (v: Record<string, unknown>) =>
   v[fra] == null || v[til] == null || (v[fra] as number) <= (v[til] as number)
 
 // Rettigheten og KI-merkingen må oppgis for hvert bilde, de har ingen standardverdi her (Marte 2026-12-18).

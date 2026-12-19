@@ -7,9 +7,10 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { sokSorter } from "./api"
 import { Skjemasvar } from "./konto"
-import { Droppsoknad, Sorttreff, Utkast } from "./typer"
+import { Droppsoknad, Sortforslag, Sortinnsending, Sorttreff, Utkast } from "./typer"
 
-// DET BONDEN GJØR: søker om dropp, setter opp utkastet, sender det til godkjenning, åpner og stenger droppene sine.
+// DET BONDEN GJØR: søker om dropp, setter opp utkastet, sender det til godkjenning, åpner og stenger droppene sine,
+// og foreslår sorter til plantebiblioteket.
 // Reglene holdes av Medusa, og meldingene derfra er skrevet for bonden, så de vises som de er.
 
 const tekst = (skjema: FormData, felt: string) => {
@@ -38,10 +39,25 @@ async function send<T>(sti: string, body?: object): Promise<{ feil: string } | {
   }
 }
 
-export async function sokOmDropp(skjema: FormData): Promise<Skjemasvar> {
-  const soknad = { navn: tekst(skjema, "navn"), innhold: tekst(skjema, "innhold"), sendes: tekst(skjema, "sendes") }
-  if (soknad.navn.length < 2 || !soknad.innhold || !soknad.sendes) {
-    return { feil: "Fyll ut navnet på droppet, hva det skal inneholde og når det sendes." }
+export type Soknadsinnsending = {
+  navn: string
+  sendes: string
+  innhold: string
+  sorter: { art: string; sort: string }[]
+}
+
+export async function sokOmDropp(inn: Soknadsinnsending): Promise<Skjemasvar> {
+  const soknad = {
+    navn: inn.navn.trim(),
+    sendes: inn.sendes.trim(),
+    innhold: inn.innhold.trim() || undefined,
+    sorter: inn.sorter.map(({ art, sort }) => ({ art, sort })),
+  }
+  if (soknad.navn.length < 2 || !soknad.sendes) {
+    return { feil: "Fyll ut navnet på droppet og når det sendes." }
+  }
+  if (soknad.sorter.length === 0 && !soknad.innhold) {
+    return { feil: "Velg minst én sort, eller skriv hva droppet skal inneholde." }
   }
   const svar = await send<{ soknad: Droppsoknad }>("/store/bonde/droppsoknader", soknad)
   if ("feil" in svar) {
@@ -86,7 +102,13 @@ export async function trekkTilbake(skjema: FormData): Promise<Skjemasvar> {
   redirect(`/bonde/dropp/${id}`)
 }
 
-// Søket i plantebiblioteket fra oppsettet. Biblioteket er offentlig, men søket går hit så nettleseren slipper å kjenne Medusa.
+// En sort som mangler i plantebiblioteket. Medusa kontrollerer fakta og bilder, og svarer med en melding til bonden.
+export async function foreslaSort(innsending: Sortinnsending): Promise<{ feil: string } | { forslag: Sortforslag }> {
+  const svar = await send<{ forslag: Sortforslag }>("/store/bonde/sortforslag", innsending)
+  return "feil" in svar ? svar : { forslag: svar.svar.forslag }
+}
+
+// Søket i plantebiblioteket fra søknaden og oppsettet. Biblioteket er offentlig, men søket går hit så nettleseren slipper å kjenne Medusa.
 export async function sokISorter(q: string): Promise<Sorttreff[]> {
   const ord = q.trim().slice(0, 100)
   if (!ord) {

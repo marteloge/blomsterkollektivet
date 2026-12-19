@@ -74,12 +74,17 @@ export const droppSkjema = z
 export type DroppInn = z.input<typeof droppSkjema>
 export type NyttDropp = z.output<typeof droppSkjema>
 
-// SØKNADEN om et dropp: det bonden skriver før noe er satt opp.
-export const droppsoknadSkjema = z.object({
-  navn: z.string().trim().min(2).max(60),
-  innhold: z.string().trim().min(1).max(1000),
-  sendes: z.string().trim().min(1).max(60),
-})
+// SØKNADEN om et dropp: det bonden skriver før noe er satt opp. Sortene søker hun opp i plantebiblioteket,
+// eller legger til selv hvis de mangler. Teksten er til det sortene ikke sier.
+export const droppsoknadSkjema = z
+  .object({
+    navn: z.string().trim().min(2).max(60),
+    innhold: z.string().trim().max(1000).default(""),
+    sendes: z.string().trim().min(1).max(60),
+    sorter: z.array(z.object(sortref)).max(200).default([]),
+  })
+  .refine((s) => s.sorter.length > 0 || !!s.innhold, "Velg minst én sort, eller skriv hva droppet skal inneholde")
+  .refine((s) => unike(s.sorter.map(sortnokkel)), "Samme sort står to ganger i søknaden")
 
 // UTKASTET: oppsettet bonden redigerer etter at søknaden er godkjent. Det lagres som det er, også halvferdig:
 // tomme tekster og ingen sorter er lov. Her kontrolleres bare form og størrelse. Om det kan legges ut,
@@ -117,8 +122,12 @@ export type Utkast = z.output<typeof utkastSkjema>
 
 export const lagreUtkastSkjema = z.object({ utkast: utkastSkjema })
 
-// Utkastet bonden starter med når søknaden er godkjent.
-export const tomtUtkast = (soknad: { navn: string; sendes: string }): Utkast => ({
+// Utkastet bonden starter med når søknaden er godkjent: sortene fra søknaden, uten pris og antall.
+export const tomtUtkast = (soknad: {
+  navn: string
+  sendes: string
+  sorter: { art: string; sort: string }[]
+}): Utkast => ({
   navn: soknad.navn,
   ingress: "",
   sendes: soknad.sendes,
@@ -129,7 +138,7 @@ export const tomtUtkast = (soknad: { navn: string; sendes: string }): Utkast => 
   levering: [],
   toppbilde: null,
   rabattrinn: [],
-  varer: [],
+  varer: soknad.sorter.map((sort) => ({ ...sort, pris: 0, antall: 0, med_i_rabatt: true })),
   pakker: [],
 })
 

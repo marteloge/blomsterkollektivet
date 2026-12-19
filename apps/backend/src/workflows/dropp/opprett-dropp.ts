@@ -48,7 +48,13 @@ const ugyldig = (melding: string) => new MedusaError(MedusaError.Types.INVALID_D
 
 // Kontrollerer at droppet kan opprettes, og finner det som trengs for å gjøre det. Endrer ingenting.
 // Brukes også når bonden sender et utkast til godkjenning, så feilene kommer før administrator ser på det.
-export async function finnGrunnlagForDropp(container: MedusaContainer, inn: DroppInn): Promise<Grunnlag> {
+// Da kan utkastet inneholde sorter bonden selv har foreslått (venterPa): de trenger ikke være godkjent ennå.
+// Når droppet legges ut, må alle være det.
+export async function finnGrunnlagForDropp(
+  container: MedusaContainer,
+  inn: DroppInn,
+  venterPa: string[] = []
+): Promise<Grunnlag> {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const dropp = valider(droppSkjema, inn)
 
@@ -111,9 +117,9 @@ export async function finnGrunnlagForDropp(container: MedusaContainer, inn: Drop
       }
     }
   }
-  const mangler = dropp.varer.map(sortnokkel).filter((nokkel) => !sorter[nokkel])
+  const mangler = dropp.varer.map(sortnokkel).filter((nokkel) => !sorter[nokkel] && !venterPa.includes(nokkel))
   if (mangler.length) {
-    throw ugyldig(`Disse sortene er ikke godkjent i plantebiblioteket, eller mangler portrett: ${mangler.join(", ")}`)
+    throw ugyldig(`Disse sortene er ikke godkjent i plantebiblioteket ennå: ${mangler.join(", ")}`)
   }
 
   return {

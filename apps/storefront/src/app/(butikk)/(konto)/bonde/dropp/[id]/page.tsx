@@ -1,7 +1,8 @@
-import { hentSoknad, hentSort, sokSorter } from "@lib/bk/api"
+import { hentSoknad, hentSort, hentSortforslag, sokSorter } from "@lib/bk/api"
 import { trekkTilbake } from "@lib/bk/bonde"
-import { Utkast } from "@lib/bk/typer"
+import { Droppsoknad, Sortforslag, Utkast } from "@lib/bk/typer"
 import { bildeMedRolle } from "@modules/bk/bibliotek/tekster"
+import { Portrett, Sortnavn } from "@modules/bk/bonde/felter"
 import Oppsett, { Sortinfo } from "@modules/bk/bonde/oppsett"
 import Oppsummering from "@modules/bk/bonde/oppsummering"
 import { SOKNADSSTATUS } from "@modules/bk/bonde/tekster"
@@ -16,28 +17,45 @@ type Props = { params: Promise<{ id: string }> }
 
 export const metadata: Metadata = { title: "Droppet ditt" }
 
-// Navn og portrett for sortene i utkastet, etter «art/sort». Ett søk per art i stedet for ett kall per sort.
+const nokkelFor = (del: { art: string; sort: string }) => `${del.art}/${del.sort}`
+
+// Navn og portrett for sortene i søknaden eller utkastet, etter «art/sort». Sorter som ikke er godkjent, finnes
+// bare blant bondens forslag. De andre slås opp i plantebiblioteket: ett søk per art i stedet for ett kall per sort.
 // En art med flere enn 100 sorter i biblioteket kan mangle noen, og de hentes én og én.
-async function sortinfo(utkast: Utkast | null) {
+async function sortinfo(deler: { art: string; sort: string }[], forslag: Sortforslag[], venter: string[]) {
   const oppslag: Record<string, Sortinfo> = {}
-  if (!utkast) {
-    return oppslag
-  }
-  const arter = [...new Set(utkast.varer.map((vare) => vare.art))]
-  const svar = await Promise.all(arter.map((art) => sokSorter({ art, limit: 100 })))
-  for (const sort of svar.flatMap((s) => s.sorter)) {
-    oppslag[`${sort.art.handle}/${sort.handle}`] = {
-      navn: sort.fullt_navn,
-      portrett: bildeMedRolle(sort.bilder, "portrett")?.url ?? null,
+  const ventende = new Set(venter)
+  const valgt = new Set(deler.map(nokkelFor))
+  for (const f of forslag) {
+    if (f.status !== "godkjent" && valgt.has(nokkelFor(f))) {
+      // Et avvist forslag venter ikke på noe, selv om det ikke er godkjent.
+      oppslag[nokkelFor(f)] = {
+        navn: f.fullt_navn,
+        portrett: f.bilde,
+        venter: f.status === "foreslatt" && ventende.has(nokkelFor(f)),
+        avvist: f.status === "avvist",
+      }
     }
   }
-  const mangler = utkast.varer.filter((vare) => !oppslag[`${vare.art}/${vare.sort}`])
-  const enkeltvis = await Promise.all(mangler.map((vare) => hentSort(vare.art, vare.sort)))
+  const fraBiblioteket = deler.filter((del) => !oppslag[nokkelFor(del)])
+  const arter = [...new Set(fraBiblioteket.map((del) => del.art))]
+  const svar = await Promise.all(arter.map((art) => sokSorter({ art, limit: 100 })))
+  for (const sort of svar.flatMap((s) => s.sorter)) {
+    const nokkel = `${sort.art.handle}/${sort.handle}`
+    oppslag[nokkel] ??= {
+      navn: sort.fullt_navn,
+      portrett: bildeMedRolle(sort.bilder, "portrett")?.url ?? null,
+      venter: ventende.has(nokkel),
+    }
+  }
+  const mangler = fraBiblioteket.filter((del) => !oppslag[nokkelFor(del)])
+  const enkeltvis = await Promise.all(mangler.map((del) => hentSort(del.art, del.sort)))
   enkeltvis.forEach((sort, i) => {
     if (sort) {
-      oppslag[`${mangler[i].art}/${mangler[i].sort}`] = {
+      oppslag[nokkelFor(mangler[i])] = {
         navn: sort.fullt_navn,
         portrett: bildeMedRolle(sort.bilder, "portrett")?.url ?? null,
+        venter: ventende.has(nokkelFor(mangler[i])),
       }
     }
   })
@@ -52,7 +70,16 @@ export default async function Droppsoknadside({ params }: Props) {
   if (!soknad) {
     notFound()
   }
-  const sorter = await sortinfo(soknad.utkast)
+  // Forslagene trengs til navn og bilde for sorter som ikke er godkjent, og til sortvelgeren i oppsettet.
+  const sortforslag = soknad.status === "lagt_ut" ? null : await hentSortforslag()
+  const forslag = sortforslag?.forslag ?? []
+  const deler = soknad.utkast?.varer ?? soknad.sorter
+  const sorter = await sortinfo(deler, forslag, soknad.venter)
+  // «venter» fra Medusa har med både sortene som venter og dem som er avvist. Bonden trenger å vite forskjellen:
+  // den ene løser seg selv, den andre må hun ta bort.
+  const iUtkast = soknad.status === "utkast" || soknad.status === "til_godkjenning"
+  const venterIUtkast = iUtkast && deler.some((del) => sorter[nokkelFor(del)]?.venter)
+  const avvistIUtkast = iUtkast && deler.some((del) => sorter[nokkelFor(del)]?.avvist)
 
   return (
     <div className="bonde-side">
@@ -71,7 +98,7 @@ export default async function Droppsoknadside({ params }: Props) {
         <section>
           <h2>Søknaden</h2>
           <p>Søknaden venter på svar fra Blomsterkollektivet.</p>
-          <Soknaden navn={soknad.navn} innhold={soknad.innhold} sendes={soknad.sendes} />
+          <Soknaden soknad={soknad} sorter={sorter} />
         </section>
       )}
 
@@ -80,7 +107,7 @@ export default async function Droppsoknadside({ params }: Props) {
           <h2>Søknaden</h2>
           <p>Søknaden ble ikke godkjent.</p>
           {soknad.merknad && <p className="bonde-merknad">{soknad.merknad}</p>}
-          <Soknaden navn={soknad.navn} innhold={soknad.innhold} sendes={soknad.sendes} />
+          <Soknaden soknad={soknad} sorter={sorter} />
         </section>
       )}
 
@@ -92,7 +119,14 @@ export default async function Droppsoknadside({ params }: Props) {
               <p>{soknad.merknad}</p>
             </div>
           )}
-          <Oppsett id={soknad.id} nokkel={soknad.nokkel} start={soknad.utkast ?? tomtUtkast(soknad)} sorter={sorter} />
+          <Oppsett
+            id={soknad.id}
+            nokkel={soknad.nokkel}
+            start={soknad.utkast ?? tomtUtkast(soknad)}
+            sorter={sorter}
+            forslag={forslag}
+            arter={sortforslag?.arter ?? []}
+          />
         </>
       )}
 
@@ -100,6 +134,18 @@ export default async function Droppsoknadside({ params }: Props) {
         <section>
           <h2>Sendt til godkjenning</h2>
           <p>Droppet er sendt til godkjenning, og kan ikke endres mens det ligger der.</p>
+          {venterIUtkast && (
+            <p>
+              Noen av sortene venter på godkjenning i plantebiblioteket. Droppet kan ikke legges ut før sortene er
+              godkjent.
+            </p>
+          )}
+          {avvistIUtkast && (
+            <p>
+              Minst én av sortene er ikke godkjent i plantebiblioteket. Trekk droppet tilbake og ta den bort, ellers
+              kan det ikke legges ut.
+            </p>
+          )}
           <p className="bonde-knapper">
             <a
               className="knapp konto-kontur"
@@ -139,22 +185,44 @@ export default async function Droppsoknadside({ params }: Props) {
   )
 }
 
-function Soknaden(props: { navn: string; innhold: string; sendes: string }) {
+function Soknaden({ soknad, sorter }: { soknad: Droppsoknad; sorter: Record<string, Sortinfo> }) {
   return (
-    <dl className="bonde-fakta">
-      <dt>Navn</dt>
-      <dd>{props.navn}</dd>
-      <dt>Innhold</dt>
-      <dd className="bonde-linjer">{props.innhold}</dd>
-      <dt>Sendes</dt>
-      <dd>{props.sendes}</dd>
-    </dl>
+    <>
+      <dl className="bonde-fakta">
+        <dt>Navn</dt>
+        <dd>{soknad.navn}</dd>
+        <dt>Sendes</dt>
+        <dd>{soknad.sendes}</dd>
+        {soknad.innhold && (
+          <>
+            <dt>Mer om droppet</dt>
+            <dd className="bonde-linjer">{soknad.innhold}</dd>
+          </>
+        )}
+      </dl>
+      {soknad.sorter.length > 0 && (
+        <>
+          <h3 className="bonde-undertittel">Sortene</h3>
+          <ul className="bonde-treff">
+            {soknad.sorter.map((del) => {
+              const info = sorter[nokkelFor(del)]
+              return (
+                <li key={nokkelFor(del)} className="bonde-kort">
+                  <Portrett url={info?.portrett ?? null} navn={info?.navn ?? del.sort} />
+                  <Sortnavn navn={info?.navn ?? del.sort} venter={info?.venter ?? false} avvist={info?.avvist} />
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      )}
+    </>
   )
 }
 
 // Kontrakten sier at utkastet er null til søknaden er godkjent. Skulle det likevel mangle i status utkast,
-// begynner oppsettet med det hun søkte om.
-const tomtUtkast = (soknad: { navn: string; sendes: string }): Utkast => ({
+// begynner oppsettet med det hun søkte om, slik Medusa gjør når søknaden godkjennes.
+const tomtUtkast = (soknad: Droppsoknad): Utkast => ({
   navn: soknad.navn,
   ingress: "",
   sendes: soknad.sendes,
@@ -165,6 +233,6 @@ const tomtUtkast = (soknad: { navn: string; sendes: string }): Utkast => ({
   levering: [],
   toppbilde: null,
   rabattrinn: [],
-  varer: [],
+  varer: soknad.sorter.map((del) => ({ ...del, pris: 0, antall: 0, med_i_rabatt: true })),
   pakker: [],
 })

@@ -107,10 +107,17 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
           "handle", "navn", "fullt_navn", "farge", "status",
           "art.handle", "art.latinsk_navn", "art.norsk_navn", "serie.navn", "serie.omtale", "bilder.*",
         ],
-        filters: { handle: utkast.varer.map((vare) => vare.sort), status: "godkjent" },
+        // Også sortene bonden selv har foreslått, så hun ser hele droppet før de er godkjent.
+        filters: { handle: utkast.varer.map((vare) => vare.sort), status: ["godkjent", "foreslatt"] },
       })
     : { data: [] }
   const sort = new Map(funnet.map((s) => [sortnokkel({ art: s.art.handle, sort: s.handle }), s]))
+  // En foreslått sort har bare bildene bonden lastet opp. De er ikke godkjent, og har ikke fått noen rolle.
+  const bildeAv = (s: (typeof funnet)[number], rolle: string) => {
+    const bilder = s.bilder.flatMap((b) => (b && b.status !== "avvist" ? [b] : [])).sort((a, b) => a.rekkefolge - b.rekkefolge)
+    const valgt = bilder.find((b) => b.rolle === rolle) ?? (rolle === "stilker" && s.status === "foreslatt" ? bilder[0] : undefined)
+    return bilde(valgt)
+  }
   const antall = new Map(utkast.varer.map((vare) => [sortnokkel(vare), vare.antall]))
   const bonde = bonder[0]
 
@@ -156,8 +163,8 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
               serieomtale: s.serie?.omtale ?? null,
               art: { handle: s.art.handle, latinsk_navn: s.art.latinsk_navn, norsk_navn: s.art.norsk_navn },
               sort: s.handle,
-              portrett: bildeMedRolle(s.bilder, "portrett"),
-              stilker: bildeMedRolle(s.bilder, "stilker"),
+              portrett: bildeAv(s, "portrett"),
+              stilker: bildeAv(s, "stilker"),
               pris: vare.pris,
               igjen: vare.antall,
               med_i_rabatt: vare.med_i_rabatt,

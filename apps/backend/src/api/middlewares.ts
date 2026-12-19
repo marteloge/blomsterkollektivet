@@ -7,11 +7,12 @@ import {
 import { behandlingSkjema } from "../workflows/bonde/behandle-bonde"
 import { medlemSkjema } from "../workflows/bonde/medlemmer"
 import { soknadSkjema } from "../workflows/bonde/opprett-bonde"
+import { sortbehandlingSkjema, sortforslagSkjema } from "../workflows/plantebibliotek/sortforslag"
 import { antallSkjema } from "../workflows/brett/sett-antall-pa-brett"
 import { behandlingSkjema as droppbehandlingSkjema } from "../workflows/dropp/droppsoknad"
 import { droppstatusSkjema } from "../workflows/dropp/sett-droppstatus"
 import { droppsoknadSkjema, lagreUtkastSkjema } from "../workflows/dropp/skjema"
-import { bildeSkjema } from "./store/bonde/bilder/route"
+import { bildeSkjema } from "../lib/bilder"
 import { varselSkjema } from "../workflows/dropp/meld-pa-varsel"
 
 // The product index declares filterable `status` and `sales_channel_ids`, so
@@ -54,6 +55,11 @@ export default defineMiddlewares({
       matcher: "/store/bonde/dropp/:handle/status",
       middlewares: [validateAndTransformBody(droppstatusSkjema)],
     },
+    {
+      method: ["POST"],
+      matcher: "/store/bonde/sortforslag",
+      middlewares: [validateAndTransformBody(sortforslagSkjema)],
+    },
     // Et bilde på 8 MB blir rundt 11 MB som base64. Vanlig grense for en forespørsel er mye lavere.
     {
       method: ["POST"],
@@ -64,6 +70,17 @@ export default defineMiddlewares({
     // Alt under /admin krever en innlogget administrator fra før.
     { method: ["POST"], matcher: "/admin/bonder/:id", middlewares: [validateAndTransformBody(behandlingSkjema)] },
     { method: ["POST"], matcher: "/admin/bonder/:id/medlemmer", middlewares: [validateAndTransformBody(medlemSkjema)] },
+    {
+      method: ["POST"],
+      matcher: "/admin/plantebibliotek/forslag/:id",
+      middlewares: [validateAndTransformBody(sortbehandlingSkjema)],
+    },
+    {
+      method: ["POST"],
+      matcher: "/admin/plantebibliotek/bilder",
+      bodyParser: { sizeLimit: "12mb" },
+      middlewares: [validateAndTransformBody(bildeSkjema)],
+    },
     {
       method: ["POST"],
       matcher: "/admin/droppsoknader/:id",

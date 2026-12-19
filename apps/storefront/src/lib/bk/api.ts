@@ -3,7 +3,16 @@ import { sdk } from "@lib/config"
 import { getAuthHeaders } from "@lib/data/cookies"
 import { FetchError } from "@medusajs/js-sdk"
 import { HttpTypes } from "@medusajs/types"
-import { Dropp, Droppkort, Droppsoknad, MinBonde, Sokesvar, Sortoppslag } from "./typer"
+import {
+  Dropp,
+  Droppkort,
+  Droppsoknad,
+  MinBonde,
+  Sokesvar,
+  Sortforslag,
+  Sortoppslag,
+  Valgbarart,
+} from "./typer"
 
 // Leser fra Blomsterkollektivets egne ruter i Medusa. Bare på serveren.
 // Ingenting mellomlagres: lager og frister skal være ferske.
@@ -44,8 +53,17 @@ const hentSomKunde = async <T>(sti: string) => {
   }
 }
 
-export const hentKunde = async () =>
-  (await hentSomKunde<{ customer: HttpTypes.StoreCustomer }>("/store/customers/me"))?.customer ?? null
+// Er kontoen slettet mens innloggingen ennå gjelder, svarer Medusa at kunden ikke finnes. Da er hun ikke logget inn.
+export const hentKunde = async () => {
+  try {
+    return (await hentSomKunde<{ customer: HttpTypes.StoreCustomer }>("/store/customers/me"))?.customer ?? null
+  } catch (feil) {
+    if (feil instanceof FetchError && feil.status === 404) {
+      return null
+    }
+    throw feil
+  }
+}
 
 // Bonden kontoen hører til, med droppene hennes. Null hvis kontoen ikke hører til noen bonde.
 export const hentMinBonde = async () => (await hentSomKunde<{ bonde: MinBonde | null }>("/store/bonde/meg"))?.bonde ?? null
@@ -68,6 +86,11 @@ export const hentSoknad = async (id: string) => {
     throw feil
   }
 }
+
+// Sortene bonden har foreslått til plantebiblioteket, nyeste først, og artene hun kan legge en ny sort i.
+// Null når ingen er logget inn.
+export const hentSortforslag = () =>
+  hentSomKunde<{ forslag: Sortforslag[]; arter: Valgbarart[] }>("/store/bonde/sortforslag")
 
 // Forhåndsvisningen av et utkast, med nøkkelen fra søknaden. Krever ingen innlogging.
 export const hentForhandsvisning = async (id: string, nokkel: string) =>

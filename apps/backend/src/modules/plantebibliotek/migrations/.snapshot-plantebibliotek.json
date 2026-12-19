@@ -847,6 +847,22 @@
           ],
           "mappedType": "enum"
         },
+        "merknad": {
+          "name": "merknad",
+          "type": "text",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "text"
+        },
         "art_id": {
           "name": "art_id",
           "type": "text",

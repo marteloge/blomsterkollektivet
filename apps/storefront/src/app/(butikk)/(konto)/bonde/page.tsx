@@ -1,7 +1,8 @@
-import { hentSoknader } from "@lib/bk/api"
+import { hentSoknader, hentSortforslag } from "@lib/bk/api"
 import { settDroppstatus } from "@lib/bk/bonde"
 import { Droppstatus } from "@lib/bk/typer"
-import { SOKNADSSTATUS } from "@modules/bk/bonde/tekster"
+import { Portrett } from "@modules/bk/bonde/felter"
+import { FORSLAGSSTATUS, SOKNADSSTATUS } from "@modules/bk/bonde/tekster"
 import { krevBonde } from "@modules/bk/bonde/vakt"
 import { Skjema } from "@modules/bk/konto/skjema"
 import { Metadata } from "next"
@@ -20,10 +21,12 @@ const STATUS: Record<Droppstatus, string> = {
 
 const dato = (tid: string) => new Date(tid).toLocaleDateString("nb-NO", { day: "numeric", month: "long" })
 
-// Bondens side: droppene hennes, og søknadene og utkastene som ikke er lagt ut ennå.
+// Bondens side: droppene hennes, søknadene og utkastene som ikke er lagt ut ennå, og sortene hun har foreslått.
 export default async function Bondeside() {
   const bonde = await krevBonde("/bonde")
-  const soknader = ((await hentSoknader()) ?? []).filter((soknad) => soknad.status !== "lagt_ut")
+  const [alleSoknader, sortforslag] = await Promise.all([hentSoknader(), hentSortforslag()])
+  const soknader = (alleSoknader ?? []).filter((soknad) => soknad.status !== "lagt_ut")
+  const forslag = sortforslag?.forslag ?? []
 
   return (
     <div className="konto-bonde">
@@ -89,6 +92,35 @@ export default async function Bondeside() {
           </Link>
         </p>
       </section>
+
+      {forslag.length > 0 && (
+        <section>
+          <h2>Sorter du har foreslått</h2>
+          <ul className="konto-dropp">
+            {forslag.map((f) => (
+              <li key={f.id} className="bonde-forslagsrad">
+                <span className="bonde-sorthode">
+                  <Portrett url={f.bilde} navn={f.fullt_navn} />
+                  <span>
+                    {f.status === "godkjent" ? (
+                      <Link className="lenke" href={`/blomst/${f.art}/${f.sort}`}>
+                        {f.fullt_navn}
+                      </Link>
+                    ) : (
+                      f.fullt_navn
+                    )}
+                    <small>
+                      <i>{f.artsnavn}</i>
+                    </small>
+                  </span>
+                </span>
+                <span className="konto-lapp">{FORSLAGSSTATUS[f.status]}</span>
+                {f.status === "avvist" && f.merknad && <p className="bonde-merknad">{f.merknad}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   )
 }

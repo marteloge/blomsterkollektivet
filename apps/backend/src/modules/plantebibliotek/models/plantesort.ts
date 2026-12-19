@@ -29,6 +29,8 @@ const Plantesort = model
     egenskaper: model.array().default([]),
     omtale: model.text().nullable(),
     status: model.enum([...STATUSER]).default("foreslatt"),
+    // Beskjed fra administrator til bonden som foreslo sorten, når forslaget avvises.
+    merknad: model.text().nullable(),
     art: model.belongsTo(() => Planteart, { mappedBy: "sorter" }),
     serie: model.belongsTo(() => Planteserie, { mappedBy: "sorter" }).nullable(),
     bilder: model.hasMany(() => Plantebilde, { mappedBy: "sort" }),

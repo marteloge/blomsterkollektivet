@@ -4,7 +4,8 @@ import { z } from "@medusajs/framework/zod"
 import { createStep, createWorkflow, StepResponse, transform, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 import { createRemoteLinkStep } from "@medusajs/medusa/core-flows"
-import { FILADRESSE } from "../../lib/butikk"
+import { erOpplastet } from "../../lib/bilder"
+import { lesSortstatus, nokkelFor } from "../../lib/sortforslag"
 import { valider } from "../../lib/valider"
 import { BONDE_MODULE } from "../../modules/bonde"
 import { DROPP_MODULE } from "../../modules/dropp"
@@ -29,16 +30,40 @@ const STATUSORD: Record<Status, string> = {
 
 type SoknadInn = z.input<typeof droppsoknadSkjema> & { bonde_id: string }
 
+// Sortene bonden kan ha i en søknad eller et utkast: de som er godkjent i biblioteket, og de hun selv har foreslått
+// og som ikke er avvist. Gir nøklene til dem som ikke er godkjent ennå.
+async function kontrollerSorter(container: MedusaContainer, sorter: { art: string; sort: string }[], bonde_id: string) {
+  const status = await lesSortstatus(container, sorter)
+  const venter: string[] = []
+  for (const sort of sorter) {
+    const funnet = status.get(nokkelFor(sort))
+    if (!funnet || funnet.avvist || (!funnet.klar && funnet.foreslatt_av !== bonde_id)) {
+      throw new MedusaError(
+        MedusaError.Types.INVALID_DATA,
+        `${funnet?.fullt_navn ?? nokkelFor(sort)} kan ikke brukes. Den finnes ikke i plantebiblioteket, eller er ikke godkjent.`
+      )
+    }
+    if (!funnet.klar) {
+      venter.push(nokkelFor(sort))
+    }
+  }
+  return venter
+}
+
 const opprettDroppsoknadStep = createStep(
   "opprett-droppsoknad",
-  async ({ bonde_id: _bonde, ...inn }: SoknadInn, { container }) => {
+  async ({ bonde_id, ...inn }: SoknadInn, { container }) => {
     const droppene: DroppService = container.resolve(DROPP_MODULE)
-    const soknad = await droppene.createDroppsoknads({
-      ...valider(droppsoknadSkjema, inn),
+    const soknad = valider(droppsoknadSkjema, inn)
+    await kontrollerSorter(container, soknad.sorter, bonde_id)
+    const opprettet = await droppene.createDroppsoknads({
+      ...soknad,
+      // JSON-kolonnen er typet som et objekt, men en liste lagres like fullt.
+      sorter: soknad.sorter as unknown as Record<string, unknown>,
       // Kan ikke gjettes. Den som har nøkkelen, kan se forhåndsvisningen.
       nokkel: randomBytes(16).toString("hex"),
     })
-    return new StepResponse(soknad.id, soknad.id)
+    return new StepResponse(opprettet.id, opprettet.id)
   },
   async (id, { container }) => {
     if (id) {
@@ -70,14 +95,19 @@ async function lesSoknad(container: MedusaContainer, id: string, bonde_id?: stri
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data } = await query.graph({
     entity: "droppsoknad",
-    fields: ["id", "navn", "sendes", "status", "merknad", "utkast", "dropp_handle", "bonde.id", "bonde.handle"],
+    fields: ["id", "navn", "sendes", "sorter", "status", "merknad", "utkast", "dropp_handle", "bonde.id", "bonde.handle"],
     filters: { id },
   })
   const soknad = data[0]
   if (!soknad?.bonde || (bonde_id && soknad.bonde.id !== bonde_id)) {
     throw new MedusaError(MedusaError.Types.NOT_FOUND, "Fant ikke søknaden")
   }
-  return { ...soknad, bonde: soknad.bonde, utkast: soknad.utkast as Utkast | null }
+  return {
+    ...soknad,
+    bonde: soknad.bonde,
+    utkast: soknad.utkast as Utkast | null,
+    sorter: (soknad.sorter as { art: string; sort: string }[] | null) ?? [],
+  }
 }
 
 const kreverStatus = (soknad: { status: Status }, fra: Status[]) => {
@@ -125,11 +155,15 @@ export const lagreUtkastWorkflow = createWorkflow(
   }
 )
 
-// Bildet i toppen må være lastet opp hit. En adresse til et annet nettsted kunne byttet innhold etter godkjenningen.
-const erOpplastet = (url: string) => url.startsWith(FILADRESSE) || /^\/(?!\/)/.test(url)
-
 // Kontrollerer at utkastet kan bli et dropp, uten å lage noe. Meldingene er skrevet for bonden.
-async function kontrollerUtkast(container: MedusaContainer, utkast: Utkast | null, bonde: string) {
+// Når bonden sender det til godkjenning, kan det inneholde sorter hun selv har foreslått og som venter.
+// Når administrator legger det ut (strengt), må alle sortene være godkjent.
+async function kontrollerUtkast(
+  container: MedusaContainer,
+  utkast: Utkast | null,
+  bonde: { id: string; handle: string },
+  strengt: boolean
+) {
   if (!utkast) {
     throw new MedusaError(MedusaError.Types.INVALID_DATA, "Søknaden har ikke noe utkast")
   }
@@ -140,9 +174,25 @@ async function kontrollerUtkast(container: MedusaContainer, utkast: Utkast | nul
   if (mangler.length) {
     throw new MedusaError(MedusaError.Types.INVALID_DATA, mangler.join(" "))
   }
-  const dropp = tilDroppInn(utkast, bonde)
+  if (strengt) {
+    const status = await lesSortstatus(container, utkast.varer)
+    const ikkeKlare = utkast.varer.filter((vare) => !status.get(nokkelFor(vare))?.klar)
+    if (ikkeKlare.length) {
+      const navn = ikkeKlare.map((vare) => status.get(nokkelFor(vare))?.fullt_navn ?? nokkelFor(vare)).join(", ")
+      const avvist = ikkeKlare.some((vare) => status.get(nokkelFor(vare))?.avvist)
+      throw new MedusaError(
+        MedusaError.Types.INVALID_DATA,
+        `Disse sortene er ikke godkjent i plantebiblioteket: ${navn}. ` +
+          (avvist
+            ? "Minst én er avvist, så utkastet må sendes tilbake til bonden."
+            : "Godkjenn dem på siden Plantebibliotek først.")
+      )
+    }
+  }
+  const venter = strengt ? [] : await kontrollerSorter(container, utkast.varer, bonde.id)
+  const dropp = tilDroppInn(utkast, bonde.handle)
   // Reglene for et dropp, at navnet er ledig, og at sortene er godkjent i plantebiblioteket.
-  await finnGrunnlagForDropp(container, dropp)
+  await finnGrunnlagForDropp(container, dropp, venter)
   return dropp
 }
 
@@ -151,7 +201,8 @@ const kontrollerUtkastStep = createStep(
   async ({ id, bonde_id, fra }: { id: string; bonde_id?: string; fra: Status }, { container }) => {
     const soknad = await lesSoknad(container, id, bonde_id)
     kreverStatus(soknad, [fra])
-    return new StepResponse(await kontrollerUtkast(container, soknad.utkast, soknad.bonde.handle))
+    // Uten bonde_id er det administrator som legger ut.
+    return new StepResponse(await kontrollerUtkast(container, soknad.utkast, soknad.bonde, !bonde_id))
   }
 )
 
