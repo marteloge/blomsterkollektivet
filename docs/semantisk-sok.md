@@ -1,200 +1,255 @@
-# Semantisk søk i plantebiblioteket: arkitektur
+# Semantisk søk i plantebiblioteket
 
-Forslag 2026-12-19, etter at Marte ba om arkitekturen. Ingenting av dette er bygget. Det gjelder plantene i
-biblioteket (slekt, art og sort), ikke droppene.
+Notat 2026-12-19. Marte ba meg gjøre meg opp en mening og skrive ned alt, så bygger vi det senere. **Ingenting er
+bygget.** Det gjelder plantene i biblioteket (slekt, art og sort), ikke droppene.
 
-## Hva det skal løse
+## Målet
 
-**Målet (Marte 2026-12-19): den beste opplevelsen av søk. Man skal kunne leke seg med å søke i fritekst på det man
-ønsker.** Eksemplene hennes, og hva dagens søk svarer:
+Den beste opplevelsen av søk. Man skal kunne leke seg med å søke i fritekst på det man ønsker (Marte 2026-12-19):
+«rosa blomster», «plnater i skyggen», «planter i skyggen med blomster», «blomster som tåler regn».
 
-| Søk | I dag | Hva som mangler |
+## Det jeg mener vi skal bygge
+
+1. **Hver plante får en søketekst av korte setninger**, laget av opplysningene våre med ordene folk bruker:
+   «Trives i skygge.», «For pollinatorer: bier, humler og sommerfugler liker den.», «Flerårig: kommer igjen år etter år.»
+2. **To søk over den samme teksten, som utfyller hverandre:**
+   - **Ordsøk** for det som står der med samme ord. Presist, og riktig når kunden vil ha flere ting på én gang.
+   - **Meningssøk med vektorer** for det som er sagt med andre ord, og for skrivefeil. Én vektor per setning, ikke
+     per plante.
+3. **Treffet viser setningen som traff**: «Trives i skygge.» Da ser kunden hvorfor planten kom opp.
+4. **En lokal, åpen modell** (bge-m3) lager vektorene. Ingen nøkkel, og ingen søk sendes ut av huset.
+5. **Vektorene lagres i Postgres og sammenlignes i minnet.** pgvector når biblioteket blir stort.
+6. **En språkmodell som tolk kommer senere**, for det de to søkene ikke klarer. Den krever nøkkel.
+7. **Et testsett med fasit** bestemmer om en endring er en forbedring.
+
+Det viktigste er likevel ikke teknikken: **søket kan ikke svare på det biblioteket ikke vet.** Lys er ikke fylt ut for
+noen art, og ingenting sier noe om regn. Se «Innhold».
+
+## Hvorfor: det jeg har prøvd
+
+Alt under er kjørt 2026-12-19. Prøvene er små: 13 søk mot 23 tekster, der 13 er sortene som ligger inne, og 10 er
+planter jeg skrev for prøven (zinnia, risp, blomsterert, georgine, solhatt, honningurt, evighetsblomst, astilbe,
+løytnantshjerte, bladlilje). Fakta om de 10 er ikke kontrollert, og de ligger ikke i biblioteket. Jeg har talt for
+hånd hva som er riktig. Betalte modeller er ikke prøvd, for det finnes ingen nøkkel.
+
+### Dagens søk
+
+| Søk | Treff i dag | Hvorfor |
 |---|---|---|
-| rosa blomster | 6 riktige sorter | Ingenting |
-| planter i skyggen | Ingen | Søket forstår ikke at «skyggen» er lysforhold. Og lys er ikke fylt ut for noen art |
-| plnater i skyggen | Ingen | Det samme, og skrivefeilen |
-| planter i skyggen med blomster | Ingen | Det samme |
-| blomster som tåler regn | Ingen | Biblioteket vet ikke noe om regn. Det finnes ikke noe felt for det, og nesten ingen omtale |
+| rosa blomster | 6 riktige sorter | |
+| planter i skyggen | Ingen | Lys er ikke søkbart, og ikke fylt ut |
+| plnater i skyggen | Ingen | Det samme |
+| blomster som tåler regn | Ingen | Biblioteket vet ingenting om regn |
+| snittblomst, ettårig | Ingen | Bruk og levetid er faste verdier, ikke søkbar tekst |
+| hvit blomst til brudebukett | Ingen | Alle ordene må finnes i teksten |
+| sweet pea | Alle 13 | Feilstavingssøket slår til på «sweet scabious» |
 
-Det betyr for arkitekturen under:
+Søket er dessuten satt opp for engelsk, som er standard i Medusa. Da er «skyggen» og «skygge» to ulike ord, og «i» og
+«med» teller som søkeord. Med norsk oppsett i Postgres blir «planter i skyggen med blomster» til plant, skygg og
+blomst, og «skyggen» treffer «skygge». Prøvd direkte i databasen. («Bier» treffer ikke «bie». Det er ikke perfekt.)
 
-- **Søket kan ikke svare på det biblioteket ikke vet.** «Tåler regn» må stå et sted: som egenskap på sorten, eller i
-  omtale og dyrkeråd. Søket skal finne det i våre opplysninger, ikke svare ut fra en modells egen kunnskap.
-- **Vektorer alene er ikke nok, men vektorer sammen med ordsøk kommer langt.** Se prøven under. Da kan første utgave
-  bygges uten språkmodell og uten nøkkel.
-- **En språkmodell som tolk** er neste steg når målingen viser hva de to ikke klarer: utelukkelser («med blomster»),
-  harde krav («over 80 cm») og å si «ingen treff». Det krever en nøkkel, og at søkene sendes til en tredjepart.
+### Medusa kan ikke vektorsøk hos oss
 
-**Er vektorer nok? Prøve 2026-12-19.** Marte spurte. Samme modell (bge-m3), men teksten for hver plante har fakta
-skrevet med ordene folk bruker: «For pollinatorer: bier, humler og sommerfugler liker den.», «Flerårig: kommer igjen
-år etter år.», «Trives i skygge.» 23 tekster: de 13 sortene og 10 planter jeg skrev for prøven, tre av dem for skygge
-og én med «tåler regn og vind» i omtalen. Fakta om de 10 er ikke kontrollert.
+Søkemodulen har vektorfelt, men Postgres-søket vi bruker, avviser det («Vector search requires engine: lakebase»).
+Det finnes bare i [Medusa Search](https://docs.medusajs.com/cloud/search) på Medusa Cloud. Medusa har to ferdige
+søkeleverandører, Postgres og Medusa Search. Vektorene må altså bygges ved siden av søkemodulen, eller driften må
+legges til Medusa Cloud.
 
-| Søk | Vektorer alene |
-|---|---|
-| rosa blomster | Riktig: tre rosa øverst |
-| planter i skyggen | Riktig: de tre skyggeplantene øverst |
-| plnater i skyggen | To av tre riktige. Skrivefeilen tåles |
-| planter i skyggen med blomster | De to med blomster øverst, men bladplanten kom som nummer tre |
-| blomster som tåler regn | Feil, selv om det sto «tåler regn» i teksten til én plante |
-| blomster som bier liker | Feil, selv om det sto «bier» i teksten til to planter |
-| gul blomst | Feil. Den gule sorten var ikke blant de tre første |
+### Hvilken modell, og hvordan teksten deles
 
-Samlet: riktig øverst på 8 av 12 søk, og 60 % riktige blant de tre første. Likhetene ligger tett (0,70 mot 0,69), og
-tullesøket fikk 0,60.
+| Oppsett | Riktig plante øverst | Riktige blant de tre første |
+|---|---|---|
+| multilingual-e5-small, én vektor per plante | 3 av 12 | |
+| multilingual-e5-base, én vektor per plante | 3 til 6 av 12 | |
+| bge-m3, én vektor per plante | 8 av 12 | 60 % |
+| **bge-m3, én vektor per setning** | **11 av 12** | **92 %** |
 
-Det vektorene bommet på, er søk der ordet står rett i teksten: regn, bier, gul. Det er nettopp det ordsøk finner.
-Derfor: begge to over den samme teksten, flettet til én liste. Prøven er liten, og bare én åpen modell er prøvd med
-denne teksten.
+Med én vektor per plante drukner det ene ordet kunden spør om, i resten av teksten: «blomster som tåler regn» fant
+ikke planten som hadde «tåler regn og vind» i omtalen. Med én vektor per setning, der plantens beste setning teller,
+fant søket den. Alle søkene til Marte ga riktig plante øverst:
 
-I dag finner søket en sort når man skriver navnet, serien, slekten eller en farge. Det finner ikke planter ut fra
-hva man vil med dem. Søkene under er mine eksempler, i tillegg til Martes.
+| Søk | Øverst | Setningen som traff |
+|---|---|---|
+| rosa blomster | Tre rosa sorter | «Fargen er rosa.» |
+| planter i skyggen | De tre skyggeplantene | «Trives i skygge.» |
+| plnater i skyggen | De samme tre | «Trives i skygge.» |
+| planter i skyggen med blomster | De to med blomster, og bladplanten som nummer tre | «Trives i skygge.» |
+| blomster som tåler regn | Planten med regn i omtalen | «Stive stilker som tåler regn og vind.» |
+| blomster som bier liker | De to plantene for pollinatorer | «For pollinatorer: bier, humler …» |
+| kommer igjen år etter år | Flerårige | «Flerårig: kommer igjen år etter år.» |
 
-| Søk | Hva kunden mener |
-|---|---|
-| blomster jeg kan tørke | Bruk: tørkeblomst |
-| blomster som bier liker | Bruk: for pollinatorer |
-| kommer igjen år etter år | Levetid: flerårig |
-| hvit blomst til brudebukett | Farge hvit, bruk snittblomst |
-| noe som ligner på georgine | Planter med lik form og bruk |
-| lettstelt sommerblomst som tåler litt skygge | Lys, og det som står i omtale og dyrkeråd |
+Det ene som bommet, var «store blomster». Størrelsen står som tall («Blomsten er 6–7 cm.»), og tall forstår modellen
+ikke. Se «Søketeksten».
 
-## Hva jeg fant
+Tullesøket «sykkelpumpe» fikk 0,65 i likhet. Det svakeste riktige treffet fikk 0,74. Det er rom for en grense mellom,
+men den må settes med testsettet.
 
-Kontrollert i koden og med en prøve 2026-12-19.
+**Krympet modell.** bge-m3 finnes i en krympet utgave (545 MB mot 2,2 GB). Den ga de samme treffene, og brukte 7 ms
+per søk. Minnet var rundt 2 GB i begge utgaver. Modellen lastes på under ett sekund når filen ligger på disken.
 
-**Medusa.** Søkemodulen har vektorfelt og kan blande nøkkelord og mening. Men Postgres-søket vi bruker, støtter det
-ikke: koden avviser vektorsøk på den vanlige motoren («Vector search requires engine: lakebase»). Vektorsøk i Medusa
-finnes bare i [Medusa Search](https://docs.medusajs.com/cloud/search), som hører til Medusa Cloud. Medusa har to
-ferdige søkeleverandører, Postgres og Medusa Search, og man kan skrive sin egen. Det jeg skrev tidligere samme dag, om
-at Medusa støtter dette hos oss, var for optimistisk.
+### Flere ønsker på én gang
 
-**Dagens søk** mot de 13 sortene som ligger inne:
+Seks søk som «rosa blomster i skyggen» og «ettårig blomst for bier», prøvd med vektorer på tre måter. Ingen av dem
+ga riktig plante øverst på mer enn 4 av 6. «Ettårig blomst for bier» ga den flerårige solhatten øverst: for modellen
+er ettårig og flerårig nesten det samme.
 
-| Søk | Treff i dag |
-|---|---|
-| gul, hvit, pollenfri, tofarget skabiosa | Riktige sorter |
-| hvit blomst til brudebukett | Ingen. Alle ordene må finnes i teksten |
-| snittblomst, ettårig | Ingen. Bruk og levetid ligger som faste verdier, ikke som søkbar tekst |
-| blomster jeg kan tørke, blomster som bier liker | Ingen |
-| sweet pea | Alle 13. Feilstavingssøket slår til på «sweet scabious» |
-
-**Prøve med vektorer.** Tre åpne modeller kjørt lokalt i Node (`@huggingface/transformers`), 13 søk mot 20 tekster: de
-13 sortene, og 7 planter jeg skrev for prøven (zinnia, risp, blomsterert, georgine, solhatt, honningurt,
-evighetsblomst). Fakta om de 7 er ikke kontrollert, og de ligger ikke i biblioteket.
-
-| Modell | Riktig sort øverst | Minne | Tid per søk |
-|---|---|---|---|
-| multilingual-e5-small | 3 av 12 | 1,7 GB | 2 ms |
-| multilingual-e5-base | 3 av 12 med lange setninger, 6 av 12 med korte tekster | 2,3 GB | 4 ms |
-| bge-m3 | 6 av 12 med begge | 1,6 GB | 15 ms |
-
-Det trettende søket var tullesøket. Jeg har talt for hånd hva som er riktig, og e5-small er bare prøvd med lange setninger.
-
-- Det som virket: «noe som dufter godt» fant blomsterert, «georginer» fant georginen, «blomster jeg kan tørke» fant
-  evighetsblomst og risp, «tofarget skabiosa» fant Hoop Scoop.
-- Det som ikke virket med noen modell: «blomster som bier liker» fant ikke plantene for pollinatorer, og «kommer igjen
-  år etter år» fant ikke de flerårige.
-- Tullesøket «sykkelpumpe» fikk nesten like høy likhet som ekte søk (0,61 mot 0,69 til 0,78 med bge-m3). Det er
-  vanskelig å sette en grense for når søket skal si «ingen treff».
-- Tallene i tabellen er grove. Prøven er liten, og jeg har ikke prøvd betalte modeller, for det finnes ingen nøkkel.
-
-**Hva det betyr.** Det meste folk spør om, er egenskaper vi har som faste felt: farge, bruk, levetid, lys, høyde,
-blomstring. Der er vektorer upresise, og et filter er eksakt. Vektorer hører hjemme der svaret står i fri tekst
-(omtale og dyrkeråd), og i «ligner på». Den frie teksten finnes nesten ikke ennå.
+Her er ordsøket bedre. Når alle ordene må finnes, gir «rosa» og «skygge» bare plantene som har begge. Derfor trengs
+begge søkene. Der kunden bruker andre ord enn våre *og* ønsker flere ting, holder ingen av dem. Det er tolkens jobb.
 
 ## Arkitekturen
 
-Tre lag som virker sammen. Hvert lag kan bygges og måles for seg.
-
 ```mermaid
 flowchart TD
-  Q["Søket: «rosa blomst jeg kan tørke»"] --> T["1. Tolken: kjente ord blir filtre"]
-  T -->|"farge rosa, bruk tørkeblomst"| F["Filtre"]
-  T -->|"ordene som er igjen"| N["2. Navnesøket (finnes i dag)"]
-  T -->|"hele søket"| V["3. Meningssøket: vektorer"]
-  F --> S["Sammenstilling"]
-  N --> S
-  V --> S
-  S --> R["Treff, og hva søket ble tolket som"]
+  P["Plante: fakta, omtale, dyrkeråd"] --> ST["Søketekst: korte setninger"]
+  ST --> OI["Ordindeks (Medusas søk, norsk)"]
+  ST --> VI["Vektor per unike setning"]
+  Q["Søket"] --> O["Ordsøk: alle ordene må finnes"]
+  Q --> V["Meningssøk: beste setning per plante"]
+  OI --> O
+  VI --> V
+  O --> F["Fletting: navn, så ordtreff, så meningstreff over grensen"]
+  V --> F
+  F --> R["Treff, med setningen som traff"]
 ```
 
-### 1. Tolken: ord blir filtre
+### Søketeksten
 
-- En ordliste som oversetter ord til de faste verdiene: «tørke» til bruk tørkeblomst, «bier» og «humler» til bruk
-  pollinator, «bukett» til snittblomst, «år etter år» og «staude» til flerårig, «skygge» til lys, månedsnavn og
-  årstider til blomstring.
-- Verdiene er få og faste (10 fargegrupper, 6 bruksområder, 3 levetider, 3 lysforhold), så listen blir overkommelig.
-- Kunden ser tolkningen som merker hun kan ta bort: «Tørkeblomst ✕». Da kan hun rette en feil tolkning, og vi ser
-  hva som blir misforstått.
-- Tolken er ett sted i koden med én oppgave: tekst inn, filtre og restord ut. Første utgave er ordlisten. Senere kan
-  en språkmodell gjøre samme jobb bak samme grensesnitt, med ordlisten som reserve når modellen er nede.
-- Krever at indeksen får flere felt å filtrere på: lys, høyde og blomstring. Farge, bruk, levetid og egenskaper er
-  der allerede.
+Én funksjon lager setningene for en sort, av sorten, arten og slekten. Den er grunnlaget for begge søkene.
 
-### 2. Navnesøket
+| Kilde | Setning |
+|---|---|
+| Navn, serie, art, slekt, andre navn | «Banana Scoop, sørgeskabiosa.» |
+| Farge | «Fargen er lys gul.» |
+| Levetid | «Ettårig.» · «Flerårig: kommer igjen år etter år.» |
+| Bruk | «Snittblomst: passer i buketter og vaser.» · «Tørkeblomst: kan tørkes.» · «For pollinatorer: bier, humler og sommerfugler liker den.» |
+| Lys | «Vil ha sol.» · «Trives i halvskygge.» · «Trives i skygge.» |
+| Egenskaper | «Duft.» · «Pollenfri.» |
+| Tall | «Store blomster.» når blomsten er over en grense. «Høy.» og «Lav.» for høyden. Grensene må Marte sette |
+| Blomstring | «Blomstrer fra juli til september, på sensommeren.» |
+| Omtale og dyrkeråd | Delt i setninger, som de står |
 
-Det som finnes i dag: navn, serie, slekt, art og andre navn, med treff på begynnelsen av ord. Det får bare ordene
-tolken ikke brukte. Feilstavingssøket bør få en strengere grense, se «sweet pea» over.
+- Setningene for de faste verdiene er de samme for alle planter, så de regnes én gang. I prøven hadde 23 planter 58
+  unike setninger.
+- Ordene i setningene er en ordliste i praksis, bare på plantens side i stedet for på søkets. Den må stelles: kommer
+  det søk som ikke treffer, legges ordet til i setningen.
+- Setningene skal bare si det som står i feltene. «Flerårig: kommer igjen år etter år» er en omskriving. «Lettstelt»
+  er en påstand, og hører hjemme i omtalen hvis noen har skrevet den.
 
-### 3. Meningssøket: vektorer
+### Ordsøket
 
-- **Teksten** per sort er navn, slekt, art, farge, egenskaper, omtale og dyrkeråd. Om den skal være korte stikkord
-  eller hele setninger, må måles. I prøven hjalp korte tekster den ene modellen og ikke den andre.
-- **Lagring** i en egen tabell i plantebibliotek-modulen: sorten, hvilken modell, en sjekksum av teksten, og
-  vektoren. Sjekksummen gjør at en sort bare regnes på nytt når teksten er endret.
-- **Oppdatering** på de samme hendelsene som dagens indeks (`plantesort.created`, `updated`, `deleted`). De sendes
-  allerede når en art eller slekt endres.
-- **Søk** uten pgvector: alle vektorene ligger i minnet, og søket sammenlignes med alle. 2 000 sorter med 1 024 tall
-  hver er 8 MB. Det er et bevisst tak: over noen titusen sorter, eller flere Medusa-prosesser som må holdes like,
-  flyttes de til pgvector eller Medusa Search.
-- **Modellen** ligger bak ett grensesnitt (tekst inn, vektor ut), så den kan byttes. Valget tas etter måling, ikke før.
-- **«Sorter som ligner»** på sortssiden kan lages av de samme vektorene uten noe nytt.
+Medusas søkemodul, som i dag, med tre endringer:
 
-### Sammenstillingen
+- **Norsk** i stedet for engelsk (`language: "norwegian"` på Postgres-søket).
+- **Søketeksten blir et søkbart felt** i indeksen for sortene.
+- **Fyllord fra faget tas bort før søket**: blomst, blomster, plante, planter. Ellers må «blomster» stå i teksten for
+  at «rosa blomster i skyggen» skal treffe.
 
-Filtrene fra tolken er harde: en sort som ikke er tørkeblomst, vises ikke. Navnesøk og meningssøk gir hver sin
-rangering, og de flettes (reciprocal rank fusion). Et treff på navn går alltid foran. Meningssøket alene får ikke
-fylle en tom liste med svake treff.
+Alle ordene som er igjen, må finnes. Det siste ordet treffer også som begynnelsen på et ord, som i dag.
+Feilstavingssøket beholdes for navn, men får en strengere grense, se «sweet pea».
 
-## Andre veier
+### Meningssøket
 
-| Vei | For | Mot |
-|---|---|---|
-| Medusa Search (Medusa Cloud) | Vektorsøk innebygd i søkemodulen vi bruker | Binder driften til Medusa Cloud. Drift er ikke valgt. Løser ikke egenskapsspørsmålene |
-| Egen søkemotor (Meilisearch, Typesense) | Ferdig blanding av nøkkelord og mening | En tjeneste til å drifte, og en egen søkeleverandør å skrive. For mye for noen hundre sorter |
-| pgvector i databasen | Standard, og tåler mange sorter | Annet databasebilde, og ingen gevinst før biblioteket er stort |
-| Bare vektorer, uten tolk | Minst kode | Prøven: riktig øverst på halvparten, og feil på akkurat egenskapsspørsmålene |
+- **Lagring:** to tabeller i plantebibliotek-modulen. Én med hver unike setning og vektoren dens (setning, modell,
+  vektor). Én som sier hvilke setninger en sort har. Vanlige kolonner, ingen utvidelse i databasen.
+- **Oppdatering:** en lytter på `plantesort.created`, `updated` og `deleted`, de samme hendelsene som ordindeksen
+  bruker. De sendes allerede når en art eller slekt endres. Lytteren lager setningene på nytt, regner vektor for dem
+  som er nye, og rydder bort dem ingen bruker. Et skript fyller opp første gang.
+- **Søket:** søketeksten blir en vektor (7 til 15 ms). Den sammenlignes med alle setningene i minnet. Hver plante får
+  likheten til sin beste setning. Planter under grensen er ikke med.
+- **Minnet:** vektorene leses fra databasen ved første søk og når noe er endret (ett billig oppslag på siste
+  endring). 5 000 unike setninger med 1 024 tall er 20 MB.
+- **Modellen** ligger bak én funksjon (tekst inn, vektor ut), og navnet på modellen lagres med vektoren. Byttes
+  modellen, regnes alt på nytt.
+
+**pgvector.** Jeg mener vi skal vente. Gevinsten er en indeks som finner nærmeste vektor raskt blant mange, og vi
+har noen hundre setninger. Medusas datamodell har ingen vektortype, så migrering og spørring måtte skrives for hånd,
+og databasen i drift må ha utvidelsen. Lagring og sammenligning ligger bak én funksjon, og byttet er én migrering og
+én spørring. Bytt når det er over rundt 50 000 setninger, når et søk tar over 50 ms, eller når Medusa kjører i flere
+prosesser og minnet blir et problem. Tallene er anslag, ikke målt.
+
+### Flettingen
+
+1. Treff på navn (sort, serie, slekt, art).
+2. Ordtreff: planter der alle ordene finnes i søketeksten.
+3. Meningstreff over grensen, etter likhet.
+
+En plante vises én gang, på den høyeste plassen. Filtrene som finnes i dag (farge, serie, levetid), gjelder for alle
+tre. Gir ingen av dem noe, sier søket at det ikke fant noe. Meningssøket skal ikke fylle en tom liste med svake treff.
+
+### I butikken
+
+- Under hvert treff står setningen som traff, når treffet kom fra meningssøket eller fra søketeksten.
+- Søket i plantebiblioteket (`/blomst`) får dette. Søket bonden bruker for å velge sorter, er et navnesøk og skal
+  fortsatt være det.
+- «Sorter som ligner» på sortssiden kan lages av de samme vektorene. Ikke prøvd.
+
+### Tolken, senere
+
+En språkmodell som leser søket og deler det i ønsker, før de to søkene kjøres. Den løser det prøvene viste at de
+ikke klarer:
+
+- flere ønsker sagt med andre ord enn våre («noe lyserødt som ikke trenger mye sol»)
+- det kunden ikke vil ha («uten duft»), og at «med blomster» betyr ikke bladplanter
+- tall («over 80 cm»)
+- å si sikkert at vi ikke har noe
+
+Den krever en nøkkel, søkene sendes til en tredjepart, og hvert søk tar lengre tid. Den skal bare gjøre søket om til
+ønsker. Svarene skal fortsatt komme fra biblioteket, ikke fra modellens egen kunnskap. Faller den ut, virker søket som
+uten den.
+
+## Innhold
+
+Det største hullet. Uten dette hjelper resten lite:
+
+- **Lys, høyde, planteavstand, blomstring og herdighet** er tomme for den ene arten som ligger inne.
+- **Omtale** er 39 tegn. **Dyrkeråd** finnes ikke.
+- **Egenskaper folk spør om** bør kunne krysses av på arten eller sorten: tåler regn, tåler vind, tåler tørke,
+  dufter, lettstelt. Hvilke som skal med, og hvem som fyller dem ut, må Marte bestemme.
+- Admin har ingen side for å rette en art. Den må bygges først.
 
 ## Måling
 
-Uten en fasit vet vi ikke om søket blir bedre.
+- Et testsett i repoet: søket, og plantene som skal komme opp. Martes fire søk er starten. Målet er 30 til 50, med
+  flere ønsker på én gang og noen tullesøk.
+- Et skript som kjører settet mot ordsøket alene, meningssøket alene og begge flettet, og teller riktig plante
+  øverst og blant de fem første.
+- Kjøres før setningene, modellen eller grensen endres. Blir tallet dårligere, tas endringen ikke inn.
+- Søk uten treff bør logges, uten å knytte dem til en kunde, så vi ser hva folk leter etter. Det må Marte si ja til.
 
-- Et testsett i repoet: 20 til 30 søk fra Marte og Fjola, med sortene som skal komme opp.
-- Et skript som kjører settet og teller riktig sort øverst og blant de fem første, for hvert lag for seg og samlet.
-- Kjøres før ordlisten, modellen eller grensene endres.
+## Hva det krever
 
-## Rekkefølge
+| Hva | Krav |
+|---|---|
+| Kode | En funksjon for søketekst, to tabeller, en lytter, et oppfyllingsskript, meningssøket, flettingen i søkeruten, og setningen under treffet i butikken. Mindre enn slekt-endringen 2026-12-19 |
+| Drift | Medusa som en prosess som står oppe, med rundt 2 GB minne i tillegg. Modellfilen (545 MB) må følge med eller lastes ned ved oppstart |
+| Nøkkel | Ingen, før tolken |
+| Database | Ingen utvidelse |
+| Lisens | Lisensen til bge-m3 må leses før drift. Jeg har ikke kontrollert den |
 
-Endret 2026-12-19 etter prøven «Er vektorer nok?».
+## Rekkefølge når vi bygger
 
-1. Testsettet, med Martes søk som start.
-2. Teksten per plante, med fakta skrevet med ordene folk bruker. Den er grunnlaget for både ordsøk og vektorer.
-3. Ordsøk og vektorer over den teksten, flettet. Ingen nøkkel. Mål mot testsettet.
-4. Innhold: lys, egenskaper, omtale og dyrkeråd. Uten det har søket lite å finne.
-5. Tolken, med språkmodell, der målingen viser at steg 3 ikke holder. Krever nøkkel.
+1. Norsk oppsett i dagens søk. Lite, og hjelper med en gang.
+2. Testsettet og måleskriptet, med dagens søk som utgangspunkt.
+3. Siden i admin for å rette en art, og egenskapene folk spør om.
+4. Søketeksten, og den som søkbart felt i ordsøket. Mål.
+5. Vektorene, meningssøket og flettingen. Mål.
+6. Setningen under treffet, og «Sorter som ligner».
+7. Tolken, hvis målingen viser at det trengs.
 
-## Det Marte må ta stilling til
+Innholdet (steg 3) kan fylles ut mens resten bygges.
 
-1. **Starte med tolken?** Den løser flest av eksempelsøkene, men er ikke det folk vanligvis mener med semantisk søk.
-2. **Lokal modell eller betalt tjeneste** til vektorene. Lokal: ingen nøkkel og ingenting sendes ut, men Medusa trenger
-   rundt 2 GB minne til. Betalt: trolig bedre på norsk (ikke prøvd), og søkene sendes til en tredjepart.
-3. **Drift.** Medusa Cloud gir vektorsøk uten egen kode. Det bør telle med når drift velges.
-4. **Testsøkene.**
+## Usikkert
 
-## Åpent
+- Prøvene er små, og 10 av de 23 plantene var mine. Tallene kan bli andre med ekte innhold og ekte søk.
+- Betalte modeller er ikke prøvd. De kan være bedre på norsk.
+- Hvor grensen for «ingen treff» skal ligge.
+- Hvordan beste setning oppfører seg når omtalene blir lange og mange.
+- Om minnebruken på 2 GB kan ned. Den krympede modellen brukte like mye som den fulle i prøven.
 
-- Betalte modeller er ikke prøvd.
-- Hvor grensen går for «ingen treff» i meningssøket.
-- Om ordlisten skal kunne rettes i admin, eller ligge i koden.
-- Hva «høy» og «lav» betyr i centimeter.
+## Det Marte må ta stilling til før vi bygger
+
+1. Hvilke egenskaper folk skal kunne søke på (tåler regn, dufter, lettstelt), og hvem som fyller ut innholdet.
+2. Grensene for «store blomster», «høy» og «lav».
+3. Flere testsøk fra henne og Fjola.
+4. Om søk uten treff kan logges.
+5. Drift: enten en tjener med nok minne til modellen, eller Medusa Cloud, som har vektorsøk innebygd.

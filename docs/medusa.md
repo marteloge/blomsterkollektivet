@@ -103,7 +103,7 @@ Ikke gjort:
 - **Produkt med pris** i de strukturerte dataene. Kommer med kassen.
 - **Eget delingsbilde.** Bildet som deles, er sortens eget, som har gjennomsiktig bakgrunn. Noen tjenester viser det på svart.
 - **Kontroll hos Google** (Rich Results-testen og Search Console). JSON-LD-en er lest med `jq` og sett over, ikke validert der.
-- **Semantisk søk.** Arkitekturen er foreslått i [semantisk-sok.md](semantisk-sok.md). Postgres-søket vi bruker, støtter ikke vektorsøk. Det finnes bare i Medusa Search på Medusa Cloud.
+- **Semantisk søk.** Notatet [semantisk-sok.md](semantisk-sok.md) sier hva som skal bygges og hvorfor. Postgres-søket vi bruker, støtter ikke vektorsøk. Det finnes bare i Medusa Search på Medusa Cloud. Søket er dessuten satt opp for engelsk, så «skyggen» treffer ikke «skygge».
 
 | Kall i admin | Svar |
 |---|---|
@@ -364,7 +364,7 @@ Bestemt av Marte 2026-12-18, ikke bygget:
 | Bondens sider | Endre et dropp som er lagt ut, velge bilder fra biblioteket, se bestillinger |
 | Plantebiblioteket | Rette arter og sorter som er godkjent, og legge flere bilder på dem. Bonden kan ikke rette et forslag hun har sendt. Tekstinnholdet (omtaler og dyrkeråd) mangler. Forslag til opplysninger med KI |
 | Kasse og Vipps | Hver bonde har sitt eget Vipps-salgssted |
-| Søk | Semantisk søk er ønsket, og blir viktig (Marte 2026-12-19). Arkitekturen er foreslått i [semantisk-sok.md](semantisk-sok.md), ikke bygget |
+| Søk | Semantisk søk er ønsket, og blir viktig (Marte 2026-12-19). Beskrevet i [semantisk-sok.md](semantisk-sok.md), ikke bygget |
 
 Marte eier plattformen. Hun og Fjola registrerer seg selv.
 
