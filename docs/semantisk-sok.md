@@ -18,11 +18,34 @@ biblioteket (slekt, art og sort), ikke droppene.
 
 Det betyr for arkitekturen under:
 
-- **Tolken bør være en språkmodell fra start**, ikke en ordliste. En ordliste dekker ordene noen har tenkt på. Fri lek
-  med setninger, skrivefeil og sammensatte ønsker krever en modell som leser hele søket. Det krever en nøkkel, og at
-  søkene sendes til en tredjepart. Ordlisten blir reserven når modellen er nede.
 - **Søket kan ikke svare på det biblioteket ikke vet.** «Tåler regn» må stå et sted: som egenskap på sorten, eller i
-  omtale og dyrkeråd. Modellen skal finne det i våre opplysninger, ikke svare ut fra egen kunnskap.
+  omtale og dyrkeråd. Søket skal finne det i våre opplysninger, ikke svare ut fra en modells egen kunnskap.
+- **Vektorer alene er ikke nok, men vektorer sammen med ordsøk kommer langt.** Se prøven under. Da kan første utgave
+  bygges uten språkmodell og uten nøkkel.
+- **En språkmodell som tolk** er neste steg når målingen viser hva de to ikke klarer: utelukkelser («med blomster»),
+  harde krav («over 80 cm») og å si «ingen treff». Det krever en nøkkel, og at søkene sendes til en tredjepart.
+
+**Er vektorer nok? Prøve 2026-12-19.** Marte spurte. Samme modell (bge-m3), men teksten for hver plante har fakta
+skrevet med ordene folk bruker: «For pollinatorer: bier, humler og sommerfugler liker den.», «Flerårig: kommer igjen
+år etter år.», «Trives i skygge.» 23 tekster: de 13 sortene og 10 planter jeg skrev for prøven, tre av dem for skygge
+og én med «tåler regn og vind» i omtalen. Fakta om de 10 er ikke kontrollert.
+
+| Søk | Vektorer alene |
+|---|---|
+| rosa blomster | Riktig: tre rosa øverst |
+| planter i skyggen | Riktig: de tre skyggeplantene øverst |
+| plnater i skyggen | To av tre riktige. Skrivefeilen tåles |
+| planter i skyggen med blomster | De to med blomster øverst, men bladplanten kom som nummer tre |
+| blomster som tåler regn | Feil, selv om det sto «tåler regn» i teksten til én plante |
+| blomster som bier liker | Feil, selv om det sto «bier» i teksten til to planter |
+| gul blomst | Feil. Den gule sorten var ikke blant de tre første |
+
+Samlet: riktig øverst på 8 av 12 søk, og 60 % riktige blant de tre første. Likhetene ligger tett (0,70 mot 0,69), og
+tullesøket fikk 0,60.
+
+Det vektorene bommet på, er søk der ordet står rett i teksten: regn, bier, gul. Det er nettopp det ordsøk finner.
+Derfor: begge to over den samme teksten, flettet til én liste. Prøven er liten, og bare én åpen modell er prøvd med
+denne teksten.
 
 I dag finner søket en sort når man skriver navnet, serien, slekten eller en farge. Det finner ikke planter ut fra
 hva man vil med dem. Søkene under er mine eksempler, i tillegg til Martes.
@@ -153,11 +176,13 @@ Uten en fasit vet vi ikke om søket blir bedre.
 
 ## Rekkefølge
 
-1. Testsettet.
-2. Tolken med ordliste, merkene i søket, og de nye filterfeltene. Krever ingen nøkkel og ingen modell.
-3. Innhold: omtale og dyrkeråd for artene. Uten det har meningssøket lite å lese.
-4. Meningssøket og «Sorter som ligner», med modellen som måler best.
-5. Språkmodell i tolken, hvis ordlisten ikke holder. Krever nøkkel.
+Endret 2026-12-19 etter prøven «Er vektorer nok?».
+
+1. Testsettet, med Martes søk som start.
+2. Teksten per plante, med fakta skrevet med ordene folk bruker. Den er grunnlaget for både ordsøk og vektorer.
+3. Ordsøk og vektorer over den teksten, flettet. Ingen nøkkel. Mål mot testsettet.
+4. Innhold: lys, egenskaper, omtale og dyrkeråd. Uten det har søket lite å finne.
+5. Tolken, med språkmodell, der målingen viser at steg 3 ikke holder. Krever nøkkel.
 
 ## Det Marte må ta stilling til
 
