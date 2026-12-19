@@ -1,3 +1,4 @@
+import { DELING } from "@lib/bk/nettsted"
 import { getBaseURL } from "@lib/util/env"
 import { Metadata } from "next"
 import { Gloock, Manrope } from "next/font/google"
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     template: "%s — Blomsterkollektivet",
   },
   description: "En felles nettbutikk der blomsterbønder selger pluggplanter og blomster til hager i hele Norge.",
+  openGraph: DELING,
 }
 
 // Kjører idet nettleseren leser siden, før noe er tegnet. Uten JavaScript skjer ingenting av dette, og alt er synlig.

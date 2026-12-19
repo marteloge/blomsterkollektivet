@@ -2,20 +2,22 @@ import { model } from "@medusajs/framework/utils"
 import { LEVETIDER, STATUSER } from "./felles"
 import Plantebilde from "./plantebilde"
 import Planteserie from "./planteserie"
+import Planteslekt from "./planteslekt"
 import Plantesort from "./plantesort"
 
-// ART: øverste nivå i biblioteket, for eksempel Scabiosa atropurpurea (sørgeskabiosa).
+// ART: for eksempel Scabiosa atropurpurea (sørgeskabiosa), under slekten Scabiosa.
 // Det som er likt for alle sortene av arten, står her og skrives én gang: levetid, høyde, lys og dyrkeråd.
 // Hagehybrider uten tydelig art, som georginer, bruker slektsnavnet på dette nivået (docs/blomster.md).
 const Planteart = model.define("planteart", {
   id: model.id({ prefix: "part" }).primaryKey(),
-  // Adressen: det latinske navnet med bindestrek, «scabiosa-atropurpurea». Trykkes i QR-koder og endres aldri.
+  // Det latinske navnet med bindestrek, «scabiosa-atropurpurea». Søknader og utkast peker på arten med dette.
+  // Det står ikke i adressen til sidene. Der står slekten.
   handle: model.text().unique(),
   latinsk_navn: model.text().searchable(),
   norsk_navn: model.text().searchable().nullable(),
   // Andre navn folk søker på: eldre latinske navn, engelske navn, kallenavn.
   andre_navn: model.array().default([]),
-  slekt: model.text().index(),
+  slekt: model.belongsTo(() => Planteslekt, { mappedBy: "arter" }),
   familie: model.text().nullable(),
   levetid: model.enum([...LEVETIDER]),
   bruk: model.array().default([]), // verdier fra BRUK

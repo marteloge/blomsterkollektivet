@@ -7,6 +7,7 @@ import {
 import { behandlingSkjema } from "../workflows/bonde/behandle-bonde"
 import { medlemSkjema } from "../workflows/bonde/medlemmer"
 import { soknadSkjema } from "../workflows/bonde/opprett-bonde"
+import { slektrettingSkjema } from "../workflows/plantebibliotek/slekt"
 import { sortbehandlingSkjema, sortforslagSkjema } from "../workflows/plantebibliotek/sortforslag"
 import { antallSkjema } from "../workflows/brett/sett-antall-pa-brett"
 import { behandlingSkjema as droppbehandlingSkjema } from "../workflows/dropp/droppsoknad"
@@ -74,6 +75,11 @@ export default defineMiddlewares({
       method: ["POST"],
       matcher: "/admin/plantebibliotek/forslag/:id",
       middlewares: [validateAndTransformBody(sortbehandlingSkjema)],
+    },
+    {
+      method: ["POST"],
+      matcher: "/admin/plantebibliotek/slekter/:id",
+      middlewares: [validateAndTransformBody(slektrettingSkjema)],
     },
     {
       method: ["POST"],

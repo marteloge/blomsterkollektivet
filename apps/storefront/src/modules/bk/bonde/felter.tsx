@@ -60,10 +60,13 @@ export function Portrett({ url, navn }: { url: string | null; navn: string }) {
 
 // Navnet på en sort i en liste, med merket når sorten ikke er godkjent i plantebiblioteket ennå. En avvist sort
 // kan aldri bli med i et dropp, så den får beskjed om å tas bort i stedet for å stå som om den ventet.
-export function Sortnavn({ navn, venter, avvist }: { navn: string; venter: boolean; avvist?: boolean }) {
+// «under» er en linje til, for eksempel arten sorten hører til.
+export function Sortnavn(props: { navn: string; venter: boolean; avvist?: boolean; under?: string }) {
+  const { navn, venter, avvist, under } = props
   return (
     <span className="bonde-treffnavn">
       <strong>{navn}</strong>
+      {under && <small className="bonde-under">{under}</small>}
       {venter && <small className="bonde-venter">Venter på godkjenning</small>}
       {avvist && <small className="bonde-venter">Ikke godkjent. Ta den bort.</small>}
     </span>

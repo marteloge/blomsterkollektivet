@@ -8,6 +8,7 @@ import {
   Label,
   Select,
   StatusBadge,
+  Tabs,
   Text,
   Textarea,
   toast,
@@ -15,6 +16,8 @@ import {
 } from "@medusajs/ui"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { ChangeEvent, ReactNode, useState } from "react"
+import { GYLDIG_ADRESSE, kall, somListe } from "./kall"
+import { Slekter } from "./slekter"
 
 // PLANTEBIBLIOTEKET: her behandler administrator sortene bøndene har foreslått. Bonden foreslår sorten i butikken,
 // administrator retter fakta, legger inn det frilagte blomsterhodet og godkjenner. Først da vises sorten i biblioteket.
@@ -62,7 +65,11 @@ type AdminSortforslag = {
   created_at: string
   bonde: { id: string; handle: string; merke: string } | null
   sort: Sortfakta & { handle: string; navn: string }
-  art: Artfakta & { handle: string; status: Forslagsstatus }
+  art: Artfakta & {
+    handle: string
+    status: Forslagsstatus
+    slekt: { handle: string; navn: string; latinsk_navn: string; ny: boolean }
+  }
   bilder: {
     id: string
     url: string
@@ -77,7 +84,7 @@ type AdminSortforslag = {
 type Godkjenning = {
   handling: "godkjenn"
   sort: Sortfakta & { handle: string; navn: string }
-  art?: Artfakta & { handle: string }
+  art?: Artfakta & { handle: string; slekt?: { handle: string; navn: string } }
   bilder: { id: string; rolle: Bilderolle }[]
   portrett?: { url: string }
 }
@@ -144,21 +151,6 @@ const MAKS_BYTE = 8 * 1024 * 1024
 
 const dato = (verdi: string) => new Date(verdi).toLocaleDateString("nb-NO")
 
-// Admin og API-et ligger på samme adresse, og nettleseren sender med innloggingen.
-async function kall<T>(sti: string, metode = "GET", innhold?: unknown): Promise<T> {
-  const svar = await fetch(sti, {
-    method: metode,
-    credentials: "include",
-    headers: innhold ? { "content-type": "application/json" } : undefined,
-    body: innhold ? JSON.stringify(innhold) : undefined,
-  })
-  const data = await svar.json().catch(() => ({}))
-  if (!svar.ok) {
-    throw new Error(data.message ?? `Noe gikk galt (${svar.status})`)
-  }
-  return data
-}
-
 // Skjemaet holder tall som tekst, så et tomt felt kan skilles fra 0.
 const somTekst = (tall: number | null) => (tall === null ? "" : String(tall))
 const somTall = (tekst: string) => {
@@ -170,11 +162,6 @@ const somTall = (tekst: string) => {
   return Number.isFinite(tall) ? tall : null
 }
 const ellerNull = (tekst: string) => tekst.trim() || null
-const somListe = (tekst: string) =>
-  tekst
-    .split(",")
-    .map((ledd) => ledd.trim())
-    .filter(Boolean)
 
 const lesSomBase64 = (fil: File) =>
   new Promise<string>((ok, feil) => {
@@ -206,12 +193,14 @@ function Tekstfelt({
   verdi,
   endre,
   type = "text",
+  hjelp,
 }: {
   id: string
   navn: string
   verdi: string
   endre: (verdi: string) => void
   type?: "text" | "number"
+  hjelp?: string
 }) {
   return (
     <div className="flex flex-col gap-y-1">
@@ -219,6 +208,11 @@ function Tekstfelt({
         {navn}
       </Label>
       <Input id={id} type={type} size="small" value={verdi} onChange={(e) => endre(e.target.value)} />
+      {hjelp && (
+        <Text size="xsmall" className="text-ui-fg-subtle">
+          {hjelp}
+        </Text>
+      )}
     </div>
   )
 }
@@ -362,6 +356,10 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
   const klient = useQueryClient()
   const sporOm = usePrompt()
   const nyArt = forslag.art.status === "foreslatt"
+  // Slekten kan bare navngis når den kommer inn sammen med sin første art. Ellers har den allerede en adresse.
+  const nySlekt = nyArt && forslag.art.slekt.ny
+  const [slektNavn, setSlektNavn] = useState(forslag.art.slekt.navn)
+  const [slektHandle, setSlektHandle] = useState(forslag.art.slekt.handle)
   const [sort, setSort] = useState(() => tilSortskjema(forslag.sort))
   const [art, setArt] = useState(() => tilArtskjema(forslag.art))
   const [roller, setRoller] = useState<Record<string, Bilderolle>>(() =>
@@ -417,13 +415,26 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
 
   const harPortrett = portrett !== null || Object.values(roller).includes("portrett")
 
+  const slektsadresse = nySlekt ? slektHandle.trim() : forslag.art.slekt.handle
+  const sortsadresse = `/blomst/${slektsadresse}/${sort.handle.trim()}`
+
   const godkjenn = async () => {
-    // Adressene brukes i lenker og nøkler i utkast, og kan ikke endres etter godkjenningen.
+    if (nySlekt) {
+      if (!slektNavn.trim()) {
+        toast.error("Slekten må ha et navn.")
+        return
+      }
+      if (!GYLDIG_ADRESSE.test(slektsadresse)) {
+        toast.error("Adressen til slekten kan bare ha små bokstaver, tall og bindestrek.")
+        return
+      }
+    }
+    // Sortens og artens nøkler brukes i lenker, søknader og utkast, og kan ikke endres etter godkjenningen.
     const ja = await sporOm({
       title: "Godkjenne sorten?",
       description: nyArt
-        ? `Sorten og arten blir synlige i plantebiblioteket. Adressene ${art.handle.trim()} og ${sort.handle.trim()} kan ikke endres etterpå.`
-        : `Sorten blir synlig i plantebiblioteket. Adressen ${sort.handle.trim()} kan ikke endres etterpå.`,
+        ? `Sorten og arten blir synlige i plantebiblioteket på ${sortsadresse}. Sortens adresse og artens nøkkel ${art.handle.trim()} kan ikke endres etterpå.`
+        : `Sorten blir synlig i plantebiblioteket på ${sortsadresse}. Sortens adresse kan ikke endres etterpå.`,
       confirmText: "Godkjenn sorten",
       cancelText: "Avbryt",
     })
@@ -462,6 +473,7 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
             herdighet: ellerNull(art.herdighet),
             omtale: ellerNull(art.omtale),
             dyrkerad: ellerNull(art.dyrkerad),
+            slekt: nySlekt ? { handle: slektsadresse, navn: slektNavn.trim() } : undefined,
           }
         : undefined,
       bilder: forslag.bilder.map((bilde) => ({ id: bilde.id, rolle: roller[bilde.id] ?? bilde.rolle })),
@@ -479,7 +491,13 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Tekstfelt id={id("fullt-navn")} navn="Fullt navn" verdi={sort.fullt_navn} endre={endreSort("fullt_navn")} />
           <Tekstfelt id={id("navn")} navn="Navn uten serie" verdi={sort.navn} endre={endreSort("navn")} />
-          <Tekstfelt id={id("handle")} navn="Adresse" verdi={sort.handle} endre={endreSort("handle")} />
+          <Tekstfelt
+            id={id("handle")}
+            navn="Adresse"
+            verdi={sort.handle}
+            endre={endreSort("handle")}
+            hjelp={`Sorten får adressen ${sortsadresse}.`}
+          />
           <Tekstfelt id={id("serie")} navn="Serie" verdi={sort.serie} endre={endreSort("serie")} />
           <Tekstfelt id={id("farge")} navn="Farge med ord" verdi={sort.farge} endre={endreSort("farge")} />
           <Tekstfelt
@@ -533,6 +551,22 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
           {forslag.art.latinsk_navn}
           {forslag.art.norsk_navn ? ` (${forslag.art.norsk_navn})` : ""}
         </Text>
+        {nySlekt ? (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <Tekstfelt id={id("slekt-navn")} navn="Navnet på slekten" verdi={slektNavn} endre={setSlektNavn} />
+            <Tekstfelt
+              id={id("slekt-handle")}
+              navn="Adressen til slekten"
+              verdi={slektHandle}
+              endre={setSlektHandle}
+              hjelp="Dette er ordet i adressen /blomst/<adresse>. Bruk ordet folk søker på, for eksempel georgine for Dahlia."
+            />
+          </div>
+        ) : (
+          <Text size="small">
+            Slekt: {forslag.art.slekt.navn} · /blomst/{forslag.art.slekt.handle}
+          </Text>
+        )}
         {nyArt ? (
           <>
             <Text size="small" className="text-ui-fg-subtle">
@@ -546,7 +580,13 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
                 endre={endreArt("latinsk_navn")}
               />
               <Tekstfelt id={id("art-norsk")} navn="Norsk navn" verdi={art.norsk_navn} endre={endreArt("norsk_navn")} />
-              <Tekstfelt id={id("art-handle")} navn="Adresse" verdi={art.handle} endre={endreArt("handle")} />
+              <Tekstfelt
+                id={id("art-handle")}
+                navn="Nøkkel for arten"
+                verdi={art.handle}
+                endre={endreArt("handle")}
+                hjelp="Søknader og utkast bruker denne nøkkelen. Den er ikke en del av adressen i butikken."
+              />
               <div className="flex flex-col gap-y-1">
                 <Label htmlFor={id("art-levetid")} size="small">
                   Levetid
@@ -736,7 +776,7 @@ function Forslagskort({ forslag }: { forslag: AdminSortforslag }) {
         <>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
             <Felt navn="Adresse">
-              {forslag.art.handle}/{forslag.sort.handle}
+              /blomst/{forslag.art.slekt.handle}/{forslag.sort.handle}
             </Felt>
             <Felt navn="Farge">{forslag.sort.farge}</Felt>
             <Felt navn="Fargegrupper">{forslag.sort.fargegrupper.map((f) => FARGEGRUPPER[f]).join(", ")}</Felt>
@@ -766,15 +806,29 @@ const Plantebibliotek = () => {
       <Container>
         <Heading>Plantebibliotek</Heading>
         <Text size="small" className="text-ui-fg-subtle">
-          Sortene bøndene har foreslått. De som venter på deg, står først.
+          Sortene bøndene har foreslått, og slektene i plantebiblioteket.
         </Text>
       </Container>
-      {isLoading && <Text>Henter …</Text>}
-      {error && <Text className="text-ui-fg-error">{error.message}</Text>}
-      {data?.forslag.length === 0 && <Text>Ingen har foreslått sorter ennå.</Text>}
-      {data?.forslag.map((forslag) => (
-        <Forslagskort key={forslag.id} forslag={forslag} />
-      ))}
+      <Tabs defaultValue="forslag">
+        <Tabs.List>
+          <Tabs.Trigger value="forslag">Forslag</Tabs.Trigger>
+          <Tabs.Trigger value="slekter">Slekter</Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Content value="forslag" className="mt-3 flex flex-col gap-y-3">
+          <Text size="small" className="text-ui-fg-subtle">
+            De som venter på deg, står først.
+          </Text>
+          {isLoading && <Text>Henter …</Text>}
+          {error && <Text className="text-ui-fg-error">{error.message}</Text>}
+          {data?.forslag.length === 0 && <Text>Ingen har foreslått sorter ennå.</Text>}
+          {data?.forslag.map((forslag) => (
+            <Forslagskort key={forslag.id} forslag={forslag} />
+          ))}
+        </Tabs.Content>
+        <Tabs.Content value="slekter" className="mt-3">
+          <Slekter />
+        </Tabs.Content>
+      </Tabs>
     </div>
   )
 }

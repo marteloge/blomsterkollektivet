@@ -3,12 +3,13 @@
 import { sokISorter } from "@lib/bk/bonde"
 import { Sortforslag, Sortinnsending, Sorttreff, Valgbarart } from "@lib/bk/typer"
 import { bildeMedRolle } from "@modules/bk/bibliotek/tekster"
-import { useState, useTransition } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Linje, Portrett, Sortnavn } from "./felter"
 import Sortforslagsskjema from "./sortforslag"
 
-// SORTVELGEREN i søknaden og oppsettet: søk i plantebiblioteket, bondens egne forslag som venter, og skjemaet for å
-// legge til en sort som mangler. Skjemaet åpnes på samme side, så hun ikke mister det hun har fylt ut.
+// SORTVELGEREN i søknaden og oppsettet: søk i plantebiblioteket mens hun skriver, bondens egne forslag som venter,
+// og veien til å legge til en sort som mangler. Skjemaet for det åpnes i en boks over siden, så hun ikke mister
+// det hun har fylt ut (Marte 2026-12-19).
 
 // En sort hun har valgt. venter er sant når sorten ikke er godkjent i plantebiblioteket ennå.
 export type Sortvalg = { art: string; sort: string; navn: string; bilde: string | null; venter: boolean }
@@ -19,6 +20,10 @@ type Props = {
   forslag: Sortforslag[]
   arter: Valgbarart[]
 }
+
+// Søket starter når hun har skrevet så mye at treffene sier noe, og ventet et øyeblikk.
+const MINST_TEGN = 2
+const VENT_MS = 250
 
 const fraForslag = (forslag: Sortforslag): Sortvalg => ({
   art: forslag.art,
@@ -31,15 +36,38 @@ const fraForslag = (forslag: Sortforslag): Sortvalg => ({
 export default function Sortvelger(props: Props) {
   const [q, settQ] = useState("")
   const [treff, settTreff] = useState<Sorttreff[] | null>(null)
-  const [soker, startSok] = useTransition()
+  const [soker, settSoker] = useState(false)
   const [forslag, settForslag] = useState(props.forslag)
   const [arter, settArter] = useState(props.arter)
   const [apen, settApen] = useState(false)
+  const klokke = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const sisteSok = useRef(0)
+
+  useEffect(() => () => clearTimeout(klokke.current), [])
 
   // De godkjente finnes i plantebiblioteket, og de avviste kan ikke brukes.
   const ventende = forslag.filter((f) => f.status === "foreslatt")
 
-  const sok = () => startSok(async () => settTreff(await sokISorter(q)))
+  const skriv = (tekst: string) => {
+    settQ(tekst)
+    clearTimeout(klokke.current)
+    const nummer = ++sisteSok.current
+    const ord = tekst.trim()
+    if (ord.length < MINST_TEGN) {
+      settTreff(null)
+      settSoker(false)
+      return
+    }
+    settSoker(true)
+    klokke.current = setTimeout(async () => {
+      const svar = await sokISorter(ord)
+      // Et tregt svar på et gammelt søk skal ikke skrive over et nyere.
+      if (nummer === sisteSok.current) {
+        settTreff(svar)
+        settSoker(false)
+      }
+    }, VENT_MS)
+  }
 
   const foreslatt = (nytt: Sortforslag, innsending: Sortinnsending) => {
     settForslag((alle) => [nytt, ...alle])
@@ -67,34 +95,36 @@ export default function Sortvelger(props: Props) {
     props.valgt.has(`${valg.art}/${valg.sort}`) ? (
       <span className="bonde-valgt">Lagt til</span>
     ) : (
-      <button type="button" className="bonde-tekstknapp" onClick={() => props.leggTil(valg)}>
+      <button type="button" className="knapp konto-kontur bonde-liten" onClick={() => props.leggTil(valg)}>
         Legg til
       </button>
     )
 
   return (
     <div className="bonde-sok">
-      <div className="bonde-sokefelt">
-        <Linje tittel="Søk i plantebiblioteket">
-          <input
-            type="search"
-            value={q}
-            maxLength={100}
-            onChange={(e) => settQ(e.target.value)}
-            onKeyDown={(e) => {
-              // Enter søker i stedet for å sende skjemaet rundt.
-              if (e.key === "Enter") {
-                e.preventDefault()
-                sok()
-              }
-            }}
-          />
-        </Linje>
-        <button type="button" className="knapp konto-kontur" disabled={soker || !q.trim()} onClick={sok}>
-          Søk
-        </button>
-      </div>
-      {treff && treff.length === 0 && <p className="bonde-sokesvar">Fant ingen sorter.</p>}
+      <Linje tittel="Søk i plantebiblioteket" hjelp="Skriv navnet på sorten, serien eller planten.">
+        <input
+          type="search"
+          value={q}
+          maxLength={100}
+          autoComplete="off"
+          placeholder="For eksempel Banana eller skabiosa"
+          onChange={(e) => skriv(e.target.value)}
+          onKeyDown={(e) => {
+            // Enter skal ikke sende skjemaet rundt. Søket går av seg selv.
+            if (e.key === "Enter") {
+              e.preventDefault()
+            }
+          }}
+        />
+      </Linje>
+
+      {/* Skjermlesere får beskjed om at det søkes, og om hvor mange treff det ble. */}
+      <p className="bonde-sokesvar" role="status">
+        {soker
+          ? "Søker."
+          : treff && (treff.length === 0 ? "Fant ingen sorter som passer." : `${treff.length} treff.`)}
+      </p>
       {treff && treff.length > 0 && (
         <ul className="bonde-treff">
           {treff.map((sort) => {
@@ -108,13 +138,20 @@ export default function Sortvelger(props: Props) {
             return (
               <li key={`${valg.art}/${valg.sort}`} className="bonde-kort">
                 <Portrett url={valg.bilde} navn={valg.navn} />
-                <Sortnavn navn={valg.navn} venter={false} />
+                <Sortnavn navn={valg.navn} venter={false} under={sort.art.norsk_navn ?? sort.art.latinsk_navn} />
                 {valgknapp(valg)}
               </li>
             )
           })}
         </ul>
       )}
+
+      <p className="bonde-mangler">
+        Finner du ikke sorten?{" "}
+        <button type="button" className="bonde-tekstknapp" onClick={() => settApen(true)}>
+          Legg den til
+        </button>
+      </p>
 
       {ventende.length > 0 && (
         <>
@@ -134,15 +171,14 @@ export default function Sortvelger(props: Props) {
         </>
       )}
 
-      {apen ? (
-        <Sortforslagsskjema arter={arter} ferdig={foreslatt} avbryt={() => settApen(false)} />
-      ) : (
-        <p className="bonde-mangler">
-          Finner du ikke sorten?{" "}
-          <button type="button" className="bonde-tekstknapp" onClick={() => settApen(true)}>
-            Legg den til
-          </button>
-        </p>
+      {apen && (
+        <Sortforslagsskjema
+          arter={arter}
+          // Det hun søkte etter uten å finne, er trolig navnet på sorten hun vil legge til.
+          navn={treff?.length === 0 ? q.trim() : ""}
+          ferdig={foreslatt}
+          avbryt={() => settApen(false)}
+        />
       )}
     </div>
   )

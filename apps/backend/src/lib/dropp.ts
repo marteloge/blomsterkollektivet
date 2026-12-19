@@ -42,6 +42,7 @@ const DROPPFELT = [
   "varer.product.id",
   "varer.plantesort.handle", "varer.plantesort.navn", "varer.plantesort.fullt_navn", "varer.plantesort.farge",
   "varer.plantesort.art.handle", "varer.plantesort.art.latinsk_navn", "varer.plantesort.art.norsk_navn",
+  "varer.plantesort.art.slekt.handle", "varer.plantesort.art.slekt.navn",
   "varer.plantesort.serie.navn", "varer.plantesort.serie.omtale",
   "varer.plantesort.bilder.*",
 ]
@@ -105,7 +106,8 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
         entity: "plantesort",
         fields: [
           "handle", "navn", "fullt_navn", "farge", "status",
-          "art.handle", "art.latinsk_navn", "art.norsk_navn", "serie.navn", "serie.omtale", "bilder.*",
+          "art.handle", "art.latinsk_navn", "art.norsk_navn", "art.slekt.handle", "art.slekt.navn",
+          "serie.navn", "serie.omtale", "bilder.*",
         ],
         // Også sortene bonden selv har foreslått, så hun ser hele droppet før de er godkjent.
         filters: { handle: utkast.varer.map((vare) => vare.sort), status: ["godkjent", "foreslatt"] },
@@ -161,7 +163,12 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
               farge: s.farge,
               serie: s.serie?.navn ?? null,
               serieomtale: s.serie?.omtale ?? null,
-              art: { handle: s.art.handle, latinsk_navn: s.art.latinsk_navn, norsk_navn: s.art.norsk_navn },
+              art: {
+                handle: s.art.handle,
+                latinsk_navn: s.art.latinsk_navn,
+                norsk_navn: s.art.norsk_navn,
+                slekt: { handle: s.art.slekt.handle, navn: s.art.slekt.navn },
+              },
               sort: s.handle,
               portrett: bildeAv(s, "portrett"),
               stilker: bildeAv(s, "stilker"),
@@ -256,6 +263,8 @@ export async function lesDropp(container: MedusaContainer, handle: string, salgs
         handle: vare.plantesort.art.handle,
         latinsk_navn: vare.plantesort.art.latinsk_navn,
         norsk_navn: vare.plantesort.art.norsk_navn,
+        // Lenken til oppslaget er /blomst/<slekt>/<sort>.
+        slekt: { handle: vare.plantesort.art.slekt.handle, navn: vare.plantesort.art.slekt.navn },
       },
       sort: vare.plantesort.handle,
       portrett: bildeMedRolle(vare.plantesort.bilder, "portrett"),
@@ -282,7 +291,7 @@ export async function lesDropp(container: MedusaContainer, handle: string, salgs
 }
 
 // Hvem som selger en sort: droppene sorten er med i, som er annonsert eller åpne.
-export async function lesSelgesI(container: MedusaContainer, plantesort_id: string) {
+export async function lesSelgesI(container: MedusaContainer, plantesort_id: string | string[]) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data: lenker } = await query.graph({
     entity: PlantesortDroppvare.entryPoint,

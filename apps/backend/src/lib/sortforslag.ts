@@ -12,6 +12,7 @@ const FORSLAGSFELT = [
   "art.handle", "art.latinsk_navn", "art.norsk_navn", "art.levetid", "art.bruk", "art.lys",
   "art.hoyde_cm_min", "art.hoyde_cm_max", "art.planteavstand_cm", "art.blomstring_fra", "art.blomstring_til",
   "art.herdighet", "art.omtale", "art.dyrkerad", "art.status",
+  "art.slekt.id", "art.slekt.handle", "art.slekt.navn", "art.slekt.latinsk_navn",
   "bilder.id", "bilder.url", "bilder.rolle", "bilder.rettighet", "bilder.kilde", "bilder.kreditering",
   "bilder.ki_generert", "bilder.rekkefolge", "bilder.status",
   "bonde.id", "bonde.handle", "bonde.merke",
@@ -54,6 +55,8 @@ export async function lesForslagForBonde(container: MedusaContainer, bonde_id: s
       id: rad.id,
       art: rad.art.handle,
       sort: rad.handle,
+      // Adressen til oppslaget når sorten er godkjent: /blomst/<slekt>/<sort>.
+      slekt: rad.art.slekt.handle,
       fullt_navn: rad.fullt_navn,
       artsnavn: rad.art.latinsk_navn,
       status: rad.status,
@@ -96,7 +99,19 @@ export async function lesForslagForAdmin(container: MedusaContainer) {
     return []
   }
   const venter = (rad: Forslagsrad) => (rad.status === "foreslatt" ? 0 : 1)
-  return (await lesRader(container, { id: ids }))
+  const rader = await lesRader(container, { id: ids })
+  // Slektene som alt har en godkjent art. De andre er nye, og da velger administrator navnet og adressen.
+  // Et eget oppslag, for veien sort → art → slekt → arter går i ring og fylles ikke ut i ett.
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const { data: slekter } = await query.graph({
+    entity: "planteslekt",
+    fields: ["id", "arter.status"],
+    filters: { id: [...new Set(rader.map((rad) => rad.art.slekt.id))] },
+  })
+  const etablert = new Set(
+    slekter.filter((slekt) => slekt.arter.some((art) => art?.status === "godkjent")).map((slekt) => slekt.id)
+  )
+  return rader
     .sort((a, b) => venter(a) - venter(b) || nyesteForst(a, b))
     .map((rad) => ({
       id: rad.id,
@@ -134,6 +149,12 @@ export async function lesForslagForAdmin(container: MedusaContainer) {
         herdighet: rad.art.herdighet,
         omtale: rad.art.omtale,
         dyrkerad: rad.art.dyrkerad,
+        slekt: {
+          handle: rad.art.slekt.handle,
+          navn: rad.art.slekt.navn,
+          latinsk_navn: rad.art.slekt.latinsk_navn,
+          ny: !etablert.has(rad.art.slekt.id),
+        },
       },
       bilder: bilderI(rad).map((bilde) => ({
         id: bilde.id,

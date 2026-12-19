@@ -12,6 +12,7 @@ import {
 import { createRemoteLinkStep, emitEventStep } from "@medusajs/medusa/core-flows"
 import { erOpplastet } from "../../lib/bilder"
 import { tilHandle } from "../../lib/handle"
+import { finnEllerLagSlekt, finnSlekt, slektsnavnI, sorterISlekt } from "../../lib/plantebibliotek"
 import { valider } from "../../lib/valider"
 import { BONDE_MODULE } from "../../modules/bonde"
 import { DROPP_MODULE } from "../../modules/dropp"
@@ -20,20 +21,11 @@ import { PLANTEBIBLIOTEK_MODULE } from "../../modules/plantebibliotek"
 import { BILDEROLLER, BRUK, FARGEGRUPPER, LEVETIDER, LYS } from "../../modules/plantebibliotek/models/felles"
 import type PlantebibliotekService from "../../modules/plantebibliotek/service"
 import type { Utkast } from "../dropp/skjema"
-import { cm, fraTil, handle, maaned } from "./skjema"
+import { cm, fraTil, handle, maaned, valgfri } from "./skjema"
 
 // SORTER BØNDENE FORESLÅR. En bonde som ikke finner sorten sin i plantebiblioteket, legger den inn selv, med fakta
 // og bilder. Den ligger som et forslag til administrator har rettet og godkjent den. Først da vises den i butikken
 // og i søket. Arten kan være ny den også, og godkjennes da sammen med sorten.
-
-// Tom tekst betyr «ikke oppgitt».
-const valgfri = (maks: number) =>
-  z
-    .string()
-    .trim()
-    .max(maks)
-    .nullable()
-    .transform((tekst) => tekst || null)
 
 const sortfakta = {
   fullt_navn: z.string().trim().min(2).max(80),
@@ -99,8 +91,14 @@ export const sortforslagSkjema = z
 const godkjenningSkjema = z.object({
   handling: z.literal("godkjenn"),
   sort: riktigeMaal(z.object({ ...sortfakta, handle, navn: z.string().trim().min(1).max(80) })),
-  // Bare når arten er ny.
-  art: riktigeMaal(z.object({ ...artfakta, handle })).optional(),
+  // Bare når arten er ny. Er slekten også ny, velger administrator navnet og adressen den får (Marte 2026-12-19).
+  art: riktigeMaal(
+    z.object({
+      ...artfakta,
+      handle,
+      slekt: z.object({ handle, navn: z.string().trim().min(1).max(60) }).optional(),
+    })
+  ).optional(),
   // Hva hvert av bildene viser.
   bilder: z.array(z.object({ id: z.string(), rolle: z.enum(BILDEROLLER) })),
   // Et nytt frilagt blomsterhode, laget av et av bildene bonden lastet opp.
@@ -116,7 +114,6 @@ type Forslag = z.infer<typeof sortforslagSkjema>
 type Godkjenning = z.infer<typeof godkjenningSkjema>
 
 const feil = (type: string, melding: string) => new MedusaError(type, melding)
-const slektI = (latinsk_navn: string) => latinsk_navn.split(/\s+/)[0]
 
 // Sortsnavnet uten serien: «Banana Scoop» i serien «Scoop» blir «Banana».
 function utenSerie(fullt_navn: string, serie: string | null) {
@@ -160,7 +157,13 @@ const FINNES: Record<string, string> = {
   avvist: "Sorten er foreslått før, og ble ikke godkjent.",
 }
 
-type Laget = { art_id: string | null; serie_id: string | null; sort_id: string | null; bilde_ids: string[] }
+type Laget = {
+  slekt_id: string | null
+  art_id: string | null
+  serie_id: string | null
+  sort_id: string | null
+  bilde_ids: string[]
+}
 
 // Barna først, så det de peker på.
 async function ryddForslag(bibliotek: PlantebibliotekService, laget: Laget) {
@@ -175,6 +178,9 @@ async function ryddForslag(bibliotek: PlantebibliotekService, laget: Laget) {
   }
   if (laget.art_id) {
     await bibliotek.deletePlantearts(laget.art_id)
+  }
+  if (laget.slekt_id) {
+    await bibliotek.deletePlanteslekts(laget.slekt_id)
   }
 }
 
@@ -193,7 +199,7 @@ const opprettSortforslagStep = createStep(
     }
 
     // Alt kontrolleres før noe lages.
-    let art: { id: string; handle: string } | null = null
+    let art: { id: string; handle: string; slekt_id: string } | null = null
     if (forslag.art) {
       const [funnet] = await bibliotek.listPlantearts({ handle: forslag.art }, { take: 1 })
       // En art som ikke er godkjent, kan bare brukes av bonden som selv har foreslått den.
@@ -204,10 +210,6 @@ const opprettSortforslagStep = createStep(
         funnet?.status === "foreslatt" && sorter.some((sort) => sort.bonde?.id === bonde_id && sort.status !== "avvist")
       if (!funnet || !(funnet.status === "godkjent" || egen)) {
         throw feil(MedusaError.Types.NOT_FOUND, "Fant ikke arten i plantebiblioteket.")
-      }
-      const finnes = sorter.find((sort) => sort.handle === sorthandle)
-      if (finnes) {
-        throw feil(MedusaError.Types.DUPLICATE_ERROR, FINNES[finnes.status])
       }
       art = funnet
     }
@@ -221,15 +223,26 @@ const opprettSortforslagStep = createStep(
         "Arten finnes allerede i plantebiblioteket, eller er foreslått av en annen. Velg den i listen hvis den står der."
       )
     }
+    // Sortene i en slekt deler adresse, /blomst/<slekt>/<sort>, så sorten må være ny i hele slekten.
+    const slekt_id = art ? art.slekt_id : forslag.ny_art ? (await finnSlekt(bibliotek, forslag.ny_art.latinsk_navn))?.id : null
+    const finnes = slekt_id ? (await sorterISlekt(bibliotek, slekt_id)).find((sort) => sort.handle === sorthandle) : null
+    if (finnes) {
+      throw feil(MedusaError.Types.DUPLICATE_ERROR, FINNES[finnes.status])
+    }
 
-    const laget: Laget = { art_id: null, serie_id: null, sort_id: null, bilde_ids: [] }
+    const laget: Laget = { slekt_id: null, art_id: null, serie_id: null, sort_id: null, bilde_ids: [] }
     // Rydder selv hvis et av kallene under feiler, for da kjøres ikke kompenseringen til dette steget.
     try {
       if (forslag.ny_art && arthandle) {
+        const slekt = await finnEllerLagSlekt(bibliotek, forslag.ny_art.latinsk_navn)
+        laget.slekt_id = slekt.ny ? slekt.id : null
+        // Latinske navn har stor forbokstav i slektsnavnet. Bønder skriver det ofte med små.
+        const latinsk = forslag.ny_art.latinsk_navn
         art = await bibliotek.createPlantearts({
           ...forslag.ny_art,
+          latinsk_navn: latinsk.charAt(0).toUpperCase() + latinsk.slice(1),
           handle: arthandle,
-          slekt: slektI(forslag.ny_art.latinsk_navn),
+          slekt_id: slekt.id,
           status: "foreslatt",
         })
         laget.art_id = art.id
@@ -325,6 +338,10 @@ type Forrige = {
   bilder: { id: string; rolle: (typeof BILDEROLLER)[number]; status: "foreslatt" | "godkjent" | "avvist" }[]
   nytt_bilde_id: string | null
   ny_serie_id: string | null
+  // Slekten slik den sto, hvis administrator ga den nytt navn eller ny adresse. Og slekten som ble laget, hvis
+  // hun rettet det latinske navnet til en slekt som ikke fantes.
+  slekt: { id: string; handle: string; navn: string } | null
+  ny_slekt_id: string | null
   soknader: { id: string; sorter: Record<string, unknown> | null; utkast: Record<string, unknown> | null }[]
 }
 
@@ -344,6 +361,12 @@ async function settTilbake(container: MedusaContainer, forrige: Forrige) {
   if (forrige.ny_serie_id) {
     await bibliotek.deletePlanteseries(forrige.ny_serie_id)
   }
+  if (forrige.slekt) {
+    await bibliotek.updatePlanteslekts(forrige.slekt)
+  }
+  if (forrige.ny_slekt_id) {
+    await bibliotek.deletePlanteslekts(forrige.ny_slekt_id)
+  }
   for (const soknad of forrige.soknader) {
     await droppene.updateDroppsoknads(soknad)
   }
@@ -351,7 +374,7 @@ async function settTilbake(container: MedusaContainer, forrige: Forrige) {
 
 async function lesForslag(container: MedusaContainer, id: string) {
   const bibliotek: PlantebibliotekService = container.resolve(PLANTEBIBLIOTEK_MODULE)
-  const sort = await bibliotek.retrievePlantesort(id, { relations: ["art", "bilder"] }).catch(() => null)
+  const sort = await bibliotek.retrievePlantesort(id, { relations: ["art", "art.slekt", "bilder"] }).catch(() => null)
   if (!sort) {
     throw feil(MedusaError.Types.NOT_FOUND, "Fant ikke forslaget")
   }
@@ -377,9 +400,27 @@ const godkjennSortforslagStep = createStep(
     if (art && art.handle !== sort.art.handle && (await bibliotek.listPlantearts({ handle: art.handle }, { take: 1 })).length) {
       throw feil(MedusaError.Types.DUPLICATE_ERROR, `Det finnes allerede en art med adressen ${art.handle}`)
     }
-    const [opptatt] = await bibliotek.listPlantesorts({ art_id: sort.art.id, handle: godkjenning.sort.handle }, { take: 1 })
-    if (opptatt && opptatt.id !== sort.id) {
-      throw feil(MedusaError.Types.DUPLICATE_ERROR, `Arten har allerede en sort med adressen ${godkjenning.sort.handle}`)
+    // Slekten arten skal stå i. Retter administrator det latinske navnet, kan det være en annen enn bonden traff.
+    const bytterSlekt = !!art && slektsnavnI(art.latinsk_navn) !== sort.art.slekt.latinsk_navn
+    const slekten = bytterSlekt ? await finnSlekt(bibliotek, art!.latinsk_navn) : sort.art.slekt
+    const iSlekten = [
+      ...(slekten ? await sorterISlekt(bibliotek, slekten.id) : []),
+      ...(await bibliotek.listPlantesorts({ art_id: sort.art.id })),
+    ]
+    if (iSlekten.some((annen) => annen.handle === godkjenning.sort.handle && annen.id !== sort.id)) {
+      throw feil(MedusaError.Types.DUPLICATE_ERROR, `Slekten har allerede en sort med adressen ${godkjenning.sort.handle}`)
+    }
+    // Navnet og adressen til slekten kan bare velges her mens slekten er ny, altså uten andre godkjente arter.
+    // Etterpå rettes de på siden Slekter, der det sies fra om at adressene til sortene endres.
+    const andreArter = slekten
+      ? (await bibliotek.listPlantearts({ slekt_id: slekten.id, status: "godkjent" })).filter((a) => a.id !== sort.art.id)
+      : []
+    const slektvalg = art?.slekt && andreArter.length === 0 ? art.slekt : null
+    if (slektvalg) {
+      const [tatt] = await bibliotek.listPlanteslekts({ handle: slektvalg.handle }, { take: 1 })
+      if (tatt && tatt.id !== slekten?.id) {
+        throw feil(MedusaError.Types.DUPLICATE_ERROR, `Det finnes allerede en slekt med adressen ${slektvalg.handle}`)
+      }
     }
     const rolle = new Map(godkjenning.bilder.map((bilde) => [bilde.id, bilde.rolle]))
     const bilder = sort.bilder.map((bilde) => ({ id: bilde.id, rolle: rolle.get(bilde.id) ?? bilde.rolle }))
@@ -415,7 +456,7 @@ const godkjennSortforslagStep = createStep(
             handle: sort.art.handle,
             latinsk_navn: sort.art.latinsk_navn,
             norsk_navn: sort.art.norsk_navn,
-            slekt: sort.art.slekt,
+            slekt_id: sort.art.slekt.id,
             levetid: sort.art.levetid,
             bruk: sort.art.bruk,
             lys: sort.art.lys,
@@ -433,13 +474,24 @@ const godkjennSortforslagStep = createStep(
       bilder: sort.bilder.map((bilde) => ({ id: bilde.id, rolle: bilde.rolle, status: bilde.status })),
       nytt_bilde_id: null,
       ny_serie_id: null,
+      slekt: slektvalg && slekten ? { id: slekten.id, handle: slekten.handle, navn: slekten.navn } : null,
+      ny_slekt_id: null,
       soknader: [],
     }
     // Setter selv alt tilbake hvis et av kallene under feiler, for da kjøres ikke kompenseringen til dette steget.
     try {
       const arthandle = art?.handle ?? sort.art.handle
       if (art) {
-        await bibliotek.updatePlantearts({ id: sort.art.id, ...art, slekt: slektI(art.latinsk_navn), status: "godkjent" })
+        const { slekt: _slekt, ...artfelt } = art
+        let slekt_id = slekten?.id
+        if (!slekt_id) {
+          slekt_id = (await finnEllerLagSlekt(bibliotek, art.latinsk_navn)).id
+          forrige.ny_slekt_id = slekt_id
+        }
+        if (slektvalg) {
+          await bibliotek.updatePlanteslekts({ id: slekt_id, ...slektvalg })
+        }
+        await bibliotek.updatePlantearts({ id: sort.art.id, ...artfelt, slekt_id, status: "godkjent" })
       }
       const { serie: serienavn, ...fakta } = godkjenning.sort
       const serie = await finnEllerLagSerie(bibliotek, { id: sort.art.id, handle: arthandle }, serienavn)

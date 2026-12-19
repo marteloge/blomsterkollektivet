@@ -8,6 +8,7 @@ import {
   KeyboardEvent,
   createContext,
   useContext,
+  useEffect,
   useId,
   useRef,
   useState,
@@ -17,14 +18,28 @@ import { Linje } from "./felter"
 import { BILDETYPER, lastOppBilde } from "./last-opp-bilde"
 import { BRUK, FARGEGRUPPER, LEVETID, LYS, MANEDER } from "./tekster"
 
-// SKJEMAET «LEGG TIL EN SORT». Det står inne i søknaden og oppsettet, som selv er skjemaer, og et skjema kan ikke
-// ligge i et annet. Feltene peker derfor på et skjema som ikke finnes (form-attributtet), så de hører ikke til
-// det rundt: de sendes ikke med det, de stopper det ikke når de er tomme, og Enter i dem sender det ikke.
-// Feltene kontrolleres i stedet ett og ett når hun trykker «Send forslaget».
+// SKJEMAET «LEGG TIL EN SORT», i en boks over siden (Marte 2026-12-19). Boksen åpnes fra søknaden og oppsettet,
+// som selv er skjemaer, og et skjema kan ikke ligge i et annet. Feltene peker derfor på et skjema som ikke finnes
+// (form-attributtet), så de hører ikke til det rundt: de sendes ikke med det, de stopper det ikke når de er tomme,
+// og Enter i dem sender det ikke. Feltene kontrolleres i stedet ett og ett når hun trykker «Send forslaget».
 
 // Adressene er små bokstaver, tall og bindestrek, så dette kan ikke være en art.
 const NY_ART = "*ny"
 const MAKS_BILDER = 10
+
+// Fargen på prikken i hvert fargevalg, så hun kjenner igjen gruppen uten å lese.
+const FARGEPRIKK: Record<keyof typeof FARGEGRUPPER, string> = {
+  hvit: "#FFFFFF",
+  gul: "#F2C94C",
+  oransje: "#F2994A",
+  rosa: "#F4A6C0",
+  rod: "#C0392B",
+  lilla: "#8E6BBF",
+  bla: "#4A78C2",
+  gronn: "#5C9A5C",
+  brun: "#8A5A3C",
+  svart: "#222222",
+}
 
 // Det minste tallet må stå i fra-feltet. Medusa sjekker det også, men da må hun lete etter feltet selv.
 const fraTil = (fakta: { hoyde_cm_min: number | null; hoyde_cm_max: number | null }) =>
@@ -42,13 +57,17 @@ type Bildeutkast = {
 
 type Props = {
   arter: Valgbarart[]
+  // Navnet hun søkte etter uten å finne. Står i navnefeltet fra start.
+  navn?: string
   ferdig: (forslag: Sortforslag, innsending: Sortinnsending) => void
   avbryt: () => void
 }
 
-export default function Sortforslagsskjema({ arter, ferdig, avbryt }: Props) {
+export default function Sortforslagsskjema({ arter, navn = "", ferdig, avbryt }: Props) {
   const ingen = useId()
   const serieliste = useId()
+  const tittel = useId()
+  const dialog = useRef<HTMLDialogElement>(null)
   const boks = useRef<HTMLFieldSetElement>(null)
   const [art, settArt] = useState("")
   const [bilder, settBilder] = useState<Bildeutkast[]>([])
@@ -58,6 +77,34 @@ export default function Sortforslagsskjema({ arter, ferdig, avbryt }: Props) {
   const [sender, startSend] = useTransition()
 
   const serier = arter.find((a) => a.handle === art)?.serier ?? []
+
+  // showModal legger boksen over alt annet og holder tastaturet inne i den. Lukkingen går gjennom «lukk» under,
+  // og ikke gjennom close-hendelsen: den kommer også når React rydder opp, og da skal ikke siden rundt få beskjed.
+  useEffect(() => {
+    const element = dialog.current
+    if (element && !element.open) {
+      element.showModal()
+    }
+    return () => element?.close()
+  }, [])
+
+  // Har hun fylt ut noe eller lastet opp bilder, spør vi før det blir borte.
+  const lukk = () => {
+    const pabegynt =
+      bilder.length > 0 ||
+      Array.from(boks.current?.elements ?? []).some(
+        (felt) =>
+          (felt instanceof HTMLInputElement &&
+            !["checkbox", "radio", "file"].includes(felt.type) &&
+            felt.value !== "" &&
+            // Navnet vi selv satte inn fra søket, har hun ikke fylt ut.
+            !(felt.name === "fullt_navn" && felt.value === navn)) ||
+          (felt instanceof HTMLTextAreaElement && felt.value !== "")
+      )
+    if (!pabegynt || window.confirm("Vil du lukke uten å sende forslaget? Det du har fylt ut, blir borte.")) {
+      avbryt()
+    }
+  }
 
   const endreBilde = (i: number, endring: Partial<Bildeutkast>) =>
     settBilder((alle) => alle.map((bilde, j) => (j === i ? { ...bilde, ...endring } : bilde)))
@@ -228,27 +275,51 @@ export default function Sortforslagsskjema({ arter, ferdig, avbryt }: Props) {
 
   return (
     <Utenfor.Provider value={ingen}>
-      <fieldset ref={boks} className="bonde-kort bonde-forslag" onKeyDown={ikkeEnter}>
-        <legend>Legg til en sort</legend>
+      <dialog
+        ref={dialog}
+        className="bonde-dialog"
+        aria-labelledby={tittel}
+        onKeyDown={ikkeEnter}
+        onCancel={(e) => {
+          // Escape. Nettleseren ville lukket boksen uten å spørre.
+          e.preventDefault()
+          lukk()
+        }}
+      >
+        <header className="bonde-dialoghode">
+          <h2 id={tittel}>Legg til en sort</h2>
+          <button type="button" className="bonde-lukk" aria-label="Lukk" disabled={sender} onClick={lukk}>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <path d="M4 4l12 12M16 4 4 16" strokeLinecap="round" />
+            </svg>
+          </button>
+        </header>
+
+        {/* Rullingen ligger på en egen ramme. Et fieldset lar seg ikke krympe og rulle i alle nettlesere. */}
+        <div className="bonde-dialogkropp">
+        <fieldset ref={boks} className="bonde-forslag">
         <p>
           Sorten blir kontrollert før den vises i plantebiblioteket. Du kan bruke den i droppet med en gang. Når den er
           godkjent, kan andre bønder også bruke sorten og bildene.
         </p>
 
-        <Linje tittel="Art">
-          <select form={ingen} name="art" required value={art} onChange={(e) => settArt(e.target.value)}>
-            <option value="" disabled>
-              Velg arten
-            </option>
-            {arter.map((a) => (
-              <option key={a.handle} value={a.handle}>
-                {a.norsk_navn ? `${a.norsk_navn} (${a.latinsk_navn})` : a.latinsk_navn}
-                {a.status === "foreslatt" ? ", venter på godkjenning" : ""}
+        <fieldset className="bonde-forslagsdel">
+          <legend>Planten</legend>
+          <Linje tittel="Art" hjelp="Arten sorten hører til, for eksempel sørgeskabiosa.">
+            <select form={ingen} name="art" required value={art} onChange={(e) => settArt(e.target.value)}>
+              <option value="" disabled>
+                Velg arten
               </option>
-            ))}
-            <option value={NY_ART}>Arten finnes ikke i listen</option>
-          </select>
-        </Linje>
+              {arter.map((a) => (
+                <option key={a.handle} value={a.handle}>
+                  {a.norsk_navn ? `${a.norsk_navn} (${a.latinsk_navn})` : a.latinsk_navn}
+                  {a.status === "foreslatt" ? ", venter på godkjenning" : ""}
+                </option>
+              ))}
+              <option value={NY_ART}>Arten finnes ikke i listen</option>
+            </select>
+          </Linje>
+        </fieldset>
 
         {art === NY_ART && (
           <fieldset className="bonde-forslagsdel">
@@ -300,16 +371,26 @@ export default function Sortforslagsskjema({ arter, ferdig, avbryt }: Props) {
 
         <fieldset className="bonde-forslagsdel">
           <legend>Sorten</legend>
-          <Felt
-            tittel="Fullt navn"
-            name="fullt_navn"
-            required
-            minLength={2}
-            maxLength={80}
-            placeholder="Banana Scoop"
+          <div className="konto-rad">
+            <Felt
+              tittel="Navnet på sorten"
+              name="fullt_navn"
+              required
+              minLength={2}
+              maxLength={80}
+              defaultValue={navn}
+              placeholder="Banana Scoop"
+              hjelp="Hele navnet, med serien."
+            />
+            <Felt tittel="Fargen med ord" name="farge" required maxLength={60} placeholder="lys gul" />
+          </div>
+          <Avkrysninger
+            tittel="Fargegrupper"
+            name="fargegrupper"
+            valg={FARGEGRUPPER}
+            prikker={FARGEPRIKK}
+            hjelp="Velg minst én. Kundene filtrerer på dem i plantebiblioteket."
           />
-          <Felt tittel="Fargen med ord" name="farge" required maxLength={60} placeholder="lys gul" />
-          <Avkrysninger tittel="Fargegrupper" name="fargegrupper" valg={FARGEGRUPPER} hjelp="Velg minst én." />
           <details className="bonde-detaljer">
             <summary>Flere opplysninger om sorten</summary>
             <div className="bonde-felter">
@@ -415,7 +496,8 @@ export default function Sortforslagsskjema({ arter, ferdig, avbryt }: Props) {
               </li>
             ))}
           </ul>
-          <Linje tittel={bilder.length ? "Legg til flere bilder" : "Velg bilder"} hjelp="Jpeg, png eller webp, høyst 8 MB.">
+          {/* Filfeltet dekker hele flaten, så bildene kan både slippes på den og velges ved å trykke. */}
+          <label className="bonde-slipp">
             <input
               form={ingen}
               type="file"
@@ -424,7 +506,9 @@ export default function Sortforslagsskjema({ arter, ferdig, avbryt }: Props) {
               disabled={laster || bilder.length >= MAKS_BILDER}
               onChange={velgBilder}
             />
-          </Linje>
+            <strong>{bilder.length ? "Legg til flere bilder" : "Velg bilder"}</strong>
+            <small>Slipp bildene her, eller trykk for å velge. Jpeg, png eller webp, høyst 8 MB.</small>
+          </label>
           {laster && <p role="status">Laster opp bildene.</p>}
           {bildefeil && (
             <p className="konto-feil" role="alert">
@@ -433,20 +517,25 @@ export default function Sortforslagsskjema({ arter, ferdig, avbryt }: Props) {
           )}
         </fieldset>
 
-        {feil && (
-          <p className="konto-feil" role="alert">
-            {feil}
-          </p>
-        )}
-        <div className="bonde-knapper">
-          <button type="button" className="knapp" disabled={sender || laster} onClick={send}>
-            Send forslaget
-          </button>
-          <button type="button" className="knapp konto-kontur" disabled={sender} onClick={avbryt}>
-            Avbryt
-          </button>
+        </fieldset>
         </div>
-      </fieldset>
+
+        <footer className="bonde-dialogbunn">
+          {feil && (
+            <p className="konto-feil" role="alert">
+              {feil}
+            </p>
+          )}
+          <div className="bonde-knapper">
+            <button type="button" className="knapp" disabled={sender || laster} onClick={send}>
+              Send forslaget
+            </button>
+            <button type="button" className="knapp konto-kontur" disabled={sender} onClick={lukk}>
+              Avbryt
+            </button>
+          </div>
+        </footer>
+      </dialog>
     </Utenfor.Provider>
   )
 }
@@ -493,15 +582,23 @@ function Maned(props: { tittel: string; name: string }) {
   )
 }
 
-function Avkrysninger(props: { tittel: string; name: string; valg: Record<string, string>; hjelp?: string }) {
+// Valgene står som piller som fylles når de er valgt. «prikker» gir hver pille en fargeprikk.
+function Avkrysninger(props: {
+  tittel: string
+  name: string
+  valg: Record<string, string>
+  prikker?: Record<string, string>
+  hjelp?: string
+}) {
   const ingen = useContext(Utenfor)
   return (
     <fieldset className="bonde-valg">
       <legend>{props.tittel}</legend>
       <div className="bonde-valgliste">
         {Object.entries(props.valg).map(([verdi, ord]) => (
-          <label key={verdi} className="bonde-avkryss">
+          <label key={verdi} className="bonde-pille">
             <input form={ingen} type="checkbox" name={props.name} value={verdi} />
+            {props.prikker && <span className="bonde-prikk" style={{ background: props.prikker[verdi] }} />}
             {ord}
           </label>
         ))}

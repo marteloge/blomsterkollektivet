@@ -5,7 +5,9 @@ import {
   transform,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
+import { MedusaError } from "@medusajs/framework/utils"
 import { emitEventStep } from "@medusajs/medusa/core-flows"
+import { slektsnavnI, sorterISlekt } from "../../lib/plantebibliotek"
 import { valider } from "../../lib/valider"
 import { PLANTEBIBLIOTEK_MODULE } from "../../modules/plantebibliotek"
 import type PlantebibliotekService from "../../modules/plantebibliotek/service"
@@ -18,17 +20,37 @@ const validerPlanteartStep = createStep("valider-planteart", async (inn: ArtInn)
   return new StepResponse(valider(artSkjema, inn))
 })
 
-type Opprettet = { art_id: string; serie_ids: string[]; sort_ids: string[]; bilde_ids: string[] }
+// slekt_id er bare satt når slekten ble laget her. En slekt som fantes fra før, skal stå igjen ved opprydding.
+type Opprettet = { slekt_id: string | null; art_id: string; serie_ids: string[]; sort_ids: string[]; bilde_ids: string[] }
 
 const opprettPlanteartStep = createStep(
   "opprett-planteart",
   async (art: Art, { container }) => {
     const bibliotek: PlantebibliotekService = container.resolve(PLANTEBIBLIOTEK_MODULE)
-    const opprettet: Opprettet = { art_id: "", serie_ids: [], sort_ids: [], bilde_ids: [] }
+    const opprettet: Opprettet = { slekt_id: null, art_id: "", serie_ids: [], sort_ids: [], bilde_ids: [] }
+    const { serier, sorter, bilder, slekt, ...felter } = art
+
+    // Sortene i en slekt deler adresse, /blomst/<slekt>/<sort>, så adressene må være ledige i hele slekten.
+    const [finnes] = await bibliotek.listPlanteslekts({ latinsk_navn: slektsnavnI(slekt.latinsk_navn) }, { take: 1 })
+    if (finnes) {
+      const tatt = new Set((await sorterISlekt(bibliotek, finnes.id)).map((sort) => sort.handle))
+      const kolliderer = sorter.filter((sort) => tatt.has(sort.handle)).map((sort) => sort.handle)
+      if (kolliderer.length) {
+        throw new MedusaError(
+          MedusaError.Types.DUPLICATE_ERROR,
+          `Slekten ${finnes.navn} har allerede sorter med adressene ${kolliderer.join(", ")}`
+        )
+      }
+    }
+
     // Rydder selv hvis et av kallene under feiler, for da kjøres ikke kompenseringen til dette steget.
     try {
-      const { serier, sorter, bilder, ...felter } = art
-      opprettet.art_id = (await bibliotek.createPlantearts(felter)).id
+      let slekt_id = finnes?.id
+      if (!slekt_id) {
+        slekt_id = (await bibliotek.createPlanteslekts({ ...slekt, latinsk_navn: slektsnavnI(slekt.latinsk_navn) })).id
+        opprettet.slekt_id = slekt_id
+      }
+      opprettet.art_id = (await bibliotek.createPlantearts({ ...felter, slekt_id })).id
 
       const lagredeSerier = await bibliotek.createPlanteseries(
         serier.map((serie) => ({ ...serie, art_id: opprettet.art_id }))
@@ -79,6 +101,9 @@ async function rydd(bibliotek: PlantebibliotekService, opprettet: Opprettet) {
   }
   if (opprettet.art_id) {
     await bibliotek.deletePlantearts(opprettet.art_id)
+  }
+  if (opprettet.slekt_id) {
+    await bibliotek.deletePlanteslekts(opprettet.slekt_id)
   }
 }
 

@@ -1,4 +1,6 @@
 import { hentDroppliste } from "@lib/bk/api"
+import { absolutt, NETTSTED } from "@lib/bk/nettsted"
+import StrukturertData from "@modules/bk/bibliotek/strukturert-data"
 import Bunn, { EPOST } from "@modules/bk/felles/bunn"
 import Hode from "@modules/bk/felles/hode"
 import Droppliste from "@modules/bk/forside/droppliste"
@@ -34,6 +36,20 @@ const ENG: [string, CSSProperties][] = [
   ["b-kosmos-2 h", { "--x": "17.5%", "--h": "50%", "--ar": "116/150", "--xm": "26%", "--hm": "40%", "--i": 1 } as CSSProperties],
   ["b-matrem h bred speil", { "--x": "29.5%", "--h": "28%", "--ar": "158/150", "--i": 2 } as CSSProperties],
 ]
+
+// Nettstedet og hvem som står bak, for søkemotorene. Bare det vi vet: navnet, adressen og e-posten.
+const NETTSTEDET = {
+  "@type": "WebSite",
+  name: NETTSTED,
+  url: absolutt("/"),
+  potentialAction: {
+    "@type": "SearchAction",
+    target: { "@type": "EntryPoint", urlTemplate: `${absolutt("/blomst")}?q={search_term_string}` },
+    "query-input": "required name=search_term_string",
+  },
+}
+
+const ORGANISASJONEN = { "@type": "Organization", name: NETTSTED, url: absolutt("/"), email: EPOST }
 
 export default async function Forside() {
   const dropp = await hentDroppliste()
@@ -226,6 +242,8 @@ export default async function Forside() {
         </div>
       </div>
       <Forsideskript />
+      <StrukturertData data={NETTSTEDET} />
+      <StrukturertData data={ORGANISASJONEN} />
     </>
   )
 }

@@ -33,6 +33,7 @@ Egen modul, `apps/backend/src/modules/plantebibliotek`. Biblioteket er felles og
 
 ```mermaid
 erDiagram
+  PLANTESLEKT ||--o{ PLANTEART : "har"
   PLANTEART ||--o{ PLANTESERIE : "har"
   PLANTEART ||--o{ PLANTESORT : "har"
   PLANTESERIE ||--o{ PLANTESORT : "samler"
@@ -42,7 +43,8 @@ erDiagram
 
 | Modell | Hva | Viktige felt |
 |---|---|---|
-| `planteart` | Arten, for eksempel *Scabiosa atropurpurea*. Det som er likt for alle sortene, skrives én gang her | Adresse (latinsk navn), latinsk og norsk navn, andre navn, slekt, familie, levetid, bruk, lys, høyde, planteavstand, blomstring, herdighet, omtale, dyrkeråd |
+| `planteslekt` | Slekten, nivået folk søker på: skabiosa, zinnia, georgine. Har sin egen side med alle sortene | Adresse (ordet i `/blomst/<slekt>`), navn, latinsk navn, andre navn, omtale |
+| `planteart` | Arten, for eksempel *Scabiosa atropurpurea*. Det som er likt for alle sortene, skrives én gang her | Nøkkel (latinsk navn), latinsk og norsk navn, andre navn, slekt, familie, levetid, bruk, lys, høyde, planteavstand, blomstring, herdighet, omtale, dyrkeråd |
 | `planteserie` | En gruppe sorter fra samme foredler: Scoop, Focal Scoop | Navn, omtale, foredler |
 | `plantesort` | Det kunden velger: 'Banana Scoop' | Adresse, navn og fullt navn, andre navn, farge med ord, fargegrupper, blomsterstørrelse, egenskaper, omtale |
 | `plantebilde` | Bilde av en sort eller en art | Rolle, kreditering, kilde, rettighet, merket for KI, rekkefølge |
@@ -53,7 +55,7 @@ Regler som er bygget inn:
 - **En godkjent sort må ha et portrett**, det frilagte blomsterhodet. Det er bildet som vises på pluggbrettet når man handler.
 - **Hvert bilde må ha rettighet og KI-merking.** Rettigheten er eget, tillatelse eller uavklart. Tillatelse krever kilde, og alt som er klarert, krever et navn å kreditere.
 - **Bildene er felles** (Marte 2026-12-18): den som legger inn et bilde, bidrar til biblioteket, og andre bønder kan velge det til sitt dropp. Det gjelder bare visning på Blomsterkollektivet. Hvem som la det inn, kobles til bonden når den modellen finnes.
-- **Adressene endres aldri.** Artens adresse er det latinske navnet, sortens er entydig innenfor arten. De trykkes i QR-koder (se [blomster.md](blomster.md)).
+- **Adressene er `/blomst/<slekt>` og `/blomst/<slekt>/<sort>`** (Marte 2026-12-19, se «Slekt, adresser og søkemotorer»). Sortens adresse er entydig i hele slekten. Søknader og utkast peker fortsatt på en sort med artens nøkkel og sortens adresse.
 - **Arten legges inn i ett løp** med serier, sorter og bilder. Feiler noe, tas alt bort igjen.
 
 API for butikken (krever butikkens publiserbare nøkkel):
@@ -61,17 +63,56 @@ API for butikken (krever butikkens publiserbare nøkkel):
 | Kall | Svar |
 |---|---|
 | `GET /store/plantebibliotek/sorter` | Søk og filter: `q`, `farge`, `levetid`, `bruk`, `serie`, `art`, `limit`, `offset`. Gir sortene, antall treff og hva man kan snevre inn på |
-| `GET /store/plantebibliotek/arter` | Alle arter med antall sorter |
-| `GET /store/plantebibliotek/arter/:art` | Arten med serier, sorter og bilder |
-| `GET /store/plantebibliotek/arter/:art/:sort` | Sorten med art, serie og bilder |
+| `GET /store/plantebibliotek/slekter` | Slektene som har noe å vise, med antall sorter og adressene til sortene. Sidekartet lages av dette |
+| `GET /store/plantebibliotek/slekter/:slekt` | Slekten med artene, seriene, sortene, bildene og droppene som selger noe fra den |
+| `GET /store/plantebibliotek/slekter/:slekt/:sort` | Sorten med art, slekt, serie, bilder, hvem som selger den, og andre sorter i slekten |
+| `GET /store/plantebibliotek/arter/:art/:sort` | Den samme sorten, funnet med nøkkelen søknader og utkast bruker |
 
-Søket treffer på sortsnavn, serie, latinsk og norsk artsnavn, andre navn, farge og egenskaper. Det tåler ikke skrivefeil: «bananna» gir ingen treff. Det gjør bare Medusas betalte søk, eller en egen søketjeneste.
+Søket treffer på sortsnavn, serie, slektens navn, latinsk og norsk artsnavn, andre navn, farge og egenskaper. Det siste ordet treffer også som begynnelsen på et ord, så «ban» finner Banana mens man skriver. Skrivefeil tåles når ingenting annet treffer: «bananna» finner Banana. (Medusas Postgres-søk kan begge deler. Det var ikke slått på før 2026-12-19, og det som sto her om betalt søk, var feil.) Feilstavinger er ikke på hele tiden, for da traff «rosa» alle skabiosaene: ordet ligner på slutten av «sørgeskabiosa».
 
 Lagt inn: *Scabiosa atropurpurea* med fire serier, de tretten Scoop-sortene og to bilder per sort (`src/scripts/legg-inn-scoop.ts`). Høyde, lys og dyrkeråd er ikke lagt inn, for de er ikke kontrollert. Bildene er Danzigers og står som uavklart.
 
 Oppslaget for en sort sier også hvem som selger den: `selges_i` er droppene sorten er med i, som er annonsert eller åpne.
 
-Ikke bygget i biblioteket: at en bonde foreslår en plante eller laster opp et bilde, at administrator godkjenner, og endring av det som ligger der.
+Ikke bygget i biblioteket: endring av arter og sorter som er godkjent. Slekter kan rettes i admin.
+
+### Slekt, adresser og søkemotorer
+
+Bygget 2026-12-19. Marte ville ha adresser som er lagt opp etter hva folk søker på, og at `/zinnia` viser alle zinniaene. Det latinske artsnavnet fra runde 3 er ikke det folk søker på, og sprer en slekt på flere adresser.
+
+| Side | Adresse | Innhold |
+|---|---|---|
+| Biblioteket | `/blomst` | Lenker til slektene, søk og filtre |
+| Slekt | `/blomst/scabiosa` | Hver art med navn, omtale, fakta og dyrkeråd, alle sortene under seriene sine, og droppene som selger noe fra slekten |
+| Sort | `/blomst/scabiosa/banana-scoop` | Brødsmuler, bilder, fakta, hvem som selger den, og andre sorter i slekten |
+
+- **Marte velger ordet i adressen** for hver slekt, med et forslag fra systemet. En ny slekt får det latinske navnet som forslag. Hun retter det når hun godkjenner den første arten, eller senere på fanen «Slekter» i admin. Scabiosa har adressen `scabiosa` nå. Forslaget mitt er `skabiosa`, og det er ikke lagt inn.
+- **Adressen kan rettes også etter at slekten er synlig.** Admin sier fra først: adressen til slekten og alle sortene under endres, og gamle lenker og trykte QR-koder slutter å virke. Det finnes ingen videresending fra gamle adresser.
+- **De gamle adressene** (`/blomst/scabiosa-atropurpurea/banana-scoop`) gir 404. Ingenting var trykket eller delt (Marte 2026-12-19).
+- **Hver side har** egen tittel og beskrivelse laget av dataene, canonical, delingsbilde, og strukturerte data: brødsmuler, plantefakta (schema.org `Taxon`: sort → art → slekt) og spørsmål og svar. Forsiden har `WebSite` og `Organization`.
+- **Spørsmål og svar** står synlig på slekts- og sortssidene, for søk og KI-tjenester som leter etter et direkte svar. Hvert svar er en omskriving av et felt som er lagt inn. Mangler feltet, står ikke spørsmålet der. Ingenting er diktet opp.
+- **Filtrerte søk** (`/blomst?farge=rosa`) er merket `noindex`, med `/blomst` som canonical. Konto- og bondesidene er `noindex` og stengt i `robots.txt`.
+- **`sitemap.xml`, `robots.txt` og `llms.txt`** er skrevet for butikken: forsiden, biblioteket, hver slekt, hver sort og hvert synlige dropp. Startmalens sider (`/no/…`) er stengt i `robots.txt`.
+
+Må gjøres før drift: `NEXT_PUBLIC_BASE_URL` må settes til `https://blomsterkollektivet.no`. Canonical, delingsbilder, sidekartet og de strukturerte dataene bruker den, og lokalt peker de på `localhost`.
+
+Ikke gjort:
+
+- **Innholdet.** Biblioteket har én art med 39 tegn omtale og ingen dyrkeråd. Teknikken hjelper lite uten tekst og egne bilder. Feltene for lys, høyde, planteavstand, blomstring og herdighet er tomme, så spørsmålene om dem har aldri vært vist.
+- **Rette en art** (omtale, dyrkeråd, fakta) i admin. Bare slekten kan rettes der.
+- **Produkt med pris** i de strukturerte dataene. Kommer med kassen.
+- **Eget delingsbilde.** Bildet som deles, er sortens eget, som har gjennomsiktig bakgrunn. Noen tjenester viser det på svart.
+- **Kontroll hos Google** (Rich Results-testen og Search Console). JSON-LD-en er lest med `jq` og sett over, ikke validert der.
+- **Semantisk søk.** Medusas søkemodul støtter vektorfelt og blanding av nøkkelord og mening (`semantic_ratio`). Databasen kjører `postgres:16` uten pgvector, og det trengs en modell som lager vektorene. Ikke utredet videre.
+
+| Kall i admin | Svar |
+|---|---|
+| `GET /admin/plantebibliotek/slekter` | Slektene med artene under, antall godkjente sorter, og om siden er synlig |
+| `POST /admin/plantebibliotek/slekter/:id` | Retter slekten: `{ handle, navn, andre_navn, omtale }` |
+
+Prøvd 2026-12-19: sidene hentet uten JavaScript, med overskrift, fakta, lenker, canonical, delingsdata og JSON-LD i HTML-en. Hver JSON-LD-blokk lest med `jq`. Den gamle adressen gir 404, `/blomst?q=banana` har `noindex`. I admin: en ny art (Zinnia elegans) godkjent med ny slekt, ugyldig adresse stoppet, slekten gitt ny adresse (med spørsmål først), og en adresse som var tatt, avvist. Søket fant sorten på et av slektens andre navn etterpå. Sidene i butikken og fanen «Slekter» er skrevet av to hjelpeagenter mot en kontrakt, og gått gjennom etterpå. Testdataene er slettet.
+
+Skjermbilder: `docs/bilder/butikk-slekt.png`, `butikk-slekt-mobil.png`, `butikk-sort.png` og `admin-slekter.png`.
 
 ### Bonde, dropp og varer
 
@@ -189,7 +230,7 @@ stateDiagram-v2
 
 | Steg | Hvor | Hva |
 |---|---|---|
-| Søknad | `/bonde/dropp/ny` | Navn, når det sendes, og sortene, søkt opp i plantebiblioteket. Mangler en sort, legger bonden den til der og da (se «Sorter bonden foreslår») |
+| Søknad | `/bonde/dropp/ny` | Navn, når det sendes, og sortene. Søket går mens hun skriver og viser blomsterhodet. Mangler en sort, legger bonden den til der og da (se «Sorter bonden foreslår») |
 | Godkjenne søknaden | Admin, siden «Dropp» | Godkjenn eller avvis, med en beskjed til bonden |
 | Oppsett | `/bonde/dropp/<id>` | Tekst, frist, salgsenhet, frakt, merkelapper, bildet i toppen, sorter fra plantebiblioteket med pris og antall, rabattrinn og ferdige pakker. Lagres som et utkast, og kan være halvferdig |
 | Forhåndsvisning | `/forhandsvis/<id>?nokkel=…` | Droppsiden bygget av utkastet. Den som har lenken, kan se den uten å logge inn |
@@ -232,14 +273,15 @@ Bygget 2026-12-19. Finner bonden ikke sorten i plantebiblioteket når hun søker
 
 | Steg | Hvor | Hva |
 |---|---|---|
-| Foreslå | «Finner du ikke sorten? Legg den til» i søknaden og i oppsettet | Art (fra listen, eller en ny med latinsk navn og levetid), navn, farge, fargegrupper og minst ett bilde. Resten er valgfritt |
+| Foreslå | «Finner du ikke sorten? Legg den til» i søknaden og i oppsettet, og «Legg til en sort» på `/bonde/sorter` | En boks over siden: art (fra listen, eller en ny med latinsk navn og levetid), navn, farge, fargegrupper og minst ett bilde. Resten er valgfritt |
 | Bruke | Søknaden og utkastet | Sorten kan velges med en gang, merket «Venter på godkjenning». Bare bonden selv ser den |
 | Godkjenne | Admin, siden «Plantebibliotek» | Marte retter fakta og adresse, gir bildene roller, laster opp det frilagte blomsterhodet og godkjenner. Eller avviser med en beskjed |
-| Følge med | `/bonde`, «Sorter du har foreslått» | Venter, godkjent eller ikke godkjent, med beskjeden fra Marte |
+| Følge med | `/bonde/sorter` | Venter, godkjent eller ikke godkjent, med beskjeden fra Marte |
 
 Slik er det bygget:
 
-- **Forslaget er en vanlig sort med status `foreslatt`**, lenket til bonden som foreslo den (`src/links/bonde-plantesort.ts`). Søket, oppslaget og droppene viser bare godkjente sorter, så forslaget er usynlig for alle andre til det er godkjent. En ny art følger sorten: den godkjennes sammen med den første sorten sin.
+- **Forslaget er en vanlig sort med status `foreslatt`**, lenket til bonden som foreslo den (`src/links/bonde-plantesort.ts`). Søket, oppslaget og droppene viser bare godkjente sorter, så forslaget er usynlig for alle andre til det er godkjent. En ny art følger sorten: den godkjennes sammen med den første sorten sin. Slekten finnes ut fra det første ordet i det latinske navnet, og lages hvis den ikke finnes.
+- **Boksen spør før den lukkes** når bonden har fylt ut noe. Navnet hun søkte etter uten å finne, står i navnefeltet fra start.
 - **Bonden laster opp vanlige bilder, ikke det frilagte hodet** (Marte 2026-12-19). For hvert bilde sier hun om hun har tatt det selv eller har tillatelse (og da fra hvem), hvem som skal krediteres, og om det er laget med KI. Bildene får rollen «annet» til Marte gir dem en rolle.
 - **En sort kan ikke godkjennes uten det frilagte blomsterhodet.** Marte laster det opp på godkjenningssiden, eller gir et av bondens bilder den rollen. Rettighet og kreditering følger bondens første bilde. Det er en forenkling: lager Marte utsnittet av et annet bilde enn det første, står feil navn ved det.
 - **Adressen kan rettes fram til godkjenningen**, og står fast etterpå. Rettes den, følger søknadene og utkastene som bruker sorten med.
@@ -252,6 +294,7 @@ Ikke bygget:
 - **Velge blant bildene i biblioteket** til sitt eget dropp. Droppet viser portrettet og bildet med rollen «stilker».
 - **Ingen e-post** når et forslag er behandlet.
 - **«Fullt navn» og «Navn uten serie» rettes hver for seg** på godkjenningssiden. Rettes bare det ene, står det andre igjen i søketreffene.
+- **Forslag til opplysninger med KI**, fra navnet eller et bilde (Marte spurte 2026-12-19). Ikke bygget. Det trenger en API-nøkkel og et ja til at navn og bilder sendes til en tredjepart. Fra navnet kan en modell foreslå art, farge, høyde og levetid, men den kan også dikte opp tall. Fra et bilde gir den slekt og farge, sjelden riktig sort.
 
 | Kall | Svar |
 |---|---|
@@ -265,6 +308,20 @@ Prøvd i nettleser 2026-12-19: bonden søkte om et dropp, fant én sort i biblio
 
 Skjermbilder: `docs/bilder/butikk-sok-om-dropp.png` og `docs/bilder/admin-plantebibliotek.png`.
 
+### Utseendet på bondens sider
+
+Bygget 2026-12-19. Marte ville at bonden skal se at hun er på en annen side enn butikken, med en meny som bare viser bondens sider.
+
+- **Egen farge.** En lys grågrønn flate (`#EDF1EA`), og dyp grønn (`#1F4332`) der butikken har burgunder. Fargene er mitt forslag, ikke Martes valg. De står som variabler øverst i `src/styles/bonde.css` og byttes der.
+- **Egen topp.** Fylt med den grønne fargen, med merket «Bondens sider» ved logoen. Lenkene er Dropp og Sorter, og veien ut: Til butikken og Min side. Siden man står på, er merket.
+- **Oversikten (`/bonde`)** viser droppene og søknadene som rader med status, og hva som skjer nå: «Søknaden er godkjent. Sett opp droppet og send det til godkjenning.»
+- **Sorter (`/bonde/sorter`)** er en egen side, så bonden kan legge til en sort uten å holde på med et dropp.
+- Bondens sider ligger i sin egen rutegruppe, `src/app/(butikk)/(bonde)`, med egen ramme.
+
+Prøvd i nettleser 2026-12-19, på 1440 og 390 px bredde: innlogging, oversikten, søk mens man skriver («ban» finner Banana Scoop med blomsterhode), boksen åpnet og lukket med Escape, spørsmål før lukking med utfylt skjema, forslag med ny art og opplastet bilde sendt, søknaden sendt, og siden Sorter. Skjermbilder: `docs/bilder/butikk-bondens-side.png`, `butikk-bondens-side-mobil.png`, `butikk-bonde-sok.png`, `butikk-legg-til-sort.png`, `butikk-legg-til-sort-bilder.png` og `butikk-bonde-sorter.png`.
+
+Ikke gjort: oppsettet av et dropp (`/bonde/dropp/<id>`) har fått fargene, men ikke ny utforming.
+
 ### Butikkfronten
 
 Blomsterkollektivets egne sider ligger i `apps/storefront/src/app/(butikk)`, med stilarket fra skissen (`src/styles/blaatrykk.css`). Sidene som fulgte med Medusas startmal, ligger i `(starter)` og har landskode i adressen (`/no/account`). De er ikke tilpasset og er ikke i bruk.
@@ -274,11 +331,13 @@ Blomsterkollektivets egne sider ligger i `apps/storefront/src/app/(butikk)`, med
 | `/` | Forsiden, som i skissen, med droppene fra Medusa |
 | `/dropp/<dropp>` | Droppsiden med hyllene, boksen med mer informasjon og brettet |
 | `/blomst` | Plantebiblioteket med søk og filtre. Ikke tegnet i skissen |
-| `/blomst/<art>/<sort>` | Oppslaget for en sort, med hvem som selger den. Ikke tegnet i skissen |
+| `/blomst/<slekt>` | Siden for en slekt, med alle sortene. Ikke tegnet i skissen |
+| `/blomst/<slekt>/<sort>` | Oppslaget for en sort, med hvem som selger den. Ikke tegnet i skissen |
 | `/logg-inn`, `/ny-konto`, `/glemt-passord`, `/nytt-passord` | Innlogging. Ikke tegnet i skissen |
 | `/konto` | Min side: navnet, og hvor man står som bonde. Ikke tegnet i skissen |
 | `/konto/bli-bonde` | Søknaden om å bli bonde, og svaret på den. Ikke tegnet i skissen |
-| `/bonde` | Bondens side med droppene, søknadene, utkastene og sortene hun har foreslått. Ikke tegnet i skissen |
+| `/bonde` | Bondens oversikt over droppene, søknadene og utkastene. Ikke tegnet i skissen |
+| `/bonde/sorter` | Sortene bonden har foreslått, og «Legg til en sort». Ikke tegnet i skissen |
 | `/bonde/dropp/ny`, `/bonde/dropp/<id>` | Søknaden om et dropp, og oppsettet av det. Ikke tegnet i skissen |
 | `/forhandsvis/<id>` | Forhåndsvisningen av et utkast, med en stripe øverst |
 
@@ -303,9 +362,9 @@ Bestemt av Marte 2026-12-18, ikke bygget:
 | Innlogging | Passkey og Vipps må skrives selv. E-post må kobles på for glemt passord og bekreftelse av adresser |
 | Kunde | Adresser og bestillinger på «Min side». Kommer med kassen |
 | Bondens sider | Endre et dropp som er lagt ut, velge bilder fra biblioteket, se bestillinger |
-| Plantebiblioteket | Rette sorter som er godkjent, og legge flere bilder på dem. Bonden kan ikke rette et forslag hun har sendt |
+| Plantebiblioteket | Rette arter og sorter som er godkjent, og legge flere bilder på dem. Bonden kan ikke rette et forslag hun har sendt. Tekstinnholdet (omtaler og dyrkeråd) mangler. Forslag til opplysninger med KI |
 | Kasse og Vipps | Hver bonde har sitt eget Vipps-salgssted |
-| Søk | Semantisk søk er ønsket, men ikke startet |
+| Søk | Semantisk søk er ønsket, og blir viktig (Marte 2026-12-19). Ikke startet. Se «Slekt, adresser og søkemotorer» |
 
 Marte eier plattformen. Hun og Fjola registrerer seg selv.
 

@@ -41,21 +41,32 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   // Søket gir treffene i riktig rekkefølge. Selve sortene leses fra databasen etterpå, så svaret har samme form
   // som resten av biblioteket og ikke følger feltene i indeksen. (Søket legger feltene indeksen holder i
   // search_result.hits, ikke i data.)
-  const { search_result } = await query.search({
-    entity: "plantesort",
-    fields: ["id"],
-    filters: {
-      ...(q ? { q } : {}),
-      ...(farge ? { fargegrupper: { $overlaps: farge } } : {}),
-      ...(bruk ? { bruk: { $overlaps: bruk } } : {}),
-      ...(levetid ? { levetid } : {}),
-      ...(serie ? { serie } : {}),
-      ...(art ? { art_handle: art } : {}),
-    },
-    // Uten søkeord står sortene alfabetisk. Med søkeord står beste treff først.
-    pagination: { skip: offset, take: limit, ...(q ? {} : { order: { fullt_navn: "ASC" } }) },
-    search_options: { facets: ["fargegrupper", "levetid", "bruk", "serie"] },
-  })
+  const sok = (feilstavet: boolean) =>
+    query.search({
+      entity: "plantesort",
+      fields: ["id"],
+      filters: {
+        ...(q ? { q } : {}),
+        ...(farge ? { fargegrupper: { $overlaps: farge } } : {}),
+        ...(bruk ? { bruk: { $overlaps: bruk } } : {}),
+        ...(levetid ? { levetid } : {}),
+        ...(serie ? { serie } : {}),
+        ...(art ? { art_handle: art } : {}),
+      },
+      // Uten søkeord står sortene alfabetisk. Med søkeord står beste treff først.
+      pagination: { skip: offset, take: limit, ...(q ? {} : { order: { fullt_navn: "ASC" } }) },
+      search_options: {
+        facets: ["fargegrupper", "levetid", "bruk", "serie"],
+        // Det siste ordet treffer også som begynnelsen på et ord, så «ban» finner Banana mens man skriver.
+        ...(q ? { match_strategy: "last" as const, typo_tolerance: feilstavet } : {}),
+      },
+    })
+  let { search_result } = await sok(false)
+  // Feilstavinger tåles bare når ingenting traff ellers: «bananna» finner Banana. Var det alltid på, traff «rosa»
+  // alle skabiosaene, fordi ordet ligner på slutten av «sørgeskabiosa».
+  if (q && search_result.metadata.count === 0) {
+    search_result = (await sok(true)).search_result
+  }
 
   const ids = search_result.hits.map((treff) => treff.id)
   const { data } = ids.length
@@ -63,7 +74,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
         entity: "plantesort",
         fields: [
           "id", "handle", "navn", "fullt_navn", "farge", "fargegrupper", "blomst_cm_min", "blomst_cm_max", "egenskaper",
-          "art.handle", "art.latinsk_navn", "art.norsk_navn", "art.levetid",
+          "art.handle", "art.latinsk_navn", "art.norsk_navn", "art.levetid", "art.slekt.handle", "art.slekt.navn",
           "serie.handle", "serie.navn",
           "bilder.url", "bilder.rolle", "bilder.alt", "bilder.kreditering", "bilder.rettighet", "bilder.ki_generert",
           "bilder.rekkefolge", "bilder.status",

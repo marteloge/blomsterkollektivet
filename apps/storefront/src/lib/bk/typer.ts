@@ -61,7 +61,7 @@ export type Droppsort = {
   farge: string | null
   serie: string | null
   serieomtale: string | null
-  art: { handle: string; latinsk_navn: string; norsk_navn: string | null }
+  art: { handle: string; latinsk_navn: string; norsk_navn: string | null; slekt: { handle: string; navn: string } }
   sort: string
   portrett: Bilde | null
   stilker: Bilde | null
@@ -124,7 +124,13 @@ export type Sorttreff = {
   blomst_cm_min: number | null
   blomst_cm_max: number | null
   egenskaper: string[]
-  art: { handle: string; latinsk_navn: string; norsk_navn: string | null; levetid: string }
+  art: {
+    handle: string
+    latinsk_navn: string
+    norsk_navn: string | null
+    levetid: string
+    slekt: { handle: string; navn: string }
+  }
   serie: { handle: string; navn: string } | null
   bilder: Biblioteksbilde[]
 }
@@ -177,6 +183,85 @@ export type Sortoppslag = {
   serie: { handle: string; navn: string; omtale: string | null; foredler: string | null } | null
   bilder: Biblioteksbilde[]
   selges_i: SelgesI[]
+}
+
+// Det plantebiblioteket vet om en art. Slektssiden og sortssiden får de samme feltene.
+export type Bibliotekart = {
+  handle: string
+  latinsk_navn: string
+  norsk_navn: string | null
+  andre_navn: string[]
+  familie: string | null
+  levetid: Levetid
+  // Verdiene i BRUK og LYS i modules/bk/bibliotek/tekster.ts.
+  bruk: string[]
+  lys: string[]
+  hoyde_cm_min: number | null
+  hoyde_cm_max: number | null
+  planteavstand_cm: number | null
+  // Måned, 1–12.
+  blomstring_fra: number | null
+  blomstring_til: number | null
+  herdighet: string | null
+  omtale: string | null
+  dyrkerad: string | null
+  updated_at: string
+}
+
+export type Bibliotekserie = { handle: string; navn: string; omtale: string | null; foredler: string | null }
+
+// GET /store/plantebibliotek/slekter: bare slekter med minst én godkjent sort, etter navn.
+export type Slektkort = {
+  handle: string
+  navn: string
+  latinsk_navn: string
+  antall_sorter: number
+  // Et frilagt blomsterhode fra slekten.
+  portrett: string | null
+  // Nyeste endring i slekten, artene eller sortene.
+  updated_at: string
+  sorter: { handle: string; fullt_navn: string; updated_at: string }[]
+}
+
+export type Slektssort = {
+  handle: string
+  navn: string
+  fullt_navn: string
+  farge: string | null
+  fargegrupper: string[]
+  blomst_cm_min: number | null
+  blomst_cm_max: number | null
+  hoyde_cm_min: number | null
+  hoyde_cm_max: number | null
+  egenskaper: string[]
+  updated_at: string
+  serie: { handle: string; navn: string } | null
+  bilder: Biblioteksbilde[]
+}
+
+export type Slektsart = Bibliotekart & { serier: Bibliotekserie[]; sorter: Slektssort[] }
+
+// GET /store/plantebibliotek/slekter/:slekt
+export type Slekt = {
+  handle: string
+  navn: string
+  latinsk_navn: string
+  andre_navn: string[]
+  omtale: string | null
+  updated_at: string
+  arter: Slektsart[]
+  // Droppene som selger minst én sort fra slekten.
+  selges_i: SelgesI[]
+}
+
+// GET /store/plantebibliotek/slekter/:slekt/:sort
+export type SortISlekt = Omit<Sortoppslag, "art"> & {
+  art: Bibliotekart & { slekt: { id: string; handle: string; navn: string; latinsk_navn: string } }
+  // Høyst 12 andre sorter i slekten, samme serie først.
+  i_slekten: { handle: string; fullt_navn: string; farge: string | null; portrett: string | null }[]
+  // Alle sortene i slekten, denne medregnet.
+  antall_i_slekten: number
+  updated_at: string
 }
 
 // Bondens søknader om dropp. Se livsløpet i Medusa: soknad → utkast → til_godkjenning → lagt_ut, eller avvist.
@@ -277,6 +362,8 @@ export type Sortforslag = {
   // art og sort er adressene, og nøkkelen i utkast og søknad.
   art: string
   sort: string
+  // Slektens adresse. Sortens side i butikken er /blomst/<slekt>/<sort>.
+  slekt: string
   fullt_navn: string
   artsnavn: string
   status: Forslagsstatus

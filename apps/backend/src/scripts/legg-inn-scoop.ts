@@ -57,7 +57,8 @@ export default async function leggInnScoop({ container }: { container: MedusaCon
     latinsk_navn: "Scabiosa atropurpurea",
     norsk_navn: "Sørgeskabiosa",
     andre_navn: ["skabiosa", "sweet scabious", "pincushion flower"],
-    slekt: "Scabiosa",
+    // Adressen er ordet folk bruker, /blomst/skabiosa. Foreslått av Claude 2026-12-19, ikke bestemt av Marte.
+    slekt: { handle: "skabiosa", navn: "Skabiosa", latinsk_navn: "Scabiosa" },
     familie: "Caprifoliaceae",
     levetid: "ettarig",
     bruk: ["snittblomst"],

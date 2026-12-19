@@ -16,7 +16,9 @@ const felter = search.define({
   art_norsk: search.text().searchable({ weight: 2 }).retrievable(),
   // Andre navn på sorten og på arten, samlet.
   andre_navn: search.keyword().array().searchable({ weight: 2 }),
+  // Det latinske slektsnavnet, «Scabiosa», og navnet slekten har på siden sin, «Skabiosa».
   slekt: search.keyword().searchable().filterable().facetable(),
+  slekt_navn: search.text().searchable({ weight: 2 }).retrievable(),
   farge: search.text().searchable().retrievable(),
   fargegrupper: search.keyword().array().searchable().filterable().facetable().retrievable(),
   levetid: search.keyword().filterable().facetable().retrievable(),
@@ -42,7 +44,7 @@ type Rad = {
     latinsk_navn: string
     norsk_navn: string | null
     andre_navn: string[] | null
-    slekt: string
+    slekt: { navn: string; latinsk_navn: string; andre_navn: string[] | null }
     levetid: string
     bruk: string[] | null
     status: string
@@ -68,8 +70,9 @@ function tilDokument(rad: Rad): Dokument | null {
     serie: rad.serie?.navn ?? null,
     art_latinsk: rad.art.latinsk_navn,
     art_norsk: rad.art.norsk_navn,
-    andre_navn: [...(rad.andre_navn ?? []), ...(rad.art.andre_navn ?? [])],
-    slekt: rad.art.slekt,
+    andre_navn: [...(rad.andre_navn ?? []), ...(rad.art.andre_navn ?? []), ...(rad.art.slekt.andre_navn ?? [])],
+    slekt: rad.art.slekt.latinsk_navn,
+    slekt_navn: rad.art.slekt.navn,
     farge: rad.farge,
     fargegrupper: rad.fargegrupper ?? [],
     levetid: rad.art.levetid,
@@ -82,7 +85,8 @@ function tilDokument(rad: Rad): Dokument | null {
 const kilde = {
   fields: [
     "id", "handle", "navn", "fullt_navn", "andre_navn", "farge", "fargegrupper", "egenskaper", "status",
-    "art.handle", "art.latinsk_navn", "art.norsk_navn", "art.andre_navn", "art.slekt", "art.levetid", "art.bruk", "art.status",
+    "art.handle", "art.latinsk_navn", "art.norsk_navn", "art.andre_navn", "art.levetid", "art.bruk", "art.status",
+    "art.slekt.navn", "art.slekt.latinsk_navn", "art.slekt.andre_navn",
     "serie.navn",
     "bilder.url", "bilder.rolle", "bilder.status", "bilder.rekkefolge",
   ],

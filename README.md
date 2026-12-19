@@ -51,4 +51,6 @@ Skissene ses uten noe av dette: `python3 tools/forhandsvis.py`, og åpne http://
 Se [`docs/medusa.md`](docs/medusa.md). Kort: forsiden, droppsiden med brettet og plantebiblioteket er bygget, med bonde,
 dropp, varer og rabatt i Medusa. Man kan lage konto, logge inn og søke om å bli bonde. En bonde kan søke om et dropp,
 sette det opp selv og få det lagt ut, og administrator godkjenner i admin. Mangler en sort i plantebiblioteket, kan
-bonden foreslå den, og administrator godkjenner den før den vises. Kassen og Vipps er ikke bygget.
+bonden foreslå den, og administrator godkjenner den før den vises. Biblioteket har en side per slekt
+(`/blomst/scabiosa`) og er lagt til rette for søkemotorer. Bondens sider har egen farge og egen meny.
+Kassen og Vipps er ikke bygget.

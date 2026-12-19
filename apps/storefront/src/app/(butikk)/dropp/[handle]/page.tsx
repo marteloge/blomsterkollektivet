@@ -1,4 +1,5 @@
 import { hentDropp } from "@lib/bk/api"
+import { droppadresse, sidedata } from "@lib/bk/nettsted"
 import { hentBrett } from "@lib/bk/brett"
 import Droppside from "@modules/bk/dropp/droppside"
 import { dagerTil } from "@modules/bk/felles/format"
@@ -12,10 +13,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!dropp) {
     return {}
   }
-  return {
-    title: dropp.bonde ? `${dropp.navn} fra ${dropp.bonde.merke}` : dropp.navn,
-    description: dropp.ingress,
-  }
+  const tittel = dropp.bonde ? `${dropp.navn} fra ${dropp.bonde.merke}` : dropp.navn
+  return sidedata({
+    tittel,
+    beskrivelse: dropp.ingress || `${tittel}. Sendes ${dropp.sendes.charAt(0).toLowerCase()}${dropp.sendes.slice(1)}.`,
+    sti: droppadresse(dropp.handle),
+    bilde: dropp.toppbilde && { url: dropp.toppbilde.url, alt: tittel },
+  })
 }
 
 // Droppsiden: hit kommer man fra «Gå til droppet» på forsiden. Man legger ferdige pakker og enkeltsorter på brettet.

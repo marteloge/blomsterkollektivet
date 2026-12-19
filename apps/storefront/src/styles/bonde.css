@@ -1,5 +1,59 @@
-/* BONDENS SIDER (/bonde og forhåndsvisningen). Bygger på konto.css og Blåtrykk: bunnfargen, hvite kort og felt,
-   svart tekst. Klassene har prefikset bonde-. */
+/* BONDENS SIDER (/bonde og forhåndsvisningen). Bygger på konto.css og Blåtrykk: hvite kort og felt.
+   Klassene har prefikset bonde-. */
+
+/* OMRÅDET. Bondens sider har egen farge, så bonden ser at hun er på arbeidssidene og ikke i butikken
+   (Marte 2026-12-19). Fargene er Claudes forslag, ikke Martes valg: en lys grågrønn flate, og dyp grønn der
+   butikken har burgunder. Alt under følger variablene, så de byttes her og ingen andre steder.
+   De avledede fargene må regnes ut på nytt her. I Blåtrykk er de regnet ut på :root, av butikkens farger. */
+.bonde-omrade {
+  --bunn: #EDF1EA;
+  --tittelfarge: #1F4332;
+  --blekk: #14211A;
+  --knapp: var(--tittelfarge);
+  --dus: color-mix(in srgb, var(--blekk) 68%, var(--bunn));
+  --linje: color-mix(in srgb, var(--blekk) 15%, var(--bunn));
+  --flate: color-mix(in srgb, var(--bunn) 88%, var(--tittelfarge));
+  min-height: 100vh; padding-bottom: 96px; background: var(--bunn); color: var(--blekk);
+}
+
+/* TOPPEN. Fylt med overskriftsfargen, med merket «Bondens sider» ved logoen. Siden man står på, er en lys pille. */
+.bondehode { background: var(--tittelfarge); color: var(--bunn); }
+.bondehode-inn { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; padding-top: 14px; padding-bottom: 14px; }
+.bondehode-logo { display: inline-flex; align-items: center; gap: 12px; font: var(--logovekt) 24px/1 var(--logofont); letter-spacing: var(--logospor); }
+.bondehode-merke { padding: 5px 11px 6px; border: 1px solid color-mix(in srgb, var(--bunn) 55%, transparent); border-radius: 999px; font: 700 11.5px/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+.bondehode nav { display: flex; gap: 4px; font-size: 15.5px; font-weight: 600; white-space: nowrap; }
+.bondehode nav a { padding: 8px 15px; border-radius: 999px; }
+.bondehode nav a:hover { background: color-mix(in srgb, var(--bunn) 16%, transparent); }
+.bondehode-sider a[aria-current="page"], .bondehode-sider a[aria-current="page"]:hover { background: var(--bunn); color: var(--tittelfarge); }
+.bondehode-ut { margin-left: auto; }
+.bondehode-ut a { font-weight: 500; }
+.bondehode :focus-visible { outline-color: var(--bunn); }
+
+.bonde-hoved { padding-top: 44px; }
+
+/* OVERSIKTENE: droppene, søknadene og sortene som rader i hvite kort, med status og neste steg. */
+.bonde-oversikt { max-width: 960px; }
+.bonde-topp { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; }
+.bonde-topp > div { flex: 1 1 320px; min-width: 0; }
+.bonde-topp h1 { font-size: clamp(34px, 5.5vw, 60px); overflow-wrap: anywhere; }
+.bonde-tomt { color: var(--dus); }
+.bonde-rader { display: grid; gap: 10px; }
+.bonde-rad { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 18px 22px; border-radius: 20px; background: var(--kort); }
+.bonde-radtekst { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
+.bonde-rad h3 { font: 700 18px/1.3 var(--sans); letter-spacing: 0; color: var(--blekk); }
+.konto section .bonde-radtekst p { margin-top: 2px; font-size: 15px; color: var(--dus); }
+.konto section .bonde-radtekst .bonde-neste { margin-top: 8px; color: var(--blekk); }
+.bonde-radknapper { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 18px; }
+.bonde-rad .bonde-merknad { flex-basis: 100%; margin-top: 0; padding: 10px 16px; background: var(--bunn); }
+.knapp.bonde-liten { padding: 10px 20px; font-size: 15px; }
+/* Statusen med en prikk: grønn for det som er i gang, gul for det som venter, rød for nei. */
+.bonde-lapp { display: inline-flex; align-items: center; gap: 8px; flex: none; padding: 6px 13px; border-radius: 999px; background: var(--bunn); font-size: 14px; font-weight: 700; }
+.bonde-lapp::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--prikk, var(--dus)); }
+.bonde-lapp[data-status="apent"], .bonde-lapp[data-status="godkjent"] { --prikk: #2E8B57; }
+.bonde-lapp[data-status="soknad"], .bonde-lapp[data-status="til_godkjenning"], .bonde-lapp[data-status="foreslatt"], .bonde-lapp[data-status="kommer"] { --prikk: #D19A2A; }
+.bonde-lapp[data-status="avvist"] { --prikk: #B3402E; }
+.bonde-lapp[data-status="utkast"] { --prikk: var(--tittelfarge); }
+
 .bonde-side { max-width: 760px; }
 .bonde-side .konto-ingress .konto-lapp { display: inline-block; background: var(--kort); }
 .bonde-ny { margin-top: 24px; }
@@ -45,7 +99,6 @@ section > .bonde-kort-skjema { margin-top: 28px; }
 .bonde-trinn .bonde-tekstknapp { margin-bottom: 14px; }
 
 .bonde-sok { margin-bottom: 8px; }
-.bonde-sokefelt { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px; }
 .bonde-treff { display: grid; gap: 8px; margin-top: 14px; }
 .bonde-treff li { display: flex; align-items: center; gap: 14px; padding: 10px 16px; }
 .bonde-treffnavn { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -68,15 +121,29 @@ section > .bonde-kort-skjema { margin-top: 28px; }
    alle får min-width: 0, ellers presser de siden ut til siden på en smal telefon. */
 .bonde-treffnavn small, .bonde-venter { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; }
 .bonde-liste .bonde-venter { display: inline-block; margin: 0 0 0 10px; padding: 2px 10px; border-radius: 999px; background: var(--kort); }
+.bonde-treffnavn .bonde-under { font-weight: 400; color: var(--dus); }
 .bonde-undertittel { margin: 20px 0 0; font: 700 16px var(--sans); }
-.bonde-sokesvar { margin-top: 14px; }
+.konto section .bonde-sokesvar { margin-top: 10px; font-size: 15px; color: var(--dus); }
+.bonde-sokesvar:empty { display: none; }
 .bonde-mangler { margin-top: 16px; }
 .konto section.bonde-soknadssorter { margin-top: 12px; padding-top: 24px; }
-.bonde-forslag { display: grid; gap: 18px; min-width: 0; margin: 16px 0 0; border: 0; }
-.bonde-forslag > legend { float: left; width: 100%; font: 700 20px var(--sans); }
-.bonde-forslag > legend + * { clear: both; }
+
+/* BOKSEN «LEGG TIL EN SORT». Ligger over siden. Toppen og knappene står fast, og feltene ruller mellom dem. */
+.bonde-dialog { width: min(760px, calc(100vw - 32px)); max-height: min(92dvh, 1000px); padding: 0; border: 0; border-radius: 24px; background: var(--kort); color: var(--blekk); overflow: hidden; }
+.bonde-dialog[open] { display: flex; flex-direction: column; }
+.bonde-dialog::backdrop { background: rgb(20 33 26 / .55); }
+html:has(.bonde-dialog[open]) { overflow: hidden; }
+.bonde-dialoghode { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 28px 14px; }
+.konto .bonde-dialoghode h2 { margin: 0; font-size: 30px; }
+.bonde-lukk { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--bunn); cursor: pointer; }
+.bonde-lukk svg { width: 16px; height: 16px; }
+.bonde-dialogbunn { display: grid; gap: 12px; padding: 16px 28px 20px; border-top: 1px solid var(--linje); }
+.bonde-dialogbunn .bonde-knapper { margin-top: 0; }
+.bonde-dialog .konto-felt input, .bonde-dialog .konto-felt textarea { background: var(--bunn); border-color: transparent; }
+.bonde-dialogkropp { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.bonde-forslag { display: grid; gap: 18px; min-width: 0; margin: 0; padding: 2px 28px 26px; border: 0; }
 .bonde-forslagsdel { display: grid; gap: 16px; min-width: 0; margin: 0; padding: 18px 0 0; border: 0; border-top: 1px solid var(--linje); }
-.bonde-forslagsdel > legend { float: left; width: 100%; padding: 0; font: 700 17px var(--sans); }
+.bonde-forslagsdel > legend { float: left; width: 100%; padding: 0; font: 700 19px var(--sans); }
 .bonde-forslagsdel > legend + * { clear: both; }
 .bonde-forslag select { width: 100%; min-width: 0; padding: 13px 20px; border: 1px solid transparent; border-radius: 999px; background: var(--bunn); font: 400 16px/1.4 var(--sans); color: var(--blekk); }
 .bonde-forslag .konto-felt input[type="file"] { padding: 10px 16px; font-size: 15px; }
@@ -85,7 +152,20 @@ section > .bonde-kort-skjema { margin-top: 28px; }
 .bonde-hjelp { font-size: 14px; color: var(--dus); }
 .bonde-valg { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .bonde-valg legend { margin-bottom: 8px; padding: 0; font-size: 15px; font-weight: 600; }
-.bonde-valgliste { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.bonde-valgliste { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Valgene er piller som fylles når de er valgt. Avkrysningsruten ligger usynlig over hele pillen. */
+.bonde-pille { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 15px; font-weight: 500; cursor: pointer; user-select: none; }
+.bonde-pille input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bonde-pille:has(input:checked) { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); }
+.bonde-pille:has(input:focus-visible) { outline: 2px solid var(--blekk); outline-offset: 2px; }
+.bonde-prikk { flex: none; width: 14px; height: 14px; border: 1px solid rgb(0 0 0 / .22); border-radius: 50%; }
+/* Flaten bildene slippes på. Filfeltet ligger usynlig over hele flaten. */
+.bonde-slipp { position: relative; display: grid; justify-items: center; gap: 4px; padding: 26px 20px; border: 1.5px dashed color-mix(in srgb, var(--blekk) 35%, var(--kort)); border-radius: 20px; background: var(--bunn); text-align: center; cursor: pointer; }
+.bonde-slipp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.bonde-slipp small { font-size: 14px; color: var(--dus); }
+.bonde-slipp:hover { border-color: var(--tittelfarge); }
+.bonde-slipp:has(input:focus-visible) { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.bonde-slipp:has(input:disabled) { opacity: .5; cursor: default; }
 .bonde-detaljer summary { font-weight: 600; cursor: pointer; }
 .bonde-detaljer[open] summary { margin-bottom: 16px; }
 .bonde-forslagsbilder { display: grid; gap: 14px; }
@@ -101,12 +181,28 @@ section > .bonde-kort-skjema { margin-top: 28px; }
 /* Stripen over forhåndsvisningen. Står fast øverst, så den ikke forsvinner når siden rulles. */
 .bonde-stripe { position: sticky; top: 0; z-index: 60; padding: 10px 20px; background: var(--tittelfarge); color: var(--bunn); font-weight: 700; font-size: 15px; text-align: center; }
 
+@media (max-width: 640px) {
+  /* Logoen får sin egen linje, og lenkene står under. */
+  .bondehode-logo { flex-basis: 100%; font-size: 22px; }
+  .bondehode nav { font-size: 14.5px; }
+  .bondehode nav a { padding: 7px 11px; }
+  .bonde-hoved { padding-top: 30px; }
+  .bonde-topp .knapp { flex: 1 1 100%; text-align: center; }
+  .bonde-radknapper { flex: 1 1 100%; justify-content: flex-start; }
+  /* Boksen fyller skjermen på en telefon. */
+  .bonde-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
+  .bonde-dialoghode { padding: 16px 18px 10px; }
+  .bonde-forslag { padding: 2px 18px 20px; }
+  .bonde-dialogbunn { padding: 14px 18px 16px; }
+}
 @media (max-width: 480px) {
   .bonde-trinn { grid-template-columns: 1fr 1fr; }
   .bonde-trinn .bonde-tekstknapp { grid-column: 1 / -1; justify-self: start; margin-bottom: 0; }
   .bonde-fakta { grid-template-columns: 1fr; gap: 2px; }
   .bonde-fakta dd + dt { margin-top: 10px; }
   .bonde-knapper .knapp { flex: 1 1 100%; }
+  /* I boksen står de to knappene ved siden av hverandre, så feltene får plassen. */
+  .bonde-dialogbunn .bonde-knapper .knapp { flex: 1 1 0; padding: 13px 16px; }
   .bonde-kort { padding: 16px; }
   .bonde-forslagsbilde { grid-template-columns: 1fr; }
   .bonde-forslagsbilde img { width: 100%; height: auto; max-height: 240px; }

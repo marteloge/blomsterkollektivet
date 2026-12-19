@@ -127,7 +127,7 @@ export default function Merboks({ dropp, antall, aapent, teller, apen, lukk, end
               <Stige dropp={dropp} sort={sort} teller={teller} />
             </div>
             <p className="merlenke">
-              <Link className="lenke" href={`/blomst/${sort.art.handle}/${sort.sort}`}>
+              <Link className="lenke" href={`/blomst/${sort.art.slekt.handle}/${sort.sort}`}>
                 Les mer om sorten
               </Link>
             </p>

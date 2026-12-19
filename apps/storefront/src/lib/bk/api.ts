@@ -8,8 +8,11 @@ import {
   Droppkort,
   Droppsoknad,
   MinBonde,
+  Slekt,
+  Slektkort,
   Sokesvar,
   Sortforslag,
+  SortISlekt,
   Sortoppslag,
   Valgbarart,
 } from "./typer"
@@ -117,6 +120,21 @@ export type Sok = {
 
 export const sokSorter = (sok: Sok) => hent<Sokesvar>("/store/plantebibliotek/sorter", sok)
 
+// Slektene i plantebiblioteket, med sortene sine. Bare slekter med minst én godkjent sort.
+export const hentSlekter = async () => (await hent<{ slekter: Slektkort[] }>("/store/plantebibliotek/slekter")).slekter
+
+export const hentSlekt = async (slekt: string) =>
+  (await hentEllerNull<{ slekt: Slekt }>(`/store/plantebibliotek/slekter/${encodeURIComponent(slekt)}`))?.slekt ?? null
+
+// Sortens side i butikken slår opp med slekt og sort. Null når sorten ikke finnes under den slekten.
+export const hentSortISlekt = async (slekt: string, sort: string) =>
+  (
+    await hentEllerNull<{ sort: SortISlekt }>(
+      `/store/plantebibliotek/slekter/${encodeURIComponent(slekt)}/${encodeURIComponent(sort)}`
+    )
+  )?.sort ?? null
+
+// Bondens sider slår opp med art og sort, slik søknadene og utkastene peker på sortene.
 export const hentSort = async (art: string, sort: string) =>
   (
     await hentEllerNull<{ sort: Sortoppslag }>(

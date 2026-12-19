@@ -19,11 +19,11 @@ const status = (dropp: SelgesI) => {
   return linjer.join(" · ")
 }
 
-// Droppene der sorten selges nå eller snart.
-export default function HvemSelger({ selgesI }: { selgesI: SelgesI[] }) {
+// Droppene der sorten, eller en sort fra slekten, selges nå eller snart. navn er sortens eller slektens navn.
+export default function HvemSelger({ selgesI, navn }: { selgesI: SelgesI[]; navn: string }) {
   return (
     <section className="bib-hvem" aria-labelledby="bib-hvem">
-      <h2 id="bib-hvem">Hvem selger den?</h2>
+      <h2 id="bib-hvem">Dropp med {navn}</h2>
       {selgesI.length ? (
         <ul className="bib-selgere">
           {selgesI.map((dropp) => (
@@ -37,7 +37,7 @@ export default function HvemSelger({ selgesI }: { selgesI: SelgesI[] }) {
           ))}
         </ul>
       ) : (
-        <p className="bib-ingen">Ingen selger denne sorten akkurat nå.</p>
+        <p className="bib-ingen">Ingen dropp selger {navn} akkurat nå.</p>
       )}
     </section>
   )

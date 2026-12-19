@@ -10,7 +10,8 @@ import Planteserie from "./planteserie"
 const Plantesort = model
   .define("plantesort", {
     id: model.id({ prefix: "psort" }).primaryKey(),
-    // Adressen under arten: «banana-scoop». Sammen med arten er den entydig, og den endres aldri.
+    // Adressen under slekten: «banana-scoop», altså /blomst/skabiosa/banana-scoop. Databasen holder den entydig
+    // innenfor arten. At den også er entydig i slekten, kontrollerer arbeidsflytene (lib/plantebibliotek.ts).
     handle: model.text(),
     // Navnet uten serie, slik det står på kortet under serienavnet: «Banana».
     navn: model.text().searchable(),

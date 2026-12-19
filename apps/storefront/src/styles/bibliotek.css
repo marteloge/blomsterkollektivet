@@ -1,4 +1,4 @@
-/* PLANTEBIBLIOTEKET (/blomst og /blomst/<art>/<sort>). Det finnes ingen skisse for disse sidene, så de bygger på Blåtrykk:
+/* PLANTEBIBLIOTEKET (/blomst, /blomst/<slekt> og /blomst/<slekt>/<sort>). Det finnes ingen skisse for disse sidene, så de bygger på Blåtrykk:
    bunnfargen, hvite kort, svart tekst. Bare sidens navn og seksjonsoverskriftene har overskriftsfargen.
    Klassene har prefikset bib-, så de ikke kolliderer med skissens. Sortkortene gjenbruker .sortliste og .sort fra droppsiden. */
 .bib-side h3 { color: var(--blekk); }
@@ -13,6 +13,13 @@
 .bib-sok input { flex: 1 1 auto; min-width: 0; padding: 13px 20px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 16px; }
 .bib-sok input::placeholder { color: var(--dus); }
 .bib-sok .knapp { padding: 13px 26px; }
+
+/* Slektene over søket: små hvite piller med et blomsterhode, navnet og antallet sorter. */
+.bib-slekter ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.bib-slekter a { display: flex; align-items: center; gap: 12px; padding: 6px 20px 6px 8px; border-radius: 999px; background: var(--kort); line-height: 1.25; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 12px 24px -18px color-mix(in srgb, var(--skygge) 34%, transparent); }
+.bib-slekter img, .bib-slekter .bib-utenbilde { flex: none; width: 46px; height: 46px; object-fit: contain; }
+.bib-slekter b { display: block; font-size: 17px; }
+.bib-slekter a:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 
 /* Filtrene er små piller som taggene på droppsiden. Den valgte er fylt med tekstfargen. */
 .bib-filtre { display: grid; gap: 12px; margin-top: 28px; }
@@ -32,7 +39,8 @@
 .sortliste.bib-liste { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin-top: 18px; }
 .sort.bib-kort::after { content: none; }
 .bib-korttekst { flex: 1; display: flex; flex-direction: column; }
-.bib-kort h2 { margin-top: 1px; font-size: 22px; color: var(--blekk); overflow-wrap: break-word; }
+/* Tittelen er h2 i søket og h4 på slektssiden. Skriften settes her, så den er lik på begge nivåer. */
+.bib-korttittel { margin: 1px 0 0; font: var(--tittelvekt) 22px/1.04 var(--serif); letter-spacing: var(--tittelspor); color: var(--blekk); overflow-wrap: break-word; }
 .bib-kortlenke::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
 .bib-kortlenke:focus-visible { outline: none; }
 .bib-kortlenke:focus-visible::after { outline: 2px solid var(--blekk); outline-offset: 2px; }
@@ -45,6 +53,37 @@
 /* Bildene skal krediteres, og KI-bilder merkes. Merket er en liten flate, så det synes uten å rope. */
 .bib-kreditt { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; color: var(--dus); }
 .bib-ki { display: inline-block; padding: 0 8px; border-radius: 999px; background: var(--flate); color: var(--blekk); font-weight: 600; white-space: nowrap; }
+
+/* Brødsmulene: plantebiblioteket › slekten › sorten. Det siste leddet er siden man står på. */
+.bib-smuler { margin-bottom: 36px; }
+.bib-smuler ol { display: flex; flex-wrap: wrap; row-gap: 2px; font-size: 15px; }
+.bib-smuler li { min-width: 0; overflow-wrap: anywhere; }
+.bib-smuler li + li::before { content: "›" / ""; margin: 0 10px; color: var(--dus); }
+.bib-smuler a { font-weight: 700; }
+.bib-smuler a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.bib-smuler [aria-current] { color: var(--dus); }
+
+/* Seksjonene under hovedinnholdet på slektssiden og sortssiden. */
+.bib-blokk { margin-top: 80px; }
+.bib-blokk h2 { margin-top: 0; font-size: clamp(28px, 2.6vw, 36px); }
+.bib-andre { max-width: 560px; margin-top: 8px; font-size: 16px; color: var(--dus); }
+
+/* SLEKTEN: navnet øverst, så hver art med faktaene til høyre og sortene under, gruppert etter serie. */
+.bib-slektside { padding-top: 44px; }
+.bib-slekttopp h1 { margin-top: 4px; font-size: clamp(44px, 7vw, 96px); overflow-wrap: break-word; }
+.bib-slekttopp .serie { font-size: 15px; }
+.bib-artene ul { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px; font-size: 16px; }
+.bib-art { margin-top: 56px; scroll-margin-top: 24px; }
+.bib-art + .bib-art { padding-top: 56px; border-top: 1px solid var(--linje); }
+.bib-artinn { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 56px; align-items: start; }
+.bib-art h2 { font-size: clamp(32px, 3.2vw, 46px); overflow-wrap: break-word; }
+.bib-art .bib-arten { margin-top: 8px; }
+.bib-art .fakta.bib-fakta { margin-top: 8px; }
+.bib-dyrkerad { max-width: 560px; margin-top: 24px; }
+.bib-dyrkerad h3 { font-size: 22px; }
+.bib-dyrkerad p { margin-top: 6px; white-space: pre-line; }
+.bib-gruppesorter { margin-top: 48px; }
+.bib-gruppesorter h3 { font-size: clamp(24px, 2.2vw, 30px); }
 
 /* SORTEN: bildene til venstre, teksten til høyre. Navnet står over bildene på mobil, så man ser hva det er først. */
 .bib-sortside { padding-top: 44px; }
@@ -68,6 +107,8 @@
 .bib-mer { display: block; font-size: 14px; font-weight: 400; color: var(--dus); }
 .bib-resten h2 { margin-top: 44px; font-size: clamp(28px, 2.6vw, 36px); }
 .bib-omarten p { max-width: 560px; margin-top: 10px; }
+.bib-omarten h3 { margin-top: 20px; font-size: 22px; }
+.bib-omarten h3 + p { margin-top: 6px; white-space: pre-line; }
 .bib-selgere { display: grid; gap: 12px; margin-top: 16px; }
 .bib-selgere a { display: block; padding: 16px 20px 18px; border-radius: 20px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 18px 36px -22px color-mix(in srgb, var(--skygge) 34%, transparent); }
 .bib-droppnavn { font-size: 19px; }
@@ -75,16 +116,34 @@
 .bib-status { display: block; margin-top: 2px; font-size: 15px; color: var(--dus); }
 .bib-ingen { margin-top: 10px; }
 
+/* Flere sorter i slekten: små blomsterhoder med navnet under. */
+.bib-naboer { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; margin-top: 20px; }
+.bib-naboer a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 12px 12px 14px; border-radius: 18px; background: var(--kort); font-size: 15px; font-weight: 600; line-height: 1.3; overflow-wrap: break-word; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 12px 24px -18px color-mix(in srgb, var(--skygge) 34%, transparent); }
+.bib-naboer img, .bib-naboer .bib-utenbilde { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.bib-naboer a:hover span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.bib-allesorter { margin-top: 22px; font-size: 16px; }
+
+/* Spørsmål og svar: spørsmålet som en liten overskrift, svaret under. To kolonner på bred skjerm. */
+.bib-sporsmal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 56px; margin-top: 22px; }
+.bib-sporsmal h3 { font: 700 17px/1.35 var(--sans); letter-spacing: 0; }
+.bib-sporsmal p { margin-top: 4px; }
+
 @media (max-width: 900px) {
   .bib-sokeside { padding-top: 36px; }
   .sortliste.bib-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .bib-kort h2 { font-size: 21px; }
+  .bib-korttittel { font-size: 21px; }
   .bib-sortside { padding-top: 30px; }
   .bib-sortinn { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "topp" "bilder" "resten"; }
   .bib-bilder { margin-top: 26px; }
   .bib-ramme { padding: 16px; border-radius: 22px; }
   .bib-ramme img { max-height: 420px; }
   .bib-resten h2 { margin-top: 36px; }
+  .bib-smuler { margin-bottom: 26px; }
+  .bib-slektside { padding-top: 30px; }
+  .bib-artinn { grid-template-columns: minmax(0, 1fr); }
+  .bib-art .fakta.bib-fakta { margin-top: 24px; }
+  .bib-blokk { margin-top: 64px; }
+  .bib-sporsmal { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 }
 
 /* På de smaleste skjermene er det én sort per rad, med bildet til venstre for teksten. */

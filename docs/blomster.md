@@ -19,7 +19,7 @@ Vi bruker to nivåer: **art** og **sort**.
 - **Sort** er det kunden velger. Fargen er en egenskap ved sorten, ikke et eget nivå. To sorter kan ha samme farge.
 - **Form** er hvordan sorten selges: plugg, frø, større plante eller barrot. Se under.
 - **Serie** er en merkelapp på sorten. Artssiden grupperer sortene etter serie når det finnes.
-- **Slekt** trenger ikke egen side nå. Kan legges over senere uten å endre adressene under.
+- **Slekt** har egen side fra 2026-12-19, og står i adressen i stedet for arten. Se «Adresser».
 
 Hagehybrider uten tydelig art, for eksempel georginer, bruker slektsnavnet på artsnivået.
 
@@ -72,14 +72,14 @@ I Medusa: portrettet er produktets hovedbilde, resten er produktbilder med en ro
 | Side | Adresse | Eksempel |
 |---|---|---|
 | Alle blomster | `/blomst` | |
-| Art | `/blomst/<art>` | `/blomst/scabiosa-atropurpurea` |
-| Sort | `/blomst/<art>/<sort>` | `/blomst/scabiosa-atropurpurea/blackberry-scoop` |
+| Slekt | `/blomst/<slekt>` | `/blomst/scabiosa` |
+| Sort | `/blomst/<slekt>/<sort>` | `/blomst/scabiosa/blackberry-scoop` |
 
-Artsleddet er det latinske navnet. Det er entydig, endrer seg ikke, og står uansett på merkelappen. Norske navn varierer og dekker ofte flere arter. Siden viser det norske navnet som tittel.
+Endret 2026-12-19 (Marte). Før sto det latinske artsnavnet i adressen (`/blomst/scabiosa-atropurpurea/…`), fordi det er entydig. Det er ikke det folk søker på, og «alle skabiosa» ble spredt på flere adresser. Nå står slekten der, med et ord Marte velger for hver slekt. Arten er et avsnitt på slektssiden med sine egne fakta, så ettårig og flerårig skabiosa står hver for seg på samme side. Se [medusa.md](medusa.md), «Slekt, adresser og søkemotorer».
 
 ## QR
 
-- Hver art og hver sort har sin egen QR-kode.
+- Hver slekt og hver sort har sin egen QR-kode. (Før 2026-12-19: hver art.)
 - Koden inneholder adressen direkte. Ingen egen kodetabell.
 - Sortskoden følger pluggene. Artskoden passer på brett med blandede sorter, skilt og trykksaker.
 - Regel: en adresse som er trykket, endres aldri. Må den endres, legges det inn videresending fra den gamle.

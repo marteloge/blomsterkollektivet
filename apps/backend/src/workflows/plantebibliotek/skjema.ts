@@ -20,6 +20,15 @@ export const maaned = z.number().int().min(1).max(12)
 export const fraTil = (fra: string, til: string) => (v: Record<string, unknown>) =>
   v[fra] == null || v[til] == null || (v[fra] as number) <= (v[til] as number)
 
+// Et tekstfelt som kan stå tomt. Tom tekst betyr «ikke oppgitt».
+export const valgfri = (maks: number) =>
+  z
+    .string()
+    .trim()
+    .max(maks)
+    .nullable()
+    .transform((tekst) => tekst || null)
+
 // Rettigheten og KI-merkingen må oppgis for hvert bilde, de har ingen standardverdi her (Marte 2026-12-18).
 // Et bilde med tillatelse må si hvor tillatelsen står, og alt som er klarert, må ha et navn å kreditere.
 export const bildeSkjema = z
@@ -70,13 +79,22 @@ export const serieSkjema = z.object({
   foredler: z.string().optional(),
 })
 
+// Slekten arten hører til. Finnes den fra før (samme latinske navn), brukes den som den er.
+export const slektSkjema = z.object({
+  handle,
+  navn: z.string().min(1),
+  latinsk_navn: z.string().min(1),
+  andre_navn: z.array(z.string()).default([]),
+  omtale: z.string().optional(),
+})
+
 export const artSkjema = z
   .object({
     handle,
     latinsk_navn: z.string().min(1),
     norsk_navn: z.string().optional(),
     andre_navn: z.array(z.string()).default([]),
-    slekt: z.string().min(1),
+    slekt: slektSkjema,
     familie: z.string().optional(),
     levetid: z.enum(LEVETIDER),
     bruk: z.array(z.enum(BRUK)).default([]),

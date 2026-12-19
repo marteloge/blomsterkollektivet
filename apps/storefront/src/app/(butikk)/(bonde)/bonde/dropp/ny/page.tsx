@@ -16,7 +16,7 @@ export default async function NyttDropp() {
         <svg viewBox="0 0 32 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
           <path d="M32 8H1M8 1 1 8l7 7" />
         </svg>
-        Bondens side
+        Droppene dine
       </Link>
       <h1>Søk om nytt dropp</h1>
       <p className="konto-ingress">

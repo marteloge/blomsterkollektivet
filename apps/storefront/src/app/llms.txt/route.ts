@@ -1,66 +1,44 @@
-import { listCategories } from "@lib/data/categories"
-import { listCollections } from "@lib/data/collections"
-import { listRegions } from "@lib/data/regions"
-import { UCP_MCP_PATH, UCP_REST_BASE_PATH } from "@lib/ucp/ucp"
-import {
-  getDefaultCountryCode,
-  getRequestOrigin,
-  listCountryCodes,
-  STORE_NAME,
-} from "@lib/util/site"
+import { hentDroppliste, hentSlekter } from "@lib/bk/api"
+import { absolutt, droppadresse, NETTSTED, slektsadresse } from "@lib/bk/nettsted"
+import { flere } from "@modules/bk/felles/format"
+import { EPOST } from "@modules/bk/felles/bunn"
 
-export async function GET(request: Request) {
-  const origin = getRequestOrigin(request)
+// En kort oversikt over butikken for språkmodeller (llmstxt.org): hva den er, hvordan adressene er bygget,
+// og lenker til plantebiblioteket, hver slekt og hvert dropp på forsiden.
+export async function GET() {
+  const [slekter, dropp] = await Promise.all([hentSlekter(), hentDroppliste()])
+  const blomst = absolutt("/blomst")
 
-  const [regions, categories, { collections }] = await Promise.all([
-    listRegions(),
-    listCategories({ fields: "name,handle,parent_category_id", limit: 50 }),
-    listCollections({ fields: "title,handle", limit: "50" }),
-  ])
+  const body = `# ${NETTSTED}
 
-  const countries = listCountryCodes(regions)
-  const base = `${origin}/${getDefaultCountryCode(regions)}`
-  const currencies = Array.from(
-    new Set(regions.map((r) => r.currency_code?.toUpperCase()).filter(Boolean))
-  )
+> En felles nettbutikk der blomsterbønder selger pluggplanter og blomster til hager i hele Norge.
 
-  const links = [
-    ...categories
-      .filter((c) => !c.parent_category_id)
-      .map((c) => `- [${c.name}](${base}/categories/${c.handle})`),
-    ...collections.map((c) => `- [${c.title}](${base}/collections/${c.handle})`),
-  ]
+Et dropp er et parti planter fra én bonde. Man forhåndsbestiller, og alt man bestiller i et dropp, sendes i samme forsendelse. Plantebiblioteket er et oppslagsverk over sortene blomsterbøndene dyrker, ordnet etter slekt, art og sort.
 
-  const body = `# ${STORE_NAME}
+## Adresser
 
-> Online store. Ships to ${countries.length} countries. Prices in ${currencies.join(", ")}.
+- Forsiden, med åpne og kommende dropp: ${absolutt("/")}
+- Et dropp: ${absolutt("/dropp")}/<dropp>
+- Plantebiblioteket: ${blomst}
+- Søk i plantebiblioteket: ${blomst}?q=<søkeord>
+- En slekt, med artene og alle sortene: ${blomst}/<slekt>
+- En sort: ${blomst}/<slekt>/<sort>
 
-URLs are prefixed with a two-letter country code that sets currency and pricing, for example \`${base}\`. Available country codes: ${countries.join(", ")}.
+Arten står ikke i adressen. Hver art er et avsnitt på slektens side.
 
-## Shop
-- [All products](${base}/store)
-${links.join("\n")}
-- Search: ${base}/search?q={query}
+## Plantebiblioteket
 
-## Buying
-- Product pages contain an add-to-cart form that posts \`variant_id\` and \`quantity\` to ${base}/cart/add.
-- Preselect a variant with \`?v_id={variant_id}\` on a product URL.
-- Append \`.md\` to a product URL (or send \`Accept: text/markdown\`) for a Markdown version with variant IDs, prices and stock.
-- Checkout link: ${origin}/buy/{variant_id}:{quantity},{variant_id}:{quantity}
-- [Cart](${base}/cart)
+- [Plantebiblioteket](${blomst}): søk, og filtre for farge, serie og levetid
+${slekter.map((slekt) => `- [${slekt.navn}](${absolutt(slektsadresse(slekt.handle))}): ${flere(slekt.antall_sorter, "sort", "sorter")}`).join("\n")}
 
-## Policies
-- [Shipping information](${base}/shipping)
-- [Return policy](${base}/returns)
-- [Terms of service](${base}/terms)
-- [Privacy policy](${base}/privacy)
-- [Contact](${base}/contact)
+## Dropp
 
-## For agents
-- [Sitemap](${origin}/sitemap.xml)
-- [UCP profile](${origin}/.well-known/ucp)
-- UCP MCP endpoint: ${origin}${UCP_MCP_PATH}
-- UCP REST endpoint: ${origin}${UCP_REST_BASE_PATH}
+${dropp.length ? dropp.map((ett) => `- [${ett.bonde ? `${ett.navn} fra ${ett.bonde.merke}` : ett.navn}](${absolutt(droppadresse(ett.handle))})${ett.ingress ? `: ${ett.ingress.replace(/\s+/g, " ").trim()}` : ""}`).join("\n") : "Ingen dropp er åpne eller kommer akkurat nå."}
+
+## Mer
+
+- [Nettstedskart](${absolutt("/sitemap.xml")})
+- E-post: ${EPOST}
 `
 
   return new Response(body, {
