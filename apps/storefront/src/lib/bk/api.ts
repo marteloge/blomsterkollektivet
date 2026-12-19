@@ -1,7 +1,9 @@
 import "server-only"
 import { sdk } from "@lib/config"
+import { getAuthHeaders } from "@lib/data/cookies"
 import { FetchError } from "@medusajs/js-sdk"
-import { Dropp, Droppkort, Sokesvar, Sortoppslag } from "./typer"
+import { HttpTypes } from "@medusajs/types"
+import { Dropp, Droppkort, MinBonde, Sokesvar, Sortoppslag } from "./typer"
 
 // Leser fra Blomsterkollektivets egne ruter i Medusa. Bare på serveren.
 // Ingenting mellomlagres: lager og frister skal være ferske.
@@ -25,6 +27,32 @@ export const hentDroppliste = async () => (await hent<{ dropp: Droppkort[] }>("/
 
 export const hentDropp = async (handle: string) =>
   (await hentEllerNull<{ dropp: Dropp }>(`/store/dropp/${encodeURIComponent(handle)}`))?.dropp ?? null
+
+// Det som gjelder den innloggede kunden. Gir null når ingen er logget inn, eller når innloggingen er gått ut.
+const hentSomKunde = async <T>(sti: string) => {
+  const auth = await getAuthHeaders()
+  if (!("authorization" in auth)) {
+    return null
+  }
+  try {
+    return await sdk.client.fetch<T>(sti, { headers: auth, cache: "no-store" })
+  } catch (feil) {
+    if (feil instanceof FetchError && feil.status === 401) {
+      return null
+    }
+    throw feil
+  }
+}
+
+export const hentKunde = async () =>
+  (await hentSomKunde<{ customer: HttpTypes.StoreCustomer }>("/store/customers/me"))?.customer ?? null
+
+// Bonden kontoen hører til, med droppene hennes. Null hvis kontoen ikke hører til noen bonde.
+export const hentMinBonde = async () => (await hentSomKunde<{ bonde: MinBonde | null }>("/store/bonde/meg"))?.bonde ?? null
+
+// Innlogging med Google vises bare når Medusa er satt opp med nøkler fra Google.
+export const harGoogle = async () =>
+  (await sdk.auth.listProviders("customer")).providers.some((mate) => mate.id === "google")
 
 export type Sok = {
   q?: string

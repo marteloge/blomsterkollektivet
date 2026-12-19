@@ -23,6 +23,19 @@ export type Bonde = {
 
 export type Droppstatus = "planlagt" | "kommer" | "apent" | "pakkes" | "sendt"
 
+// GET /store/bonde/meg: bonden den innloggede kontoen hører til.
+export type MinBonde = Bonde & {
+  status: "soknad" | "godkjent" | "avvist"
+  dropp: {
+    handle: string
+    navn: string
+    status: Droppstatus
+    apner_at: string | null
+    frist_at: string | null
+    sendes: string
+  }[]
+}
+
 type Dropphode = {
   handle: string
   navn: string

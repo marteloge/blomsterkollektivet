@@ -95,8 +95,8 @@ async function getCountryCode(
   return countryCode
 }
 
-// Blomsterkollektivets egne sider har ikke landskode i adressen: forsiden, droppene og plantebiblioteket.
-const EGNE_SIDER = /^\/(?:$|(?:dropp|blomst)(?:\/|$))/
+// Blomsterkollektivets egne sider har ikke landskode i adressen: forsiden, droppene, plantebiblioteket og kontosidene.
+const EGNE_SIDER = /^\/(?:$|(?:dropp|blomst|logg-inn|ny-konto|glemt-passord|nytt-passord|konto|bonde)(?:\/|$))/
 
 /**
  * Middleware to handle region selection and onboarding status.

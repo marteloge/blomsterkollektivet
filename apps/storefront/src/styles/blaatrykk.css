@@ -160,7 +160,8 @@ main, .slutt { position: relative; z-index: 1; }
 .toppen .hode { opacity: calc(1 - var(--rull, 0) * 2.2); }
 .hode { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 40px 0; }
 .logo { font: var(--logovekt) calc(30px * var(--logoskala)) / 1 var(--logofont); letter-spacing: var(--logospor); color: var(--tittelfarge); }
-.hode nav { display: flex; gap: 32px; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.hode nav { display: flex; align-items: center; gap: 32px; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.hode .minside svg { display: none; width: 20px; height: 20px; }
 /* Åpningen mellom tegningene ligger litt til venstre for midten (32–62 % av bredden), så teksten gjør det også. */
 .midt { position: relative; z-index: 1; flex: 1; display: grid; place-items: center; padding: 5vh 6% 3vh 0; text-align: center; }
 .midt > div { width: min(28%, 440px); }
@@ -520,7 +521,13 @@ html[data-brett="full"] .pakkenavn { margin-top: 24px; font-size: 16px; }
   .toppen { min-height: 620px; }
   .hode { padding: 18px 20px 0; }
   .logo { font-size: calc(25px * var(--logoskala)); }
-  .hode nav { gap: 18px; font-size: 14.5px; }
+  .hode nav { gap: 14px; font-size: 14.5px; }
+  /* Tre lenker og logoen får ikke plass på en smal telefon. «Min side» blir en figur, og logoen krymper med skjermen:
+     den er 8,9 ganger så bred som skriftstørrelsen, og lenkene med luft rundt tar 196 px. Fra 420 px er den 25 px som før. */
+  .hode { gap: 12px; }
+  .hode .logo { font-size: min(calc(25px * var(--logoskala)), calc((100vw - 196px) / 8.9)); }
+  .hode .minside span { display: none; }
+  .hode .minside svg { display: block; }
   .hode nav a:first-child { display: none; } /* lenken står også under knappen i toppen */
   .midt { place-items: start center; padding: 44px 20px 0; }
   .midt > div { width: 100%; max-width: 440px; }

@@ -1,5 +1,6 @@
 import { ExecArgs } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+import { behandleBondeWorkflow } from "../workflows/bonde/behandle-bonde"
 import { opprettBondeWorkflow } from "../workflows/bonde/opprett-bonde"
 import { opprettDroppWorkflow } from "../workflows/dropp/opprett-dropp"
 
@@ -20,7 +21,7 @@ export default async function leggInnTestdropp({ container }: ExecArgs) {
     filters: { handle: "blomster-i-byen" },
   })
   if (!bonder.length) {
-    await opprettBondeWorkflow(container).run({
+    const { result: bonde } = await opprettBondeWorkflow(container).run({
       input: {
         handle: "blomster-i-byen",
         merke: "Blomster i Byen",
@@ -30,9 +31,9 @@ export default async function leggInnTestdropp({ container }: ExecArgs) {
         bilde: "/folk/marte.jpg",
         bilde_fokus: "47% 32%",
         bilde_zoom: 1.7,
-        status: "godkjent",
       },
     })
+    await behandleBondeWorkflow(container).run({ input: { bonde_id: bonde.id, status: "godkjent" } })
     logger.info("La inn bonden Blomster i Byen.")
   }
 

@@ -5,7 +5,8 @@ import { kanBestilles } from "../../lib/brett"
 import { VALUTA } from "../../lib/butikk"
 import { DROPP_MODULE } from "../../modules/dropp"
 
-type BrettInn = { dropp: string; salgskanal_id: string }
+// Er kunden logget inn, blir brettet hennes med en gang. Ellers blir det hennes når hun logger inn.
+type BrettInn = { dropp: string; salgskanal_id: string; kunde_id?: string }
 
 const finnAapentDroppStep = createStep("finn-aapent-dropp", async ({ dropp: handle }: BrettInn, { container }) => {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
@@ -37,6 +38,7 @@ export const opprettBrettWorkflow = createWorkflow("opprett-brett", function (in
       region_id: funnet.region_id,
       currency_code: VALUTA,
       sales_channel_id: inn.salgskanal_id,
+      customer_id: inn.kunde_id,
     })),
   })
   createRemoteLinkStep(

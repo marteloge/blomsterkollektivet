@@ -34,9 +34,20 @@ cd apps/storefront && pnpm dev     # http://localhost:8000
 
 Administratorbruker lager du selv: `cd apps/backend && pnpm exec medusa user -e <e-post> -p <passord>`.
 
+Lokalt sendes ingen e-post. Lenken for «glemt passord» står i loggen til serveren.
+
+### Innlogging med Google
+
+Knappen «Fortsett med Google» vises først når serveren har nøkler fra Google. Ikke prøvd ennå.
+
+1. Lag et prosjekt i [Google Cloud](https://console.cloud.google.com/), og under «APIs & Services» → «Credentials» en «OAuth client ID» av typen «Web application».
+2. Legg `http://localhost:8000/logg-inn/google` inn som «Authorized redirect URI». I drift: samme sti på blomsterkollektivet.no.
+3. Legg nøklene i `apps/backend/.env` som `GOOGLE_CLIENT_ID` og `GOOGLE_CLIENT_SECRET`, og start serveren på nytt.
+
 Skissene ses uten noe av dette: `python3 tools/forhandsvis.py`, og åpne http://127.0.0.1:4173/.
 
 ## Hvor langt det er kommet
 
 Se [`docs/medusa.md`](docs/medusa.md). Kort: forsiden, droppsiden med brettet og plantebiblioteket er bygget, med bonde,
-dropp, varer og rabatt i Medusa. Innlogging, bondens egne sider, kassen og Vipps er ikke bygget.
+dropp, varer og rabatt i Medusa. Man kan lage konto, logge inn og søke om å bli bonde, og administrator godkjenner i
+admin. Bondens sider for å sette opp dropp, kassen og Vipps er ikke bygget.

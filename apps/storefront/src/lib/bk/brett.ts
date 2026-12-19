@@ -1,15 +1,16 @@
 "use server"
 
 import { sdk } from "@lib/config"
+import { getAuthHeaders } from "@lib/data/cookies"
 import { FetchError } from "@medusajs/js-sdk"
 import { cookies } from "next/headers"
+import { brettkake as kake, settBrettkake } from "./brettkake"
 import { Brett } from "./typer"
 
 // BRETTET er kundens handlekurv i ett dropp. Den ligger i Medusa, og nettleseren husker bare hvilken som er hennes,
 // i en informasjonskapsel per dropp. Reglene (hele enheter, lager, rabatt) holdes av Medusa.
 
 const HANDLE = /^[a-z0-9]+(-[a-z0-9]+)*$/
-const kake = (dropp: string) => `_bk_brett_${dropp}`
 const finnesIkke = (feil: unknown) => feil instanceof FetchError && feil.status === 404
 
 const les = async (id: string) =>
@@ -55,15 +56,10 @@ export async function settAntall(
   const nytt = async () => {
     const { brett } = await sdk.client.fetch<{ brett: Brett }>(`/store/dropp/${dropp}/brett`, {
       method: "POST",
+      headers: await getAuthHeaders(),
       cache: "no-store",
     })
-    kaker.set(kake(dropp), brett.id, {
-      maxAge: 60 * 60 * 24 * 60,
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      path: "/",
-    })
+    settBrettkake(kaker, dropp, brett.id)
     return brett.id
   }
   try {

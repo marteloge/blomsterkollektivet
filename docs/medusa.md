@@ -1,6 +1,6 @@
 # Medusa: det som er bygget, og skissen videre
 
-Status 2026-12-18: grunnmuren, plantebiblioteket, bonde, dropp og brett er bygget og kjører lokalt, og forsiden, droppsiden og plantebiblioteket er bygget i butikkfronten. Innlogging, kasse og Vipps er ikke bygget. Punkter merket *verifiser* er ikke testet.
+Status 2026-12-19: grunnmuren, plantebiblioteket, bonde, dropp, brett, innlogging og bonderollen er bygget og kjører lokalt. Forsiden, droppsiden, plantebiblioteket og kontosidene er bygget i butikkfronten. Bondens sider for å sette opp dropp, kassen og Vipps er ikke bygget. Punkter merket *verifiser* er ikke testet.
 
 ## Teknologi (landet 2026-12-18)
 
@@ -12,7 +12,7 @@ Status 2026-12-18: grunnmuren, plantebiblioteket, bonde, dropp og brett er bygge
 | Lokalt | Node 22.24 (`.nvmrc`), Postgres i Docker på port 54330 (`docker-compose.yml`) |
 | Søk | Medusas søkemodul med Postgres. Ingen egen søketjeneste |
 | Betaling | Vipps, med hver bondes egne nøkler. Ikke bygget |
-| Innlogging | E-post med passord og Google fra start (innebygd i Medusa). Passkey og Vipps må skrives selv |
+| Innlogging | E-post med passord er bygget. Google er bygget, men ikke prøvd, og slås på med nøkler. Passkey og Vipps må skrives selv |
 | Drift | Ikke valgt |
 
 Slik kjører du det: se `README.md` i roten.
@@ -127,9 +127,54 @@ Ikke bygget: kassen, betaling med Vipps, og at brettet følger kunden når hun l
 | `POST /store/brett/:id/varer` | Setter antall av én vare: `{ vare_id, antall }`. Svarer med hele brettet |
 | `POST /store/varsel` | Tar vare på en e-postadresse: `{ epost }` |
 
+### Innlogging, konto og bonderolle
+
+Bygget 2026-12-19.
+
+**Én innlogging, flere roller.** Alle som logger inn i butikken, er kunder. Bonde er ikke en egen innlogging, men en kobling mellom en kundekonto og en bonde (`src/links/bonde-kunde.ts`). Flere kontoer kan høre til samme bonde, og en konto hører til høyst én bonde. Administrator er en bruker i Medusa-admin, som før. Den samme e-postadressen og det samme passordet kan være både administrator og kunde: første gang en administrator logger inn i butikken, får hun en kundekonto.
+
+Dette avviker fra det som sto her før («bonde som egen aktørtype»). En egen aktørtype i Medusa ville gitt bonden et eget bevis på innlogging, og hun måtte logget inn to ganger for å være både kunde og bonde.
+
+| Hva | Hvordan |
+|---|---|
+| Ny konto og innlogging | E-post og passord, minst 8 tegn. Beviset ligger i en informasjonskapsel nettleseren ikke kan lese, i sju dager |
+| Google | Knappen vises når Medusa har nøkler fra Google (se `README.md` i roten). **Ikke prøvd**, for nøklene finnes ikke ennå |
+| Glemt passord | Medusa lager en engangslenke som virker i 15 minutter. Svaret er det samme enten adressen har konto eller ikke |
+| Brettet følger kunden | Et brett som lages mens hun er logget inn, er hennes. Et brett fra før innlogging blir hennes når hun logger inn. På en ny enhet hentes brettet hun sist rørte i hvert dropp. Når hun logger ut, glemmer nettleseren brettene |
+| Søke om å bli bonde | Skjema på `/konto/bli-bonde`: navnet hun selger under, navn, sted, omtale og Instagram. Adressen til bonden lages av navnet og endres aldri |
+| Godkjenning | I Medusa-admin, siden «Bønder». Godkjenn eller avvis, og styr hvilke kontoer som har tilgang til en bonde. Første gang en bonde godkjennes, får hun sitt eget lagersted |
+| Bondens side | `/bonde`, bare for kontoer som hører til en godkjent bonde. Viser droppene hennes. Alle andre sendes til søknaden eller svaret på den |
+
+Regler som er bygget inn:
+
+- En bonde som har dropp, kan ikke avvises.
+- To bønder kan ikke ha samme adresse. «Blomster i byen» er opptatt når «Blomster i Byen» finnes.
+- Etter innlogging sendes kunden bare videre til adresser i butikken, aldri til et annet nettsted.
+- Google og passord slås ikke sammen. Har adressen en konto med passord, får den som kommer fra Google, beskjed om å logge inn med passord. Ellers kunne den som først registrerte en adresse med passord, kommet inn på kontoen til den som eier adressen hos Google.
+
+Ikke løst, og må løses før noen andre slipper inn:
+
+- **Ingen e-post sendes.** Det er ikke valgt noen tjeneste. Lokalt skrives lenken for nytt passord i loggen til serveren. I drift vil «glemt passord» ikke virke før en tjeneste er koblet på.
+- **E-postadresser bekreftes ikke.** Hvem som helst kan lage konto med en adresse de ikke eier. Medusa har bekreftelse innebygd (`authVerificationsPerActor`), men den trenger e-post.
+- **Ingen sperre mot gjentatte innloggingsforsøk.** Medusa har ingen, så den må legges foran (i driftsmiljøet eller som mellomvare).
+- **Ingen e-post til den som søker** når søknaden er behandlet. Hun ser svaret på «Min side».
+- **Utlogging sletter bare informasjonskapselen.** Et bevis som er kommet på avveie, virker til det går ut.
+
+| Kall | Svar |
+|---|---|
+| `GET /store/bonde/meg` | Bonden den innloggede kontoen hører til, med droppene. Null hvis ingen |
+| `POST /store/bonde/soknad` | Søker om å bli bonde: `{ merke, navn, sted, omtale?, instagram? }` |
+| `GET /store/customers/me/brett` | Brettene kunden har liggende, ett per dropp |
+| `GET /admin/bonder` | Alle bøndene med status, dropp og kontoer med tilgang |
+| `POST /admin/bonder/:id` | Godkjenner eller avviser: `{ status }` |
+| `POST /admin/bonder/:id/medlemmer` | Gir en konto tilgang: `{ epost }`. Kontoen må finnes |
+| `DELETE /admin/bonder/:id/medlemmer/:kunde` | Tar bort tilgangen |
+
+Prøvd i nettleser 2026-12-19 med testkontoer som er slettet etterpå: ny konto, feil passord, innlogging, utlogging, glemt passord, søknad, godkjenning i admin, bondens side, og at en vanlig kunde ikke kommer inn på `/bonde`.
+
 ### Butikkfronten
 
-Blomsterkollektivets egne sider ligger i `apps/storefront/src/app/(butikk)`, med stilarket fra skissen (`src/styles/blaatrykk.css`). Sidene som fulgte med Medusas startmal, ligger i `(starter)` og har landskode i adressen (`/no/account`). De er ikke tilpasset.
+Blomsterkollektivets egne sider ligger i `apps/storefront/src/app/(butikk)`, med stilarket fra skissen (`src/styles/blaatrykk.css`). Sidene som fulgte med Medusas startmal, ligger i `(starter)` og har landskode i adressen (`/no/account`). De er ikke tilpasset og er ikke i bruk.
 
 | Adresse | Side |
 |---|---|
@@ -137,6 +182,12 @@ Blomsterkollektivets egne sider ligger i `apps/storefront/src/app/(butikk)`, med
 | `/dropp/<dropp>` | Droppsiden med hyllene, boksen med mer informasjon og brettet |
 | `/blomst` | Plantebiblioteket med søk og filtre. Ikke tegnet i skissen |
 | `/blomst/<art>/<sort>` | Oppslaget for en sort, med hvem som selger den. Ikke tegnet i skissen |
+| `/logg-inn`, `/ny-konto`, `/glemt-passord`, `/nytt-passord` | Innlogging. Ikke tegnet i skissen |
+| `/konto` | Min side: navnet, og hvor man står som bonde. Ikke tegnet i skissen |
+| `/konto/bli-bonde` | Søknaden om å bli bonde, og svaret på den. Ikke tegnet i skissen |
+| `/bonde` | Bondens side med droppene hennes. Ikke tegnet i skissen |
+
+Toppen har fått lenken «Min side». Den er den samme enten man er logget inn eller ikke: `/konto` sender videre til innloggingen. På mobil var det ikke plass til tre lenker og logoen, så der er «Min side» en figur, og logoen krymper under 420 px bredde (21,8 px på en 390 px bred telefon, mot 25 px før). Dette er ikke gjort i skissen i `design/blaatrykk/`.
 
 Skissen i `design/blaatrykk/` er fortsatt stedet å prøve ut nye ting. Det som blir bestemt der, føres over til stilarket i butikken. Lekepanelet for skrift og farger er ikke med i butikken.
 
@@ -146,20 +197,21 @@ Skjermbilder: `docs/bilder/butikk-*.png`.
 
 `src/scripts/legg-inn-testdropp.ts` legger inn Marte som bonde (Blomster i Byen) og et lite Scoop-dropp med tre sorter og én pakke. Det er til å prøve butikken med. Fristen, rabattrinnene, pakken, lageret og omtalen av bonden er funnet på. Scoop er egentlig Fjolas dropp.
 
+Testbonden har ingen konto koblet til seg. Marte kobler sin egen: logg inn i butikken, og gi så adressen tilgang til «Blomster i Byen» på siden «Bønder» i admin.
+
 ## Det som gjenstår
 
 Bestemt av Marte 2026-12-18, ikke bygget:
 
 | Del | Hva |
 |---|---|
-| Bruker og roller | Én innlogging kan være kunde, bonde og administrator. Alle er kunder. Bonde er noe man får i tillegg når man er godkjent |
-| Innlogging | E-post med passord og Google først. Passkey og Vipps må skrives selv |
-| Kunde | Medusas kundemodell: profil, adresser og bestillinger |
-| Bondens sider | Egen innlogging i butikken. Bønder skal ikke inn i Medusa-admin. Søke om dropp, sette opp dropp, velge bilder |
+| Innlogging | Passkey og Vipps må skrives selv. E-post må kobles på for glemt passord og bekreftelse av adresser |
+| Kunde | Adresser og bestillinger på «Min side». Kommer med kassen |
+| Bondens sider | Søke om dropp, sette opp dropp, velge bilder, se bestillinger. Bønder skal ikke inn i Medusa-admin |
 | Kasse og Vipps | Hver bonde har sitt eget Vipps-salgssted |
 | Søk | Semantisk søk er ønsket, men ikke startet |
 
-Marte eier plattformen. Hun og Fjola registrerer seg selv. Testbonden over er lagt inn av skript for å prøve butikken, uten innlogging.
+Marte eier plattformen. Hun og Fjola registrerer seg selv.
 
 ## Skissen fra før
 
