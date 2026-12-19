@@ -5,8 +5,27 @@ biblioteket (slekt, art og sort), ikke droppene.
 
 ## Hva det skal løse
 
+**Målet (Marte 2026-12-19): den beste opplevelsen av søk. Man skal kunne leke seg med å søke i fritekst på det man
+ønsker.** Eksemplene hennes, og hva dagens søk svarer:
+
+| Søk | I dag | Hva som mangler |
+|---|---|---|
+| rosa blomster | 6 riktige sorter | Ingenting |
+| planter i skyggen | Ingen | Søket forstår ikke at «skyggen» er lysforhold. Og lys er ikke fylt ut for noen art |
+| plnater i skyggen | Ingen | Det samme, og skrivefeilen |
+| planter i skyggen med blomster | Ingen | Det samme |
+| blomster som tåler regn | Ingen | Biblioteket vet ikke noe om regn. Det finnes ikke noe felt for det, og nesten ingen omtale |
+
+Det betyr for arkitekturen under:
+
+- **Tolken bør være en språkmodell fra start**, ikke en ordliste. En ordliste dekker ordene noen har tenkt på. Fri lek
+  med setninger, skrivefeil og sammensatte ønsker krever en modell som leser hele søket. Det krever en nøkkel, og at
+  søkene sendes til en tredjepart. Ordlisten blir reserven når modellen er nede.
+- **Søket kan ikke svare på det biblioteket ikke vet.** «Tåler regn» må stå et sted: som egenskap på sorten, eller i
+  omtale og dyrkeråd. Modellen skal finne det i våre opplysninger, ikke svare ut fra egen kunnskap.
+
 I dag finner søket en sort når man skriver navnet, serien, slekten eller en farge. Det finner ikke planter ut fra
-hva man vil med dem. Søkene under er mine eksempler. De ekte må komme fra Marte og Fjola.
+hva man vil med dem. Søkene under er mine eksempler, i tillegg til Martes.
 
 | Søk | Hva kunden mener |
 |---|---|
