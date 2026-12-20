@@ -44,7 +44,7 @@ Logger: `ssh bk-1 journalctl CONTAINER_NAME=bk-medusa-1 -n 100`.
 ## Det som gjenstår før noen kan se den
 
 1. **Marte henter passordet til admin** og legger det i Dashlane: `ssh bk-1 cat /opt/bk/admin-passord.txt`. Etterpå: `ssh bk-1 rm /opt/bk/admin-passord.txt`.
-2. **Marte lager en nøkkel til Hetzner-prosjektet** (Security, API tokens, Read & Write) og kjører `hcloud context create blomsterkollektivet`. Da setter jeg opp brannmuren: SSH fra alle, 80 og 443 bare fra Cloudflare.
+2. **Brannmuren.** Gjort 2026-12-20: `bk` hos Hetzner, fra `deploy/brannmur.json`. Ping og SSH fra alle, 80 og 443 bare fra Cloudflare. Endrer Cloudflare adressene sine, oppdateres filen og legges på med `hcloud --context blomsterkollektivet firewall replace-rules bk --rules-file deploy/brannmur.json`.
 3. **Marte i Cloudflare**, for `blomsterkollektivet.no`:
    - To A-poster med proxy på (oransje sky) til adressen til `bk-1`: `api` og `ny`.
    - SSL/TLS: «Full (strict)».
