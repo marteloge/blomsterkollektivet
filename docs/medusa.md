@@ -436,7 +436,7 @@ Ikke gjort:
 - **Ingen e-post sendes**, verken bekreftelse av adressen eller nyhetsbrev. Avmelding finnes ikke som lenke: Marte sletter adressen i admin når noen ber om det.
 - **Adressene er ikke bekreftet.** Hvem som helst kan melde på en adresse som ikke er deres.
 - **Tekstene er forslag**, også setningen om hva adressen brukes til. Den er ikke lest av noen som kan personvern.
-- **«Ta kontakt» hos bøndene på forsiden** går fortsatt til `hei@blomsterkollektivet.no`, som ikke er opprettet. «Om oss» sender bonden til søknaden i stedet.
+- **«Ta kontakt» hos bøndene på forsiden** går fortsatt til `hei@blomsterkollektivet.no`. Adressen finnes: Cloudflare sender den, og alt annet til domenet, videre til én adresse utenfor domenet (sett 2026-12-20). Marte må bekrefte at den er riktig mottaker. «Om oss» sender bonden til søknaden i stedet.
 
 ### Butikkfronten
 
