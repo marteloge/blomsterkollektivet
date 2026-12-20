@@ -37,7 +37,7 @@ Se på butikken uten at den er offentlig:
 ssh -N -L 18000:127.0.0.1:8000 -L 19000:127.0.0.1:9000 bk-1
 ```
 
-Da er butikken på http://localhost:18000 og Medusa på http://localhost:19000. Innlogging i admin virker ikke denne veien, for den krever HTTPS.
+Da er butikken på http://localhost:18000 og Medusa på http://localhost:19000. Innlogging i admin virker ikke rett gjennom tunnelen: Medusa setter bare innloggingskaken når forbindelsen er HTTPS.
 
 Logger: `ssh bk-1 journalctl CONTAINER_NAME=bk-medusa-1 -n 100`.
 
