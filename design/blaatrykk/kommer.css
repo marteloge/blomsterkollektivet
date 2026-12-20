@@ -1,0 +1,103 @@
+/* Siden «kommer» (kommer.html): det som ligger på domenet før butikken åpner. Bygger på blaatrykk.css og har bare det som er eget for denne siden.
+   Alt står under .kommer på <html>, så ingenting her treffer forsiden eller droppsiden. */
+.kommer [hidden] { display: none !important; }
+
+/* TOPPEN står stille og kan bli høyere enn skjermen når skjemaet trenger det. På forsiden er den nøyaktig ett skjermbilde og står fast mens man ruller. */
+.kommer .toppen { height: auto; min-height: max(100svh, 540px); }
+.kommer .fast { position: relative; min-height: max(100svh, 540px); }
+/* På høye skjermer står to stilker nederst i midten. Høyden deres (--rom) er plassen under teksten, og med skjemaet er teksten 660 piksler høy, ikke 490 som på forsiden. */
+.kommer .toppen .hoyt { --rom: calc((100svh - 660px) / 2 - 34px); }
+.kommer .midt .aar { display: inline-block; margin: 0 0 18px; padding: 6px 15px 7px; border-radius: 999px; background: var(--kort); font-size: 14px; font-weight: 700; color: var(--blekk); }
+.kommer .midt p { margin: 20px 0 24px; }
+/* Det lengste ordet i overskriften, «blomsterbønder», er 7,33 ganger skriftstørrelsen bredt. Skriften følger derfor spaltens bredde (cqi), så ordet aldri stikker ut i tegningene.
+   På forsiden gjør et skript det samme. På mobil er spalten bred nok, og regelen i blaatrykk.css gjelder. */
+@media (min-width: 901px) {
+  .kommer .midt > div { container-type: inline-size; }
+  .kommer .midt h1 { font-size: clamp(30px, min(13.4cqi, 8vh), 68px); }
+}
+
+/* PÅMELDINGEN: adressen, ett valg og knappen, under hverandre i den smale spalten mellom tegningene. Feltene er hvite som droppkortene. */
+.kommer .pamelding { display: grid; gap: 12px; }
+.kommer .pamelding input[type="email"], .kommer .onske textarea { width: 100%; padding: 14px 20px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font: inherit; font-size: 16px; color: inherit; }
+.kommer .pamelding input::placeholder, .kommer .onske textarea::placeholder { color: var(--dus); }
+.kommer .hvem { min-width: 0; margin: 0; padding: 0; border: 0; }
+.kommer .hvem legend { width: 100%; padding: 0 0 8px; font-size: 15px; font-weight: 600; }
+.kommer .hvem > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* Valget ser ut som to hvite piller. Den valgte får svart kant og fylt prikk. Burgunder er forbeholdt knappen. */
+.kommer .hvem label { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 11px 14px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 16px; font-weight: 600; cursor: pointer; }
+.kommer .hvem input { flex: none; appearance: none; -webkit-appearance: none; width: 16px; height: 16px; margin: 0; border: 1.5px solid var(--blekk); border-radius: 50%; cursor: pointer; }
+.kommer .hvem input:checked { background: radial-gradient(var(--blekk) 44%, transparent 50%); }
+.kommer .hvem input:focus-visible { outline: none; }
+.kommer .hvem label:has(input:checked) { border-color: var(--blekk); box-shadow: inset 0 0 0 .5px var(--blekk); }
+.kommer .hvem label:has(input:focus-visible) { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.kommer .pamelding .knapp, .kommer .onske .knapp { width: 100%; text-align: center; }
+.kommer .midt .smatt { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--dus); text-wrap: balance; }
+
+/* Etter påmeldingen: takk, og et ønske for den som har ett. */
+.kommer .takk { display: grid; gap: 16px; }
+.kommer .takk:focus { outline: none; }
+.kommer .midt .takktekst { margin: 0; font-size: 18px; color: var(--blekk); }
+.kommer .onske { display: grid; gap: 10px; }
+.kommer .onske label { font-size: 15px; font-weight: 600; }
+.kommer .onske textarea { min-height: 104px; border-radius: 20px; line-height: 1.45; text-align: left; resize: vertical; }
+.kommer .knapp.lett { background: none; color: var(--knapp); }
+.kommer .knapp.lett:hover { background: var(--knapp); color: var(--bunn); }
+
+/* DE FIRE DELENE: hvite kort som droppkortene, med en av Martes tegninger øverst i hvert. Navnene står i tekstfargen, bare seksjonsoverskriften har overskriftsfargen. */
+.kommer .alt { padding-top: 110px; padding-bottom: 30px; }
+.kommer .alt h2 { font-size: clamp(40px, 4.6vw, 66px); }
+.kommer .alt .under { max-width: 560px; margin-top: 18px; }
+.kommer .deler { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 54px; }
+.kommer .deler li { display: flex; flex-direction: column; min-width: 0; padding: 28px 24px 30px; border-radius: 28px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -24px color-mix(in srgb, var(--skygge) 36%, transparent); }
+.kommer .deler h3 { font-size: clamp(26px, 2.2vw, 34px); color: var(--blekk); }
+.kommer .deler p { margin-top: 10px; font-size: 16px; line-height: 1.5; }
+/* Tegningene står på rad nederst i ruten, som stilker i en vase. Hver <i> er én tegning, brukt som maske og fylt med trykkfargen. */
+.kommer .tegning { display: flex; align-items: flex-end; justify-content: center; height: 176px; margin-bottom: 24px; }
+.kommer .tegning i { flex: none; height: var(--h, 100%); aspect-ratio: var(--ar); background: var(--trykk); -webkit-mask: var(--motiv) no-repeat center / contain; mask: var(--motiv) no-repeat center / contain; rotate: var(--snu, 0deg); transform-origin: 50% 100%; }
+.kommer .t-plugg i { --motiv: url("../assets/blaatrykk/plugg/01.svg"); --ar: 1; --h: 112%; margin-bottom: -4%; }
+/* Tre stilker ved siden av hverandre må være lavere enn én, ellers stikker de ut av kortet. */
+.kommer .t-snitt i:nth-child(1) { --motiv: url("../assets/blaatrykk/snittblomster/pion.svg"); --ar: 539 / 891; --h: 84%; --snu: -8deg; margin-right: -14px; }
+.kommer .t-snitt i:nth-child(2) { --motiv: url("../assets/blaatrykk/snittblomster/ranunkel.svg"); --ar: 529 / 901; --h: 72%; }
+.kommer .t-snitt i:nth-child(3) { --motiv: url("../assets/blaatrykk/snittblomster/tulipan.svg"); --ar: 525 / 911; --h: 80%; --snu: 7deg; margin-left: -14px; }
+.kommer .t-selvplukk i:nth-child(1) { --motiv: url("../assets/blaatrykk/blomster/kosmos-2.svg"); --ar: 319 / 412; --h: 92%; }
+.kommer .t-selvplukk i:nth-child(2) { --motiv: url("../assets/blaatrykk/blomster/saks.svg"); --ar: 337 / 183; --h: 36%; margin-left: -6px; }
+.kommer .t-kurs i:nth-child(1) { --motiv: url("../assets/blaatrykk/blomster/blad-1.svg"); --ar: 161 / 275; --h: 62%; margin-right: -4px; }
+.kommer .t-kurs i:nth-child(2) { --motiv: url("../assets/blaatrykk/blomster/knopp.svg"); --ar: 399 / 445; }
+
+/* BØNDENE: avslutningen fra forsiden, med hva som kommer i 2027 og hva som kommer senere. */
+.kommer .plan { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 560px; margin: 2px 0 30px; text-align: left; }
+.kommer .plan div { padding: 18px 22px 20px; border-radius: 20px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 18px 36px -22px color-mix(in srgb, var(--skygge) 34%, transparent); }
+.kommer .plan dt { font-size: 14px; font-weight: 700; color: var(--dus); }
+.kommer .plan dd { margin-top: 4px; font-size: 16px; line-height: 1.45; }
+
+/* Merket som viser at dette er en skisse. Tas bort når påmeldingen er koblet til noe. */
+.skissemerke { position: fixed; left: 12px; bottom: 12px; z-index: 50; margin: 0; padding: 6px 13px 7px; border-radius: 999px; background: var(--blekk); color: var(--bunn); font-size: 12.5px; font-weight: 600; }
+
+@media (max-width: 1150px) {
+  .kommer .deler { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  /* På mobil står teksten og skjemaet øverst, og tegningene under. Høyden deres følger bredden, og plassen holdes av nederst i toppen. */
+  .kommer .fast { padding-bottom: 66vw; }
+  .kommer .toppen .venstre { height: 65.4vw; }
+  .kommer .toppen .hoyre { height: 62.8vw; }
+  .kommer .midt { padding-top: 34px; }
+  .kommer .midt p { margin: 16px 0 22px; }
+  .kommer .alt { padding-top: 70px; padding-bottom: 10px; }
+  /* Ett kort per rad, med tegningen til venstre for teksten, så de fire ikke blir fire skjermer høye. */
+  .kommer .deler { grid-template-columns: 1fr; gap: 14px; margin-top: 30px; }
+  .kommer .deler li { flex-direction: row; align-items: center; gap: 18px; padding: 20px 20px 22px; border-radius: 22px; }
+  /* Ruten til tegningen er smal her. Stilkene er lavere, og kortene med to tegninger viser bare den ene: saksen for selvplukk, knoppen for kurs. */
+  .kommer .tegning { flex: none; width: 96px; height: 104px; margin-bottom: 0; }
+  .kommer .t-snitt i:nth-child(1) { --h: 62%; }
+  .kommer .t-snitt i:nth-child(2) { --h: 54%; }
+  .kommer .t-snitt i:nth-child(3) { --h: 60%; }
+  .kommer .t-selvplukk i:nth-child(1), .kommer .t-kurs i:nth-child(1) { display: none; }
+  .kommer .t-selvplukk i:nth-child(2) { --h: 48%; margin: 0 0 22%; }
+  .kommer .t-kurs i:nth-child(2) { --h: 96%; }
+  /* Lenken i toppen er lav. Luften over og under gjør den lettere å treffe med tommelen. */
+  .kommer .hode nav a { padding: 10px 0; }
+  .kommer .deler h3 { font-size: 26px; }
+  .kommer .deler p { margin-top: 6px; font-size: 15.5px; }
+  .kommer .plan { grid-template-columns: 1fr; }
+}

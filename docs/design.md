@@ -623,6 +623,48 @@ Nede til venstre på siden ligger et panel, «Skrift og farger» (`design/blaatr
 - **Overskriften i toppen krymper** hvis det lengste ordet er for bredt for spalten mellom tegningene. Med Gloock blir den 53 piksler på en skjerm som er 1505 bred.
 - Valgene lagres i nettleseren. «Kopier valgene» gir en tekst som kan limes inn i samtalen.
 
+## Kommer: siden før butikken åpner
+
+2026-12-20. Marte vil ha en side på `blomsterkollektivet.no` før butikken åpner. I dag ligger en skisse av en floristtjeneste der («Knopp»), som ikke skal bygges.
+
+![Siden «kommer»](bilder/skisse-kommer.png)
+
+Skissen er `design/blaatrykk/kommer.html`, med eget stilark i `kommer.css` oppå `blaatrykk.css`. Se den på `http://127.0.0.1:4173/blaatrykk/kommer.html`.
+
+Det Marte ba om:
+
+| Ønske | Løst slik |
+|---|---|
+| Fange flest mulig på e-postlisten | Påmeldingen står i toppen, midt mellom tegningene, med ett felt, ett valg og én knapp. Knappen hos bøndene nederst fører tilbake dit |
+| Vite om blomster er jobb eller hobby | Ett valg i påmeldingen: «Jobb» eller «Hobby». Det må velges |
+| Love alle delene, i løpet av 2027, uten dato | «Kommer i 2027» over overskriften. Fire kort: pluggplanter, snittblomster, selvplukk og kurs |
+| Selge at her får du alt | Overskriften «Alt av blomster fra blomsterbønder», og seksjonen «Alt på ett sted» |
+| Kontaktskjema eller ønsker | Etter påmeldingen kommer ett felt: «Er det noe du ønsker deg?» Det er valgfritt |
+| Egen nettside for bonden, og betaling og frakt av snitt, ligger lenger fram | Står under «Senere» i seksjonen for bønder, uten årstall |
+
+![Etter påmeldingen](bilder/skisse-kommer-takk.png)
+
+Mine valg:
+
+- **Samme topp som forsiden**, med Martes tegninger på hver side. Her står den stille: tegningene faller ikke ut når man ruller, og toppen kan bli høyere enn skjermen når skjemaet trenger plassen.
+- **Ønsket kommer etter påmeldingen, ikke i samme skjema.** Hvert felt til koster påmeldinger. Den som har meldt seg på, er mest villig til å skrive noe.
+- **Overskriften følger bredden på spalten**, så «blomsterbønder» aldri stikker ut i tegningene. På forsiden gjør et skript det samme.
+- **Tegningene i de fire kortene er Martes**: pluggen, tre snittblomster, kosmos med saksen, og knoppen. Ingen nye bilder.
+- **Valget er to hvite piller** med svart kant og prikk når de er valgt. Burgunder er bare på knappen.
+- **Et svart merke nede til venstre** sier at dette er en skisse og at påmeldingen ikke lagres. Det tas bort når skjemaet er koblet til noe.
+
+![Mobil](bilder/skisse-kommer-mobil.png)
+
+Sjekket i Chrome på 1440 × 900, 1440 × 700, 1100 × 800, 1000 × 900, 920 × 1100, 1280 × 1100, 1920 × 1080, 2560 × 1300, 390 × 844, 375 × 667 og 360 × 740: ingen rulling sidelengs, overskriften holder seg i spalten, og ingen tegning ligger over skjemaet. Skjemaet er prøvd med mus og tastatur: tomt felt, ugyldig adresse og manglende valg stopper, og siden ruller ikke når takken kommer. Med «mindre bevegelse» slått på er alt synlig uten inntoning.
+
+Ikke gjort:
+
+- **Ingenting lagres.** Skjemaet er ikke koblet til noe. Det må bestemmes hvor adressene skal ligge og hvor siden skal kjøre.
+- **Tekstene er forslag**, også de fire setningene om hva som kommer. Setningen om selvplukk sier at bonden legger ut tider og at man melder seg på. Det er min tolkning av «eventsystem».
+- **Meldingene når et felt mangler** er nettleserens egne, på nettleserens språk.
+- **`hei@blomsterkollektivet.no` står nederst** og er ikke opprettet.
+- **Setningen om hva adressen brukes til** er ikke lest av noen som kan personvern.
+
 ## Må bestemmes
 
 - Font. Marte er ikke fornøyd med Allo, se runde 6. Fargene fra runde 5 står

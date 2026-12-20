@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="nb" class="kommer">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blomsterkollektivet: alt av blomster fra blomsterbønder</title>
+<meta name="description" content="Pluggplanter, snittblomster, selvplukk og kurs fra blomsterbønder, samlet på ett sted. Kommer i løpet av 2027. Meld deg på, så sier vi fra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="kommer.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<!-- Siden som ligger på domenet før butikken åpner, se docs/design.md «Kommer».
+     Marte 2026-12-20: samle flest mulig e-postadresser, vite om blomster er jobb eller hobby for den som melder seg på,
+     love alle fire delene i løpet av 2027 uten dato, og åpne for ønsker.
+     Samme uttrykk som forsiden (index.html): tegningene, skriftene og fargene er hennes. Toppen står stille her, den faller ikke ut når man ruller.
+     Tekstene er forslag. Ingenting sendes eller lagres i skissen. -->
+<div class="toppen" id="toppen">
+<div class="fast">
+  <div class="lag" aria-hidden="true">
+    <div class="stykke venstre"><span class="blomst b-blad-1"></span><span class="blomst b-kosmos"></span><span class="blomst b-blad-2"></span><span class="blomst b-knopp"></span><span class="blomst b-skabiosa"></span></div>
+    <div class="stykke topp"><span class="blomst b-erteblomst"></span></div>
+    <div class="stykke hoyre"><span class="blomst b-revebjelle"></span><span class="blomst b-valmue"></span><span class="blomst b-kosmos-2"></span><span class="blomst b-saks"></span></div>
+    <div class="stykke hoyt">
+      <span class="blomst b-georgine-hode"></span><span class="blomst b-ranunkel"></span><span class="blomst b-tulipan"></span>
+      <span class="blomst b-pion feltet"></span><span class="blomst b-ranunkel-hode feltet"></span><span class="blomst b-aster-hode svaert"></span>
+    </div>
+  </div>
+  <header class="hode">
+    <a class="logo" href="#">Blomsterkollektivet</a>
+    <nav>
+      <a href="#alt">Hva kommer</a>
+      <a href="#bonder">For bønder</a>
+    </nav>
+  </header>
+  <section class="midt">
+    <div>
+      <p class="aar">Kommer i 2027</p>
+      <h1>Alt av blomster fra blomsterbønder</h1>
+      <p>Pluggplanter, snittblomster, selvplukk og kurs på ett sted. Meld deg på, så sier vi fra når det åpner.</p>
+
+      <!-- Trinn 1: adressen og ett valg. Jo færre felt, jo flere melder seg på. -->
+      <form class="pamelding" id="pamelding" method="post">
+        <input type="email" name="epost" required placeholder="E-postadressen din" aria-label="E-postadresse" autocomplete="email">
+        <fieldset class="hvem">
+          <legend>Er blomster jobb eller hobby for deg?</legend>
+          <div>
+            <label><input type="radio" name="hvem" value="jobb" required><span>Jobb</span></label>
+            <label><input type="radio" name="hvem" value="hobby"><span>Hobby</span></label>
+          </div>
+        </fieldset>
+        <button class="knapp">Si fra til meg</button>
+        <p class="smatt">Vi bruker adressen til å si fra når noe åpner. Du kan melde deg av når du vil.</p>
+      </form>
+
+      <!-- Trinn 2 kommer etter påmeldingen: et ønske, for den som har ett. -->
+      <div class="takk" id="takk" role="status" tabindex="-1" hidden>
+        <p class="takktekst"><b>Takk.</b> Vi sier fra når noe åpner.</p>
+        <form class="onske" id="onske" method="post">
+          <label for="onsketekst">Er det noe du ønsker deg?</label>
+          <textarea id="onsketekst" name="onske" rows="3" maxlength="1000" required placeholder="For eksempel en blomst du savner, eller noe du lurer på"></textarea>
+          <button class="knapp lett">Send ønsket</button>
+        </form>
+        <p class="takktekst" id="onsketakk" hidden>Takk for ønsket. Vi leser alt.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<main>
+  <section class="alt bredde" id="alt">
+    <h2 data-vis>Alt på ett sted</h2>
+    <p class="under" data-vis style="--i:1">Blomsterbøndene selger selv, under sitt eget navn. Alt kommer i løpet av 2027.</p>
+    <ul class="deler">
+      <li data-vis style="--i:0">
+        <span class="tegning t-plugg" aria-hidden="true"><i></i></span>
+        <div>
+          <h3>Pluggplanter</h3>
+          <p>Unge planter med egen rotklump, klare til å plantes ut. Du bestiller i et dropp og får dem i posten.</p>
+        </div>
+      </li>
+      <li data-vis style="--i:1">
+        <span class="tegning t-snitt" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div>
+          <h3>Snittblomster</h3>
+          <p>Blomster i sesong, dyrket av bonden som selger dem.</p>
+        </div>
+      </li>
+      <li data-vis style="--i:2">
+        <span class="tegning t-selvplukk" aria-hidden="true"><i></i><i></i></span>
+        <div>
+          <h3>Selvplukk</h3>
+          <p>Plukk buketten selv ute på åkeren. Bonden legger ut tidene, og du melder deg på.</p>
+        </div>
+      </li>
+      <li data-vis style="--i:3">
+        <span class="tegning t-kurs" aria-hidden="true"><i></i><i></i></span>
+        <div>
+          <h3>Kurs</h3>
+          <p>Lær av dem som dyrker blomstene.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<div class="slutt" id="slutt">
+  <!-- Samme blomstereng som nederst på forsiden. -->
+  <div class="eng" aria-hidden="true">
+    <span class="blomst b-lovemunn" style="--x:1%;--h:100%;--ar:52/150;--xm:1%;--hm:100%;--i:0"></span>
+    <span class="blomst b-revebjelle bred speil" style="--x:10.5%;--h:72%;--ar:74/150;--i:1"></span>
+    <span class="blomst b-kosmos" style="--x:20%;--h:50%;--ar:110/150;--xm:19%;--hm:62%;--i:2"></span>
+    <span class="blomst b-skabiosa" style="--x:30.5%;--h:30%;--ar:152/150;--xm:42%;--hm:30%;--i:3"></span>
+    <span class="blomst b-valmue h speil" style="--x:1%;--h:84%;--ar:98/150;--xm:1%;--hm:78%;--i:0"></span>
+    <span class="blomst b-kosmos-2 h" style="--x:17.5%;--h:50%;--ar:116/150;--xm:26%;--hm:40%;--i:1"></span>
+    <span class="blomst b-matrem h bred speil" style="--x:29.5%;--h:28%;--ar:158/150;--i:2"></span>
+  </div>
+  <div data-overgang>
+    <section class="bredde tekst" id="bonder">
+      <h2 data-vis>Driver du med blomster?</h2>
+      <p data-vis style="--i:1">Blomsterkollektivet er laget for flere enn oss. Du selger under ditt eget navn, og kundene finner alt på ett sted.</p>
+      <dl class="plan" data-vis style="--i:2">
+        <div><dt>I 2027</dt><dd>Salg av pluggplanter, snittblomster, selvplukk og kurs.</dd></div>
+        <div><dt>Senere</dt><dd>Egen nettside gjennom Blomsterkollektivet, og hjelp med betaling og frakt av snittblomster.</dd></div>
+      </dl>
+      <!-- Går til påmeldingen i toppen med «Jobb» valgt. -->
+      <a class="knapp" href="#toppen" data-hvem="jobb" data-vis style="--i:3">Si fra til meg</a>
+    </section>
+    <footer class="bunn">
+      <span class="logo">Blomsterkollektivet</span>
+      <a href="mailto:hei@blomsterkollektivet.no">hei@blomsterkollektivet.no</a>
+    </footer>
+  </div>
+</div>
+
+<p class="skissemerke">Skisse. Påmeldingen lagres ikke.</p>
+
+<script>
+{
+  const ser = new IntersectionObserver(treff => treff.forEach(t => { if (t.isIntersecting) { t.target.classList.add("inne"); ser.unobserve(t.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll("[data-vis], #slutt").forEach(e => ser.observe(e));
+
+  const skjema = document.getElementById("pamelding"), takk = document.getElementById("takk"), onske = document.getElementById("onske");
+
+  // Ingenting sendes noe sted i skissen. Nettleseren har kontrollert feltene før disse kjører.
+  // Takken står der skjemaet sto, så siden skal ikke rulle. Fokus flyttes dit, så den som bruker skjermleser eller tastatur, ikke blir stående i et felt som er borte.
+  skjema.onsubmit = e => { e.preventDefault(); skjema.hidden = true; takk.hidden = false; takk.focus({ preventScroll: true }); };
+  onske.onsubmit = e => { e.preventDefault(); onske.hidden = true; document.getElementById("onsketakk").hidden = false; takk.focus({ preventScroll: true }); };
+
+  // Knappen hos bøndene: opp til påmeldingen, med «Jobb» valgt og markøren i e-postfeltet.
+  document.querySelectorAll("[data-hvem]").forEach(a => a.onclick = e => {
+    e.preventDefault();
+    scrollTo({ top: 0 });
+    if (skjema.hidden) return;
+    skjema.elements.hvem.value = a.dataset.hvem;
+    skjema.elements.epost.focus({ preventScroll: true });
+  });
+}
+</script>
+</body>
+</html>

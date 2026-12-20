@@ -63,12 +63,14 @@ Dette stopper kassen, og kan ikke løses i koden.
 1. **Vipps.** Testnøkler for et salgssted, og svar fra Vipps på om beløpet kan trekkes ved bestilling når varen sendes flere måneder senere. Se [betaling.md](betaling.md).
 2. **Hvem selger Scoop?** [forste-versjon.md](forste-versjon.md) sier Fjola. Testdroppet står under Marte.
 3. **Merverdiavgift.** Er Fjola registrert?
-4. **Frakt.** Hvem frakter levende planter, hvor i landet, og til hvilken pris?
+4. **Frakt.** Hvem frakter levende planter, hvor i landet, og til hvilken pris? Marte har snakket med Bring (2026-12-20). Hva de ble enige om, er ikke ført her.
 5. **E-post.** Koden er satt opp for Resend. Det trengs en konto, en nøkkel og DNS-oppføringer på `blomsterkollektivet.no`. Pris og grenser er ikke sjekket, og en annen tjeneste kan velges: det er én liten fil å bytte. Skal `hei@blomsterkollektivet.no` være avsenderen? Adressen står i bunnen av sidene og er ikke opprettet.
 6. **Drift.** Hvor skal det kjøre? Medusa Cloud er det enkleste og har søket som trengs for semantisk søk. Egen tjener er mer arbeid og gir mer kontroll. Prisene er ikke sammenlignet.
 7. **Vilkår, angrerett og personvern.** Tekstene må skrives, helst lest av noen som kan forbrukerkjøp.
 8. **Danziger.** Tillatelse til å selge Scoop videre til privatkunder og til å bruke bildene.
 9. **Adressen til bonden.** Skal gateadressen vises på bondens side? Den lagres, men vises ikke nå, fordi den for mange er hjemmeadressen.
+10. **Domenet.** `blomsterkollektivet.no` viser i dag en skisse Marte har laget av en floristtjeneste («Finn din florist», på undersidene kalt «Knopp»). Det finnes ingen tjeneste bak, så siden kan byttes ut. Den lover tilbud fra tre florister innen 48 timer og har et påmeldingsskjema, og bør derfor ikke bli liggende under navnet. `lokaleblomster.no` er også Martes og står parkert.
+11. **Siden «kommer».** Tegnet 2026-12-20 som skisse (`design/blaatrykk/kommer.html`, se [design.md](design.md)): påmelding med valget jobb eller hobby, de fire delene som kommer i 2027, og en seksjon for bønder. Skissen lagrer ingenting. Før den kan legges ut, må det bestemmes hvor adressene skal lagres, hvor siden skal kjøre, og tekstene må godkjennes. E-postlisten må kunne lagre valget og ønsket, be om bekreftelse av adressen og ha avmelding.
 
 ## Designet
 
