@@ -5,7 +5,11 @@ api.blomsterkollektivet.no {
 	reverse_proxy medusa:9000
 }
 
-# Butikken prøves her til Marte sier bytt. Da legges blomsterkollektivet.no og www til (docs/drift.md).
-ny.blomsterkollektivet.no {
+blomsterkollektivet.no {
 	reverse_proxy butikk:8000
+}
+
+# Én adresse for butikken, så søkemotorer ikke ser to utgaver.
+www.blomsterkollektivet.no {
+	redir https://blomsterkollektivet.no{uri} permanent
 }

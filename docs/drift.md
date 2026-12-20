@@ -1,6 +1,6 @@
 # Drift
 
-Status 2026-12-20. Butikken og Medusa kjører på tjeneren `bk-1` hos Hetzner, i Martes eget prosjekt `blomsterkollektivet`. Butikken ligger på `https://ny.blomsterkollektivet.no` og admin på `https://api.blomsterkollektivet.no/app`. Hoveddomenet viser fortsatt skissen hos Vercel.
+Status 2026-12-20. Butikken og Medusa kjører på tjeneren `bk-1` hos Hetzner, i Martes eget prosjekt `blomsterkollektivet`. Butikken ligger på `https://blomsterkollektivet.no` og admin på `https://api.blomsterkollektivet.no/app`. `www` sender videre til adressen uten.
 
 ## Slik står det nå
 
@@ -51,7 +51,9 @@ Logger: `ssh bk-1 journalctl CONTAINER_NAME=bk-medusa-1 -n 100`.
    - «Always Use HTTPS» er av og må forbli av. Ellers får ikke Caddy fornyet sertifikatet.
    - «Bot Fight Mode» er av og må forbli av. Ellers kan varsler fra Vipps bli stoppet senere.
 4. **Caddy.** Gjort 2026-12-20: startet med `COMPOSE_PROFILES=ute` i `.env` på tjeneren, og sertifikatene for `api` og `ny` kom på første forsøk.
-5. **Bytte:** når Marte sier fra, legges `blomsterkollektivet.no` og `www` inn i `deploy/Caddyfile`, `STOREFRONT_URL` byttes i `.env`, og butikken legges ut på nytt. Marte peker rot og `www` til `bk-1`. Skissen som ligger på domenet i dag, forsvinner da.
+5. **Bytte til hoveddomenet.** Gjort 2026-12-20: rotdomenet og `www` peker til `bk-1`, og prøveadressen `ny` er fjernet. Skissen ligger fortsatt hos Vercel, men ingen adresse viser den. Vil vi tilbake, settes A-postene for rotdomenet og `www` til `216.198.79.1` og `216.198.79.65` igjen.
+
+Bytter butikken adresse senere, må tre ting følge med: `deploy/Caddyfile`, `STOREFRONT_URL` i `.env` på tjeneren, og en ny utlegging, for adressen bygges inn i butikken. Pek DNS til tjeneren rett før Caddy startes på nytt. Caddy får ikke sertifikat før adressen peker hit, og gir seg en stund etter noen mislykkede forsøk.
 
 ## Utsatt med vilje
 
@@ -67,7 +69,7 @@ Marte ba om at ingenting skulle være overkill. Dette er kuttet nå, med når de
 | E-post (Resend) | Ingen e-post sendes. Glemt passord virker ikke | Før kontoer betyr noe, senest med kassen |
 | Egen side for «fant ikke» | Next sin egen, på engelsk | Sammen med kassen |
 
-`ny.blomsterkollektivet.no` er bare til å prøve på. Søkemotorer kan finne den mens den finnes.
+Jokerposten `*` i Cloudflare peker fortsatt til Vercel. Adresser som ikke finnes, svarer derfor med en feilside fra Cloudflare (526). Den kan slettes når Vercel-prosjektet ikke skal brukes mer.
 
 ## Hva vi tok fra Håkons oppsett
 

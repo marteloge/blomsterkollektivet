@@ -28,7 +28,8 @@ BUTIKK=$(les STOREFRONT_URL)
 MEDUSA=$(les MEDUSA_BACKEND_URL)
 [ -n "$BUTIKK" ] && [ -n "$MEDUSA" ] || { echo "Fant ikke adressene i $MAPPE/.env. Kjør deploy/oppsett.sh først." >&2; exit 1; }
 
-rsync -a deploy/compose.yml deploy/Caddyfile deploy/backup.sh "$TJENER:$MAPPE/"
+# Caddy leser Caddyfile bare ved oppstart, så den startes på nytt til slutt hvis filen er endret.
+NY_CADDYFILE=$(rsync -ai deploy/compose.yml deploy/Caddyfile deploy/backup.sh "$TJENER:$MAPPE/" | grep -c 'Caddyfile$' || true)
 
 docker build --platform linux/arm64 -f deploy/medusa.Dockerfile --build-arg STOREFRONT_URL="$BUTIKK" -t bk-medusa .
 send bk-medusa
@@ -44,4 +45,8 @@ docker build --platform linux/arm64 -f deploy/butikk.Dockerfile \
   --build-arg NEXT_PUBLIC_BASE_URL="$BUTIKK" \
   -t bk-butikk .
 send bk-butikk
-ssh "$TJENER" "cd $MAPPE && docker compose up -d --wait --remove-orphans && docker image prune -f >/dev/null && docker compose ps --format 'table {{.Service}}\t{{.Status}}'"
+ssh "$TJENER" "cd $MAPPE && docker compose up -d --wait --remove-orphans && docker image prune -f >/dev/null"
+if [ "$NY_CADDYFILE" -gt 0 ]; then
+  ssh "$TJENER" "cd $MAPPE && docker compose restart caddy"
+fi
+ssh "$TJENER" "cd $MAPPE && docker compose ps --format 'table {{.Service}}\t{{.Status}}'"

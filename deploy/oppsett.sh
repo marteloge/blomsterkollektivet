@@ -39,7 +39,7 @@ POSTGRES_PASSWORD=$(openssl rand -hex 24)
 JWT_SECRET=$(openssl rand -hex 32)
 COOKIE_SECRET=$(openssl rand -hex 32)
 # Adressene utenfra. Butikken bygges med dem (deploy/legg-ut.sh), så et bytte krever ny utlegging.
-STOREFRONT_URL=https://ny.blomsterkollektivet.no
+STOREFRONT_URL=https://blomsterkollektivet.no
 MEDUSA_BACKEND_URL=https://api.blomsterkollektivet.no
 # Fjern # når domenet peker hit. Da starter Caddy.
 # COMPOSE_PROFILES=ute
