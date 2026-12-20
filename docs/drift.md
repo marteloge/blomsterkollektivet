@@ -19,7 +19,7 @@ Til sammen brukte tjeneren 940 MB av 3 796 MB rett etter oppstart uten Caddy, og
 - **Filene** ligger i `deploy/`. På tjeneren ligger de i `/opt/bk`, sammen med `.env`.
 - **Hemmelighetene** (passordet til databasen og nøklene til Medusa) ble laget på tjeneren av `deploy/oppsett.sh`. De finnes bare der og er aldri skrevet ut.
 - **Databasen** startet tom. Den har regionen Norge, butikken og plantebiblioteket med de 13 Scoop-sortene. Ingen dropp, ingen bønder, ingen kunder.
-- **Administrator:** Marte. Passordet ble laget på tjeneren og ligger i `/opt/bk/admin-passord.txt` til hun har hentet det.
+- **Administrator:** Marte. Passordet ble laget på tjeneren, og bare hun har det. Uten e-post virker ikke «glemt passord», så et nytt må i så fall lages på tjeneren.
 - **Nattlig kopi** kl. 02.30 av databasen og bildene til `/opt/bk/backup`, sju dager tilbake (`deploy/backup.sh`). Gjenoppretting er prøvd én gang i en kastedatabase.
 - **Etter omstart** av tjeneren kommer alt opp av seg selv. Prøvd.
 
@@ -43,7 +43,7 @@ Logger: `ssh bk-1 journalctl CONTAINER_NAME=bk-medusa-1 -n 100`.
 
 ## Veien til hoveddomenet
 
-1. **Marte henter passordet til admin** og legger det i Dashlane: `ssh bk-1 cat /opt/bk/admin-passord.txt`. Etterpå: `ssh bk-1 rm /opt/bk/admin-passord.txt`.
+1. **Passordet til admin.** Gjort 2026-12-20: Marte har hentet det, og filen på tjeneren er slettet.
 2. **Brannmuren.** Gjort 2026-12-20: `bk` hos Hetzner, fra `deploy/brannmur.json`. Ping og SSH fra alle, 80 og 443 bare fra Cloudflare. Endrer Cloudflare adressene sine, oppdateres filen og legges på med `hcloud --context blomsterkollektivet firewall replace-rules bk --rules-file deploy/brannmur.json`.
 3. **Cloudflare**, for `blomsterkollektivet.no`. Gjort 2026-12-20:
    - To A-poster med proxy på (oransje sky) til adressen til `bk-1`: `api` og `ny`. De går foran jokerposten (`*`), som peker til Vercel.
