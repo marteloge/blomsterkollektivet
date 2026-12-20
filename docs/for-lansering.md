@@ -71,7 +71,7 @@ Dette stopper kassen, og kan ikke løses i koden.
 9. **Adressen til bonden.** Skal gateadressen vises på bondens side? Den lagres, men vises ikke nå, fordi den for mange er hjemmeadressen.
 10. **Domenet.** `blomsterkollektivet.no` viser i dag en skisse Marte har laget av en floristtjeneste («Finn din florist», på undersidene kalt «Knopp»). Det finnes ingen tjeneste bak, så siden kan byttes ut. Den lover tilbud fra tre florister innen 48 timer og har et påmeldingsskjema, og bør derfor ikke bli liggende under navnet. `lokaleblomster.no` er også Martes og står parkert.
 11. **Nyhetsbrevet.** Bygget 2026-12-20 i butikken, ikke som egen kommer-side: påmelding nederst på forsiden med valget jobb eller hobby, de fire delene som kommer i 2027, og siden «Om oss». Adressene lagres i Medusa og ses på siden «Påmeldinger» i admin. Det som mangler før noen får e-post: en tjeneste som sender, bekreftelse av adressen og en lenke for avmelding. Tekstene må godkjennes.
-12. **Tjeneren.** Marte vil ha hele butikken ut på `nl-1` hos Hetzner, ved siden av det som kjører der. Jeg kommer ikke inn med SSH: tjeneren er satt opp med en nøkkel som heter `hakon`, og nøklene på Martes maskin godtas ikke. Den som har tilgang, må legge inn en nøkkel. Tjeneren har 2 kjerner og 4 GB, og om butikken får plass, er ikke sett.
+12. **Tjeneren.** Marte setter opp en egen tjener hos Hetzner i et eget prosjekt (`blomsterkollektivet`), med daglig backup. Planen om `nl-1` er lagt bort. Tjeneren må lages med en SSH-nøkkel fra Martes maskin, ellers kommer jeg ikke inn. Det som gjenstår etterpå: brannmur, Docker, Dockerfile for Medusa og butikken, hemmeligheter, nattlig kopi av databasen, og at domenet pekes dit i Cloudflare.
 
 ## Designet
 
