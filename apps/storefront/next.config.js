@@ -1,3 +1,4 @@
+const path = require("path")
 const checkEnvVariables = require("./check-env-variables")
 
 checkEnvVariables()
@@ -13,12 +14,12 @@ const S3_PATHNAME = process.env.MEDUSA_CLOUD_S3_PATHNAME
  */
 const nextConfig = {
   reactStrictMode: true,
+  // Bildet på tjeneren får bare filene butikken trenger for å kjøre (deploy/butikk.Dockerfile).
+  // Pakkene ligger i roten av repoet, så sporingen må starte der.
+  output: "standalone",
+  outputFileTracingRoot: path.join(__dirname, "../.."),
   async headers() {
     return [
-      {
-        source: "/:path*",
-        headers: [{ key: "Link", value: '</.well-known/ucp>; rel="ucp"' }],
-      },
       {
         source: "/:countryCode/products/:handle",
         headers: [{ key: "Vary", value: "Accept" }],

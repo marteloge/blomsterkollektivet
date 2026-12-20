@@ -1,8 +1,77 @@
 # Drift
 
-Status 2026-12-20. Ingenting er satt i drift. Marte har laget tjeneren `bk-1` hos Hetzner i et eget prosjekt, `blomsterkollektivet`, med daglig backup. Jeg har ikke vært inne på den ennå.
+Status 2026-12-20. Butikken og Medusa kjører på tjeneren `bk-1` hos Hetzner, i Martes eget prosjekt `blomsterkollektivet`. Ingen adresse peker dit ennå, og utenfra er bare SSH åpent.
 
-Marte ba meg sette meg inn i hvordan Håkon har satt opp sine to prosjekter, og vurdere hva vi også vil ha. Det ene er en nettbutikk på Medusa, altså samme grunnmur som vår. Det andre er et større system med egne krav. Notatet sier hva vi tar med, hva vi lar ligge, og hvorfor. Detaljer om hans tjenere står ikke her, for dette repoet er offentlig.
+## Slik står det nå
+
+`bk-1` har Ubuntu 26.04 på Arm, 2 kjerner, 3,8 GB minne og 38 GB disk. Hetzner tar daglig kopi av disken, og sikkerhetsoppdateringer går av seg selv.
+
+| Tjeneste | Hva | Minne målt |
+|---|---|---|
+| `postgres` | Databasen | 47 MB |
+| `redis` | Hendelser, arbeidsflyt og admin-økter | 6 MB |
+| `medusa` | Medusa med admin, én prosess | 240 MB |
+| `butikk` | Butikken (Next) | 60 MB |
+| `caddy` | Sertifikat og innkommende trafikk. Starter først når domenet peker hit | ikke startet |
+
+Til sammen brukte tjeneren 940 MB av 3 796 MB rett etter oppstart, uten besøkende.
+
+- **Filene** ligger i `deploy/`. På tjeneren ligger de i `/opt/bk`, sammen med `.env`.
+- **Hemmelighetene** (passordet til databasen og nøklene til Medusa) ble laget på tjeneren av `deploy/oppsett.sh`. De finnes bare der og er aldri skrevet ut.
+- **Databasen** startet tom. Den har regionen Norge, butikken og plantebiblioteket med de 13 Scoop-sortene. Ingen dropp, ingen bønder, ingen kunder.
+- **Administrator:** Marte. Passordet ble laget på tjeneren og ligger i `/opt/bk/admin-passord.txt` til hun har hentet det.
+- **Nattlig kopi** kl. 02.30 av databasen og bildene til `/opt/bk/backup`, sju dager tilbake (`deploy/backup.sh`). Gjenoppretting er prøvd én gang i en kastedatabase.
+- **Etter omstart** av tjeneren kommer alt opp av seg selv. Prøvd.
+
+## Legge ut en ny utgave
+
+```
+deploy/legg-ut.sh
+```
+
+Skriptet bygger de to bildene på Mac-en, sender dem bare hvis de er nye, og starter tjenestene. Første gang tok det tre minutter. Medusa migrerer databasen selv ved oppstart. Skriptet forutsetter verten `bk-1` i `~/.ssh/config`, og at Docker kjører på Mac-en.
+
+Se på butikken uten at den er offentlig:
+
+```
+ssh -N -L 18000:127.0.0.1:8000 -L 19000:127.0.0.1:9000 bk-1
+```
+
+Da er butikken på http://localhost:18000 og Medusa på http://localhost:19000. Innlogging i admin virker ikke denne veien, for den krever HTTPS.
+
+Logger: `ssh bk-1 journalctl CONTAINER_NAME=bk-medusa-1 -n 100`.
+
+## Det som gjenstår før noen kan se den
+
+1. **Marte henter passordet til admin** og legger det i Dashlane: `ssh bk-1 cat /opt/bk/admin-passord.txt`. Etterpå: `ssh bk-1 rm /opt/bk/admin-passord.txt`.
+2. **Marte lager en nøkkel til Hetzner-prosjektet** (Security, API tokens, Read & Write) og kjører `hcloud context create blomsterkollektivet`. Da setter jeg opp brannmuren: SSH fra alle, 80 og 443 bare fra Cloudflare.
+3. **Marte i Cloudflare**, for `blomsterkollektivet.no`:
+   - To A-poster med proxy på (oransje sky) til adressen til `bk-1`: `api` og `ny`.
+   - SSL/TLS: «Full (strict)».
+   - «Always Use HTTPS» av. Ellers får ikke Caddy fornyet sertifikatet.
+   - «Bot Fight Mode» av. Ellers kan varsler fra Vipps bli stoppet senere.
+4. **Jeg starter Caddy** (`COMPOSE_PROFILES=ute` i `.env` på tjeneren) og prøver butikken og admin på de ekte adressene.
+5. **Bytte:** når Marte sier fra, legges `blomsterkollektivet.no` og `www` inn i `deploy/Caddyfile`, `STOREFRONT_URL` byttes i `.env`, og butikken legges ut på nytt. Marte peker rot og `www` til `bk-1`. Skissen som ligger på domenet i dag, forsvinner da.
+
+## Utsatt med vilje
+
+Marte ba om at ingenting skulle være overkill. Dette er kuttet nå, med når det bør inn:
+
+| Hva | Taket i dag | Tas inn når |
+|---|---|---|
+| Kopi av backupen utenfor Hetzner (Cloudflare R2) | Kopiene ligger på samme disk og samme konto som tjeneren | Før første ordre |
+| Varsel når backupen feiler | Ingen får beskjed | Sammen med R2 |
+| Egen arbeiderprosess for Medusa | Én prosess gjør alt. En tung jobb kan gjøre butikken treg | Når det finnes tunge jobber, for eksempel utsending av e-post til mange |
+| Turnstile på nyhetsbrevet og grense for antall forsøk | Bare et skjult felt mot roboter | Når det kommer søppel, eller før kassen |
+| Cloudflare Access foran admin | Innloggingen til admin er åpen for alle som finner adressen | Når det finnes ordre og kundedata |
+| E-post (Resend) | Ingen e-post sendes. Glemt passord virker ikke | Før kontoer betyr noe, senest med kassen |
+| Egen side for «fant ikke» | Next sin egen, på engelsk | Sammen med kassen |
+
+`ny.blomsterkollektivet.no` er bare til å prøve på. Søkemotorer kan finne den mens den finnes.
+
+## Hva vi tok fra Håkons oppsett
+
+Marte ba meg sette meg inn i hvordan Håkon har satt opp sine to prosjekter, og vurdere hva vi også vil ha. Hun eier begge sammen med ham, så vi kan bruke koden derfra. Det ene er en nettbutikk på Medusa, altså samme grunnmur som vår. Det andre er et større system med egne krav. Notatet sier hva vi tar med, hva vi lar ligge, og hvorfor. Detaljer om hans tjenere står ikke her, for dette repoet er offentlig.
 
 ## Det vi tar fra nettbutikken hans
 
@@ -11,19 +80,19 @@ Den kjører Medusa på en tjener av samme type som vår minste (2 kjerner, 4 GB)
 | Del | Slik gjør han det | Hvorfor | Hos oss |
 |---|---|---|---|
 | Bygging | Bildene bygges på Mac-en, som har samme prosessortype som tjeneren, og sendes over. Tjeneren bygger ingenting | Byggingen er det som trenger minne | Samme. Da holder 4 GB |
-| Tjenester | Docker Compose: Postgres, Redis, en engangsjobb som migrerer, Medusa som server, Medusa som arbeider, og Caddy | Hendelser og jobber går i arbeideren, så en tung jobb ikke stopper kassen | Samme, pluss butikken (Next) som egen tjeneste |
-| Medusa i drift | Hendelser, arbeidsflyt og låser i Redis. Server og arbeider er skilt med `MEDUSA_WORKER_MODE` | Uten Redis ligger hendelsene i minnet og går tapt ved omstart | Må inn i `medusa-config.ts`. I dag ligger alt i minnet |
+| Tjenester | Docker Compose: Postgres, Redis, en engangsjobb som migrerer, Medusa som server, Medusa som arbeider, og Caddy | Hendelser og jobber går i arbeideren, så en tung jobb ikke stopper kassen | Samme, pluss butikken (Next) som egen tjeneste. Uten egen arbeider foreløpig |
+| Medusa i drift | Hendelser, arbeidsflyt og låser i Redis. Server og arbeider er skilt med `MEDUSA_WORKER_MODE` | Uten Redis ligger hendelsene i minnet og går tapt ved omstart | Gjort: hendelser, arbeidsflyt og admin-økter ligger i Redis på tjeneren. Lokalt ligger de fortsatt i minnet |
 | Opplastede filer | Eget volum for `static`, og adressen til filene settes fra adressen til Medusa | Første gang forsvant bildene ved neste oppstart, og adressene pekte på `localhost` | Samme. Gjelder bildene bøndene laster opp |
 | Sertifikat og innkommende trafikk | Caddy henter sertifikat selv. Cloudflare står foran med proxy. Brannmuren hos Hetzner slipper bare Cloudflare inn på 80 og 443 | Ingen når tjeneren utenom Cloudflare | Samme |
 | Innstillinger i Cloudflare | SSL «Full (strict)». «Always Use HTTPS» av, ellers får ikke Caddy fornyet sertifikatet. «Bot Fight Mode» av, ellers kan varsler fra betalingstjenester bli stoppet | Lært i drift | Samme |
-| Backup | Hetzners daglige kopi av disken, og i tillegg hver natt en dump av databasen og filene til Cloudflare R2, med 30 dagers oppbevaring og en nøkkel som bare kan skrive. Gjenoppretting er prøvd og skrevet ned | Dekker også at tjeneren eller kontoen hos Hetzner forsvinner | Samme. Krever en bøtte i R2 |
+| Backup | Hetzners daglige kopi av disken, og i tillegg hver natt en dump av databasen og filene til Cloudflare R2, med 30 dagers oppbevaring og en nøkkel som bare kan skrive. Gjenoppretting er prøvd og skrevet ned | Dekker også at tjeneren eller kontoen hos Hetzner forsvinner | Hetzners kopi og nattlig kopi på tjeneren er på plass. R2 er utsatt |
 | Varsel når backup feiler | Skriptet sier fra når det feiler | Ellers ser ingen det | Samme, på e-post. Kjører skriptet ikke i det hele tatt, kommer det ingen melding: kjent hull også hos ham |
 | Hemmeligheter | Tjenerens `.env` finnes bare på tjeneren. Nøkler til utvikling ligger i passordbehandleren. SSH-nøkler er personlige og deles aldri | Én hemmelighet, ett hjem | Samme |
 | Minne | 2 GB vekselminne | En topp skal ikke drepe databasen | Samme |
 | Logger | Containerne logger til journald | Loggene overlever en ny utgave | Samme |
 | Skjemaer | Cloudflare Turnstile på skjemaene som lagrer en adresse eller sender e-post | Stopper roboter | Bør inn på nyhetsbrevet. I dag har det bare et skjult felt |
 | E-post | Resend, med domenet verifisert | Enkel tjeneste med godt API | Samme valg som vi alt har gjort |
-| Vipps | Han har skrevet en egen betalingsmodul for Vipps i Medusa, med tester | Det fantes ingen ferdig | Den største gevinsten for kassen. Koden er hans, så Marte må spørre. Vår forskjell: hver bonde har egne nøkler |
+| Vipps | Han har skrevet en egen betalingsmodul for Vipps i Medusa, med tester | Det fantes ingen ferdig | Den største gevinsten for kassen, og vi kan bruke den. Vår forskjell: hver bonde har egne nøkler |
 
 ## Det vi tar fra det andre prosjektet
 
@@ -46,27 +115,9 @@ Den kjører Medusa på en tjener av samme type som vår minste (2 kjerner, 4 GB)
 - **Flere selgere.** Hver bonde har sine egne Vipps-nøkler, og de må lagres kryptert i databasen, ikke i `.env`.
 - **Bøndene laster opp bilder.** Filene vokser med bruken og må være med i backupen.
 
-## Før noe er offentlig
+## Stengt før noe er offentlig
 
-Marte har valgt at hele butikken skal ut slik den er. Disse må likevel stenges først, for de kan misbrukes av hvem som helst:
+Marte har valgt at hele butikken skal ut slik den er. Dette kunne misbrukes av hvem som helst, og er stengt 2026-12-20:
 
-- En handlekurv kan fullføres gjennom API-et uten betaling.
-- Startmalens sider (`/no/store`, `/no/cart`, `/no/account`) og agentgrensesnittet (`/ucp/v1`) svarer.
-- Innlogging og nyhetsbrev har ingen grense for antall forsøk.
-
-## Rekkefølge
-
-1. Jeg logger inn på `bk-1` og ser, uten å endre noe.
-2. Grunnoppsett: vekselminne, Docker, SSH uten passord.
-3. I repoet: Dockerfile for Medusa og butikken, tjenestene i Compose, Caddy, skript for utlegging og backup, og Redis i `medusa-config.ts`.
-4. Stenge det som står under «Før noe er offentlig».
-5. Prøve alt på tjeneren under en midlertidig adresse.
-6. Marte i Cloudflare: peke domenet, sette innstillingene over, lage bøtten i R2 og nøklene til Turnstile.
-7. Brannmuren hos Hetzner.
-8. Gjenoppretting fra backup prøvd én gang.
-
-## Ikke bestemt
-
-- **Databasen på tjeneren:** tom med plantebiblioteket lagt inn, eller en kopi av den lokale. Den lokale har et testdropp og en bonde med prøvetekst.
-- **Adressene:** butikken på `blomsterkollektivet.no` og Medusa på `api.blomsterkollektivet.no` er forslaget.
-- **Om Marte spør Håkon** om å få bruke Vipps-modulen.
+- **En handlekurv kunne bli en ordre uten betaling.** `POST /store/carts/:id/complete` svarer nå 403 (`src/api/middlewares.ts`).
+- **Startmalens sider, `/buy` og agentgrensesnittet `/ucp`.** Alt annet enn våre egne sider svarer 404 (`middleware.ts` i butikken).

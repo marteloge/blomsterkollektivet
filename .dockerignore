@@ -1,0 +1,13 @@
+# Bildene bygges fra roten av repoet. Hemmeligheter og byggefiler fra maskinen skal aldri med.
+**/.env
+**/.env.*
+**/node_modules
+**/.next
+**/.medusa
+**/.turbo
+apps/backend/static
+.git
+design
+docs
+tools
+deploy

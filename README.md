@@ -65,3 +65,8 @@ bonden foreslå den, og administrator godkjenner den før den vises. Biblioteket
 en profil og en egen side i butikken (`/bonder/<navn>`). Administrator og bonde får varsler på e-post når en nøkkel
 fra Resend er lagt inn. Kassen og Vipps er ikke bygget, så ingen kan bestille ennå. Hva som mangler før
 forhåndsbestillingen kan åpne, står i [`docs/for-lansering.md`](docs/for-lansering.md).
+
+## Drift
+
+Butikken og Medusa kjører på en egen tjener hos Hetzner. Filene ligger i `deploy/`, og en ny utgave legges ut med
+`deploy/legg-ut.sh`. Hva som kjører, hvorfor, og hva som gjenstår, står i [`docs/drift.md`](docs/drift.md).

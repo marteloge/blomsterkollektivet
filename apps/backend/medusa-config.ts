@@ -4,6 +4,10 @@ loadEnv(process.env.NODE_ENV || "development", process.cwd())
 
 const utvikling = (process.env.NODE_ENV || "development") === "development"
 
+// I drift ligger hendelser, arbeidsflyt og admin-økter i Redis, så de overlever en omstart (deploy/compose.yml).
+// Lokalt holder minnet. Låsene ligger fortsatt i minnet, og det holder så lenge det er én Medusa-prosess.
+const redis = (!utvikling && process.env.REDIS_URL) || null
+
 // Adressen til butikken. Lenkene i e-postene peker dit, og Google sender kunden tilbake dit etter innlogging.
 const butikk = process.env.STOREFRONT_URL || "http://localhost:8000"
 
@@ -27,6 +31,11 @@ const resend =
 module.exports = defineConfig({
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
+    // Postgres i samme Docker-nett har ikke TLS. Uten dette henger migreringen når NODE_ENV er production.
+    ...(process.env.DATABASE_URL?.includes("sslmode=disable")
+      ? { databaseDriverOptions: { connection: { ssl: false } } }
+      : {}),
+    ...(redis ? { redisUrl: redis } : {}),
     http: {
       storeCors: process.env.STORE_CORS!,
       adminCors: process.env.ADMIN_CORS!,
@@ -47,6 +56,30 @@ module.exports = defineConfig({
     { resolve: "./src/modules/plantebibliotek" },
     { resolve: "./src/modules/bonde" },
     { resolve: "./src/modules/dropp" },
+    ...(redis
+      ? [
+          { resolve: "@medusajs/medusa/event-bus-redis", options: { redisUrl: redis } },
+          { resolve: "@medusajs/medusa/workflow-engine-redis", options: { redis: { redisUrl: redis } } },
+        ]
+      : []),
+    // Opplastede bilder lagres med hele adressen i databasen, så fillageret må vite adressen utenfra.
+    // Lokalt er FILADRESSE ikke satt, og Medusa bruker sin egen adresse.
+    ...(process.env.FILADRESSE
+      ? [
+          {
+            resolve: "@medusajs/medusa/file",
+            options: {
+              providers: [
+                {
+                  resolve: "@medusajs/medusa/file-local",
+                  id: "local",
+                  options: { backend_url: process.env.FILADRESSE.replace(/\/$/, "") },
+                },
+              ],
+            },
+          },
+        ]
+      : []),
     // Varsler. Bjella i admin (feed) lagres alltid. Bare én tjeneste kan ha e-post, så uten Resend skrives e-posten
     // i loggen til serveren lokalt.
     {

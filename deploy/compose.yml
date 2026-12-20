@@ -1,0 +1,101 @@
+# Tjenestene på bk-1. Filen ligger i /opt/bk sammen med .env, som bare finnes på tjeneren (deploy/oppsett.sh lager den).
+name: bk
+
+x-felles: &felles
+  restart: unless-stopped
+  # Loggene går til journald, så de overlever en ny utgave: journalctl CONTAINER_NAME=bk-medusa-1
+  logging:
+    driver: journald
+
+services:
+  postgres:
+    <<: *felles
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: bk
+      POSTGRES_DB: bk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bk -d bk"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Hendelser, arbeidsflyt og admin-økter. Uten Redis ligger de i minnet og blir borte ved hver omstart.
+  redis:
+    <<: *felles
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis:/data
+
+  # Én prosess gjør alt. Blir det tunge jobber, deles den i server og arbeider (MEDUSA_WORKER_MODE).
+  medusa:
+    <<: *felles
+    image: bk-medusa
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      # Postgres står i samme Docker-nett uten TLS.
+      DATABASE_URL: postgres://bk:${POSTGRES_PASSWORD}@postgres:5432/bk?sslmode=disable
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:?}
+      COOKIE_SECRET: ${COOKIE_SECRET:?}
+      STOREFRONT_URL: ${STOREFRONT_URL:?}
+      FILADRESSE: ${MEDUSA_BACKEND_URL:?}/static/
+      STORE_CORS: ${STOREFRONT_URL}
+      ADMIN_CORS: ${MEDUSA_BACKEND_URL}
+      AUTH_CORS: ${STOREFRONT_URL},${MEDUSA_BACKEND_URL}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EPOST_FRA: ${EPOST_FRA:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    volumes:
+      # Bildene bøndene laster opp.
+      - filer:/app/static
+    # Bare for tjeneren selv, til å prøve gjennom en SSH-tunnel. Utenfra går alt gjennom Caddy.
+    ports:
+      - "127.0.0.1:9000:9000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9000/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      # Første oppstart migrerer en tom database.
+      start_period: 300s
+
+  butikk:
+    <<: *felles
+    image: bk-butikk
+    depends_on:
+      medusa:
+        condition: service_healthy
+    environment:
+      # Butikken snakker med Medusa rett over Docker-nettet, ikke ut om Cloudflare og inn igjen.
+      MEDUSA_BACKEND_URL: http://medusa:9000
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  # Starter bare når COMPOSE_PROFILES=ute står i .env, altså når domenet peker hit. Ellers prøver Caddy å hente
+  # sertifikat for adresser som ikke fører hit.
+  caddy:
+    <<: *felles
+    profiles: ["ute"]
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+
+volumes:
+  db:
+  redis:
+  filer:
+  caddy:

@@ -25,9 +25,9 @@ Listen bygger på koden og databasen slik de er lokalt, og på sidene sett i net
 | **Kundens bestillinger** | Ikke bygget. «Min side» har bare navnet. Bestillinger og adresser mangler |
 | **Vilkår, angrerett og personvern** | Finnes ikke. Bunnen av siden har bare logoen og en e-postadresse. Teksten må skrives av dere, ikke av meg. Angrerett for levende planter står som åpent spørsmål i [konsept.md](konsept.md) |
 | **Hvem selgeren er** | Bygget 2026-12-20: bonden fyller ut foretak, organisasjonsnummer, adresse og e-post på profilen, og bondens side viser dem. Kassen og kvitteringen må vise det samme. Hva loven krever vist, er ikke kontrollert |
-| **Betaling uten penger må stenges** | Regionen har bare Medusas «manuelle» betaling (`pp_system_default`). Med den kan en handlekurv fullføres gjennom API-et uten at noen betaler. Den må ut når Vipps er inne |
-| **Startmalens sider må stenges** | `/no/store`, `/no/cart` og `/no/account` svarer fortsatt, med «Medusa Store» og gamle eksempelvarer fra søkeindeksen. `/ucp/v1` og `/.well-known/ucp` svarer også: det er startmalens grensesnitt for at KI-agenter kan handle. Ingen av delene er laget for Blomsterkollektivet |
-| **Drift** | Ingenting er valgt eller satt opp: hvor Medusa, databasen og butikken skal kjøre, Redis (i dag kjører hendelsene og varslene i minnet, og Medusa advarer mot det i drift), fillager for bildene (i dag en mappe på maskinen), domene og sertifikat, hemmeligheter, sikkerhetskopi, og `NEXT_PUBLIC_BASE_URL` |
+| **Betaling uten penger må stenges** | Stengt 2026-12-20: `POST /store/carts/:id/complete` svarer 403 «Bestilling er ikke åpnet ennå». Regionen har fortsatt bare Medusas «manuelle» betaling (`pp_system_default`). Den må ut når Vipps er inne, og sperren fjernes da |
+| **Startmalens sider må stenges** | Stengt 2026-12-20 i `middleware.ts`: alt annet enn våre egne sider svarer 404, også `/ucp/v1`, `/.well-known/ucp` og `/buy`. Koden ligger der fortsatt. Siden for «fant ikke» er fortsatt Next sin egen på engelsk |
+| **Drift** | Butikken og Medusa kjører på `bk-1` hos Hetzner, men ingen adresse peker dit ennå. Det som gjenstår, står i [drift.md](drift.md): domenet i Cloudflare, brannmur, e-post, og kopi av backupen utenfor Hetzner |
 | **Det ekte droppet** | Databasen har et testdropp med tre sorter og én pakke. Det ekte Scoop-droppet (13 sorter, priser, antall, frist, tekst, bilde) må settes opp gjennom bondens sider |
 | **Bildene** | Alle 26 bildene i plantebiblioteket står med rettighet «uavklart». De er Danzigers. Uten et ja kan de ikke ligge ute |
 
@@ -71,7 +71,7 @@ Dette stopper kassen, og kan ikke løses i koden.
 9. **Adressen til bonden.** Skal gateadressen vises på bondens side? Den lagres, men vises ikke nå, fordi den for mange er hjemmeadressen.
 10. **Domenet.** `blomsterkollektivet.no` viser i dag en skisse Marte har laget av en floristtjeneste («Finn din florist», på undersidene kalt «Knopp»). Det finnes ingen tjeneste bak, så siden kan byttes ut. Den lover tilbud fra tre florister innen 48 timer og har et påmeldingsskjema, og bør derfor ikke bli liggende under navnet. `lokaleblomster.no` er også Martes og står parkert.
 11. **Nyhetsbrevet.** Bygget 2026-12-20 i butikken, ikke som egen kommer-side: påmelding nederst på forsiden med valget jobb eller hobby, de fire delene som kommer i 2027, og siden «Om oss». Adressene lagres i Medusa og ses på siden «Påmeldinger» i admin. Det som mangler før noen får e-post: en tjeneste som sender, bekreftelse av adressen og en lenke for avmelding. Tekstene må godkjennes.
-12. **Tjeneren.** Marte setter opp en egen tjener hos Hetzner i et eget prosjekt (`blomsterkollektivet`), med daglig backup. Planen om `nl-1` er lagt bort. Tjeneren må lages med en SSH-nøkkel fra Martes maskin, ellers kommer jeg ikke inn. Det som gjenstår etterpå: brannmur, Docker, Dockerfile for Medusa og butikken, hemmeligheter, nattlig kopi av databasen, og at domenet pekes dit i Cloudflare.
+12. **Tjeneren.** Marte har laget `bk-1` hos Hetzner i et eget prosjekt (`blomsterkollektivet`), med daglig backup. Butikken og Medusa kjører der fra 2026-12-20. Det som gjenstår, står i [drift.md](drift.md).
 
 ## Designet
 

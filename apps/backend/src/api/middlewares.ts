@@ -2,6 +2,8 @@ import {
   authenticate,
   configureStoreSearch,
   defineMiddlewares,
+  type MedusaRequest,
+  type MedusaResponse,
   validateAndTransformBody,
 } from "@medusajs/framework/http"
 import { behandlingSkjema } from "../workflows/bonde/behandle-bonde"
@@ -30,6 +32,17 @@ export default defineMiddlewares({
             product: true,
           },
         }),
+      ],
+    },
+    // Kassen finnes ikke ennå, og regionen har bare Medusas manuelle betaling. Uten denne sperren kan hvem som helst
+    // gjøre en kurv om til en ordre gjennom API-et og binde opp plantene uten å betale. Fjernes når kassen er på plass.
+    {
+      method: ["POST"],
+      matcher: "/store/carts/:id/complete",
+      middlewares: [
+        (_req: MedusaRequest, res: MedusaResponse) => {
+          res.status(403).json({ type: "not_allowed", message: "Bestilling er ikke åpnet ennå." })
+        },
       ],
     },
     { method: ["POST"], matcher: "/store/brett/:id/varer", middlewares: [validateAndTransformBody(antallSkjema)] },

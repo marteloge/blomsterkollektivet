@@ -1,0 +1,11 @@
+# Caddy henter og fornyer sertifikatene selv. Cloudflare står foran med «Full (strict)».
+# «Always Use HTTPS» må være av i Cloudflare, ellers når ikke fornyelsen fram på port 80.
+
+api.blomsterkollektivet.no {
+	reverse_proxy medusa:9000
+}
+
+# Butikken prøves her til Marte sier bytt. Da legges blomsterkollektivet.no og www til (docs/drift.md).
+ny.blomsterkollektivet.no {
+	reverse_proxy butikk:8000
+}
