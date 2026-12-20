@@ -82,15 +82,18 @@ export async function settAntall(
   }
 }
 
-// «Si fra til meg når et nytt dropp åpner.»
-export async function meldPaVarsel(epost: string): Promise<{ ok: true } | { feil: string }> {
+export type Pamelding = { epost: string; hvem: "jobb" | "hobby"; onske?: string; felle?: string }
+
+// Nyhetsbrevet på forsiden. Andre trinn sender adressen og valget på nytt sammen med ønsket, så tjeneren trenger ingen økt.
+export async function meldPaNyhetsbrev(pamelding: Pamelding): Promise<{ ok: true } | { feil: string }> {
   try {
-    await sdk.client.fetch("/store/varsel", { method: "POST", body: { epost }, cache: "no-store" })
+    await sdk.client.fetch("/store/varsel", { method: "POST", body: pamelding, cache: "no-store" })
     return { ok: true }
   } catch (feil) {
-    if (feil instanceof FetchError && feil.status && feil.status < 500) {
+    // Tjeneren avviser bare det som er sendt inn, og det eneste kunden kan rette på, er adressen.
+    if (feil instanceof FetchError && feil.status && feil.status >= 400 && feil.status < 500) {
       return { feil: "Det ser ikke ut som en e-postadresse." }
     }
-    throw feil
+    return { feil: "Det gikk ikke akkurat nå. Prøv igjen om litt." }
   }
 }

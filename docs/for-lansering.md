@@ -70,7 +70,8 @@ Dette stopper kassen, og kan ikke løses i koden.
 8. **Danziger.** Tillatelse til å selge Scoop videre til privatkunder og til å bruke bildene.
 9. **Adressen til bonden.** Skal gateadressen vises på bondens side? Den lagres, men vises ikke nå, fordi den for mange er hjemmeadressen.
 10. **Domenet.** `blomsterkollektivet.no` viser i dag en skisse Marte har laget av en floristtjeneste («Finn din florist», på undersidene kalt «Knopp»). Det finnes ingen tjeneste bak, så siden kan byttes ut. Den lover tilbud fra tre florister innen 48 timer og har et påmeldingsskjema, og bør derfor ikke bli liggende under navnet. `lokaleblomster.no` er også Martes og står parkert.
-11. **Siden «kommer».** Tegnet 2026-12-20 som skisse (`design/blaatrykk/kommer.html`, se [design.md](design.md)): påmelding med valget jobb eller hobby, de fire delene som kommer i 2027, og en seksjon for bønder. Skissen lagrer ingenting. Før den kan legges ut, må det bestemmes hvor adressene skal lagres, hvor siden skal kjøre, og tekstene må godkjennes. E-postlisten må kunne lagre valget og ønsket, be om bekreftelse av adressen og ha avmelding.
+11. **Nyhetsbrevet.** Bygget 2026-12-20 i butikken, ikke som egen kommer-side: påmelding nederst på forsiden med valget jobb eller hobby, de fire delene som kommer i 2027, og siden «Om oss». Adressene lagres i Medusa og ses på siden «Påmeldinger» i admin. Det som mangler før noen får e-post: en tjeneste som sender, bekreftelse av adressen og en lenke for avmelding. Tekstene må godkjennes.
+12. **Tjeneren.** Marte vil ha hele butikken ut på `nl-1` hos Hetzner, ved siden av det som kjører der. Jeg kommer ikke inn med SSH: tjeneren er satt opp med en nøkkel som heter `hakon`, og nøklene på Martes maskin godtas ikke. Den som har tilgang, må legge inn en nøkkel. Tjeneren har 2 kjerner og 4 GB, og om butikken får plass, er ikke sett.
 
 ## Designet
 

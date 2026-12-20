@@ -98,6 +98,28 @@ export async function lesOffentligBonde(container: MedusaContainer, handle: stri
   }
 }
 
+// Bøndene i butikken: bare de godkjente, og bare det som står på profilen. Ingen selgeropplysninger, e-post eller telefon.
+export async function lesOffentligeBonder(container: MedusaContainer) {
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const { data } = await query.graph({
+    entity: "bonde",
+    fields: ["handle", "merke", "navn", "sted", "omtale", "bilde", "bilde_fokus", "bilde_zoom"],
+    filters: { status: "godkjent" },
+  })
+  return data
+    .sort((a, b) => a.merke.localeCompare(b.merke, "nb"))
+    .map((bonde) => ({
+      handle: bonde.handle,
+      merke: bonde.merke,
+      navn: bonde.navn,
+      sted: bonde.sted,
+      omtale: bonde.omtale,
+      bilde: bonde.bilde,
+      bilde_fokus: bonde.bilde_fokus,
+      bilde_zoom: bonde.bilde_zoom,
+    }))
+}
+
 // Bondens ruter for dropp gjelder bare kontoer som hører til en godkjent bonde.
 export async function krevGodkjentBonde(container: MedusaContainer, kunde_id: string) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)

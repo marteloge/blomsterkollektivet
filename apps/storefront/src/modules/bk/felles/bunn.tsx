@@ -14,6 +14,7 @@ export default function Bunn({ forside = false }: { forside?: boolean }) {
         </Link>
       )}
       <a href={`mailto:${EPOST}`}>{EPOST}</a>
+      <Link href="/om-oss">Om oss</Link>
     </footer>
   )
 }

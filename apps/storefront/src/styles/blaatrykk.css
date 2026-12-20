@@ -254,10 +254,6 @@ main, .slutt { position: relative; z-index: 1; }
 .tildropp:hover svg { translate: 8px 0; }
 .tildropp:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .varsle { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 30px; margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--linje); }
-.epost { display: flex; flex-wrap: wrap; gap: 8px; flex: 0 1 460px; }
-/* Feltet er hvitt som droppkortene, så det ikke ligner knappen ved siden av. */
-.epost input { flex: 1 1 200px; min-width: 0; padding: 13px 18px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 16px; }
-.epost input::placeholder { color: var(--dus); }
 
 /* DROPPSIDEN (dropp.html): siden for ett dropp. Øverst hva droppet er. Så butikken i to spalter: hyllene med ferdige pakker og enkeltsorter til venstre,
    og brettet med det man har valgt til høyre. Brettet følger med nedover. Kortene er hvite som droppkortene på forsiden.
@@ -560,6 +556,7 @@ html[data-brett="full"] .pakkenavn { margin-top: 24px; font-size: 16px; }
   .eng .blomst.h { left: auto; right: var(--xm); }
   .eng .bred { display: none; }
   .bunn { padding: 56px 20px 0; }
+  .bunn a { padding: 8px 0; } /* lenkene er lave, og trenger luft for å treffes med tommelen */
   /* Droppsiden: én spalte. Brettet er lukket, og en linje nederst på skjermen viser antall og sum og åpner det. */
   .dropptopp { --hode: 43px; padding: calc(var(--hode) + 22px) 0 36px; }
   .tilbake { margin-bottom: 26px; }

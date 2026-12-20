@@ -3,10 +3,13 @@ import { absolutt, NETTSTED } from "@lib/bk/nettsted"
 import StrukturertData from "@modules/bk/bibliotek/strukturert-data"
 import Bunn, { EPOST } from "@modules/bk/felles/bunn"
 import Hode from "@modules/bk/felles/hode"
+import KommerKort from "@modules/bk/felles/kommer-kort"
 import Droppliste from "@modules/bk/forside/droppliste"
 import Forsideskript from "@modules/bk/forside/forsideskript"
-import Varselskjema from "@modules/bk/forside/varselskjema"
+import Nyhetsbrev from "@modules/bk/forside/nyhetsbrev"
+import Link from "next/link"
 import { CSSProperties } from "react"
+import "styles/kommer.css"
 
 // Forsiden, fra design/blaatrykk/index.html. Klasser, id-er og data-attributter er de samme som i skissen, så stilarket gjelder uendret.
 // Tegningene er Martes. Pluggbildene er laget i ChatGPT.
@@ -209,10 +212,27 @@ export default async function Forside() {
             </p>
             <Droppliste dropp={dropp} />
             <div className="varsle" data-vis="">
-              <p>Vil du ha beskjed når et nytt dropp åpner?</p>
-              <Varselskjema />
+              <p>
+                Vil du vite når neste dropp åpner?{" "}
+                <a className="lenke" href="#nyhetsbrev">
+                  Meld deg på nyhetsbrevet
+                </a>
+              </p>
             </div>
           </div>
+        </section>
+
+        <section className="kommer bredde" id="kommer">
+          <h2 data-vis="">Alt på ett sted</h2>
+          <p className="under" data-vis="" style={{ "--i": 1 } as CSSProperties}>
+            Blomsterbøndene selger selv, under sitt eget navn. Alt kommer i løpet av 2027.
+          </p>
+          <KommerKort />
+          <p className="mer">
+            <Link className="lenke" href="/om-oss">
+              Les mer om oss
+            </Link>
+          </p>
         </section>
       </main>
 
@@ -237,6 +257,10 @@ export default async function Forside() {
             >
               Ta kontakt
             </a>
+          </section>
+          <section className="bredde brev">
+            <h2>Få beskjed når noe åpner</h2>
+            <Nyhetsbrev />
           </section>
           <Bunn forside />
         </div>

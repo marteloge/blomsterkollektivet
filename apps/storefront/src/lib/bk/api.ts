@@ -4,6 +4,7 @@ import { getAuthHeaders } from "@lib/data/cookies"
 import { FetchError } from "@medusajs/js-sdk"
 import { HttpTypes } from "@medusajs/types"
 import {
+  Bonde,
   Bondeside,
   Dropp,
   Droppkort,
@@ -44,6 +45,20 @@ export const hentDropp = async (handle: string) =>
 // Bondens side i butikken. Null når bonden ikke finnes eller ikke er godkjent.
 export const hentBondeside = async (handle: string) =>
   (await hentEllerNull<{ bonde: Bondeside }>(`/store/bonder/${encodeURIComponent(handle)}`))?.bonde ?? null
+
+export type Bondekort = Pick<
+  Bonde,
+  "handle" | "merke" | "navn" | "sted" | "omtale" | "bilde" | "bilde_fokus" | "bilde_zoom"
+>
+
+// De godkjente bøndene, sortert på merket. «Om oss» skal vises selv om listen ikke kan hentes, så da er den tom.
+export const hentBonder = async () => {
+  try {
+    return (await hent<{ bonder: Bondekort[] }>("/store/bonder")).bonder
+  } catch {
+    return []
+  }
+}
 
 // Det som gjelder den innloggede kunden. Gir null når ingen er logget inn, eller når innloggingen er gått ut.
 const hentSomKunde = async <T>(sti: string) => {

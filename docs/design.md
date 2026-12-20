@@ -627,6 +627,8 @@ Nede til venstre på siden ligger et panel, «Skrift og farger» (`design/blaatr
 
 2026-12-20. Marte vil ha en side på `blomsterkollektivet.no` før butikken åpner. I dag ligger en skisse av en floristtjeneste der («Knopp»), som ikke skal bygges.
 
+**Skissen ble ikke en egen side.** Samme dag valgte Marte å la forsiden være forsiden: de fire kortene står nederst på den og på «Om oss», og påmeldingen står i bunnen av forsiden. Se [medusa.md](medusa.md), «Nyhetsbrevet, hva som kommer og Om oss». Skissen står igjen som kilden til kortene og skjemaet.
+
 ![Siden «kommer»](bilder/skisse-kommer.png)
 
 Skissen er `design/blaatrykk/kommer.html`, med eget stilark i `kommer.css` oppå `blaatrykk.css`. Se den på `http://127.0.0.1:4173/blaatrykk/kommer.html`.

@@ -155,7 +155,7 @@ erDiagram
 | `droppvare` | En sort eller en ferdig pakke i droppet. Selve varen er et produkt i Medusa, med pris og lager |
 | `pakkeinnhold` | Én linje i en pakke: sort og antall |
 | `rabattrinn` | «5 % fra 6 plugger». Hvert trinn er en kampanje i Medusa |
-| `varsel` | E-postadressen til en som vil ha beskjed når et nytt dropp åpner. Det sendes ingen e-post ennå |
+| `varsel` | En påmelding til nyhetsbrevet: e-postadressen, om blomster er jobb eller hobby (`hvem`), og ønsker (`onske`). Det sendes ingen e-post ennå. Se «Nyhetsbrevet» |
 
 Slik henger det sammen:
 
@@ -184,7 +184,7 @@ Ikke bygget: kassen, betaling med Vipps, og at brettet følger kunden når hun l
 | `POST /store/dropp/:handle/brett` | Lager et tomt brett i droppet |
 | `GET /store/brett/:id` | Brettet med linjer, rabatt og sum |
 | `POST /store/brett/:id/varer` | Setter antall av én vare: `{ vare_id, antall }`. Svarer med hele brettet |
-| `POST /store/varsel` | Tar vare på en e-postadresse: `{ epost }` |
+| `POST /store/varsel` | Påmelding til nyhetsbrevet: `{ epost, hvem, onske?, felle? }`. Se «Nyhetsbrevet» |
 
 ### Innlogging, konto og bonderolle
 
@@ -400,6 +400,43 @@ Bygget 2026-12-20. Marte ville ha e-post når noe venter på henne.
 Ikke bygget: e-post til kunder (kvittering, «nå kan du bestille»), utforming av e-postene, og at en administrator kan velge bort varsler.
 
 Prøvd 2026-12-20: en søknad om dropp og et sortforslag ga varsel under bjella og e-postlinjer i loggen til administratorene, og godkjenningene ga e-postlinjer til bonden. Varslene er skrevet av en hjelpeagent mot en kontrakt, og koden er lest etterpå. Testvarslene er slettet.
+
+### Nyhetsbrevet, «hva som kommer» og «Om oss»
+
+Bygget 2026-12-20. Marte vil samle flest mulig e-postadresser før lanseringen, og vite om den som melder seg på, driver med blomster eller har det som hobby. Skissen var en egen kommer-side (`design/blaatrykk/kommer.html`). Hun valgte å legge innholdet inn i butikken i stedet.
+
+![De fire kortene på forsiden](bilder/butikk-forside-kommer.png)
+
+- **Forsiden** har fått seksjonen «Alt på ett sted» med fire kort (pluggplanter, snittblomster, selvplukk, kurs) mellom droppene og avslutningen, og nyhetsbrevet nederst, over bunnen.
+- **Påmeldingen er i to trinn.** Først adressen og valget «Jobb» eller «Hobby», som må velges. Etter påmeldingen kommer et valgfritt felt: «Er det noe du ønsker deg?» Hvert felt til i første trinn koster påmeldinger.
+- **Det er bare ett skjema på forsiden.** Raden under droppene, som før hadde sitt eget felt, lenker nå til nyhetsbrevet. Da får vi valget jobb eller hobby for alle.
+- **Samme adresse lagres én gang.** Melder noen seg på igjen, gjelder det siste valget, og et nytt ønske legges til det gamle på ny linje, høyst 4000 tegn til sammen.
+- **Svaret er alltid det samme**, enten adressen var ny, kjent eller kom fra en robot. Ingen kan bruke skjemaet til å finne ut hvem som står på listen.
+- **Fella mot roboter** er et felt som ligger utenfor skjermen og ikke kan nås med tastatur. Er det fylt ut, lagres ingenting. Det er et enkelt vern med kjent tak: en robot som er skrevet for denne siden, kommer forbi. Neste steg er en grense for antall forsøk i webtjeneren foran.
+![Nyhetsbrevet nederst på forsiden, på telefon](bilder/butikk-nyhetsbrev-mobil.png)
+
+- **«Om oss»** (`/om-oss`) har de fire kortene, de godkjente bøndene med lenke til siden deres, invitasjonen til bønder med boksene «I 2027» og «Senere», og en lenke til nyhetsbrevet. Den har ingen tekst om navngitte personer. Lenken dit står i bunnen av alle sider.
+- **Siden «Påmeldinger» i admin** viser listen med antall for jobb, hobby og ukjent, og kan filtrere. «Slett» tar en adresse av listen etter en bekreftelse. «Last ned som CSV» gir filen for det som vises, med semikolon og tegnsett som Excel leser. En celle som begynner med `=`, `+`, `-` eller `@`, får en apostrof foran, for ønskene er tekst fra fremmede som åpnes i et regneark.
+
+![Om oss](bilder/butikk-om-oss.png)
+
+![Påmeldinger i admin](bilder/admin-pameldinger.png)
+
+| Rute | Hva |
+|---|---|
+| `POST /store/varsel` | `{ epost, hvem: "jobb" \| "hobby", onske?, felle? }`. Svarer alltid `{ ok: true }` |
+| `GET /store/bonder` | De godkjente bøndene: merke, navn, sted, omtale og bilde. Ingen selgeropplysninger |
+| `GET /admin/pameldinger` | Listen, nyeste først, høyst 5000, og antall for hver gruppe |
+| `DELETE /admin/pameldinger/:id` | Tar en adresse av listen |
+
+Prøvd i Chrome 2026-12-20: tomt felt og manglende valg stopper uten at noe lagres, en påmelding gir én rad med valget, ønsket lagres, samme adresse med annet valg gir fortsatt én rad, og utfylt felle gir takk og ingen rad. I admin: filteret, innholdet i CSV-filen (ønsket `=Flere georginer…` fikk apostrof foran), avbrutt og bekreftet sletting. Forsiden og «Om oss» er sett på 1440 og 390 piksler.
+
+Ikke gjort:
+
+- **Ingen e-post sendes**, verken bekreftelse av adressen eller nyhetsbrev. Avmelding finnes ikke som lenke: Marte sletter adressen i admin når noen ber om det.
+- **Adressene er ikke bekreftet.** Hvem som helst kan melde på en adresse som ikke er deres.
+- **Tekstene er forslag**, også setningen om hva adressen brukes til. Den er ikke lest av noen som kan personvern.
+- **«Ta kontakt» hos bøndene på forsiden** går fortsatt til `hei@blomsterkollektivet.no`, som ikke er opprettet. «Om oss» sender bonden til søknaden i stedet.
 
 ### Butikkfronten
 

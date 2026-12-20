@@ -10,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sist = slekter.map((slekt) => slekt.updated_at).sort().at(-1)
   return [
     { url: absolutt("/") },
+    { url: absolutt("/om-oss") },
     { url: absolutt("/blomst"), lastModified: sist ? new Date(sist) : undefined },
     ...slekter.flatMap((slekt) => [
       { url: absolutt(slektsadresse(slekt.handle)), lastModified: new Date(slekt.updated_at) },

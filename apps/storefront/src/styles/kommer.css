@@ -1,0 +1,104 @@
+/* Det som kommer i 2027, nyhetsbrevet og «Om oss». Hentet fra skissen i design/blaatrykk/kommer.css 2026-12-20.
+   Bygger på blaatrykk.css. Alt står under .kommer (de fire delene), .brev (nyhetsbrevet) eller .om-oss, så ingenting treffer andre sider. */
+
+/* DE FIRE DELENE: hvite kort som droppkortene, med en av Martes tegninger øverst i hvert. Navnene står i tekstfargen, bare seksjonsoverskriften har overskriftsfargen. */
+section.kommer { padding-top: 110px; padding-bottom: 30px; }
+.kommer h2 { font-size: clamp(40px, 4.6vw, 66px); }
+.kommer .under { max-width: 560px; margin-top: 18px; }
+.kommer .mer { margin-top: 34px; }
+.kommer .deler { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 54px; list-style: none; }
+.kommer .deler li { display: flex; flex-direction: column; min-width: 0; padding: 28px 24px 30px; border-radius: 28px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -24px color-mix(in srgb, var(--skygge) 36%, transparent); }
+.kommer .deler h3 { font-size: clamp(26px, 2.2vw, 34px); color: var(--blekk); }
+.kommer .deler p { margin-top: 10px; font-size: 16px; line-height: 1.5; }
+/* Tegningene står på rad nederst i ruten, som stilker i en vase. Hver <i> er én tegning, brukt som maske og fylt med trykkfargen. */
+.kommer .tegning { display: flex; align-items: flex-end; justify-content: center; height: 176px; margin-bottom: 24px; }
+.kommer .tegning i { flex: none; height: var(--h, 100%); aspect-ratio: var(--ar); background: var(--trykk); -webkit-mask: var(--motiv) no-repeat center / contain; mask: var(--motiv) no-repeat center / contain; rotate: var(--snu, 0deg); transform-origin: 50% 100%; }
+.kommer .t-plugg i { --motiv: url("/blaatrykk/plugg/01.svg"); --ar: 1; --h: 112%; margin-bottom: -4%; }
+/* Tre stilker ved siden av hverandre må være lavere enn én, ellers stikker de ut av kortet. */
+.kommer .t-snitt i:nth-child(1) { --motiv: url("/blaatrykk/snittblomster/pion.svg"); --ar: 539 / 891; --h: 84%; --snu: -8deg; margin-right: -14px; }
+.kommer .t-snitt i:nth-child(2) { --motiv: url("/blaatrykk/snittblomster/ranunkel.svg"); --ar: 529 / 901; --h: 72%; }
+.kommer .t-snitt i:nth-child(3) { --motiv: url("/blaatrykk/snittblomster/tulipan.svg"); --ar: 525 / 911; --h: 80%; --snu: 7deg; margin-left: -14px; }
+.kommer .t-selvplukk i:nth-child(1) { --motiv: url("/blaatrykk/blomster/kosmos-2.svg"); --ar: 319 / 412; --h: 92%; }
+.kommer .t-selvplukk i:nth-child(2) { --motiv: url("/blaatrykk/blomster/saks.svg"); --ar: 337 / 183; --h: 36%; margin-left: -6px; }
+.kommer .t-kurs i:nth-child(1) { --motiv: url("/blaatrykk/blomster/blad-1.svg"); --ar: 161 / 275; --h: 62%; margin-right: -4px; }
+.kommer .t-kurs i:nth-child(2) { --motiv: url("/blaatrykk/blomster/knopp.svg"); --ar: 399 / 445; }
+
+/* Hva som kommer i 2027, og hva som kommer senere. */
+.om-oss .plan { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 560px; margin: 30px 0 0; text-align: left; }
+.om-oss .plan div { padding: 18px 22px 20px; border-radius: 20px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 18px 36px -22px color-mix(in srgb, var(--skygge) 34%, transparent); }
+.om-oss .plan dt { font-size: 14px; font-weight: 700; color: var(--dus); }
+.om-oss .plan dd { margin-top: 4px; font-size: 16px; line-height: 1.45; }
+
+/* NYHETSBREVET nederst på forsiden: adressen, ett valg og knappen under hverandre, midtstilt. Feltene er hvite som droppkortene. */
+.slutt .brev { display: flex; flex-direction: column; align-items: center; padding-top: 110px; text-align: center; }
+.brev .pamelding, .brev .takk { width: 100%; max-width: 440px; margin-top: 28px; }
+.brev .pamelding { display: grid; gap: 12px; }
+.brev .pamelding input[type="email"], .brev .onske textarea { width: 100%; padding: 14px 20px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font: inherit; font-size: 16px; color: inherit; }
+.brev .pamelding input::placeholder, .brev .onske textarea::placeholder { color: var(--dus); }
+/* Fella for roboter er utenfor skjermen, ikke skjult med display:none. */
+.brev .felle { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.brev .hvem { min-width: 0; margin: 0; padding: 0; border: 0; }
+.brev .hvem legend { width: 100%; padding: 0 0 8px; font-size: 15px; font-weight: 600; }
+.brev .hvem > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* Valget ser ut som to hvite piller. Den valgte får svart kant og fylt prikk. Burgunder er forbeholdt knappen. */
+.brev .hvem label { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 11px 14px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 16px; font-weight: 600; cursor: pointer; }
+.brev .hvem input { flex: none; appearance: none; -webkit-appearance: none; width: 16px; height: 16px; margin: 0; border: 1.5px solid var(--blekk); border-radius: 50%; cursor: pointer; }
+.brev .hvem input:checked { background: radial-gradient(var(--blekk) 44%, transparent 50%); }
+.brev .hvem input:focus-visible { outline: none; }
+.brev .hvem label:has(input:checked) { border-color: var(--blekk); box-shadow: inset 0 0 0 .5px var(--blekk); }
+.brev .hvem label:has(input:focus-visible) { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.brev .pamelding .knapp, .brev .onske .knapp { width: 100%; text-align: center; }
+.brev .smatt, .slutt .brev .smatt { max-width: none; margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--dus); text-wrap: balance; }
+.slutt .brev .feil { max-width: none; margin: 0; color: var(--knapp); font-size: 15px; }
+
+/* Etter påmeldingen: takk, og et ønske for den som har ett. */
+.brev .takk { display: grid; gap: 16px; }
+.brev .takk:focus { outline: none; }
+.slutt .brev .takktekst { max-width: none; margin: 0; font-size: 18px; color: var(--blekk); }
+.brev .onske { display: grid; gap: 10px; }
+.brev .onske label { font-size: 15px; font-weight: 600; }
+.brev .onske textarea { min-height: 104px; border-radius: 20px; line-height: 1.45; text-align: left; resize: vertical; }
+.brev .knapp.lett { background: none; color: var(--knapp); }
+.brev .knapp.lett:hover { background: var(--knapp); color: var(--bunn); }
+
+/* OM OSS: introen, de fire delene, bøndene og invitasjonen, under hverandre. */
+.om-oss { padding-top: 28px; padding-bottom: 40px; }
+/* «Blomsterkollektivet» er ett langt ord, 9,5 ganger skriftstørrelsen bredt. På smale skjermer følger skriften bredden, så ordet får plass. */
+.om-oss h1 { margin-top: 30px; font-size: clamp(30px, 9.4vw, 72px); }
+.om-oss .inn { max-width: 560px; margin-top: 18px; font-size: 19px; }
+.om-oss section.kommer { padding-top: 80px; padding-bottom: 0; }
+.om-oss .del { padding-top: 90px; }
+.om-oss .del h2 { font-size: clamp(34px, 3.6vw, 52px); }
+.om-oss .del > p { max-width: 560px; margin: 16px 0 28px; color: var(--dus); }
+.om-oss .bonder { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 34px; list-style: none; }
+.om-oss .bonder a { display: flex; gap: 18px; align-items: flex-start; height: 100%; padding: 22px; border-radius: 24px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 18px 36px -22px color-mix(in srgb, var(--skygge) 34%, transparent); }
+.om-oss .portrett { flex: none; width: 80px; height: 80px; border-radius: 50%; overflow: hidden; background: var(--flate); }
+.om-oss .portrett img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--fokus, 50% 50%); }
+.om-oss .bonder b { display: block; font-size: 18px; }
+.om-oss .bonder .hvor { display: block; color: var(--dus); font-size: 15px; }
+.om-oss .bonder p { margin-top: 8px; font-size: 15.5px; line-height: 1.45; }
+.om-oss .del .plan { margin: 0 0 28px; }
+
+@media (max-width: 1150px) {
+  .kommer .deler { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  section.kommer { padding-top: 70px; padding-bottom: 10px; }
+  /* Ett kort per rad, med tegningen til venstre for teksten, så de fire ikke blir fire skjermer høye. */
+  .kommer .deler { grid-template-columns: 1fr; gap: 14px; margin-top: 30px; }
+  .kommer .deler li { flex-direction: row; align-items: center; gap: 18px; padding: 20px 20px 22px; border-radius: 22px; }
+  /* Ruten til tegningen er smal her. Stilkene er lavere, og kortene med to tegninger viser bare den ene: saksen for selvplukk, knoppen for kurs. */
+  .kommer .tegning { flex: none; width: 96px; height: 104px; margin-bottom: 0; }
+  .kommer .t-snitt i:nth-child(1) { --h: 62%; }
+  .kommer .t-snitt i:nth-child(2) { --h: 54%; }
+  .kommer .t-snitt i:nth-child(3) { --h: 60%; }
+  .kommer .t-selvplukk i:nth-child(1), .kommer .t-kurs i:nth-child(1) { display: none; }
+  .kommer .t-selvplukk i:nth-child(2) { --h: 48%; margin: 0 0 22%; }
+  .kommer .t-kurs i:nth-child(2) { --h: 96%; }
+  .kommer .deler h3 { font-size: 26px; }
+  .kommer .deler p { margin-top: 6px; font-size: 15.5px; }
+  .om-oss .plan { grid-template-columns: 1fr; }
+  .slutt .brev { padding-top: 70px; }
+  .om-oss .del { padding-top: 60px; }
+  .om-oss section.kommer { padding-top: 60px; }
+}
