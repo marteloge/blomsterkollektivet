@@ -46,7 +46,7 @@ Logger: `ssh bk-1 journalctl CONTAINER_NAME=bk-medusa-1 -n 100`.
 1. **Marte henter passordet til admin** og legger det i Dashlane: `ssh bk-1 cat /opt/bk/admin-passord.txt`. Etterpå: `ssh bk-1 rm /opt/bk/admin-passord.txt`.
 2. **Brannmuren.** Gjort 2026-12-20: `bk` hos Hetzner, fra `deploy/brannmur.json`. Ping og SSH fra alle, 80 og 443 bare fra Cloudflare. Endrer Cloudflare adressene sine, oppdateres filen og legges på med `hcloud --context blomsterkollektivet firewall replace-rules bk --rules-file deploy/brannmur.json`.
 3. **Marte i Cloudflare**, for `blomsterkollektivet.no`:
-   - To A-poster med proxy på (oransje sky) til adressen til `bk-1`: `api` og `ny`.
+   - To A-poster med proxy på (oransje sky) til adressen til `bk-1`: `api` og `ny`. De går foran jokerposten (`*`), som peker til Vercel.
    - SSL/TLS: «Full (strict)».
    - «Always Use HTTPS» av. Ellers får ikke Caddy fornyet sertifikatet.
    - «Bot Fight Mode» av. Ellers kan varsler fra Vipps bli stoppet senere.
