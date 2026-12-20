@@ -19,7 +19,8 @@ Til sammen brukte tjeneren 940 MB av 3 796 MB rett etter oppstart uten Caddy, og
 - **Filene** ligger i `deploy/`. På tjeneren ligger de i `/opt/bk`, sammen med `.env`.
 - **Hemmelighetene** (passordet til databasen og nøklene til Medusa) ble laget på tjeneren av `deploy/oppsett.sh`. De finnes bare der og er aldri skrevet ut.
 - **Databasen** startet tom. Den har regionen Norge, butikken og plantebiblioteket med de 13 Scoop-sortene. Ingen dropp, ingen bønder, ingen kunder.
-- **Administrator:** Marte. Passordet ble laget på tjeneren, og bare hun har det. Uten e-post virker ikke «glemt passord», så et nytt må i så fall lages på tjeneren.
+- **Administrator:** Marte. Passordet ble laget på tjeneren, og bare hun har det. Mister hun det, virker «glemt passord» på innloggingssiden til admin.
+- **E-post** går gjennom Resend, fra `Blomsterkollektivet <hei@blomsterkollektivet.no>`. Nøkkelen ligger i `.env` på tjeneren, kan bare sende, og bare fra dette domenet. I Resend heter den «Blomsterkollektivet bk-1».
 - **Nattlig kopi** kl. 02.30 av databasen og bildene til `/opt/bk/backup`, sju dager tilbake (`deploy/backup.sh`). Gjenoppretting er prøvd én gang i en kastedatabase.
 - **Etter omstart** av tjeneren kommer alt opp av seg selv. Prøvd.
 
@@ -66,7 +67,7 @@ Marte ba om at ingenting skulle være overkill. Dette er kuttet nå, med når de
 | Egen arbeiderprosess for Medusa | Én prosess gjør alt. En tung jobb kan gjøre butikken treg | Når det finnes tunge jobber, for eksempel utsending av e-post til mange |
 | Turnstile på nyhetsbrevet og grense for antall forsøk | Bare et skjult felt mot roboter | Når det kommer søppel, eller før kassen |
 | Cloudflare Access foran admin | Innloggingen til admin er åpen for alle som finner adressen | Når det finnes ordre og kundedata |
-| E-post (Resend) | Ingen e-post sendes. Glemt passord virker ikke | Før kontoer betyr noe, senest med kassen |
+| Innboks for `hei@` | Cloudflare sender adressen videre til én innboks utenfor domenet. Svar fra kunder havner der | Når Marte har sagt hvem som skal lese den |
 | Egen side for «fant ikke» | Next sin egen, på engelsk | Sammen med kassen |
 
 Jokerposten `*` i Cloudflare peker fortsatt til Vercel. Adresser som ikke finnes, svarer derfor med en feilside fra Cloudflare (526). Den kan slettes når Vercel-prosjektet ikke skal brukes mer.

@@ -51,6 +51,8 @@ module.exports = defineConfig({
   },
   admin: {
     storefrontUrl: butikk,
+    // Adressen til Medusa utenfra. Lenkene til admin i e-postene bruker den. Uten den peker de til localhost.
+    ...(process.env.MEDUSA_BACKEND_URL ? { backendUrl: process.env.MEDUSA_BACKEND_URL } : {}),
   },
   modules: [
     { resolve: "./src/modules/plantebibliotek" },

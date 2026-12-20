@@ -40,7 +40,9 @@ Lokalt sendes ingen e-post. Lenken for «glemt passord» og varslene til adminis
 
 E-post sendes gjennom [Resend](https://resend.com) når serveren har `RESEND_API_KEY` og `EPOST_FRA` (avsenderen, for
 eksempel `Blomsterkollektivet <hei@blomsterkollektivet.no>`) i `apps/backend/.env`. Domenet til avsenderen må være
-godkjent hos Resend. Uten dem sendes ingen e-post, heller ikke i drift. Ikke prøvd med en ekte nøkkel ennå.
+godkjent hos Resend. Uten dem sendes ingen e-post, heller ikke i drift. På tjeneren er begge satt, og «glemt passord»
+er prøvd for både kunde og administrator (2026-12-20). `MEDUSA_BACKEND_URL` må også være satt der, ellers peker
+lenkene til admin i e-postene til localhost.
 
 Administrator får e-post og et varsel under bjella i admin når en søknad om å bli bonde, en søknad om dropp, et dropp
 til godkjenning eller et sortforslag venter. Bonden får e-post når administrator har svart.

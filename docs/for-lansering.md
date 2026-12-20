@@ -64,7 +64,7 @@ Dette stopper kassen, og kan ikke løses i koden.
 2. **Hvem selger Scoop?** [forste-versjon.md](forste-versjon.md) sier Fjola. Testdroppet står under Marte.
 3. **Merverdiavgift.** Er Fjola registrert?
 4. **Frakt.** Hvem frakter levende planter, hvor i landet, og til hvilken pris? Marte har snakket med Bring (2026-12-20). Hva de ble enige om, er ikke ført her.
-5. **E-post.** Koden er satt opp for Resend. Det trengs en konto, en nøkkel og DNS-oppføringer på `blomsterkollektivet.no`. Pris og grenser er ikke sjekket, og en annen tjeneste kan velges: det er én liten fil å bytte. Skal `hei@blomsterkollektivet.no` være avsenderen? Adressen står i bunnen av sidene og er ikke opprettet.
+5. **E-post.** Utsending virker (2026-12-20): Resend, fra `Blomsterkollektivet <hei@blomsterkollektivet.no>`, med en nøkkel som bare kan sende fra dette domenet. Marte har Resend Pro fra før, uten dagsgrense og med 50 000 e-poster i måneden. Åpent: hvem som leser `hei@`. Cloudflare sender adressen videre til én innboks utenfor domenet, og Marte må si om den er riktig. Forslaget er en felles gratis Gmail-konto for Marte og Fjola, som svarer som `hei@` gjennom Resend.
 6. **Drift.** Hvor skal det kjøre? Medusa Cloud er det enkleste og har søket som trengs for semantisk søk. Egen tjener er mer arbeid og gir mer kontroll. Prisene er ikke sammenlignet.
 7. **Vilkår, angrerett og personvern.** Tekstene må skrives, helst lest av noen som kan forbrukerkjøp.
 8. **Danziger.** Tillatelse til å selge Scoop videre til privatkunder og til å bruke bildene.
