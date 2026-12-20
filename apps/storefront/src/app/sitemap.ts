@@ -3,7 +3,7 @@ import { absolutt, droppadresse, slektsadresse, sortadresse } from "@lib/bk/nett
 import type { MetadataRoute } from "next"
 
 // Blomsterkollektivets offentlige sider: forsiden, plantebiblioteket med hver slekt og hver sort,
-// og droppene som vises på forsiden. Sidene fra Medusas startmal er ikke i bruk og står ikke her.
+// droppene som vises på forsiden, og sidene til bøndene bak dem. Sidene fra Medusas startmal er ikke i bruk og står ikke her.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [slekter, dropp] = await Promise.all([hentSlekter(), hentDroppliste()])
   // Biblioteket er endret når noe i en av slektene er endret.
@@ -19,5 +19,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
     ]),
     ...dropp.map((ett) => ({ url: absolutt(droppadresse(ett.handle)) })),
+    // Bare godkjente bønder har dropp i butikken. En bonde uten dropp har en side, men lite å vise fram ennå.
+    ...[...new Set(dropp.flatMap((ett) => (ett.bonde ? [ett.bonde.handle] : [])))].map((bonde) => ({
+      url: absolutt(`/bonder/${bonde}`),
+    })),
   ]
 }

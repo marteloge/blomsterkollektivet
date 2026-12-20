@@ -40,5 +40,23 @@ export async function lagreBilde(container: MedusaContainer, { type, innhold }: 
 }
 
 // Bilder som skal vises i butikken, må være lastet opp hit. En adresse til et annet nettsted kunne byttet innhold
-// etter at administrator har godkjent det.
-export const erOpplastet = (url: string) => url.startsWith(FILADRESSE) || /^\/(?!\/)/.test(url)
+// etter at administrator har godkjent det. Bondens portrett vises dessuten uten at noen har godkjent det.
+//
+// Adressen leses slik nettleseren leser den. Der er «\» det samme som «/», og tabulator og linjeskift midt i en
+// adresse blir borte, så «/\annet.no/x» er et annet nettsted selv om det ser ut som en sti her. Slike tegn står
+// aldri i adressene fillageret lager, og avvises. Det som er igjen, må peke på fillageret eller på butikken selv.
+const HER = "https://butikken.invalid"
+const filadresse = FILADRESSE.endsWith("/") ? FILADRESSE : `${FILADRESSE}/`
+export function erOpplastet(url: string) {
+  if (/[\\\s\u0000-\u001f\u007f]/.test(url)) {
+    return false
+  }
+  if (url.startsWith(filadresse)) {
+    return true
+  }
+  try {
+    return url.startsWith("/") && new URL(url, HER).origin === HER
+  } catch {
+    return false
+  }
+}

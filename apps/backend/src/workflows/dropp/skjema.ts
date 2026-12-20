@@ -75,13 +75,21 @@ export type DroppInn = z.input<typeof droppSkjema>
 export type NyttDropp = z.output<typeof droppSkjema>
 
 // SØKNADEN om et dropp: det bonden skriver før noe er satt opp. Sortene søker hun opp i plantebiblioteket,
-// eller legger til selv hvis de mangler. Teksten er til det sortene ikke sier.
+// eller legger til selv hvis de mangler, med omtrent hvor mange plugger hun har av hver. 0 betyr at hun ikke vet ennå.
+// Prisen, sendingen og pakkingen forteller hun om med egne ord (Marte 2026-12-20). Den siste teksten er til resten.
+const plan = (mangler: string) => z.string().trim().min(1, mangler).max(1000)
 export const droppsoknadSkjema = z
   .object({
     navn: z.string().trim().min(2).max(60),
-    innhold: z.string().trim().max(1000).default(""),
     sendes: z.string().trim().min(1).max(60),
-    sorter: z.array(z.object(sortref)).max(200).default([]),
+    sorter: z
+      .array(z.object({ ...sortref, antall: z.number().int().min(0).max(100000).default(0) }))
+      .max(200)
+      .default([]),
+    prising: plan("Fortell hva pluggene skal koste"),
+    sending: plan("Fortell hvordan du skal sende"),
+    pakking: plan("Fortell hvordan du skal pakke"),
+    innhold: z.string().trim().max(1000).default(""),
   })
   .refine((s) => s.sorter.length > 0 || !!s.innhold, "Velg minst én sort, eller skriv hva droppet skal inneholde")
   .refine((s) => unike(s.sorter.map(sortnokkel)), "Samme sort står to ganger i søknaden")
@@ -122,11 +130,11 @@ export type Utkast = z.output<typeof utkastSkjema>
 
 export const lagreUtkastSkjema = z.object({ utkast: utkastSkjema })
 
-// Utkastet bonden starter med når søknaden er godkjent: sortene fra søknaden, uten pris og antall.
+// Utkastet bonden starter med når søknaden er godkjent: sortene fra søknaden med antallet hun skrev, uten pris.
 export const tomtUtkast = (soknad: {
   navn: string
   sendes: string
-  sorter: { art: string; sort: string }[]
+  sorter: { art: string; sort: string; antall?: number }[]
 }): Utkast => ({
   navn: soknad.navn,
   ingress: "",
@@ -138,7 +146,7 @@ export const tomtUtkast = (soknad: {
   levering: [],
   toppbilde: null,
   rabattrinn: [],
-  varer: soknad.sorter.map((sort) => ({ ...sort, pris: 0, antall: 0, med_i_rabatt: true })),
+  varer: soknad.sorter.map(({ art, sort, antall }) => ({ art, sort, pris: 0, antall: antall ?? 0, med_i_rabatt: true })),
   pakker: [],
 })
 

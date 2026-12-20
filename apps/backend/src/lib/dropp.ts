@@ -36,7 +36,7 @@ const DROPPFELT = [
   "toppbilde", "toppbilde_fokus", "toppbilde_speilet", "toppbilde_ki_generert",
   "rabattrinn.fra", "rabattrinn.prosent",
   "bonde.handle", "bonde.merke", "bonde.navn", "bonde.sted", "bonde.omtale",
-  "bonde.bilde", "bonde.bilde_fokus", "bonde.bilde_zoom", "bonde.instagram",
+  "bonde.bilde", "bonde.bilde_fokus", "bonde.bilde_zoom", "bonde.instagram", "bonde.facebook", "bonde.nettside",
   "varer.id", "varer.type", "varer.rekkefolge", "varer.med_i_rabatt",
   "varer.innhold.vare_id", "varer.innhold.antall",
   "varer.product.id",
@@ -76,6 +76,8 @@ const hode = (dropp: Dropprad) => ({
         bilde_fokus: dropp.bonde.bilde_fokus,
         bilde_zoom: dropp.bonde.bilde_zoom,
         instagram: dropp.bonde.instagram,
+        facebook: dropp.bonde.facebook,
+        nettside: dropp.bonde.nettside,
       }
     : null,
 })
@@ -97,7 +99,10 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
   const { data: bonder } = bonde_id
     ? await query.graph({
         entity: "bonde",
-        fields: ["handle", "merke", "navn", "sted", "omtale", "bilde", "bilde_fokus", "bilde_zoom", "instagram"],
+        fields: [
+          "handle", "merke", "navn", "sted", "omtale", "bilde", "bilde_fokus", "bilde_zoom", "instagram", "facebook",
+          "nettside",
+        ],
         filters: { id: bonde_id },
       })
     : { data: [] }
@@ -144,6 +149,8 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
           bilde_fokus: bonde.bilde_fokus,
           bilde_zoom: bonde.bilde_zoom,
           instagram: bonde.instagram,
+          facebook: bonde.facebook,
+          nettside: bonde.nettside,
         }
       : null,
     kan_bestilles: false,
@@ -195,8 +202,9 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
 }
 
 // Forsiden: droppene som er annonsert eller åpne, med blomsterhodene til sortene.
-export async function lesDroppliste(container: MedusaContainer) {
-  const droppene = await lesDroppene(container, { status: [...SYNLIGE_DROPP] })
+// Bondens side viser de samme, avgrenset til hennes egne med utvalg.
+export async function lesDroppliste(container: MedusaContainer, utvalg: Record<string, unknown> = {}) {
+  const droppene = await lesDroppene(container, { ...utvalg, status: [...SYNLIGE_DROPP] })
   const rekkefolge = (dropp: Dropprad) => new Date(dropp.frist_at ?? dropp.apner_at ?? 8.64e15).getTime()
   return droppene
     .sort((a, b) => rekkefolge(a) - rekkefolge(b))

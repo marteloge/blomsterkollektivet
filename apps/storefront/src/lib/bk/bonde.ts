@@ -7,7 +7,7 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { sokSorter } from "./api"
 import { Skjemasvar } from "./konto"
-import { Droppsoknad, Sortforslag, Sortinnsending, Sorttreff, Utkast } from "./typer"
+import { Droppsoknad, MinBonde, Sortforslag, Sortinnsending, Sorttreff, Utkast } from "./typer"
 
 // DET BONDEN GJØR: søker om dropp, setter opp utkastet, sender det til godkjenning, åpner og stenger droppene sine,
 // og foreslår sorter til plantebiblioteket.
@@ -35,26 +35,38 @@ async function send<T>(sti: string, body?: object): Promise<{ feil: string } | {
     if (avvist(feil)) {
       return { feil: feil.status === 401 ? "Du er ikke logget inn lenger. Logg inn og prøv igjen." : feil.message }
     }
-    throw feil
+    // Medusa svarer ikke, eller svarer med en feil den ikke kan forklare. Kastes feilen videre, bytter Next hele
+    // siden med en feilside, og det hun har fylt ut, blir borte. Hun får heller beskjed, og kan prøve igjen.
+    console.error(`Kallet til ${sti} gikk ikke:`, feil)
+    return { feil: "Det gikk ikke akkurat nå. Det du har fylt ut, står her fortsatt. Prøv igjen om litt." }
   }
 }
 
 export type Soknadsinnsending = {
   navn: string
   sendes: string
+  prising: string
+  sending: string
+  pakking: string
   innhold: string
-  sorter: { art: string; sort: string }[]
+  sorter: { art: string; sort: string; antall: number }[]
 }
 
 export async function sokOmDropp(inn: Soknadsinnsending): Promise<Skjemasvar> {
   const soknad = {
     navn: inn.navn.trim(),
     sendes: inn.sendes.trim(),
+    prising: inn.prising.trim(),
+    sending: inn.sending.trim(),
+    pakking: inn.pakking.trim(),
     innhold: inn.innhold.trim() || undefined,
-    sorter: inn.sorter.map(({ art, sort }) => ({ art, sort })),
+    sorter: inn.sorter.map(({ art, sort, antall }) => ({ art, sort, antall })),
   }
   if (soknad.navn.length < 2 || !soknad.sendes) {
     return { feil: "Fyll ut navnet på droppet og når det sendes." }
+  }
+  if (!soknad.prising || !soknad.sending || !soknad.pakking) {
+    return { feil: "Fortell om prisen, sendingen og pakkingen." }
   }
   if (soknad.sorter.length === 0 && !soknad.innhold) {
     return { feil: "Velg minst én sort, eller skriv hva droppet skal inneholde." }
@@ -102,6 +114,27 @@ export async function trekkTilbake(skjema: FormData): Promise<Skjemasvar> {
   redirect(`/bonde/dropp/${id}`)
 }
 
+// Profilen slik skjemaet sender den. Tom tekst betyr «ikke oppgitt».
+export type Profilinnsending = Pick<
+  MinBonde,
+  | "navn" | "sted" | "omtale" | "bilde" | "bilde_fokus" | "bilde_zoom" | "instagram" | "facebook" | "nettside"
+  | "epost" | "telefon" | "firmanavn" | "orgnr" | "adresse" | "postnummer" | "poststed"
+>
+
+// Medusa rydder i det hun har skrevet («@navn» blir «navn», «eksempel.no» blir «https://eksempel.no»). Svaret har
+// de ryddede verdiene, så skjemaet kan vise det som faktisk ble lagret.
+export async function lagreProfil(profil: Profilinnsending): Promise<{ feil: string } | { ok: string; bonde: MinBonde }> {
+  if (!profil.navn.trim() || !profil.sted.trim()) {
+    return { feil: "Skriv navnet ditt og hvor du holder til." }
+  }
+  const svar = await send<{ bonde: MinBonde }>("/store/bonde/meg", profil)
+  if ("feil" in svar) {
+    return svar
+  }
+  revalidatePath("/bonde")
+  return { ok: "Profilen er lagret.", bonde: svar.svar.bonde }
+}
+
 // En sort som mangler i plantebiblioteket. Medusa kontrollerer fakta og bilder, og svarer med en melding til bonden.
 export async function foreslaSort(innsending: Sortinnsending): Promise<{ feil: string } | { forslag: Sortforslag }> {
   const svar = await send<{ forslag: Sortforslag }>("/store/bonde/sortforslag", innsending)
@@ -109,10 +142,18 @@ export async function foreslaSort(innsending: Sortinnsending): Promise<{ feil: s
 }
 
 // Søket i plantebiblioteket fra søknaden og oppsettet. Biblioteket er offentlig, men søket går hit så nettleseren slipper å kjenne Medusa.
-export async function sokISorter(q: string): Promise<Sorttreff[]> {
+// Et søk på en hel slekt gir mange treff, så hun får så mange Medusa gir i ett svar. antall er alle som traff.
+// Gir null når søket ikke svarer, så skjemaet rundt står som det er.
+export async function sokISorter(q: string): Promise<{ sorter: Sorttreff[]; antall: number } | null> {
   const ord = q.trim().slice(0, 100)
   if (!ord) {
-    return []
+    return { sorter: [], antall: 0 }
   }
-  return (await sokSorter({ q: ord, limit: 12 })).sorter
+  try {
+    const svar = await sokSorter({ q: ord, limit: 100 })
+    return { sorter: svar.sorter, antall: svar.count }
+  } catch (feil) {
+    console.error("Søket i plantebiblioteket gikk ikke:", feil)
+    return null
+  }
 }

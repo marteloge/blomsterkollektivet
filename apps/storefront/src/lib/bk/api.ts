@@ -4,6 +4,7 @@ import { getAuthHeaders } from "@lib/data/cookies"
 import { FetchError } from "@medusajs/js-sdk"
 import { HttpTypes } from "@medusajs/types"
 import {
+  Bondeside,
   Dropp,
   Droppkort,
   Droppsoknad,
@@ -39,6 +40,10 @@ export const hentDroppliste = async () => (await hent<{ dropp: Droppkort[] }>("/
 
 export const hentDropp = async (handle: string) =>
   (await hentEllerNull<{ dropp: Dropp }>(`/store/dropp/${encodeURIComponent(handle)}`))?.dropp ?? null
+
+// Bondens side i butikken. Null når bonden ikke finnes eller ikke er godkjent.
+export const hentBondeside = async (handle: string) =>
+  (await hentEllerNull<{ bonde: Bondeside }>(`/store/bonder/${encodeURIComponent(handle)}`))?.bonde ?? null
 
 // Det som gjelder den innloggede kunden. Gir null når ingen er logget inn, eller når innloggingen er gått ut.
 const hentSomKunde = async <T>(sti: string) => {

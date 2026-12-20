@@ -8,11 +8,12 @@ import {
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
 import { MedusaError, Modules } from "@medusajs/framework/utils"
-import { createRemoteLinkStep } from "@medusajs/medusa/core-flows"
+import { createRemoteLinkStep, emitEventStep } from "@medusajs/medusa/core-flows"
 import { valider } from "../../lib/valider"
 import { BONDE_MODULE } from "../../modules/bonde"
 import type BondeService from "../../modules/bonde/service"
 import { kundeUtenBondeStep } from "./medlemmer"
+import { instagramnavn } from "./oppdater-bonde"
 
 const handle = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Bare små bokstaver, tall og bindestrek")
 
@@ -22,7 +23,23 @@ export const soknadSkjema = z.object({
   navn: z.string().trim().min(1, "Skriv navnet ditt").max(60),
   sted: z.string().trim().min(1, "Skriv hvor du holder til").max(60),
   omtale: z.string().trim().max(600).optional(),
-  instagram: z.string().trim().max(60).optional(),
+  // «@navn», bare navnet eller adressen til profilen. Lagres som navnet, slik profilen gjør det.
+  instagram: z
+    .string()
+    .trim()
+    .max(200)
+    .optional()
+    .transform((tekst, ctx) => {
+      if (!tekst) {
+        return undefined
+      }
+      const navn = instagramnavn(tekst)
+      if (!navn) {
+        ctx.addIssue({ code: "custom", message: "Skriv brukernavnet på Instagram, eller lim inn adressen til profilen" })
+        return z.NEVER
+      }
+      return navn
+    }),
 })
 
 export const bondeSkjema = soknadSkjema.extend({
@@ -69,6 +86,8 @@ export const opprettBondeWorkflow = createWorkflow("opprett-bonde", function (in
         { [BONDE_MODULE]: { bonde_id: bonde.id }, [Modules.CUSTOMER]: { customer_id: kunde_id } },
       ])
     )
+    // Bare en ekte søknad varsler administrator. Bønder som legges inn av skript, har ingen kunde.
+    emitEventStep({ eventName: "bonde.soknad_sendt", data: transform({ bonde }, ({ bonde }) => ({ id: bonde.id })) })
   })
 
   return new WorkflowResponse(bonde)

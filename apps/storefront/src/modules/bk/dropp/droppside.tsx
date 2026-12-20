@@ -7,6 +7,7 @@ import { dato, flere, kr } from "@modules/bk/felles/format"
 import Hode from "@modules/bk/felles/hode"
 import Link from "next/link"
 import { CSSProperties, ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
+import "styles/bondeprofil.css"
 import Brettskuff, { Nivaa, Plass } from "./brettskuff"
 import { useBrett } from "./bruk-brett"
 import Hyller from "./hyller"
@@ -245,16 +246,31 @@ export default function Droppside({ dropp, startbrett, dagerIgjen, banner }: Pro
             <div>
               <h2>Fra {bonde.merke}</h2>
               {bonde.omtale && <p>{bonde.omtale}</p>}
-              {bonde.instagram && (
-                <a
-                  className="lenke"
-                  href={`https://www.instagram.com/${bonde.instagram}/`}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  @{bonde.instagram}
-                </a>
-              )}
+              <p className="bp-lenker">
+                {bonde.instagram && (
+                  <a
+                    className="lenke"
+                    href={`https://www.instagram.com/${bonde.instagram}/`}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    @{bonde.instagram}
+                  </a>
+                )}
+                {bonde.facebook && (
+                  <a className="lenke" href={bonde.facebook} target="_blank" rel="noopener">
+                    Facebook
+                  </a>
+                )}
+                {bonde.nettside && (
+                  <a className="lenke" href={bonde.nettside} target="_blank" rel="noopener">
+                    {new URL(bonde.nettside).host.replace(/^www\./, "")}
+                  </a>
+                )}
+                <Link className="lenke" href={`/bonder/${bonde.handle}`}>
+                  Se alt fra {bonde.merke}
+                </Link>
+              </p>
             </div>
           </section>
         )}

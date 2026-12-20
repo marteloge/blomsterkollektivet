@@ -54,7 +54,12 @@ export default async function BliBonde() {
               <Felt tittel="Sted" name="sted" maxLength={60} required />
             </div>
             <Tekstfelt tittel="Om deg og det du dyrker" name="omtale" maxLength={600} hjelp="Valgfritt." />
-            <Felt tittel="Instagram" name="instagram" maxLength={60} hjelp="Valgfritt." />
+            <Felt
+              tittel="Instagram"
+              name="instagram"
+              maxLength={200}
+              hjelp="Valgfritt. Brukernavnet, eller lim inn adressen til profilen."
+            />
           </Skjema>
         </>
       )}

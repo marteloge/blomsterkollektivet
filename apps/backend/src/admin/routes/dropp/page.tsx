@@ -12,6 +12,7 @@ import {
 } from "@medusajs/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ReactNode, useState } from "react";
+import { Link } from "react-router-dom";
 
 // DROPP: her behandler administrator søknadene om dropp. Bonden søker og setter opp droppet i butikken,
 // administrator godkjenner søknaden og legger ut droppet når bonden har sendt det til godkjenning.
@@ -53,7 +54,11 @@ type AdminSoknad = {
   innhold: string;
   sendes: string;
   // Sortene fra søknaden, og nøklene (art/sort) til dem som ikke er godkjent i plantebiblioteket ennå.
-  sorter: { art: string; sort: string }[];
+  sorter: { art: string; sort: string; antall: number }[];
+  // Planen bonden skrev i søknaden. Tomt i søknader fra før feltene kom.
+  prising: string | null;
+  sending: string | null;
+  pakking: string | null;
   venter: string[];
   status: Soknadsstatus;
   merknad: string | null;
@@ -306,16 +311,26 @@ function Soknadskort({ soknad }: { soknad: AdminSoknad }) {
       {!soknad.utkast && soknad.sorter.length > 0 && (
         <Felt navn="Sortene i søknaden">
           {soknad.sorter
-            .map((sort) => soknad.sortnavn[`${sort.art}/${sort.sort}`] ?? `${sort.art}/${sort.sort}`)
+            .map((sort) => {
+              const navn = soknad.sortnavn[`${sort.art}/${sort.sort}`] ?? `${sort.art}/${sort.sort}`;
+              return sort.antall > 0 ? `${navn} (${sort.antall} plugger)` : navn;
+            })
             .join(", ")}
         </Felt>
       )}
-      {soknad.innhold && <Felt navn="Fra bonden">{soknad.innhold}</Felt>}
       <Felt navn="Sendes">{soknad.sendes}</Felt>
+      {soknad.prising && <Felt navn="Pris">{soknad.prising}</Felt>}
+      {soknad.sending && <Felt navn="Sending">{soknad.sending}</Felt>}
+      {soknad.pakking && <Felt navn="Pakking">{soknad.pakking}</Felt>}
+      {soknad.innhold && <Felt navn="Mer fra bonden">{soknad.innhold}</Felt>}
       {soknad.venter.length > 0 && (
         <Felt navn="Venter på godkjenning i plantebiblioteket">
           {soknad.venter.map((nokkel) => soknad.sortnavn[nokkel] ?? nokkel).join(", ")}. Droppet kan ikke legges ut
-          før sortene er godkjent på siden Plantebibliotek.
+          før sortene er godkjent på siden{" "}
+          <Link to="/plantebibliotek" className="text-ui-fg-interactive">
+            Plantebibliotek
+          </Link>
+          .
         </Felt>
       )}
       {soknad.merknad && (

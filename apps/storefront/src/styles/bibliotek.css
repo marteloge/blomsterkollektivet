@@ -73,6 +73,7 @@
 .bib-slekttopp h1 { margin-top: 4px; font-size: clamp(44px, 7vw, 96px); overflow-wrap: break-word; }
 .bib-slekttopp .serie { font-size: 15px; }
 .bib-artene ul { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px; font-size: 16px; }
+.bib-artlevetid { color: var(--dus); }
 .bib-art { margin-top: 56px; scroll-margin-top: 24px; }
 .bib-art + .bib-art { padding-top: 56px; border-top: 1px solid var(--linje); }
 .bib-artinn { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 56px; align-items: start; }

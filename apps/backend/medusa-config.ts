@@ -17,6 +17,13 @@ const google =
       }
     : null
 
+// Ekte e-post går gjennom Resend når nøkkelen og avsenderen finnes (se README.md i roten). Uten dem skrives
+// e-postene bare i loggen lokalt, og sendes ikke i drift.
+const resend =
+  process.env.RESEND_API_KEY && process.env.EPOST_FRA
+    ? { api_key: process.env.RESEND_API_KEY, from: process.env.EPOST_FRA }
+    : null
+
 module.exports = defineConfig({
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
@@ -40,7 +47,8 @@ module.exports = defineConfig({
     { resolve: "./src/modules/plantebibliotek" },
     { resolve: "./src/modules/bonde" },
     { resolve: "./src/modules/dropp" },
-    // E-post: lokalt skrives den bare i loggen til serveren. Det er ikke valgt noen tjeneste som sender e-post på ordentlig.
+    // Varsler. Bjella i admin (feed) lagres alltid. Bare én tjeneste kan ha e-post, så uten Resend skrives e-posten
+    // i loggen til serveren lokalt.
     {
       resolve: "@medusajs/medusa/notification",
       options: {
@@ -48,8 +56,11 @@ module.exports = defineConfig({
           {
             resolve: "@medusajs/medusa/notification-local",
             id: "local",
-            options: { channels: utvikling ? ["feed", "email"] : ["feed"] },
+            options: { channels: utvikling && !resend ? ["feed", "email"] : ["feed"] },
           },
+          ...(resend
+            ? [{ resolve: "./src/modules/epost-resend", id: "resend", options: { channels: ["email"], ...resend } }]
+            : []),
         ],
       },
     },

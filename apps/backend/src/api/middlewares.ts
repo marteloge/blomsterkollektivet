@@ -7,6 +7,7 @@ import {
 import { behandlingSkjema } from "../workflows/bonde/behandle-bonde"
 import { medlemSkjema } from "../workflows/bonde/medlemmer"
 import { soknadSkjema } from "../workflows/bonde/opprett-bonde"
+import { profilInnSkjema } from "../workflows/bonde/oppdater-bonde"
 import { slektrettingSkjema } from "../workflows/plantebibliotek/slekt"
 import { sortbehandlingSkjema, sortforslagSkjema } from "../workflows/plantebibliotek/sortforslag"
 import { antallSkjema } from "../workflows/brett/sett-antall-pa-brett"
@@ -39,8 +40,10 @@ export default defineMiddlewares({
       middlewares: [authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true })],
     },
     // Bondens ruter krever en innlogget kunde. Om kontoen hører til en bonde, avgjør rutene selv.
-    { matcher: "/store/bonde*", middlewares: [authenticate("customer", ["session", "bearer"])] },
+    // Skråstreken er med, ellers treffer den også bondenes offentlige sider under /store/bonder.
+    { matcher: "/store/bonde/*", middlewares: [authenticate("customer", ["session", "bearer"])] },
     { method: ["POST"], matcher: "/store/bonde/soknad", middlewares: [validateAndTransformBody(soknadSkjema)] },
+    { method: ["POST"], matcher: "/store/bonde/meg", middlewares: [validateAndTransformBody(profilInnSkjema)] },
     {
       method: ["POST"],
       matcher: "/store/bonde/droppsoknader",

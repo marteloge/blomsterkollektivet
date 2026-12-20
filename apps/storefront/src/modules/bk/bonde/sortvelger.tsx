@@ -3,17 +3,23 @@
 import { sokISorter } from "@lib/bk/bonde"
 import { Sortforslag, Sortinnsending, Sorttreff, Valgbarart } from "@lib/bk/typer"
 import { bildeMedRolle } from "@modules/bk/bibliotek/tekster"
+import { flere, stor } from "@modules/bk/felles/format"
 import { useEffect, useRef, useState } from "react"
-import { Linje, Portrett, Sortnavn } from "./felter"
+import { Linje, Portrett } from "./felter"
 import Sortforslagsskjema from "./sortforslag"
 
 // SORTVELGEREN i søknaden og oppsettet: søk i plantebiblioteket mens hun skriver, bondens egne forslag som venter,
 // og veien til å legge til en sort som mangler. Skjemaet for det åpnes i en boks over siden, så hun ikke mister
 // det hun har fylt ut (Marte 2026-12-19).
+// Et søk på en hel slekt gir mange treff (Marte 2026-12-20). Treffene står derfor som små fliser, flere på hver rad,
+// samlet etter serie, i en ramme som ruller for seg selv. En hel serie kan legges til med ett trykk.
 
 // En sort hun har valgt. venter er sant når sorten ikke er godkjent i plantebiblioteket ennå.
 export type Sortvalg = { art: string; sort: string; navn: string; bilde: string | null; venter: boolean }
+type Nokkel = { art: string; sort: string }
 
+// En valgt flis kan ikke trykkes. Sorter tas bort i listen under, der antallet og prisen står, så det hun har
+// skrevet der, ikke blir borte ved et uhell.
 type Props = {
   valgt: Set<string>
   leggTil: (valg: Sortvalg) => void
@@ -25,6 +31,8 @@ type Props = {
 const MINST_TEGN = 2
 const VENT_MS = 250
 
+const nokkelFor = (del: Nokkel) => `${del.art}/${del.sort}`
+
 const fraForslag = (forslag: Sortforslag): Sortvalg => ({
   art: forslag.art,
   sort: forslag.sort,
@@ -33,10 +41,41 @@ const fraForslag = (forslag: Sortforslag): Sortvalg => ({
   venter: forslag.status !== "godkjent",
 })
 
+// tittel er navnet slik det står på flisen. I en serie er det navnet uten serien, for serien står over.
+type Flis = { valg: Sortvalg; tittel: string; under: string | null }
+type Gruppe = { nokkel: string; tittel: string; art: string | null; fliser: Flis[] }
+
+// Treffene samlet etter serie, i rekkefølgen søket ga dem. Sorter uten serie samles under arten.
+function iGrupper(treff: Sorttreff[]): Gruppe[] {
+  const grupper = new Map<string, Gruppe>()
+  for (const sort of treff) {
+    const art = stor(sort.art.norsk_navn ?? sort.art.latinsk_navn)
+    const nokkel = `${sort.art.handle}/${sort.serie?.handle ?? ""}`
+    let gruppe = grupper.get(nokkel)
+    if (!gruppe) {
+      gruppe = { nokkel, tittel: sort.serie?.navn ?? art, art: sort.serie ? art : null, fliser: [] }
+      grupper.set(nokkel, gruppe)
+    }
+    gruppe.fliser.push({
+      valg: {
+        art: sort.art.handle,
+        sort: sort.handle,
+        navn: sort.fullt_navn,
+        bilde: bildeMedRolle(sort.bilder, "portrett")?.url ?? null,
+        venter: false,
+      },
+      tittel: sort.serie ? sort.navn : sort.fullt_navn,
+      under: sort.farge ? stor(sort.farge) : null,
+    })
+  }
+  return [...grupper.values()]
+}
+
 export default function Sortvelger(props: Props) {
   const [q, settQ] = useState("")
-  const [treff, settTreff] = useState<Sorttreff[] | null>(null)
+  const [svar, settSvar] = useState<{ sorter: Sorttreff[]; antall: number } | null>(null)
   const [soker, settSoker] = useState(false)
+  const [sokfeil, settSokfeil] = useState(false)
   const [forslag, settForslag] = useState(props.forslag)
   const [arter, settArter] = useState(props.arter)
   const [apen, settApen] = useState(false)
@@ -53,17 +92,20 @@ export default function Sortvelger(props: Props) {
     clearTimeout(klokke.current)
     const nummer = ++sisteSok.current
     const ord = tekst.trim()
+    settSokfeil(false)
     if (ord.length < MINST_TEGN) {
-      settTreff(null)
+      settSvar(null)
       settSoker(false)
       return
     }
     settSoker(true)
     klokke.current = setTimeout(async () => {
-      const svar = await sokISorter(ord)
+      // Kallet kan feile uten at Medusa har svart, for eksempel når nettet faller ut. Da skal ikke «Søker.» bli stående.
+      const nytt = await sokISorter(ord).catch(() => null)
       // Et tregt svar på et gammelt søk skal ikke skrive over et nyere.
       if (nummer === sisteSok.current) {
-        settTreff(svar)
+        settSvar(nytt)
+        settSokfeil(!nytt)
         settSoker(false)
       }
     }, VENT_MS)
@@ -91,14 +133,36 @@ export default function Sortvelger(props: Props) {
     props.leggTil(fraForslag(nytt))
   }
 
-  const valgknapp = (valg: Sortvalg) =>
-    props.valgt.has(`${valg.art}/${valg.sort}`) ? (
-      <span className="bonde-valgt">Lagt til</span>
-    ) : (
-      <button type="button" className="knapp konto-kontur bonde-liten" onClick={() => props.leggTil(valg)}>
-        Legg til
-      </button>
+  const flis = ({ valg, tittel, under }: Flis) => {
+    const valgt = props.valgt.has(nokkelFor(valg))
+    return (
+      <li key={nokkelFor(valg)}>
+        <button
+          type="button"
+          className="bonde-flis"
+          title={valg.navn}
+          aria-pressed={valgt}
+          disabled={valgt}
+          onClick={() => props.leggTil(valg)}
+        >
+          <Portrett url={valg.bilde} navn={valg.navn} pynt />
+          <span className="bonde-flisnavn">
+            <strong>{tittel}</strong>
+            {under && <small>{under}</small>}
+            {valg.venter && <small className="bonde-venter">Venter på godkjenning</small>}
+          </span>
+          <span className="bonde-flismerke" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              {valgt ? <path d="M3.5 8.5l3 3 6-7" strokeLinejoin="round" /> : <path d="M8 3v10M3 8h10" />}
+            </svg>
+          </span>
+        </button>
+      </li>
     )
+  }
+
+  const treff = svar?.sorter ?? []
+  const grupper = iGrupper(treff)
 
   return (
     <div className="bonde-sok">
@@ -123,27 +187,43 @@ export default function Sortvelger(props: Props) {
       <p className="bonde-sokesvar" role="status">
         {soker
           ? "Søker."
-          : treff && (treff.length === 0 ? "Fant ingen sorter som passer." : `${treff.length} treff.`)}
+          : sokfeil
+            ? "Søket svarer ikke akkurat nå. Prøv igjen om litt."
+            : svar &&
+            (svar.antall === 0
+              ? "Fant ingen sorter som passer."
+              : svar.antall > treff.length
+                ? `Viser ${treff.length} av ${svar.antall} treff. Skriv mer for å finne resten.`
+                : `${flere(svar.antall, "treff", "treff")}.`)}
       </p>
-      {treff && treff.length > 0 && (
-        <ul className="bonde-treff">
-          {treff.map((sort) => {
-            const valg: Sortvalg = {
-              art: sort.art.handle,
-              sort: sort.handle,
-              navn: sort.fullt_navn,
-              bilde: bildeMedRolle(sort.bilder, "portrett")?.url ?? null,
-              venter: false,
-            }
+      {grupper.length > 0 && (
+        <div className="bonde-trefframme">
+          {grupper.map((gruppe) => {
+            const ledige = gruppe.fliser.filter((f) => !props.valgt.has(nokkelFor(f.valg)))
             return (
-              <li key={`${valg.art}/${valg.sort}`} className="bonde-kort">
-                <Portrett url={valg.bilde} navn={valg.navn} />
-                <Sortnavn navn={valg.navn} venter={false} under={sort.art.norsk_navn ?? sort.art.latinsk_navn} />
-                {valgknapp(valg)}
-              </li>
+              <div key={gruppe.nokkel} className="bonde-gruppe" role="group" aria-label={gruppe.tittel}>
+                <div className="bonde-gruppehode">
+                  <p>
+                    <strong>{gruppe.tittel}</strong>
+                    <span>
+                      {[gruppe.art, flere(gruppe.fliser.length, "sort", "sorter")].filter(Boolean).join(" · ")}
+                    </span>
+                  </p>
+                  {ledige.length > 1 && (
+                    <button
+                      type="button"
+                      className="bonde-tekstknapp"
+                      onClick={() => ledige.forEach((f) => props.leggTil(f.valg))}
+                    >
+                      Legg til alle {ledige.length}
+                    </button>
+                  )}
+                </div>
+                <ul className="bonde-fliser">{gruppe.fliser.map(flis)}</ul>
+              </div>
             )
           })}
-        </ul>
+        </div>
       )}
 
       <p className="bonde-mangler">
@@ -156,17 +236,8 @@ export default function Sortvelger(props: Props) {
       {ventende.length > 0 && (
         <>
           <p className="bonde-undertittel">Sorter du har foreslått</p>
-          <ul className="bonde-treff">
-            {ventende.map((f) => {
-              const valg = fraForslag(f)
-              return (
-                <li key={f.id} className="bonde-kort">
-                  <Portrett url={valg.bilde} navn={valg.navn} />
-                  <Sortnavn navn={valg.navn} venter />
-                  {valgknapp(valg)}
-                </li>
-              )
-            })}
+          <ul className="bonde-fliser">
+            {ventende.map((f) => flis({ valg: fraForslag(f), tittel: f.fullt_navn, under: null }))}
           </ul>
         </>
       )}
@@ -175,7 +246,7 @@ export default function Sortvelger(props: Props) {
         <Sortforslagsskjema
           arter={arter}
           // Det hun søkte etter uten å finne, er trolig navnet på sorten hun vil legge til.
-          navn={treff?.length === 0 ? q.trim() : ""}
+          navn={svar?.antall === 0 ? q.trim() : ""}
           ferdig={foreslatt}
           avbryt={() => settApen(false)}
         />

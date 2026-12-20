@@ -4,7 +4,7 @@ import { lagreUtkast, sendTilGodkjenning } from "@lib/bk/bonde"
 import { Sortforslag, Utkast, Valgbarart } from "@lib/bk/typer"
 import { flere } from "@modules/bk/felles/format"
 import { ChangeEvent, FormEvent, useState, useTransition } from "react"
-import { Linje, Portrett, Sortnavn, Tall } from "./felter"
+import { Kryss, Linje, Portrett, Sortnavn, Tall } from "./felter"
 import { BILDETYPER, lastOppBilde } from "./last-opp-bilde"
 import Sortvelger, { Sortvalg } from "./sortvelger"
 
@@ -194,41 +194,75 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
           forslag={forslag}
           arter={arter}
         />
-        {utkast.varer.length === 0 && <p>Ingen sorter er valgt ennå.</p>}
-        <ul className="bonde-sorter">
-          {utkast.varer.map((vare, i) => {
-            const info = sorter[nokkelFor(vare)]
-            return (
-              <li key={nokkelFor(vare)} className="bonde-kort">
-                <div className="bonde-sorthode">
-                  <Portrett url={info?.portrett ?? null} navn={info?.navn ?? vare.sort} />
-                  <Sortnavn navn={info?.navn ?? vare.sort} venter={info?.venter ?? false} avvist={info?.avvist} />
-                </div>
-                <div className="konto-rad">
-                  <Linje tittel="Pris per plugg i kroner">
-                    <Tall verdi={vare.pris} min={0} endre={(tall) => endreVare(i, { pris: tall })} />
-                  </Linje>
-                  <Linje tittel="Plugger du har">
-                    <Tall verdi={vare.antall} min={0} hele endre={(tall) => endreVare(i, { antall: tall })} />
-                  </Linje>
-                </div>
-                <div className="bonde-radvalg">
-                  <label className="bonde-avkryss">
-                    <input
-                      type="checkbox"
-                      checked={vare.med_i_rabatt}
-                      onChange={(e) => endreVare(i, { med_i_rabatt: e.target.checked })}
-                    />
-                    Med i rabatten
-                  </label>
-                  <button type="button" className="bonde-tekstknapp" onClick={() => taBort(i)}>
-                    Ta bort
-                  </button>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
+        <p className="bonde-undertittel">Sortene i droppet</p>
+        {utkast.varer.length === 0 ? (
+          <p>Ingen sorter er valgt ennå.</p>
+        ) : (
+          <>
+            {/* Én linje per sort, så en lang liste er til å se over. Overskriftene står én gang, over kolonnene.
+                På en smal skjerm står de ved hvert felt i stedet. */}
+            <div className="bonde-varer">
+              <div className="bonde-varehode" aria-hidden="true">
+                <span>Sort</span>
+                <span>Pris per plugg, kr</span>
+                <span>Plugger du har</span>
+                <span>Rabatt</span>
+              </div>
+              <ul>
+                {utkast.varer.map((vare, i) => {
+                  const info = sorter[nokkelFor(vare)]
+                  const navn = info?.navn ?? vare.sort
+                  return (
+                    <li key={nokkelFor(vare)} className="bonde-varerad">
+                      <div className="bonde-sorthode">
+                        <Portrett url={info?.portrett ?? null} navn={navn} />
+                        <Sortnavn navn={navn} venter={info?.venter ?? false} avvist={info?.avvist} />
+                      </div>
+                      <label className="bonde-celle">
+                        <span>Pris per plugg, kr</span>
+                        <Tall
+                          verdi={vare.pris}
+                          min={0}
+                          aria-label={`Pris per plugg for ${navn}, i kroner`}
+                          endre={(tall) => endreVare(i, { pris: tall })}
+                        />
+                      </label>
+                      <label className="bonde-celle">
+                        <span>Plugger du har</span>
+                        <Tall
+                          verdi={vare.antall}
+                          min={0}
+                          hele
+                          aria-label={`Plugger du har av ${navn}`}
+                          endre={(tall) => endreVare(i, { antall: tall })}
+                        />
+                      </label>
+                      <label className="bonde-avkryss">
+                        <input
+                          type="checkbox"
+                          checked={vare.med_i_rabatt}
+                          aria-label={`${navn} er med i rabatten`}
+                          onChange={(e) => endreVare(i, { med_i_rabatt: e.target.checked })}
+                        />
+                        <span>Med i rabatten</span>
+                      </label>
+                      <Kryss hva={navn} trykk={() => taBort(i)} />
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+            <p className="bonde-sum">
+              {flere(utkast.varer.length, "sort", "sorter")},{" "}
+              {flere(
+                utkast.varer.reduce((sum, vare) => sum + vare.antall, 0),
+                "plugg",
+                "plugger"
+              )}{" "}
+              til sammen.
+            </p>
+          </>
+        )}
       </section>
 
       <section>

@@ -18,13 +18,31 @@ export type Bonde = {
   bilde: string | null
   bilde_fokus: string | null
   bilde_zoom: number | null
+  // Brukernavnet på Instagram, uten @. Facebook og nettside er hele adresser.
   instagram: string | null
+  facebook: string | null
+  nettside: string | null
+}
+
+// Hvem kunden handler av, og hvordan hun når bonden. Bonden fyller det ut selv på profilen.
+export type Selger = {
+  firmanavn: string | null
+  orgnr: string | null
+  poststed: string | null
+  epost: string | null
+  // Med landkode: «+4791234567».
+  telefon: string | null
 }
 
 export type Droppstatus = "planlagt" | "kommer" | "apent" | "pakkes" | "sendt"
 
-// GET /store/bonde/meg: bonden den innloggede kontoen hører til.
-export type MinBonde = Bonde & {
+// GET /store/bonder/:handle: bondens side i butikken, med droppene som forsiden også viser.
+export type Bondeside = Bonde & Selger & { dropp: Droppkort[] }
+
+// GET /store/bonde/meg: bonden den innloggede kontoen hører til. Gateadressen ser bare hun og administrator.
+export type MinBonde = Bonde & Selger & {
+  adresse: string | null
+  postnummer: string | null
   status: "soknad" | "godkjent" | "avvist"
   dropp: {
     handle: string
@@ -293,8 +311,12 @@ export type Droppsoknad = {
   utkast: Utkast | null
   nokkel: string
   dropp: string | null
-  // Sortene fra søknaden.
-  sorter: { art: string; sort: string }[]
+  // Sortene fra søknaden, med omtrent hvor mange plugger bonden har av hver. 0 betyr at hun ikke har sagt det.
+  sorter: { art: string; sort: string; antall: number }[]
+  // Planen hennes med egne ord. Tomt i søknader fra før feltene kom.
+  prising: string | null
+  sending: string | null
+  pakking: string | null
   // «art/sort» for sortene i søknaden eller utkastet som ikke er godkjent i plantebiblioteket ennå.
   venter: string[]
   created_at: string

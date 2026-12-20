@@ -3,6 +3,7 @@ import { trekkTilbake } from "@lib/bk/bonde"
 import { Droppsoknad, Sortforslag, Utkast } from "@lib/bk/typer"
 import { bildeMedRolle } from "@modules/bk/bibliotek/tekster"
 import { Portrett, Sortnavn } from "@modules/bk/bonde/felter"
+import { flere } from "@modules/bk/felles/format"
 import Oppsett, { Sortinfo } from "@modules/bk/bonde/oppsett"
 import Oppsummering from "@modules/bk/bonde/oppsummering"
 import { SOKNADSSTATUS } from "@modules/bk/bonde/tekster"
@@ -11,6 +12,7 @@ import { Skjema } from "@modules/bk/konto/skjema"
 import { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { Fragment } from "react"
 import "styles/bonde.css"
 
 type Props = { params: Promise<{ id: string }> }
@@ -193,23 +195,34 @@ function Soknaden({ soknad, sorter }: { soknad: Droppsoknad; sorter: Record<stri
         <dd>{soknad.navn}</dd>
         <dt>Sendes</dt>
         <dd>{soknad.sendes}</dd>
-        {soknad.innhold && (
-          <>
-            <dt>Mer om droppet</dt>
-            <dd className="bonde-linjer">{soknad.innhold}</dd>
-          </>
+        {(
+          [
+            ["Pris", soknad.prising],
+            ["Sending", soknad.sending],
+            ["Pakking", soknad.pakking],
+            ["Mer om droppet", soknad.innhold],
+          ] as const
+        ).map(
+          ([navn, tekst]) =>
+            tekst && (
+              <Fragment key={navn}>
+                <dt>{navn}</dt>
+                <dd className="bonde-linjer">{tekst}</dd>
+              </Fragment>
+            )
         )}
       </dl>
       {soknad.sorter.length > 0 && (
         <>
           <h3 className="bonde-undertittel">Sortene</h3>
-          <ul className="bonde-treff">
+          <ul className="bonde-valgte">
             {soknad.sorter.map((del) => {
               const info = sorter[nokkelFor(del)]
               return (
-                <li key={nokkelFor(del)} className="bonde-kort">
+                <li key={nokkelFor(del)}>
                   <Portrett url={info?.portrett ?? null} navn={info?.navn ?? del.sort} />
                   <Sortnavn navn={info?.navn ?? del.sort} venter={info?.venter ?? false} avvist={info?.avvist} />
+                  {del.antall > 0 && <span className="bonde-antall">{flere(del.antall, "plugg", "plugger")}</span>}
                 </li>
               )
             })}
@@ -233,6 +246,6 @@ const tomtUtkast = (soknad: Droppsoknad): Utkast => ({
   levering: [],
   toppbilde: null,
   rabattrinn: [],
-  varer: soknad.sorter.map((del) => ({ ...del, pris: 0, antall: 0, med_i_rabatt: true })),
+  varer: soknad.sorter.map(({ art, sort, antall }) => ({ art, sort, pris: 0, antall, med_i_rabatt: true })),
   pakker: [],
 })

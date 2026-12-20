@@ -1,0 +1,77 @@
+/* BONDENS PROFIL: skjemaet på /bonde/profil og kortet på /bonde (Bondens sider, grønt), og bondens side i butikken
+   på /bonder/<handle> og lenkene hennes på droppsiden (Blåtrykk, burgunder). Fargene kommer fra variablene der
+   siden står, så de samme klassene passer i begge. Klassene har prefikset bp-. */
+
+/* PORTRETTET i en rund ramme. Utsnittet tegnes som i Blåtrykk (.bonde img): fokus er object-position, og zoomen
+   forstørrer rundt fokuspunktet. */
+.bp-portrett, .bp-ramme { position: relative; flex: none; border-radius: 50%; overflow: hidden; background: var(--flate); }
+.bp-portrett img, .bp-ramme img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--fokus, 50% 50%); }
+
+/* SKJEMAET. Seksjonene og feltene er de fra konto.css og bonde.css. */
+.bp-skjema { max-width: 760px; }
+.bp-alt { min-width: 0; margin: 0; padding: 0; border: 0; }
+.bp-fast { padding: 13px 20px; border-radius: 999px; background: var(--flate); font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+.bp-postrad { grid-template-columns: 160px 1fr; }
+
+/* Bildet til venstre, valgene til høyre. Rammen tar imot trykk og drag, så siden ikke skal rulle når hun drar i den. */
+.bp-bilde { display: grid; grid-template-columns: 220px 1fr; align-items: start; gap: 24px 32px; }
+.bp-ramme { width: 220px; height: 220px; cursor: grab; touch-action: none; user-select: none; }
+.bp-ramme:active { cursor: grabbing; }
+.bp-ramme[data-tom] { border: 1.5px dashed var(--linje); cursor: default; }
+.bp-ramme img { pointer-events: none; -webkit-user-drag: none; }
+.bp-bildevalg { display: grid; gap: 14px; min-width: 0; }
+.bp-hjelp { font-size: 15px; color: var(--dus); }
+.bp-glider { display: grid; grid-template-columns: 100px 1fr; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+.bp-glider input { width: 100%; accent-color: var(--tittelfarge); }
+.bp-smalt { display: grid; gap: 8px; padding: 14px 18px; border-radius: 20px; background: var(--kort); }
+.bp-smalt small { font-size: 14px; color: var(--dus); }
+.bp-bildevalg .bonde-tekstknapp { justify-self: start; }
+
+/* KORTET øverst på /bonde: portrettet, merket og hvem og hvor, med veien til profilen. */
+.bp-kort { display: flex; align-items: center; gap: 22px; padding: 20px 24px; border-radius: 24px; background: var(--kort); }
+.bp-kort .bp-portrett { width: 92px; height: 92px; }
+.bp-kort > div { min-width: 0; }
+.bp-kort .konto-ingress { margin: 6px 0 10px; }
+.bp-kort .lenke { font-size: 15.5px; }
+.bp-mangler { margin-top: 10px; font-size: 15px; color: var(--dus); }
+
+/* LENKENE til Instagram, Facebook og nettsiden, på bondens side og på droppsiden. */
+.bp-lenker { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.bp-lenker .lenke { overflow-wrap: anywhere; }
+
+/* BONDENS SIDE I BUTIKKEN */
+.bp-bondeside { padding-top: 28px; padding-bottom: 40px; }
+.bp-topp { display: flex; align-items: center; gap: 40px; }
+.bp-topp .bp-portrett { width: 200px; height: 200px; }
+.bp-topp > div { min-width: 0; }
+.bp-topp h1 { font-size: clamp(44px, 7vw, 96px); overflow-wrap: anywhere; }
+.bp-hvem { margin-top: 10px; font-size: clamp(18px, 1.5vw, 21px); color: var(--dus); }
+.bp-omtale { max-width: 620px; margin-top: 18px; }
+.bp-topp .bp-lenker { margin-top: 18px; }
+.bp-droppene { margin-top: 90px; }
+.bp-droppene h2, .bp-selger h2 { font-size: clamp(32px, 4vw, 48px); }
+.bp-droppene > p { margin-top: 18px; color: var(--dus); }
+/* Kortene tones inn av skriptet på forsiden når de rulles fram. Det skriptet er ikke her, så de vises med en gang. */
+.js .bp-bondeside [data-vis] { opacity: 1; transform: none; }
+.bp-selger { margin-top: 90px; }
+.bp-selger dl { display: grid; gap: 8px; max-width: 620px; margin-top: 22px; padding: 22px 26px; border-radius: 24px; background: var(--kort); }
+.bp-selger dl > div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; }
+.bp-selger dt { color: var(--dus); }
+.bp-selger dd { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .bp-topp { flex-direction: column; align-items: flex-start; gap: 22px; }
+  .bp-topp .bp-portrett { width: 150px; height: 150px; }
+  .bp-droppene, .bp-selger { margin-top: 60px; }
+}
+@media (max-width: 640px) {
+  .bp-bilde { grid-template-columns: 1fr; }
+  .bp-ramme { justify-self: center; }
+  .bp-kort { align-items: flex-start; gap: 16px; padding: 16px 18px; }
+  .bp-kort .bp-portrett { width: 64px; height: 64px; }
+}
+@media (max-width: 480px) {
+  .bp-postrad { grid-template-columns: 1fr; }
+  .bp-selger dl { padding: 18px 20px; }
+  .bp-selger dl > div { grid-template-columns: 1fr; gap: 0; }
+}

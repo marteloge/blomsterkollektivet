@@ -94,6 +94,24 @@ Bygget 2026-12-19. Marte ville ha adresser som er lagt opp etter hva folk søker
 - **Filtrerte søk** (`/blomst?farge=rosa`) er merket `noindex`, med `/blomst` som canonical. Konto- og bondesidene er `noindex` og stengt i `robots.txt`.
 - **`sitemap.xml`, `robots.txt` og `llms.txt`** er skrevet for butikken: forsiden, biblioteket, hver slekt, hver sort og hvert synlige dropp. Startmalens sider (`/no/…`) er stengt i `robots.txt`.
 
+#### Slekt og art
+
+Marte spurte 2026-12-20 om `/skabiosa` er nøyaktig nok. Scabiosa atropurpurea er ettårig og Scabiosa caucasica flerårig, og det finnes flere. Skal artene skilles, eller stå under ett?
+
+Slik det er bygget, står de under ett, men ikke blandet:
+
+- **Slekten er adressen og inngangen**, fordi «skabiosa» er ordet folk søker på.
+- **Hver art er sitt eget avsnitt på slektssiden**, med egen overskrift, eget latinsk navn og egne fakta: levetid, bruk, lys, høyde, blomstring og dyrkeråd. Sortene står under arten sin, aldri i en felles liste.
+- **Med flere arter står hopplenker øverst**, og fra 2026-12-20 står levetiden ved hver av dem: «Sørgeskabiosa ettårig · Kaukasusskabiosa flerårig». Det er forskjellen kunden må se først.
+- **Sortssiden sier hvilken art** sorten hører til, med artens levetid og fakta.
+- **De strukturerte dataene** har artene som egne `Taxon` under slekten.
+
+Det som mangler, er en egen adresse for arten. En søkemotor regner ikke `#scabiosa-caucasica` som en egen side, så et søk på «scabiosa caucasica» havner på slektssiden.
+
+Min vurdering: la det stå slik til første dropp. Egne artssider lønner seg når en slekt har flere arter med nok sorter og tekst til å fylle hver sin side. Da bør adressen være `/blomst/scabiosa/scabiosa-caucasica`, og arbeidsflytene må kontrollere at en art og en sort i samme slekt ikke får samme adresse. Sortenes adresser endres ikke av det.
+
+Prøvd i nettleser 2026-12-20 med en prøveart (Scabiosa caucasica) under Scabiosa: toppen viste «14 sorter i 2 arter», hopplenkene med levetid, og to avsnitt. Prøvearten er slettet.
+
 Må gjøres før drift: `NEXT_PUBLIC_BASE_URL` må settes til `https://blomsterkollektivet.no`. Canonical, delingsbilder, sidekartet og de strukturerte dataene bruker den, og lokalt peker de på `localhost`.
 
 Ikke gjort:
@@ -230,7 +248,7 @@ stateDiagram-v2
 
 | Steg | Hvor | Hva |
 |---|---|---|
-| Søknad | `/bonde/dropp/ny` | Navn, når det sendes, og sortene. Søket går mens hun skriver og viser blomsterhodet. Mangler en sort, legger bonden den til der og da (se «Sorter bonden foreslår») |
+| Søknad | `/bonde/dropp/ny` | Navn, når det sendes, sortene med omtrent hvor mange plugger hun har av hver, og planen for pris, sending og pakking med egne ord. Mangler en sort, legger bonden den til der og da (se «Sorter bonden foreslår») |
 | Godkjenne søknaden | Admin, siden «Dropp» | Godkjenn eller avvis, med en beskjed til bonden |
 | Oppsett | `/bonde/dropp/<id>` | Tekst, frist, salgsenhet, frakt, merkelapper, bildet i toppen, sorter fra plantebiblioteket med pris og antall, rabattrinn og ferdige pakker. Lagres som et utkast, og kan være halvferdig |
 | Forhåndsvisning | `/forhandsvis/<id>?nokkel=…` | Droppsiden bygget av utkastet. Den som har lenken, kan se den uten å logge inn |
@@ -245,6 +263,15 @@ Slik er det bygget:
 - **Bildet i toppen lastes opp** til Medusas fillager (jpeg, png eller webp, høyst 8 MB). Innholdet i filen kontrolleres, ikke bare navnet. Bare bilder som er lastet opp her, godtas: en adresse til et annet nettsted kunne byttet innhold etter godkjenningen. Bonden blir ikke spurt om bildet er laget med KI (Marte 2026-12-19).
 - **Bonden ser bare sitt eget.** Rutene finner bonden ut fra den innloggede kontoen, og svarer «fant ikke» på andres søknader og dropp.
 
+Endret 2026-12-20, etter at Marte prøvde søknaden:
+
+- **Søket viser treffene som fliser**, flere på hver rad, samlet etter serie, i en ramme som ruller for seg selv. Et søk på «skabiosa» gir alle sortene uten at resten av skjemaet skyves langt ned. Hver serie har «Legg til alle». Søket henter opptil 100 treff, mot 12 før, og sier fra når det finnes flere.
+- **Sortene hun har valgt, står to på hver rad** i søknaden, med et felt for antall plugger. Antallet starter på 0 og kan stå tomt. Det følger med til utkastet når søknaden godkjennes.
+- **Pris, sending og pakking** er tre egne felt i søknaden, og må fylles ut. Marte ser dem på siden «Dropp» når hun svarer, og de står der fortsatt når utkastet kommer til godkjenning.
+- **Sortene i oppsettet står på én linje hver**: bilde, navn, pris, antall, rabatt og et kryss. En sort tok 230 px i høyden og tar nå 57. På telefon står feltene under navnet.
+- **Alt i oppsettet kan legges til og tas bort**: sorter, rabattrinn, pakker og bildet. En sort som tas bort, tas også ut av pakkene. En valgt flis i søket kan ikke trykkes, så pris og antall ikke forsvinner ved et uhell. Sorter tas bort med krysset i listen.
+- **Skjemaene tåler at Medusa ikke svarer.** Før byttet Next hele siden med en feilside, og det bonden hadde fylt ut, ble borte. Nå får hun en melding, og skjemaet står. Prøvd ved å stoppe Medusa midt i en søknad og sende på nytt etterpå.
+
 Ikke bygget:
 
 - **Endre et dropp som er lagt ut.** Pris, sorter, antall og pakker står fast. Bonden kan bare åpne og stenge.
@@ -252,11 +279,12 @@ Ikke bygget:
 - **Pakking og sending** (statusene «pakkes» og «sendt»). De kommer sammen med bestillingene.
 - **Avgiften til plattformen** (200 kr og 4 %, se [blomsterbonder.md](blomsterbonder.md)).
 - **Fillager i drift.** Lokalt ligger bildene i `apps/backend/static/`. I drift må Medusa få et fillager, og `FILADRESSE` må settes til adressen bildene får der.
-- **Ingen e-post** når en søknad er behandlet. Bonden ser det på sidene sine.
+- **Trekke eller rette en søknad** som venter på svar.
+- **Rekkefølgen på sortene** er den de ble lagt til i. De kan ikke flyttes.
 
 | Kall | Svar |
 |---|---|
-| `GET` / `POST /store/bonde/droppsoknader` | Bondens søknader, og ny søknad: `{ navn, sendes, sorter?, innhold? }`. Minst én sort eller en tekst. Svarene har `sorter` og `venter` (sortene som ikke er godkjent ennå) |
+| `GET` / `POST /store/bonde/droppsoknader` | Bondens søknader, og ny søknad: `{ navn, sendes, prising, sending, pakking, sorter?, innhold? }`, der hver sort er `{ art, sort, antall }`. Minst én sort eller teksten `innhold`. Svarene har `sorter` og `venter` (sortene som ikke er godkjent ennå) |
 | `GET` / `POST /store/bonde/droppsoknader/:id` | Søknaden med utkastet, og lagring av utkastet: `{ utkast }` |
 | `POST /store/bonde/droppsoknader/:id/send` og `/trekk` | Sender til godkjenning, og trekker tilbake |
 | `POST /store/bonde/bilder` | Laster opp et bilde: `{ filnavn, type, innhold }` med filen som base64. Svarer med adressen |
@@ -273,7 +301,7 @@ Bygget 2026-12-19. Finner bonden ikke sorten i plantebiblioteket når hun søker
 
 | Steg | Hvor | Hva |
 |---|---|---|
-| Foreslå | «Finner du ikke sorten? Legg den til» i søknaden og i oppsettet, og «Legg til en sort» på `/bonde/sorter` | En boks over siden: art (fra listen, eller en ny med latinsk navn og levetid), navn, farge, fargegrupper og minst ett bilde. Resten er valgfritt |
+| Foreslå | «Finner du ikke sorten? Legg den til» i søknaden og i oppsettet, og «Legg til en sort» på `/bonde/sorter` | En boks over siden: art (et felt med søk i artene, eller en ny med latinsk navn og levetid), navn, farge, fargegrupper og minst ett bilde. Resten er valgfritt |
 | Bruke | Søknaden og utkastet | Sorten kan velges med en gang, merket «Venter på godkjenning». Bare bonden selv ser den |
 | Godkjenne | Admin, siden «Plantebibliotek» | Marte retter fakta og adresse, gir bildene roller, laster opp det frilagte blomsterhodet og godkjenner. Eller avviser med en beskjed |
 | Følge med | `/bonde/sorter` | Venter, godkjent eller ikke godkjent, med beskjeden fra Marte |
@@ -286,13 +314,16 @@ Slik er det bygget:
 - **En sort kan ikke godkjennes uten det frilagte blomsterhodet.** Marte laster det opp på godkjenningssiden, eller gir et av bondens bilder den rollen. Rettighet og kreditering følger bondens første bilde. Det er en forenkling: lager Marte utsnittet av et annet bilde enn det første, står feil navn ved det.
 - **Adressen kan rettes fram til godkjenningen**, og står fast etterpå. Rettes den, følger søknadene og utkastene som bruker sorten med.
 - **Et avvist forslag** kan ikke brukes. Står det i et utkast, får bonden beskjed om å ta sorten bort, og droppet kan ikke legges ut før hun har gjort det.
+- **Arten velges i et felt med søk** (2026-12-20), ikke i et nedtrekk. Søket treffer norsk og latinsk navn, også uten æ, ø og å. Finnes ikke arten, velger hun «Arten finnes ikke i listen», og det hun søkte etter, står som latinsk navn. Levetid og måneder er fortsatt vanlige nedtrekk, for de har få og faste valg.
+- **I admin står bare det første forslaget åpent** (2026-12-20). De andre er én linje med «Behandle», så listen er til å se over når flere venter. Fanen viser antallet. Blomstringen velges med månedsnavn.
 
 Ikke bygget:
 
 - **Rette et forslag etter at det er sendt.** Bonden kan ikke endre eller trekke det. Marte retter ved godkjenningen.
 - **Rette en sort som er godkjent**, og legge til flere bilder på den. Det finnes ingen side for det, verken for bonden eller Marte.
 - **Velge blant bildene i biblioteket** til sitt eget dropp. Droppet viser portrettet og bildet med rollen «stilker».
-- **Ingen e-post** når et forslag er behandlet.
+- **Familie, foredler og teksten om en serie** kan ingen fylle ut for en ny art eller serie. Droppet viser teksten om serien, og sortssiden viser familie og foredler, når de finnes. Hører til det samme som å rette biblioteket i admin.
+- **Frilegge blomsterhodet** må Marte gjøre utenfor og laste opp, eller gi et av bondens bilder rollen. Det er det som tar tid når en sort godkjennes.
 - **«Fullt navn» og «Navn uten serie» rettes hver for seg** på godkjenningssiden. Rettes bare det ene, står det andre igjen i søketreffene.
 - **Forslag til opplysninger med KI**, fra navnet eller et bilde (Marte spurte 2026-12-19). Ikke bygget. Det trenger en API-nøkkel og et ja til at navn og bilder sendes til en tredjepart. Fra navnet kan en modell foreslå art, farge, høyde og levetid, men den kan også dikte opp tall. Fra et bilde gir den slekt og farge, sjelden riktig sort.
 
@@ -313,14 +344,62 @@ Skjermbilder: `docs/bilder/butikk-sok-om-dropp.png` og `docs/bilder/admin-plante
 Bygget 2026-12-19. Marte ville at bonden skal se at hun er på en annen side enn butikken, med en meny som bare viser bondens sider.
 
 - **Egen farge.** En lys grågrønn flate (`#EDF1EA`), og dyp grønn (`#1F4332`) der butikken har burgunder. Fargene er mitt forslag, ikke Martes valg. De står som variabler øverst i `src/styles/bonde.css` og byttes der.
-- **Egen topp.** Fylt med den grønne fargen, med merket «Bondens sider» ved logoen. Lenkene er Dropp og Sorter, og veien ut: Til butikken og Min side. Siden man står på, er merket.
+- **Egen topp.** Fylt med den grønne fargen, med merket «Bondens sider» ved logoen. Lenkene er Dropp, Sorter og Profil, og veien ut: Til butikken og Min side. Siden man står på, er merket.
 - **Oversikten (`/bonde`)** viser droppene og søknadene som rader med status, og hva som skjer nå: «Søknaden er godkjent. Sett opp droppet og send det til godkjenning.»
 - **Sorter (`/bonde/sorter`)** er en egen side, så bonden kan legge til en sort uten å holde på med et dropp.
 - Bondens sider ligger i sin egen rutegruppe, `src/app/(butikk)/(bonde)`, med egen ramme.
 
 Prøvd i nettleser 2026-12-19, på 1440 og 390 px bredde: innlogging, oversikten, søk mens man skriver («ban» finner Banana Scoop med blomsterhode), boksen åpnet og lukket med Escape, spørsmål før lukking med utfylt skjema, forslag med ny art og opplastet bilde sendt, søknaden sendt, og siden Sorter. Skjermbilder: `docs/bilder/butikk-bondens-side.png`, `butikk-bondens-side-mobil.png`, `butikk-bonde-sok.png`, `butikk-legg-til-sort.png`, `butikk-legg-til-sort-bilder.png` og `butikk-bonde-sorter.png`.
 
-Ikke gjort: oppsettet av et dropp (`/bonde/dropp/<id>`) har fått fargene, men ikke ny utforming.
+Søknaden, sortvelgeren og sortene i oppsettet fikk ny utforming 2026-12-20, se «Bondens dropp-sider». Resten av oppsettet (teksten, rabatten og pakkene) har fargene, men ikke ny utforming.
+
+### Bondens profil og side i butikken
+
+Bygget 2026-12-20. Marte syntes bondens sider var stusselige, og ba meg tenke på hva mer som må på plass: bilde, opplysninger og sosiale medier, og at alt skal være lett å legge inn.
+
+| Side | Adresse | Innhold |
+|---|---|---|
+| Profilen | `/bonde/profil` | Ett skjema i tre deler, lagret med én knapp |
+| Bondens side | `/bonder/<navn>` | Bildet, navnet, teksten, lenkene, droppene hennes og hvem selgeren er |
+
+- **Slik kundene ser deg:** bildet, navnet hun selger under (står fast), navnet hennes, stedet og en tekst.
+- **Bildet** lastes opp og vises i den runde rammen butikken bruker. Hun velger utsnittet ved å trykke på det som skal stå i midten, dra i bildet, eller bruke glidebryterne. Under står merket slik det ser ut ved droppene.
+- **Sosiale medier og nettside:** Instagram, Facebook og nettside. Hun limer inn det hun har, og Medusa rydder: `@navn` og adressen til profilen blir navnet, `eksempel.no` blir `https://eksempel.no`. Bare vanlige nettadresser godtas.
+- **Selger:** foretak, organisasjonsnummer (med kontroll av det siste sifferet), adresse, e-post kundene kan skrive til, og telefon. Kundene handler av bonden, så butikken må kunne vise hvem hun er.
+- **Bare navn og sted må fylles ut**, så hun kan lagre det hun har. Oversikten på `/bonde` sier hva som mangler.
+- **Gateadressen vises ikke** på bondens side. For mange er den hjemmeadressen. Om den skal vises, må Marte avgjøre. Hva loven krever vist om selgeren, er ikke kontrollert.
+- **Droppsiden** har lenkene og «Se alt fra …» i avsnittet om bonden. Sidekartet har siden til bønder med synlige dropp.
+- **Bildet må være lastet opp i butikken.** Kontrollen leser adressen slik en nettleser gjør, etter at gjennomgangen fant at `/\annet.no/bilde.jpg` slapp gjennom som om det var en sti hos oss.
+
+| Kall | Svar |
+|---|---|
+| `POST /store/bonde/meg` | Retter profilen til bonden kontoen hører til. Et felt som ikke er med, står som det er. Tom tekst tømmer det |
+| `GET /store/bonder/:handle` | Bondens side: en godkjent bonde med de synlige droppene. Uten gateadresse og postnummer |
+
+Ikke bygget: Vipps-nøklene, å endre navnet hun selger under, og at Marte kan rette en profil i admin. Admin viser opplysningene på siden «Bønder».
+
+Skrevet av en hjelpeagent mot en kontrakt, og gått gjennom i nettleser etterpå: bilde lastet opp, zoomet og flyttet, lagret, feil organisasjonsnummer avvist på norsk med det hun skrev stående, bondens side på 1440 og 390 px, og avsnittet på droppsiden. Skjermbilder: `docs/bilder/butikk-bonde-profil.png` og `butikk-bondeside.png`.
+
+### Varsler
+
+Bygget 2026-12-20. Marte ville ha e-post når noe venter på henne.
+
+| Når | Hvem får beskjed |
+|---|---|
+| Noen søker om å bli bonde | Alle administratorer |
+| En bonde søker om et dropp, eller sender et utkast til godkjenning | Alle administratorer |
+| En bonde foreslår en sort | Alle administratorer |
+| Marte godkjenner eller avviser en bonde, en søknad eller en sort, sender et utkast tilbake, eller legger ut et dropp | Kontoene som hører til bonden |
+
+- **Administrator får to varsler:** en e-post med lenke rett til siden i admin, og et varsel under bjella i admin. Bjella virker uten e-posttjeneste.
+- **E-posten sendes gjennom Resend** når `RESEND_API_KEY` og `EPOST_FRA` er satt. Uten dem skrives e-postene i loggen lokalt, og sendes ikke i drift. **Det er ikke prøvd med en ekte nøkkel**, så ingen e-post har faktisk kommet fram. Med en ugyldig nøkkel svarte Resend 401, og søknaden gikk gjennom likevel.
+- **Et varsel som feiler, stopper ingenting.** Hendelsene sendes etter at arbeidsflyten er ferdig, og feilen logges uten mottaker og innhold.
+- **«Glemt passord» går samme vei**, og sendes også på ordentlig når nøkkelen er på plass.
+- Koden: hendelsene sendes fra arbeidsflytene, `src/subscribers/varsle-admin.ts` og `varsle-bonde.ts` lytter, og tekstene bygges i `src/lib/varsel.ts`. Alt som kommer fra brukere, gjøres ufarlig før det settes inn i e-posten.
+
+Ikke bygget: e-post til kunder (kvittering, «nå kan du bestille»), utforming av e-postene, og at en administrator kan velge bort varsler.
+
+Prøvd 2026-12-20: en søknad om dropp og et sortforslag ga varsel under bjella og e-postlinjer i loggen til administratorene, og godkjenningene ga e-postlinjer til bonden. Varslene er skrevet av en hjelpeagent mot en kontrakt, og koden er lest etterpå. Testvarslene er slettet.
 
 ### Butikkfronten
 
@@ -355,13 +434,15 @@ Testbonden har ingen konto koblet til seg. Marte kobler sin egen: logg inn i but
 
 ## Det som gjenstår
 
+Hva som må på plass før forhåndsbestillingen kan åpne, står samlet i [for-lansering.md](for-lansering.md) (2026-12-20).
+
 Bestemt av Marte 2026-12-18, ikke bygget:
 
 | Del | Hva |
 |---|---|
-| Innlogging | Passkey og Vipps må skrives selv. E-post må kobles på for glemt passord og bekreftelse av adresser |
+| Innlogging | Passkey og Vipps må skrives selv. E-posten trenger en nøkkel fra Resend før «glemt passord» sendes. Adresser bekreftes ikke |
 | Kunde | Adresser og bestillinger på «Min side». Kommer med kassen |
-| Bondens sider | Endre et dropp som er lagt ut, velge bilder fra biblioteket, se bestillinger |
+| Bondens sider | Endre et dropp som er lagt ut, velge bilder fra biblioteket, se bestillinger, Vipps-nøkler |
 | Plantebiblioteket | Rette arter og sorter som er godkjent, og legge flere bilder på dem. Bonden kan ikke rette et forslag hun har sendt. Tekstinnholdet (omtaler og dyrkeråd) mangler. Forslag til opplysninger med KI |
 | Kasse og Vipps | Hver bonde har sitt eget Vipps-salgssted |
 | Søk | Semantisk søk er ønsket, og blir viktig (Marte 2026-12-19). Beskrevet i [semantisk-sok.md](semantisk-sok.md), ikke bygget |

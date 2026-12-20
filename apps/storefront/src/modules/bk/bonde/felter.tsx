@@ -47,14 +47,26 @@ export function Tall({
   )
 }
 
-export function Portrett({ url, navn }: { url: string | null; navn: string }) {
+// «pynt» er for bilder som står ved siden av navnet på en knapp. Da sier navnet alt, og bildet leses ikke opp.
+export function Portrett({ url, navn, pynt = false }: { url: string | null; navn: string; pynt?: boolean }) {
   return (
     <span className="bonde-portrett">
       {url && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt={`Blomsterhodet til ${navn}`} loading="lazy" />
+        <img src={url} alt={pynt ? "" : `Blomsterhodet til ${navn}`} loading="lazy" />
       )}
     </span>
+  )
+}
+
+// Krysset som tar noe bort fra en liste. «hva» er det som tas bort, for dem som ikke ser hvilken rad krysset står i.
+export function Kryss({ hva, trykk }: { hva: string; trykk: () => void }) {
+  return (
+    <button type="button" className="bonde-kryss" aria-label={`Ta bort ${hva}`} title="Ta bort" onClick={trykk}>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+        <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+      </svg>
+    </button>
   )
 }
 

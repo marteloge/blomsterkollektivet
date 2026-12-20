@@ -10,8 +10,14 @@ const Droppsoknad = model.define("droppsoknad", {
   navn: model.text(),
   innhold: model.text(),
   sendes: model.text(),
-  // Sortene hun vil ha med, som «art/sort» i plantebiblioteket. Utkastet starter med dem når søknaden er godkjent.
+  // Sortene hun vil ha med, som «art/sort» i plantebiblioteket, og omtrent hvor mange plugger hun har av hver.
+  // Utkastet starter med dem når søknaden er godkjent.
   sorter: model.json().nullable(),
+  // Planen hennes med egne ord: hva pluggene skal koste, hvordan hun sender, og hvordan hun pakker for sending.
+  // Det er dette administrator trenger for å svare på søknaden (Marte 2026-12-20).
+  prising: model.text().nullable(),
+  sending: model.text().nullable(),
+  pakking: model.text().nullable(),
   status: model.enum([...SOKNADSSTATUSER]).default("soknad"),
   // Beskjed fra administrator til bonden, når søknaden avvises eller utkastet sendes tilbake.
   merknad: model.text().nullable(),

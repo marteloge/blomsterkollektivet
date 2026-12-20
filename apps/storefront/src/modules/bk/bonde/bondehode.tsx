@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation"
 const LENKER = [
   { href: "/bonde", navn: "Dropp", under: "/bonde/dropp" },
   { href: "/bonde/sorter", navn: "Sorter", under: "/bonde/sorter" },
+  { href: "/bonde/profil", navn: "Profil", under: "/bonde/profil" },
 ]
 
 export default function Bondehode() {

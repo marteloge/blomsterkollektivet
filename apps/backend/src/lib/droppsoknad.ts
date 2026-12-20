@@ -7,7 +7,8 @@ import { lesSortstatus } from "./sortforslag"
 // Endringer gjøres i arbeidsflytene i src/workflows/dropp/droppsoknad.ts.
 
 const SOKNADSFELT = [
-  "id", "navn", "innhold", "sendes", "sorter", "status", "merknad", "utkast", "nokkel", "dropp_handle",
+  "id", "navn", "innhold", "sendes", "sorter", "prising", "sending", "pakking", "status", "merknad", "utkast",
+  "nokkel", "dropp_handle",
   "created_at", "updated_at",
   "bonde.id", "bonde.handle", "bonde.merke",
 ]
@@ -23,7 +24,13 @@ type Soknadsrad = Awaited<ReturnType<typeof lesRader>>[number]
 // Utkastet lagres som JSON, og er alltid skrevet gjennom utkastSkjema (lagreUtkastWorkflow).
 const utkastI = (rad: Soknadsrad) => (rad.utkast as Utkast | null) ?? null
 
-const sorterI = (rad: Soknadsrad) => (rad.sorter as { art: string; sort: string }[] | null) ?? []
+// Søknader fra før antallet kom med, har bare adressene.
+const sorterI = (rad: Soknadsrad) =>
+  ((rad.sorter as { art: string; sort: string; antall?: number }[] | null) ?? []).map((sort) => ({
+    art: sort.art,
+    sort: sort.sort,
+    antall: sort.antall ?? 0,
+  }))
 // Sortene søknaden gjelder: de fra søknaden til utkastet finnes, så de i utkastet.
 const gjeldende = (rad: Soknadsrad) => utkastI(rad)?.varer ?? sorterI(rad)
 
@@ -35,6 +42,9 @@ const tilSoknad = (rad: Soknadsrad, status: Sortstatus) => ({
   innhold: rad.innhold,
   sendes: rad.sendes,
   sorter: sorterI(rad),
+  prising: rad.prising,
+  sending: rad.sending,
+  pakking: rad.pakking,
   status: rad.status,
   merknad: rad.merknad,
   utkast: utkastI(rad),

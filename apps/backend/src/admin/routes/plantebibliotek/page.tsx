@@ -131,6 +131,11 @@ const LYS: Record<Lys, string> = {
   skygge: "Skygge",
 }
 
+const MANEDER = [
+  "Januar", "Februar", "Mars", "April", "Mai", "Juni",
+  "Juli", "August", "September", "Oktober", "November", "Desember",
+]
+
 const ROLLER: Record<Bilderolle, string> = {
   portrett: "Frilagt blomsterhode",
   stilker: "Stilker",
@@ -213,6 +218,42 @@ function Tekstfelt({
           {hjelp}
         </Text>
       )}
+    </div>
+  )
+}
+
+// Måneden velges med navn. Verdien er tallet som tekst, «5» for mai, og tom tekst når ingen er valgt,
+// slik de andre feltene i skjemaet holder tallene sine.
+function Manedsfelt({
+  id,
+  navn,
+  verdi,
+  endre,
+}: {
+  id: string
+  navn: string
+  verdi: string
+  endre: (verdi: string) => void
+}) {
+  return (
+    <div className="flex flex-col gap-y-1">
+      <Label htmlFor={id} size="small">
+        {navn}
+      </Label>
+      {/* Nedtrekket godtar ikke tom tekst som verdi, så «ingen» står for den. */}
+      <Select value={verdi || "ingen"} onValueChange={(valgt) => endre(valgt === "ingen" ? "" : valgt)}>
+        <Select.Trigger id={id}>
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Content>
+          <Select.Item value="ingen">Ikke valgt</Select.Item>
+          {MANEDER.map((maned, i) => (
+            <Select.Item key={maned} value={String(i + 1)}>
+              {maned}
+            </Select.Item>
+          ))}
+        </Select.Content>
+      </Select>
     </div>
   )
 }
@@ -626,17 +667,15 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
                 endre={endreArt("planteavstand_cm")}
               />
               <Tekstfelt id={id("art-herdighet")} navn="Herdighet" verdi={art.herdighet} endre={endreArt("herdighet")} />
-              <Tekstfelt
+              <Manedsfelt
                 id={id("art-fra")}
-                type="number"
-                navn="Blomstrer fra måned (1–12)"
+                navn="Blomstrer fra"
                 verdi={art.blomstring_fra}
                 endre={endreArt("blomstring_fra")}
               />
-              <Tekstfelt
+              <Manedsfelt
                 id={id("art-til")}
-                type="number"
-                navn="Blomstrer til måned (1–12)"
+                navn="Blomstrer til"
                 verdi={art.blomstring_til}
                 endre={endreArt("blomstring_til")}
               />
@@ -754,24 +793,41 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
   )
 }
 
-function Forslagskort({ forslag }: { forslag: AdminSortforslag }) {
+function Forslagskort({ forslag, apenFraStart }: { forslag: AdminSortforslag; apenFraStart: boolean }) {
   const status = STATUS[forslag.status]
+  const venter = forslag.status === "foreslatt"
+  // Skjemaet for ett forslag er langt. Venter det flere, står bare det første åpent, så listen er til å se over.
+  const [apen, setApen] = useState(apenFraStart)
+  const bilde = forslag.bilder[0]
 
   return (
     <Container className="flex flex-col gap-y-4">
       <div className="flex items-start justify-between gap-x-4">
-        <div>
-          <Heading level="h2">{forslag.sort.fullt_navn}</Heading>
-          <Text size="small" className="text-ui-fg-subtle">
-            {forslag.art.latinsk_navn} · foreslått av {forslag.bonde?.merke ?? "ukjent bonde"}{" "}
-            {dato(forslag.created_at)}
-          </Text>
+        <div className="flex items-center gap-x-3">
+          {venter && bilde && <img src={bilde.url} alt="" className="h-12 w-12 rounded object-cover" />}
+          <div>
+            <Heading level="h2">{forslag.sort.fullt_navn}</Heading>
+            <Text size="small" className="text-ui-fg-subtle">
+              {forslag.art.latinsk_navn} · foreslått av {forslag.bonde?.merke ?? "ukjent bonde"}{" "}
+              {dato(forslag.created_at)}
+            </Text>
+          </div>
         </div>
-        <StatusBadge color={status.farge}>{status.tekst}</StatusBadge>
+        <div className="flex items-center gap-x-2">
+          <StatusBadge color={status.farge}>{status.tekst}</StatusBadge>
+          {venter && (
+            <Button size="small" variant="secondary" aria-expanded={apen} onClick={() => setApen(!apen)}>
+              {apen ? "Lukk" : "Behandle"}
+            </Button>
+          )}
+        </div>
       </div>
 
-      {forslag.status === "foreslatt" ? (
-        <Behandling forslag={forslag} />
+      {venter ? (
+        // Skjemaet skjules bare, så det hun har rettet, står der når hun åpner det igjen.
+        <div hidden={!apen}>
+          <Behandling forslag={forslag} />
+        </div>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
@@ -800,6 +856,8 @@ const Plantebibliotek = () => {
     queryKey: ["plantebibliotek-forslag"],
     queryFn: () => kall<{ forslag: AdminSortforslag[] }>("/admin/plantebibliotek/forslag"),
   })
+  const ventende = data?.forslag.filter((forslag) => forslag.status === "foreslatt") ?? []
+  const antallVenter = ventende.length
 
   return (
     <div className="flex flex-col gap-y-3">
@@ -811,7 +869,7 @@ const Plantebibliotek = () => {
       </Container>
       <Tabs defaultValue="forslag">
         <Tabs.List>
-          <Tabs.Trigger value="forslag">Forslag</Tabs.Trigger>
+          <Tabs.Trigger value="forslag">Forslag{antallVenter ? ` (${antallVenter})` : ""}</Tabs.Trigger>
           <Tabs.Trigger value="slekter">Slekter</Tabs.Trigger>
         </Tabs.List>
         <Tabs.Content value="forslag" className="mt-3 flex flex-col gap-y-3">
@@ -822,7 +880,7 @@ const Plantebibliotek = () => {
           {error && <Text className="text-ui-fg-error">{error.message}</Text>}
           {data?.forslag.length === 0 && <Text>Ingen har foreslått sorter ennå.</Text>}
           {data?.forslag.map((forslag) => (
-            <Forslagskort key={forslag.id} forslag={forslag} />
+            <Forslagskort key={forslag.id} forslag={forslag} apenFraStart={forslag.id === ventende[0]?.id} />
           ))}
         </Tabs.Content>
         <Tabs.Content value="slekter" className="mt-3">

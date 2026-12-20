@@ -16,6 +16,15 @@ type Bonde = {
   sted: string
   omtale: string | null
   instagram: string | null
+  facebook: string | null
+  nettside: string | null
+  epost: string | null
+  telefon: string | null
+  firmanavn: string | null
+  orgnr: string | null
+  adresse: string | null
+  postnummer: string | null
+  poststed: string | null
   status: Status
   sokt_at: string
   dropp: { handle: string; navn: string; status: string }[]
@@ -89,11 +98,37 @@ function Bondekort({ bonde }: { bonde: Bonde }) {
       </div>
 
       {bonde.omtale && <Text>{bonde.omtale}</Text>}
-      {bonde.instagram && (
-        <Text size="small" className="text-ui-fg-subtle">
-          Instagram: {bonde.instagram}
-        </Text>
-      )}
+
+      {/* Det bonden har fylt ut selv på profilen sin. Administrator ser det, men endrer det ikke. */}
+      <div className="grid grid-cols-2 gap-x-6">
+        <div>
+          <Text size="small" weight="plus">
+            Selger
+          </Text>
+          <Opplysninger
+            linjer={[
+              bonde.firmanavn,
+              bonde.orgnr && `Org.nr. ${bonde.orgnr}`,
+              bonde.adresse,
+              [bonde.postnummer, bonde.poststed].filter(Boolean).join(" "),
+            ]}
+          />
+        </div>
+        <div>
+          <Text size="small" weight="plus">
+            Kontakt
+          </Text>
+          <Opplysninger
+            linjer={[
+              bonde.epost,
+              bonde.telefon,
+              bonde.instagram && `Instagram: ${bonde.instagram}`,
+              bonde.facebook,
+              bonde.nettside,
+            ]}
+          />
+        </div>
+      </div>
 
       <div>
         <Text size="small" weight="plus">
@@ -157,6 +192,15 @@ function Bondekort({ bonde }: { bonde: Bonde }) {
         )}
       </div>
     </Container>
+  )
+}
+
+function Opplysninger({ linjer }: { linjer: (string | null)[] }) {
+  const utfylt = linjer.filter(Boolean)
+  return (
+    <Text size="small" className="text-ui-fg-subtle">
+      {utfylt.length ? utfylt.map((linje) => <span key={linje} className="block">{linje}</span>) : "Ikke fylt ut"}
+    </Text>
   )
 }
 

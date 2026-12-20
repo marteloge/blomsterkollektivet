@@ -7,7 +7,7 @@ import HvemSelger from "@modules/bk/bibliotek/hvem-selger"
 import { slektssporsmal, sorterISlekten } from "@modules/bk/bibliotek/sporsmal"
 import SporsmalOgSvar from "@modules/bk/bibliotek/sporsmal-og-svar"
 import StrukturertData from "@modules/bk/bibliotek/strukturert-data"
-import { bildeMedRolle, portrettAlt, somListe } from "@modules/bk/bibliotek/tekster"
+import { bildeMedRolle, LEVETIDER, navnPa, portrettAlt, somListe } from "@modules/bk/bibliotek/tekster"
 import { flere } from "@modules/bk/felles/format"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
@@ -124,7 +124,9 @@ export default async function Slektsside(props: Props) {
         {slekt.omtale && <p className="bib-omtale">{slekt.omtale}</p>}
       </header>
 
-      {/* Med én art er arten selve siden. Med flere kan man hoppe til hver av dem. */}
+      {/* Med én art er arten selve siden. Med flere kan man hoppe til hver av dem. Levetiden står ved navnet:
+          artene i en slekt kan være så ulike som ettårig og flerårig (Marte 2026-12-20), og det er det første
+          kunden må vite. */}
       {flereArter && (
         <nav className="bib-artene" aria-label="Artene i slekten">
           <ul>
@@ -133,6 +135,7 @@ export default async function Slektsside(props: Props) {
                 <a className="lenke" href={`#${art.handle}`}>
                   {art.norsk_navn ?? <i lang="la">{art.latinsk_navn}</i>}
                 </a>
+                <span className="bib-artlevetid"> {navnPa(LEVETIDER, art.levetid).toLowerCase()}</span>
               </li>
             ))}
           </ul>

@@ -3,7 +3,7 @@ import type { MedusaContainer } from "@medusajs/framework/types"
 import { z } from "@medusajs/framework/zod"
 import { createStep, createWorkflow, StepResponse, transform, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
-import { createRemoteLinkStep } from "@medusajs/medusa/core-flows"
+import { createRemoteLinkStep, emitEventStep } from "@medusajs/medusa/core-flows"
 import { erOpplastet } from "../../lib/bilder"
 import { lesSortstatus, nokkelFor } from "../../lib/sortforslag"
 import { valider } from "../../lib/valider"
@@ -80,6 +80,8 @@ export const sokOmDroppWorkflow = createWorkflow("sok-om-dropp", function (inn: 
       { [BONDE_MODULE]: { bonde_id: inn.bonde_id }, [DROPP_MODULE]: { droppsoknad_id: id } },
     ])
   )
+  // Administrator får beskjed (src/subscribers/varsle-admin.ts).
+  emitEventStep({ eventName: "droppsoknad.sendt", data: transform({ id }, ({ id }) => ({ id })) })
   return new WorkflowResponse(id)
 })
 
@@ -106,7 +108,7 @@ async function lesSoknad(container: MedusaContainer, id: string, bonde_id?: stri
     ...soknad,
     bonde: soknad.bonde,
     utkast: soknad.utkast as Utkast | null,
-    sorter: (soknad.sorter as { art: string; sort: string }[] | null) ?? [],
+    sorter: (soknad.sorter as { art: string; sort: string; antall?: number }[] | null) ?? [],
   }
 }
 
@@ -218,6 +220,7 @@ export const sendTilGodkjenningWorkflow = createWorkflow(
         sett: { status: "til_godkjenning" as const, merknad: null },
       }))
     )
+    emitEventStep({ eventName: "droppsoknad.til_godkjenning", data: transform({ id }, ({ id }) => ({ id })) })
     return new WorkflowResponse(id)
   }
 )
@@ -259,6 +262,11 @@ const finnBehandlingStep = createStep("finn-behandling", async (inn: Behandling,
 // Administrator godkjenner eller avviser en søknad, eller sender et utkast tilbake til bonden.
 export const behandleDroppsoknadWorkflow = createWorkflow("behandle-droppsoknad", function (inn: Behandling) {
   const id = endreDroppsoknadStep(finnBehandlingStep(inn))
+  // Hva som ble bestemt, står ikke på søknaden etterpå, så det følger med til bonden (src/subscribers/varsle-bonde.ts).
+  emitEventStep({
+    eventName: "droppsoknad.behandlet",
+    data: transform({ inn, id }, ({ inn, id }) => ({ id, handling: inn.handling })),
+  })
   return new WorkflowResponse(id)
 })
 
@@ -274,5 +282,6 @@ export const leggUtDroppWorkflow = createWorkflow("legg-ut-dropp", function (inn
       sett: { status: "lagt_ut" as const, merknad: null, dropp_handle: dropp.handle },
     }))
   )
+  emitEventStep({ eventName: "droppsoknad.lagt_ut", data: transform({ id }, ({ id }) => ({ id })) })
   return new WorkflowResponse(id)
 })

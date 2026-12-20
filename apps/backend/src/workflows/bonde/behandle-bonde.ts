@@ -11,6 +11,7 @@ import { ContainerRegistrationKeys, MedusaError, Modules } from "@medusajs/frame
 import {
   createRemoteLinkStep,
   createStockLocationsWorkflow,
+  emitEventStep,
   linkSalesChannelsToStockLocationWorkflow,
   useQueryGraphStep,
 } from "@medusajs/medusa/core-flows"
@@ -82,5 +83,7 @@ export const behandleBondeWorkflow = createWorkflow("behandle-bonde", function (
     )
   })
 
+  // Bonden får svaret (src/subscribers/varsle-bonde.ts).
+  emitEventStep({ eventName: "bonde.behandlet", data: transform({ bonde }, ({ bonde }) => ({ id: bonde.id })) })
   return new WorkflowResponse(bonde)
 })

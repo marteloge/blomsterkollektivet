@@ -294,6 +294,8 @@ export const foreslaSortWorkflow = createWorkflow("foresla-sort", function (inn:
       { [BONDE_MODULE]: { bonde_id: inn.bonde_id }, [PLANTEBIBLIOTEK_MODULE]: { plantesort_id: sort_id } },
     ])
   )
+  // Administrator får beskjed (src/subscribers/varsle-admin.ts).
+  emitEventStep({ eventName: "sortforslag.sendt", data: transform({ sort_id }, ({ sort_id }) => ({ id: sort_id })) })
   return new WorkflowResponse(sort_id)
 })
 
@@ -574,5 +576,11 @@ export const behandleSortforslagWorkflow = createWorkflow("behandle-sortforslag"
       transform({ inn }, ({ inn }) => ({ id: inn.id, merknad: inn.handling === "avvis" ? inn.merknad : undefined }))
     )
   })
+  // Bonden som foreslo sorten, får svaret (src/subscribers/varsle-bonde.ts). Steget har eget navn fordi
+  // plantesort.updated over også sendes med emitEventStep.
+  emitEventStep({
+    eventName: "sortforslag.behandlet",
+    data: transform({ inn }, ({ inn }) => ({ id: inn.id, handling: inn.handling })),
+  }).config({ name: "varsle-sortforslag-behandlet" })
   return new WorkflowResponse(transform({ inn }, ({ inn }) => inn.id))
 })

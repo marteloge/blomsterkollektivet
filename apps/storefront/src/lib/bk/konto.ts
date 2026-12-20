@@ -173,6 +173,11 @@ export async function sokOmBonde(skjema: FormData): Promise<Skjemasvar> {
   if (soknad.merke.length < 2 || !soknad.navn || !soknad.sted) {
     return { feil: "Fyll ut navnet du selger under, navnet ditt og stedet." }
   }
+  // Medusa rydder «@navn» og adressen til profilen til bare navnet. Sjekken her er grov, og gjør at hun får
+  // meldingen på norsk i stedet for Medusas egen når det hun skrev, ikke kan være noen av delene.
+  if (soknad.instagram && !/^@*[a-z0-9._]{1,30}$/i.test(soknad.instagram) && !/instagram\.com\/[^/?#]+/i.test(soknad.instagram)) {
+    return { feil: "Skriv brukernavnet på Instagram, eller lim inn adressen til profilen." }
+  }
   try {
     await sdk.client.fetch("/store/bonde/soknad", {
       method: "POST",

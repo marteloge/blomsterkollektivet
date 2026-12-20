@@ -1,11 +1,13 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
+import { lesDroppliste } from "./dropp"
 
 // BØNDENE slik bondens egne sider og administrator ser dem. Her leses det bare.
 // Endringer gjøres i arbeidsflytene i src/workflows/bonde.
 
 const BONDEFELT = [
   "id", "handle", "merke", "navn", "sted", "omtale", "bilde", "bilde_fokus", "bilde_zoom", "instagram", "status",
+  "facebook", "nettside", "epost", "telefon", "firmanavn", "orgnr", "adresse", "postnummer", "poststed",
   "created_at",
   "dropps.handle", "dropps.navn", "dropps.status", "dropps.apner_at", "dropps.frist_at", "dropps.sendes",
   "customers.id", "customers.email", "customers.first_name", "customers.last_name",
@@ -29,6 +31,15 @@ const felles = (bonde: Bonderad) => ({
   bilde_fokus: bonde.bilde_fokus,
   bilde_zoom: bonde.bilde_zoom,
   instagram: bonde.instagram,
+  facebook: bonde.facebook,
+  nettside: bonde.nettside,
+  epost: bonde.epost,
+  telefon: bonde.telefon,
+  firmanavn: bonde.firmanavn,
+  orgnr: bonde.orgnr,
+  adresse: bonde.adresse,
+  postnummer: bonde.postnummer,
+  poststed: bonde.poststed,
   status: bonde.status,
   dropp: (bonde.dropps ?? []).flatMap((dropp) =>
     dropp
@@ -56,6 +67,35 @@ export async function lesBondeForKunde(container: MedusaContainer, kunde_id: str
   }
   const [bonde] = await lesRader(container, { id })
   return bonde ? felles(bonde) : null
+}
+
+// Bondens side i butikken: profilen til en godkjent bonde, og droppene hennes slik forsiden viser dem. Null ellers.
+// Gateadressen og postnummeret er ikke med. Om de skal vises for kundene, avgjør Marte. Til da står bare poststedet.
+export async function lesOffentligBonde(container: MedusaContainer, handle: string) {
+  const [bonde] = await lesRader(container, { handle, status: "godkjent" })
+  if (!bonde) {
+    return null
+  }
+  const handles = (bonde.dropps ?? []).flatMap((dropp) => (dropp ? [dropp.handle] : []))
+  return {
+    handle: bonde.handle,
+    merke: bonde.merke,
+    navn: bonde.navn,
+    sted: bonde.sted,
+    omtale: bonde.omtale,
+    bilde: bonde.bilde,
+    bilde_fokus: bonde.bilde_fokus,
+    bilde_zoom: bonde.bilde_zoom,
+    instagram: bonde.instagram,
+    facebook: bonde.facebook,
+    nettside: bonde.nettside,
+    epost: bonde.epost,
+    telefon: bonde.telefon,
+    firmanavn: bonde.firmanavn,
+    orgnr: bonde.orgnr,
+    poststed: bonde.poststed,
+    dropp: handles.length ? await lesDroppliste(container, { handle: handles }) : [],
+  }
 }
 
 // Bondens ruter for dropp gjelder bare kontoer som hører til en godkjent bonde.

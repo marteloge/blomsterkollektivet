@@ -16,6 +16,7 @@ import {
 } from "react"
 import { Linje } from "./felter"
 import { BILDETYPER, lastOppBilde } from "./last-opp-bilde"
+import Sokevalg from "./sokevalg"
 import { BRUK, FARGEGRUPPER, LEVETID, LYS, MANEDER } from "./tekster"
 
 // SKJEMAET «LEGG TIL EN SORT», i en boks over siden (Marte 2026-12-19). Boksen åpnes fra søknaden og oppsettet,
@@ -70,6 +71,8 @@ export default function Sortforslagsskjema({ arter, navn = "", ferdig, avbryt }:
   const dialog = useRef<HTMLDialogElement>(null)
   const boks = useRef<HTMLFieldSetElement>(null)
   const [art, settArt] = useState("")
+  // Det hun søkte etter da hun valgte «Arten finnes ikke i listen». Står i feltet for det latinske navnet fra start.
+  const [artsok, settArtsok] = useState("")
   const [bilder, settBilder] = useState<Bildeutkast[]>([])
   const [feil, settFeil] = useState<string | null>(null)
   const [bildefeil, settBildefeil] = useState<string | null>(null)
@@ -141,6 +144,10 @@ export default function Sortforslagsskjema({ arter, navn = "", ferdig, avbryt }:
       return
     }
     settFeil(null)
+    if (!art) {
+      settFeil("Velg arten sorten hører til. Står den ikke i listen, velger du «Arten finnes ikke i listen».")
+      return
+    }
     for (const felt of Array.from(felter)) {
       if (
         (felt instanceof HTMLInputElement || felt instanceof HTMLSelectElement || felt instanceof HTMLTextAreaElement) &&
@@ -305,20 +312,26 @@ export default function Sortforslagsskjema({ arter, navn = "", ferdig, avbryt }:
 
         <fieldset className="bonde-forslagsdel">
           <legend>Planten</legend>
-          <Linje tittel="Art" hjelp="Arten sorten hører til, for eksempel sørgeskabiosa.">
-            <select form={ingen} name="art" required value={art} onChange={(e) => settArt(e.target.value)}>
-              <option value="" disabled>
-                Velg arten
-              </option>
-              {arter.map((a) => (
-                <option key={a.handle} value={a.handle}>
-                  {a.norsk_navn ? `${a.norsk_navn} (${a.latinsk_navn})` : a.latinsk_navn}
-                  {a.status === "foreslatt" ? ", venter på godkjenning" : ""}
-                </option>
-              ))}
-              <option value={NY_ART}>Arten finnes ikke i listen</option>
-            </select>
-          </Linje>
+          <Sokevalg
+            tittel="Art"
+            hjelp="Arten sorten hører til. Skriv det norske eller det latinske navnet, for eksempel sørgeskabiosa."
+            plassholder="Søk etter arten"
+            form={ingen}
+            valg={arter.map((a) => ({
+              verdi: a.handle,
+              tekst: a.norsk_navn ? `${a.norsk_navn} (${a.latinsk_navn})` : a.latinsk_navn,
+              under: a.status === "foreslatt" ? "Venter på godkjenning" : undefined,
+            }))}
+            annet={{ verdi: NY_ART, tekst: "Arten finnes ikke i listen" }}
+            verdi={art}
+            velg={(verdi, sokt) => {
+              settArt(verdi)
+              settFeil(null)
+              if (verdi === NY_ART) {
+                settArtsok(sokt)
+              }
+            }}
+          />
         </fieldset>
 
         {art === NY_ART && (
@@ -331,6 +344,7 @@ export default function Sortforslagsskjema({ arter, navn = "", ferdig, avbryt }:
                 required
                 minLength={3}
                 maxLength={80}
+                defaultValue={artsok}
                 placeholder="Scabiosa atropurpurea"
               />
               <Felt tittel="Norsk navn" name="art_norsk_navn" maxLength={80} placeholder="Sørgeskabiosa" />

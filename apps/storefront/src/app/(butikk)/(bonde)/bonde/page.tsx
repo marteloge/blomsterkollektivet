@@ -1,11 +1,14 @@
 import { hentSoknader } from "@lib/bk/api"
 import { settDroppstatus } from "@lib/bk/bonde"
 import { Droppstatus, Soknadsstatus } from "@lib/bk/typer"
+import { somListe } from "@modules/bk/bibliotek/tekster"
 import { SOKNADSSTATUS } from "@modules/bk/bonde/tekster"
 import { krevBonde } from "@modules/bk/bonde/vakt"
+import { utsnitt } from "@modules/bk/felles/bondemerke"
 import { Skjema } from "@modules/bk/konto/skjema"
 import { Metadata } from "next"
 import Link from "next/link"
+import "styles/bondeprofil.css"
 
 export const metadata: Metadata = { title: "Bondens sider" }
 
@@ -32,15 +35,35 @@ const dato = (tid: string) => new Date(tid).toLocaleDateString("nb-NO", { day: "
 export default async function Bondeside() {
   const bonde = await krevBonde("/bonde")
   const soknader = ((await hentSoknader()) ?? []).filter((soknad) => soknad.status !== "lagt_ut")
+  // Det kundene savner når det mangler: et ansikt, noen ord om henne, og hvem de handler av.
+  const mangel = [
+    !bonde.bilde && "bilde",
+    !bonde.omtale && "tekst om deg",
+    !bonde.firmanavn && "navnet på foretaket",
+    !bonde.orgnr && "organisasjonsnummer",
+    !bonde.epost && "e-post kundene kan skrive til",
+  ].filter((del): del is string => !!del)
 
   return (
     <div className="bonde-oversikt">
       <header className="bonde-topp">
-        <div>
-          <h1>{bonde.merke}</h1>
-          <p className="konto-ingress">
-            {bonde.navn}, {bonde.sted}
-          </p>
+        <div className="bp-kort">
+          <span className="bp-portrett">
+            {bonde.bilde && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={bonde.bilde} alt="" style={utsnitt(bonde)} />
+            )}
+          </span>
+          <div>
+            <h1>{bonde.merke}</h1>
+            <p className="konto-ingress">
+              {bonde.navn}, {bonde.sted}
+            </p>
+            <Link className="lenke" href="/bonde/profil">
+              Endre profilen
+            </Link>
+            {mangel.length > 0 && <p className="bp-mangler">Profilen mangler {somListe(mangel)}.</p>}
+          </div>
         </div>
         <Link className="knapp" href="/bonde/dropp/ny">
           Søk om nytt dropp

@@ -34,7 +34,16 @@ cd apps/storefront && pnpm dev     # http://localhost:8000
 
 Administratorbruker lager du selv: `cd apps/backend && pnpm exec medusa user -e <e-post> -p <passord>`.
 
-Lokalt sendes ingen e-post. Lenken for «glemt passord» står i loggen til serveren.
+Lokalt sendes ingen e-post. Lenken for «glemt passord» og varslene til administrator og bønder står i loggen til serveren.
+
+### E-post
+
+E-post sendes gjennom [Resend](https://resend.com) når serveren har `RESEND_API_KEY` og `EPOST_FRA` (avsenderen, for
+eksempel `Blomsterkollektivet <hei@blomsterkollektivet.no>`) i `apps/backend/.env`. Domenet til avsenderen må være
+godkjent hos Resend. Uten dem sendes ingen e-post, heller ikke i drift. Ikke prøvd med en ekte nøkkel ennå.
+
+Administrator får e-post og et varsel under bjella i admin når en søknad om å bli bonde, en søknad om dropp, et dropp
+til godkjenning eller et sortforslag venter. Bonden får e-post når administrator har svart.
 
 ### Innlogging med Google
 
@@ -52,5 +61,7 @@ Se [`docs/medusa.md`](docs/medusa.md). Kort: forsiden, droppsiden med brettet og
 dropp, varer og rabatt i Medusa. Man kan lage konto, logge inn og søke om å bli bonde. En bonde kan søke om et dropp,
 sette det opp selv og få det lagt ut, og administrator godkjenner i admin. Mangler en sort i plantebiblioteket, kan
 bonden foreslå den, og administrator godkjenner den før den vises. Biblioteket har en side per slekt
-(`/blomst/scabiosa`) og er lagt til rette for søkemotorer. Bondens sider har egen farge og egen meny.
-Kassen og Vipps er ikke bygget.
+(`/blomst/scabiosa`) og er lagt til rette for søkemotorer. Bondens sider har egen farge og egen meny, og bonden har
+en profil og en egen side i butikken (`/bonder/<navn>`). Administrator og bonde får varsler på e-post når en nøkkel
+fra Resend er lagt inn. Kassen og Vipps er ikke bygget, så ingen kan bestille ennå. Hva som mangler før
+forhåndsbestillingen kan åpne, står i [`docs/for-lansering.md`](docs/for-lansering.md).
