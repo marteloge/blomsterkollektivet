@@ -1,6 +1,6 @@
 # Drift
 
-Status 2026-12-20. Butikken og Medusa kjører på tjeneren `bk-1` hos Hetzner, i Martes eget prosjekt `blomsterkollektivet`. Ingen adresse peker dit ennå, og utenfra er bare SSH åpent.
+Status 2026-12-20. Butikken og Medusa kjører på tjeneren `bk-1` hos Hetzner, i Martes eget prosjekt `blomsterkollektivet`. Butikken ligger på `https://ny.blomsterkollektivet.no` og admin på `https://api.blomsterkollektivet.no/app`. Hoveddomenet viser fortsatt skissen hos Vercel.
 
 ## Slik står det nå
 
@@ -12,9 +12,9 @@ Status 2026-12-20. Butikken og Medusa kjører på tjeneren `bk-1` hos Hetzner, i
 | `redis` | Hendelser, arbeidsflyt og admin-økter | 6 MB |
 | `medusa` | Medusa med admin, én prosess | 240 MB |
 | `butikk` | Butikken (Next) | 60 MB |
-| `caddy` | Sertifikat og innkommende trafikk. Starter først når domenet peker hit | ikke startet |
+| `caddy` | Sertifikat fra Let's Encrypt og innkommende trafikk | ikke målt |
 
-Til sammen brukte tjeneren 940 MB av 3 796 MB rett etter oppstart, uten besøkende.
+Til sammen brukte tjeneren 940 MB av 3 796 MB rett etter oppstart uten Caddy, og 1 191 MB med Caddy etter ni timer, uten besøkende.
 
 - **Filene** ligger i `deploy/`. På tjeneren ligger de i `/opt/bk`, sammen med `.env`.
 - **Hemmelighetene** (passordet til databasen og nøklene til Medusa) ble laget på tjeneren av `deploy/oppsett.sh`. De finnes bare der og er aldri skrevet ut.
@@ -31,7 +31,7 @@ deploy/legg-ut.sh
 
 Skriptet bygger de to bildene på Mac-en, sender dem bare hvis de er nye, og starter tjenestene. Første gang tok det tre minutter. Medusa migrerer databasen selv ved oppstart. Skriptet forutsetter verten `bk-1` i `~/.ssh/config`, og at Docker kjører på Mac-en.
 
-Se på butikken uten at den er offentlig:
+Nå tjenestene utenom Cloudflare:
 
 ```
 ssh -N -L 18000:127.0.0.1:8000 -L 19000:127.0.0.1:9000 bk-1
@@ -41,16 +41,16 @@ Da er butikken på http://localhost:18000 og Medusa på http://localhost:19000. 
 
 Logger: `ssh bk-1 journalctl CONTAINER_NAME=bk-medusa-1 -n 100`.
 
-## Det som gjenstår før noen kan se den
+## Veien til hoveddomenet
 
 1. **Marte henter passordet til admin** og legger det i Dashlane: `ssh bk-1 cat /opt/bk/admin-passord.txt`. Etterpå: `ssh bk-1 rm /opt/bk/admin-passord.txt`.
 2. **Brannmuren.** Gjort 2026-12-20: `bk` hos Hetzner, fra `deploy/brannmur.json`. Ping og SSH fra alle, 80 og 443 bare fra Cloudflare. Endrer Cloudflare adressene sine, oppdateres filen og legges på med `hcloud --context blomsterkollektivet firewall replace-rules bk --rules-file deploy/brannmur.json`.
-3. **Marte i Cloudflare**, for `blomsterkollektivet.no`:
+3. **Cloudflare**, for `blomsterkollektivet.no`. Gjort 2026-12-20:
    - To A-poster med proxy på (oransje sky) til adressen til `bk-1`: `api` og `ny`. De går foran jokerposten (`*`), som peker til Vercel.
    - SSL/TLS: «Full (strict)».
-   - «Always Use HTTPS» av. Ellers får ikke Caddy fornyet sertifikatet.
-   - «Bot Fight Mode» av. Ellers kan varsler fra Vipps bli stoppet senere.
-4. **Jeg starter Caddy** (`COMPOSE_PROFILES=ute` i `.env` på tjeneren) og prøver butikken og admin på de ekte adressene.
+   - «Always Use HTTPS» er av og må forbli av. Ellers får ikke Caddy fornyet sertifikatet.
+   - «Bot Fight Mode» er av og må forbli av. Ellers kan varsler fra Vipps bli stoppet senere.
+4. **Caddy.** Gjort 2026-12-20: startet med `COMPOSE_PROFILES=ute` i `.env` på tjeneren, og sertifikatene for `api` og `ny` kom på første forsøk.
 5. **Bytte:** når Marte sier fra, legges `blomsterkollektivet.no` og `www` inn i `deploy/Caddyfile`, `STOREFRONT_URL` byttes i `.env`, og butikken legges ut på nytt. Marte peker rot og `www` til `bk-1`. Skissen som ligger på domenet i dag, forsvinner da.
 
 ## Utsatt med vilje
