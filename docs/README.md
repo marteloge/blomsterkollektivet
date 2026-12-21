@@ -6,6 +6,7 @@ Arbeidsnavn for en felles nettbutikk for pluggplanter. Domene: `blomsterkollekti
 
 | Fil | Innhold |
 |---|---|
+| [landingsside.md](landingsside.md) | Runde 13, 2026-12-21: hva vi tilbyr og hvem kunden er, tre retninger for forsiden, kritikken, anbefalingen og det Marte må ta stilling til |
 | [for-lansering.md](for-lansering.md) | Status 2026-12-20: hva som må på plass før forhåndsbestillingen kan åpne, hva som trenger svar fra Marte og Fjola, og hvor designet står |
 | [forste-versjon.md](forste-versjon.md) | Vurdering 2026-12-15: hva vi har, hva som mangler og hva vi bør vurdere for å kunne ta imot bestillinger. Forslag til landingsside, bilder og fonter |
 | [pluggbilder.md](pluggbilder.md) | Bestilling av pluggbilder til toppen på landingssiden: planter, tekst til bildeverktøyet og kontroll |
@@ -482,6 +483,16 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - Ny gren `marteloge/bondeside-og-sprak`, 14 commits etter område, lagt oppå `main` med 18 commits om drift. PR #1, ikke merget.
   - Sammenslåingen: `middleware.ts` i butikken er slettet, fordi listen over tillatte sider i `main` ville stengt de nye sidene, og startmalen gir 404 fra `_startmal`. Sperren på `carts/complete` fra `main` er beholdt. Redis, `standalone` og `MEDUSA_BACKEND_URL` fra `main` er beholdt.
   - Før neste utlegging på bk-1: 31 migreringer og fire migreringsskript kjøres ved start, og `.env` trenger `BUTIKK_INTERN_NOKKEL`, `EPOST_INGEN_SVAR` og `RESEND_WEBHOOK_SECRET`. `apps/mcp` er ikke med i `deploy/`.
+- Fra Marte, før hun la seg: forsiden er stusselig, har lite innhold og selger ikke det vi skal levere. Sett deg inn i det Dropp-løpet har jobbet med, kjør tre løp med produkt og design, følg med på Dropp selv og ta valgene selv. «Jeg vil våkne til noe som SELGER!» Underveis: «Husk at det ikke bare er pluggplanter. Dette er et helt system!», og «DU er designeren og du skal finne ut av disse tingene selv. Hva tilbyr vi og hvem er kunden?», med spørsmål om en velger. Gjort, i worktreen `Landingssiden` (gren `marteloge/landingsside-designrunde`):
+  - **Funn:** uttrykket var ikke problemet. `blomsterkollektivet.no` sa «Ingen dropp er åpne akkurat nå», og alt som ble tegnet 20. desember, manglet på forsiden.
+  - **Hva vi tilbyr og hvem kunden er:** ett system med to sider. Bonden er den som betaler oss, hun som vil ha blomster er den vi må ha flest av. Forsiden snakker først til henne, og bonden er ett trykk unna i toppen. Mitt valg.
+  - **Tre retninger** som klikkbare skisser: A «Droppet», B «Bøndene» og C «Alt på ett sted», hver med sin løsning på velgeren mellom hage og bonde. Blåtrykk er ikke rørt.
+  - **Kritikk og runde to:** to uavhengige agenter gikk gjennom sidene. Alle tre er rettet og kortet ned.
+  - **Anbefalingen:** C med brettet fra A og bondekortene fra B, `design/runde13/anbefalt/`. `?for=bonde` er siden for blomsterbønder.
+  - **Tatt inn fra Dropp-løpet i natt:** «Bakrommet» heter «admin», kartet over bøndene, og de åtte faste tilbudene.
+  - **Mine valg som Marte må se på:** Scoop står under Blomster i Byen i skissene (droppsiden sier Blom i vase), og bondens side, følg, kalenderen, kartet, forespørsel og omtaler står som «kommer i 2027».
+  - **Ikke gjort:** ingenting er bygget i butikken eller lagt ut. Dropp-løpet endrer forsiden og legger inn språkstøtte samtidig, så forsiden bør bygges etter at de to er flettet og Marte har valgt. Jeg har ikke sendt noe til Dropp-agenten, bare lest.
+  - Oversikten er `design/runde13/index.html`, og alt står i [landingsside.md](landingsside.md). Sjekket i Chromium på tre størrelser, se «Sjekket» der.
 
 ### 2026-12-22, natt
 

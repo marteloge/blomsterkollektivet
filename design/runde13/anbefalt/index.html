@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blomsterkollektivet: alt fra blomsterbøndene, på ett sted</title>
+<meta name="description" content="Pluggplanter, buketter, selvplukk og kurs fra blomsterbønder, samlet på ett sted. Og for bonden: egen side under eget navn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Grunnlaget er Blåtrykk (farger, skrift, knapper, tegningene, blomsterhodene som knapper). Stilarket her legger seg oppå og har bare det som er eget for løp C. -->
+<link rel="stylesheet" href="../../blaatrykk/blaatrykk.css">
+<link rel="stylesheet" href="stil.css">
+<!-- Modus og tilstand settes før siden tegnes, så ingenting blinker. Uten skript vises hagesiden og tilstanden «ingen åpne dropp». -->
+<script>
+{
+  const s = new URLSearchParams(location.search), r = document.documentElement;
+  r.classList.add("js");
+  if (s.get("for") === "bonde") r.classList.add("les-bonde"); // ikke «bonde»: den klassen finnes i blaatrykk.css
+  if (s.get("tilstand") === "apent") r.classList.add("apent");
+}
+</script>
+</head>
+<body>
+
+<!-- Runde 13, anbefalingen: løp C («Alt på ett sted») med de to beste delene fra de andre løpene.
+     Brettet i droppkapitlet er fra løp A. Bondekortene med Følg i kapitlet om bøndene er fra løp B. Begge er flyttet hit og tilpasset C, ingenting lenkes inn.
+     Forsiden selger hele systemet, som en omvisning i kapitler.
+     Samme system sett fra to sider: velgeren øverst bytter hele siden mellom «for deg med hage» (standard) og «for blomsterbønder» (?for=bonde).
+     Begge modusene står i HTML-en. data-les="hage" og data-les="bonde" viser bare det som er forskjellig. Resten er felles.
+     Tilstanden for dropp: «ingen åpne dropp» er standard, ?tilstand=apent viser et åpent dropp. data-tilstand="stengt"/"apent" på det som skiller.
+     Scoop selges av Blomster i Byen overalt på siden (bestemt for alle tre løpene). Hvem som faktisk selger, er ikke avklart.
+     Funnet på: datoene, kursene, e-postene, omtalen, hvem som dyrker sommerblomstene og hva hver bonde tilbyr. Se skissemerket. -->
+
+<a class="hopplenke" href="#kapitler">Hopp til kapitlene</a>
+
+<header class="meny">
+  <a class="logo" href="./">Blomsterkollektivet</a>
+  <button class="menyknapp" type="button" aria-expanded="false" aria-controls="hovedmeny"><span class="menystrek" aria-hidden="true"></span>Meny</button>
+  <nav class="hovedmeny" id="hovedmeny" aria-label="Hovedmeny">
+    <a href="#dropp">Dropp</a>
+    <a href="#planter">Planter</a>
+    <a href="#bonder">Bønder</a>
+    <a href="../../blaatrykk/for-bonder.html">For bønder</a>
+    <a href="https://blomsterkollektivet.no/konto">Min side</a>
+  </nav>
+</header>
+
+<main>
+<!-- TOPPEN: Martes tegninger rundt teksten, som på dagens forside. Velgeren over overskriften, som «Privat | Bedrift» hos banken.
+     For hagen står det første droppet konkret i toppen: blomsterhodene, bonden, prisen og når det sendes. -->
+<section class="start" aria-labelledby="tittel">
+  <div class="tegninger" aria-hidden="true">
+    <div class="stykke venstre"><span class="blomst b-blad-1"></span><span class="blomst b-kosmos"></span><span class="blomst b-blad-2"></span><span class="blomst b-knopp"></span><span class="blomst b-skabiosa"></span></div>
+    <div class="stykke hoyre"><span class="blomst b-revebjelle"></span><span class="blomst b-valmue"></span><span class="blomst b-kosmos-2"></span><span class="blomst b-saks"></span></div>
+  </div>
+  <div class="startinn">
+    <div class="velger" role="group" aria-label="Hvem er siden for?">
+      <button type="button" data-velg="hage" aria-pressed="true">For deg med hage</button>
+      <button type="button" data-velg="bonde" aria-pressed="false">For blomsterbønder</button>
+    </div>
+    <h1 id="tittel">
+      <span data-les="hage">Alt fra blomsterbøndene, på ett sted</span>
+      <span data-les="bonde">Selg alt du dyrker, under ditt eget navn</span>
+    </h1>
+    <p class="innledning" data-les="hage">Pluggplanter, buketter, selvplukk og kurs, rett fra bonden. <span class="ekstra">Først ut er pluggplanter.</span></p>
+    <p class="innledning" data-les="bonde">Din egen side, der kundene følger deg og bestiller av deg. Gratis å starte. Du betaler når du selger.</p>
+
+    <!-- Det første droppet, konkret. Hodene er de ekte sortene i Scoop. -->
+    <div class="forste" data-les="hage">
+      <div class="forstehoder" role="img" aria-label="Sju av sortene i Scoop, fra hvit til mørk lilla">
+        <img src="../../assets/blaatrykk/hoder/focal-white.webp" alt="" width="319" height="319">
+        <img src="../../assets/blaatrykk/hoder/banana.webp" alt="" width="380" height="380">
+        <img src="../../assets/blaatrykk/hoder/marshmallow.webp" alt="" width="257" height="257">
+        <img src="../../assets/blaatrykk/hoder/candy.webp" alt="" width="459" height="459">
+        <img src="../../assets/blaatrykk/hoder/raspberry-ripple.webp" alt="" width="423" height="423">
+        <img src="../../assets/blaatrykk/hoder/sweet-cherry.webp" alt="" width="417" height="417">
+        <img src="../../assets/blaatrykk/hoder/lavender.webp" alt="" width="339" height="339">
+      </div>
+      <p class="forstetekst">
+        <span class="ansikt"><img src="../../assets/folk/marte.jpg" alt="" width="2160" height="1212" style="--fokus:47% 32%;--zoom:1.7"></span>
+        <span><b>Først ut: Scoop fra Blomster i Byen.</b> Tretten sorter skabiosa. 75 kr per plugg, sendes i april 2027.<span data-tilstand="apent"> <b class="hast"><span data-dager>12 dager</span> igjen å bestille.</b></span></span>
+      </p>
+    </div>
+
+    <div class="startvalg">
+      <!-- Hage, ingen åpne dropp: neste steg er å bli varslet. Påmeldingen er nyhetsbrevet, slik det er bygget. -->
+      <form class="pamelding topp" data-les="hage" data-tilstand="stengt" data-pamelding novalidate>
+        <label class="skjult" for="epost-topp">E-postadressen din</label>
+        <input id="epost-topp" type="email" name="epost" required placeholder="E-postadressen din" autocomplete="email">
+        <fieldset class="hvem">
+          <legend class="skjult">Er blomster jobb eller hobby for deg?</legend>
+          <label><input type="radio" name="hvem-topp" value="jobb" required><span>Jobb</span></label>
+          <label><input type="radio" name="hvem-topp" value="hobby" checked><span>Hobby</span></label>
+        </fieldset>
+        <button class="knapp" type="submit">Si fra til meg</button>
+        <p class="feil" role="alert" hidden></p>
+      </form>
+      <!-- Hage, åpent dropp: neste steg er å bestille. -->
+      <div class="knapprad" data-les="hage" data-tilstand="apent">
+        <a class="knapp" href="../../blaatrykk/dropp.html">Bestill Scoop</a>
+        <a class="pil" href="#nyhetsbrev">Få beskjed om resten</a>
+      </div>
+      <!-- Bonde: neste steg er å søke. Det virker i dag. -->
+      <div class="knapprad" data-les="bonde">
+        <a class="knapp" href="https://blomsterkollektivet.no/konto/bli-bonde">Søk om å bli med</a>
+        <a class="pil" href="../../blaatrykk/bonde.html">Se en bondeside</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KAPITLENE: en linje i sidens bunnfarge som står fast øverst. Den viser hvor man er og har velgeren, så man kan bytte uten å gå til toppen.
+     På mobil står bare navnet på kapitlet man er i, og velgeren. -->
+<nav class="kapitler" id="kapitler" aria-label="Kapitler">
+  <div class="kapittelrull">
+    <a href="#planter">Planter</a>
+    <a href="#bonder">Bøndene</a>
+    <a href="#dropp">Dropp</a>
+    <a href="#folg">Følg</a>
+    <a href="#skjer">Kurs og selvplukk</a>
+    <a href="#foresporsel">Forespørsel</a>
+    <a href="#omtaler">Omtaler</a>
+    <a href="#forbonder">For bønder</a>
+  </div>
+  <a class="naa" id="naa" href="#planter">Planter</a>
+  <div class="velger liten-velger" role="group" aria-label="Hvem er siden for?">
+    <button type="button" data-velg="hage" aria-pressed="true"><span class="lang">For deg med </span>hage</button>
+    <button type="button" data-velg="bonde" aria-pressed="false"><span class="lang">For </span>bønder</button>
+  </div>
+</nav>
+
+<!-- BONDENS SVAR. Bare i bondemodus, rett under toppen: det hun lurer på, før omvisningen. Status sies én gang, under. -->
+<section class="bondesvar" data-les="bonde" aria-label="Det du lurer på som blomsterbonde">
+  <ul class="svarene">
+    <li><b>Kundene er dine</b>De følger deg, og lenken du deler, går til din side. E-postene til dem har ditt navn foran.</li>
+    <li><b>Gratis å starte</b>Du betaler når du selger. <a class="lenke" href="../../blaatrykk/for-bonder.html">Se prisene</a></li>
+    <li><b>Lite ekstra arbeid</b>Du fyller ut profilen del for del, også på mobilen. Varslene til følgerne går av seg selv.</li>
+    <li><b>Ditt navn står på alt</b>På siden din, i droppet og i e-postene. Vi står i bunnen.</li>
+  </ul>
+  <p class="statuslinje"><span class="status s-na">Virker nå</span> Søke om å bli bonde, fylle ut profilen, søke om et dropp og sette det opp. <span class="status s-snart">Kommer i 2027</span> Følgere, e-post, kalender, forespørsler og omtaler.</p>
+</section>
+
+<!-- 1. PLANTEBIBLIOTEKET. Søk og sorter virker nå. Hvem som dyrker sorten og om den er i et dropp, kommer i 2027. -->
+<section class="kapittel k-planter" id="planter" aria-labelledby="h-planter">
+  <div class="bredde">
+    <header class="kapittelhode">
+      <p class="kmerke"><span class="status s-na">Søket virker nå</span><span class="status s-snart">Bøndene på sortene kommer i 2027</span></p>
+      <h2 id="h-planter"><span data-les="hage">Finn sorten, og bonden som dyrker den</span><span data-les="bonde">Sortene dine ligger her fra før</span></h2>
+      <p data-les="hage">Søk på navn eller farge, søket tåler skrivefeil. Fra 2027 ser du også hvilken <a class="lenke" href="#bonder">bonde</a> som dyrker sorten, og om den er i et <a class="lenke" href="#dropp">dropp</a>.</p>
+      <p data-les="bonde">Du velger hvilke sorter du dyrker. Den som søker på en av dem, finner deg og <a class="lenke" href="#dropp">droppene dine</a>.</p>
+    </header>
+
+    <div class="bibliotek">
+      <form class="sokefelt" role="search" id="sok" action="https://blomsterkollektivet.no/blomst">
+        <label for="sokeord">Søk i plantebiblioteket</label>
+        <div class="sokrad">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="sokeord" name="q" type="search" placeholder="For eksempel rosa, kosmos eller scoop" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="farger" role="group" aria-label="Farge">
+          <button type="button" data-farge="" aria-pressed="true">Alle</button>
+          <button type="button" data-farge="hvit" aria-pressed="false">Hvit</button>
+          <button type="button" data-farge="gul" aria-pressed="false">Gul og oransje</button>
+          <button type="button" data-farge="rosa" aria-pressed="false">Rosa</button>
+          <button type="button" data-farge="rod" aria-pressed="false">Rød</button>
+          <button type="button" data-farge="lilla" aria-pressed="false">Lilla</button>
+          <button type="button" data-farge="bla" aria-pressed="false">Blå</button>
+        </div>
+      </form>
+
+      <div class="bibliotekinn">
+        <div class="treffdel">
+          <p class="antall" id="antall" aria-live="polite">26 sorter</p>
+          <!-- Listen er sortene selv. Skriptet leser navn, farge og søkeord herfra, så den står også uten skript. -->
+          <ul class="treffliste" id="treffliste">
+            <li><button type="button" class="treff" data-id="focal-white"><img src="../../assets/blaatrykk/hoder/focal-white.webp" alt="" width="319" height="319" loading="lazy"><b>Focal Scoop White</b><span>hvit</span></button></li>
+            <li><button type="button" class="treff" data-id="bonbon-french-vanilla"><img src="../../assets/blaatrykk/hoder/bonbon-french-vanilla.webp" alt="" width="410" height="410" loading="lazy"><b>Bon Bon Scoop French Vanilla</b><span>hvit med rosa skjær</span></button></li>
+            <li><button type="button" class="treff" data-id="banana"><img src="../../assets/blaatrykk/hoder/banana.webp" alt="" width="380" height="380" loading="lazy"><b>Banana Scoop</b><span>lys gul</span></button></li>
+            <li><button type="button" class="treff" data-id="marshmallow"><img src="../../assets/blaatrykk/hoder/marshmallow.webp" alt="" width="257" height="257" loading="lazy"><b>Marshmallow Scoop</b><span>rosa og hvit</span></button></li>
+            <li><button type="button" class="treff" data-id="candy" aria-pressed="true"><img src="../../assets/blaatrykk/hoder/candy.webp" alt="" width="459" height="459" loading="lazy"><b>Candy Scoop</b><span>rosa</span></button></li>
+            <li><button type="button" class="treff" data-id="focal-popsicle"><img src="../../assets/blaatrykk/hoder/focal-popsicle.webp" alt="" width="260" height="260" loading="lazy"><b>Focal Scoop Popsicle</b><span>sterk rosa</span></button></li>
+            <li><button type="button" class="treff" data-id="hoop-strawberry"><img src="../../assets/blaatrykk/hoder/hoop-strawberry.webp" alt="" width="379" height="379" loading="lazy"><b>Hoop Scoop Strawberry</b><span>rosa og hvit</span></button></li>
+            <li><button type="button" class="treff" data-id="bonbon-punch"><img src="../../assets/blaatrykk/hoder/bonbon-punch.webp" alt="" width="264" height="264" loading="lazy"><b>Bon Bon Scoop Punch</b><span>rosa og hvit</span></button></li>
+            <li><button type="button" class="treff" data-id="raspberry-ripple"><img src="../../assets/blaatrykk/hoder/raspberry-ripple.webp" alt="" width="423" height="423" loading="lazy"><b>Raspberry Ripple Scoop</b><span>klar rød</span></button></li>
+            <li><button type="button" class="treff" data-id="red-velvet"><img src="../../assets/blaatrykk/hoder/red-velvet.webp" alt="" width="426" height="426" loading="lazy"><b>Red Velvet Scoop</b><span>mørk lilla</span></button></li>
+            <li><button type="button" class="treff" data-id="sweet-cherry"><img src="../../assets/blaatrykk/hoder/sweet-cherry.webp" alt="" width="417" height="417" loading="lazy"><b>Sweet Cherry Scoop</b><span>mørk lilla</span></button></li>
+            <li><button type="button" class="treff" data-id="lavender"><img src="../../assets/blaatrykk/hoder/lavender.webp" alt="" width="339" height="339" loading="lazy"><b>Lavender Scoop</b><span>pastell lavendel</span></button></li>
+            <li><button type="button" class="treff" data-id="bonbon-sweetness"><img src="../../assets/blaatrykk/hoder/bonbon-sweetness.webp" alt="" width="275" height="275" loading="lazy"><b>Bon Bon Scoop Sweetness</b><span>lys lavendel</span></button></li>
+            <li><button type="button" class="treff" data-id="purity"><img src="../../assets/blaatrykk/hoder/purity.webp" alt="" width="760" height="640" loading="lazy"><b>Kosmos Purity</b><span>hvit</span></button></li>
+            <li><button type="button" class="treff" data-id="sensation"><img src="../../assets/blaatrykk/hoder/sensation.webp" alt="" width="722" height="760" loading="lazy"><b>Kosmos Sensation</b><span>rosa</span></button></li>
+            <li><button type="button" class="treff" data-id="zinnia-queen"><img src="../../assets/blaatrykk/hoder/zinnia-queen.webp" alt="" width="760" height="714" loading="lazy"><b>Zinnia Queen Lime Red</b><span>rød og lime</span></button></li>
+            <li><button type="button" class="treff" data-id="zinnia-korall"><img src="../../assets/blaatrykk/hoder/zinnia-korall.webp" alt="" width="760" height="731" loading="lazy"><b>Zinnia</b><span>korall</span></button></li>
+            <li><button type="button" class="treff" data-id="ringblomst"><img src="../../assets/blaatrykk/hoder/ringblomst.webp" alt="" width="680" height="673" loading="lazy"><b>Ringblomst</b><span>oransje</span></button></li>
+            <li><button type="button" class="treff" data-id="solhatt"><img src="../../assets/blomst/solhatt.webp" alt="" width="760" height="738" loading="lazy"><b>Solhatt</b><span>gul</span></button></li>
+            <li><button type="button" class="treff" data-id="kornblomst"><img src="../../assets/blaatrykk/hoder/kornblomst.webp" alt="" width="760" height="698" loading="lazy"><b>Kornblomst</b><span>blå</span></button></li>
+            <li><button type="button" class="treff" data-id="nigella"><img src="../../assets/blaatrykk/hoder/nigella.webp" alt="" width="705" height="760" loading="lazy"><b>Jomfru i det grønne</b><span>lys blå</span></button></li>
+            <li><button type="button" class="treff" data-id="nigella-hvit"><img src="../../assets/blomst/nigella-hvit.webp" alt="" width="760" height="747" loading="lazy"><b>Jomfru i det grønne</b><span>hvit</span></button></li>
+            <li><button type="button" class="treff" data-id="evighet"><img src="../../assets/blaatrykk/hoder/evighet.webp" alt="" width="760" height="678" loading="lazy"><b>Evighetsblomst</b><span>rosa</span></button></li>
+            <li><button type="button" class="treff" data-id="asters-lilla"><img src="../../assets/blomst/asters-lilla.webp" alt="" width="760" height="743" loading="lazy"><b>Sommerasters</b><span>lilla</span></button></li>
+            <li><button type="button" class="treff" data-id="asters-rod"><img src="../../assets/blomst/asters-rod.webp" alt="" width="760" height="778" loading="lazy"><b>Sommerasters</b><span>rød</span></button></li>
+            <li><button type="button" class="treff" data-id="knautia"><img src="../../assets/blomst/knautia.webp" alt="" width="760" height="469" loading="lazy"><b>Knautia</b><span>mørk rød</span></button></li>
+          </ul>
+          <div class="ingentreff" id="ingentreff" hidden>
+            <p><b>Ingen sorter passer til «<span id="ordet"></span>».</b> Prøv en farge eller et navn.</p>
+            <div class="forslag"><button type="button" data-forslag="rosa">rosa</button><button type="button" data-forslag="kosmos">kosmos</button><button type="button" data-forslag="scoop">scoop</button></div>
+          </div>
+        </div>
+
+        <!-- Kortet for sorten som er valgt. Skriptet bytter innholdet. Det som står her, er standardvalget. -->
+        <aside class="sortkort" id="sortkort" aria-live="polite" aria-label="Valgt sort">
+          <img class="sortbilde" src="../../assets/blaatrykk/hoder/candy.webp" alt="Candy Scoop, rosa" width="459" height="459" loading="lazy">
+          <p class="sortart"><i>Scabiosa atropurpurea</i>, sørgeskabiosa</p>
+          <h3>Candy Scoop</h3>
+          <p class="sortom">Rosa. Scoop: blomster på 6 til 7 cm.</p>
+          <dl class="sortlinjer">
+            <div><dt>Dyrkes av</dt><dd><a class="bondelenke" href="#bonder"><span class="ansikt"><img src="../../assets/folk/marte.jpg" alt="" width="2160" height="1212" loading="lazy" style="--fokus:47% 32%;--zoom:1.7"></span><span><b>Blomster i Byen</b>Marte, Stavanger</span></a></dd></div>
+            <div><dt>I dropp</dt><dd><a class="pil" href="#dropp">Scoop, åpner snart</a></dd></div>
+          </dl>
+          <p class="sortneste"><a class="pil" href="https://blomsterkollektivet.no/blomst">Hele plantebiblioteket</a></p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. BØNDENE. Bondens side er navet: droppene, kursene, selvplukket, følg, omtalene og forespørslene står der.
+     En enkel bondeside virker i dag. Resten, og kartet over bøndene, kommer i løpet av 2027. -->
+<section class="kapittel k-bonder" id="bonder" aria-labelledby="h-bonder">
+  <div class="bredde">
+    <div class="bondenav">
+      <div class="bondetekst">
+        <header class="kapittelhode">
+          <p class="kmerke"><span class="status s-na">Bondesiden virker nå</span><span class="status s-snart">Resten kommer i 2027</span></p>
+          <h2 id="h-bonder"><span data-les="hage">Hver bonde har sin egen side</span><span data-les="bonde">En side som er din</span></h2>
+          <p data-les="hage">Du handler av bonden, og pengene går rett til henne. Siden hennes samler alt hun har:</p>
+          <p data-les="bonde">Ditt navn og dine bilder. Lenken du deler på Instagram, går hit, og siden samler alt du har:</p>
+        </header>
+        <!-- Det som står på bondens side, med lenke til kapitlet om hver del. Dette er systemet sett fra bonden. -->
+        <ul class="nav-liste">
+          <li><a href="#dropp"><b>Droppene</b><span>med frist og sendedato</span></a></li>
+          <li><a href="#skjer"><b>Kurs, selvplukk og buketter</b><span>med tider å melde seg på</span></a></li>
+          <li><a href="#planter"><b>Det som vokser der</b><span>sortene fra plantebiblioteket</span></a></li>
+          <li><a href="#folg"><b>Følg</b><span data-les="hage">og få beskjed når noe åpner</span><span data-les="bonde">følgerne er dine</span></a></li>
+          <li><a href="#omtaler"><b>Omtaler</b><span>fra dem som har handlet</span></a></li>
+          <li><a href="#foresporsel"><b>Forespørsler</b><span>til bryllup og fest</span></a></li>
+        </ul>
+      </div>
+      <figure class="bondevisning">
+        <img src="../assets/skjerm/bondeside-bue.webp" alt="Bondesiden til Blomster i Byen: navnet stort, Marte i en bue, og høydepunkter under" width="2160" height="1350" loading="lazy">
+        <figcaption>Siden til Blomster i Byen, fra skissen.</figcaption>
+      </figure>
+    </div>
+
+    <!-- FINN BØNDER: en liten ekte utgave av kartsiden. Tilbudene er filter over de to bøndene som finnes, og svarer ærlig når ingen har det.
+         Kortene er hentet fra løp B: portrett i bue, sted, én setning, tilbudene som merker, og en ekte Følg (e-post én gang, så ett trykk).
+         Følg her og e-posten i kapitlet «Følg» henger sammen: samme bonde, samme adresse. Hva hver bonde tilbyr, er eksempler. -->
+    <div class="finn">
+      <div class="finnhode">
+        <h3 class="smaatittel"><span data-les="hage">Finn bønder nær deg, og følg dem</span><span data-les="bonde">Slik ser kortet ditt ut</span></h3>
+        <p data-les="hage">Velg hva du ser etter. Følg med bare e-post, og få beskjed når hun åpner noe. Kartet over alle bøndene kommer i 2027.</p>
+        <p data-les="bonde">Kundene finner deg etter det du tilbyr, og følger deg med ett trykk. Kartet over alle bøndene kommer i 2027.</p>
+      </div>
+      <div class="filter tilbud" role="group" aria-label="Tilbyr" data-les="hage">
+        <button type="button" data-tilbud="" aria-pressed="true">Alle</button>
+        <button type="button" data-tilbud="pluggplanter" aria-pressed="false">Pluggplanter</button>
+        <button type="button" data-tilbud="buketter" aria-pressed="false">Buketter</button>
+        <button type="button" data-tilbud="kurs" aria-pressed="false">Kurs</button>
+        <button type="button" data-tilbud="selvplukk" aria-pressed="false">Selvplukk</button>
+        <button type="button" data-tilbud="marked" aria-pressed="false">Marked</button>
+        <button type="button" data-tilbud="apen-hage" aria-pressed="false">Åpen hage</button>
+        <button type="button" data-tilbud="bryllup" aria-pressed="false">Bryllup og fest</button>
+        <button type="button" data-tilbud="gardsbutikk" aria-pressed="false">Gårdsbutikk</button>
+      </div>
+      <p class="bondetreff" id="bondetreff" aria-live="polite" data-les="hage">To bønder er med fra start. Flere kommer.</p>
+      <ul class="bondeliste">
+        <li class="bkort" data-tilbud="pluggplanter buketter kurs selvplukk marked apen-hage">
+          <figure class="bue"><img src="../../assets/folk/marte.jpg" alt="Marte i blomstergården sin" width="2160" height="1212" loading="lazy"></figure>
+          <div class="kortkropp">
+            <h4>Blomster i Byen</h4>
+            <p class="sted"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15Z"/><circle cx="8" cy="6.5" r="1.8"/></svg>Marte, Storhaug i Stavanger</p>
+            <p class="omhenne">Urban blomstergård midt i den tetteste trehusbyen i Stavanger. Har det første droppet.</p>
+            <ul class="harliste" aria-label="Hos Blomster i Byen">
+              <li data-tilbud="pluggplanter">Pluggplanter</li><li data-tilbud="buketter">Buketter</li><li data-tilbud="kurs">Kurs</li><li data-tilbud="selvplukk">Selvplukk</li><li data-tilbud="marked">Marked</li><li data-tilbud="apen-hage">Åpen hage</li>
+            </ul>
+            <div class="kortfot"><div class="folgboks" data-bonde="marte"></div>
+            <p class="smalenker" data-les="hage"><a href="../../blaatrykk/bonde.html">Se siden hennes</a><a href="https://www.instagram.com/blomsteribyen/">@blomsteribyen</a></p></div>
+          </div>
+        </li>
+        <li class="bkort" data-tilbud="buketter kurs apen-hage bryllup" data-les="hage">
+          <figure class="bue bue-fjola"><img src="../../assets/folk/fjola.jpg" alt="Fjola bøyer seg over blomstene på Jæren" width="603" height="804" loading="lazy"></figure>
+          <div class="kortkropp">
+            <h4>Blom i vase</h4>
+            <p class="sted"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15Z"/><circle cx="8" cy="6.5" r="1.8"/></svg>Fjola, Jæren</p>
+            <p class="omhenne">Blomsterbonde på Jæren, med buketter, kurs og åpen hage i sesongen.</p>
+            <ul class="harliste" aria-label="Hos Blom i vase">
+              <li data-tilbud="buketter">Buketter</li><li data-tilbud="kurs">Kurs</li><li data-tilbud="apen-hage">Åpen hage</li><li data-tilbud="bryllup">Bryllup og fest</li>
+            </ul>
+            <div class="kortfot"><div class="folgboks" data-bonde="fjola"></div>
+            <p class="smalenker"><a href="../../blaatrykk/bonde.html">Se siden hennes</a><a href="https://www.instagram.com/blomivase/">@blomivase</a></p></div>
+          </div>
+        </li>
+        <!-- Den tomme plassen: en knopp i en lys bue. For hagen en invitasjon, for bonden «ditt kort her». -->
+        <li class="bkort bkort-neste">
+          <span class="bue" aria-hidden="true"><i class="m-blad"></i><i class="m-knopp"></i></span>
+          <div class="kortkropp">
+            <p class="forhvem"><span data-les="hage">For deg som dyrker blomster</span><span data-les="bonde">Ditt kort</span></p>
+            <h4><span data-les="hage">Er det deg?</span><span data-les="bonde">Her står du</span></h4>
+            <p class="omhenne">Navnet ditt, bildet ditt og det du tilbyr. Følgerne dine får beskjed når du åpner noe.</p>
+            <a class="pil" href="#forbonder" data-les="hage">Slik blir du med</a>
+            <a class="pil" href="https://blomsterkollektivet.no/konto/bli-bonde" data-les="bonde">Søk om å bli med</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3. DROPP. Det som åpner først. Begge tilstandene: ingen åpne (standard) og åpent (?tilstand=apent).
+     For hagen: sortene, det praktiske, og svarene på hva en plugg er, om den tåler posten og hvorfor man bestiller nå.
+     For bonden: hvordan hun setter opp et dropp. Det virker i dag. -->
+<section class="kapittel k-dropp" id="dropp" aria-labelledby="h-dropp">
+  <div class="bredde">
+    <header class="kapittelhode">
+      <p class="kmerke"><span class="status s-forst" data-tilstand="stengt">Åpner først</span><span class="status s-na" data-tilstand="apent">Åpent nå</span></p>
+      <h2 id="h-dropp"><span data-les="hage">Først ut: pluggplanter i dropp</span><span data-les="bonde">Selg sesongen før den starter</span></h2>
+      <p data-les="hage">Et dropp er et parti planter fra én bonde. Du forhåndsbestiller, og alt sendes i samme forsendelse. Prøv brettet: hvert trykk legger tre plugger i det.</p>
+      <p data-les="bonde">Kundene forhåndsbestiller, så du vet hva du skal drive frem. Dette virker i dag.</p>
+    </header>
+
+    <!-- HAGE: BRETTET, hentet fra løp A. En liten ekte utgave av brettet på droppsiden: hvert trykk legger tre plugger av sorten i brettet, som i Scoop.
+         Kortet til høyre er det eneste kortet i kapitlet. Det har det praktiske fra droppkortet (bonden, 75 kr, frakt, april, frist) og neste steg.
+         Rabatten regnes av alle pluggene til sammen. Trinnene (5 % fra 6, 10 % fra 12) er tallene i skissen av droppsiden, ikke bestemt.
+         På mobil står brettet fast under kapittellinjen mens man trykker på sortene, og summen kommer etter. -->
+    <div class="handel" data-les="hage">
+      <div class="handelvenstre">
+        <ul class="sortvalg" id="sortvalg" aria-label="Sortene i Scoop">
+          <li><button type="button" class="sortknapp" data-id="focal-white"><img src="../../assets/blaatrykk/hoder/focal-white.webp" alt="" width="319" height="319" loading="lazy"><b>White</b><small>Focal Scoop, hvit</small><span class="ant" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="sortknapp" data-id="banana"><img src="../../assets/blaatrykk/hoder/banana.webp" alt="" width="380" height="380" loading="lazy"><b>Banana</b><small>Scoop, lys gul</small><span class="ant" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="sortknapp" data-id="bonbon-french-vanilla"><img src="../../assets/blaatrykk/hoder/bonbon-french-vanilla.webp" alt="" width="410" height="410" loading="lazy"><b>French Vanilla</b><small>Bon Bon Scoop, hvit med rosa skjær</small><span class="ant" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="sortknapp" data-id="marshmallow"><img src="../../assets/blaatrykk/hoder/marshmallow.webp" alt="" width="257" height="257" loading="lazy"><b>Marshmallow</b><small>Scoop, rosa og hvit</small><span class="ant" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="sortknapp" data-id="candy"><img src="../../assets/blaatrykk/hoder/candy.webp" alt="" width="459" height="459" loading="lazy"><b>Candy</b><small>Scoop, rosa</small><span class="ant" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="sortknapp" data-id="focal-popsicle"><img src="../../assets/blaatrykk/hoder/focal-popsicle.webp" alt="" width="260" height="260" loading="lazy"><b>Popsicle</b><small>Focal Scoop, sterk rosa</small><span class="ant" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="sortknapp" data-id="hoop-strawberry"><img src="../../assets/blaatrykk/hoder/hoop-strawberry.webp" alt="" width="379" height="379" loading="lazy"><b>Strawberry</b><small>Hoop Scoop, rosa og hvit</small><span class="ant" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="sortknapp" data-id="bonbon-punch"><img src="../../assets/blaatrykk/hoder/bonbon-punch.webp" alt="" width="264" height="264" loading="lazy"><b>Punch</b><small>Bon Bon Scoop, rosa og hvit</small><span class="ant" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="sortknapp" data-id="raspberry-ripple"><img src="../../assets/blaatrykk/hoder/raspberry-ripple.webp" alt="" width="423" height="423" loading="lazy"><b>Raspberry Ripple</b><small>Scoop, klar rød</small><span class="ant" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="sortknapp" data-id="red-velvet"><img src="../../assets/blaatrykk/hoder/red-velvet.webp" alt="" width="426" height="426" loading="lazy"><b>Red Velvet</b><small>Scoop, mørk lilla</small><span class="ant" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="sortknapp" data-id="sweet-cherry"><img src="../../assets/blaatrykk/hoder/sweet-cherry.webp" alt="" width="417" height="417" loading="lazy"><b>Sweet Cherry</b><small>Scoop, mørk lilla</small><span class="ant" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="sortknapp" data-id="lavender"><img src="../../assets/blaatrykk/hoder/lavender.webp" alt="" width="339" height="339" loading="lazy"><b>Lavender</b><small>Scoop, pastell lavendel</small><span class="ant" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="sortknapp" data-id="bonbon-sweetness"><img src="../../assets/blaatrykk/hoder/bonbon-sweetness.webp" alt="" width="275" height="275" loading="lazy"><b>Sweetness</b><small>Bon Bon Scoop, lys lavendel</small><span class="ant" aria-hidden="true"></span></button></li>
+        </ul>
+        <!-- Svarene på det hun lurer på, der det dukker opp. -->
+        <dl class="sporsmal">
+          <div><dt>Hva er en plugg?</dt><dd>En ung plante med egen rotklump. Den har flere ukers forsprang på frø som sås ute.</dd></div>
+          <div><dt>Tåler den posten?</dt><dd>Rotklumpen pakkes fuktig i vokspapir, og bladene ligger i bølgepapp.</dd></div>
+          <div><dt>Hvorfor bestille nå?</dt><dd>Bonden driver frem det som er bestilt, og sender det i april 2027, når det er tid for å plante.</dd></div>
+        </dl>
+      </div>
+
+      <!-- På datamaskin er dette ett kort som følger med nedover. På mobil deles det i to: brettfeltet står fast, og regningen kommer etter sortene. -->
+      <div class="brettkort">
+        <div class="brettfelt">
+          <div class="kortlinje">
+            <a class="bondelenke" href="#bonder"><span class="ansikt"><img src="../../assets/folk/marte.jpg" alt="" width="2160" height="1212" loading="lazy" style="--fokus:47% 32%;--zoom:1.7"></span><span><b>Scoop</b>fra Blomster i Byen</span></a>
+            <span class="lapp" data-tilstand="stengt">Åpner snart</span>
+            <span class="lapp hast" data-tilstand="apent"><span data-dager>12 dager</span> igjen</span>
+          </div>
+          <div class="bretttopp">
+            <h3>Brettet ditt</h3>
+            <button type="button" class="tom-knapp" id="brett-tom" disabled>Tøm brettet</button>
+          </div>
+          <div class="pluggbrett" id="pluggbrett" aria-label="Pluggene i brettet">
+            <span class="plass" aria-hidden="true"><i></i><i></i><i></i></span><span class="plass" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="plass" aria-hidden="true"><i></i><i></i><i></i></span><span class="plass" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="plass" aria-hidden="true"><i></i><i></i><i></i></span><span class="plass" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="plass" aria-hidden="true"><i></i><i></i><i></i></span><span class="plass" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <p class="dyttet" id="brett-dyttet">Trykk på en blomst for å legge tre plugger i brettet. 75 kr per plugg.</p>
+        </div>
+        <div class="regningfelt">
+          <ol class="trinn" aria-label="Rabatten">
+            <li data-fra="6"><b>5 %</b> fra 6 plugger</li>
+            <li data-fra="12"><b>10 %</b> fra 12 plugger</li>
+          </ol>
+          <dl class="regning">
+            <div><dt id="brett-antall">0 plugger</dt><dd id="brett-varer">0 kr</dd></div>
+            <div class="rabatt"><dt>Rabatt <span id="brett-sats">0 %</span></dt><dd id="brett-avslag">0 kr</dd></div>
+            <div><dt>Frakt, per bestilling</dt><dd>79 kr</dd></div>
+            <div class="total"><dt>Å betale</dt><dd id="brett-betale">0 kr</dd></div>
+          </dl>
+          <p class="skjult" id="brett-opplest" aria-live="polite"></p>
+          <a class="knapp" data-tilstand="stengt" href="#nyhetsbrev" data-til-pamelding>Si fra når droppet åpner</a>
+          <a class="knapp" data-tilstand="apent" href="../../blaatrykk/dropp.html">Gå til droppet</a>
+          <p class="liten">Sendes i april 2027.<span data-tilstand="stengt"> Bestillingen åpner snart.</span><span data-tilstand="apent"> Bestill innen <span data-frist>2. januar</span>.</span> Pengene går rett til bonden. Rabatten er et eksempel.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BONDE: slik setter hun opp et dropp (virker i dag), og det første droppet som eksempel. Brettet vises ikke for henne. -->
+    <div class="droppflate" data-les="bonde">
+      <ol class="steg">
+        <li><b>Søk om et dropp</b>Fra profilen din i admin.</li>
+        <li><b>Legg inn sortene</b>Pakkene, prisen, fristen og når det sendes.</li>
+        <li><b>Del lenken</b>Kundene fyller brettet sitt og bestiller. Du sender alt i én forsendelse.</li>
+      </ol>
+      <article class="droppkortet" aria-labelledby="h-scoop">
+        <div class="kortlinje">
+          <span class="lapp" data-tilstand="stengt">Åpner snart</span>
+          <span class="lapp hast" data-tilstand="apent"><span data-dager>12 dager</span> igjen å bestille</span>
+          <a class="bondelenke" href="#bonder"><span class="ansikt"><img src="../../assets/folk/marte.jpg" alt="" width="2160" height="1212" loading="lazy" style="--fokus:47% 32%;--zoom:1.7"></span><span><b>Blomster i Byen</b>Marte, Stavanger</span></a>
+        </div>
+        <h3 id="h-scoop">Scoop</h3>
+        <p>Skabiosa med tette, runde blomster på lange stilker. Tretten sorter, fra hvitt til nesten svart.</p>
+        <dl class="tall">
+          <div><dt>Per plugg</dt><dd>75 kr</dd></div>
+          <div><dt>Frakt</dt><dd>79 kr</dd></div>
+          <div><dt>Sendes</dt><dd>April 2027</dd></div>
+          <div data-tilstand="stengt"><dt>Bestilling</dt><dd>Åpner snart</dd></div>
+          <div data-tilstand="apent"><dt>Bestill innen</dt><dd data-frist>2. januar</dd></div>
+        </dl>
+        <div class="kortvalg">
+          <a class="knapp" href="https://blomsterkollektivet.no/konto/bli-bonde">Søk om å bli med</a>
+          <p class="liten">Slik ser det første droppet ut. Ditt står under ditt navn.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FØLG. Kommer i 2027. Følg en bonde eller en sort med bare e-post. E-posten er bygget i HTML her, ikke et skjermbilde.
+     Fanene bytter mellom tre av e-postene som går av seg selv. -->
+<section class="kapittel k-folg" id="folg" aria-labelledby="h-folg">
+  <div class="bredde folgflate">
+    <div class="folgtekst">
+      <header class="kapittelhode">
+        <p class="kmerke"><span class="status s-snart">Kommer i 2027</span></p>
+        <h2 id="h-folg"><span data-les="hage">Følg bonden, og få beskjed</span><span data-les="bonde">E-postene går av seg selv</span></h2>
+        <p data-les="hage">Bare e-post, ingen konto. Du følger en bonde eller en sort, og får beskjed når noe åpner. Av med ett trykk.</p>
+        <p data-les="bonde">Åpner du et dropp eller legger ut et kurs, får følgerne dine beskjed. Du skriver ingenting ekstra.</p>
+      </header>
+      <!-- Følger man en bonde på kortet hennes, står det her, og e-posten under går til samme adresse. -->
+      <p class="folgstatus" id="folgstatus" role="status" hidden></p>
+      <div class="faner" role="tablist" aria-label="E-postene">
+        <button type="button" role="tab" id="fane-apner" aria-controls="epostkort" aria-selected="true" data-epost="apner"><span data-les="hage">Når et dropp åpner</span><span data-les="bonde">Du åpner et dropp</span></button>
+        <button type="button" role="tab" id="fane-frist" aria-controls="epostkort" aria-selected="false" tabindex="-1" data-epost="frist"><span data-les="hage">Når fristen nærmer seg</span><span data-les="bonde">Tre dager før fristen</span></button>
+        <button type="button" role="tab" id="fane-kurs" aria-controls="epostkort" aria-selected="false" tabindex="-1" data-epost="kurs"><span data-les="hage">Når det kommer kurs</span><span data-les="bonde">Du legger ut et kurs</span></button>
+      </div>
+      <a class="pil steg-i-dag" href="#nyhetsbrev" data-les="hage">I dag: si fra når noe åpner</a>
+      <a class="pil steg-i-dag" href="https://blomsterkollektivet.no/konto/bli-bonde" data-les="bonde">Søk om å bli med</a>
+    </div>
+
+    <div class="epostramme">
+      <p class="eksempel">Eksempel på e-post</p>
+      <article class="epost-kort" id="epostkort" role="tabpanel" aria-labelledby="fane-apner">
+        <dl class="epost-hode">
+          <div><dt>Fra</dt><dd><b>Blomster i Byen</b> via Blomsterkollektivet</dd></div>
+          <div id="epost-tilrad" hidden><dt>Til</dt><dd id="epost-til"></dd></div>
+          <div><dt>Emne</dt><dd id="epost-emne">Scoop er åpent hos Blomster i Byen</dd></div>
+        </dl>
+        <div class="epost-kropp" id="epost-kropp">
+          <p class="epost-logo">Blomsterkollektivet</p>
+          <p class="epost-fra"><span class="ansikt"><img src="../../assets/folk/marte.jpg" alt="" width="2160" height="1212" loading="lazy" style="--fokus:47% 32%;--zoom:1.7"></span><span><b>Blomster i Byen</b>Marte, Stavanger</span></p>
+          <h3>Scoop er åpent</h3>
+          <p>Marte har åpnet Scoop: tretten sorter skabiosa som plugger. Bestill før fristen, så sender hun dem i april.</p>
+          <div class="epost-hoder"><img src="../../assets/blaatrykk/hoder/focal-white.webp" alt="" width="319" height="319" loading="lazy"><img src="../../assets/blaatrykk/hoder/red-velvet.webp" alt="" width="426" height="426" loading="lazy"><img src="../../assets/blaatrykk/hoder/candy.webp" alt="" width="459" height="459" loading="lazy"><img src="../../assets/blaatrykk/hoder/lavender.webp" alt="" width="339" height="339" loading="lazy"><img src="../../assets/blaatrykk/hoder/banana.webp" alt="" width="380" height="380" loading="lazy"></div>
+          <dl class="epost-tall"><div><dt>Frist</dt><dd data-frist>2. januar</dd></div><div><dt>Sendes</dt><dd>April 2027</dd></div><div><dt>Frakt</dt><dd>79 kr</dd></div></dl>
+          <span class="epost-knapp">Se droppet</span>
+        </div>
+        <p class="epost-fot">Du får denne fordi du følger Blomster i Byen. <u>Meld meg av</u></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. KURS, SELVPLUKK OG BUKETTER. Kommer i 2027. Det bonden legger ut, i én kalender, med bildene hun laster opp.
+     Snittblomstene er slått sammen hit. Alle hendelsene er eksempler. For bonden vises bare teksten. -->
+<section class="kapittel k-skjer" id="skjer" aria-labelledby="h-skjer">
+  <div class="bredde">
+    <div class="skjerhode">
+      <header class="kapittelhode">
+        <p class="kmerke"><span class="status s-snart">Kommer i 2027</span></p>
+        <h2 id="h-skjer"><span data-les="hage">Kurs, selvplukk og buketter hos bonden</span><span data-les="bonde">Fyll kursene og selvplukket ditt</span></h2>
+        <p data-les="hage">Bonden legger ut tidene, og du melder deg på eller henter. Alt fra bøndene du følger, i én kalender.</p>
+        <p data-les="bonde">Du setter tid, pris og antall plasser for kurs, selvplukk, marked og åpen hage, og legger ut buketter når du har dem. Påmeldingene ligger i admin.</p>
+      </header>
+      <div class="filter" role="group" aria-label="Vis" data-les="hage">
+        <button type="button" data-type="" aria-pressed="true">Alt</button>
+        <button type="button" data-type="kurs" aria-pressed="false">Kurs</button>
+        <button type="button" data-type="selvplukk" aria-pressed="false">Selvplukk</button>
+        <button type="button" data-type="buketter" aria-pressed="false">Buketter</button>
+        <button type="button" data-type="marked" aria-pressed="false">Marked</button>
+        <button type="button" data-type="hage" aria-pressed="false">Åpen hage</button>
+      </div>
+    </div>
+    <ul class="hendelser" id="hendelser" data-les="hage">
+      <li data-type="kurs">
+        <img src="../assets/gard/kurs-drivhus.jpg" alt="Folk rundt et arbeidsbord i et drivhus" width="1400" height="933" loading="lazy">
+        <p class="dato"><b>13</b>mars<span>lør</span></p>
+        <div><span class="type">Kurs</span><h3>Såkurs i drivhuset</h3><p>Blomster i Byen. Kl. 11 til 14. 350 kr.</p><p class="plasser">6 av 8 plasser igjen</p></div>
+      </li>
+      <li data-type="kurs">
+        <img src="../assets/gard/kurs-bord.jpg" alt="Kursdeltakere binder buketter rundt et langt bord" width="933" height="1400" loading="lazy">
+        <p class="dato"><b>24</b>april<span>lør</span></p>
+        <div><span class="type">Kurs</span><h3>Fra plugg til bukett</h3><p>Blom i vase. Kl. 11 til 13. 450 kr.</p><p class="plasser">4 av 12 plasser igjen</p></div>
+      </li>
+      <li data-type="marked">
+        <img src="../assets/gard/marked.jpg" alt="Bøtter med blomster på et bord ved en port" width="1400" height="1050" loading="lazy">
+        <p class="dato"><b>1</b>mai<span>lør</span></p>
+        <div><span class="type">Marked</span><h3>Standen på torget</h3><p>Blomster i Byen. Lørdager kl. 9 til 14.</p></div>
+      </li>
+      <li data-type="hage">
+        <img src="../assets/gard/hage-sti.jpg" alt="Steinsti gjennom en hage full av blomster" width="933" height="1400" loading="lazy">
+        <p class="dato"><b>6</b>juni<span>søn</span></p>
+        <div><span class="type">Åpen hage</span><h3>Åpen hage</h3><p>Blom i vase. Kl. 12 til 16. Gratis.</p></div>
+      </li>
+      <li data-type="buketter">
+        <img src="../assets/gard/bukett-kosmos.jpg" alt="Kosmos og ringblomst i en vase mot en mørk trevegg" width="1050" height="1100" loading="lazy">
+        <p class="dato"><b>2</b>juli<span>fre</span></p>
+        <div><span class="type">Buketter</span><h3>Fredagsbuketten</h3><p>Blom i vase. Hver fredag i sesongen. Hentes på gården.</p></div>
+      </li>
+      <li data-type="selvplukk">
+        <img src="../assets/gard/georginer.jpg" alt="Georginer i mange farger i et bed" width="1400" height="933" loading="lazy">
+        <p class="dato"><b>3</b>juli<span>lør</span></p>
+        <div><span class="type">Selvplukk</span><h3>Selvplukk i hagen</h3><p>Blomster i Byen. Kl. 10 til 14. Bøtte og saks får du låne.</p></div>
+      </li>
+    </ul>
+    <p class="skjerbunn"><span class="eksempel" data-les="hage">Datoene og hendelsene er eksempler.</span>
+      <a class="pil" href="#nyhetsbrev" data-les="hage">Si fra når det åpner</a>
+      <a class="pil" href="https://blomsterkollektivet.no/konto/bli-bonde" data-les="bonde">Søk om å bli med</a>
+    </p>
+  </div>
+</section>
+
+<!-- 6. FORESPØRSEL. Kommer i 2027. En liten ekte utgave: velg anledning og bønder, og se hva som sendes. Bare de to bøndene som finnes, står her.
+     For bonden vises bare teksten. -->
+<section class="kapittel k-foresporsel" id="foresporsel" aria-labelledby="h-foresporsel">
+  <div class="bredde foresporselflate">
+    <header class="kapittelhode">
+      <p class="kmerke"><span class="status s-snart">Kommer i 2027</span></p>
+      <h2 id="h-foresporsel"><span data-les="hage">Blomster til bryllup og fest</span><span data-les="bonde">Forespørsler rett til deg</span></h2>
+      <p data-les="hage">Beskriv anledningen, og velg selv hvilke bønder som får spørsmålet, opptil fem. De svarer deg direkte.</p>
+      <p data-les="bonde">Kunden beskriver anledningen og velger selv hvem som får spørsmålet. Du svarer fra admin. <a class="pil" href="https://blomsterkollektivet.no/konto/bli-bonde">Søk om å bli med</a></p>
+    </header>
+
+    <form class="foresporsel" id="foresporsel-skjema" aria-labelledby="fs-tittel" data-les="hage">
+      <p class="fs-tittel" id="fs-tittel">Prøv selv</p>
+      <fieldset>
+        <legend>Hva er anledningen?</legend>
+        <div class="valgpiller">
+          <label><input type="radio" name="anledning" value="Bryllup" checked><span>Bryllup</span></label>
+          <label><input type="radio" name="anledning" value="Fest og jubileum"><span>Fest og jubileum</span></label>
+          <label><input type="radio" name="anledning" value="Konfirmasjon"><span>Konfirmasjon</span></label>
+          <label><input type="radio" name="anledning" value="Til meg selv"><span>Til meg selv</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Hvem skal få spørsmålet?</legend>
+        <div class="bondevalg">
+          <label><input type="checkbox" name="bonde" value="Blomster i Byen" checked><span class="ansikt"><img src="../../assets/folk/marte.jpg" alt="" width="2160" height="1212" loading="lazy" style="--fokus:47% 32%;--zoom:1.7"></span><span><b>Blomster i Byen</b>Stavanger</span></label>
+          <label><input type="checkbox" name="bonde" value="Blom i vase" checked><span class="ansikt"><img src="../../assets/folk/fjola.jpg" alt="" width="603" height="804" loading="lazy" style="--fokus:66% 46%;--zoom:3.2"></span><span><b>Blom i vase</b>Jæren</span></label>
+        </div>
+      </fieldset>
+      <p class="fs-sammen" aria-live="polite">Sendes til <b id="fs-bonder">Blomster i Byen og Blom i vase</b>. Anledning: <span id="fs-anledning">bryllup</span>.</p>
+      <a class="knapp" href="#nyhetsbrev">Si fra når det åpner</a>
+    </form>
+  </div>
+</section>
+
+<!-- 7. OMTALER. Kommer i 2027. Én omtale med bondens svar, tydelig merket som eksempel. -->
+<section class="kapittel k-omtaler" id="omtaler" aria-labelledby="h-omtaler">
+  <div class="bredde omtaleflate">
+    <header class="kapittelhode">
+      <p class="kmerke"><span class="status s-snart">Kommer i 2027</span></p>
+      <h2 id="h-omtaler"><span data-les="hage">Omtaler fra dem som har handlet</span><span data-les="bonde">Svar på omtalene dine</span></h2>
+      <p data-les="hage">Bare den som har handlet, får spørsmål om å skrive. Bonden kan svare, men ikke slette dem.</p>
+      <p data-les="bonde">Kundene får spørsmål når det de kjøpte, er kommet frem. Du kan svare på hver omtale.</p>
+    </header>
+    <figure class="omtale">
+      <p class="eksempel">Eksempel</p>
+      <blockquote><p>Pluggene kom godt pakket og vokste fint. Neste år vil jeg ha flere av de mørke.</p></blockquote>
+      <figcaption>En kunde i et dropp</figcaption>
+      <div class="svar">
+        <span class="ansikt"><img src="../../assets/folk/marte.jpg" alt="" width="2160" height="1212" loading="lazy" style="--fokus:47% 32%;--zoom:1.7"></span>
+        <p><b>Svar fra Blomster i Byen</b>Så fint å høre. Send gjerne et bilde av bedet.</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 8. FOR BØNDER. For hagen: hva bonden får, og en knapp som bytter siden. For bonden: hva som virker i dag, og søknaden. -->
+<section class="kapittel k-forbonder" id="forbonder" aria-labelledby="h-forbonder">
+  <div class="bredde forbonderflate">
+    <span class="forbondertegning" aria-hidden="true"><i class="m-matrem"></i><i class="m-lovemunn"></i></span>
+    <header class="kapittelhode">
+      <p class="kmerke"><span class="status s-forst">Delvis nå</span></p>
+      <h2 id="h-forbonder"><span data-les="hage">Blomsterbønder får sin egen side her</span><span data-les="bonde">Kom i gang i dag</span></h2>
+      <p data-les="hage">Søk om å bli bonde, fyll ut profilen og sett opp et dropp. Det virker i dag. Kasse, følgere, kalender og forespørsler kommer i løpet av 2027. Gratis å starte.</p>
+      <p data-les="bonde">Søk om å bli bonde, fyll ut profilen og søk om et dropp. Du setter det opp i admin, på blomsterkollektivet.no/admin. Resten kommer i løpet av 2027.</p>
+      <div class="knapprad">
+        <a class="knapp" href="https://blomsterkollektivet.no/konto/bli-bonde" data-les="bonde">Søk om å bli med</a>
+        <button class="knapp" type="button" data-velg="bonde" data-les="hage">Vis siden for blomsterbønder</button>
+        <a class="pil" href="../../blaatrykk/for-bonder.html">Les mer for bønder</a>
+      </div>
+    </header>
+  </div>
+</section>
+
+<!-- NYHETSBREVET igjen, nederst. Samme påmelding som i toppen: e-post, Jobb eller Hobby, «Si fra til meg», og så takk med et ønskefelt. -->
+<section class="nyhetsbrev" id="nyhetsbrev" aria-labelledby="h-nyhetsbrev">
+  <div class="brevinn">
+    <h2 id="h-nyhetsbrev"><span data-les="hage">Få beskjed når noe åpner</span><span data-les="bonde">Hør mer før du søker</span></h2>
+    <p data-les="hage">Først dropp, så buketter, selvplukk og kurs, i løpet av 2027. Du får e-post når noe åpner.</p>
+    <p data-les="bonde">Vi skriver når nye deler av admin åpner, og når det er plass til flere bønder.</p>
+    <form class="pamelding" data-pamelding novalidate>
+      <label class="skjult" for="epost-bunn">E-postadressen din</label>
+      <input id="epost-bunn" type="email" name="epost" required placeholder="E-postadressen din" autocomplete="email">
+      <fieldset class="hvem">
+        <legend>Er blomster jobb eller hobby for deg?</legend>
+        <label><input type="radio" name="hvem-bunn" value="jobb" required><span>Jobb</span></label>
+        <label><input type="radio" name="hvem-bunn" value="hobby" checked><span>Hobby</span></label>
+      </fieldset>
+      <button class="knapp" type="submit">Si fra til meg</button>
+      <p class="feil" role="alert" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- Takken som erstatter påmeldingen der man meldte seg på. Ønsket er valgfritt, men et tomt felt sendes ikke. -->
+<template id="takkmal">
+  <div class="takk" role="status" tabindex="-1">
+    <p class="takktekst"><b>Takk.</b> Vi sier fra når noe åpner.</p>
+    <form class="onske">
+      <label>Er det noe du ønsker deg?<textarea name="onske" rows="3" maxlength="1000" placeholder="For eksempel en blomst du savner, eller noe du lurer på"></textarea></label>
+      <button class="knapp lett" type="submit">Send ønsket</button>
+    </form>
+  </div>
+</template>
+
+<footer class="fot">
+  <!-- Blomstereng langs bunnen, som på dagens forside. Tegningene står ved siden av hverandre, høyest ytterst. -->
+  <div class="blomsterbunn" aria-hidden="true">
+    <i class="m-lovemunn" style="--x:2%;--h:100%"></i>
+    <i class="m-revebjelle bred" style="--x:11%;--h:72%"></i>
+    <i class="m-kosmos" style="--x:20.5%;--h:50%"></i>
+    <i class="m-skabiosa" style="--x:31%;--h:30%"></i>
+    <i class="m-valmue h" style="--x:2%;--h:84%"></i>
+    <i class="m-kosmos2 h" style="--x:17.5%;--h:50%"></i>
+    <i class="m-matrem h bred" style="--x:29.5%;--h:28%"></i>
+  </div>
+  <div class="fotinn">
+    <a class="logo" href="./">Blomsterkollektivet</a>
+    <a href="mailto:hei@blomsterkollektivet.no">hei@blomsterkollektivet.no</a>
+    <a href="https://blomsterkollektivet.no/om-oss">Om oss</a>
+  </div>
+</footer>
+
+<!-- Skissemerket: én kort linje. På mobil bare «Skisse», som viser resten ved trykk. -->
+<p class="skissemerke"><button type="button" class="skisseknapp" aria-expanded="false" aria-controls="skissetekst">Skisse</button><span class="skissetekst" id="skissetekst">. Datoer, e-poster, omtalen og hvem som dyrker hva, er eksempler.</span></p>
+<p class="skjult" id="modusmelding" aria-live="polite"></p>
+
+<script src="skript.js"></script>
+</body>
+</html>

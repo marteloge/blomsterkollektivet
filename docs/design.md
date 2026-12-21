@@ -872,6 +872,15 @@ Skisse 2026-12-20: `design/blaatrykk/foresporsel.html` og `foresporsel.css`. Bli
 Bygget 2026-12-21: `/foresporsel` i butikken, modulen `foresporsel` i backend, og innboksen `/admin/foresporsler` for bonden (ikke tegnet). Hva bonden tar av oppdrag, velger hun under Profil. Valg tatt: kunden velger opptil fem bønder, bonden svarer fra sin egen e-post fordi svaradressen er kundens, og kunden kan ikke legge ved bilder, fordi bilder sendt rett til bøndene ville trengt kontroll som ikke finnes. Endret 2026-12-22: forespørslene er flyttet inn i innboksen `/admin/innboks`, og bonden svarer der, ikke fra sin egen e-post. `/admin/foresporsler` sender dit.
 
 Sjekket av hjelpeagenten i Chromium på 1440 × 900 og 390 × 844: alle tre trinn, filteret, grensen på fem, feilmeldingene, kvitteringen, `?bonder` og arket på mobil. Sjekket av meg: trinn 2 på datamaskin (ingen rulling sidelengs, ingen brutte bilder, åtte bønder), og at kvitteringen åpner øverst på mobil etter sending.
+## Runde 13: en forside som selger
+
+2026-12-21. Marte: forsiden er stusselig og selger ikke det vi skal levere. Tre løp gjorde hvert produkt og design, og laget hver sin forside: A «Droppet», B «Bøndene» og C «Alt på ett sted». To uavhengige kritikere gikk gjennom dem, alle tre ble rettet, og det beste ble satt sammen til én anbefaling. Uttrykket er Blåtrykk fra runde 12, urørt.
+
+![Toppen i anbefalingen](bilder/runde13-anbefalt-topp.png)
+
+Skissene ligger i `design/runde13/`, med oversikten i `design/runde13/index.html`. Hva vi tilbyr, hvem kunden er, de tre retningene, kritikken, anbefalingen, det som er funnet på og det Marte må ta stilling til, står i [landingsside.md](landingsside.md).
+
+Ikke bygget i butikken.
 
 ## Må bestemmes
 
