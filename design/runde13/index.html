@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runde 13: en forside som selger</title>
+<!-- Oversikten over runde 13, 2026-12-21. Se docs/landingsside.md for vurderingene bak.
+     Samme form som oversiktene i runde 9 og 11: en enkel side som peker til forslagene. Uttrykket er sidens eget, ikke Blåtrykk. -->
+<style>
+  body { margin: 0; padding: 32px 24px 96px; background: #f6f4f0; color: #1d1b18; font: 17px/1.55 system-ui, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 23px; line-height: 1.25; margin: 56px 0 6px; }
+  h3 { font-size: 19px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; max-width: 760px; }
+  ul { margin: 0 0 12px; padding-left: 20px; max-width: 760px; }
+  li { margin-bottom: 4px; }
+  a { color: inherit; }
+  .lenker { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; font-weight: 600; }
+  .bilde { display: block; border: 1px solid #d4cfc6; border-radius: 6px; overflow: hidden; background: #fff; }
+  .bilde img { display: block; width: 100%; height: auto; }
+  /* Anbefalingen står for seg selv, med det store bildet og mobilbildet ved siden av. */
+  .anbefalt { display: grid; grid-template-columns: minmax(0, 3.6fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 16px; }
+  .retninger { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 18px; }
+  .retninger section { display: flex; flex-direction: column; gap: 8px; }
+  .retninger p, .retninger ul { font-size: 15.5px; margin-bottom: 4px; }
+  .merke { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #1d1b18; color: #f6f4f0; font-size: 13px; font-weight: 600; vertical-align: 3px; margin-left: 6px; }
+  table { border-collapse: collapse; margin: 10px 0 14px; font-size: 15.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 18px 7px 0; border-bottom: 1px solid #d4cfc6; }
+  th { font-weight: 600; }
+  .dus { color: #5d574e; }
+  @media (max-width: 900px) { .retninger, .anbefalt { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Runde 13: en forside som selger</h1>
+  <p>Marte 2026-12-21: forsiden er stusselig, har lite innhold og selger ikke det vi skal levere. Tre løp har hvert gjort produkt og design og laget hver sin forside. To uavhengige kritikere har gått gjennom dem, og alle tre er rettet etterpå. Til slutt er det beste fra de tre satt sammen til én anbefaling.</p>
+  <p class="dus">Alt er skisser i ren HTML. Uttrykket er Blåtrykk slik du har valgt det: fargene, skriftene og tegningene dine er ikke rørt. Ingenting er bygget i butikken og ingenting er lagt ut.</p>
+
+  <h2>Hva vi tilbyr, og hvem kunden er</h2>
+  <p>Ett system med to sider. Den som vil ha blomster, får ett sted å finne blomsterbøndene og alt de har: pluggplanter i dropp, buketter, selvplukk og kurs, og beskjed når noe åpner. Bonden får sin egen side med kasse, følgere, kalender, forespørsler og omtaler, under sitt eget navn.</p>
+  <table>
+    <tr><th>Den som betaler oss</th><td>Blomsterbonden. Inntektene er en andel av droppene og abonnementet.</td></tr>
+    <tr><th>Den vi må ha flest av</th><td>Hun som vil ha blomster. Hun er grunnen til at bonden vil være her.</td></tr>
+    <tr><th>Hvem forsiden snakker til</th><td>Først hun som vil ha blomster. Bonden vurderer plattformen etter hvordan den tar imot kundene hennes. Bonden er alltid ett trykk unna, synlig i toppen.</td></tr>
+  </table>
+
+  <h2>Anbefalingen <span class="merke">Start her</span></h2>
+  <p>Retning C, «Alt på ett sted», med brettet fra A og bondekortene fra B. Toppen er den du har i dag, med farger og det første droppet lagt til. En velger bytter hele siden mellom «For deg med hage» og «For blomsterbønder», så samme system vises fra begge sider.</p>
+  <div class="anbefalt">
+    <a class="bilde" href="anbefalt/index.html"><img src="oversikt/anbefalt-topp.webp" alt="Toppen i anbefalingen" width="1440" height="900"></a>
+    <a class="bilde" href="anbefalt/index.html"><img src="oversikt/anbefalt-mobil.webp" alt="Anbefalingen på mobil" width="390" height="844"></a>
+  </div>
+  <div class="lenker">
+    <a href="anbefalt/index.html">For deg med hage</a>
+    <a href="anbefalt/index.html?for=bonde">For blomsterbønder</a>
+    <a href="anbefalt/index.html?tilstand=apent">Med et åpent dropp</a>
+  </div>
+
+  <h2>De tre retningene</h2>
+  <p>Samme merkevare, tre forskjellige svar på hva forsiden skal selge, og tre forskjellige måter å løse velgeren mellom hage og bonde på.</p>
+  <div class="retninger">
+    <section>
+      <a class="bilde" href="a/index.html"><img src="oversikt/a-topp.webp" alt="Toppen i retning A" width="1440" height="900"></a>
+      <h3>A: Droppet</h3>
+      <p>Selger selve kjøpet. Det første droppet er hovedpersonen, og man kan fylle et brett rett på forsiden.</p>
+      <ul>
+        <li><b>Velgeren:</b> «Hage og hobby | Blomsterbonde» i menyen. Bonden går til en egen side.</li>
+        <li><b>Best:</b> brettet. Kortest og med mest fart.</li>
+        <li><b>Svakest:</b> resten av systemet er mest tekst.</li>
+      </ul>
+      <div class="lenker"><a href="a/index.html">Åpner snart</a><a href="a/index.html?tilstand=apent">Åpent dropp</a></div>
+    </section>
+    <section>
+      <a class="bilde" href="b/index.html"><img src="oversikt/b-topp.webp" alt="Toppen i retning B" width="1440" height="900"></a>
+      <h3>B: Bøndene</h3>
+      <p>Selger menneskene. «Kjøp blomstene av den som dyrker dem», med deg og Fjola fra første skjermbilde.</p>
+      <ul>
+        <li><b>Velgeren:</b> ingen bryter. Hun med hage står først, og bonden har sin egen inngang og en stor del lenger ned.</li>
+        <li><b>Best:</b> den varmeste toppen, og bondekortene med Følg.</li>
+        <li><b>Svakest:</b> med to bønder bærer siden mye på lite.</li>
+      </ul>
+      <div class="lenker"><a href="b/index.html">Åpner snart</a><a href="b/index.html?tilstand=apent">Åpent dropp</a></div>
+    </section>
+    <section>
+      <a class="bilde" href="c/index.html"><img src="oversikt/c-topp.webp" alt="Toppen i retning C" width="1440" height="900"></a>
+      <h3>C: Alt på ett sted</h3>
+      <p>Selger hele systemet som en omvisning i kapitler. Hvert kapittel viser en del i bruk, og hva som virker nå og hva som kommer.</p>
+      <ul>
+        <li><b>Velgeren:</b> bytter hele siden mellom hage og bonde. <code>?for=bonde</code> kan sendes til en bonde.</li>
+        <li><b>Best:</b> søket i plantebiblioteket, og at hver del som kommer, har et steg man kan ta i dag.</li>
+        <li><b>Svakest:</b> den lengste.</li>
+      </ul>
+      <div class="lenker"><a href="c/index.html">Hage</a><a href="c/index.html?for=bonde">Bonde</a><a href="c/index.html?tilstand=apent">Åpent dropp</a></div>
+    </section>
+  </div>
+
+  <h2>Det du må ta stilling til</h2>
+  <ul>
+    <li><b>Hvem selger Scoop?</b> Skissene sier Blomster i Byen, fordi bondesiden, kartet og testdroppet gjør det. Skissen av droppsiden sier Blom i vase.</li>
+    <li><b>Velgeren.</b> Egen side for bonden (A), ingen bryter (B) eller hele forsiden i to utgaver (C og anbefalingen).</li>
+    <li><b>Hva som kan loves.</b> Skissene sier «virker nå», «åpner først» og «kommer i 2027». Bondens side, følg, kalenderen, kartet, forespørsel og omtaler står som 2027.</li>
+    <li><b>Tekstene.</b> Alle er forslag.</li>
+  </ul>
+  <p class="dus">Lenkene til bondens side, siden for bønder og forespørselen går til skisser som ligger i arbeidsmappen «Dropp». De svarer her først når de to er flettet sammen.</p>
+</main>
+</body>
+</html>
