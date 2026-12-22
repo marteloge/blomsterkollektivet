@@ -193,13 +193,13 @@
   "assistent": {
     "idag": "Du må inn på en PC for å se hva som er bestilt.",
     "tittel": "Spør fra åkeren",
-    "tekst": "Systemet er laget for bonden, ikke for skjermen. Du kobler din egen KI, som Claude eller ChatGPT, til butikken, og skriver eller snakker til den fra mobilen. Det er bygget, og åpner for Premium. Det som går ut til kundene, venter på at du godkjenner det.",
+    "tekst": "Systemet er laget for bonden, ikke for skjermen. Planen er at du kobler din egen KI, som Claude eller ChatGPT, til butikken, og skriver eller snakker til den fra mobilen. Det er bygget, men ikke åpnet ennå, og kommer for Premium. Det som går ut til kundene, venter på at du godkjenner det.",
     "punkter": {
       "1": "Spør hva som er bestilt, og hva som skal pakkes.",
       "2": "Legg inn et kurs eller søk om et dropp med vanlige ord.",
       "3": "Se forespørslene og svar på omtalene."
     },
-    "status": "Bygget, åpner for Premium",
+    "status": "Bygget, ikke åpnet ennå",
     "premium": "Se hva Premium koster",
     "topp": "Assistenten din",
     "etikett": "Eksempel på en samtale med assistenten",

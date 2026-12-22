@@ -193,13 +193,13 @@
   "assistent": {
     "idag": "You have to get to a computer to see what has been ordered.",
     "tittel": "Ask from the field",
-    "tekst": "The system is made for the grower, not for the screen. You connect your own AI, such as Claude or ChatGPT, to the shop, and write or talk to it from your phone. It is built, and opens for Premium. Anything that goes out to customers waits for your approval.",
+    "tekst": "The system is made for the grower, not for the screen. The plan is that you connect your own AI, such as Claude or ChatGPT, to the shop, and write or talk to it from your phone. It is built but not opened yet, and is coming for Premium. Anything that goes out to customers waits for your approval.",
     "punkter": {
       "1": "Ask what has been ordered, and what needs packing.",
       "2": "Add a course or apply for a drop in plain words.",
       "3": "See the requests and reply to reviews."
     },
-    "status": "Built, opening for Premium",
+    "status": "Built, not opened yet",
     "premium": "See what Premium costs",
     "topp": "Your assistant",
     "etikett": "Example of a conversation with the assistant",

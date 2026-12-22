@@ -164,6 +164,13 @@
       "ferdigTekst": "We have deleted the tray and your e-mail address. You will not get an e-mail about {dropp}.",
       "finnesIkke": "The tray no longer exists. It may already have been deleted.",
       "tilbake": "Back to {dropp}"
+    },
+    "konto": {
+      "tittel": "Create an account and we will keep your tray",
+      "om": "Your tray in {dropp} is saved to your account, and you get it by e-mail when the drop opens.",
+      "knapp": "Create account and save the tray",
+      "utenKonto": "Save with e-mail only",
+      "lukk": "Close"
     }
   },
   "kort": {
@@ -173,7 +180,7 @@
     "kommer": "Coming",
     "gaTil": "Go to the drop",
     "se": "See the whole drop",
-    "fortsett": "Continue your tray ({antall})",
+    "fortsett": "Continue your tray",
     "sendes": "Ships",
     "sortene": "The varieties in {navn}",
     "flere": "{antall, plural, one {and # more variety} other {and # more varieties}}",

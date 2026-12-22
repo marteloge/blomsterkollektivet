@@ -60,6 +60,8 @@
 /* Sortene står som en klynge blomsterhoder som overlapper litt og er vridd hver sin vei, som en bukett sett ovenfra.
    Navnet kommer fram når man holder over eller velger. */
 .forside .treffliste { --per: 7; display: flex; flex-wrap: wrap; justify-content: center; margin-top: 4px; padding: 2% 2% 6%; }
+/* Uten treff er listen skjult. display over ville ellers slått hidden. */
+.forside .treffliste[hidden] { display: none; }
 .forside .treffliste li { position: relative; width: calc(100% / var(--per) + 3%); margin: -1.4% -1.6%; translate: 0 var(--y, 0%); }
 /* Hvert hode har sin vinkel (--r), sin størrelse (--s) og står litt opp eller ned (--y), så klyngen ikke blir et rutenett. */
 .forside .treffliste li:nth-child(3n+1) { --r: -9deg; }

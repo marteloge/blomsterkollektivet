@@ -164,6 +164,13 @@
       "ferdigTekst": "Vi har slettet bakken og din e-mailadresse. Du får ingen e-mail om {dropp}.",
       "finnesIkke": "Bakken findes ikke længere. Måske er den allerede slettet.",
       "tilbake": "Til {dropp}"
+    },
+    "konto": {
+      "tittel": "Opret en konto, så passer vi på bakken",
+      "om": "Din bakke i {dropp} gemmes på kontoen, og du får den på e-mail, når droppet åbner.",
+      "knapp": "Opret konto og gem bakken",
+      "utenKonto": "Gem med kun e-mail",
+      "lukk": "Luk"
     }
   },
   "kort": {
@@ -173,7 +180,7 @@
     "kommer": "Kommer",
     "gaTil": "Gå til droppet",
     "se": "Se hele droppet",
-    "fortsett": "Fortsæt med din bakke ({antall})",
+    "fortsett": "Fortsæt med din bakke",
     "sendes": "Sendes",
     "sortene": "Sorterne i {navn}",
     "flere": "{antall, plural, one {og # sort mere} other {og # sorter mere}}",
