@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "tittel": "Split: {dropp}"
+  },
+  "tilbake": "All drops",
+  "tittel": "Split",
+  "lenke": "Split",
+  "ingressHovedbonde": "If you sell plugs together with other growers, add them as co-growers and enter how many plugs each has of the varieties. The sales of each variety are split in the same proportion. The money comes to you, and the report below is the basis for settling up.",
+  "ingressMedbonde": "You are a co-grower in {dropp} from {merke}. The sales of each variety are split by how many plugs each grower has. {merke} receives the money and settles up with you according to the report.",
+  "medbonder": {
+    "tittel": "Co-growers",
+    "under": "Growers who sell plugs in the drop together with you. Only approved growers can be chosen.",
+    "ingen": "No co-growers. All the sales are yours.",
+    "velg": "Add a co-grower",
+    "ingenValgt": "Choose a grower",
+    "leggTil": "Add",
+    "taBort": "Remove {merke}",
+    "taBortHjelp": "If you remove a co-grower, her plugs leave the split when you save."
+  },
+  "nokkel": {
+    "tittel": "Plugs per grower",
+    "under": "How many plugs each co-grower has of the variety. You have the rest. “In the drop” is the plugs in stock and those already packed.",
+    "sort": "Variety",
+    "iDroppet": "In the drop",
+    "deg": "{merke} (you)",
+    "feltFor": "Plugs of {sort} from {merke}",
+    "forMange": "Too many",
+    "lagre": "Save the split",
+    "lagret": "The split is saved.",
+    "gikkIkke": "That didn't work. Please try again."
+  },
+  "rapport": {
+    "tittel": "Sales split",
+    "under": "What customers paid for each variety, including VAT and after discounts, excluding shipping. {ordre, plural, =0 {No orders yet.} one {# order is included.} other {# orders are included.}}",
+    "refundert": "{antall, plural, one {# refunded order is left out.} other {# refunded orders are left out.}}",
+    "sort": "Variety",
+    "iDroppet": "In the drop",
+    "solgt": "Sold",
+    "omsetning": "Sales",
+    "plugger": "{antall, plural, one {# plug} other {# plugs}}",
+    "sum": "Total",
+    "perBonde": "Per grower",
+    "bonde": "Grower",
+    "belop": "Share of sales",
+    "plattform": "To Blomsterkollektivet ({prosent} %)",
+    "hovedbonde": "Receives the money",
+    "frakt": "The shipping customers paid, {belop}, is not split. It goes with whoever ships.",
+    "ufordelt": "{belop} could not be linked to a variety in the drop, and is not split.",
+    "gebyr": "Payment fees are not included yet."
+  },
+  "oversikt": {
+    "tittel": "Drops where you are a co-grower",
+    "fra": "From {merke}"
+  }
+}

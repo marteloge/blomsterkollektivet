@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "tittel": "Fordeling: {dropp}"
+  },
+  "tilbake": "Alle drops",
+  "tittel": "Fordeling",
+  "lenke": "Fordeling",
+  "ingressHovedbonde": "Sælger du plugs sammen med andre avlere, tilføjer du dem som medavlere og skriver, hvor mange plugs hver har af sorterne. Salget af hver sort deles i samme forhold. Pengene kommer til dig, og rapporten nedenfor er grundlaget, når I gør op.",
+  "ingressMedbonde": "Du er medavler i {dropp} fra {merke}. Salget af hver sort deles efter, hvor mange plugs hver har. {merke} får pengene og gør op med dig efter rapporten.",
+  "medbonder": {
+    "tittel": "Medavlere",
+    "under": "Avlere, der sælger plugs i droppet sammen med dig. Kun godkendte avlere kan vælges.",
+    "ingen": "Ingen medavlere. Hele salget er dit.",
+    "velg": "Tilføj en medavler",
+    "ingenValgt": "Vælg en avler",
+    "leggTil": "Tilføj",
+    "taBort": "Fjern {merke}",
+    "taBortHjelp": "Fjerner du en medavler, går hendes plugs ud af fordelingen, når du gemmer."
+  },
+  "nokkel": {
+    "tittel": "Plugs pr. avler",
+    "under": "Hvor mange plugs hver medavler har af sorten. Du har resten. »I droppet« er plugsene på lageret og dem, der allerede er pakket.",
+    "sort": "Sort",
+    "iDroppet": "I droppet",
+    "deg": "{merke} (dig)",
+    "feltFor": "Plugs af {sort} fra {merke}",
+    "forMange": "For mange",
+    "lagre": "Gem fordelingen",
+    "lagret": "Fordelingen er gemt.",
+    "gikkIkke": "Det lykkedes ikke. Prøv igen."
+  },
+  "rapport": {
+    "tittel": "Salget fordelt",
+    "under": "Det, kunderne betalte for hver sort, med moms og efter rabat, uden fragt. {ordre, plural, =0 {Ingen bestillinger endnu.} one {# bestilling er med.} other {# bestillinger er med.}}",
+    "refundert": "{antall, plural, one {# refunderet bestilling er holdt udenfor.} other {# refunderede bestillinger er holdt udenfor.}}",
+    "sort": "Sort",
+    "iDroppet": "I droppet",
+    "solgt": "Solgt",
+    "omsetning": "Salg",
+    "plugger": "{antall, plural, one {# plug} other {# plugs}}",
+    "sum": "Sum",
+    "perBonde": "Pr. avler",
+    "bonde": "Avler",
+    "belop": "Andel af salget",
+    "plattform": "Til Blomsterkollektivet ({prosent} %)",
+    "hovedbonde": "Får pengene",
+    "frakt": "Fragten, kunderne betalte, {belop}, er ikke fordelt. Den følger den, der sender.",
+    "ufordelt": "{belop} kunne ikke knyttes til en sort i droppet og er ikke fordelt.",
+    "gebyr": "Betalingsgebyret er ikke med endnu."
+  },
+  "oversikt": {
+    "tittel": "Drops, hvor du er medavler",
+    "fra": "Fra {merke}"
+  }
+}

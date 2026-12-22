@@ -1,5 +1,6 @@
 import { model } from "@medusajs/framework/utils"
 import Dropp from "./dropp"
+import Droppandel from "./droppandel"
 import { VARETYPER } from "./felles"
 import Pakkeinnhold from "./pakkeinnhold"
 
@@ -17,7 +18,9 @@ const Droppvare = model
     // For en pakke: hva den inneholder. For en sort: hvilke pakker den ligger i.
     innhold: model.hasMany(() => Pakkeinnhold, { mappedBy: "pakke" }),
     i_pakker: model.hasMany(() => Pakkeinnhold, { mappedBy: "vare" }),
+    // For en sort: hvor mange plugger hver medbonde har av den (models/droppandel.ts).
+    andeler: model.hasMany(() => Droppandel, { mappedBy: "vare" }),
   })
-  .cascades({ delete: ["innhold", "i_pakker"] })
+  .cascades({ delete: ["innhold", "i_pakker", "andeler"] })
 
 export default Droppvare

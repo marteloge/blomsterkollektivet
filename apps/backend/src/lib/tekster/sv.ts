@@ -657,4 +657,13 @@ export const sv: Tekster = {
   "epost.planlagtBrett.slett": "Radera brättet",
   "epost.planlagtBrett.plugger": "{antall, plural, one {# plugg} other {# pluggar}}",
   "epost.planlagtBrett.pakker": "{antall, plural, one {# paket} other {# paket}}",
+  "feil.fordeling.ikkeHovedbonde": "Bara odlaren som äger dropen kan ändra medodlarna och fördelningen.",
+  "feil.fordeling.fantIkkeBonden": "Hittade ingen godkänd odlare med adressen {bonde}.",
+  "feil.fordeling.segSelv": "Du äger dropen och kan inte vara medodlare i den.",
+  "feil.fordeling.ikkeMedbonde": "{bonde} måste vara medodlare i dropen för att ha pluggar i en sort.",
+  "feil.fordeling.ikkeSort": "Hittade inte sorten i dropen. Bara sorter har fördelning, inte paket.",
+  "feil.fordeling.dobbel": "{bonde} står två gånger på {sort}.",
+  "feil.fordeling.overLager":
+    "Medodlarna har {antall, plural, one {# plugg} other {# pluggar}} av {sort}, men dropen har bara {lager}.",
+  "skjema.fordeling.antall": "Antalet pluggar måste vara ett heltal, 0 eller mer.",
 }

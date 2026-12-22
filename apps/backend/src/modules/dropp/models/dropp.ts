@@ -1,6 +1,7 @@
 import { model } from "@medusajs/framework/utils"
 import Droppvare from "./droppvare"
 import { DROPPSTATUSER } from "./felles"
+import Medbonde from "./medbonde"
 import Rabattrinn from "./rabattrinn"
 
 // DROPP: et parti planter fra én bonde, med én sendetid. Kunden forhåndsbestiller, og alt i droppet sendes samlet.
@@ -37,7 +38,9 @@ const Dropp = model
     levering: model.array().default([]),
     varer: model.hasMany(() => Droppvare, { mappedBy: "dropp" }),
     rabattrinn: model.hasMany(() => Rabattrinn, { mappedBy: "dropp" }),
+    // Bønder som selger sammen med eieren av droppet (models/medbonde.ts).
+    medbonder: model.hasMany(() => Medbonde, { mappedBy: "dropp" }),
   })
-  .cascades({ delete: ["varer", "rabattrinn"] })
+  .cascades({ delete: ["varer", "rabattrinn", "medbonder"] })
 
 export default Dropp

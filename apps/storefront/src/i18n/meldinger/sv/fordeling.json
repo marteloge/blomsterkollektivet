@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "tittel": "Fördelning: {dropp}"
+  },
+  "tilbake": "Alla drops",
+  "tittel": "Fördelning",
+  "lenke": "Fördelning",
+  "ingressHovedbonde": "Säljer du pluggar tillsammans med andra odlare lägger du till dem som medodlare och skriver hur många pluggar var och en har av sorterna. Försäljningen av varje sort delas i samma förhållande. Pengarna kommer till dig, och rapporten nedan är underlaget när ni gör upp.",
+  "ingressMedbonde": "Du är medodlare i {dropp} från {merke}. Försäljningen av varje sort delas efter hur många pluggar var och en har. {merke} får pengarna och gör upp med dig enligt rapporten.",
+  "medbonder": {
+    "tittel": "Medodlare",
+    "under": "Odlare som säljer pluggar i dropen tillsammans med dig. Bara godkända odlare kan väljas.",
+    "ingen": "Inga medodlare. Hela försäljningen är din.",
+    "velg": "Lägg till en medodlare",
+    "ingenValgt": "Välj en odlare",
+    "leggTil": "Lägg till",
+    "taBort": "Ta bort {merke}",
+    "taBortHjelp": "Tar du bort en medodlare försvinner hennes pluggar ur fördelningen när du sparar."
+  },
+  "nokkel": {
+    "tittel": "Pluggar per odlare",
+    "under": "Hur många pluggar varje medodlare har av sorten. Du har resten. ”I dropen” är pluggarna i lagret och de som redan är packade.",
+    "sort": "Sort",
+    "iDroppet": "I dropen",
+    "deg": "{merke} (du)",
+    "feltFor": "Pluggar av {sort} från {merke}",
+    "forMange": "För många",
+    "lagre": "Spara fördelningen",
+    "lagret": "Fördelningen är sparad.",
+    "gikkIkke": "Det gick inte. Försök en gång till."
+  },
+  "rapport": {
+    "tittel": "Försäljningen fördelad",
+    "under": "Det kunderna betalade för varje sort, med moms och efter rabatt, utan frakt. {ordre, plural, =0 {Inga beställningar än.} one {# beställning är med.} other {# beställningar är med.}}",
+    "refundert": "{antall, plural, one {# återbetald beställning är inte med.} other {# återbetalda beställningar är inte med.}}",
+    "sort": "Sort",
+    "iDroppet": "I dropen",
+    "solgt": "Sålt",
+    "omsetning": "Försäljning",
+    "plugger": "{antall, plural, one {# plugg} other {# pluggar}}",
+    "sum": "Summa",
+    "perBonde": "Per odlare",
+    "bonde": "Odlare",
+    "belop": "Andel av försäljningen",
+    "plattform": "Till Blomsterkollektivet ({prosent} %)",
+    "hovedbonde": "Får pengarna",
+    "frakt": "Frakten kunderna betalade, {belop}, är inte fördelad. Den följer den som skickar.",
+    "ufordelt": "{belop} kunde inte knytas till en sort i dropen och är inte fördelat.",
+    "gebyr": "Betalningsavgiften är inte med än."
+  },
+  "oversikt": {
+    "tittel": "Drops där du är medodlare",
+    "fra": "Från {merke}"
+  }
+}
