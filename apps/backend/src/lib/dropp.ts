@@ -41,7 +41,7 @@ const DROPPFELT = [
   "varer.innhold.vare_id", "varer.innhold.antall",
   "varer.product.id",
   "varer.plantesort.handle", "varer.plantesort.navn", "varer.plantesort.fullt_navn", "varer.plantesort.farge",
-  "varer.plantesort.art.handle", "varer.plantesort.art.latinsk_navn", "varer.plantesort.art.norsk_navn",
+  "varer.plantesort.art.handle", "varer.plantesort.art.latinsk_navn", "varer.plantesort.art.navn",
   "varer.plantesort.art.slekt.handle", "varer.plantesort.art.slekt.navn",
   "varer.plantesort.serie.navn", "varer.plantesort.serie.omtale",
   "varer.plantesort.bilder.*",
@@ -111,18 +111,18 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
         entity: "plantesort",
         fields: [
           "handle", "navn", "fullt_navn", "farge", "status",
-          "art.handle", "art.latinsk_navn", "art.norsk_navn", "art.slekt.handle", "art.slekt.navn",
+          "art.handle", "art.latinsk_navn", "art.navn", "art.slekt.handle", "art.slekt.navn",
           "serie.navn", "serie.omtale", "bilder.*",
         ],
         // Også sortene bonden selv har foreslått, så hun ser hele droppet før de er godkjent.
-        filters: { handle: utkast.varer.map((vare) => vare.sort), status: ["godkjent", "foreslatt"] },
+        filters: { handle: utkast.varer.map((vare) => vare.sort), status: ["godkjent", "foreslatt", "rettes"] },
       })
     : { data: [] }
   const sort = new Map(funnet.map((s) => [sortnokkel({ art: s.art.handle, sort: s.handle }), s]))
   // En foreslått sort har bare bildene bonden lastet opp. De er ikke godkjent, og har ikke fått noen rolle.
   const bildeAv = (s: (typeof funnet)[number], rolle: string) => {
     const bilder = s.bilder.flatMap((b) => (b && b.status !== "avvist" ? [b] : [])).sort((a, b) => a.rekkefolge - b.rekkefolge)
-    const valgt = bilder.find((b) => b.rolle === rolle) ?? (rolle === "stilker" && s.status === "foreslatt" ? bilder[0] : undefined)
+    const valgt = bilder.find((b) => b.rolle === rolle) ?? (rolle === "stilker" && s.status !== "godkjent" ? bilder[0] : undefined)
     return bilde(valgt)
   }
   const antall = new Map(utkast.varer.map((vare) => [sortnokkel(vare), vare.antall]))
@@ -173,7 +173,7 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
               art: {
                 handle: s.art.handle,
                 latinsk_navn: s.art.latinsk_navn,
-                norsk_navn: s.art.norsk_navn,
+                navn: s.art.navn,
                 slekt: { handle: s.art.slekt.handle, navn: s.art.slekt.navn },
               },
               sort: s.handle,
@@ -270,7 +270,7 @@ export async function lesDropp(container: MedusaContainer, handle: string, salgs
       art: {
         handle: vare.plantesort.art.handle,
         latinsk_navn: vare.plantesort.art.latinsk_navn,
-        norsk_navn: vare.plantesort.art.norsk_navn,
+        navn: vare.plantesort.art.navn,
         // Lenken til oppslaget er /blomst/<slekt>/<sort>.
         slekt: { handle: vare.plantesort.art.slekt.handle, navn: vare.plantesort.art.slekt.navn },
       },

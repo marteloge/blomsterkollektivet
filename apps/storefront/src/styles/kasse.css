@@ -1,0 +1,137 @@
+/* KASSEN OG KVITTERINGEN (/dropp/<dropp>/kasse og /bestilling/<id>). Skissen er design/blaatrykk/kasse.html og
+   kvittering.html, se docs/kasse.md. Kassen er brettet tatt med videre: de samme hvite kortene, rundene med
+   blomsterhodene, linjene og summen fra skuffen på droppsiden (blaatrykk.css). Klassene har prefikset kasse-, så de
+   ikke treffer andre sider når stilarket er lastet. */
+
+.kasse-side .hode { padding-bottom: 0; }
+
+/* SIDEN: skjemaet og brettet side om side. */
+.kasse { display: grid; grid-template-columns: minmax(0, 1fr) 400px; align-items: start; gap: 56px; padding-top: 40px; padding-bottom: 40px; }
+.kasse .tilbake { margin-bottom: 0; font-size: 15px; }
+.kasse h1 { margin-top: 18px; font-size: clamp(40px, 5vw, 64px); }
+.kasse-ingress { margin-top: 10px; max-width: 620px; font-size: 18px; color: var(--dus); }
+.kasse-ingress b { color: var(--blekk); }
+.kasse-stengt { margin-top: 18px; padding: 14px 20px; border: 1.5px solid var(--tittelfarge); border-radius: 18px; font-size: 16px; font-weight: 600; }
+
+/* TRINNENE er hvite kort. Et trinn som er fylt ut, er lukket og viser det kunden skrev, med «Endre». */
+.kasse-trinn { margin-top: 22px; padding: 28px 32px 30px; border-radius: 28px; background: var(--kort); }
+.kasse-trinn + .kasse-trinn { margin-top: 14px; }
+.kasse-trinnhode { display: flex; align-items: baseline; gap: 14px; }
+.kasse-trinnhode h2 { flex: 1; font-size: 28px; }
+.kasse-nr { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--bunn); font-size: 14px; font-weight: 800; translate: 0 -3px; }
+.kasse-trinn.ferdig .kasse-nr { background: var(--tittelfarge); color: var(--kort); }
+.kasse-trinnhode .lenke { font-size: 15px; }
+.kasse-under { margin-top: 6px; font-size: 15.5px; color: var(--dus); }
+.kasse-utfylt { margin-top: 12px; font-size: 16px; line-height: 1.5; }
+.kasse-utfylt span { display: block; color: var(--dus); }
+
+/* FELTENE: runde og hvite som e-postfeltet på forsiden, med en tynn kant fordi kortet også er hvitt. */
+.kasse-felter { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; margin-top: 22px; }
+.kasse-felt { display: grid; gap: 6px; font-size: 14.5px; font-weight: 600; }
+.kasse-felt.hel { grid-column: 1 / -1; }
+.kasse-felt input { width: 100%; padding: 13px 20px; border: 1px solid color-mix(in srgb, var(--blekk) 22%, var(--kort)); border-radius: 999px; background: var(--kort); font: 400 16px/1.4 var(--sans); color: var(--blekk); }
+.kasse-felt textarea { width: 100%; padding: 13px 20px; border: 1px solid color-mix(in srgb, var(--blekk) 22%, var(--kort)); border-radius: 20px; background: var(--kort); font: 400 16px/1.4 var(--sans); color: var(--blekk); resize: vertical; }
+.kasse-felt input:focus-visible, .kasse-felt textarea:focus-visible { outline: 2px solid var(--blekk); outline-offset: 1px; }
+.kasse-felt input[readonly] { background: var(--bunn); border-color: transparent; }
+.kasse-felt small { font-size: 13.5px; font-weight: 400; color: var(--dus); }
+.kasse-postrad { display: grid; grid-template-columns: 130px 1fr; gap: 14px; }
+.kasse-felter .knapp { justify-self: stretch; margin-top: 8px; }
+.kasse-felter .kasse-feil { grid-column: 1 / -1; margin-top: 0; }
+
+/* FRAKTEN: ett valg, bestemt av bonden. Står som et valgt kort, ikke som en knapp man kan trykke på. */
+.kasse-valg { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; margin-top: 18px; padding: 16px 20px; border: 1.5px solid var(--tittelfarge); border-radius: 20px; }
+.kasse-valg svg { width: 28px; height: 28px; color: var(--tittelfarge); }
+.kasse-valg b { display: block; font-size: 16.5px; }
+.kasse-valg span { font-size: 14.5px; color: var(--dus); }
+.kasse-valg .belop { font-size: 17px; color: var(--blekk); }
+.kasse-valg.test { grid-template-columns: auto 1fr; border-style: dashed; }
+.kasse-merke { display: grid; place-items: center; min-width: 54px; height: 34px; padding: 0 10px; border-radius: 8px; background: var(--bunn); font-size: 13px; font-weight: 800; }
+.kasse-ingen { margin-top: 18px; padding: 16px 20px; border-radius: 20px; background: var(--bunn); font-size: 15.5px; line-height: 1.5; }
+.kasse-ingen b { display: block; margin-bottom: 2px; }
+
+/* VILKÅRENE: det kunden sier ja til, rett over avkryssingen. */
+.kasse-vilkar { margin-top: 22px; padding: 18px 22px; border-radius: 20px; background: var(--bunn); font-size: 15px; line-height: 1.5; }
+.kasse-vilkar h3 { margin-bottom: 8px; font: 700 15px/1.4 var(--sans); color: var(--blekk); letter-spacing: 0; }
+.kasse-vilkar li { position: relative; padding-left: 18px; }
+.kasse-vilkar li + li { margin-top: 5px; }
+.kasse-vilkar li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--tittelfarge); }
+.kasse-vilkar .godtatt { margin-top: 8px; color: var(--dus); }
+.kasse-godta { display: flex; align-items: flex-start; gap: 12px; margin-top: 18px; font-size: 16px; line-height: 1.45; cursor: pointer; }
+.kasse-godta input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--tittelfarge); cursor: pointer; }
+.kasse-betal { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 22px; }
+.kasse-betal .knapp { margin: 0; padding: 17px 34px; font-size: 17px; }
+.kasse-betal p { flex: 1; min-width: 220px; font-size: 14px; line-height: 1.45; color: var(--dus); }
+.kasse-feil { margin-top: 18px; padding: 12px 18px; border: 1.5px solid var(--tittelfarge); border-radius: 16px; font-size: 15.5px; font-weight: 600; }
+
+/* BRETTET til høyre: samme kort som skuffen på droppsiden. Det står fast mens skjemaet ruller. */
+.kasse-brett { position: sticky; top: 24px; padding: 26px 26px 24px; border-radius: 28px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 12%, transparent), 0 24px 60px -34px color-mix(in srgb, var(--skygge) 70%, transparent); }
+.kasse-brett h2 { font-size: 28px; }
+.kasse-fra { margin-top: 4px; font-size: 15px; color: var(--dus); }
+.kasse-brett .rute { margin-top: 16px; }
+.kasse-brett .linjer, .kasse-kort .linjer { margin-top: 16px; }
+.kasse-brett .linjer li, .kasse-kort .linjer li { grid-template-columns: 1fr auto; }
+.kasse-sum { padding-bottom: 4px; }
+.kasse-sum .spart { font-weight: 700; }
+.kasse-sum .spart .pst { margin-right: 4px; }
+.kasse-betale { margin-top: 10px; padding-top: 4px; border-top: 1px solid var(--linje); }
+.kasse-mva { display: block; padding-top: 4px; font-size: 13.5px; color: var(--dus); text-align: right; }
+.kasse-brett .kasse-endre { display: table; margin: 16px auto 0; font-size: 14.5px; }
+
+/* SELGEREN: hvem kunden handler av. Under brettet i kassen, og i kvitteringen. */
+.kasse-selger { margin-top: 14px; padding: 20px 24px; border-radius: 24px; background: var(--flate); font-size: 14.5px; line-height: 1.5; }
+.kasse-hvem { display: flex; align-items: center; gap: 12px; }
+.kasse-hvem .portrett { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; }
+.kasse-hvem .portrett img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--fokus, 50% 50%); }
+.kasse-hvem b { display: block; font-size: 16px; }
+.kasse-selger dl { margin-top: 12px; }
+.kasse-selger dl div { display: flex; justify-content: space-between; gap: 14px; padding: 5px 0; border-top: 1px solid color-mix(in srgb, var(--blekk) 10%, transparent); }
+.kasse-selger dt { color: var(--dus); }
+.kasse-selger dd { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.kasse-plattform { margin-top: 10px; color: var(--dus); }
+.kasse-selger.mobil { display: none; }
+
+/* KVITTERINGEN: takken øverst med blomsterhodene fra brettet, så hva som skjer nå, og alt som står på kvitteringen. */
+.kasse-kvittering { max-width: 860px; margin: 0 auto; padding-top: 40px; padding-bottom: 40px; }
+.kasse-takk { padding: 44px 44px 40px; border-radius: 32px; background: var(--kort); }
+.kasse-hoder { display: flex; margin-bottom: 18px; }
+.kasse-hoder img { width: 64px; height: 64px; margin-right: -12px; object-fit: contain; scale: 1.15; }
+.kasse-takk h1 { font-size: clamp(40px, 5.5vw, 66px); }
+.kasse-takk p { margin-top: 12px; max-width: 600px; font-size: 18px; }
+.kasse-takk .kasse-nummer { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 22px; font-size: 15px; color: var(--dus); }
+.kasse-nummer b { color: var(--blekk); }
+.kasse-test { display: inline-block; margin-top: 18px; padding: 6px 13px; border: 1.5px dashed var(--tittelfarge); border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--tittelfarge); }
+.kasse-naa { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+.kasse-naa li { padding: 22px 24px; border-radius: 24px; background: var(--kort); font-size: 15.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.kasse-naa b { display: block; margin-bottom: 4px; font: 400 22px/1.15 var(--serif); color: var(--tittelfarge); }
+.kasse-deler { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; margin-top: 14px; align-items: start; }
+.kasse-kort { padding: 26px 28px; border-radius: 28px; background: var(--kort); }
+.kasse-kort h2 { font-size: 26px; }
+.kasse-kort + .kasse-kort { margin-top: 14px; }
+.kasse-kort address { margin-top: 10px; font-style: normal; font-size: 16px; line-height: 1.55; }
+.kasse-smaa { margin-top: 10px; font-size: 14.5px; color: var(--dus); }
+.kasse-deler .kasse-selger { margin-top: 0; }
+.kasse-deler .kasse-vilkar { margin-top: 14px; background: var(--kort); }
+.kasse-videre { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+.kasse-videre .kontur { background: none; color: var(--knapp); }
+.kasse-videre .kontur:hover { background: var(--knapp); color: var(--bunn); }
+
+@media (max-width: 1100px) {
+  .kasse { grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; }
+}
+/* PÅ MOBIL kommer brettet først, etter overskriften, så trinnene, og selgeren nederst. */
+@media (max-width: 900px) {
+  .kasse { grid-template-columns: 1fr; gap: 0; padding-top: 24px; }
+  .kasse-skjema { display: contents; }
+  .kasse .tilbake, .kasse h1, .kasse-ingress, .kasse-stengt { order: -2; }
+  .kasse-brett { position: static; order: -1; margin-top: 18px; padding: 20px 20px 18px; border-radius: 24px; }
+  .kasse-brett .kasse-selger { display: none; }
+  .kasse-selger.mobil { display: block; }
+  .kasse-trinn { padding: 22px 20px 24px; border-radius: 24px; }
+  .kasse-trinnhode h2 { font-size: 24px; }
+  .kasse-felter { grid-template-columns: 1fr; }
+  .kasse-betal .knapp { width: 100%; text-align: center; }
+  .kasse-takk { padding: 30px 22px 28px; border-radius: 26px; }
+  .kasse-naa { grid-template-columns: 1fr; }
+  .kasse-deler { grid-template-columns: 1fr; }
+  .kasse-kort { padding: 22px 20px; border-radius: 24px; }
+}

@@ -1,10 +1,12 @@
 "use client"
 
 import { Brett, Dropp, Droppsort } from "@lib/bk/typer"
-import { flere, kr, stor } from "@modules/bk/felles/format"
+import { stor } from "@modules/bk/felles/format"
+import { useTranslations } from "next-intl"
+import Link from "next/link"
 import { ReactNode, useEffect, useRef, useState } from "react"
 import { Antall } from "./bruk-brett"
-import { hoderI, maksAv } from "./vare"
+import { DroppTekst, hoderI, maksAv, useDroppTekst } from "./vare"
 
 export type Nivaa = "lukket" | "vanlig" | "full"
 export type Plass = "hoyre" | "bunn"
@@ -27,14 +29,19 @@ type Props = {
 }
 
 // «12 plugger og 2 pakker»
-const hvaTekst = (plugger: number, pakker: number) =>
-  [plugger && flere(plugger, "plugg", "plugger"), pakker && flere(pakker, "pakke", "pakker")].filter(Boolean).join(" og ")
+const hvaTekst = ({ t, format }: DroppTekst, plugger: number, pakker: number) =>
+  format.list(
+    [plugger && t("antall.plugger", { antall: plugger }), pakker && t("antall.pakker", { antall: pakker })].filter(
+      (del): del is string => !!del
+    )
+  )
 
 // Én rute på brettet: blomsterhodet til sorten, med antall plugger i et lite tall. En ny rute spretter inn,
 // og tallet spretter når antallet endres. Uten tall er ruten én plugg (når hele brettet vises stort).
 function Hull({ sort, n, ny = false }: { sort: Droppsort; n?: number; ny?: boolean }) {
   // Om ruten var ny da den kom, og om tallet er endret siden. Begge blir stående, så bevegelsen ikke brytes av
   // at skuffen tegnes på nytt.
+  const t = useTranslations("dropp")
   const [varNy] = useState(ny)
   const [sett, setSett] = useState({ n, endret: false })
   if (sett.n !== n) {
@@ -43,7 +50,7 @@ function Hull({ sort, n, ny = false }: { sort: Droppsort; n?: number; ny?: boole
   return (
     <span
       className={`hull fylt${varNy ? " ny" : ""}${sett.endret ? " endret" : ""}`}
-      title={n ? `${sort.fullt_navn}: ${flere(n, "plugg", "plugger")}` : sort.fullt_navn}
+      title={n ? `${sort.fullt_navn}: ${t("antall.plugger", { antall: n })}` : sort.fullt_navn}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {sort.portrett && <img src={sort.portrett.url} alt="" />}
@@ -53,13 +60,14 @@ function Hull({ sort, n, ny = false }: { sort: Droppsort; n?: number; ny?: boole
 }
 
 function Linjevelg(props: { tekst: string; hva: string; maks: boolean; endre: (d: number) => void }) {
+  const t = useTranslations("dropp")
   return (
     <span className="linjevelg">
-      <button type="button" aria-label={`Færre ${props.hva}`} onClick={() => props.endre(-1)}>
+      <button type="button" aria-label={t("velg.farre", { hva: props.hva })} onClick={() => props.endre(-1)}>
         −
       </button>
       <span>{props.tekst}</span>
-      <button type="button" aria-label={`Flere ${props.hva}`} disabled={props.maks} onClick={() => props.endre(1)}>
+      <button type="button" aria-label={t("velg.flere", { hva: props.hva })} disabled={props.maks} onClick={() => props.endre(1)}>
         +
       </button>
     </span>
@@ -73,6 +81,8 @@ function Linjevelg(props: { tekst: string; hva: string; maks: boolean; endre: (d
 // På mobil er fliken byttet ut med linjen nederst på skjermen, og skuffen dekker hele skjermen.
 export default function Brettskuff(props: Props) {
   const { dropp, antall, brett, venter, nivaa, plass, smal, settNivaa, endre, sprett } = props
+  const tekst = useDroppTekst()
+  const { t, kr } = tekst
   const skuff = useRef<HTMLElement>(null)
   const flik = useRef<HTMLButtonElement>(null)
   const linje = useRef<HTMLButtonElement>(null)
@@ -104,10 +114,10 @@ export default function Brettskuff(props: Props) {
 
   // Summen og rabatten er det Medusa har regnet ut. Mens en endring er underveis, står forrige svar dempet.
   const regnet = brett?.linjer.length ? brett : null
-  const hva = regnet ? stor(hvaTekst(regnet.plugger, regnet.pakker)) : ""
+  const hva = regnet ? stor(hvaTekst(tekst, regnet.plugger, regnet.pakker)) : ""
   const rabatt = regnet?.rabatt
   const utenfor = !!regnet && (regnet.plugger > regnet.rabatt.teller || regnet.pakker > 0)
-  const kort = noe ? (regnet ? `${hva} · ${kr(regnet.a_betale)}` : "Regner ut") : "Tomt"
+  const kort = noe ? (regnet ? `${hva} · ${kr(regnet.a_betale)}` : t("brett.regnerUt")) : t("brett.tomt")
 
   // Stripen langs bunnen blir høyere når rutene brytes til flere rader. Siden trenger høyden for å gi luft nederst.
   useEffect(() => {
@@ -123,10 +133,7 @@ export default function Brettskuff(props: Props) {
   }, [])
 
   const pakkenavn = (navn: string, n: number): ReactNode => (
-    <p className="pakkenavn">
-      Pakke: {navn}
-      {n > 1 && `, ${n} pakker`}
-    </p>
+    <p className="pakkenavn">{t("brett.pakkenavn", { navn, antall: n })}</p>
   )
   const sortMed = (vare_id: string) => dropp.sorter.find((sort) => sort.id === vare_id)
 
@@ -143,7 +150,7 @@ export default function Brettskuff(props: Props) {
         ref={flik}
         onClick={apne}
       >
-        <b>Brettet ditt</b>
+        <b>{t("brett.tittel")}</b>
         <span>{kort}</span>
       </button>
       <button
@@ -165,23 +172,23 @@ export default function Brettskuff(props: Props) {
             kort
           )}
         </span>
-        <span className="se">Se brettet</span>
+        <span className="se">{t("brett.seBrettet")}</span>
       </button>
       <div className="brettslor" id="brettslor" onClick={() => settNivaa("vanlig")} />
       <aside className="brett" id="brett" aria-labelledby="bretttittel" ref={skuff}>
         <div className="bretthode">
-          <h2 id="bretttittel">Brettet ditt</h2>
+          <h2 id="bretttittel">{t("brett.tittel")}</h2>
           <div className="brettvalg">
             <button type="button" id="brettstort" onClick={() => settNivaa(full ? "vanlig" : "full")}>
-              {full ? "Mindre" : "Se stort"}
+              {full ? t("brett.mindre") : t("brett.seStort")}
             </button>
             {/* Ikonet viser hvor skuffen havner: en ramme med en fylt stripe nederst eller til høyre. */}
             <button
               type="button"
               className="ikon"
               id="brettplass"
-              aria-label={plass === "hoyre" ? "Flytt brettet til bunnen" : "Flytt brettet til høyre kant"}
-              title={plass === "hoyre" ? "Flytt brettet til bunnen" : "Flytt brettet til høyre kant"}
+              aria-label={plass === "hoyre" ? t("brett.flyttBunn") : t("brett.flyttHoyre")}
+              title={plass === "hoyre" ? t("brett.flyttBunn") : t("brett.flyttHoyre")}
               onClick={props.byttPlass}
             >
               <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -194,14 +201,14 @@ export default function Brettskuff(props: Props) {
               </svg>
             </button>
             <button type="button" id="brettskjul" ref={skjul} onClick={() => settNivaa("lukket")}>
-              {smal ? "Lukk" : "Skjul"}
+              {smal ? t("brett.lukk") : t("brett.skjul")}
             </button>
           </div>
         </div>
         {/* Alt i skuffen ruller sammen. Det som skal betales, dyttet og knappen står fast nederst. */}
         <div className="brettkropp">
           <p className="tomt" id="tomt" hidden={noe}>
-            Brettet er tomt. Legg til en pakke eller en sort, så ser du pluggene her.
+            {t("brett.tomtTekst")}
           </p>
           {/* Rutene er pynt: det samme står som tekst i linjene. */}
           <div className="brettruter" aria-hidden="true">
@@ -249,18 +256,18 @@ export default function Brettskuff(props: Props) {
                   <span>
                     <b>{pakke.navn}</b>
                     <Linjevelg
-                      tekst={flere(antall[pakke.id], "pakke", "pakker")}
-                      hva={`av pakken ${pakke.navn}`}
+                      tekst={t("antall.pakker", { antall: antall[pakke.id] })}
+                      hva={t("velg.avPakken", { navn: pakke.navn })}
                       maks={antall[pakke.id] >= pakke.igjen}
                       endre={(d) => endre(pakke.id, antall[pakke.id] + d)}
                     />
-                    <small>{antall[pakke.id] * pakke.plugger} plugger</small>
+                    <small>{t("antall.plugger", { antall: antall[pakke.id] * pakke.plugger })}</small>
                   </span>
                   <span className="belop">{kr(antall[pakke.id] * pakke.pris)}</span>
                   <button
                     type="button"
                     className="fjern"
-                    aria-label={`Fjern pakken ${pakke.navn}`}
+                    aria-label={t("brett.fjernPakke", { navn: pakke.navn })}
                     onClick={() => endre(pakke.id, 0)}
                   >
                     ×
@@ -272,18 +279,18 @@ export default function Brettskuff(props: Props) {
                   <span>
                     <b>{sort.fullt_navn}</b>
                     <Linjevelg
-                      tekst={`${antall[sort.id]} plugger`}
+                      tekst={t("antall.plugger", { antall: antall[sort.id] })}
                       hva={sort.fullt_navn}
                       maks={antall[sort.id] >= maksAv(dropp, sort)}
                       endre={(d) => endre(sort.id, antall[sort.id] + d * dropp.enhet)}
                     />
-                    {!sort.med_i_rabatt && dropp.rabattrinn.length > 0 && <small>Uten rabatt</small>}
+                    {!sort.med_i_rabatt && dropp.rabattrinn.length > 0 && <small>{t("brett.utenRabatt")}</small>}
                   </span>
                   <span className="belop">{kr(antall[sort.id] * sort.pris)}</span>
                   <button
                     type="button"
                     className="fjern"
-                    aria-label={`Fjern ${sort.fullt_navn}`}
+                    aria-label={t("brett.fjern", { navn: sort.fullt_navn })}
                     onClick={() => endre(sort.id, 0)}
                   >
                     ×
@@ -302,13 +309,14 @@ export default function Brettskuff(props: Props) {
                   {rabatt!.belop > 0 && (
                     <div className="spart">
                       <dt>
-                        <em className="pst">−{rabatt!.prosent} %</em> Du har {rabatt!.teller} plugger
+                        <em className="pst">{t("antall.minusProsent", { prosent: rabatt!.prosent })}</em>{" "}
+                        {t("brett.duHar", { antall: rabatt!.teller })}
                       </dt>
                       <dd>−{kr(rabatt!.belop)}</dd>
                     </div>
                   )}
                   <div>
-                    <dt>Frakt</dt>
+                    <dt>{t("side.frakt")}</dt>
                     <dd>{kr(regnet.frakt)}</dd>
                   </div>
                 </>
@@ -318,7 +326,7 @@ export default function Brettskuff(props: Props) {
               <dl className="sum" id="betale" aria-busy={venter}>
                 {noe && (
                   <div className="alt">
-                    <dt>Å betale</dt>
+                    <dt>{t("brett.aBetale")}</dt>
                     <dd>{regnet ? kr(regnet.a_betale) : "…"}</dd>
                   </div>
                 )}
@@ -326,16 +334,28 @@ export default function Brettskuff(props: Props) {
               {/* Hvor lite som skal til for neste trinn på rabattstigen. */}
               {noe && rabatt && rabatt.teller > 0 && rabatt.neste && (
                 <p className="dytt" id="dytt">
-                  Du har {rabatt.teller} plugger. <b>Bare {rabatt.neste.mangler} til</b>, så får du {rabatt.neste.prosent} %
-                  rabatt{rabatt.prosent > 0 && ` i stedet for ${rabatt.prosent} %`}.
-                  {utenfor && " Pakker og sorter uten rabatt teller ikke."}
+                  {t.rich(rabatt.prosent > 0 ? "brett.dyttIStedet" : "brett.dytt", {
+                    teller: rabatt.teller,
+                    mangler: rabatt.neste.mangler,
+                    neste: rabatt.neste.prosent,
+                    prosent: rabatt.prosent,
+                    b: (del) => <b>{del}</b>,
+                  })}
+                  {utenfor && ` ${t("brett.utenfor")}`}
                 </p>
               )}
-              {/* Kassen og betalingen med Vipps er ikke bygget ennå, så knappen kan ikke brukes. */}
-              <button type="button" className="knapp" id="videre" disabled>
-                Til bestilling
-              </button>
-              <p className="smatt">Bestilling og betaling er ikke bygget ennå. Brettet ditt blir liggende.</p>
+              {/* Til kassen (/dropp/<dropp>/kasse). Sperret mens brettet er tomt, mens en endring er underveis, og
+                  når droppet ikke kan bestilles. Kassen leser brettet fra Medusa, så den må vente på siste endring. */}
+              {noe && regnet && !venter && dropp.kan_bestilles ? (
+                <Link className="knapp" id="videre" href={`/dropp/${dropp.handle}/kasse`}>
+                  {t("brett.tilBestilling")}
+                </Link>
+              ) : (
+                <button type="button" className="knapp" id="videre" disabled>
+                  {t("brett.tilBestilling")}
+                </button>
+              )}
+              <p className="smatt">{t("brett.forKassen")}</p>
             </div>
           </div>
         </div>

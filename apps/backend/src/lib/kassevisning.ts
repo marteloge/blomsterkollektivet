@@ -1,0 +1,216 @@
+import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
+import { ContainerRegistrationKeys, MathBN, MedusaError } from "@medusajs/framework/utils"
+import { kanBestilles, lesBrettgrunnlag, tilBrett } from "./brett"
+import { MANUELL_BETALING, type Selger } from "./kasse"
+import { type Raordre, statusFor, tilBondeordre } from "./ordre"
+import { feil } from "./tekster"
+
+// Det kassen og kvitteringen i butikken viser. Alle beløp er Medusas, i kroner med merverdiavgift.
+// Butikken regner ingenting selv (docs/kasse.md).
+
+const tall = (verdi: unknown) => MathBN.convert((verdi ?? 0) as BigNumberInput).toNumber()
+
+// Summen slik Medusa har regnet den. Rabatten er forskjellen mellom varene før og etter kampanjene, som i brettet.
+const summer = (k: {
+  original_item_total?: unknown
+  item_total?: unknown
+  shipping_total?: unknown
+  tax_total?: unknown
+  total?: unknown
+}) => ({
+  varer: tall(k.original_item_total),
+  rabatt: Math.round((tall(k.original_item_total) - tall(k.item_total)) * 100) / 100,
+  frakt: tall(k.shipping_total),
+  mva: tall(k.tax_total),
+  total: tall(k.total),
+})
+
+type Adresse = {
+  first_name?: string | null
+  last_name?: string | null
+  address_1?: string | null
+  postal_code?: string | null
+  city?: string | null
+  phone?: string | null
+} | null | undefined
+
+const tilAdresse = (a: Adresse) =>
+  a?.address_1
+    ? {
+        fornavn: a.first_name ?? "",
+        etternavn: a.last_name ?? "",
+        adresse: a.address_1,
+        postnummer: a.postal_code ?? "",
+        poststed: a.city ?? "",
+        telefon: a.phone ?? null,
+      }
+    : null
+
+// GET /store/brett/:id/kasse. Kassen viser bare det som er offentlig om selgeren. Gateadressen står i kvitteringen.
+export async function lesKasse(container: MedusaContainer, cart_id: string, kunde_id?: string) {
+  const g = await lesBrettgrunnlag(container, cart_id)
+  if (!g || g.ferdig) {
+    throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeBrettet")
+  }
+  const { data: kurver } = await container.resolve(ContainerRegistrationKeys.QUERY).graph({
+    entity: "cart",
+    fields: [
+      "id", "email", "region_id", "customer_id", "customer.has_account", "metadata",
+      "original_item_total", "item_total", "shipping_total", "tax_total", "total",
+      "shipping_address.*", "shipping_methods.id", "shipping_methods.shipping_option_id",
+      "payment_collection.payment_sessions.provider_id",
+      "dropp.navn", "dropp.sendes",
+      "dropp.bonde.handle", "dropp.bonde.merke", "dropp.bonde.navn", "dropp.bonde.sted",
+      "dropp.bonde.bilde", "dropp.bonde.bilde_fokus", "dropp.bonde.bilde_zoom",
+      "dropp.bonde.firmanavn", "dropp.bonde.orgnr", "dropp.bonde.poststed", "dropp.bonde.epost",
+    ],
+    filters: { id: cart_id },
+  })
+  const kurv = kurver[0]
+  if (kurv.customer?.has_account && kurv.customer_id !== kunde_id) {
+    throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeBrettet")
+  }
+  const bonde = kurv.dropp?.bonde
+  const adresse = tilAdresse(kurv.shipping_address)
+  return {
+    brett: tilBrett(g),
+    dropp: {
+      handle: g.dropp.handle,
+      navn: kurv.dropp?.navn ?? "",
+      sendes: kurv.dropp?.sendes ?? "",
+      frakt: g.dropp.frakt,
+      kan_bestilles: kanBestilles(g.dropp),
+    },
+    selger: bonde
+      ? {
+          handle: bonde.handle,
+          merke: bonde.merke,
+          navn: bonde.navn,
+          sted: bonde.sted,
+          bilde: bonde.bilde,
+          bilde_fokus: bonde.bilde_fokus,
+          bilde_zoom: bonde.bilde_zoom,
+          firmanavn: bonde.firmanavn,
+          orgnr: bonde.orgnr,
+          poststed: bonde.poststed,
+          epost: bonde.epost,
+        }
+      : null,
+    kunde: {
+      epost: kurv.email ?? null,
+      innlogget: !!kurv.customer?.has_account,
+      adresse,
+      melding: typeof kurv.metadata?.melding === "string" ? kurv.metadata.melding : null,
+    },
+    // Adressen og frakten er lagt inn, så summen under er den som skal betales.
+    klar: !!(adresse && kurv.email && (kurv.shipping_methods ?? []).length),
+    region_id: kurv.region_id,
+    sum: summer(kurv),
+    betaling: (kurv.payment_collection?.payment_sessions ?? [])[0]?.provider_id ?? null,
+  }
+}
+
+// Ordren slik kvitteringen og e-postene viser den. Gir null når ordren ikke er et brett.
+export async function lesOrdre(container: MedusaContainer, order_id: string) {
+  const { data: ordrer } = await container.resolve(ContainerRegistrationKeys.QUERY).graph({
+    entity: "order",
+    fields: [
+      "id", "display_id", "email", "created_at", "customer_id", "metadata", "status",
+      "fulfillments.id", "fulfillments.shipped_at", "fulfillments.canceled_at", "fulfillments.labels.tracking_number",
+      "payment_collections.status",
+      "original_item_total", "item_total", "shipping_total", "tax_total", "total",
+      "items.id", "items.product_id", "items.product_title", "items.title", "items.quantity", "items.original_total",
+      "shipping_address.*",
+      "payment_collections.payments.provider_id",
+      "dropp.id", "dropp.handle", "dropp.navn", "dropp.sendes",
+      "dropp.varer.id", "dropp.varer.type", "dropp.varer.innhold.antall", "dropp.varer.product.id",
+      "dropp.bonde.handle", "dropp.bonde.merke", "dropp.bonde.sprak", "dropp.bonde.epost",
+      "dropp.bonde.bilde", "dropp.bonde.bilde_fokus", "dropp.bonde.bilde_zoom",
+      "dropp.bonde.customers.email",
+    ],
+    filters: { id: order_id },
+  })
+  const ordre = ordrer[0]
+  if (!ordre?.dropp) {
+    return null
+  }
+  const dropp = ordre.dropp
+  const metadata = (ordre.metadata ?? {}) as Record<string, unknown>
+  const varer = (dropp.varer ?? []).flatMap((v) => (v ? [v] : []))
+  const linjer = (ordre.items ?? []).flatMap((item) => {
+    if (!item) {
+      return []
+    }
+    const vare = varer.find((v) => v.product?.id === item.product_id)
+    const antall = tall(item.quantity)
+    const iPakken = (vare?.innhold ?? []).reduce((sum, i) => sum + (i?.antall ?? 0), 0)
+    return [
+      {
+        vare_id: vare?.id ?? null,
+        navn: item.product_title || item.title,
+        type: vare?.type ?? "sort",
+        antall,
+        plugger: vare?.type === "pakke" ? antall * iPakken : antall,
+        sum: tall(item.original_total),
+      },
+    ]
+  })
+  const leverandorer = (ordre.payment_collections ?? []).flatMap((pc) =>
+    (pc?.payments ?? []).flatMap((p) => (p?.provider_id ? [p.provider_id] : []))
+  )
+  return {
+    id: ordre.id,
+    nummer: String(ordre.display_id ?? ""),
+    epost: ordre.email ?? null,
+    lagt_inn: ordre.created_at,
+    customer_id: ordre.customer_id ?? null,
+    sprak: typeof metadata.sprak === "string" ? metadata.sprak : "nb",
+    nokkel: typeof metadata.kvittering_nokkel === "string" ? metadata.kvittering_nokkel : null,
+    vilkar: {
+      versjon: typeof metadata.vilkar === "string" ? metadata.vilkar : null,
+      godtatt_at: typeof metadata.vilkar_godtatt_at === "string" ? metadata.vilkar_godtatt_at : null,
+    },
+    // Medusas testbetaling: ingen penger er trukket.
+    test: leverandorer.includes(MANUELL_BETALING),
+    // Betalt, pakket, sendt eller refundert, og sporingen når bonden har sendt (src/lib/ordre.ts).
+    status: statusFor(ordre as Raordre),
+    sporingsnummer: tilBondeordre(ordre as Raordre, []).sporingsnummer,
+    linjer,
+    plugger: linjer.reduce((sum, l) => sum + l.plugger, 0),
+    sum: summer(ordre),
+    adresse: tilAdresse(ordre.shipping_address),
+    dropp: { handle: dropp.handle ?? "", navn: dropp.navn ?? "", sendes: dropp.sendes ?? "" },
+    // Selgeren slik hun sto i profilen da kunden bestilte.
+    selger: (metadata.selger ?? null) as Selger | null,
+    bonde: {
+      bilde: dropp.bonde?.bilde ?? null,
+      bilde_fokus: dropp.bonde?.bilde_fokus ?? null,
+      bilde_zoom: dropp.bonde?.bilde_zoom ?? null,
+      sprak: dropp.bonde?.sprak ?? "nb",
+      // Kontoene som hører til bonden, som for de andre varslene til bonden. Uten konto: e-posten på profilen.
+      eposter: (dropp.bonde?.customers ?? []).flatMap((k) => (k?.email ? [k.email] : [])),
+      epost: dropp.bonde?.epost ?? null,
+    },
+  }
+}
+
+export type Ordre = NonNullable<Awaited<ReturnType<typeof lesOrdre>>>
+
+// Kvitteringen i butikken: det kunden selv har skrevet og kjøpt. Ingen e-poster til bonden.
+export const tilKvittering = (o: Ordre) => ({
+  id: o.id,
+  nummer: o.nummer,
+  epost: o.epost,
+  lagt_inn: o.lagt_inn,
+  test: o.test,
+  status: o.status,
+  sporingsnummer: o.sporingsnummer,
+  linjer: o.linjer,
+  plugger: o.plugger,
+  sum: o.sum,
+  adresse: o.adresse,
+  dropp: o.dropp,
+  selger: o.selger,
+  bonde: { bilde: o.bonde.bilde, bilde_fokus: o.bonde.bilde_fokus, bilde_zoom: o.bonde.bilde_zoom },
+  vilkar: o.vilkar,
+})

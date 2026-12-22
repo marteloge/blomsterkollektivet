@@ -1,0 +1,86 @@
+import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
+import { createStep, createWorkflow, StepResponse, transform, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
+import {
+  acquireLockStep,
+  addShippingMethodToCartWorkflow,
+  releaseLockStep,
+  updateCartWorkflow,
+} from "@medusajs/medusa/core-flows"
+import { lesBrettgrunnlag } from "../../lib/brett"
+import { LAND } from "../../lib/butikk"
+import { kontrollerBrettForKasse } from "../../lib/kasse"
+import { feil, sprakFra } from "../../lib/tekster"
+import { valider } from "../../lib/valider"
+import { type Levering, leveringSkjema } from "./skjema"
+import { sikreFraktmateWorkflow } from "./sikre-fraktmate"
+
+// FØRSTE TRINN I KASSEN: kunden har skrevet navn, adresse og e-post. Brettet kontrolleres mot reglene i droppet,
+// adressen og e-posten lagres på handlekurven, og droppets frakt legges på. Etter dette har Medusa regnet ut hele
+// summen, og den er det kunden ser i neste trinn og betaler.
+
+type Inn = Levering & { cart_id: string; kunde_id?: string; locale?: string | null }
+
+const kontrollerKasseinnStep = createStep("kontroller-kasseinn", async (inn: Inn, { container }) => {
+  const levering = valider(leveringSkjema, inn)
+  const g = await lesBrettgrunnlag(container, inn.cart_id)
+  if (!g || g.ferdig) {
+    throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeBrettet")
+  }
+  const { data: kurver } = await container.resolve(ContainerRegistrationKeys.QUERY).graph({
+    entity: "cart",
+    fields: ["id", "email", "metadata", "customer_id", "customer.has_account"],
+    filters: { id: inn.cart_id },
+  })
+  const kurv = kurver[0]
+  // Et brett som hører til en konto, kan bare kassen til den kontoen endre.
+  if (kurv.customer?.has_account && kurv.customer_id !== inn.kunde_id) {
+    throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeBrettet")
+  }
+  await kontrollerBrettForKasse(container, g)
+
+  // Innlogget står e-posten på kontoen, og den følger handlekurven. Uten konto må den skrives inn.
+  const innlogget = !!kurv.customer?.has_account
+  if (!innlogget && !levering.epost) {
+    throw feil(MedusaError.Types.INVALID_DATA, "skjema.kasse.epost")
+  }
+  const adresse = {
+    first_name: levering.fornavn,
+    last_name: levering.etternavn,
+    address_1: levering.adresse,
+    postal_code: levering.postnummer,
+    city: levering.poststed,
+    country_code: LAND,
+    phone: levering.telefon ?? undefined,
+  }
+  return new StepResponse({
+    dropp_id: g.dropp.id,
+    endring: {
+      id: kurv.id,
+      ...(innlogget ? {} : { email: levering.epost }),
+      shipping_address: adresse,
+      billing_address: adresse,
+      // Språket kvitteringen skal skrives på (src/lib/tekster).
+      metadata: { ...(kurv.metadata ?? {}), sprak: sprakFra(inn.locale), melding: levering.melding },
+    },
+  })
+})
+
+// Låsen på handlekurven, med samme nøkkel som Medusa og fullforBrettWorkflow. Medusas egne låser i updateCartWorkflow
+// og addShippingMethodToCartWorkflow hoppes over når de kjører inne i denne, så adressen kan ellers endres mens brettet
+// blir en ordre.
+export const forberedKasseWorkflow = createWorkflow("forbered-kasse", (inn: Inn) => {
+  acquireLockStep({ key: inn.cart_id, timeout: 30, ttl: 120, executeOnSubWorkflow: true })
+  const { dropp_id, endring } = kontrollerKasseinnStep(inn)
+  const { shipping_option_id } = sikreFraktmateWorkflow.runAsStep({
+    input: transform({ dropp_id }, ({ dropp_id }) => ({ dropp_id })),
+  })
+  updateCartWorkflow.runAsStep({ input: endring })
+  addShippingMethodToCartWorkflow.runAsStep({
+    input: transform({ inn, shipping_option_id }, ({ inn, shipping_option_id }) => ({
+      cart_id: inn.cart_id,
+      options: [{ id: shipping_option_id }],
+    })),
+  })
+  releaseLockStep({ key: inn.cart_id, executeOnSubWorkflow: true })
+  return new WorkflowResponse({ cart_id: inn.cart_id })
+})

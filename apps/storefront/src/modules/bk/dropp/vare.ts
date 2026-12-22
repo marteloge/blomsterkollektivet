@@ -1,5 +1,5 @@
 import { Dropp, Dropppakke, Droppsort } from "@lib/bk/typer"
-import { flere, kr } from "@modules/bk/felles/format"
+import { useFormatter, useTranslations } from "next-intl"
 
 // Det kontrollen for antall trenger å vite om en vare i droppet.
 
@@ -9,10 +9,20 @@ export const FAA = 24
 // En sort selges i hele enheter, så det som er igjen, rundes ned til nærmeste enhet.
 export const maksAv = (dropp: Dropp, sort: Droppsort) => Math.floor(sort.igjen / dropp.enhet) * dropp.enhet
 
-export const velgSort = (dropp: Dropp, sort: Droppsort, antall: number) => ({
-  tekst: flere(antall, "plugg", "plugger"),
+// Tekstene og formatene i droppet, på kundens språk. Beløp i hele kroner vises uten øre: «225 kr», «213,75 kr».
+export function useDroppTekst() {
+  const t = useTranslations("dropp")
+  const format = useFormatter()
+  const kr = (belop: number) =>
+    format.number(belop, { style: "currency", currency: "NOK", minimumFractionDigits: Number.isInteger(belop) ? 0 : 2 })
+  return { t, format, kr }
+}
+export type DroppTekst = ReturnType<typeof useDroppTekst>
+
+export const velgSort = ({ t, kr }: DroppTekst, dropp: Dropp, sort: Droppsort, antall: number) => ({
+  tekst: t("antall.plugger", { antall }),
   belop: kr(antall * sort.pris),
-  leggTil: `Legg til ${dropp.enhet}`,
+  leggTil: t("velg.leggTilAntall", { antall: dropp.enhet }),
   leggTilBelop: kr(dropp.enhet * sort.pris),
   hva: sort.fullt_navn,
   antall,
@@ -20,12 +30,12 @@ export const velgSort = (dropp: Dropp, sort: Droppsort, antall: number) => ({
   maks: maksAv(dropp, sort),
 })
 
-export const velgPakke = (pakke: Dropppakke, antall: number) => ({
-  tekst: flere(antall, "pakke", "pakker"),
+export const velgPakke = ({ t, kr }: DroppTekst, pakke: Dropppakke, antall: number) => ({
+  tekst: t("antall.pakker", { antall }),
   belop: kr(antall * pakke.pris),
-  leggTil: "Legg til",
+  leggTil: t("velg.leggTil"),
   leggTilBelop: kr(pakke.pris),
-  hva: `av pakken ${pakke.navn}`,
+  hva: t("velg.avPakken", { navn: pakke.navn }),
   antall,
   steg: 1,
   maks: pakke.igjen,
@@ -39,9 +49,7 @@ export const hoderI = (dropp: Dropp, pakke: Dropppakke, ganger = 1) =>
   })
 
 // «5 % rabatt når du har 6 plugger, 10 % fra 12.»
-export const rabattekst = (dropp: Dropp) =>
+export const rabattekst = ({ t }: DroppTekst, dropp: Dropp) =>
   dropp.rabattrinn
-    .map((trinn, i) =>
-      i ? `${trinn.prosent} % fra ${trinn.fra}` : `${trinn.prosent} % rabatt når du har ${trinn.fra} plugger`
-    )
+    .map((trinn, i) => t(i ? "hyller.rabattNeste" : "hyller.rabattForste", { prosent: trinn.prosent, fra: trinn.fra }))
     .join(", ")

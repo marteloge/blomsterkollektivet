@@ -1,6 +1,7 @@
 import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, getVariantAvailability, MathBN, MedusaError } from "@medusajs/framework/utils"
 import DroppvareProdukt from "../links/droppvare-produkt"
+import { feil } from "./tekster"
 
 // BRETTET er kundens handlekurv i ett dropp. Her leses det, regnes ut og kontrolleres.
 // Endringene gjøres i arbeidsflytene i src/workflows/brett.
@@ -211,24 +212,22 @@ export function pluggerPerSort(linjer: { vare: Vare; antall: number }[]): Map<st
   return bruk
 }
 
-const ikkeLov = (melding: string) => new MedusaError(MedusaError.Types.NOT_ALLOWED, melding)
-
 // Kontrollen før et brett kan kjøpes. Brettet endres gjennom våre egne ruter, som holder reglene. Men handlekurven
 // kan også nås gjennom Medusas vanlige ruter, så alt kontrolleres på nytt her.
 export function kontrollerBrett(g: Brettgrunnlag) {
   if (!kanBestilles(g.dropp)) {
-    throw ikkeLov("Droppet er ikke åpent for bestilling")
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.ikkeApent")
   }
   if (g.fremmede) {
-    throw ikkeLov("Brettet inneholder varer som ikke er med i droppet")
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.fremmedeVarer")
   }
   const skjev = g.linjer.find((linje) => linje.vare.type === "sort" && linje.antall % g.dropp.enhet !== 0)
   if (skjev) {
-    throw ikkeLov(`${skjev.vare.navn} selges ${g.dropp.enhet} og ${g.dropp.enhet}`)
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.heleEnheter", { vare: skjev.vare.navn, enhet: g.dropp.enhet })
   }
   const riktige = g.trinn ? [g.trinn.kampanjekode] : []
   if (g.koder.length !== riktige.length || g.koder.some((kode) => !riktige.includes(kode))) {
-    throw ikkeLov("Rabatten på brettet stemmer ikke med antall plugger")
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.feilRabatt")
   }
 }
 
@@ -254,6 +253,6 @@ export async function kontrollerForKjop(container: MedusaContainer, cart_id: str
     filters: { product_id: produkter },
   })
   if (droppvarer.length) {
-    throw ikkeLov("Varer fra et dropp kan bare kjøpes fra brettet i droppet")
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.bareFraBrettet")
   }
 }

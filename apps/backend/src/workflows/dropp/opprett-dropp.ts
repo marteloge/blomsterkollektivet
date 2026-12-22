@@ -17,6 +17,7 @@ import {
   useQueryGraphStep,
 } from "@medusajs/medusa/core-flows"
 import { VALUTA } from "../../lib/butikk"
+import { feil } from "../../lib/tekster"
 import { valider } from "../../lib/valider"
 import { BONDE_MODULE } from "../../modules/bonde"
 import { DROPP_MODULE } from "../../modules/dropp"
@@ -32,7 +33,83 @@ import { DroppInn, droppSkjema, NyttDropp, sortnokkel } from "./skjema"
 //                   fra de samme pluggene som sortene selges av.
 //   Rabattrinn:     en kampanje i Medusa per trinn, som bare gjelder sortene som er med i rabatten.
 
-type Sort = { id: string; fullt_navn: string; latinsk_navn: string; portrett: string; bilder: string[] }
+export type Sort = { id: string; fullt_navn: string; latinsk_navn: string; portrett: string; bilder: string[] }
+
+// Sortene som kan selges i et dropp, etter «art/sort»: godkjent i plantebiblioteket, med et godkjent portrett,
+// for det er bildet som vises på brettet. Sorter som ikke kan selges, er ikke med.
+export async function lesSorterForDropp(container: MedusaContainer, varer: { art: string; sort: string }[]) {
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const sorter: Record<string, Sort> = {}
+  if (!varer.length) {
+    return sorter
+  }
+  const { data: funnet } = await query.graph({
+    entity: "plantesort",
+    fields: [
+      "id", "handle", "fullt_navn", "art.handle", "art.latinsk_navn",
+      "bilder.url", "bilder.rolle", "bilder.status", "bilder.rekkefolge",
+    ],
+    filters: { handle: varer.map((vare) => vare.sort), status: "godkjent" },
+  })
+  for (const sort of funnet) {
+    const bilder = sort.bilder
+      .flatMap((bilde) => (bilde?.status === "godkjent" ? [bilde] : []))
+      .sort((a, b) => a.rekkefolge - b.rekkefolge)
+    const portrett = bilder.find((bilde) => bilde.rolle === "portrett")
+    if (portrett) {
+      sorter[sortnokkel({ art: sort.art.handle, sort: sort.handle })] = {
+        id: sort.id,
+        fullt_navn: sort.fullt_navn,
+        latinsk_navn: sort.art.latinsk_navn,
+        portrett: portrett.url,
+        bilder: bilder.map((bilde) => bilde.url),
+      }
+    }
+  }
+  return sorter
+}
+
+const valg = { options: [{ title: "Form", values: ["Plugg"] }] }
+
+// Produktet for en sort i et dropp: prisen per plugg, og lager som Medusa holder regnskap med.
+// Adressen er «<dropp>-<sort>». Brukes både når droppet lages og når bonden legger til en sort etterpå.
+export const sortproduktFor = (
+  dropp: string,
+  vare: { sort: string; pris: number },
+  sort: Sort,
+  oppsett: { fraktprofil_id: string; salgskanal_id: string }
+) => ({
+  title: sort.fullt_navn,
+  subtitle: sort.latinsk_navn,
+  handle: `${dropp}-${vare.sort}`,
+  status: ProductStatus.PUBLISHED,
+  thumbnail: sort.portrett,
+  images: sort.bilder.map((url) => ({ url })),
+  shipping_profile_id: oppsett.fraktprofil_id,
+  sales_channels: [{ id: oppsett.salgskanal_id }],
+  ...valg,
+  variants: [
+    {
+      title: "Plugg",
+      options: { Form: "Plugg" },
+      manage_inventory: true,
+      prices: [{ amount: vare.pris, currency_code: VALUTA }],
+    },
+  ],
+})
+
+// Det i butikken som et dropp trenger: fraktprofilen og salgskanalen produktene legges i. Feilene er til
+// administrator, på norsk.
+export async function finnButikkoppsett(container: MedusaContainer) {
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const { data: fraktprofiler } = await query.graph({ entity: "shipping_profile", fields: ["id"] })
+  const { data: butikker } = await query.graph({ entity: "store", fields: ["default_sales_channel_id"] })
+  const salgskanal_id = butikker[0]?.default_sales_channel_id
+  if (!fraktprofiler[0] || !salgskanal_id) {
+    throw ugyldig("Butikken mangler fraktprofil eller salgskanal")
+  }
+  return { fraktprofil_id: fraktprofiler[0].id, salgskanal_id }
+}
 
 type Grunnlag = {
   dropp: NyttDropp
@@ -49,7 +126,8 @@ const ugyldig = (melding: string) => new MedusaError(MedusaError.Types.INVALID_D
 // Kontrollerer at droppet kan opprettes, og finner det som trengs for å gjøre det. Endrer ingenting.
 // Brukes også når bonden sender et utkast til godkjenning, så feilene kommer før administrator ser på det.
 // Da kan utkastet inneholde sorter bonden selv har foreslått (venterPa): de trenger ikke være godkjent ennå.
-// Når droppet legges ut, må alle være det.
+// Når droppet legges ut, må alle være det. Det bonden kan rette selv, oversettes. Feil i oppsettet av butikken er
+// til administrator, på norsk.
 export async function finnGrunnlagForDropp(
   container: MedusaContainer,
   inn: DroppInn,
@@ -65,15 +143,15 @@ export async function finnGrunnlagForDropp(
   })
   const bonde = bonder[0]
   if (!bonde || bonde.status !== "godkjent") {
-    throw ugyldig(`Fant ingen godkjent bonde med adressen ${dropp.bonde}`)
+    throw feil(MedusaError.Types.INVALID_DATA, "feil.ingenGodkjentBonde", { bonde: dropp.bonde })
   }
   if (!bonde.stock_location) {
-    throw ugyldig(`Bonden ${dropp.bonde} har ikke noe lagersted`)
+    throw feil(MedusaError.Types.INVALID_DATA, "feil.ingenLagersted", { bonde: dropp.bonde })
   }
 
   const { data: finnes } = await query.graph({ entity: "dropp", fields: ["id"], filters: { handle: dropp.handle } })
   if (finnes.length) {
-    throw ugyldig(`Det finnes allerede et dropp med adressen ${dropp.handle}`)
+    throw feil(MedusaError.Types.INVALID_DATA, "feil.droppFinnes", { handle: dropp.handle })
   }
 
   const { data: regioner } = await query.graph({
@@ -85,48 +163,20 @@ export async function finnGrunnlagForDropp(
     throw ugyldig(`Butikken har ingen region med ${VALUTA.toUpperCase()}. Kjør «medusa db:migrate».`)
   }
 
-  const { data: fraktprofiler } = await query.graph({ entity: "shipping_profile", fields: ["id"] })
-  const { data: butikker } = await query.graph({ entity: "store", fields: ["default_sales_channel_id"] })
-  const salgskanal_id = butikker[0]?.default_sales_channel_id
-  if (!fraktprofiler[0] || !salgskanal_id) {
-    throw ugyldig("Butikken mangler fraktprofil eller salgskanal")
-  }
+  const { fraktprofil_id, salgskanal_id } = await finnButikkoppsett(container)
 
   // Sortene må være godkjent i biblioteket og ha et godkjent portrett, for det er bildet som vises på brettet.
-  const { data: funnet } = await query.graph({
-    entity: "plantesort",
-    fields: [
-      "id", "handle", "fullt_navn", "art.handle", "art.latinsk_navn",
-      "bilder.url", "bilder.rolle", "bilder.status", "bilder.rekkefolge",
-    ],
-    filters: { handle: dropp.varer.map((vare) => vare.sort), status: "godkjent" },
-  })
-  const sorter: Record<string, Sort> = {}
-  for (const sort of funnet) {
-    const bilder = sort.bilder
-      .flatMap((bilde) => (bilde?.status === "godkjent" ? [bilde] : []))
-      .sort((a, b) => a.rekkefolge - b.rekkefolge)
-    const portrett = bilder.find((bilde) => bilde.rolle === "portrett")
-    if (portrett) {
-      sorter[sortnokkel({ art: sort.art.handle, sort: sort.handle })] = {
-        id: sort.id,
-        fullt_navn: sort.fullt_navn,
-        latinsk_navn: sort.art.latinsk_navn,
-        portrett: portrett.url,
-        bilder: bilder.map((bilde) => bilde.url),
-      }
-    }
-  }
+  const sorter = await lesSorterForDropp(container, dropp.varer)
   const mangler = dropp.varer.map(sortnokkel).filter((nokkel) => !sorter[nokkel] && !venterPa.includes(nokkel))
   if (mangler.length) {
-    throw ugyldig(`Disse sortene er ikke godkjent i plantebiblioteket ennå: ${mangler.join(", ")}`)
+    throw feil(MedusaError.Types.INVALID_DATA, "feil.sorterIkkeGodkjent", { sorter: mangler.join(", ") })
   }
 
   return {
     dropp,
     bonde_id: bonde.id,
     lagersted_id: bonde.stock_location.id,
-    fraktprofil_id: fraktprofiler[0].id,
+    fraktprofil_id,
     salgskanal_id,
     sorter,
   }
@@ -137,6 +187,24 @@ const finnGrunnlagForDroppStep = createStep("finn-grunnlag-for-dropp", async (in
 })
 
 type Trinn = { fra: number; prosent: number; kampanjekode: string }
+
+// Kampanjen for et rabattrinn: prosent av sortene som er med i rabatten (produktene), med koden brettet får.
+// Brukes når droppet lages, og når bonden legger til en sort i et dropp som ennå ikke har noen kampanjer.
+export const kampanjeFor = (trinn: { prosent: number; kampanjekode: string }, produkter: string[]) => ({
+  code: trinn.kampanjekode,
+  type: "standard" as const,
+  status: "active" as const,
+  is_automatic: false,
+  is_tax_inclusive: true,
+  application_method: {
+    type: "percentage" as const,
+    target_type: "items" as const,
+    allocation: "across" as const,
+    value: trinn.prosent,
+    currency_code: VALUTA,
+    target_rules: [{ attribute: "items.product.id", operator: "in" as const, values: produkter }],
+  },
+})
 
 const opprettDroppStep = createStep(
   "opprett-dropp",
@@ -173,13 +241,15 @@ const opprettDroppStep = createStep(
   }
 )
 
+// fra_rekkefolge: når bonden legger til sorter i et dropp som er lagt ut, kommer de etter dem som er der.
 type NyeVarer = {
   dropp_id: string
+  fra_rekkefolge?: number
   sorter: { nokkel: string; product_id: string; sort_id: string; med_i_rabatt: boolean }[]
   pakker: { product_id: string; innhold: { nokkel: string; antall: number }[] }[]
 }
 
-const opprettDroppvarerStep = createStep(
+export const opprettDroppvarerStep = createStep(
   "opprett-droppvarer",
   async (nye: NyeVarer, { container }) => {
     const droppene: DroppService = container.resolve(DROPP_MODULE)
@@ -187,7 +257,7 @@ const opprettDroppvarerStep = createStep(
       ...nye.sorter.map((sort, i) => ({
         dropp_id: nye.dropp_id,
         type: "sort" as const,
-        rekkefolge: i,
+        rekkefolge: (nye.fra_rekkefolge ?? 0) + i,
         med_i_rabatt: sort.med_i_rabatt,
       })),
       // Pakker har fast pris og er aldri med i rabatten.
@@ -240,8 +310,6 @@ const opprettDroppvarerStep = createStep(
   }
 )
 
-const valg = { options: [{ title: "Form", values: ["Plugg"] }] }
-
 export const opprettDroppWorkflow = createWorkflow("opprett-dropp", function (inn: DroppInn) {
   const grunnlag = finnGrunnlagForDroppStep(inn)
   const dropp = opprettDroppStep(grunnlag)
@@ -249,28 +317,9 @@ export const opprettDroppWorkflow = createWorkflow("opprett-dropp", function (in
   const sortprodukter = createProductsWorkflow
     .runAsStep({
       input: transform({ grunnlag }, ({ grunnlag }) => ({
-        products: grunnlag.dropp.varer.map((vare) => {
-          const sort = grunnlag.sorter[sortnokkel(vare)]
-          return {
-            title: sort.fullt_navn,
-            subtitle: sort.latinsk_navn,
-            handle: `${grunnlag.dropp.handle}-${vare.sort}`,
-            status: ProductStatus.PUBLISHED,
-            thumbnail: sort.portrett,
-            images: sort.bilder.map((url) => ({ url })),
-            shipping_profile_id: grunnlag.fraktprofil_id,
-            sales_channels: [{ id: grunnlag.salgskanal_id }],
-            ...valg,
-            variants: [
-              {
-                title: "Plugg",
-                options: { Form: "Plugg" },
-                manage_inventory: true,
-                prices: [{ amount: vare.pris, currency_code: VALUTA }],
-              },
-            ],
-          }
-        }),
+        products: grunnlag.dropp.varer.map((vare) =>
+          sortproduktFor(grunnlag.dropp.handle, vare, grunnlag.sorter[sortnokkel(vare)], grunnlag)
+        ),
       })),
     })
     .config({ name: "opprett-sortprodukter" })
@@ -361,23 +410,7 @@ export const opprettDroppWorkflow = createWorkflow("opprett-dropp", function (in
   // Kampanjene gjelder bare sortene som er med i rabatten. Pakker og sorter bonden har tatt ut, får ikke avslag.
   const kampanjer = transform({ dropp, sorter }, ({ dropp, sorter }) => {
     const medIRabatt = sorter.filter((sort) => sort.med_i_rabatt).map((sort) => sort.product_id)
-    return medIRabatt.length
-      ? dropp.rabattrinn.map((trinn) => ({
-          code: trinn.kampanjekode,
-          type: "standard" as const,
-          status: "active" as const,
-          is_automatic: false,
-          is_tax_inclusive: true,
-          application_method: {
-            type: "percentage" as const,
-            target_type: "items" as const,
-            allocation: "across" as const,
-            value: trinn.prosent,
-            currency_code: VALUTA,
-            target_rules: [{ attribute: "items.product.id", operator: "in" as const, values: medIRabatt }],
-          },
-        }))
-      : []
+    return medIRabatt.length ? dropp.rabattrinn.map((trinn) => kampanjeFor(trinn, medIRabatt)) : []
   })
   when({ kampanjer }, ({ kampanjer }) => kampanjer.length > 0).then(() => {
     createPromotionsWorkflow.runAsStep({

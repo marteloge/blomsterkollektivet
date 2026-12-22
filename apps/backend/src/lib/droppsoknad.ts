@@ -8,7 +8,7 @@ import { lesSortstatus } from "./sortforslag"
 
 const SOKNADSFELT = [
   "id", "navn", "innhold", "sendes", "sorter", "prising", "sending", "pakking", "status", "merknad", "utkast",
-  "nokkel", "dropp_handle",
+  "nokkel", "dropp_handle", "rettet_at", "forrige",
   "created_at", "updated_at",
   "bonde.id", "bonde.handle", "bonde.merke",
 ]
@@ -33,6 +33,9 @@ const sorterI = (rad: Soknadsrad) =>
   }))
 // Sortene søknaden gjelder: de fra søknaden til utkastet finnes, så de i utkastet.
 const gjeldende = (rad: Soknadsrad) => utkastI(rad)?.varer ?? sorterI(rad)
+// Sortene i søknaden før bonden rettet den. Administrator ser navnene på dem som er tatt bort.
+const forrigeSorter = (rad: Soknadsrad) =>
+  (rad.forrige as { sorter?: { art: string; sort: string }[] } | null)?.sorter ?? []
 
 type Sortstatus = Awaited<ReturnType<typeof lesSortstatus>>
 
@@ -52,13 +55,16 @@ const tilSoknad = (rad: Soknadsrad, status: Sortstatus) => ({
   venter: rad.status === "lagt_ut" ? [] : gjeldende(rad).map(sortnokkel).filter((nokkel) => !status.get(nokkel)?.klar),
   nokkel: rad.nokkel,
   dropp: rad.dropp_handle,
+  // Når bonden sist rettet søknaden etter en beskjed, og hva den var før det (navn, sendes, sorter og planen).
+  rettet_at: rad.rettet_at,
+  forrige: (rad.forrige as Record<string, unknown> | null) ?? null,
   created_at: rad.created_at,
   updated_at: rad.updated_at,
 })
 
 // Én spørring for alle sortene i søknadene som skal vises.
 const statusFor = (container: MedusaContainer, rader: Soknadsrad[]) =>
-  lesSortstatus(container, rader.flatMap(gjeldende))
+  lesSortstatus(container, rader.flatMap((rad) => [...gjeldende(rad), ...forrigeSorter(rad)]))
 
 const nyesteForst = (a: Soknadsrad, b: Soknadsrad) =>
   new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
@@ -111,7 +117,7 @@ export async function lesSoknaderForAdmin(container: MedusaContainer) {
           ? `${config.admin.storefrontUrl}/forhandsvis/${rad.id}?nokkel=${encodeURIComponent(rad.nokkel)}`
           : null,
         sortnavn: Object.fromEntries(
-          gjeldende(rad).flatMap((sort) => {
+          [...gjeldende(rad), ...forrigeSorter(rad)].flatMap((sort) => {
             const fullt = status.get(sortnokkel(sort))?.fullt_navn
             return fullt ? [[sortnokkel(sort), fullt]] : []
           })

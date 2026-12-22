@@ -19,8 +19,13 @@ const Droppsoknad = model.define("droppsoknad", {
   sending: model.text().nullable(),
   pakking: model.text().nullable(),
   status: model.enum([...SOKNADSSTATUSER]).default("soknad"),
-  // Beskjed fra administrator til bonden, når søknaden avvises eller utkastet sendes tilbake.
+  // Beskjed fra administrator til bonden, når søknaden avvises, skal rettes, eller utkastet sendes tilbake.
+  // Når bonden har rettet søknaden, står beskjeden igjen, så administrator ser hva hun ba om.
   merknad: model.text().nullable(),
+  // Når bonden sist rettet og sendte søknaden på nytt, og søknaden slik den var før det: navn, sendes, sorter,
+  // prising, sending, pakking og innhold. Administrator ser hva som er endret.
+  rettet_at: model.dateTime().nullable(),
+  forrige: model.json().nullable(),
   // Oppsettet bonden redigerer (utkastSkjema i src/workflows/dropp/skjema.ts). Tomt til søknaden er godkjent.
   utkast: model.json().nullable(),
   // Den som har nøkkelen, kan se forhåndsvisningen uten å logge inn. Slik ser administrator det kundene vil se.

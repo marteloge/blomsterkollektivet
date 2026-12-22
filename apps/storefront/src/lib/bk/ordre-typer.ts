@@ -1,0 +1,43 @@
+// Bestillingene i et dropp, slik bonden ser dem (apps/backend/src/lib/ordre.ts). Kundens e-post er aldri med.
+
+export type Ordrestatus = "betalt" | "pakket" | "sendt" | "refundert"
+
+export type Bondeordre = {
+  id: string
+  nummer: number
+  dato: string
+  status: Ordrestatus
+  linjer: { vare_id: string | null; navn: string; type: "sort" | "pakke"; antall: number; plugger: number }[]
+  plugger: number
+  sum: number
+  navn: string
+  adresse: string
+  postnummer: string
+  poststed: string
+  telefon: string | null
+  melding: string | null
+  sporingsnummer: string | null
+  sendt_at: string | null
+}
+
+export type Ordredropp = { id: string; handle: string; navn: string; sendes: string; status: string }
+
+export type Droppordre = { dropp: Ordredropp; ordre: Bondeordre[] }
+
+export type Plukkrad = { navn: string; totalt: number; igjen: number }
+
+export type Pakkeliste = { dropp: Ordredropp; plukkliste: Plukkrad[]; pakkeliste: Bondeordre[] }
+
+// Kundens egne bestillinger på Min side (GET /store/konto/bestillinger).
+export type Kundeordre = {
+  id: string
+  nummer: string
+  dato: string
+  status: Ordrestatus
+  total: number
+  plugger: number
+  dropp: { handle: string; navn: string; sendes: string }
+  merke: string
+  sporingsnummer: string | null
+  sendt_at: string | null
+}

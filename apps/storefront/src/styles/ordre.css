@@ -1,0 +1,71 @@
+/* BESTILLINGENE (/admin/dropp/<dropp>/ordre for bonden, /konto/bestillinger for kunden). Bygger på bondens sider
+   (bonde.css) og kontosidene (konto.css): hvite kort på bunnfargen, lappene med status. Klassene har prefikset ordre-. */
+
+.ordre-side { max-width: 980px; }
+.ordre-side .bonde-tilbake { display: inline-block; margin-bottom: 22px; font-size: 15px; }
+.ordre-topp { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; }
+.ordre-topp h1 { font-size: clamp(34px, 5vw, 56px); }
+.ordre-tall { margin-top: 8px; font-size: 15px; font-weight: 700; }
+.ordre-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ordre-knapper .konto-ok, .ordre-knapper .konto-feil { flex-basis: 100%; }
+.ordre-sporsmal { display: grid; gap: 10px; max-width: 420px; padding: 16px 18px; border: 1.5px solid var(--tittelfarge, #1F4332); border-radius: 18px; background: var(--kort); font-size: 15.5px; }
+.ordre-sporsmal div { display: flex; gap: 10px; }
+.ordre-under { margin-top: -6px; margin-bottom: 16px; font-size: 15px; color: var(--dus); }
+
+/* PLUKKLISTEN: en enkel tabell, lett å lese på papir. */
+.ordre-plukk table { width: 100%; max-width: 560px; border-collapse: collapse; background: var(--kort); border-radius: 18px; overflow: hidden; font-size: 16px; }
+.ordre-plukk th, .ordre-plukk td { padding: 10px 18px; border-bottom: 1px solid var(--linje); text-align: right; }
+.ordre-plukk th:first-child { text-align: left; }
+.ordre-plukk thead th { font-size: 13.5px; font-weight: 700; color: var(--dus); }
+.ordre-plukk tbody th { font-weight: 600; }
+.ordre-plukk tr:last-child > * { border-bottom: 0; }
+
+/* PAKKELISTEN: ett kort per bestilling. */
+.ordre-liste { display: grid; gap: 12px; }
+.ordre-kort { padding: 20px 24px; border-radius: 22px; background: var(--kort); break-inside: avoid; }
+.ordre-kort[data-status="refundert"] { opacity: .65; }
+.ordre-hode { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.ordre-hode h3 { font: 700 19px/1.3 var(--sans); letter-spacing: 0; color: var(--blekk); }
+.ordre-dato { margin-left: auto; font-size: 14px; color: var(--dus); }
+.ordre-innhold { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; margin-top: 12px; }
+.ordre-innhold address { font-style: normal; font-size: 16px; line-height: 1.5; }
+.ordre-varer { display: grid; gap: 4px; font-size: 15.5px; }
+.ordre-varer small { color: var(--dus); }
+.ordre-sum { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--linje); font-weight: 700; }
+.ordre-melding { margin-top: 12px; padding: 10px 14px; border-radius: 14px; background: var(--bunn); font-size: 15px; }
+.ordre-sendt { margin-top: 12px; font-size: 14.5px; color: var(--dus); }
+.ordre-handlinger { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linje); }
+.ordre-handlinger .konto-skjema { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 0; }
+.ordre-handlinger .konto-felt { min-width: 220px; }
+.ordre-handlinger .konto-felt small { font-size: 13px; }
+.ordre-handlinger .knapp { padding: 11px 20px; font-size: 15px; }
+
+/* KUNDENS BESTILLINGER på Min side. */
+.ordre-kunde { display: grid; gap: 12px; margin-top: 26px; }
+.ordre-kunde li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 18px; padding: 18px 22px; border-radius: 20px; background: var(--kort); }
+.ordre-kunde h2 { margin: 0; font: 700 18px/1.3 var(--sans); letter-spacing: 0; color: var(--blekk); }
+.ordre-kunde p { font-size: 15px; color: var(--dus); }
+.ordre-lapp { justify-self: end; padding: 6px 13px; border-radius: 999px; background: var(--bunn); font-size: 14px; font-weight: 700; }
+.ordre-lapp[data-status="sendt"] { background: var(--tittelfarge); color: var(--bunn); }
+.ordre-kunde .lenke { grid-column: 1 / -1; justify-self: start; font-size: 15px; }
+.ordre-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 18px; font-size: 15.5px; }
+
+@media (max-width: 700px) {
+  .ordre-innhold { grid-template-columns: 1fr; }
+  .ordre-dato { margin-left: 0; flex-basis: 100%; }
+  .ordre-handlinger .konto-skjema, .ordre-handlinger .konto-felt { width: 100%; }
+}
+
+/* PÅ PAPIR: bare listene. Menyen, knappene og skjemaene blir igjen på skjermen. */
+@media print {
+  .bondehode, .ordre-knapper, .ordre-handlinger, .bonde-tilbake, .kasse-videre { display: none !important; }
+  body, .bonde-omrade { background: #fff !important; }
+  .ordre-kort, .ordre-plukk table { border: 1px solid #ccc; border-radius: 6px; }
+  .ordre-side { max-width: none; }
+}
+
+/* Fargen på prikken i lappen, som på bondens oversikt (bonde.css). */
+.bonde-lapp[data-status="betalt"] { --prikk: #D19A2A; }
+.bonde-lapp[data-status="pakket"] { --prikk: #2F6DB5; }
+.bonde-lapp[data-status="sendt"] { --prikk: #2E8B57; }
+.bonde-lapp[data-status="refundert"] { --prikk: #B3402E; }

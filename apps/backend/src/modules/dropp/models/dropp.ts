@@ -19,6 +19,9 @@ const Dropp = model
     toppbilde_ki_generert: model.boolean().default(false),
     status: model.enum([...DROPPSTATUSER]).default("planlagt"),
     apner_at: model.dateTime().nullable(),
+    // Når droppet sist gikk fra stengt til åpent (sett-droppstatus og jobben som åpner på apner_at). Nattjobben for
+    // varslene ser bare på dropp som er åpnet nylig. Tomt for dropp som var åpne før feltet fantes.
+    apnet_at: model.dateTime().nullable(),
     // Siste frist for å bestille. Brettene låses når bonden starter pakkingen.
     frist_at: model.dateTime().nullable(),
     // Når det sendes, med ord: «April 2027».
