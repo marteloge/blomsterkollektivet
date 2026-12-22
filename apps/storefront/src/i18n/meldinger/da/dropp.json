@@ -42,7 +42,8 @@
   "tillegg": {
     "ingenNyFrakt": "Ingen ny fragt",
     "notis": "Du har allerede <b>bestilling nr. {nummer}</b> i dette drop. Det, du vælger nu, lægges til på den og sendes i samme pakke, uden ny fragt.",
-    "frakt": "Fragt, i pakken med nr. {nummer}"
+    "frakt": "Fragt, i pakken med nr. {nummer}",
+    "ikkeDin": "Ikke din bestilling? Tøm bakken, og start en ny"
   },
   "side": {
     "alleDropp": "Alle drops",

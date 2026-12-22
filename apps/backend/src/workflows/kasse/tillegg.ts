@@ -6,6 +6,7 @@ import {
   createCartWorkflow,
   createRemoteLinkStep,
   releaseLockStep,
+  removeShippingMethodFromCartStep,
   updateCartWorkflow,
 } from "@medusajs/medusa/core-flows"
 import { kanBestilles, lesBrettgrunnlag } from "../../lib/brett"
@@ -57,19 +58,22 @@ const finnBestillingForTilleggStep = createStep("finn-bestilling-for-tillegg", a
     filters: { id: hoved.dropp_id! },
   })
   const dropp = droppene[0]
-  if (!dropp || !kanBestilles(dropp) || hoved.status !== "betalt") {
+  // hoved.tillegg_til: et tillegg som står alene fordi bestillingen er refundert. Det kan ikke legges til på.
+  if (!dropp || !kanBestilles(dropp) || hoved.status !== "betalt" || hoved.tillegg_til) {
     throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.tilleggStengt")
   }
 
   // Brettet hun alt har, brukes når det er et brett i samme dropp som ikke er kjøpt, og ikke hører til en annen konto.
   let brett_id: string | null = null
   let metadata: Record<string, unknown> = {}
+  // Frakten brettet alt har fra kassen. Den tas bort: et tillegg har ingen frakt før den til 0 kr legges på.
+  let fraktmetoder: string[] = []
   if (inn.brett_id) {
     const g = await lesBrettgrunnlag(container, inn.brett_id)
     const { data: kurver } = g
       ? await query.graph({
           entity: "cart",
-          fields: ["id", "metadata", "customer_id", "customer.has_account"],
+          fields: ["id", "metadata", "customer_id", "customer.has_account", "shipping_methods.id"],
           filters: { id: inn.brett_id },
         })
       : { data: [] }
@@ -77,6 +81,7 @@ const finnBestillingForTilleggStep = createStep("finn-bestilling-for-tillegg", a
     if (g && kurv && !g.ferdig && g.dropp.id === dropp.id && (!kurv.customer?.has_account || kurv.customer_id === inn.kunde_id)) {
       brett_id = kurv.id
       metadata = (kurv.metadata ?? {}) as Record<string, unknown>
+      fraktmetoder = (kurv.shipping_methods ?? []).flatMap((m) => (m ? [m.id] : []))
     }
   }
   const { data: regioner } = await query.graph({ entity: "region", fields: ["id"], filters: { currency_code: VALUTA } })
@@ -86,6 +91,9 @@ const finnBestillingForTilleggStep = createStep("finn-bestilling-for-tillegg", a
     dropp: dropp.handle,
     brett_id,
     nummer: hoved.nummer,
+    fraktmetoder,
+    // Eieren får brettet på kontoen sin, også når hun la på det før hun logget inn.
+    kunde_id: sin ? inn.kunde_id : undefined,
     // Det brettet skal ha for å være et tillegg: samme e-post og adresse som bestillingen, og pekeren til den.
     felt: {
       email: hoved.epost ?? undefined,
@@ -127,8 +135,13 @@ export const gjorTilTilleggWorkflow = createWorkflow("gjor-til-tillegg", (inn: I
       executeOnSubWorkflow: true,
     })
     updateCartWorkflow.runAsStep({
-      input: transform({ funnet }, ({ funnet }) => ({ id: funnet.brett_id!, ...funnet.felt })),
+      input: transform({ funnet }, ({ funnet }) => ({
+        id: funnet.brett_id!,
+        ...funnet.felt,
+        ...(funnet.kunde_id ? { customer_id: funnet.kunde_id } : {}),
+      })),
     })
+    removeShippingMethodFromCartStep(transform({ funnet }, ({ funnet }) => ({ shipping_method_ids: funnet.fraktmetoder })))
     // Pluggene i bestillingen teller nå med i rabatten, så trinnet kan ha endret seg.
     rettRabattPaBrettWorkflow.runAsStep({
       input: transform({ funnet }, ({ funnet }) => ({ cart_id: funnet.brett_id! })),
@@ -162,6 +175,8 @@ const kontrollerTilleggsbrettStep = createStep("kontroller-tilleggsbrett", async
 export const leggTilFraktPaTilleggWorkflow = createWorkflow("legg-til-frakt-pa-tillegg", (inn: { cart_id: string }) => {
   acquireLockStep({ key: inn.cart_id, timeout: 30, ttl: 120, executeOnSubWorkflow: true })
   const { dropp_id } = kontrollerTilleggsbrettStep(inn)
+  // Har hun lagt til på bestillingen fra et annet brett i mellomtiden, kan rabattrinnet ha endret seg.
+  rettRabattPaBrettWorkflow.runAsStep({ input: inn })
   const { shipping_option_id } = sikreFraktmateWorkflow.runAsStep({
     input: transform({ dropp_id }, ({ dropp_id }) => ({ dropp_id, tillegg: true })),
   })

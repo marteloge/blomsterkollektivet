@@ -17,5 +17,5 @@ export async function GET(req: MedusaRequest & { auth_context?: AuthContext }, r
   if (!ordre || !bestilling) {
     throw feil(MedusaError.Types.NOT_FOUND, "feil.kasse.fantIkkeBestillingen")
   }
-  res.json({ bestilling: { ...tilKvittering(bestilling), lagt_til: ordre.tillegg_til ? ordre.nummer : null } })
+  res.json({ bestilling: { ...tilKvittering(bestilling), lagt_til: bestilling.id !== ordre.id ? ordre.nummer : null } })
 }

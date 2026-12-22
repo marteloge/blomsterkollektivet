@@ -75,11 +75,15 @@ export async function lesKasse(container: MedusaContainer, cart_id: string, kund
   const adresse = tilAdresse(kurv.shipping_address)
   // Den innloggede kunden har alt en åpen bestilling i droppet, og brettet er ikke et tillegg til den ennå. Butikken
   // gjør det til et tillegg før kassen vises (POST /store/bestilling/:id/tillegg), så hun slipper adressen og frakten.
-  const apen = !g.tillegg_til && kunde_id ? await finnApenBestilling(container, g.dropp.id, { kunde_id }) : null
+  const apen = !g.tillegg && kunde_id ? await finnApenBestilling(container, g.dropp.id, { kunde_id }) : null
+  // Brettet var et tillegg, men bestillingen kan ikke legges til på lenger. Det er et vanlig brett igjen, og
+  // adressen må lagres på nytt, så frakten kommer på (src/workflows/kasse/forbered-kasse.ts).
+  const stengt = !!g.tillegg_til && !g.tillegg
   return {
     brett: tilBrett(g),
     // Bestillingen brettet legges til på. Da er adressen bestillingens, og det er ingen ny frakt.
     tillegg: g.tillegg ? { nummer: g.tillegg.nummer } : null,
+    tillegg_stengt: stengt,
     apen_bestilling: apen ? { id: apen.id } : null,
     dropp: {
       handle: g.dropp.handle,
@@ -112,7 +116,7 @@ export async function lesKasse(container: MedusaContainer, cart_id: string, kund
     },
     // Adressen og frakten er lagt inn, så summen under er den som skal betales. Et tillegg har adressen fra
     // bestillingen, og fraktmåten til 0 kr legges på rett før betalingen (POST /store/brett/:id/tillegg).
-    klar: !!(adresse && kurv.email && (g.tillegg || (kurv.shipping_methods ?? []).length)),
+    klar: !!(adresse && kurv.email && (g.tillegg || (!stengt && (kurv.shipping_methods ?? []).length))),
     region_id: kurv.region_id,
     sum: summer(kurv),
     betaling: (kurv.payment_collection?.payment_sessions ?? [])[0]?.provider_id ?? null,
@@ -252,7 +256,7 @@ export async function lesBestilling(container: MedusaContainer, order_id: string
     sum: { varer: sum("varer"), rabatt: sum("rabatt"), frakt: sum("frakt"), mva: sum("mva"), total: sum("total") },
     test: alle.some((o) => o.test),
     tillegg: deler.map((d) => ({ id: d.id, nummer: d.nummer, lagt_inn: d.lagt_inn, plugger: d.plugger, total: d.sum.total })),
-    kan_legge_til: hoved.status === "betalt" && hoved.dropp_apent,
+    kan_legge_til: hoved.status === "betalt" && hoved.dropp_apent && !hoved.tillegg_til,
   }
 }
 

@@ -32,7 +32,9 @@ const kontrollerKasseinnStep = createStep("kontroller-kasseinn", async (inn: Inn
   if (!g || g.ferdig) {
     throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeBrettet")
   }
-  if (g.tillegg_til) {
+  // Et tillegg har adressen fra bestillingen. Peker brettet på en bestilling som ikke lenger kan legges til på
+  // (g.tillegg er da null, se src/lib/brett.ts), er det et vanlig brett igjen, og pekeren tas bort under.
+  if (g.tillegg) {
     throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.tilleggAdresse")
   }
   const { data: kurver } = await container.resolve(ContainerRegistrationKeys.QUERY).graph({
@@ -83,6 +85,7 @@ const kontrollerKasseinnStep = createStep("kontroller-kasseinn", async (inn: Inn
       // Språket kvitteringen skal skrives på (src/lib/tekster).
       metadata: {
         ...(kurv.metadata ?? {}),
+        tillegg_til: null,
         sprak: sprakFra(inn.locale),
         melding: levering.melding,
         // false: kunden har sagt nei til e-post om droppet. Følger med til ordren (src/lib/kassevisning.ts).

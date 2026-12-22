@@ -42,7 +42,8 @@
   "tillegg": {
     "ingenNyFrakt": "Ingen ny frakt",
     "notis": "Du har alt <b>bestilling nr. {nummer}</b> i dette droppet. Det du velger nå, legges til på den og sendes i samme pakke, uten ny frakt.",
-    "frakt": "Frakt, i pakken med nr. {nummer}"
+    "frakt": "Frakt, i pakken med nr. {nummer}",
+    "ikkeDin": "Ikke din bestilling? Tøm brettet og start en ny"
   },
   "side": {
     "alleDropp": "Alle dropp",
