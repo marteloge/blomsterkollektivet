@@ -119,33 +119,6 @@
       "knapp": "Se kartan över odlarna"
     }
   },
-  "plugg": {
-    "omrade": "Om pluggplantor",
-    "steg": {
-      "en": {
-        "alt": "Liten plugg med synliga rötter under jordklumpen",
-        "tittel": "En ung planta med egen rotklump",
-        "tekst": "Det är en plugg. Odlaren har drivit upp den i brätten."
-      },
-      "to": {
-        "alt": "Plugg med breda blad över en tecknad planteringsgrop",
-        "tittel": "Rakt ner i jorden",
-        "tekst": "Du får den på posten och planterar ut den när frosten är över."
-      },
-      "tre": {
-        "alt": "Grön plugg omgiven av små tecknade blommor",
-        "tittel": "Blommar tidigare",
-        "tekst": "Plantan har flera veckors försprång jämfört med frö som sås ute."
-      }
-    },
-    "seKommende": "Se kommande drops"
-  },
-  "dropp": {
-    "tittel": "Öppna och kommande drops",
-    "tekst": "En drop är ett parti plantor från en odlare. Du förbeställer, och allt du beställer i en drop skickas i samma försändelse.",
-    "varsle": "Vill du veta när nästa drop öppnar?",
-    "meldPa": "Prenumerera på nyhetsbrevet"
-  },
   "brev": {
     "tittel": "Få besked när något öppnar",
     "tekst": "Nya odlare, säsongen och det som öppnar, direkt i inkorgen."
@@ -157,16 +130,10 @@
     "sok": "Ansök om att bli odlare"
   },
   "droppliste": {
-    "ingen": "Inga drops är öppna just nu.",
-    "igjen": "{dager, plural, one {# dag} other {# dagar}} kvar att beställa",
     "apentNa": "Öppen nu",
-    "apnerOm": "Öppnar om {dager, plural, one {# dag} other {# dagar}}",
     "kommer": "Kommer",
-    "gaTil": "Gå till dropen",
-    "se": "Se dropen",
     "bestillInnen": "Sista dag att beställa",
-    "apner": "Öppnar",
-    "sendes": "Skickas"
+    "apner": "Öppnar"
   },
   "nyhetsbrev": {
     "epostPlassholder": "Din e-postadress",

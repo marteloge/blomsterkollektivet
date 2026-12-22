@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absolutt("/") },
     { url: absolutt("/om-oss") },
     { url: absolutt("/for-bonder") },
+    { url: absolutt("/priser") },
     { url: absolutt("/blomst"), lastModified: sist ? new Date(sist) : undefined },
     ...slekter.flatMap((slekt) => [
       { url: absolutt(slektsadresse(slekt.handle)), lastModified: new Date(slekt.updated_at) },
