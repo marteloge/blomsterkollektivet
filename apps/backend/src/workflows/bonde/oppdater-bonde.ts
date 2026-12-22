@@ -1,7 +1,9 @@
 import { z } from "@medusajs/framework/zod"
-import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
+import { createStep, createWorkflow, StepResponse, transform, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
+import { emitEventStep } from "@medusajs/medusa/core-flows"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 import { erOpplastet } from "../../lib/bilder"
+import { delFra, feil, feilAv, norsk, type Nokkel } from "../../lib/tekster"
 import { BONDE_MODULE } from "../../modules/bonde"
 import type BondeService from "../../modules/bonde/service"
 
@@ -74,29 +76,111 @@ function facebook(tekst: string) {
   return `https://www.facebook.com${url.pathname.replace(/\/$/, "")}${id ? `?id=${id}` : ""}`
 }
 
-// Organisasjonsnummeret med 9 siffer. «NO 912 345 678 MVA» slik det står på fakturaer, går også.
-const orgnr = (tekst: string) => {
-  const siffer = tekst.replace(/^NO/i, "").replace(/MVA$/i, "").replace(/[\s.-]/g, "")
-  return /^\d{9}$/.test(siffer) ? siffer : null
-}
+// LANDREGLENE. Telefonnummer, organisasjonsnummer og postnummer skrives ulikt i Norge, Sverige og Danmark.
+// Hvilke regler som gjelder, avgjør landet bonden driver i (bonde.land, docs/norden.md). Nummeret ryddes til én
+// form, og kontrollsifferet sjekkes, så et feilskrevet nummer fanges før kundene ser det.
 
-// Det siste sifferet er et kontrollsiffer (modulus 11). Et feilskrevet nummer fanges her, før kundene ser det.
-function riktigKontrollsiffer(nummer: string) {
-  const vekter = [3, 2, 7, 6, 5, 4, 3, 2]
-  const sum = vekter.reduce((sum, vekt, i) => sum + vekt * Number(nummer[i]), 0)
-  const rest = 11 - (sum % 11)
-  const kontroll = rest === 11 ? 0 : rest
-  return kontroll !== 10 && kontroll === Number(nummer[8])
-}
+const bareSiffer = (tekst: string) => tekst.replace(/[\s().-]/g, "")
 
-// Norske numre har 8 siffer og lagres med +47, så de kan brukes rett i en lenke. Utenlandske numre må ha landkode.
-function telefon(tekst: string) {
-  const nummer = tekst.replace(/[\s().-]/g, "").replace(/^00/, "+")
-  if (/^\d{8}$/.test(nummer)) {
-    return `+47${nummer}`
+// Telefonnummeret lagres med landkode, så det kan brukes rett i en lenke. Lokale numre får landets kode. Numre fra
+// andre land må skrives med landkode.
+function telefonI(landkode: string, lokalt: RegExp, utenNull = false) {
+  return (tekst: string) => {
+    const nummer = bareSiffer(tekst).replace(/^00/, "+")
+    if (nummer.startsWith("+") && !nummer.startsWith(`+${landkode}`)) {
+      return /^\+\d{8,15}$/.test(nummer) ? nummer : null
+    }
+    const lokal = nummer.startsWith("+") ? nummer.slice(landkode.length + 1) : nummer
+    // I Sverige skrives riktnummeret med 0 foran innenlands, og uten 0 etter +46.
+    const kjerne = utenNull ? lokal.replace(/^0/, "") : lokal
+    return lokalt.test(kjerne) ? `+${landkode}${kjerne}` : null
   }
-  return /^\+\d{8,15}$/.test(nummer) ? nummer : null
 }
+
+// Vektet sum av sifrene, som kontrollsifrene i Norge og Danmark (modulus 11) bygger på.
+const vektet = (nummer: string, vekter: number[]) => vekter.reduce((sum, vekt, i) => sum + vekt * Number(nummer[i]), 0)
+
+// Luhn (modulus 10), som svenske organisasjonsnummer bruker: annethvert siffer dobles, fra det første.
+function luhn(nummer: string) {
+  const sum = [...nummer].reduce((sum, siffer, i) => {
+    const verdi = Number(siffer) * (i % 2 === 0 ? 2 : 1)
+    return sum + (verdi > 9 ? verdi - 9 : verdi)
+  }, 0)
+  return sum % 10 === 0
+}
+
+type Landregel = {
+  telefon: (tekst: string) => string | null
+  telefonMelding: Nokkel
+  orgnr: (tekst: string) => string | null
+  orgnrMelding: Nokkel
+  kontroll: (nummer: string) => boolean
+  kontrollMelding: Nokkel
+  postnummer: (tekst: string) => string | null
+  postnummerMelding: Nokkel
+}
+
+const LANDREGLER: Record<"NO" | "SE" | "DK", Landregel> = {
+  NO: {
+    // 8 siffer, som 912 34 567.
+    telefon: telefonI("47", /^\d{8}$/),
+    telefonMelding: "skjema.profil.telefon",
+    // 9 siffer. «NO 912 345 678 MVA» slik det står på fakturaer, går også.
+    orgnr: (tekst) => {
+      const siffer = bareSiffer(tekst.replace(/^NO/i, "").replace(/MVA$/i, ""))
+      return /^\d{9}$/.test(siffer) ? siffer : null
+    },
+    orgnrMelding: "skjema.profil.orgnr",
+    // Det siste sifferet er et kontrollsiffer (modulus 11).
+    kontroll: (nummer) => {
+      const rest = 11 - (vektet(nummer, [3, 2, 7, 6, 5, 4, 3, 2]) % 11)
+      const kontroll = rest === 11 ? 0 : rest
+      return kontroll !== 10 && kontroll === Number(nummer[8])
+    },
+    kontrollMelding: "skjema.profil.orgnrKontroll",
+    postnummer: (tekst) => (/^\d{4}$/.test(tekst.replace(/\s/g, "")) ? tekst.replace(/\s/g, "") : null),
+    postnummerMelding: "skjema.profil.postnummer",
+  },
+  SE: {
+    // Riktnummer og abonnentnummer, 7 til 9 siffer etter nullen: 070 123 45 67, 08 123 456.
+    telefon: telefonI("46", /^[1-9]\d{6,8}$/, true),
+    telefonMelding: "skjema.profil.telefonSE",
+    // 10 siffer, som 556036-0793. Momsnummeret (SE556036079301) og tolv siffer med århundre går også.
+    orgnr: (tekst) => {
+      const moms = tekst.trim().match(/^SE\s*(\d{10})\s*01$/i)
+      const siffer = moms ? moms[1] : bareSiffer(tekst.replace(/^SE/i, "")).replace(/^(16|18|19|20)(\d{10})$/, "$2")
+      return /^\d{10}$/.test(siffer) ? `${siffer.slice(0, 6)}-${siffer.slice(6)}` : null
+    },
+    orgnrMelding: "skjema.profil.orgnrSE",
+    kontroll: (nummer) => luhn(nummer.replace("-", "")),
+    kontrollMelding: "skjema.profil.orgnrKontroll",
+    // 5 siffer, skrevet «123 45».
+    postnummer: (tekst) => {
+      const nummer = tekst.replace(/\s/g, "")
+      return /^\d{5}$/.test(nummer) ? `${nummer.slice(0, 3)} ${nummer.slice(3)}` : null
+    },
+    postnummerMelding: "skjema.profil.postnummerSE",
+  },
+  DK: {
+    // 8 siffer, som 12 34 56 78.
+    telefon: telefonI("45", /^\d{8}$/),
+    telefonMelding: "skjema.profil.telefonDK",
+    // CVR-nummeret, 8 siffer. «DK12345678» slik momsnummeret skrives, går også.
+    orgnr: (tekst) => {
+      const siffer = bareSiffer(tekst.replace(/^DK/i, ""))
+      return /^\d{8}$/.test(siffer) ? siffer : null
+    },
+    orgnrMelding: "skjema.profil.orgnrDK",
+    // Den vektede summen av alle åtte sifrene går opp i 11.
+    kontroll: (nummer) => vektet(nummer, [2, 7, 6, 5, 4, 3, 2, 1]) % 11 === 0,
+    kontrollMelding: "skjema.profil.orgnrKontrollDK",
+    postnummer: (tekst) => (/^\d{4}$/.test(tekst.replace(/\s/g, "")) ? tekst.replace(/\s/g, "") : null),
+    postnummerMelding: "skjema.profil.postnummer",
+  },
+}
+
+// Et land vi ikke har regler for ennå, får de norske. Alle bøndene er i Norge, Sverige eller Danmark (docs/norden.md).
+const reglerFor = (land: string | null | undefined) => LANDREGLER[land as keyof typeof LANDREGLER] ?? LANDREGLER.NO
 
 // Utsnittet i den runde rammen, som object-position: «40% 30%».
 const fokus = (tekst: string) => {
@@ -104,40 +188,40 @@ const fokus = (tekst: string) => {
   return deler && Number(deler[1]) <= 100 && Number(deler[2]) <= 100 ? `${deler[1]}% ${deler[2]}%` : null
 }
 
-export const profilSkjema = z.object({
-  navn: paakrevd("Skriv navnet ditt"),
-  sted: paakrevd("Skriv hvor du holder til"),
-  omtale: valgfri(600, "Teksten om deg kan ha opptil 600 tegn"),
-  // Om adressen er vår, kontrolleres i steget. Bildet som allerede er lagret, kan alltid stå.
-  bilde: valgfri(500, "Bildet må lastes opp på nytt"),
-  bilde_fokus: tolket(20, "Utsnittet av bildet er ugyldig", fokus),
-  bilde_zoom: z.number().min(1, "Zoom må være mellom 1 og 4").max(4, "Zoom må være mellom 1 og 4").nullish(),
-  instagram: tolket(
-    200,
-    "Instagram-navnet kan bare ha bokstaver, tall, punktum og understrek",
-    instagramnavn
-  ),
-  facebook: tolket(300, "Lim inn adressen til Facebook-siden, eller skriv navnet på siden", facebook),
-  nettside: tolket(300, "Nettsiden må være en vanlig adresse, som eksempel.no", (tekst) => {
-    const url = nettadresse(tekst)
-    return url ? url.href.replace(/\/$/, "") : null
-  }),
-  epost: tolket(200, "Skriv en gyldig e-postadresse, som post@eksempel.no", (tekst) =>
-    z.email().safeParse(tekst.toLowerCase()).success ? tekst.toLowerCase() : null
-  ),
-  telefon: tolket(30, "Skriv telefonnummeret med 8 siffer, eller med landkode som +47", telefon),
-  firmanavn: valgfri(120, "Firmanavnet kan ha opptil 120 tegn"),
-  orgnr: tolket(30, "Organisasjonsnummeret har 9 siffer", orgnr).refine(
-    (nummer) => !nummer || riktigKontrollsiffer(nummer),
-    "Organisasjonsnummeret stemmer ikke. Se etter feil i sifrene."
-  ),
-  adresse: valgfri(120, "Adressen kan ha opptil 120 tegn"),
-  postnummer: tolket(10, "Postnummeret har 4 siffer", (tekst) => {
-    const nummer = tekst.replace(/\s/g, "")
-    return /^\d{4}$/.test(nummer) ? nummer : null
-  }),
-  poststed: valgfri(60, "Poststedet kan ha opptil 60 tegn"),
-})
+// Skjemaet for profilen til en bonde i landet. Formen er den samme for alle land.
+export const profilSkjemaFor = (land: string | null | undefined) => {
+  const regler = reglerFor(land)
+  return z.object({
+    navn: paakrevd(norsk("skjema.profil.navn")),
+    sted: paakrevd(norsk("skjema.profil.sted")),
+    omtale: valgfri(600, norsk("skjema.profil.omtale")),
+    // Om adressen er vår, kontrolleres i steget. Bildet som allerede er lagret, kan alltid stå.
+    bilde: valgfri(500, norsk("skjema.profil.bilde")),
+    bilde_fokus: tolket(20, norsk("skjema.profil.bildeFokus"), fokus),
+    bilde_zoom: z.number().min(1, norsk("skjema.profil.bildeZoom")).max(4, norsk("skjema.profil.bildeZoom")).nullish(),
+    instagram: tolket(200, norsk("skjema.profil.instagram"), instagramnavn),
+    facebook: tolket(300, norsk("skjema.profil.facebook"), facebook),
+    nettside: tolket(300, norsk("skjema.profil.nettside"), (tekst) => {
+      const url = nettadresse(tekst)
+      return url ? url.href.replace(/\/$/, "") : null
+    }),
+    epost: tolket(200, norsk("skjema.profil.epost"), (tekst) =>
+      z.email().safeParse(tekst.toLowerCase()).success ? tekst.toLowerCase() : null
+    ),
+    telefon: tolket(30, norsk(regler.telefonMelding), regler.telefon),
+    firmanavn: valgfri(120, norsk("skjema.profil.firmanavn")),
+    orgnr: tolket(30, norsk(regler.orgnrMelding), regler.orgnr).refine(
+      (nummer) => !nummer || regler.kontroll(nummer),
+      norsk(regler.kontrollMelding)
+    ),
+    adresse: valgfri(120, norsk("skjema.profil.adresse")),
+    postnummer: tolket(10, norsk(regler.postnummerMelding), regler.postnummer),
+    poststed: valgfri(60, norsk("skjema.profil.poststed")),
+  })
+}
+
+// Formen på profilen, uansett land. Landreglene velges i steget, når landet til bonden er kjent.
+export const profilSkjema = profilSkjemaFor("NO")
 
 const FELT = Object.keys(profilSkjema.shape) as (keyof typeof profilSkjema.shape)[]
 
@@ -156,28 +240,28 @@ const oppdaterBondeStep = createStep(
     const bonder: BondeService = container.resolve(BONDE_MODULE)
     const { data } = await query.graph({
       entity: "customer",
-      fields: ["bonde.id", "bonde.status", ...FELT.map((felt) => `bonde.${felt}`)],
+      fields: ["bonde.id", "bonde.status", "bonde.land", ...FELT.map((felt) => `bonde.${felt}`)],
       filters: { id: kunde_id },
     })
     const bonde = data[0]?.bonde
     if (!bonde) {
-      throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "Kontoen hører ikke til en bonde")
+      throw feil(MedusaError.Types.NOT_ALLOWED, "feil.ikkeBonde")
     }
     if (bonde.status === "avvist") {
-      throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "Søknaden din er avvist, så profilen kan ikke endres")
+      throw feil(MedusaError.Types.NOT_ALLOWED, "feil.profilenAvvist")
     }
     // Meldingene er hele setninger som sier hvilket felt det gjelder, og vises for bonden slik de er.
-    const svar = profilSkjema.safeParse(inn)
+    const svar = profilSkjemaFor(bonde.land).safeParse(inn)
     if (!svar.success) {
-      throw new MedusaError(
+      throw feilAv(
         MedusaError.Types.INVALID_DATA,
-        svar.error.issues.map((feil) => feil.message.replace(/([^.])$/, "$1.")).join(" ")
+        svar.error.issues.map((avvik) => delFra(avvik.message.replace(/([^.])$/, "$1.")))
       )
     }
     const felter = Object.fromEntries(Object.entries(svar.data).filter(([, verdi]) => verdi !== undefined))
     const { bilde } = svar.data
     if (bilde && bilde !== bonde.bilde && !erOpplastet(bilde)) {
-      throw new MedusaError(MedusaError.Types.INVALID_DATA, "Bildet må lastes opp her i butikken.")
+      throw feil(MedusaError.Types.INVALID_DATA, "feil.bildetHer")
     }
     const forrige = Object.fromEntries(Object.keys(felter).map((felt) => [felt, bonde[felt as keyof typeof bonde]]))
     await bonder.updateBondes({ id: bonde.id, ...felter })
@@ -193,5 +277,8 @@ const oppdaterBondeStep = createStep(
 
 // Bonden endrer profilen sin, mens hun søker og etter at hun er godkjent.
 export const oppdaterBondeWorkflow = createWorkflow("oppdater-bonde", function (inn: ProfilInn) {
-  return new WorkflowResponse(oppdaterBondeStep(inn))
+  const id = oppdaterBondeStep(inn)
+  // Kartet: nålen regnes ut på nytt (src/subscribers/kart-bondepunkt.ts).
+  emitEventStep({ eventName: "bonde.profil_lagret", data: transform({ id }, ({ id }) => ({ id })) })
+  return new WorkflowResponse(id)
 })

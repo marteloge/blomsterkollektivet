@@ -1,6 +1,6 @@
-/* BONDENS PROFIL: skjemaet på /bonde/profil og kortet på /bonde (Bondens sider, grønt), og bondens side i butikken
-   på /bonder/<handle> og lenkene hennes på droppsiden (Blåtrykk, burgunder). Fargene kommer fra variablene der
-   siden står, så de samme klassene passer i begge. Klassene har prefikset bp-. */
+/* BONDENS PROFIL: skjemaet på /admin/profil og kortet på /admin (admin, grønt), og lenkene hennes på droppsiden
+   (Blåtrykk, burgunder). Fargene kommer fra variablene der siden står, så de samme klassene passer i begge.
+   Klassene har prefikset bp-. Bondens egen side (/bonde/<handle>) har sitt eget stilark, bondeside.css. */
 
 /* PORTRETTET i en rund ramme. Utsnittet tegnes som i Blåtrykk (.bonde img): fokus er object-position, og zoomen
    forstørrer rundt fokuspunktet. */
@@ -35,35 +35,10 @@
 .bp-kort .lenke { font-size: 15.5px; }
 .bp-mangler { margin-top: 10px; font-size: 15px; color: var(--dus); }
 
-/* LENKENE til Instagram, Facebook og nettsiden, på bondens side og på droppsiden. */
+/* LENKENE til Instagram, Facebook og nettsiden, på droppsiden. */
 .bp-lenker { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .bp-lenker .lenke { overflow-wrap: anywhere; }
 
-/* BONDENS SIDE I BUTIKKEN */
-.bp-bondeside { padding-top: 28px; padding-bottom: 40px; }
-.bp-topp { display: flex; align-items: center; gap: 40px; }
-.bp-topp .bp-portrett { width: 200px; height: 200px; }
-.bp-topp > div { min-width: 0; }
-.bp-topp h1 { font-size: clamp(44px, 7vw, 96px); overflow-wrap: anywhere; }
-.bp-hvem { margin-top: 10px; font-size: clamp(18px, 1.5vw, 21px); color: var(--dus); }
-.bp-omtale { max-width: 620px; margin-top: 18px; }
-.bp-topp .bp-lenker { margin-top: 18px; }
-.bp-droppene { margin-top: 90px; }
-.bp-droppene h2, .bp-selger h2 { font-size: clamp(32px, 4vw, 48px); }
-.bp-droppene > p { margin-top: 18px; color: var(--dus); }
-/* Kortene tones inn av skriptet på forsiden når de rulles fram. Det skriptet er ikke her, så de vises med en gang. */
-.js .bp-bondeside [data-vis] { opacity: 1; transform: none; }
-.bp-selger { margin-top: 90px; }
-.bp-selger dl { display: grid; gap: 8px; max-width: 620px; margin-top: 22px; padding: 22px 26px; border-radius: 24px; background: var(--kort); }
-.bp-selger dl > div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; }
-.bp-selger dt { color: var(--dus); }
-.bp-selger dd { min-width: 0; overflow-wrap: anywhere; }
-
-@media (max-width: 900px) {
-  .bp-topp { flex-direction: column; align-items: flex-start; gap: 22px; }
-  .bp-topp .bp-portrett { width: 150px; height: 150px; }
-  .bp-droppene, .bp-selger { margin-top: 60px; }
-}
 @media (max-width: 640px) {
   .bp-bilde { grid-template-columns: 1fr; }
   .bp-ramme { justify-self: center; }
@@ -72,6 +47,12 @@
 }
 @media (max-width: 480px) {
   .bp-postrad { grid-template-columns: 1fr; }
-  .bp-selger dl { padding: 18px 20px; }
-  .bp-selger dl > div { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* FORESPØRSLER: av og på-valgene i «Forespørsler» (oppdragsskjema.tsx) er piller som står alene på linjen. */
+.bp-bryter { justify-self: start; }
+#foresporsler { margin-top: 48px; }
+
+/* FØLGERNE: «128 følger deg», under navnet. Bare antallet, aldri adressene (docs/folg-og-varsler.md). */
+.bp-folgere { margin: 6px 0 10px; font-size: 15px; color: var(--dus); }
+.bp-folgere b { color: var(--tittelfarge); }

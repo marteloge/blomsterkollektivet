@@ -2,6 +2,7 @@ import { defineRouteConfig } from "@medusajs/admin-sdk"
 import { Button, Container, Heading, Input, StatusBadge, Text, toast } from "@medusajs/ui"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { FormEvent } from "react"
+import { BondeNiva } from "../../components/bonde-niva"
 
 // BØNDER: her godkjenner administrator dem som har søkt om å bli bonde, og styrer hvilke kundekontoer som har
 // tilgang til hver bondes sider i butikken. Bøndene selv er aldri her inne. De bruker butikken.
@@ -140,6 +141,8 @@ function Bondekort({ bonde }: { bonde: Bonde }) {
             : "Ingen"}
         </Text>
       </div>
+
+      {bonde.status === "godkjent" && <BondeNiva bondeId={bonde.id} />}
 
       <div className="flex flex-col gap-y-2">
         <Text size="small" weight="plus">

@@ -216,6 +216,10 @@ main, .slutt { position: relative; z-index: 1; }
 .dropp h2 { font-size: clamp(40px, 4.6vw, 66px); }
 .dropp .bredde > p { max-width: 560px; margin-top: 18px; color: var(--dus); }
 .droppliste { display: grid; gap: 34px; margin-top: 54px; }
+/* ALLE DROPP (/dropp): samme liste som på forsiden, på egen side med brødsmulene over. */
+.alle-dropp { padding-top: 28px; padding-bottom: 100px; }
+.alle-dropp h1 { margin-top: 30px; font-size: clamp(38px, 6.4vw, 80px); }
+.alle-dropp .under { max-width: 560px; margin-top: 18px; }
 /* Hvitt kort uten kant. Det som løfter kortet, er en bred, lav skygge i en varm tone avledet av bunnfargen, så den går i ett med bakgrunnen.
    Blått er forbeholdt tegningene: Marte prøvde blå kant og blå merkelapp og syntes det ble vanskelig sammen med resten. */
 .droppkort { display: grid; grid-template-columns: 1.05fr 1fr; border-radius: 28px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -24px color-mix(in srgb, var(--skygge) 36%, transparent); }
@@ -518,13 +522,21 @@ html[data-brett="full"] .pakkenavn { margin-top: 24px; font-size: 16px; }
   .hode { padding: 18px 20px 0; }
   .logo { font-size: calc(25px * var(--logoskala)); }
   .hode nav { gap: 14px; font-size: 14.5px; }
-  /* Tre lenker og logoen får ikke plass på en smal telefon. «Min side» blir en figur, og logoen krymper med skjermen:
-     den er 8,9 ganger så bred som skriftstørrelsen, og lenkene med luft rundt tar 196 px. Fra 420 px er den 25 px som før. */
+  /* «Min side» blir en figur på smale skjermer, og «Pluggplanter» står også under knappen i toppen. */
   .hode { gap: 12px; }
-  .hode .logo { font-size: min(calc(25px * var(--logoskala)), calc((100vw - 196px) / 8.9)); }
   .hode .minside span { display: none; }
   .hode .minside svg { display: block; }
   .hode nav a:first-child { display: none; } /* lenken står også under knappen i toppen */
+}
+
+/* På en telefon får ikke logoen og fire lenker plass på én linje: lenkene står da på egen linje under logoen,
+   spredt over hele bredden, og logoen beholder størrelsen. */
+@media (max-width: 520px) {
+  .hode { flex-wrap: wrap; row-gap: 10px; }
+  .hode nav { width: 100%; justify-content: space-between; }
+}
+
+@media (max-width: 900px) {
   .midt { place-items: start center; padding: 44px 20px 0; }
   .midt > div { width: 100%; max-width: 440px; }
   .midt h1 { font-size: clamp(36px, 10.5vw, 56px); }
@@ -614,3 +626,5 @@ html[data-brett="full"] .pakkenavn { margin-top: 24px; font-size: 16px; }
 .sum[aria-busy="true"] { opacity: .45; transition: opacity .15s ease .25s; }
 /* Melding når en endring på brettet ikke gikk, for eksempel at det ikke er nok igjen av en sort. */
 .melding { position: fixed; left: 50%; bottom: 24px; z-index: 60; translate: -50% 0; max-width: calc(100vw - 32px); padding: 12px 20px 13px; border-radius: 16px; background: var(--blekk); color: var(--bunn); font-size: 15px; font-weight: 600; line-height: 1.35; text-align: center; }
+.sprakvelger { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 14px; font-size: 14px; }
+.sprakvelger a[aria-current="true"] { color: var(--blekk); font-weight: 700; text-decoration: none; }

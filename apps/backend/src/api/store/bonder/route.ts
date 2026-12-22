@@ -1,8 +1,9 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-import { lesOffentligeBonder } from "../../../lib/bonde"
+import { lesKartbonder } from "../../../lib/kart"
 
 // GET /store/bonder
-// De godkjente bøndene, sortert på merke. Bare det som står på profilen.
+// De godkjente bøndene, sortert på merket: profilen, tittelen og stedet fra siden, tilbudene, det åpne droppet og
+// nålen på kartet (/bonde og «Om oss»). Postnummeret er ikke med, og gateadressen bare når hun viser hele adressen.
 export async function GET(req: MedusaRequest, res: MedusaResponse) {
-  res.json({ bonder: await lesOffentligeBonder(req.scope) })
+  res.json({ bonder: await lesKartbonder(req.scope) })
 }

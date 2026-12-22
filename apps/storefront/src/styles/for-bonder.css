@@ -1,0 +1,93 @@
+/* FOR BØNDER (/for-bonder), fra design/blaatrykk/for-bonder.css. Ligger oppå blaatrykk.css. Butikkens farger, uten
+   tegningene. Prisene bruker kortene og tabellen fra abonnement.css; her står bare plasseringen av dem. */
+
+.forbonder { --luft: clamp(90px, 10vw, 140px); padding-bottom: 20px; }
+.forbonder h2 { font-size: clamp(40px, 4.6vw, 64px); }
+.forbonder .under { max-width: 620px; margin-top: 16px; color: var(--dus); }
+.forbonder .knapp.kontur { background: none; color: var(--knapp); }
+.forbonder .knapp.kontur:hover { background: var(--knapp); color: var(--bunn); }
+.forbonder .kommer { display: inline-block; padding: 3px 9px; border: 1.5px dashed var(--dus); border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--dus); vertical-align: middle; }
+
+/* TOPPEN: teksten til venstre, tre bondesider i vifte til høyre. Uten godkjente bønder står teksten alene. */
+.fbtopp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 4vw; align-items: center; padding-top: 60px; }
+.fbtopp[data-uten-vifte] { grid-template-columns: minmax(0, 1fr); }
+.fbover { font-size: 15px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--tittelfarge); }
+.fbtekst h1 { margin-top: 18px; font-size: clamp(46px, 6.4vw, 100px); line-height: .95; text-wrap: balance; }
+.fbingress { max-width: 520px; margin-top: 24px; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.55; }
+.fbknapper { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.fbfakta { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 28px; font-size: 15px; color: var(--dus); }
+.fbfakta b { color: var(--blekk); }
+
+/* Rammene: bondesiden i full bredde (1440 × 900), skalert ned. */
+.forvifte { position: relative; aspect-ratio: 1 / .95; }
+.skjerm { --s: .29; position: absolute; margin: 0; width: calc(1440px * var(--s)); }
+.skjerminni { width: 100%; height: calc(900px * var(--s)); border-radius: 14px; overflow: hidden; background: var(--kort); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--skygge) 90%, transparent), 0 0 0 1px color-mix(in srgb, var(--blekk) 8%, transparent); }
+.skjerm iframe { width: 1440px; height: 900px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
+.skjerm figcaption { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--dus); text-align: center; }
+.s1 { left: 0; top: 0; rotate: -4deg; }
+.s2 { right: 0; top: 26%; rotate: 3deg; }
+.s3 { left: 6%; bottom: 0; rotate: -1deg; z-index: 1; }
+
+/* DELENE */
+.fbdel { padding-top: var(--luft); }
+.fbkort { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+.fbkort li { padding: 28px 28px 30px; border-radius: 24px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -28px color-mix(in srgb, var(--skygge) 36%, transparent); }
+.fbkort .ikon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--flate); color: var(--tittelfarge); }
+.fbkort svg { width: 24px; height: 24px; }
+.fbkort h3 { margin-top: 18px; font-size: 26px; }
+.fbkort p { margin-top: 10px; font-size: 15.5px; line-height: 1.55; color: var(--dus); }
+
+/* LETT Å HOLDE VED LIKE: teksten til venstre, en bondeside på mobil (390 × 844) til høyre. */
+.fbbak { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5vw; align-items: center; padding-top: var(--luft); }
+.fbbak[data-uten-bilde] { grid-template-columns: minmax(0, 1fr); }
+.bakbilde { --s: .7; margin: 0; width: calc(390px * var(--s)); justify-self: end; }
+.bakbilde .skjerminni { height: calc(844px * var(--s)); border-radius: 26px; }
+.bakbilde iframe { width: 390px; height: 844px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
+
+/* STEGENE */
+.steg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 44px; counter-reset: steg; }
+.steg li { counter-increment: steg; padding-top: 18px; border-top: 2px solid var(--tittelfarge); }
+.steg li::before { content: counter(steg); display: block; font: 400 52px/1 var(--serif); color: var(--tittelfarge); }
+.steg b { display: block; margin-top: 12px; font-size: 18px; }
+.steg span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--dus); }
+
+/* PRIS: kortene og tabellene fra abonnement.css. */
+.priser { margin-top: 40px; }
+.priser .abo-kort { margin-top: 0; gap: 20px; }
+.sammen { max-width: 980px; margin-top: 40px; }
+.sammen h3 { font: 700 15px var(--sans); color: var(--dus); }
+
+/* KOMMER */
+.kommerliste { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 36px; }
+.kommerliste li { display: grid; gap: 10px; justify-items: start; align-content: start; padding: 12px 12px 16px; border: 1.5px dashed var(--linje); border-radius: 20px; }
+.kommerliste img { width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; object-fit: cover; filter: saturate(.75); opacity: .9; }
+.kommerliste b { font-size: 16px; line-height: 1.3; }
+
+/* SPØRSMÅL */
+.fbsporsmal { display: grid; grid-template-columns: 1fr 1.6fr; gap: 6vw; }
+.fbsporsmal details { border-bottom: 1px solid var(--linje); }
+.fbsporsmal details:first-child { border-top: 1px solid var(--linje); }
+.fbsporsmal summary { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; font-size: 18px; font-weight: 600; cursor: pointer; list-style: none; }
+.fbsporsmal summary::-webkit-details-marker { display: none; }
+.fbsporsmal summary::after { content: "+"; font-size: 24px; line-height: 1; transition: rotate .25s ease; }
+.fbsporsmal details[open] summary::after { rotate: 45deg; }
+.fbsporsmal details p { max-width: 620px; padding-bottom: 22px; color: var(--dus); }
+
+.fbslutt { display: grid; justify-items: center; gap: 26px; padding-top: var(--luft); text-align: center; }
+
+@media (max-width: 1100px) {
+  .fbkort { grid-template-columns: 1fr 1fr; }
+  .kommerliste { grid-template-columns: repeat(3, 1fr); }
+  .steg { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .forbonder { --luft: 76px; }
+  .fbtopp { grid-template-columns: 1fr; padding-top: 30px; }
+  .forvifte { margin-top: 20px; }
+  .skjerm { --s: .19; }
+  .s1 { left: 0; } .s2 { right: 0; } .s3 { left: 18%; }
+  .fbkort, .steg { grid-template-columns: 1fr; }
+  .fbbak, .fbsporsmal { grid-template-columns: 1fr; gap: 30px; }
+  .bakbilde { --s: .62; justify-self: center; }
+  .kommerliste { grid-template-columns: 1fr 1fr; }
+}
