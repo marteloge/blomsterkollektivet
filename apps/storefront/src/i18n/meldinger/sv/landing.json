@@ -1,0 +1,25 @@
+{
+  "hopp": "Hoppa till kapitlen",
+  "velger": {
+    "etikett": "Vem är sidan för?",
+    "hage": "<l>För dig med </l>trädgård",
+    "bonde": "<l>För </l>blomsterodlare",
+    "bondeKort": "<l>För </l>odlare"
+  },
+  "topp": {
+    "hage": {
+      "tittel": "Plantor och blommor från lokala blomsterodlare",
+      "tekst": "En gemensam webbutik där blomsterodlare säljer pluggplantor och blommor till trädgårdar, stora som små.",
+      "knapp": "Se vad du kan plantera",
+      "knappApent": "Se vad du kan beställa"
+    },
+    "bonde": {
+      "tittel": "Mer tid till blommorna",
+      "tekst": "Blommor tar tid. Webbutik och hemsida ska inte ta resten. Här säljer du under ditt eget namn, där blomsterfolk letar.",
+      "knapp": "Se vad du får"
+    }
+  },
+  "kapitler": {
+    "etikett": "Kapitel"
+  }
+}

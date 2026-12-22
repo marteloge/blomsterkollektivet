@@ -1,0 +1,25 @@
+{
+  "hopp": "Skip to the chapters",
+  "velger": {
+    "etikett": "Who is the page for?",
+    "hage": "<l>For your </l>garden",
+    "bonde": "<l>For </l>flower farmers",
+    "bondeKort": "<l>For </l>growers"
+  },
+  "topp": {
+    "hage": {
+      "tittel": "Plants and flowers from local flower farmers",
+      "tekst": "A shared online shop where flower farmers sell plug plants and flowers for gardens big and small.",
+      "knapp": "See what you can plant",
+      "knappApent": "See what you can order"
+    },
+    "bonde": {
+      "tittel": "More time for the flowers",
+      "tekst": "Flowers take time. A web shop and a website should not take the rest. Here you sell under your own name, where flower people look.",
+      "knapp": "See what you get"
+    }
+  },
+  "kapitler": {
+    "etikett": "Chapters"
+  }
+}

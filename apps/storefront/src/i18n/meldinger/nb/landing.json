@@ -1,0 +1,25 @@
+{
+  "hopp": "Hopp til kapitlene",
+  "velger": {
+    "etikett": "Hvem er siden for?",
+    "hage": "<l>For deg med </l>hage",
+    "bonde": "<l>For </l>blomsterbønder",
+    "bondeKort": "<l>For </l>bønder"
+  },
+  "topp": {
+    "hage": {
+      "tittel": "Planter og blomster fra lokale blomsterbønder",
+      "tekst": "En felles nettbutikk der blomsterbønder selger pluggplanter og blomster til hager i hele Norge, store som små.",
+      "knapp": "Se hva du kan plante",
+      "knappApent": "Se hva du kan bestille"
+    },
+    "bonde": {
+      "tittel": "Mer tid til blomstene",
+      "tekst": "Blomster tar tid. Nettbutikk og nettside skal ikke ta resten. Her selger du under ditt eget navn, der blomsterfolk leter.",
+      "knapp": "Se hva du får"
+    }
+  },
+  "kapitler": {
+    "etikett": "Kapitler"
+  }
+}

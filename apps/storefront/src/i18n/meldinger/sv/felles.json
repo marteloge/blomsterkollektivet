@@ -6,11 +6,13 @@
     "beskrivelse": "En gemensam webbutik där blomsterodlare säljer pluggplantor och blommor till trädgårdar i hela Norden."
   },
   "hode": {
-    "pluggplanter": "Pluggplantor",
     "dropp": "Drops",
     "planter": "Växter",
+    "bonder": "Odlare",
+    "forBonder": "För odlare",
     "minSide": "Mina sidor",
-    "bonder": "Odlare"
+    "meny": "Meny",
+    "hovedmeny": "Huvudmeny"
   },
   "kommer": {
     "plugg": {

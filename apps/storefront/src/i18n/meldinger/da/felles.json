@@ -6,11 +6,13 @@
     "beskrivelse": "En fælles webshop, hvor blomsteravlere sælger plugplanter og blomster til haver i hele Norden."
   },
   "hode": {
-    "pluggplanter": "Plugplanter",
     "dropp": "Drops",
     "planter": "Planter",
+    "bonder": "Avlere",
+    "forBonder": "For avlere",
     "minSide": "Min side",
-    "bonder": "Avlere"
+    "meny": "Menu",
+    "hovedmeny": "Hovedmenu"
   },
   "kommer": {
     "plugg": {
