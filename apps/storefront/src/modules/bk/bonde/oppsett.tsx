@@ -2,10 +2,10 @@
 
 import { lagreUtkast, sendTilGodkjenning } from "@lib/bk/bonde"
 import { Sortforslag, Utkast, Valgbarart } from "@lib/bk/typer"
-import { flere } from "@modules/bk/felles/format"
+import { useTranslations } from "next-intl"
 import { ChangeEvent, FormEvent, useState, useTransition } from "react"
 import { Kryss, Linje, Portrett, Sortnavn, Tall } from "./felter"
-import { BILDETYPER, lastOppBilde } from "./last-opp-bilde"
+import { BILDETYPER, lastOppBilde, useBildefeil } from "./last-opp-bilde"
 import Sortvelger, { Sortvalg } from "./sortvelger"
 
 // OPPSETTET: bonden redigerer hele utkastet her i nettleseren og lagrer alt samlet. Medusa kontrollerer det som lagres.
@@ -40,6 +40,7 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
   const [lagret, settLagret] = useState(() => JSON.stringify(start))
   const [melding, settMelding] = useState<{ feil: string } | { ok: string } | null>(null)
   const [venter, startVent] = useTransition()
+  const t = useTranslations("admin")
 
   const ferdig: Utkast = { ...utkast, tagger: liste(tagger), levering: liste(levering) }
   const endret = JSON.stringify(ferdig) !== lagret
@@ -141,19 +142,19 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
   return (
     <form className="bonde-oppsett" onSubmit={lagreKnapp}>
       <section>
-        <h2>Om droppet</h2>
+        <h2>{t("oppsett.omDroppet")}</h2>
         <div className="bonde-felter">
-          <Linje tittel="Navn på droppet">
+          <Linje tittel={t("oppsett.navn")}>
             <input value={utkast.navn} maxLength={60} onChange={(e) => endre("navn", e.target.value)} />
           </Linje>
-          <Linje tittel="Kort tekst om droppet" hjelp="Én eller to setninger som står under navnet.">
+          <Linje tittel={t("oppsett.ingress")} hjelp={t("oppsett.ingressHjelp")}>
             <textarea rows={3} value={utkast.ingress} maxLength={400} onChange={(e) => endre("ingress", e.target.value)} />
           </Linje>
           <div className="konto-rad">
-            <Linje tittel="Sendes" hjelp="Med ord, for eksempel April 2027.">
+            <Linje tittel={t("oppsett.sendes")} hjelp={t("oppsett.sendesHjelp")}>
               <input value={utkast.sendes} maxLength={60} onChange={(e) => endre("sendes", e.target.value)} />
             </Linje>
-            <Linje tittel="Bestillingsfrist" hjelp="Siste dag kundene kan bestille.">
+            <Linje tittel={t("oppsett.frist")} hjelp={t("oppsett.fristHjelp")}>
               <input
                 type="date"
                 value={utkast.frist ?? ""}
@@ -162,51 +163,48 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
             </Linje>
           </div>
           <div className="konto-rad">
-            <Linje
-              tittel="Salgsenhet"
-              hjelp="Hvor mange plugger av samme sort som selges sammen. Med 3 kjøper kunden 3, 6 eller 9 plugger av en sort."
-            >
+            <Linje tittel={t("oppsett.enhet")} hjelp={t("oppsett.enhetHjelp")}>
               <Tall verdi={utkast.enhet} min={1} hele endre={(tall) => endre("enhet", tall)} />
             </Linje>
-            <Linje tittel="Frakt i kroner" hjelp="Per bestilling, med mva.">
+            <Linje tittel={t("oppsett.frakt")} hjelp={t("oppsett.fraktHjelp")}>
               <Tall verdi={utkast.frakt} min={0} endre={(tall) => endre("frakt", tall)} />
             </Linje>
           </div>
-          <Linje tittel="Merkelapper" hjelp="Skill dem med komma, for eksempel Ettårige, Snittblomster.">
+          <Linje tittel={t("oppsett.merkelapper")} hjelp={t("oppsett.merkelapperHjelp")}>
             <input value={tagger} onChange={(e) => settTagger(e.target.value)} />
           </Linje>
-          <Linje tittel="Levering" hjelp="Skill dem med komma, for eksempel Sendes i Norge.">
+          <Linje tittel={t("oppsett.levering")} hjelp={t("oppsett.leveringHjelp")}>
             <input value={levering} onChange={(e) => settLevering(e.target.value)} />
           </Linje>
         </div>
       </section>
 
       <section>
-        <h2>Bildet i toppen</h2>
+        <h2>{t("oppsett.toppbilde")}</h2>
         <Toppbilde toppbilde={utkast.toppbilde} endre={(bilde) => endre("toppbilde", bilde)} />
       </section>
 
       <section>
-        <h2>Sortene</h2>
+        <h2>{t("oppsett.sortene")}</h2>
         <Sortvelger
           valgt={new Set(utkast.varer.map(nokkelFor))}
           leggTil={leggTil}
           forslag={forslag}
           arter={arter}
         />
-        <p className="bonde-undertittel">Sortene i droppet</p>
+        <p className="bonde-undertittel">{t("oppsett.sorteneIDroppet")}</p>
         {utkast.varer.length === 0 ? (
-          <p>Ingen sorter er valgt ennå.</p>
+          <p>{t("oppsett.ingenValgt")}</p>
         ) : (
           <>
             {/* Én linje per sort, så en lang liste er til å se over. Overskriftene står én gang, over kolonnene.
                 På en smal skjerm står de ved hvert felt i stedet. */}
             <div className="bonde-varer">
               <div className="bonde-varehode" aria-hidden="true">
-                <span>Sort</span>
-                <span>Pris per plugg, kr</span>
-                <span>Plugger du har</span>
-                <span>Rabatt</span>
+                <span>{t("oppsett.sort")}</span>
+                <span>{t("oppsett.prisPerPlugg")}</span>
+                <span>{t("oppsett.pluggerDuHar")}</span>
+                <span>{t("oppsett.rabatt")}</span>
               </div>
               <ul>
                 {utkast.varer.map((vare, i) => {
@@ -219,21 +217,21 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
                         <Sortnavn navn={navn} venter={info?.venter ?? false} avvist={info?.avvist} />
                       </div>
                       <label className="bonde-celle">
-                        <span>Pris per plugg, kr</span>
+                        <span>{t("oppsett.prisPerPlugg")}</span>
                         <Tall
                           verdi={vare.pris}
                           min={0}
-                          aria-label={`Pris per plugg for ${navn}, i kroner`}
+                          aria-label={t("oppsett.prisFor", { navn })}
                           endre={(tall) => endreVare(i, { pris: tall })}
                         />
                       </label>
                       <label className="bonde-celle">
-                        <span>Plugger du har</span>
+                        <span>{t("oppsett.pluggerDuHar")}</span>
                         <Tall
                           verdi={vare.antall}
                           min={0}
                           hele
-                          aria-label={`Plugger du har av ${navn}`}
+                          aria-label={t("oppsett.pluggerAv", { navn })}
                           endre={(tall) => endreVare(i, { antall: tall })}
                         />
                       </label>
@@ -241,10 +239,10 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
                         <input
                           type="checkbox"
                           checked={vare.med_i_rabatt}
-                          aria-label={`${navn} er med i rabatten`}
+                          aria-label={t("oppsett.medIRabattFor", { navn })}
                           onChange={(e) => endreVare(i, { med_i_rabatt: e.target.checked })}
                         />
-                        <span>Med i rabatten</span>
+                        <span>{t("oppsett.medIRabatt")}</span>
                       </label>
                       <Kryss hva={navn} trykk={() => taBort(i)} />
                     </li>
@@ -253,25 +251,22 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
               </ul>
             </div>
             <p className="bonde-sum">
-              {flere(utkast.varer.length, "sort", "sorter")},{" "}
-              {flere(
-                utkast.varer.reduce((sum, vare) => sum + vare.antall, 0),
-                "plugg",
-                "plugger"
-              )}{" "}
-              til sammen.
+              {t("oppsett.sum", {
+                sorter: t("enheter.sorter", { antall: utkast.varer.length }),
+                plugger: t("enheter.plugger", { antall: utkast.varer.reduce((sum, vare) => sum + vare.antall, 0) }),
+              })}
             </p>
           </>
         )}
       </section>
 
       <section>
-        <h2>Rabatt</h2>
-        <p>Rabatten gjelder sortene som er med i rabatten, regnet etter hvor mange plugger kunden kjøper.</p>
+        <h2>{t("oppsett.rabatt")}</h2>
+        <p>{t("oppsett.rabattTekst")}</p>
         <ul className="bonde-sorter">
           {utkast.rabattrinn.map((trinn, i) => (
             <li key={i} className="bonde-kort bonde-trinn">
-              <Linje tittel="Fra antall plugger">
+              <Linje tittel={t("oppsett.fraAntall")}>
                 <Tall
                   verdi={trinn.fra}
                   min={1}
@@ -284,7 +279,7 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
                   }
                 />
               </Linje>
-              <Linje tittel="Prosent">
+              <Linje tittel={t("oppsett.prosent")}>
                 <Tall
                   verdi={trinn.prosent}
                   min={1}
@@ -302,7 +297,7 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
                 className="bonde-tekstknapp"
                 onClick={() => endre("rabattrinn", utkast.rabattrinn.filter((_, j) => j !== i))}
               >
-                Ta bort
+                {t("oppsett.taBort")}
               </button>
             </li>
           ))}
@@ -312,25 +307,25 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
           className="knapp konto-kontur"
           onClick={() => endre("rabattrinn", [...utkast.rabattrinn, { fra: 0, prosent: 0 }])}
         >
-          Legg til rabatt
+          {t("oppsett.leggTilRabatt")}
         </button>
       </section>
 
       <section>
-        <h2>Ferdige pakker</h2>
+        <h2>{t("oppsett.pakker")}</h2>
         <ul className="bonde-sorter">
           {utkast.pakker.map((pakke, i) => (
             <li key={i} className="bonde-kort">
               <div className="bonde-felter">
                 <div className="konto-rad">
-                  <Linje tittel="Navn på pakken">
+                  <Linje tittel={t("oppsett.pakkenavn")}>
                     <input value={pakke.navn} maxLength={60} onChange={(e) => endrePakke(i, { navn: e.target.value })} />
                   </Linje>
-                  <Linje tittel="Pris i kroner">
+                  <Linje tittel={t("oppsett.pakkepris")}>
                     <Tall verdi={pakke.pris} min={0} endre={(tall) => endrePakke(i, { pris: tall })} />
                   </Linje>
                 </div>
-                <Linje tittel="Tekst">
+                <Linje tittel={t("oppsett.pakketekst")}>
                   <textarea
                     rows={2}
                     value={pakke.tekst}
@@ -339,10 +334,10 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
                   />
                 </Linje>
                 {utkast.varer.length === 0 ? (
-                  <p>Legg til sorter først, så kan du sette sammen pakken.</p>
+                  <p>{t("oppsett.sorterForst")}</p>
                 ) : (
                   <fieldset className="bonde-innhold">
-                    <legend>Plugger av hver sort. 0 betyr at sorten ikke er med.</legend>
+                    <legend>{t("oppsett.pakkeinnhold")}</legend>
                     {utkast.varer.map((vare) => (
                       <Linje key={nokkelFor(vare)} tittel={sorter[nokkelFor(vare)]?.navn ?? vare.sort} rad>
                         <Tall
@@ -357,19 +352,16 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
                 )}
                 <div className="bonde-radvalg">
                   <span>
-                    {flere(
-                      pakke.innhold.reduce((sum, d) => sum + d.antall, 0),
-                      "plugg",
-                      "plugger"
-                    )}{" "}
-                    til sammen
+                    {t("oppsett.tilSammen", {
+                      plugger: t("enheter.plugger", { antall: pakke.innhold.reduce((sum, d) => sum + d.antall, 0) }),
+                    })}
                   </span>
                   <button
                     type="button"
                     className="bonde-tekstknapp"
                     onClick={() => endre("pakker", utkast.pakker.filter((_, j) => j !== i))}
                   >
-                    Ta bort pakken
+                    {t("oppsett.taBortPakken")}
                   </button>
                 </div>
               </div>
@@ -381,7 +373,7 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
           className="knapp konto-kontur"
           onClick={() => endre("pakker", [...utkast.pakker, { navn: "", tekst: "", pris: 0, innhold: [] }])}
         >
-          Legg til pakke
+          {t("oppsett.leggTilPakke")}
         </button>
       </section>
 
@@ -396,27 +388,18 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
             {melding.ok}
           </p>
         )}
-        {endret && <p className="bonde-ulagret">Du har endringer som ikke er lagret.</p>}
-        {venterPaSorter && (
-          <p>
-            Noen av sortene venter på godkjenning i plantebiblioteket. Du kan sende droppet til godkjenning, men det kan
-            ikke legges ut før sortene er godkjent.
-          </p>
-        )}
-        {harAvvistSort && (
-          <p>
-            Minst én av sortene er ikke godkjent i plantebiblioteket. Ta den bort, ellers kan droppet ikke legges ut.
-          </p>
-        )}
+        {endret && <p className="bonde-ulagret">{t("ulagret")}</p>}
+        {venterPaSorter && <p>{t("oppsett.sorterVenter")}</p>}
+        {harAvvistSort && <p>{t("oppsett.sortAvvist")}</p>}
         <div className="bonde-knapper">
           <button className="knapp konto-kontur" disabled={venter}>
-            Lagre utkast
+            {t("oppsett.lagre")}
           </button>
           <button type="button" className="knapp konto-kontur" disabled={venter} onClick={forhandsvis}>
-            Se forhåndsvisning
+            {t("oppsett.forhandsvisning")}
           </button>
           <button type="button" className="knapp" disabled={venter} onClick={sendInn}>
-            Send til godkjenning
+            {t("oppsett.send")}
           </button>
         </div>
       </section>
@@ -424,9 +407,12 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
   )
 }
 
-function Toppbilde(props: { toppbilde: Utkast["toppbilde"]; endre: (bilde: Utkast["toppbilde"]) => void }) {
+// Bildet i toppen av droppet. Brukes også når bonden endrer et dropp som er lagt ut (droppendring.tsx).
+export function Toppbilde(props: { toppbilde: Utkast["toppbilde"]; endre: (bilde: Utkast["toppbilde"]) => void }) {
   const [feil, settFeil] = useState<string | null>(null)
   const [laster, startLast] = useTransition()
+  const t = useTranslations("admin")
+  const bildefeil = useBildefeil()
 
   const velg = (e: ChangeEvent<HTMLInputElement>) => {
     const fil = e.target.files?.[0]
@@ -436,7 +422,7 @@ function Toppbilde(props: { toppbilde: Utkast["toppbilde"]; endre: (bilde: Utkas
     }
     settFeil(null)
     startLast(async () => {
-      const svar = await lastOppBilde(fil)
+      const svar = await lastOppBilde(fil, bildefeil)
       if ("feil" in svar) {
         settFeil(svar.feil)
       } else {
@@ -452,15 +438,15 @@ function Toppbilde(props: { toppbilde: Utkast["toppbilde"]; endre: (bilde: Utkas
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={props.toppbilde.url}
-            alt="Bildet i toppen av droppet"
+            alt={t("oppsett.toppbildeAlt")}
             style={props.toppbilde.speilet ? { transform: "scaleX(-1)" } : undefined}
           />
         </figure>
       )}
-      <Linje tittel={props.toppbilde ? "Bytt bildet" : "Velg et bilde"} hjelp="Jpeg, png eller webp, høyst 8 MB.">
+      <Linje tittel={props.toppbilde ? t("bilde.bytt") : t("bilde.velg")} hjelp={t("bilde.hjelp")}>
         <input type="file" accept={BILDETYPER.join(",")} disabled={laster} onChange={velg} />
       </Linje>
-      {laster && <p role="status">Laster opp bildet.</p>}
+      {laster && <p role="status">{t("bilde.laster")}</p>}
       {feil && (
         <p className="konto-feil" role="alert">
           {feil}
@@ -474,10 +460,10 @@ function Toppbilde(props: { toppbilde: Utkast["toppbilde"]; endre: (bilde: Utkas
               checked={props.toppbilde.speilet}
               onChange={(e) => props.toppbilde && props.endre({ ...props.toppbilde, speilet: e.target.checked })}
             />
-            Speilvend bildet
+            {t("oppsett.speilvend")}
           </label>
           <button type="button" className="bonde-tekstknapp" onClick={() => props.endre(null)}>
-            Fjern bildet
+            {t("bilde.fjern")}
           </button>
         </div>
       )}

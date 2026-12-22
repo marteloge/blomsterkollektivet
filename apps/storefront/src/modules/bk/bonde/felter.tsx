@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { InputHTMLAttributes, ReactNode, useState } from "react"
 
 // Feltene som går igjen i søknaden, oppsettet og forslagene til plantebiblioteket.
@@ -49,11 +50,12 @@ export function Tall({
 
 // «pynt» er for bilder som står ved siden av navnet på en knapp. Da sier navnet alt, og bildet leses ikke opp.
 export function Portrett({ url, navn, pynt = false }: { url: string | null; navn: string; pynt?: boolean }) {
+  const t = useTranslations("admin.felter")
   return (
     <span className="bonde-portrett">
       {url && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt={pynt ? "" : `Blomsterhodet til ${navn}`} loading="lazy" />
+        <img src={url} alt={pynt ? "" : t("portrett", { navn })} loading="lazy" />
       )}
     </span>
   )
@@ -61,8 +63,9 @@ export function Portrett({ url, navn, pynt = false }: { url: string | null; navn
 
 // Krysset som tar noe bort fra en liste. «hva» er det som tas bort, for dem som ikke ser hvilken rad krysset står i.
 export function Kryss({ hva, trykk }: { hva: string; trykk: () => void }) {
+  const t = useTranslations("admin.felter")
   return (
-    <button type="button" className="bonde-kryss" aria-label={`Ta bort ${hva}`} title="Ta bort" onClick={trykk}>
+    <button type="button" className="bonde-kryss" aria-label={t("taBortHva", { hva })} title={t("taBort")} onClick={trykk}>
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
         <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
       </svg>
@@ -75,12 +78,13 @@ export function Kryss({ hva, trykk }: { hva: string; trykk: () => void }) {
 // «under» er en linje til, for eksempel arten sorten hører til.
 export function Sortnavn(props: { navn: string; venter: boolean; avvist?: boolean; under?: string }) {
   const { navn, venter, avvist, under } = props
+  const t = useTranslations("admin.felter")
   return (
     <span className="bonde-treffnavn">
       <strong>{navn}</strong>
       {under && <small className="bonde-under">{under}</small>}
-      {venter && <small className="bonde-venter">Venter på godkjenning</small>}
-      {avvist && <small className="bonde-venter">Ikke godkjent. Ta den bort.</small>}
+      {venter && <small className="bonde-venter">{t("venter")}</small>}
+      {avvist && <small className="bonde-venter">{t("avvist")}</small>}
     </span>
   )
 }

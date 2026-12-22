@@ -17,8 +17,8 @@ export async function GET(req: NextRequest) {
   )
   const redirectStatus = searchParams.get("redirect_status")
 
-  // Without a country code the middleware resolves the customer's region and
-  // prefixes it; either way every redirect below stays on this origin.
+  // Every redirect below stays on this origin. The middleware that added a
+  // missing country code is gone with the rest of the starter (see ../../layout.tsx).
   const prefix = countryCode ? `/${countryCode}` : ""
   const rejected = () =>
     NextResponse.redirect(`${origin}${prefix}/cart?error=payment_failed`)

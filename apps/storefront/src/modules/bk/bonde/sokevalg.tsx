@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { KeyboardEvent, useEffect, useId, useState } from "react"
 
 // ET VALG MED SØK: et tekstfelt som viser valgene som passer mens hun skriver (Marte 2026-12-20). Brukes der listen
@@ -42,6 +43,7 @@ const enkel = (tekst: string) =>
 
 export default function Sokevalg({ tittel, hjelp, plassholder, form, valg, annet, verdi, velg }: Props) {
   const id = useId()
+  const t = useTranslations("admin.sokevalg")
   const [tekst, settTekst] = useState(() => valg.find((v) => v.verdi === verdi)?.tekst ?? "")
   const [apen, settApen] = useState(false)
   const [aktiv, settAktiv] = useState(0)
@@ -157,7 +159,7 @@ export default function Sokevalg({ tittel, hjelp, plassholder, form, valg, annet
               {v.under && <small>{v.under}</small>}
             </li>
           ))}
-          {treff.length > MAKS && <li className="bonde-sokevalgmer">Skriv mer for å se flere.</li>}
+          {treff.length > MAKS && <li className="bonde-sokevalgmer">{t("skrivMer")}</li>}
         </ul>
       )}
       {hjelp && <small>{hjelp}</small>}

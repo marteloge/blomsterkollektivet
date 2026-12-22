@@ -1,8 +1,8 @@
 "use client"
 
-import { sokOmDropp } from "@lib/bk/bonde"
-import { Sortforslag, Valgbarart } from "@lib/bk/typer"
-import { flere } from "@modules/bk/felles/format"
+import { rettSoknad, sokOmDropp } from "@lib/bk/bonde"
+import { Droppsoknad, Sortforslag, Valgbarart } from "@lib/bk/typer"
+import { useTranslations } from "next-intl"
 import { FormEvent, useState, useTransition } from "react"
 import { Kryss, Linje, Portrett, Sortnavn, Tall } from "./felter"
 import Sortvelger, { Sortvalg } from "./sortvelger"
@@ -10,21 +10,43 @@ import Sortvelger, { Sortvalg } from "./sortvelger"
 // SØKNADEN OM ET DROPP: navnet, når det sendes, sortene med omtrent hvor mange plugger hun har av hver, og planen
 // for pris, sending og pakking med egne ord (Marte 2026-12-20). Det er det administrator trenger for å svare.
 // Sortene velges i nettleseren, så skjemaet sendes som et objekt og ikke som skjemadata.
+// Med «rett» er det en søknad administrator har bedt henne rette: skjemaet starter med det hun skrev, og sendes
+// på nytt i stedet for som en ny søknad. «sorter» har navn og bilde til sortene i den.
 
 const nokkelFor = (del: { art: string; sort: string }) => `${del.art}/${del.sort}`
 
 type Valgt = Sortvalg & { antall: number }
 
-export default function Soknadsskjema(props: { forslag: Sortforslag[]; arter: Valgbarart[] }) {
-  const [navn, settNavn] = useState("")
-  const [sendes, settSendes] = useState("")
-  const [prising, settPrising] = useState("")
-  const [sending, settSending] = useState("")
-  const [pakking, settPakking] = useState("")
-  const [innhold, settInnhold] = useState("")
-  const [sorter, settSorter] = useState<Valgt[]>([])
+type Props = {
+  forslag: Sortforslag[]
+  arter: Valgbarart[]
+  rett?: { soknad: Droppsoknad; sorter: Record<string, { navn: string; portrett: string | null; venter: boolean }> }
+}
+
+export default function Soknadsskjema(props: Props) {
+  const start = props.rett?.soknad
+  const [navn, settNavn] = useState(start?.navn ?? "")
+  const [sendes, settSendes] = useState(start?.sendes ?? "")
+  const [prising, settPrising] = useState(start?.prising ?? "")
+  const [sending, settSending] = useState(start?.sending ?? "")
+  const [pakking, settPakking] = useState(start?.pakking ?? "")
+  const [innhold, settInnhold] = useState(start?.innhold ?? "")
+  const [sorter, settSorter] = useState<Valgt[]>(() =>
+    (start?.sorter ?? []).map((del) => {
+      const info = props.rett?.sorter[nokkelFor(del)]
+      return {
+        art: del.art,
+        sort: del.sort,
+        antall: del.antall,
+        navn: info?.navn ?? del.sort,
+        bilde: info?.portrett ?? null,
+        venter: info?.venter ?? false,
+      }
+    })
+  )
   const [feil, settFeil] = useState<string | null>(null)
   const [venter, startVent] = useTransition()
+  const t = useTranslations("admin")
 
   // Funksjonsformen, fordi flere sorter kan legges til i ett trykk, og et nytt forslag legges til rett etter at
   // skjemaet for det er lukket. Antallet starter på 0: hun fyller det ut om hun vet det.
@@ -40,13 +62,13 @@ export default function Soknadsskjema(props: { forslag: Sortforslag[]; arter: Va
   const send = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (sorter.length === 0 && !innhold.trim()) {
-      settFeil("Velg minst én sort, eller skriv hva droppet skal inneholde nederst i skjemaet.")
+      settFeil(t("soknadsskjema.minstEnSort"))
       return
     }
     settFeil(null)
     startVent(async () => {
       // Går det bra, sender handlingen henne videre til søknaden, og det kommer ikke noe svar hit.
-      const svar = await sokOmDropp({
+      const innsending = {
         navn,
         sendes,
         prising,
@@ -54,7 +76,8 @@ export default function Soknadsskjema(props: { forslag: Sortforslag[]; arter: Va
         pakking,
         innhold,
         sorter: sorter.map(({ art, sort, antall }) => ({ art, sort, antall })),
-      })
+      }
+      const svar = props.rett ? await rettSoknad(props.rett.soknad.id, innsending) : await sokOmDropp(innsending)
       if (svar && "feil" in svar) {
         settFeil(svar.feil)
       }
@@ -64,37 +87,35 @@ export default function Soknadsskjema(props: { forslag: Sortforslag[]; arter: Va
   return (
     <form className="konto-skjema bonde-soknad" onSubmit={send}>
       <div className="bonde-felter bonde-smal">
-        <Linje tittel="Navn på droppet">
+        <Linje tittel={t("soknadsskjema.navn")}>
           <input value={navn} onChange={(e) => settNavn(e.target.value)} minLength={2} maxLength={60} required />
         </Linje>
-        <Linje tittel="Når sendes det" hjelp="Med ord, for eksempel April 2027.">
+        <Linje tittel={t("soknadsskjema.sendes")} hjelp={t("soknadsskjema.sendesHjelp")}>
           <input
             value={sendes}
             onChange={(e) => settSendes(e.target.value)}
             maxLength={60}
             required
-            placeholder="April 2027"
+            placeholder={t("soknadsskjema.sendesPlassholder")}
           />
         </Linje>
       </div>
 
       <section className="bonde-soknadsdel">
-        <h2>Sortene</h2>
-        <p>Søk opp sortene droppet skal ha. Du kan endre dem når du setter opp droppet.</p>
+        <h2>{t("soknadsskjema.sortene")}</h2>
+        <p>{t("soknadsskjema.sorteneTekst")}</p>
         <Sortvelger
           valgt={new Set(sorter.map(nokkelFor))}
           leggTil={leggTil}
           forslag={props.forslag}
           arter={props.arter}
         />
-        <p className="bonde-undertittel">Sortene i søknaden</p>
+        <p className="bonde-undertittel">{t("soknadsskjema.sorteneISoknaden")}</p>
         {sorter.length === 0 ? (
-          <p>Ingen sorter er valgt ennå.</p>
+          <p>{t("soknadsskjema.ingenValgt")}</p>
         ) : (
           <>
-            <p className="bonde-hjelp">
-              Skriv omtrent hvor mange plugger du har av hver sort. Vet du det ikke ennå, lar du feltet stå tomt.
-            </p>
+            <p className="bonde-hjelp">{t("soknadsskjema.antallHjelp")}</p>
             <ul className="bonde-valgte">
               {sorter.map((valg) => (
                 <li key={nokkelFor(valg)}>
@@ -106,45 +127,43 @@ export default function Soknadsskjema(props: { forslag: Sortforslag[]; arter: Va
                       min={0}
                       max={100000}
                       hele
-                      aria-label={`Plugger av ${valg.navn}`}
+                      aria-label={t("soknadsskjema.pluggerAv", { navn: valg.navn })}
                       endre={(antall) =>
                         settSorter((alle) => alle.map((s) => (nokkelFor(s) === nokkelFor(valg) ? { ...s, antall } : s)))
                       }
                     />
-                    <span>plugger</span>
+                    <span>{t("soknadsskjema.plugger")}</span>
                   </label>
                   <Kryss hva={valg.navn} trykk={() => taBort(valg)} />
                 </li>
               ))}
             </ul>
             <p className="bonde-sum">
-              {flere(sorter.length, "sort", "sorter")}
-              {plugger > 0 && `, ${flere(plugger, "plugg", "plugger")} til sammen`}.
+              {plugger > 0
+                ? t("soknadsskjema.sumMedPlugger", {
+                    sorter: t("enheter.sorter", { antall: sorter.length }),
+                    plugger: t("enheter.plugger", { antall: plugger }),
+                  })
+                : t("soknadsskjema.sum", { sorter: t("enheter.sorter", { antall: sorter.length }) })}
             </p>
           </>
         )}
       </section>
 
       <section className="bonde-soknadsdel">
-        <h2>Pris, sending og pakking</h2>
-        <p>Fortell hvordan du har tenkt å gjøre det. Du setter de nøyaktige prisene når du setter opp droppet.</p>
+        <h2>{t("soknadsskjema.prisTittel")}</h2>
+        <p>{t("soknadsskjema.prisTekst")}</p>
         <div className="bonde-felter bonde-smal">
-          <Linje tittel="Pris" hjelp="Hva pluggene skal koste. For eksempel pris per plugg, og om det blir rabatt ved flere.">
+          <Linje tittel={t("soknadsskjema.pris")} hjelp={t("soknadsskjema.prisHjelp")}>
             <textarea rows={3} maxLength={1000} required value={prising} onChange={(e) => settPrising(e.target.value)} />
           </Linje>
-          <Linje
-            tittel="Sending"
-            hjelp="Hvordan du har tenkt å sende. For eksempel hvem som frakter, hvor i landet du sender, og hva frakten koster."
-          >
+          <Linje tittel={t("soknadsskjema.sending")} hjelp={t("soknadsskjema.sendingHjelp")}>
             <textarea rows={3} maxLength={1000} required value={sending} onChange={(e) => settSending(e.target.value)} />
           </Linje>
-          <Linje tittel="Pakking" hjelp="Hvordan du har tenkt å pakke pluggene for sending.">
+          <Linje tittel={t("soknadsskjema.pakking")} hjelp={t("soknadsskjema.pakkingHjelp")}>
             <textarea rows={3} maxLength={1000} required value={pakking} onChange={(e) => settPakking(e.target.value)} />
           </Linje>
-          <Linje
-            tittel="Noe mer vi bør vite"
-            hjelp="Valgfritt. Har du ikke valgt noen sorter, skriv hva droppet skal inneholde."
-          >
+          <Linje tittel={t("soknadsskjema.mer")} hjelp={t("soknadsskjema.merHjelp")}>
             <textarea rows={3} maxLength={1000} value={innhold} onChange={(e) => settInnhold(e.target.value)} />
           </Linje>
         </div>
@@ -156,7 +175,7 @@ export default function Soknadsskjema(props: { forslag: Sortforslag[]; arter: Va
         </p>
       )}
       <button className="knapp" disabled={venter}>
-        Send søknaden
+        {props.rett ? t("dropp.rett.send") : t("soknadsskjema.send")}
       </button>
     </form>
   )
