@@ -1,0 +1,61 @@
+/* HVA KUNDENE SIER (bolk 5): omtalene på siden til bonden og i widgeten /innebygd/<bonde>/omtaler. Hentet fra
+   design/blaatrykk/bonde.css 2026-12-21. Stjernene fylles etter --v (0–5). Står under .gard og .innebygd, så klassene
+   ikke treffer andre sider. --flate finnes ikke i widgeten, og regnes ut her. */
+:is(.gard, .innebygd) { --omtaleflate: var(--flate, color-mix(in srgb, var(--bunn) 88%, var(--tittelfarge))); }
+:is(.gard, .innebygd) .omtaler { padding-top: var(--luft); }
+:is(.gard, .innebygd) .omtalehode { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 6vw; align-items: end; }
+:is(.gard, .innebygd) .stjerner { display: inline-block; letter-spacing: .08em; line-height: 1; background: linear-gradient(90deg, var(--tittelfarge) calc(var(--v) / 5 * 100%), var(--linje) 0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:is(.gard, .innebygd) .snitt { padding: 22px 24px; border-radius: 24px; background: var(--kort); }
+:is(.gard, .innebygd) .snittall { display: flex; align-items: center; gap: 16px; }
+:is(.gard, .innebygd) .snittall > b { font: var(--tittelvekt, 400) 58px/1 var(--serif); color: var(--tittelfarge); }
+:is(.gard, .innebygd) .snittall > span { display: grid; gap: 6px; }
+:is(.gard, .innebygd) .snittall .stjerner { font-size: 22px; }
+:is(.gard, .innebygd) .snittall .antall { font-size: 14px; color: var(--dus); }
+:is(.gard, .innebygd) .fordeling { display: grid; gap: 4px; margin-top: 14px; font-size: 13px; color: var(--dus); }
+:is(.gard, .innebygd) .fordeling li { display: grid; grid-template-columns: 12px 1fr 22px; gap: 10px; align-items: center; }
+:is(.gard, .innebygd) .fordeling i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--tittelfarge) var(--p), var(--linje) 0); }
+:is(.gard, .innebygd) .fordeling li span:last-child { text-align: right; }
+:is(.gard, .innebygd) .omtalefilter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 34px; }
+:is(.gard, .innebygd) .omtalefilter button { padding: 9px 16px; border: 1.5px solid var(--linje); border-radius: 999px; background: none; color: var(--blekk); font: 600 14.5px var(--sans); cursor: pointer; }
+:is(.gard, .innebygd) .omtalefilter button span { margin-left: 4px; font-weight: 500; color: var(--dus); }
+:is(.gard, .innebygd) .omtalefilter button[aria-pressed="true"] { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); }
+:is(.gard, .innebygd) .omtalefilter button[aria-pressed="true"] span { color: inherit; opacity: .75; }
+:is(.gard, .innebygd) .omtaleliste { columns: 2 340px; column-gap: 20px; margin-top: 22px; }
+:is(.gard, .innebygd) .omtale { break-inside: avoid; display: grid; gap: 12px; margin-bottom: 20px; padding: 24px 24px 22px; border-radius: 24px; background: var(--kort); box-shadow: 0 24px 50px -30px color-mix(in srgb, var(--skygge) 40%, transparent); }
+:is(.gard, .innebygd) .omtale[hidden] { display: none; }
+:is(.gard, .innebygd) .omtaletopp { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+:is(.gard, .innebygd) .omtaletopp .stjerner { font-size: 17px; }
+:is(.gard, .innebygd) .omtalemerke { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px 4px 6px; border-radius: 999px; background: var(--omtaleflate); font-size: 13px; font-weight: 600; }
+:is(.gard, .innebygd) .omtalemerke:not(:has(img)) { padding-left: 11px; }
+:is(.gard, .innebygd) .omtalemerke img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+:is(.gard, .innebygd) .omtaletekst { font-size: 17px; line-height: 1.5; }
+:is(.gard, .innebygd) .omtalebilder { display: flex; gap: 8px; }
+:is(.gard, .innebygd) .omtalebilder img { width: 92px; height: 92px; border-radius: 14px; object-fit: cover; }
+:is(.gard, .innebygd) .hvem { display: grid; font-size: 13.5px; color: var(--dus); }
+:is(.gard, .innebygd) .hvem b { font-size: 15px; color: var(--blekk); }
+:is(.gard, .innebygd) .svar { padding: 12px 14px; border-left: 3px solid var(--tittelfarge); border-radius: 4px 12px 12px 4px; background: var(--omtaleflate); font-size: 15px; }
+:is(.gard, .innebygd) .svar b { font-size: 13px; color: var(--tittelfarge); }
+:is(.gard, .innebygd) .omtalebunn { margin-top: 6px; }
+:is(.gard, .innebygd) .omtale .omtaletekst { white-space: pre-line; }
+:is(.gard, .innebygd) .omtalebilder { flex-wrap: wrap; }
+:is(.gard, .innebygd) .omtalebilder a { display: block; }
+:is(.gard, .innebygd) .snitt[data-tom] .snittall > b { font-size: 34px; }
+.innebygd .omtaler { padding-top: 0; }
+.innebygd .omtalehode h2 { font: var(--tittelvekt, 400) 28px/1.1 var(--serif); color: var(--tittelfarge); }
+.innebygd .omtaleliste { columns: 1; }
+.innebygd .omtale { box-shadow: none; }
+
+@media (max-width: 900px) {
+  :is(.gard, .innebygd) .omtalehode { grid-template-columns: 1fr; gap: 24px; }
+  :is(.gard, .innebygd) .omtalefilter { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; }
+  :is(.gard, .innebygd) .omtalefilter button { flex: none; }
+}
+
+/* WIDGETEN: smalere, uten luft over, og knappene i widgetens egen form (innebygd.css har ikke .knapp). */
+.innebygd .omtaler .under { margin-top: 8px; font-size: 15px; color: var(--dus); }
+.innebygd .omtalehode { gap: 18px; }
+.innebygd .omtalebunn .knapp { padding: 10px 20px; border: 1.5px solid var(--knapp); border-radius: 999px; background: none; color: var(--knapp); font: 600 15px var(--sans); cursor: pointer; }
+.innebygd .ib-omtalelenke { margin-top: 14px; font-size: 15px; }
+@media (max-width: 900px) {
+  .innebygd .omtalefilter { margin-inline: 0; padding-inline: 0; }
+}

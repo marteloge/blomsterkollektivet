@@ -1,0 +1,128 @@
+/* VURDERINGER I BAKROMMET (/admin/vurderinger, bolk 5). Hentet fra design/blaatrykk/bakrommet-vurderinger.css
+   2026-12-21. Alt står under .vurdinnboks. Knappene og feltene fra bakrommet-siden.css (.vippe, .brikke, .smaknapp,
+   .lenkeknapp, .inn, .valg, .forklaring, .beskjed) står også her, for siden.css gjelder bare under .siden. */
+.vurdinnboks { --gul: #F2C14E; --gronn: #2F8F4E; margin-top: 28px; }
+.vurdinnboks .visuelt-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vurdinnboks [hidden] { display: none !important; }
+.vurdinnboks fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.vurdinnboks .smaknapp { padding: 7px 14px; border: 1px solid var(--blekk); border-radius: 999px; background: none; color: var(--blekk); font-size: 14px; font-weight: 700; cursor: pointer; }
+.vurdinnboks .smaknapp:hover { background: var(--blekk); color: var(--bunn); }
+.vurdinnboks .lenkeknapp { padding: 0 0 1px; border: 0; border-bottom: 1px solid currentColor; background: none; color: var(--blekk); font-weight: 600; cursor: pointer; }
+.vurdinnboks .lenkeknapp:hover { color: var(--dus); }
+.vurdinnboks .lenkeknapp.dus { color: var(--dus); font-weight: 500; }
+.vurdinnboks .forklaring { margin-top: 22px; padding: 14px 18px; border-radius: 16px; background: var(--flate); font-size: 14px; color: var(--dus); }
+.vurdinnboks .forklaring b { color: var(--blekk); }
+.vurdinnboks .vippe { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--kort); box-shadow: 0 0 0 1px var(--linje); }
+.vurdinnboks .vippe button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border: 0; border-radius: 999px; background: none; font-size: 14px; font-weight: 700; color: var(--dus); cursor: pointer; }
+.vurdinnboks .vippe button[aria-pressed="true"] { background: var(--tittelfarge); color: var(--bunn); }
+.vurdinnboks .brikker { display: flex; flex-wrap: wrap; gap: 6px; }
+.vurdinnboks .brikke { padding: 7px 13px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); color: var(--blekk); font-size: 14px; font-weight: 700; cursor: pointer; }
+.vurdinnboks .brikke[aria-pressed="true"] { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); }
+.vurdinnboks .inn { width: 100%; min-width: 0; padding: 12px 18px; border: 1px solid var(--linje); border-radius: 20px; background: var(--kort); color: var(--blekk); font: 15.5px/1.5 var(--sans); resize: vertical; }
+.vurdinnboks .inn:focus-visible { outline: 2px solid var(--tittelfarge); outline-offset: 1px; border-color: transparent; }
+.vurdinnboks .valg { display: grid; gap: 4px; }
+.vurdinnboks .valg label { display: grid; grid-template-columns: 20px 1fr; gap: 2px 10px; align-items: start; padding: 12px 14px; border-radius: 16px; background: var(--kort); cursor: pointer; font-weight: 700; font-size: 15px; }
+.vurdinnboks .valg input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--tittelfarge); }
+.vurdinnboks .valg small { grid-column: 2; font-weight: 500; font-size: 13.5px; color: var(--dus); }
+.vurdinnboks .beskjed { position: fixed; left: 50%; bottom: 28px; z-index: 70; display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 999px; background: var(--blekk); color: var(--bunn); font-size: 15px; font-weight: 600; box-shadow: 0 20px 40px -18px rgb(0 0 0 / .55); translate: -50% 0; transition: opacity .2s ease, translate .2s ease; }
+.vurdinnboks .beskjed.borte { opacity: 0; translate: -50% 12px; pointer-events: none; }
+.vurdinnboks .beskjed::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #6FD69B; }
+.vurdinnboks .beskjed[data-feil]::before { background: #E5674F; }
+.vurdinnboks .framliste { display: grid; gap: 4px; margin-top: 8px; font-size: 15px; }
+.vurdinnboks .tomt { margin-top: 10px; }
+@keyframes vurdvist { 0%, 40% { box-shadow: 0 0 0 3px var(--tittelfarge); } 100% { box-shadow: 0 0 0 0 transparent; } }
+/* OVERSIKTEN: snittet, fordelingen og de nye tilbakemeldingene, side om side. */
+.vurdinnboks .oversikt { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 250px); gap: 18px; margin-top: 28px; }
+.vurdinnboks .oversikt > div { padding: 20px 22px; border-radius: 20px; background: var(--kort); }
+.vurdinnboks .snittall { display: flex; align-items: baseline; gap: 8px; }
+.vurdinnboks .snittall b { font: 400 64px/1 var(--serif); color: var(--tittelfarge); }
+.vurdinnboks .snittall span { font-size: 16px; font-weight: 700; color: var(--dus); }
+/* Stjernene for snittet: fem tomme, og fem fylte over, kuttet ved snittet (--andel). */
+.vurdinnboks .snittstjerner { position: relative; display: block; width: 130px; height: 26px; margin-top: 8px; }
+.vurdinnboks .snittstjerner > span { position: absolute; inset: 0; background: var(--tittelfarge); -webkit-mask: var(--stjerne) 0 0 / 26px 26px repeat-x; mask: var(--stjerne) 0 0 / 26px 26px repeat-x; }
+.vurdinnboks .snittstjerner .tom { --stjerne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12 2.9l2.75 5.7 6.25.85-4.55 4.35 1.12 6.2L12 17.05 6.43 20l1.12-6.2L3 9.45l6.25-.85z'/%3E%3C/svg%3E"); }
+.vurdinnboks .snittstjerner .fylt { --stjerne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.9l2.75 5.7 6.25.85-4.55 4.35 1.12 6.2L12 17.05 6.43 20l1.12-6.2L3 9.45l6.25-.85z'/%3E%3C/svg%3E"); width: var(--andel); }
+.vurdinnboks .snittlinje { margin-top: 10px; font-size: 14px; color: var(--dus); }
+.vurdinnboks .fordeling ul { display: grid; gap: 6px; }
+.vurdinnboks .fordeling li { display: grid; grid-template-columns: 44px 1fr 28px; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
+.vurdinnboks .fstjerne { display: inline-flex; align-items: center; gap: 4px; }
+.vurdinnboks .fstjerne svg { width: 15px; height: 15px; fill: var(--tittelfarge); }
+.vurdinnboks .fstang { height: 10px; border-radius: 999px; background: var(--bunn); overflow: hidden; }
+.vurdinnboks .fstang i { display: block; height: 100%; border-radius: 999px; background: var(--tittelfarge); }
+.vurdinnboks .fantall { text-align: right; color: var(--dus); }
+.vurdinnboks .oversikt > .nyeprivat { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; background: color-mix(in srgb, var(--gul) 14%, var(--kort)); }
+.vurdinnboks .nyeprivat svg { width: 24px; height: 24px; color: var(--tittelfarge); }
+.vurdinnboks .nyeprivat p { font-size: 15px; line-height: 1.4; }
+.vurdinnboks .nyeprivat .smaknapp { margin-top: auto; }
+.vurdinnboks .regel { margin-top: 18px; }
+
+/* FILTRENE */
+.vurdinnboks .filterlinje { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 34px; }
+.vurdinnboks .filterlinje .vippe button { padding: 8px 15px; }
+.vurdinnboks .filterlinje .vippe .tall { font-weight: 500; opacity: .75; }
+.vurdinnboks .antall { margin-top: 14px; font-size: 13.5px; color: var(--dus); }
+
+/* VURDERINGENE. Hvite kort. De private har stiplet kant og en annen bunn, så de aldri forveksles med det som er på siden. */
+.vurdinnboks .vurdliste { display: grid; gap: 12px; margin-top: 10px; }
+.vurdinnboks .vurd { padding: 20px 22px 18px; border: 1.5px solid transparent; border-radius: 22px; background: var(--kort); scroll-margin: 90px; }
+.vurdinnboks .vurd.privat { border: 1.5px dashed color-mix(in srgb, var(--tittelfarge) 45%, var(--bunn)); background: color-mix(in srgb, var(--kort) 65%, var(--bunn)); }
+.vurdinnboks .vurd.vist { animation: vurdvist 1.6s ease; }
+.vurdinnboks .vurdhode { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.vurdinnboks .vurdstjerner { display: inline-flex; gap: 1px; color: var(--tittelfarge); }
+.vurdinnboks .vurdstjerner i { display: block; width: 19px; height: 19px; }
+.vurdinnboks .vurdstjerner svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.vurdinnboks .vurdstjerner i.pa svg { fill: currentColor; }
+.vurdinnboks .vurdnavn { font-size: 16px; }
+.vurdinnboks .vurddato { font-size: 13.5px; color: var(--dus); }
+.vurdinnboks .nylapp { padding: 2px 9px; border-radius: 999px; background: var(--gul); font-size: 12px; font-weight: 800; }
+.vurdinnboks .barelapp { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 4px 12px 4px 9px; border-radius: 999px; background: var(--tittelfarge); color: var(--bunn); font-size: 13px; font-weight: 700; }
+.vurdinnboks .barelapp svg { width: 15px; height: 15px; }
+.vurdinnboks .vurdtag { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 3px 12px 3px 3px; border-radius: 999px; background: var(--bunn); font-size: 13.5px; font-weight: 700; }
+.vurdinnboks .tagbilde { display: grid; place-items: center; width: 28px; height: 28px; }
+.vurdinnboks .tagbilde img { width: 120%; max-width: none; }
+.vurdinnboks .tagbilde.rund, .vurdinnboks .tagbilde.foto { border-radius: 50%; overflow: hidden; }
+.vurdinnboks .tagbilde.rund img, .vurdinnboks .tagbilde.foto img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--fokus, 50% 50%); }
+.vurdinnboks .vurdekte { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13.5px; color: var(--dus); }
+.vurdinnboks .vurdekte svg { flex: none; width: 15px; height: 15px; color: var(--gronn); }
+.vurdinnboks .vurdtekst { max-width: 680px; margin-top: 8px; font-size: 17px; line-height: 1.55; }
+.vurdinnboks .vurdbilder { display: flex; gap: 8px; margin-top: 12px; }
+.vurdinnboks .vurdbilder img { width: 96px; height: 96px; border-radius: 12px; object-fit: cover; }
+.vurdinnboks .kobling { margin-top: 10px; font-size: 14px; color: var(--dus); }
+.vurdinnboks .kobling .lenke { color: var(--blekk); }
+
+/* SVARENE: et innrykk med en strek, under omtalen. */
+.vurdinnboks .svarene:empty { display: none; }
+.vurdinnboks .svar { max-width: 640px; margin-top: 14px; padding: 10px 16px 12px; border-left: 3px solid var(--tittelfarge); border-radius: 0 14px 14px 0; background: var(--bunn); font-size: 15.5px; }
+.vurdinnboks .svar + .svar { margin-top: 8px; }
+.vurdinnboks .svarhode { font-size: 13.5px; color: var(--dus); }
+.vurdinnboks .svarhode b { color: var(--blekk); }
+.vurdinnboks .svar.privatsvar { border-left-style: dashed; background: var(--kort); }
+.vurdinnboks .handlinger { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; }
+.vurdinnboks .handlinger .lenkeknapp { font-size: 14px; }
+.vurdinnboks .meldt { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--gul) 16%, var(--kort)); font-size: 14px; }
+
+/* SKJEMAENE for svar og melding. */
+.vurdinnboks .svarskjema, .vurdinnboks .meldskjema { display: grid; gap: 8px; max-width: 640px; margin-top: 14px; padding: 16px; border-radius: 16px; background: var(--bunn); }
+.vurdinnboks .svarskjema > label, .vurdinnboks .meldskjema > label, .vurdinnboks .meldskjema legend { font-size: 14.5px; font-weight: 700; }
+.vurdinnboks .meldskjema legend { margin-bottom: 8px; }
+.vurdinnboks .meldskjema > label small { margin-left: 6px; font-weight: 500; color: var(--dus); }
+.vurdinnboks .svarskjema .inn, .vurdinnboks .meldskjema .inn { background: var(--kort); }
+.vurdinnboks .meldskjema .valg label { font-weight: 700; }
+.vurdinnboks .feiltekst { font-size: 14px; font-weight: 700; color: #A33A2A; }
+.vurdinnboks .skjemaknapper { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 4px; }
+.vurdinnboks .skjemaknapper .knapp { padding: 11px 22px; font-size: 15px; }
+.vurdinnboks .tomliste { margin-top: 20px; color: var(--dus); }
+
+@media (max-width: 900px) {
+
+  .vurdinnboks .oversikt { grid-template-columns: 1fr; gap: 10px; }
+  .vurdinnboks .snitt { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 16px; }
+  .vurdinnboks .snitt .snittlinje { grid-column: 1 / -1; margin-top: 0; }
+  .vurdinnboks .snittall b { font-size: 52px; }
+  .vurdinnboks .filterlinje { flex-direction: column; align-items: stretch; }
+  .vurdinnboks .filterlinje .vippe { overflow-x: auto; scrollbar-width: none; }
+  .vurdinnboks .filterlinje .vippe button { flex: none; padding: 8px 12px; }
+  .vurdinnboks .vurd { padding: 16px 16px 16px; }
+  .vurdinnboks .barelapp { margin-left: 0; }
+  .vurdinnboks .vurdbilder img { width: 84px; height: 84px; }
+}
