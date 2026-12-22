@@ -1,0 +1,25 @@
+/* PLANLEGG BRETTET (modules/bk/dropp/planlegg.tsx). Før droppet åpner, står «Lagre brettet» der knappen til
+   bestilling ellers står i brettet. Feltet er som feltene i forespørselen (foresporsel.css, .felt input). */
+.planlegg { display: flex; flex-direction: column; }
+.planlegg-epost { display: grid; gap: 6px; margin-top: 16px; font-size: 14px; font-weight: 600; }
+.planlegg-epost input { width: 100%; padding: 12px 18px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--bunn); font-size: 16px; }
+.planlegg-epost input:focus-visible { outline: 2px solid var(--knapp); outline-offset: 2px; }
+.planlegg-felle { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.planlegg .knapp:disabled { opacity: .45; cursor: default; }
+.planlegg-lagret { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; padding: 12px 14px; border-radius: 16px; background: var(--bunn); font-size: 14.5px; line-height: 1.45; }
+.planlegg-lagret svg { flex: none; width: 20px; height: 20px; color: var(--tittelfarge); }
+.planlegg-slett { align-self: center; margin-top: 12px; padding: 0 0 1px; border: 0; border-bottom: 1px solid currentColor; background: none; font-size: 14px; cursor: pointer; }
+.planlegg-feil { margin-top: 10px; font-size: 14px; line-height: 1.4; color: var(--tittelfarge); text-align: center; }
+/* Linjen under nøkkeltallene på droppsiden, og beskjeden når brettet hun lagret er hentet fram. */
+.planlegg-inngang { max-width: 760px; margin-top: 18px; font-size: 16px; line-height: 1.5; }
+.planlegg-hentet { max-width: 760px; margin-top: 18px; padding: 14px 18px; border-radius: 18px; background: var(--flate); font-size: 15.5px; line-height: 1.5; }
+.planlegg-hentet ul { margin: 8px 0 0; padding-left: 20px; color: var(--dus); }
+.planlegg-hentet button.lenke { padding: 0 0 1px; border: 0; border-bottom: 1px solid currentColor; background: none; cursor: pointer; }
+/* Langs bunnen på bred skjerm står brettet som en stripe: feltet, knappen og teksten ved siden av hverandre. */
+@media (min-width: 901px) {
+  html[data-plass="bunn"][data-brett="vanlig"] .planlegg { flex-direction: row; align-items: center; gap: 14px; }
+  html[data-plass="bunn"][data-brett="vanlig"] .planlegg-epost { margin: 0; min-width: 240px; }
+  html[data-plass="bunn"][data-brett="vanlig"] .planlegg-epost span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html[data-plass="bunn"][data-brett="vanlig"] .planlegg-lagret { max-width: 380px; margin: 0; }
+  html[data-plass="bunn"][data-brett="vanlig"] .planlegg-slett { margin: 0; white-space: nowrap; }
+}

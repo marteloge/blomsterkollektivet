@@ -8,7 +8,7 @@ import Rabattrinn from "./rabattrinn"
 const Dropp = model
   .define("dropp", {
     id: model.id({ prefix: "dropp" }).primaryKey(),
-    // Adressen: /dropp/scoop. Endres aldri.
+    // Adressen: /bonde/<bonde>/dropp/scoop, og snarveien /d/scoop. Ledig i hele butikken, og endres aldri.
     handle: model.text().unique(),
     navn: model.text(),
     ingress: model.text(),

@@ -206,7 +206,7 @@ export default async function Bondesiden({ bonde }: { bonde: BondesideOffentlig 
       case "skjer":
         return <Skjer key={d} punkter={agenda} kalender={kalenderadresse(bonde.handle)} />
       case "dropp":
-        return <Droppene key={d} merke={bonde.merke} navn={bonde.navn} dropp={bonde.dropp} />
+        return <Droppene key={d} bonde={bonde.handle} merke={bonde.merke} navn={bonde.navn} dropp={bonde.dropp} />
       case "blomstene":
         return <Blomstene key={d} navn={bonde.navn} blomster={bonde.blomstene} />
       case "sesongen":
@@ -308,7 +308,7 @@ export default async function Bondesiden({ bonde }: { bonde: BondesideOffentlig 
                 ? {
                     tittel: t("dropp.stripe", { navn: apentDropp.navn }),
                     tekst: apentDropp.frist_at ? t("dropp.igjen", { dager: dagerTil(apentDropp.frist_at) }) : null,
-                    href: droppadresse(apentDropp.handle),
+                    href: droppadresse(bonde.handle, apentDropp.handle),
                   }
                 : null
             }

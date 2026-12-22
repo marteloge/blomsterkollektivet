@@ -116,6 +116,19 @@ Gjelder sorter som selges enkeltvis. De mest populære kan gå først. Mottrekk 
 2. Maks antall per sort per brett.
 3. Sett sorten til bare i pakke, se over.
 
+## Planlegg brettet
+
+Bestemt av Marte 2026-12-22 (Landingssiden, `docs/landingsside.md`, «Fjerde utgave»). Bygget 2026-12-22.
+
+- **Når:** droppet er planlagt eller kommer. Kunden fyller brettet på droppsiden (`/bonde/<bonde>/dropp/<dropp>`) som ellers. Summen og rabatten regnes ut i nettleseren med de samme reglene som Medusa, for det finnes ingen handlekurv ennå. Der knappen «Til bestilling» står, står «Lagre brettet».
+- **Første gang** skriver hun e-postadressen sin. Er hun logget inn, brukes kontoen. Etter det husker nettleseren nøkkelen (`_bk_plan_<dropp>`, 60 dager), og hun kan endre («Lagre endringene») eller slette brettet med ett trykk.
+- **Lagret:** modellen `planlagt_brett` i dropp-modulen: droppet, e-posten, kontoen, linjene (droppvaren, antall og navnet), en tilfeldig nøkkel, språket og når e-posten ble sendt. Samtykket er hennes egen bestilling av den ene e-posten: når (`samtykke_at`), hvor (`samtykke_kilde`) og teksten hun så ved knappen (`samtykke_tekst`). Hun meldes ikke på nyhetsbrevet. Én rad per e-post i hvert dropp. Kommer noen uten nøkkel og uten konto med en e-post som alt har et brett, byttes nøkkelen.
+- **Grense:** 30 lagringer i timen per besøkende (`src/lib/grense.ts`, med `x-bk-klient-ip` fra butikken).
+- **Når droppet åpner** (bonden åpner det, eller jobben `apne-dropp` gjør det på `apner_at`), sender lytteren på `dropp.apnet` e-posten «<dropp> har åpnet, brettet ditt venter» med linjene, fristen og knappen «Hent brettet og bestill». Jobben `apne-dropp` sender det lytteren ikke fikk sendt. Ingen stille timer, for hun ba om beskjed med en gang. Følger hun også bonden, hoppes hun over i utsendingen om at droppet åpnet («Får e-posten om brettet hun lagret»): hun får én e-post.
+- **Hente fram:** lenken er `/bonde/<bonde>/dropp/<dropp>?brett=<nøkkel>`. Linjene legges i handlekurven med en gang. Det som er tatt ut av droppet eller er mer enn det som er igjen, tas ut eller settes ned, og siden sier hva. Uten lenken, men med nøkkelen i nettleseren eller kontoen, tilbys brettet mens handlekurven er tom.
+- **Slette:** fra brettet på siden, og lenken nederst i e-posten (`/bonde/<bonde>/dropp/<dropp>/brett/<nøkkel>/slett`, med en knapp, for lenkeskannere åpner lenker). Raden slettes helt. Når droppet pakkes eller er sendt, slettes brettene av jobben `apne-dropp`.
+- **Ikke bygget:** at bonden ser hvor mange som har planlagt hva (Interesse over).
+
 ## Åpne spørsmål
 
 - Skal en plan gi fortrinn når sorten slippes, for eksempel et døgn før alle andre?

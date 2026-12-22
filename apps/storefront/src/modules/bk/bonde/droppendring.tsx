@@ -1,6 +1,7 @@
 "use client"
 
 import { endreDropp, settDroppstatus } from "@lib/bk/bonde"
+import { droppsnarvei } from "@lib/bk/nettsted"
 import { Droppendring, Droppendringsgrunnlag, Sortforslag, Valgbarart } from "@lib/bk/typer"
 import { useFormatter, useTranslations } from "next-intl"
 import { FormEvent, useState, useTransition } from "react"
@@ -361,7 +362,7 @@ export default function Droppendringsskjema({ start, forslag, arter }: Props) {
             <button className="knapp" disabled={venter}>
               {t("dropp.endre.lagre")}
             </button>
-            <a className="knapp konto-kontur" href={`/dropp/${dropp.handle}`} target="_blank" rel="noreferrer">
+            <a className="knapp konto-kontur" href={droppsnarvei(dropp.handle)} target="_blank" rel="noreferrer">
               {t("dropp.endre.seIButikken")}
             </a>
           </div>

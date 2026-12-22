@@ -1,6 +1,6 @@
 import { hentDropp, hentKunde } from "@lib/bk/api"
 import { hentBetalingsmate, hentKasse } from "@lib/bk/kasse"
-import { droppadresse } from "@lib/bk/nettsted"
+import { droppadresse, kasseadresse } from "@lib/bk/nettsted"
 import Betaling from "@modules/bk/kasse/betaling"
 import { Selger, Vilkar } from "@modules/bk/kasse/felles"
 import Kassebrett from "@modules/bk/kasse/kassebrett"
@@ -11,13 +11,13 @@ import Hode from "@modules/bk/felles/hode"
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import Link from "next/link"
-import { notFound, redirect } from "next/navigation"
+import { notFound, permanentRedirect, redirect } from "next/navigation"
 import "styles/kasse.css"
 
-type Props = { params: Promise<{ handle: string }>; searchParams: Promise<{ endre?: string }> }
+type Props = { params: Promise<{ handle: string; dropp: string }>; searchParams: Promise<{ endre?: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const dropp = await hentDropp((await params).handle)
+  const dropp = await hentDropp((await params).dropp)
   const t = await getTranslations("kasse.meta")
   return { title: dropp ? t("tittel", { dropp: dropp.navn }) : undefined, robots: { index: false, follow: false } }
 }
@@ -26,14 +26,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // Trinn 1 er navn og adresse. Når de er lagret og frakten er lagt på, viser trinn 3 summen slik Medusa har regnet den,
 // og betalingen. ?endre åpner trinn 1 igjen. Uten brett sendes kunden tilbake til droppet.
 export default async function Side({ params, searchParams }: Props) {
-  const { handle } = await params
+  const { handle: bondeHandle, dropp: handle } = await params
   const { endre } = await searchParams
   const [dropp, kasse] = await Promise.all([hentDropp(handle), hentKasse(handle)])
-  if (!dropp) {
+  if (!dropp?.bonde) {
     notFound()
   }
+  // Kassen ligger under droppet, som ligger under bonden (docs/sidekart.md).
+  if (dropp.bonde.handle !== bondeHandle) {
+    permanentRedirect(kasseadresse(dropp.bonde.handle, handle))
+  }
   if (!kasse || !kasse.brett.linjer.length) {
-    redirect(droppadresse(handle))
+    redirect(droppadresse(bondeHandle, handle))
   }
   const [mate, kunde, t] = await Promise.all([
     kasse.klar ? hentBetalingsmate(kasse.region_id) : null,
@@ -49,7 +53,7 @@ export default async function Side({ params, searchParams }: Props) {
       <Hode />
       <main className="bredde kasse">
         <div className="kasse-skjema">
-          <Link className="tilbake" href={droppadresse(handle)}>
+          <Link className="tilbake" href={droppadresse(bondeHandle, handle)}>
             <svg viewBox="0 0 32 16" aria-hidden="true">
               <path d="M32 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" strokeWidth="1.6" />
             </svg>

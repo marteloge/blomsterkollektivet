@@ -110,5 +110,32 @@
   },
   "server": {
     "ugyldig": "Ugyldig forespørsel"
+  },
+  "planlegg": {
+    "inngang": "Droppet er ikke åpnet ennå, men du kan planlegge brettet nå. Lagre det, så får du det på e-post når {dropp} åpner, klart til å bestille.",
+    "epost": "E-postadressen din",
+    "lagre": "Lagre brettet",
+    "lagreEndringer": "Lagre endringene",
+    "samtykke": "Vi sender deg én e-post når {dropp} åpner, med brettet ditt. Ingen andre e-poster, og du kan slette brettet når du vil.",
+    "tomt": "Legg noe i brettet, så kan du lagre det og få det på e-post når {dropp} åpner.",
+    "ikkeLagret": "Endringene er ikke lagret.",
+    "lagret": "Brettet er lagret. Vi sender det til {epost} når {dropp} åpner.",
+    "slett": "Slett brettet",
+    "slettet": "Brettet er slettet. Du får ingen e-post om det.",
+    "feil": "Noe gikk galt. Prøv igjen om litt.",
+    "hentet": "Her er brettet du lagret, klart til å bestille.",
+    "tilbud": "Du lagret et brett før droppet åpnet.",
+    "hentFram": "Legg det i brettet",
+    "mindre": "{navn}: {fikk} igjen, du lagret {onsket}.",
+    "borte": "{navn} er utsolgt og er tatt ut av brettet.",
+    "side": {
+      "tittel": "Slett brettet du lagret",
+      "tekst": "Brettet du lagret i {dropp} fra {bonde} slettes, med e-postadressen din. Du får ingen e-post om det.",
+      "knapp": "Slett brettet",
+      "ferdig": "Brettet er slettet",
+      "ferdigTekst": "Vi har slettet brettet og e-postadressen din. Du får ingen e-post om {dropp}.",
+      "finnesIkke": "Brettet finnes ikke lenger. Kanskje det alt er slettet.",
+      "tilbake": "Til {dropp}"
+    }
   }
 }

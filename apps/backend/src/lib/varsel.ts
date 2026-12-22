@@ -32,6 +32,9 @@ export function adminLenke(container: MedusaContainer, sti: string) {
   return `${backend}${config.admin.path}${sti}`
 }
 
+// Adressen til droppet i butikken: under bonden, som i apps/storefront/src/lib/bk/nettsted.ts (docs/sidekart.md).
+export const droppsti = (bonde: string, dropp: string) => `/bonde/${bonde}/dropp/${dropp}`
+
 export function butikkLenke(container: MedusaContainer, sti: string) {
   return `${container.resolve(ContainerRegistrationKeys.CONFIG_MODULE).admin.storefrontUrl}${sti}`
 }
@@ -326,7 +329,7 @@ export function droppApnetDel(
   { dropp, bonde, plante }: { dropp: Droppdata; bonde: Bondedata; plante: string | null },
   butikk: string
 ): { emne: string; del: Del } {
-  const lenke = { href: `${butikk}/dropp/${dropp.handle}`, tekst: tekst(sprak, "epost.folg.seDroppet") }
+  const lenke = { href: `${butikk}${droppsti(bonde.handle, dropp.handle)}`, tekst: tekst(sprak, "epost.folg.seDroppet") }
   if (plante) {
     return {
       emne: tekst(sprak, "epost.folg.plante.emne", { plante, dropp: dropp.navn, merke: bonde.merke }),
@@ -377,7 +380,7 @@ export function fristSnartDel(
       tittel: tekst(sprak, "epost.folg.frist.tittel", { dropp: dropp.navn }),
       avsnitt: [tekst(sprak, "epost.folg.frist.tekst", { dato, dropp: dropp.navn, navn: bonde.merke })],
       fakta: [],
-      lenke: { href: `${butikk}/dropp/${dropp.handle}`, tekst: tekst(sprak, "epost.folg.seDroppet") },
+      lenke: { href: `${butikk}${droppsti(bonde.handle, dropp.handle)}`, tekst: tekst(sprak, "epost.folg.seDroppet") },
       merknad: tekst(sprak, "epost.folg.frist.bestilt"),
     },
   }

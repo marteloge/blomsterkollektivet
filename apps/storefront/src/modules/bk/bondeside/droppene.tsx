@@ -12,7 +12,17 @@ import { Pil } from "./ikoner"
 // Hoder per rad: én mer enn kvadratroten, som i droppkortene på forsiden.
 const perRad = (antall: number) => Math.max(1, Math.min(antall, Math.ceil(Math.sqrt(antall)) + 1))
 
-export default function Droppene({ merke, navn, dropp }: { merke: string; navn: string; dropp: Droppkort[] }) {
+export default function Droppene({
+  bonde,
+  merke,
+  navn,
+  dropp,
+}: {
+  bonde: string
+  merke: string
+  navn: string
+  dropp: Droppkort[]
+}) {
   const t = useTranslations("bonde.dropp")
   const format = useFormatter()
   const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long" })
@@ -52,7 +62,7 @@ export default function Droppene({ merke, navn, dropp }: { merke: string; navn: 
                   <div className="kortinfo">
                     <div className="kortopp">
                       <span className="status">{t("apent")}</span>
-                      <Link className="tildropp" href={droppadresse(d.handle)}>
+                      <Link className="tildropp" href={droppadresse(bonde, d.handle)}>
                         <span>{t("gaTil")}</span>
                         <Pil />
                       </Link>
@@ -106,7 +116,7 @@ export default function Droppene({ merke, navn, dropp }: { merke: string; navn: 
                 </span>
                 <h4>{d.navn}</h4>
                 <p>{d.apner_at ? t("apner", { dato: dato(d.apner_at) }) : t("apnerSnart")}</p>
-                <Link className="lenke" href={droppadresse(d.handle)}>
+                <Link className="lenke" href={droppadresse(bonde, d.handle)}>
                   {t("seDroppet")}
                 </Link>
               </div>

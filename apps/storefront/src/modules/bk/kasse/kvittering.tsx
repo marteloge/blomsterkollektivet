@@ -141,7 +141,7 @@ export default function Kvittering({ k, dropp, status }: { k: Data; dropp: Dropp
       </div>
 
       <div className="kasse-videre">
-        <Link className="knapp" href={droppadresse(k.dropp.handle)}>
+        <Link className="knapp" href={droppadresse(k.selger?.handle, k.dropp.handle)}>
           {t("tilbake", { dropp: k.dropp.navn })}
         </Link>
         {k.selger && (

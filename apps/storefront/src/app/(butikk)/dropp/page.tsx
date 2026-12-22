@@ -70,7 +70,7 @@ export default async function AlleDropp() {
               "@type": "ListItem",
               position: i + 1,
               name: ett.bonde ? `${ett.navn}, ${ett.bonde.merke}` : ett.navn,
-              url: absolutt(droppadresse(ett.handle)),
+              url: absolutt(droppadresse(ett.bonde?.handle, ett.handle)),
             })),
           },
         }}

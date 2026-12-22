@@ -1,20 +1,34 @@
 "use client"
 
 import { bondeadresse } from "@lib/bk/nettsted"
-import { Brett, Dropp } from "@lib/bk/typer"
+import { Brett, Dropp, Planlagtbrett } from "@lib/bk/typer"
 import Bondemerke, { utsnitt } from "@modules/bk/felles/bondemerke"
 import Link from "next/link"
+import { usePathname, useRouter } from "next/navigation"
 import { CSSProperties, ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 import "styles/bondeprofil.css"
 import Brettskuff, { Nivaa, Plass } from "./brettskuff"
 import { useBrett } from "./bruk-brett"
 import Hyller from "./hyller"
 import Merboks from "./merboks"
+import Planlegg, { usePlanlagtBrett } from "./planlegg"
 import { useDroppTekst } from "./vare"
 
 // banner står over hele siden, for eksempel stripen i bondens forhåndsvisning. Hode og bunn er serverkomponenter,
 // så siden gir dem ferdig tegnet.
-type Props = { dropp: Dropp; startbrett: Brett | null; dagerIgjen: number | null; banner?: ReactNode; hode: ReactNode; bunn: ReactNode }
+// plan er brettet hun lagret før droppet åpnet. fraEpost: hun kom fra lenken i e-posten, og brettet hentes fram med en
+// gang. innlogget: da trengs ingen e-post for å lagre.
+type Props = {
+  dropp: Dropp
+  startbrett: Brett | null
+  dagerIgjen: number | null
+  banner?: ReactNode
+  hode: ReactNode
+  bunn: ReactNode
+  plan?: Planlagtbrett | null
+  fraEpost?: boolean
+  innlogget?: boolean
+}
 
 // PLASSEN. Skuffen står i høyre kant eller langs bunnen. Kunden bytter med knappen i skuffen, og valget huskes i nettleseren.
 // Uten et lagret valg står skuffen langs bunnen når vinduet er smalere enn 1280 px, for der dekker en skuff i kanten mange kort.
@@ -42,11 +56,17 @@ const folgSmal = (meld: () => void) => {
 
 // DROPPSIDEN: toppen med bildet bonden har valgt, hyllene med pakker og sorter, og brettet som en skuff over siden.
 // Stilarket styrer skuffen med data-brett og data-plass på <html>.
-export default function Droppside({ dropp, startbrett, dagerIgjen, banner, hode, bunn }: Props) {
+export default function Droppside(props: Props) {
+  const { dropp, startbrett, dagerIgjen, banner, hode, bunn, plan = null, fraEpost = false, innlogget = false } = props
   const { t, format, kr } = useDroppTekst()
   const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long" })
   const aapent = dropp.kan_bestilles
-  const { brett, antall, venter, feil, endre, lukkFeil } = useBrett(dropp, startbrett)
+  // Før droppet åpner, planlegges brettet i nettleseren og lagres med «Lagre brettet» (planlegg.tsx).
+  const planlegges = !aapent && (dropp.status === "planlagt" || dropp.status === "kommer")
+  const ekte = useBrett(dropp, startbrett)
+  const planlagt = usePlanlagtBrett(dropp, planlegges ? plan : null)
+  const { brett, antall, venter, endre } = planlegges ? { ...planlagt, venter: false } : ekte
+  const { feil, lukkFeil } = ekte
   const [nivaa, setNivaa] = useState<Nivaa>("lukket")
   const plass = useSyncExternalStore(folgPlass, lesPlass, (): Plass => "hoyre")
   const smal = useSyncExternalStore(folgSmal, () => matchMedia(SMAL).matches, () => false)
@@ -121,6 +141,35 @@ export default function Droppside({ dropp, startbrett, dagerIgjen, banner, hode,
     }
     setDult((antall) => antall + 1)
   }
+
+  // BRETTET HUN LAGRET, når droppet har åpnet. Fra lenken i e-posten legges det i handlekurven med en gang. Ellers
+  // (nettleseren eller kontoen husker det) tilbys det, så lenge brettet er tomt. Linjene er alt kontrollert mot det
+  // som er igjen (plan.fjernet sier hva som er borte eller blitt mindre). Adressen mister ?brett etterpå, så en ny
+  // lasting ikke legger det inn på nytt.
+  const router = useRouter()
+  const sti = usePathname()
+  // Brettet som ble hentet fram. Det står igjen etter at adressen har mistet ?brett og siden er lest på nytt.
+  const [hentet, setHentet] = useState<Planlagtbrett | null>(null)
+  const kanHentes = aapent && !!plan && plan.linjer.length + plan.fjernet.length > 0
+  const hentFram = useCallback(() => {
+    if (!plan) {
+      return
+    }
+    plan.linjer.forEach((linje) => endre(linje.vare_id, linje.antall))
+    setHentet(plan)
+    setNivaa("vanlig")
+    harKommetUt.current = true
+  }, [plan, endre])
+  const autoHentet = useRef(false)
+  useEffect(() => {
+    if (kanHentes && fraEpost && !autoHentet.current) {
+      autoHentet.current = true
+      hentFram()
+      router.replace(sti, { scroll: false })
+    }
+  }, [kanHentes, fraEpost, hentFram, router, sti])
+  const tilbyr = kanHentes && !hentet && !fraEpost && !Object.keys(antall).length
+  const vist = hentet ?? (tilbyr ? plan : null)
 
   // Meldingen fra Medusa når en endring ikke gikk, blir borte av seg selv.
   useEffect(() => {
@@ -208,9 +257,40 @@ export default function Droppside({ dropp, startbrett, dagerIgjen, banner, hode,
               <dd className="mer">{t("side.perBestilling")}</dd>
             </div>
           </dl>
+          {planlegges && <p className="planlegg-inngang">{t("planlegg.inngang", { dropp: dropp.navn })}</p>}
+          {vist && (
+            <div className="planlegg-hentet" role="status">
+              <p>
+                {hentet ? t("planlegg.hentet") : t("planlegg.tilbud")}
+                {tilbyr && (
+                  <>
+                    {" "}
+                    <button type="button" className="lenke" onClick={hentFram}>
+                      {t("planlegg.hentFram")}
+                    </button>
+                  </>
+                )}
+              </p>
+              {vist.fjernet.length > 0 && (
+                <ul>
+                  {vist.fjernet.map((f) => (
+                    <li key={f.navn}>
+                      {f.fikk
+                        ? t("planlegg.mindre", {
+                            navn: f.navn,
+                            fikk: t(f.type === "sort" ? "antall.plugger" : "antall.pakker", { antall: f.fikk }),
+                            onsket: t(f.type === "sort" ? "antall.plugger" : "antall.pakker", { antall: f.onsket }),
+                          })
+                        : t("planlegg.borte", { navn: f.navn })}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
         </div>
 
-        <Hyller dropp={dropp} antall={antall} aapent={aapent} endre={endreOgVis} apne={setApen} />
+        <Hyller dropp={dropp} antall={antall} aapent={aapent || planlegges} endre={endreOgVis} apne={setApen} />
 
         <section className="bredde praktisk">
           <div>
@@ -281,7 +361,7 @@ export default function Droppside({ dropp, startbrett, dagerIgjen, banner, hode,
         {bunn}
       </div>
 
-      {aapent && (
+      {(aapent || planlegges) && (
         <Brettskuff
           dropp={dropp}
           antall={antall}
@@ -295,12 +375,13 @@ export default function Droppside({ dropp, startbrett, dagerIgjen, banner, hode,
           endre={endreOgVis}
           sprett={sprett}
           dult={dult}
+          lagre={planlegges ? <Planlegg dropp={dropp} plan={planlagt} innlogget={innlogget} /> : undefined}
         />
       )}
       <Merboks
         dropp={dropp}
         antall={antall}
-        aapent={aapent}
+        aapent={aapent || planlegges}
         teller={teller}
         apen={apen}
         lukk={() => setApen(null)}

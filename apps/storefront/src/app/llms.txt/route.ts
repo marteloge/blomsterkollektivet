@@ -18,9 +18,11 @@ Et dropp er et parti planter fra én bonde. Man forhåndsbestiller, og alt man b
 ## Adresser
 
 - Forsiden, med åpne og kommende dropp: ${absolutt("/")}
-- Et dropp: ${absolutt("/dropp")}/<dropp>
+- Alle dropp: ${absolutt("/dropp")}
 - Alle bøndene: ${absolutt("/bonde")}
 - En bonde, med droppene hennes: ${absolutt("/bonde")}/<bonde>
+- Et dropp, under bonden: ${absolutt("/bonde")}/<bonde>/dropp/<dropp>
+- Snarvei til et dropp (sender videre): ${absolutt("/d")}/<dropp>
 - Plantebiblioteket: ${blomst}
 - Søk i plantebiblioteket: ${blomst}?q=<søkeord>
 - En slekt, med artene og alle sortene: ${blomst}/<slekt>
@@ -39,7 +41,7 @@ ${bonder.length ? bonder.map((bonde) => `- [${bonde.merke}](${absolutt(bondeadre
 
 ## Dropp
 
-${dropp.length ? dropp.map((ett) => `- [${ett.bonde ? `${ett.navn} fra ${ett.bonde.merke}` : ett.navn}](${absolutt(droppadresse(ett.handle))})${ett.ingress ? `: ${ett.ingress.replace(/\s+/g, " ").trim()}` : ""}`).join("\n") : "Ingen dropp er åpne eller kommer akkurat nå."}
+${dropp.length ? dropp.map((ett) => `- [${ett.bonde ? `${ett.navn} fra ${ett.bonde.merke}` : ett.navn}](${absolutt(droppadresse(ett.bonde?.handle, ett.handle))})${ett.ingress ? `: ${ett.ingress.replace(/\s+/g, " ").trim()}` : ""}`).join("\n") : "Ingen dropp er åpne eller kommer akkurat nå."}
 
 ## Mer
 

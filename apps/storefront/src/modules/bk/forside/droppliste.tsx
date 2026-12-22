@@ -1,3 +1,4 @@
+import { droppadresse } from "@lib/bk/nettsted"
 import { Droppkort } from "@lib/bk/typer"
 import Bondemerke from "@modules/bk/felles/bondemerke"
 import { dagerTil } from "@modules/bk/felles/format"
@@ -51,7 +52,7 @@ export default function Droppliste({ dropp }: { dropp: Droppkort[] }) {
               <div className="kortinfo">
                 <div className="kortopp">
                   {d.bonde && <Bondemerke bonde={d.bonde} />}
-                  <Link className="tildropp" href={`/dropp/${d.handle}`}>
+                  <Link className="tildropp" href={droppadresse(d.bonde?.handle, d.handle)}>
                     <span>{d.status === "apent" ? t("gaTil") : t("se")}</span>
                     <svg viewBox="0 0 32 16" aria-hidden="true">
                       <path d="M0 8h30M23 1l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.6" />

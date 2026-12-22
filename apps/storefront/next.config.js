@@ -40,9 +40,8 @@ const nextConfig = {
       { source: "/bonde/dropp/:path*", destination: "/admin/dropp/:path*", statusCode: 301 },
       // Bildet sendes med POST. 308 beholder metoden og innholdet, så en fane som var åpen før flyttingen, virker.
       { source: "/bonde/bilde", destination: "/admin/bilde", statusCode: 308 },
-      // Snarveien til et dropp. Midlertidig (307) til droppet flytter til /bonde/<bonde>/dropp/<dropp>: da blir
-      // den 301 dit, og nettleserne har ikke husket den midlertidige.
-      { source: "/d/:handle", destination: "/dropp/:handle", permanent: false },
+      // Snarveien /d/<dropp> og den gamle /dropp/<dropp> sendes videre av rutene app/d/[handle]/route.ts og
+      // app/(butikk)/dropp/[handle]/route.ts, for de må slå opp bonden til droppet.
     ]
   },
   // RAMMER (docs/innebygd.md). Bare widgetene under /innebygd kan vises i en ramme på andre nettsteder. Resten av

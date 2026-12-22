@@ -110,5 +110,32 @@
   },
   "server": {
     "ugyldig": "Ogiltig förfrågan"
+  },
+  "planlegg": {
+    "inngang": "Dropen har inte öppnat än, men du kan planera ditt brätte nu. Spara det, så får du det på mejl när {dropp} öppnar, klart att beställa.",
+    "epost": "Din e-postadress",
+    "lagre": "Spara brättet",
+    "lagreEndringer": "Spara ändringarna",
+    "samtykke": "Vi skickar ett mejl när {dropp} öppnar, med ditt brätte. Inga andra mejl, och du kan radera brättet när du vill.",
+    "tomt": "Lägg något i brättet, så kan du spara det och få det på mejl när {dropp} öppnar.",
+    "ikkeLagret": "Ändringarna är inte sparade.",
+    "lagret": "Brättet är sparat. Vi skickar det till {epost} när {dropp} öppnar.",
+    "slett": "Radera brättet",
+    "slettet": "Brättet är raderat. Du får inget mejl om det.",
+    "feil": "Något gick fel. Försök igen om en stund.",
+    "hentet": "Här är brättet du sparade, klart att beställa.",
+    "tilbud": "Du sparade ett brätte innan dropen öppnade.",
+    "hentFram": "Lägg det i brättet",
+    "mindre": "{navn}: {fikk} kvar, du sparade {onsket}.",
+    "borte": "{navn} är slutsåld och har tagits bort från brättet.",
+    "side": {
+      "tittel": "Radera brättet du sparade",
+      "tekst": "Brättet du sparade i {dropp} från {bonde} raderas, tillsammans med din e-postadress. Du får inget mejl om det.",
+      "knapp": "Radera brättet",
+      "ferdig": "Brättet är raderat",
+      "ferdigTekst": "Vi har raderat brättet och din e-postadress. Du får inget mejl om {dropp}.",
+      "finnesIkke": "Brättet finns inte längre. Det kanske redan är raderat.",
+      "tilbake": "Till {dropp}"
+    }
   }
 }

@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 //   .js:        slår på inntoningene i stilarket. En effekt ville kjørt etter hydrering, og innholdet ville blinket.
 //   data-brett: på droppsiden er brettet lukket fra start, og står der kunden sist satte det (se Droppside).
 // Skriptet endrer <html> før React tar over, derfor suppressHydrationWarning.
-const FORSTE_TEGNING = `(function(r,p){r.classList.add("js");if(location.pathname.indexOf("/dropp/")===0){r.dataset.brett="lukket";r.dataset.plass=p==="hoyre"||p==="bunn"?p:innerWidth<1280?"bunn":"hoyre"}})(document.documentElement,localStorage.getItem("bk-brett-plass"))`
+const FORSTE_TEGNING = `(function(r,p){r.classList.add("js");if(/^\\/bonde\\/[^/]+\\/dropp\\//.test(location.pathname)){r.dataset.brett="lukket";r.dataset.plass=p==="hoyre"||p==="bunn"?p:innerWidth<1280?"bunn":"hoyre"}})(document.documentElement,localStorage.getItem("bk-brett-plass"))`
 
 // Språket kommer fra domenet eller kundens valg (src/i18n). Tekstene til komponenter i nettleseren sendes med
 // NextIntlClientProvider.
