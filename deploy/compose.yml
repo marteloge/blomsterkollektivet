@@ -56,6 +56,12 @@ services:
       EPOST_FRA: ${EPOST_FRA:-}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      # Butikken sender den besøkendes adresse med denne hemmeligheten, så grensene teller henne (src/lib/grense.ts).
+      BUTIKK_INTERN_NOKKEL: ${BUTIKK_INTERN_NOKKEL:?}
+      # Avsender for e-post som ikke kan besvares, som varsler fra innboksen. Uten den brukes EPOST_FRA.
+      EPOST_INGEN_SVAR: ${EPOST_INGEN_SVAR:-}
+      # Webhooken fra Resend for avvisninger og klager. Uten den svarer /hooks/resend 503 (docs/drift.md).
+      RESEND_WEBHOOK_SECRET: ${RESEND_WEBHOOK_SECRET:-}
     volumes:
       # Bildene bøndene laster opp.
       - filer:/app/static
@@ -79,6 +85,7 @@ services:
     environment:
       # Butikken snakker med Medusa rett over Docker-nettet, ikke ut om Cloudflare og inn igjen.
       MEDUSA_BACKEND_URL: http://medusa:9000
+      BUTIKK_INTERN_NOKKEL: ${BUTIKK_INTERN_NOKKEL:?}
     ports:
       - "127.0.0.1:8000:8000"
 

@@ -1,11 +1,17 @@
-import { hentDroppliste, hentSlekter } from "@lib/bk/api"
+import { hentBonder, hentDroppliste, hentSlekter } from "@lib/bk/api"
 import { absolutt, bondeadresse, droppadresse, slektsadresse, sortadresse } from "@lib/bk/nettsted"
+import { kursadresse, selvplukkadresse } from "@modules/bk/hendelse/adresser"
+import { finnKurs, finnSelvplukk, hentBonde } from "@modules/bk/hendelse/felles"
 import type { MetadataRoute } from "next"
 
-// Blomsterkollektivets offentlige sider: forsiden, plantebiblioteket med hver slekt og hver sort,
-// droppene som vises på forsiden, listen over bøndene og sidene til bøndene bak droppene. Sidene fra Medusas startmal er ikke i bruk og står ikke her.
+// Blomsterkollektivets offentlige sider: forsiden, plantebiblioteket med hver slekt og hver sort, droppene, alle
+// godkjente bønder med kursene og selvplukket sitt, og sidene om vilkår og personvern. Sidene fra Medusas startmal er
+// ikke i bruk og står ikke her. Kurs og selvplukk står bare her når de har en gang igjen, slik sidene selv svarer 404
+// ellers.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [slekter, dropp] = await Promise.all([hentSlekter(), hentDroppliste()])
+  const [slekter, dropp, bonder] = await Promise.all([hentSlekter(), hentDroppliste(), hentBonder()])
+  // Én henting per bonde. Taket: med flere hundre bønder bør backend gi alle kursene i ett kall.
+  const sider = await Promise.all(bonder.map((bonde) => hentBonde(bonde.handle).catch(() => null)))
   // Biblioteket er endret når noe i en av slektene er endret.
   const sist = slekter.map((slekt) => slekt.updated_at).sort().at(-1)
   return [
@@ -21,13 +27,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
     ]),
     { url: absolutt("/dropp") },
-    ...dropp.map((ett) => ({ url: absolutt(droppadresse(ett.handle)) })),
+    ...dropp.flatMap((ett) => (ett.bonde ? [{ url: absolutt(droppadresse(ett.bonde.handle, ett.handle)) }] : [])),
     { url: absolutt("/bonde") },
     // Forespørselen: søkemotorene ser trinn 1 (docs/sidekart.md).
     { url: absolutt("/foresporsel") },
-    // Bare godkjente bønder har dropp i butikken. En bonde uten dropp har en side, men lite å vise fram ennå.
-    ...[...new Set(dropp.flatMap((ett) => (ett.bonde ? [ett.bonde.handle] : [])))].map((bonde) => ({
-      url: absolutt(bondeadresse(bonde)),
-    })),
+    ...sider.flatMap((side) => {
+      if (!side) return []
+      const handle = side.handle
+      const kurs = side.hendelser.filter((h) => h.type === "kurs" && finnKurs(side, h.handle))
+      return [
+        { url: absolutt(bondeadresse(handle)) },
+        ...kurs.map((h) => ({ url: absolutt(kursadresse(handle, h.handle)) })),
+        ...(finnSelvplukk(side).length ? [{ url: absolutt(selvplukkadresse(handle)) }] : []),
+      ]
+    }),
+    { url: absolutt("/vilkar") },
+    { url: absolutt("/personvern") },
+    { url: absolutt("/vilkar-for-bonder") },
   ]
 }
