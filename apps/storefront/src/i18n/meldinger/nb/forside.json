@@ -1,9 +1,123 @@
 {
-  "topp": {
-    "tittel": "Planter og blomster fra blomsterbønder",
-    "tekst": "En felles nettbutikk der blomsterbønder selger pluggplanter og blomster til hager i hele Norge, store som små.",
-    "seDropp": "Se åpne dropp",
-    "hvaErPlugg": "Hva er en plugg?"
+  "kapitler": {
+    "planter": "Blomstene",
+    "bonder": "Bøndene",
+    "dropp": "Dropp",
+    "mer": "Mer enn planter"
+  },
+  "planter": {
+    "tittel": "Hvem dyrker favoritten din?",
+    "tekst": "Trykk på en blomst du liker, så ser du hvilken bonde som dyrker den.",
+    "tomt": "Plantebiblioteket fylles opp nå. Når sortene er på plass, ser du her hvem som dyrker dem.",
+    "sokEtikett": "Søk etter en blomst",
+    "sokPlassholder": "For eksempel {farge} eller {slekt}",
+    "farge": "Farge",
+    "alle": "Alle",
+    "antall": "{antall, plural, one {# sort} other {# sorter}}",
+    "ligner": "{antall, plural, one {# sort} other {# sorter}} som ligner på «{ord}»",
+    "ingenTreff": "Ingen treff",
+    "ingenPasser": "<b>Ingen sorter passer til «{ord}».</b> Prøv en farge eller et navn.",
+    "hvemDyrker": "Hvem dyrker blomsten",
+    "dyrkesAv": "Dyrkes av",
+    "iDroppet": "Bestill i droppet {navn}",
+    "kommerIDroppet": "Kommer i droppet {navn}",
+    "flere": "{antall, plural, one {Én bonde til} other {# bønder til}} dyrker den",
+    "seSorten": "Se {navn} i plantebiblioteket",
+    "ingenDyrker": "Ingen bonde selger den her ennå",
+    "folgTekst": "Følg sorten, så får du e-post når et dropp med den åpner.",
+    "folgLenke": "Se {navn} og følg den",
+    "seBiblioteket": "Se hele plantebiblioteket"
+  },
+  "bonder": {
+    "tittel": "Møt bøndene",
+    "tekst": "Du handler rett av bonden, og bonden får pengene.",
+    "ingen": "De første bøndene er på vei. Her ser du dem når de har laget siden sin.",
+    "seAlle": "Se alle bøndene",
+    "seHva": "Se hva {merke} tilbyr",
+    "seSiden": "Se siden til {merke}",
+    "tilbud": "Hos {merke}",
+    "neste": {
+      "tittel": "Er det deg?",
+      "sted": "For deg som dyrker blomster",
+      "tekst": "Navnet ditt, bildet ditt og det du tilbyr. Følgerne dine får beskjed når du åpner noe.",
+      "knapp": "Slik blir du med"
+    }
+  },
+  "droppene": {
+    "apent": "Åpent nå",
+    "tittelApent": "Åpne og kommende dropp",
+    "tittel": "Dropp som kommer",
+    "tekst": "Et dropp er pluggplanter fra én bonde, som du bestiller før de sendes. Se hva som kommer, og planlegg brettet ditt før droppet åpner.",
+    "seAlle": "Se alle dropp",
+    "tom": "Ingen dropp er åpne eller på vei akkurat nå",
+    "tomTekst": "Bøndene legger ut dropp før sesongen. Meld deg på nyhetsbrevet, så får du beskjed når det første åpner.",
+    "tomLenke": "Få beskjed når et dropp åpner"
+  },
+  "mer": {
+    "tittel": "Mer enn planter",
+    "tekst": "Bøndene holder kurs, åpner hagen og står på marked. Følg dem du liker, og spør dem om blomster til det du skal feire.",
+    "stempel": "KURS · SELVPLUKK · MARKED · ÅPEN HAGE · ",
+    "stempelMidt": "Mer",
+    "skjer": {
+      "tittel": "Det skjer hos bøndene",
+      "tekst": "Se hvilke bønder som har det du er ute etter.",
+      "finn": "Finn bønder med",
+      "alt": {
+        "kurs": "Folk rundt et arbeidsbord i et drivhus",
+        "selvplukk": "Georginer i mange farger i et bed",
+        "aapen_hage": "Steinsti gjennom en hage full av blomster",
+        "marked": "Bøtter med blomster på et bord ved en port",
+        "buketter": "Kosmos og ringblomst i en vase mot en mørk trevegg"
+      }
+    },
+    "folg": {
+      "tittel": "Følg en bonde",
+      "tekst": "Du får e-post når bonden åpner et dropp eller legger ut et kurs. Bare e-post, ingen konto, og av med ett trykk.",
+      "etikett": "Eksempel på en e-post",
+      "eksempel": "Eksempel",
+      "fra": "Fra",
+      "emne": "Emne",
+      "avsender": "<b>Bonden du følger</b> via Blomsterkollektivet",
+      "emnetekst": "Droppet er åpent",
+      "overskrift": "Droppet er åpent",
+      "brodtekst": "Bonden har åpnet et dropp med pluggplanter. Bestill før fristen, så sendes plantene når de kan settes ut.",
+      "frist": "Frist",
+      "fristVerdi": "Om to uker",
+      "sendes": "Sendes",
+      "sendesVerdi": "I april",
+      "knapp": "Se droppet",
+      "fot": "Du får denne e-posten fordi du følger bonden. <u>Meld meg av</u>",
+      "lenke": "Finn en bonde å følge"
+    },
+    "foresporsel": {
+      "tittel": "Blomster til bryllup eller fest?",
+      "tekst": "Send én forespørsel, og velg selv hvilke bønder som får den.",
+      "alt": "Hender som binder en bukett med lyse blomster",
+      "steg1": "Fortell hva du ønsker deg, og til hvilken anledning.",
+      "steg2": "Velg opptil fem bønder som får spørsmålet.",
+      "steg3": "Bøndene svarer deg på e-post, og du velger selv.",
+      "knapp": "Send en forespørsel"
+    },
+    "omtaler": {
+      "tittel": "Omtaler fra dem som har handlet",
+      "tekst": "Omtalene står på siden til bonden.",
+      "handlet": {
+        "tittel": "Bare etter et kjøp",
+        "tekst": "Bare den som har kjøpt noe av bonden, kan skrive en omtale."
+      },
+      "merket": {
+        "tittel": "Merket med hva den gjelder",
+        "tekst": "Du ser om omtalen gjelder en sort, et kurs eller bonden."
+      },
+      "svar": {
+        "tittel": "Bonden kan svare",
+        "tekst": "Men ikke skjule eller slette omtalen."
+      }
+    },
+    "slutt": {
+      "tekst": "Finn blomsterbønder nær deg",
+      "knapp": "Se kartet over bøndene"
+    }
   },
   "plugg": {
     "omrade": "Om pluggplanter",
@@ -32,18 +146,15 @@
     "varsle": "Vil du vite når neste dropp åpner?",
     "meldPa": "Meld deg på nyhetsbrevet"
   },
-  "kommer": {
-    "tittel": "Alt på ett sted",
-    "under": "Blomsterbøndene selger selv, under sitt eget navn. Alt kommer i løpet av 2027.",
-    "lesMer": "Les mer om oss"
-  },
-  "bonde": {
-    "tittel": "Er du blomsterbonde og vil ha et dropp her?",
-    "tekst": "Blomsterkollektivet er laget for flere enn oss. Droppet står under ditt eget navn.",
-    "blimed": "Slik blir du med"
-  },
   "brev": {
-    "tittel": "Få beskjed når noe åpner"
+    "tittel": "Få beskjed når noe åpner",
+    "tekst": "Nye bønder, sesongen og det som åpner, rett i innboksen."
+  },
+  "forBonder": {
+    "tittel": "Dyrker du blomster?",
+    "tekst": "Du får din egen side her, under ditt eget navn. Gratis å starte.",
+    "knapp": "Les mer for bønder",
+    "sok": "Søk om å bli bonde"
   },
   "droppliste": {
     "ingen": "Ingen dropp er åpne akkurat nå.",
