@@ -1,0 +1,114 @@
+/* SAMTALENE (innboksen): /admin/innboks, /samtale/<nokkel> og /konto/meldinger (modules/bk/samtale). Klassene har
+   prefikset sa-. Alt følger fargevariablene, så admin får den grønne stilen fra .bonde-omrade (bonde.css) og kunden
+   butikkens (blaatrykk.css). */
+
+.sa-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sa-tomt, .sa-velg { color: var(--dus); font-size: 15.5px; }
+.sa-kontur { background: none; color: var(--knapp); }
+.sa-kontur:hover { background: var(--knapp); color: var(--bunn); }
+.sa-menytall { display: inline-block; min-width: 20px; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--knapp); color: var(--bunn); font-size: 12.5px; font-weight: 700; line-height: 1.5; text-align: center; }
+.bondehode-sider a[aria-current="page"] .sa-menytall { background: var(--tittelfarge); }
+.sa-skrivtil { margin-top: 14px; }
+.sa-kvittering { display: flex; justify-content: flex-end; margin: 20px 0 0; }
+.sa-tilbake { display: inline-block; margin-bottom: 12px; font-size: 15px; }
+
+/* INNBOKSEN. Listen til venstre, samtalen til høyre. På mobil er de to sider: data-apen viser bare samtalen. */
+.sa-innboks { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.sa-venstre, .sa-hoyre { min-width: 0; }
+.sa-venstre h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.sa-tall { padding: 3px 12px; border-radius: 999px; background: var(--tittelfarge); color: var(--bunn); font: 700 14px/1.4 var(--sans); }
+.sa-hoyre > .sa-velg { padding: 40px 24px; border: 1.5px dashed var(--linje); border-radius: 22px; text-align: center; }
+.sa-innboks .sa-tilbake { display: none; }
+.sa-filter { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.sa-filter a { padding: 6px 12px; border: 1px solid var(--linje); border-radius: 999px; font-size: 14px; font-weight: 600; }
+.sa-filter a[aria-current] { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); }
+.sa-sok { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; margin-top: 14px; }
+.sa-sok label { grid-column: 1 / -1; font-size: 14px; font-weight: 600; }
+.sa-sok input { min-width: 0; padding: 10px 14px; border: 1px solid var(--linje); border-radius: 12px; background: var(--kort); font: inherit; }
+.sa-sok .knapp { padding: 10px 18px; font-size: 15px; }
+@media (max-width: 900px) {
+  .sa-innboks { grid-template-columns: minmax(0, 1fr); }
+  .sa-innboks:not([data-apen]) .sa-hoyre, .sa-innboks[data-apen] .sa-venstre { display: none; }
+  .sa-innboks .sa-tilbake { display: inline-block; }
+}
+
+/* LISTEN */
+.sa-liste { display: grid; gap: 8px; margin-top: 18px; }
+.sa-rad { display: grid; gap: 3px; padding: 14px 16px; border: 1.5px solid transparent; border-radius: 18px; background: var(--kort); }
+.sa-rad:hover { border-color: var(--linje); }
+.sa-rad[aria-current="page"] { border-color: var(--tittelfarge); }
+.sa-radtopp { display: flex; justify-content: space-between; gap: 10px; font-size: 15.5px; }
+.sa-radtopp b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sa-radtopp time { flex: none; color: var(--dus); font-size: 13px; }
+.sa-emne { font-size: 14.5px; overflow-wrap: anywhere; }
+.sa-type { color: var(--dus); font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.sa-utdrag { overflow: hidden; color: var(--dus); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.sa-rad[data-ulest] .sa-emne, .sa-rad[data-ulest] .sa-utdrag { color: var(--blekk); font-weight: 600; }
+.sa-merker { display: flex; gap: 6px; margin-top: 4px; }
+.sa-ulest, .sa-lukket { padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+.sa-ulest { background: var(--tittelfarge); color: var(--bunn); }
+.sa-lukket { border: 1px dashed var(--linje); color: var(--dus); }
+
+/* ÉN SAMTALE. Konteksten står over meldingene når det er smalt, og til høyre når samtalen har plass. */
+.sa-samtale { container-type: inline-size; min-width: 0; }
+.sa-hoved { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.sa-hode h1, .sa-hode h2 { font-size: clamp(24px, 4vw, 32px); overflow-wrap: anywhere; }
+.sa-med { margin-top: 4px; color: var(--dus); font-size: 15px; }
+@container (min-width: 760px) {
+  .sa-hoved { grid-template-columns: minmax(0, 1fr) 280px; grid-template-areas: "hode kontekst" "logg kontekst" "skriv kontekst" "verktoy kontekst"; align-items: start; }
+  .sa-hode { grid-area: hode; }
+  .sa-kontekstplass { grid-area: kontekst; position: sticky; top: 16px; }
+  .sa-logg { grid-area: logg; }
+  .sa-skriv, .sa-stengt { grid-area: skriv; }
+  .sa-verktoy { grid-area: verktoy; }
+}
+
+/* Konteksten */
+.sa-kontekst { display: grid; gap: 12px; padding: 18px 20px; border-radius: 20px; background: var(--kort); }
+.sa-kontekst h2 { font-size: 18px; overflow-wrap: anywhere; }
+.sa-kontekst dl div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--linje); font-size: 14.5px; }
+.sa-kontekst dt { color: var(--dus); }
+.sa-kontekst dd { font-weight: 600; overflow-wrap: anywhere; white-space: pre-line; }
+.sa-varer { display: grid; gap: 2px; }
+.sa-dempet { opacity: .3; }
+.sa-sitat { padding: 12px 14px; border-radius: 14px; background: var(--bunn); font-size: 14.5px; white-space: pre-line; }
+.sa-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sa-knapper .knapp { padding: 10px 18px; font-size: 15px; }
+.sa-knapper small { flex-basis: 100%; color: var(--dus); font-size: 13px; }
+.sa-kontekst .konto-kontur { background: none; color: var(--knapp); }
+
+/* Meldingene */
+.sa-logg { display: grid; gap: 18px; }
+.sa-dag ol { display: grid; gap: 10px; }
+.sa-dagtittel { margin-bottom: 10px; color: var(--dus); font: 600 13px/1.3 var(--sans); text-align: center; }
+.sa-dagtittel::first-letter { text-transform: uppercase; }
+.sa-melding { max-width: min(560px, 88%); padding: 12px 16px; border-radius: 18px 18px 18px 6px; background: var(--kort); }
+.sa-melding[data-min] { justify-self: end; border-radius: 18px 18px 6px 18px; background: var(--flate); }
+.sa-hvem { margin-bottom: 4px; color: var(--dus); font-size: 13px; }
+.sa-hvem b { color: var(--blekk); }
+.sa-tekst { font-size: 15.5px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
+.sa-system { justify-self: center; max-width: 90%; color: var(--dus); font-size: 13.5px; font-style: italic; text-align: center; }
+
+/* Skrivefeltet */
+.sa-skriv { display: grid; gap: 8px; }
+.sa-skriv label, .sa-meldinn label { font-size: 15px; font-weight: 600; }
+.sa-skriv textarea, .sa-meldinn textarea { width: 100%; min-width: 0; padding: 12px 14px; border: 1px solid var(--linje); border-radius: 14px; background: var(--kort); font: inherit; resize: vertical; }
+.sa-skrivbunn { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.sa-skrivbunn small, .sa-meldinn small { color: var(--dus); font-size: 13px; }
+.sa-stengt { padding: 14px 18px; border-radius: 16px; background: var(--flate); font-size: 15px; }
+.sa-verktoy { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.sa-meldinn summary { cursor: pointer; color: var(--dus); font-size: 14px; font-weight: 600; text-decoration: underline; }
+.sa-meldinn form { display: grid; gap: 8px; max-width: 420px; margin-top: 10px; }
+.sa-meldinn .knapp { justify-self: start; padding: 10px 18px; font-size: 15px; }
+.sa-meldt { color: var(--dus); font-size: 14px; }
+
+/* KUNDENS SIDE fra e-posten */
+.sa-kundeside { max-width: 1000px; padding-top: 32px; padding-bottom: 80px; }
+.sa-bonde { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 14px; font-weight: 700; }
+.sa-bonde img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.sa-ikkefunnet { max-width: 560px; padding: 40px 0; }
+.sa-ikkefunnet p { margin-top: 10px; color: var(--dus); }
+@media (max-width: 600px) {
+  .sa-kundeside { padding-left: 16px; padding-right: 16px; }
+  .sa-melding { max-width: 94%; }
+}
