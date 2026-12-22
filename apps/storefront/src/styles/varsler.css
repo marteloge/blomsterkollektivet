@@ -1,0 +1,380 @@
+
+.vs .smuler { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 14px; color: var(--dus); }
+.vs .smuler a { font-weight: 600; color: var(--blekk); }
+.vs .smuler li + li::before { content: "›"; margin-right: 10px; color: var(--dus); }
+.vs .knapp.kontur { background: none; color: var(--knapp); }
+.vs .knapp.kontur:hover { background: var(--knapp); color: var(--bunn); }
+.vs .visuelt-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* MIN SIDE i menyen: en rund forbokstav og navnet. */
+
+/* FRA EN E-POST: en stripe øverst som sier hva siden kan og ikke kan. */
+.vs .utlogget { display: none; margin-top: 22px; }
+.vs.fraepost .utlogget { display: block; }
+.vs .utloggetboks { display: flex; align-items: flex-start; gap: 12px; max-width: 760px; margin: 0 auto; padding: 14px 20px; border-radius: 18px; background: var(--flate); font-size: 16px; line-height: 1.5; }
+.vs .utloggetboks svg { flex: none; width: 22px; height: 22px; margin-top: 1px; color: var(--tittelfarge); }
+
+/* SIDEN: menyen under Min side til venstre, innstillingene i en spalte til høyre. Fra en e-post er det bare spalten, midt på. */
+.vs .vs-konto { display: grid; grid-template-columns: 210px minmax(0, 760px); justify-content: center; gap: 72px; padding-top: 56px; padding-bottom: 140px; }
+.vs.fraepost .vs-konto { grid-template-columns: minmax(0, 760px); padding-top: 40px; }
+.vs.fraepost .kontonav, .vs.fraepost .smuler { display: none; }
+
+.vs .kontonav { position: sticky; top: 28px; align-self: start; padding-top: 6px; }
+.vs .kontonavn { margin-bottom: 14px; padding-left: 16px; font-size: 14px; color: var(--dus); }
+.vs .kontonavn b { display: block; font: 400 24px/1.1 var(--serif); color: var(--tittelfarge); }
+.vs .kontonav ul { display: grid; gap: 2px; }
+.vs .kontonav a { display: block; padding: 9px 16px; border-radius: 999px; font-size: 16px; font-weight: 600; color: var(--dus); }
+.vs .kontonav a:hover { color: var(--blekk); }
+.vs .kontonav a[aria-current] { background: var(--kort); color: var(--blekk); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 12%, transparent); }
+
+/* TOPPEN: tittelen, og tre blomsterhoder som pynt til høyre. */
+.vs .sidetopp { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.vs .sidetopp h1 { margin-top: 14px; font-size: clamp(44px, 5.4vw, 76px); }
+.vs .sidelinje { margin-top: 12px; font-size: 18px; color: var(--dus); }
+.vs .pynt { position: relative; flex: none; width: 190px; height: 120px; }
+.vs .pynt img { position: absolute; width: 92px; filter: drop-shadow(0 12px 14px color-mix(in srgb, var(--skygge) 30%, transparent)); animation: spire .9s cubic-bezier(.2, .7, .2, 1) backwards; }
+.vs .pynt img:nth-child(1) { left: 0; top: 22px; rotate: -10deg; }
+.vs .pynt img:nth-child(2) { left: 54px; top: -6px; width: 100px; rotate: 6deg; animation-delay: .1s; }
+.vs .pynt img:nth-child(3) { right: 0; top: 30px; width: 84px; rotate: 14deg; animation-delay: .2s; }
+
+/* KORTENE er hvite, med den varme skyggen fra droppkortene. */
+.vs .postkort, .vs .rad, .vs .kort, .vs .ingen { border-radius: 24px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 22px 46px -26px color-mix(in srgb, var(--skygge) 38%, transparent); }
+
+/* ADRESSEN og STOPP ALL E-POST, i samme kort øverst. Stoppet blir kortet en flate i burgunder-tonen. */
+.vs .postkort { margin-top: 36px; overflow: hidden; transition: background .3s ease; }
+.vs .adresse { display: flex; align-items: center; gap: 16px; padding: 20px 26px; border-bottom: 1px solid var(--linje); }
+.vs .adresse svg { flex: none; width: 26px; height: 26px; color: var(--tittelfarge); }
+.vs .adresse p { flex: 1; min-width: 0; line-height: 1.35; }
+.vs .adresse p span { display: block; font-size: 14px; color: var(--dus); }
+.vs .adresse b { font-size: 18px; overflow-wrap: anywhere; }
+.vs .adresse .endre { font-size: 15px; }
+.vs .stoppfelt { padding: 8px 12px 18px; }
+.vs .stoppfelt .bryter { padding-top: 14px; padding-bottom: 6px; }
+.vs .stopplinje { padding: 0 14px; font-size: 15px; color: var(--dus); }
+/* TA EN PAUSE: under stoppet, med tre knapper for lengden. Når pausen er på, står datoen og «Avslutt pausen» der i stedet. */
+.vs .pausefelt { padding: 18px 26px 22px; border-top: 1px solid var(--linje); }
+.vs .pausevalg { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; }
+.vs .pausevalg[hidden], .vs .pausepa[hidden], .vs .pausestopp[hidden] { display: none; }
+.vs .pausetittel { line-height: 1.35; }
+.vs .pausetittel b { display: block; font-size: 16.5px; }
+.vs .pausetittel span { display: block; margin-top: 2px; font-size: 14px; color: var(--dus); }
+.vs .pauseknapper { display: flex; padding: 4px; border-radius: 999px; background: var(--bunn); }
+.vs .pauseknapper button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: none; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.vs .pauseknapper button:hover:not(:disabled) { background: var(--kort); }
+.vs .pauseknapper button:disabled { cursor: default; }
+.vs .pausefelt.lukket .pausevalg { opacity: .4; }
+.vs .pausestopp { margin-top: 10px; font-size: 14px; color: var(--dus); }
+.vs .pausepa { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; background: var(--flate); }
+.vs .pausepa svg { flex: none; width: 28px; height: 28px; color: var(--tittelfarge); }
+.vs .pausepa p { flex: 1; min-width: 0; line-height: 1.35; }
+.vs .pausepa b { display: block; font: 400 24px/1.1 var(--serif); color: var(--tittelfarge); }
+.vs .pausepa b:focus { outline: none; }
+.vs .pausepa span { display: block; margin-top: 4px; font-size: 14px; color: var(--dus); }
+.vs .pausepa .avfolg { background: var(--kort); }
+.vs .postkort.stoppet { background: var(--flate); }
+.vs .postkort.stoppet .pausefelt { border-color: color-mix(in srgb, var(--tittelfarge) 18%, transparent); }
+.vs .postkort.stoppet .adresse { border-color: color-mix(in srgb, var(--tittelfarge) 18%, transparent); }
+
+/* BRYTEREN: en knapp med role="switch". Teksten til venstre, sporet til høyre. Hele flaten kan trykkes. */
+.vs .bryter { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 56px; padding: 12px 14px; border: 0; border-radius: 16px; background: none; text-align: left; cursor: pointer; transition: background .15s ease; }
+.vs .bryter:hover { background: color-mix(in srgb, var(--bunn) 60%, transparent); }
+.vs .brytertekst { min-width: 0; line-height: 1.35; }
+.vs .brytertekst b { display: block; font-size: 16.5px; font-weight: 700; }
+.vs .brytertekst small { display: block; margin-top: 2px; font-size: 14px; color: var(--dus); }
+.vs .spor { position: relative; flex: none; width: 50px; height: 30px; border-radius: 999px; background: var(--linje); transition: background .2s ease; }
+.vs .spor::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--kort); box-shadow: 0 1px 3px rgb(0 0 0 / .25); transition: translate .22s cubic-bezier(.3, .7, .3, 1); }
+.vs .bryter[aria-checked="true"] .spor { background: var(--tittelfarge); }
+.vs .bryter[aria-checked="true"] .spor::after { translate: 20px 0; }
+.vs .bryter:focus-visible { outline-offset: 0; }
+.vs .bryter.stor b { font: 400 26px/1.1 var(--serif); color: var(--tittelfarge); }
+.vs .bryter.stor .spor { width: 60px; height: 34px; }
+.vs .bryter.stor .spor::after { width: 28px; height: 28px; }
+.vs .bryter.stor[aria-checked="true"] .spor::after { translate: 26px 0; }
+
+/* PAUSEN: forklaringen står mellom kortet øverst og valgene. Valgene er dempet og låst (inert), men står der. */
+.vs .pausemelding { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; margin-top: 16px; padding: 20px 22px; border-radius: 22px; background: var(--tittelfarge); color: var(--bunn); animation: inn .35s cubic-bezier(.2, .7, .2, 1); }
+.vs .pausemelding[hidden] { display: none; }
+.vs .pausemelding svg { width: 30px; height: 30px; }
+.vs .pausemelding h2 { font-size: 26px; color: var(--bunn); }
+.vs .pausemelding p { margin-top: 4px; font-size: 15px; opacity: .85; }
+.vs .pausemelding .knapp { border-color: var(--bunn); background: var(--bunn); color: var(--tittelfarge); }
+.vs .pausemelding .knapp:hover { background: none; color: var(--bunn); }
+.vs .pausemelding .knapp:focus-visible { outline-color: var(--bunn); }
+@keyframes inn { from { opacity: 0; translate: 0 -8px; } }
+.vs .valgene { transition: opacity .3s ease, filter .3s ease; }
+.vs .valgene.pause { opacity: .42; filter: grayscale(.7); user-select: none; }
+
+/* DELENE */
+.vs .del { margin-top: 64px; }
+.vs .del[hidden] { display: none; }
+.vs .delhode { display: flex; align-items: center; gap: 14px; }
+.vs .delhode h2 { font-size: clamp(30px, 3vw, 40px); }
+.vs .delhode h2:focus { outline: none; }
+.vs .antall { min-width: 30px; padding: 3px 10px; border-radius: 999px; background: var(--flate); color: var(--tittelfarge); font-size: 14px; font-weight: 800; text-align: center; }
+.vs .delforklaring { margin-top: 6px; font-size: 16px; color: var(--dus); }
+.vs .rader { display: grid; gap: 16px; margin-top: 22px; }
+.vs .tomliste { margin-top: 20px; padding: 18px 22px; border: 1.5px dashed var(--linje); border-radius: 20px; font-size: 16px; color: var(--dus); }
+.vs .tomliste[hidden] { display: none; }
+
+/* «Slutt å følge» er en stille lenke-knapp. Den er ikke farlig, for den kan angres. */
+.vs .avfolg { flex: none; min-height: 44px; padding: 8px 16px; border: 1px solid var(--linje); border-radius: 999px; background: none; font-size: 14.5px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.vs .avfolg:hover { border-color: var(--blekk); }
+
+/* En rad som fjernes, faller sammen. */
+.vs .rad.ut { overflow: hidden; animation: ut .38s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes ut {
+  from { max-height: var(--h); }
+  40% { opacity: 0; scale: .98; }
+  to { opacity: 0; scale: .98; max-height: 0; margin-bottom: -16px; padding-top: 0; padding-bottom: 0; }
+}
+
+/* BØNDENE: bildet, navnet og «Slutt å følge» øverst. Bryterne i en flate under, tre i bredden. */
+.vs .bonderad { padding: 18px 18px 14px; }
+.vs .radtopp { display: flex; align-items: center; gap: 16px; padding: 2px 4px 14px; }
+.vs .portrett { flex: none; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: var(--flate); }
+.vs .portrett img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--fokus, 50% 50%); }
+.vs .hvem { flex: 1; min-width: 0; }
+.vs .hvem h3 { font-size: 28px; color: var(--blekk); }
+.vs .hvem p { margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--dus); }
+.vs .hvem p .lenke { color: var(--blekk); }
+.vs .brytere { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; border-radius: 18px; background: var(--bunn); }
+.vs .brytere .bryter { align-items: flex-start; flex-direction: column; justify-content: space-between; gap: 12px; min-height: 108px; padding: 14px 16px; background: color-mix(in srgb, var(--kort) 55%, transparent); }
+.vs .brytere .bryter:hover { background: var(--kort); }
+.vs .brytere .bryter[aria-checked="true"] { background: var(--kort); }
+.vs .hint { display: flex; gap: 10px; margin: 12px 4px 2px; font-size: 14.5px; line-height: 1.45; color: var(--tittelfarge); }
+.vs .hint::before { content: "!"; flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--tittelfarge); color: var(--bunn); font-size: 13px; font-weight: 800; }
+.vs .hint[hidden] { display: none; }
+
+/* PLANTENE: hodet, navnet med merkelappen, og linjen om hva hun får. */
+.vs .planterad { display: flex; align-items: center; gap: 18px; padding: 16px 20px 16px 16px; }
+.vs .plantehode { flex: none; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--bunn); }
+.vs .plantehode img { width: 112%; max-width: none; height: auto; filter: drop-shadow(0 6px 8px color-mix(in srgb, var(--skygge) 30%, transparent)); }
+.vs .planterad .slekt { display: block; font-size: 13px; font-weight: 700; letter-spacing: .03em; color: var(--dus); }
+.vs .planterad h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 26px; }
+.vs .slag { padding: 3px 10px; border-radius: 999px; background: var(--flate); color: var(--tittelfarge); font: 700 12.5px/1.3 var(--sans); letter-spacing: 0; }
+.vs .finnflere { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; font-size: 16px; font-weight: 700; }
+.vs .finnflere svg { width: 32px; height: 16px; overflow: visible; transition: translate .25s ease; }
+.vs .finnflere:hover svg { translate: 8px 0; }
+
+/* NYHETSBREVET: bryteren, og valget mellom jobb og hobby som et delt felt med to knapper. */
+.vs .kort { margin-top: 22px; }
+.vs .nyhetskort { padding: 8px 8px 22px; }
+.vs .segment { margin: 10px 14px 0; padding: 18px 0 0; border: 0; border-top: 1px solid var(--linje); min-width: 0; transition: opacity .2s ease; }
+.vs .segment:disabled { opacity: .45; }
+.vs .segment legend { float: left; margin-bottom: 10px; font-size: 15px; font-weight: 700; }
+.vs .segmentvalg { clear: both; display: inline-flex; padding: 4px; border-radius: 999px; background: var(--bunn); }
+.vs .segmentvalg label { position: relative; }
+.vs .segmentvalg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.vs .segmentvalg span { display: grid; place-items: center; min-width: 120px; min-height: 44px; padding: 0 24px; border-radius: 999px; font-size: 16px; font-weight: 700; color: var(--dus); transition: background .2s ease, color .2s ease; }
+.vs .segmentvalg input:checked + span { background: var(--kort); color: var(--blekk); box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 6px 14px -8px color-mix(in srgb, var(--skygge) 60%, transparent); }
+.vs .segmentvalg input:focus-visible + span { outline: 2px solid var(--blekk); outline-offset: 2px; }
+.vs .segment:disabled .segmentvalg input { cursor: default; }
+.vs .segmentforklaring { margin-top: 10px; font-size: 14px; color: var(--dus); }
+
+/* HVOR OFTE: to radiokort ved siden av hverandre. */
+.vs .taktvalg { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0 0; padding: 0; border: 0; min-width: 0; }
+.vs .taktkort { position: relative; display: flex; align-items: flex-start; gap: 14px; margin: 0; padding: 20px 20px; border: 2px solid transparent; cursor: pointer; transition: border-color .2s ease; }
+.vs .taktkort input { position: absolute; opacity: 0; }
+.vs .taktkort b { display: block; font-size: 17px; }
+.vs .taktkort small { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.4; color: var(--dus); }
+.vs .taktkort .radio { flex: none; width: 24px; height: 24px; margin-top: 1px; border: 2px solid var(--linje); border-radius: 50%; transition: border .2s ease; }
+.vs .taktkort:has(input:checked) { border-color: var(--tittelfarge); }
+.vs .taktkort input:checked + .radio { border: 7px solid var(--tittelfarge); }
+.vs .taktkort:has(input:focus-visible) { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.vs .regel { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 15px; color: var(--dus); }
+.vs .regel svg { flex: none; width: 20px; height: 20px; }
+
+.vs .kvittering { margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--linje); font-size: 14.5px; color: var(--dus); }
+.vs .kvittering .lenke { color: var(--blekk); }
+
+/* INGEN FØLGER: et kort med fire hoder, forklaringen og veiene videre. */
+.vs .ingen { margin-top: 48px; padding: 40px 32px 38px; text-align: center; }
+.vs .ingen[hidden] { display: none; }
+.vs .ingenhoder { display: flex; justify-content: center; margin-bottom: 18px; }
+.vs .ingenhoder img { width: 82px; margin: 0 -8px; rotate: var(--r); animation: spire .9s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * 80ms) backwards; }
+.vs .ingenhoder img:nth-child(1) { --r: -12deg; --i: 0; }
+.vs .ingenhoder img:nth-child(2) { --r: 4deg; --i: 1; translate: 0 -10px; }
+.vs .ingenhoder img:nth-child(3) { --r: -4deg; --i: 2; }
+.vs .ingenhoder img:nth-child(4) { --r: 12deg; --i: 3; translate: 0 -6px; }
+.vs .ingen h2 { font-size: clamp(32px, 3.4vw, 44px); }
+.vs .ingen h2:focus { outline: none; }
+.vs .ingen p { max-width: 480px; margin: 12px auto 26px; color: var(--dus); }
+.vs .ingenvalg { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+/* BESKJEDEN: en svart pille nederst på midten. */
+
+@media (max-width: 1100px) {
+  .vs .vs-konto { grid-template-columns: minmax(0, 760px); gap: 0; padding-top: 28px; }
+  /* Menyen under Min side blir en rad med piller som kan rulles sidelengs. */
+  .vs .kontonav { position: static; margin: 0 -40px 30px; padding: 0 40px; overflow-x: auto; scrollbar-width: none; }
+  .vs .kontonav::-webkit-scrollbar { display: none; }
+  .vs .kontonavn { display: none; }
+  .vs .kontonav ul { display: flex; gap: 6px; }
+  .vs .kontonav a { white-space: nowrap; padding: 8px 14px; font-size: 15px; }
+}
+
+@media (max-width: 900px) {
+  .vs .kontonav { margin: 0 -20px 24px; padding: 0 20px; }
+  .vs .utlogget { margin-top: 18px; }
+  .vs .utloggetboks { font-size: 15px; padding: 14px 16px; }
+  .vs .pynt { display: none; }
+  .vs .sidetopp h1 { font-size: 44px; }
+  .vs .sidelinje { font-size: 16px; }
+  .vs .postkort { margin-top: 26px; }
+  .vs .adresse { padding: 16px 18px; gap: 12px; }
+  .vs .adresse b { font-size: 16px; }
+  .vs .stoppfelt { padding: 4px 6px 16px; }
+  .vs .stopplinje { padding: 0 12px; }
+  .vs .pausefelt { padding: 16px 18px 18px; }
+  .vs .pauseknapper { width: 100%; }
+  .vs .pauseknapper button { flex: 1; padding: 0 8px; }
+  .vs .pausepa { flex-wrap: wrap; }
+  .vs .pausepa p { flex-basis: calc(100% - 42px); }
+  .vs .pausepa .avfolg { margin-left: 42px; }
+  .vs .bryter.stor b { font-size: 23px; }
+  .vs .pausemelding { grid-template-columns: auto 1fr; padding: 18px; }
+  .vs .pausemelding .knapp { grid-column: 1 / -1; text-align: center; }
+  .vs .del { margin-top: 52px; }
+  .vs .bonderad { padding: 14px 12px 10px; }
+  .vs .radtopp { flex-wrap: wrap; gap: 12px 14px; padding: 2px 4px 12px; }
+  .vs .portrett { width: 54px; height: 54px; }
+  .vs .hvem h3 { font-size: 24px; }
+  .vs .bonderad .hvem { flex-basis: calc(100% - 68px); }
+  .vs .bonderad .avfolg { margin-left: 68px; }
+  .vs .brytere { grid-template-columns: 1fr; gap: 4px; padding: 4px; }
+  .vs .brytere .bryter { flex-direction: row; align-items: center; min-height: 64px; padding: 10px 14px; }
+  .vs .planterad { flex-wrap: wrap; gap: 12px 14px; padding: 14px; }
+  .vs .plantehode { width: 62px; height: 62px; }
+  .vs .planterad .hvem { flex-basis: calc(100% - 76px); }
+  .vs .planterad h3 { font-size: 23px; }
+  .vs .planterad .avfolg { margin-left: 76px; }
+  .vs .segment { margin: 8px 6px 0; }
+  .vs .segmentvalg { display: flex; }
+  .vs .segmentvalg label { flex: 1; }
+  .vs .segmentvalg span { min-width: 0; }
+  .vs .taktvalg { grid-template-columns: 1fr; gap: 10px; }
+  .vs .regel { align-items: flex-start; }
+  .vs .ingen { padding: 30px 20px; }
+  .vs .ingenhoder img { width: 66px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vs .pynt img, .vs .ingenhoder img, .vs .pausemelding { animation: none; }
+  .vs .spor, .vs .spor::after, .vs .valgene, .vs .postkort { transition: none; }
+}
+
+/* AVMELDT (varsler-av.html). Bygger på delen over (kortene).
+   Én smal spalte: kvitteringen øverst, så alternativene, «Meld av alt», hvorfor, og lenken til alle valgene. */
+
+.vs.avside { max-width: 760px; margin: 0 auto; padding-top: 56px; padding-bottom: 140px; }
+
+/* KVITTERINGEN: bildet med et merke, teksten, og «Angre». */
+.vs .kvittert { display: grid; grid-template-columns: auto 1fr auto; gap: 26px; align-items: center; padding: 30px 32px; border-radius: 28px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 26px 54px -28px color-mix(in srgb, var(--skygge) 42%, transparent); }
+.vs .kvittertbilde { position: relative; width: 96px; height: 96px; }
+.vs .avbilde { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: var(--flate); }
+.vs .avbilde img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--fokus, 50% 50%); }
+.vs .avbilde.hode { position: relative; background: var(--bunn); overflow: visible; }
+.vs .avbilde.hode img { position: absolute; inset: -6%; width: 112%; height: 112%; max-width: none; object-fit: contain; }
+/* Merket: et kryss når hun er meldt av, en hake når hun får e-post, to streker i pausen. */
+.vs .merke { position: absolute; z-index: 2; right: -4px; bottom: -4px; display: grid; place-items: center; width: 36px; height: 36px; border: 3px solid var(--kort); border-radius: 50%; background: var(--blekk); color: var(--bunn); }
+.vs .merke svg { width: 18px; height: 18px; }
+.vs .merke[data-merke="pa"] { background: #2F8F4E; }
+.vs .merke[data-merke="pause"] { background: var(--tittelfarge); }
+.vs .merke path { display: none; }
+.vs .merke[data-merke="av"] .m-av, .vs .merke[data-merke="pa"] .m-pa, .vs .merke[data-merke="pause"] .m-pause { display: inline; }
+.vs .kvittert h1 { font-size: clamp(30px, 3.2vw, 42px); line-height: 1.08; text-wrap: balance; }
+.vs .kvittert h1:focus { outline: none; }
+.vs .statuslinje { margin-top: 10px; font-size: 16px; color: var(--dus); }
+.vs .statuslinje b { color: var(--blekk); }
+.vs .angreknapp[hidden] { display: none; }
+
+/* VIL DU HELLER: hvert valg er en knapp med ikon, tittel og en linje. Det valgte har kant og hake. */
+.vs .heller { margin-top: 64px; }
+.vs .heller h2, .vs .altav h2, .vs .hvorfor h2 { font-size: clamp(30px, 3vw, 40px); }
+.vs .hellervalg { display: grid; gap: 12px; margin-top: 20px; }
+.vs .hellervalg button { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; width: 100%; min-height: 76px; padding: 16px 20px; border: 2px solid transparent; border-radius: 22px; background: var(--kort); text-align: left; cursor: pointer; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 18px 36px -26px color-mix(in srgb, var(--skygge) 40%, transparent); transition: border-color .2s ease, translate .2s ease; }
+.vs .hellervalg button:hover { border-color: var(--linje); translate: 0 -1px; }
+.vs .hellervalg button[aria-pressed="true"] { border-color: var(--tittelfarge); }
+.vs .hellervalg .ikon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--bunn); color: var(--tittelfarge); }
+.vs .hellervalg .ikon svg { width: 24px; height: 24px; }
+.vs .valgtekst b { display: block; font-size: 17.5px; font-weight: 700; line-height: 1.3; }
+.vs .valgtekst small { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.4; color: var(--dus); }
+.vs .valgt { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--linje); border-radius: 50%; color: transparent; transition: background .2s ease, border-color .2s ease; }
+.vs .valgt svg { width: 16px; height: 16px; }
+.vs [aria-pressed="true"] .valgt { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--kort); }
+
+/* MELD AV ALT: en flate uten skygge, med en konturknapp. Sekundær. */
+.vs .altav { display: flex; align-items: center; justify-content: space-between; gap: 18px 30px; margin-top: 48px; padding: 26px 28px; border-radius: 24px; background: var(--flate); }
+.vs .altav h2 { font-size: 26px !important; }
+.vs .altav p { margin-top: 6px; font-size: 15px; color: var(--dus); }
+.vs .altav .knapp { flex: none; }
+.vs .altav .knapp:disabled { opacity: .55; }
+
+/* HVORFOR: fire radioknapper i to spalter, og et felt for «Noe annet». */
+.vs .hvorfor { margin-top: 64px; }
+.vs .hvorfor fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.vs .hvorfor legend { padding: 0; }
+.vs .hvorfor legend span { display: block; margin-top: 6px; font-size: 15px; color: var(--dus); }
+.vs .grunner { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.vs .grunner label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 16px; border: 2px solid transparent; border-radius: 18px; background: var(--kort); font-size: 16px; font-weight: 600; cursor: pointer; }
+.vs .grunner input { position: absolute; opacity: 0; }
+.vs .grunner .radio { flex: none; width: 22px; height: 22px; border: 2px solid var(--linje); border-radius: 50%; transition: border .15s ease; }
+.vs .grunner input:checked + .radio { border: 7px solid var(--tittelfarge); }
+.vs .grunner label:has(input:checked) { border-color: var(--tittelfarge); }
+.vs .grunner label:has(input:focus-visible) { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.vs .annet { margin-top: 14px; }
+.vs .annet[hidden] { display: none; }
+.vs .annet label { display: block; font-size: 15px; font-weight: 700; }
+.vs .annet textarea { width: 100%; margin-top: 6px; padding: 12px 16px; border: 1.5px solid var(--linje); border-radius: 18px; background: var(--kort); font: inherit; font-size: 16px; resize: vertical; }
+.vs .annet textarea:focus { outline: none; border-color: var(--blekk); }
+.vs .hvorfor .knapp { margin-top: 18px; }
+.vs .takk { margin-top: 18px; padding: 18px 22px; border-radius: 18px; background: var(--kort); font-weight: 600; }
+.vs .takk:focus { outline: none; }
+.vs .hvorfor form[hidden], .vs .takk[hidden] { display: none; }
+
+.vs .noyaktig { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--linje); font-size: 16px; }
+
+@media (max-width: 900px) {
+  .vs.avside { padding-top: 28px; }
+  .vs .kvittert { grid-template-columns: auto 1fr; gap: 16px 18px; padding: 22px 20px; }
+  .vs .kvittertbilde { width: 68px; height: 68px; align-self: start; }
+  .vs .merke { width: 30px; height: 30px; right: -6px; bottom: -6px; }
+  .vs .merke svg { width: 15px; height: 15px; }
+  .vs .kvittert h1 { font-size: 28px; }
+  .vs .statuslinje { font-size: 15px; }
+  .vs .angreknapp { grid-column: 1 / -1; justify-self: start; }
+  .vs .heller { margin-top: 48px; }
+  .vs .hellervalg button { gap: 14px; padding: 14px; }
+  .vs .hellervalg .ikon { width: 42px; height: 42px; }
+  .vs .altav { flex-direction: column; align-items: flex-start; padding: 22px 20px; }
+  .vs .grunner { grid-template-columns: 1fr; }
+  .vs .hvorfor { margin-top: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vs .hellervalg button, .vs .valgt, .vs .grunner .radio { transition: none; }
+}
+
+/* I BUTIKKEN: rammen rundt, og det skissen ikke har. */
+.konto:has(> .vs) { padding-top: 0; }
+.konto .vs h2 { margin-bottom: 0; }
+.vs .kontonav form { margin: 0; }
+.vs .kontonav button { display: block; width: 100%; padding: 9px 16px; border: 0; border-radius: 999px; background: none; font: 600 16px var(--sans); color: var(--dus); text-align: left; cursor: pointer; }
+.vs .kontonav button:hover { color: var(--blekk); }
+.vs .hvem h3 a { color: inherit; }
+.vs .rad.sluttet { opacity: .6; }
+.vs .nylenke { margin-top: 14px; font-size: 14.5px; color: var(--dus); }
+.vs .nylenke .lenke { padding: 0 0 1px; border-width: 0 0 1px; background: none; color: var(--blekk); font: 600 14.5px var(--sans); cursor: pointer; }
+.vs .utlogget { margin-top: 22px; }
+.vs-ugyldig { max-width: 620px; padding: 80px 0 140px; }
+.vs-ugyldig h1 { font-size: clamp(40px, 5vw, 64px); }
+.vs-ugyldig p { margin: 14px 0 26px; color: var(--dus); }
+.vs .hellervalg button:disabled, .vs .angreknapp:disabled { cursor: progress; }
+@media (max-width: 1100px) {
+  .vs .kontonav button { white-space: nowrap; padding: 8px 14px; font-size: 15px; }
+  .vs .kontonav li { flex: none; }
+}
+
+/* Min side før adressen er bevist (modules/bk/folg/bekreft-konto.tsx). */
+.vs .bekreftkort { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 28px 32px 30px; }
+.vs .bekreftkort p { margin: 0; }

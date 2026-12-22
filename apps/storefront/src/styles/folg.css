@@ -1,0 +1,111 @@
+/* FØLG-KNAPPEN, BOKSEN OG MENYEN, fra design/blaatrykk/folg.html og bonde.html. Brukes på bondens side og i plantebiblioteket
+   (modules/bk/folg/folgknapp.tsx). Bjelle før hun følger, hake etter. */
+
+.folgvelger { position: relative; display: inline-flex; }
+.folgknapp { display: inline-flex; align-items: center; gap: 10px; }
+.folgknapp svg { flex: none; width: 20px; height: 20px; }
+.folgknapp .hake, .folgknapp.folger .bjelle { display: none; }
+.folgknapp.folger .hake { display: block; animation: folghak .35s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes folghak { from { scale: .3; opacity: 0; } }
+.knapp.folgknapp.folger { background: var(--kort); border-color: var(--kort); color: var(--blekk); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+.knapp.folgknapp.folger:hover { border-color: var(--blekk); }
+.knapp.kontur.folgknapp:not(.folger) { background: none; color: var(--knapp); }
+.knapp.kontur.folgknapp:not(.folger):hover { background: var(--knapp); color: var(--bunn); }
+.folgknapp[aria-busy="true"] { opacity: .6; cursor: progress; }
+.folgknapp.liten { min-height: 44px; padding: 0 18px 0 14px; border: 1.5px solid var(--knapp); border-radius: 999px; background: none; color: var(--knapp); font-size: 15px; font-weight: 700; cursor: pointer; gap: 8px; }
+.folgknapp.liten svg { width: 18px; height: 18px; }
+.folgknapp.liten:hover { background: var(--knapp); color: var(--kort); }
+.folgknapp.liten.folger { border-color: transparent; background: var(--flate); color: var(--tittelfarge); }
+
+/* Menyen under en knapp hun allerede følger. */
+.folgmeny { position: absolute; left: 0; top: calc(100% + 8px); z-index: 25; display: grid; min-width: 220px; padding: 6px; border-radius: 18px; background: var(--kort); box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 24px 50px -20px color-mix(in srgb, var(--skygge) 70%, transparent); animation: folginn .2s ease; }
+.folgmeny > * { display: block; min-height: 44px; padding: 10px 14px; border: 0; border-radius: 12px; background: none; color: var(--blekk); font: 600 15.5px/1.5 var(--sans); text-align: left; cursor: pointer; }
+.folgmeny > *:hover, .folgmeny > *:focus-visible { background: var(--bunn); outline: none; }
+@keyframes folginn { from { opacity: 0; translate: 0 -6px; } }
+
+/* BOKSEN: bunnfargen, runde hjørner, et slør bak. */
+.folgboks { width: min(480px, calc(100% - 32px)); max-height: calc(100svh - 32px); margin: auto; padding: 0; border: 0; border-radius: 26px; background: var(--bunn); color: var(--blekk); box-shadow: 0 40px 90px -30px rgb(0 0 0 / .45); overflow-y: auto; }
+.folgboks[open] { animation: folgboksinn .3s cubic-bezier(.2, .8, .2, 1); }
+@keyframes folgboksinn { from { opacity: 0; translate: 0 16px; } }
+.folgboks::backdrop { background: color-mix(in srgb, var(--blekk) 38%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.folgboks .inni { padding: 22px 28px 28px; text-align: left; }
+.folgboks header { display: flex; justify-content: space-between; align-items: flex-start; }
+.boksehode { display: grid; place-items: center; width: 76px; height: 76px; margin-top: 4px; border-radius: 50%; background: var(--kort); overflow: visible; }
+.boksehode:empty { visibility: hidden; height: 40px; }
+.boksehode img { width: 112%; max-width: none; }
+.folgboks .steng { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--kort); color: var(--blekk); font-size: 24px; line-height: 1; cursor: pointer; }
+.folgboks h2 { margin-top: 16px; font-size: 34px; }
+.folgboks h2:focus { outline: none; }
+.boksinfo { margin-top: 8px; font-size: 16.5px; line-height: 1.5; }
+.folgskjema .feltnavn { display: block; margin-top: 22px; font-size: 15px; font-weight: 700; }
+.folgskjema .felt { width: 100%; margin-top: 6px; padding: 14px 18px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--kort); color: var(--blekk); font: 16px var(--sans); }
+.folgskjema .felt:focus { outline: none; border-color: var(--blekk); }
+.folgskjema .felt[aria-invalid="true"] { border-color: #B3261E; }
+.folgskjema .feil { margin: 6px 0 0 18px; font-size: 14px; font-weight: 600; color: #B3261E; }
+.folgskjema .feil:empty { display: none; }
+.folgfelle { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* Hva hun vil få, for en bonde: tre valg, alle på. */
+.folgvalgene { margin: 18px 0 0; padding: 0; border: 0; min-width: 0; }
+.folgvalgene legend { padding: 0; font-size: 14px; font-weight: 700; color: var(--dus); }
+.folgvalgene label { position: relative; display: flex; align-items: flex-start; gap: 12px; margin-top: 8px; padding: 12px 14px; border-radius: 14px; background: var(--kort); font-size: 14px; line-height: 1.4; color: var(--dus); cursor: pointer; }
+.folgvalgene b { display: block; font-size: 15.5px; color: var(--blekk); }
+
+/* Avkryssingen: en ekte boks, skjult, med en tegnet boks som er stor nok å treffe. */
+.folgskjema .avkryss { position: relative; display: flex; align-items: flex-start; gap: 12px; margin-top: 16px; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--kort) 60%, transparent); font-size: 15.5px; line-height: 1.4; cursor: pointer; }
+.folgskjema label > input[type="checkbox"] { position: absolute; left: 14px; top: 12px; width: 24px; height: 24px; margin: 0; opacity: 0; cursor: pointer; }
+.folgskjema label > .boks { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid color-mix(in srgb, var(--blekk) 35%, var(--bunn)); border-radius: 7px; background: var(--kort); transition: background .15s ease, border-color .15s ease; }
+.folgskjema input:checked + .boks { border-color: var(--tittelfarge); background: var(--tittelfarge) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.folgskjema input:focus-visible + .boks { outline: 2px solid var(--blekk); outline-offset: 2px; }
+.folgboks .send { width: 100%; margin-top: 18px; }
+.folgskjema .smatekst { margin: 14px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--dus); }
+.folgboks .smatekst { text-align: center; }
+
+/* Etterpå: «Du følger …». */
+.folgtakk { text-align: center; }
+.folgboks .folgtakk { padding-top: 4px; }
+.konvolutt { width: 56px; height: 56px; margin: 4px auto 0; color: var(--tittelfarge); }
+.folgtakk h2:focus { outline: none; }
+.folgtakk p { margin-top: 10px; font-size: 16.5px; line-height: 1.5; }
+.folgtakk b { color: var(--blekk); overflow-wrap: anywhere; }
+.panytt { margin-top: 22px; padding: 0 0 1px; border: 0; border-bottom: 1px solid currentColor; background: none; color: var(--blekk); font: 15px var(--sans); cursor: pointer; }
+
+/* FØLG NEDERST PÅ BONDENS SIDE: skjemaet til venstre, delingen til høyre. */
+.gard .folg:has(.folgdel) { grid-template-columns: 1.25fr 1fr; }
+.gard .folgdel .epostlinje { display: flex; gap: 8px; }
+.gard .folgdel .epostlinje .felt { flex: 1; min-width: 0; margin: 0; border-color: transparent; background: var(--bunn); }
+.gard .folgdel .epostlinje .knapp { flex: none; }
+.gard .folgdel .avkryss { background: none; padding-left: 0; }
+.gard .folgdel .avkryss input { left: 0; }
+.gard .folg .folgdel .smatekst { margin: 10px 0 0; }
+.gard .folgdel .folgtakk { text-align: left; }
+.gard .folgdel .folgtakk .konvolutt { margin: 18px 0 0; }
+.gard .folgdel .folgtakk h2 { margin-top: 8px; font-size: 32px; }
+.gard .folg .folgdel .folgtakk p { margin: 10px 0 0; }
+.gard .folgdel .dufolger { margin: 0; font-size: 16px; font-weight: 600; color: var(--blekk); }
+
+/* BESKJEDEN nederst på midten. */
+.folgbeskjed { position: fixed; left: 50%; bottom: 26px; z-index: 50; translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); }
+.beskjedinni { display: flex; align-items: center; gap: 10px; padding: 13px 20px 13px 16px; border-radius: 999px; background: var(--blekk); color: var(--bunn); font-size: 15.5px; font-weight: 600; text-align: left; box-shadow: 0 18px 40px -16px rgb(0 0 0 / .5); }
+.beskjedinni.inn { animation: folgopp .3s cubic-bezier(.2, .8, .2, 1); }
+@keyframes folgopp { from { opacity: 0; translate: 0 14px; } }
+.beskjedinni svg { flex: none; width: 18px; height: 18px; color: #9BD27A; }
+.beskjedinni button { min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--bunn); color: var(--blekk); font: 800 15px var(--sans); cursor: pointer; }
+.beskjedinni button:focus-visible { outline-color: var(--bunn); }
+
+/* PLANTEBIBLIOTEKET: knappen og linjen under toppen. */
+.folgfelt { margin-top: 26px; }
+.folglinje { margin-top: 12px; font-size: 14.5px; color: var(--dus); }
+
+@media (max-width: 900px) {
+  .folgboks .inni { padding: 18px 20px 22px; }
+  .folgboks h2 { font-size: 30px; }
+  .folgfelt .folgvelger, .folgfelt .knapp { width: 100%; justify-content: center; }
+  .gard .folg:has(.folgdel) { grid-template-columns: 1fr; }
+  .folgbeskjed { bottom: calc(16px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folgknapp.folger .hake, .folgmeny, .folgboks[open], .beskjedinni.inn { animation: none; }
+  .folgskjema label > .boks { transition: none; }
+}
