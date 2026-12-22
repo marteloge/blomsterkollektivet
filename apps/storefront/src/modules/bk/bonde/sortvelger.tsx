@@ -3,7 +3,8 @@
 import { sokISorter } from "@lib/bk/bonde"
 import { Sortforslag, Sortinnsending, Sorttreff, Valgbarart } from "@lib/bk/typer"
 import { bildeMedRolle } from "@modules/bk/bibliotek/tekster"
-import { flere, stor } from "@modules/bk/felles/format"
+import { stor } from "@modules/bk/felles/format"
+import { useLocale, useTranslations } from "next-intl"
 import { useEffect, useRef, useState } from "react"
 import { Linje, Portrett } from "./felter"
 import Sortforslagsskjema from "./sortforslag"
@@ -49,7 +50,7 @@ type Gruppe = { nokkel: string; tittel: string; art: string | null; fliser: Flis
 function iGrupper(treff: Sorttreff[]): Gruppe[] {
   const grupper = new Map<string, Gruppe>()
   for (const sort of treff) {
-    const art = stor(sort.art.norsk_navn ?? sort.art.latinsk_navn)
+    const art = stor(sort.art.navn ?? sort.art.latinsk_navn)
     const nokkel = `${sort.art.handle}/${sort.serie?.handle ?? ""}`
     let gruppe = grupper.get(nokkel)
     if (!gruppe) {
@@ -81,11 +82,13 @@ export default function Sortvelger(props: Props) {
   const [apen, settApen] = useState(false)
   const klokke = useRef<ReturnType<typeof setTimeout>>(undefined)
   const sisteSok = useRef(0)
+  const t = useTranslations("admin")
+  const sprak = useLocale()
 
   useEffect(() => () => clearTimeout(klokke.current), [])
 
   // De godkjente finnes i plantebiblioteket, og de avviste kan ikke brukes.
-  const ventende = forslag.filter((f) => f.status === "foreslatt")
+  const ventende = forslag.filter((f) => f.status === "foreslatt" || f.status === "rettes")
 
   const skriv = (tekst: string) => {
     settQ(tekst)
@@ -122,11 +125,11 @@ export default function Sortvelger(props: Props) {
           {
             handle: nytt.art,
             latinsk_navn: nyArt.latinsk_navn,
-            norsk_navn: nyArt.norsk_navn,
+            navn: nyArt.navn,
             status: "foreslatt" as const,
             serier: [],
           },
-        ].sort((a, b) => a.latinsk_navn.localeCompare(b.latinsk_navn, "nb"))
+        ].sort((a, b) => a.latinsk_navn.localeCompare(b.latinsk_navn, sprak))
       )
     }
     settApen(false)
@@ -149,7 +152,7 @@ export default function Sortvelger(props: Props) {
           <span className="bonde-flisnavn">
             <strong>{tittel}</strong>
             {under && <small>{under}</small>}
-            {valg.venter && <small className="bonde-venter">Venter på godkjenning</small>}
+            {valg.venter && <small className="bonde-venter">{t("felter.venter")}</small>}
           </span>
           <span className="bonde-flismerke" aria-hidden="true">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -166,13 +169,13 @@ export default function Sortvelger(props: Props) {
 
   return (
     <div className="bonde-sok">
-      <Linje tittel="Søk i plantebiblioteket" hjelp="Skriv navnet på sorten, serien eller planten.">
+      <Linje tittel={t("sortvelger.sok")} hjelp={t("sortvelger.sokHjelp")}>
         <input
           type="search"
           value={q}
           maxLength={100}
           autoComplete="off"
-          placeholder="For eksempel Banana eller skabiosa"
+          placeholder={t("sortvelger.sokPlassholder")}
           onChange={(e) => skriv(e.target.value)}
           onKeyDown={(e) => {
             // Enter skal ikke sende skjemaet rundt. Søket går av seg selv.
@@ -186,15 +189,15 @@ export default function Sortvelger(props: Props) {
       {/* Skjermlesere får beskjed om at det søkes, og om hvor mange treff det ble. */}
       <p className="bonde-sokesvar" role="status">
         {soker
-          ? "Søker."
+          ? t("sortvelger.soker")
           : sokfeil
-            ? "Søket svarer ikke akkurat nå. Prøv igjen om litt."
+            ? t("sortvelger.sokfeil")
             : svar &&
             (svar.antall === 0
-              ? "Fant ingen sorter som passer."
+              ? t("sortvelger.ingenTreff")
               : svar.antall > treff.length
-                ? `Viser ${treff.length} av ${svar.antall} treff. Skriv mer for å finne resten.`
-                : `${flere(svar.antall, "treff", "treff")}.`)}
+                ? t("sortvelger.viser", { vist: treff.length, antall: svar.antall })
+                : t("sortvelger.treff", { antall: svar.antall }))}
       </p>
       {grupper.length > 0 && (
         <div className="bonde-trefframme">
@@ -206,7 +209,7 @@ export default function Sortvelger(props: Props) {
                   <p>
                     <strong>{gruppe.tittel}</strong>
                     <span>
-                      {[gruppe.art, flere(gruppe.fliser.length, "sort", "sorter")].filter(Boolean).join(" · ")}
+                      {[gruppe.art, t("enheter.sorter", { antall: gruppe.fliser.length })].filter(Boolean).join(" · ")}
                     </span>
                   </p>
                   {ledige.length > 1 && (
@@ -215,7 +218,7 @@ export default function Sortvelger(props: Props) {
                       className="bonde-tekstknapp"
                       onClick={() => ledige.forEach((f) => props.leggTil(f.valg))}
                     >
-                      Legg til alle {ledige.length}
+                      {t("sortvelger.leggTilAlle", { antall: ledige.length })}
                     </button>
                   )}
                 </div>
@@ -227,15 +230,15 @@ export default function Sortvelger(props: Props) {
       )}
 
       <p className="bonde-mangler">
-        Finner du ikke sorten?{" "}
+        {t("sortvelger.finnerIkke")}{" "}
         <button type="button" className="bonde-tekstknapp" onClick={() => settApen(true)}>
-          Legg den til
+          {t("sortvelger.leggDenTil")}
         </button>
       </p>
 
       {ventende.length > 0 && (
         <>
-          <p className="bonde-undertittel">Sorter du har foreslått</p>
+          <p className="bonde-undertittel">{t("sortvelger.foreslatt")}</p>
           <ul className="bonde-fliser">
             {ventende.map((f) => flis({ valg: fraForslag(f), tittel: f.fullt_navn, under: null }))}
           </ul>

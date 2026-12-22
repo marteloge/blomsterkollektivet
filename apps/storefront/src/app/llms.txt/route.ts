@@ -1,12 +1,12 @@
-import { hentDroppliste, hentSlekter } from "@lib/bk/api"
-import { absolutt, droppadresse, NETTSTED, slektsadresse } from "@lib/bk/nettsted"
+import { hentBonder, hentDroppliste, hentSlekter } from "@lib/bk/api"
+import { absolutt, bondeadresse, droppadresse, NETTSTED, slektsadresse } from "@lib/bk/nettsted"
 import { flere } from "@modules/bk/felles/format"
 import { EPOST } from "@modules/bk/felles/bunn"
 
 // En kort oversikt over butikken for språkmodeller (llmstxt.org): hva den er, hvordan adressene er bygget,
-// og lenker til plantebiblioteket, hver slekt og hvert dropp på forsiden.
+// og lenker til plantebiblioteket, hver slekt, hver bonde og hvert dropp på forsiden.
 export async function GET() {
-  const [slekter, dropp] = await Promise.all([hentSlekter(), hentDroppliste()])
+  const [slekter, dropp, bonder] = await Promise.all([hentSlekter(), hentDroppliste(), hentBonder()])
   const blomst = absolutt("/blomst")
 
   const body = `# ${NETTSTED}
@@ -19,6 +19,8 @@ Et dropp er et parti planter fra én bonde. Man forhåndsbestiller, og alt man b
 
 - Forsiden, med åpne og kommende dropp: ${absolutt("/")}
 - Et dropp: ${absolutt("/dropp")}/<dropp>
+- Alle bøndene: ${absolutt("/bonde")}
+- En bonde, med droppene hennes: ${absolutt("/bonde")}/<bonde>
 - Plantebiblioteket: ${blomst}
 - Søk i plantebiblioteket: ${blomst}?q=<søkeord>
 - En slekt, med artene og alle sortene: ${blomst}/<slekt>
@@ -30,6 +32,10 @@ Arten står ikke i adressen. Hver art er et avsnitt på slektens side.
 
 - [Plantebiblioteket](${blomst}): søk, og filtre for farge, serie og levetid
 ${slekter.map((slekt) => `- [${slekt.navn}](${absolutt(slektsadresse(slekt.handle))}): ${flere(slekt.antall_sorter, "sort", "sorter")}`).join("\n")}
+
+## Bøndene
+
+${bonder.length ? bonder.map((bonde) => `- [${bonde.merke}](${absolutt(bondeadresse(bonde.handle))}): ${bonde.navn}, ${bonde.sted}`).join("\n") : "Ingen bønder er med ennå."}
 
 ## Dropp
 

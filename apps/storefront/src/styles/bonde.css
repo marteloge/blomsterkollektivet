@@ -1,7 +1,7 @@
-/* BONDENS SIDER (/bonde og forhåndsvisningen). Bygger på konto.css og Blåtrykk: hvite kort og felt.
+/* BONDENS ADMIN (/admin og forhåndsvisningen). Bygger på konto.css og Blåtrykk: hvite kort og felt.
    Klassene har prefikset bonde-. */
 
-/* OMRÅDET. Bondens sider har egen farge, så bonden ser at hun er på arbeidssidene og ikke i butikken
+/* OMRÅDET. Admin har egen farge, så bonden ser at hun er på arbeidssidene og ikke i butikken
    (Marte 2026-12-19). Fargene er Claudes forslag, ikke Martes valg: en lys grågrønn flate, og dyp grønn der
    butikken har burgunder. Alt under følger variablene, så de byttes her og ingen andre steder.
    De avledede fargene må regnes ut på nytt her. I Blåtrykk er de regnet ut på :root, av butikkens farger. */
@@ -16,9 +16,13 @@
   min-height: 100vh; padding-bottom: 96px; background: var(--bunn); color: var(--blekk);
 }
 
-/* TOPPEN. Fylt med overskriftsfargen, med merket «Bondens sider» ved logoen. Siden man står på, er en lys pille. */
+/* TOPPEN. Fylt med overskriftsfargen, med merket «Admin» ved logoen. Siden man står på, er en lys pille.
+   Stor skjerm: logoen og veien ut på første rad, sidene på andre. Telefon: «Meny» åpner en liste (bondehode.tsx). */
 .bondehode { background: var(--tittelfarge); color: var(--bunn); }
-.bondehode-inn { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; padding-top: 14px; padding-bottom: 14px; }
+.bondehode-inn { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; padding-top: 14px; padding-bottom: 12px; }
+.bondehode-lenker { display: contents; }
+.bondehode-sider { order: 3; flex-basis: 100%; flex-wrap: wrap; margin-left: -15px; }
+.bondehode-meny { display: none; }
 .bondehode-logo { display: inline-flex; align-items: center; gap: 12px; font: var(--logovekt) 24px/1 var(--logofont); letter-spacing: var(--logospor); }
 .bondehode-merke { padding: 5px 11px 6px; border: 1px solid color-mix(in srgb, var(--bunn) 55%, transparent); border-radius: 999px; font: 700 11.5px/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
 .bondehode nav { display: flex; gap: 4px; font-size: 15.5px; font-weight: 600; white-space: nowrap; }
@@ -28,6 +32,39 @@
 .bondehode-ut { margin-left: auto; }
 .bondehode-ut a { font-weight: 500; }
 .bondehode :focus-visible { outline-color: var(--bunn); }
+.bondehode-meny { align-items: center; gap: 10px; margin-left: auto; padding: 9px 16px; border: 1px solid color-mix(in srgb, var(--bunn) 55%, transparent); border-radius: 999px; background: none; color: inherit; font: 600 15px/1 var(--sans); cursor: pointer; }
+.bondehode-meny[aria-expanded="true"] { background: var(--bunn); color: var(--tittelfarge); }
+.bondehode-her { padding-left: 10px; border-left: 1px solid currentColor; font-weight: 500; opacity: .85; }
+/* Tre streker som blir et kryss når listen er åpen. */
+.bondehode-strek, .bondehode-strek::before, .bondehode-strek::after { display: block; width: 16px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
+.bondehode-strek { position: relative; }
+.bondehode-strek::before, .bondehode-strek::after { content: ""; position: absolute; left: 0; }
+.bondehode-strek::before { top: -5px; }
+.bondehode-strek::after { top: 5px; }
+.bondehode-meny[aria-expanded="true"] .bondehode-strek { background: transparent; }
+.bondehode-meny[aria-expanded="true"] .bondehode-strek::before { transform: translateY(5px) rotate(45deg); }
+.bondehode-meny[aria-expanded="true"] .bondehode-strek::after { transform: translateY(-5px) rotate(-45deg); }
+@media (max-width: 900px) {
+  .bondehode-inn { gap: 10px 16px; }
+  .bondehode-logo { flex-basis: auto; font-size: 22px; }
+  .bondehode-meny { display: inline-flex; }
+  .bondehode-lenker { display: none; }
+  .bondehode-lenker[data-apen] { display: block; flex-basis: 100%; padding: 6px 0 4px; }
+  .bondehode-lenker nav { flex-direction: column; gap: 2px; margin: 0; font-size: 16px; white-space: normal; }
+  .bondehode-lenker nav a { padding: 12px 14px; border-radius: 14px; }
+  .bondehode-lenker .bondehode-ut { margin-top: 8px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--bunn) 25%, transparent); }
+}
+@media (max-width: 420px) {
+  /* Logoen og «Meny» på samme linje også på en smal telefon. */
+  .bondehode-inn { column-gap: 8px; }
+  .bondehode-logo { gap: 6px; font-size: 18px; }
+  .bondehode-merke { padding: 4px 7px 5px; font-size: 10px; }
+  .bondehode-meny { gap: 8px; padding: 8px 12px; font-size: 14px; }
+  .bondehode-her { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bondehode-strek, .bondehode-strek::before, .bondehode-strek::after { transition: none; }
+}
 
 .bonde-hoved { padding-top: 44px; }
 
@@ -238,10 +275,6 @@ html:has(.bonde-dialog[open]) { overflow: hidden; }
 .bonde-stripe { position: sticky; top: 0; z-index: 60; padding: 10px 20px; background: var(--tittelfarge); color: var(--bunn); font-weight: 700; font-size: 15px; text-align: center; }
 
 @media (max-width: 640px) {
-  /* Logoen får sin egen linje, og lenkene står under. */
-  .bondehode-logo { flex-basis: 100%; font-size: 22px; }
-  .bondehode nav { font-size: 14.5px; }
-  .bondehode nav a { padding: 7px 11px; }
   .bonde-hoved { padding-top: 30px; }
   .bonde-topp .knapp { flex: 1 1 100%; text-align: center; }
   .bonde-radknapper { flex: 1 1 100%; justify-content: flex-start; }
@@ -261,10 +294,6 @@ html:has(.bonde-dialog[open]) { overflow: hidden; }
   .bonde-dialogbunn { padding: 14px 18px 16px; }
 }
 @media (max-width: 480px) {
-  /* Med tre sider i menyen må lenkene stå tettere for å få plass på én linje under logoen. */
-  .bondehode-inn { column-gap: 6px; }
-  .bondehode nav { gap: 2px; font-size: 14px; }
-  .bondehode nav a { padding: 7px 8px; }
   /* På en telefon er det ikke plass til to fliser i bredden uten at navnene deles midt i et ord. */
   .bonde-fliser { grid-template-columns: 1fr; }
   /* Sortene i søknaden: navnet og krysset øverst, antallet på en egen linje under navnet. */
@@ -282,3 +311,17 @@ html:has(.bonde-dialog[open]) { overflow: hidden; }
   .bonde-forslagsbilde { grid-template-columns: 1fr; }
   .bonde-forslagsbilde img { width: 100%; height: auto; max-height: 240px; }
 }
+
+/* ENDRE ET DROPP SOM ER LAGT UT, OG TREKKE OG RETTE EN SØKNAD (droppendring.tsx, bekreft.tsx) */
+.bonde-lapp[data-status="rettes"] { --prikk: #D19A2A; }
+.bonde-lapp[data-status="trukket"], .bonde-lapp[data-status="pakkes"], .bonde-lapp[data-status="sendt"] { --prikk: var(--dus); }
+.bonde-celle input:disabled { color: var(--dus); cursor: not-allowed; }
+.bonde-bestilt { font-size: 14.5px; color: var(--dus); }
+.bonde-bekreft { margin-top: 20px; }
+.bonde-bekreft .bonde-beskjed { margin-top: 0; }
+.bonde-trekk { margin-top: 32px; }
+.bonde-beskjed + .bonde-soknad { margin-top: 28px; }
+.bonde-rad .bonde-radtrekk { flex-basis: 100%; }
+.bonde-radtrekk .bonde-bekreft { margin-top: 0; }
+.bonde-radtrekk .bonde-bekreft > .knapp { padding: 8px 16px; font-size: 14.5px; }
+.bonde-forslag .bonde-beskjed { margin-top: 0; background: var(--bunn); }

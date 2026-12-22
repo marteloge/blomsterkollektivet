@@ -3,9 +3,10 @@
 import { lagreProfil, Profilinnsending } from "@lib/bk/bonde"
 import { MinBonde } from "@lib/bk/typer"
 import Bondemerke, { utsnitt } from "@modules/bk/felles/bondemerke"
+import { useTranslations } from "next-intl"
 import { ChangeEvent, FormEvent, PointerEvent, useRef, useState, useTransition } from "react"
 import { Linje } from "./felter"
-import { BILDETYPER, lastOppBilde } from "./last-opp-bilde"
+import { BILDETYPER, lastOppBilde, useBildefeil } from "./last-opp-bilde"
 
 // PROFILEN: det kundene ser om bonden, på siden hennes og ved droppene. Alt lagres samlet med én knapp, og bare navn
 // og sted må være fylt ut, så hun kan lagre det hun har og fylle ut resten senere. Medusa rydder i det hun skriver,
@@ -42,6 +43,8 @@ export default function Profilskjema({ bonde }: { bonde: MinBonde }) {
   const [melding, settMelding] = useState<{ feil: string } | { ok: string } | null>(null)
   const [venter, startVent] = useTransition()
   const endret = JSON.stringify(verdier) !== lagret
+  const t = useTranslations("admin")
+  const tp = useTranslations("admin.profilskjema")
 
   const felt = (navn: Tekstfelt) => ({
     name: navn,
@@ -77,103 +80,122 @@ export default function Profilskjema({ bonde }: { bonde: MinBonde }) {
           mellomtiden, ville blitt borte uten at hun fikk vite det. */}
       <fieldset className="bp-alt" disabled={venter}>
       <section>
-        <h2>Slik kundene ser deg</h2>
+        <h2>{tp("slikSerDeg")}</h2>
         <div className="bonde-felter">
           <Bildevelger bonde={bonde} verdier={verdier} endre={(endring) => settVerdier((v) => ({ ...v, ...endring }))} />
           <div className="konto-felt">
-            <span>Navnet du selger under</span>
+            <span>{tp("merke")}</span>
             <p className="bp-fast">{bonde.merke}</p>
-            <small>Navnet står fast og kan ikke endres.</small>
+            <small>{tp("merkeFast")}</small>
           </div>
           <div className="konto-rad">
-            <Linje tittel="Navnet ditt">
-              <input {...felt("navn")} required maxLength={60} autoComplete="name" placeholder="Kari Nordmann" />
+            <Linje tittel={tp("navn")}>
+              <input {...felt("navn")} required maxLength={60} autoComplete="name" placeholder={tp("navnPlassholder")} />
             </Linje>
-            <Linje tittel="Hvor du holder til">
-              <input {...felt("sted")} required maxLength={60} placeholder="Nærbø på Jæren" />
+            <Linje tittel={tp("sted")}>
+              <input {...felt("sted")} required maxLength={60} placeholder={tp("stedPlassholder")} />
             </Linje>
           </div>
-          <Linje
-            tittel="Om deg"
-            hjelp={`Står på siden din og ved droppene dine. ${verdier.tekst.omtale.length} av ${OMTALE} tegn.`}
-          >
-            <textarea
-              {...felt("omtale")}
-              rows={5}
-              maxLength={OMTALE}
-              placeholder="Jeg dyrker georginer og løvemunn på en liten gård ved sjøen, og sender plugger om våren."
-            />
+          <Linje tittel={tp("omDeg")} hjelp={tp("omDegHjelp", { antall: verdier.tekst.omtale.length, maks: OMTALE })}>
+            <textarea {...felt("omtale")} rows={5} maxLength={OMTALE} placeholder={tp("omDegPlassholder")} />
           </Linje>
         </div>
       </section>
 
       <section>
-        <h2>Sosiale medier og nettside</h2>
+        <h2>{tp("sosiale")}</h2>
         <div className="bonde-felter">
-          <Linje tittel="Instagram" hjelp="Brukernavnet, eller lim inn adressen til profilen.">
-            <input {...felt("instagram")} {...utenRetting} maxLength={200} placeholder="@gardsnavn" />
+          <Linje tittel="Instagram" hjelp={tp("instagramHjelp")}>
+            <input {...felt("instagram")} {...utenRetting} maxLength={200} placeholder={tp("instagramPlassholder")} />
           </Linje>
-          <Linje tittel="Facebook" hjelp="Lim inn adressen til siden, eller skriv navnet på den.">
+          <Linje tittel="Facebook" hjelp={tp("facebookHjelp")}>
             <input
               {...felt("facebook")}
               {...utenRetting}
               inputMode="url"
               maxLength={300}
-              placeholder="facebook.com/gardsnavn"
+              placeholder={tp("facebookPlassholder")}
             />
           </Linje>
-          <Linje tittel="Nettside">
+          <Linje tittel={tp("nettside")}>
             <input
               {...felt("nettside")}
               {...utenRetting}
               inputMode="url"
               autoComplete="url"
               maxLength={300}
-              placeholder="gardsnavn.no"
+              placeholder={tp("nettsidePlassholder")}
             />
           </Linje>
         </div>
       </section>
 
       <section>
-        <h2>Selger</h2>
-        <p>Kundene handler av deg, ikke av Blomsterkollektivet. Derfor viser butikken hvem selgeren er.</p>
+        <h2>{tp("selger")}</h2>
+        <p>{tp("selgerTekst")}</p>
         <div className="bonde-felter">
-          <Linje tittel="Navnet på foretaket" hjelp="Slik det står i Enhetsregisteret.">
-            <input {...felt("firmanavn")} maxLength={120} autoComplete="organization" placeholder="Nordmann Blomster" />
+          <Linje tittel={tp("firmanavn")} hjelp={tp("firmanavnHjelp")}>
+            <input
+              {...felt("firmanavn")}
+              maxLength={120}
+              autoComplete="organization"
+              placeholder={tp("firmanavnPlassholder")}
+            />
           </Linje>
-          <Linje tittel="Organisasjonsnummer">
-            <input {...felt("orgnr")} {...utenRetting} inputMode="numeric" maxLength={30} placeholder="123 456 789" />
+          <Linje tittel={tp("orgnr")}>
+            <input
+              {...felt("orgnr")}
+              {...utenRetting}
+              inputMode="numeric"
+              maxLength={30}
+              placeholder={tp("orgnrPlassholder")}
+            />
           </Linje>
-          <Linje tittel="Adresse">
-            <input {...felt("adresse")} maxLength={120} autoComplete="street-address" placeholder="Gardsvegen 12" />
+          <Linje tittel={tp("adresse")}>
+            <input
+              {...felt("adresse")}
+              maxLength={120}
+              autoComplete="street-address"
+              placeholder={tp("adressePlassholder")}
+            />
           </Linje>
           <div className="konto-rad bp-postrad">
-            <Linje tittel="Postnummer">
+            <Linje tittel={tp("postnummer")}>
               <input
                 {...felt("postnummer")}
                 inputMode="numeric"
                 autoComplete="postal-code"
                 maxLength={10}
-                placeholder="4365"
+                placeholder={tp("postnummerPlassholder")}
               />
             </Linje>
-            <Linje tittel="Poststed">
-              <input {...felt("poststed")} maxLength={60} autoComplete="address-level2" placeholder="Nærbø" />
+            <Linje tittel={tp("poststed")}>
+              <input
+                {...felt("poststed")}
+                maxLength={60}
+                autoComplete="address-level2"
+                placeholder={tp("poststedPlassholder")}
+              />
             </Linje>
           </div>
-          <Linje tittel="E-post kundene kan skrive til">
+          <Linje tittel={tp("epost")}>
             <input
               {...felt("epost")}
               {...utenRetting}
               type="email"
               autoComplete="email"
               maxLength={200}
-              placeholder="post@gardsnavn.no"
+              placeholder={tp("epostPlassholder")}
             />
           </Linje>
-          <Linje tittel="Telefon">
-            <input {...felt("telefon")} type="tel" autoComplete="tel" maxLength={30} placeholder="912 34 567" />
+          <Linje tittel={tp("telefon")}>
+            <input
+              {...felt("telefon")}
+              type="tel"
+              autoComplete="tel"
+              maxLength={30}
+              placeholder={tp("telefonPlassholder")}
+            />
           </Linje>
         </div>
       </section>
@@ -189,10 +211,10 @@ export default function Profilskjema({ bonde }: { bonde: MinBonde }) {
             {melding.ok}
           </p>
         )}
-        {endret && <p className="bonde-ulagret">Du har endringer som ikke er lagret.</p>}
+        {endret && <p className="bonde-ulagret">{t("ulagret")}</p>}
         <div className="bonde-knapper">
           <button className="knapp" disabled={venter}>
-            Lagre profilen
+            {tp("lagre")}
           </button>
         </div>
       </section>
@@ -212,6 +234,8 @@ type Bildeprops = {
 function Bildevelger({ bonde, verdier, endre }: Bildeprops) {
   const [feil, settFeil] = useState<string | null>(null)
   const [laster, startLast] = useTransition()
+  const t = useTranslations("admin")
+  const bildefeil = useBildefeil()
   const ramme = useRef<HTMLDivElement>(null)
   const bilde = useRef<HTMLImageElement>(null)
   const dra = useRef<{ x: number; y: number; fokus: [number, number]; flyttet: boolean } | null>(null)
@@ -227,7 +251,7 @@ function Bildevelger({ bonde, verdier, endre }: Bildeprops) {
     }
     settFeil(null)
     startLast(async () => {
-      const svar = await lastOppBilde(fil)
+      const svar = await lastOppBilde(fil, bildefeil)
       if ("feil" in svar) {
         settFeil(svar.feil)
       } else {
@@ -307,15 +331,15 @@ function Bildevelger({ bonde, verdier, endre }: Bildeprops) {
       >
         {verdier.bilde && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img ref={bilde} src={verdier.bilde} alt="Bildet ditt" draggable={false} style={utsnitt(vist)} />
+          <img ref={bilde} src={verdier.bilde} alt={t("profilskjema.bildeAlt")} draggable={false} style={utsnitt(vist)} />
         )}
       </div>
 
       <div className="bp-bildevalg">
-        <Linje tittel={verdier.bilde ? "Bytt bildet" : "Velg et bilde"} hjelp="Jpeg, png eller webp, høyst 8 MB.">
+        <Linje tittel={verdier.bilde ? t("bilde.bytt") : t("bilde.velg")} hjelp={t("bilde.hjelp")}>
           <input type="file" accept={BILDETYPER.join(",")} disabled={laster} onChange={velg} />
         </Linje>
-        {laster && <p role="status">Laster opp bildet.</p>}
+        {laster && <p role="status">{t("bilde.laster")}</p>}
         {feil && (
           <p className="konto-feil" role="alert">
             {feil}
@@ -323,9 +347,9 @@ function Bildevelger({ bonde, verdier, endre }: Bildeprops) {
         )}
         {verdier.bilde && (
           <>
-            <p className="bp-hjelp">Trykk på det som skal stå midt i rammen, eller dra i bildet.</p>
+            <p className="bp-hjelp">{t("profilskjema.bildeHjelp")}</p>
             <label className="bp-glider">
-              <span>Zoom</span>
+              <span>{t("profilskjema.zoom")}</span>
               <input
                 type="range"
                 min={1}
@@ -336,7 +360,7 @@ function Bildevelger({ bonde, verdier, endre }: Bildeprops) {
               />
             </label>
             <label className="bp-glider">
-              <span>Sidelengs</span>
+              <span>{t("profilskjema.sidelengs")}</span>
               <input
                 type="range"
                 min={0}
@@ -346,7 +370,7 @@ function Bildevelger({ bonde, verdier, endre }: Bildeprops) {
               />
             </label>
             <label className="bp-glider">
-              <span>Opp og ned</span>
+              <span>{t("profilskjema.oppOgNed")}</span>
               <input
                 type="range"
                 min={0}
@@ -356,11 +380,11 @@ function Bildevelger({ bonde, verdier, endre }: Bildeprops) {
               />
             </label>
             <div className="bp-smalt">
-              <small>Slik står du ved droppene dine:</small>
+              <small>{t("profilskjema.slikStarDu")}</small>
               <Bondemerke bonde={vist} />
             </div>
             <button type="button" className="bonde-tekstknapp" onClick={() => endre({ bilde: null })}>
-              Fjern bildet
+              {t("bilde.fjern")}
             </button>
           </>
         )}
