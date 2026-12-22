@@ -2,6 +2,7 @@ import { z } from "@medusajs/framework/zod"
 import { createStep, createWorkflow, StepResponse, transform, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
 import { ContainerRegistrationKeys, MedusaError, Modules } from "@medusajs/framework/utils"
 import { createRemoteLinkStep, dismissRemoteLinkStep } from "@medusajs/medusa/core-flows"
+import { feil } from "../../lib/tekster"
 import { BONDE_MODULE } from "../../modules/bonde"
 import type BondeService from "../../modules/bonde/service"
 
@@ -24,11 +25,12 @@ export const kundeUtenBondeStep = createStep(
       fields: ["id", "bonde.merke"],
       filters: { id: kunde_id },
     })
+    // Også når en kunde søker om å bli bonde (opprett-bonde.ts), så meldingene oversettes.
     if (!data[0]) {
-      throw new MedusaError(MedusaError.Types.NOT_FOUND, "Fant ikke kontoen")
+      throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeKontoen")
     }
     if (data[0].bonde) {
-      throw new MedusaError(MedusaError.Types.NOT_ALLOWED, `Kontoen hører allerede til ${data[0].bonde.merke}`)
+      throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kontoenHarBonde", { merke: data[0].bonde.merke })
     }
     return new StepResponse(kunde_id)
   }

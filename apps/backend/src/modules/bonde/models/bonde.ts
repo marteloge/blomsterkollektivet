@@ -1,4 +1,5 @@
 import { model } from "@medusajs/framework/utils"
+import { POSTVALG, SPROYTING } from "../../foresporsel/models/felles"
 
 // En bonde søker om å være med, og administrator godkjenner. Bare godkjente bønder kan ha dropp.
 export const BONDESTATUSER = ["soknad", "godkjent", "avvist"] as const
@@ -33,7 +34,28 @@ const Bonde = model.define("bonde", {
   adresse: model.text().nullable(),
   postnummer: model.text().nullable(),
   poststed: model.text().nullable(),
+  // Landet bonden driver i (ISO 3166, «NO», «SE», «DK») og språket hun skriver på (ISO 639, «nb», «sv», «da»).
+  // Det avgjør hvilke regler og hvilken språkversjon som gjelder for henne (docs/norden.md).
+  land: model.text().default("NO"),
+  sprak: model.text().default("nb"),
   status: model.enum([...BONDESTATUSER]).default("soknad"),
+  // Tilbudene som er slått på på siden hennes («plugger», «kurs», se TILBUDSTYPER i src/workflows/bondeside/skjema.ts).
+  // Avledet av bondeside.tilbud og skrevet sammen med den, så bøndene kan filtreres på tilbud uten å lese JSON-en.
+  // Standardsiden har bare pluggplanter på.
+  tilbudstyper: model.array().default(["plugger"]),
+  // FORESPØRSLER (/foresporsel): hva hun tar av oppdrag, så kundene finner riktige bønder. Verdiene står i
+  // src/modules/foresporsel/models/felles.ts. Fargene hun dyrker, kommer fra sortene på siden hennes, og svartiden fra
+  // «Ta kontakt» (bondeside.kontakt.svartid). Hvor hun er, kommer fra postnummeret (modulen kart).
+  // foresporsler: om hun vil ha forespørsler i det hele tatt. Av, er hun ikke med i listen.
+  foresporsler: model.boolean().default(true),
+  anledninger: model.array().default([]),
+  produkter: model.array().default([]),
+  // Om kunden kan hente hos henne, hvor langt hun kjører ut (0: leverer ikke), og om hun sender med posten.
+  henting: model.boolean().default(true),
+  leveringsradius_km: model.number().default(0),
+  sender_med_posten: model.enum([...POSTVALG]).default("plugger"),
+  // Om hun sprøyter. Tom til hun har svart.
+  sproyter: model.enum([...SPROYTING]).nullable(),
 })
 
 export default Bonde
