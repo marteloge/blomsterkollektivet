@@ -1,38 +1,58 @@
-// Runde 13, anbefalingen: løp C («Alt på ett sted») med brettet fra løp A og bondekortene med Følg fra løp B.
-// Alt innhold står i HTML-en. Skriptet bytter modus, gjør søket, brettet, Følg, fanene og filtrene levende,
-// og tar imot påmeldingen. Ingenting sendes noe sted i skissen.
+// Runde 13, anbefalingen, fjerde utgave: forsiden. Alt innhold står i HTML-en.
+// Skriptet lar blomstene i toppen falle ut, bytter modus, og gjør søket, Følg, fanene og forespørselen levende.
+// Menyen, brettene, påmeldingen og skissemerket står i felles.js, som lastes først. Ingenting sendes noe sted i skissen.
 {
   const rot = document.documentElement;
   const rolig = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, e = document) => e.querySelector(s);
   const $$ = (s, e = document) => [...e.querySelectorAll(s)];
 
-  // FRISTEN i et åpent dropp. Funnet på: alltid 12 dager fra i dag, som i de andre skissene.
-  const DAGER = 12;
-  const frist = new Date(Date.now() + DAGER * 864e5).toLocaleDateString("nb-NO", { day: "numeric", month: "long" });
-  $$("[data-frist]").forEach(e => { e.textContent = frist; });
-  $$("[data-dager]").forEach(e => { e.textContent = `${DAGER} dager`; });
+  // Fristen i et åpent dropp er satt inn av felles.js.
+  const frist = $("[data-frist]").textContent;
+
+  // TOPPEN, som på dagens forside (fra blaatrykk/index.html): innholdet står fast mot skjermen mens siden ruller over det.
+  // --rull går fra 0 til 1 mens man ruller forbi, og stilarket bruker tallet til å la blomstene falle ut én og én.
+  // De er helt ute når tre firedeler av toppen er rullet forbi. Da kommer linjen med kapitlene fram (.forbi).
+  const toppen = $("#toppen"), fast = $("#fast"), lag = $("#lag");
+  if (!rolig) {
+    rot.classList.add("fester");
+    let venter = false;
+    const oppdater = () => {
+      venter = false;
+      const rull = Math.min(1, Math.max(0, scrollY / (toppen.offsetHeight * .75)));
+      rot.style.setProperty("--rull", rull.toFixed(3));
+      fast.classList.toggle("ute", rull >= 1);
+      fast.classList.toggle("falmet", rull > .4); // teksten er usynlig, så lenkene i den skal ikke kunne trykkes
+      rot.classList.toggle("forbi", rull >= 1);
+    };
+    addEventListener("scroll", () => { if (!venter) { venter = true; requestAnimationFrame(oppdater); } }, { passive: true });
+    addEventListener("resize", oppdater);
+    oppdater();
+  }
+  // Overskriften står i en smal spalte mellom tegningene. Er det lengste ordet for bredt, krympes den til det får plass.
+  const tittel = $(".midt h1");
+  const tilpass = () => {
+    tittel.style.fontSize = "";
+    let s = parseFloat(getComputedStyle(tittel).fontSize);
+    while (tittel.scrollWidth > tittel.clientWidth + 1 && s > 26) { s -= 1; tittel.style.fontSize = `${s}px`; }
+  };
+  addEventListener("resize", tilpass);
+  document.fonts.ready.then(tilpass);
 
   // MODUS: hage (standard) eller bonde (?for=bonde). Begge står i HTML-en, og stilarket viser den ene.
-  // Et bytte flytter ikke leseren: overskriften nærmest linjen som står fast, holdes på samme sted. Overskriftene finnes i begge modusene.
+  // De to sidene har det blå feltet og bunnen felles, og resten hver for seg.
+  // Står leseren i et felles kapittel, holdes det på samme sted når siden bytter. Ellers begynner den andre siden fra første kapittel.
   const kapitler = $("#kapitler");
   const melding = $("#modusmelding");
   let rortHvem = false; // har leseren selv valgt jobb eller hobby, lar vi valget stå
   // Ankeret er den første overskriften eller blokken som står i vinduet like under linjen og finnes i begge modusene.
-  // Står ingen der (midt i en lang del), brukes overskriften nærmest linjen.
-  const naermesteOverskrift = () => {
+  const fellesAnker = () => {
     const linje = Math.max(0, kapitler.getBoundingClientRect().bottom);
     let best = null, topp = Infinity;
-    for (const e of $$("main h2, main h3, main .bkort, main section > .bredde > *, main section > .bredde > * > *")) {
+    for (const e of $$("main h2, main h3, main section > .bredde > *, main section > .bredde > * > *")) {
       if (!e.offsetParent || e.closest("[data-les]")) continue;
       const t = e.getBoundingClientRect().top;
       if (t >= linje && t < innerHeight && t < topp) { best = e; topp = t; }
-    }
-    if (best) return best;
-    let avstand = Infinity;
-    for (const h of $$("main h2")) {
-      const d = Math.abs(h.getBoundingClientRect().top - linje);
-      if (h.offsetParent && d < avstand) { best = h; avstand = d; }
     }
     return best;
   };
@@ -43,11 +63,17 @@
   const settModus = (modus, fra) => {
     const bonde = modus === "bonde";
     if (bonde === rot.classList.contains("les-bonde")) return;
-    // I toppen står man stille uansett. Lenger ned låses siden mot overskriften nærmest linjen.
-    const anker = scrollY > 4 ? naermesteOverskrift() : null;
+    // I toppen står man stille uansett. Lenger ned låses siden mot det felles kapitlet man står i, eller begynner på første kapittel.
+    const start = $("main").offsetTop;
+    const anker = scrollY > 4 ? fellesAnker() : null;
     const for_ = anker?.getBoundingClientRect().top;
     rot.classList.toggle("les-bonde", bonde);
+    tilpass();
     if (anker) scrollBy({ top: anker.getBoundingClientRect().top - for_, behavior: "instant" });
+    else if (scrollY > start) scrollTo({ top: start, behavior: "instant" });
+    merk(lest);
+    // Tegningene i toppen rasler når siden bytter.
+    if (!rolig) { lag.classList.remove("rasler"); void lag.offsetWidth; lag.classList.add("rasler"); }
     $$(".velger [data-velg]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.velg === modus)));
     settHvem(modus);
     // Adressen følger valget, og tar med seg tilstanden.
@@ -68,34 +94,29 @@
   }
   $$(".hvem input").forEach(i => i.addEventListener("change", () => { rortHvem = true; }));
 
-  // MENYEN på mobil: én knapp som åpner og lukker lenkene. Escape og et trykk på en lenke lukker.
-  const menyknapp = $(".menyknapp"), meny = $("#hovedmeny");
-  const lukkMeny = () => { meny.classList.remove("apen"); menyknapp.setAttribute("aria-expanded", "false"); };
-  menyknapp.addEventListener("click", () => { const apen = meny.classList.toggle("apen"); menyknapp.setAttribute("aria-expanded", String(apen)); });
-  meny.addEventListener("click", e => { if (e.target.closest("a")) lukkMeny(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && meny.classList.contains("apen")) { lukkMeny(); menyknapp.focus(); } });
-  document.addEventListener("click", e => { if (!e.target.closest(".meny")) lukkMeny(); });
-
   // KAPITLENE: lenken til kapitlet man leser, er understreket. På mobil står navnet på det alene (#naa).
+  // Hver modus har sine lenker. Finnes ikke kapitlet i modusen (rett etter et bytte), står navnet på det første.
   const lenker = $$(".kapittelrull a"), rull = $(".kapittelrull"), naa = $("#naa");
-  const merk = id => lenker.forEach(a => {
-    const her = a.getAttribute("href") === `#${id}`;
-    a.classList.toggle("aktiv", her);
-    if (her) {
-      a.setAttribute("aria-current", "true");
-      naa.textContent = a.textContent; naa.href = `#${id}`;
-      rull.scrollTo({ left: a.offsetLeft - rull.clientWidth / 2 + a.offsetWidth / 2, behavior: rolig ? "auto" : "smooth" });
-    } else a.removeAttribute("aria-current");
-  });
+  let lest = rot.classList.contains("les-bonde") ? "hvorfor" : "planter";
+  function merk(id) {
+    lest = id;
+    const mine = lenker.filter(a => a.dataset.les === (rot.classList.contains("les-bonde") ? "bonde" : "hage"));
+    const her = mine.find(a => a.getAttribute("href") === `#${id}`);
+    lenker.forEach(a => { a.classList.toggle("aktiv", a === her); if (a === her) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    const vis = her || mine[0];
+    naa.textContent = vis.textContent; naa.href = vis.getAttribute("href");
+    if (her) rull.scrollTo({ left: her.offsetLeft - rull.clientWidth / 2 + her.offsetWidth / 2, behavior: rolig ? "auto" : "smooth" });
+  }
+  merk(lest);
   const leser = new IntersectionObserver(t => t.forEach(x => { if (x.isIntersecting) merk(x.target.id); }), { rootMargin: "-40% 0px -55% 0px" });
   $$(".kapittel").forEach(k => leser.observe(k));
 
-  // PLANTEBIBLIOTEKET. Listen i HTML-en er sortene. Her står det som trengs til søket og kortet: art, serie, fargegrupper og hvem som dyrker den.
-  // Scoop-sortene, fargene og seriene er fra plantebiblioteket (apps/backend/src/scripts/legg-inn-scoop.ts).
-  // Hvem som dyrker sortene, er eksempler: Scoop hos Blomster i Byen (bestemt for alle løpene), kosmos, zinnia, ringblomst, kornblomst og
-  // jomfru i det grønne hos Blom i vase. Ingen dyrker de siste seks ennå. Det som virker i dag, er søket og sortene.
+  // BLOMSTENE. Listen i HTML-en er sortene. Her står det som trengs til søket og kortet: art, fargegrupper og hvem som dyrker den.
+  // Scoop-sortene og fargene er fra plantebiblioteket (apps/backend/src/scripts/legg-inn-scoop.ts).
+  // Hvem som dyrker sortene, er eksempler: Scoop og sommerblomstene hos Blomster i Byen, det som blomstrer sent hos Blom i vase, og kosmos hos begge.
+  // Det som virker i dag, er søket og sortene.
   const ART = {
-    skabiosa: ["Scabiosa atropurpurea", "sørgeskabiosa", "skabiosa scabiosa"],
+    skabiosa: ["Scabiosa atropurpurea", "sørgeskabiosa", "skabiosa scabiosa scoop"],
     kosmos: ["Cosmos bipinnatus", "kosmos", "cosmos"],
     zinnia: ["Zinnia elegans", "zinnia", ""],
     ringblomst: ["Calendula officinalis", "ringblomst", "calendula"],
@@ -106,36 +127,29 @@
     asters: ["Callistephus chinensis", "sommerasters", "asters aster callistephus"],
     knautia: ["Knautia macedonica", "knautia", ""],
   };
-  const SERIE = {
-    scoop: "Scoop: blomster på 6 til 7 cm.",
-    focal: "Focal Scoop: de største blomstene, 8 til 10 cm.",
-    bonbon: "Bon Bon Scoop: helt fylte og kulerunde. Slipper ikke pollen.",
-    hoop: "Hoop Scoop: tofarget, 6 cm.",
-  };
   const BONDE = {
     fjola: { merke: "Blom i vase", hvem: "Fjola, Jæren", bilde: "fjola.jpg", b: 603, h: 804, fokus: "66% 46%", zoom: 3.2 },
     marte: { merke: "Blomster i Byen", hvem: "Marte, Stavanger", bilde: "marte.jpg", b: 2160, h: 1212, fokus: "47% 32%", zoom: 1.7 },
   };
-  // [art, serie, fargegrupper, bonde]
+  // [art, fargegrupper, bønder]
+  const M = ["marte"], F = ["fjola"], MF = ["marte", "fjola"];
   const SORT = {
-    "focal-white": ["skabiosa", "focal", "hvit", "marte"], "bonbon-french-vanilla": ["skabiosa", "bonbon", "hvit rosa", "marte"],
-    banana: ["skabiosa", "scoop", "gul", "marte"], marshmallow: ["skabiosa", "scoop", "rosa hvit", "marte"], candy: ["skabiosa", "scoop", "rosa", "marte"],
-    "focal-popsicle": ["skabiosa", "focal", "rosa", "marte"], "hoop-strawberry": ["skabiosa", "hoop", "rosa hvit", "marte"], "bonbon-punch": ["skabiosa", "bonbon", "rosa hvit", "marte"],
-    "raspberry-ripple": ["skabiosa", "scoop", "rod", "marte"], "red-velvet": ["skabiosa", "scoop", "lilla", "marte"], "sweet-cherry": ["skabiosa", "scoop", "lilla", "marte"],
-    lavender: ["skabiosa", "scoop", "lilla", "marte"], "bonbon-sweetness": ["skabiosa", "bonbon", "lilla", "marte"],
-    purity: ["kosmos", null, "hvit", "fjola"], sensation: ["kosmos", null, "rosa", "fjola"], "zinnia-queen": ["zinnia", null, "rod", "fjola"], "zinnia-korall": ["zinnia", null, "gul rosa", "fjola"],
-    ringblomst: ["ringblomst", null, "gul", "fjola"], solhatt: ["solhatt", null, "gul", null], kornblomst: ["kornblomst", null, "bla", "fjola"], nigella: ["nigella", null, "bla", "fjola"],
-    "nigella-hvit": ["nigella", null, "hvit", null], evighet: ["evighet", null, "rosa", null], "asters-lilla": ["asters", null, "lilla", null], "asters-rod": ["asters", null, "rod", null], knautia: ["knautia", null, "rod", null],
+    "focal-white": ["skabiosa", "hvit", M], "bonbon-french-vanilla": ["skabiosa", "hvit rosa", M], banana: ["skabiosa", "gul", M], marshmallow: ["skabiosa", "rosa hvit", M],
+    candy: ["skabiosa", "rosa", M], "focal-popsicle": ["skabiosa", "rosa", M], "hoop-strawberry": ["skabiosa", "rosa hvit", M], "bonbon-punch": ["skabiosa", "rosa hvit", M],
+    "raspberry-ripple": ["skabiosa", "rod", M], "red-velvet": ["skabiosa", "lilla", M], "sweet-cherry": ["skabiosa", "lilla", M], lavender: ["skabiosa", "lilla", M], "bonbon-sweetness": ["skabiosa", "lilla", M],
+    purity: ["kosmos", "hvit", MF], sensation: ["kosmos", "rosa", MF], "zinnia-queen": ["zinnia", "rod", M], "zinnia-korall": ["zinnia", "gul rosa", M],
+    ringblomst: ["ringblomst", "gul", M], kornblomst: ["kornblomst", "bla", M], nigella: ["nigella", "bla", F], "nigella-hvit": ["nigella", "hvit", F],
+    solhatt: ["solhatt", "gul", F], evighet: ["evighet", "rosa", F], "asters-lilla": ["asters", "lilla", F], "asters-rod": ["asters", "rod", F], knautia: ["knautia", "rod", F],
   };
   const FARGEORD = { hvit: "hvit", gul: "gul oransje", rosa: "rosa", rod: "rød", lilla: "lilla", bla: "blå" };
   // Søket sammenligner uten store bokstaver og aksenter, og med æ, ø og å skrevet om, så «rod» finner «rød».
   const norm = s => s.toLowerCase().replace(/æ/g, "ae").replace(/ø/g, "o").replace(/å/g, "a").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const treffknapper = $$(".treff");
   const sorter = treffknapper.map(knapp => {
-    const id = knapp.dataset.id, [art, serie, grupper, bonde] = SORT[id];
+    const id = knapp.dataset.id, [art, grupper, bonder] = SORT[id];
     const navn = $("b", knapp).textContent, farge = $("span", knapp).textContent;
-    const ord = norm([navn, farge, grupper.split(" ").map(g => FARGEORD[g]).join(" "), ...ART[art], serie ? "scoop" : "", bonde ? `${BONDE[bonde].merke} ${BONDE[bonde].hvem}` : ""].join(" ")).split(/[^a-z0-9]+/).filter(Boolean);
-    return { id, knapp, li: knapp.parentElement, art, serie, grupper: grupper.split(" "), bonde, navn, farge, ord, bilde: $("img", knapp) };
+    const ord = norm([navn, farge, grupper.split(" ").map(g => FARGEORD[g]).join(" "), ...ART[art], ...bonder.map(b => `${BONDE[b].merke} ${BONDE[b].hvem}`)].join(" ")).split(/[^a-z0-9]+/).filter(Boolean);
+    return { id, knapp, li: knapp.parentElement, grupper: grupper.split(" "), bonder, navn, farge, ord, bilde: $("img", knapp) };
   });
   // Avstand mellom to ord (Levenshtein), for skrivefeil. Brukes bare når ingenting passer direkte.
   const avstand = (a, b) => {
@@ -151,29 +165,27 @@
   const sokefelt = $("#sokeord"), antall = $("#antall"), ingen = $("#ingentreff"), liste = $("#treffliste"), kort = $("#sortkort");
   let farge = "", valgt = "candy";
   const portrett = b => `<span class="ansikt"><img src="../../assets/folk/${b.bilde}" alt="" width="${b.b}" height="${b.h}" style="--fokus:${b.fokus};--zoom:${b.zoom}"></span>`;
+  // Hvilket dropp en sort er i, leses fra droppkortene lenger ned på siden. Lenken går dit kortet går: til siden til droppet.
+  const IDROPP = {};
+  $$(".dkort").forEach(k => {
+    const href = $$(".droppfot a", k).find(a => getComputedStyle(a).display !== "none").getAttribute("href");
+    $$(".sorthoder [data-id]", k).forEach(h => { IDROPP[h.dataset.id] = { navn: $("h3", k).textContent, href }; });
+  });
+  // Kortet svarer på hvem som dyrker blomsten: én rad per bonde, og raden går til siden hennes.
   const visSort = id => {
     const s = sorter.find(x => x.id === id);
     if (!s) return;
     valgt = id;
     treffknapper.forEach(k => k.setAttribute("aria-pressed", String(k.dataset.id === id)));
-    const [latin, norsk] = ART[s.art], b = s.bonde && BONDE[s.bonde];
-    const fargeTekst = s.farge[0].toUpperCase() + s.farge.slice(1);
-    const dropp = s.serie
-      ? `<a class="pil" href="#dropp">${rot.classList.contains("apent") ? `Scoop, bestill innen ${frist}` : "Scoop, åpner snart"}</a>`
-      : `Ikke i noe dropp ennå.`;
-    const dyrker = b
-      ? `<a class="bondelenke" href="#bonder">${portrett(b)}<span><b>${b.merke}</b>${b.hvem}</span></a>`
-      : `Ingen bonde har den her ennå. <span data-les="hage"><a class="pil" href="#folg">Følg sorten</a></span><span data-les="bonde"><a class="pil" href="https://blomsterkollektivet.no/konto/bli-bonde">Dyrker du den? Søk om å bli med</a></span>`;
+    const dropp = IDROPP[id];
+    const idropp = !dropp ? "" : `<p class="sortneste"><a class="pil" href="${dropp.href}">${dropp.navn === "Scoop" && rot.classList.contains("apent") ? `I droppet Scoop, bestill innen ${frist}` : `Kommer i droppet ${dropp.navn}`}</a></p>`;
     kort.innerHTML = `
       <img class="sortbilde" src="${s.bilde.getAttribute("src")}" alt="${s.navn}, ${s.farge}" width="${s.bilde.getAttribute("width")}" height="${s.bilde.getAttribute("height")}">
-      <p class="sortart"><i>${latin}</i>, ${norsk}</p>
       <h3>${s.navn}</h3>
-      <p class="sortom">${fargeTekst}.${s.serie ? ` ${SERIE[s.serie]}` : ""}</p>
-      <dl class="sortlinjer">
-        <div><dt>Dyrkes av</dt><dd>${dyrker}</dd></div>
-        <div><dt>I dropp</dt><dd>${dropp}</dd></div>
-      </dl>
-      <p class="sortneste"><a class="pil" href="https://blomsterkollektivet.no/blomst">Hele plantebiblioteket</a></p>`;
+      <p class="sortom">${s.farge[0].toUpperCase() + s.farge.slice(1)}</p>
+      <p class="dyrkes">Dyrkes av</p>
+      <ul class="dyrkere">${s.bonder.map(b => `<li><a class="pil" href="../../blaatrykk/bonde.html">${portrett(BONDE[b])}<span><b>${BONDE[b].merke}</b>${BONDE[b].hvem}</span></a></li>`).join("")}</ul>
+      ${idropp}`;
   };
   const sok = () => {
     const ordene = norm(sokefelt.value).split(/[^a-z0-9]+/).filter(Boolean);
@@ -212,26 +224,6 @@
     if (innerWidth <= 900 && (r.top > innerHeight - 120 || r.bottom < 60)) kort.scrollIntoView({ block: "nearest", behavior: rolig ? "auto" : "smooth" });
   }));
   visSort(valgt);
-
-  // FINN BØNDER: tilbudene er filter over de to bøndene som finnes, og svaret sies rett ut, også når ingen har det ennå (som i løp B).
-  // Kortet «Er det deg?» står alltid. Hva hver bonde tilbyr, er eksempler.
-  const TILBUD = { pluggplanter: "pluggplanter", buketter: "buketter", kurs: "kurs", selvplukk: "selvplukk", marked: "marked", "apen-hage": "åpen hage", bryllup: "bryllup og fest", gardsbutikk: "gårdsbutikk" };
-  const bondetreff = $("#bondetreff"), bondekort = $$(".bondeliste > li[data-tilbud]");
-  $$(".tilbud button").forEach(b => b.addEventListener("click", () => {
-    const t = b.dataset.tilbud;
-    $$(".tilbud button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    let n = 0;
-    bondekort.forEach(li => {
-      const har = !t || li.dataset.tilbud.split(" ").includes(t);
-      if (har && li.hidden && !rolig) { li.classList.remove("ny"); void li.offsetWidth; li.classList.add("ny"); }
-      li.hidden = !har;
-      $$(".harliste li", li).forEach(m => m.classList.toggle("valgt", m.dataset.tilbud === t));
-      if (har) n++;
-    });
-    bondetreff.textContent = !t ? "To bønder er med fra start. Flere kommer."
-      : n ? `${n === 1 ? "Én bonde har" : `${n} bønder har`} ${TILBUD[t]}. Flere kommer.`
-      : `Ingen av bøndene har ${TILBUD[t]} ennå. Flere kommer.`;
-  }));
 
   // FØLG EN BONDE (fra løp B). Bare e-post, ingen konto. Første gang skrives adressen inn. Etter det holder ett trykk for å følge en bonde til.
   // Tilstanden deles med kapitlet «Følg»: der står hvem du følger, og e-posten der går til samme adresse.
@@ -310,91 +302,6 @@
   }
   tegnFolg();
 
-  // BRETTET (fra løp A). Ekte tall fra Scoop: 75 kr per plugg, tre og tre av samme sort, frakt 79 kr per bestilling.
-  // Rabatten regnes av alle pluggene til sammen. Trinnene er tallene i skissen av droppsiden og er ikke bestemt.
-  // Brettet her har åtte plasser à tre plugger. Droppsiden har plass til flere.
-  const PRIS = 75, ENHET = 3, FRAKT = 79, PLASSER = 8, STIGE = [[6, .05], [12, .1]];
-  const kr = n => `${n.toLocaleString("nb-NO")} kr`;
-  const flere = (n, en, mange) => `${n} ${n === 1 ? en : mange}`;
-  const sortknapper = $$(".sortknapp"), brett = $("#pluggbrett"), tom = $("#brett-tom");
-  const fulltNavn = k => `${$("b", k).textContent}, ${$("small", k).textContent}`;
-  const knappFor = id => sortknapper.find(k => k.dataset.id === id);
-  const hode = id => $("img", knappFor(id)).getAttribute("src");
-  const plasser = []; // sortene i rekkefølgen de er lagt i, én per plass (tre plugger)
-  const tegnBrett = ny => {
-    const plugger = plasser.length * ENHET, varer = plugger * PRIS;
-    const sats = STIGE.reduce((r, [fra, p]) => plugger >= fra ? p : r, 0);
-    const avslag = Math.round(varer * sats), betale = plugger ? varer - avslag + FRAKT : 0;
-    const fullt = plasser.length >= PLASSER;
-    // Sortene: antallet står i et lite merke, og knappens navn sier hva et trykk gjør og hvor mange som ligger i brettet.
-    sortknapper.forEach(k => {
-      const n = plasser.filter(id => id === k.dataset.id).length * ENHET;
-      $(".ant", k).textContent = n || "";
-      k.setAttribute("aria-label", `Legg ${ENHET} ${fulltNavn(k)} i brettet, ${kr(ENHET * PRIS)}.${n ? ` ${n} i brettet nå.` : ""}`);
-      k.setAttribute("aria-disabled", String(fullt));
-    });
-    // Brettet: fylte plasser er knapper som tar ut de tre pluggene. Tomme plasser er stiplede hull.
-    brett.innerHTML = Array.from({ length: PLASSER }, (_, i) => {
-      const id = plasser[i];
-      if (!id) return `<span class="plass" aria-hidden="true"><i></i><i></i><i></i></span>`;
-      return `<button type="button" class="plass${i === ny ? " ny" : ""}" data-i="${i}" aria-label="Ta ut ${ENHET} ${fulltNavn(knappFor(id))}">${`<img src="${hode(id)}" alt="">`.repeat(ENHET)}</button>`;
-    }).join("");
-    tom.disabled = !plasser.length;
-    $("#brett-antall").textContent = flere(plugger, "plugg", "plugger");
-    $("#brett-varer").textContent = kr(varer);
-    $("#brett-sats").textContent = `${Math.round(sats * 100)} %`;
-    $("#brett-avslag").textContent = avslag ? `−${kr(avslag)}` : "0 kr";
-    $("#brett-betale").textContent = kr(betale);
-    $$(".trinn li").forEach(li => li.classList.toggle("na", plugger >= +li.dataset.fra));
-    // Dyttet: hvor lite som mangler til neste trinn.
-    const neste = STIGE.find(([fra]) => plugger < fra);
-    $("#brett-dyttet").textContent =
-      !plugger ? "Trykk på en blomst for å legge tre plugger i brettet. 75 kr per plugg."
-      : fullt ? "Brettet er fullt her. I droppet er det plass til flere."
-      : neste ? `${plugger} plugger. ${neste[0] - plugger} til, så får du ${Math.round(neste[1] * 100)} % rabatt på pluggene.`
-      : `${plugger} plugger. Du har ${Math.round(sats * 100)} % rabatt på alle pluggene.`;
-    $("#brett-opplest").textContent = plugger ? `${flere(plugger, "plugg", "plugger")} i brettet. ${sats ? `${Math.round(sats * 100)} % rabatt. ` : ""}Å betale ${kr(betale)}.` : "Brettet er tomt.";
-  };
-  // Hodet flyr fra sorten til plassen i brettet, så man ser hvor det havner. Ikke med «mindre bevegelse».
-  const fly = (fra, til) => {
-    if (rolig || !til) return;
-    const a = fra.getBoundingClientRect(), b = til.getBoundingClientRect();
-    if (b.bottom < 0 || b.top > innerHeight) return;
-    const bilde = fra.cloneNode();
-    bilde.className = "flyr";
-    Object.assign(bilde.style, { left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px` });
-    document.body.append(bilde);
-    const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2), s = b.height / a.height;
-    bilde.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${dx}px, ${dy - 40}px) scale(${(1 + s) / 2})`, opacity: 1, offset: .55 }, { transform: `translate(${dx}px, ${dy}px) scale(${s})`, opacity: 0 }],
-      { duration: 520, easing: "cubic-bezier(.3, .6, .3, 1)" }).finished.then(() => bilde.remove());
-  };
-  $("#sortvalg").addEventListener("click", e => {
-    const k = e.target.closest(".sortknapp");
-    if (!k || plasser.length >= PLASSER) return;
-    plasser.push(k.dataset.id);
-    tegnBrett(plasser.length - 1);
-    fly($("img", k), brett.querySelector(`[data-i="${plasser.length - 1}"]`));
-  });
-  brett.addEventListener("click", e => {
-    const p = e.target.closest("button.plass");
-    if (!p) return;
-    const i = +p.dataset.i;
-    plasser.splice(i, 1);
-    tegnBrett();
-    // Fokus blir i brettet, på plassen som rykket opp, eller på den før. Er brettet tomt, går det tilbake til sortene.
-    (brett.querySelector(`[data-i="${Math.min(i, plasser.length - 1)}"]`) || sortknapper[0]).focus({ preventScroll: true });
-  });
-  tom.addEventListener("click", () => { plasser.length = 0; tegnBrett(); sortknapper[0].focus({ preventScroll: true }); });
-  tegnBrett();
-  // «Si fra når droppet åpner» går til påmeldingen nederst, med markøren i e-postfeltet.
-  $$("[data-til-pamelding]").forEach(a => a.addEventListener("click", e => {
-    const felt = $("#epost-bunn");
-    if (!felt) return;
-    e.preventDefault();
-    $("#nyhetsbrev").scrollIntoView({ behavior: rolig ? "auto" : "smooth" });
-    felt.focus({ preventScroll: true });
-  }));
-
   // FØLG: tre e-poster. Fanene bytter emne, avsender og innhold. Piltastene flytter mellom fanene.
   const fjola = BONDE.fjola, marte = BONDE.marte;
   const fraLinje = b => `<p class="epost-logo">Blomsterkollektivet</p><p class="epost-fra">${portrett(b)}<span><b>${b.merke}</b>${b.hvem}</span></p>`;
@@ -409,7 +316,7 @@
       <img class="epost-bilde" src="../assets/gard/kurs-bord.jpg" alt="" width="933" height="1400">
       <h3>Fra plugg til bukett</h3>
       <p>Fjola viser hvordan du dyrker og binder sommerblomster til bukett. Du tar med deg buketten hjem.</p>
-      <dl class="epost-tall"><div><dt>Når</dt><dd>Lørdag 24. april, kl. 11</dd></div><div><dt>Pris</dt><dd>450 kr</dd></div><div><dt>Plasser</dt><dd>4 av 12 igjen</dd></div></dl>
+      <dl class="epost-tall"><div><dt>Når</dt><dd>Lørdag 24. april, kl. 11</dd></div></dl>
       <span class="epost-knapp">Se kurset</span>` },
   };
   const faner = $$("[data-epost]"), epostkort = $("#epostkort"), kropp = $("#epost-kropp");
@@ -434,13 +341,6 @@
     });
   });
 
-  // KURS, SELVPLUKK OG BUKETTER: filter på type.
-  const typeknapper = $$("[data-type]").filter(b => b.tagName === "BUTTON");
-  typeknapper.forEach(b => b.addEventListener("click", () => {
-    typeknapper.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    $$("#hendelser li").forEach(li => { li.hidden = !!b.dataset.type && li.dataset.type !== b.dataset.type; });
-  }));
-
   // FORESPØRSEL: setningen nederst følger det som er valgt.
   const fs = $("#foresporsel-skjema");
   const oppsummer = () => {
@@ -452,45 +352,14 @@
   fs.addEventListener("submit", e => e.preventDefault());
   oppsummer();
 
-  // PÅMELDINGEN: tomt felt, ugyldig adresse og manglende valg stopper, med melding på norsk. Så kommer takken, med et ønskefelt.
-  // Bare påmeldingen man brukte, byttes ut. Byttes de andre også, endrer siden høyde over leseren, og det ser ut som den ruller.
-  const mal = $("#takkmal");
-  const takk = brukt => {
-    const t = mal.content.firstElementChild.cloneNode(true);
-    t.querySelector(".onske").addEventListener("submit", e => {
-      e.preventDefault();
-      const felt = e.target.querySelector("textarea");
-      if (!felt.value.trim()) { felt.focus(); return; }
-      e.target.outerHTML = `<p class="takktekst">Takk for ønsket. Vi leser alt.</p>`;
-      t.focus({ preventScroll: true });
-    });
-    brukt.replaceWith(t);
-    t.focus({ preventScroll: true });
-  };
-  $$("[data-pamelding]").forEach(f => {
-    const feil = $(".feil", f), epost = $("input[type=email]", f);
-    const si = (tekst, felt) => { feil.textContent = tekst; feil.hidden = false; felt.setAttribute("aria-invalid", "true"); felt.focus(); };
-    f.addEventListener("submit", e => {
-      e.preventDefault();
-      feil.hidden = true; epost.removeAttribute("aria-invalid");
-      const verdi = epost.value.trim();
-      if (!verdi) return si("Skriv e-postadressen din.", epost);
-      if (!epost.checkValidity() || !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(verdi)) return si("Adressen ser ikke riktig ut. Sjekk at den har @ og et domene.", epost);
-      if (!$("input[type=radio]:checked", f)) return si("Velg om blomster er jobb eller hobby for deg.", $("input[type=radio]", f));
-      takk(f);
-    });
-  });
-
-
-  // SKISSEMERKET: på mobil står bare «Skisse». Et trykk viser resten, et nytt trykk skjuler den.
-  const merke = $(".skissemerke"), merkeknapp = $(".skisseknapp");
-  merkeknapp.addEventListener("click", () => merkeknapp.setAttribute("aria-expanded", String(merke.classList.toggle("apen"))));
-
   // Innholdet glir inn første gang det kommer til syne. Bare det som ligger under vinduet når siden lastes, og ikke med mindre bevegelse.
   if (!rolig && "IntersectionObserver" in window) {
     const ser = new IntersectionObserver(t => t.forEach(x => { if (x.isIntersecting) { x.target.classList.add("synlig"); ser.unobserve(x.target); } }), { threshold: .08, rootMargin: "0px 0px -4% 0px" });
-    $$(".kapittelhode, .sokefelt, .bibliotekinn, .bondevisning, .nav-liste, .finn, .handel, .droppflate, .faner, .epostramme, .hendelser, .foresporsel, .omtale, .svarene, .brevinn")
+    $$(".kapittelhode, .sokefelt, .bibliotekinn, .finn, .forogetter, .lofter, .veier, .bestillinger, .ukeliste, .droppbonder, .hendelser, .snartrad, .brevinn")
       .filter(e => e.getBoundingClientRect().top > innerHeight)
       .forEach(e => { e.classList.add("glid"); ser.observe(e); });
+    // PITCHEN: lappene strykes, søylene vokser og boblene i samtalen kommer, én og én, første gang de er i bildet.
+    const spiller = new IntersectionObserver(t => t.forEach(x => { if (x.isIntersecting) { x.target.classList.add("spiller"); spiller.unobserve(x.target); } }), { threshold: .35 });
+    $$(".lapper, .soyler, .telefon").forEach(e => spiller.observe(e));
   }
 }

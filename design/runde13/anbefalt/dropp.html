@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoop: Blomsterkollektivet</title>
+<meta name="description" content="Scoop er et dropp med tretten sorter skabiosa fra Blomster i Byen. Planlegg brettet ditt nå, og bestill når droppet åpner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blaatrykk/blaatrykk.css">
+<link rel="stylesheet" href="stil.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<!-- Runde 13, anbefalingen: siden til ett dropp, før det åpner. Marte 2026-12-22: droppkortene på forsiden skal bare vise blomstene og få leseren hit.
+     Her fylles brettet, og her lagres det, så man kan fortsette på det og få beskjed så fort droppet åpner.
+     Brettet har ingen grense. «Lagre brettet» åpner et vindu som ber om en konto, med slør bak og organisk form.
+     Nederst: e-posten man får når droppet åpner, med brettet i. Ett trykk legger det i handlekurven, og så betaler man.
+     Siden viser bare tilstanden før droppet åpner. Det åpne droppet, med priser, pakker og kasse, er skissen design/blaatrykk/dropp.html fra arbeidsmappen «Dropp».
+     Scoop står i HTML-en. ?dropp=sommerblomster og ?dropp=sensommer er eksempler og bygges av dropp.js.
+     Funnet på: fristen, og at pluggene velges én og én. Ingenting sendes, og ingen konto lages. -->
+
+<header class="meny">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <button class="menyknapp" type="button" aria-expanded="false" aria-controls="hovedmeny"><span class="menystrek" aria-hidden="true"></span>Meny</button>
+  <nav class="hovedmeny" id="hovedmeny" aria-label="Hovedmeny">
+    <a href="alle-dropp.html" aria-current="true">Dropp</a>
+    <a href="index.html#planter">Planter</a>
+    <a href="index.html#bonder">Bønder</a>
+    <a href="../../blaatrykk/for-bonder.html">For bønder</a>
+    <a href="https://blomsterkollektivet.no/konto">Min side</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="droppside" aria-labelledby="tittel">
+  <div class="bredde">
+    <a class="tilbake" href="alle-dropp.html#droppene">Alle dropp</a>
+    <div class="dropphode">
+      <div>
+        <a class="bondelenke" id="d-bonde" href="../../blaatrykk/bonde.html"><span class="ansikt"><img src="../../assets/folk/marte.jpg" alt="" width="2160" height="1212" style="--fokus:47% 32%;--zoom:1.7"></span><span><b>Blomster i Byen</b>Marte, Stavanger</span></a>
+        <h1 id="tittel">Scoop</h1>
+        <p id="d-om">Tretten sorter skabiosa, fra hvitt til nesten svart. Pluggene sendes i april.</p>
+      </div>
+      <p class="apner"><span class="status s-forst">Åpner snart</span>Planlegg brettet ditt nå. Du bestiller og betaler når droppet åpner.</p>
+    </div>
+
+    <div class="planflate">
+      <!-- SORTENE: et trykk setter én plugg i brettet. Tallet i hjørnet sier hvor mange av sorten som står der. -->
+      <ul class="sortvalg" id="sortvalg" aria-label="Sortene i droppet">
+        <li><button type="button" class="sortvalget" data-id="focal-white"><img src="../../assets/blaatrykk/hoder/focal-white.webp" alt="" width="319" height="319"><b>Focal Scoop White</b><span>hvit</span></button></li>
+        <li><button type="button" class="sortvalget" data-id="banana"><img src="../../assets/blaatrykk/hoder/banana.webp" alt="" width="380" height="380"><b>Banana Scoop</b><span>lys gul</span></button></li>
+        <li><button type="button" class="sortvalget" data-id="bonbon-french-vanilla"><img src="../../assets/blaatrykk/hoder/bonbon-french-vanilla.webp" alt="" width="410" height="410"><b>Bon Bon Scoop French Vanilla</b><span>hvit med rosa skjær</span></button></li>
+        <li><button type="button" class="sortvalget" data-id="marshmallow"><img src="../../assets/blaatrykk/hoder/marshmallow.webp" alt="" width="257" height="257"><b>Marshmallow Scoop</b><span>rosa og hvit</span></button></li>
+        <li><button type="button" class="sortvalget" data-id="candy"><img src="../../assets/blaatrykk/hoder/candy.webp" alt="" width="459" height="459"><b>Candy Scoop</b><span>rosa</span></button></li>
+        <li><button type="button" class="sortvalget" data-id="focal-popsicle"><img src="../../assets/blaatrykk/hoder/focal-popsicle.webp" alt="" width="260" height="260"><b>Focal Scoop Popsicle</b><span>sterk rosa</span></button></li>
+        <li><button type="button" class="sortvalget" data-id="hoop-strawberry"><img src="../../assets/blaatrykk/hoder/hoop-strawberry.webp" alt="" width="379" height="379"><b>Hoop Scoop Strawberry</b><span>rosa og hvit</span></button></li>
+        <li><button type="button" class="sortvalget" data-id="bonbon-punch"><img src="../../assets/blaatrykk/hoder/bonbon-punch.webp" alt="" width="264" height="264"><b>Bon Bon Scoop Punch</b><span>rosa og hvit</span></button></li>
+        <li><button type="button" class="sortvalget" data-id="raspberry-ripple"><img src="../../assets/blaatrykk/hoder/raspberry-ripple.webp" alt="" width="423" height="423"><b>Raspberry Ripple Scoop</b><span>klar rød</span></button></li>
+        <li><button type="button" class="sortvalget" data-id="red-velvet"><img src="../../assets/blaatrykk/hoder/red-velvet.webp" alt="" width="426" height="426"><b>Red Velvet Scoop</b><span>mørk lilla</span></button></li>
+        <li><button type="button" class="sortvalget" data-id="sweet-cherry"><img src="../../assets/blaatrykk/hoder/sweet-cherry.webp" alt="" width="417" height="417"><b>Sweet Cherry Scoop</b><span>mørk lilla</span></button></li>
+        <li><button type="button" class="sortvalget" data-id="lavender"><img src="../../assets/blaatrykk/hoder/lavender.webp" alt="" width="339" height="339"><b>Lavender Scoop</b><span>pastell lavendel</span></button></li>
+        <li><button type="button" class="sortvalget" data-id="bonbon-sweetness"><img src="../../assets/blaatrykk/hoder/bonbon-sweetness.webp" alt="" width="275" height="275"><b>Bon Bon Scoop Sweetness</b><span>lys lavendel</span></button></li>
+      </ul>
+
+      <!-- BRETTET: står fast ved siden av sortene, og nederst på skjermen på mobil. Ingen grense, og ingen priser før droppet åpner. -->
+      <aside class="brettpanel" aria-labelledby="h-brett">
+        <h2 id="h-brett">Brettet ditt</h2>
+        <div class="lekebrett" aria-label="Brettet ditt i Scoop"></div>
+        <p class="brettlinje" aria-live="polite">Trykk på en sort, så havner en plugg i brettet.</p>
+        <p class="folger lagret" role="status" tabindex="-1" hidden></p>
+        <div class="droppfot">
+          <button type="button" class="knapp lagre" disabled>Lagre brettet</button>
+          <button type="button" class="tom-knapp" disabled>Tøm brettet</button>
+        </div>
+        <p class="liten lagrehint">Lagre brettet, så får du e-post så fort <span data-droppnavn>Scoop</span> åpner.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- NÅR DROPPET ÅPNER: tre steg, og e-posten man får. Brettet i e-posten følger det man har valgt over. Med et tomt brett står et eksempel. -->
+<section class="kapittel k-klart" aria-labelledby="h-klart">
+  <div class="bredde pitchflate">
+    <header class="kapittelhode">
+      <h2 id="h-klart">Når droppet åpner, er brettet klart</h2>
+      <p>Du får en e-post samme dag, med brettet du lagret. Ett trykk legger det i handlekurven, og så betaler du.</p>
+      <ol class="steg">
+        <li><b>Lagre brettet</b>Du kan endre det helt til droppet åpner.</li>
+        <li><b>Få e-post når det åpner</b>Brettet ligger i e-posten.</li>
+        <li><b>Legg i handlekurven og betal</b>Bonden sender pluggene når det er tid for å plante.</li>
+      </ol>
+    </header>
+    <article class="epost-kort" aria-label="E-posten du får når droppet åpner">
+      <dl class="epost-hode">
+        <div><dt>Fra</dt><dd><b data-bondenavn>Blomster i Byen</b> via Blomsterkollektivet</dd></div>
+        <div><dt>Emne</dt><dd><span data-droppnavn>Scoop</span> er åpent, og brettet ditt er klart</dd></div>
+      </dl>
+      <div class="epost-kropp">
+        <p class="epost-logo">Blomsterkollektivet</p>
+        <h3>Brettet ditt er klart</h3>
+        <p><span id="epost-hei">Hei.</span> <span data-droppnavn>Scoop</span> er åpent. Her er brettet du lagret:</p>
+        <p class="eksempel" id="epost-merke">Eksempel</p>
+        <ul class="epost-brett" id="epost-brett">
+          <li><img src="../../assets/blaatrykk/hoder/candy.webp" alt=""><b>3</b>Candy Scoop</li>
+          <li><img src="../../assets/blaatrykk/hoder/red-velvet.webp" alt=""><b>2</b>Red Velvet Scoop</li>
+          <li><img src="../../assets/blaatrykk/hoder/lavender.webp" alt=""><b>1</b>Lavender Scoop</li>
+        </ul>
+        <dl class="epost-tall"><div><dt>Bestill innen</dt><dd data-frist>2. januar</dd></div></dl>
+        <span class="epost-knapp">Legg brettet i handlekurven</span>
+      </div>
+      <p class="epost-fot">Du får denne fordi du lagret et brett i <span data-droppnavn>Scoop</span>. <u>Meld meg av</u></p>
+    </article>
+  </div>
+</section>
+</main>
+
+<!-- NY KONTO: vinduet som kommer opp når man lagrer et brett uten konto. Feltene er de samme som på /ny-konto i butikken. -->
+<dialog class="kontovindu" aria-labelledby="kv-tittel">
+  <div class="kv-inn">
+    <button type="button" class="kv-lukk" aria-label="Lukk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+    <div class="kv-brett" aria-hidden="true"></div>
+    <h2 id="kv-tittel">Lag en konto, så tar vi vare på brettet</h2>
+    <p class="kv-om">Brettet ditt i <b data-droppnavn>Scoop</b> legges på Min side, og du får e-post så fort droppet åpner.</p>
+    <form novalidate>
+      <div class="kv-rad">
+        <label>Fornavn<input name="fornavn" autocomplete="given-name" required autofocus></label>
+        <label>Etternavn<input name="etternavn" autocomplete="family-name" required></label>
+      </div>
+      <label>E-postadresse<input type="email" name="epost" autocomplete="email" required></label>
+      <label>Passord<input type="password" name="passord" autocomplete="new-password" minlength="8" required aria-describedby="kv-hjelp"><span class="kv-hjelp" id="kv-hjelp">Minst 8 tegn.</span></label>
+      <p class="feil" role="alert" hidden></p>
+      <button class="knapp">Lag konto og lagre brettet</button>
+    </form>
+    <p class="kv-lenker"><a class="lenke" href="https://blomsterkollektivet.no/logg-inn">Jeg har konto fra før</a></p>
+  </div>
+</dialog>
+
+<footer class="fot">
+  <div class="blomsterbunn" aria-hidden="true">
+    <i class="m-lovemunn" style="--x:2%;--h:100%"></i>
+    <i class="m-revebjelle bred" style="--x:11%;--h:72%"></i>
+    <i class="m-kosmos" style="--x:20.5%;--h:50%"></i>
+    <i class="m-skabiosa" style="--x:31%;--h:30%"></i>
+    <i class="m-valmue h" style="--x:2%;--h:84%"></i>
+    <i class="m-kosmos2 h" style="--x:17.5%;--h:50%"></i>
+    <i class="m-matrem h bred" style="--x:29.5%;--h:28%"></i>
+  </div>
+  <div class="fotinn">
+    <a class="logo" href="index.html">Blomsterkollektivet</a>
+    <a href="mailto:hei@blomsterkollektivet.no">hei@blomsterkollektivet.no</a>
+    <a href="https://blomsterkollektivet.no/om-oss">Om oss</a>
+  </div>
+</footer>
+
+<p class="skissemerke"><button type="button" class="skisseknapp" aria-expanded="false" aria-controls="skissetekst">Skisse</button><span class="skissetekst" id="skissetekst">. Ingen konto lages og ingenting sendes. Fristen er et eksempel.</span></p>
+
+<script src="felles.js"></script>
+<script src="dropp.js"></script>
+</body>
+</html>

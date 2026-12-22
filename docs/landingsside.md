@@ -7,7 +7,8 @@ Alt i runden er skisser i ren HTML under `design/runde13/`. Ingenting er bygget 
 | Side | Adresse | Hva |
 |---|---|---|
 | Oversikten | `runde13/` | Anbefalingen og de tre retningene ved siden av hverandre |
-| **Anbefalingen** | `runde13/anbefalt/` | Retning C med brettet fra A og bondekortene fra B. `?for=bonde` er siden for blomsterbønder, `?tilstand=apent` viser et åpent dropp |
+| **Anbefalingen** | `runde13/anbefalt/` | Retning C med brettet fra A og bondekortene fra B, i fjerde utgave: toppen fra dagens forside med én stor knapp, et brett per dropp som kan planlegges og lagres, og en pitch i seks seksjoner for bonden. `?for=bonde` er siden for blomsterbønder, `?tilstand=apent` viser et åpent dropp |
+| Alle dropp | `runde13/anbefalt/alle-dropp.html` | Egen side som forklarer hva en plugg og et dropp er, med Martes animerte plugger, og viser droppene. Knappen i toppen av anbefalingen går hit |
 | A, Droppet | `runde13/a/` | Selger selve kjøpet |
 | B, Bøndene | `runde13/b/` | Selger menneskene |
 | C, Alt på ett sted | `runde13/c/` | Selger hele systemet |
@@ -89,44 +90,143 @@ Fra Dropp-løpet samme natt, tatt inn i runde to: «Bakrommet» heter «admin»,
 
 ## Anbefalingen
 
-Retning C, fordi den svarer på det Marte ba om: den selger systemet og ikke en pluggbutikk, den har velgeren, og toppen er den hun allerede har, med farger og det første droppet lagt til. To deler er hentet fra de andre:
+Retning C, fordi den svarer på det Marte ba om: den selger systemet og ikke en pluggbutikk, og den har velgeren. To deler er hentet fra de andre:
 
 - **Brettet fra A** i kapittelet om dropp. Det er det beste salgsgrepet i runden, og det er «den annerledes, visuelle handleopplevelsen» fra [forste-versjon.md](forste-versjon.md).
 - **Bondekortene fra B** i kapittelet om bøndene, med portrett i bue, tilbudene og Følg.
 
-![Brettet i anbefalingen](bilder/runde13-anbefalt-brett.png)
+### Andre utgave
+
+Marte, 2026-12-21, etter å ha sett alternativene: «Jeg liker egentlig heroen litt som den er, men likte toggle og at siden endrer seg deretter. Ellers er det mye burgunder tekst, så vi må få inn noe mer lekende eller visuelt.»
+
+- **Toppen er dagens forside**, urørt: `.toppen` fra `blaatrykk.css`, med overskriften, teksten, knappen og blomstene som faller ut når man ruller. Lagt til: velgeren over overskriften. Påmeldingen og det første droppet er tatt ut av toppen.
+- **Halvparten så mange burgunder overskrifter.** Åtte kapitler er blitt fem. Følg, kurs, forespørsel og omtaler er samlet i ett.
+- **Sortene er en klynge blomsterhoder**, ikke et rutenett med navn under. Navnet kommer fram når man holder over eller velger.
+- **Det som kommer i 2027, står på et blått felt**, «På tegnebrettet»: Blåtrykk snudd, med lyse tegninger på trykkfargen. Kursene og selvplukket er fotografier lagt på skrå.
+- **Tegninger og bilder der det sto tekst:** stempel med navnet på bondekortene, bondens side i et vindu med høydepunktene som runde bilder, pluggen, pakkingen og blomsten som bilder ved svarene, og Martes plugger og snittblomster ved overskriftene.
+- **Bevegelse:** tegningene vaier, rasler når man bytter mellom hage og bonde, og bildene retter seg når man holder over. Alt står stille med «mindre bevegelse».
+
+### Tredje utgave
+
+Marte, samme dag, om siden for hagen: «Liker det i grunn, men er veldig spesifikk informasjon nå.» Hun savnet de animerte pluggene, ville ha «Dyrker du blomster?» nederst, og mente «Finn blomsten din» hørtes ut som et bibliotek. Om siden for bonden: «Var ikke like bra. Her må vi tydelig selge hva vi kan levere og pitche fordelene enda bedre.»
+
+For hagen:
+
+- **Blomstene** heter «Hvem dyrker favoritten din?». Et trykk på en blomst viser bonden som dyrker den, og raden går til siden hennes. Latinsk navn og serie er tatt ut.
+- **Bøndene:** flisen har bølgete kanter, og bildet er firkantet (Marte: «usikker på om jeg liker buet bilde»). Hele flisen går til bondens side, med knappen «Se siden til Marte», og løfter seg når man holder over. «Er det deg?» er like høy som de andre og har en anemone. «Se alle bøndene» står ved overskriften. Filteret, tegningene til høyre og «Hver bonde har sin egen side» er tatt ut.
+- **Pluggene** fra dagens forside står på en egen side, «Alle dropp», urørt: strektegning som blir til foto mens man ruller. Siden forklarer hva et dropp er i tre steg, og viser droppene. «Se første dropp» og «Hva er en plugg?» i toppen går dit, og «Dropp» i menyen.
+- **Dropp** er delt opp etter bonde. Hvert dropp er et kort med sortene som blomsterhoder og et lite brett man kan fylle. Ingen priser, ingen rabatt og ingen regning. De samme kortene står på «Alle dropp».
+- **Det blå feltet** heter «Dette kommer i 2027». Under «Det skjer hos bonden» står hendelsene uten bondenavn, pris og plasser, som eksempler på hva en bonde kan arrangere. Bildet over forespørselen til bryllup er tatt ut. «Si fra når det åpner» står på en lys stripe nederst i feltet.
+- **«Dyrker du blomster?»** står helt nederst, etter påmeldingen.
+
+For bonden er siden en egen salgsside. Blomstene, droppene og det blå feltet er felles med hagen, resten er hennes:
+
+- **Toppen:** «Mer tid til blomstene». Blomster tar tid, og nettbutikk og nettside skal ikke ta resten.
+- **Derfor Blomsterkollektivet:** ferdig nettbutikk, markedsplass der blomsterfolk leter, salg av det vanlige nettbutikker ikke er laget for, og eget navn. Under: siden hennes i et vindu.
+- **Synlighet:** klyngen med blomster, «Blomsterfolk finner deg her».
+- **Pluggplanter:** «Selg pluggplanter før sesongen starter», tre steg, og droppene slik kundene ser dem.
+- **Arrangementer:** det blå feltet, «Selg kurs, selvplukk og bryllup», som et system laget for blomstergården.
+- **Assistenten:** «Spør fra åkeren». Bonden kobler sin egen AI til butikken og snakker eller skriver fra mobilen. Ikke bygget.
+- **Forhandlere:** «Norske snittblomster til butikkene». Salg av bunter til butikker, som i dag er manuelt. Ikke bygget og ikke lovet, se [stilker.md](stilker.md).
+- «Slik møter kundene deg» er tatt ut.
+
+### Fjerde utgave
+
+Marte, 2026-12-22. Om hagen: én blomst skal ta én plass i brettet, og «bør dropp egentlig ha en planlegg, sånn at en kan lagre et brett en kan kjøpe når det lanseres?» Bølgene på flisene var «veldig knotete», knappen mistet fargen når man holdt over, og toppen trengte «lokale» og «en knapp som inviterer til å klikkes på». Om bonden: «Derfor Blomsterkollektivet» var stusselig, «Blomsterfolk finner deg her» og pluggkapitlet var ikke relevante, og hun savnet «en seksjon for seksjon som TYDELIG viser hva vi løser for dem. Som en pitch mens en scroller nedover.» Bildet ved forhandlerne så ikke bra ut.
+
+For hagen:
+
+- **Toppen:** «Planter og blomster fra lokale blomsterbønder», og én knapp: «Se hva du kan plante» (med et åpent dropp: «Se hva du kan bestille»). Den går til «Alle dropp», som forklarer plugg og dropp. Knappen har tre blomsterhoder som nikker og en pil som glir, og beholder fargen når man holder over. «Hva er en plugg?» er tatt ut.
+- **Bøndene:** bølgene er myke, åtte lange og lave rundt hele flisen (`bolge.svg`). Holder man over, legger det seg et slør over bildet med «Se hva Marte tilbyr» og en pil. Knappen «Se siden til Marte» beholder fargen.
+- **Brettet:** tolv plasser, og én blomst tar én plass. Et fullt brett bytter ikke ut noe av seg selv.
+- **Planlegg:** svaret på spørsmålet er ja. Med noe i brettet står «Lagre brettet» i stedet for «Si fra når det åpner». Første gang skrives e-posten inn, etter det holder ett trykk. Brettet kommer tilbake på e-post når droppet åpner, klart til å bestille. Det gir påmeldingen en grunn, og bonden ser hva folk vil ha før hun sår. Skissen husker brettet i nettleseren, så det står igjen etter en ny lasting og er det samme på forsiden og på «Alle dropp». Ingenting sendes.
+
+For bonden er siden en pitch i seks seksjoner. Hver har et tall, linjen «I dag» med det som er tungvint, overskriften med det hun får, og et bilde. Blomstene og droppene fra hagen er tatt ut:
+
+| | I dag | Det hun får | Bildet | Status |
+|---|---|---|---|---|
+| 01 | Nettbutikk, nettside og markedsføring tar tiden | «Du dyrker blomstene. Butikken står klar.» | Seks lapper med det hun slipper, som strykes én og én, og siden hennes i et vindu. Under: fire løfter | En enkel side virker nå |
+| 02 | Hun når dem som alt følger henne | «Blomsterfolk finner deg» | Fire veier inn, som alle ender på siden hennes | Droppene virker nå, resten 2027 |
+| 03 | Hun sår først og håper det blir solgt | «Selg pluggplantene før du sår» | Det hun ser i et dropp: bestilt per sort, som søyler | Virker nå |
+| 04 | Påmelding i meldinger, betaling på Vipps | «Selg kurs, selvplukk og bryllup» | Det blå feltet | 2027 |
+| 05 | Hun må inn på en PC | «Spør fra åkeren» | Samtale på en telefon | Ikke bygget |
+| 06 | Bunter avtales på melding | «Norske snittblomster til butikkene» | Arbeidstegning med stiplet kant: listen hun legger ut for uka, og en bestilling fra en butikk | Ikke bygget |
+
+Knappen i toppen for bonden er «Se hva du får», som ruller til første seksjon. Søknaden står i seksjon 03 og nederst.
+
+![Butikken står klar](bilder/runde13-anbefalt-bonde-butikken.png)
+
+![Fire løfter](bilder/runde13-anbefalt-bonde-lofter.png)
+
+![Synlighet](bilder/runde13-anbefalt-bonde-synlighet.png)
+
+![Pluggplanter](bilder/runde13-anbefalt-bonde-pluggsalg.png)
+
+![Arrangementer](bilder/runde13-anbefalt-bonde-arrangementer.png)
+
+Velgeren: det blå feltet og bunnen er felles. Står leseren der, holdes siden på samme sted. Ellers begynner den andre siden fra første kapittel.
+
+![Blomstene i anbefalingen](bilder/runde13-anbefalt-blomstene.png)
 
 ![Bøndene i anbefalingen](bilder/runde13-anbefalt-bondene.png)
+
+![Droppene i anbefalingen](bilder/runde13-anbefalt-dropp.png)
+
+![Dette kommer i 2027](bilder/runde13-anbefalt-tegnebrett.png)
+
+![Stripen nederst i det blå feltet](bilder/runde13-anbefalt-tegnebrett-bunn.png)
+
+Siden «Alle dropp»:
+
+![Alle dropp](bilder/runde13-anbefalt-alle-dropp-topp.png)
+
+![Pluggene](bilder/runde13-anbefalt-plugger.png)
+
+![Droppene på Alle dropp](bilder/runde13-anbefalt-alle-dropp-droppene.png)
 
 Oppbyggingen:
 
 | Del | Hage | Bonde | Status |
 |---|---|---|---|
-| Toppen | Løftet, det første droppet med bonde og pris, og påmeldingen. Med et åpent dropp: frist og «Bestill Scoop» | «Selg alt du dyrker, under ditt eget navn» og «Søk om å bli med». Rett under: kundene er dine, gratis å starte, lite ekstra arbeid, navnet ditt står på alt | |
-| Plantebiblioteket | Søk over 26 sorter, med farge og skrivefeil | Sortene dine ligger her fra før | Søket virker nå |
-| Bøndene | Hver bonde har sin egen side. Filter på de åtte tilbudene, og kort med Følg | Slik ser kortet ditt ut | Kartet kommer i 2027 |
-| Dropp | Brettet, og svar på hva en plugg er, om den tåler posten og hvorfor bestille nå | Tre steg for å sette opp et dropp | Åpner først |
-| Følg | E-posten du får | E-postene går av seg selv | Kommer i 2027 |
-| Kurs, selvplukk og buketter | Seks eksempler med filter | Du legger ut tidene | Kommer i 2027 |
-| Bryllup og fest | Velg anledning og bønder | Du får forespørslene | Kommer i 2027 |
-| Omtaler | Bare fra dem som har handlet | Du kan svare | Kommer i 2027 |
-| Til bønder, påmeldingen, engen | | | |
+| Toppen | «Planter og blomster fra lokale blomsterbønder» og «Se hva du kan plante». Med et åpent dropp: «Se hva du kan bestille» | «Mer tid til blomstene» og «Se hva du får» | |
+| Butikken | | Lappene, siden hennes i et vindu og fire løfter | En enkel side virker nå |
+| Synlighet | | Fire veier inn til siden hennes | Droppene virker nå, resten 2027 |
+| Pluggplanter | | Bestilt per sort, tre steg og søknaden | Virker nå |
+| Blomstene | «Hvem dyrker favoritten din?» Klynge med 26 sorter, søk, og bonden bak hver blomst | | Søket virker nå. Hvem som dyrker hva, kommer i 2027 |
+| Bøndene | Tre fliser, «Se siden til …», Følg og «Se alle bøndene» | | Følg og kartet kommer i 2027 |
+| Dropp | «Planlegg brettet ditt»: tre dropp fra to bønder, med ett brett hver som kan lagres | | Åpner først. Å lagre brettet er ikke bygget |
+| Dette kommer i 2027 | Det skjer hos bonden, e-posten du får når du følger, forespørsel til bryllup og fest, en omtale med svar | «Selg kurs, selvplukk og bryllup» | Kommer i 2027 |
+| Assistenten | | Samtale på en telefon | Ikke bygget |
+| Forhandlere | | Listen for uka og en bestilling | Ikke bygget |
+| Påmeldingen, til bønder, engen | | | |
 
-Lengde: 9,4 skjermhøyder på 1440 × 900 og 12,4 på 390 × 844 for hage, 8,3 og 10,4 for bonde. Kapittellinjen står fast øverst, så man kan hoppe.
+Lengde på 1440 × 900: 7,5 skjermhøyder for hagen og 8,8 for bonden. På 390 × 844: 11,0 og 13,4.
 
 ![Siden for blomsterbønder](bilder/runde13-anbefalt-bonde-topp.png)
+
+![Assistenten](bilder/runde13-anbefalt-bonde-assistent.png)
+
+![Forhandlere](bilder/runde13-anbefalt-bonde-forhandlere.png)
 
 ## Det Marte må ta stilling til
 
 1. **Hvem selger Scoop?** Skissene sier Blomster i Byen, fordi bondesiden, kartet, e-postene og testdroppet gjør det. Skissen av droppsiden (`design/blaatrykk/dropp.html`) sier Blom i vase, og det er Fjola som importerer. Lenken «Gå til droppet» fører derfor til en side med en annen bonde enn forsiden lover.
 2. **Velgeren.** Egen side for bonden (A), ingen bryter (B), eller hele forsiden i to utgaver (C og anbefalingen). Den siste er mest å holde ved like: all tekst finnes to ganger.
 3. **Hva som kan loves.** Skissene bruker «virker nå», «åpner først» og «kommer i 2027». Bondens side, følg, kalenderen, kartet, forespørsel og omtaler står som 2027, selv om Dropp-løpet bygger flere av dem nå.
-4. **Overskriften.** «Alt fra blomsterbøndene, på ett sted» lover mye med to bønder. Bs «Kjøp blomstene av den som dyrker dem» er den andre kandidaten.
+4. **Toppen sier ikke hva som åpner.** Den er dagens forside, så påmeldingen og det første droppet står ikke der lenger. Knappen heter «Se hva du kan plante» og tar leseren bort fra forsiden, til «Alle dropp».
 5. **Tekstene.** Alle er forslag.
+6. **Assistenten og forhandlerne.** Begge står på siden for bonden som noe vi bygger eller jobber mot. Ingen av dem finnes. Samtalen er et eksempel.
+7. **Blomstene lover en kobling som ikke finnes.** Vinklingen «Hvem dyrker favoritten din?» trenger at hver sort er knyttet til bøndene som dyrker den. I dag virker bare søket.
+8. **Droppene står to steder.** De samme tre kortene er på forsiden og på «Alle dropp». Skal forsiden bare peke videre, kan kapitlet der kortes ned.
+9. **Bølgete kanter** er bare på flisene i «Møt bøndene» og på flisen i seksjonen om synlighet. Droppkortene og resten har rette kanter.
+10. **Å planlegge og lagre et brett** er ikke bygget. «Planlegg» fantes i Plukket-skissen (et slipp som ikke har åpnet, der alt blir plan, se [design.md](design.md)), og Marte satte det på vent den gangen. Det må avklares om pluggene skal velges én og én: i design.md er enheten for Scoop tre plugger av samme sort. Det samme gjelder hvor mange plasser et brett har, og om et lagret brett skal gi kunden noe, for eksempel å få bestille først.
+11. **Tallene i pitchen** er funnet på: 214 plugger fra 38 kunder i Scoop, bestillingene per sort, og buntene i listen for uka. «Gratis å starte. Du betaler først når du selger» og «bunt med ti stilker» må stemme med det som blir bestemt.
 
 ## Funnet på for å vise designet
 
-- Fristen i et åpent dropp («12 dager igjen», alltid regnet fra i dag), og rabattrinnene (5 % fra 6 plugger, 10 % fra 12, fra skissen av droppsiden).
+- Fristen i et åpent dropp («12 dager igjen», alltid regnet fra i dag).
+- Droppene «Sommerblomster» og «Sensommer» i anbefalingen, og at Blom i vase selger pluggplanter.
+- Samtalen med assistenten og tallene i den.
 - At Scoop er Blomster i Byen sitt.
 - Hva hver bonde tilbyr, setningen om Fjola, og hvem som dyrker hvilke sorter i søket.
 - Alle hendelsene med datoer, tider, priser og plasser. Droppene «Sommerblomster» og «Asters og solhatt» i A.
@@ -150,13 +250,39 @@ Av hovedagenten i Chromium 2026-12-21, etter siste endring: alle fire sidene på
 | Velgeren i anbefalingen | Adressen blir `?for=bonde`, overskriften byttes, «Jobb» velges i påmeldingen. Overskriften man leser, flytter seg høyst 7 piksler ved byttet, målt på ni steder på to størrelser |
 | Mindre bevegelse | Ingen overskrifter eller avsnitt er usynlige |
 
-Løpene har i tillegg prøvd brettet, følg, filtrene, fanene og menyen med tastatur, og siden uten skript. Det har jeg ikke gjentatt selv.
+Andre utgave av anbefalingen er sjekket på nytt i Chromium etter siste endring, på 1440 × 900, 1100 × 800 og 390 × 844, som hage, som bonde og med åpent dropp:
+
+| Sjekk | Resultat |
+|---|---|
+| Rulling sidelengs, brutte bilder, feil i konsollen, forespørsler som feiler, like id-er, bilder uten alt-tekst | Ingen |
+| Toppen | Blomstene faller ut mens man ruller, og er borte når tre firedeler er rullet forbi. Det første kapitlet toner inn i mellomtiden. Velgeren står på én linje, målt på 1280, 1399 og 1400 piksler. Knappene ligger over tegningene også på 375 × 667 |
+| Velgeren | Adressen blir `?for=bonde`, overskriften blir «Selg under ditt eget navn», «Jobb» velges i påmeldingen. Byttet nede på siden flytter overskriften man leser 2 piksler |
+| Brettet, søket, følg, filteret, fanene, forespørselen og påmeldingen | Samme tall og meldinger som i første utgave |
+| Mindre bevegelse og uten skript | Toppen står ikke fast, kapittellinjen er synlig, og ingenting er usynlig |
+
+Tredje utgave er sjekket i Chromium etter siste endring, på 1440 × 900, 1100 × 800 og 390 × 844, som hage, som bonde og med åpent dropp:
+
+| Sjekk | Resultat |
+|---|---|
+| Rulling sidelengs, brutte bilder, feil i konsollen, like id-er, bilder uten alt-tekst | Ingen |
+| Pluggene, på «Alle dropp» | Raden står fast mens man ruller 2,9 skjermhøyder, og seksjonen er én skjermhøyde etterpå. «Hva er en plugg?» i toppen av forsiden lander på pluggene, «Se første dropp» lander på droppene og hopper forbi dem |
+| Brettene | To trykk gir «6 plugger fra Scoop i brettet». Fullt etter fire, og det femte skyver ut det eldste. Hvert dropp har sitt eget brett. «Tøm brettet» tømmer |
+| Blomstene | Kosmos Sensation viser to bønder og droppet Sommerblomster. «rosa» gir 9 sorter, «skabjosa» 13 som ligner, «fjola» 9 |
+| Flisene med bøndene | Tre fliser på 377 × 551 piksler med firkantet bilde, og knappene på samme linje. Et trykk midt på flisen treffer «Se siden til Marte». Følg virker for seg |
+| Stripen i det blå feltet | Knappen er burgunder på lys bunn, og fører til påmeldingen med markøren i e-postfeltet. For bonden: «Søk om å bli med» |
+| «Alle dropp» | Brettene og påmeldingen virker som på forsiden. Med åpent dropp: «Åpne og kommende dropp» og «Gå til droppet» |
+| Velgeren | I droppene flytter overskriften seg 0 piksler. Fra assistenten og fra bøndene begynner den andre siden på første kapittel |
+| Påmeldingen | Tomt felt stopper med melding. Gyldig adresse gir takk |
+| Mindre bevegelse | Ingenting er usynlig. Pluggene står som foto, og boblene i samtalen står |
+
+Løpene prøvde i første utgave brettet, følg, filtrene, fanene og menyen med tastatur. Det er ikke gjentatt for andre eller tredje utgave.
 
 Ikke sjekket: Safari, Firefox og en ekte telefon.
 
 ## Ikke gjort
 
 - **Ingenting er bygget i butikken.** Dropp-løpet endrer forsiden (`page.tsx`, `droppliste.tsx`, `nyhetsbrev.tsx`) og legger inn språkstøtte samtidig. Forsiden bør bygges etter at de to er flettet, og etter at Marte har valgt.
-- **Lenkene til `bonde.html`, `for-bonder.html`, `foresporsel.html` og `folg.html`** svarer ikke i denne arbeidsmappen. Skissene ligger i Dropp-løpet.
+- **Lenkene til `bonde.html`, `bonder.html`, `for-bonder.html`, `foresporsel.html` og `folg.html`** svarer ikke i denne arbeidsmappen. Skissene ligger i Dropp-løpet.
+- **Den egne siden for et dropp** er ikke tegnet om. Den ligger i Dropp-løpet.
 - **Skjermbildene av Dropp-skissene** (`design/runde13/assets/skjerm/`) er fra 2026-12-21 og sier fortsatt «Bakrommet».
 - **Tre språk.** Skissene er bare på norsk.
