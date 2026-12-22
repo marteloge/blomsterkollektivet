@@ -2,7 +2,9 @@
 
 2026-12-21. Marte: forsiden er stusselig, har lite innhold, og selger ikke det vi skal kunne levere. Hun ba om tre løp med produkt og design, og sov mens de gikk. Underveis: «Husk at det ikke bare er pluggplanter. Dette er et helt system!», og «DU er designeren og du skal finne ut av disse tingene selv. Hva tilbyr vi og hvem er kunden?»
 
-Alt i runden er skisser i ren HTML under `design/runde13/`. Ingenting er bygget i butikken, og ingenting er lagt ut. Se dem fra denne arbeidsmappen med `python3 tools/forhandsvis.py 4180` og åpne `http://127.0.0.1:4180/runde13/`.
+Skissene ligger i ren HTML under `design/runde13/`. Se dem fra denne arbeidsmappen med `python3 tools/forhandsvis.py 4180` og åpne `http://127.0.0.1:4180/runde13/`.
+
+**Bygget og lagt ut 2026-12-22.** Anbefalingen er bygget i butikken og ligger på `blomsterkollektivet.no`. Se «Bygget i butikken» nederst. Skissene er fortsatt stedet å prøve nye ting.
 
 | Side | Adresse | Hva |
 |---|---|---|
@@ -279,10 +281,73 @@ Løpene prøvde i første utgave brettet, følg, filtrene, fanene og menyen med 
 
 Ikke sjekket: Safari, Firefox og en ekte telefon.
 
+## Bygget i butikken
+
+2026-12-22, natt. Marte: «Kan du bygge alt vi har avtalt til nå?», med orden på menyen, en prisside, og alt ut når det er ferdig. Bygget oppå `main` etter at Dropp-løpet var flettet inn, og lagt ut på `bk-1`.
+
+![Forsiden på blomsterkollektivet.no](bilder/bygget-forside-topp.png)
+
+| Side | Adresse | Hva som er bygget | Koden |
+|---|---|---|---|
+| Forsiden | `/` | Toppen med velgeren og én knapp. «Hvem dyrker favoritten din?», «Møt bøndene», droppene, «Mer enn planter», nyhetsbrevet og «Dyrker du blomster?» | `app/(butikk)/page.tsx`, `modules/bk/forside/`, `styles/forside.css` |
+| For bønder | `/for-bonder` | Pitchen i seks seksjoner, «Slik kommer du i gang» og to knapper: søk om å bli med, og prisene | `app/(butikk)/for-bonder/page.tsx`, `modules/bk/forbonder/`, `styles/for-bonder.css` |
+| Priser | `/priser` | Nivåene, tabellen per salg, et regnestykke man kan dra i, sammenligningen med Wix og Shopify, og spørsmålene. Tallene kommer fra de samme komponentene som `/admin/abonnement` | `app/(butikk)/priser/page.tsx`, `modules/bk/forbonder/regneeksempel.tsx`, `styles/priser.css` |
+| Alle dropp | `/dropp` | Martes animerte plugger (flyttet fra forsiden), «Slik virker et dropp», og droppene | `app/(butikk)/dropp/page.tsx`, `modules/bk/alledropp/`, `styles/alle-dropp.css` |
+| Droppkortene | på `/` og `/dropp` | Bare blomstene: klyngen (høyst åtte hoder, resten som «+5»), merkelappen, bonden og én knapp. Hele kortet går til droppet | `modules/bk/forside/droppliste.tsx`, `styles/droppkort.css` |
+| Kontovinduet | på droppet, før det åpner | «Lagre brettet» uten innlogging åpner vinduet for ny konto, med bølgekant og slør | `modules/bk/dropp/kontovindu.tsx`, `styles/kontovindu.css` |
+
+Det som er felles for forsiden og siden for bønder, ligger i `modules/bk/landing/` og `styles/landing.css`: toppen, velgeren, kapittellinjen og skriptet som lar blomstene falle ut.
+
+### Menyen
+
+- **Toppmenyen lenker bare til andre sider:** Dropp, Planter, Bønder, For bønder og Min side. På smale skjermer ligger de bak «Meny».
+- **Kapittellinjen er sidens egen meny.** Den står fast øverst når toppen er rullet forbi, og understreker kapitlet man leser. På mobil står bare navnet på kapitlet.
+- **Velgeren** «For deg med hage | For blomsterbønder» står i toppen og i kapittellinjen. De to er hver sin side (`/` og `/for-bonder`), ikke én side i to utgaver som i skissen. Da har hver sin adresse for søkemotorene, og teksten finnes ett sted.
+
+![Kapittellinjen og blomstene](bilder/bygget-forside-blomstene.png)
+
+### Ekte data, og tomme tilstander
+
+Alt som ser ut som data, kommer fra Medusa. `bk-1` har i dag 13 sorter, ingen bønder og ingen dropp, så forsiden viser dette:
+
+- **Blomstene:** de 13 Scoop-sortene. Trykker man på en, står det «Ingen bonde selger den her ennå», med lenke til sorten, der man kan følge den. Ny rute i Medusa: `GET /store/plantebibliotek/dyrkere`. En bonde dyrker en sort når den står under «Det som vokser her» på siden, eller selges i et dropp som er planlagt, kommer eller er åpent.
+- **Bøndene:** «De første bøndene er på vei», og flisen «Er det deg?». Med bønder vises høyst tre fliser, de med åpent dropp og bilde først.
+- **Droppene:** «Ingen dropp er åpne eller på vei akkurat nå», med lenke til nyhetsbrevet.
+- **Pitchen:** uten bønder står «Eksempelgården», merket «Eksempel». Med en bonde vises den ekte siden i vinduet.
+
+![Bøndene på mobil, uten bønder](bilder/bygget-forside-mobil-bondene.png)
+
+### Det som er annerledes enn skissen
+
+- **Det blå feltet heter «Mer enn planter»,** ikke «Dette kommer i 2027». Kurs med påmelding, følg, forespørsel og omtaler er bygget, så feltet lenker dit: kartet med filter (`/bonde?tilbud=kurs`), `/bonde` og `/foresporsel`. E-posten er et eksempel uten navn. Det står ingen oppdiktet omtale.
+- **Merkene i pitchen sier det som er sant i dag:** dropp virker, betalingen kommer. Påmelding til kurs virker, betaling for kurs kommer. Assistenten er «Bygget, ikke åpnet ennå». Salg til butikker er «Kommer».
+- **Tallene i pitchen** («214 plugger fra 38 kunder») står under «Eksempel».
+- **Brettet før droppet åpner** er Dropp-løpets (PR #2): brettet i skuffen, som på et åpent dropp, og én e-post når droppet åpner. Skissens side med fliser og et brett uten grense er ikke bygget. Kontovinduet er lagt oppå, og «Lagre med bare e-post» virker fortsatt.
+- **«Fortsett på brettet ditt»** på kortet har ikke antallet i parentes. Kortet vet at et brett er lagret, ikke hvor mange plugger pakkene i det inneholder.
+- **Om bonden står det «bonden»,** aldri «hun» eller «henne» (Marte 2026-12-22).
+
+### Sjekket
+
+Lokalt (testdata) og på `blomsterkollektivet.no` (tom butikk), i Chromium på 1440 × 900 og 390 × 844, 2026-12-22.
+
+| Sjekk | Resultat |
+|---|---|
+| `/`, `/for-bonder`, `/priser`, `/dropp` på domenet | 200. Ingen feil i konsollen, ingen rulling sidelengs |
+| Toppmenyen | Dropp `/dropp`, Planter `/blomst`, Bønder `/bonde`, For bønder `/for-bonder`, Min side `/konto`. På mobil åpner «Meny» fem lenker, og Escape lukker |
+| Kapittellinjen | Står på toppen og viser Blomstene, Bøndene, Dropp og Mer enn planter etter tur. På mobil står «Bøndene» alene |
+| Velgeren | Fra kapittellinjen på `/` til `/for-bonder`, som åpner i toppen med «Mer tid til blomstene». «Se hva du får» lander på «Butikken» |
+| Blomstene | 13 sorter på domenet. `GET /store/plantebibliotek/dyrkere` gir 13 sorter, ingen med bønder |
+| Kontovinduet (lokalt) | Åpner med markøren i Fornavn. Escape og et trykk på sløret lukker bare vinduet. For kort passord stopper. Ny konto gir «Brettet er lagret …», raden i `planlagt_brett` har kunden, og kortet på `/` og `/dropp` sier «Fortsett på brettet ditt» |
+| «Jeg har konto fra før» (lokalt) | Seks plugger på brettet følger med til innloggingen og tilbake |
+| Regnestykket på `/priser` | 40 000 kr og 2 dropp: 2 000 kr med Gratis, 2 690 med Pro, 4 290 med Premium |
+| Språk | Engelsk fra språkvelgeren på domenet. Den sendte før til `https://0.0.0.0:8000/`, rettet samme natt |
+| Uavhengig gjennomgang | Tre funn rettet: «Meny»-regelen skjulte en knapp i `/admin/siden`, teksten om assistenten lovet for mye, og en tom liste viste seg |
+
+Ikke sjekket: Safari, Firefox og en ekte telefon. Svensk og dansk er ikke lest på skjerm. Kontovinduet er ikke prøvd på domenet, for det finnes ingen dropp der.
+
 ## Ikke gjort
 
-- **Ingenting er bygget i butikken.** Dropp-løpet endrer forsiden (`page.tsx`, `droppliste.tsx`, `nyhetsbrev.tsx`) og legger inn språkstøtte samtidig. Forsiden bør bygges etter at de to er flettet, og etter at Marte har valgt.
-- **Lenkene til `bonde.html`, `bonder.html`, `for-bonder.html`, `foresporsel.html` og `folg.html`** svarer ikke i denne arbeidsmappen. Skissene ligger i Dropp-løpet.
-- **Den egne siden for et dropp** er ikke tegnet om. Den ligger i Dropp-løpet.
+- **Skissens side for et dropp før det åpner** (fliser man trykker på, brett uten grense, e-posten vist på siden) er ikke bygget. Se «Det som er annerledes enn skissen».
+- **Blomstermarked** er bare skisse, se [blomstermarked.md](blomstermarked.md).
+- **Svensk, dansk og engelsk** er oversatt av agenten og må leses av noen med språket som morsmål.
 - **Skjermbildene av Dropp-skissene** (`design/runde13/assets/skjerm/`) er fra 2026-12-21 og sier fortsatt «Bakrommet».
-- **Tre språk.** Skissene er bare på norsk.

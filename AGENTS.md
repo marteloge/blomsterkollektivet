@@ -235,6 +235,9 @@ claude mcp add --transport http medusa-cloud https://cloud.medusajs.com/mcp # or
 - Calling the Medusa API from the storefront without `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY`; requests fail with a publishable-key error, not an obvious 401.
 - Running the test task without a reachable PostgreSQL — integration suites need a live DB.
 - Silencing `@medusajs/*` ESLint rules instead of fixing the underlying pattern.
+- **2026-12-22:** `/sprak` redirected customers to `https://0.0.0.0:8000/` in production, because a storefront route handler built the redirect from `request.url`, which behind Caddy is the container's own address. Locally it looked fine. In route handlers, redirect with a path in `Location` (see `apps/storefront/src/app/sprak/route.ts`), never `new URL(path, request.url)`, and check the `location` header with `curl -D -` against the domain after deploying.
+- **2026-12-22:** A new `.menyknapp` rule in `blaatrykk.css` hid a button in `/admin/siden`, because the stylesheet loads for every page under `(butikk)` and stylesheets stay loaded when the customer navigates. Put every rule in a page stylesheet under that page's root class (`.landing`, `.forside`, `.pitch` …), and grep `apps/storefront/src/styles` for a class name before using it unscoped.
+- **2026-12-22:** Three agents deployed to `bk-1` from three worktrees in one night; a deploy from a tree without the others' commits silently removes their work from production. Before `deploy/legg-ut.sh`: `git fetch`, rebase on `origin/main`, push to `main`, and check `ssh bk-1 'docker image ls'` for images newer than your base. Deploy only a tree that equals `origin/main`.
 
 ## Off-Limits
 
