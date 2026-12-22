@@ -70,6 +70,63 @@ Fra søket, ikke kontrollert av meg:
 
 Min anbefaling er A, med B som reserve. D fraråder jeg: hele salget går gjennom én Vipps-avtale, og den er Fjolas.
 
+## Flere bønder i samme butikk: Vipps, Stripe eller Dintero
+
+Marte 2026-12-20: er det lettere med Stripe eller en annen løsning, så hver bonde har sin egen konto og salget er adskilt? Vipps tar vi etterpå. Undersøkt 2026-12-20 i kildene under. Ikke prøvd.
+
+| | Vipps direkte | Stripe Connect | Dintero Split Payout |
+|---|---|---|---|
+| Pengene går til bonden | Ja, til hennes eget Vipps-salgssted | Ja, til hennes egen Stripe-konto | Ja, utbetalt til henne |
+| Vår andel trekkes av seg selv | **Nei.** Vipps deler ikke en betaling, så vi må fakturere bonden etterpå | **Ja,** som et gebyr på hver betaling (`application_fee_amount`) | **Ja,** med regler for deling |
+| Det bonden må gjøre | Ha foretak, inngå egen avtale med Vipps, og gi oss tilgang | Fylle ut Stripes skjema gjennom en lenke fra oss. Stripe sjekker hvem hun er | Fylle ut Dinteros skjema gjennom en invitasjon fra oss. Dintero sjekker hvem hun er |
+| Vipps for kunden | Ja | Ja, men som forhåndsversjon («public preview»), og bare engangsbetalinger | Ja |
+| Kort, Apple Pay og Google Pay | Kort via Vipps | Ja | Ja |
+| Pris for bonden per betaling | Rundt 2,5–3 % og 1 kr | Kort: 2,4 % og 2 kr. Vipps: kortprisen og et Vipps-tillegg som ikke er oppgitt | Ikke oppgitt. Må spørres |
+| Kostnad for oss | Ingen | Ingen, når Stripe tar betalt direkte fra bøndene | Ikke oppgitt |
+| Bygging i Medusa | En egen betalingsleverandør, skrevet fra bunnen | Medusa har en Stripe-leverandør. Den må utvides med bondens konto og gebyret vårt | En egen betalingsleverandør |
+| Forskudd og trekk ved sending | Krever skriftlig tillatelse fra Vipps | Vipps i Stripe har ikke forlenget reservasjon. Et kort kan bare holdes noen dager før trekket. Om forskudd er lov, må spørres | Må spørres |
+
+**Norden** (Marte 2026-12-20): skal vi til Sverige og Danmark, må betalingen ha Swish og MobilePay. Stripe og Dintero har begge, Vipps direkte bare Vipps. Se [norden.md](norden.md).
+
+**Det som er lettest:** Stripe Connect, av tre grunner.
+
+1. **Andelen vår trekkes av seg selv.** Vi slipper å fakturere hver bonde hver måned. Det fjerner den største jobben i regnskapet, og risikoen for at en bonde ikke betaler.
+2. **Bonden registrerer seg med et skjema fra Stripe.** Hun trenger ingen egen avtale med Vipps først. Det gjør det lettere for små bønder å komme i gang. Om et enkeltpersonforetak eller en privatperson kan være med, er ikke sjekket.
+3. **Medusa har allerede Stripe.** Det vi bygger, er en utvidelse og ikke en ny leverandør.
+
+**Det som taler imot:**
+- Vipps i Stripe er en forhåndsversjon.
+- Kortprisen er litt høyere enn hos Vipps, og Vipps-tillegget er ikke oppgitt.
+- Stripe tar ikke BankAxept. Slike kort trekkes som Visa eller Mastercard.
+
+**Dintero** er norsk, er laget for markedsplasser med Vipps, og deler betalingen. Prisene er ikke offentlige, så den må vi spørre.
+
+**Betaling på marked og i gårdsbutikken** (Marte 2026-12-20: Dintero har betaling ved oppmøte, perfekt for marked?). Lest på [Dintero: in-person payments](https://www.dintero.com/no/produkter/ipp) 2026-12-20:
+- **To måter å betale på.** Kort på en terminal som leies fra Dintero. Eller Vipps, MobilePay og Klarna på kundens egen telefon, ved at hun skanner en QR-kode eller trykker på en lenke på SMS. Den andre måten trenger ingen terminal, bare bondens telefon.
+- **Salget går til riktig selger.** API-et har et felt for hvem utbetalingen skal til (`payout_destination_id`). Salget på markedet havner da hos bonden, i samme oversikt som salget på nett.
+- **Men det er tidlig.** Dintero skriver at produktet er i en tidlig fase, og at de kobler på pilotkunder. Prisene og leien for terminalen avtales, og er ikke oppgitt.
+- **Det endrer et løfte.** I dag står det at vi tar 0 kr av det bonden selger på markedet. Går markedet gjennom oss, er det fortsatt mulig å ta 0 kr. Gevinsten er da noe annet enn penger:
+  - Bonden får salget på nett og på markedet i én oversikt.
+  - Kvitteringen på telefonen kan ha «Følg Blomster i Byen». Da blir kunden fra markedet en følger, og det er det vi har mest bruk for.
+- **Hva bøndene bruker i dag** er ikke undersøkt. Det er trolig Vippsnummer med QR, SumUp eller Zettle. Det må vi spørre dem om før vi bygger noe.
+
+Det er et godt argument for å spørre Dintero om pris på begge delene samtidig: nett med deling, og salg på marked.
+
+**Slik det bygges med Stripe Connect:**
+- Hver bonde får en tilkoblet konto. Kontoen lagres på bonden (`stripe_konto_id`).
+- Betalingen lages direkte på bondens konto. Da er det hun som selger, og navnet hennes står i Vipps og på kontoutskriften. Gebyret vårt er andelen for nivået hennes (4, 3 eller 2 %). Med Gratis kommer 200 kr per dropp i tillegg, trukket fra de første salgene i droppet.
+- Et dropp har én bonde og én handlekurv (koblingen `dropp-brett`), så det blir aldri én betaling til flere bønder.
+- Refusjon går fra bondens konto. Gebyret vårt kan tas tilbake samtidig.
+
+**Neste steg:** Lage en prøve i Stripe sin testmodus, med to bønder og ett dropp hver, før vi snakker med Vipps. Og be Dintero om pris. Begge koster ingenting.
+
+Kilder:
+- [Stripe: Vipps](https://docs.stripe.com/payments/vipps): Connect er støttet, men ikke forlenget reservasjon.
+- [Stripe: priser i Norge](https://stripe.com/en-no/pricing): 2,4 % og 2 kr for norske og EU-kort. Connect er gratis for plattformen når Stripe tar betalt fra bøndene.
+- [Stripe: gebyr på direkte betalinger](https://docs.stripe.com/connect/direct-charges).
+- [Vipps: kan ikke dele betalinger](https://vippsas.github.io/vipps-developer-docs/docs/faqs/users-and-payments-faq).
+- [Dintero Split Payout](https://www.dintero.com/no/produkter/split-payout).
+
 ## Hva dere bør skrive til Vipps
 
 - Vi selger pluggplanter som forhåndsbestilles i januar til mars og sendes i april.

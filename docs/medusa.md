@@ -2,6 +2,8 @@
 
 Status 2026-12-19: grunnmuren, plantebiblioteket, bonde, dropp, brett, innlogging, bonderollen og bondens dropp-sider er bygget og kjører lokalt. En bonde kan søke om et dropp, sette det opp og få det lagt ut uten at noen kjører et skript. Kassen og Vipps er ikke bygget, så ingenting kan kjøpes. Punkter merket *verifiser* er ikke testet.
 
+Tillegg 2026-12-21: kassen, ordren, kvitteringen og bestillingene er bygget, med Medusas testbetaling som eneste betaling. Se «Kassen og bestillingene» under og [kasse.md](kasse.md). Samme natt ble også bondens side, «Siden din», nivåene, følge og varsler, vurderinger, påmelding, forespørsler, widgets, kartet og API og MCP bygget. Det står fase for fase i [teknisk-plan.md](teknisk-plan.md). Bondens innloggede del heter nå «admin» og ligger på `/admin` (før `/bonde/...`). Martes eget panel kalles «Medusa-admin».
+
 ## Teknologi (landet 2026-12-18)
 
 | Del | Valg |
@@ -11,7 +13,7 @@ Status 2026-12-19: grunnmuren, plantebiblioteket, bonde, dropp, brett, innloggin
 | Repo | Monorepo med pnpm og Turborepo: `apps/backend` og `apps/storefront` |
 | Lokalt | Node 22.24 (`.nvmrc`), Postgres i Docker på port 54330 (`docker-compose.yml`) |
 | Søk | Medusas søkemodul med Postgres. Ingen egen søketjeneste |
-| Betaling | Vipps, med hver bondes egne nøkler. Ikke bygget |
+| Betaling | Ikke valgt (Vipps, Stripe Connect eller Dintero, se [betaling.md](betaling.md)). Kassen er laget slik at betalingen kan byttes ut. I dag finnes bare Medusas testbetaling, og den virker bare med `BETALING_MANUELL=1` |
 | Innlogging | E-post med passord er bygget. Google er bygget, men ikke prøvd, og slås på med nøkler. Passkey og Vipps må skrives selv |
 | Drift | Ikke valgt |
 
@@ -21,7 +23,7 @@ Slik kjører du det: se `README.md` i roten.
 
 ### Grunnmuren
 
-Medusa og butikkfronten er satt opp med `create-medusa-app` og flyttet inn i repoet. Backend svarer på http://localhost:9000, admin på `/app`, butikkfronten på http://localhost:8000.
+Medusa og butikkfronten er satt opp med `create-medusa-app` og flyttet inn i repoet. Backend svarer på http://localhost:9000, Medusa-admin på `/app`, butikkfronten på http://localhost:8000.
 
 Butikken er satt opp for Norge: én region med norske kroner, og prisene legges inn med merverdiavgift. Det gjør `src/migration-scripts/sett-opp-norge.ts`, som kjøres av `medusa db:migrate`. Det samme skriptet tar bort eksempeldataene startmalen la inn (klesplagg, region Europa, lager i København).
 
@@ -74,7 +76,9 @@ Lagt inn: *Scabiosa atropurpurea* med fire serier, de tretten Scoop-sortene og t
 
 Oppslaget for en sort sier også hvem som selger den: `selges_i` er droppene sorten er med i, som er annonsert eller åpne.
 
-Ikke bygget i biblioteket: endring av arter og sorter som er godkjent. Slekter kan rettes i admin.
+Rettes i admin (siden Plantebibliotek, fanene «Arter» og «Slekter», 2026-12-21): slekter, godkjente arter, serier og godkjente sorter. Nøkler og adresser står fast, og en arts latinske navn må fortsatt begynne med slekten. Bildene rettes ikke der.
+
+**Oversettelser.** Navn og omtale på slekten, navn, omtale og dyrkeråd på arten, og omtalen på serien og sorten rettes på svensk, dansk og engelsk ved siden av den norske teksten, ett språk om gangen. Står et felt tomt, viser butikken den norske. Medusas egen side for oversettelser (Innstillinger > Oversettelser) virker også for våre modeller, men den åpner på norsk, og en «oversettelse» til norsk ville erstattet grunnteksten i butikken uten at det synes i biblioteket. Derfor er rettingen bygget i plantebiblioteket, og Medusa avviser nå oversettelser til `nb-NO` (`api/middlewares.ts`).
 
 ### Slekt, adresser og søkemotorer
 
@@ -87,7 +91,7 @@ Bygget 2026-12-19. Marte ville ha adresser som er lagt opp etter hva folk søker
 | Sort | `/blomst/scabiosa/banana-scoop` | Brødsmuler, bilder, fakta, hvem som selger den, og andre sorter i slekten |
 
 - **Marte velger ordet i adressen** for hver slekt, med et forslag fra systemet. En ny slekt får det latinske navnet som forslag. Hun retter det når hun godkjenner den første arten, eller senere på fanen «Slekter» i admin. Scabiosa har adressen `scabiosa` nå. Forslaget mitt er `skabiosa`, og det er ikke lagt inn.
-- **Adressen kan rettes også etter at slekten er synlig.** Admin sier fra først: adressen til slekten og alle sortene under endres, og gamle lenker og trykte QR-koder slutter å virke. Det finnes ingen videresending fra gamle adresser.
+- **Adressen kan rettes også etter at slekten er synlig.** Medusa-admin sier fra først: adressen til slekten og alle sortene under endres, og gamle lenker og trykte QR-koder slutter å virke. Det finnes ingen videresending fra gamle adresser.
 - **De gamle adressene** (`/blomst/scabiosa-atropurpurea/banana-scoop`) gir 404. Ingenting var trykket eller delt (Marte 2026-12-19).
 - **Hver side har** egen tittel og beskrivelse laget av dataene, canonical, delingsbilde, og strukturerte data: brødsmuler, plantefakta (schema.org `Taxon`: sort → art → slekt) og spørsmål og svar. Forsiden har `WebSite` og `Organization`.
 - **Spørsmål og svar** står synlig på slekts- og sortssidene, for søk og KI-tjenester som leter etter et direkte svar. Hvert svar er en omskriving av et felt som er lagt inn. Mangler feltet, står ikke spørsmålet der. Ingenting er diktet opp.
@@ -117,7 +121,6 @@ Må gjøres før drift: `NEXT_PUBLIC_BASE_URL` må settes til `https://blomsterk
 Ikke gjort:
 
 - **Innholdet.** Biblioteket har én art med 39 tegn omtale og ingen dyrkeråd. Teknikken hjelper lite uten tekst og egne bilder. Feltene for lys, høyde, planteavstand, blomstring og herdighet er tomme, så spørsmålene om dem har aldri vært vist.
-- **Rette en art** (omtale, dyrkeråd, fakta) i admin. Bare slekten kan rettes der.
 - **Produkt med pris** i de strukturerte dataene. Kommer med kassen.
 - **Eget delingsbilde.** Bildet som deles, er sortens eget, som har gjennomsiktig bakgrunn. Noen tjenester viser det på svart.
 - **Kontroll hos Google** (Rich Results-testen og Search Console). JSON-LD-en er lest med `jq` og sett over, ikke validert der.
@@ -127,8 +130,13 @@ Ikke gjort:
 |---|---|
 | `GET /admin/plantebibliotek/slekter` | Slektene med artene under, antall godkjente sorter, og om siden er synlig |
 | `POST /admin/plantebibliotek/slekter/:id` | Retter slekten: `{ handle, navn, andre_navn, omtale }` |
+| `GET /admin/plantebibliotek/arter` | De godkjente artene med seriene og de godkjente sortene, og oversettelsene |
+| `POST /admin/plantebibliotek/arter/:id` | Retter arten: navn, latinsk navn, andre navn, familie, levetid, bruk, lys, mål, blomstring, herdighet, omtale, dyrkeråd |
+| `POST /admin/plantebibliotek/serier/:id` | Retter serien: `{ navn, omtale, foredler }` |
+| `POST /admin/plantebibliotek/sorter/:id` | Retter sorten: navn, fullt navn, andre navn, serie, farge, fargegrupper, mål, egenskaper, omtale |
+| `POST /admin/plantebibliotek/oversettelser` | `{ reference, reference_id, locale_code, tekster }` for `sv-SE`, `da-DK` eller `en-GB`. Tom tekst tar bort oversettelsen av feltet |
 
-Prøvd 2026-12-19: sidene hentet uten JavaScript, med overskrift, fakta, lenker, canonical, delingsdata og JSON-LD i HTML-en. Hver JSON-LD-blokk lest med `jq`. Den gamle adressen gir 404, `/blomst?q=banana` har `noindex`. I admin: en ny art (Zinnia elegans) godkjent med ny slekt, ugyldig adresse stoppet, slekten gitt ny adresse (med spørsmål først), og en adresse som var tatt, avvist. Søket fant sorten på et av slektens andre navn etterpå. Sidene i butikken og fanen «Slekter» er skrevet av to hjelpeagenter mot en kontrakt, og gått gjennom etterpå. Testdataene er slettet.
+Prøvd 2026-12-19: sidene hentet uten JavaScript, med overskrift, fakta, lenker, canonical, delingsdata og JSON-LD i HTML-en. Hver JSON-LD-blokk lest med `jq`. Den gamle adressen gir 404, `/blomst?q=banana` har `noindex`. I Medusa-admin: en ny art (Zinnia elegans) godkjent med ny slekt, ugyldig adresse stoppet, slekten gitt ny adresse (med spørsmål først), og en adresse som var tatt, avvist. Søket fant sorten på et av slektens andre navn etterpå. Sidene i butikken og fanen «Slekter» er skrevet av to hjelpeagenter mot en kontrakt, og gått gjennom etterpå. Testdataene er slettet.
 
 Skjermbilder: `docs/bilder/butikk-slekt.png`, `butikk-slekt-mobil.png`, `butikk-sort.png` og `admin-slekter.png`.
 
@@ -164,7 +172,7 @@ Slik henger det sammen:
 - **Lageret står på bondens lagersted.** Hver bonde sender selv.
 - **Et dropp opprettes i ett løp** (`src/workflows/dropp/opprett-dropp.ts`): dropp, produkter, lager, pakker, lenker og kampanjer. Feiler noe, tas alt bort igjen. Sortene må være godkjent i biblioteket og ha portrett.
 
-Ikke bygget: at bonden søker om et dropp og Marte godkjenner, endring av et dropp, at bonden velger bilder, og status som skifter av seg selv når fristen går ut. Fristen stopper likevel bestillinger.
+Søknaden og godkjenningen er bygget (se «Bondens dropp-sider»), og endring etter at droppet er lagt ut også (se «Endre et dropp som er lagt ut»). Et dropp åpner av seg selv når `apner_at` er passert (jobben `apne-dropp`). Ikke bygget: at bonden velger bilder, og status som skifter av seg selv når fristen går ut. Fristen stopper likevel bestillinger.
 
 ### Brettet
 
@@ -173,9 +181,9 @@ Brettet er kundens handlekurv i ett dropp: en vanlig handlekurv i Medusa som er 
 - **Antall settes gjennom våre egne ruter**, og reglene holdes der: droppet må være åpent og fristen ikke ute, en sort selges i hele enheter, og det må være nok plugger igjen. Pluggene i pakkene regnes med i lageret.
 - **Rabatten regnes av Medusa.** Pluggene kunden har valgt selv, telles sammen. Antallet avgjør hvilket rabattrinn som gjelder, og brettet får kampanjekoden til det trinnet. Pakker og sorter bonden har tatt ut, teller ikke og får ikke avslag.
 - **Siste kontroll før kjøp** (`src/workflows/hooks/kontroller-brett.ts`): handlekurven kan også endres gjennom Medusas vanlige ruter, utenom reglene. Derfor kontrolleres alt på nytt når en handlekurv skal bli en ordre, og varer fra et dropp kan bare kjøpes fra et brett.
-- **Frakten** står på droppet og legges til summen butikken viser. Den blir en fraktmåte i Medusa når kassen bygges.
+- **Frakten** står på droppet og legges til summen butikken viser. I kassen blir den en fraktmåte i Medusa, én per dropp (se «Kassen og bestillingene»).
 
-Ikke bygget: kassen, betaling med Vipps, og at brettet følger kunden når hun logger inn. Nettleseren husker brettet i en informasjonskapsel per dropp.
+Ikke bygget: en ekte betaling. Brettet følger kunden når hun logger inn (se «Innlogging»). Nettleseren husker brettet i en informasjonskapsel per dropp.
 
 | Kall | Svar |
 |---|---|
@@ -202,7 +210,7 @@ Dette avviker fra det som sto her før («bonde som egen aktørtype»). En egen 
 | Brettet følger kunden | Et brett som lages mens hun er logget inn, er hennes. Et brett fra før innlogging blir hennes når hun logger inn. På en ny enhet hentes brettet hun sist rørte i hvert dropp. Når hun logger ut, glemmer nettleseren brettene |
 | Søke om å bli bonde | Skjema på `/konto/bli-bonde`: navnet hun selger under, navn, sted, omtale og Instagram. Adressen til bonden lages av navnet og endres aldri |
 | Godkjenning | I Medusa-admin, siden «Bønder». Godkjenn eller avvis, og styr hvilke kontoer som har tilgang til en bonde. Første gang en bonde godkjennes, får hun sitt eget lagersted |
-| Bondens side | `/bonde`, bare for kontoer som hører til en godkjent bonde. Viser droppene hennes. Alle andre sendes til søknaden eller svaret på den |
+| Bondens sider | `/admin`, bare for kontoer som hører til en godkjent bonde. Viser droppene hennes. Alle andre sendes til søknaden eller svaret på den |
 
 Regler som er bygget inn:
 
@@ -229,7 +237,7 @@ Ikke løst, og må løses før noen andre slipper inn:
 | `POST /admin/bonder/:id/medlemmer` | Gir en konto tilgang: `{ epost }`. Kontoen må finnes |
 | `DELETE /admin/bonder/:id/medlemmer/:kunde` | Tar bort tilgangen |
 
-Prøvd i nettleser 2026-12-19 med testkontoer som er slettet etterpå: ny konto, feil passord, innlogging, utlogging, glemt passord, søknad, godkjenning i admin, bondens side, og at en vanlig kunde ikke kommer inn på `/bonde`.
+Prøvd i nettleser 2026-12-19 med testkontoer som er slettet etterpå: ny konto, feil passord, innlogging, utlogging, glemt passord, søknad, godkjenning i Medusa-admin, bondens side, og at en vanlig kunde ikke kommer inn på `/bonde`.
 
 ### Bondens dropp-sider
 
@@ -248,13 +256,13 @@ stateDiagram-v2
 
 | Steg | Hvor | Hva |
 |---|---|---|
-| Søknad | `/bonde/dropp/ny` | Navn, når det sendes, sortene med omtrent hvor mange plugger hun har av hver, og planen for pris, sending og pakking med egne ord. Mangler en sort, legger bonden den til der og da (se «Sorter bonden foreslår») |
+| Søknad | `/admin/dropp/ny` | Navn, når det sendes, sortene med omtrent hvor mange plugger hun har av hver, og planen for pris, sending og pakking med egne ord. Mangler en sort, legger bonden den til der og da (se «Sorter bonden foreslår») |
 | Godkjenne søknaden | Admin, siden «Dropp» | Godkjenn eller avvis, med en beskjed til bonden |
-| Oppsett | `/bonde/dropp/<id>` | Tekst, frist, salgsenhet, frakt, merkelapper, bildet i toppen, sorter fra plantebiblioteket med pris og antall, rabattrinn og ferdige pakker. Lagres som et utkast, og kan være halvferdig |
+| Oppsett | `/admin/dropp/<id>` | Tekst, frist, salgsenhet, frakt, merkelapper, bildet i toppen, sorter fra plantebiblioteket med pris og antall, rabattrinn og ferdige pakker. Lagres som et utkast, og kan være halvferdig |
 | Forhåndsvisning | `/forhandsvis/<id>?nokkel=…` | Droppsiden bygget av utkastet. Den som har lenken, kan se den uten å logge inn |
-| Send til godkjenning | `/bonde/dropp/<id>` | Utkastet kontrolleres og låses. Bonden kan trekke det tilbake |
+| Send til godkjenning | `/admin/dropp/<id>` | Utkastet kontrolleres og låses. Bonden kan trekke det tilbake |
 | Legge ut | Admin, siden «Dropp» | Marte ser hele oppsettet og forhåndsvisningen, og legger ut eller sender tilbake med en beskjed |
-| Åpne og stenge | `/bonde` | Droppet legges ut som annonsert. Bonden åpner det for bestilling selv, og kan stenge det igjen |
+| Åpne og stenge | `/admin` | Droppet legges ut som annonsert. Bonden åpner det for bestilling selv, og kan stenge det igjen |
 
 Slik er det bygget:
 
@@ -274,12 +282,10 @@ Endret 2026-12-20, etter at Marte prøvde søknaden:
 
 Ikke bygget:
 
-- **Endre et dropp som er lagt ut.** Pris, sorter, antall og pakker står fast. Bonden kan bare åpne og stenge.
+- **Frakt, salgsenhet, levering, rabattrinn og pakker i et dropp som er lagt ut.** De står fast (se «Endre et dropp som er lagt ut» under).
 - **Forhåndsvisningen viser droppet før det åpner**, altså uten priser og knapper på kortene. Prisene står i oppsummeringen bonden og Marte ser.
-- **Pakking og sending** (statusene «pakkes» og «sendt»). De kommer sammen med bestillingene.
-- **Avgiften til plattformen** (200 kr og 4 %, se [blomsterbonder.md](blomsterbonder.md)).
+- **Avgiften til plattformen** (200 kr og 4 %, se [blomsterbonder.md](blomsterbonder.md)). Satsene står i `apps/backend/src/lib/niva.ts`, men ingenting regnes ut.
 - **Fillager i drift.** Lokalt ligger bildene i `apps/backend/static/`. I drift må Medusa få et fillager, og `FILADRESSE` må settes til adressen bildene får der.
-- **Trekke eller rette en søknad** som venter på svar.
 - **Rekkefølgen på sortene** er den de ble lagt til i. De kan ikke flyttes.
 
 | Kall | Svar |
@@ -287,13 +293,35 @@ Ikke bygget:
 | `GET` / `POST /store/bonde/droppsoknader` | Bondens søknader, og ny søknad: `{ navn, sendes, prising, sending, pakking, sorter?, innhold? }`, der hver sort er `{ art, sort, antall }`. Minst én sort eller teksten `innhold`. Svarene har `sorter` og `venter` (sortene som ikke er godkjent ennå) |
 | `GET` / `POST /store/bonde/droppsoknader/:id` | Søknaden med utkastet, og lagring av utkastet: `{ utkast }` |
 | `POST /store/bonde/droppsoknader/:id/send` og `/trekk` | Sender til godkjenning, og trekker tilbake |
+| `POST /store/bonde/droppsoknader/:id/trekk-soknad` | Trekker søknaden mens den venter på svar eller skal rettes (blir `trukket`) |
+| `POST /store/bonde/droppsoknader/:id/rett` | Sender en søknad som skal rettes, på nytt. Samme felt som en ny søknad |
+| `GET` / `POST /store/bonde/dropp/:handle` | Bondens dropp slik hun endrer det, og endringen: `{ navn?, ingress?, sendes?, tagger?, frist?, toppbilde?, varer? }` |
 | `POST /store/bonde/bilder` | Laster opp et bilde: `{ filnavn, type, innhold }` med filen som base64. Svarer med adressen |
-| `POST /store/bonde/dropp/:handle/status` | Åpner eller stenger bondens eget dropp: `{ status }` |
+| `POST /store/bonde/dropp/:handle/status` | Åpner eller stenger bondens eget dropp, eller avslutter salget (`pakkes`): `{ status }` |
 | `GET /store/forhandsvisning/:id?nokkel=` | Utkastet i samme form som `/store/dropp/:handle` |
 | `GET /admin/droppsoknader` | Alle søknadene. De som venter på Marte, står først |
-| `POST /admin/droppsoknader/:id` | `{ handling, merknad? }`: godkjenn, avvis, legg_ut eller send_tilbake |
+| `POST /admin/droppsoknader/:id` | `{ handling, merknad? }`: godkjenn, avvis, be_om_retting (med merknad), legg_ut eller send_tilbake |
 
-Prøvd i nettleser 2026-12-19, hele løpet: søknad, godkjenning i admin, oppsett med opplastet bilde, tre sorter, to rabattrinn og en pakke, lagring og ny lasting, forhåndsvisning, sendt til godkjenning, sendt tilbake med beskjed, sendt på nytt, lagt ut, åpnet av bonden, og lagt på brettet av en kunde som ikke var logget inn. Også på en 390 px bred telefon. Testbonden, de to testdroppene og kontoene er slettet etterpå. Sidene i butikken og siden «Dropp» i admin er skrevet av to hjelpeagenter mot en avtalt kontrakt, og gått gjennom i nettleseren etterpå.
+Prøvd i nettleser 2026-12-19, hele løpet: søknad, godkjenning i Medusa-admin, oppsett med opplastet bilde, tre sorter, to rabattrinn og en pakke, lagring og ny lasting, forhåndsvisning, sendt til godkjenning, sendt tilbake med beskjed, sendt på nytt, lagt ut, åpnet av bonden, og lagt på brettet av en kunde som ikke var logget inn. Også på en 390 px bred telefon. Testbonden, de to testdroppene og kontoene er slettet etterpå. Sidene i butikken og siden «Dropp» i Medusa-admin er skrevet av to hjelpeagenter mot en avtalt kontrakt, og gått gjennom i nettleseren etterpå.
+
+### Endre et dropp som er lagt ut, og trekke og rette en søknad
+
+Bygget 2026-12-21. Reglene står i `src/workflows/dropp/endre-dropp.ts`, og hver regel gir en melding på bondens språk.
+
+- **Bonden endrer droppet på `/admin/dropp/<dropp>`** mens det er planlagt, annonsert eller åpent: navnet (adressen står fast), teksten, sendetiden, merkelappene og bildet i toppen.
+- **Fristen kan bare flyttes senere**, og ikke til en dag som er passert. Kunder kan ha planlagt etter den.
+- **Antallet kan økes, og senkes ned til det som er bestilt** (reservert i Medusa, av sorten alene eller i pakker). Settes det lik det bestilte, er sorten utsolgt. Slik tas en sort ut av salg.
+- **Prisen kan bare endres mens droppet ikke er åpent, og bare for en sort ingen har på brettet eller har bestilt.** Medusa regner prisene på et brett på nytt fra produktet, så en ny pris ville ellers endret det kunden alt har lagt på brettet. Bestillinger beholder prisen de ble gjort med. Valgt fordi det ikke kan gi noen kunde en annen pris enn den hun så.
+- **Nye sorter kan legges til**, også når droppet er åpent, med pris og antall. De må være godkjent i plantebiblioteket med portrett. Er en ny sort med i rabatten, legges produktet til i kampanjene for rabattrinnene.
+- **Frakt, salgsenhet, levering, rabattrinn, pakker og om en sort som er der, er med i rabatten, står fast.** Det er penger kunden har regnet med.
+- **Avslutte salget før fristen** setter droppet til `pakkes`. Siden spør først. Ingen kan bestille etterpå, og bonden kan ikke åpne eller endre det igjen.
+- **Søknaden kan trekkes** mens den venter på svar, eller mens den skal rettes. Den står igjen som `trukket`.
+- **Marte kan be om endringer** i en søknad (`rettes`), med en beskjed bonden får på e-post. Bonden retter i det samme skjemaet og sender den på nytt. Den blir en søknad igjen, Marte får varsel, og siden «Dropp» i Medusa-admin viser hva bonden endret og hva Marte ba om. Søknaden slik den var, ligger i `droppsoknad.forrige`.
+- **Endringen tar den samme låsen som kassen** når et brett blir en ordre (`lagerlas` i `src/workflows/kasse/fullfor-brett.ts`). En bestilling kan derfor ikke komme mellom kontrollen av hvor mye som er bestilt, og lagringen av nytt antall eller ny pris.
+
+Kundene som har bestilt, får e-post når bonden endrer sendetiden (`src/subscribers/sendetid-endret.ts`). Ikke bygget: e-post når fristen flyttes.
+
+Prøvd 2026-12-21 med curl som testgarden (hver regel, også bruddene, på svensk) og i nettleser: redigering av et åpent dropp, ny sort med feil og så lagret, avslutte salget med spørsmål, trekke en søknad, og rette en søknad etter beskjed fra Medusa-admin. Siden «Dropp» i Medusa-admin viser den rettede søknaden.
 
 ### Sorter bonden foreslår
 
@@ -301,10 +329,10 @@ Bygget 2026-12-19. Finner bonden ikke sorten i plantebiblioteket når hun søker
 
 | Steg | Hvor | Hva |
 |---|---|---|
-| Foreslå | «Finner du ikke sorten? Legg den til» i søknaden og i oppsettet, og «Legg til en sort» på `/bonde/sorter` | En boks over siden: art (et felt med søk i artene, eller en ny med latinsk navn og levetid), navn, farge, fargegrupper og minst ett bilde. Resten er valgfritt |
+| Foreslå | «Finner du ikke sorten? Legg den til» i søknaden og i oppsettet, og «Legg til en sort» på `/admin/sorter` | En boks over siden: art (et felt med søk i artene, eller en ny med latinsk navn og levetid), navn, farge, fargegrupper og minst ett bilde. Resten er valgfritt |
 | Bruke | Søknaden og utkastet | Sorten kan velges med en gang, merket «Venter på godkjenning». Bare bonden selv ser den |
 | Godkjenne | Admin, siden «Plantebibliotek» | Marte retter fakta og adresse, gir bildene roller, laster opp det frilagte blomsterhodet og godkjenner. Eller avviser med en beskjed |
-| Følge med | `/bonde/sorter` | Venter, godkjent eller ikke godkjent, med beskjeden fra Marte |
+| Følge med | `/admin/sorter` | Venter, godkjent eller ikke godkjent, med beskjeden fra Marte |
 
 Slik er det bygget:
 
@@ -319,10 +347,9 @@ Slik er det bygget:
 
 Ikke bygget:
 
-- **Rette et forslag etter at det er sendt.** Bonden kan ikke endre eller trekke det. Marte retter ved godkjenningen.
-- **Rette en sort som er godkjent**, og legge til flere bilder på den. Det finnes ingen side for det, verken for bonden eller Marte.
+- **Bytte art eller rette det latinske navnet når bonden retter et forslag.** Det retter Marte ved godkjenningen.
+- **Legge til flere bilder på en sort som er godkjent.** Å rette sorten gjør Marte i Medusa-admin, på siden «Plantebibliotek» (bygget 2026-12-21). Bonden kan ikke rette den.
 - **Velge blant bildene i biblioteket** til sitt eget dropp. Droppet viser portrettet og bildet med rollen «stilker».
-- **Familie, foredler og teksten om en serie** kan ingen fylle ut for en ny art eller serie. Droppet viser teksten om serien, og sortssiden viser familie og foredler, når de finnes. Hører til det samme som å rette biblioteket i admin.
 - **Frilegge blomsterhodet** må Marte gjøre utenfor og laste opp, eller gi et av bondens bilder rollen. Det er det som tar tid når en sort godkjennes.
 - **«Fullt navn» og «Navn uten serie» rettes hver for seg** på godkjenningssiden. Rettes bare det ene, står det andre igjen i søketreffene.
 - **Forslag til opplysninger med KI**, fra navnet eller et bilde (Marte spurte 2026-12-19). Ikke bygget. Det trenger en API-nøkkel og et ja til at navn og bilder sendes til en tredjepart. Fra navnet kan en modell foreslå art, farge, høyde og levetid, men den kan også dikte opp tall. Fra et bilde gir den slekt og farge, sjelden riktig sort.
@@ -332,8 +359,12 @@ Ikke bygget:
 | `GET /store/bonde/sortforslag` | Bondens forslag med status og beskjed, og artene hun kan velge (godkjente, og hennes egne forslag) |
 | `POST /store/bonde/sortforslag` | Nytt forslag: sorten, `art_handle` eller en ny `art`, og `bilder` med rettighet og kreditering |
 | `GET /admin/plantebibliotek/forslag` | Alle forslagene. De som venter på Marte, står først |
-| `POST /admin/plantebibliotek/forslag/:id` | `{ handling: "godkjenn", sort, art?, bilder, portrett? }` eller `{ handling: "avvis", merknad }` |
+| `POST /admin/plantebibliotek/forslag/:id` | `{ handling: "godkjenn", sort, art?, bilder, portrett? }`, `{ handling: "avvis", merknad }` eller `{ handling: "be_om_retting", merknad }` |
+| `POST /store/bonde/sortforslag/:id/trekk` | Trekker et forslag som venter eller skal rettes. Det slettes, med bildene, og med arten, seriene og slekten hvis de bare var der for forslaget. Står sorten i en søknad eller et utkast hun holder på med, må den tas bort der først |
+| `POST /store/bonde/sortforslag/:id/rett` | `{ sort, art?, bilder }`: sender et forslag som skal rettes, på nytt. `art` er fakta om en ny art, uten det latinske navnet. Endres navnet, følger søknadene og utkastene med til den nye adressen |
 | `POST /admin/plantebibliotek/bilder` | Laster opp det frilagte blomsterhodet. Samme form som `/store/bonde/bilder` |
+
+Trekke og rette et forslag, bygget 2026-12-21: Marte ber om endringer på siden Plantebibliotek (status `rettes`), og bonden får e-post med beskjeden. Bonden retter i det samme skjemaet på siden Sorter, og forslaget venter på godkjenning igjen. Marte får varsel, og ser beskjeden sin og hva bonden endret («Endret av bonden»). Forslaget slik det var, ligger i `plantesort.forrige`. Et forslag bonden trekker, slettes i stedet for å bli stående, så navnet blir ledig hvis noen vil foreslå sorten igjen.
 
 Prøvd i nettleser 2026-12-19: bonden søkte om et dropp, fant én sort i biblioteket og la til én som manglet, med ny art og opplastet bilde. Marte rettet navn og adresse, lastet opp blomsterhodet og godkjente. Sorten kom i søket og fikk eget oppslag, og søknaden fulgte den nye adressen. Et dropp med en avvist sort kunne ikke legges ut før bonden tok sorten bort, og ble lagt ut etterpå. Forslagsskjemaet er prøvd på 390 px bredde. Testdataene er slettet etterpå.
 
@@ -344,9 +375,9 @@ Skjermbilder: `docs/bilder/butikk-sok-om-dropp.png` og `docs/bilder/admin-plante
 Bygget 2026-12-19. Marte ville at bonden skal se at hun er på en annen side enn butikken, med en meny som bare viser bondens sider.
 
 - **Egen farge.** En lys grågrønn flate (`#EDF1EA`), og dyp grønn (`#1F4332`) der butikken har burgunder. Fargene er mitt forslag, ikke Martes valg. De står som variabler øverst i `src/styles/bonde.css` og byttes der.
-- **Egen topp.** Fylt med den grønne fargen, med merket «Bondens sider» ved logoen. Lenkene er Dropp, Sorter og Profil, og veien ut: Til butikken og Min side. Siden man står på, er merket.
-- **Oversikten (`/bonde`)** viser droppene og søknadene som rader med status, og hva som skjer nå: «Søknaden er godkjent. Sett opp droppet og send det til godkjenning.»
-- **Sorter (`/bonde/sorter`)** er en egen side, så bonden kan legge til en sort uten å holde på med et dropp.
+- **Egen topp.** Fylt med den grønne fargen, med merket «Admin» ved logoen (før «Bondens sider»). Lenkene er Dropp, Siden din, Sorter, Profil, Abonnement, Påmeldinger, Forespørsler, Vurderinger, Bygg inn og API-nøkler, og veien ut: Til butikken og Min side. På mobil er de en «Meny»-knapp. Siden man står på, er merket.
+- **Oversikten (`/admin`)** viser droppene og søknadene som rader med status, og hva som skjer nå: «Søknaden er godkjent. Sett opp droppet og send det til godkjenning.»
+- **Sorter (`/admin/sorter`)** er en egen side, så bonden kan legge til en sort uten å holde på med et dropp.
 - Bondens sider ligger i sin egen rutegruppe, `src/app/(butikk)/(bonde)`, med egen ramme.
 
 Prøvd i nettleser 2026-12-19, på 1440 og 390 px bredde: innlogging, oversikten, søk mens man skriver («ban» finner Banana Scoop med blomsterhode), boksen åpnet og lukket med Escape, spørsmål før lukking med utfylt skjema, forslag med ny art og opplastet bilde sendt, søknaden sendt, og siden Sorter. Skjermbilder: `docs/bilder/butikk-bondens-side.png`, `butikk-bondens-side-mobil.png`, `butikk-bonde-sok.png`, `butikk-legg-til-sort.png`, `butikk-legg-til-sort-bilder.png` og `butikk-bonde-sorter.png`.
@@ -359,14 +390,14 @@ Bygget 2026-12-20. Marte syntes bondens sider var stusselige, og ba meg tenke p�
 
 | Side | Adresse | Innhold |
 |---|---|---|
-| Profilen | `/bonde/profil` | Ett skjema i tre deler, lagret med én knapp |
-| Bondens side | `/bonder/<navn>` | Bildet, navnet, teksten, lenkene, droppene hennes og hvem selgeren er |
+| Profilen | `/admin/profil` | Ett skjema i tre deler, lagret med én knapp |
+| Bondens side | `/bonde/<bonde>` (før `/bonder/<navn>`, som sendes videre) | Bildet, navnet, teksten, lenkene, droppene hennes og hvem selgeren er. Fra 2026-12-21 bygget etter skissen, med delene bonden setter opp i «Siden din» |
 
 - **Slik kundene ser deg:** bildet, navnet hun selger under (står fast), navnet hennes, stedet og en tekst.
 - **Bildet** lastes opp og vises i den runde rammen butikken bruker. Hun velger utsnittet ved å trykke på det som skal stå i midten, dra i bildet, eller bruke glidebryterne. Under står merket slik det ser ut ved droppene.
 - **Sosiale medier og nettside:** Instagram, Facebook og nettside. Hun limer inn det hun har, og Medusa rydder: `@navn` og adressen til profilen blir navnet, `eksempel.no` blir `https://eksempel.no`. Bare vanlige nettadresser godtas.
 - **Selger:** foretak, organisasjonsnummer (med kontroll av det siste sifferet), adresse, e-post kundene kan skrive til, og telefon. Kundene handler av bonden, så butikken må kunne vise hvem hun er.
-- **Bare navn og sted må fylles ut**, så hun kan lagre det hun har. Oversikten på `/bonde` sier hva som mangler.
+- **Bare navn og sted må fylles ut**, så hun kan lagre det hun har. Oversikten på `/admin` sier hva som mangler.
 - **Gateadressen vises ikke** på bondens side. For mange er den hjemmeadressen. Om den skal vises, må Marte avgjøre. Hva loven krever vist om selgeren, er ikke kontrollert.
 - **Droppsiden** har lenkene og «Se alt fra …» i avsnittet om bonden. Sidekartet har siden til bønder med synlige dropp.
 - **Bildet må være lastet opp i butikken.** Kontrollen leser adressen slik en nettleser gjør, etter at gjennomgangen fant at `/\annet.no/bilde.jpg` slapp gjennom som om det var en sti hos oss.
@@ -376,7 +407,7 @@ Bygget 2026-12-20. Marte syntes bondens sider var stusselige, og ba meg tenke p�
 | `POST /store/bonde/meg` | Retter profilen til bonden kontoen hører til. Et felt som ikke er med, står som det er. Tom tekst tømmer det |
 | `GET /store/bonder/:handle` | Bondens side: en godkjent bonde med de synlige droppene. Uten gateadresse og postnummer |
 
-Ikke bygget: Vipps-nøklene, å endre navnet hun selger under, og at Marte kan rette en profil i admin. Admin viser opplysningene på siden «Bønder».
+Ikke bygget: Vipps-nøklene, å endre navnet hun selger under, og at Marte kan rette en profil i Medusa-admin. Medusa-admin viser opplysningene på siden «Bønder».
 
 Skrevet av en hjelpeagent mot en kontrakt, og gått gjennom i nettleser etterpå: bilde lastet opp, zoomet og flyttet, lagret, feil organisasjonsnummer avvist på norsk med det hun skrev stående, bondens side på 1440 og 390 px, og avsnittet på droppsiden. Skjermbilder: `docs/bilder/butikk-bonde-profil.png` og `butikk-bondeside.png`.
 
@@ -391,13 +422,13 @@ Bygget 2026-12-20. Marte ville ha e-post når noe venter på henne.
 | En bonde foreslår en sort | Alle administratorer |
 | Marte godkjenner eller avviser en bonde, en søknad eller en sort, sender et utkast tilbake, eller legger ut et dropp | Kontoene som hører til bonden |
 
-- **Administrator får to varsler:** en e-post med lenke rett til siden i admin, og et varsel under bjella i admin. Bjella virker uten e-posttjeneste.
+- **Administrator får to varsler:** en e-post med lenke rett til siden i Medusa-admin, og et varsel under bjella i Medusa-admin. Bjella virker uten e-posttjeneste.
 - **E-posten sendes gjennom Resend** når `RESEND_API_KEY` og `EPOST_FRA` er satt. Uten dem skrives e-postene i loggen lokalt, og sendes ikke i drift. **Det er ikke prøvd med en ekte nøkkel**, så ingen e-post har faktisk kommet fram. Med en ugyldig nøkkel svarte Resend 401, og søknaden gikk gjennom likevel.
 - **Et varsel som feiler, stopper ingenting.** Hendelsene sendes etter at arbeidsflyten er ferdig, og feilen logges uten mottaker og innhold.
 - **«Glemt passord» går samme vei**, og sendes også på ordentlig når nøkkelen er på plass.
 - Koden: hendelsene sendes fra arbeidsflytene, `src/subscribers/varsle-admin.ts` og `varsle-bonde.ts` lytter, og tekstene bygges i `src/lib/varsel.ts`. Alt som kommer fra brukere, gjøres ufarlig før det settes inn i e-posten.
 
-Ikke bygget: e-post til kunder (kvittering, «nå kan du bestille»), utforming av e-postene, og at en administrator kan velge bort varsler.
+E-post til kunder er bygget 2026-12-21: kvitteringen, «Pakken er sendt» og ny sendetid (se [kasse.md](kasse.md)), og «nå kan du bestille» til dem som følger (se [folg-og-varsler.md](folg-og-varsler.md)). Ikke bygget: at en administrator kan velge bort varsler.
 
 Prøvd 2026-12-20: en søknad om dropp og et sortforslag ga varsel under bjella og e-postlinjer i loggen til administratorene, og godkjenningene ga e-postlinjer til bonden. Varslene er skrevet av en hjelpeagent mot en kontrakt, og koden er lest etterpå. Testvarslene er slettet.
 
@@ -429,7 +460,7 @@ Bygget 2026-12-20. Marte vil samle flest mulig e-postadresser før lanseringen, 
 | `GET /admin/pameldinger` | Listen, nyeste først, høyst 5000, og antall for hver gruppe |
 | `DELETE /admin/pameldinger/:id` | Tar en adresse av listen |
 
-Prøvd i Chrome 2026-12-20: tomt felt og manglende valg stopper uten at noe lagres, en påmelding gir én rad med valget, ønsket lagres, samme adresse med annet valg gir fortsatt én rad, og utfylt felle gir takk og ingen rad. I admin: filteret, innholdet i CSV-filen (ønsket `=Flere georginer…` fikk apostrof foran), avbrutt og bekreftet sletting. Forsiden og «Om oss» er sett på 1440 og 390 piksler.
+Prøvd i Chrome 2026-12-20: tomt felt og manglende valg stopper uten at noe lagres, en påmelding gir én rad med valget, ønsket lagres, samme adresse med annet valg gir fortsatt én rad, og utfylt felle gir takk og ingen rad. I Medusa-admin: filteret, innholdet i CSV-filen (ønsket `=Flere georginer…` fikk apostrof foran), avbrutt og bekreftet sletting. Forsiden og «Om oss» er sett på 1440 og 390 piksler.
 
 Ikke gjort:
 
@@ -438,9 +469,29 @@ Ikke gjort:
 - **Tekstene er forslag**, også setningen om hva adressen brukes til. Den er ikke lest av noen som kan personvern.
 - **«Ta kontakt» hos bøndene på forsiden** går fortsatt til `hei@blomsterkollektivet.no`. Adressen finnes: Cloudflare sender den, og alt annet til domenet, videre til én adresse utenfor domenet (sett 2026-12-20). Marte må bekrefte at den er riktig mottaker. «Om oss» sender bonden til søknaden i stedet.
 
+### Kassen og bestillingene
+
+Bygget 2026-12-21. Alt om reglene, pengene, låsene og valgene står i [kasse.md](kasse.md).
+
+- **Kassen** (`/dropp/<dropp>/kasse`): adresse og e-post, droppets frakt, summen slik Medusa regner den, punktene kunden sier ja til, og betalingen. Arbeidsflytene er `src/workflows/kasse`. Reglene i droppet kontrolleres også inne i Medusas egen fullføring (`src/workflows/hooks/kontroller-brett.ts`), og Medusas rute for å fullføre er stengt for brett.
+- **Ordren** er lenket til droppet (`src/links/dropp-ordre.ts`), med selgeren, kundens språk, nøkkelen til kvitteringen og vilkårene hun godtok i metadata. Medusas `GET /store/orders/:id` gir en ordre bare til kontoen som eier den.
+- **Bestillingene** for bonden og API-et går gjennom de samme arbeidsflytene (`src/workflows/ordre`): lese (logges i endringsloggen), «pakket» (en forsendelse i Medusa) og «sendt» (en sendt forsendelse med sporingsnummer). Bare de siste 13 månedene, og aldri kundens e-post.
+- **E-postene** (`src/lib/epost/ordre.ts`): kvittering, beskjed til bonden, «Pakken er sendt» og «Ny sendetid».
+
+| Kall | Svar |
+|---|---|
+| `GET` / `POST /store/brett/:id/kasse` | Kassen. `POST { epost?, fornavn, etternavn, adresse, postnummer, poststed, telefon?, melding? }` lagrer adressen og legger på frakten |
+| `POST /store/brett/:id/fullfor` | `{ vilkar: true }`. Brettet blir en ordre. Svarer `{ ordre: { id, nokkel } }`, den samme ordren om det kalles to ganger |
+| `GET /store/bestilling/:id?nokkel=` | Kvitteringen. Kontoen som bestilte, trenger ingen nøkkel |
+| `GET /store/konto/bestillinger` | Kundens bestillinger fra dropp, med status og sporing |
+| `GET /store/bonde/dropp/:handle/ordre` og `/pakkeliste` | Bondens bestillinger, og plukk- og pakkelisten. `?format=csv` gir CSV |
+| `POST /store/bonde/ordre/:id/pakket` og `/sendt` | «Pakket», og «sendt» med `{ sporingsnummer? }` |
+| `POST /store/bonde/dropp/:handle/sendt` | Alle pakkede i droppet sendes |
+| `/bondeapi/v1/dropp/{id}/ordre`, `/ordre/{id}`, `/dropp/{id}/pakkeliste`, `POST /ordre/{id}/pakket`, `/ordre/{id}/sendt`, `/dropp/{id}/sendt` | Det samme i API-et, med `ordre:les` og `ordre:oppdater` |
+
 ### Butikkfronten
 
-Blomsterkollektivets egne sider ligger i `apps/storefront/src/app/(butikk)`, med stilarket fra skissen (`src/styles/blaatrykk.css`). Sidene som fulgte med Medusas startmal, ligger i `(starter)` og har landskode i adressen (`/no/account`). De er ikke tilpasset og er ikke i bruk.
+Blomsterkollektivets egne sider ligger i `apps/storefront/src/app/(butikk)`, med stilarket fra skissen (`src/styles/blaatrykk.css`). Sidene som fulgte med Medusas startmal, ligger i `app/_startmal/` og gir 404 (fra 2026-12-21). Alle adressene står i [sidekart.md](sidekart.md).
 
 | Adresse | Side |
 |---|---|
@@ -452,9 +503,9 @@ Blomsterkollektivets egne sider ligger i `apps/storefront/src/app/(butikk)`, med
 | `/logg-inn`, `/ny-konto`, `/glemt-passord`, `/nytt-passord` | Innlogging. Ikke tegnet i skissen |
 | `/konto` | Min side: navnet, og hvor man står som bonde. Ikke tegnet i skissen |
 | `/konto/bli-bonde` | Søknaden om å bli bonde, og svaret på den. Ikke tegnet i skissen |
-| `/bonde` | Bondens oversikt over droppene, søknadene og utkastene. Ikke tegnet i skissen |
-| `/bonde/sorter` | Sortene bonden har foreslått, og «Legg til en sort». Ikke tegnet i skissen |
-| `/bonde/dropp/ny`, `/bonde/dropp/<id>` | Søknaden om et dropp, og oppsettet av det. Ikke tegnet i skissen |
+| `/admin` | Bondens oversikt over droppene, søknadene og utkastene. Ikke tegnet i skissen |
+| `/admin/sorter` | Sortene bonden har foreslått, og «Legg til en sort». Ikke tegnet i skissen |
+| `/admin/dropp/ny`, `/admin/dropp/<id>` | Søknaden om et dropp, og oppsettet av det. Ikke tegnet i skissen |
 | `/forhandsvis/<id>` | Forhåndsvisningen av et utkast, med en stripe øverst |
 
 Toppen har fått lenken «Min side». Den er den samme enten man er logget inn eller ikke: `/konto` sender videre til innloggingen. På mobil var det ikke plass til tre lenker og logoen, så der er «Min side» en figur, og logoen krymper under 420 px bredde (21,8 px på en 390 px bred telefon, mot 25 px før). Dette er ikke gjort i skissen i `design/blaatrykk/`.
@@ -467,7 +518,7 @@ Skjermbilder: `docs/bilder/butikk-*.png`.
 
 `src/scripts/legg-inn-testdropp.ts` legger inn Marte som bonde (Blomster i Byen) og et lite Scoop-dropp med tre sorter og én pakke. Det er til å prøve butikken med. Fristen, rabattrinnene, pakken, lageret og omtalen av bonden er funnet på. Scoop er egentlig Fjolas dropp.
 
-Testbonden har ingen konto koblet til seg. Marte kobler sin egen: logg inn i butikken, og gi så adressen tilgang til «Blomster i Byen» på siden «Bønder» i admin.
+Testbonden har ingen konto koblet til seg. Marte kobler sin egen: logg inn i butikken, og gi så adressen tilgang til «Blomster i Byen» på siden «Bønder» i Medusa-admin.
 
 ## Det som gjenstår
 
@@ -478,10 +529,10 @@ Bestemt av Marte 2026-12-18, ikke bygget:
 | Del | Hva |
 |---|---|
 | Innlogging | Passkey og Vipps må skrives selv. E-posten trenger en nøkkel fra Resend før «glemt passord» sendes. Adresser bekreftes ikke |
-| Kunde | Adresser og bestillinger på «Min side». Kommer med kassen |
-| Bondens sider | Endre et dropp som er lagt ut, velge bilder fra biblioteket, se bestillinger, Vipps-nøkler |
-| Plantebiblioteket | Rette arter og sorter som er godkjent, og legge flere bilder på dem. Bonden kan ikke rette et forslag hun har sendt. Tekstinnholdet (omtaler og dyrkeråd) mangler. Forslag til opplysninger med KI |
-| Kasse og Vipps | Hver bonde har sitt eget Vipps-salgssted |
+| Kunde | Lagrede adresser på «Min side». Bestillingene er bygget (2026-12-21) |
+| Admin (bondens sider) | Velge bilder fra biblioteket, nøkler til betalingen når den er valgt |
+| Plantebiblioteket | Legge flere bilder på en sort som er godkjent. Tekstinnholdet (omtaler og dyrkeråd) mangler. Forslag til opplysninger med KI. Slekter, arter, serier og sorter kan rettes i Medusa-admin fra 2026-12-21 |
+| Kasse og betaling | En ekte betaling. Kassen er bygget 2026-12-21 med testbetaling |
 | Søk | Semantisk søk er ønsket, og blir viktig (Marte 2026-12-19). Beskrevet i [semantisk-sok.md](semantisk-sok.md), ikke bygget |
 
 Marte eier plattformen. Hun og Fjola registrerer seg selv.

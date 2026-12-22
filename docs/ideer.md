@@ -1,0 +1,189 @@
+# Idébank
+
+Ideer fra Marte som ikke er bestemt eller bygget. Nye ideer legges her, med dato. Når en idé blir stor nok, får den en egen fil, og her står bare lenken.
+
+| Idé | Dato | Status | Mer |
+|---|---|---|---|
+| Oppdrag: åpen markedsplass, også for butikkers KI-agenter | 2026-12-22 | Skrevet ned, med noen valg tatt | [oppdrag.md](oppdrag.md) |
+| Blomsterabonnement | 2026-12-22 | Bare idé | Under |
+| Stempelkort for kunder | 2026-12-22 | Bare idé | Under |
+| Bukettdager: bestill bukett og hent på gården | 2026-12-22 | Bare idé, for senere | Under |
+| Bondens egen kalender: bestillinger og hendelser i Google, Apple og Outlook | 2026-12-22 | **Feature, planlagt.** Nivå 1 først. Marte ser på det senere | Under |
+| Sesongplanlegging med KI (MCP) | 2026-12-22 | Bare idé, for senere | Under |
+| Prisliste for godkjente forhandlere (stilker) | 2026-12-22 | Notert. Bygger på [stilker.md](stilker.md) | Under |
+
+## Blomsterabonnement
+
+**Marte:** «Blomsterabonnement er en ting.»
+
+Kunden betaler for faste leveringer fra én bonde gjennom sesongen, for eksempel en bukett hver uke eller annenhver uke.
+- Det kan være til et hjem, et kontor eller en restaurant.
+- En variant er abonnement på plugger, med en kasse per sesong.
+
+**Det passer med det som finnes:**
+- Dropp er salg av noe bestemt i forkant, med én sending. Et abonnement er mange sendinger fra samme avtale.
+- Det gjentatte oppdraget i [oppdrag.md](oppdrag.md), som buketter til en bedrift hver uke, er nesten det samme, bare for bedrifter og med faktura.
+
+**Spørsmål:**
+- **Betaling:** trekk per levering, eller hele sesongen på forhånd?
+  - Trekk per levering krever gjentakende betaling hos betalingsløsningen.
+  - Hva Stripe, Dintero og Vipps tilbyr for gjentakende betaling, er ikke sjekket.
+- **Hopp over og pause:** for eksempel i ferien. Hvor lenge før kan kunden gjøre det?
+- **Hva bonden lover:** «sesongens blomster» eller noe bestemt? Hva skjer når det er dårlig vær og lite å plukke?
+- **Henting eller levering:** henting hos bonden, lokal levering, eller ikke i posten fordi snittblomster ikke tåler posten?
+- **Hva plattformen tar:** samme prosent som for dropp?
+
+## Stempelkort for kunder
+
+**Marte:** «Du får selvplukk nummer X gratis, plugg nummer Y gratis eller bukett nummer Z gratis.» Det gir kunden en grunn til å handle gjennom plattformen.
+
+**Forslag:**
+- **Stempelkort per bonde.** Bonden velger selv hva som gir stempel og hva det gratis er, for eksempel «10. selvplukk gratis».
+- **Bonden betaler det gratis,** og plattformen holder tellingen.
+- **Stempler kommer bare fra kjøp gjennom plattformen.** Det er insentivet.
+- **Kunden ser kortene** på Min side.
+
+**Det må på plass først:**
+- **Kjøp som kan telles:**
+  - Dropp telles allerede, fordi de er ordre.
+  - Selvplukk og buketter selges ikke gjennom plattformen i dag. Selvplukk er en hendelse med påmelding, uten betaling.
+  - For at et besøk skal telle, må det kunne registreres. Et eksempel er en QR-kode som bonden skanner, eller som kunden viser.
+- **Konto:** en kunde uten konto kan ikke samle stempler. Det er også en grunn til å lage konto.
+
+**Spørsmål:**
+- **Hvem kortet gjelder for:** per bonde, eller felles for hele Blomsterkollektivet? Et felles kort må noen betale for. Hvem?
+- **Når det gratis brukes:** trekkes det automatisk i kassen, eller får kunden en kode?
+- **Utløp:** varer stemplene en sesong eller for alltid?
+- **Nivå:** er stempelkort en del av Pro?
+
+## Bukettdager: bestill bukett og hent på gården
+
+**Marte:** «Kan en ha bukettbestilling på samme måte som Morgenlevering? Kanskje ikke med levering ennå, men med henting på gården. Bøndene kan legge ut datoer som er åpne for bestillinger, så den som vil kjøpe lokale blomster, ser hvem som selger.» Dette er for senere og skal ikke bygges nå.
+
+**Slik gjør Morgenlevering det** ([morgenlevering.no/blomsterleverthjem](https://morgenlevering.no/blomsterleverthjem), lest 2026-12-22):
+- Kunden velger område først, for eksempel «Stavanger & Sør-Rogaland», og deretter dag og tid for levering. Utvalget følger valget.
+- Bestill dagen før, levert neste morgen, mandag til lørdag. Hjemlevering koster 29 kr.
+- Hver bukett viser hvem som har laget den (for eksempel «Mimea»), og buketter kan kjøpes sammen med frokost og sjokolade.
+- De lover 5 dagers holdbarhet. Holder blomstene ikke, får kunden ny bukett eller gavekort.
+
+**Forslag for oss:**
+- **Bonden** legger ut bukettdager: datoer med hentetid på gården, hvor mange buketter hun har, størrelser og priser, og en frist, for eksempel dagen før kl. 12.
+- **Kunden** velger sted og dato, og ser hvilke bønder i nærheten som har buketter den dagen.
+  - Det bygger på kartet og nærhetssøket under `/bonde`.
+- **Kassen er den samme som for dropp.** Kunden betaler ved bestilling. Antall er lageret, så det kan ikke selges mer enn bonden har.
+- **Henting:** kvitteringen har adressen og hentetiden. Bonden får en liste per dag, slik pakkelisten for dropp.
+- **Spørsmål** går i innboksen, som for en bestilling.
+- **Senere:** levering, med bud fra bonden eller en tjeneste.
+
+**Det henger sammen med:**
+- Dropp: forhåndssalg med frist og lager.
+- Hendelser: datoer og tider på bondens side.
+- Stempelkortet: «bukett nummer 10 gratis».
+- Blomsterabonnementet: faste bukettdager.
+
+**Spørsmål:**
+- **Prisen:** fast pris per størrelse, eller «bondens valg» til en pris?
+- **Holdbarhet:** lover vi noe, eller er det opp til bonden?
+- **Henting:** hva skjer når kunden ikke henter, og hvem tar tapet?
+- **Hva plattformen tar:** samme andel som for dropp?
+- **Lovverket:** gjelder angreretten for ferske blomster? Ikke sjekket.
+
+## Bondens egen kalender
+
+**Marte:** «Hvor vanskelig er det å integrere med kalenderen til bonden, så hun får opp bestillinger, eventer og så videre?»
+
+**Det som finnes:** `/bonde/<handle>/kalender.ics` er en offentlig kalender med hendelsene, når et dropp åpner og fristene. Den kan abonneres på (`modules/bk/innebygd/kalender.ts`). Den er for kunder og har ingenting privat.
+
+**Tre nivåer:**
+
+| | Hva | Hvor stort | Ulempe |
+|---|---|---|---|
+| 1. Privat kalenderlenke | En hemmelig `webcal:`-lenke per bonde. Den viser hendelser med påmeldte av plasser, dropp med frist, «pakk og send innen», hentedager og antall bestillinger. Bonden legger den inn i Google, Apple eller Outlook én gang. | Lite. Den bygger på `kalender.ts`, med en ny nøkkel som kan byttes i admin. | Bare lesing. Google oppgir ikke hvor ofte den henter, og andre har målt fra noen timer til et døgn. Apple kan hente oftere. |
+| 2. Skrive i kalenderen hennes | Innlogging med Google eller Microsoft. Vi lager en egen kalender «Blomsterkollektivet» og legger inn og endrer avtaler med en gang det skjer noe. | Middels til stort: innlogging, tokener, endringer og slettinger, én integrasjon per leverandør. Google krever godkjenning av appen for mange av kalender-tilgangene ([Google](https://developers.google.com/workspace/calendar/api/auth)). | Mer å vedlikeholde. Apple har ikke noe slikt API, bare CalDAV med eget passord. |
+| 3. Lese kalenderen hennes | For eksempel å foreslå bukettdager når hun er ledig. | Stort, og krever tilgang til hele kalenderen hennes. | Mye tilgang for lite nytte. |
+
+**Forslag:**
+- **Start med nivå 1.** Det dekker «få opp bestillinger og eventer» for alle kalendere og er lite arbeid.
+- **Ingen kundenavn i lenken,** bare antall. Lekker lenken, ser ingen hvem kundene er.
+- **Nivå 2 tas først hvis bøndene savner at det kommer med en gang.**
+- Den smaleste tilgangen hos Google er `calendar.app.created`: bare kalendere appen selv har laget. Om den krever godkjenning hos Google, er ikke sjekket.
+
+**Status 2026-12-22:** Marte vil ha dette som en feature, og ser på det en annen gang. Nivå 1 (privat kalenderlenke) er det første som bygges.
+
+## Sesongplanlegging med KI
+
+**Marte:** «Jeg vil bygge planlegging av sesongen hvis vi får en MCP-server. Da kan en sitte og skrive og snakke og planlegge.» Det er en del av salget av snittblomster: bonden må ha oversikt over hva hun skal så, og butikkene må kunne se hva som dyrkes. Ikke noe å bygge nå.
+
+**Det som finnes:**
+- MCP-serveren for bonden er bygget, med innlogging (`apps/mcp`, [api-og-mcp.md](api-og-mcp.md)). Den har verktøy for siden, hendelsene, droppene og forespørslene.
+- Plantebiblioteket har sortene.
+- «Mine blomster», årshjulet og ukelisten er beskrevet i [stilker.md](stilker.md), men ikke bygget.
+
+**Slik kan det virke:**
+1. **Bonden snakker eller skriver med sin egen KI,** for eksempel: «I år vil jeg ha 200 zinnia til bryllup i juli, og scabiosa til butikkene fra august.»
+2. **KI-en foreslår en plan:**
+   - sorter fra plantebiblioteket;
+   - når hun skal så, prikle, plante ut og høste, regnet bakover fra når hun vil høste;
+   - antall planter for å få nok stilker;
+   - hvor mange senger eller hvor mange meter som trengs.
+3. **Bonden godtar planen,** og den lagres som sesongplanen hennes. Det som skal ut til kundene, venter på henne, som med alt annet KI-en gjør.
+4. **Planen fyller «mine blomster» og årshjulet,** så butikkene ser hva som dyrkes og omtrent når. Den kan også gi frister i kalenderen hennes (se over): «så zinnia denne uken».
+5. **Underveis i sesongen** kan hun si «scabiosaen er to uker sen», og årshjulet og ukelisten flyttes.
+
+**Det trengs:**
+- **Data i plantebiblioteket:** dager til blomstring, når og hvordan sorten sås, stilker per plante og hvor tett den plantes. Mye av dette mangler i dag.
+- **Klima og sted:** frostdatoer og vekstsone for postnummeret hennes. Hvor slike data kan hentes for Norge, Sverige og Danmark, er ikke sjekket.
+- **Nye MCP-verktøy:** `les_sesongplan`, `foreslå_plan`, `lagre_plan` og `flytt_hosting`.
+- **En vanlig skjerm i admin** for de som ikke bruker KI. Planen må kunne leses og rettes uten den.
+
+**Spørsmål:**
+- **Nivå:** er dette Premium, som MCP er i dag, eller skal planleggingen i admin være for alle?
+- **Hva butikkene ser:** hele planen, eller bare årshjulet med «omtrent» og en uke å gå på?
+- **Bindende:** lover planen noe til butikkene, eller er den bare et anslag til ukelisten er satt?
+
+## Prisliste for godkjente forhandlere
+
+**Marte:** «Prislister på stilker er noe vi har snakket om. En må kunne ha en prisliste for de som er godkjent som forhandlere.» Bare notert.
+
+**Det som er skrevet før** står i [stilker.md](stilker.md), «Pris på en stilk» og «Hvem ser hva»:
+- pris per sort, sortering (1., 2. og 3.) og enhet (stilk eller bunt);
+- to prislister: privatpris med mva, og butikkpris uten mva;
+- butikkprisen ses bare av butikker som bonden har sluppet inn, eller som har fått en lenke fra henne.
+
+**Det som er nytt siden da:** i [oppdrag.md](oppdrag.md) har Marte bestemt at bedrifter får stempelet «Verifisert» når de er godkjent for å handle.
+
+**Forslag til hvordan de to henger sammen:**
+- **Verifisert av Blomsterkollektivet:** bedriften finnes og er godkjent til å handle som bedrift. Marte godkjenner, og det gjelder hos alle bøndene.
+- **Forhandler hos bonden:** bonden slipper inn de verifiserte bedriftene hun vil. Bare de ser forhandlerprisen hennes. Det er hun som fakturerer og tar risikoen.
+- **Én prisliste eller flere:** kanskje rabattrinn etter mengde, eller egne priser for faste kunder senere.
+
+**Bestemt av Marte 2026-12-22:** til å begynne med ser verifiserte bedrifter de åpne forhandlerprislistene, som en nettbutikk for dem. Hver bonde trenger ikke slippe dem inn.
+
+**Forslag til hva det betyr (ikke bestemt):**
+- **Bonden velger om hun har en forhandlerprisliste.** Legger hun den ut, ser alle verifiserte bedrifter den.
+- **En bestilling fra listen er en forespørsel til bonden.** Hun bekrefter den og sender faktura selv. Hun kan si nei til en bestilling, og stenge ute en bedrift hun ikke vil handle med.
+- **Egne priser til faste kunder** løses med tilbud til én forhandler, se under.
+
+**Bestemt av Marte 2026-12-22, del 2:**
+- **Forhandlere** er blomsterbutikker, andre bedrifter, eventselskaper og lignende. Alle må være verifiserte.
+- **Prisene:** én generell forhandlerliste som alle verifiserte ser. I tillegg kan bonden lage et tilbud til én bestemt forhandler, med egne priser, for eksempel til en hun har et godt forhold til.
+
+**Bestemt av Marte 2026-12-22, del 3: tilbudet er en prisavtale med ett selskap.**
+- **Tilbudet hører til et selskap** som handler hos bonden. Så lenge tilbudet er aktivt, følger prisene i det selskapet når det bestiller fra bondens liste.
+- **Bonden setter egne priser på enkeltblomster** i tilbudet. Blomster uten egen pris får den generelle prisen.
+- **Prislisten er én tabell.** Radene er det bonden dyrker. Første kolonne er den generelle prisen. Bonden legger til en kolonne per selskap hun har et tilbud med.
+
+```
+Sort                    Generell   Blomsterbutikken AS   Eventbyrået
+Scabiosa 'Scoop'        12 kr      10 kr                 (12 kr)
+Kosmos 'Purity'         8 kr       (8 kr)                7 kr
+```
+
+Tall i parentes betyr at selskapet ikke har egen pris og får den generelle.
+
+**Forslag (ikke bestemt):**
+- **En kolonne er aktiv eller ikke.** Bonden kan sette en sluttdato, eller slå den av. Da får selskapet den generelle prisen igjen, uten at kolonnen slettes.
+- **Selskapet ser bare sin egen kolonne,** og bare hos den bonden. Det ser ikke at andre selskaper har egne priser.
+- **Når bonden lager eller endrer en kolonne,** får selskapet beskjed i innboksen, i samtalen med bonden.
+- **Endrer bonden den generelle prisen,** endres alle tomme felt i kolonnene samtidig. Egne priser blir stående.
+- **Prisen på en bestilling låses** når bestillingen sendes. Endringer i tilbudet etterpå gjelder bare nye bestillinger.

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Avmeldt — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="konto-varsler.css">
+<link rel="stylesheet" href="varsler-av.css">
+</head>
+<body>
+
+<!-- Avmeldt, 2026-12-20. Se docs/folg-og-varsler.md, «Reglene», og konto-varsler.html for innstillingene.
+     Adressen i butikken er /varsler/av/<lenke>. Hit kommer man fra «Få ikke flere e-poster om …» i bunnen av hver e-post. Ingen innlogging.
+     Avmeldingen har allerede skjedd når siden vises. Det samme skjer uten side når e-postprogrammet sender POST fra List-Unsubscribe-knappen.
+     Regelen: ett trykk melder av alt fra den bonden, den planten eller nyhetsbrevet. Siden lar henne så snevre inn eller utvide, med ett trykk per valg.
+     Variantene (?type=): bonde (standard), frist (fra «Tre dager igjen»), plante (skabiosa) og nyhetsbrev.
+     Ekte: Blomster i Byen, Marte, Stavanger, bildet av Marte.
+     Funnet på: kunden og adressen hennes, at hun følger Banana Scoop, og datoen pausen slutter (30 dager fra 20. desember 2026). -->
+<span class="skisse">Skisse. Navn og tall er funnet på.<span class="varianter">Fra e-posten om: <a href="?type=bonde">bonden</a> · <a href="?type=frist">fristen</a> · <a href="?type=plante">planten</a> · <a href="?type=nyhetsbrev">nyhetsbrevet</a></span></span>
+
+<header class="hode">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="index.html#dropp">Dropp</a><a href="folg.html">Planter</a><a href="bonde.html">Bønder</a></nav>
+</header>
+
+<main class="bredde avside">
+  <!-- KVITTERINGEN: hva som skjedde, for hvilken adresse, og «Angre». Teksten følger det hun har valgt på siden. -->
+  <section class="kvittert" aria-labelledby="status">
+    <div class="kvittertbilde">
+      <span class="avbilde" id="avbilde"><img id="avbildeimg" src="../assets/folk/marte.jpg" alt="" style="--fokus:47% 32%;--zoom:1.7"></span>
+      <span class="merke" id="merke" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="m-av" d="M7 7l10 10M17 7L7 17"/><path class="m-pa" d="M5 12.5l4.5 4.5L19 7.5"/><path class="m-pause" d="M9.5 7v10M14.5 7v10"/></svg></span>
+    </div>
+    <div class="kvitterttekst" aria-live="polite">
+      <h1 id="status" tabindex="-1">Du får ikke flere e-poster om Blomster i Byen.</h1>
+      <p class="statuslinje" id="statuslinje">Gjelder <b>k•••@gmail.com</b>.</p>
+    </div>
+    <button type="button" class="knapp kontur angreknapp" id="angre">Angre</button>
+  </section>
+
+  <!-- VIL DU HELLER: alternativer til å melde av. Hvert valg er ett trykk og lagres med en gang. -->
+  <section class="heller" aria-labelledby="hellertittel">
+    <h2 id="hellertittel">Vil du heller …</h2>
+    <ul class="hellervalg" id="hellervalg"></ul>
+  </section>
+
+  <!-- MELD AV ALT: alle bønder, planter og nyhetsbrevet. Sekundær, men lett å finne. -->
+  <section class="altav" aria-labelledby="alttittel">
+    <div>
+      <h2 id="alttittel">Meld av alt fra Blomsterkollektivet</h2>
+      <p>Alle bønder, planter og nyhetsbrevet. Kvitteringer for bestillinger får du uansett.</p>
+    </div>
+    <button type="button" class="knapp kontur" id="altknapp">Meld av alt</button>
+  </section>
+
+  <!-- HVORFOR: valgfritt. «Jeg har aldri bedt om dette» stopper all e-post til adressen. -->
+  <section class="hvorfor" aria-labelledby="hvorfortittel">
+    <form id="hvorforskjema">
+      <fieldset>
+        <legend><h2 id="hvorfortittel">Hvorfor meldte du deg av?</h2><span>Valgfritt. Du kan hoppe over.</span></legend>
+        <div class="grunner">
+          <label><input type="radio" name="grunn" value="mange"><span class="radio" aria-hidden="true"></span>For mange e-poster</label>
+          <label><input type="radio" name="grunn" value="interesse"><span class="radio" aria-hidden="true"></span>Ikke interessant lenger</label>
+          <label><input type="radio" name="grunn" value="aldri"><span class="radio" aria-hidden="true"></span>Jeg har aldri bedt om dette</label>
+          <label><input type="radio" name="grunn" value="annet"><span class="radio" aria-hidden="true"></span>Noe annet</label>
+        </div>
+        <div class="annet" id="annet" hidden>
+          <label for="annettekst">Fortell oss gjerne</label>
+          <textarea id="annettekst" rows="3"></textarea>
+        </div>
+        <button class="knapp" id="sendgrunn" disabled>Send svaret</button>
+      </fieldset>
+    </form>
+    <p class="takk" id="takk" tabindex="-1" hidden></p>
+  </section>
+
+  <p class="noyaktig"><a class="lenke" href="konto-varsler.html?fra=epost">Velg nøyaktig hva du får</a></p>
+</main>
+
+<div class="beskjed" role="status" aria-live="polite">
+  <div class="beskjedinni" id="beskjedinni" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    <span id="beskjedtekst"></span>
+  </div>
+</div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const PAUSE_TIL = "19. januar"; // 30 dager fra 20. desember 2026. I butikken regnes den ut fra dagen hun trykker.
+  const IKON = {
+    dropp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg>`,
+    uke: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>`,
+    pause: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>`,
+    frist: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`,
+    sort: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3.5a3.5 3.5 0 0 1 0 5M12 15.5a3.5 3.5 0 0 1 0 5M3.5 12a3.5 3.5 0 0 1 5 0M15.5 12a3.5 3.5 0 0 1 5 0"/></svg>`,
+    sjelden: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>`,
+  };
+
+  // VARIANTENE. Hver har navnet på det hun meldte av, bildet, og valgene i rekkefølge.
+  const felles = {
+    uke: { tittel: "Samlet én gang i uka", linje: "Alt i én e-post i uka, i stedet for når det skjer." },
+    pause: { tittel: "Pause all e-post i 30 dager", linje: `Fra Blomsterkollektivet. Den kommer av seg selv tilbake ${PAUSE_TIL}.` },
+  };
+  const BONDE = {
+    navn: "Blomster i Byen", bilde: "../assets/folk/marte.jpg", portrett: true,
+    av: "Du får ikke flere e-poster om Blomster i Byen.", igjen: "Du får e-post om Blomster i Byen igjen.",
+    valg: {
+      dropp: { tittel: "Bare når hun åpner et dropp", linje: "Ingen påminnelser om fristen, og ingen kurs.", status: "Du får bare e-post når Blomster i Byen åpner et dropp." },
+      frist: { tittel: "Behold alt unntatt påminnelser om fristen", linje: "Nye dropp og kurs får du fortsatt.", status: "Du får e-post om Blomster i Byen, men ikke påminnelser om fristen." },
+      uke: { ...felles.uke, status: "Du får e-post om Blomster i Byen samlet én gang i uka." },
+      pause: felles.pause,
+    },
+  };
+  const TYPER = {
+    bonde: { ...BONDE, rekke: ["dropp", "uke", "pause"] },
+    frist: { ...BONDE, rekke: ["frist", "dropp", "uke", "pause"] },
+    plante: {
+      navn: "skabiosa", bilde: "../assets/blaatrykk/hoder/marshmallow.webp",
+      av: "Du får ikke flere e-poster om skabiosa.", igjen: "Du får e-post om skabiosa igjen.",
+      rekke: ["sort", "uke", "pause"],
+      valg: {
+        sort: { tittel: "Bare én sort: Banana Scoop", linje: "E-post når et dropp med Banana Scoop åpner. Ikke resten av skabiosaen.", status: "Du får bare e-post om Banana Scoop." },
+        uke: { ...felles.uke, status: "Du får e-post om skabiosa samlet én gang i uka." },
+        pause: felles.pause,
+      },
+    },
+    nyhetsbrev: {
+      navn: "nyhetsbrevet", bilde: "../assets/blaatrykk/hoder/zinnia-korall.webp",
+      av: "Du får ikke lenger nyhetsbrevet.", igjen: "Du får nyhetsbrevet igjen.",
+      rekke: ["sjelden", "uke", "pause"],
+      valg: {
+        sjelden: { tittel: "Bare et par ganger i året", linje: "De største nyhetene, ikke mer.", status: "Du får nyhetsbrevet bare et par ganger i året." },
+        uke: { ...felles.uke, status: "Du får nyhetsbrevet samlet med resten, én gang i uka." },
+        pause: felles.pause,
+      },
+    },
+  };
+  const type = new URLSearchParams(location.search).get("type");
+  const T = TYPER[type] || TYPER.bonde;
+  document.documentElement.dataset.type = TYPER[type] ? type : "bonde";
+
+  // Bildet: bondens portrett, eller et blomsterhode.
+  const img = $("avbildeimg");
+  img.src = T.bilde;
+  if (!T.portrett) { img.removeAttribute("style"); $("avbilde").classList.add("hode"); }
+
+  // TILSTANDEN. «av» er der hun landet. Hvert valg erstatter den forrige, og «Angre» går ett steg tilbake.
+  const ADRESSE = "Gjelder <b>k•••@gmail.com</b>.";
+  const tilstand = {
+    av: () => ({ tekst: T.av, linje: ADRESSE, merke: "av" }),
+    igjen: () => ({ tekst: T.igjen, linje: ADRESSE, merke: "pa" }),
+    pause: () => ({ tekst: `Pause til ${PAUSE_TIL}.`, linje: `Du får ingen e-post fra Blomsterkollektivet før da. Så kommer den av seg selv tilbake. ${ADRESSE}`, merke: "pause" }),
+    alt: () => ({ tekst: "Du får ingen e-post fra Blomsterkollektivet.", linje: `Kvitteringer for bestillinger får du uansett. ${ADRESSE}`, merke: "av" }),
+    aldri: () => ({ tekst: "Da sender vi ingenting mer til denne adressen.", linje: "Beklager at du fikk e-post du ikke har bedt om. Adressen er fjernet fra alt vi sender, også nyhetsbrevet.", merke: "av" }),
+  };
+  let na = "av";
+  const historikk = ["igjen"]; // før hun trykket, fikk hun e-post
+
+  const tegn = () => {
+    const t = tilstand[na] ? tilstand[na]() : { tekst: T.valg[na].status, linje: ADRESSE, merke: "pa" };
+    $("status").textContent = t.tekst;
+    $("statuslinje").innerHTML = t.linje;
+    $("merke").dataset.merke = t.merke;
+    $("angre").hidden = historikk.length === 0;
+    document.querySelectorAll(".hellervalg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.valg === na));
+    $("altknapp").disabled = na === "alt" || na === "aldri";
+    $("altknapp").textContent = na === "alt" || na === "aldri" ? "Meldt av" : "Meld av alt";
+  };
+  const sett = ny => {
+    if (ny === na) return;
+    historikk.push(na);
+    na = ny;
+    tegn();
+  };
+
+  // Beskjeden nederst.
+  const beskjed = $("beskjedinni");
+  let tid;
+  const si = tekst => {
+    clearTimeout(tid);
+    $("beskjedtekst").textContent = tekst;
+    beskjed.hidden = false;
+    beskjed.classList.remove("inn"); void beskjed.offsetWidth; beskjed.classList.add("inn");
+    tid = setTimeout(() => beskjed.hidden = true, 2200);
+  };
+
+  // Valgene under «Vil du heller …».
+  const liste = $("hellervalg");
+  T.rekke.forEach(k => {
+    const v = T.valg[k];
+    const li = document.createElement("li");
+    li.innerHTML = `<button type="button" data-valg="${k}" aria-pressed="false"><span class="ikon" aria-hidden="true">${IKON[k]}</span><span class="valgtekst"><b>${v.tittel}</b><small>${v.linje}</small></span><span class="valgt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`;
+    li.firstChild.addEventListener("click", () => { sett(k); si("Lagret"); });
+    liste.append(li);
+  });
+
+  $("angre").addEventListener("click", () => {
+    na = historikk.pop();
+    tegn();
+    $("status").focus();
+  });
+  $("altknapp").addEventListener("click", () => { sett("alt"); si("Lagret"); $("status").focus(); });
+
+  // HVORFOR. «Noe annet» åpner et felt. «Aldri bedt om dette» stopper alt til adressen.
+  const skjema = $("hvorforskjema"), annet = $("annet");
+  // Knappen er av til hun har valgt en grunn.
+  skjema.addEventListener("change", e => {
+    if (e.target.name !== "grunn") return;
+    annet.hidden = e.target.value !== "annet";
+    $("sendgrunn").disabled = false;
+  });
+  skjema.addEventListener("submit", e => {
+    e.preventDefault();
+    const grunn = skjema.grunn.value;
+    const takk = $("takk");
+    if (grunn === "aldri") {
+      sett("aldri");
+      takk.textContent = "Takk. Da sender vi ingenting mer til denne adressen.";
+    } else {
+      takk.textContent = "Takk for svaret. Det hjelper oss å sende færre og bedre e-poster.";
+    }
+    skjema.hidden = true;
+    takk.hidden = false;
+    takk.focus();
+  });
+
+  tegn();
+}
+</script>
+</body>
+</html>

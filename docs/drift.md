@@ -118,9 +118,28 @@ Den kjører Medusa på en tjener av samme type som vår minste (2 kjerner, 4 GB)
 - **Flere selgere.** Hver bonde har sine egne Vipps-nøkler, og de må lagres kryptert i databasen, ikke i `.env`.
 - **Bøndene laster opp bilder.** Filene vokser med bruken og må være med i backupen.
 
+## E-post med Resend
+
+Følgerne får e-post om dropp, frister og hendelser (docs/folg-og-varsler.md). For at det skal virke i drift:
+
+- **Nøkkelen og avsenderen** i `.env`: `RESEND_API_KEY` og `EPOST_FRA` (som `Blomsterkollektivet <varsler@blomsterkollektivet.no>`). Uten dem skrives e-postene bare i loggen lokalt, og sendes ikke i drift.
+- **Domenet** verifisert i Resend, med SPF, DKIM og DMARC. Ellers havner e-postene i søppelposten.
+- **Webhooken.** I Resend, under Webhooks: legg til `https://<adressen til Medusa>/hooks/resend` med hendelsene `email.bounced` og `email.complained`. Resend viser en hemmelighet som begynner med `whsec_`. Den settes som `RESEND_WEBHOOK_SECRET` i `.env`. Uten den svarer ruten 503 og gjør ingenting. Med den sperres en adresse som ikke finnes (hard bounce), og en som merker e-posten som søppel, sperres og får «Stopp all e-post». Signaturen kontrolleres (Svix), meldinger eldre enn fem minutter avvises, og samme melding to ganger gjør ingenting. Byttes hemmeligheten i Resend, må `.env` byttes samtidig.
+- **Grensene** på påmeldinger (ti i timen per besøkende) og sendingen (én runde om gangen) ligger i minnet til prosessen. Med flere prosesser må de over i Redis.
+
 ## Stengt før noe er offentlig
 
 Marte har valgt at hele butikken skal ut slik den er. Dette kunne misbrukes av hvem som helst, og er stengt 2026-12-20:
 
-- **En handlekurv kunne bli en ordre uten betaling.** `POST /store/carts/:id/complete` svarer nå 403 (`src/api/middlewares.ts`).
-- **Startmalens sider, `/buy` og agentgrensesnittet `/ucp`.** Alt annet enn våre egne sider svarer 404 (`middleware.ts` i butikken).
+- **En handlekurv kunne bli en ordre uten betaling.** `POST /store/carts/:id/complete` svarer nå 403 (`src/api/middlewares.ts`). Kassen for dropp nekter i tillegg Medusas manuelle betaling uten `BETALING_MANUELL=1`, og den variabelen skal ikke settes i drift.
+- **Startmalens sider, `/buy` og agentgrensesnittet `/ucp`.** Koden ligger i `apps/storefront/src/app/_startmal/`, som Next ikke lager sider av, så de svarer 404.
+
+## Adressen til den besøkende
+
+Grensene per besøkende (påmelding, kontakt, forespørsler, Følg) teller adressen hennes. Butikken kaller Medusa fra sin egen tjener, så den sender adressen i `x-bk-klient-ip` sammen med hemmeligheten `BUTIKK_INTERN_NOKKEL` i `x-bk-intern`. Medusa stoler bare på adressen når hemmeligheten stemmer, ellers teller den adressen kallet kom fra.
+
+Butikken leser adressen fra det proxyen har satt, i denne rekkefølgen: `CF-Connecting-IP`, `X-Real-IP`, den siste adressen i `X-Forwarded-For`. Derfor må proxyen sette dem, og ikke slippe gjennom det den besøkende sender:
+
+- **Cloudflare** setter `CF-Connecting-IP` selv. Det holder når brannmuren bare slipper Cloudflare inn, så ingen kan nå Caddy direkte og sende sin egen.
+- **Caddy** foran butikken: `trusted_proxies` med Cloudflares adresser, og `header_up X-Real-IP {client_ip}` i `reverse_proxy`. Uten Cloudflare foran må Caddy også fjerne en innkommende `CF-Connecting-IP` (`header_up -CF-Connecting-IP`).
+- **Medusa** skal ikke kunne nås utenfra utenom Caddy. Står den bak Caddy, er `req.ip` Caddys adresse for kall som ikke kommer fra butikken, så Caddy må sette `X-Forwarded-For` og Medusa stole på det (`trust proxy` for Caddys adresse).

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vurderinger — Bakrommet — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="bakrommet-siden.css">
+<link rel="stylesheet" href="bakrommet-vurderinger.css">
+</head>
+<body class="bakrom">
+
+<!-- VURDERINGER, i Bakrommet. Skisse 2026-12-20. Adressen i butikken blir /bakrommet/vurderinger, bak innloggingen for bønder.
+     Alt kundene har sagt etter et betalt kjøp eller en betalt plass, samlet på ett sted (Marte 2026-12-20: bare verifiserte kunder som har betalt). Kundene skriver på vurdering.html (lenken i e-posten).
+     Omtaler er offentlige. Tilbakemeldinger («Bare til deg») ser bare bonden.
+     Reglene (Marte 2026-12-20): Bonden kan ikke skjule eller slette en omtale. Hun kan svare offentlig én gang per omtale, og endre svaret.
+     Bryter en omtale reglene (personlige opplysninger, hets, handler ikke om kjøpet), kan hun melde den til oss. Vurderinger er gratis for alle bønder, ikke bare Pro.
+     En tilbakemelding besvares på e-post gjennom oss. Ingen av dem ser den andres adresse.
+     Utseendet er Bakrommets, fra bakrommet-siden.css. Den filen er lastet, men ikke endret.
+     Ekte: Blomster i Byen, Marte, Storhaug i Stavanger, droppet Våren 2026, Zinnia 'Queen Red Lime' og Ringblomst 'Indian Prince'.
+     Funnet på: alle kundene, tekstene, datoene, tallene (4,8 fra 23 omtaler), Kranskurs og Midtsommer i hagen. Skissen viser 6 av de 23 omtalene. -->
+<span class="skissemerke">Skisse. Navn, tekster og tall er funnet på.</span>
+
+<header class="bakhode">
+  <div class="logogruppe"><a class="logo" href="index.html">Blomsterkollektivet</a><span class="merke">Bakrommet</span></div>
+  <nav class="sider" aria-label="Bakrommet"><a href="#">Dropp</a><a href="#">Sorter</a><a href="bakrommet-siden.html">Siden din</a><a href="bakrommet-vurderinger.html" aria-current="page">Vurderinger <span class="navtall" aria-label="2 nye">2</span></a></nav>
+  <nav class="ut" aria-label="Ut av Bakrommet"><a href="bonde.html">Til butikken</a><a href="#">Min side</a></nav>
+</header>
+
+<main class="vurdbredde">
+  <div class="vurdtopp">
+    <h1>Vurderinger</h1>
+    <p class="sideingress">Det kundene sier om deg, sortene, kursene og hendelsene. Kunder som har betalt, får en e-post etter kjøpet, og bare de kan skrive en vurdering. Vurderinger er med for alle bønder, uten Pro.</p>
+  </div>
+
+  <!-- OVERSIKTEN: snittet, fordelingen og de nye tilbakemeldingene. -->
+  <section class="oversikt" aria-label="Oversikt">
+    <div class="snitt">
+      <p class="snittall"><b>4,8</b><span>av 5</span></p>
+      <span class="snittstjerner" role="img" aria-label="4,8 av 5 stjerner"><span class="tom"></span><span class="fylt" style="--andel:96%"></span></span>
+      <p class="snittlinje">Fra 23 omtaler. Snittet står på siden din.</p>
+    </div>
+    <div class="fordeling">
+      <h2 class="visuelt-skjult">Fordelingen</h2>
+      <ul id="fordeling"></ul>
+    </div>
+    <div class="nyeprivat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+      <p><b>2 nye tilbakemeldinger</b> bare til deg. De vises ikke på siden.</p>
+      <button type="button" class="smaknapp" id="visprivat">Les dem</button>
+    </div>
+  </section>
+
+  <p class="forklaring regel"><b>Du kan ikke skjule eller slette omtaler.</b> Da kan kundene stole på at de ser alt, også det som ikke gikk så bra. Svar heller under omtalen, så ser de din side av saken. Bryter en omtale reglene, meld den til oss.</p>
+
+  <!-- FILTRENE: hva slags vurdering, og hva den gjelder. Begge kan brukes samtidig. -->
+  <div class="filterlinje">
+    <div class="vippe" role="group" aria-label="Vis" id="slagfilter">
+      <button type="button" aria-pressed="true" data-slag="alle">Alle <span class="tall"></span></button>
+      <button type="button" aria-pressed="false" data-slag="omtale">Omtaler <span class="tall"></span></button>
+      <button type="button" aria-pressed="false" data-slag="privat">Bare til deg <span class="tall"></span></button>
+      <button type="button" aria-pressed="false" data-slag="usvart">Uten svar <span class="tall"></span></button>
+    </div>
+    <div class="brikker" role="group" aria-label="Gjelder" id="tagfilter">
+      <button type="button" class="brikke" aria-pressed="true" data-tag="alle">Alt</button>
+      <button type="button" class="brikke" aria-pressed="false" data-tag="sort">Sorter</button>
+      <button type="button" class="brikke" aria-pressed="false" data-tag="bonde">Bonden</button>
+      <button type="button" class="brikke" aria-pressed="false" data-tag="kurs">Kurs</button>
+      <button type="button" class="brikke" aria-pressed="false" data-tag="hendelse">Hendelser</button>
+    </div>
+  </div>
+  <p class="antall" id="antall" aria-live="polite"></p>
+
+  <ol class="vurdliste" id="vurdliste"></ol>
+  <p class="tomliste" id="tomliste" hidden>Ingen vurderinger passer. <button type="button" class="lenkeknapp" id="nullstill">Vis alle</button></p>
+  <p class="eldre">Skissen viser de seks nyeste omtalene av 23, og begge tilbakemeldingene.</p>
+</main>
+
+<div class="beskjed borte" id="beskjed" role="status" aria-live="polite"><span id="beskjedtekst"></span></div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const HODE = "../assets/blaatrykk/hoder/", GARD = "../assets/gard/";
+  const STJERNE = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.9l2.75 5.7 6.25.85-4.55 4.35 1.12 6.2L12 17.05 6.43 20l1.12-6.2L3 9.45l6.25-.85z"/></svg>`;
+  const esc = s => s.replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
+  const IDAG = "20. desember 2026";
+
+  // VURDERINGENE, nyeste først. slag: omtale (offentlig) eller privat (bare bonden). tag: sort, bonde, kurs eller hendelse.
+  const VURD = [
+    { id: "mona", slag: "omtale", navn: "Mona, Oslo", dato: "20. november 2026", n: 5, tag: "kurs", lapp: "Kurs: Kranskurs", bilde: GARD + "kurs-bord.jpg", foto: true,
+      ekte: "Var på Kranskurs, november 2026", tekst: "Koselig kveld i drivhuset, og jeg gikk hjem med en krans jeg er stolt av.", kobling: "mona-privat" },
+    { id: "mona-privat", slag: "privat", ny: true, navn: "Mona, Oslo", dato: "20. november 2026", n: 5, tag: "kurs", lapp: "Kurs: Kranskurs", bilde: GARD + "kurs-bord.jpg", foto: true,
+      ekte: "Var på Kranskurs, november 2026", tekst: "Litt kaldt i drivhuset. Si gjerne fra at vi bør ta med ull.", kobling: "mona" },
+    { id: "ida", slag: "omtale", navn: "Ida, Bergen", dato: "2. august 2026", n: 5, tag: "sort", lapp: "Sort: Zinnia 'Queen Red Lime'", bilde: HODE + "zinnia-queen.webp",
+      ekte: "Kjøpte i droppet Våren 2026", tekst: "Blomstret fra juli til frosten kom. Alle som var innom, spurte hva det var.",
+      bilder: [GARD + "bukett-kosmos.jpg", GARD + "hage-sti.jpg"], svar: { tekst: "Så fint å se! Klipp ofte, så kommer det nye knopper.", dato: "3. august 2026" } },
+    { id: "hanne", slag: "omtale", navn: "Hanne, Trondheim", dato: "28. juli 2026", n: 3, tag: "sort", lapp: "Sort: Ringblomst 'Indian Prince'", bilde: HODE + "ringblomst.webp",
+      ekte: "Kjøpte i droppet Våren 2026", tekst: "Spirte og vokste fint, men ble lavere enn jeg trodde. Kanskje for lite sol hos meg." },
+    { id: "silje", slag: "omtale", navn: "Silje, Stavanger", dato: "22. juni 2026", n: 5, tag: "hendelse", lapp: "Hendelse: Midtsommer i hagen", bilde: GARD + "bukett-binding.jpg", foto: true,
+      ekte: "Var på Midtsommer i hagen, juni 2026", tekst: "En nydelig kveld. Ungene fikk plukke sin egen bukett." },
+    { id: "tone", slag: "omtale", navn: "Tone, Stavanger", dato: "19. mai 2026", n: 5, tag: "bonde", lapp: "Bonden: svar", bilde: "../assets/folk/marte.jpg", rund: true,
+      ekte: "Kjøpte i droppet Våren 2026", tekst: "Svarte samme dag da jeg lurte på når pakken kom." },
+    { id: "lene", slag: "privat", ny: true, navn: "Lene, Bergen", dato: "18. mai 2026", n: 2, tag: "bonde", lapp: "Bonden: pakking, levering", bilde: "../assets/folk/marte.jpg", rund: true,
+      ekte: "Kjøpte i droppet Våren 2026", tekst: "Pakken brukte fire dager, og jorda var tørr. Kanskje mer vann eller en pose rundt?" },
+    { id: "kari", slag: "omtale", navn: "Kari, Sandnes", dato: "17. mai 2026", n: 4, tag: "bonde", lapp: "Bonden: pakking", bilde: "../assets/folk/marte.jpg", rund: true,
+      ekte: "Kjøpte i droppet Våren 2026", tekst: "Pluggene kom godt pakket, men to hadde knekt toppen. Begge tok seg opp igjen.",
+      svar: { tekst: "Takk for at du sa fra. Nå legger vi papir mellom brettene.", dato: "18. mai 2026" } },
+  ];
+
+  // FORDELINGEN av de 23 omtalene.
+  const FORDELING = [[5, 18], [4, 3], [3, 2], [2, 0], [1, 0]];
+  $("fordeling").innerHTML = FORDELING.map(([s, a]) => `<li><span class="fstjerne">${s} ${STJERNE}</span><span class="fstang"><i style="width:${a / 23 * 100}%"></i></span><span class="fantall">${a}<span class="visuelt-skjult"> omtaler med ${s} ${s === 1 ? "stjerne" : "stjerner"}</span></span></li>`).join("");
+
+  const stjerner = n => `<span class="vurdstjerner" role="img" aria-label="${n} av 5 stjerner">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? "pa" : ""}">${STJERNE}</i>`).join("")}</span>`;
+  const fornavn = v => v.navn.split(",")[0];
+
+  const svarHtml = v => v.svar ? `<div class="svar"><p class="svarhode"><b>Svar fra Marte</b> · ${v.svar.dato}${v.svar.endret ? " · endret" : ""}</p><p>${esc(v.svar.tekst)}</p></div>` : "";
+  const privatSvarHtml = v => (v.epostsvar || []).map(s => `<div class="svar privatsvar"><p class="svarhode"><b>Du svarte på e-post</b> · ${s.dato}</p><p>${esc(s.tekst)}</p></div>`).join("");
+
+  const lagVurd = v => {
+    const privat = v.slag === "privat";
+    return `
+    <li><article class="vurd${privat ? " privat" : ""}" id="v-${v.id}" aria-labelledby="navn-${v.id}">
+      <div class="vurdhode">
+        ${stjerner(v.n)}
+        <b class="vurdnavn" id="navn-${v.id}">${v.navn}</b>
+        <span class="vurddato">${v.dato}</span>
+        ${v.ny ? `<span class="nylapp">Ny</span>` : ""}
+        ${privat ? `<span class="barelapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Bare du ser denne</span>` : ""}
+      </div>
+      <p class="vurdtag"><span class="tagbilde${v.rund ? " rund" : ""}${v.foto ? " foto" : ""}"><img src="${v.bilde}" alt=""${v.rund ? ' style="--fokus:47% 32%;--zoom:1.7"' : ""}></span>${v.lapp}</p>
+      <p class="vurdekte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${v.ekte}</p>
+      <p class="vurdtekst">${esc(v.tekst)}</p>
+      ${v.bilder ? `<div class="vurdbilder">${v.bilder.map((b, i) => `<img src="${b}" alt="Bilde ${i + 1} fra ${fornavn(v)}">`).join("")}</div>` : ""}
+      ${v.kobling ? `<p class="kobling">${privat ? `Sendt sammen med omtalen fra ${fornavn(v)}.` : `${fornavn(v)} sendte også en melding bare til deg.`} <a class="lenke" href="#v-${v.kobling}" data-til="${v.kobling}">${privat ? "Se omtalen" : "Se meldingen"}</a></p>` : ""}
+      <div class="svarene">${privat ? privatSvarHtml(v) : svarHtml(v)}</div>
+      <div class="handlinger">
+        ${privat
+          ? `<button type="button" class="smaknapp" data-gjor="svar" aria-expanded="false" aria-controls="svarskjema-${v.id}">Svar på e-post</button>`
+          : `<button type="button" class="smaknapp" data-gjor="svar" aria-expanded="false" aria-controls="svarskjema-${v.id}">${v.svar ? "Endre svaret" : "Svar"}</button>
+             ${v.meldt ? "" : `<button type="button" class="lenkeknapp dus" data-gjor="meld" aria-expanded="false" aria-controls="meldskjema-${v.id}">Meld til oss</button>`}`}
+      </div>
+      ${v.meldt ? `<p class="meldt"><b>Meldt til oss ${v.meldt}.</b> Omtalen står på siden til vi har sett på den. Du hører fra oss innen to virkedager.</p>` : ""}
+      <form class="svarskjema" id="svarskjema-${v.id}" hidden novalidate>
+        <label for="svartekst-${v.id}">${privat ? `Svar til ${fornavn(v)}` : (v.svar ? "Endre svaret ditt" : "Svaret ditt")}</label>
+        <textarea class="inn" id="svartekst-${v.id}" rows="3" maxlength="600"></textarea>
+        <p class="hjelp">${privat
+          ? `Svaret går til ${fornavn(v)} på e-post, gjennom oss. Hun ser ikke adressen din, og du ser ikke hennes. Det vises ikke på siden.`
+          : `Svaret står under omtalen, med navnet ditt. Du kan svare én gang, og endre svaret senere. ${fornavn(v)} får e-post om svaret.`}</p>
+        <p class="feiltekst" hidden>Skriv noe før du sender.</p>
+        <div class="skjemaknapper"><button class="knapp">${privat ? "Send svaret" : (v.svar ? "Lagre svaret" : "Publiser svaret")}</button><button type="button" class="lenkeknapp" data-gjor="avbryt">Avbryt</button></div>
+      </form>
+      ${privat ? "" : `
+      <form class="meldskjema" id="meldskjema-${v.id}" hidden novalidate>
+        <fieldset>
+          <legend>Hva bryter reglene?</legend>
+          <div class="valg">
+            <label><input type="radio" name="grunn-${v.id}" value="personlig">Personlige opplysninger<small>Fullt navn, adresse, telefon eller noe annet som peker ut noen</small></label>
+            <label><input type="radio" name="grunn-${v.id}" value="hets">Hets eller stygt språk</label>
+            <label><input type="radio" name="grunn-${v.id}" value="ikkekjop">Handler ikke om kjøpet<small>For eksempel en annen bonde, eller noe som skjedde et annet sted</small></label>
+            <label><input type="radio" name="grunn-${v.id}" value="annet">Noe annet</label>
+          </div>
+        </fieldset>
+        <label for="meldtekst-${v.id}">Fortell oss mer <small>Valgfritt</small></label>
+        <textarea class="inn" id="meldtekst-${v.id}" rows="2" maxlength="600"></textarea>
+        <p class="hjelp">Uenig i omtalen? Det er ikke grunn nok til å melde den. Svar heller under, så ser kundene din side av saken. Omtalen står på siden mens vi ser på den.</p>
+        <p class="feiltekst" hidden>Velg hva som bryter reglene.</p>
+        <div class="skjemaknapper"><button class="knapp">Send til Blomsterkollektivet</button><button type="button" class="lenkeknapp" data-gjor="avbryt">Avbryt</button></div>
+      </form>`}
+    </article></li>`;
+  };
+
+  // FILTRENE
+  let slag = "alle", tag = "alle";
+  const passer = (v, s = slag, t = tag) =>
+    (s === "alle" || (s === "usvart" ? v.slag === "omtale" && !v.svar : v.slag === s)) && (t === "alle" || v.tag === t);
+  const tegn = () => {
+    const vist = VURD.filter(v => passer(v));
+    $("vurdliste").innerHTML = vist.map(lagVurd).join("");
+    $("tomliste").hidden = vist.length > 0;
+    $("antall").textContent = `Viser ${vist.length} av ${VURD.length}`;
+    document.querySelectorAll("#slagfilter button").forEach(b => b.querySelector(".tall").textContent = VURD.filter(v => passer(v, b.dataset.slag, tag)).length);
+  };
+  const velg = (gruppe, attr, verdi) => document.querySelectorAll(`#${gruppe} button`).forEach(b => b.setAttribute("aria-pressed", b.dataset[attr] === verdi));
+  $("slagfilter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; slag = b.dataset.slag; velg("slagfilter", "slag", slag); tegn(); });
+  $("tagfilter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tag = b.dataset.tag; velg("tagfilter", "tag", tag); tegn(); });
+  $("nullstill").addEventListener("click", () => { slag = tag = "alle"; velg("slagfilter", "slag", "alle"); velg("tagfilter", "tag", "alle"); tegn(); });
+  $("visprivat").addEventListener("click", () => {
+    slag = "privat"; tag = "alle"; velg("slagfilter", "slag", slag); velg("tagfilter", "tag", tag); tegn();
+    $("vurdliste").querySelector(".vurd").scrollIntoView({ block: "center", behavior: "instant" });
+    $("vurdliste").querySelector(".vurd [data-gjor]").focus({ preventScroll: true });
+  });
+
+  // BESKJEDEN
+  let tid;
+  const si = tekst => { clearTimeout(tid); $("beskjedtekst").textContent = tekst; $("beskjed").classList.remove("borte"); tid = setTimeout(() => $("beskjed").classList.add("borte"), 3200); };
+
+  // SVAR OG MELD. Ett skjema åpent per vurdering.
+  const finn = el => VURD.find(v => `v-${v.id}` === el.closest(".vurd").id);
+  const lukk = (art, fokus) => {
+    art.querySelectorAll("form").forEach(f => f.hidden = true);
+    art.querySelectorAll("[aria-expanded]").forEach(b => b.setAttribute("aria-expanded", "false"));
+    if (fokus) art.querySelector(`[aria-controls="${fokus}"]`)?.focus();
+  };
+  $("vurdliste").addEventListener("click", e => {
+    const til = e.target.closest("[data-til]");
+    if (til) {
+      e.preventDefault();
+      if (!document.getElementById(`v-${til.dataset.til}`)) { slag = tag = "alle"; velg("slagfilter", "slag", "alle"); velg("tagfilter", "tag", "alle"); tegn(); }
+      const mal = document.getElementById(`v-${til.dataset.til}`);
+      mal.scrollIntoView({ block: "center", behavior: "instant" });
+      mal.classList.remove("vist"); void mal.offsetWidth; mal.classList.add("vist");
+      mal.querySelector("[data-gjor]").focus({ preventScroll: true });
+      return;
+    }
+    const b = e.target.closest("[data-gjor]");
+    if (!b) return;
+    const art = b.closest(".vurd"), v = finn(b);
+    if (b.dataset.gjor === "avbryt") { const f = b.closest("form"); lukk(art, f.id); return; }
+    const skjema = art.querySelector(b.dataset.gjor === "svar" ? ".svarskjema" : ".meldskjema");
+    const apne = skjema.hidden;
+    lukk(art);
+    if (!apne) return;
+    skjema.hidden = false;
+    b.setAttribute("aria-expanded", "true");
+    skjema.querySelectorAll(".feiltekst").forEach(p => p.hidden = true);
+    const felt = skjema.querySelector("textarea");
+    if (b.dataset.gjor === "svar") felt.value = v.slag === "omtale" && v.svar ? v.svar.tekst : "";
+    (b.dataset.gjor === "svar" ? felt : skjema.querySelector("input")).focus();
+  });
+  $("vurdliste").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target, art = f.closest(".vurd"), v = finn(f);
+    if (f.matches(".svarskjema")) {
+      const tekst = f.querySelector("textarea").value.trim();
+      if (!tekst) { f.querySelector(".feiltekst").hidden = false; f.querySelector("textarea").focus(); return; }
+      if (v.slag === "privat") {
+        (v.epostsvar ||= []).push({ tekst, dato: IDAG });
+        v.ny = false;
+        si(`Svaret er sendt til ${fornavn(v)} på e-post`);
+      } else {
+        const endret = !!v.svar;
+        v.svar = { tekst, dato: endret ? v.svar.dato : IDAG, endret };
+        si(endret ? "Svaret er endret på siden" : "Svaret er ute på siden");
+      }
+    } else {
+      const grunn = f.querySelector("input:checked");
+      if (!grunn) { f.querySelector(".feiltekst").hidden = false; f.querySelector("input").focus(); return; }
+      v.meldt = IDAG;
+      si("Takk. Vi ser på omtalen og svarer deg innen to virkedager");
+    }
+    // Tegner bare denne vurderingen på nytt, så resten av lista står i ro.
+    const ny = document.createElement("template");
+    ny.innerHTML = lagVurd(v).trim();
+    art.closest("li").replaceWith(ny.content.firstElementChild);
+    document.querySelectorAll("#slagfilter button").forEach(b => b.querySelector(".tall").textContent = VURD.filter(x => passer(x, b.dataset.slag, tag)).length);
+    document.querySelector(`#v-${v.id} [data-gjor="svar"]`).focus();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    const f = e.target.closest?.(".vurd form");
+    if (f) lukk(f.closest(".vurd"), f.id);
+  });
+
+  tegn();
+  // På mobil ruller menyen sidelengs. Vurderinger står sist, så den rulles fram.
+  const sider = document.querySelector(".bakhode .sider");
+  sider.scrollLeft = sider.scrollWidth;
+}
+</script>
+</body>
+</html>

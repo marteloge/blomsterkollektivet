@@ -1,0 +1,223 @@
+/* FØLGE EN PLANTE, OG E-POSTENE (folg.html), 2026-12-20. Se docs/folg-og-varsler.md.
+   Del 1 er toppen av siden for skabiosa i plantebiblioteket, med følgeknappene og boksen. Del 2 er e-postene, i en ramme som ligner et e-postprogram. */
+
+/* SKISSEMERKET. Tas bort når siden er bygget. */
+.skisse { position: fixed; right: 14px; bottom: 14px; z-index: 40; max-width: 300px; padding: 9px 14px; border-radius: 12px; background: var(--blekk); color: var(--bunn); font-size: 12.5px; line-height: 1.35; }
+.skisse .varianter { display: block; margin-top: 4px; opacity: .75; }
+.skisse a { text-decoration: underline; text-underline-offset: 2px; }
+
+.smuler { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 14px; color: var(--dus); }
+.smuler a { font-weight: 600; color: var(--blekk); }
+.smuler li + li::before { content: "›"; margin-right: 10px; color: var(--dus); }
+.knapp.kontur { background: none; color: var(--knapp); }
+.knapp.kontur:hover { background: var(--knapp); color: var(--bunn); }
+
+/* MENYEN: «Min side» når hun er logget inn, ellers «Logg inn». */
+.hode nav { align-items: center; }
+.minside { display: none; align-items: center; gap: 9px; }
+.innlogget .minside { display: inline-flex; }
+.innlogget .logginn { display: none; }
+.minside .initial { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--tittelfarge); color: var(--bunn); font: 400 16px/1 var(--serif); }
+
+/* FANENE: to piller som står fast øverst. */
+.faner { position: sticky; top: 0; z-index: 20; margin-top: 18px; padding: 10px 0; background: color-mix(in srgb, var(--bunn) 90%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.faner ul { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--flate); }
+.faner a { display: block; padding: 8px 18px; border-radius: 999px; font-size: 15px; font-weight: 700; color: var(--dus); white-space: nowrap; }
+.faner a:hover { color: var(--blekk); }
+.faner a[aria-current] { background: var(--kort); color: var(--blekk); box-shadow: 0 1px 2px rgb(0 0 0 / .06); }
+main { scroll-margin-top: 70px; }
+#plante, #epostene { scroll-margin-top: 66px; }
+
+/* DEL 1: PLANTESIDEN */
+.plante { padding: 34px 0 110px; }
+.adresselapp { display: inline-block; padding: 4px 12px; border: 1px solid var(--linje); border-radius: 999px; font-size: 13px; color: var(--dus); }
+.adresselapp span { opacity: .6; }
+.plantetopp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 30px; }
+.overlinje { margin-top: 22px; font-size: 15px; font-weight: 700; color: var(--dus); }
+.plantetopp h1 { margin-top: 6px; font-size: clamp(64px, 8vw, 120px); }
+.pitch { max-width: 480px; margin-top: 16px; font-size: clamp(18px, 1.5vw, 21px); }
+.folgfelt { margin-top: 30px; }
+.folglinje { margin-top: 12px; font-size: 14.5px; color: var(--dus); }
+
+/* Fem hoder lagt over hverandre som en liten bukett. */
+.hodeklynge { position: relative; aspect-ratio: 1.25; max-width: 560px; width: 100%; justify-self: end; }
+.hodeklynge img { position: absolute; width: var(--b); left: var(--x); top: var(--y); rotate: var(--r); filter: drop-shadow(0 18px 20px color-mix(in srgb, var(--skygge) 32%, transparent)); animation: spire 1s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * 90ms) backwards; }
+.hodeklynge img:nth-child(1) { --x: 2%;  --y: 30%; --b: 36%; --r: -14deg; --i: 0; }
+.hodeklynge img:nth-child(2) { --x: 26%; --y: 2%;  --b: 42%; --r: 6deg;   --i: 1; z-index: 1; }
+.hodeklynge img:nth-child(3) { --x: 58%; --y: 12%; --b: 38%; --r: 16deg;  --i: 2; }
+.hodeklynge img:nth-child(4) { --x: 24%; --y: 50%; --b: 36%; --r: -6deg;  --i: 3; z-index: 2; }
+.hodeklynge img:nth-child(5) { --x: 56%; --y: 50%; --b: 36%; --r: 10deg;  --i: 4; z-index: 1; }
+
+/* FØLGEKNAPPEN: bjelle før hun følger, hake etter. Den lille er en kontur. */
+.folgvalg { position: relative; display: inline-block; }
+.folgknapp { display: inline-flex; align-items: center; gap: 10px; }
+.folgknapp svg { flex: none; width: 20px; height: 20px; }
+.folgknapp .hake, .folgknapp.folger .bjelle { display: none; }
+.folgknapp.folger .hake { display: block; }
+.folgknapp.folger:not(.liten) { background: var(--kort); border-color: var(--kort); color: var(--blekk); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+.folgknapp.folger:not(.liten):hover { border-color: var(--blekk); }
+.folgknapp.liten { min-height: 44px; padding: 0 18px 0 14px; border: 1.5px solid var(--knapp); border-radius: 999px; background: none; color: var(--knapp); font-size: 15px; font-weight: 700; cursor: pointer; gap: 8px; }
+.folgknapp.liten svg { width: 18px; height: 18px; }
+.folgknapp.liten:hover { background: var(--knapp); color: var(--kort); }
+.folgknapp.liten.folger { border-color: transparent; background: var(--flate); color: var(--tittelfarge); }
+.folgknapp.liten.folger:hover { border-color: var(--tittelfarge); background: var(--flate); color: var(--tittelfarge); }
+.folgknapp.folger .hake { animation: hak .35s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes hak { from { scale: .3; opacity: 0; } }
+
+/* Menyen under en knapp hun allerede følger. */
+.folgmeny { position: absolute; left: 0; top: calc(100% + 8px); z-index: 25; display: grid; min-width: 220px; padding: 6px; border-radius: 18px; background: var(--kort); box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 24px 50px -20px color-mix(in srgb, var(--skygge) 70%, transparent); animation: spire .2s ease; }
+.sortrader .folgmeny { left: auto; right: 0; }
+.folgmeny > * { display: block; min-height: 44px; padding: 10px 14px; border: 0; border-radius: 12px; background: none; font-size: 15.5px; font-weight: 600; text-align: left; cursor: pointer; }
+.folgmeny > *:hover, .folgmeny > *:focus-visible { background: var(--bunn); outline: none; }
+
+/* SORTENE: en liste med hodet, navnet og «Følg». */
+.sortdel { max-width: 760px; margin-top: 70px; }
+.sortdel h2 { font-size: clamp(32px, 3.2vw, 46px); }
+.sortlinje { margin-top: 6px; color: var(--dus); }
+.sortrader { margin-top: 18px; border-top: 1px solid var(--linje); }
+.sortrader li { display: grid; grid-template-columns: 64px 1fr auto; gap: 18px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--linje); }
+.sortrader img { width: 64px; scale: 1.15; }
+.sortrader b { display: block; font: 400 24px/1.15 var(--serif); }
+.sortrader div span { font-size: 14.5px; color: var(--dus); }
+
+/* BOKSEN, som delingsboksen på bondens side: bunnfargen, runde hjørner, et slør bak. */
+.folgboks { width: min(480px, calc(100% - 32px)); max-height: calc(100svh - 32px); padding: 0; border: 0; border-radius: 26px; background: var(--bunn); color: var(--blekk); box-shadow: 0 40px 90px -30px rgb(0 0 0 / .45); }
+.folgboks[open] { animation: boksinn .3s cubic-bezier(.2, .8, .2, 1); }
+@keyframes boksinn { from { opacity: 0; translate: 0 16px; } }
+.folgboks::backdrop { background: color-mix(in srgb, var(--blekk) 38%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.folgboks .inni { padding: 22px 28px 28px; }
+.folgboks header { display: flex; justify-content: space-between; align-items: flex-start; }
+.boksehode { display: grid; place-items: center; width: 76px; height: 76px; margin-top: 4px; border-radius: 50%; background: var(--kort); }
+.boksehode img { width: 112%; max-width: none; }
+.steng { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--kort); font-size: 24px; line-height: 1; cursor: pointer; }
+.folgboks h2 { margin-top: 16px; font-size: 34px; }
+.boksinfo { margin-top: 8px; font-size: 16.5px; line-height: 1.5; }
+.feltnavn { display: block; margin-top: 22px; font-size: 15px; font-weight: 700; }
+.felt { width: 100%; margin-top: 6px; padding: 14px 18px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 16px; }
+.felt:focus { outline: none; border-color: var(--blekk); }
+.felt[aria-invalid="true"] { border-color: #B3261E; }
+.feil { min-height: 0; margin: 6px 0 0 18px; font-size: 14px; font-weight: 600; color: #B3261E; }
+.feil:empty { display: none; }
+/* Avkryssingen: en ekte boks, skjult, med en tegnet boks som er stor nok å treffe. */
+.avkryss { position: relative; display: flex; align-items: flex-start; gap: 12px; margin-top: 16px; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--kort) 60%, transparent); font-size: 15.5px; line-height: 1.4; cursor: pointer; }
+.avkryss input { position: absolute; left: 14px; top: 12px; width: 24px; height: 24px; margin: 0; opacity: 0; cursor: pointer; }
+.avkryss .boks { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid color-mix(in srgb, var(--blekk) 35%, var(--bunn)); border-radius: 7px; background: var(--kort); transition: background .15s ease, border-color .15s ease; }
+.avkryss input:checked + .boks { border-color: var(--tittelfarge); background: var(--tittelfarge) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.avkryss input:focus-visible + .boks { outline: 2px solid var(--blekk); outline-offset: 2px; }
+.folgboks .send { width: 100%; margin-top: 18px; }
+.smatekst { margin-top: 14px; font-size: 13.5px; line-height: 1.5; color: var(--dus); text-align: center; }
+.smatekst .lenke { color: var(--blekk); font-weight: 600; }
+.sjekk { text-align: center; }
+.folgboks:has(.sjekk:not([hidden])) .boksehode { visibility: hidden; }
+.sjekk[hidden], .trinn[hidden] { display: none; }
+.konvolutt { width: 56px; height: 56px; margin: 4px auto 0; color: var(--tittelfarge); }
+.sjekk h2:focus { outline: none; }
+.sjekk p { margin-top: 10px; font-size: 16.5px; line-height: 1.5; }
+.sjekk b { overflow-wrap: anywhere; }
+.panytt { margin-top: 22px; padding: 0 0 1px; border: 0; border-bottom: 1px solid currentColor; background: none; font-size: 15px; cursor: pointer; }
+
+/* DEL 2: E-POSTENE. En smal forklaring til venstre, e-posten (600 piksler, som i et e-postprogram) til høyre. */
+.epostene { padding: 100px 0 140px; background: var(--flate); }
+.epostene > .bredde > h2 { font-size: clamp(44px, 5vw, 72px); }
+.epostlinje { max-width: 620px; margin-top: 14px; color: var(--dus); }
+.epostvisning { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 600px); justify-content: center; gap: 56px; margin-top: 80px; scroll-margin-top: 70px; }
+.omepost { position: sticky; top: 90px; align-self: start; padding-top: 18px; }
+.nr { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--tittelfarge); color: var(--bunn); font: 400 20px/1 var(--serif); }
+.omepost h3 { margin-top: 16px; font-size: 28px; }
+.omepost p { margin-top: 10px; font-size: 15.5px; color: var(--dus); }
+
+.klient { border-radius: 18px; background: var(--kort); overflow: hidden; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 12%, transparent), 0 30px 60px -30px color-mix(in srgb, var(--skygge) 55%, transparent); }
+.klienthode { display: flex; gap: 14px; padding: 18px 22px 16px; border-bottom: 1px solid #eee; background: #FAFAF8; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.avsenderbilde { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--tittelfarge); color: #fff; font: 400 19px/1 var(--serif); }
+.klienthode dl { flex: 1; min-width: 0; margin: 0; }
+.klienthode dl div { display: flex; gap: 10px; }
+.klienthode dt { flex: none; width: 42px; color: #888; }
+.klienthode dd { min-width: 0; overflow-wrap: anywhere; }
+.klienthode dd span { color: #777; }
+.klienthode .emne { font-weight: 700; color: #111; }
+
+/* Selve e-posten. Skriften er systemskrift med Gloock i titlene, slik den ser ut der Gloock lastes. */
+.brev { padding: 34px 44px 0; font: 16px/1.6 var(--sans); color: #1a1a1a; }
+.brev > p { margin-top: 14px; }
+.brevlogo { margin-top: 0 !important; font: 400 20px/1 var(--serif); color: var(--tittelfarge); }
+.brevbonde { display: flex; align-items: center; gap: 12px; margin-top: 26px; font-size: 14px; line-height: 1.3; color: #666; }
+.brevbonde img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: var(--fokus, 50% 50%); }
+.brevbonde b { display: block; font-size: 15px; color: #1a1a1a; }
+.brevtittel { margin: 22px 0 0; font: 400 38px/1.05 var(--serif); letter-spacing: var(--tittelspor); color: var(--tittelfarge); }
+.brevhoder { display: flex; justify-content: center; margin: 26px 0 0; padding: 22px 10px 18px; border-radius: 16px; background: var(--bunn); }
+.brevhoder img { width: 21%; margin: 0 -1.5%; }
+.brevhoder img:nth-child(odd) { translate: 0 6px; }
+.brevbilde { width: 100%; aspect-ratio: 16 / 9; margin-top: 24px; border-radius: 14px; object-fit: cover; }
+.brevfakta { margin: 22px 0 0; border-top: 1px solid #ececec; }
+.brevfakta div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #ececec; font-size: 15.5px; }
+.brevfakta dt { color: #777; }
+.brevfakta dd { font-weight: 700; text-align: right; }
+.brevknapp { display: inline-block; margin-top: 26px; padding: 14px 28px; border-radius: 999px; background: var(--tittelfarge); color: #fff; font-weight: 700; }
+.brevknapp + p { margin-top: 26px; }
+.dempet { color: #777; font-size: 15px; }
+.nedtelling { display: flex; align-items: center; gap: 16px; margin-top: 26px; padding: 18px 22px; border-radius: 16px; background: var(--bunn); }
+.nedtelling b { font: 400 64px/1 var(--serif); color: var(--tittelfarge); }
+.nedtelling span { font-size: 20px; font-weight: 700; line-height: 1.25; }
+.nedtelling small { display: block; font-size: 14px; font-weight: 400; color: #666; }
+.duf { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 26px !important; padding: 4px 14px 4px 4px; border-radius: 999px; background: var(--bunn); font-size: 14px; font-weight: 700; }
+.duf img { width: 30px; }
+/* Bunnen: hvorfor hun får e-posten, avmelding med ett trykk, valgene, og hvem som sender. */
+.brevbunn { margin: 34px -44px 0; padding: 22px 44px 28px; border-top: 1px solid #ececec; background: #FAFAF8; font: 13px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: #777; }
+.brevbunn p + p { margin-top: 6px; }
+.brevbunn a { color: #333; text-decoration: underline; text-underline-offset: 2px; }
+.teknisk { max-width: 956px; margin: 70px auto 0; font-size: 13.5px; color: var(--dus); text-align: center; }
+.teknisk code { font-size: 12.5px; }
+
+/* BESKJEDEN nederst. */
+.beskjed { position: fixed; left: 50%; bottom: 26px; z-index: 50; translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); }
+.beskjedinni { display: flex; align-items: center; gap: 10px; padding: 13px 20px 13px 16px; border-radius: 999px; background: var(--blekk); color: var(--bunn); font-size: 15.5px; font-weight: 600; box-shadow: 0 18px 40px -16px rgb(0 0 0 / .5); }
+.beskjedinni[hidden] { display: none; }
+.beskjedinni.inn { animation: opp .3s cubic-bezier(.2, .8, .2, 1); }
+@keyframes opp { from { opacity: 0; translate: 0 14px; } }
+.beskjedinni svg { flex: none; width: 18px; height: 18px; color: #9BD27A; }
+
+@media (max-width: 1100px) {
+  .skisse { position: static; display: block; max-width: none; border-radius: 0; text-align: center; font-size: 12px; }
+  .skisse .varianter { display: inline; margin: 0 0 0 8px; }
+  .epostvisning { grid-template-columns: minmax(0, 600px); gap: 22px; }
+  .omepost { position: static; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; padding-top: 0; }
+  .omepost h3 { margin: 0; font-size: 24px; }
+  .omepost p { grid-column: 2; margin: 0; }
+}
+
+@media (max-width: 900px) {
+  .hode nav a:not(.minside):not(.logginn) { display: none; }
+  .faner { margin-top: 14px; }
+  .faner a { padding: 8px 14px; }
+  .plante { padding: 22px 0 80px; }
+  .plantetopp { grid-template-columns: 1fr; gap: 10px; margin-top: 20px; }
+  .hodeklynge { order: -1; max-width: 340px; justify-self: center; }
+  .plantetopp h1 { font-size: 64px; }
+  .folgfelt .knapp { width: 100%; justify-content: center; }
+  .folgfelt .folgvalg { display: block; }
+  .sortdel { margin-top: 56px; }
+  .sortrader li { grid-template-columns: 52px 1fr auto; gap: 12px; }
+  .sortrader img { width: 52px; }
+  .sortrader b { font-size: 20px; }
+  .folgboks .inni { padding: 18px 20px 22px; }
+  .folgboks h2 { font-size: 30px; }
+  .epostene { padding: 70px 0 100px; }
+  .epostvisning { margin-top: 56px; }
+  .epostene .bredde { padding: 0 12px; }
+  .epostene .bredde > h2, .epostlinje, .omepost, .teknisk { padding: 0 8px; }
+  .klienthode { padding: 14px 14px 12px; gap: 10px; font-size: 13px; }
+  .avsenderbilde { width: 34px; height: 34px; font-size: 16px; }
+  .klienthode dt { width: 38px; }
+  .klienthode dd span { display: none; }
+  .brev { padding: 26px 20px 0; }
+  .brevtittel { font-size: 32px; }
+  .brevbunn { margin: 30px -20px 0; padding: 20px 20px 24px; }
+  .brevfakta div { font-size: 14.5px; }
+  .nedtelling b { font-size: 52px; }
+  .beskjed { bottom: calc(16px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hodeklynge img, .folgknapp.folger .hake, .folgmeny, .folgboks[open], .beskjedinni.inn { animation: none; }
+  .avkryss .boks { transition: none; }
+}

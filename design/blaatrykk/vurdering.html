@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vurder kjøpet ditt — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="folg.css">
+<link rel="stylesheet" href="vurdering.css">
+</head>
+<body>
+
+<!-- Vurderinger fra kunden, 2026-12-20. Adressen i butikken blir /vurdering/<lenke>. Lenken kommer i en e-post og er laget for ett betalt kjøp eller én betalt plass.
+     Ingen innlogging. Bare den som har kjøpt eller vært med, får lenken. Derfor kan vi skrive hva omtalen er bekreftet av («Kjøpte i droppet Våren 2026»).
+     Tre varianter (?type=):
+     1. pakke (standard): noen dager etter at pakken fra droppet kom. Bonden får stjerner, og kunden kan krysse av hva det gjelder (pakking, levering, svar).
+        For hver sort et raskt «Kom den fint fram?». Det svaret går bare til bonden.
+     2. blomstring: når sortene blomstrer (regnet ut fra blomstringstiden til sorten). Ett kort per sort, med stjerner, tekst og bilder. En sort kan hoppes over.
+     3. kurs: dagen etter kurset. Stjerner, tekst og bilder.
+     Hvert kort kan sendes som «Del på siden» (omtale), «Bare til bonden» (tilbakemelding) eller «Begge» (en omtale og en egen melding).
+     Kvitteringen sier hva som er offentlig og hva bare bonden ser. Endre kan man i 14 dager (skisseregel).
+     Nederst, eller med ?epost: de tre e-postene som ber om vurderingen. Stilen er lånt fra folg.html (folg.css).
+     Ekte: Blomster i Byen, Marte, Storhaug i Stavanger, bildet av Marte, droppet Våren 2026 (sendt mai 2026), Zinnia 'Queen Red Lime' og Ringblomst 'Indian Prince'.
+     Funnet på: kundene (Ida, Bergen og Mona, Oslo) og adressene deres, Kornblomst 'Blue Boy', datoene, Kranskurs, blomstringstidene og organisasjonsnummeret. -->
+<span class="skisse">Skisse. Navn, datoer og tekster er funnet på.<span class="varianter">Se som: <a href="?type=pakke">pakken kom</a> · <a href="?type=blomstring">blomstring</a> · <a href="?type=kurs">kurs</a> · <a href="?epost#epostene">e-postene</a></span></span>
+
+<header class="hode">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="index.html#dropp">Dropp</a><a href="folg.html">Planter</a><a href="bonde.html">Bønder</a></nav>
+</header>
+
+<nav class="faner" aria-label="Delene i skissen">
+  <div class="bredde smal"><ul>
+    <li><a href="#skjema" aria-current="true">Siden fra e-posten</a></li>
+    <li><a href="#epostene">E-postene</a></li>
+  </ul></div>
+</nav>
+
+<main>
+<section class="vurderside" id="skjema" aria-labelledby="tittel">
+  <div class="bredde smal">
+    <p class="adresselapp"><span>blomsterkollektivet.no</span>/vurdering/k7f2…</p>
+
+    <div class="vtopp">
+      <div class="bondelapp"><img src="../assets/folk/marte.jpg" alt="" style="--fokus:47% 32%;--zoom:1.7"><span><b>Blomster i Byen</b>Marte, Storhaug, Stavanger</span></div>
+      <h1 id="tittel" tabindex="-1"></h1>
+      <p class="vingress" id="ingress"></p>
+      <p class="ektelinje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg><span id="ektelinje"></span></p>
+    </div>
+
+    <!-- NAVNET: fornavn og sted, hentet fra bestillingen. Kan endres før hun sender. -->
+    <div class="navnlinje" id="navnlinje">
+      <p>Omtalene dine vises med fornavn og sted: <b id="visnavn"></b>. Etternavn og e-postadresse viser vi aldri. <button type="button" class="lenkeknapp" id="endrenavn" aria-expanded="false" aria-controls="navnskjema">Endre</button></p>
+      <div class="navnskjema" id="navnskjema" hidden>
+        <div><label for="fornavn">Fornavn</label><input class="felt" id="fornavn" autocomplete="given-name"></div>
+        <div><label for="sted">Sted</label><input class="felt" id="sted" autocomplete="address-level2"></div>
+        <button type="button" class="knapp" id="bruknavn">Bruk</button>
+      </div>
+    </div>
+
+    <form id="vurderskjema" novalidate>
+      <div id="kortene"></div>
+
+      <!-- KOM DEN FINT FRAM? Bare i pakke-varianten. Går bare til bonden. -->
+      <fieldset class="framkomst" id="framkomst" hidden>
+        <legend><span class="vlapp">Sortene</span><span class="framtittel">Kom de fint fram?</span></legend>
+        <p class="framhjelp">Svaret går bare til Marte, så hun kan pakke bedre neste gang. Om hvordan sortene ble, spør vi når de blomstrer.</p>
+        <ul id="framliste"></ul>
+      </fieldset>
+
+      <div class="sendrad">
+        <div class="feilsum" id="feilsum" role="alert"></div>
+        <button class="knapp" id="send">Send</button>
+        <p>Du kan endre det du sender, i 14 dager.</p>
+      </div>
+    </form>
+
+    <!-- KVITTERINGEN: hva som er ute på siden, og hva bare bonden ser. -->
+    <section class="kvittering" id="kvittering" aria-labelledby="kvittittel" hidden>
+      <svg class="kvitthake" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M15 24.5l6 6 12-13"/></svg>
+      <h2 id="kvittittel" tabindex="-1"></h2>
+      <p class="kvittingress" id="kvittingress"></p>
+      <div class="kvittdel" id="kvittoffentlig"><h3>Ute på siden til Blomster i Byen nå</h3><p class="kvitthjelp">Alle kan lese dette. Marte kan svare under, men hun kan ikke skjule eller endre det du skrev.</p><ul></ul></div>
+      <div class="kvittdel privat" id="kvittprivat"><h3>Bare Marte ser dette</h3><p class="kvitthjelp">Det vises ikke på siden. Svarer hun, får du svaret på e-post. Hun ser ikke adressen din.</p><ul></ul></div>
+      <p class="kvitthoppet" id="kvitthoppet" hidden></p>
+      <p class="kvittregel"><b>Endre eller ta bort:</b> Det kan du gjøre fram til <span id="frist"></span>, med lenken i e-posten. Etter det står det som det er. <span class="regelmerke">Skisseregel: 14 dager</span></p>
+      <p class="kvittneste" id="kvittneste"></p>
+      <div class="kvittknapper"><button type="button" class="knapp kontur" id="endre">Endre</button><a class="lenke" href="bonde.html">Til siden til Blomster i Byen</a></div>
+    </section>
+  </div>
+</section>
+
+<!-- E-POSTENE som ber om vurderingen. Samme ramme som i folg.html. Faste tekster, like for alle bønder. -->
+<section class="epostene" id="epostene" aria-labelledby="eposttittel">
+  <div class="bredde">
+    <h2 id="eposttittel">E-postene</h2>
+    <p class="epostlinje">To e-poster per dropp: noen dager etter at pakken kom, og når sortene blomstrer. Én dagen etter et kurs eller en hendelse. Hver e-post har en lenke laget for akkurat det kjøpet, og kan meldes av med ett trykk.</p>
+
+    <!-- 1. PAKKEN KOM. Tre dager etter at pakken er levert (fra sporingen). Stjernene i e-posten åpner siden med stjernene valgt. -->
+    <article class="epostvisning" aria-labelledby="emne1">
+      <div class="omepost"><span class="nr">1</span><h3>Tre dager etter at pakken kom</h3><p>Til alle som kjøpte i droppet. Dagen regnes fra sporingen. Kom pakken aldri fram, sendes den ikke.</p></div>
+      <div class="klient">
+        <div class="klienthode">
+          <span class="avsenderbilde" aria-hidden="true">B</span>
+          <dl>
+            <div><dt>Fra</dt><dd><b>Blomster i Byen via Blomsterkollektivet</b> <span>&lt;varsler@blomsterkollektivet.no&gt;</span></dd></div>
+            <div><dt>Til</dt><dd>ida.hansen@gmail.com</dd></div>
+            <div><dt>Emne</dt><dd class="emne" id="emne1">Kom pluggene fra Blomster i Byen fint fram?</dd></div>
+          </dl>
+        </div>
+        <div class="brev">
+          <p class="brevlogo">Blomsterkollektivet</p>
+          <div class="brevbonde"><img src="../assets/folk/marte.jpg" alt="" style="--fokus:47% 32%;--zoom:1.7"><span><b>Blomster i Byen</b>Marte, Stavanger</span></div>
+          <img class="brevbilde" src="../assets/gard/plugg-hender.jpg" alt="Hender som holder små pluggplanter">
+          <h4 class="brevtittel">Kom pluggene fint fram?</h4>
+          <p>Hei Ida. Pakken fra droppet Våren 2026 kom fram 14. mai. Hvordan var pakkingen, og hvordan så pluggene ut da du åpnet esken?</p>
+          <p class="stjernespm">Trykk på en stjerne for å begynne:</p>
+          <p class="stjernerad">
+            <a href="vurdering.html?type=pakke&amp;stjerner=1" aria-label="1 av 5 stjerner">★</a><a href="vurdering.html?type=pakke&amp;stjerner=2" aria-label="2 av 5 stjerner">★</a><a href="vurdering.html?type=pakke&amp;stjerner=3" aria-label="3 av 5 stjerner">★</a><a href="vurdering.html?type=pakke&amp;stjerner=4" aria-label="4 av 5 stjerner">★</a><a href="vurdering.html?type=pakke&amp;stjerner=5" aria-label="5 av 5 stjerner">★</a>
+          </p>
+          <a class="brevknapp" href="vurdering.html?type=pakke">Si hvordan det gikk</a>
+          <p class="dempet">Du kan velge om det du skriver skal stå på siden til Marte, eller bare gå til henne. Om sortene spør vi igjen når de blomstrer.</p>
+          <footer class="brevbunn">
+            <p>Du får denne e-posten fordi du kjøpte i droppet Våren 2026 hos Blomster i Byen. Lenken virker bare for deg og dette kjøpet.</p>
+            <p>Vil du ikke få slike e-poster? <a class="avmeld" href="varsler-av.html?type=bonde" target="_blank" rel="noopener">Meld av</a></p>
+            <p>Blomsterkollektivet · org.nr. 000 000 000</p>
+          </footer>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. BLOMSTRINGEN. Når den første sorten skal stå i blomst, ut fra blomstringstiden. Én e-post for hele droppet. -->
+    <article class="epostvisning" aria-labelledby="emne2">
+      <div class="omepost"><span class="nr">2</span><h3>Når sortene blomstrer</h3><p>Regnet ut fra blomstringstiden til sortene hun kjøpte, med noen uker ekstra. Én e-post for hele droppet, ikke én per sort.</p></div>
+      <div class="klient">
+        <div class="klienthode">
+          <span class="avsenderbilde" aria-hidden="true">B</span>
+          <dl>
+            <div><dt>Fra</dt><dd><b>Blomster i Byen via Blomsterkollektivet</b> <span>&lt;varsler@blomsterkollektivet.no&gt;</span></dd></div>
+            <div><dt>Til</dt><dd>ida.hansen@gmail.com</dd></div>
+            <div><dt>Emne</dt><dd class="emne" id="emne2">Hvordan ble sortene fra Våren 2026?</dd></div>
+          </dl>
+        </div>
+        <div class="brev">
+          <p class="brevlogo">Blomsterkollektivet</p>
+          <div class="brevbonde"><img src="../assets/folk/marte.jpg" alt="" style="--fokus:47% 32%;--zoom:1.7"><span><b>Blomster i Byen</b>Marte, Stavanger</span></div>
+          <div class="brevhoder" aria-hidden="true">
+            <img src="../assets/blaatrykk/hoder/zinnia-queen.webp" alt="">
+            <img src="../assets/blaatrykk/hoder/ringblomst.webp" alt="">
+            <img src="../assets/blaatrykk/hoder/kornblomst.webp" alt="">
+          </div>
+          <h4 class="brevtittel">Hvordan ble sortene?</h4>
+          <p>Hei Ida. Nå skal sortene du kjøpte i mai, stå i blomst. Hvordan ble de? Et bilde eller to hjelper andre som lurer på de samme sortene.</p>
+          <dl class="brevfakta">
+            <div><dt>Zinnia 'Queen Red Lime'</dt><dd>Blomstrer juli–september</dd></div>
+            <div><dt>Ringblomst 'Indian Prince'</dt><dd>Blomstrer juni–oktober</dd></div>
+            <div><dt>Kornblomst 'Blue Boy'</dt><dd>Blomstrer juni–august</dd></div>
+          </dl>
+          <a class="brevknapp" href="vurdering.html?type=blomstring">Fortell hvordan de ble</a>
+          <p class="dempet">Ble ikke alle plantet ut? Du kan hoppe over en sort.</p>
+          <footer class="brevbunn">
+            <p>Du får denne e-posten fordi du kjøpte i droppet Våren 2026 hos Blomster i Byen. Dette er den siste e-posten vi sender om dette kjøpet.</p>
+            <p>Vil du ikke få slike e-poster? <a class="avmeld" href="varsler-av.html?type=bonde" target="_blank" rel="noopener">Meld av</a></p>
+            <p>Blomsterkollektivet · org.nr. 000 000 000</p>
+          </footer>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. KURSET. Dagen etter. Det samme gjelder hendelser, som «Midtsommer i hagen». -->
+    <article class="epostvisning" aria-labelledby="emne3">
+      <div class="omepost"><span class="nr">3</span><h3>Dagen etter et kurs</h3><p>Til alle som var påmeldt og ikke meldte seg av. Samme e-post, med andre ord, etter en hendelse som «Midtsommer i hagen».</p></div>
+      <div class="klient">
+        <div class="klienthode">
+          <span class="avsenderbilde" aria-hidden="true">B</span>
+          <dl>
+            <div><dt>Fra</dt><dd><b>Blomster i Byen via Blomsterkollektivet</b> <span>&lt;varsler@blomsterkollektivet.no&gt;</span></dd></div>
+            <div><dt>Til</dt><dd>mona.berg@gmail.com</dd></div>
+            <div><dt>Emne</dt><dd class="emne" id="emne3">Takk for i går. Hvordan var Kranskurs?</dd></div>
+          </dl>
+        </div>
+        <div class="brev">
+          <p class="brevlogo">Blomsterkollektivet</p>
+          <div class="brevbonde"><img src="../assets/folk/marte.jpg" alt="" style="--fokus:47% 32%;--zoom:1.7"><span><b>Blomster i Byen</b>Marte, Stavanger</span></div>
+          <img class="brevbilde" src="../assets/gard/kurs-bord.jpg" alt="Et bord med kranser, grønt og verktøy">
+          <h4 class="brevtittel">Hvordan var Kranskurs?</h4>
+          <p>Hei Mona. Takk for at du kom i går. Marte vil gjerne høre hvordan du syntes kvelden var, og se kransen din hvis du har et bilde.</p>
+          <a class="brevknapp" href="vurdering.html?type=kurs">Si hvordan det var</a>
+          <footer class="brevbunn">
+            <p>Du får denne e-posten fordi du var påmeldt Kranskurs hos Blomster i Byen 19. november 2026.</p>
+            <p>Vil du ikke få slike e-poster? <a class="avmeld" href="varsler-av.html?type=bonde" target="_blank" rel="noopener">Meld av</a></p>
+            <p>Blomsterkollektivet · org.nr. 000 000 000</p>
+          </footer>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const HODE = "../assets/blaatrykk/hoder/";
+  const sok = new URLSearchParams(location.search);
+  const type = ["pakke", "blomstring", "kurs"].includes(sok.get("type")) ? sok.get("type") : "pakke";
+  const ORD = ["", "Dårlig", "Ikke så bra", "Greit", "Bra", "Veldig bra"];
+  const STJERNE = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.9l2.75 5.7 6.25.85-4.55 4.35 1.12 6.2L12 17.05 6.43 20l1.12-6.2L3 9.45l6.25-.85z"/></svg>`;
+
+  const SORTER = [
+    { id: "zinnia", tittel: "Zinnia 'Queen Red Lime'", bilde: HODE + "zinnia-queen.webp", meta: "Blomstrer juli–september" },
+    { id: "ringblomst", tittel: "Ringblomst 'Indian Prince'", bilde: HODE + "ringblomst.webp", meta: "Blomstrer juni–oktober" },
+    { id: "kornblomst", tittel: "Kornblomst 'Blue Boy'", bilde: HODE + "kornblomst.webp", meta: "Blomstrer juni–august" },
+  ];
+  const DROPP = "Kjøpte i droppet Våren 2026";
+  const VARIANT = {
+    pakke: {
+      kunde: ["Ida", "Bergen"], ekte: DROPP,
+      tittel: "Kom pluggene fint fram?",
+      ingress: "Pakken fra droppet Våren 2026 kom fram 14. mai. Hvordan var pakkingen, og hvordan så pluggene ut da du åpnet esken?",
+      neste: "Når sortene blomstrer, rundt juli, spør vi hvordan de ble.",
+      kort: [{ id: "bonden", lapp: "Bonden", tittel: "Blomster i Byen", bilde: "../assets/folk/marte.jpg", rund: true, meta: "Marte, Storhaug, Stavanger",
+               sporsmal: "Hvordan var det å handle hos Marte?", aspekter: ["Pakking", "Levering", "Svar"],
+               plass: "Hvordan var pakkingen, og kom pakken når den skulle?" }],
+    },
+    blomstring: {
+      kunde: ["Ida", "Bergen"], ekte: DROPP,
+      tittel: "Hvordan ble sortene?",
+      ingress: "Nå skal sortene du kjøpte i droppet Våren 2026, stå i blomst. Fortell hvordan hver av dem ble. Ble en ikke plantet ut, kan du hoppe over den.",
+      neste: "",
+      kort: SORTER.map(s => ({ ...s, lapp: "Sort", hopp: true, sporsmal: "Hvor fornøyd er du med sorten?",
+               plass: "Hvordan vokste den? Hvor høy ble den, og hvor lenge blomstret den?" })),
+    },
+    kurs: {
+      kunde: ["Mona", "Oslo"], ekte: "Var på Kranskurs, november 2026",
+      tittel: "Hvordan var Kranskurs?",
+      ingress: "Takk for at du kom torsdag 19. november. Hvordan syntes du kvelden var?",
+      neste: "",
+      kort: [{ id: "kurs", lapp: "Kurs", tittel: "Kranskurs", bilde: "../assets/gard/kurs-bord.jpg", foto: true, meta: "19. november 2026, i drivhuset på Storhaug",
+               sporsmal: "Hvor fornøyd er du med kurset?", plass: "Hva lærte du, og hvordan var kvelden?" }],
+    },
+  }[type];
+
+  document.title = VARIANT.tittel + " — Blomsterkollektivet";
+  $("tittel").textContent = VARIANT.tittel;
+  $("ingress").textContent = VARIANT.ingress;
+  $("ektelinje").innerHTML = `Bare kunder som har betalt, får en lenke hit, og den virker bare for ditt kjøp. Derfor står det <b>«${VARIANT.ekte}»</b> ved omtalen din.`;
+  let [fornavn, sted] = VARIANT.kunde;
+  const navn = () => `${fornavn}, ${sted}`;
+
+  // KORTENE. Ett per ting som vurderes. Hver har stjerner, hvem som skal se det, tekst og bilder, og en prøve på hvordan omtalen blir.
+  const lapptekst = k => {
+    if (k.id !== "bonden") return `${k.lapp}: ${k.tittel}`;
+    const valgt = [...document.querySelectorAll(`#kort-bonden .aspekter input:checked`)].map(i => i.value.toLowerCase());
+    return valgt.length ? `Bonden: ${valgt.join(", ")}` : "Bonden";
+  };
+  const lagKort = k => `
+    <fieldset class="vkort" id="kort-${k.id}" data-id="${k.id}" aria-labelledby="navn-${k.id}">
+      <div class="vkorthode">
+        <span class="vbilde${k.rund ? " rund" : ""}${k.foto ? " foto" : ""}"><img src="${k.bilde}" alt=""${k.rund ? ' style="--fokus:47% 32%;--zoom:1.7"' : ""}></span>
+        <div class="vnavn"><span class="vlapp">${k.lapp}</span><h2 id="navn-${k.id}">${k.tittel}</h2><p class="vmeta">${k.meta}</p></div>
+        ${k.hopp ? `<button type="button" class="hoppknapp" aria-pressed="false" aria-controls="kropp-${k.id}">Hopp over</button>` : ""}
+      </div>
+      <p class="hoppet" hidden>Du hopper over denne sorten. Den blir ikke med.</p>
+      <div class="vkropp" id="kropp-${k.id}">
+        <fieldset class="stjernegruppe" aria-describedby="ord-${k.id}">
+          <legend>${k.sporsmal}</legend>
+          <div class="stjernelinje">
+            <div class="stjerner">${[1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="stjerner-${k.id}" value="${n}">${STJERNE}<span class="visuelt-skjult">${n} av 5, ${ORD[n].toLowerCase()}</span></label>`).join("")}</div>
+            <span class="stjerneord" id="ord-${k.id}" aria-live="polite"></span>
+          </div>
+          <p class="kortfeil" hidden>Velg fra 1 til 5 stjerner.</p>
+        </fieldset>
+        ${k.aspekter ? `<fieldset class="aspekter"><legend>Hva gjelder det? <small>Velg det som passer. Det står ved omtalen.</small></legend><div class="brikkerad">${k.aspekter.map(a => `<label class="aspekt"><input type="checkbox" value="${a}"><span>${a}</span></label>`).join("")}</div></fieldset>` : ""}
+        <fieldset class="synlighet">
+          <legend>Hvem skal se det?</legend>
+          <div class="synvalg">
+            <label><input type="radio" name="syn-${k.id}" value="side" checked><span><b>Del på siden</b><small>En omtale alle kan lese</small></span></label>
+            <label><input type="radio" name="syn-${k.id}" value="bonde"><span><b>Bare til bonden</b><small>Bare Marte ser det</small></span></label>
+            <label><input type="radio" name="syn-${k.id}" value="begge"><span><b>Begge</b><small>En omtale, og en egen melding til Marte</small></span></label>
+          </div>
+        </fieldset>
+        <div class="tekster">
+          <div class="tekstfelt offentlig"><label for="omtale-${k.id}">Omtalen din <small>Vises på siden</small></label><textarea id="omtale-${k.id}" rows="4" maxlength="1000" placeholder="${k.plass}"></textarea></div>
+          <div class="tekstfelt privat" hidden><label for="privat-${k.id}">Melding til Marte <small>Bare hun ser den</small></label><textarea id="privat-${k.id}" rows="3" maxlength="1000" placeholder="Noe du vil at Marte skal vite, men som ikke trenger stå på siden."></textarea></div>
+        </div>
+        <div class="bildeinn">
+          <input type="file" class="filvelger visuelt-skjult" id="bilder-${k.id}" accept="image/*" multiple>
+          <label for="bilder-${k.id}" class="bildeknapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 5l1.5-2h4l1.5 2"/></svg>Legg til bilder</label>
+          <span class="bildehjelp">Valgfritt, opptil 6. <span class="bildehvem">Bildene vises med omtalen.</span></span>
+          <ul class="bildeliste" aria-label="Bildene du har lagt til"></ul>
+        </div>
+        <div class="slikvises" aria-label="Slik vises omtalen på siden"></div>
+      </div>
+    </fieldset>`;
+  $("kortene").innerHTML = VARIANT.kort.map(lagKort).join("");
+
+  const esc = s => s.replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
+  const stjernerVisning = n => `<span class="provestjerner" role="img" aria-label="${n} av 5 stjerner">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? "pa" : ""}">${STJERNE}</i>`).join("")}</span>`;
+  const omtaleHtml = (k, n, tekst, bilder) => `
+    <article class="omtaleprove">
+      <div class="provetopp">${stjernerVisning(n)}<b>${esc(navn())}</b></div>
+      <p class="provelapp">${lapptekst(k)}</p>
+      <p class="proveekte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${VARIANT.ekte}</p>
+      <p class="provetekst${tekst ? "" : " tom"}">${tekst ? esc(tekst) : "Teksten din kommer her."}</p>
+      ${bilder.length ? `<div class="provebilder">${bilder.map(b => `<img src="${b}" alt="">`).join("")}</div>` : ""}
+    </article>`;
+
+  const tilstand = el => {
+    const k = VARIANT.kort.find(x => x.id === el.dataset.id);
+    const n = +(el.querySelector(".stjerner input:checked")?.value || 0);
+    const syn = el.querySelector(".synlighet input:checked").value;
+    return { k, el, n, syn, hoppet: el.classList.contains("hoppet-over"),
+      omtale: el.querySelector(".offentlig textarea").value.trim(), privat: el.querySelector(".privat textarea").value.trim(),
+      bilder: [...el.querySelectorAll(".bildeliste img")].map(i => i.src) };
+  };
+
+  // Oppdaterer feltene og prøven når noe endres i et kort.
+  const oppdater = el => {
+    const t = tilstand(el);
+    el.querySelector(".stjerneord").textContent = t.n ? ORD[t.n] : "";
+    const offentlig = t.syn !== "bonde";
+    el.querySelector(".offentlig").hidden = !offentlig;
+    el.querySelector(".privat").hidden = t.syn === "side";
+    el.querySelector(".bildehvem").textContent = offentlig ? "Bildene vises med omtalen." : "Bildene går bare til Marte.";
+    el.querySelector(".slikvises").innerHTML = offentlig
+      ? `<p class="slikvisestittel">Slik vises omtalen på siden</p>${omtaleHtml(t.k, t.n, t.omtale, t.bilder)}`
+      : `<p class="baremarte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Bare Marte ser dette. Det vises ikke på siden.</p>`;
+  };
+
+  document.querySelectorAll(".vkort").forEach(el => {
+    el.addEventListener("input", () => oppdater(el));
+    el.addEventListener("change", e => {
+      if (e.target.closest(".stjerner")) { el.querySelector(".kortfeil").hidden = true; el.classList.remove("mangler"); }
+      if (e.target.matches(".filvelger")) leggTilBilder(el, e.target);
+      // Bytter hun mellom «Del på siden» og «Bare til bonden», følger teksten med til feltet som vises.
+      if (e.target.closest(".synlighet")) {
+        const o = el.querySelector(".offentlig textarea"), p = el.querySelector(".privat textarea");
+        if (e.target.value === "bonde" && !p.value) { p.value = o.value; o.value = ""; }
+        if (e.target.value === "side" && !o.value) { o.value = p.value; p.value = ""; }
+      }
+      oppdater(el);
+    });
+    el.querySelector(".hoppknapp")?.addEventListener("click", e => {
+      const av = e.currentTarget.getAttribute("aria-pressed") !== "true";
+      e.currentTarget.setAttribute("aria-pressed", av);
+      e.currentTarget.textContent = av ? "Ta med likevel" : "Hopp over";
+      el.classList.toggle("hoppet-over", av);
+      el.querySelector(".vkropp").hidden = av;
+      el.querySelector(".hoppet").hidden = !av;
+      el.classList.remove("mangler");
+    });
+    oppdater(el);
+  });
+
+  // BILDENE: små forhåndsvisninger med «Fjern». Høyst seks per kort.
+  const leggTilBilder = (el, input) => {
+    const liste = el.querySelector(".bildeliste");
+    [...input.files].filter(f => f.type.startsWith("image/")).slice(0, 6 - liste.children.length).forEach(f => {
+      const li = document.createElement("li");
+      li.innerHTML = `<img src="${URL.createObjectURL(f)}" alt=""><button type="button" class="fjern" aria-label="Fjern bildet ${f.name.replace(/"/g, "")}">×</button>`;
+      li.querySelector(".fjern").addEventListener("click", () => {
+        const neste = li.nextElementSibling?.querySelector(".fjern") || li.previousElementSibling?.querySelector(".fjern") || el.querySelector(".filvelger");
+        li.remove(); oppdater(el); neste.focus();
+      });
+      liste.append(li);
+    });
+    input.value = "";
+  };
+
+  // Stjernene fra e-posten (?stjerner=4) er valgt når siden åpnes.
+  const fraEpost = +sok.get("stjerner");
+  if (fraEpost >= 1 && fraEpost <= 5) {
+    const forste = document.querySelector(".vkort");
+    forste.querySelector(`.stjerner input[value="${fraEpost}"]`).checked = true;
+    oppdater(forste);
+  }
+
+  // KOM DEN FINT FRAM? Ja, litt medtatt eller nei. Ved annet enn ja kan hun skrive hva som var galt.
+  if (type === "pakke") {
+    $("framkomst").hidden = false;
+    $("framliste").innerHTML = SORTER.map(s => `
+      <li class="framrad">
+        <img src="${s.bilde}" alt="">
+        <fieldset><legend>${s.tittel}</legend>
+          <div class="framvalg">${["Ja, fin", "Litt medtatt", "Nei"].map(v => `<label><input type="radio" name="fram-${s.id}" value="${v}"><span>${v}</span></label>`).join("")}</div>
+        </fieldset>
+        <div class="framgalt" hidden><label for="galt-${s.id}">Hva var galt? <small>Valgfritt</small></label><input class="felt" id="galt-${s.id}" placeholder="For eksempel: knekt topp, tørr jord"></div>
+      </li>`).join("");
+    $("framliste").addEventListener("change", e => {
+      const rad = e.target.closest(".framrad");
+      if (e.target.type === "radio") rad.querySelector(".framgalt").hidden = e.target.value === "Ja, fin";
+    });
+  }
+
+  // NAVNET
+  const visNavn = () => $("visnavn").textContent = navn();
+  visNavn();
+  $("endrenavn").addEventListener("click", () => {
+    const apen = $("navnskjema").hidden;
+    $("navnskjema").hidden = !apen;
+    $("endrenavn").setAttribute("aria-expanded", apen);
+    if (apen) { $("fornavn").value = fornavn; $("sted").value = sted; $("fornavn").focus(); }
+  });
+  $("bruknavn").addEventListener("click", () => {
+    fornavn = $("fornavn").value.trim().split(/\s+/)[0] || fornavn;
+    sted = $("sted").value.trim() || sted;
+    visNavn();
+    $("navnskjema").hidden = true;
+    $("endrenavn").setAttribute("aria-expanded", "false");
+    $("endrenavn").focus();
+    document.querySelectorAll(".vkort").forEach(oppdater);
+  });
+
+  // SEND: hvert kort som ikke er hoppet over, må ha stjerner. Så kvitteringen.
+  $("vurderskjema").addEventListener("submit", e => {
+    e.preventDefault();
+    const alle = [...document.querySelectorAll(".vkort")].map(tilstand);
+    const mangler = alle.filter(t => !t.hoppet && !t.n);
+    alle.forEach(t => { t.el.classList.toggle("mangler", mangler.includes(t)); t.el.querySelector(".kortfeil").hidden = !mangler.includes(t); });
+    if (mangler.length) {
+      $("feilsum").textContent = mangler.length === 1 ? `Velg stjerner for ${mangler[0].k.tittel}.` : `Velg stjerner for ${mangler.length} av kortene.`;
+      mangler[0].el.querySelector(".stjerner input").focus();
+      return;
+    }
+    if (alle.every(t => t.hoppet)) {
+      $("feilsum").textContent = "Du har hoppet over alle sortene. Ta med minst én, eller lukk siden.";
+      return;
+    }
+    $("feilsum").textContent = "";
+    visKvittering(alle.filter(t => !t.hoppet), alle.filter(t => t.hoppet));
+  });
+
+  const visKvittering = (med, hoppet) => {
+    const offentlige = med.filter(t => t.syn !== "bonde");
+    const tilBonden = med.filter(t => t.syn !== "side");
+    const fram = type === "pakke" ? [...document.querySelectorAll(".framrad")].map(r => {
+      const v = r.querySelector("input:checked")?.value;
+      const galt = r.querySelector(".framgalt input").value.trim();
+      return v ? `${r.querySelector("legend").textContent}: ${v.toLowerCase()}${v !== "Ja, fin" && galt ? `. «${esc(galt)}»` : ""}` : "";
+    }).filter(Boolean) : [];
+    $("kvittittel").textContent = `Takk, ${fornavn}`;
+    $("kvittingress").textContent = offentlige.length
+      ? `${offentlige.length === 1 ? "Omtalen din er" : `De ${offentlige.length} omtalene dine er`} ute på siden til Blomster i Byen, med navnet ${navn()}.`
+      : "Det du skrev, gikk bare til Marte. Ingenting er lagt ut på siden.";
+    $("kvittoffentlig").hidden = !offentlige.length;
+    $("kvittoffentlig").querySelector("ul").innerHTML = offentlige.map(t => `<li>${omtaleHtml(t.k, t.n, t.omtale, t.bilder)}</li>`).join("");
+    const privatRader = [
+      ...tilBonden.map(t => `<li><b>${lapptekst(t.k)}</b>${t.syn === "bonde" ? ` · ${t.n} av 5 stjerner` : ""}<p>${t.privat ? esc(t.privat) : "Ingen tekst, bare stjernene."}</p>${t.syn === "bonde" && t.bilder.length ? `<p class="kvittsma">${t.bilder.length} ${t.bilder.length === 1 ? "bilde" : "bilder"}</p>` : ""}</li>`),
+      ...(fram.length ? [`<li><b>Kom sortene fint fram?</b><p>${fram.join("<br>")}</p></li>`] : []),
+    ];
+    $("kvittprivat").hidden = !privatRader.length;
+    $("kvittprivat").querySelector("ul").innerHTML = privatRader.join("");
+    $("kvitthoppet").hidden = !hoppet.length;
+    $("kvitthoppet").textContent = hoppet.length ? `Hoppet over: ${hoppet.map(t => t.k.tittel).join(", ")}.` : "";
+    $("kvittneste").textContent = VARIANT.neste;
+    $("kvittneste").hidden = !VARIANT.neste;
+    $("vurderskjema").hidden = true; $("navnlinje").hidden = true;
+    $("kvittering").hidden = false;
+    $("kvittering").scrollIntoView({ block: "start", behavior: "instant" });
+    $("kvittittel").focus({ preventScroll: true });
+  };
+  // Fristen for å endre: 14 dager fra i dag.
+  const frist = new Date(); frist.setDate(frist.getDate() + 14);
+  $("frist").textContent = frist.toLocaleDateString("nb-NO", { day: "numeric", month: "long", year: "numeric" });
+
+  $("endre").addEventListener("click", () => {
+    $("kvittering").hidden = true;
+    $("vurderskjema").hidden = false; $("navnlinje").hidden = false;
+    $("tittel").scrollIntoView({ block: "start", behavior: "instant" });
+    $("tittel").focus({ preventScroll: true });
+  });
+
+  // FANENE: den delen man er i, er markert. ?epost hopper rett til e-postene.
+  const faner = [...document.querySelectorAll(".faner a")], deler = faner.map(a => document.querySelector(a.getAttribute("href")));
+  const marker = () => {
+    let i = 0;
+    deler.forEach((d, n) => { if (d.getBoundingClientRect().top < innerHeight * .4) i = n; });
+    faner.forEach((a, n) => n === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  };
+  addEventListener("scroll", marker, { passive: true });
+  if (sok.has("epost") && !location.hash) $("epostene").scrollIntoView({ behavior: "instant" });
+  marker();
+}
+</script>
+</body>
+</html>

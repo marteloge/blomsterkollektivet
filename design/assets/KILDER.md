@@ -130,6 +130,25 @@ Gamle botaniske plansjer til første utgave av retningen «Ark» (`design/ark/`)
 
 Før lansering: åpne hver fil på Commons og les lisensfeltet selv. Jeg har bare lest det maskinelt.
 
+## Gården
+
+Til skissen av bondens side (`design/blaatrykk/bonde.html`), 2026-12-20. Fra Unsplash, under Unsplash-lisensen. De står for bildene bonden selv skal laste opp, og er ikke fra Blomster i Byen. Skalert til 1400 piksler på den lengste siden. `bukett-kosmos.jpg` er også beskåret, så skiltet med engelsk tekst øverst er borte.
+
+| Fil | Kilde |
+|---|---|
+| `gard/hage-sti.jpg` | https://unsplash.com/photos/FSpl99D6hrk |
+| `gard/georginer.jpg` | https://unsplash.com/photos/_axYm-2_csg |
+| `gard/drivhus.jpg` | https://unsplash.com/photos/uop4_sn_E3k |
+| `gard/georgine-naer.jpg` | https://unsplash.com/photos/fc-5Z4OnApM |
+| `gard/bukett-kosmos.jpg` | https://unsplash.com/photos/cLYBJtqZCtM |
+| `gard/bukett-binding.jpg` | https://unsplash.com/photos/q3nVtKop7Rw |
+| `gard/kurs-bord.jpg` | https://unsplash.com/photos/TdpSX7XAcKo |
+| `gard/kurs-drivhus.jpg` | https://unsplash.com/photos/ukTZrFNqCXU |
+| `gard/plugg-hender.jpg` | https://unsplash.com/photos/hlaBPOa-pJQ |
+| `gard/marked.jpg` | https://unsplash.com/photos/NyGmmI4B6YA |
+
+Fem av dem står også i butikken, på `/for-bonder` under «Det som kommer», skalert til 720 piksler: `apps/storefront/public/for-bonder/selvplukk.jpg` (`georginer.jpg`), `kurs.jpg` (`kurs-bord.jpg`), `aapen_hage.jpg` (`hage-sti.jpg`), `buketter.jpg` (`bukett-binding.jpg`) og `butikker.jpg` (`bukett-kosmos.jpg`). Som skissen.
+
 ## Kopier i butikken
 
 Fra 2026-12-18 ligger kopier av noen av bildene i butikkfronten, `apps/storefront/public/`. Opphavet er det samme som over.

@@ -1,0 +1,110 @@
+/* BAKROMMET: «Vurderinger» (bakrommet-vurderinger.html), 2026-12-20. Bondens innboks for omtaler og tilbakemeldinger, /bakrommet/vurderinger.
+   Bygger på blaatrykk.css og bakrommet-siden.css (fargene, toppen, .vippe, .brikke, .smaknapp, .lenkeknapp, .inn, .valg, .forklaring, .beskjed).
+   Her står bare det som er nytt, og det som må flyttes fordi siden har én spalte i stedet for to. */
+
+.bakrom .skissemerke { left: 14px; }
+.bakrom .beskjed { left: 50%; top: auto; bottom: 28px; }
+.navtall { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: var(--gul); color: var(--blekk); font-size: 12px; font-weight: 800; line-height: 1; }
+
+.vurdbredde { max-width: 980px; margin: 0 auto; padding: 36px 28px 110px; }
+.vurdtopp h1 { font-size: 52px; }
+.sideingress { max-width: 640px; margin-top: 8px; color: var(--dus); }
+
+/* OVERSIKTEN: snittet, fordelingen og de nye tilbakemeldingene, side om side. */
+.oversikt { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 250px); gap: 18px; margin-top: 28px; }
+.oversikt > div { padding: 20px 22px; border-radius: 20px; background: var(--kort); }
+.snittall { display: flex; align-items: baseline; gap: 8px; }
+.snittall b { font: 400 64px/1 var(--serif); color: var(--tittelfarge); }
+.snittall span { font-size: 16px; font-weight: 700; color: var(--dus); }
+/* Stjernene for snittet: fem tomme, og fem fylte over, kuttet ved snittet (--andel). */
+.snittstjerner { position: relative; display: block; width: 130px; height: 26px; margin-top: 8px; }
+.snittstjerner > span { position: absolute; inset: 0; background: var(--tittelfarge); -webkit-mask: var(--stjerne) 0 0 / 26px 26px repeat-x; mask: var(--stjerne) 0 0 / 26px 26px repeat-x; }
+.snittstjerner .tom { --stjerne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12 2.9l2.75 5.7 6.25.85-4.55 4.35 1.12 6.2L12 17.05 6.43 20l1.12-6.2L3 9.45l6.25-.85z'/%3E%3C/svg%3E"); }
+.snittstjerner .fylt { --stjerne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.9l2.75 5.7 6.25.85-4.55 4.35 1.12 6.2L12 17.05 6.43 20l1.12-6.2L3 9.45l6.25-.85z'/%3E%3C/svg%3E"); width: var(--andel); }
+.snittlinje { margin-top: 10px; font-size: 14px; color: var(--dus); }
+.fordeling ul { display: grid; gap: 6px; }
+.fordeling li { display: grid; grid-template-columns: 44px 1fr 28px; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
+.fstjerne { display: inline-flex; align-items: center; gap: 4px; }
+.fstjerne svg { width: 15px; height: 15px; fill: var(--tittelfarge); }
+.fstang { height: 10px; border-radius: 999px; background: var(--bunn); overflow: hidden; }
+.fstang i { display: block; height: 100%; border-radius: 999px; background: var(--tittelfarge); }
+.fantall { text-align: right; color: var(--dus); }
+.oversikt > .nyeprivat { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; background: color-mix(in srgb, var(--gul) 14%, var(--kort)); }
+.nyeprivat svg { width: 24px; height: 24px; color: var(--tittelfarge); }
+.nyeprivat p { font-size: 15px; line-height: 1.4; }
+.nyeprivat .smaknapp { margin-top: auto; }
+.regel { margin-top: 18px; }
+
+/* FILTRENE */
+.filterlinje { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 34px; }
+.filterlinje .vippe button { padding: 8px 15px; }
+.filterlinje .vippe .tall { font-weight: 500; opacity: .75; }
+.antall { margin-top: 14px; font-size: 13.5px; color: var(--dus); }
+
+/* VURDERINGENE. Hvite kort. De private har stiplet kant og en annen bunn, så de aldri forveksles med det som er på siden. */
+.vurdliste { display: grid; gap: 12px; margin-top: 10px; }
+.vurd { padding: 20px 22px 18px; border: 1.5px solid transparent; border-radius: 22px; background: var(--kort); scroll-margin: 90px; }
+.vurd.privat { border: 1.5px dashed color-mix(in srgb, var(--tittelfarge) 45%, var(--bunn)); background: color-mix(in srgb, var(--kort) 65%, var(--bunn)); }
+.vurd.vist { animation: vist 1.6s ease; }
+.vurdhode { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.vurdstjerner { display: inline-flex; gap: 1px; color: var(--tittelfarge); }
+.vurdstjerner i { display: block; width: 19px; height: 19px; }
+.vurdstjerner svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.vurdstjerner i.pa svg { fill: currentColor; }
+.vurdnavn { font-size: 16px; }
+.vurddato { font-size: 13.5px; color: var(--dus); }
+.nylapp { padding: 2px 9px; border-radius: 999px; background: var(--gul); font-size: 12px; font-weight: 800; }
+.barelapp { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 4px 12px 4px 9px; border-radius: 999px; background: var(--tittelfarge); color: var(--bunn); font-size: 13px; font-weight: 700; }
+.barelapp svg { width: 15px; height: 15px; }
+.vurdtag { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 3px 12px 3px 3px; border-radius: 999px; background: var(--bunn); font-size: 13.5px; font-weight: 700; }
+.tagbilde { display: grid; place-items: center; width: 28px; height: 28px; }
+.tagbilde img { width: 120%; max-width: none; }
+.tagbilde.rund, .tagbilde.foto { border-radius: 50%; overflow: hidden; }
+.tagbilde.rund img, .tagbilde.foto img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--fokus, 50% 50%); }
+.vurdekte { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13.5px; color: var(--dus); }
+.vurdekte svg { flex: none; width: 15px; height: 15px; color: var(--gronn); }
+.vurdtekst { max-width: 680px; margin-top: 8px; font-size: 17px; line-height: 1.55; }
+.vurdbilder { display: flex; gap: 8px; margin-top: 12px; }
+.vurdbilder img { width: 96px; height: 96px; border-radius: 12px; object-fit: cover; }
+.kobling { margin-top: 10px; font-size: 14px; color: var(--dus); }
+.kobling .lenke { color: var(--blekk); }
+
+/* SVARENE: et innrykk med en strek, under omtalen. */
+.svarene:empty { display: none; }
+.svar { max-width: 640px; margin-top: 14px; padding: 10px 16px 12px; border-left: 3px solid var(--tittelfarge); border-radius: 0 14px 14px 0; background: var(--bunn); font-size: 15.5px; }
+.svar + .svar { margin-top: 8px; }
+.svarhode { font-size: 13.5px; color: var(--dus); }
+.svarhode b { color: var(--blekk); }
+.svar.privatsvar { border-left-style: dashed; background: var(--kort); }
+.handlinger { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; }
+.handlinger .lenkeknapp { font-size: 14px; }
+.meldt { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--gul) 16%, var(--kort)); font-size: 14px; }
+
+/* SKJEMAENE for svar og melding. */
+.svarskjema, .meldskjema { display: grid; gap: 8px; max-width: 640px; margin-top: 14px; padding: 16px; border-radius: 16px; background: var(--bunn); }
+.svarskjema > label, .meldskjema > label, .meldskjema legend { font-size: 14.5px; font-weight: 700; }
+.meldskjema legend { margin-bottom: 8px; }
+.meldskjema > label small { margin-left: 6px; font-weight: 500; color: var(--dus); }
+.svarskjema .inn, .meldskjema .inn { background: var(--kort); }
+.meldskjema .valg label { font-weight: 700; }
+.feiltekst { font-size: 14px; font-weight: 700; color: #A33A2A; }
+.skjemaknapper { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 4px; }
+.skjemaknapper .knapp { padding: 11px 22px; font-size: 15px; }
+.tomliste { margin-top: 20px; color: var(--dus); }
+.eldre { margin-top: 22px; font-size: 13.5px; color: var(--dus); text-align: center; }
+
+@media (max-width: 900px) {
+  .bakrom .skissemerke { left: 10px; }
+  .vurdbredde { padding: 22px 16px 90px; }
+  .vurdtopp h1 { font-size: 40px; }
+  .oversikt { grid-template-columns: 1fr; gap: 10px; }
+  .snitt { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 16px; }
+  .snitt .snittlinje { grid-column: 1 / -1; margin-top: 0; }
+  .snittall b { font-size: 52px; }
+  .filterlinje { flex-direction: column; align-items: stretch; }
+  .filterlinje .vippe { overflow-x: auto; scrollbar-width: none; }
+  .filterlinje .vippe button { flex: none; padding: 8px 12px; }
+  .vurd { padding: 16px 16px 16px; }
+  .barelapp { margin-left: 0; }
+  .vurdbilder img { width: 84px; height: 84px; }
+}

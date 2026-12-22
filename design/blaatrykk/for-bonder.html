@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For blomsterbønder — Blomsterkollektivet</title>
+<meta name="description" content="Få din egen side, selg pluggplanter i dropp, og la kundene følge deg. Gratis å starte. Pengene går rett til din Vipps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="for-bonder.css">
+</head>
+<body class="forbonder">
+
+<!-- FOR BØNDER, skisse 2026-12-20. Adressen i butikken blir /for-bonder. Siden som selger Blomsterkollektivet til blomsterbønder.
+     Marte: «Har vi noen side som selger konseptet vi selger til blomsterfolkene?» Det hadde vi ikke: bare en kort invitasjon på forsiden og «Om oss»,
+     og søknaden på /konto/bli-bonde.
+     Ekte: det som finnes eller er tegnet (bondens side, dropp, følgere, Bakrommet) og det som er merket «Kommer» i Bakrommet.
+     Prisene er forslaget i docs/prismodell.md, ikke bestemt. Forhåndsvisningene er bonde.html i tre oppsett. -->
+<span class="skisse">Skisse. Prisene er et forslag, ikke bestemt.</span>
+
+<header class="hode">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="index.html#dropp">Dropp</a><a href="#">Planter</a><a href="#">Bønder</a><a href="for-bonder.html" aria-current="page">For bønder</a></nav>
+</header>
+
+<main>
+<!-- TOPPEN. Hva det er, på én linje, og de tre oppsettene av en ekte bondeside til høyre. -->
+<section class="bredde fbtopp">
+  <div class="fbtekst">
+    <p class="fbover">For blomsterbønder</p>
+    <h1>Din egen side. Dine egne kunder.</h1>
+    <p class="fbingress">Blomsterkollektivet er der blomsterbønder selger direkte: pluggplanter i dropp, kurs, selvplukk og buketter. Du får en side som er din, en kasse som virker, og kunder som får beskjed når du har noe nytt.</p>
+    <div class="fbknapper">
+      <a class="knapp" href="#">Søk om å bli med</a>
+      <a class="knapp kontur" href="bonde.html">Se en bondeside</a>
+    </div>
+    <ul class="fbfakta">
+      <li><b>Gratis</b> å starte</li>
+      <li>Pengene går <b>rett til din Vipps</b></li>
+      <li>Du står som <b>selger</b></li>
+    </ul>
+  </div>
+  <!-- Tre ekte bondesider (bonde.html) i hvert sitt oppsett, lagt oppå hverandre som kort. Bare til å se på. -->
+  <div class="forvifte" aria-hidden="true">
+    <figure class="skjerm s1"><div class="skjerminni"><iframe src="bonde.html?topp=logo&amp;tema=lyng&amp;skrift=lett" tabindex="-1" loading="lazy" title=""></iframe></div><figcaption>Logo</figcaption></figure>
+    <figure class="skjerm s2"><div class="skjerminni"><iframe src="bonde.html?topp=bredt&amp;tema=skog&amp;skrift=myk" tabindex="-1" loading="lazy" title=""></iframe></div><figcaption>Bredt bilde</figcaption></figure>
+    <figure class="skjerm s3"><div class="skjerminni"><iframe src="bonde.html" tabindex="-1" loading="lazy" title=""></iframe></div><figcaption>Bue</figcaption></figure>
+  </div>
+</section>
+
+<!-- DETTE FÅR DU. Seks ting, det som finnes eller er tegnet. -->
+<section class="bredde fbdel" id="dette">
+  <h2>Dette får du</h2>
+  <p class="under">Alt på ett sted, så du kan bruke tiden i åkeren.</p>
+  <ul class="fbkort">
+    <li><span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h4"/></svg></span>
+      <h3>En side som er din</h3><p>Navnet ditt, bildene dine og tittelen du velger selv. Tre oppsett, dine egne farger og fire skrifter. Ingen logo fra oss øverst.</p></li>
+    <li><span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 11a2 2 0 0 1-2 1.7h-9a2 2 0 0 1-2-1.7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></span>
+      <h3>Dropp med kasse og frakt</h3><p>Forhåndssalg av pluggplanter. Kundene bestiller før fristen, og alt sendes samlet. Pengene går til din egen Vipps.</p></li>
+    <li><span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></span>
+      <h3>Følgere som får beskjed</h3><p>Kundene følger deg og får en e-post når du åpner et dropp, når fristen nærmer seg, og når du legger ut et kurs. Du skriver ingenting selv.</p></li>
+    <li><span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+      <h3>Det som skjer, og åpningstider</h3><p>Kurs, åpen hage, selvplukk og marked i én kalender kundene kan legge i sin egen. Åpningstidene viser om du har åpent akkurat nå.</p></li>
+    <li><span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+      <h3>Forespørsler fra kunder</h3><p>Den som trenger blomster til bryllup eller fest, finner bønder etter farger, blomster og sted, og sender deg en forespørsel.</p></li>
+    <li><span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4-3 7-6.5 7-10.5A7 7 0 0 0 5 10.5C5 14.5 8 18 12 21z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+      <h3>Plantebiblioteket</h3><p>Sortene du dyrker, med fakta, bilder og blomstringstid. Kundene finner deg gjennom blomstene de liker.</p></li>
+  </ul>
+</section>
+
+<!-- BAKROMMET. Et bilde av redigeringen, så bonden ser at det er lett. Skjermbildet er skissen bakrommet-siden.html. -->
+<section class="bredde fbbak">
+  <div>
+    <h2>Lett å holde ved like</h2>
+    <p class="under">I Bakrommet ser du siden din slik kundene ser den, og endrer den del for del. Slå av det du ikke bruker, flytt rundt, og lagre. Det virker like godt på mobilen ute i åkeren.</p>
+    <a class="lenke" href="bakrommet-siden.html">Se hvordan det ser ut</a>
+  </div>
+  <figure class="bakbilde"><div class="skjerminni"><iframe src="bakrommet-siden.html" tabindex="-1" loading="lazy" title="" aria-hidden="true"></iframe></div></figure>
+</section>
+
+<!-- SLIK KOMMER DU I GANG. Fire steg. -->
+<section class="bredde fbdel">
+  <h2>Slik kommer du i gang</h2>
+  <ol class="steg">
+    <li><b>Søk om å bli med</b><span>Navnet du selger under, hvor du holder til, og litt om hva du dyrker.</span></li>
+    <li><b>Vi godkjenner deg</b><span>Vi ser over søknaden og sier fra på e-post.</span></li>
+    <li><b>Lag siden din</b><span>Bilder, tekst og det du tilbyr. Den er ute når du lagrer.</span></li>
+    <li><b>Søk om ditt første dropp</b><span>Velg sortene fra plantebiblioteket, sett pris og frist, og send det til godkjenning.</span></li>
+  </ol>
+</section>
+
+<!-- PRIS. Forslaget fra docs/prismodell.md: Gratis, Pro og Premium (Marte 2026-12-20), med pris per dropp og per plass på kurs og hendelser,
+     og sammenligningen mot en vanlig nettside. Betaling for kurs gjennom oss er ikke bestemt, derfor «Kommer». -->
+<section class="bredde fbdel" id="pris">
+  <h2>Hva det koster</h2>
+  <p class="under">Gratis å være med. Du betaler når du selger.</p>
+  <div class="priser">
+    <article class="pris">
+      <h3>Gratis</h3>
+      <p class="prisbelop">0 kr<span> i året</span></p>
+      <ul>
+        <li>Siden din, med fargeforslag, skrift og oppsett</li>
+        <li>Følgere og e-postene som går av seg selv</li>
+        <li>Kalender, åpningstider og «Ta kontakt»</li>
+        <li>Omtaler og forespørsler fra kunder</li>
+      </ul>
+    </article>
+    <article class="pris pro">
+      <p class="merke">Første sesong gratis</p>
+      <h3>Pro</h3>
+      <p class="prisbelop">1 490 kr<span> i året</span></p>
+      <ul>
+        <li>Alt i Gratis</li>
+        <li>Dine egne farger, og delene merket Pro</li>
+        <li>Egne e-poster til følgerne dine</li>
+        <li>Hvem som besøker siden, og hva som selger</li>
+        <li>Blomster til butikker, med ukeliste og forespørsler <span class="kommer">Kommer</span></li>
+      </ul>
+    </article>
+    <article class="pris premium">
+      <h3>Premium</h3>
+      <p class="prisbelop">3 490 kr<span> i året</span></p>
+      <ul>
+        <li>Alt i Pro</li>
+        <li>Snakk med din egen KI-assistent om siden, droppene og kursene</li>
+        <li>API, så dine egne systemer kan hente og legge inn</li>
+        <li>Lavest andel per salg</li>
+      </ul>
+    </article>
+  </div>
+  <!-- Per salg. Samme andel for dropp og for kurs og hendelser med betaling. Påmelding uten betaling er gratis for alle. -->
+  <div class="sammen">
+    <h3>Per salg</h3>
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Gratis</th><th scope="col">Pro</th><th scope="col">Premium</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Dropp</th><td>200 kr og 4 %</td><td>3 %</td><td>2 %</td></tr>
+        <tr><th scope="row">Kurs og hendelser med påmelding</th><td>0 kr</td><td>0 kr</td><td>0 kr</td></tr>
+        <tr><th scope="row">Kurs og hendelser med betaling <span class="kommer">Kommer</span></th><td>4 % per plass</td><td>3 % per plass</td><td>2 % per plass</td></tr>
+        <tr><th scope="row">Det du selger utenom, på markedet eller til butikker</th><td>0 kr</td><td>0 kr</td><td>0 kr</td></tr>
+      </tbody>
+    </table>
+    <p class="liten">Et kurs til 650 kr med åtte plasser gir 208 kr til oss med Gratis, 156 kr med Pro og 104 kr med Premium.</p>
+  </div>
+  <!-- Sammenligningen. Tallene er listepriser 2026-12-20, se docs/prismodell.md, «Hva det koster i dag å ha en nettside». -->
+  <div class="sammen">
+    <h3>Ved siden av en vanlig nettside</h3>
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">I året</th><th scope="col">Per salg</th><th scope="col">Kunder som finner deg</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Wix eller Squarespace med domene</th><td>ca. 2 500 kr</td><td>Vipps</td><td>De du når selv</td></tr>
+        <tr><th scope="row">Shopify med Vipps</th><td>ca. 3 500 kr</td><td>2 % og Vipps</td><td>De du når selv</td></tr>
+        <tr><th scope="row">Blomsterkollektivet, Gratis</th><td>0 kr</td><td>4 % og Vipps, på dropp</td><td>Alle som handler i kollektivet</td></tr>
+        <tr><th scope="row">Blomsterkollektivet, Pro</th><td>1 490 kr</td><td>3 % og Vipps, på dropp</td><td>Alle som handler i kollektivet</td></tr>
+        <tr><th scope="row">Blomsterkollektivet, Premium</th><td>3 490 kr</td><td>2 % og Vipps, på dropp</td><td>Alle som handler i kollektivet</td></tr>
+      </tbody>
+    </table>
+    <p class="liten">Vipps tar rundt 2,5–3 % og 1 kr per betaling uansett hvor du selger. Hos oss tar vi ingen andel av det du selger utenom dropp, som til butikker eller på markedet.</p>
+  </div>
+</section>
+
+<!-- KOMMER. Det samme som «Mer du kan tilby» i Bakrommet. -->
+<section class="bredde fbdel">
+  <h2>Det som kommer</h2>
+  <p class="under">Vi bygger det bøndene ber om først.</p>
+  <ul class="kommerliste">
+    <li><img src="../assets/gard/georginer.jpg" alt=""><b>Selvplukk med bestilling</b><span class="kommer">Kommer</span></li>
+    <li><img src="../assets/gard/kurs-bord.jpg" alt=""><b>Kurs med påmelding</b><span class="kommer">Kommer</span></li>
+    <li><img src="../assets/gard/hage-sti.jpg" alt=""><b>Åpen hage</b><span class="kommer">Kommer</span></li>
+    <li><img src="../assets/gard/bukett-binding.jpg" alt=""><b>Buketter for salg</b><span class="kommer">Kommer</span></li>
+    <li><img src="../assets/gard/bukett-kosmos.jpg" alt=""><b>Blomster til butikker</b><span class="kommer">Kommer</span></li>
+  </ul>
+</section>
+
+<!-- SPØRSMÅL. Det bønder lurer på før de søker. -->
+<section class="bredde fbdel fbsporsmal">
+  <h2>Spørsmål</h2>
+  <div>
+    <details open><summary>Må jeg ha eget foretak?</summary><p>For å selge i et dropp, ja. Kundene betaler til din egen Vipps, og det krever et foretak og en avtale med Vipps. Siden din, følgerne og kalenderen kan du ha uten.</p></details>
+    <details><summary>Jeg er ikke en «blomsterbonde». Kan jeg være med?</summary><p>Ja. Du velger tittelen selv: urban blomsterbonde, snittblomstdyrker, florist og dyrker, gartneri. Det viktige er at du dyrker selv.</p></details>
+    <details><summary>Hvem pakker og sender?</summary><p>Du. Alt i et dropp sendes samlet, så du pakker én gang. Frakten står på droppet, og kunden betaler den.</p></details>
+    <details><summary>Hvem eier kundene?</summary><p>Kundene handler av deg, og du står som selger. Følgerne er Blomsterkollektivets liste, men e-postene går ut i ditt navn, og du ser hvor mange som følger deg.</p></details>
+    <details><summary>Hva hvis jeg bare vil prøve?</summary><p>Lag siden og legg ut det du har. Det koster ingenting før du har et dropp.</p></details>
+  </div>
+</section>
+
+<section class="bredde fbslutt">
+  <h2>Klar til å vise frem blomstene dine?</h2>
+  <a class="knapp" href="#">Søk om å bli med</a>
+</section>
+</main>
+
+<footer class="bunn">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <a href="mailto:hei@blomsterkollektivet.no">hei@blomsterkollektivet.no</a>
+</footer>
+
+<script>
+  // Forhåndsvisningene er ekte sider i små rammer. Skissemerket og bevegelsen der inne skjules, så det bare er siden som vises.
+  document.querySelectorAll("iframe").forEach(f => f.addEventListener("load", () => {
+    try {
+      const s = f.contentDocument.createElement("style");
+      s.textContent = ".skisse, .skissemerke, .droppstripe { display: none !important; } html { scroll-behavior: auto; }";
+      f.contentDocument.head.append(s);
+    } catch {}
+  }));
+</script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send en forespørsel — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="foresporsel.css">
+</head>
+<body>
+
+<!-- Forespørsel, 2026-12-20. Adressen i butikken er /foresporsel.
+     I tillegg til droppene bøndene legger ut, kan kunden si hva hun ønsker seg («blomster til bryllupet 14. juni»), og selv velge hvem som får spørsmålet:
+     opptil fem bønder, ut fra hva de tilbyr. Bygget på Martes floristtjeneste på blomsterkollektivet.no/bestilling (anledning, dato, sted, budsjett, «hva ser du for deg»).
+     Forskjellen: der velger tjenesten tre florister. Her ser kunden bøndene som passer, og hvorfor, og krysser av selv.
+     Tre trinn: 1 Hva ønsker du, 2 Velg bønder, 3 Send. Ingen konto trengs. Bøndene svarer på e-post.
+     «Bare se bøndene» (?bonder) er den samme listen uten forespørsel. Den blir /bonde, «Alle bøndene».
+     Ekte: Blomster i Byen, Marte, Storhaug i Stavanger, bildet av Marte, Blom i vase og bildet av Fjola.
+     Funnet på: hva bøndene tilbyr, dyrker og hvor de leverer, stedet til Blom i vase (Oslo), de seks andre bøndene og navnene deres,
+     svartidene, og alt kunden har fylt ut i variantene ?trinn=2 og ?trinn=3. Avstandene er regnet i luftlinje. -->
+<span class="skisse">Skisse. Navn og tall er funnet på.<span class="varianter">Se: <a href="foresporsel.html">trinn 1</a> · <a href="?trinn=2">trinn 2</a> · <a href="?trinn=3">trinn 3</a> · <a href="?bonder">bare bøndene</a></span></span>
+
+<header class="hode">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="index.html#dropp">Dropp</a><a href="folg.html">Planter</a><a href="foresporsel.html?bonder" id="navbonder">Bønder</a><a href="#">Logg inn</a></nav>
+</header>
+
+<!-- FREMDRIFTEN: tre trinn. Trinn hun har vært på, kan trykkes for å gå tilbake. -->
+<nav class="fremdrift" id="fremdrift" aria-label="Trinn i forespørselen">
+  <ol class="bredde">
+    <li data-trinn="1"><button type="button"><span class="tall">1</span><span class="navn">Hva ønsker du</span></button></li>
+    <li data-trinn="2"><button type="button"><span class="tall">2</span><span class="navn">Velg bønder</span></button></li>
+    <li data-trinn="3"><button type="button"><span class="tall">3</span><span class="navn">Send</span></button></li>
+  </ol>
+</nav>
+
+<main>
+  <!-- TRINN 1: HVA ØNSKER DU DEG? Bare anledning og sted må fylles ut. -->
+  <section class="trinn bredde" id="trinn1" aria-labelledby="t1tittel">
+    <header class="trinntopp">
+      <h1 id="t1tittel" tabindex="-1">Hva ønsker du deg?</h1>
+      <p>Fortell hva du ser for deg. Så viser vi bøndene som kan lage det, og du velger hvem som får spørsmålet. Bare anledning og sted må fylles ut.</p>
+    </header>
+    <form id="onske" class="onske" novalidate></form>
+    <div class="trinnbunn">
+      <p class="feilsamlet" id="feil1" role="alert"></p>
+      <button type="button" class="knapp" id="til2">Neste: Velg bønder</button>
+    </div>
+  </section>
+
+  <!-- TRINN 2: VELG HVEM SOM FÅR FORESPØRSELEN. Filteret til venstre er svarene fra trinn 1. Bøndene som passer best står først. -->
+  <section class="trinn bredde" id="trinn2" aria-labelledby="t2tittel" hidden>
+    <header class="trinntopp">
+      <h1 id="t2tittel" tabindex="-1">Velg hvem som får forespørselen</h1>
+      <p id="t2linje">Velg opptil fem. De som passer best, står først. <a class="lenke" href="?bonder" id="barese">Bare se bøndene</a></p>
+    </header>
+    <div class="velger">
+      <aside class="filter" id="filterplass" aria-label="Filter">
+        <form id="filter" class="filterskjema" novalidate></form>
+      </aside>
+      <div class="treff">
+        <div class="trefftopp">
+          <p id="antall" aria-live="polite"></p>
+          <button type="button" class="filterknapp" id="filterknapp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Filter<span id="filtertall"></span></button>
+        </div>
+        <ul class="bondeliste" id="passer"></ul>
+        <details class="andre" id="andre">
+          <summary><span id="andretekst">Andre bønder</span></summary>
+          <p class="andrelinje">Disse passer ikke med det du har valgt. Du kan likevel sende til dem.</p>
+          <ul class="bondeliste" id="passerikke"></ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRINN 3: SE OVER OG SEND. Etterpå: kvitteringen. -->
+  <section class="trinn bredde smal" id="trinn3" aria-labelledby="t3tittel" hidden>
+    <div id="sendeside">
+      <header class="trinntopp">
+        <h1 id="t3tittel" tabindex="-1">Se over og send</h1>
+        <p>Bøndene svarer deg på e-post. Du ser svarene samlet, og velger selv.</p>
+      </header>
+      <div class="oversikt">
+        <section class="kort" aria-labelledby="dittonske">
+          <header class="korthode"><h2 id="dittonske">Ønsket ditt</h2><button type="button" class="lenke" data-gaa="1">Endre</button></header>
+          <dl class="sammendrag" id="sammendrag"></dl>
+        </section>
+        <section class="kort" aria-labelledby="mottakere">
+          <header class="korthode"><h2 id="mottakere">Sendes til</h2><button type="button" class="lenke" data-gaa="2">Velg flere</button></header>
+          <ul class="valgteliste" id="valgteliste"></ul>
+          <p class="ingenvalgt" id="ingenvalgt" hidden>Ingen bønder er valgt. <button type="button" class="lenke" data-gaa="2">Velg bønder</button></p>
+        </section>
+      </div>
+      <form class="kort kontakt" id="kontakt" novalidate>
+        <h2>Hvem er du?</h2>
+        <p class="kontaktlinje">Ingen konto trengs. Bøndene ser navnet og e-posten din, og telefonen hvis du skriver den.</p>
+        <div class="felter">
+          <div class="felt"><label for="navn">Navn</label><input id="navn" name="navn" autocomplete="name" required aria-describedby="navnfeil"><p class="feil" id="navnfeil"></p></div>
+          <div class="felt"><label for="epost">E-post</label><input id="epost" name="epost" type="email" autocomplete="email" required aria-describedby="epostfeil"><p class="feil" id="epostfeil"></p></div>
+          <div class="felt"><label for="telefon">Telefon <span>(valgfri)</span></label><input id="telefon" name="telefon" type="tel" autocomplete="tel"></div>
+        </div>
+        <label class="avkryss"><input type="checkbox" name="nyhetsbrev"><span class="boks" aria-hidden="true"></span><span>Send meg også nyhetsbrevet fra Blomsterkollektivet</span></label>
+        <div class="sendrad">
+          <button type="button" class="knapp kontur" data-gaa="2">Tilbake</button>
+          <button class="knapp" id="send">Send til 3 bønder</button>
+        </div>
+        <p class="smatekst">Bøndene svarer deg på e-post. Du ser svarene samlet, og velger selv. <a class="lenke" href="#">Slik bruker vi e-posten din</a></p>
+      </form>
+    </div>
+
+    <!-- KVITTERINGEN: hva som skjer nå. -->
+    <div class="kvittering" id="kvittering" hidden>
+      <div class="sendtmerke" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h1 id="sendttittel" tabindex="-1">Forespørselen er sendt</h1>
+      <p class="sendtlinje" id="sendtlinje"></p>
+      <ol class="naa">
+        <li><b>Bøndene har fått beskjed</b><span id="sendtnavn"></span></li>
+        <li><b>De svarer innen et par dager</b><span>De fleste svarer innen to dager. Svarene kommer på e-post til <span id="sendtepost"></span>.</span></li>
+        <li><b>Du ser svarene samlet, og velger selv</b><span>Under <a class="lenke" href="#">Forespørslene dine</a> (kommer). Ingen er bundet før dere er enige.</span></li>
+      </ol>
+      <p class="sendtbunn"><a class="knapp kontur" href="index.html#dropp">Se droppene</a></p>
+    </div>
+  </section>
+</main>
+
+<!-- STRIPEN NEDERST i trinn 2: hvor mange som er valgt, og «Neste». -->
+<div class="stripe" id="stripe" hidden>
+  <div class="bredde stripeinni">
+    <div class="valgtvisning">
+      <span class="smaabilder" id="smaabilder" aria-hidden="true"></span>
+      <p id="valgttall" aria-live="polite"><b>0 av 5</b> valgt</p>
+    </div>
+    <div class="stripeknapper">
+      <button type="button" class="knapp kontur" data-gaa="1">Tilbake</button>
+      <button type="button" class="knapp" id="til3">Neste</button>
+    </div>
+  </div>
+</div>
+
+<!-- FILTERET PÅ MOBIL: et ark nedenfra. Skjemaet flyttes inn hit når arket åpnes, og tilbake når det lukkes. -->
+<dialog class="ark" id="ark" aria-labelledby="arktittel">
+  <header><h2 id="arktittel">Filter</h2><button type="button" class="steng" aria-label="Lukk" data-steng>×</button></header>
+  <div class="arkinni" id="arkinni"></div>
+  <footer><button type="button" class="knapp" id="visbonder" data-steng>Vis bøndene</button></footer>
+</dialog>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const HODE = "../assets/blaatrykk/hoder/", GARD = "../assets/gard/";
+
+  // VALGENE. Samme lister i trinn 1 og i filteret.
+  const ANLEDNING = [["bryllup", "Bryllup"], ["fest", "Fest og jubileum"], ["begravelse", "Begravelse"], ["konfirmasjon", "Konfirmasjon"], ["bedrift", "Bedrift"], ["gave", "Gave"], ["selv", "Til meg selv"], ["annet", "Annet"]];
+  const TAR = { bryllup: "Tar bryllup", fest: "Tar fester og jubileer", begravelse: "Tar begravelser", konfirmasjon: "Tar konfirmasjoner", bedrift: "Tar bedriftsoppdrag", gave: "Lager gaver" };
+  const LEVERING = [["hente", "Henter selv"], ["levert", "Levert"], ["post", "Kan sendes med posten"]];
+  const AVSTAND = [[25, "25 km"], [50, "50 km"], [150, "150 km"], [0, "Hele landet"]];
+  const PRODUKTER = [
+    ["buketter", "Buketter", "../assets/bukett-hand.jpg", "buketter"],
+    ["brud", "Brudebukett og pynt", GARD + "bukett-binding.jpg", "brudebukett"],
+    ["botter", "Bøtter med snittblomster", GARD + "georginer.jpg", "bøtter"],
+    ["dekor", "Dekorasjon til lokalet", GARD + "bukett-kosmos.jpg", "dekorasjon"],
+    ["plugg", "Pluggplanter", GARD + "plugg-hender.jpg", "pluggplanter"],
+    ["kurs", "Kurs eller workshop", GARD + "kurs-bord.jpg", "kurs"],
+  ];
+  const FARGER = [["hvit", "Hvit", "#FFFFFF"], ["krem", "Krem", "#F4E6C6"], ["gul", "Gul", "#F2C94C"], ["oransje", "Oransje", "#E8833A"], ["korall", "Korall", "#F07B6B"], ["rosa", "Rosa", "#F3A9BC"], ["burgunder", "Burgunder", "#6E1E33"], ["lilla", "Lilla", "#9567B0"], ["bla", "Blå", "#5677C4"], ["gronn", "Grønn", "#7FA36B"], ["sesong", "Bare sesongen", ""]];
+  const BLOMSTER = [
+    ["skabiosa", "Skabiosa", HODE + "marshmallow.webp"], ["kosmos", "Kosmos", HODE + "sensation.webp"], ["zinnia", "Zinnia", HODE + "zinnia-korall.webp"],
+    ["georgine", "Georgine", GARD + "georgine-naer.jpg"], ["ringblomst", "Ringblomst", HODE + "ringblomst.webp"], ["kornblomst", "Kornblomst", HODE + "kornblomst.webp"],
+    ["nigella", "Jomfru i det grønne", HODE + "nigella.webp"], ["evighet", "Evighetsblomst", HODE + "evighet.webp"], ["overrask", "Overrask meg", ""],
+  ];
+  const BUDSJETT = ["Under 2 000 kr", "2 000–5 000 kr", "5 000–15 000 kr", "15 000–50 000 kr", "Over 50 000 kr", "Vet ikke ennå"];
+  const navn = (liste, k) => (liste.find(x => x[0] === k) || [, k])[1];
+
+  // STEDENE skissen kjenner, med postnumrene rundt. I butikken slås stedet opp i postnummerregisteret.
+  const STEDER = {
+    stavanger: ["Stavanger", 58.97, 5.73], sandnes: ["Sandnes", 58.85, 5.74], bryne: ["Bryne", 58.735, 5.648], bergen: ["Bergen", 60.39, 5.32],
+    oslo: ["Oslo", 59.91, 10.75], trondheim: ["Trondheim", 63.43, 10.39], tonsberg: ["Tønsberg", 59.27, 10.41], lillehammer: ["Lillehammer", 61.115, 10.466],
+  };
+  const POSTNR = [[0, 1299, "oslo"], [2600, 2699, "lillehammer"], [3100, 3199, "tonsberg"], [4000, 4099, "stavanger"], [4300, 4339, "sandnes"], [4340, 4349, "bryne"], [5000, 5099, "bergen"], [7000, 7099, "trondheim"]];
+  const finnSted = tekst => {
+    const t = tekst.trim().toLowerCase().replace("ø", "o");
+    if (!t) return null;
+    const nr = t.match(/^\d{4}/);
+    const nokkel = nr ? (POSTNR.find(([a, b]) => +nr[0] >= a && +nr[0] <= b) || [])[2] : Object.keys(STEDER).find(k => t.includes(k));
+    return nokkel ? { navn: STEDER[nokkel][0], pos: STEDER[nokkel].slice(1) } : { navn: tekst.trim(), pos: null };
+  };
+  const km = (a, b) => {
+    const r = Math.PI / 180, dLat = (b[0] - a[0]) * r, dLon = (b[1] - a[1]) * r;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLon / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(h));
+  };
+  const visKm = d => d < 1.5 ? "1 km" : d < 100 ? `${Math.round(d)} km` : `${Math.round(d / 10) * 10} km`;
+
+  // BØNDENE. Bare navnet og stedet til Blomster i Byen er ekte. post: true, false eller "plugg" (sender bare pluggplanter). radius: hvor langt de leverer.
+  const BONDER = [
+    { id: "bib", navn: "Blomster i Byen", hvem: "Marte", tittel: "Urban blomsterbonde", sted: "Storhaug, Stavanger", pos: [58.972, 5.745], bilde: "../assets/folk/marte.jpg", fokus: "47% 32%", side: "bonde.html",
+      produkter: ["buketter", "botter", "plugg", "kurs"], anledning: ["bryllup", "fest", "gave"], farger: ["rosa", "hvit", "burgunder", "lilla"],
+      blomster: ["skabiosa", "kosmos", "zinnia", "ringblomst", "kornblomst", "nigella", "evighet"], hente: true, levert: true, radius: 20, post: "plugg", usproytet: true, svar: "to dager" },
+    { id: "biv", navn: "Blom i vase", hvem: "Fjola", tittel: "Blomsterbonde", sted: "Oslo", pos: [59.93, 10.76], bilde: "../assets/folk/fjola.jpg", fokus: "66% 46%",
+      produkter: ["buketter", "brud", "dekor"], anledning: ["bryllup", "begravelse", "bedrift"], farger: ["hvit", "krem", "gronn", "rosa"],
+      blomster: ["georgine", "kosmos"], hente: true, levert: true, radius: 30, post: false, usproytet: false, svar: "to dager" },
+    { id: "hageflekken", navn: "Hageflekken", hvem: "Ingrid", tittel: "Snittblomstbonde", sted: "Sandnes", pos: [58.84, 5.76], bilde: GARD + "georginer.jpg", fokus: "50% 50%",
+      produkter: ["buketter", "botter", "dekor"], anledning: ["bryllup", "fest", "konfirmasjon", "bedrift"], farger: ["oransje", "korall", "gul", "rosa"],
+      blomster: ["georgine", "zinnia", "ringblomst"], hente: true, levert: true, radius: 30, post: false, usproytet: true, svar: "en dag" },
+    { id: "steinmur", navn: "Steinmur Blomster", hvem: "Kjersti", tittel: "Blomsterbonde på Jæren", sted: "Bryne", pos: [58.735, 5.648], bilde: GARD + "hage-sti.jpg", fokus: "50% 60%",
+      produkter: ["buketter", "brud", "botter"], anledning: ["bryllup", "konfirmasjon", "gave", "begravelse"], farger: ["hvit", "krem", "gronn", "bla"],
+      blomster: ["kornblomst", "nigella", "skabiosa"], hente: true, levert: true, radius: 50, post: true, usproytet: true, svar: "to dager" },
+    { id: "bakkehagen", navn: "Bakkehagen", hvem: "Eirik", tittel: "Snittblomstbonde", sted: "Trondheim", pos: [63.41, 10.42], bilde: GARD + "bukett-kosmos.jpg", fokus: "50% 40%",
+      produkter: ["buketter", "botter", "dekor"], anledning: ["bryllup", "fest", "bedrift", "begravelse"], farger: ["rosa", "hvit", "burgunder", "krem"],
+      blomster: ["kosmos", "georgine", "skabiosa"], hente: true, levert: true, radius: 40, post: false, usproytet: true, svar: "tre dager" },
+    { id: "fjellhage", navn: "Lille Fjellhage", hvem: "Solveig", tittel: "Blomsterbonde", sted: "Bergen", pos: [60.36, 5.35], bilde: GARD + "drivhus.jpg", fokus: "50% 50%",
+      produkter: ["buketter", "kurs", "plugg"], anledning: ["fest", "gave", "bedrift"], farger: ["lilla", "bla", "hvit"],
+      blomster: ["kornblomst", "evighet", "nigella"], hente: true, levert: false, radius: 0, post: true, usproytet: false, svar: "to dager" },
+    { id: "solsiden", navn: "Solsiden Blomstergård", hvem: "Hanne", tittel: "Blomsterbonde", sted: "Tønsberg", pos: [59.28, 10.39], bilde: GARD + "marked.jpg", fokus: "50% 50%",
+      produkter: ["buketter", "botter", "kurs"], anledning: ["fest", "konfirmasjon", "gave"], farger: ["gul", "oransje", "korall"],
+      blomster: ["zinnia", "ringblomst", "kosmos"], hente: true, levert: true, radius: 25, post: true, usproytet: false, svar: "to dager" },
+    { id: "furulia", navn: "Furulia Hagebruk", hvem: "Per Ivar", tittel: "Planteskole og blomsterbonde", sted: "Lillehammer", pos: [61.12, 10.47], bilde: GARD + "plugg-hender.jpg", fokus: "50% 50%",
+      produkter: ["plugg", "kurs"], anledning: ["gave"], farger: ["sesong"],
+      blomster: ["evighet", "ringblomst", "kornblomst"], hente: true, levert: false, radius: 0, post: true, usproytet: true, svar: "to dager" },
+  ];
+
+  // SVARENE. Samme tilstand i trinn 1 og i filteret, så det hun endrer det ene stedet, gjelder begge.
+  const S = { anledning: "", dato: "", fleksibel: false, sted: "", levering: new Set(), avstand: 50, produkter: new Set(), farger: new Set(), blomster: new Set(), budsjett: "", tekst: "", bilder: [], usproytet: false, valgt: new Set(), trinn: 1 };
+  const q = new URLSearchParams(location.search);
+  const bareListe = q.has("bonder");
+  // Variantene ?trinn=2 og ?trinn=3 starter med et utfylt ønske.
+  if (q.get("trinn") === "2" || q.get("trinn") === "3") {
+    Object.assign(S, { anledning: "bryllup", dato: "2027-06-14", sted: "Stavanger", budsjett: "5 000–15 000 kr",
+      tekst: "Sommerbryllup ute i hagen til foreldrene mine. Vi ønsker noe løst og vilt, ikke stramt. Brudebukett, seks knappenålsbuketter og blomster til fire langbord.",
+      levering: new Set(["hente", "levert"]), produkter: new Set(["buketter", "brud"]), farger: new Set(["rosa", "burgunder", "hvit"]), blomster: new Set(["skabiosa", "kosmos"]) });
+  }
+
+  // VURDERINGEN av én bonde mot svarene: lapper som passer, det som ikke passer, om hun i det hele tatt passer, og poeng for rekkefølgen.
+  const liste = (ord, binde = "og") => ord.length < 2 ? ord.join("") : `${ord.slice(0, -1).join(", ")} ${binde} ${ord.at(-1)}`;
+  const stor = s => s[0].toUpperCase() + s.slice(1);
+  const vurder = b => {
+    const treff = [], mangler = [];
+    let passer = true, poeng = 0;
+    const sted = finnSted(S.sted);
+    const d = sted?.pos ? km(sted.pos, b.pos) : null;
+    // Anledning. «Til meg selv» og «Annet» utelukker ingen.
+    if (S.anledning && TAR[S.anledning]) {
+      if (b.anledning.includes(S.anledning)) { treff.push(TAR[S.anledning]); poeng += 2; }
+      else { mangler.push(TAR[S.anledning].replace(/^(Tar|Lager)/, "$1 ikke")); passer = false; }
+    }
+    // Hva. Passer hvis hun lager minst én av tingene.
+    if (S.produkter.size) {
+      const har = [...S.produkter].filter(p => b.produkter.includes(p)), mangel = [...S.produkter].filter(p => !b.produkter.includes(p));
+      const ord = ps => ps.map(p => navn(PRODUKTER.map(x => [x[0], x[3]]), p));
+      if (har.length) { treff.push(`Tilbyr ${liste(ord(har))}`); poeng += har.length; } else passer = false;
+      if (mangel.length) mangler.push(`Tilbyr ikke ${liste(ord(mangel), "eller")}`);
+    }
+    // Hvor. Hente og levere krever at det er nært nok. Posten når hele landet.
+    const nart = d === null || S.avstand === 0 || d <= S.avstand;
+    const maater = S.levering.size ? S.levering : new Set(["hente", "levert", "post"]);
+    let naar = false;
+    const kunPlugg = S.produkter.size > 0 && [...S.produkter].every(p => p === "plugg");
+    if (maater.has("levert") && b.levert && d !== null && d <= b.radius && nart) { treff.push(`Leverer i ${sted.navn}`); naar = true; poeng += 1; }
+    else if (S.levering.has("levert") && d !== null) mangler.push(`Leverer ikke i ${sted.navn}`);
+    if (maater.has("hente") && b.hente && nart) { if (!treff.some(t => t.startsWith("Leverer"))) treff.push("Kan hentes"); naar = true; }
+    else if (S.levering.has("hente") && !nart) mangler.push("For langt å hente");
+    if (maater.has("post") && (b.post === true || (b.post === "plugg" && (kunPlugg || !S.produkter.size)))) { treff.push(b.post === "plugg" ? "Sender plugger med posten" : "Sender med posten"); naar = true; }
+    else if (S.levering.has("post")) mangler.push(b.post === "plugg" ? "Sender bare plugger med posten" : "Sender ikke med posten");
+    if (!naar) passer = false;
+    // Farger og blomster trekker opp, men utelukker ingen.
+    const farger = [...S.farger].filter(f => f !== "sesong");
+    if (farger.length) {
+      const har = farger.filter(f => b.farger.includes(f));
+      if (b.farger.includes("sesong")) treff.push("Farger etter sesongen");
+      else if (har.length) { treff.push(stor(liste(har.map(f => navn(FARGER, f).toLowerCase())))); poeng += har.length; }
+      else mangler.push(`Ikke ${liste(farger.map(f => navn(FARGER, f).toLowerCase()), "eller")}`);
+    }
+    const blomster = [...S.blomster].filter(f => f !== "overrask");
+    if (blomster.length) {
+      const har = blomster.filter(f => b.blomster.includes(f));
+      if (har.length) { treff.push(`Dyrker ${liste(har.map(f => navn(BLOMSTER, f).toLowerCase()))}`); poeng += har.length; }
+      else mangler.push(`Dyrker ikke ${liste(blomster.map(f => navn(BLOMSTER, f).toLowerCase()), "eller")}`);
+    }
+    if (b.usproytet) { treff.push("Uten sprøyting"); if (S.usproytet) poeng += 1; }
+    else if (S.usproytet) { mangler.push("Ikke merket uten sprøyting"); passer = false; }
+    return { b, treff, mangler, passer, poeng, d };
+  };
+
+  // SKJEMAENE. Trinn 1 og filteret lages av de samme listene. Alle feltene har data-felt, og leses og settes av synk().
+  const radio = (felt, verdi, tekst, navnet, ekstra = "") => `<label class="brikke ${ekstra}"><input type="radio" name="${navnet}" value="${verdi}" data-felt="${felt}"><span>${tekst}</span></label>`;
+  const boks = (felt, verdi, innhold, ekstra = "") => `<label class="${ekstra}"><input type="checkbox" value="${verdi}" data-felt="${felt}">${innhold}</label>`;
+  const fargeprove = ([k, t, c], liten) => boks("farger", k, `<span class="prove${k === "sesong" ? " sesong" : ""}" style="--c:${c || "transparent"}"></span><span class="provenavn">${t}</span>`, `fargevalg${liten ? " liten" : ""}`);
+  const blomstvalg = ([k, t, src], liten) => boks("blomster", k, `<span class="blomsthode${src.includes("/gard/") ? " foto" : ""}">${src ? `<img src="${src}" alt="">` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>`}</span><span class="blomstnavn">${t}</span>`, `blomstvalg${liten ? " liten" : ""}`);
+
+  $("onske").innerHTML = `
+    <fieldset class="sporsmal" id="f-anledning" aria-describedby="anledningfeil">
+      <legend><span class="nr">1</span>Hva er anledningen?</legend>
+      <p class="feil" id="anledningfeil"></p>
+      <div class="brikker">${ANLEDNING.map(([k, t]) => radio("anledning", k, t, "anledning")).join("")}</div>
+    </fieldset>
+    <fieldset class="sporsmal">
+      <legend><span class="nr">2</span>Når?</legend>
+      <div class="datorad"><label class="visuelt-skjult" for="dato">Dato</label><input type="date" id="dato" data-felt="dato" class="tekstfelt" min="2026-12-21">
+        <label class="brikke"><input type="checkbox" data-felt="fleksibel"><span>Fleksibel</span></label></div>
+    </fieldset>
+    <fieldset class="sporsmal" aria-describedby="stedfeil">
+      <legend><span class="nr">3</span>Hvor?</legend>
+      <p class="feil" id="stedfeil"></p>
+      <label class="feltnavn" for="sted">Postnummer eller sted</label>
+      <input id="sted" class="tekstfelt" data-felt="sted" autocomplete="postal-code" placeholder="For eksempel 4010 eller Stavanger">
+      <p class="feltnavn" id="leveringnavn">Hvordan får du blomstene?</p>
+      <div class="brikker" role="group" aria-labelledby="leveringnavn">${LEVERING.map(([k, t]) => boks("levering", k, `<span>${t}</span>`, "brikke")).join("")}</div>
+    </fieldset>
+    <fieldset class="sporsmal">
+      <legend><span class="nr">4</span>Hva ønsker du?</legend>
+      <div class="produktkort">${PRODUKTER.map(([k, t, src]) => boks("produkter", k, `<span class="produktbilde"><img src="${src}" alt="" loading="lazy"></span><span class="produktnavn">${t}</span><span class="hake" aria-hidden="true"></span>`, "produkt")).join("")}</div>
+    </fieldset>
+    <fieldset class="sporsmal">
+      <legend><span class="nr">5</span>Hvilke farger?</legend>
+      <div class="farger">${FARGER.map(f => fargeprove(f)).join("")}</div>
+    </fieldset>
+    <fieldset class="sporsmal">
+      <legend><span class="nr">6</span>Hvilke blomster?</legend>
+      <div class="blomster">${BLOMSTER.map(b => blomstvalg(b)).join("")}</div>
+    </fieldset>
+    <fieldset class="sporsmal">
+      <legend><span class="nr">7</span>Omtrent hvor mye vil du bruke?</legend>
+      <div class="brikker">${BUDSJETT.map(t => radio("budsjett", t, t, "budsjett")).join("")}</div>
+    </fieldset>
+    <fieldset class="sporsmal">
+      <legend><span class="nr">8</span>Fortell litt mer</legend>
+      <label class="visuelt-skjult" for="tekst">Fortell litt mer</label>
+      <textarea id="tekst" class="tekstfelt" data-felt="tekst" rows="4" placeholder="Hva ser du for deg? Stil, hvor mange, hvor blomstene skal stå."></textarea>
+      <label class="vedlegg"><input type="file" id="bilder" accept="image/*" multiple><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>Legg ved inspirasjonsbilder</span></label>
+      <ul class="vedlagt" id="vedlagt"></ul>
+    </fieldset>`;
+
+  $("filter").innerHTML = `
+    <div class="filterhode"><h2>Filter</h2><button type="button" class="lenke" id="nullstill">Nullstill</button></div>
+    <fieldset class="fasett"><legend>Anledning</legend>
+      <div class="brikker liten">${bareListe ? radio("anledning", "", "Alle", "f-anledning") : ""}${ANLEDNING.map(([k, t]) => radio("anledning", k, t, "f-anledning")).join("")}</div></fieldset>
+    <fieldset class="fasett"><legend>Hvor</legend>
+      <label class="visuelt-skjult" for="f-sted">Postnummer eller sted</label>
+      <input id="f-sted" class="tekstfelt liten" data-felt="sted" placeholder="Postnummer eller sted">
+      <div class="brikker liten">${LEVERING.map(([k, t]) => boks("levering", k, `<span>${t}</span>`, "brikke")).join("")}</div>
+      <p class="undernavn">Avstand</p>
+      <div class="brikker liten">${AVSTAND.map(([k, t]) => radio("avstand", k, t, "f-avstand")).join("")}</div></fieldset>
+    <fieldset class="fasett"><legend>Hva</legend>
+      <div class="brikker liten">${PRODUKTER.map(([k, t]) => boks("produkter", k, `<span>${t}</span>`, "brikke")).join("")}</div></fieldset>
+    <fieldset class="fasett"><legend>Farger</legend><div class="farger liten">${FARGER.map(f => fargeprove(f, true)).join("")}</div></fieldset>
+    <fieldset class="fasett"><legend>Blomster</legend><div class="brikker liten">${BLOMSTER.map(b => blomstvalg(b, true)).join("")}</div></fieldset>
+    <fieldset class="fasett"><legend class="visuelt-skjult">Dyrking</legend>
+      <label class="bryterrad"><input type="checkbox" data-felt="usproytet"><span class="spor" aria-hidden="true"></span><span>Uten sprøyting</span></label></fieldset>`;
+
+  // Leser et felt inn i tilstanden. «Bare sesongen» og «Overrask meg» står alene.
+  const les = inp => {
+    const f = inp.dataset.felt;
+    if (S[f] instanceof Set) {
+      const alene = { farger: "sesong", blomster: "overrask" }[f];
+      if (inp.checked) {
+        if (alene && inp.value === alene) S[f].clear();
+        else if (alene) S[f].delete(alene);
+        S[f].add(inp.value);
+      } else S[f].delete(inp.value);
+    } else if (inp.type === "checkbox") S[f] = inp.checked;
+    else if (f === "avstand") S[f] = +inp.value;
+    else S[f] = inp.value;
+  };
+  const synk = rot => rot.querySelectorAll("[data-felt]").forEach(inp => {
+    const v = S[inp.dataset.felt];
+    if (v instanceof Set) inp.checked = v.has(inp.value);
+    else if (inp.type === "checkbox") inp.checked = !!v;
+    else if (inp.type === "radio") inp.checked = String(v) === inp.value;
+    else if (document.activeElement !== inp) inp.value = v;
+  });
+  const vedEndring = e => {
+    const inp = e.target.closest("[data-felt]");
+    if (!inp) return;
+    les(inp);
+    synk(e.currentTarget);
+    if (inp.dataset.felt === "fleksibel") $("dato").disabled = S.fleksibel;
+    if (e.currentTarget.id === "filter") tegnBonder();
+    else ryddFeil();
+  };
+  ["onske", "filter"].forEach(id => { $(id).addEventListener("change", vedEndring); $(id).addEventListener("input", e => { if (e.target.matches(".tekstfelt")) vedEndring(e); }); });
+  $("nullstill").addEventListener("click", () => {
+    // Anledningen og stedet står igjen i en forespørsel. De må være med.
+    Object.assign(S, { anledning: bareListe ? "" : S.anledning, levering: new Set(), avstand: 0, produkter: new Set(), farger: new Set(), blomster: new Set(), usproytet: false });
+    synk($("filter")); tegnBonder();
+  });
+
+  // Vedlagte bilder vises som små ruter.
+  $("bilder").addEventListener("change", e => {
+    S.bilder = [...e.target.files];
+    $("vedlagt").innerHTML = S.bilder.map(f => `<li><img src="${URL.createObjectURL(f)}" alt="">${f.name}</li>`).join("");
+  });
+
+  // BØNDENE i trinn 2.
+  const kort = (v, utenValg) => {
+    const b = v.b, valgt = S.valgt.has(b.id), fullt = S.valgt.size >= 5 && !valgt;
+    return `<li class="bondekort${valgt ? " valgt" : ""}">
+      <span class="bondebilde"><img src="${b.bilde}" alt="" loading="lazy" style="object-position:${b.fokus}"></span>
+      <div class="bondetekst">
+        <h3>${b.navn}</h3>
+        <p class="hvemhvor">${b.hvem}, ${b.tittel[0].toLowerCase() + b.tittel.slice(1)} · ${b.sted}${v.d !== null ? ` · <b>${visKm(v.d)}</b>` : ""}</p>
+        ${v.treff.length ? `<ul class="lapper">${v.treff.map(t => `<li>${t}</li>`).join("")}</ul>` : ""}
+        ${v.mangler.length ? `<ul class="lapper ikke">${v.mangler.map(t => `<li>${t}</li>`).join("")}</ul>` : ""}
+        <p class="svartid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Svarer vanligvis innen ${b.svar}${b.side ? ` · <a class="lenke" href="${b.side}">Se siden</a>` : ` · <a class="lenke" href="#">Se siden</a>`}</p>
+      </div>
+      ${utenValg ? "" : `<label class="sendtil"><input type="checkbox" value="${b.id}" ${valgt ? "checked" : ""} ${fullt ? "disabled" : ""}><span class="boks" aria-hidden="true"></span><span>Send til <span class="visuelt-skjult">${b.navn}</span></span></label>`}
+    </li>`;
+  };
+  const aktiveFilter = () => [S.anledning, S.levering.size, S.produkter.size, S.farger.size, S.blomster.size, S.usproytet].filter(Boolean).length;
+  const tegnBonder = () => {
+    const alle = BONDER.map(vurder).sort((a, b) => b.poeng - a.poeng || (a.d ?? 1e9) - (b.d ?? 1e9) || a.b.navn.localeCompare(b.b.navn, "nb"));
+    const ja = alle.filter(v => v.passer), nei = alle.filter(v => !v.passer);
+    $("passer").innerHTML = ja.map(v => kort(v, bareListe)).join("") || `<li class="ingentreff">Ingen bønder passer med alt du har valgt. Prøv å ta bort et valg i filteret, eller se under «Andre bønder».</li>`;
+    $("passerikke").innerHTML = nei.map(v => kort(v, bareListe)).join("");
+    $("andre").hidden = !nei.length;
+    $("andretekst").textContent = `Andre bønder (${nei.length})`;
+    const ord = ja.length === 1 ? "bonde" : "bønder";
+    $("antall").innerHTML = `<b>${ja.length} ${bareListe && !aktiveFilter() ? ord : ord + " passer"}</b>${S.sted ? ` nær ${finnSted(S.sted).navn}` : ""}`;
+    $("visbonder").textContent = `Vis ${ja.length} ${ja.length === 1 ? "bonde" : "bønder"}`;
+    const aktive = aktiveFilter();
+    $("filtertall").textContent = aktive ? ` (${aktive})` : "";
+    tegnValgt();
+  };
+  // Avkrysningen. Høyst fem.
+  document.querySelector(".treff").addEventListener("change", e => {
+    const inp = e.target.closest(".sendtil input");
+    if (!inp) return;
+    inp.checked ? S.valgt.add(inp.value) : S.valgt.delete(inp.value);
+    const fokus = inp.value;
+    tegnBonder();
+    document.querySelector(`.sendtil input[value="${fokus}"]`)?.focus();
+  });
+  const tegnValgt = () => {
+    const n = S.valgt.size;
+    $("valgttall").innerHTML = `<b>${n} av 5</b> valgt${n === 5 ? ". Du kan ikke velge flere." : ""}`;
+    $("smaabilder").innerHTML = BONDER.filter(b => S.valgt.has(b.id)).map(b => `<img src="${b.bilde}" alt="" style="object-position:${b.fokus}">`).join("");
+    $("til3").disabled = n === 0;
+  };
+
+  // TRINN 3: sammendraget og de valgte.
+  const tegnOversikt = () => {
+    const rader = [
+      ["Anledning", navn(ANLEDNING, S.anledning)],
+      ["Når", S.fleksibel ? "Fleksibel" : S.dato ? new Date(S.dato).toLocaleDateString("nb-NO", { day: "numeric", month: "long", year: "numeric" }) : ""],
+      ["Hvor", [S.sted && finnSted(S.sted).navn, [...S.levering].map(l => navn(LEVERING, l).toLowerCase()).join(", ")].filter(Boolean).join(", ")],
+      ["Hva", [...S.produkter].map(p => navn(PRODUKTER, p)).join(", ")],
+      ["Farger", [...S.farger].map(f => navn(FARGER, f)).join(", ")],
+      ["Blomster", [...S.blomster].map(f => navn(BLOMSTER, f)).join(", ")],
+      ["Budsjett", S.budsjett],
+      ["Fortell mer", S.tekst],
+      ["Bilder", S.bilder.length ? `${S.bilder.length} vedlagt` : ""],
+    ].filter(r => r[1]);
+    $("sammendrag").innerHTML = rader.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+    const valgte = BONDER.filter(b => S.valgt.has(b.id));
+    $("valgteliste").innerHTML = valgte.map(b => `<li><img src="${b.bilde}" alt="" style="object-position:${b.fokus}"><span><b>${b.navn}</b>${b.hvem}, ${b.sted}</span><button type="button" class="fjern" data-fjern="${b.id}">Fjern<span class="visuelt-skjult"> ${b.navn}</span></button></li>`).join("");
+    $("ingenvalgt").hidden = valgte.length > 0;
+    $("send").textContent = valgte.length ? `Send til ${valgte.length} ${valgte.length === 1 ? "bonde" : "bønder"}` : "Velg minst én bonde";
+    $("send").disabled = !valgte.length;
+  };
+  $("valgteliste").addEventListener("click", e => {
+    const k = e.target.closest("[data-fjern]");
+    if (!k) return;
+    S.valgt.delete(k.dataset.fjern);
+    tegnOversikt();
+    ($("valgteliste").querySelector("button") || $("t3tittel")).focus();
+  });
+
+  // SENDINGEN: navn og e-post må fylles ut.
+  $("kontakt").addEventListener("submit", e => {
+    e.preventDefault();
+    const n = $("navn"), ep = $("epost");
+    const feil = [[n, "navnfeil", n.value.trim() ? "" : "Skriv navnet ditt."], [ep, "epostfeil", !ep.value.trim() ? "Skriv e-postadressen din." : ep.validity.valid ? "" : "Det ser ikke ut som en e-postadresse."]];
+    feil.forEach(([inp, id, t]) => { $(id).textContent = t; t ? inp.setAttribute("aria-invalid", "true") : inp.removeAttribute("aria-invalid"); });
+    const forste = feil.find(f => f[2]);
+    if (forste) return forste[0].focus();
+    const valgte = BONDER.filter(b => S.valgt.has(b.id));
+    $("sendtlinje").textContent = `Ønsket ditt er sendt til ${valgte.length} ${valgte.length === 1 ? "bonde" : "bønder"}. Du trenger ikke gjøre noe mer nå.`;
+    $("sendtnavn").textContent = `${liste(valgte.map(b => b.navn))} har fått forespørselen på e-post, med alt du skrev.`;
+    $("sendtepost").textContent = ep.value.trim();
+    $("sendeside").hidden = true;
+    $("kvittering").hidden = false;
+    // Sendt: alle trinnene er gjort, og fremdriften kan ikke lenger trykkes.
+    document.documentElement.classList.add("sendt");
+    document.querySelectorAll("#fremdrift li").forEach(li => { li.classList.add("ferdig"); li.removeAttribute("aria-current"); li.querySelector("button").disabled = true; });
+    scrollTo(0, 0);
+    $("sendttittel").focus({ preventScroll: true });
+  });
+
+  // TRINNENE. Trinn 1 krever anledning og sted.
+  const ryddFeil = () => {
+    if (S.anledning) $("anledningfeil").textContent = "";
+    if (S.sted.trim()) { $("stedfeil").textContent = ""; $("sted").removeAttribute("aria-invalid"); }
+    if (S.anledning && S.sted.trim()) $("feil1").textContent = "";
+  };
+  const sjekk1 = () => {
+    $("anledningfeil").textContent = S.anledning ? "" : "Velg en anledning.";
+    $("stedfeil").textContent = S.sted.trim() ? "" : "Skriv postnummer eller sted.";
+    $("sted").toggleAttribute("aria-invalid", !S.sted.trim());
+    if (S.anledning && S.sted.trim()) return true;
+    $("feil1").textContent = "Fyll ut anledning og sted for å gå videre.";
+    (S.anledning ? $("sted") : $("onske").querySelector('[data-felt="anledning"]')).focus();
+    return false;
+  };
+  const filterplass = $("filterplass"), skjema = $("filter");
+  const gaa = (n, fokus = true) => {
+    // Mangler anledning eller sted, går hun tilbake til trinn 1, og feilen vises der.
+    const mangler = n > 1 && !bareListe && !(S.anledning && S.sted.trim());
+    if (mangler) { n = 1; fokus = false; }
+    if (n === 3 && !S.valgt.size) n = 2;
+    S.trinn = n;
+    [1, 2, 3].forEach(i => $("trinn" + i).hidden = i !== n);
+    document.querySelectorAll("#fremdrift li").forEach(li => {
+      const i = +li.dataset.trinn;
+      li.classList.toggle("ferdig", i < n);
+      li.querySelector("button").disabled = i > n;
+      i === n ? li.setAttribute("aria-current", "step") : li.removeAttribute("aria-current");
+    });
+    $("stripe").hidden = n !== 2 || bareListe;
+    if (n === 1) { synk($("onske")); $("dato").disabled = S.fleksibel; }
+    if (n === 2) { synk(skjema); tegnBonder(); }
+    if (n === 3) tegnOversikt();
+    if (fokus) { scrollTo(0, 0); $("t" + n + "tittel").focus({ preventScroll: true }); }
+    if (mangler) sjekk1();
+  };
+  $("til2").addEventListener("click", () => gaa(2));
+  $("til3").addEventListener("click", () => gaa(3));
+  document.addEventListener("click", e => { const k = e.target.closest("[data-gaa]"); if (k) gaa(+k.dataset.gaa); });
+  document.querySelectorAll("#fremdrift button").forEach(k => k.addEventListener("click", () => gaa(+k.closest("li").dataset.trinn)));
+
+  // FILTERET PÅ MOBIL: knappen åpner et ark. Skjemaet flyttes dit, og tilbake når arket lukkes.
+  const ark = $("ark");
+  $("filterknapp").addEventListener("click", () => { $("arkinni").append(skjema); ark.showModal(); });
+  ark.addEventListener("click", e => { if (e.target === ark || e.target.closest("[data-steng]")) ark.close(); });
+  ark.addEventListener("close", () => { filterplass.append(skjema); $("filterknapp").focus(); });
+
+  // BARE SE BØNDENE (?bonder): samme liste, uten forespørsel. Blir /bonde, «Alle bøndene».
+  if (bareListe) {
+    document.documentElement.classList.add("bareliste");
+    S.avstand = 0;
+    $("t2tittel").textContent = "Alle bøndene";
+    $("t2linje").innerHTML = `Bøndene i Blomsterkollektivet, og hva de tilbyr. Vil du ha noe laget? <a class="lenke" href="foresporsel.html">Send en forespørsel</a>`;
+    $("navbonder").setAttribute("aria-current", "page");
+    document.title = "Alle bøndene — Blomsterkollektivet";
+  }
+  if (q.get("trinn") === "3") BONDER.map(vurder).filter(v => v.passer).sort((a, b) => b.poeng - a.poeng).slice(0, 3).forEach(v => S.valgt.add(v.b.id));
+  gaa(bareListe ? 2 : Math.min(+(q.get("trinn") || 1), 3), false);
+}
+</script>
+</body>
+</html>

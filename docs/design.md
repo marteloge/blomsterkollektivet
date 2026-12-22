@@ -667,6 +667,212 @@ Ikke gjort:
 - **`hei@blomsterkollektivet.no` står nederst** og er ikke opprettet.
 - **Setningen om hva adressen brukes til** er ikke lest av noen som kan personvern.
 
+## Bondens side
+
+2026-12-20. Marte vil at bøndene markedsfører droppene sine selv, og at hver bonde har en åpen side med det hun dyrker, droppene og hendelsene. «Det må se smashing ut!» Adressene står i [sidekart.md](sidekart.md).
+
+Skissen er `design/blaatrykk/bonde.html`, med eget stilark `bonde.css` oppå `blaatrykk.css`. Se den på `http://127.0.0.1:4174/blaatrykk/bonde.html`.
+
+Ingen blå tegninger på bondens side (Marte 2026-12-20). Siden er hennes, så det er bildene hennes som pynter.
+
+Siden er bondens egen (Marte 2026-12-20, tredje utgave). Den har ingen topp med Blomsterkollektivet og ingen brødsmuler. Kollektivet står i én linje nederst: «Siden og butikken er en del av Blomsterkollektivet», med «Lag din egen side». Under navnet står tittelen hun har valgt selv («Urban blomsterbonde», ikke alle er blomsterbønder) og stedet. Begge fylles ut i Toppen i admin.
+
+![Toppen på bondens side](bilder/skisse-bondeside.png)
+
+| Del | Hva | Hvorfor |
+|---|---|---|
+| Toppen | Navnet stort, tittelen og stedet under, ingressen, knappene «Se åpent dropp», «Følg» og «Del», og Instagram og «Neste: siste dag å bestille Scoop, 31. januar». Tre oppsett, se under | Bildene er hennes. Oppsettet velger hun etter bildene hun har |
+| Høydepunkter | Runde snarveier rett under toppen, som på Instagram: Scoop (åpent), Sommerblomster (snart), Det skjer (et kalenderblad med datoen for det neste), Gården, Buketter, Kurs, Plugger, Marked, Besøk (grønn ring når noe er åpent nå) og Blomstene. Et dropp går til droppet, et album åpner bildene i serie | Marte 2026-12-20: snarveier til alt bonden har, oppe, og noe som ser kult ut. Bøndene kjenner formen fra Instagram |
+| Snarveier | Tilbud, Bilder, Det skjer, Dropp, Blomstene, Sesongen, Om gården, Besøk, Spørsmål, og Del. Står fast øverst med navnet når toppen er rullet forbi | Siden er lang. På mobil ruller raden til den delen man er i |
+| Hos Blomster i Byen | Det hun tilbyr, som en meny i to spalter: pluggplanter, buketter, kurs, selvplukk, marked og åpen hage. Rundt bilde, navnet stort, én linje, og en lapp med det som gjelder nå («Scoop er åpent», «Neste 13. mars», «Fra 1. juni», «Åpent nå») | Marte 2026-12-20: fakta om hva de tilbyr. Lappene regnes ut av hendelsene og åpningstidene, så de aldri blir stående gamle |
+| Fra gården | Bondens egne bilder i en stripe som ruller sidelengs: gården, buketter, kurs, plugger og marked, med album og en kort tekst under hvert. Piler på bred skjerm | Marte 2026-12-20: mer bilder fra bonden, tidlig på siden, som en bildeserie |
+| Det som skjer | Dropp, kurs og dager i hagen i én liste etter dato. Det neste står stort i et burgunder kort til venstre, med datoen som på et kalenderblad og «Om 42 dager», og blir stående mens man ruller lista. Lista er gruppert etter måned, med fem først og «Vis hele året». Filter: Alt, Dropp, Kurs, Besøk. Hver rad kan legges i kalenderen, og «Legg alt i kalenderen» gir hele året | Marte 2026-12-20: en kalender eller liste med det neste som skjer, enten det er kurs eller dropp. Erstatter «Kom innom» |
+| Dropp | Det åpne som på forsiden, men med «Åpent for bestilling» i stedet for bonden. Under: kommende, og tidligere dropp som «Sendt mai 2026 · Utsolgt» | Tidligere dropp viser at hun leverer, og siden beholder innholdet |
+| Det som vokser her | Blomsterhodene på bordet, med navn og latinsk navn som på en herbarielapp, og «I Scoop nå» på dem som er i et åpent dropp. Filter øverst. Hvert hode går til sorten i plantebiblioteket | Hodene er det Marte har likt best hele veien |
+| Sesongen | Én rad per slekt og en strek over månedene den blomstrer, i blomstens egen farge. En stiplet strek der pluggene sendes. Strekene tegnes ut når man ruller dit | Viser hele veien fra brett til bukett. På mobil står hele året på én skjerm, med månedene som én bokstav |
+| Om gården | To bilder lagt over hverandre, et sitat og tre avsnitt om hagen, hvordan hun dyrker og hvorfor sortene i droppene er prøvd. Under: «I korte trekk» med seks fakta: bonde, hagen, siden, dyrker, slik, sender | Marte 2026-12-20: tekst om gården. Faktaene er felt hun fyller ut, så de står likt hos alle og kan leses av søkemotorer og KI-tjenester |
+| Besøk gården | «Åpent nå» eller «Stengt nå» stort, og når det åpner neste gang («Standen på torget åpner lørdag 1. mai kl. 9»). Et bilde fra boden, stedet og Veibeskrivelse. Til høyre: åpningstidene per sted (boden, selvplukk, torget), med dager, klokkeslett, sesong og en liten årsstrek med månedene det er åpent | Marte 2026-12-20: åpningstider. Sesongen gjentar seg hvert år, så bonden fyller den ut én gang |
+| Ta kontakt | Svartid, Instagram og telefon til venstre. Til høyre et skjema: hva det gjelder (bryllup og fest, kurs for en gruppe, et dropp, noe annet), navn, e-post og melding. Skjemaet går gjennom oss til bondens e-post, med kundens adresse som svaradresse, så hun ikke må vise sin egen. E-post og telefon vises bare om hun slår dem på | Marte 2026-12-20: en egen del bonden kan slå av |
+| Spørsmål og svar | Sju spørsmål som åpnes, også når man kan komme på besøk og hvor kursene er. Svarene lages av opplysningene om henne, droppene og åpningstidene | For kunden, og for søkemotorer og KI-tjenester |
+| Følg og del | Følg med e-post. Del med QR-kode og lenken | De to tingene hun vil at besøkende skal gjøre |
+| Selger | Foretak, org.nr., sted, e-post, lite og nederst | Kunden handler av bonden |
+| Bunnen | Bondens navn, og én linje om Blomsterkollektivet med «Lag din egen side» | Siden er hennes. Kollektivet står bare her |
+
+**Toppen har tre oppsett** (Marte 2026-12-20). Siden foreslår det som passer bildet hun laster opp, og hun kan bytte:
+
+| Oppsett | Når | Hva |
+|---|---|---|
+| Bue | Hun har et godt portrett | Portrettet i en bue til høyre, et bilde lagt skrått inntil, og stempelet med initialene |
+| Bredt bilde | Hun har et bredt bilde av hagen eller åkeren | Bildet over hele bredden, og teksten på et kort som går opp i bildet, med et lite rundt portrett |
+| Logo | Hun har en logo | Logoen stort i midten, alt midtstilt, og tre bilder under. Uten logo står initialene |
+
+![Oppsettet Bredt bilde, med fargene Skog og skriften Myk](bilder/skisse-bondeside-bredt.png)
+
+![Oppsettet Logo, med fargene Lyng og skriften Lett](bilder/skisse-bondeside-logo.png)
+
+**Farger og skrift.** Fargene er en palett med fem felt: bakgrunn, kort og felt, overskrifter, knapper og tekst (`--bunn`, `--kort`, `--tittelfarge`, `--knapp`, `--blekk`). Hun kan sette hvert felt selv. Åtte ferdige forslag fyller ut feltene: Burgunder, Rosa, Hvit, Beige, Skog, Hav, Solsikke og Lyng. Det er Marte sitt valg 2026-12-20, og det erstatter de fem faste temaene. Egne farger står rett på `<body>` med `data-tema="egen"`. Fire skriftpar for overskriftene (Klassisk med Gloock, Myk med Fraunces, Lett med Instrument Serif, Moderne med Bricolage Grotesque). Brødteksten er Manrope i alle. I skissen: `bonde.html?topp=bredt&tema=beige&skrift=myk`.
+
+**Hva kundene sier** (Marte 2026-12-20) står mellom Besøk og Ta kontakt. Snittet med fordelingen til høyre, og filteret Alle, Sorter, Marte, Kurs og Hendelser. Hver omtale har stjerner, et merke for hva den gjelder (sorten med hodet), teksten, bildene, fornavn og sted, kjøpet den kommer fra, og svaret fra bonden. Fire står først, og «Vis flere» viser resten. Linjen over sier at bare de som har handlet, får spørsmål, og at bonden ikke kan skjule dem. Omtalene er også i de strukturerte dataene (`aggregateRating` og `review`). Antallet følgere står ikke på siden, bare i admin. Se [vurderinger.md](vurderinger.md).
+
+![Hva kundene sier](bilder/skisse-bondeside-omtaler.png)
+
+![Ta kontakt](bilder/skisse-bondeside-kontakt.png)
+
+![Bredt bilde på mobil](bilder/skisse-bondeside-mobil-bredt.png)
+
+![Hos Blomster i Byen](bilder/skisse-bondeside-tilbud.png)
+
+![Det som skjer](bilder/skisse-bondeside-skjer.png)
+
+![Om gården, i korte trekk](bilder/skisse-bondeside-om.png)
+
+![Besøk gården](bilder/skisse-bondeside-besok.png)
+
+![Høydepunktene og bildene](bilder/skisse-bondeside-bilder.png)
+
+**Serien.** Et trykk på et album eller et bilde åpner bildene over hele skjermen, som en historie på Instagram: en strek per bilde øverst, bondens navn og albumet, og teksten nederst. Den går videre etter fem sekunder, og til neste album når et album er ferdig. Trykk til høyre for neste, til venstre for forrige, hold inne for å stoppe. Piltastene og Escape virker. Ringen rundt et album er farget til man har sett det, og dempet etterpå (huskes til fanen lukkes). Med «mindre bevegelse» går den ikke videre av seg selv.
+
+![Serien](bilder/skisse-bondeside-historie.png)
+
+![Sesongen](bilder/skisse-bondeside-sesong.png)
+
+**Del-boksen** viser lenken med «Kopier», nettleserens egen deling der den finnes (mobil), QR-koden til nedlasting, og delingskortet slik det ser ut i en melding: bildet hennes, navnet og «Åpent dropp: Scoop». Kortet er forslaget til delingsbildet (`og:image`).
+
+![Del-boksen](bilder/skisse-bondeside-del.png)
+
+**På mobil** står bildet over teksten, og en mørk stripe nederst peker til det åpne droppet når toppen er rullet forbi. Den skjules mens droppkortet er i bildet og helt nederst.
+
+![Mobil](bilder/skisse-bondeside-mobil.png)
+
+På mobil ruller høydepunktene sidelengs ut til kanten, under knappene, og serien fyller hele skjermen.
+
+![Høydepunktene på mobil](bilder/skisse-bondeside-mobil-hoydepunkter.png)
+
+På mobil står det neste over lista, og raden får knappene under seg. I besøkskortet står statusen øverst og tidene under, ett sted om gangen.
+
+![Besøk på mobil](bilder/skisse-bondeside-mobil-besok.png)
+
+**Kalenderen.** Kalenderknappen gir en `.ics`-fil med tidspunkt i Europe/Oslo. Selvplukk, boden og torget gjentas hver uke eller hver dag til sesongen er slutt, så de står riktig i kalenderen med én fil. I butikken bør det bli en adresse man kan abonnere på, `/bonde/<bonde>/kalender.ics`, så nye kurs kommer inn av seg selv.
+
+Mine valg: buen, stempelet, at sesongen har blomstenes egne farger, den mørke stripen på mobil, grønn prikk for det som er åpent, høydepunktene som runde snarveier i stedet for fire tall (de sto der i første utgave), serien som historie, det neste i et burgunder kort, tilbudene som en meny, og at den nøyaktige adressen bare står i bekreftelsen etter påmelding, fordi hagen er hjemmet hennes.
+
+Funnet på for å vise designet: hvilke blomster Marte dyrker og når de blomstrer, «Sommerblomster» og det tidligere droppet, hendelsene og datoene deres, åpningstidene, tilbudene, sitatet, teksten om gården og faktaene (400 m², Storhaug, 2021), org.nr. og e-post. Bildene fra gården er fra Unsplash og står for bondens egne, se `design/assets/KILDER.md`. Albumene og bildetekstene er funnet på. Instagram-navnet `@blomsteribyen` er ikke bekreftet. Et svart merke sier at det er en skisse.
+
+Sjekket i Chromium på 1440 × 900 og 390 × 844 (mobil): ingen rulling sidelengs, ingen brutte bilder, ingen tegninger igjen, filteret i «Det som vokser her» viser riktige blomster, Del-boksen åpner og lukker med Escape, og den markerte snarveien rulles inn i raden på mobil. Med «mindre bevegelse» er alt synlig uten inntoning. Serien: Plugger gikk videre til Marked etter fem sekunder og lukket seg etter Marked, høyre piltast blar, Escape lukker, og ringene ble dempet for de albumene som var sett. Pilen ved stripa ruller den. «Det som skjer»: filteret Kurs viser de tre kursene, «Vis hele året» viser alle ni under det neste, «Kurs» i tilbudene velger filteret Kurs, og kalenderfila for «Fra plugg til bukett» har riktig tid og sted. Åpningstidene med klokka satt til lørdag 3. juli 2027 kl. 11: «Åpent nå», med alle tre stedene og når de stenger, grønn ring på Besøk, og «Åpent nå» på buketter, selvplukk og marked. Onsdag 2. juni 2027 kl. 22.30: «Boden åpner torsdag 3. juni kl. 8». Ikke sjekket i Safari eller på en ekte telefon.
+
+Bygget 2026-12-21 i butikken på `/bonde/<bonde>` (før `/bonder/<bonde>`, som sendes videre), med innholdet fra «Siden din» i admin. Kalenderen er `/bonde/<bonde>/kalender.ics`. Droppet ligger fortsatt på `/dropp/<dropp>`, ikke under bonden. Se [sidekart.md](sidekart.md).
+
+## Følge og varsler
+
+2026-12-20. Reglene, modellen og e-postene står i [folg-og-varsler.md](folg-og-varsler.md). Skissene:
+
+| Skisse | Hva |
+|---|---|
+| `bonde.html` | «Følg» i toppen åpner en boks: tre valg (dropp åpner, fristen nærmer seg, kurs og dager i hagen), e-postadressen, og en tom boks for nyhetsbrevet. Etterpå: «Du følger Blomster i Byen», og en velkomst-e-post. Ingen bekreftelse (Marte 2026-12-20). Skjemaet nederst gjør det samme. Med `?innlogget` følger knappen med ett trykk og blir «Følger», med en meny: «Velg hva du får» og «Slutt å følge» |
+| `folg.html` | Toppen på `/blomst/skabiosa` med «Følg skabiosa», og «Følg» ved hver sort. Samme boks, og etterpå «Du følger skabiosa». Under: de fem e-postene i en ramme som et e-postprogram, med når og til hvem ved siden av |
+| `konto-varsler.html` | `/konto/varsler`: adressen og «Stopp all e-post», bøndene med tre brytere og «Slutt å følge» (med «Angre»), plantene, nyhetsbrevet med jobb eller hobby, og hvor ofte. Alt lagres med en gang. `?fra=epost` er samme side åpnet fra en e-post, uten innlogging. `?tom` er hvordan den ser ut før man følger noe. «Ta en pause» (1 uke, 30 dager, 3 måneder) står under «Stopp all e-post» |
+| `varsler-av.html` | Siden etter avmelding med ett trykk: «Du får ikke flere e-poster om Blomster i Byen» med «Angre», så «Vil du heller …» (bare nye dropp, samlet én gang i uka, pause i 30 dager), «Meld av alt fra Blomsterkollektivet», og et valgfritt «Hvorfor?». `?type=frist`, `plante` og `nyhetsbrev` gir tilpassede valg |
+
+![Følg på bondens side](bilder/skisse-folg-bonde.png)
+
+![Følger og varsler](bilder/skisse-varsler.png)
+
+![Følge en plante](bilder/skisse-folg-plante.png)
+
+![E-posten når et dropp åpner](bilder/skisse-epost-dropp.png)
+
+![Etter avmelding](bilder/skisse-varsler-av.png)
+
+Valg i skissene: velkomst-e-posten har «Var det ikke deg? Meld av med ett trykk» midt i teksten, ikke bare nederst, fordi det er den som rydder opp når noen har skrevet inn en annens adresse. Plantevarselet melder av planten, ikke bonden. Er «Stopp all e-post» på, er resten dempet og låst til den slås av igjen.
+
+## Siden din i admin
+
+2026-12-20. Marte: alt på bondens side skal være deler bonden kan redigere, hun skal velge hva som vises, og kanskje rekkefølgen. Skissen er `design/blaatrykk/bakrommet-siden.html` (`/admin/siden`), i fargene fra admin i butikken.
+
+Bygget 2026-12-21 på `/admin/siden` (`apps/storefront/src/modules/bk/siden`). Valg tatt: toppen, omtalene, «Følg» og «Selger» kan ikke skjules, fargene må være fargekoder, og Pro-delen er Sesongen, som i skissen. Uten Pro vises egne farger som nærmeste fargeforslag, og fargene slettes ikke. Tilbudene er åtte faste typer (pluggplanter, buketter, kurs, selvplukk, marked, åpen hage, bryllup og fest, og gårdsbutikk) som hun slår av og på.
+
+![Siden din](bilder/skisse-bakrommet-siden.png)
+
+- **Delene til venstre, siden til høyre.** Til høyre står bondens side slik kundene ser den, på datamaskin eller mobil. Den endrer seg mens hun skriver, før hun lagrer.
+- **Én rad per del**, i samme rekkefølge som på siden, med hva den har («6 tilbud», «10 hendelser, neste 31. januar», «Fylles ut av droppene dine») og en bryter for vis eller skjul. En del uten innhold sier «Tom: vises ikke før du fyller ut».
+- **Rekkefølgen** (Martes valg): Toppen står alltid først, og «Følg og del» og «Selger» alltid sist, med en lås og grunnen. Alt imellom kan dras, eller flyttes med «Flytt opp» og «Flytt ned» i menyen og med piltastene. «Tilbakestill rekkefølgen» gir standarden tilbake.
+- **Lagring** (Martes valg): endringer i en del er ute på siden når hun trykker «Lagre». Til da står «Ikke lagret» på raden. Å skjule eller flytte en del lagres med en gang, med «Angre».
+- **Hver del har sitt eget skjema:** Toppen (ingressen, bildene med utsnitt, stempelet, lenkene og hvilke snarveier som vises), tilbudene (faste valg hun slår på, med én linje og et bilde), bildene (album, tekst, utsnitt, rekkefølge), det som skjer (hendelsene hennes, med datoene fra droppene grået ut), droppene og sesongen (fylles ut av seg selv), det som vokser her (sorter fra biblioteket), om gården (sitat, tekst, bilder og faktaene), besøk (stedene, dagene, tidene og sesongen, og om hele adressen skal vises), og spørsmål og svar (de som lages av seg selv, og hennes egne).
+- **Utseende** er et eget kort over listen, ikke en del av siden. Det åpner «Farger og skrift»: først de åtte fargeforslagene, så «Fargene dine» med fem felt, hver med fargevelger og fargekode, og så de fire skriftparene. Et forslag fyller ut feltene. Endrer hun ett felt, står det «Endret av deg», og kortet i listen viser «Egne farger». Forhåndsvisningen bytter mens hun drar i fargevelgeren, og det er ute når hun lagrer.
+- **Egne farger er Pro** (Marte 2026-12-20). Uten Pro kan hun velge forslagene, men feltene er låst med «Lås opp med Pro».
+- **Fargene sjekkes ikke.** De er hennes valg (Marte 2026-12-20: «vi skal ikke legge oss opp i dette»).
+- **Pro.** Linjen «Du har Gratis. Se hva Pro gir» står under adressen. Det som er Pro, har et gyllent merke. En låst del står med «Lås opp» i stedet for bryteren, og vises ikke på siden. Et trykk åpner «Oppgrader til Pro» med det som er med, prisen og «Prøv Pro gratis ut sesongen». I skissen er Sesongen låst som et eksempel, og `?pro` viser admin med Pro.
+- **Hva kundene sier** står i listen med «Vises alltid» og en meny for å flytte, men uten bryter, så omtalene ikke kan skjules. Redigeringen viser snittet og lenken til Vurderinger. Se [vurderinger.md](vurderinger.md).
+
+![Pro i listen](bilder/skisse-bakrommet-pro-liste.png)
+
+![Oppgrader til Pro](bilder/skisse-bakrommet-pro-boks.png)
+
+![Fargene dine](bilder/skisse-bakrommet-farger.png)
+
+![Egne farger uten Pro](bilder/skisse-bakrommet-farger-gratis.png)
+
+- **Toppen** begynner med «Oppsett» (Bue, Bredt bilde, Logo, tegnet i miniatyr), og feltene for bildene følger oppsettet. Laster hun opp et liggende bilde, spør siden: «Bildet er bredt. Vil du bruke oppsettet Bredt bilde?» Under står «Tittel» (med forslag: Blomsterbonde, Urban blomsterbonde, Snittblomstdyrker, Florist og dyrker, Gartneri) og «Sted», og linjen hun får i søkeresultater.
+- **Ta kontakt** er en del i listen som kan flyttes og skjules: ingressen, emnene (og egne), om e-post og telefon vises, og svartiden.
+- **«Mer du kan tilby»** står under listen (Marte 2026-12-20): det som ikke finnes ennå, tydelig merket «Kommer». Selvplukk med bestilling, kurs med påmelding, åpen hage, buketter for salg, og blomster til butikker. Kortene er stiplet og dempet, uten bryter og håndtak, så de ikke kan forveksles med delene hun redigerer. «Jeg vil ha dette» viser hvor mange bønder som vil ha det samme (tallene er funnet på), og gir oss en rekkefølge. Der funksjonene hører hjemme, står de også som «Kommer»: «Påmelding her» i en ny hendelse, og «Bestilling på siden din» ved selvplukk, kurs, buketter og åpen hage i tilbudene.
+- **«128 følger deg»** står øverst, uten adressene. Se [folg-og-varsler.md](folg-og-varsler.md), «Det bonden ser».
+- **På mobil** er listen hele siden. En del åpnes over hele skjermen med «Tilbake», og «Forhåndsvis» viser siden.
+
+![Det som skjer i redigeringen](bilder/skisse-bakrommet-redigere.png)
+
+![Siden din på mobil](bilder/skisse-bakrommet-mobil.png)
+
+![Farger og skrift](bilder/skisse-bakrommet-utseende.png)
+
+![Mer du kan tilby, merket «Kommer»](bilder/skisse-bakrommet-kommer.png)
+
+Kjente grenser i skissen: en ny hendelse kan havne under feil måned i forhåndsvisningen, sesongstreken viser ikke hull mellom månedene, og utsnittet settes på et lite bilde, så det er nesten, men ikke helt nøyaktig. Hele adressen («Blomstergata 1») er funnet på.
+
+Sjekket i Chromium på 1440 × 900 og 390 × 844 av agenten som laget redigeringen: ingen rulling sidelengs og ingen brutte bilder i noen av delene. Skjult «Fra gården» forsvinner fra siden og fra snarveiene. Flyttet «Det som skjer» flytter seg i listen, på siden og i snarveiene, også med piltastene og ved å dra. Toppen, følg og selger kan ikke flyttes eller skjules. Ingressen endres på siden mens man skriver, og «Lagre» tar bort «Ikke lagret». «Tilbake» med endringer som ikke er lagret, spør først. Jeg har sett skjermbildene, og sjekket bredden og at skissemerket ikke står dobbelt i forhåndsvisningen. Følg-boksen på bondens side har jeg sjekket selv: nyhetsbrevet er tomt fra start, de tre valgene er på, «Du følger Blomster i Byen» viser adressen, Escape lukker, og tittelen går ikke inn i lukkeknappen på mobil. Med `?innlogget` blir knappen «Følger», og «Slutt å følge» setter den tilbake. Innstillingene og plantesiden er sjekket av agenten som laget dem, og jeg har sett skjermbildene.
+
+Tredje utgave, sjekket av meg i Chromium på 1440 × 900 og 390 × 844: de tre oppsettene og fem kombinasjoner av farger og skrift (overskriften får riktig skrift og farge), ingen rulling sidelengs og ingen brutte bilder, kontaktskjemaet viser takken med adressen, og knappene i oppsettet Logo går ikke utenfor skjermen på mobil (det gjorde de, og er rettet). Utseende, oppsett, tittel og sted, og Ta kontakt i redigeringen, og siden etter avmelding, er sjekket av agentene som laget dem, og jeg har sett skjermbildene.
+
+## Siden for bønder
+
+Skisse 2026-12-20: `design/blaatrykk/for-bonder.html` og `for-bonder.css`. Bygget 2026-12-21 på `/for-bonder` (se under skissen for det som er annerledes). Det er siden som selger Blomsterkollektivet til blomsterbønder. Før fantes bare invitasjonen nederst på forsiden («Ta kontakt» på e-post) og søknaden på `/konto/bli-bonde`. Invitasjonen peker nå hit, med «Slik blir du med».
+
+![Siden for bønder](bilder/skisse-for-bonder.png)
+
+- **Toppen.** «Din egen side. Dine egne kunder.», «Søk om å bli med» og «Se en bondeside». Til høyre ligger tre ekte bondesider (`bonde.html`) i hvert sitt oppsett, Logo, Bredt bilde og Bue, skalert ned i rammer. De viser at sidene kan se ulike ut uten at vi lager bilder av dem.
+- **Dette får du.** Seks kort: en side som er din, dropp med kasse og frakt, følgere som får beskjed, det som skjer og åpningstider, forespørsler fra kunder og plantebiblioteket.
+- **Lett å holde ved like.** Redigeringen i admin (`bakrommet-siden.html`) i en ramme.
+- **Slik kommer du i gang.** Fire steg: søk, vi godkjenner, lag siden, søk om ditt første dropp.
+- **Hva det koster.** Gratis, Pro og Premium fra [prismodell.md](prismodell.md), en tabell per salg for dropp og for kurs og hendelser, og en tabell ved siden av Wix, Squarespace og Shopify. Merket som forslag i skissen.
+- **Det som kommer.** De fem fra «Mer du kan tilby» i admin.
+- **Spørsmål.** Eget foretak, hvem kan være med, hvem pakker, hvem eier kundene, og om man kan bare prøve.
+
+![Prisene](bilder/skisse-for-bonder-pris.png)
+
+Butikkens farger og topp, uten blåtrykk-tegningene. På mobil blir alt én spalte, og menyen viser bare «For bønder».
+
+Sjekket av meg i Chromium på 1440 × 900 og 390 × 844: ingen rulling sidelengs, ingen brutte bilder, og rammene viser bondesiden og redigeringen uten skissemerkene.
+
+I butikken (2026-12-21): rammene i toppen er opptil tre ekte bondesider fra butikken, med navnet under, og de får ikke kjøre skript. Redigeringen i admin krever innlogging og kan ikke vises, så «Lett å holde ved like» viser i stedet en bondeside slik den ser ut på mobil, uten lenken «Se hvordan det ser ut». Kortene for nivåene og tabellen per salg er de samme som på `/admin/abonnement`, så Pro har punktet om 3 % per dropp der skissen hadde stilker til butikker. Prosentene kommer fra `ANDELER` i `lib/bk/niva.ts`. «Det som kommer» er listen fra «Mer du kan tilby» i admin, med bildene fra skissen (Unsplash, `design/assets/KILDER.md`). Toppmenyen har ikke fått «For bønder»: siden nås fra invitasjonen på forsiden, bunnen og `/bonde`. På svensk og dansk står det ikke Vipps, fordi betalingen der ikke er valgt (docs/norden.md).
+
+## Forespørsel
+
+Skisse 2026-12-20: `design/blaatrykk/foresporsel.html` og `foresporsel.css`. Blir `/foresporsel` i butikken. Kunden forteller hva hun ønsker, og velger selv hvilke bønder som får det. Det er motsatt av Knopp på `/bestilling`, der vi finner tre florister for henne. Bare Blomster i Byen er ekte. De sju andre bøndene er funnet på, se skissemerket.
+
+![Trinn 2, velg bønder](bilder/skisse-foresporsel-2.png)
+
+- **Trinn 1, Hva ønsker du.** Anledning og sted må fylles ut. Så dato, om hun henter, vil ha det levert eller sendt, produkter, farger, blomster (hodene fra plantebiblioteket), budsjett, fritekst og bilder. «Bare sesongen» og «Overrask meg» kan ikke kombineres med andre farger.
+- **Trinn 2, Velg bønder.** Filteret er fylt ut med svarene fra trinn 1, og har i tillegg «Uten sprøyting» og avstand (50 km som standard, i luftlinje). Bøndene som passer, står først, sortert etter hvor mange svar som stemmer og så etter avstand. Hvert kort viser hva som stemmer, og det som ikke stemmer i dus stil. Hun huker av «Send til», opptil fem.
+  - **Ute** av listen er bare det som ikke kan gå: feil anledning, ingen av produktene, for langt unna, ikke sending i posten, eller «Uten sprøyting» når bonden ikke har det. De står under «Andre bønder», og hun kan fortsatt sende til dem. Farger og blomster endrer bare rekkefølgen.
+  - **«Bare se bøndene»** (`?bonder`) er samme liste uten forespørsel: alle bøndene, uten avkrysning. Det er utgangspunktet for siden `/bonde` med alle bøndene.
+- **Trinn 3, Send.** Oppsummering, der hun kan fjerne bønder, og navn, e-post og telefon. Ingen konto. Boksen for nyhetsbrevet er tom. Kvitteringen sier hvem som har fått det, at de fleste svarer innen to dager, og at svarene kommer på e-post.
+- **Mobil:** filteret er knappen «Filter (5)», som åpner et ark nedenfra med «Vis 3 bønder».
+
+![Trinn 1](bilder/skisse-foresporsel-1.png)
+
+Bygget 2026-12-21: `/foresporsel` i butikken, modulen `foresporsel` i backend, og innboksen `/admin/foresporsler` for bonden (ikke tegnet). Hva bonden tar av oppdrag, velger hun under Profil. Valg tatt: kunden velger opptil fem bønder, bonden svarer fra sin egen e-post fordi svaradressen er kundens, og kunden kan ikke legge ved bilder, fordi bilder sendt rett til bøndene ville trengt kontroll som ikke finnes. Endret 2026-12-22: forespørslene er flyttet inn i innboksen `/admin/innboks`, og bonden svarer der, ikke fra sin egen e-post. `/admin/foresporsler` sender dit.
+
+Sjekket av hjelpeagenten i Chromium på 1440 × 900 og 390 × 844: alle tre trinn, filteret, grensen på fem, feilmeldingene, kvitteringen, `?bonder` og arket på mobil. Sjekket av meg: trinn 2 på datamaskin (ingen rulling sidelengs, ingen brutte bilder, åtte bønder), og at kvitteringen åpner øverst på mobil etter sending.
+
 ## Må bestemmes
 
 - Font. Marte er ikke fornøyd med Allo, se runde 6. Fargene fra runde 5 står
@@ -677,3 +883,4 @@ Ikke gjort:
 - Ordmerke/logo. Mockupene bruker bare navnet satt i fonten
 - Egne bilder, se bildeoppskriften
 - Tone i tekstene. Alle tekster, priser og plantefakta i mockupene er plassholdere, også omtalen av Marte og Fjola
+- Bondens side og adressene. Se [sidekart.md](sidekart.md), «Spørsmål til Marte»

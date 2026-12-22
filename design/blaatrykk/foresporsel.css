@@ -1,0 +1,323 @@
+/* FORESPØRSEL (foresporsel.html), 2026-12-20. Tre trinn: hva hun ønsker, hvem som får spørsmålet, og sending.
+   Butikkens utseende: bunnfargen, hvite kort, burgunder i overskriftene og i det som er valgt. */
+
+/* SKISSEMERKET. Tas bort når siden er bygget. */
+.skisse { position: fixed; right: 14px; bottom: 14px; z-index: 60; max-width: 300px; padding: 9px 14px; border-radius: 12px; background: var(--blekk); color: var(--bunn); font-size: 12.5px; line-height: 1.35; }
+.skisse .varianter { display: block; margin-top: 4px; opacity: .75; }
+.skisse a { text-decoration: underline; text-underline-offset: 2px; }
+.visuelt-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.knapp.kontur { background: none; color: var(--knapp); }
+.knapp.kontur:hover { background: var(--knapp); color: var(--bunn); }
+button.lenke { padding: 0 0 1px; border: 0; border-bottom: 1px solid currentColor; background: none; font-size: inherit; cursor: pointer; }
+.hode nav [aria-current] { color: var(--tittelfarge); }
+/* Med skissemerket nede til høyre må stripen ikke dekkes. Den står over merket. */
+html:has(.stripe:not([hidden])) .skisse { bottom: 104px; }
+
+/* FREMDRIFTEN: tre runde tall med en strek mellom. Det man står på, er fylt. Det som er gjort, har hake. */
+.fremdrift { margin-top: 34px; }
+.fremdrift ol { display: flex; align-items: center; gap: 0; max-width: 860px; }
+.fremdrift li { display: flex; align-items: center; flex: 1; }
+.fremdrift li:last-child { flex: none; }
+.fremdrift li:not(:last-child)::after { content: ""; flex: 1; height: 2px; margin: 0 14px; border-radius: 2px; background: var(--linje); }
+.fremdrift li.ferdig::after { background: var(--tittelfarge); }
+.fremdrift button { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0; border: 0; background: none; font-size: 16px; font-weight: 700; color: var(--dus); white-space: nowrap; cursor: pointer; }
+.fremdrift button:disabled { cursor: default; }
+.fremdrift .tall { display: grid; place-items: center; width: 38px; height: 38px; border: 2px solid var(--linje); border-radius: 50%; font: 400 19px/1 var(--serif); }
+.fremdrift [aria-current] button { color: var(--blekk); }
+.fremdrift [aria-current] .tall { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); }
+.fremdrift .ferdig button { color: var(--blekk); }
+.fremdrift .ferdig .tall { border-color: var(--tittelfarge); color: transparent; background: var(--kort) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235E1A2B' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.fremdrift .ferdig button:hover .navn { text-decoration: underline; text-underline-offset: 4px; }
+.sendt .fremdrift li::after { background: var(--tittelfarge); }
+.bareliste .fremdrift { display: none; }
+
+.trinn { padding-top: 46px; padding-bottom: 150px; }
+.trinn[hidden] { display: none; }
+.trinntopp { max-width: 720px; }
+/* Trinn 1 og 3 er én spalte midt på, under fremdriften. */
+#trinn1 .trinntopp, #trinn3 .trinntopp, .onske, .trinnbunn, .smal > div { max-width: 860px; margin-left: auto; margin-right: auto; }
+.trinntopp h1 { font-size: clamp(44px, 5.4vw, 76px); }
+.trinntopp h1:focus { outline: none; }
+.trinntopp p { margin-top: 14px; font-size: 18px; color: var(--dus); }
+.trinntopp .lenke { color: var(--blekk); white-space: nowrap; }
+
+/* TRINN 1: hvert spørsmål med nummer, og valgene som brikker, kort, fargeprøver og blomsterhoder. */
+.onske { max-width: 860px; margin-top: 20px; }
+/* Overskriften flyter, så den oppfører seg som et vanlig element og ikke ligger i rammen til fieldset. */
+.sporsmal { margin: 48px 0 0; padding: 0; border: 0; min-width: 0; }
+.sporsmal legend { float: left; width: 100%; margin-bottom: 18px; display: flex; align-items: center; gap: 14px; padding: 0; font: 400 clamp(26px, 2.6vw, 34px)/1.1 var(--serif); color: var(--tittelfarge); }
+.sporsmal > :not(legend) { clear: both; }
+.sporsmal legend .nr { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--flate); font-size: 17px; }
+.sporsmal .feltnavn:first-of-type { padding-top: 18px; margin-top: 0; }
+.feil { margin-top: 10px; font-size: 14.5px; font-weight: 700; color: #B3261E; }
+.feil:empty { display: none; }
+.feilsamlet { font-size: 15px; font-weight: 700; color: #B3261E; }
+.feilsamlet:empty { display: none; }
+.feltnavn { display: block; margin: 18px 0 8px; font-size: 15px; font-weight: 700; }
+.tekstfelt { width: 100%; max-width: 420px; padding: 13px 18px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 16px; }
+textarea.tekstfelt { max-width: none; border-radius: 20px; resize: vertical; line-height: 1.5; margin-top: 18px; }
+.tekstfelt:focus { outline: none; border-color: var(--blekk); }
+.tekstfelt[aria-invalid] { border-color: #B3261E; }
+.tekstfelt:disabled { opacity: .45; }
+.tekstfelt.liten { padding: 10px 14px; font-size: 15px; }
+.datorad { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+.datorad .tekstfelt { width: auto; }
+
+/* Brikkene: radioknapper og avkrysninger som piller. Den skjulte knappen får fokusringen gjennom brikken. */
+.brikker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.brikke { position: relative; }
+.brikke input, .produkt input, .fargevalg input, .blomstvalg input, .sendtil input, .bryterrad input, .avkryss input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.brikke span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 15.5px; font-weight: 600; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.brikke span:hover { border-color: var(--blekk); }
+.brikke input:checked + span { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); }
+.brikke input:focus-visible + span, .produkt:has(input:focus-visible), .fargevalg input:focus-visible + .prove, .blomstvalg input:focus-visible + .blomsthode, .sendtil input:focus-visible + .boks, .bryterrad input:focus-visible + .spor, .avkryss input:focus-visible + .boks, .vedlegg:has(input:focus-visible) { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.brikker.liten { gap: 6px; margin-top: 10px; }
+.brikker.liten .brikke span { min-height: 36px; padding: 0 13px; font-size: 14px; }
+
+/* Produktene: kort med bilde. */
+.produktkort { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+.produkt { position: relative; display: flex; flex-direction: column; border: 2px solid transparent; border-radius: 22px; background: var(--kort); overflow: hidden; cursor: pointer; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 18px 36px -24px color-mix(in srgb, var(--skygge) 40%, transparent); transition: border-color .15s ease, translate .2s ease; }
+.produkt:hover { translate: 0 -2px; }
+.produkt:has(input:checked) { border-color: var(--tittelfarge); }
+.produktbilde { aspect-ratio: 4 / 3; overflow: hidden; background: var(--flate); }
+.produktbilde img { width: 100%; height: 100%; object-fit: cover; transition: scale .5s cubic-bezier(.2, .7, .2, 1); }
+.produkt:hover .produktbilde img { scale: 1.04; }
+.produktnavn { padding: 12px 16px 14px; font-size: 16px; font-weight: 700; line-height: 1.3; }
+.produkt .hake { position: absolute; right: 10px; top: 10px; width: 30px; height: 30px; border: 2px solid var(--kort); border-radius: 50%; background: color-mix(in srgb, var(--kort) 70%, transparent); }
+.produkt:has(input:checked) .hake { background: var(--tittelfarge) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px no-repeat; }
+
+/* Fargene: runde prøver med navnet under. Valgt har en ring i burgunder rundt. */
+.farger { display: flex; flex-wrap: wrap; gap: 14px 10px; margin-top: 18px; }
+.fargevalg { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 66px; cursor: pointer; }
+.prove { width: 48px; height: 48px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1), 0 0 0 3px var(--bunn), 0 0 0 4px transparent; transition: box-shadow .15s ease; }
+.prove.sesong { background: conic-gradient(#F3A9BC, #F2C94C, #E8833A, #9567B0, #5677C4, #7FA36B, #F4E6C6, #F3A9BC); }
+.fargevalg input:checked + .prove { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1), 0 0 0 3px var(--bunn), 0 0 0 5.5px var(--tittelfarge); }
+.provenavn { font-size: 13px; font-weight: 600; line-height: 1.2; text-align: center; }
+.fargevalg input:checked ~ .provenavn { color: var(--tittelfarge); font-weight: 800; }
+.farger.liten { gap: 10px 4px; margin-top: 10px; }
+.farger.liten .fargevalg { width: 54px; }
+.farger.liten .prove { width: 34px; height: 34px; }
+.farger.liten .provenavn { font-size: 11.5px; }
+
+/* Blomstene: hodet i en rund flate, navnet under. */
+.blomster { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 16px 6px; margin-top: 18px; }
+.blomstvalg { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; text-align: center; }
+.blomsthode { display: grid; place-items: center; width: 84px; height: 84px; border: 2px solid transparent; border-radius: 50%; background: var(--flate); overflow: hidden; transition: border-color .15s ease, scale .2s ease; }
+.blomsthode img { width: 110%; max-width: none; }
+.blomsthode.foto img { width: 100%; height: 100%; object-fit: cover; }
+.blomsthode svg { width: 40%; height: 40%; color: var(--tittelfarge); }
+.blomstvalg:hover .blomsthode { scale: 1.05; }
+.blomstvalg input:checked + .blomsthode { border-color: var(--tittelfarge); box-shadow: 0 0 0 3px var(--flate); }
+.blomstnavn { font-size: 14px; font-weight: 600; line-height: 1.25; }
+.blomstvalg input:checked ~ .blomstnavn { color: var(--tittelfarge); font-weight: 800; }
+/* I filteret er blomstene brikker med et lite hode. */
+.blomstvalg.liten { flex-direction: row; gap: 0; }
+.blomstvalg.liten .blomsthode { position: absolute; left: 5px; top: 5px; width: 26px; height: 26px; border: 0; background: var(--flate); pointer-events: none; z-index: 1; }
+.blomstvalg.liten .blomstnavn { display: inline-flex; align-items: center; min-height: 36px; padding: 0 13px 0 36px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 14px; }
+.blomstvalg.liten input:checked ~ .blomstnavn { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); font-weight: 600; }
+.blomstvalg.liten input:checked + .blomsthode { box-shadow: none; }
+.blomstvalg.liten:hover .blomsthode { scale: 1; }
+
+/* Vedlegg. */
+.vedlegg { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 12px; padding: 0 18px; border: 1.5px dashed color-mix(in srgb, var(--blekk) 30%, var(--bunn)); border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.vedlegg:hover { border-color: var(--blekk); }
+.vedlegg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.vedlegg svg { width: 20px; height: 20px; color: var(--tittelfarge); }
+.vedlagt { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.vedlagt li { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 12px; background: var(--kort); font-size: 13px; }
+.vedlagt img { width: 36px; height: 36px; border-radius: 9px; object-fit: cover; }
+.trinnbunn { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 14px 24px; max-width: 860px; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--linje); }
+
+/* TRINN 2: filteret til venstre, bøndene til høyre. */
+.velger { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 44px; margin-top: 36px; }
+.filter { position: sticky; top: 20px; align-self: start; max-height: calc(100svh - 120px); overflow-y: auto; padding: 4px 8px 20px 4px; scrollbar-width: thin; }
+.filterhode { display: flex; align-items: baseline; justify-content: space-between; }
+.filterhode h2 { font-size: 28px; }
+.filterhode .lenke { font-size: 14px; color: var(--dus); }
+.fasett { margin: 0; padding: 18px 0; border: 0; border-bottom: 1px solid var(--linje); min-width: 0; }
+.fasett:last-child { border-bottom: 0; }
+.fasett legend { float: left; width: 100%; margin-bottom: 10px; padding: 0; font-size: 15px; font-weight: 800; }
+.fasett > :not(legend) { clear: both; }
+.fasett .tekstfelt { margin-top: 10px; }
+.undernavn { margin-top: 14px; font-size: 13.5px; font-weight: 700; color: var(--dus); }
+.bryterrad { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.spor { position: relative; flex: none; width: 46px; height: 28px; border-radius: 999px; background: var(--linje); transition: background .2s ease; }
+.spor::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--kort); box-shadow: 0 1px 3px rgb(0 0 0 / .25); transition: translate .2s ease; }
+.bryterrad input:checked + .spor { background: var(--tittelfarge); }
+.bryterrad input:checked + .spor::after { translate: 18px 0; }
+
+.trefftopp { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+#antall { font-size: 16px; color: var(--dus); }
+#antall b { color: var(--blekk); }
+.filterknapp { display: none; }
+.bondeliste { display: grid; gap: 16px; margin-top: 14px; }
+.ingentreff { padding: 22px; border: 1.5px dashed var(--linje); border-radius: 22px; color: var(--dus); }
+
+/* Bondekortet: bildet, navnet og stedet, lappene om hvorfor de passer, det som ikke passer (dempet), svartiden, og «Send til». */
+.bondekort { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 22px; align-items: start; padding: 18px; border: 2px solid transparent; border-radius: 26px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 22px 46px -28px color-mix(in srgb, var(--skygge) 42%, transparent); transition: border-color .15s ease; }
+.bondekort.valgt { border-color: var(--tittelfarge); }
+.bondebilde { width: 120px; height: 120px; border-radius: 20px; overflow: hidden; background: var(--flate); }
+.bondebilde img { width: 100%; height: 100%; object-fit: cover; }
+.bondetekst { padding-top: 2px; }
+.bondetekst h3 { font-size: 30px; color: var(--blekk); }
+.hvemhvor { margin-top: 4px; font-size: 15px; color: var(--dus); }
+.hvemhvor b { color: var(--blekk); }
+.lapper { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.lapper li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px 5px 8px; border-radius: 999px; background: var(--flate); color: var(--tittelfarge); font-size: 13.5px; font-weight: 700; line-height: 1.3; }
+.lapper li::before { content: ""; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.lapper.ikke { margin-top: 6px; }
+.lapper.ikke li { padding-left: 11px; border: 1px dashed var(--linje); background: none; color: var(--dus); font-weight: 600; }
+.lapper.ikke li::before { display: none; }
+.svartid { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 14px; font-size: 14px; color: var(--dus); }
+.svartid svg { width: 17px; height: 17px; }
+.svartid .lenke { color: var(--blekk); }
+/* «Send til»: en stor avkrysning til høyre. */
+.sendtil { position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px 0 12px; border: 1.5px solid var(--linje); border-radius: 999px; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.sendtil:hover { border-color: var(--blekk); }
+.sendtil .boks, .avkryss .boks { flex: none; width: 24px; height: 24px; border: 2px solid color-mix(in srgb, var(--blekk) 35%, var(--bunn)); border-radius: 7px; background: var(--kort); }
+.sendtil input:checked + .boks, .avkryss input:checked + .boks { border-color: var(--tittelfarge); background: var(--tittelfarge) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.valgt .sendtil { border-color: var(--tittelfarge); background: var(--flate); color: var(--tittelfarge); }
+.sendtil:has(input:disabled) { opacity: .4; cursor: not-allowed; }
+.sendtil:has(input:disabled):hover { border-color: var(--linje); }
+
+/* Andre bønder: kollapset under listen. */
+.andre { margin-top: 40px; }
+.andre[hidden] { display: none; }
+.andre summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 18px; font-weight: 800; cursor: pointer; list-style: none; }
+.andre summary::-webkit-details-marker { display: none; }
+.andre summary::after { content: ""; width: 10px; height: 10px; border-right: 2px solid; border-bottom: 2px solid; rotate: 45deg; translate: 0 -3px; transition: rotate .2s ease; }
+.andre[open] summary::after { rotate: 225deg; translate: 0 3px; }
+.andrelinje { margin-top: 4px; font-size: 15px; color: var(--dus); }
+.andre .bondekort { background: color-mix(in srgb, var(--kort) 65%, transparent); box-shadow: none; }
+
+/* STRIPEN nederst i trinn 2. */
+.stripe { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 14px 0 calc(14px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--kort) 94%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 -18px 40px -24px color-mix(in srgb, var(--skygge) 60%, transparent); }
+.stripe[hidden] { display: none; }
+.stripeinni { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.valgtvisning { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.smaabilder { display: flex; }
+.smaabilder img { width: 40px; height: 40px; margin-right: -10px; border: 3px solid var(--kort); border-radius: 50%; object-fit: cover; }
+.smaabilder:empty { display: none; }
+.smaabilder:not(:empty) + p { margin-left: 10px; }
+#valgttall { font-size: 16px; }
+#valgttall b { font-size: 18px; }
+.stripeknapper { display: flex; gap: 10px; }
+.stripeknapper .knapp { padding: 13px 26px; }
+
+/* TRINN 3 */
+.smal .trinntopp, .smal > div { max-width: 860px; }
+.oversikt { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-top: 34px; }
+.kort { padding: 24px 26px; border-radius: 24px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 22px 46px -28px color-mix(in srgb, var(--skygge) 42%, transparent); }
+.korthode { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.kort h2 { font-size: 28px; }
+.korthode .lenke { font-size: 14.5px; }
+.sammendrag { margin: 14px 0 0; }
+.sammendrag div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--linje); font-size: 15px; line-height: 1.45; }
+.sammendrag dt { color: var(--dus); }
+.sammendrag dd { font-weight: 600; overflow-wrap: anywhere; }
+.valgteliste { margin-top: 14px; }
+.valgteliste li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--linje); font-size: 14px; line-height: 1.3; color: var(--dus); }
+.valgteliste img { flex: none; width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+.valgteliste span { flex: 1; min-width: 0; }
+.valgteliste b { display: block; font-size: 16px; color: var(--blekk); }
+.fjern { flex: none; min-height: 36px; padding: 0 14px; border: 1px solid var(--linje); border-radius: 999px; background: none; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.fjern:hover { border-color: var(--blekk); }
+.ingenvalgt { margin-top: 14px; font-size: 15px; color: var(--dus); }
+.ingenvalgt[hidden] { display: none; }
+.kontakt { margin-top: 16px; padding: 28px 30px; }
+.kontaktlinje { margin-top: 6px; font-size: 15px; color: var(--dus); }
+.felter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+.felt label { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 700; }
+.felt label span { font-weight: 400; color: var(--dus); }
+.felt input { width: 100%; padding: 13px 18px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--bunn); font-size: 16px; }
+.felt input:focus { outline: none; border-color: var(--blekk); background: var(--kort); }
+.felt input[aria-invalid] { border-color: #B3261E; }
+.avkryss { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 16px; font-size: 15.5px; cursor: pointer; }
+.sendrad { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--linje); }
+.smatekst { margin-top: 14px; font-size: 13.5px; color: var(--dus); text-align: right; }
+.smatekst .lenke { color: var(--blekk); }
+
+/* KVITTERINGEN */
+.kvittering { max-width: 680px; margin: 10px auto 0; text-align: center; }
+.kvittering[hidden], #sendeside[hidden] { display: none; }
+.sendtmerke { display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto; border-radius: 50%; background: var(--tittelfarge); color: var(--bunn); animation: sett .5s cubic-bezier(.2, 1.4, .4, 1); }
+.sendtmerke svg { width: 40px; height: 40px; }
+.kvittering h1 { margin-top: 22px; font-size: clamp(40px, 5vw, 64px); }
+.kvittering h1:focus { outline: none; }
+.sendtlinje { margin-top: 12px; font-size: 18px; color: var(--dus); }
+.naa { display: grid; gap: 12px; margin-top: 34px; text-align: left; counter-reset: naa; }
+.naa li { position: relative; padding: 18px 22px 18px 70px; border-radius: 20px; background: var(--kort); counter-increment: naa; }
+.naa li::before { content: counter(naa); position: absolute; left: 20px; top: 18px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--flate); color: var(--tittelfarge); font: 400 17px/1 var(--serif); }
+.naa b { display: block; font-size: 17px; }
+.naa span { display: block; margin-top: 2px; font-size: 15px; color: var(--dus); }
+.naa span span { display: inline; margin: 0; color: var(--blekk); font-weight: 700; }
+.naa .lenke { color: var(--blekk); }
+.sendtbunn { margin-top: 30px; }
+
+/* FILTERARKET på mobil. */
+.ark { width: 100%; max-width: 100%; max-height: 88svh; margin: auto 0 0; padding: 0; border: 0; border-radius: 26px 26px 0 0; background: var(--bunn); color: var(--blekk); }
+.ark[open] { display: flex; flex-direction: column; animation: arkopp .3s cubic-bezier(.2, .8, .2, 1); }
+@keyframes arkopp { from { translate: 0 40%; opacity: 0; } }
+.ark::backdrop { background: color-mix(in srgb, var(--blekk) 38%, transparent); }
+.ark header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 8px; }
+.ark h2 { font-size: 28px; }
+.steng { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--kort); font-size: 24px; line-height: 1; cursor: pointer; }
+.arkinni { flex: 1; overflow-y: auto; padding: 0 20px; }
+.arkinni .filterhode h2 { display: none; }
+.arkinni .filterhode { justify-content: flex-end; }
+.ark footer { padding: 12px 20px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linje); }
+.ark footer .knapp { width: 100%; }
+
+@media (max-width: 1100px) {
+  .skisse { position: static; display: block; max-width: none; border-radius: 0; text-align: center; font-size: 12px; }
+  .skisse .varianter { display: inline; margin: 0 0 0 8px; }
+  .velger { grid-template-columns: 250px minmax(0, 1fr); gap: 28px; }
+}
+
+@media (max-width: 900px) {
+  .hode nav a:not(:last-child) { display: none; }
+  .fremdrift { margin-top: 22px; }
+  .fremdrift .navn { display: none; }
+  .fremdrift [aria-current] .navn { display: inline; }
+  .fremdrift li:not(:last-child)::after { margin: 0 10px; }
+  .trinn { padding-top: 30px; padding-bottom: 130px; }
+  .trinntopp h1 { font-size: 40px; }
+  .trinntopp p { font-size: 16px; }
+  .sporsmal { padding-top: 36px; }
+  .sporsmal legend { font-size: 25px; }
+  .produktkort { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .produktnavn { padding: 10px 12px 12px; font-size: 14.5px; }
+  .farger { gap: 12px 4px; }
+  .fargevalg { width: calc((100% - 16px) / 5); }
+  .blomster { grid-template-columns: repeat(3, 1fr); }
+  .blomsthode { width: 72px; height: 72px; }
+  .trinnbunn .knapp { width: 100%; text-align: center; }
+  .velger { grid-template-columns: 1fr; margin-top: 22px; }
+  .filter { display: none; }
+  .filterknapp { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--blekk); border-radius: 999px; background: var(--kort); font-size: 15px; font-weight: 700; cursor: pointer; }
+  .filterknapp svg { width: 20px; height: 20px; }
+  .trefftopp { position: sticky; top: 0; z-index: 10; margin: 0 -20px; padding: 8px 20px; background: color-mix(in srgb, var(--bunn) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .bondekort { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; padding: 14px; }
+  .bondebilde { width: 72px; height: 72px; border-radius: 16px; }
+  .bondetekst h3 { font-size: 24px; }
+  .lapper { margin-left: -86px; }
+  .svartid { margin-left: -86px; }
+  .sendtil { grid-column: 1 / -1; justify-content: center; }
+  .stripeinni { gap: 10px; }
+  .smaabilder img { width: 32px; height: 32px; margin-right: -12px; }
+  #valgttall { font-size: 14px; }
+  #valgttall b { display: block; font-size: 16px; }
+  .stripeknapper .knapp { padding: 12px 18px; font-size: 15px; }
+  .stripeknapper .kontur { display: none; }
+  .oversikt { grid-template-columns: 1fr; }
+  .kort, .kontakt { padding: 20px; }
+  .felter { grid-template-columns: 1fr; }
+  .sendrad .knapp { flex: 1; text-align: center; padding-left: 12px; padding-right: 12px; }
+  .smatekst { text-align: left; }
+  .sammendrag div { grid-template-columns: 90px 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .produkt, .produktbilde img, .blomsthode, .ark[open], .sendtmerke, .spor, .spor::after { animation: none; transition: none; }
+  .produkt:hover { translate: none; }
+}

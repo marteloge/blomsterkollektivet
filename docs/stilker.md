@@ -103,6 +103,7 @@ Anbefaling:
 - **Lenken er en invitasjon.** Bonden sender den til en butikk hun kjenner. Butikken ser prisene med en gang, og når den lager bruker, er den allerede sluppet inn hos den bonden.
 - **Bruker uten passord.** E-post og en innloggingslenke holder. Butikker oppgir organisasjonsnummer, så bonden har det til fakturaen.
 - **Bonden slipper inn sine egne butikker.** Det er hun som bærer risikoen og sender fakturaen, så det bør ikke gå gjennom Marte.
+  - **Endret av Marte 2026-12-22:** til å begynne med ser verifiserte bedrifter de åpne forhandlerprislistene hos alle bøndene, som en nettbutikk for dem. Bonden slipper ikke inn hver enkelt, men bekrefter hver bestilling og kan stenge ute en bedrift. Til forhandlere hun kjenner godt, kan hun lage et tilbud med egne priser. Se [ideer.md](ideer.md), «Prisliste for godkjente forhandlere».
 - **Privatpersoner** kan sende forespørsel til privatpris. Bonden velger om hun tar den.
 
 ### Delingslenker

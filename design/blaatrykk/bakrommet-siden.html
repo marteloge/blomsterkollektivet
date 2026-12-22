@@ -1,0 +1,1589 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Siden din — Bakrommet — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Skriftene til kortene i «Farger og skrift»: de samme fire som bondens side kan bruke. -->
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Fraunces:opsz,wght@9..144,400..600&family=Instrument+Serif&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="bakrommet-siden.css">
+</head>
+<body class="bakrom">
+
+<!-- SIDEN DIN, i Bakrommet. Skisse 2026-12-20. Adressen i butikken blir /bakrommet/siden, bak innloggingen for bønder.
+     Her redigerer bonden sin egen side (/bonde/blomster-i-byen, skissen bonde.html). Til venstre: delene av siden i samme rekkefølge som på siden,
+     med en bryter for å vise eller skjule hver del. Til høyre: siden slik kundene ser den, med endringene før de er lagret.
+     På mobil er listen hele siden. En del åpnes over hele skjermen, og forhåndsvisningen ligger bak knappen «Forhåndsvis».
+     Faste regler (Marte 2026-12-20): Toppen står alltid først. Følg og del og Selger står alltid sist. Alt mellom kan skjules og flyttes.
+     Over lista: «Utseende», farger og skrift for hele siden (data-tema og data-skrift i bonde.html). Fargene er en palett med fem felt hun kan sette selv,
+     og åtte ferdige forslag som fyller ut feltene (Marte 2026-12-20). Fargene er hennes valg, og vi sjekker dem ikke.
+     I Toppen velger hun oppsett (data-topp):
+     bue, bredt bilde eller logo. Et liggende bilde gir forslaget «Bredt bilde». «Ta kontakt» er et skjema på siden, og adressen hennes vises ikke.
+     Endringene i en del er ute på siden når bonden trykker «Lagre». Brytere og rekkefølge lagres med en gang, og kan angres.
+     Forhåndsvisningen er bonde.html i en iframe. Skissen endrer den gjennom contentDocument, og bonde.html er ikke endret.
+     Ekte: Blomster i Byen, Marte, Stavanger, adressen til siden, Scoop-droppet. Funnet på: alt innhold som i bonde.html,
+     antallet følgere (128), tilbudene «Bryllup og fest» og «Gårdsbutikk», sortene som ikke er valgt, og hele adressen (Blomstergata 1).
+     Rekkefølgen og hvilke deler som er skjult, huskes i nettleseren (localStorage). «Nullstill skissen» tar dem bort.
+     PRO (Marte 2026-12-20): noe er bare med Pro, merket «Pro». Uten Pro er det låst, og et trykk åpner boksen om å oppgradere.
+     Hva som er Pro, er ikke bestemt. I skissen er det egne farger (Martes eksempel) og delen Sesongen (bare et eksempel på en Pro-del).
+     En Pro-del står ikke på siden uten Pro. ?pro i adressen viser Bakrommet med Pro.
+     HVA KUNDENE SIER: omtalene. Delen kan flyttes, men ikke slås av, så bonden ikke kan skjule omtalene. Svarene skrives i Vurderinger. -->
+<span class="skissemerke">Skisse. Navn og tall er funnet på.</span>
+
+<header class="bakhode">
+  <div class="logogruppe"><a class="logo" href="index.html">Blomsterkollektivet</a><span class="merke">Bakrommet</span></div>
+  <nav class="sider" aria-label="Bakrommet"><a href="#">Dropp</a><a href="#">Sorter</a><a href="bakrommet-siden.html" aria-current="page">Siden din</a><a href="bakrommet-vurderinger.html">Vurderinger</a></nav>
+  <nav class="ut" aria-label="Ut av Bakrommet"><a href="bonde.html">Til butikken</a><a href="#">Min side</a></nav>
+</header>
+
+<div class="arbeid">
+  <!-- VENSTRE: listen over delene, eller redigeringen av én del. -->
+  <div class="venstre" id="venstre">
+    <div class="listevisning" id="listevisning">
+      <div class="sidetopp">
+        <h1>Siden din</h1>
+        <p class="sideingress">Det kundene ser når de finner deg. Trykk på en del for å endre den.</p>
+        <div class="adresselinje"><code id="adresse">blomsterkollektivet.no/bonde/blomster-i-byen</code><button type="button" class="smaknapp" data-kopier>Kopier</button></div>
+        <p class="planlinje" id="planlinje"></p>
+        <p class="folgertall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-6 6.5-6s5.9 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.2c2.7.2 4.6 2.2 5 5.3"/></svg><span><b>128 følger deg.</b> Du ser antallet, ikke hvem.</span></p>
+      </div>
+
+      <!-- UTSEENDET. Ikke en del av siden, men fargene og skriften for hele siden. -->
+      <div class="listehode"><h2>Utseende</h2></div>
+      <button type="button" class="utseendekort" id="utseendekort" aria-describedby="utseendestatus">
+        <span class="prove" id="utseendeprove" aria-hidden="true"><b>Aa</b></span>
+        <span class="tekst"><b>Farger og skrift</b><span class="status" id="utseendestatus"></span></span>
+        <span class="endre" aria-hidden="true">Endre</span>
+      </button>
+
+      <div class="listehode"><h2 id="delertittel">Delene, i rekkefølge</h2><p>Dra for å flytte</p></div>
+      <ol class="deler" id="deler" aria-labelledby="delertittel"></ol>
+      <div class="listebunn">
+        <button type="button" class="lenkeknapp" id="tilbakestill">Tilbakestill rekkefølgen</button>
+        <button type="button" class="lenkeknapp dus" id="nullstill">Nullstill skissen</button>
+      </div>
+      <p class="forklaring"><b>Slik virker det.</b> Brytere og rekkefølge er ute på siden med en gang. Det du skriver i en del, ser du til høyre med en gang, men kundene ser det først når du trykker «Lagre».</p>
+
+      <!-- MER DU KAN TILBY. Det som ikke finnes ennå, tydelig merket «Kommer» (Marte 2026-12-20). Kortene kan ikke redigeres:
+           ingen håndtak, ingen bryter, stiplet kant. «Jeg vil ha dette» forteller oss hva bøndene vil ha først. Tallene er funnet på. -->
+      <section class="kommer" aria-labelledby="kommertittel">
+        <h2 id="kommertittel">Mer du kan tilby</h2>
+        <p class="kommeringress">Dette kommer i Bakrommet. Si fra hva du vil ha først, så vet vi hva vi skal lage.</p>
+        <ul class="kommerliste" id="kommerliste">
+          <li class="kommende" id="kommer-selvplukk" tabindex="-1">
+            <img src="../assets/gard/georginer.jpg" alt="">
+            <div><h3>Selvplukk med bestilling</h3><span class="kommerlapp">Kommer</span>
+              <p>Legg ut tider, la kundene bestille plass og betale for bøtta.</p>
+              <button type="button" class="vilha" aria-pressed="false" data-antall="9" aria-describedby="vil-selvplukk">Jeg vil ha dette</button>
+              <p class="vilantall" id="vil-selvplukk" aria-live="polite">9 bønder vil ha dette</p></div>
+          </li>
+          <li class="kommende" id="kommer-kurs" tabindex="-1">
+            <img src="../assets/gard/kurs-bord.jpg" alt="">
+            <div><h3>Kurs med påmelding</h3><span class="kommerlapp">Kommer</span>
+              <p>Påmelding, plasser som telles ned, betaling og påminnelse dagen før.</p>
+              <button type="button" class="vilha" aria-pressed="false" data-antall="14" aria-describedby="vil-kurs">Jeg vil ha dette</button>
+              <p class="vilantall" id="vil-kurs" aria-live="polite">14 bønder vil ha dette</p></div>
+          </li>
+          <li class="kommende" id="kommer-aapen-hage" tabindex="-1">
+            <img src="../assets/gard/hage-sti.jpg" alt="">
+            <div><h3>Åpen hage</h3><span class="kommerlapp">Kommer</span>
+              <p>Arranger en dag i hagen, med påmelding og beskjed til følgerne dine.</p>
+              <button type="button" class="vilha" aria-pressed="false" data-antall="6" aria-describedby="vil-aapen-hage">Jeg vil ha dette</button>
+              <p class="vilantall" id="vil-aapen-hage" aria-live="polite">6 bønder vil ha dette</p></div>
+          </li>
+          <li class="kommende" id="kommer-buketter" tabindex="-1">
+            <img src="../assets/gard/bukett-binding.jpg" alt="">
+            <div><h3>Buketter for salg</h3><span class="kommerlapp">Kommer</span>
+              <p>Selg buketter fra uke til uke, til henting eller levering der du bor.</p>
+              <button type="button" class="vilha" aria-pressed="false" data-antall="11" aria-describedby="vil-buketter">Jeg vil ha dette</button>
+              <p class="vilantall" id="vil-buketter" aria-live="polite">11 bønder vil ha dette</p></div>
+          </li>
+          <li class="kommende" id="kommer-butikker" tabindex="-1">
+            <img src="../assets/gard/bukett-kosmos.jpg" alt="">
+            <div><h3>Blomster til butikker</h3><span class="kommerlapp">Kommer</span>
+              <p>En ukeliste med stilker til blomsterbutikker og dem som handler til bryllup.</p>
+              <button type="button" class="vilha" aria-pressed="false" data-antall="4" aria-describedby="vil-butikker">Jeg vil ha dette</button>
+              <p class="vilantall" id="vil-butikker" aria-live="polite">4 bønder vil ha dette</p></div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- REDIGERINGEN av én del. Innholdet tegnes av skriptet fra REDIGER nedenfor. -->
+    <section class="redigerer" id="redigerer" aria-labelledby="redtittel" hidden>
+      <div class="redtopp" id="redtopp">
+        <button type="button" class="tilbakeknapp" id="tilbake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tilbake</button>
+        <span class="ulagret" id="redulagret" hidden>Ikke lagret</span>
+      </div>
+      <div class="redtittel"><h2 id="redtittel" tabindex="-1"></h2><p id="redingress"></p></div>
+      <div class="redinnhold" id="redinnhold"></div>
+      <div class="redbunn" id="redbunn">
+        <p id="redmerk"></p>
+        <button type="button" class="knapp" id="lagre">Lagre</button>
+        <button type="button" class="lenkeknapp" id="angre">Angre endringene</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- HØYRE: siden slik kundene ser den. På mobil ligger den over hele skjermen bak «Forhåndsvis». -->
+  <section class="hoyre" id="hoyre" aria-labelledby="forhandtittel">
+    <div class="forhandtopp">
+      <button type="button" class="lukkforhand" id="lukkforhand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tilbake</button>
+      <h2 id="forhandtittel">Slik ser kundene siden</h2>
+      <span class="levende" id="levende">Med endringene dine</span>
+      <div class="vippe" role="group" aria-label="Vis som">
+        <button type="button" aria-pressed="true" data-skjerm="data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Datamaskin</button>
+        <button type="button" aria-pressed="false" data-skjerm="mobil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Mobil</button>
+      </div>
+      <a class="apnelenke" href="bonde.html" target="_blank" rel="noopener">Åpne siden<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="visuelt-skjult"> (ny fane)</span></a>
+    </div>
+    <div class="vindu">
+      <div class="vindulinje" aria-hidden="true"><span class="prikker"><i></i><i></i><i></i></span><span class="adressefelt">blomsterkollektivet.no/<b>bonde/blomster-i-byen</b></span></div>
+      <div class="skjerm" id="skjerm"><iframe id="forhand" title="Forhåndsvisning av siden din"></iframe></div>
+    </div>
+  </section>
+</div>
+
+<button type="button" class="forhandsvis" id="forhandsvis" aria-controls="hoyre" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Forhåndsvis</button>
+
+<div class="beskjed borte" id="beskjed" role="status" aria-live="polite"><span id="beskjedtekst"></span><button type="button" id="beskjedangre" hidden>Angre</button></div>
+
+<!-- SPØRREBOKSEN: «Forkaste endringene?», «Slette bildet?» og lignende. Escape er det samme som Avbryt. -->
+<dialog class="sporreboks" id="sporreboks" aria-labelledby="sportittel" aria-describedby="sportekst">
+  <form method="dialog">
+    <h2 id="sportittel"></h2>
+    <p id="sportekst"></p>
+    <div class="knapperad"><button class="knapp" value="ja" id="sporja"></button><button class="knapp kontur" value="nei" id="spornei" autofocus>Avbryt</button></div>
+  </form>
+</dialog>
+
+<!-- PRO-BOKSEN. Åpnes av alt som er merket «Pro» når bonden ikke har Pro. Prisene er forslaget i docs/prismodell.md.
+     I skissen gir «Prøv Pro» Pro med en gang. I butikken går det via betaling, og første sesong er gratis. -->
+<dialog class="sporreboks proboks" id="proboks" aria-labelledby="protittel" aria-describedby="protekst">
+  <form method="dialog">
+    <span class="promerke">Pro</span>
+    <h2 id="protittel">Oppgrader til Pro</h2>
+    <p id="protekst"></p>
+    <ul class="proliste">
+      <li>Dine egne farger på siden</li>
+      <li>Delene som er merket Pro</li>
+      <li>Egne e-poster til følgerne dine</li>
+      <li>Hvem som besøker siden, og hva som selger</li>
+      <li>3 % per dropp, i stedet for 200 kr og 4 %</li>
+    </ul>
+    <p class="propris"><b>1 490 kr i året.</b> Første sesong er gratis, og vi sier fra før den første betalingen.</p>
+    <div class="knapperad"><button class="knapp" value="ja">Prøv Pro gratis ut sesongen</button><button class="knapp kontur" value="nei" autofocus>Ikke nå</button></div>
+    <p class="prolenke"><a class="lenke" href="for-bonder.html#pris">Se alt som er med i Gratis og Pro</a></p>
+  </form>
+</dialog>
+
+<script>
+{
+  const G = "../assets/gard/", HODE = "../assets/blaatrykk/hoder/";
+  // Pro eller ikke. I skissen styrt av ?pro, og av «Prøv Pro» i boksen.
+  let pro = new URLSearchParams(location.search).has("pro");
+  const PROMERKE = `<span class="promerke">Pro</span>`;
+  const SIDE = "blomsterkollektivet.no/bonde/blomster-i-byen";
+  const LAGRING = "bk-bakrommet-siden";
+  const rolig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mobil = matchMedia("(max-width: 900px)");
+  const kopi = o => structuredClone(o);
+  const e = s => String(s ?? "").replace(/[&<>"]/g, t => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[t]);
+  const MND = ["jan", "feb", "mar", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "des"];
+  const MNDLANG = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
+  const TALLORD = ["Ingen", "Én", "To", "Tre", "Fire", "Fem", "Seks", "Sju", "Åtte"];
+  const dag = iso => new Date(iso + "T00:00");
+  const dato = iso => { const d = dag(iso); return `${d.getDate()}. ${MNDLANG[d.getMonth()]}`; };
+  const idag = new Date(); idag.setHours(0, 0, 0, 0);
+  const fokus = f => `${f[0]}% ${f[1]}%`;
+
+  // IKONENE.
+  const I = {
+    handtak: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>`,
+    las: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>`,
+    opp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>`,
+    ned: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>`,
+    blyant: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/></svg>`,
+    soppel: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>`,
+    oye: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    epost: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>`,
+    sok: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>`,
+  };
+
+  // DELENE AV SIDEN, i rekkefølgen de står på siden når bonden ikke har flyttet noe.
+  // velger: der delen står i bonde.html. las: grunnen til at den ikke kan flyttes eller skjules.
+  const DELER = [
+    { id: "topp", navn: "Toppen", velger: ".gardtopp", las: "Står alltid øverst", om: "Navnet, bildet ditt og de runde snarveiene rett under." },
+    { id: "tilbud", navn: "Hos Blomster i Byen", velger: "#tilbud", om: "Det du tilbyr, som en meny. Slå på det du gjør." },
+    { id: "bilder", navn: "Fra gården", velger: "#bilder", om: "Bildene dine, sortert i album. Albumene blir runde snarveier i toppen." },
+    { id: "skjer", navn: "Det som skjer", velger: "#skjer", om: "Kurs, dager i hagen og marked. Datoene for droppene kommer av seg selv." },
+    { id: "dropp", navn: "Dropp", velger: "#dropp", om: "Det åpne droppet står stort. Kommende og tidligere står under." },
+    { id: "blomstene", navn: "Det som vokser her", velger: "#blomstene", om: "Sortene du dyrker, fra plantebiblioteket." },
+    { id: "sesongen", navn: "Sesongen", velger: "#sesongen", pro: true, om: "Når blomstene står i hagen din." },
+    { id: "om", navn: "Om gården", velger: "#om", om: "Dine egne ord, to bilder og faktaene i korte trekk." },
+    { id: "besok", navn: "Besøk gården", velger: "#besok", om: "Når og hvor kundene kan komme." },
+    { id: "omtaler", navn: "Hva kundene sier", velger: "#omtaler", alltid: "Omtalene vises alltid, så kundene kan stole på dem", om: "Omtalene fra dem som har handlet eller vært på noe hos deg." },
+    { id: "kontakt", navn: "Ta kontakt", velger: "#kontakt", om: "Et skjema kundene skriver i. Svaret går til e-posten din." },
+    { id: "sporsmal", navn: "Spørsmål og svar", velger: "#sporsmal", om: "Noen svar lages av siden. Du kan legge til dine egne." },
+    { id: "folg", navn: "Følg og del", velger: "#folg .folg", las: "Står alltid nederst, så kundene kan følge deg", om: "Følg-knappen, lenken og QR-koden." },
+    { id: "selger", navn: "Selger", velger: "#folg .selger", las: "Opplysningene om selgeren skal stå på siden", om: "Foretaket ditt, slik det står nederst på siden." },
+  ];
+  // Farger og skrift redigeres som en del, men står ikke i lista og har ikke et sted på siden. Forhåndsvisningen ruller til toppen.
+  const UTSEENDE = { id: "utseende", navn: "Farger og skrift", velger: ".gardtopp", om: "Gjelder hele siden din." };
+  const del = id => id === "utseende" ? UTSEENDE : DELER.find(d => d.id === id);
+  const laastPro = id => !!del(id)?.pro && !pro;
+  // Fargeforslagene. Samme verdier som data-tema i bonde.css. Et forslag fyller ut de fem feltene, og hun kan endre hvert av dem.
+  const forslag5 = (bunn, kort, tittel, knapp, blekk) => ({ bunn, kort, tittel, knapp, blekk });
+  const TEMA = [
+    { id: "burgunder", navn: "Burgunder", farger: forslag5("#ffede0", "#ffffff", "#5e1a2b", "#5e1a2b", "#000000") },
+    { id: "rosa", navn: "Rosa", farger: forslag5("#fce9ee", "#ffffff", "#932e52", "#932e52", "#26121b") },
+    { id: "hvit", navn: "Hvit", farger: forslag5("#ffffff", "#f6f3ee", "#1f1f1f", "#1f1f1f", "#161616") },
+    { id: "beige", navn: "Beige", farger: forslag5("#f1e8d8", "#fbf7ef", "#5a4430", "#5a4430", "#231b13") },
+    { id: "skog", navn: "Skog", farger: forslag5("#eef1e8", "#ffffff", "#24452f", "#24452f", "#14211a") },
+    { id: "hav", navn: "Hav", farger: forslag5("#eaf0f2", "#ffffff", "#1d3d5c", "#1d3d5c", "#0f1c26") },
+    { id: "solsikke", navn: "Solsikke", farger: forslag5("#fbf1dc", "#ffffff", "#7a4a0e", "#7a4a0e", "#1e1408") },
+    { id: "lyng", navn: "Lyng", farger: forslag5("#f3ecf2", "#ffffff", "#5b2a63", "#5b2a63", "#1c1020") },
+  ];
+  // Feltene i paletten: [nøkkel, navn, hvor fargen brukes, CSS-variabelen i bonde.css].
+  const FARGEFELT = [
+    ["bunn", "Bakgrunn", "Hele siden, og teksten på knappene", "--bunn"],
+    ["kort", "Kort og felt", "Tilbudene, droppene og skjemaene", "--kort"],
+    ["tittel", "Overskrifter", "Navnet ditt og overskriftene", "--tittelfarge"],
+    ["knapp", "Knapper", "Knappene og det kundene trykker på", "--knapp"],
+    ["blekk", "Tekst", "Alt annet du skriver", "--blekk"],
+  ];
+  const temaFor = farger => TEMA.find(t => FARGEFELT.every(([k]) => t.farger[k] === farger[k]))?.id ?? "egen";
+  const SKRIFT = [["klassisk", "Klassisk", "Gloock"], ["myk", "Myk", "Fraunces"], ["lett", "Lett", "Instrument Serif"], ["moderne", "Moderne", "Bricolage Grotesque"]];
+  // Oppsettene for toppen (data-topp på <body>). [verdi, navn, når det passer]
+  const OPPSETT = [["bue", "Bue", "Når du har et godt portrett"], ["bredt", "Bredt bilde", "Når du har et bredt bilde av hagen eller åkeren"], ["logo", "Logo", "Når du har en logo"]];
+  const TITLER = ["Blomsterbonde", "Urban blomsterbonde", "Snittblomstdyrker", "Florist og dyrker", "Gartneri"];
+  const SVARTID = [["dag", "Innen en dag"], ["to", "Innen to dager"], ["uke", "Innen en uke"]];
+  const FORST = "topp", SIST = ["folg", "selger"];
+  const STANDARD = DELER.map(d => d.id).filter(id => id !== FORST && !SIST.includes(id));
+
+  // BONDENS BILDER, de samme tolv som i bonde.html. [fil, album, tekst, midten]
+  const ALBUM = ["Gården", "Buketter", "Kurs", "Plugger", "Marked"];
+  const BILDER = [
+    [G + "hage-sti.jpg", "Gården", "Stien gjennom hagen i juli. Her vokser alt som blir til buketter.", [50, 60]],
+    [G + "bukett-kosmos.jpg", "Buketter", "Kosmos og ringblomst mot veggen i boden.", [40, 60]],
+    [G + "plugg-hender.jpg", "Plugger", "Pluggene settes ut når frosten er over.", [50, 50]],
+    [G + "kurs-bord.jpg", "Kurs", "Kranskurs i november. Alle går hjem med hver sin.", [50, 40]],
+    [G + "georginer.jpg", "Gården", "Georginene står i full blomst i august.", [50, 50]],
+    [G + "marked.jpg", "Marked", "Lørdag på torget, med bøtter fra morgenens plukk.", [40, 50]],
+    [G + "bukett-binding.jpg", "Buketter", "Hvite buketter til et bryllup i Ryfylke.", [50, 50]],
+    [G + "drivhus.jpg", "Gården", "Drivhuset på verandaen. Her starter alt i mars.", [50, 60]],
+    [G + "kurs-drivhus.jpg", "Kurs", "Såkurs i drivhuset: fra frø til plugg.", [50, 50]],
+    [G + "georgine-naer.jpg", "Gården", "Georgine, tett på.", [50, 50]],
+    ["../assets/bukett-hand.jpg", "Buketter", "Sensommerbukett med georginer og gress.", [50, 40]],
+    ["../assets/folk/marte.jpg", "Gården", "Marte i hagen, midt i trehusbyen.", [45, 40]],
+  ];
+
+  // PLANTEBIBLIOTEKET. De fjorten første er Martes, i samme rekkefølge som på siden. [hode, navn, art, i et dropp nå]
+  const BIBLIOTEK = [
+    ["marshmallow", "Marshmallow Scoop", "Scabiosa atropurpurea", true], ["raspberry-ripple", "Raspberry Ripple Scoop", "Scabiosa atropurpurea", true],
+    ["sweet-cherry", "Sweet Cherry Scoop", "Scabiosa atropurpurea", true], ["focal-white", "Focal Scoop White", "Scabiosa atropurpurea", true],
+    ["bonbon-punch", "Bon Bon Scoop Punch", "Scabiosa atropurpurea", true], ["lavender", "Lavender Scoop", "Scabiosa atropurpurea", true],
+    ["purity", "Purity", "Cosmos bipinnatus", false], ["sensation", "Sensation, rosa", "Cosmos bipinnatus", false],
+    ["zinnia-queen", "Queen Lime Red", "Zinnia elegans", false], ["zinnia-korall", "Zinnia, korall", "Zinnia elegans", false],
+    ["ringblomst", "Ringblomst", "Calendula officinalis", false], ["kornblomst", "Kornblomst", "Centaurea cyanus", false],
+    ["nigella", "Jomfru i det grønne", "Nigella damascena", false], ["evighet", "Evighetsblomst", "Xerochrysum bracteatum", false],
+    ["banana", "Banana Scoop", "Scabiosa atropurpurea", false], ["candy", "Candy Scoop", "Scabiosa atropurpurea", false],
+    ["red-velvet", "Red Velvet Scoop", "Scabiosa atropurpurea", false], ["focal-popsicle", "Focal Scoop Popsicle", "Scabiosa atropurpurea", false],
+    ["hoop-strawberry", "Hoop Scoop Strawberry", "Scabiosa atropurpurea", false], ["bonbon-french-vanilla", "Bon Bon Scoop French Vanilla", "Scabiosa atropurpurea", false],
+    ["bonbon-sweetness", "Bon Bon Scoop Sweetness", "Scabiosa atropurpurea", false],
+  ];
+
+  // DATOENE FRA DROPPENE. Bonden legger dem ikke inn. De kommer fra droppene selv.
+  // «Sommerblomster» er funnet på og åpner alltid om 46 dager, som i bonde.html.
+  const sommer = new Date(); sommer.setDate(sommer.getDate() + 46);
+  const FRA_DROPP = [
+    { dato: "2027-01-31", tittel: "Siste dag å bestille Scoop", nar: "Til midnatt" },
+    { dato: sommer.toLocaleDateString("sv-SE"), tittel: "Sommerblomster åpner", nar: "Åpner for bestilling" },
+    { dato: "2027-04-12", tittel: "Scoop sendes", nar: "Uke 15" },
+  ];
+  const TYPER = ["Kurs", "Åpen hage", "Selvplukk", "Marked", "Annet"];
+  const UKEDAG = [["Man", 1], ["Tir", 2], ["Ons", 3], ["Tor", 4], ["Fre", 5], ["Lør", 6], ["Søn", 0]];
+  const DAGNAVN = ["søndager", "mandager", "tirsdager", "onsdager", "torsdager", "fredager", "lørdager"];
+
+  // INNHOLDET, slik det står på siden nå. Hentet fra bonde.html.
+  const start = () => ({
+    topp: {
+      navn: "Blomster i Byen", tittel: "Urban blomsterbonde", sted: "Storhaug, Stavanger", oppsett: "bue",
+      bredt: { fil: G + "hage-sti.jpg", fokus: [50, 62] }, logo: "",
+      bilder3: [{ fil: "../assets/bukett-hand.jpg", fokus: [50, 38] }, { fil: "../assets/folk/marte.jpg", fokus: [44, 36] }, { fil: G + "georginer.jpg", fokus: [50, 50] }],
+      ingress: "Urban blomstergård midt i den tetteste trehusbyen i Stavanger. Marte dyrker sommerblomster til snitt, og sender pluggplanter i hele Norge.",
+      bilde: { fil: "../assets/folk/marte.jpg", fokus: [44, 40] }, lapp: { fil: "../assets/bukett-hand.jpg", fokus: [50, 38] },
+      initialer: "BiB", instagram: "@blomsteribyen", facebook: "", nettside: "",
+      hoyde: { dropp: true, skjer: true, "Gården": true, "Buketter": true, "Kurs": true, "Plugger": true, "Marked": true, besok: true, blomstene: true },
+    },
+    tilbud: [
+      { navn: "Pluggplanter", pa: true, tekst: "Sorter hun har prøvd i egen hage, forhåndsbestilt i dropp og sendt i hele Norge.", bilde: G + "plugg-hender.jpg" },
+      { navn: "Buketter", pa: true, tekst: "Fra boden ved porten i sesongen, og på bestilling til bryllup og fest.", bilde: G + "bukett-binding.jpg" },
+      { navn: "Kurs", pa: true, tekst: "Såkurs i drivhuset, fra plugg til bukett, og kranskurs i november.", bilde: G + "kurs-bord.jpg" },
+      { navn: "Selvplukk", pa: true, tekst: "Plukk det du vil ha i hagen, og betal for bøtta.", bilde: G + "georginer.jpg" },
+      { navn: "Marked", pa: true, tekst: "Lørdager på torget i Stavanger, med plugger og bøtter fra morgenens plukk.", bilde: G + "marked.jpg" },
+      { navn: "Åpen hage", pa: true, tekst: "Midtsommer i hagen. Gratis, og alle er velkomne.", bilde: G + "hage-sti.jpg" },
+      { navn: "Bryllup og fest", pa: false, tekst: "Buketter og bordpynt, plukket samme morgen. Ta kontakt i god tid.", bilde: G + "bukett-binding.jpg" },
+      { navn: "Gårdsbutikk", pa: false, tekst: "Frø, tørkede blomster og vaser i boden ved porten.", bilde: G + "drivhus.jpg" },
+    ],
+    bilder: BILDER.map(([fil, album, tekst, f], i) => ({ id: "b" + i, fil, album, tekst, fokus: f })),
+    skjer: [
+      { id: "sakurs", type: "Kurs", tittel: "Såkurs i drivhuset", dato: "2027-03-13", fra: "11:00", til: "14:00", gjentas: "nei", gjentasTil: "", sted: "hagen", stedTekst: "", pris: "350 kr", plasser: "8", pamelding: "lenke", lenke: "https://blomsteribyen.no/kurs", tekst: "Fra frø til plugg. Du sår ditt eget brett og tar det med hjem.", bilde: G + "kurs-drivhus.jpg" },
+      { id: "pluggkurs", type: "Kurs", tittel: "Fra plugg til bukett", dato: "2027-04-24", fra: "11:00", til: "13:00", gjentas: "nei", gjentasTil: "", sted: "hagen", stedTekst: "", pris: "450 kr", plasser: "12", pamelding: "lenke", lenke: "https://blomsteribyen.no/kurs", tekst: "Plant ut, styr og klipp. Du går hjem med ett brett plugger.", bilde: G + "plugg-hender.jpg" },
+      { id: "torget", type: "Marked", tittel: "Første lørdag på torget", dato: "2027-05-01", fra: "09:00", til: "14:00", gjentas: "uke", gjentasTil: "2027-09-25", sted: "annet", stedTekst: "Torget, Stavanger", pris: "", plasser: "", pamelding: "ingen", lenke: "", tekst: "Plugger du kan plante samme dag. Marte står på torget hver lørdag til september.", bilde: G + "marked.jpg" },
+      { id: "boden", type: "Annet", tittel: "Boden ved porten åpner", dato: "2027-06-01", fra: "08:00", til: "21:00", gjentas: "nei", gjentasTil: "", sted: "hagen", stedTekst: "", pris: "", plasser: "", pamelding: "ingen", lenke: "", tekst: "Buketter fra morgenens plukk. Selvbetjent, betal med Vipps.", bilde: G + "bukett-kosmos.jpg" },
+      { id: "midtsommer", type: "Åpen hage", tittel: "Midtsommer i hagen", dato: "2027-06-20", fra: "12:00", til: "16:00", gjentas: "nei", gjentasTil: "", sted: "hagen", stedTekst: "", pris: "Gratis", plasser: "", pamelding: "ingen", lenke: "", tekst: "Se hvor blomstene vokser, og ta med en bukett hjem. Alle er velkomne.", bilde: G + "hage-sti.jpg" },
+      { id: "selvplukk", type: "Selvplukk", tittel: "Selvplukk starter", dato: "2027-07-03", fra: "10:00", til: "14:00", gjentas: "uke", gjentasTil: "2027-08-28", sted: "hagen", stedTekst: "", pris: "Fra 250 kr bøtta", plasser: "", pamelding: "lenke", lenke: "https://blomsteribyen.no/selvplukk", tekst: "Velg en tid, plukk det du vil ha, og betal for bøtta.", bilde: G + "georginer.jpg" },
+      { id: "krans", type: "Kurs", tittel: "Kranskurs", dato: "2027-11-20", fra: "12:00", til: "15:00", gjentas: "nei", gjentasTil: "", sted: "hagen", stedTekst: "", pris: "550 kr", plasser: "12", pamelding: "lenke", lenke: "https://blomsteribyen.no/kurs", tekst: "Tørkede blomster fra sommeren. Alle går hjem med hver sin krans.", bilde: G + "kurs-bord.jpg" },
+    ].map(h => ({ ...h, orig: h.tittel })),
+    dropp: { tidligere: true },
+    blomstene: BIBLIOTEK.slice(0, 14).map(b => b[0]),
+    sesongen: [
+      ["marshmallow", "Skabiosa", "#A64B7B", 7, 10], ["sensation", "Kosmos", "#E487B2", 7, 10], ["zinnia-korall", "Zinnia", "#EE7D5C", 7, 9],
+      ["ringblomst", "Ringblomst", "#EC9A2E", 6, 10], ["kornblomst", "Kornblomst", "#5577D0", 6, 8], ["nigella", "Jomfru i det grønne", "#93AEDF", 6, 8],
+      ["evighet", "Evighetsblomst", "#DD8FA4", 7, 9],
+    ].map(([h, navn, farge, fra, til]) => ({ h, navn, farge, mnd: MND.map((_, i) => i + 1 >= fra && i + 1 <= til) })),
+    om: {
+      sitat: "Jeg dyrker det jeg selv vil ha i vasen, og det som tåler vinden fra havet.",
+      tekst: "Blomster i Byen er en hage på 400 kvadratmeter mellom trehusene på Storhaug. Marte startet med tre bed i 2021, fordi hun ikke fant blomster i butikken som lignet dem hun ville ha i vasen.\n\nNå dyrker hun ettårige sommerblomster til snitt: skabiosa, kosmos, zinnia og det som tåler vinden fra havet. Hun sår i drivhuset i mars, planter ut i mai og klipper fra juli til første frost. Ingenting blir sprøytet.\n\nPluggene hun sender, er av sorter hun har dyrket i egen hage. Det som ikke klarer seg i Stavanger, kommer ikke med i et dropp.",
+      bilde1: { fil: G + "georginer.jpg", fokus: [50, 50] }, bilde2: { fil: G + "drivhus.jpg", fokus: [50, 60] },
+      fakta: { Hagen: "400 m² på Storhaug, Stavanger", Siden: "2021", Dyrker: "14 sorter ettårige snittblomster", Slik: "Uten sprøyting, plukket for hånd", Sender: "Pluggplanter i hele Norge" },
+    },
+    besok: {
+      steder: [
+        { id: "s0", navn: "Boden ved porten", tekst: "Buketter fra morgenens plukk. Selvbetjent, betal med Vipps.", dager: [0, 1, 2, 3, 4, 5, 6], fra: "08:00", til: "21:00", sesongFra: "2027-06-01", sesongTil: "2027-09-30", hvertAar: true },
+        { id: "s1", navn: "Selvplukk i hagen", tekst: "Bestill tid først. Bøtte og saks får du låne.", dager: [6], fra: "10:00", til: "14:00", sesongFra: "2027-07-03", sesongTil: "2027-08-28", hvertAar: true },
+        { id: "s2", navn: "Standen på torget", tekst: "Plugger og blomster i bøtter, midt i Stavanger.", dager: [6], fra: "09:00", til: "14:00", sesongFra: "2027-05-01", sesongTil: "2027-09-25", hvertAar: true },
+      ],
+      adresse: "omrade", avtale: "Utenom dette: etter avtale. Skriv til marte@eksempel.no.",
+    },
+    kontakt: {
+      ingress: "Bryllup, kurs for en gruppe, eller et spørsmål om et dropp? Skriv til Marte.",
+      emner: ["Bryllup og fest", "Kurs for en gruppe", "Et dropp", "Noe annet"].map(navn => ({ navn, pa: true, egen: false })),
+      epost: false, telefon: true, nummer: "900 00 000", svartid: "to",
+    },
+    utseende: { tema: "burgunder", skrift: "klassisk", farger: { bunn: "#ffede0", kort: "#ffffff", tittel: "#5e1a2b", knapp: "#5e1a2b", blekk: "#000000" } },
+    sporsmal: {
+      egne: [
+        { id: "q3", sp: "Hvor holder kursene til?", svar: "I hagen og drivhuset på Storhaug i Stavanger. Den nøyaktige adressen står i bekreftelsen når du har meldt deg på." },
+        { id: "q4", sp: "Kan jeg hente selv i Stavanger?", svar: "Ikke for Scoop. Når et dropp har lokal henting, står det på droppet." },
+        { id: "q6", sp: "Hva er en pluggplante?", svar: "En ung plante med egen rotklump, drevet frem i brett. Den blomstrer tidligere enn om du sår selv, og du får sorter som ikke finnes som frø." },
+      ],
+    },
+  });
+
+  // Det som er ute på siden (lagret), og det bonden holder på med (utkast). Forhåndsvisningen viser utkastet.
+  const opprinnelig = start();
+  let lagret = kopi(opprinnelig), utkast = kopi(lagret);
+  // Rekkefølgen og hva som er skjult, lagres med en gang.
+  const husket = JSON.parse(localStorage.getItem(LAGRING) || "null");
+  let rekke = husket?.rekke?.length === STANDARD.length ? husket.rekke : [...STANDARD];
+  let skjult = new Set(husket?.skjult ?? []);
+  const husk = () => localStorage.setItem(LAGRING, JSON.stringify({ rekke, skjult: [...skjult] }));
+  const alleIRekke = () => [FORST, ...rekke, ...SIST];
+
+  // STI: «topp.bilde.fil» peker inn i utkastet. «_skjema.» peker inn i skjemaet for en hendelse.
+  let skjema = null;
+  const rot = sti => sti.startsWith("_skjema.") ? [skjema.data, sti.slice(8)] : [utkast, sti];
+  const hent = sti => { const [r, s] = rot(sti); return s.split(".").reduce((o, k) => o?.[k], r); };
+  const sett = (sti, v) => { const [r, s] = rot(sti); const k = s.split("."); const sist = k.pop(); k.reduce((o, n) => o[n], r)[sist] = v; };
+  const ulagret = id => JSON.stringify(utkast[id]) !== JSON.stringify(lagret[id]);
+
+  // ---------- STATUSEN på hver rad, regnet ut av innholdet ----------
+  const kommende = () => [...utkast.skjer, ...FRA_DROPP].filter(h => dag(h.dato) >= idag).sort((a, b) => a.dato.localeCompare(b.dato));
+  const TOM = {
+    tilbud: () => !utkast.tilbud.some(t => t.pa),
+    bilder: () => utkast.bilder.length === 0,
+    blomstene: () => utkast.blomstene.length === 0,
+    sesongen: () => !utkast.sesongen.some(s => s.mnd.some(Boolean)),
+    om: () => !utkast.om.sitat.trim() && !utkast.om.tekst.trim(),
+    besok: () => utkast.besok.steder.length === 0,
+  };
+  const tom = id => TOM[id]?.() ?? false;
+  const STATUS = {
+    topp: () => { const n = Object.values(utkast.topp.hoyde).filter(Boolean).length; return `Bildet, ingressen og ${n} snarveier`; },
+    tilbud: () => `${utkast.tilbud.filter(t => t.pa).length} tilbud`,
+    bilder: () => { const n = utkast.bilder.length, a = new Set(utkast.bilder.map(b => b.album)).size; return `${n} ${n === 1 ? "bilde" : "bilder"} i ${a} album`; },
+    skjer: () => { const k = kommende(); return k.length ? `${k.length} hendelser, neste ${dato(k[0].dato)}` : "Ingen hendelser ennå"; },
+    dropp: () => "Fylles ut av droppene dine",
+    blomstene: () => { const n = utkast.blomstene.length, d = utkast.blomstene.filter(h => BIBLIOTEK.find(b => b[0] === h)[3]).length; return `${n} sorter, ${d} i et dropp nå`; },
+    sesongen: () => {
+      const m = utkast.sesongen.flatMap(s => s.mnd.map((p, i) => p ? i : -1)).filter(i => i >= 0);
+      if (!m.length) return "Ingen måneder valgt";
+      return `${utkast.sesongen.filter(s => s.mnd.some(Boolean)).length} slekter, blomstrer ${MNDLANG[Math.min(...m)]}–${MNDLANG[Math.max(...m)]}`;
+    },
+    om: () => { const n = Object.values(utkast.om.fakta).filter(v => v.trim()).length; return [utkast.om.sitat.trim() && "Sitat", utkast.om.tekst.trim() && "tekst", `${n} fakta`].filter(Boolean).join(", ").replace(/^./, s => s.toUpperCase()); },
+    besok: () => { const n = utkast.besok.steder.length; return `${n} ${n === 1 ? "sted" : "steder"}, ${utkast.besok.adresse === "omrade" ? "viser bare området" : "viser hele adressen"}`; },
+    kontakt: () => { const k = utkast.kontakt, n = k.emner.filter(x => x.pa).length; return ["Skjema", `${n} ${n === 1 ? "emne" : "emner"}`, k.telefon && "telefon", k.epost && "e-post"].filter(Boolean).join(", "); },
+    sporsmal: () => `4 lages av siden, ${utkast.sporsmal.egne.length} egne`,
+    omtaler: () => "4,8 av 5 fra 23 omtaler",
+    folg: () => "128 følger deg",
+    selger: () => "Fylles ut under Profil",
+  };
+  const status = id => laastPro(id) ? "Med Pro. Vises ikke på siden din nå" : skjult.has(id) ? `Skjult. ${STATUS[id]()}` : tom(id) ? "Tom: vises ikke før du fyller ut" : STATUS[id]();
+
+  // ---------- LISTEN ----------
+  const deler = document.getElementById("deler");
+  const radHtml = (id, plass) => {
+    const d = del(id), las = !!d.las, vis = !skjult.has(id), midt = rekke.indexOf(id), proLaas = laastPro(id);
+    const meny = `<button type="button" class="menyknapp" aria-haspopup="menu" aria-expanded="false" aria-label="Mer for ${d.navn}" data-meny>⋯</button>
+           <div class="meny" role="menu" aria-label="${d.navn}" hidden>
+             <button type="button" role="menuitem" data-flytt="-1"${midt === 0 ? " disabled" : ""}>${I.opp}Flytt opp</button>
+             <button type="button" role="menuitem" data-flytt="1"${midt === rekke.length - 1 ? " disabled" : ""}>${I.ned}Flytt ned</button>
+             <button type="button" role="menuitem" data-se>${I.oye}Se den på siden</button>
+           </div>`;
+    // Høyre side: låst plass, Pro-lås, alltid synlig (kan flyttes), eller bryter og meny.
+    const hoyre = las ? `<span class="alltid">Vises alltid</span><span></span>`
+      : proLaas ? `<button type="button" class="laasopp" data-oppgrader="${d.navn}">${I.las}Lås opp</button><span></span>`
+      : d.alltid ? `<span class="alltid" title="${d.alltid}">Vises alltid</span>${meny}`
+      : `<button type="button" class="bryter" role="switch" aria-checked="${vis}" aria-label="Vis ${d.navn} på siden" data-bryter><span class="spor"></span><span class="tekst" aria-hidden="true">${vis ? "Vis" : "Skjult"}</span></button>${meny}`;
+    return `<li class="del${skjult.has(id) ? " skjult" : ""}${aktiv === id ? " aktiv" : ""}" data-id="${id}">
+      ${las ? `<span class="las" tabindex="0" role="img" aria-label="Låst: ${d.las}">${I.las}<span class="grunn" aria-hidden="true">${d.las}</span></span>`
+        : `<button type="button" class="handtak" aria-label="Flytt ${d.navn}. Bruk pil opp og pil ned." aria-describedby="plass-${id}">${I.handtak}</button>`}
+      <button type="button" class="delknapp" aria-describedby="status-${id}"${proLaas ? ` data-oppgrader="${d.navn}"` : ""}>
+        <b>${d.navn}${d.pro ? ` ${PROMERKE}` : ""}</b><span class="status${tom(id) && !skjult.has(id) ? " tom" : ""}" id="status-${id}">${e(status(id))}</span>
+        <span class="visuelt-skjult" id="plass-${id}">Plass ${plass} av ${DELER.length}</span>
+        ${ulagret(id) ? `<span class="ulagret">Ikke lagret</span>` : ""}
+      </button>
+      ${hoyre}
+    </li>`;
+  };
+  const tegnListe = () => { deler.innerHTML = alleIRekke().map((id, i) => radHtml(id, i + 1)).join(""); };
+  const radFor = id => deler.querySelector(`[data-id="${id}"]`);
+  const levende = document.getElementById("levende");
+  const oppdaterStatus = () => {
+    levende.textContent = [...DELER, UTSEENDE].some(d => ulagret(d.id)) ? "Med endringer som ikke er lagret" : "Slik den er ute nå";
+    alleIRekke().forEach(oppdaterRad);
+    // Utseendekortet: fargene og skriften i utkastet.
+    const u = utkast.utseende, tema = TEMA.find(x => x.id === u.tema), skrift = SKRIFT.find(x => x[0] === u.skrift);
+    const prove = document.getElementById("utseendeprove");
+    prove.style.cssText = `--pbunn:${u.farger.bunn};--ptittel:${u.farger.tittel};--pfont:"${skrift[2]}"`;
+    document.getElementById("utseendestatus").textContent = `${tema ? tema.navn : "Egne farger"} · ${skrift[1]} (${skrift[2]})`;
+    const kort = document.getElementById("utseendekort"), merke = kort.querySelector(".ulagret");
+    if (ulagret("utseende") && !merke) kort.querySelector(".tekst").insertAdjacentHTML("beforeend", `<span class="ulagret">Ikke lagret</span>`);
+    if (!ulagret("utseende") && merke) merke.remove();
+  };
+  document.getElementById("utseendekort").addEventListener("click", () => apne("utseende"));
+  const oppdaterRad = id => {
+    const r = radFor(id); if (!r) return;
+    const s = r.querySelector(".status"); s.textContent = status(id); s.classList.toggle("tom", tom(id) && !skjult.has(id));
+    const merke = r.querySelector(".ulagret");
+    if (ulagret(id) && !merke) r.querySelector(".delknapp").insertAdjacentHTML("beforeend", `<span class="ulagret">Ikke lagret</span>`);
+    if (!ulagret(id) && merke) merke.remove();
+  };
+
+  // FLYTTING. Fra menyen, med piltastene på håndtaket, eller ved å dra.
+  const flytt = (id, til, fokuser) => {
+    const fra = rekke.indexOf(id);
+    til = Math.max(0, Math.min(rekke.length - 1, til));
+    if (fra === til || fra < 0) return;
+    const for_ = [...rekke];
+    rekke.splice(fra, 1); rekke.splice(til, 0, id);
+    husk(); tegnListe(); planlegg();
+    const r = radFor(id);
+    r.classList.add("flyttet");
+    if (fokuser) r.querySelector(fokuser)?.focus();
+    beskjed(`${del(id).navn} er flyttet til plass ${til + 2} av ${DELER.length}. Det er ute på siden nå.`, () => { rekke = for_; husk(); tegnListe(); planlegg(); });
+    seDel(id, false);
+  };
+
+  // PRO. Alt med data-oppgrader åpner boksen. «Prøv Pro» gir Pro i skissen og tegner alt på nytt.
+  const proboks = document.getElementById("proboks");
+  const tegnPlan = () => {
+    document.getElementById("planlinje").innerHTML = pro ? `${PROMERKE}<span>Du har Pro, gratis ut sesongen 2027.</span>`
+      : `<span>Du har Gratis.</span><button type="button" class="lenkeknapp" data-oppgrader="">Se hva Pro gir</button>`;
+  };
+  const oppgrader = hva => {
+    document.getElementById("protekst").textContent = hva ? `«${hva}» er med i Pro.` : "Med Pro får du mer ut av siden og droppene dine.";
+    proboks.returnValue = "";
+    proboks.showModal();
+    proboks.addEventListener("close", () => {
+      if (proboks.returnValue !== "ja") return;
+      pro = true; tegnPlan(); tegnListe(); planlegg(); if (aktiv) tegnRed();
+      beskjed("Du har Pro, gratis ut sesongen 2027. Vi sier fra før den første betalingen.");
+    }, { once: true });
+  };
+  document.addEventListener("click", ev => { const o = ev.target.closest("[data-oppgrader]"); if (o) oppgrader(o.dataset.oppgrader); });
+  tegnPlan();
+
+  deler.addEventListener("click", ev => {
+    if (ev.target.closest("[data-oppgrader]")) return;
+    const rad = ev.target.closest(".del"); if (!rad) return;
+    const id = rad.dataset.id;
+    if (ev.target.closest(".delknapp")) return apne(id);
+    if (ev.target.closest("[data-bryter]")) {
+      const vis = skjult.has(id);
+      vis ? skjult.delete(id) : skjult.add(id);
+      husk(); tegnListe(); planlegg(); radFor(id).querySelector("[data-bryter]").focus();
+      beskjed(`${del(id).navn} er ${vis ? "på siden igjen" : "skjult"}. Det er ute på siden nå.`, () => { vis ? skjult.add(id) : skjult.delete(id); husk(); tegnListe(); planlegg(); });
+      if (vis) seDel(id);
+      return;
+    }
+    if (ev.target.closest("[data-meny]")) return vekslMeny(rad);
+    const f = ev.target.closest("[data-flytt]");
+    if (f) { lukkMeny(); return flytt(id, rekke.indexOf(id) + Number(f.dataset.flytt), "[data-meny]"); }
+    if (ev.target.closest("[data-se]")) { lukkMeny(); if (mobil.matches) apneForhand(); seDel(id); }
+  });
+  deler.addEventListener("keydown", ev => {
+    const h = ev.target.closest(".handtak");
+    if (h && (ev.key === "ArrowUp" || ev.key === "ArrowDown")) {
+      ev.preventDefault();
+      const id = h.closest(".del").dataset.id;
+      flytt(id, rekke.indexOf(id) + (ev.key === "ArrowUp" ? -1 : 1), ".handtak");
+    }
+    const m = ev.target.closest(".meny");
+    if (m && (ev.key === "ArrowDown" || ev.key === "ArrowUp")) {
+      ev.preventDefault();
+      const k = [...m.querySelectorAll("button:not(:disabled)")], i = k.indexOf(document.activeElement);
+      k[(i + (ev.key === "ArrowDown" ? 1 : -1) + k.length) % k.length].focus();
+    }
+  });
+
+  // MENYEN på hver rad.
+  let apenMeny = null;
+  const lukkMeny = (tilKnapp) => {
+    if (!apenMeny) return;
+    apenMeny.querySelector(".meny").hidden = true;
+    const k = apenMeny.querySelector("[data-meny]"); k.setAttribute("aria-expanded", "false");
+    if (tilKnapp) k.focus();
+    apenMeny = null;
+  };
+  const vekslMeny = rad => {
+    if (apenMeny === rad) return lukkMeny(true);
+    lukkMeny();
+    apenMeny = rad;
+    rad.querySelector(".meny").hidden = false;
+    rad.querySelector("[data-meny]").setAttribute("aria-expanded", "true");
+    rad.querySelector(".meny button:not(:disabled)")?.focus();
+  };
+  document.addEventListener("pointerdown", ev => { if (apenMeny && !apenMeny.contains(ev.target)) lukkMeny(); });
+  document.addEventListener("focusin", ev => { if (apenMeny && !apenMeny.contains(ev.target)) lukkMeny(); });
+
+  // Å DRA. Brukes både for radene og for bildene. Streken viser hvor det havner. Fungerer med mus, finger og penn.
+  // Kantene ruller listen når man drar nær dem.
+  const dra = (ev, handtak, kort, alle, sidelengs, slipp) => {
+    if (ev.button !== 0) return;
+    ev.preventDefault();
+    handtak.setPointerCapture(ev.pointerId);
+    const beholder = kort.parentElement, andre = alle.filter(k => k !== kort);
+    const fra = alle.indexOf(kort);
+    const strek = Object.assign(document.createElement("div"), { className: "slippstrek" + (sidelengs ? " loddrett" : "") });
+    strek.hidden = true; beholder.append(strek);
+    const rullbar = mobil.matches ? null : kort.closest(".venstre");
+    let x0 = ev.clientX, y0 = ev.clientY, rull0 = rullbar ? rullbar.scrollTop : scrollY, til = fra, i_gang = false;
+    const flytte = m => {
+      const dx = m.clientX - x0, dy = m.clientY - y0;
+      if (!i_gang && Math.hypot(dx, dy) < 5) return;
+      if (!i_gang) { i_gang = true; kort.classList.add("drar"); strek.hidden = false; }
+      // Rull når pekeren er nær kanten.
+      const kant = rullbar ? rullbar.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+      // Bare når pekeren er dratt mot kanten, ellers ruller det med en gang man tar i en rad nederst.
+      const fart = m.clientY < kant.top + 60 && dy < -10 ? -14 : m.clientY > kant.bottom - 60 && dy > 10 ? 14 : 0;
+      if (fart) rullbar ? rullbar.scrollBy(0, fart) : scrollBy(0, fart);
+      const rullet = (rullbar ? rullbar.scrollTop : scrollY) - rull0;
+      kort.style.translate = sidelengs ? `${dx}px ${dy + rullet}px` : `0 ${dy + rullet}px`;
+      const b = beholder.getBoundingClientRect();
+      if (sidelengs) {
+        let best = null, avstand = Infinity;
+        andre.forEach((k, i) => { const r = k.getBoundingClientRect(); const a = Math.hypot(r.left + r.width / 2 - m.clientX, r.top + r.height / 2 - m.clientY); if (a < avstand) { avstand = a; best = i; } });
+        const r = andre[best].getBoundingClientRect(), etter = m.clientX > r.left + r.width / 2;
+        til = best + (etter ? 1 : 0);
+        Object.assign(strek.style, { left: `${(etter ? r.right + 5 : r.left - 5) - b.left}px`, top: `${r.top - b.top}px`, height: `${r.height}px` });
+      } else {
+        til = andre.filter(k => { const r = k.getBoundingClientRect(); return r.top + r.height / 2 < m.clientY; }).length;
+        const r = til < andre.length ? andre[til].getBoundingClientRect() : null, s = andre[andre.length - 1].getBoundingClientRect();
+        strek.style.top = `${(r ? r.top - 4 : s.bottom + 4) - b.top}px`;
+      }
+    };
+    const slutt = () => {
+      handtak.removeEventListener("pointermove", flytte);
+      kort.classList.remove("drar"); kort.style.translate = ""; strek.remove();
+      if (i_gang && til !== fra) slipp(fra, til);
+    };
+    handtak.addEventListener("pointermove", flytte);
+    handtak.addEventListener("pointerup", slutt, { once: true });
+    handtak.addEventListener("pointercancel", slutt, { once: true });
+  };
+  deler.addEventListener("pointerdown", ev => {
+    const h = ev.target.closest(".handtak"); if (!h) return;
+    const midt = [...deler.querySelectorAll(".del")].filter(r => rekke.includes(r.dataset.id));
+    dra(ev, h, h.closest(".del"), midt, false, (fra, til) => flytt(rekke[fra], til, ".handtak"));
+  });
+
+  document.getElementById("tilbakestill").addEventListener("click", () => {
+    if (rekke.join() === STANDARD.join()) return beskjed("Rekkefølgen er allerede som den var fra start.");
+    const for_ = [...rekke];
+    rekke = [...STANDARD]; husk(); tegnListe(); planlegg();
+    beskjed("Rekkefølgen er tilbakestilt. Det er ute på siden nå.", () => { rekke = for_; husk(); tegnListe(); planlegg(); });
+  });
+  document.getElementById("nullstill").addEventListener("click", () => { localStorage.removeItem(LAGRING); location.reload(); });
+  document.addEventListener("click", async ev => {
+    const k = ev.target.closest("[data-kopier]"); if (!k) return;
+    try { await navigator.clipboard.writeText("https://" + SIDE); k.textContent = "Kopiert"; } catch { k.textContent = "Marker og kopier"; }
+    setTimeout(() => k.textContent = "Kopier", 2000);
+  });
+
+  // ---------- BESKJEDEN og SPØRREBOKSEN ----------
+  const boks = document.getElementById("beskjed"), btekst = document.getElementById("beskjedtekst"), bangre = document.getElementById("beskjedangre");
+  let btid, bangreGjor = null;
+  const beskjed = (tekst, angre) => {
+    btekst.textContent = tekst; bangreGjor = angre ?? null; bangre.hidden = !angre;
+    boks.classList.remove("borte");
+    clearTimeout(btid); btid = setTimeout(() => boks.classList.add("borte"), angre ? 7000 : 4500);
+  };
+  bangre.addEventListener("click", () => { bangreGjor?.(); bangreGjor = null; bangre.hidden = true; btekst.textContent = "Angret."; clearTimeout(btid); btid = setTimeout(() => boks.classList.add("borte"), 2500); });
+  const sporreboks = document.getElementById("sporreboks");
+  const spor = (tittel, tekst, ja) => new Promise(svar => {
+    document.getElementById("sportittel").textContent = tittel;
+    document.getElementById("sportekst").textContent = tekst;
+    document.getElementById("sporja").textContent = ja;
+    sporreboks.returnValue = "";
+    sporreboks.showModal();
+    sporreboks.addEventListener("close", () => svar(sporreboks.returnValue === "ja"), { once: true });
+  });
+
+  // ---------- FORHÅNDSVISNINGEN ----------
+  const ramme = document.getElementById("forhand"), skjerm = document.getElementById("skjerm");
+  let doc = null, visning = "data";
+  const skaler = () => {
+    const W = skjerm.clientWidth, H = skjerm.clientHeight;
+    const s = ramme.style;
+    if (mobil.matches) { Object.assign(s, { width: W + "px", height: H + "px", left: "0", top: "0", transform: "none" }); skjerm.classList.add("mobil"); return; }
+    skjerm.classList.toggle("mobil", visning === "mobil");
+    if (visning === "mobil") {
+      const h = Math.min(H - 48, 844);
+      Object.assign(s, { width: "390px", height: h + "px", left: (W - 390) / 2 + "px", top: (H - h) / 2 + "px", transform: "none" });
+    } else {
+      // Siden tegnes 1280 punkter bred og skaleres ned, så den ser ut som på en vanlig skjerm.
+      const k = W / 1280;
+      Object.assign(s, { width: "1280px", height: H / k + "px", left: "0", top: "0", transform: `scale(${k})` });
+    }
+  };
+  new ResizeObserver(skaler).observe(skjerm);
+  mobil.addEventListener("change", skaler);
+  document.querySelector(".vippe").addEventListener("click", ev => {
+    const k = ev.target.closest("[data-skjerm]"); if (!k) return;
+    visning = k.dataset.skjerm;
+    document.querySelectorAll(".vippe button").forEach(b => b.setAttribute("aria-pressed", b === k));
+    skaler();
+    if (aktiv) setTimeout(() => seDel(aktiv, false), 60);
+  });
+
+  // Ting i bonde.html som skissen henter én gang, og kopier til det som ikke finnes der (nye tilbud, sorter, bilder, steder, spørsmål).
+  const R = {};
+  const forbered = () => {
+    doc = ramme.contentDocument;
+    const stil = doc.createElement("style");
+    stil.textContent = `[data-bk-skjul], .skisse { display: none !important; }
+      .bk-markert { outline: 3px solid #1F4332 !important; outline-offset: 10px; border-radius: 18px; transition: outline-color .6s ease; }
+      .bk-markert.bk-ut { outline-color: transparent !important; }`;
+    doc.head.append(stil);
+    // Tilbudene: de seks som står der, og kopier til de to som er av.
+    const tl = doc.getElementById("tilbudliste");
+    R.tilbud = [...tl.children];
+    utkast.tilbud.slice(R.tilbud.length).forEach(t => {
+      const li = R.tilbud[0].cloneNode(true);
+      li.querySelector("h3").textContent = t.navn; li.querySelector(".chip")?.remove(); li.querySelector("a").setAttribute("href", "#");
+      li.classList.add("inne"); tl.append(li); R.tilbud.push(li);
+    });
+    // Bildene i stripen, etter id.
+    R.bilder = new Map([...doc.querySelectorAll("#stripe > li")].map((li, i) => ["b" + i, li]));
+    R.bildemal = R.bilder.get("b0");
+    // Sortene: Martes fjorten, og kopier til resten av biblioteket.
+    const bord = doc.getElementById("bord");
+    R.sorter = new Map([...bord.children].map((li, i) => [BIBLIOTEK[i][0], li]));
+    BIBLIOTEK.slice(R.sorter.size).forEach(([h, navn, latin, idropp]) => {
+      const li = bord.firstElementChild.cloneNode(true);
+      li.querySelector("img").src = HODE + h + ".webp"; li.querySelector("b").textContent = navn; li.querySelector("i").textContent = latin;
+      if (!idropp) li.querySelector(".idropp")?.remove();
+      li.classList.add("inne"); bord.append(li); R.sorter.set(h, li);
+    });
+    // Rekkefølgen på sortene følger utkastet: Martes først, nye bakerst.
+    R.tider = new Map([...doc.querySelectorAll("#tider tr")].map((tr, i) => ["s" + i, tr]));
+    R.tidmal = R.tider.get("s0");
+    const det = [...doc.querySelectorAll("#sporsmal details")];
+    R.sporsmalBoks = det[0].parentElement;
+    R.auto = [det[0], det[1], det[2], det[5]];
+    R.egne = new Map([["q3", det[3]], ["q4", det[4]], ["q6", det[6]]]);
+    // Lenkene i toppen: Instagram finnes. Facebook og nettside legges til som kopier.
+    const ig = doc.querySelector(".gardtopp .profiler li");
+    R.ig = ig;
+    R.fb = ig.cloneNode(true); R.web = ig.cloneNode(true);
+    R.fb.querySelector("svg").innerHTML = `<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>`;
+    R.web.querySelector("svg").innerHTML = `<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>`;
+    ig.after(R.fb, R.web);
+    // Emnene i kontaktskjemaet: ett <label> med en radioknapp per emne, etter navnet.
+    const emneboks = doc.getElementById("kontaktemner");
+    if (emneboks) {
+      R.emner = new Map([...emneboks.children].map(el => [el.textContent.trim(), el]));
+      R.emneMal = [...R.emner.values()][0];
+    }
+    // Bonde.html tegner noen lister på nytt når man trykker (filtrene, serien). Da legges endringene på igjen.
+    doc.addEventListener("click", () => setTimeout(tegnForhand, 0));
+    ramme.contentWindow.addEventListener("keydown", () => setTimeout(tegnForhand, 0));
+    tegnForhand();
+    if (aktiv) seDel(aktiv, false);
+  };
+  ramme.addEventListener("load", forbered);
+  ramme.src = "bonde.html";
+
+  const skjul = (el, ja) => { if (el) ja ? el.setAttribute("data-bk-skjul", "") : el.removeAttribute("data-bk-skjul"); };
+  // Flytter bare det som står feil. Å flytte noe som allerede står riktig, ville tatt fokus og startet inntoningen på nytt.
+  const ordne = (forelder, liste) => liste.forEach((el, i) => { if (forelder.children[i] !== el) forelder.insertBefore(el, forelder.children[i] ?? null); });
+  const settTekst = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+  const synligPaSiden = id => !skjult.has(id) && !tom(id) && !laastPro(id);
+  let ventende = false;
+  const planlegg = () => { if (ventende) return; ventende = true; requestAnimationFrame(() => { ventende = false; tegnForhand(); oppdaterStatus(); }); };
+
+  // Legger hele utkastet, rekkefølgen og hva som er skjult over på bonde.html. Kan kjøres så ofte man vil.
+  const tegnForhand = () => {
+    if (!doc) return;
+    const $ = s => doc.querySelector(s), $$ = s => [...doc.querySelectorAll(s)];
+    // Rekkefølgen: delene mellom snarveiene og «Følg og del», og lenkene i snarveiene i samme rekkefølge.
+    let forrige = $("#snarvei");
+    rekke.forEach(id => { const el = $(del(id).velger); if (forrige.nextElementSibling !== el) forrige.after(el); forrige = el; });
+    ordne($("#snarvei ul"), rekke.map(id => $(`#snarvei a[href="#${id}"]`)?.parentElement).filter(Boolean));
+    // Skjult eller tom: borte fra siden, fra snarveiene og fra lenkene i toppen.
+    rekke.forEach(id => {
+      const borte = !synligPaSiden(id);
+      skjul($(del(id).velger), borte);
+      skjul($(`#snarvei a[href="#${id}"]`)?.parentElement, borte);
+      $$(`.gardtopp .profiler a[href="#${id}"], .gardtopp .handling a[href="#${id}"]`).forEach(a => skjul(a.closest("li") ?? a, borte));
+    });
+
+    // UTSEENDET: fargene og skriften for hele siden. Fargene settes rett på <body>, så egne farger virker som forslagene.
+    doc.body.dataset.tema = utkast.utseende.tema;
+    FARGEFELT.forEach(([k, , , v]) => doc.body.style.setProperty(v, utkast.utseende.farger[k]));
+    doc.body.dataset.skrift = utkast.utseende.skrift;
+
+    // TOPPEN. Oppsettet, tittelen og stedet under navnet, og bildene til hvert oppsett.
+    const t = utkast.topp;
+    doc.body.dataset.topp = t.oppsett;
+    settTekst($("#gardtittel"), t.tittel);
+    settTekst($("#gardsted span"), t.sted);
+    settTekst($(".pitch"), t.ingress);
+    const bilde = (img, b) => { if (!img) return; if (img.getAttribute("src") !== b.fil) img.src = b.fil; img.style.setProperty("--fokus", fokus(b.fokus)); };
+    bilde($(".bue .ramme img"), t.bilde);
+    bilde($(".toppportrett img"), t.bilde);
+    bilde($(".lappbilde img"), t.lapp);
+    bilde($("#toppbredt"), t.bredt);
+    $$(".toppbilder img").forEach((img, i) => t.bilder3[i] && bilde(img, t.bilder3[i]));
+    // Logoen: uten opplastet logo viser siden initialene i stedet.
+    const logo = $("#gardlogo");
+    if (logo) { logo.hidden = !t.logo; if (!t.logo) logo.removeAttribute("src"); else if (logo.getAttribute("src") !== t.logo) logo.src = t.logo; }
+    settTekst($(".stempel b"), t.initialer);
+    settTekst($(".topplogo b"), t.initialer);
+    const lenke = (li, tekst, href) => { skjul(li, !tekst.trim()); const a = li.querySelector("a"); a.lastChild.textContent = tekst.replace(/^https?:\/\/(www\.)?/, ""); if (href) a.href = href; };
+    lenke(R.ig, t.instagram, "https://www.instagram.com/" + t.instagram.replace(/^@/, "") + "/");
+    lenke(R.fb, t.facebook, /^https?:/.test(t.facebook) ? t.facebook : "https://www.facebook.com/" + t.facebook);
+    lenke(R.web, t.nettside, /^https?:/.test(t.nettside) ? t.nettside : "https://" + t.nettside);
+    // Snarveiene i toppen: [valget, delen de peker til]. Albumene vises ikke når bildene er skjult.
+    const hoyde = $$("#hoydepunkter > li");
+    const HOYDE = [["dropp", "dropp"], ["dropp", "dropp"], ["skjer", "skjer"], ...ALBUM.map(a => [a, "bilder"]), ["besok", "besok"], ["blomstene", "blomstene"]];
+    hoyde.forEach((li, i) => {
+      const [valg, delId] = HOYDE[i] ?? [];
+      const albumTomt = ALBUM.includes(valg) && !utkast.bilder.some(b => b.album === valg);
+      skjul(li, !t.hoyde[valg] || !synligPaSiden(delId) || albumTomt);
+    });
+
+    // TILBUD
+    utkast.tilbud.forEach((tb, i) => {
+      const li = R.tilbud[i]; skjul(li, !tb.pa);
+      settTekst(li.querySelector("p"), tb.tekst);
+      const img = li.querySelector("img"); if (img.getAttribute("src") !== tb.bilde) img.src = tb.bilde;
+    });
+    const antall = utkast.tilbud.filter(x => x.pa).length;
+    settTekst($("#tilbud .under"), `${TALLORD[antall]} ${antall === 1 ? "måte" : "måter"} å få blomster fra Marte på.`);
+
+    // BILDENE
+    const stripe = $("#stripe"), med = new Set();
+    utkast.bilder.forEach((b, i) => {
+      let li = R.bilder.get(b.id);
+      if (!li) { li = R.bildemal.cloneNode(true); li.querySelector(".ramme").classList.remove("bred"); R.bilder.set(b.id, li); }
+      med.add(li);
+      const img = li.querySelector("img"); if (img.getAttribute("src") !== b.fil) img.src = b.fil;
+      img.style.setProperty("--fokus", fokus(b.fokus));
+      const bt = li.querySelector(".bildetekst"); const ny = `<em>${e(b.album)}</em>${e(b.tekst)}`; if (bt.innerHTML !== ny) bt.innerHTML = ny;
+      if (stripe.children[i] !== li) stripe.insertBefore(li, stripe.children[i] ?? null);
+    });
+    [...stripe.children].forEach(li => { if (!med.has(li)) li.remove(); });
+
+    // DET SOM SKJER. Titlene byttes, slettede tas bort, og nye legges inn i lista etter dato.
+    const hendelseFor = el => {
+      if (el.dataset.bk) return utkast.skjer.find(h => h.id === el.dataset.bk) ?? "slettet";
+      const h = lagret.skjer.find(x => x.orig === el.textContent) ?? utkast.skjer.find(x => x.orig === el.textContent);
+      if (h) el.dataset.bk = h.id;
+      return h ? (utkast.skjer.find(x => x.id === h.id) ?? "slettet") : null;
+    };
+    $$("#skjer h3, #skjer h4").forEach(el => {
+      const h = hendelseFor(el); if (!h) return;
+      const boks = el.closest("li.rad") ?? el.closest("article");
+      if (h === "slettet") return skjul(boks, true);
+      skjul(boks, false); settTekst(el, h.tittel);
+      // Linjen under tittelen skrives bare på nytt når hendelsen er endret. Ellers står teksten fra siden, med plassene som er igjen.
+      const p = el.parentElement.querySelector("p");
+      const forst = opprinnelig.skjer.find(x => x.id === h.id);
+      if (p && boks.matches("li") && JSON.stringify(forst) !== JSON.stringify(h)) settTekst(p, [nar(h), h.pris].filter(Boolean).join(" · "));
+    });
+    const agenda = $("#agenda");
+    $$("#agenda [data-bkny]").forEach(li => li.remove());
+    utkast.skjer.filter(h => !h.orig).forEach(h => {
+      const d = dag(h.dato);
+      const li = doc.createElement("li"); li.className = "rad"; li.dataset.bkny = h.id;
+      li.innerHTML = `<div class="d"><b>${d.getDate()}</b><span>${d.toLocaleDateString("nb-NO", { weekday: "short" }).replace(".", "")}</span></div>
+        <div class="hva"><span class="merke m-${h.type === "Kurs" ? "kurs" : "besok"}">${e(h.type)}</span><h4>${e(h.tittel || "Ny hendelse")}</h4><p>${e([nar(h), h.pris].filter(Boolean).join(" · "))}</p></div><div class="gjor"></div>`;
+      const etter = [...agenda.querySelectorAll("li.rad:not([data-bkny])")].find(r => { const x = datoFor(r.querySelector("h4")?.textContent); return x && x > h.dato; });
+      agenda.insertBefore(li, etter ?? null);
+    });
+
+    // DROPP
+    skjul($(".flere > div:nth-child(2)"), !utkast.dropp.tidligere);
+
+    // BLOMSTENE
+    BIBLIOTEK.forEach(([h]) => skjul(R.sorter.get(h), !utkast.blomstene.includes(h)));
+    ordne($("#bord"), [...utkast.blomstene, ...BIBLIOTEK.map(b => b[0]).filter(h => !utkast.blomstene.includes(h))].map(h => R.sorter.get(h)));
+
+    // SESONGEN. Streken går fra første til siste måned som er valgt.
+    $$("#kalender tbody tr").forEach((tr, i) => {
+      const s = utkast.sesongen[i]; if (!s) return;
+      const m = s.mnd.map((p, j) => p ? j + 1 : 0).filter(Boolean);
+      skjul(tr, !m.length);
+      const strek = tr.querySelector(".strek:not(.plugg)");
+      if (m.length) { strek.style.setProperty("--fra", Math.min(...m)); strek.style.setProperty("--til", Math.max(...m)); }
+    });
+
+    // OM GÅRDEN
+    const o = utkast.om;
+    settTekst($(".sitat"), o.sitat.trim() ? `«${o.sitat.trim()}»` : ""); skjul($(".sitat"), !o.sitat.trim());
+    const brod = $(".brod"), avsnitt = o.tekst.split(/\n\s*\n/).map(a => a.trim()).filter(Boolean);
+    const brodHtml = avsnitt.map(a => `<p>${e(a)}</p>`).join("");
+    if (brod.innerHTML !== brodHtml) brod.innerHTML = brodHtml;
+    [[".collage .stort img", o.bilde1], [".collage .lite img", o.bilde2]].forEach(([s, b]) => { const img = $(s); if (img.getAttribute("src") !== b.fil) img.src = b.fil; img.style.setProperty("--fokus", fokus(b.fokus)); });
+    $$(".gardfakta > div").forEach(div => {
+      const k = div.querySelector("dt").textContent; if (!(k in o.fakta)) return;
+      settTekst(div.querySelector("dd"), o.fakta[k]); skjul(div, !o.fakta[k].trim());
+    });
+
+    // BESØK
+    const b = utkast.besok, tbody = $("#tider"), brukt = new Set();
+    b.steder.forEach((st, i) => {
+      let tr = R.tider.get(st.id);
+      if (!tr) { tr = R.tidmal.cloneNode(true); tr.querySelector(".chip")?.remove(); R.tider.set(st.id, tr); }
+      brukt.add(tr);
+      settTekst(tr.querySelector("th b"), st.navn || "Nytt sted"); settTekst(tr.querySelector("th span"), st.tekst);
+      const [nar1, nar2] = tr.querySelectorAll("td");
+      settTekst(nar1.querySelector("b"), st.dager.length === 7 ? "Hver dag" : st.dager.length ? stor(sortDager(st.dager).map(n => DAGNAVN[n]).join(", ")) : "Ingen dager valgt");
+      settTekst(nar1.querySelector("span"), `kl. ${kl(st.fra)}–${kl(st.til)}`);
+      settTekst(nar2.querySelector("b"), `${dato(st.sesongFra)} – ${dato(st.sesongTil)}`);
+      if (tbody.children[i] !== tr) tbody.insertBefore(tr, tbody.children[i] ?? null);
+    });
+    [...tbody.children].forEach(tr => { if (!brukt.has(tr)) tr.remove(); });
+    const sted = b.adresse === "omrade" ? "Storhaug, Stavanger" : "Blomstergata 1, 4014 Stavanger";
+    const adr = $(".besok .adresse"); if (adr) settTekst(adr.lastChild, sted);
+    $$('.gardtopp .profiler a[href="#besok"]').forEach(a => settTekst(a.lastChild, sted));
+    const ellers = $(".ellers"), ellersHtml = e(b.avtale).replace(/([\w.+-]+@[\w-]+\.[\w.]+[a-z])/i, '<a class="lenke" href="mailto:$1">$1</a>');
+    if (ellers.innerHTML !== ellersHtml) ellers.innerHTML = ellersHtml;
+    skjul(ellers, !b.avtale.trim());
+
+    // TA KONTAKT. Ingressen, emnene, om e-post og telefon vises, og svartiden.
+    const k = utkast.kontakt;
+    settTekst($("#kontaktingress"), k.ingress);
+    const emneboks = $("#kontaktemner");
+    if (emneboks && R.emneMal) {
+      const emner = k.emner.filter(x => x.pa).map(x => {
+        let el = R.emner.get(x.navn);
+        if (!el) {
+          el = R.emneMal.cloneNode(true); R.emner.set(x.navn, el);
+          const radio = el.querySelector("input"); radio.checked = false; radio.removeAttribute("checked"); radio.value = x.navn.toLowerCase();
+          settTekst(el.querySelector("span"), x.navn);
+        }
+        return el;
+      });
+      R.emner.forEach(el => { if (!emner.includes(el)) el.remove(); });
+      ordne(emneboks, emner);
+    }
+    const epost = $("#kontaktepost"); if (epost) epost.hidden = !k.epost;
+    const tlf = $("#kontakttelefon a");
+    if (tlf) {
+      tlf.parentElement.hidden = !k.telefon;
+      settTekst(tlf.lastChild, k.nummer);
+      const nr = k.nummer.replace(/[^\d+]/g, "");
+      tlf.href = "tel:" + (nr.startsWith("+") ? nr : "+47" + nr);
+    }
+    const insta = $("#kontaktinsta"); if (insta) insta.hidden = !t.instagram.trim();
+    settTekst($("#kontaktsvartid span"), `Svarer vanligvis ${SVARTID.find(s => s[0] === k.svartid)[1].toLowerCase()}`);
+
+    // SPØRSMÅL. De som lages av siden først, så bondens egne i hennes rekkefølge.
+    const egne = utkast.sporsmal.egne.map(q => {
+      let d = R.egne.get(q.id);
+      if (!d) { d = doc.createElement("details"); d.innerHTML = "<summary></summary><p></p>"; R.egne.set(q.id, d); }
+      settTekst(d.querySelector("summary"), q.sp || "Nytt spørsmål"); settTekst(d.querySelector("p"), q.svar);
+      return d;
+    });
+    R.egne.forEach(d => { if (!egne.includes(d)) d.remove(); });
+    ordne(R.sporsmalBoks, [...R.auto, ...egne]);
+  };
+  const stor = s => s[0].toUpperCase() + s.slice(1);
+  const kl = t => { const [h, m] = (t || "00:00").split(":"); return m === "00" ? String(+h) : `${+h}.${m}`; };
+  const sortDager = d => [...d].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
+  const nar = h => {
+    const d = dag(h.dato), ukedag = d.toLocaleDateString("nb-NO", { weekday: "long" });
+    const tid = h.fra && h.til ? ` kl. ${kl(h.fra)}–${kl(h.til)}` : "";
+    return h.gjentas === "uke" && h.gjentasTil ? `${stor(DAGNAVN[d.getDay()])}${tid} til ${dato(h.gjentasTil)}` : `${stor(ukedag)}${tid}`;
+  };
+  const datoFor = tittel => (utkast.skjer.find(h => h.tittel === tittel || h.orig === tittel) ?? FRA_DROPP.find(h => h.tittel === tittel))?.dato;
+
+  // Ruller forhåndsvisningen til en del og rammer den inn et øyeblikk.
+  let markTid;
+  const seDel = (id, ramm = true) => {
+    if (!doc || !synligPaSiden(id)) return;
+    const el = doc.querySelector(del(id).velger), w = ramme.contentWindow;
+    const nav = doc.getElementById("snarvei");
+    const topp = id === "topp" ? 0 : el.getBoundingClientRect().top + w.scrollY - (nav?.offsetHeight ?? 0) - 24;
+    w.scrollTo({ top: Math.max(0, topp), behavior: rolig ? "auto" : "smooth" });
+    if (!ramm) return;
+    doc.querySelectorAll(".bk-markert").forEach(x => x.classList.remove("bk-markert", "bk-ut"));
+    el.classList.add("bk-markert"); clearTimeout(markTid);
+    markTid = setTimeout(() => { el.classList.add("bk-ut"); setTimeout(() => el.classList.remove("bk-markert", "bk-ut"), 700); }, 1500);
+  };
+
+  // ---------- MOBIL: forhåndsvisningen over hele skjermen ----------
+  const hoyre = document.getElementById("hoyre"), forhandsvis = document.getElementById("forhandsvis");
+  const laas = () => document.body.classList.toggle("laast-rulling", mobil.matches && (hoyre.classList.contains("apen") || !red.hidden));
+  const apneForhand = () => { hoyre.classList.add("apen"); forhandsvis.setAttribute("aria-expanded", "true"); laas(); skaler(); document.getElementById("lukkforhand").focus(); if (aktiv) seDel(aktiv, false); };
+  const lukkForhand = () => { hoyre.classList.remove("apen"); forhandsvis.setAttribute("aria-expanded", "false"); laas(); forhandsvis.focus(); };
+  forhandsvis.addEventListener("click", apneForhand);
+  document.getElementById("lukkforhand").addEventListener("click", lukkForhand);
+
+  // ---------- REDIGERINGEN ----------
+  const red = document.getElementById("redigerer"), redinnhold = document.getElementById("redinnhold"), venstre = document.getElementById("venstre");
+  const lagreKnapp = document.getElementById("lagre"), angreKnapp = document.getElementById("angre"), redbunn = document.getElementById("redbunn");
+  let aktiv = null, listeRull = 0;
+
+  // Små byggeklosser til skjemaene.
+  const tegnTeller = (sti, maks) => { const n = (hent(sti) ?? "").length; return `${n} av ${maks} tegn`; };
+  const felt = (etikett, sti, { type = "text", maks, hjelp, rader, plass = "", les, auto, id = "f-" + sti.replaceAll(".", "-") } = {}) => {
+    const v = e(hent(sti));
+    const attr = `id="${id}" class="inn" ${les ? "readonly" : `data-sti="${sti}"`}${maks ? ` maxlength="${maks}" data-maks="${maks}"` : ""}${plass ? ` placeholder="${e(plass)}"` : ""}${auto ? ` autocomplete="${auto}"` : ""} aria-describedby="${id}-h"`;
+    const inn = rader ? `<textarea ${attr} rows="${rader}">${v}</textarea>` : `<input ${attr} type="${type}" value="${v}">`;
+    return `<div class="felt"><label for="${id}">${etikett}</label>${inn}
+      <div class="feltrad" id="${id}-h"><span class="hjelp">${hjelp ?? ""}</span>${maks ? `<span class="tegn" data-teller="${sti}" data-maks="${maks}">${tegnTeller(sti, maks)}</span>` : ""}</div></div>`;
+  };
+  const MINE = () => [...new Set([...utkast.bilder.map(b => b.fil), "../assets/bukett-hand.jpg", "../assets/folk/marte.jpg"])];
+  // Et bilde med midtpunkt. form: bue (toppen), lapp (det lille bildet), firkant.
+  let velgerNr = 0;
+  const bildefelt = (etikett, sti, form, hjelp) => {
+    const b = hent(sti), n = ++velgerNr;
+    return `<div class="felt"><span class="etikett" id="bf${n}">${etikett}</span>
+      <div class="bildefelt">
+        <div class="fokusvelger" tabindex="0" role="group" data-fokus="${sti}" aria-labelledby="bf${n}" aria-describedby="bf${n}-m">
+          <img src="${e(b.fil)}" alt=""><span class="kryssmerke" style="left:${b.fokus[0]}%;top:${b.fokus[1]}%"></span>
+        </div>
+        <div class="utsnitt"><span class="${form}"><img src="${e(b.fil)}" alt="" style="object-position:${fokus(b.fokus)}"></span><span id="bf${n}-m" aria-live="polite">Midten: ${b.fokus[0]} %, ${b.fokus[1]} %</span></div>
+        <div class="bildeknapper"><button type="button" class="smaknapp" data-gjor="bytt" aria-expanded="false" aria-controls="bv${n}">Bytt bilde</button><span class="hjelp">${hjelp ?? "Trykk i bildet der midten skal være. Piltastene flytter den."}</span></div>
+        <div class="bildevalg" id="bv${n}" role="radiogroup" aria-label="Velg et av bildene dine" hidden>${bildevalg(sti + ".fil", b.fil, n)}</div>
+      </div></div>`;
+  };
+  const bildevalg = (sti, valgt, n) => MINE().map((f, i) => `<label><input type="radio" name="bv${n}" value="${e(f)}" data-sti="${sti}"${f === valgt ? " checked" : ""} aria-label="Bilde ${i + 1}"><img src="${e(f)}" alt=""></label>`).join("")
+    + `<label class="last"><input type="file" accept="image/*" data-last="${sti}" class="filinn">Last opp</label>`;
+  const bryter = (pa, etikett, attr) => `<button type="button" class="bryter" role="switch" aria-checked="${pa}" aria-label="${etikett}" ${attr}><span class="spor"></span><span class="tekst" aria-hidden="true">${pa ? "På" : "Av"}</span></button>`;
+  const merknad = (tekst, ikon = "") => `<p class="merknad${ikon ? " varsel" : ""}">${ikon}${tekst}</p>`;
+
+  // REDIGER: én funksjon per del. Hver gir ingressen, innholdet og om delen har «Lagre».
+  let albumFilter = "Alle", sokOrd = "";
+  const REDIGER = {
+    topp: () => {
+      const t = utkast.topp;
+      const H = [["dropp", "Åpne dropp"], ["skjer", "Det skjer"], ...ALBUM.map(a => [a, a]), ["besok", "Besøk"], ["blomstene", "Blomstene"]];
+      const initialer = felt("Initialene i stempelet", "topp.initialer", { maks: 4, hjelp: t.oppsett === "logo" ? "Står i stedet for logoen til du laster opp en. Høyst fire bokstaver." : "Står midt i det runde stempelet. Høyst fire bokstaver." });
+      const BILDENE = {
+        bue: () => `
+          ${bildefelt("Portrettet", "topp.bilde", "bue", "Står i buen. Trykk der midten skal være.")}
+          <p><button type="button" class="smaknapp" data-gjor="provbredt">Prøv: last opp et liggende bilde</button> <span class="hjelp">I skissen later knappen som om du laster opp et bredt bilde.</span></p>
+          ${bildefelt("Bildet ved siden av", "topp.lapp", "lapp", "Ligger inntil, som et fotografi på bordet.")}
+          ${initialer}`,
+        bredt: () => `
+          ${bildefelt("Det brede bildet", "topp.bredt", "bred", "Går over hele bredden, med navnet ditt oppå. Velg midten så det viktigste ikke havner bak teksten.")}
+          ${bildefelt("Portrettet", "topp.bilde", "rund", "Står lite og rundt ved navnet.")}`,
+        logo: () => `
+          <div class="felt"><span class="etikett" id="logoetikett">Logoen</span>
+            <div class="logofelt">
+              <span class="logoprove">${t.logo ? `<img src="${e(t.logo)}" alt="Logoen din">` : `<b>${e(t.initialer)}</b>`}</span>
+              <div>
+                <input type="file" id="logofil" class="filinn" accept="image/png,image/svg+xml" data-last="topp.logo" aria-describedby="logohjelp"><label for="logofil" class="knapp kontur" style="padding:11px 22px;font-size:15px">${t.logo ? "Bytt logo" : "Last opp logo"}</label>
+                <p class="hjelp" id="logohjelp">Png eller svg. Gjennomsiktig bakgrunn ser best ut. Til du laster opp, står stempelet med initialene dine der.</p>
+                ${t.logo ? `<button type="button" class="lenkeknapp dus" data-gjor="fjernlogo">Fjern logoen</button>` : ""}
+              </div>
+            </div>
+          </div>
+          ${t.bilder3.map((_, i) => bildefelt(`Bilde ${i + 1} av 3 under logoen`, `topp.bilder3.${i}`, "firkant")).join("")}
+          ${initialer}`,
+      };
+      return `
+      <div class="gruppe"><h3>Oppsett</h3>
+        <div class="oppsett" role="radiogroup" aria-label="Oppsett for toppen">${OPPSETT.map(([v, n, nar]) => `
+          <label class="oppsettkort"><input type="radio" name="oppsett" value="${v}" data-sti="topp.oppsett"${t.oppsett === v ? " checked" : ""}>
+            <span class="mini mini-${v}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>${n}</b><small>${nar}</small></label>`).join("")}
+        </div>
+        ${forslag ? `<div class="forslag" role="status"><img src="${e(forslag.fil)}" alt=""><div><b>Bildet er bredt.</b> Vil du bruke oppsettet Bredt bilde?
+          <div class="knapperad"><button type="button" class="knapp" data-gjor="forslagja">Bruk Bredt bilde</button><button type="button" class="lenkeknapp" data-gjor="forslagnei">Nei takk</button></div></div></div>` : ""}
+      </div>
+      <div class="gruppe"><h3>Navn og tekst</h3>
+        ${felt("Navnet du selger under", "topp.navn", { les: true, hjelp: "Navnet står fast. Det er det kundene kjenner deg på." })}
+        ${felt("Tittel", "topp.tittel", { maks: 40, plass: "Blomsterbonde" })}
+        <div class="brikker forslagsknapper" role="group" aria-label="Forslag til tittel">${TITLER.map(x => `<button type="button" class="brikke" data-gjor="tittel" data-t="${x}" aria-pressed="${t.tittel === x}">${x}</button>`).join("")}</div>
+        ${felt("Sted", "topp.sted", { plass: "Område og by, som Storhaug, Stavanger" })}
+        <p class="merknad" id="sokelinje">${sokelinje()}</p>
+        ${felt("Ingress", "topp.ingress", { maks: 220, rader: 4, hjelp: "To setninger om hvem du er og hva du gjør." })}
+      </div>
+      <div class="gruppe"><h3>Bildene</h3>${BILDENE[t.oppsett]()}</div>
+      <div class="gruppe"><h3>Lenker</h3>
+        ${felt("Instagram", "topp.instagram", { plass: "@navnet ditt", hjelp: "Brukernavnet, eller lim inn adressen til profilen." })}
+        ${felt("Facebook", "topp.facebook", { plass: "facebook.com/siden-din", hjelp: "Står ikke på siden når feltet er tomt." })}
+        ${felt("Nettside", "topp.nettside", { type: "url", plass: "https://", auto: "url" })}
+      </div>
+      <fieldset class="gruppe"><legend class="smatittel" style="font:400 24px/1.04 var(--serif);color:var(--tittelfarge)">Høydepunkter</legend>
+        <p class="hjelp">De runde snarveiene rett under toppen. De fylles ut av seg selv: bildet fra albumet, datoen for det neste som skjer, og grønn ring når boden er åpen. Velg hvilke som skal stå der.</p>
+        <div class="kryssrutenett">${H.map(([k, n]) => `<label class="kryss"><input type="checkbox" data-sti="topp.hoyde.${k}"${t.hoyde[k] ? " checked" : ""}>${n}</label>`).join("")}</div>
+      </fieldset>`;
+    },
+    tilbud: () => `
+      ${merknad("Lappen til høyre (som «Åpent nå» eller «Neste 13. mars») fylles ut av hendelsene og åpningstidene.")}
+      <div class="tilbudvalg">${utkast.tilbud.map((t, i) => `
+        <div class="kort${t.pa ? "" : " av"}">
+          <div class="tilbudtopp"><span class="rundt"><img src="${e(t.bilde)}" alt=""></span><b>${t.navn}<small>${t.pa ? "Står på siden" : "Står ikke på siden"}</small></b>${bryter(t.pa, `${t.navn} på siden`, `data-gjor="tilbud" data-i="${i}"`)}</div>
+          ${KOMMER_FOR[t.navn] ? `<p class="kommerlinje">Bestilling på siden din: <span class="kommerlapp">Kommer</span> <a class="lenke" href="#kommer-${KOMMER_FOR[t.navn]}" data-tilkommer="${KOMMER_FOR[t.navn]}">Se hva som kommer</a></p>` : ""}
+          ${t.pa ? `<div class="tilbudinnhold">
+            ${felt("Én linje om det", `tilbud.${i}.tekst`, { maks: 110, rader: 2 })}
+            <div class="felt"><span class="etikett">Bildet</span><div class="bildevalg" role="radiogroup" aria-label="Bildet til ${t.navn}">${bildevalg(`tilbud.${i}.bilde`, t.bilde, "t" + i)}</div></div>
+          </div>` : ""}
+        </div>`).join("")}
+      </div>`,
+    bilder: () => {
+      const tall = a => utkast.bilder.filter(b => a === "Alle" || b.album === a).length;
+      return `
+      <div class="brikker" role="group" aria-label="Vis album">${["Alle", ...ALBUM].map(a => `<button type="button" class="brikke" aria-pressed="${a === albumFilter}" data-gjor="album" data-a="${a}">${a}<span class="tall">${tall(a)}</span></button>`).join("")}</div>
+      <div class="feltrad" style="align-items:center;flex-wrap:wrap">
+        <span><input type="file" id="lastopp" class="filinn" accept="image/*" multiple data-gjor="lastopp"><label for="lastopp" class="knapp kontur" style="padding:11px 22px;font-size:15px">Last opp bilder</label></span>
+        <span class="hjelp">Dra i håndtaket for å flytte. Trykk i bildet der midten skal være.</span>
+      </div>
+      <ul class="bilderutenett" id="bilderutenett">${utkast.bilder.map((b, i) => (albumFilter === "Alle" || b.album === albumFilter) ? `
+        <li class="bildekort" data-i="${i}">
+          <div class="verktoy"><button type="button" class="handtak" aria-label="Flytt bilde ${i + 1}. Bruk piltastene.">${I.handtak}</button><button type="button" data-gjor="slettbilde" data-i="${i}" aria-label="Slett bilde ${i + 1}">${I.soppel}</button></div>
+          <div class="fokusvelger" tabindex="0" role="group" data-fokus="bilder.${i}" aria-label="Midten av bilde ${i + 1}: ${b.fokus[0]} %, ${b.fokus[1]} %" style="--fokus:${fokus(b.fokus)}"><img src="${e(b.fil)}" alt=""><span class="kryssmerke" style="left:${b.fokus[0]}%;top:${b.fokus[1]}%"></span></div>
+          <label class="visuelt-skjult" for="al${i}">Album for bilde ${i + 1}</label>
+          <select class="inn liten" id="al${i}" data-sti="bilder.${i}.album">${ALBUM.map(a => `<option${a === b.album ? " selected" : ""}>${a}</option>`).join("")}</select>
+          <label class="visuelt-skjult" for="bt${i}">Tekst til bilde ${i + 1}</label>
+          <textarea class="inn liten" id="bt${i}" rows="3" maxlength="120" data-sti="bilder.${i}.tekst" placeholder="Skriv en linje om bildet">${e(b.tekst)}</textarea>
+        </li>` : "").join("")}
+      </ul>${utkast.bilder.length ? "" : merknad("Ingen bilder ennå. Delen står ikke på siden før du har lastet opp et bilde.")}`;
+    },
+    skjer: () => {
+      if (skjema) return skjemaHtml();
+      let mnd = "";
+      return `
+      ${merknad("Følgerne dine får en e-post når du legger ut en ny hendelse.", I.epost)}
+      <p><button type="button" class="knapp" data-gjor="nyhendelse" style="padding:12px 24px;font-size:15px">Ny hendelse</button></p>
+      <ol class="hendelser">${kommende().map(h => {
+        const d = dag(h.dato), m = MNDLANG[d.getMonth()] + " " + d.getFullYear();
+        const hode = m === mnd ? "" : (mnd = m, `<li class="mnd">${m}</li>`);
+        const egen = !!h.id, i = utkast.skjer.indexOf(h);
+        return hode + `<li class="hendelse${egen ? "" : " fradropp"}">
+          <div class="dato"><b>${d.getDate()}</b><span>${MND[d.getMonth()]}</span></div>
+          <div><h4>${egen ? `<span class="typelapp">${e(h.type)}</span>` : ""}${e(h.tittel)}</h4><p>${e(egen ? [nar(h), h.pris].filter(Boolean).join(" · ") : h.nar)}</p></div>
+          ${egen ? `<div class="knapperad"><button type="button" class="ikonknapp" data-gjor="endrehendelse" data-i="${i}" aria-label="Endre ${e(h.tittel)}">${I.blyant}</button><button type="button" class="ikonknapp" data-gjor="sletthendelse" data-i="${i}" aria-label="Slett ${e(h.tittel)}">${I.soppel}</button></div>`
+            : `<span class="fralapp">Fra droppet</span>`}
+        </li>`;
+      }).join("")}</ol>
+      <p class="hjelp">Datoene for droppene (siste dag å bestille, og når de sendes) kommer fra droppene dine. Du endrer dem i droppet.</p>`;
+    },
+    dropp: () => `
+      ${merknad("Fylles ut av droppene dine. Det åpne droppet står stort øverst.")}
+      <div class="kort" style="display:grid;gap:12px">
+        <div class="sortrad" style="cursor:default;padding:0;background:none;grid-template-columns:46px 1fr auto"><img src="${HODE}marshmallow.webp" alt=""><span><b>Scoop</b><i>Bestill innen 31. januar · sendes april 2027</i></span><span class="idropp">Åpent</span></div>
+        <div class="sortrad" style="cursor:default;padding:0;background:none;grid-template-columns:46px 1fr auto"><img src="${HODE}zinnia-korall.webp" alt=""><span><b>Sommerblomster</b><i>Kosmos, zinnia og kornblomst</i></span><span class="fralapp">Kommer</span></div>
+        <div class="sortrad" style="cursor:default;padding:0;background:none;grid-template-columns:46px 1fr auto"><img src="${HODE}zinnia-queen.webp" alt=""><span><b>Våren 2026</b><i>Sendt mai 2026 · 9 sorter</i></span><span class="fralapp">Tidligere</span></div>
+      </div>
+      <div class="kort tilbudtopp"><b>Vis tidligere dropp<small>De viser at du leverer. Står under det åpne.</small></b>${bryter(utkast.dropp.tidligere, "Vis tidligere dropp", 'data-gjor="tidligere"')}</div>
+      <p><a class="lenke" href="#">Gå til droppene</a></p>`,
+    blomstene: () => {
+      const treff = BIBLIOTEK.filter(([h, n, l]) => !sokOrd || (n + " " + l).toLowerCase().includes(sokOrd.toLowerCase()));
+      return `
+      ${merknad("Sortene kommer fra plantebiblioteket. «I et dropp nå» settes av seg selv når sorten er i et åpent dropp.")}
+      <div class="sok">${I.sok}<label class="visuelt-skjult" for="sokfelt">Søk i plantebiblioteket</label><input class="inn" id="sokfelt" type="search" placeholder="Søk etter sort eller slekt" value="${e(sokOrd)}" data-gjor="sok" autocomplete="off"></div>
+      <p class="hjelp" aria-live="polite">${utkast.blomstene.length} valgt. ${treff.length} ${treff.length === 1 ? "treff" : "treff"} i biblioteket.</p>
+      <div class="sorter">${treff.map(([h, n, l, d]) => `<label class="sortrad"><input type="checkbox" data-sort="${h}"${utkast.blomstene.includes(h) ? " checked" : ""}><img src="${HODE}${h}.webp" alt=""><span><b>${n}</b><i>${l}</i></span>${d ? `<span class="idropp">I et dropp nå</span>` : "<span></span>"}</label>`).join("") || `<p class="hjelp">Ingen sorter heter det. Finnes den ikke i biblioteket, kan du foreslå den under Sorter.</p>`}</div>`;
+    },
+    sesongen: () => `
+      ${merknad("Lages av blomstene du dyrker og plantebiblioteket. Rett månedene hvis de blomstrer tidligere eller senere i hagen din.")}
+      ${utkast.sesongen.map((s, i) => `<div class="sesongrad" style="--c:${s.farge}"><div class="navn"><img src="${HODE}${s.h}.webp" alt="">${s.navn}<small>${s.mnd.filter(Boolean).length} måneder</small></div>
+        <div class="maneder" role="group" aria-label="Månedene ${s.navn} blomstrer">${MND.map((m, j) => `<button type="button" aria-pressed="${s.mnd[j]}" data-gjor="mnd" data-i="${i}" data-m="${j}" aria-label="${MNDLANG[j]}">${m[0].toUpperCase()}${m.slice(1, 3)}</button>`).join("")}</div></div>`).join("")}`,
+    om: () => `
+      <div class="gruppe">
+        ${felt("Sitat", "om.sitat", { maks: 140, rader: 2, hjelp: "Én setning med dine egne ord. Anførselstegnene kommer av seg selv." })}
+        ${felt("Teksten", "om.tekst", { maks: 1200, rader: 12, hjelp: "En tom linje gir nytt avsnitt. Tre korte avsnitt leses best." })}
+      </div>
+      <div class="gruppe"><h3>Bildene</h3>
+        ${bildefelt("Det store bildet", "om.bilde1", "firkant")}
+        ${bildefelt("Det lille bildet", "om.bilde2", "firkant")}
+      </div>
+      <div class="gruppe"><h3>I korte trekk</h3>
+        <p class="hjelp">Står likt på alle bondesider, så kundene og søkemotorene finner dem. La et felt stå tomt, så vises det ikke. «Bonde» kommer fra Profil.</p>
+        ${felt("Hagen", "om.fakta.Hagen", { plass: "400 m² på Storhaug" })}
+        ${felt("Siden", "om.fakta.Siden", { plass: "Året du startet", type: "text" })}
+        ${felt("Dyrker", "om.fakta.Dyrker")}
+        ${felt("Slik", "om.fakta.Slik", { plass: "Uten sprøyting, plukket for hånd" })}
+        ${felt("Sender", "om.fakta.Sender")}
+      </div>`,
+    besok: () => {
+      const b = utkast.besok;
+      return `
+      <div class="gruppe"><h3>Stedene</h3>
+        ${b.steder.map((s, i) => `<div class="kort sted">
+          <div class="stedtopp"><h4>${e(s.navn || "Nytt sted")}</h4><button type="button" class="lenkeknapp dus" data-gjor="fjernsted" data-i="${i}">Fjern</button></div>
+          <div class="to">${felt("Navn", `besok.steder.${i}.navn`, { plass: "Boden ved porten" })}${felt("Kort tekst", `besok.steder.${i}.tekst`, { maks: 90 })}</div>
+          <fieldset><legend>Dager</legend><div class="dager">${UKEDAG.map(([n, d]) => `<button type="button" class="brikke" aria-pressed="${s.dager.includes(d)}" data-gjor="dag" data-i="${i}" data-d="${d}">${n}</button>`).join("")}</div></fieldset>
+          <div class="to">${felt("Åpner kl.", `besok.steder.${i}.fra`, { type: "time" })}${felt("Stenger kl.", `besok.steder.${i}.til`, { type: "time" })}</div>
+          <div class="to">${felt("Sesongen fra", `besok.steder.${i}.sesongFra`, { type: "date" })}${felt("til", `besok.steder.${i}.sesongTil`, { type: "date" })}</div>
+          <label class="kryss"><input type="checkbox" data-sti="besok.steder.${i}.hvertAar"${s.hvertAar ? " checked" : ""}>Gjentas hvert år</label>
+        </div>`).join("")}
+        <p><button type="button" class="knapp kontur" data-gjor="nytt sted" style="padding:11px 22px;font-size:15px">Legg til sted</button></p>
+      </div>
+      <fieldset class="gruppe"><legend class="smatittel" style="font:400 24px/1.04 var(--serif);color:var(--tittelfarge)">Adressen</legend>
+        <div class="valg">
+          <label><input type="radio" name="adresse" value="omrade" data-sti="besok.adresse"${b.adresse === "omrade" ? " checked" : ""}>Bare området (Storhaug, Stavanger)<small>Hagen er hjemmet ditt. Adressen står i bekreftelsen når noen melder seg på.</small></label>
+          <label><input type="radio" name="adresse" value="hele" data-sti="besok.adresse"${b.adresse === "hele" ? " checked" : ""}>Hele adressen<small>Blomstergata 1, 4014 Stavanger. Passer når du har en bod eller butikk ved veien.</small></label>
+        </div>
+      </fieldset>
+      <div class="gruppe">${felt("Etter avtale", "besok.avtale", { rader: 2, maks: 160, hjelp: "Står under åpningstidene." })}</div>`;
+    },
+    sporsmal: () => {
+      const AUTO = [
+        ["Sender Blomster i Byen planter i hele Norge?", "Svaret kommer fra droppene dine og frakten."],
+        ["Når kommer pluggene fra Scoop-droppet?", "Svaret kommer fra fristen og sendingen i droppet."],
+        ["Når kan jeg komme på besøk?", "Svaret kommer fra Besøk gården."],
+        ["Hvem er selgeren når jeg bestiller?", "Svaret kommer fra opplysningene om selgeren i Profil."],
+      ];
+      const q = utkast.sporsmal.egne;
+      return `
+      <div class="gruppe"><h3>Lages av siden</h3>
+        <p class="hjelp">Svarene oppdaterer seg selv når du endrer et dropp eller åpningstidene.</p>
+        ${AUTO.map(([s, k]) => `<div class="sporsmalrad auto"><b>${s}</b><span class="kilde">${k}</span></div>`).join("")}
+      </div>
+      <div class="gruppe"><h3>Dine egne</h3>
+        ${q.map((x, i) => `<div class="kort sted">
+          ${felt("Spørsmål", `sporsmal.egne.${i}.sp`, { maks: 100 })}
+          ${felt("Svar", `sporsmal.egne.${i}.svar`, { rader: 3, maks: 400 })}
+          <div class="sporsmalrad" style="padding:0;background:none"><div class="knapperad">
+            <button type="button" class="ikonknapp" data-gjor="spopp" data-i="${i}" aria-label="Flytt spørsmålet opp"${i === 0 ? " disabled" : ""}>${I.opp}</button>
+            <button type="button" class="ikonknapp" data-gjor="spned" data-i="${i}" aria-label="Flytt spørsmålet ned"${i === q.length - 1 ? " disabled" : ""}>${I.ned}</button>
+            <button type="button" class="ikonknapp" data-gjor="spslett" data-i="${i}" aria-label="Slett spørsmålet">${I.soppel}</button>
+          </div></div>
+        </div>`).join("")}
+        <p><button type="button" class="knapp kontur" data-gjor="nyttsp" style="padding:11px 22px;font-size:15px">Legg til spørsmål</button></p>
+      </div>`;
+    },
+    kontakt: () => {
+      const k = utkast.kontakt;
+      return `
+      ${felt("Ingress", "kontakt.ingress", { maks: 160, rader: 3, hjelp: "Står over skjemaet. Si hva folk kan spørre om." })}
+      <fieldset class="gruppe"><legend class="smatittel" style="font:400 24px/1.04 var(--serif);color:var(--tittelfarge)">Hva det gjelder</legend>
+        <p class="hjelp">Kundene velger ett emne før de skriver, så du ser med en gang hva det gjelder.</p>
+        <div class="emner">${k.emner.map((x, i) => `<div class="emne"><label class="kryss"><input type="checkbox" data-sti="kontakt.emner.${i}.pa"${x.pa ? " checked" : ""}>${e(x.navn)}</label>${x.egen ? `<button type="button" class="ikonknapp" data-gjor="slettemne" data-i="${i}" aria-label="Slett emnet ${e(x.navn)}">${I.soppel}</button>` : ""}</div>`).join("")}</div>
+        <div class="leggtilrad"><label class="visuelt-skjult" for="nyttemne">Nytt emne</label><input class="inn" id="nyttemne" maxlength="40" placeholder="Eget emne, som Gravferd" autocomplete="off"><button type="button" class="knapp kontur" data-gjor="nyttemne" style="padding:11px 20px;font-size:15px">Legg til</button></div>
+      </fieldset>
+      <div class="kort tilbudtopp"><b>Vis e-postadressen din<small>Kundene skriver gjennom skjemaet, og svaret går til e-posten din. Adressen vises ikke.</small></b>${bryter(k.epost, "Vis e-postadressen din", 'data-gjor="kepost"')}</div>
+      <div class="kort" style="display:grid;gap:12px">
+        <div class="tilbudtopp"><b>Vis telefon<small>For dem som heller vil ringe.</small></b>${bryter(k.telefon, "Vis telefon", 'data-gjor="ktlf"')}</div>
+        ${k.telefon ? felt("Nummeret", "kontakt.nummer", { type: "tel", auto: "tel" }) : ""}
+      </div>
+      <fieldset><legend>Hvor fort du svarer</legend>
+        <div class="valg">${SVARTID.map(([v, n]) => `<label><input type="radio" name="svartid" value="${v}" data-sti="kontakt.svartid"${k.svartid === v ? " checked" : ""}>${n}</label>`).join("")}</div>
+        <p class="hjelp" style="margin-top:8px">Står under skjemaet: «Svarer vanligvis ${SVARTID.find(s => s[0] === k.svartid)[1].toLowerCase()}».</p>
+      </fieldset>`;
+    },
+    utseende: () => {
+      const u = utkast.utseende, skrift = SKRIFT.find(s => s[0] === u.skrift)[2];
+      return `
+      ${merknad("Velg et forslag, og endre de fargene du vil.")}
+      <fieldset class="gruppe"><legend class="smatittel" style="font:400 24px/1.04 var(--serif);color:var(--tittelfarge)">Farger</legend>
+        <p class="hjelp">Forslag. Når du velger ett, fylles fargene under ut.</p>
+        <div class="temaer">${TEMA.map(({ id, navn, farger: f }) => `<label class="temakort"><input type="radio" name="tema" value="${id}" data-sti="utseende.tema"${u.tema === id ? " checked" : ""}>
+          <span class="temaprove" style="--pbunn:${f.bunn};--ptittel:${f.tittel};--pknapp:${f.knapp};--pkort:${f.kort};--pfont:'${skrift}'" aria-hidden="true"><b>Aa</b><i></i><i></i></span><b>${navn}</b></label>`).join("")}</div>
+        <div class="palett${pro ? "" : " last"}">
+          <p class="palettehode"><b>Fargene dine ${PROMERKE}</b> <span id="fargestatus">${u.tema === "egen" ? "Endret av deg" : `Fra ${TEMA.find(t => t.id === u.tema).navn}`}</span></p>
+          ${FARGEFELT.map(([k, n, h]) => `<div class="fargerad">
+            <input type="color" value="${u.farger[k]}" data-farge="${k}" aria-label="${n}, velg farge"${pro ? "" : " disabled"}>
+            <span class="fargenavn"><b>${n}</b><small>${h}</small></span>
+            <input class="inn fargekode" value="${u.farger[k]}" data-farge="${k}" aria-label="${n}, fargekode" maxlength="7" spellcheck="false" autocomplete="off"${pro ? "" : " disabled"}>
+          </div>`).join("")}
+          ${pro ? ""
+            : `<div class="prolas"><p>Med Pro kan du endre hver farge selv. Forslagene over kan alle bruke.</p><button type="button" class="knapp" data-oppgrader="Egne farger">Lås opp med Pro</button></div>`}
+        </div>
+      </fieldset>
+      <fieldset class="gruppe"><legend class="smatittel" style="font:400 24px/1.04 var(--serif);color:var(--tittelfarge)">Skrift</legend>
+        <p class="hjelp">Skriften i overskriftene og navnet ditt. Teksten ellers er den samme for alle.</p>
+        <div class="skrifter">${SKRIFT.map(([v, n, f]) => `<label class="skriftkort"><input type="radio" name="skrift" value="${v}" data-sti="utseende.skrift"${u.skrift === v ? " checked" : ""}>
+          <span class="skriftprove" style="font-family:'${f}'">Blomster i Byen</span><small><b>${n}</b> · ${f}</small></label>`).join("")}</div>
+      </fieldset>
+      <p><button type="button" class="lenkeknapp" data-gjor="standardutseende">Tilbakestill til standard</button></p>`;
+    },
+    omtaler: () => `
+      ${merknad("Omtalene kommer fra kundene dine. Du kan svare på dem, men ikke endre eller skjule dem. Det er derfor kundene stoler på dem.")}
+      <div class="kort omtalekort">
+        <p class="stort">4,8</p>
+        <p><b>av 5, fra 23 omtaler.</b> 2 tilbakemeldinger er bare til deg, og 1 omtale venter på svar.</p>
+      </div>
+      <p><a class="knapp" href="bakrommet-vurderinger.html" style="padding:11px 22px;font-size:15px">Gå til vurderingene</a></p>
+      <p class="hjelp">Delen kan flyttes, men ikke slås av. Før du har fått den første omtalen, vises den ikke.</p>`,
+    folg: () => `
+      <div class="kort folgkort">
+        <div><p class="stort">128</p><p><b>følger deg.</b> De får en e-post når du åpner et dropp, de siste dagene før fristen, og når du legger ut et kurs eller en dag i hagen.</p></div>
+        <div class="qr"><img src="../assets/blaatrykk/qr-blomster-i-byen.svg" alt="QR-kode til siden din"></div>
+      </div>
+      <div class="adresselinje"><code>${SIDE}</code><button type="button" class="smaknapp" data-kopier>Kopier</button></div>
+      <p><a class="knapp kontur" href="../assets/blaatrykk/qr-blomster-i-byen.svg" download="blomster-i-byen-qr.svg" style="padding:11px 22px;font-size:15px">Last ned QR-kode</a></p>
+      ${merknad("Du ser hvor mange som følger deg, ikke hvem. Adressene er hos Blomsterkollektivet, og listen kan ikke lastes ned.")}
+      <p class="hjelp">Delen står alltid nederst og ser lik ut hos alle bønder. QR-koden kan stå på bordet når du selger på markedet.</p>`,
+    selger: () => `
+      <dl class="lesefakta"><dt>Foretak</dt><dd>Blomster i Byen</dd><dt>Org.nr.</dt><dd>000 000 000</dd><dt>Sted</dt><dd>Stavanger</dd><dt>E-post</dt><dd>marte@eksempel.no</dd></dl>
+      ${merknad("Fylles ut under Profil. Kundene handler av deg, ikke av Blomsterkollektivet. Derfor står opplysningene alltid på siden.")}
+      <p><a class="lenke" href="#">Endre under Profil</a></p>`,
+  };
+  const UTEN_LAGRE = ["folg", "selger", "omtaler"];
+  // Linjen slik den står i søkeresultater: «Blomster i Byen, urban blomsterbonde i Stavanger». Byen er det siste i Sted.
+  const sokelinje = () => {
+    const t = utkast.topp, by = t.sted.split(",").pop().trim();
+    return `Står under navnet ditt, og i søkeresultater: «${e(t.navn)}${t.tittel.trim() ? ", " + e(t.tittel.trim().toLowerCase()) : ""}${by ? " i " + e(by) : ""}».`;
+  };
+  // Forslaget om oppsettet Bredt bilde når hun laster opp et liggende bilde. { fil, sti, forrige }
+  let forslag = null;
+  const liggende = fil => new Promise(svar => { const i = new Image(); i.onload = () => svar(i.naturalWidth > i.naturalHeight * 1.25); i.onerror = () => svar(false); i.src = fil; });
+  const foreslaBredt = async (sti, fil, forrige) => {
+    if (utkast.topp.oppsett === "bredt" || !await liggende(fil)) return;
+    forslag = { fil, sti, forrige };
+    tegnRed('[data-gjor="forslagja"]');
+  };
+
+  // Skjemaet for én hendelse. Ny eller endret, og legges i lista med «Legg til» før delen lagres.
+  const tomHendelse = () => ({ id: "ny" + Date.now(), type: "Kurs", tittel: "", dato: "2027-05-15", fra: "11:00", til: "14:00", gjentas: "nei", gjentasTil: "2027-09-30", sted: "hagen", stedTekst: "", pris: "", plasser: "", pamelding: "ingen", lenke: "", tekst: "", bilde: G + "kurs-bord.jpg" });
+  const radio = (navn, sti, verdi, tekst, ekstra = "") => `<label class="kryss"><input type="radio" name="${navn}" value="${verdi}" data-sti="${sti}"${hent(sti) === verdi ? " checked" : ""}${ekstra}>${tekst}</label>`;
+  const skjemaHtml = () => {
+    const h = skjema.data;
+    return `<div class="skjema" id="hendelseskjema">
+      <h3 class="smatittel">${skjema.i < 0 ? "Ny hendelse" : "Endre hendelsen"}</h3>
+      <fieldset><legend>Hva slags</legend><div class="valgrad">${TYPER.map(t => radio("type", "_skjema.type", t, t)).join("")}</div></fieldset>
+      ${felt("Tittel", "_skjema.tittel", { maks: 60, plass: "Såkurs i drivhuset" })}
+      <div class="tre">${felt("Dato", "_skjema.dato", { type: "date" })}${felt("Fra kl.", "_skjema.fra", { type: "time" })}${felt("Til kl.", "_skjema.til", { type: "time" })}</div>
+      <fieldset><legend>Gjentas</legend><div class="valgrad">${radio("gjentas", "_skjema.gjentas", "nei", "Nei")}${radio("gjentas", "_skjema.gjentas", "uke", "Hver uke til …")}</div></fieldset>
+      ${h.gjentas === "uke" ? felt("Siste gang", "_skjema.gjentasTil", { type: "date" }) : ""}
+      <fieldset><legend>Sted</legend><div class="valgrad">${radio("sted", "_skjema.sted", "hagen", "Hagen")}${radio("sted", "_skjema.sted", "annet", "Et annet sted")}</div></fieldset>
+      ${h.sted === "annet" ? felt("Hvor", "_skjema.stedTekst", { plass: "Torget, Stavanger" }) : `<p class="hjelp" style="margin-top:-10px">Kundene ser «Storhaug, Stavanger». Hele adressen står i bekreftelsen.</p>`}
+      <div class="to">${felt("Pris", "_skjema.pris", { plass: "350 kr, eller Gratis" })}${felt("Antall plasser", "_skjema.plasser", { type: "number", plass: "Tomt: ingen grense" })}</div>
+      <fieldset><legend>Påmelding</legend><div class="valgrad">${radio("pam", "_skjema.pamelding", "ingen", "Ingen")}${radio("pam", "_skjema.pamelding", "lenke", "Lenke")}${["Kurs", "Selvplukk", "Åpen hage"].includes(h.type) ? radio("pam", "_skjema.pamelding", "her", `Påmelding her <span class="kommerlapp">Kommer</span>`, ' disabled aria-describedby="pamkommer"') : ""}</div>
+        ${["Kurs", "Selvplukk", "Åpen hage"].includes(h.type) ? `<p class="hjelp" id="pamkommer">Påmelding og betaling på siden din kommer. Til da: lenke til der du tar imot påmeldinger.</p>` : ""}</fieldset>
+      ${h.pamelding === "lenke" ? felt("Lenke til påmeldingen", "_skjema.lenke", { type: "url", plass: "https://" }) : ""}
+      ${felt("Kort tekst", "_skjema.tekst", { maks: 160, rader: 3, hjelp: "Hva man gjør, og hva man går hjem med." })}
+      <div class="felt"><span class="etikett">Bildet</span><div class="bildevalg" role="radiogroup" aria-label="Bildet til hendelsen">${bildevalg("_skjema.bilde", h.bilde, "h")}</div></div>
+      ${merknad(skjema.i < 0 ? "Følgerne dine får en e-post når du legger ut en ny hendelse." : "Følgerne får ikke ny e-post når du endrer en hendelse.", I.epost)}
+      <div class="knapperad"><button type="button" class="knapp" data-gjor="leggtilhendelse" style="padding:12px 24px;font-size:15px">${skjema.i < 0 ? "Legg til i lista" : "Bruk endringene"}</button><button type="button" class="lenkeknapp" data-gjor="avbrytskjema">Avbryt</button></div>
+    </div>`;
+  };
+
+  const tegnRed = (fokuserSti) => {
+    const rull = mobil.matches ? red.scrollTop : venstre.scrollTop;
+    velgerNr = 0;
+    redinnhold.innerHTML = REDIGER[aktiv]();
+    const ingen = UTEN_LAGRE.includes(aktiv);
+    redbunn.hidden = ingen || (aktiv === "skjer" && !!skjema);
+    document.getElementById("redmerk").textContent = aktiv === "skjer" ? "Følgerne får en e-post om nye hendelser." : "Kundene ser endringene når du lagrer.";
+    oppdaterRedTopp();
+    mobil.matches ? red.scrollTop = rull : venstre.scrollTop = rull;
+    if (fokuserSti) redinnhold.querySelector(fokuserSti)?.focus();
+  };
+  const oppdaterRedTopp = () => {
+    const u = aktiv && ulagret(aktiv);
+    document.getElementById("redulagret").hidden = !u;
+    lagreKnapp.disabled = !u; angreKnapp.hidden = !u;
+  };
+
+  const apne = id => {
+    lukkMeny();
+    aktiv = id; skjema = null; forslag = null; albumFilter = "Alle"; sokOrd = "";
+    listeRull = venstre.scrollTop;
+    document.getElementById("redtittel").textContent = del(id).navn;
+    document.getElementById("redingress").textContent = del(id).om + (del(id).las ? ` ${del(id).las}.` : "");
+    red.hidden = false;
+    if (!mobil.matches) venstre.scrollTop = 0; else red.scrollTop = 0;
+    tegnRed(); laas();
+    document.getElementById("redtittel").focus();
+    deler.querySelectorAll(".del").forEach(r => r.classList.toggle("aktiv", r.dataset.id === id));
+    seDel(id);
+  };
+  // MER DU KAN TILBY. «Jeg vil ha dette» teller opp og blir «Vi sier fra når det kommer». I butikken lagres ønsket på bonden.
+  const KOMMER_FOR = { Selvplukk: "selvplukk", Kurs: "kurs", Buketter: "buketter", "Åpen hage": "aapen-hage" };
+  const HAKE = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+  document.getElementById("kommerliste").addEventListener("click", ev => {
+    const k = ev.target.closest(".vilha"); if (!k) return;
+    const vil = k.getAttribute("aria-pressed") !== "true", n = +k.dataset.antall + (vil ? 1 : 0);
+    k.setAttribute("aria-pressed", vil);
+    k.innerHTML = vil ? `${HAKE}Vi sier fra når det kommer` : "Jeg vil ha dette";
+    document.getElementById(k.getAttribute("aria-describedby")).textContent = `${n} ${n === 1 ? "bonde" : "bønder"} vil ha dette`;
+  });
+  // Lenken fra tilbudene: lukk redigeringen (og spør om ulagrede endringer), rull til kortet og vis det et øyeblikk.
+  const visKommer = async id => {
+    await lukk();
+    if (!red.hidden) return;
+    const kort = document.getElementById("kommer-" + id);
+    kort.scrollIntoView({ block: "center", behavior: rolig ? "auto" : "smooth" });
+    kort.focus({ preventScroll: true });
+    kort.classList.remove("vist"); void kort.offsetWidth; kort.classList.add("vist");
+  };
+  const lukk = async () => {
+    if (aktiv && (ulagret(aktiv) || skjema?.data.tittel.trim())) {
+      if (!await spor("Forkaste endringene?", `Det du har endret i ${del(aktiv).navn}, er ikke lagret. Kundene ser det ikke.`, "Forkast")) return;
+      utkast[aktiv] = kopi(lagret[aktiv]); planlegg();
+    }
+    const id = aktiv; aktiv = null; skjema = null;
+    red.hidden = true; laas();
+    tegnListe();
+    venstre.scrollTop = listeRull;
+    (id === "utseende" ? document.getElementById("utseendekort") : radFor(id)?.querySelector(".delknapp"))?.focus();
+  };
+  document.getElementById("tilbake").addEventListener("click", lukk);
+  venstre.addEventListener("scroll", () => document.getElementById("redtopp").classList.toggle("rullet", venstre.scrollTop > 40), { passive: true });
+  red.addEventListener("scroll", () => document.getElementById("redtopp").classList.toggle("rullet", red.scrollTop > 40), { passive: true });
+
+  lagreKnapp.addEventListener("click", () => {
+    if (!aktiv) return;
+    const nye = aktiv === "skjer" ? utkast.skjer.filter(h => !lagret.skjer.some(x => x.id === h.id)) : [];
+    // Nye hendelser får tittelen sin som «orig», så forhåndsvisningen kjenner dem igjen etter lagring.
+    lagret[aktiv] = kopi(utkast[aktiv]);
+    oppdaterRedTopp(); oppdaterStatus(); planlegg();
+    beskjed("Lagret. Det er ute på siden nå." + (nye.length ? ` Følgerne dine får en e-post om «${nye[0].tittel}».` : ""));
+  });
+  angreKnapp.addEventListener("click", () => { utkast[aktiv] = kopi(lagret[aktiv]); skjema = null; tegnRed(); endret(); beskjed("Endringene er tatt bort."); });
+
+  const endret = () => { oppdaterRedTopp(); planlegg(); };
+
+  // Feltene skriver rett inn i utkastet.
+  redinnhold.addEventListener("input", ev => {
+    const f = ev.target;
+    if (f.dataset.gjor === "sok") { sokOrd = f.value; tegnRed("#sokfelt"); const s = redinnhold.querySelector("#sokfelt"); s.setSelectionRange(s.value.length, s.value.length); return; }
+    // Paletten. Fargevelgeren og fargekoden i samme rad følger hverandre. Uten å tegne på nytt, så velgeren holder seg åpen mens hun drar.
+    if (f.dataset.farge) {
+      const v = f.value.trim().toLowerCase(), u = utkast.utseende;
+      if (!/^#[0-9a-f]{6}$/.test(v)) return;
+      u.farger[f.dataset.farge] = v;
+      u.tema = temaFor(u.farger);
+      f.closest(".fargerad").querySelectorAll("[data-farge]").forEach(i => { if (i !== f) i.value = v; });
+      redinnhold.querySelectorAll('[name="tema"]').forEach(r => r.checked = r.value === u.tema);
+      redinnhold.querySelector("#fargestatus").textContent = u.tema === "egen" ? "Endret av deg" : `Fra ${TEMA.find(t => t.id === u.tema).navn}`;
+      return endret();
+    }
+    if (!f.dataset.sti || f.type === "file") return;
+    sett(f.dataset.sti, f.type === "checkbox" ? f.checked : f.value);
+    const t = redinnhold.querySelector(`[data-teller="${f.dataset.sti}"]`);
+    if (t) { t.textContent = tegnTeller(f.dataset.sti, +t.dataset.maks); t.classList.toggle("over", f.value.length >= +t.dataset.maks); }
+    // Et nytt bilde byttes der det står. Valgene i skjemaet for en hendelse (gjentas, sted, påmelding) tegner skjemaet på nytt.
+    if (f.type === "radio" && f.closest(".bildevalg")) {
+      f.closest(".bildefelt")?.querySelectorAll(".fokusvelger img, .utsnitt img").forEach(i => i.src = f.value);
+      f.closest(".kort")?.querySelector(".rundt img")?.setAttribute("src", f.value);
+    } else if (f.type === "radio" && /^(_skjema\.|topp\.oppsett|utseende\.|kontakt\.svartid)/.test(f.dataset.sti)) {
+      // Oppsettet bytter feltene for bildene. Skriften vises i fargekortene. Svartiden står i hjelpeteksten.
+      if (f.dataset.sti === "topp.oppsett") forslag = null;
+      if (f.name === "tema") utkast.utseende.farger = kopi(TEMA.find(t => t.id === f.value).farger);
+      tegnRed(`[name="${f.name}"]:checked`);
+    }
+    if (f.dataset.sti === "topp.tittel" || f.dataset.sti === "topp.sted") {
+      redinnhold.querySelector("#sokelinje").innerHTML = sokelinje();
+      redinnhold.querySelectorAll('[data-gjor="tittel"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.t === utkast.topp.tittel));
+    }
+    if (f.dataset.sti.endsWith(".navn") && aktiv === "besok") { const h4 = f.closest(".sted")?.querySelector("h4"); if (h4) h4.textContent = f.value || "Nytt sted"; }
+    endret();
+  });
+  redinnhold.addEventListener("change", ev => {
+    const f = ev.target;
+    if (f.dataset.sort) {
+      const h = f.dataset.sort;
+      utkast.blomstene = f.checked ? [...utkast.blomstene, h] : utkast.blomstene.filter(x => x !== h);
+      const p = redinnhold.querySelector(".hjelp[aria-live]"); if (p) p.textContent = `${utkast.blomstene.length} valgt.`;
+      return endret();
+    }
+    if (f.dataset.last && f.files[0]) {
+      const forrige = hent(f.dataset.last), fil = URL.createObjectURL(f.files[0]);
+      sett(f.dataset.last, fil); tegnRed(); endret();
+      // Et liggende bilde i toppen passer bedre i oppsettet Bredt bilde. Logoen gjelder ikke.
+      if (f.dataset.last.startsWith("topp.") && f.dataset.last !== "topp.logo") foreslaBredt(f.dataset.last, fil, forrige);
+      return;
+    }
+    if (f.dataset.gjor === "lastopp" && f.files.length) {
+      const nye = [...f.files].map((fil, i) => ({ id: "opp" + Date.now() + i, fil: URL.createObjectURL(fil), album: albumFilter === "Alle" ? "Gården" : albumFilter, tekst: "", fokus: [50, 50] }));
+      utkast.bilder.unshift(...nye); tegnRed();
+      redinnhold.querySelectorAll(".bildekort").forEach((k, i) => i < nye.length && k.classList.add("ny"));
+      beskjed(`${nye.length} ${nye.length === 1 ? "bilde" : "bilder"} lagt til øverst. Skriv en linje om ${nye.length === 1 ? "det" : "dem"}.`);
+      return endret();
+    }
+  });
+
+  // Knappene i redigeringen.
+  redinnhold.addEventListener("click", async ev => {
+    const tk = ev.target.closest("[data-tilkommer]");
+    if (tk) { ev.preventDefault(); return visKommer(tk.dataset.tilkommer); }
+    const k = ev.target.closest("[data-gjor]"); if (!k || k.tagName === "INPUT") return;
+    const i = +k.dataset.i, g = k.dataset.gjor;
+    if (g === "bytt") {
+      const v = document.getElementById(k.getAttribute("aria-controls"));
+      v.hidden = !v.hidden; k.setAttribute("aria-expanded", !v.hidden);
+      if (!v.hidden) v.querySelector("input:checked, input")?.focus();
+      return;
+    }
+    if (g === "tilbud") { utkast.tilbud[i].pa = !utkast.tilbud[i].pa; tegnRed(`[data-gjor="tilbud"][data-i="${i}"]`); }
+    // TOPPEN
+    if (g === "tittel") { utkast.topp.tittel = k.dataset.t; tegnRed(`[data-gjor="tittel"][data-t="${k.dataset.t}"]`); }
+    if (g === "provbredt") { const forrige = utkast.topp.bilde.fil; utkast.topp.bilde.fil = G + "georginer.jpg"; endret(); return foreslaBredt("topp.bilde.fil", G + "georginer.jpg", forrige); }
+    if (g === "forslagja") {
+      // Det liggende bildet blir det brede bildet, og portrettet får tilbake bildet det hadde.
+      sett(forslag.sti, forslag.forrige);
+      utkast.topp.oppsett = "bredt"; utkast.topp.bredt = { fil: forslag.fil, fokus: [50, 50] };
+      forslag = null; tegnRed('[name="oppsett"]:checked');
+      beskjed("Oppsettet er Bredt bilde. Trykk «Lagre» for å legge det ut.");
+    }
+    if (g === "forslagnei") { forslag = null; tegnRed('[data-gjor="provbredt"]'); }
+    if (g === "fjernlogo") { utkast.topp.logo = ""; tegnRed("#logofil"); }
+    // TA KONTAKT
+    if (g === "nyttemne") {
+      const inn = redinnhold.querySelector("#nyttemne"), navn = inn.value.trim();
+      if (!navn) return inn.focus();
+      if (utkast.kontakt.emner.some(x => x.navn.toLowerCase() === navn.toLowerCase())) { inn.select(); return beskjed(`«${navn}» står der allerede.`); }
+      utkast.kontakt.emner.push({ navn, pa: true, egen: true }); tegnRed("#nyttemne");
+    }
+    if (g === "slettemne") { utkast.kontakt.emner.splice(i, 1); tegnRed("#nyttemne"); }
+    if (g === "kepost") { utkast.kontakt.epost = !utkast.kontakt.epost; tegnRed('[data-gjor="kepost"]'); }
+    if (g === "ktlf") { utkast.kontakt.telefon = !utkast.kontakt.telefon; tegnRed('[data-gjor="ktlf"]'); }
+    // UTSEENDET
+    if (g === "standardutseende") { utkast.utseende = kopi(opprinnelig.utseende); tegnRed('[name="tema"]:checked'); beskjed("Fargene og skriften er som fra start. Trykk «Lagre» for å legge det ut."); }
+    if (g === "tidligere") { utkast.dropp.tidligere = !utkast.dropp.tidligere; tegnRed('[data-gjor="tidligere"]'); }
+    if (g === "album") { albumFilter = k.dataset.a; return tegnRed(`[data-a="${albumFilter}"]`); }
+    if (g === "slettbilde") {
+      if (!await spor("Slette bildet?", "Bildet tas bort fra siden din når du lagrer. Det kan ikke hentes tilbake etterpå.", "Slett bildet")) return;
+      utkast.bilder.splice(i, 1); tegnRed(".brikke[aria-pressed=true]");
+    }
+    if (g === "mnd") { const s = utkast.sesongen[i]; s.mnd[+k.dataset.m] = !s.mnd[+k.dataset.m]; tegnRed(`[data-i="${i}"][data-m="${k.dataset.m}"]`); }
+    if (g === "dag") {
+      const s = utkast.besok.steder[i], d = +k.dataset.d;
+      s.dager = s.dager.includes(d) ? s.dager.filter(x => x !== d) : [...s.dager, d];
+      tegnRed(`[data-gjor="dag"][data-i="${i}"][data-d="${d}"]`);
+    }
+    if (g === "nytt sted") {
+      utkast.besok.steder.push({ id: "s" + Date.now(), navn: "", tekst: "", dager: [6], fra: "10:00", til: "14:00", sesongFra: "2027-06-01", sesongTil: "2027-08-31", hvertAar: true });
+      tegnRed(`#f-besok-steder-${utkast.besok.steder.length - 1}-navn`);
+    }
+    if (g === "fjernsted") {
+      if (!await spor("Fjerne stedet?", `«${utkast.besok.steder[i].navn || "Nytt sted"}» tas bort fra åpningstidene når du lagrer.`, "Fjern")) return;
+      utkast.besok.steder.splice(i, 1); tegnRed();
+    }
+    if (g === "nyttsp") { utkast.sporsmal.egne.push({ id: "q" + Date.now(), sp: "", svar: "" }); tegnRed(`#f-sporsmal-egne-${utkast.sporsmal.egne.length - 1}-sp`); }
+    if (g === "spopp" || g === "spned") {
+      const q = utkast.sporsmal.egne, j = i + (g === "spopp" ? -1 : 1);
+      [q[i], q[j]] = [q[j], q[i]];
+      tegnRed();
+      const samme = redinnhold.querySelector(`[data-gjor="${g}"][data-i="${j}"]`);
+      (samme && !samme.disabled ? samme : redinnhold.querySelector(`[data-gjor="${g === "spopp" ? "spned" : "spopp"}"][data-i="${j}"]`))?.focus();
+    }
+    if (g === "spslett") {
+      if (!await spor("Slette spørsmålet?", "Spørsmålet og svaret tas bort fra siden når du lagrer.", "Slett")) return;
+      utkast.sporsmal.egne.splice(i, 1); tegnRed();
+    }
+    if (g === "nyhendelse") { skjema = { i: -1, data: tomHendelse() }; tegnRed("#f-_skjema-tittel"); seDel("skjer", false); }
+    if (g === "endrehendelse") { skjema = { i, data: kopi(utkast.skjer[i]) }; tegnRed("#f-_skjema-tittel"); }
+    if (g === "avbrytskjema") { skjema = null; tegnRed('[data-gjor="nyhendelse"]'); }
+    if (g === "leggtilhendelse") {
+      const h = skjema.data;
+      if (!h.tittel.trim()) { const t = redinnhold.querySelector("#f-_skjema-tittel"); t.focus(); t.setAttribute("aria-invalid", "true"); redinnhold.querySelector("#f-_skjema-tittel-h .hjelp").textContent = "Skriv en tittel først."; return; }
+      if (skjema.i < 0) utkast.skjer.push(h); else utkast.skjer[skjema.i] = h;
+      utkast.skjer.sort((a, b) => a.dato.localeCompare(b.dato));
+      skjema = null; tegnRed();
+      beskjed(`«${h.tittel}» står i lista. Trykk «Lagre» for å legge den ut.`);
+    }
+    if (g === "sletthendelse") {
+      if (!await spor("Slette hendelsen?", `«${utkast.skjer[i].tittel}» tas bort fra siden når du lagrer. De som har meldt seg på, får ikke beskjed av seg selv.`, "Slett")) return;
+      utkast.skjer.splice(i, 1); tegnRed();
+    }
+    endret();
+  });
+
+  // Bildene i rutenettet: dra i håndtaket, eller bruk piltastene på det.
+  const flyttBilde = (fra, til) => {
+    const [b] = utkast.bilder.splice(fra, 1); utkast.bilder.splice(til, 0, b);
+    tegnRed(`.bildekort[data-i="${til}"] .handtak`); endret();
+  };
+  redinnhold.addEventListener("pointerdown", ev => {
+    const h = ev.target.closest(".bildekort .handtak");
+    if (h) {
+      // Kortene som vises kan være et utvalg (et album). Plassen regnes om til plassen i hele lista.
+      const kort = [...redinnhold.querySelectorAll(".bildekort")];
+      const idx = kort.map(k => +k.dataset.i);
+      return dra(ev, h, h.closest(".bildekort"), kort, true, (fra, til) => {
+        const g = idx[fra], andre = idx.filter(x => x !== g);
+        const ut = x => x > g ? x - 1 : x;
+        flyttBilde(g, til < andre.length ? ut(andre[til]) : ut(andre.at(-1)) + 1);
+      });
+    }
+    const v = ev.target.closest(".fokusvelger"); if (!v) return;
+    // Midtpunktet: trykk eller dra i bildet.
+    v.setPointerCapture(ev.pointerId);
+    const settPunkt = m => {
+      const r = v.querySelector("img").getBoundingClientRect();
+      const x = Math.round(Math.max(0, Math.min(100, (m.clientX - r.left) / r.width * 100))), y = Math.round(Math.max(0, Math.min(100, (m.clientY - r.top) / r.height * 100)));
+      settFokus(v, [x, y]);
+    };
+    settPunkt(ev);
+    v.onpointermove = settPunkt;
+    v.onpointerup = v.onpointercancel = () => { v.onpointermove = null; };
+  });
+  // På bildekortene er bildet beskåret, så punktet regnes om fra utsnittet. Godt nok for en skisse: det treffer der man trykker.
+  const settFokus = (v, f) => {
+    const sti = v.dataset.fokus;
+    sett(sti + ".fokus", f);
+    v.querySelector(".kryssmerke").style.cssText = `left:${f[0]}%;top:${f[1]}%`;
+    if (v.style.getPropertyValue("--fokus")) v.style.setProperty("--fokus", fokus(f));
+    const felt = v.closest(".bildefelt");
+    if (felt) { felt.querySelector(".utsnitt img").style.objectPosition = fokus(f); felt.querySelector(".utsnitt [aria-live]").textContent = `Midten: ${f[0]} %, ${f[1]} %`; }
+    else v.setAttribute("aria-label", v.getAttribute("aria-label").replace(/: .*$/, `: ${f[0]} %, ${f[1]} %`));
+    endret();
+  };
+  redinnhold.addEventListener("keydown", ev => {
+    if (ev.key === "Enter" && ev.target.id === "nyttemne") { ev.preventDefault(); redinnhold.querySelector('[data-gjor="nyttemne"]').click(); }
+    const v = ev.target.closest(".fokusvelger");
+    const piler = { ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -2], ArrowDown: [0, 2] };
+    if (v && piler[ev.key]) {
+      ev.preventDefault();
+      const f = hent(v.dataset.fokus + ".fokus");
+      settFokus(v, [Math.max(0, Math.min(100, f[0] + piler[ev.key][0])), Math.max(0, Math.min(100, f[1] + piler[ev.key][1]))]);
+    }
+    const h = ev.target.closest(".bildekort .handtak");
+    if (h && piler[ev.key]) {
+      ev.preventDefault();
+      const fra = +h.closest(".bildekort").dataset.i, til = fra + (ev.key === "ArrowLeft" || ev.key === "ArrowUp" ? -1 : 1);
+      if (til >= 0 && til < utkast.bilder.length) flyttBilde(fra, til);
+    }
+  });
+
+  // Escape: lukker menyen, så forhåndsvisningen på mobil, så redigeringen.
+  document.addEventListener("keydown", ev => {
+    if (ev.key !== "Escape" || sporreboks.open) return;
+    if (apenMeny) return lukkMeny(true);
+    if (hoyre.classList.contains("apen")) return lukkForhand();
+    if (aktiv && !ev.target.closest("input, textarea, select")) lukk();
+  });
+
+  tegnListe(); oppdaterStatus();
+}
+</script>
+</body>
+</html>
