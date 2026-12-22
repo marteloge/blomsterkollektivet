@@ -1,9 +1,123 @@
 {
-  "topp": {
-    "tittel": "Planter og blomster fra blomsteravlere",
-    "tekst": "En fælles webshop, hvor blomsteravlere sælger plugplanter og blomster til haver, store som små.",
-    "seDropp": "Se åbne drops",
-    "hvaErPlugg": "Hvad er en plug?"
+  "kapitler": {
+    "planter": "Blomsterne",
+    "bonder": "Avlerne",
+    "dropp": "Drops",
+    "mer": "Mere end planter"
+  },
+  "planter": {
+    "tittel": "Hvem dyrker din favorit?",
+    "tekst": "Tryk på en blomst, du kan lide, så ser du, hvilken avler der dyrker den.",
+    "tomt": "Plantebiblioteket bliver fyldt op nu. Når sorterne er på plads, ser du her, hvem der dyrker dem.",
+    "sokEtikett": "Søg efter en blomst",
+    "sokPlassholder": "For eksempel {farge} eller {slekt}",
+    "farge": "Farve",
+    "alle": "Alle",
+    "antall": "{antall, plural, one {# sort} other {# sorter}}",
+    "ligner": "{antall, plural, one {# sort} other {# sorter}}, der ligner «{ord}»",
+    "ingenTreff": "Ingen resultater",
+    "ingenPasser": "<b>Ingen sorter passer til «{ord}».</b> Prøv en farve eller et navn.",
+    "hvemDyrker": "Hvem dyrker blomsten",
+    "dyrkesAv": "Dyrkes af",
+    "iDroppet": "Bestil i droppet {navn}",
+    "kommerIDroppet": "Kommer i droppet {navn}",
+    "flere": "{antall, plural, one {Én avler mere} other {# avlere mere}} dyrker den",
+    "seSorten": "Se {navn} i plantebiblioteket",
+    "ingenDyrker": "Ingen avler sælger den her endnu",
+    "folgTekst": "Følg sorten, så får du en e-mail, når et drop med den åbner.",
+    "folgLenke": "Se {navn} og følg den",
+    "seBiblioteket": "Se hele plantebiblioteket"
+  },
+  "bonder": {
+    "tittel": "Mød avlerne",
+    "tekst": "Du handler direkte hos avleren, og avleren får pengene.",
+    "ingen": "De første avlere er på vej. Her ser du dem, når de har lavet deres side.",
+    "seAlle": "Se alle avlere",
+    "seHva": "Se hvad {merke} tilbyder",
+    "seSiden": "Se siden for {merke}",
+    "tilbud": "Hos {merke}",
+    "neste": {
+      "tittel": "Er det dig?",
+      "sted": "Til dig, der dyrker blomster",
+      "tekst": "Dit navn, dit billede og det, du tilbyder. Dine følgere får besked, når du åbner noget.",
+      "knapp": "Sådan kommer du med"
+    }
+  },
+  "droppene": {
+    "apent": "Åbent nu",
+    "tittelApent": "Åbne og kommende drops",
+    "tittel": "Drops, der kommer",
+    "tekst": "Et drop er plugplanter fra én avler, som du bestiller, før de sendes. Se, hvad der kommer, og planlæg din bakke, før droppet åbner.",
+    "seAlle": "Se alle drops",
+    "tom": "Ingen drops er åbne eller på vej lige nu",
+    "tomTekst": "Avlerne lægger drops ud før sæsonen. Tilmeld dig nyhedsbrevet, så får du besked, når det første åbner.",
+    "tomLenke": "Få besked, når et drop åbner"
+  },
+  "mer": {
+    "tittel": "Mere end planter",
+    "tekst": "Avlerne holder kurser, åbner haven og står på marked. Følg dem, du kan lide, og spørg dem om blomster til det, du skal fejre.",
+    "stempel": "KURSER · SELVPLUK · MARKED · ÅBEN HAVE · ",
+    "stempelMidt": "Mere",
+    "skjer": {
+      "tittel": "Det sker hos avlerne",
+      "tekst": "Se, hvilke avlere der har det, du leder efter.",
+      "finn": "Find avlere med",
+      "alt": {
+        "kurs": "Folk omkring et arbejdsbord i et drivhus",
+        "selvplukk": "Georginer i mange farver i et bed",
+        "aapen_hage": "Stensti gennem en have fuld af blomster",
+        "marked": "Spande med blomster på et bord ved en låge",
+        "buketter": "Kosmos og morgenfrue i en vase mod en mørk trævæg"
+      }
+    },
+    "folg": {
+      "tittel": "Følg en avler",
+      "tekst": "Du får en e-mail, når avleren åbner et drop eller lægger et kursus ud. Kun e-mail, ingen konto, og fra med ét tryk.",
+      "etikett": "Eksempel på en e-mail",
+      "eksempel": "Eksempel",
+      "fra": "Fra",
+      "emne": "Emne",
+      "avsender": "<b>Avleren, du følger</b> via Blomsterkollektivet",
+      "emnetekst": "Droppet er åbent",
+      "overskrift": "Droppet er åbent",
+      "brodtekst": "Avleren har åbnet et drop med plugplanter. Bestil før sidste frist, så sendes planterne, når de kan plantes ud.",
+      "frist": "Sidste frist",
+      "fristVerdi": "Om to uger",
+      "sendes": "Sendes",
+      "sendesVerdi": "I april",
+      "knapp": "Se droppet",
+      "fot": "Du får denne e-mail, fordi du følger avleren. <u>Afmeld</u>",
+      "lenke": "Find en avler at følge"
+    },
+    "foresporsel": {
+      "tittel": "Blomster til bryllup eller fest?",
+      "tekst": "Send én forespørgsel, og vælg selv, hvilke avlere der får den.",
+      "alt": "Hænder, der binder en buket med lyse blomster",
+      "steg1": "Fortæl, hvad du ønsker dig, og til hvilken anledning.",
+      "steg2": "Vælg op til fem avlere, der får spørgsmålet.",
+      "steg3": "Avlerne svarer dig på e-mail, og du vælger selv.",
+      "knapp": "Send en forespørgsel"
+    },
+    "omtaler": {
+      "tittel": "Anmeldelser fra dem, der har handlet",
+      "tekst": "Anmeldelserne står på avlerens side.",
+      "handlet": {
+        "tittel": "Kun efter et køb",
+        "tekst": "Kun den, der har købt noget hos avleren, kan skrive en anmeldelse."
+      },
+      "merket": {
+        "tittel": "Mærket med, hvad den gælder",
+        "tekst": "Du kan se, om anmeldelsen gælder en sort, et kursus eller avleren."
+      },
+      "svar": {
+        "tittel": "Avleren kan svare",
+        "tekst": "Men ikke skjule eller slette anmeldelsen."
+      }
+    },
+    "slutt": {
+      "tekst": "Find blomsteravlere nær dig",
+      "knapp": "Se kortet over avlerne"
+    }
   },
   "plugg": {
     "omrade": "Om plugplanter",
@@ -32,18 +146,15 @@
     "varsle": "Vil du vide, hvornår næste drop åbner?",
     "meldPa": "Tilmeld dig nyhedsbrevet"
   },
-  "kommer": {
-    "tittel": "Alt ét sted",
-    "under": "Blomsteravlerne sælger selv, under deres eget navn. Det hele kommer i løbet af 2027.",
-    "lesMer": "Læs mere om os"
-  },
-  "bonde": {
-    "tittel": "Er du blomsteravler og vil have et drop her?",
-    "tekst": "Blomsterkollektivet er lavet til flere end os. Droppet står under dit eget navn.",
-    "blimed": "Sådan kommer du med"
-  },
   "brev": {
-    "tittel": "Få besked, når noget åbner"
+    "tittel": "Få besked, når noget åbner",
+    "tekst": "Nye avlere, sæsonen og det, der åbner, direkte i indbakken."
+  },
+  "forBonder": {
+    "tittel": "Dyrker du blomster?",
+    "tekst": "Du får din egen side her, under dit eget navn. Gratis at starte.",
+    "knapp": "Læs mere for avlere",
+    "sok": "Ansøg om at blive avler"
   },
   "droppliste": {
     "ingen": "Ingen drops er åbne lige nu.",

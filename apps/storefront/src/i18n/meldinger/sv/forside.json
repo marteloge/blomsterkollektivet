@@ -1,9 +1,123 @@
 {
-  "topp": {
-    "tittel": "Plantor och blommor från blomsterodlare",
-    "tekst": "En gemensam webbutik där blomsterodlare säljer pluggplantor och blommor till trädgårdar, stora som små.",
-    "seDropp": "Se öppna drops",
-    "hvaErPlugg": "Vad är en plugg?"
+  "kapitler": {
+    "planter": "Blommorna",
+    "bonder": "Odlarna",
+    "dropp": "Drops",
+    "mer": "Mer än plantor"
+  },
+  "planter": {
+    "tittel": "Vem odlar din favorit?",
+    "tekst": "Tryck på en blomma du gillar, så ser du vilken odlare som odlar den.",
+    "tomt": "Växtbiblioteket fylls på nu. När sorterna är på plats ser du här vem som odlar dem.",
+    "sokEtikett": "Sök efter en blomma",
+    "sokPlassholder": "Till exempel {farge} eller {slekt}",
+    "farge": "Färg",
+    "alle": "Alla",
+    "antall": "{antall, plural, one {# sort} other {# sorter}}",
+    "ligner": "{antall, plural, one {# sort} other {# sorter}} som liknar «{ord}»",
+    "ingenTreff": "Inga träffar",
+    "ingenPasser": "<b>Inga sorter passar «{ord}».</b> Prova en färg eller ett namn.",
+    "hvemDyrker": "Vem odlar blomman",
+    "dyrkesAv": "Odlas av",
+    "iDroppet": "Beställ i dropen {navn}",
+    "kommerIDroppet": "Kommer i dropen {navn}",
+    "flere": "{antall, plural, one {En odlare till} other {# odlare till}} odlar den",
+    "seSorten": "Se {navn} i växtbiblioteket",
+    "ingenDyrker": "Ingen odlare säljer den här än",
+    "folgTekst": "Följ sorten, så får du mejl när en drop med den öppnar.",
+    "folgLenke": "Se {navn} och följ den",
+    "seBiblioteket": "Se hela växtbiblioteket"
+  },
+  "bonder": {
+    "tittel": "Möt odlarna",
+    "tekst": "Du handlar direkt av odlaren, och odlaren får pengarna.",
+    "ingen": "De första odlarna är på väg. Här ser du dem när de har gjort sin sida.",
+    "seAlle": "Se alla odlare",
+    "seHva": "Se vad {merke} erbjuder",
+    "seSiden": "Se sidan för {merke}",
+    "tilbud": "Hos {merke}",
+    "neste": {
+      "tittel": "Är det du?",
+      "sted": "För dig som odlar blommor",
+      "tekst": "Ditt namn, din bild och det du erbjuder. Dina följare får besked när du öppnar något.",
+      "knapp": "Så går du med"
+    }
+  },
+  "droppene": {
+    "apent": "Öppen nu",
+    "tittelApent": "Öppna och kommande drops",
+    "tittel": "Drops som kommer",
+    "tekst": "En drop är pluggplantor från en odlare, som du beställer innan de skickas. Se vad som kommer, och planera ditt brätte innan dropen öppnar.",
+    "seAlle": "Se alla drops",
+    "tom": "Inga drops är öppna eller på väg just nu",
+    "tomTekst": "Odlarna lägger ut drops före säsongen. Anmäl dig till nyhetsbrevet, så får du besked när den första öppnar.",
+    "tomLenke": "Få besked när en drop öppnar"
+  },
+  "mer": {
+    "tittel": "Mer än plantor",
+    "tekst": "Odlarna håller kurser, öppnar trädgården och står på marknader. Följ dem du gillar, och fråga dem om blommor till det du ska fira.",
+    "stempel": "KURS · SJÄLVPLOCK · MARKNAD · ÖPPEN TRÄDGÅRD · ",
+    "stempelMidt": "Mer",
+    "skjer": {
+      "tittel": "Det händer hos odlarna",
+      "tekst": "Se vilka odlare som har det du letar efter.",
+      "finn": "Hitta odlare med",
+      "alt": {
+        "kurs": "Människor runt ett arbetsbord i ett växthus",
+        "selvplukk": "Dahlior i många färger i en rabatt",
+        "aapen_hage": "Stenstig genom en trädgård full av blommor",
+        "marked": "Hinkar med blommor på ett bord vid en grind",
+        "buketter": "Rosenskära och ringblomma i en vas mot en mörk trävägg"
+      }
+    },
+    "folg": {
+      "tittel": "Följ en odlare",
+      "tekst": "Du får mejl när odlaren öppnar en drop eller lägger ut en kurs. Bara mejl, inget konto, och av med ett tryck.",
+      "etikett": "Exempel på ett mejl",
+      "eksempel": "Exempel",
+      "fra": "Från",
+      "emne": "Ämne",
+      "avsender": "<b>Odlaren du följer</b> via Blomsterkollektivet",
+      "emnetekst": "Dropen är öppen",
+      "overskrift": "Dropen är öppen",
+      "brodtekst": "Odlaren har öppnat en drop med pluggplantor. Beställ före sista dag att beställa, så skickas plantorna när de kan planteras ut.",
+      "frist": "Sista dag",
+      "fristVerdi": "Om två veckor",
+      "sendes": "Skickas",
+      "sendesVerdi": "I april",
+      "knapp": "Se dropen",
+      "fot": "Du får det här mejlet för att du följer odlaren. <u>Avsluta prenumerationen</u>",
+      "lenke": "Hitta en odlare att följa"
+    },
+    "foresporsel": {
+      "tittel": "Blommor till bröllop eller fest?",
+      "tekst": "Skicka en förfrågan, och välj själv vilka odlare som får den.",
+      "alt": "Händer som binder en bukett med ljusa blommor",
+      "steg1": "Berätta vad du önskar dig, och till vilket tillfälle.",
+      "steg2": "Välj upp till fem odlare som får frågan.",
+      "steg3": "Odlarna svarar dig på mejl, och du väljer själv.",
+      "knapp": "Skicka en förfrågan"
+    },
+    "omtaler": {
+      "tittel": "Omdömen från dem som har handlat",
+      "tekst": "Omdömena står på odlarens sida.",
+      "handlet": {
+        "tittel": "Bara efter ett köp",
+        "tekst": "Bara den som har köpt något av odlaren kan skriva ett omdöme."
+      },
+      "merket": {
+        "tittel": "Märkt med vad det gäller",
+        "tekst": "Du ser om omdömet gäller en sort, en kurs eller odlaren."
+      },
+      "svar": {
+        "tittel": "Odlaren kan svara",
+        "tekst": "Men inte dölja eller radera omdömet."
+      }
+    },
+    "slutt": {
+      "tekst": "Hitta blomsterodlare nära dig",
+      "knapp": "Se kartan över odlarna"
+    }
   },
   "plugg": {
     "omrade": "Om pluggplantor",
@@ -32,18 +146,15 @@
     "varsle": "Vill du veta när nästa drop öppnar?",
     "meldPa": "Prenumerera på nyhetsbrevet"
   },
-  "kommer": {
-    "tittel": "Allt på ett ställe",
-    "under": "Blomsterodlarna säljer själva, under eget namn. Allt kommer under 2027.",
-    "lesMer": "Läs mer om oss"
-  },
-  "bonde": {
-    "tittel": "Är du blomsterodlare och vill ha en drop här?",
-    "tekst": "Blomsterkollektivet är gjort för fler än oss. Dropen står under ditt eget namn.",
-    "blimed": "Så går du med"
-  },
   "brev": {
-    "tittel": "Få besked när något öppnar"
+    "tittel": "Få besked när något öppnar",
+    "tekst": "Nya odlare, säsongen och det som öppnar, direkt i inkorgen."
+  },
+  "forBonder": {
+    "tittel": "Odlar du blommor?",
+    "tekst": "Du får en egen sida här, under ditt eget namn. Gratis att börja.",
+    "knapp": "Läs mer för odlare",
+    "sok": "Ansök om att bli odlare"
   },
   "droppliste": {
     "ingen": "Inga drops är öppna just nu.",
