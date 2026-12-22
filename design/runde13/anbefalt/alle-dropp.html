@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alle dropp: Blomsterkollektivet</title>
+<meta name="description" content="Et dropp er et parti pluggplanter fra én blomsterbonde. Se hva en plugg er, hvordan et dropp virker, og hvilke dropp som kommer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blaatrykk/blaatrykk.css">
+<link rel="stylesheet" href="stil.css">
+<!-- Tilstanden settes før siden tegnes. Uten skript vises «ingen åpne dropp», og pluggene står som foto. -->
+<script>
+{
+  const r = document.documentElement;
+  r.classList.add("js");
+  if (new URLSearchParams(location.search).get("tilstand") === "apent") r.classList.add("apent");
+}
+</script>
+</head>
+<body>
+
+<!-- Runde 13, anbefalingen: siden «Alle dropp». Marte 2026-12-21: plugganimasjonen på en egen side som forklarer hva et dropp er, og viser droppene.
+     Forsiden (index.html) lenker hit fra knappen i toppen: «Se hva du kan plante».
+     Rekkefølgen: hva siden er, Martes animerte plugger (fra dagens forside, urørt), slik virker et dropp, droppene etter bonde, og påmeldingen.
+     Droppkortene er de samme som på forsiden. De viser bare blomstene, og hele kortet går til siden til droppet (dropp.html), der brettet fylles og lagres.
+     Tilstanden: «ingen åpne dropp» er standard, ?tilstand=apent viser Scoop som åpent.
+     Scoop er ekte. Sommerblomster og Sensommer er eksempler, og fristen er funnet på. -->
+
+<header class="meny">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <button class="menyknapp" type="button" aria-expanded="false" aria-controls="hovedmeny"><span class="menystrek" aria-hidden="true"></span>Meny</button>
+  <nav class="hovedmeny" id="hovedmeny" aria-label="Hovedmeny">
+    <a href="alle-dropp.html" aria-current="page">Dropp</a>
+    <a href="index.html#planter">Planter</a>
+    <a href="index.html#bonder">Bønder</a>
+    <a href="../../blaatrykk/for-bonder.html">For bønder</a>
+    <a href="https://blomsterkollektivet.no/konto">Min side</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="sidetopp" aria-labelledby="tittel">
+  <div class="bredde">
+    <h1 id="tittel">Alle dropp</h1>
+    <p>Et dropp er et parti pluggplanter fra én bonde. Du bestiller mens droppet er åpent, og får alt sendt samlet når det er tid for å plante.</p>
+    <a class="knapp" href="#droppene"><span data-tilstand="stengt">Se droppene som kommer</span><span data-tilstand="apent">Se åpne dropp</span></a>
+  </div>
+</section>
+
+<!-- PLUGGENE. Martes animerte plugger fra dagens forside (blaatrykk/index.html), urørt: tre plugger som går fra blå strektegning
+     til foto mens man ruller. Røttene tegnes, spaden graver, og tre blomster åpner seg. Stilen står i blaatrykk.css, bevegelsen i plugger.js. -->
+<section class="plugg" id="plugg" aria-label="Hva er en plugg?">
+  <div class="scene">
+    <ol class="pluggrad" id="pluggrad">
+      <li>
+        <figure class="motiv">
+          <img class="foto" src="../../assets/blaatrykk/plugg/01.webp" alt="Liten plugg med synlige røtter under jordklumpen">
+          <span class="strek"></span>
+          <svg class="dekor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(70 12)"><path pathLength="1" stroke-dasharray="1 1" d="M113 301 C108 332 79 319 76 347 S48 360 40 379"/><path pathLength="1" stroke-dasharray="1 1" d="M76 348 Q64 346 60 336"/><path pathLength="1" stroke-dasharray="1 1" d="M93 325 Q86 322 82 313"/><path pathLength="1" stroke-dasharray="1 1" d="M172 303 C182 326 203 322 202 343 S228 365 224 380"/><path pathLength="1" stroke-dasharray="1 1" d="M202 341 Q218 341 222 330"/><path pathLength="1" stroke-dasharray="1 1" d="M191 325 Q201 323 203 314"/><path pathLength="1" stroke-dasharray="1 1" d="M128 365 Q147 380 141 406"/><path pathLength="1" stroke-dasharray="1 1" d="M141 393 Q153 398 160 393"/><path pathLength="1" stroke-dasharray="1 1" d="M-40 271 Q-26 317 50 308"/><path pathLength="1" stroke-dasharray="1 1" d="M34 299 L52 308 38 320"/></g></svg>
+        </figure>
+        <b>En ung plante med egen rotklump</b><span>Det er en plugg. Bonden har drevet den frem i brett.</span>
+      </li>
+      <li>
+        <figure class="motiv">
+          <img class="foto" src="../../assets/blaatrykk/plugg/02.webp" alt="Plugg med brede blader over en tegnet plantegrop">
+          <span class="strek"></span>
+          <svg class="dekor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+            <g id="spade">
+              <path d="M310 330 Q312 312 341 275 C347 267 352 280 360 275 L371 258 Q369 254 375 249 C383 239 394 207 407 203 C418 199 429 208 424 220 C419 232 398 241 390 255 Q390 265 383 266 L374 281 Q370 288 384 291 Q392 293 386 300 L365 320"/>
+              <path d="M371 258 Q379 257 383 266 M374 251 Q384 249 390 258 M409 215 c5 -8 12 -2 5 3 c-4 3 -8 0 -5 -3Z" stroke-width="2.3"/>
+              <path fill="currentColor" stroke="none" d="M391 239 Q413 225 420 212 Q419 224 391 239 M355 280 Q337 305 326 314 Q346 288 348 283Z M366 286 Q351 295 340 314 Q354 301 366 286 M376 296 Q372 305 360 312Z M371 260 Q357 283 354 287 Q364 280 371 260"/>
+            </g>
+            <g id="jord">
+              <path d="M12 339 Q28 337 40 338 Q44 331 55 333 C58 323 68 321 75 325 Q80 312 93 317 C103 302 119 315 120 323 Q133 320 138 335 Q145 335 149 352 C158 388 164 395 210 397 C264 401 282 390 290 360 Q294 334 307 334 Q317 325 329 328 C331 318 339 315 348 319 C352 307 367 309 372 322 Q384 321 390 332 Q400 329 405 337 Q414 338 429 338"/>
+              <path stroke-width="2.1" d="M75 325 Q82 328 83 332 M93 317 Q98 318 99 322 M348 319 Q352 321 353 324 M358 333 q8 -10 16 0Z M100 336 q9 -13 18 -1Z M58 346 q4 -7 9 0 Z M308 351 q5 -8 10 -1Z"/>
+              <path stroke="none" fill="currentColor" d="M12 339 Q46 336 72 339 Q32 341 12 339 M127 339 Q145 337 145 354 Q138 340 127 339 M140 359 Q145 377 158 389 Q142 379 140 359 M158 395 Q171 406 205 405 Q177 402 158 395 M231 407 Q263 401 277 395 Q267 405 231 407 M287 385 Q299 372 301 352 Q304 374 287 385 M373 339 Q393 334 423 338Z M86 359 q7 -6 11 1 q-8 3 -11 -1 M329 367 q4 -8 9 -4 q-1 4 -9 4 M377 349 q3 -5 7 0Z"/>
+            </g>
+          </svg>
+        </figure>
+        <b>Rett i jorda</b><span>Du får den i posten og planter den ut når frosten er over.</span>
+      </li>
+      <li>
+        <figure class="motiv">
+          <img class="foto" src="../../assets/blaatrykk/plugg/03.webp" alt="Grønn plugg omgitt av små tegnede blomster">
+          <span class="strek"></span>
+          <span class="blom blom-1"></span><span class="blom blom-2"></span><span class="blom blom-3"></span>
+        </figure>
+        <b>Blomstrer tidligere</b><span>Planten har flere ukers forsprang på frø som sås ute.</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- SLIK VIRKER ET DROPP: tre steg. -->
+<section class="kapittel" aria-labelledby="h-slik">
+  <div class="bredde">
+    <header class="kapittelhode">
+      <h2 id="h-slik">Slik virker et dropp</h2>
+    </header>
+    <ol class="steg">
+      <li><b>Bonden åpner et dropp</b>Med sortene som drives frem, og en frist for å bestille.</li>
+      <li><b>Du fyller brettet ditt</b>Lagre det før droppet åpner, og bestill mens det er åpent.</li>
+      <li><b>Alt sendes samlet</b>Når det er tid for å plante. Pengene går rett til bonden.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- DROPPENE, delt opp etter bonde. De samme kortene som på forsiden: opptil åtte blomsterhoder i en klynge, og «+5» når droppet har flere.
+     Hele kortet går til siden til droppet. Ingen brett og ingen priser her. -->
+<section class="kapittel k-dropp" id="droppene" aria-labelledby="h-droppene">
+  <div class="bredde">
+    <header class="kapittelhode">
+      <p class="kmerke"><span class="status s-forst" data-tilstand="stengt">Åpner først</span><span class="status s-na" data-tilstand="apent">Åpent nå</span></p>
+      <h2 id="h-droppene"><span data-tilstand="stengt">Dropp som kommer</span><span data-tilstand="apent">Åpne og kommende dropp</span></h2>
+      <p>Hver bonde har sine dropp. Gå inn på et dropp for å se alle sortene, og planlegg brettet ditt før det åpner.</p>
+    </header>
+
+    <div class="droppbonder">
+      <section class="droppbonde" aria-labelledby="db-marte">
+        <a class="bondelenke" href="../../blaatrykk/bonde.html"><span class="ansikt"><img src="../../assets/folk/marte.jpg" alt="" width="2160" height="1212" loading="lazy" style="--fokus:47% 32%;--zoom:1.7"></span><span><b id="db-marte">Blomster i Byen</b>Marte, Stavanger</span></a>
+        <ul class="bondedropp" style="--ant:2">
+          <li class="dkort">
+            <div class="kortlinje"><h3>Scoop</h3><span class="lapp" data-tilstand="stengt">Åpner først</span><span class="lapp hast" data-tilstand="apent"><span data-dager>12 dager</span> igjen</span></div>
+            <p class="droppom">Tretten sorter skabiosa, fra hvitt til nesten svart. Sendes i april.</p>
+            <ul class="sorthoder" style="--per:4" aria-label="Sortene i Scoop">
+              <li data-id="focal-white"><img src="../../assets/blaatrykk/hoder/focal-white.webp" alt="White" width="319" height="319" loading="lazy"></li>
+              <li data-id="banana"><img src="../../assets/blaatrykk/hoder/banana.webp" alt="Banana" width="380" height="380" loading="lazy"></li>
+              <li class="mer" data-id="bonbon-french-vanilla"><img src="../../assets/blaatrykk/hoder/bonbon-french-vanilla.webp" alt="French Vanilla" width="410" height="410" loading="lazy"></li>
+              <li data-id="marshmallow"><img src="../../assets/blaatrykk/hoder/marshmallow.webp" alt="Marshmallow" width="257" height="257" loading="lazy"></li>
+              <li data-id="candy"><img src="../../assets/blaatrykk/hoder/candy.webp" alt="Candy" width="459" height="459" loading="lazy"></li>
+              <li class="mer" data-id="focal-popsicle"><img src="../../assets/blaatrykk/hoder/focal-popsicle.webp" alt="Popsicle" width="260" height="260" loading="lazy"></li>
+              <li class="mer" data-id="hoop-strawberry"><img src="../../assets/blaatrykk/hoder/hoop-strawberry.webp" alt="Strawberry" width="379" height="379" loading="lazy"></li>
+              <li class="mer" data-id="bonbon-punch"><img src="../../assets/blaatrykk/hoder/bonbon-punch.webp" alt="Punch" width="264" height="264" loading="lazy"></li>
+              <li data-id="raspberry-ripple"><img src="../../assets/blaatrykk/hoder/raspberry-ripple.webp" alt="Raspberry Ripple" width="423" height="423" loading="lazy"></li>
+              <li data-id="red-velvet"><img src="../../assets/blaatrykk/hoder/red-velvet.webp" alt="Red Velvet" width="426" height="426" loading="lazy"></li>
+              <li data-id="sweet-cherry"><img src="../../assets/blaatrykk/hoder/sweet-cherry.webp" alt="Sweet Cherry" width="417" height="417" loading="lazy"></li>
+              <li data-id="lavender"><img src="../../assets/blaatrykk/hoder/lavender.webp" alt="Lavender" width="339" height="339" loading="lazy"></li>
+              <li class="mer" data-id="bonbon-sweetness"><img src="../../assets/blaatrykk/hoder/bonbon-sweetness.webp" alt="Sweetness" width="275" height="275" loading="lazy"></li>
+              <li class="flere" aria-label="og fem sorter til">+5</li>
+            </ul>
+            <div class="droppfot">
+              <a class="knapp kortlenke se-dropp" data-tilstand="stengt" href="dropp.html">Se hele droppet</a>
+              <a class="knapp kortlenke" data-tilstand="apent" href="../../blaatrykk/dropp.html">Gå til droppet</a>
+            </div>
+          </li>
+          <li class="dkort">
+            <div class="kortlinje"><h3>Sommerblomster</h3><span class="lapp">Kommer</span></div>
+            <p class="droppom">Kosmos, zinnia og andre du kan klippe av hele sommeren.</p>
+            <ul class="sorthoder" style="--per:3" aria-label="Sortene i Sommerblomster">
+              <li data-id="purity"><img src="../../assets/blaatrykk/hoder/purity.webp" alt="Kosmos Purity" width="760" height="640" loading="lazy"></li>
+              <li data-id="sensation"><img src="../../assets/blaatrykk/hoder/sensation.webp" alt="Kosmos Sensation" width="722" height="760" loading="lazy"></li>
+              <li data-id="zinnia-queen"><img src="../../assets/blaatrykk/hoder/zinnia-queen.webp" alt="Zinnia Queen" width="760" height="714" loading="lazy"></li>
+              <li data-id="zinnia-korall"><img src="../../assets/blaatrykk/hoder/zinnia-korall.webp" alt="Zinnia korall" width="760" height="731" loading="lazy"></li>
+              <li data-id="ringblomst"><img src="../../assets/blaatrykk/hoder/ringblomst.webp" alt="Ringblomst" width="680" height="673" loading="lazy"></li>
+              <li data-id="kornblomst"><img src="../../assets/blaatrykk/hoder/kornblomst.webp" alt="Kornblomst" width="760" height="698" loading="lazy"></li>
+            </ul>
+            <div class="droppfot">
+              <a class="knapp lett kortlenke se-dropp" href="dropp.html?dropp=sommerblomster">Se hele droppet</a>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="droppbonde" aria-labelledby="db-fjola">
+        <a class="bondelenke" href="../../blaatrykk/bonde.html"><span class="ansikt"><img src="../../assets/folk/fjola.jpg" alt="" width="603" height="804" loading="lazy" style="--fokus:66% 46%;--zoom:3.2"></span><span><b id="db-fjola">Blom i vase</b>Fjola, Jæren</span></a>
+        <ul class="bondedropp">
+          <li class="dkort">
+            <div class="kortlinje"><h3>Sensommer</h3><span class="lapp">Kommer</span></div>
+            <p class="droppom">Asters, solhatt og andre som blomstrer langt ut i september.</p>
+            <ul class="sorthoder" style="--per:3" aria-label="Sortene i Sensommer">
+              <li data-id="asters-lilla"><img src="../../assets/blomst/asters-lilla.webp" alt="Asters lilla" width="760" height="743" loading="lazy"></li>
+              <li data-id="asters-rod"><img src="../../assets/blomst/asters-rod.webp" alt="Asters rød" width="760" height="778" loading="lazy"></li>
+              <li data-id="knautia"><img src="../../assets/blomst/knautia.webp" alt="Knautia" width="760" height="469" loading="lazy"></li>
+              <li data-id="solhatt"><img src="../../assets/blomst/solhatt.webp" alt="Solhatt" width="760" height="738" loading="lazy"></li>
+              <li data-id="evighet"><img src="../../assets/blaatrykk/hoder/evighet.webp" alt="Evighetsblomst" width="760" height="678" loading="lazy"></li>
+            </ul>
+            <div class="droppfot">
+              <a class="knapp lett kortlenke se-dropp" href="dropp.html?dropp=sensommer">Se hele droppet</a>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- PÅMELDINGEN: e-post, Jobb eller Hobby, «Si fra til meg», og så takk med et ønskefelt. -->
+<section class="nyhetsbrev" id="nyhetsbrev" aria-labelledby="h-nyhetsbrev">
+  <div class="brevinn">
+    <h2 id="h-nyhetsbrev">Få beskjed når et dropp åpner</h2>
+    <p>Du får e-post når et dropp åpner, og før fristen går ut.</p>
+    <form class="pamelding" data-pamelding novalidate>
+      <label class="skjult" for="epost-bunn">E-postadressen din</label>
+      <input id="epost-bunn" type="email" name="epost" required placeholder="E-postadressen din" autocomplete="email">
+      <fieldset class="hvem">
+        <legend>Er blomster jobb eller hobby for deg?</legend>
+        <label><input type="radio" name="hvem-bunn" value="jobb" required><span>Jobb</span></label>
+        <label><input type="radio" name="hvem-bunn" value="hobby" checked><span>Hobby</span></label>
+      </fieldset>
+      <button class="knapp" type="submit">Si fra til meg</button>
+      <p class="feil" role="alert" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- Takken som erstatter påmeldingen. Ønsket er valgfritt, men et tomt felt sendes ikke. -->
+<template id="takkmal">
+  <div class="takk" role="status" tabindex="-1">
+    <p class="takktekst"><b>Takk.</b> Vi sier fra når noe åpner.</p>
+    <form class="onske">
+      <label>Er det noe du ønsker deg?<textarea name="onske" rows="3" maxlength="1000" placeholder="For eksempel en blomst du savner, eller noe du lurer på"></textarea></label>
+      <button class="knapp lett" type="submit">Send ønsket</button>
+    </form>
+  </div>
+</template>
+
+<footer class="fot">
+  <div class="blomsterbunn" aria-hidden="true">
+    <i class="m-lovemunn" style="--x:2%;--h:100%"></i>
+    <i class="m-revebjelle bred" style="--x:11%;--h:72%"></i>
+    <i class="m-kosmos" style="--x:20.5%;--h:50%"></i>
+    <i class="m-skabiosa" style="--x:31%;--h:30%"></i>
+    <i class="m-valmue h" style="--x:2%;--h:84%"></i>
+    <i class="m-kosmos2 h" style="--x:17.5%;--h:50%"></i>
+    <i class="m-matrem h bred" style="--x:29.5%;--h:28%"></i>
+  </div>
+  <div class="fotinn">
+    <a class="logo" href="index.html">Blomsterkollektivet</a>
+    <a href="mailto:hei@blomsterkollektivet.no">hei@blomsterkollektivet.no</a>
+    <a href="https://blomsterkollektivet.no/om-oss">Om oss</a>
+  </div>
+</footer>
+
+<p class="skissemerke"><button type="button" class="skisseknapp" aria-expanded="false" aria-controls="skissetekst">Skisse</button><span class="skissetekst" id="skissetekst">. To av droppene og fristen er eksempler.</span></p>
+
+<script src="felles.js"></script>
+<script src="plugger.js"></script>
+</body>
+</html>
