@@ -1384,6 +1384,22 @@
           "enumItems": [],
           "mappedType": "text"
         },
+        "handle": {
+          "name": "handle",
+          "type": "text",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "text"
+        },
         "tekst": {
           "name": "tekst",
           "type": "text",
@@ -1688,6 +1704,15 @@
           "primary": false,
           "unique": false,
           "expression": "CREATE INDEX IF NOT EXISTS \"IDX_hendelse_bonde_id_dato\" ON \"hendelse\" (\"bonde_id\", \"dato\") WHERE deleted_at IS NULL"
+        },
+        {
+          "keyName": "IDX_hendelse_bonde_id_handle_unique",
+          "columnNames": [],
+          "composite": false,
+          "constraint": false,
+          "primary": false,
+          "unique": false,
+          "expression": "CREATE UNIQUE INDEX IF NOT EXISTS \"IDX_hendelse_bonde_id_handle_unique\" ON \"hendelse\" (\"bonde_id\", \"handle\") WHERE deleted_at IS NULL"
         },
         {
           "keyName": "hendelse_pkey",

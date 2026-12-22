@@ -518,6 +518,7 @@ export default function Sideredigering({ start, bonde, adresse, folgere }: Props
       case "skjer":
         return (
           <RedigerSkjer
+            handle={bonde.handle}
             hendelser={hendelser}
             dropp={bonde.dropp}
             sted={u.topp.sted || bonde.sted}

@@ -1,6 +1,7 @@
 "use client"
 
 import { Kontakt } from "@lib/bk/bondeside-typer"
+import Personvernlenke from "@modules/bk/juss/personvernlenke"
 import { useTranslations } from "next-intl"
 import { CSSProperties, FormEvent, useEffect, useRef, useState, useTransition } from "react"
 import { Epost, Instagram, Klokke, Telefon } from "./ikoner"
@@ -151,7 +152,9 @@ export default function Kontaktdelen(props: {
             <button className="knapp" disabled={venter}>
               {venter ? t("sender") : t("send", { navn })}
             </button>
-            <p>{t("gaarTil", { navn })}</p>
+            <p>
+              {t("gaarTil", { navn })} <Personvernlenke />
+            </p>
           </div>
         </form>
       )}

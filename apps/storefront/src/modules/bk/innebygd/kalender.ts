@@ -4,6 +4,8 @@ import { absolutt, bondeadresse, droppadresse } from "@lib/bk/nettsted"
 import { nesteGang } from "@modules/bk/bondeside/agenda"
 import { trygg } from "@modules/bk/bondeside/lenker"
 import { iOslo, leggTilDager, leggTilManeder } from "@modules/bk/bondeside/tid"
+import { hendelseside } from "@modules/bk/hendelse/adresser"
+import { getFormatter, getTranslations } from "next-intl/server"
 import { pameldingsadresse } from "./adresser"
 
 // KALENDEREN: /bonde/<bonde>/kalender.ics, etter RFC 5545. Hendelsene bonden har lagt inn, og fristene og
@@ -98,7 +100,37 @@ type Felt = [navn: string, verdi: string]
 
 const hendelse = (felt: Felt[]) => ["BEGIN:VEVENT", ...felt.map(([navn, verdi]) => `${navn}:${verdi}`), "END:VEVENT"]
 
-export function lagKalender(bonde: BondesideOffentlig, t: Kalendertekster, na = new Date()) {
+// Tekstene i kalenderen, på språket siden vises på.
+export async function kalendertekster(merke: string): Promise<Kalendertekster> {
+  const [t, ts, format] = await Promise.all([
+    getTranslations("innebygd.kalender"),
+    getTranslations("bonde.skjer"),
+    getFormatter(),
+  ])
+  return {
+    navn: t("navn", { merke }),
+    beskrivelse: t("beskrivelse", { merke }),
+    pris: ts("pris"),
+    plasser: (antall) => ts("antallPlasser", { antall }),
+    meldPa: (url) => t("meldPa", { url }),
+    merOm: (url) => t("merOm", { url }),
+    frist: (navn) => ts("frist", { navn }),
+    apner: (navn) => ts("apner", { navn }),
+    // Fristen er som regel ut dagen (23.59), som i det som skjer på siden.
+    fristTid: (frist) =>
+      iOslo(new Date(frist)).minutter >= 23 * 60 + 59
+        ? ts("tilMidnatt")
+        : ts("tilKl", { tid: format.dateTime(new Date(frist), { hour: "2-digit", minute: "2-digit" }) }),
+    seDroppet: (url) => t("seDroppet", { url }),
+  }
+}
+
+// kun: bare denne hendelsen, uten droppene. Det er filen «Legg i kalenderen» på kurssiden.
+export function lagKalender(
+  bonde: BondesideOffentlig,
+  t: Kalendertekster,
+  { na = new Date(), kun }: { na?: Date; kun?: Hendelse } = {}
+) {
   const vert = new URL(absolutt("/")).hostname
   const stempel = utc(na)
   const stedsnavn = bonde.side.topp.sted || bonde.sted
@@ -110,18 +142,21 @@ export function lagKalender(bonde: BondesideOffentlig, t: Kalendertekster, na = 
   const fraHendelse = (h: Hendelse) => {
     const hvor = h.sted === "annet" && h.sted_tekst ? h.sted_tekst : `${bonde.merke}, ${stedsnavn}`
     // Påmelding hos oss gjelder én gang. For det som gjentas, lenkes det til den neste.
+    // Kurset og selvplukken har egne sider. Det er dem URL-feltet og «Mer om» peker til.
+    const egen = hendelseside(bonde.handle, h)
+    const om = egen ? absolutt(egen) : side
     const lenke =
       h.pamelding === "lenke"
         ? trygg(h.lenke)
         : h.pamelding === "her"
         ? absolutt(pameldingsadresse(bonde.handle, h.id, nesteGang(h, idag) ?? h.dato))
         : null
-    const url = lenke ?? side
+    const url = egen ? om : (lenke ?? side)
     const beskrivelse = [
       h.tekst,
       h.pris ? `${t.pris}: ${h.pris}` : null,
       h.plasser ? t.plasser(h.plasser) : null,
-      lenke ? t.meldPa(lenke) : t.merOm(side),
+      lenke ? t.meldPa(lenke) : t.merOm(om),
     ]
       .filter(Boolean)
       .join("\n")
@@ -178,7 +213,7 @@ export function lagKalender(bonde: BondesideOffentlig, t: Kalendertekster, na = 
 
   // Droppene: siste dag å bestille i et åpent dropp, og dagen et dropp som kommer, åpner. Som hele dager.
   const fraDropp = bonde.dropp.flatMap((d) => {
-    const url = absolutt(droppadresse(d.handle))
+    const url = absolutt(droppadresse(bonde.handle, d.handle))
     const heldag = (id: string, tid: string, tittel: string, linjer: string[]) => {
       const dato = iOslo(new Date(tid)).dato
       return dato < idag
@@ -218,8 +253,7 @@ export function lagKalender(bonde: BondesideOffentlig, t: Kalendertekster, na = 
     "REFRESH-INTERVAL;VALUE=DURATION:PT6H",
     "X-PUBLISHED-TTL:PT6H",
     ...VTIMEZONE,
-    ...bonde.hendelser.flatMap(fraHendelse),
-    ...fraDropp,
+    ...(kun ? fraHendelse(kun) : [...bonde.hendelser.flatMap(fraHendelse), ...fraDropp]),
     "END:VCALENDAR",
   ]
   return linjer.map(brett).join("\r\n") + "\r\n"

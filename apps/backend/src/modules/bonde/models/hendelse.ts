@@ -13,6 +13,9 @@ const Hendelse = model
     bonde_id: model.text(),
     type: model.enum([...HENDELSESTYPER]),
     tittel: model.text(),
+    // Adressen til kurset: /bonde/<bonde>/kurs/<handle>. Lages av tittelen når hendelsen legges inn, og blir
+    // stående når tittelen endres, så lenker som er delt, virker. Unik per bonde blant dem som ikke er slettet.
+    handle: model.text(),
     tekst: model.text().nullable(),
     // Datoer som «2027-03-13» og klokkeslett som «11:00», slik bonden skrev dem. Tekst sorterer riktig.
     dato: model.text(),
@@ -31,6 +34,9 @@ const Hendelse = model
     bilde: model.text().nullable(),
     bilde_fokus: model.text().nullable(),
   })
-  .indexes([{ on: ["bonde_id", "dato"] }])
+  .indexes([
+    { on: ["bonde_id", "dato"] },
+    { on: ["bonde_id", "handle"], unique: true, where: "deleted_at IS NULL" },
+  ])
 
 export default Hendelse

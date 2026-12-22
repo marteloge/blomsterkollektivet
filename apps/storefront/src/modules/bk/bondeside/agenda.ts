@@ -5,6 +5,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server"
 import { dagerMellom, iOslo, klokke, leggTilDager, leggTilManeder, middag, Na, ukedag } from "./tid"
 import { trygg } from "./lenker"
 import { kommendeGanger, Pameldingsgang } from "@modules/bk/pamelding/ganger"
+import { hendelseside } from "@modules/bk/hendelse/adresser"
 
 // DET SOM SKJER: hendelsene bonden har lagt inn, og datoene fra droppene hennes, i én liste etter dato.
 // Alt regnes ut og skrives ferdig på serveren, så nettleseren bare filtrerer.
@@ -32,6 +33,8 @@ export type Agendapunkt = {
   meta: string
   bilde: { src: string; fokus: string | null; hode: boolean } | null
   gjor: { tekst: string; href: string; ekstern: boolean } | null
+  // Siden hendelsen har: kurset (/kurs/<kurs>) eller selvplukken. Null for det som bare står her.
+  side: string | null
   // Påmelding her (bolk 4): gangene hun kan melde seg på, med ledige plasser. href er påmeldingssiden for den
   // første, som virker uten JavaScript. Skjer åpner dialogen i stedet.
   pamelding?: {
@@ -156,6 +159,7 @@ export async function lagAgenda(
         meta: [nar, h.pris, plasser].filter(Boolean).join(" · "),
         bilde: h.bilde ? { src: h.bilde, fokus: h.bilde_fokus, hode: false } : null,
         gjor: lenke ? { tekst: t("meldPa"), href: lenke, ekstern: true } : null,
+        side: handle ? hendelseside(handle, h) : null,
         ...(ganger.length && handle
           ? {
               pamelding: {
@@ -180,9 +184,10 @@ export async function lagAgenda(
       merke: t("merke.dropp"),
       tekst: d.ingress || null,
       bilde: hode ? { src: hode.url, fokus: null, hode: true } : null,
+      side: null,
       gjor: {
         tekst: d.status === "apent" ? t("gaTilDroppet") : t("seDroppet"),
-        href: droppadresse(d.handle),
+        href: droppadresse(handle, d.handle),
         ekstern: false,
       },
     }

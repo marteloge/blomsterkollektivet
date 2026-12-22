@@ -10,6 +10,7 @@ import { Fragment, useEffect, useState } from "react"
 import { Bildevalg, Felt, fraFokus, Fokusvelger, Merknad, tilFokus, useVerktoy, Valg } from "./felter"
 import { Ikon } from "./ikoner"
 import Link from "next/link"
+import { hendelseside } from "@modules/bk/hendelse/adresser"
 
 // DET SOM SKJER: kurs, dager i hagen, marked. Hver hendelse lagres for seg med en gang («Legg ut» og «Lagre
 // hendelsen»), og kan slettes. Datoene fra droppene (åpner og siste dag å bestille) kommer av seg selv.
@@ -17,6 +18,8 @@ import Link from "next/link"
 // her står hvor mange som er påmeldt neste gang.
 
 type Props = {
+  // Bondens adresse, til lenken til kurssiden og selvplukksiden.
+  handle: string
   hendelser: Hendelse[]
   dropp: MinBonde["dropp"]
   sted: string
@@ -25,8 +28,8 @@ type Props = {
 }
 
 // Hele hendelsen uten id, slik skjemaet holder den.
-// pameldte settes av serveren og sendes ikke med.
-type Skjemadata = Omit<Hendelse, "id" | "pameldte">
+// pameldte og handle (adressen) settes av serveren og sendes ikke med.
+type Skjemadata = Omit<Hendelse, "id" | "pameldte" | "handle">
 
 const iso = (dato: Date) => dato.toLocaleDateString("sv-SE", { timeZone: "Europe/Oslo" })
 const dag = (iso: string) => new Date(`${iso}T00:00`)
@@ -93,8 +96,9 @@ const tomHendelse = (): Skjemadata => {
 
 type Rad = { dato: string; tittel: string; linje: string; hendelse?: Hendelse }
 
-export default function RedigerSkjer({ hendelser, dropp, sted, bruk, settUlagret }: Props) {
+export default function RedigerSkjer({ handle, hendelser, dropp, sted, bruk, settUlagret }: Props) {
   const t = useTranslations("admin.siden.skjer")
+  const th = useTranslations("hendelse.admin")
   const tp = useTranslations("pamelding.redigering")
   const format = useFormatter()
   const { spor, beskjed } = useVerktoy()
@@ -207,6 +211,8 @@ export default function RedigerSkjer({ hendelser, dropp, sted, bruk, settUlagret
           const denne = format.dateTime(d, { month: "long", year: "numeric" })
           const hode = denne !== mnd ? (mnd = denne) : null
           const h = r.hendelse
+          // Kurset og selvplukken har egne sider så lenge de ikke er passert.
+          const side = h && r.dato >= idag ? hendelseside(handle, h) : null
           return (
             <Fragment key={h?.id ?? `${r.dato}-${i}`}>
               {hode ? <li className="mnd">{hode}</li> : null}
@@ -221,6 +227,15 @@ export default function RedigerSkjer({ hendelser, dropp, sted, bruk, settUlagret
                     {r.tittel}
                   </h4>
                   <p>{r.linje}</p>
+                  {side ? (
+                    <p className="pameldte">
+                      {th("adresse")}: <code>{side}</code>
+                      {" · "}
+                      <a href={side} target="_blank" rel="noopener">
+                        {th("seSiden")}
+                      </a>
+                    </p>
+                  ) : null}
                   {h?.pamelding === "her" ? (
                     <p className="pameldte">
                       {h.plasser
@@ -238,7 +253,7 @@ export default function RedigerSkjer({ hendelser, dropp, sted, bruk, settUlagret
                       className="ikonknapp"
                       aria-label={t("endreNavn", { tittel: h.tittel })}
                       onClick={() => {
-                        const { id, pameldte: _pameldte, ...data } = h
+                        const { id, pameldte: _pameldte, handle: _handle, ...data } = h
                         apne(id, data)
                       }}
                     >
