@@ -1,6 +1,6 @@
 "use client"
 
-import { pluggerIPlanen } from "@lib/bk/planlagt-brett"
+import { pluggerIPlanen } from "@lib/bk/brettplan-lokal"
 import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { useEffect, useState } from "react"
