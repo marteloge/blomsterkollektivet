@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hvor markedet vises: Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blaatrykk/blaatrykk.css">
+<link rel="stylesheet" href="../anbefalt/stil.css">
+<link rel="stylesheet" href="marked.css">
+<script>{ const r = document.documentElement; r.classList.add("js"); r.dataset.fase = new URLSearchParams(location.search).get("tilstand") === "etter" ? "etter" : "for"; }</script>
+</head>
+<body>
+
+<!-- Blomstermarked, flate 5: der markedet vises ellers. Tre steder, tegnet slik de ville stått:
+     forsiden under «Det skjer» (det blå feltet fra anbefalingen), bondens egen side («Møt meg på marked»), og kartet over bøndene.
+     Overalt skiller et marked seg fra det én bonde arrangerer: flere ansikter, blomster fra flere bønder, og hvor mange som kommer. -->
+
+<a class="hopplenke" href="#innhold">Hopp til innholdet</a>
+
+<header class="meny">
+  <a class="logo" href="../anbefalt/">Blomsterkollektivet</a>
+  <button class="menyknapp" type="button" aria-expanded="false" aria-controls="hovedmeny"><span class="menystrek" aria-hidden="true"></span>Meny</button>
+  <nav class="hovedmeny" id="hovedmeny" aria-label="Hovedmeny">
+    <a href="../anbefalt/alle-dropp.html">Dropp</a>
+    <a href="../anbefalt/#planter">Planter</a>
+    <a href="../anbefalt/#bonder">Bønder</a>
+    <a href="./">Marked</a>
+    <a href="../anbefalt/?for=bonde">For bønder</a>
+  </nav>
+</header>
+
+<main id="innhold">
+  <section class="sidetopp bredde" aria-labelledby="tittel">
+    <h1 id="tittel">Hvor markedet vises</h1>
+    <p>Et marked er markedsføring for alle som står der. Derfor står det der folk allerede leter: på forsiden, hos hver bonde og på kartet.</p>
+  </section>
+
+  <!-- 1. FORSIDEN: «Det skjer» i det blå feltet. Markedet er kortet med flere ansikter. -->
+  <section class="kapittel" aria-labelledby="h-forsiden">
+    <div class="bredde"><header class="kapittelhode"><p class="ellersnr">1</p><h2 id="h-forsiden">På forsiden, under «Det skjer»</h2><p>Kortet for et marked har blomster fra flere bønder og en rad med ansikter. Det sier at her møter du mange på én gang.</p></header></div>
+    <div class="tegnebrett ellersbrett">
+      <div class="bredde">
+        <h3 class="bandtittel">Det skjer hos bøndene</h3>
+        <ul class="hendelser" id="hendelser"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BONDENS SIDE: «Møt meg på marked», med markedene bonden står på. -->
+  <section class="kapittel" aria-labelledby="h-bondeside">
+    <div class="bredde">
+      <header class="kapittelhode"><p class="ellersnr">2</p><h2 id="h-bondeside">På siden til hver bonde</h2><p>Alle som står på markedet, får det på sin egen side. Følgerne ser plassen, hva bonden tar med, og kan si at de kommer derfra.</p></header>
+      <div class="sidevindu" id="sidevindu"></div>
+    </div>
+  </section>
+
+  <!-- 3. KARTET: bøndene som ringer, og markedet som et stempel. Linjene viser hvor bøndene kommer fra. -->
+  <section class="kapittel" aria-labelledby="h-kart">
+    <div class="bredde">
+      <header class="kapittelhode"><p class="ellersnr">3</p><h2 id="h-kart">På kartet over bøndene</h2><p>Markedet er en nål med dato. Linjene viser hvor bøndene kommer fra. Trykk på nålen.</p></header>
+      <div class="kartflate">
+        <div class="kartvalg filter" role="group" aria-label="Vis på kartet">
+          <button type="button" aria-pressed="true" data-vis="alt">Bønder og marked</button>
+          <button type="button" aria-pressed="false" data-vis="bonder">Bare bønder</button>
+          <button type="button" aria-pressed="false" data-vis="marked">Bare marked</button>
+        </div>
+        <div class="kartramme bolgeflis" id="kartramme"></div>
+        <div class="kartkort" id="kartkort" hidden></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fot">
+  <div class="blomsterbunn" aria-hidden="true">
+    <i class="m-lovemunn" style="--x:2%;--h:100%"></i>
+    <i class="m-revebjelle bred" style="--x:11%;--h:72%"></i>
+    <i class="m-kosmos" style="--x:20.5%;--h:50%"></i>
+    <i class="m-valmue h" style="--x:2%;--h:84%"></i>
+    <i class="m-kosmos2 h" style="--x:17.5%;--h:50%"></i>
+    <i class="m-matrem h bred" style="--x:29.5%;--h:28%"></i>
+  </div>
+  <div class="fotinn"><a class="logo" href="../anbefalt/">Blomsterkollektivet</a></div>
+</footer>
+
+<p class="skissemerke"><button type="button" class="skisseknapp" aria-expanded="false" aria-controls="skissetekst">Skisse</button><span class="skissetekst" id="skissetekst">. Hendelsene, bøndene utenom Fjola og Marte, og plasseringen på kartet er funnet på. Kartet er en tegning.</span></p>
+
+<script src="qr.js"></script>
+<script src="marked.js"></script>
+<script src="ellers.js"></script>
+</body>
+</html>

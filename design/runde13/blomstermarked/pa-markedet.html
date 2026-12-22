@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>På markedet: Vårmarked på Bryne torg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blaatrykk/blaatrykk.css">
+<link rel="stylesheet" href="../anbefalt/stil.css">
+<link rel="stylesheet" href="marked.css">
+<script>{ const r = document.documentElement; r.classList.add("js"); r.dataset.fase = "for"; }</script>
+</head>
+<body class="telefonside">
+
+<!-- Blomstermarked, flate 2: på markedet, på telefonen. Tegnet som en telefon på bred skjerm, og som selve siden på mobil.
+     Ingen app: QR-koden på standen åpner standens side i nettleseren. Skann, legg i kurven, betal (steg som ligner Vipps, bare tegnet),
+     og vis «Betalt» til bonden. Én kurv og én betaling per stand, se valgene til venstre og docs/blomstermarked.md.
+     «Min runde» er det man merket på markedets side (index.html), nå som en liste man krysser av. Ingenting betales eller sendes. -->
+
+<a class="hopplenke" href="#appen">Hopp til telefonen</a>
+
+<main class="telefonflate">
+  <div class="telefontekst">
+    <p class="telefonmerke">Vårmarked på Bryne torg · lørdag 15. mai</p>
+    <h1>På markedet</h1>
+    <p class="telefoningress">Det kunden ser på telefonen på torget. Ingen app å laste ned: QR-koden på standen åpner standens side i nettleseren.</p>
+    <ol class="stegvelger" aria-label="Gå til et steg">
+      <li><button type="button" data-til="skann"><b>1</b>Skann QR-koden på standen</button></li>
+      <li><button type="button" data-til="stand"><b>2</b>Se hva som ligger på bordet</button></li>
+      <li><button type="button" data-til="stand" data-fyll><b>3</b>Legg i kurven</button></li>
+      <li><button type="button" data-til="betal"><b>4</b>Betal</button></li>
+      <li><button type="button" data-til="betalt"><b>5</b>Vis «Betalt» til bonden</button></li>
+      <li><button type="button" data-til="runde"><b>6</b>Kryss av i runden</button></li>
+    </ol>
+
+    <h2 class="valgtittel">Valgene</h2>
+    <ul class="valgkortene">
+      <li class="valgkort">
+        <h3>Én kurv og én betaling per stand</h3>
+        <p>Kunden betaler for det som er i hånda, hos den som står bak bordet. Bonden ser «Betalt» for sine egne varer før de går, og pengene går rett til bonden, som i droppene. Ingen deler en betaling, og ingen venter på oppgjør. Neste betaling er ett trykk, og alle kjøpene samles under «Kjøp».</p>
+      </li>
+      <li class="valgkort">
+        <h3>Kø</h3>
+        <p>Plakaten med QR-koden henger ved enden av køen. Man fyller kurven mens man venter, og betaler når plantene er i hånda. Ved bordet trengs bare ett blikk på skjermen.</p>
+      </li>
+      <li class="valgkort">
+        <h3>Jord på hendene</h3>
+        <p>Bonden rører ikke telefonen. Kunden skanner, betaler og viser skjermen. Bonden hører et pling, og salget telles av seg selv.</p>
+      </li>
+      <li class="valgkort">
+        <h3>Dårlig dekning</h3>
+        <p>Hele markedet lagres på telefonen når siden åpnes: stander, priser og runden virker uten nett. Betalingen venter og prøver igjen.</p>
+        <label class="bryter"><input type="checkbox" id="dekningsbryter"><span class="bryterspor" aria-hidden="true"></span>Prøv uten dekning</label>
+      </li>
+      <li class="valgkort">
+        <h3>Ikke et skjermbilde</h3>
+        <p>På «Betalt» går klokka og blomsten snurrer, og kjøpet har en kode som står i bondens liste. Et gammelt skjermbilde står stille.</p>
+      </li>
+    </ul>
+  </div>
+
+  <!-- TELEFONEN -->
+  <section class="mobilramme" id="appen" aria-label="Telefonen på markedet">
+    <div class="app" id="app">
+      <div class="statuslinje-m" aria-hidden="true"><span id="klokke-topp">10:41</span><span class="signal"><svg class="ikon"><use href="#i-signal"/></svg><i id="dekning-tekst">4G</i></span></div>
+      <header class="apphode">
+        <a href="index.html" class="appmarked">Vårmarked på Bryne torg</a>
+        <span class="lagretmerke" id="lagret"><svg class="ikon"><use href="#i-hake"/></svg>Lagret på telefonen</span>
+      </header>
+      <div class="skjermer" id="skjermer">
+        <section class="skjerm" data-skjerm="skann" aria-labelledby="s-skann"></section>
+        <section class="skjerm" data-skjerm="stand" aria-labelledby="s-stand" hidden></section>
+        <section class="skjerm" data-skjerm="runde" aria-labelledby="s-runde" hidden></section>
+        <section class="skjerm" data-skjerm="kjop" aria-labelledby="s-kjop" hidden></section>
+      </div>
+      <div class="betalark" id="betalark" hidden></div>
+      <div class="betaltflate" id="betaltflate" hidden tabindex="-1"></div>
+      <nav class="appfaner" aria-label="I appen">
+        <button type="button" data-fane="skann"><svg class="ikon"><use href="#i-skann"/></svg>Skann</button>
+        <button type="button" data-fane="runde"><svg class="ikon"><use href="#i-liste"/></svg>Min runde</button>
+        <button type="button" data-fane="kjop"><svg class="ikon"><use href="#i-kvittering"/></svg>Kjøp<b id="kjopantall" hidden></b></button>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<p class="skissemerke"><button type="button" class="skisseknapp" aria-expanded="false" aria-controls="skissetekst">Skisse</button><span class="skissetekst" id="skissetekst">. Betalingen er tegnet og går ingen steder. Vipps er bare et eksempel. Varer, priser og koder er funnet på.</span></p>
+
+<script src="qr.js"></script>
+<script src="marked.js"></script>
+<script src="telefon.js"></script>
+</body>
+</html>

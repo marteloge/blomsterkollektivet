@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vårmarked på Bryne torg: Blomsterkollektivet</title>
+<meta name="description" content="Seks blomsterbønder på Bryne torg lørdag 15. mai 2027, kl. 10–13. Se hva hver bonde tar med, og planlegg runden din.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Grunnlaget er Blåtrykk og anbefalingen fra runde 13. marked.css legger seg oppå og har bare det som er eget for markedet. -->
+<link rel="stylesheet" href="../../blaatrykk/blaatrykk.css">
+<link rel="stylesheet" href="../anbefalt/stil.css">
+<link rel="stylesheet" href="marked.css">
+<script>{ const r = document.documentElement; r.classList.add("js"); r.dataset.fase = new URLSearchParams(location.search).get("tilstand") === "etter" ? "etter" : "for"; }</script>
+</head>
+<body>
+
+<!-- Blomstermarked, flate 1: markedets side for publikum. Adressen blir blomsterkollektivet.no/m/bryne27 (funnet på).
+     Øverst: navnet, tid og sted, arrangøren, «Jeg kommer» og deling. Til høyre en plakat med blomstene fra alle bøndene.
+     Så bøndene som fliser, hver med «Dette tar jeg med», og «Min runde» ved siden av: det man har merket, sortert etter plassen på torget,
+     med veien tegnet på torgplanen. Runden huskes i nettleseren og står igjen på telefonen på markedet (pa-markedet.html).
+     ?tilstand=etter viser siden etter markedet: takk, tall, bilder og neste dato. -->
+
+<a class="hopplenke" href="#innhold">Hopp til innholdet</a>
+
+<header class="meny">
+  <a class="logo" href="../anbefalt/">Blomsterkollektivet</a>
+  <button class="menyknapp" type="button" aria-expanded="false" aria-controls="hovedmeny"><span class="menystrek" aria-hidden="true"></span>Meny</button>
+  <nav class="hovedmeny" id="hovedmeny" aria-label="Hovedmeny">
+    <a href="../anbefalt/alle-dropp.html">Dropp</a>
+    <a href="../anbefalt/#planter">Planter</a>
+    <a href="../anbefalt/#bonder">Bønder</a>
+    <a href="./" aria-current="page">Marked</a>
+    <a href="../anbefalt/?for=bonde">For bønder</a>
+  </nav>
+</header>
+
+<main id="innhold">
+
+<section class="markedstopp bredde" aria-labelledby="tittel">
+  <div>
+    <ul class="toppmerker">
+      <li class="hovedmerke" data-bare="for">Plantemarked</li><li class="hovedmerke" data-bare="etter">Var lørdag 15. mai</li>
+      <li><span id="antall-bonder">6</span> bønder</li>
+      <li>Gratis inngang</li>
+    </ul>
+    <h1 id="tittel">Vårmarked på Bryne torg</h1>
+    <p class="markedingress" data-bare="for">Seks blomsterbønder fra Jæren og Dalane på samme torg. Se hva hver bonde tar med, merk det du vil ha, og få en runde i den rekkefølgen bøndene står.</p>
+    <ul class="markedsfakta" data-bare="for">
+      <li><svg class="ikon"><use href="#i-kalender"/></svg><div><b>Lørdag 15. mai</b><span>2027</span></div></li>
+      <li><svg class="ikon"><use href="#i-klokke"/></svg><div><b>Kl. 10–13</b><span>Det som er holdt av, ligger klart til 11</span></div></li>
+      <li><svg class="ikon"><use href="#i-sted"/></svg><div><b>Bryne torg</b><span>Tre minutter fra stasjonen</span></div></li>
+      <li><span class="fjes"><img src="../../assets/folk/fjola.jpg" alt="" style="--fokus:55% 35%"></span><div><b>Fjola, Blom i vase</b><span>arrangerer</span></div></li>
+    </ul>
+    <div class="toppvalg" data-bare="for">
+      <button class="knapp stor" type="button" id="kommerknapp" aria-expanded="false" aria-controls="kommerskjema"><span class="knapphoder" aria-hidden="true"><img src="../../assets/blaatrykk/hoder/candy.webp" alt=""><img src="../../assets/blaatrykk/hoder/sensation.webp" alt=""><img src="../../assets/blaatrykk/hoder/zinnia-queen.webp" alt=""></span><span id="kommerknapptekst">Jeg kommer</span></button>
+      <button class="knapp lett" type="button" id="delknapp" aria-expanded="false" aria-controls="delemeny">Del</button>
+      <a class="pil" href="#bonder">Planlegg runden</a>
+      <div class="delemeny" id="delemeny" hidden>
+        <button type="button" id="kopier"><svg class="ikon"><use href="#i-kopier"/></svg>Kopier lenken</button>
+        <button type="button" id="delnative" hidden><svg class="ikon"><use href="#i-del"/></svg>Del fra telefonen</button>
+        <a href="#" id="ics-del" download="vaarmarked-bryne.ics"><svg class="ikon"><use href="#i-kalender"/></svg>Legg i kalenderen</a>
+        <p>blomsterkollektivet.no/m/bryne27</p>
+      </div>
+    </div>
+    <form class="kommerskjema" id="kommerskjema" novalidate hidden data-bare="for">
+      <label class="felt">E-post til påminnelsen<input type="email" id="kommer-epost" autocomplete="email" placeholder="navn@eksempel.no" aria-describedby="kommer-feil kommer-om"></label>
+      <p class="feil" id="kommer-feil" hidden></p>
+      <label class="avkryss"><input type="checkbox" id="kommer-runde" checked> Send meg runden min kvelden før</label>
+      <div class="skjemaknapper"><button class="knapp liten-k" type="submit">Ja, jeg kommer</button><button type="button" class="lenkeknapp" id="kommer-avbryt">Avbryt</button></div>
+      <p class="liten" id="kommer-om">Én påminnelse dagen før. Ikke noe nyhetsbrev.</p>
+    </form>
+    <div class="kommerok" id="kommerok" tabindex="-1" hidden data-bare="for">
+      <b>Du kommer.</b>
+      <span id="kommerok-tekst"></span>
+      <div class="skjemaknapper"><a class="knapp lett liten-k" id="ics" href="#" download="vaarmarked-bryne.ics">Legg i kalenderen</a><button type="button" class="lenkeknapp" id="angre">Angre</button></div>
+    </div>
+    <p class="kommerlinje" data-bare="for"><span class="smahoder" aria-hidden="true"><img src="../../assets/blaatrykk/hoder/lavender.webp" alt=""><img src="../../assets/blaatrykk/hoder/ringblomst.webp" alt=""><img src="../../assets/blaatrykk/hoder/purity.webp" alt=""></span><span><b id="kommer-tall">412</b> har sagt de kommer</span></p>
+
+    <!-- ETTER MARKEDET: takken fra arrangøren, tallene og neste dato. -->
+    <blockquote class="sitat" data-bare="etter">
+      <p>Tusen takk til alle som kom, og til alle bøndene som sto på torget. Vi gjør det igjen i september.</p>
+      <footer><span class="fjes"><img src="../../assets/folk/fjola.jpg" alt="" style="--fokus:55% 35%"></span>Fjola, Blom i vase, arrangør</footer>
+    </blockquote>
+    <ul class="ettertall" data-bare="etter">
+      <li><b id="anslag-tall">ca.&nbsp;1&nbsp;000</b>kom innom<small>Arrangørens anslag</small></li>
+      <li><b>2 310</b>planter fikk nytt hjem</li>
+      <li><b>486</b>kjøp med QR-koden</li>
+      <li><b>+312</b>nye følgere hos bøndene</li>
+    </ul>
+    <div class="nestekort" data-bare="etter">
+      <div><b>Høstmarked på Bryne torg</b><span>Lørdag 4. september 2027, kl. 10–13</span></div>
+      <button class="knapp liten-k" type="button" id="nesteknapp" aria-pressed="false">Jeg kommer</button>
+    </div>
+  </div>
+
+  <div class="plakatflis bolgeflis" id="plakat">
+    <div class="plakatpynt" aria-hidden="true"><i class="m-tulipan"></i><i class="m-ranunkel"></i></div>
+    <ul class="klynge" id="plakatklynge" aria-label="Noe av det bøndene tar med" data-bare="for"></ul>
+    <div class="bildestabel" data-bare="etter">
+      <figure><img src="../assets/gard/marked.jpg" alt="Bøtter med blomster på et bord" loading="lazy"><figcaption>Standen til Strå og stilk</figcaption></figure>
+      <figure><img src="../assets/gard/georginer.jpg" alt="Georginer i mange farger" loading="lazy"><figcaption>Det siste av georginene</figcaption></figure>
+      <figure><img src="../assets/gard/plugg-hender.jpg" alt="Hender som holder en pluggplante" loading="lazy"><figcaption>Kl. 10.04</figcaption></figure>
+      <figure><img src="../assets/gard/bukett-kosmos.jpg" alt="Kosmos i en vase" loading="lazy"><figcaption>Utsolgt kl. 11.30</figcaption></figure>
+    </div>
+    <p class="plakatbunn" aria-hidden="true" data-bare="for"><span>Bryne torg</span><span>Kl. 10–13</span></p>
+  </div>
+</section>
+
+<section class="kapittel" id="bonder" aria-labelledby="h-bonder">
+  <div class="bredde">
+    <div class="kapitteltopp">
+      <header class="kapittelhode">
+        <h2 id="h-bonder"><span data-bare="for">Bøndene som kommer</span><span data-bare="etter">Bøndene som var med</span></h2>
+        <p data-bare="for">Trykk på plusset ved det du vil ha. Runden din står ved siden av, i den rekkefølgen bøndene står på torget.</p>
+        <p data-bare="etter">Følg bøndene, så får du beskjed neste gang de selger noe.</p>
+      </header>
+      <div class="filter" role="group" aria-label="Vis bare" id="typefilter" data-bare="for"></div>
+    </div>
+    <div class="standoppsett">
+      <ul class="standliste" id="standliste"></ul>
+      <aside class="rundekort" id="runde" aria-labelledby="h-runde" data-bare="for">
+        <h2 id="h-runde">Min runde</h2>
+        <div id="rundeinnhold" aria-live="polite"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="kapittel" id="praktisk" aria-labelledby="h-praktisk" data-bare="for">
+  <div class="bredde">
+    <header class="kapittelhode">
+      <h2 id="h-praktisk">Før du drar</h2>
+      <p>Torget ligger midt i Bryne, rett ved stasjonen.</p>
+    </header>
+    <div class="praktiskflate">
+      <figure class="omradeflis bolgeflis">
+        <!-- Tegningen av området: jernbanen, stasjonen, gata og torget. Ikke et kart, og ikke i målestokk. -->
+        <svg class="omrade" viewBox="0 0 520 330" role="img" aria-label="Tegning av området: torget ligger ved gata, tre minutter å gå fra stasjonen. Parkering ved stasjonen og bussen stopper i gata.">
+          <path class="vei" d="M-10 236H530M268 340V150M268 150 430 40M90 340 150 236"/>
+          <path class="bane" d="M-10 92 530 156"/>
+          <text class="dus" x="18" y="80" transform="rotate(7 18 80)">Jærbanen</text>
+          <rect class="hus" x="300" y="98" width="96" height="36" rx="6" transform="rotate(7 348 116)"/>
+          <text x="348" y="121" text-anchor="middle" transform="rotate(7 348 116)">Stasjonen</text>
+          <rect class="torget" x="126" y="140" width="118" height="76" rx="18"/>
+          <text class="lys" x="185" y="183" text-anchor="middle">Bryne torg</text>
+          <path class="gaa" d="M330 140C320 170 300 182 250 182"/>
+          <text class="dus" x="300" y="174">3 min</text>
+          <circle class="hus" cx="430" cy="196" r="16"/><text x="430" y="201" text-anchor="middle">P</text>
+          <text class="dus" x="452" y="200">Parkering</text>
+          <rect class="hus" x="36" y="246" width="56" height="26" rx="13"/><text x="64" y="264" text-anchor="middle">Buss</text>
+          <text class="dus" x="350" y="228">Gata</text>
+          <rect class="hus" x="30" y="150" width="70" height="50" rx="6"/><rect class="hus" x="400" y="250" width="90" height="50" rx="6"/><rect class="hus" x="290" y="252" width="80" height="58" rx="6"/>
+        </svg>
+        <figcaption class="omradetekst">Tegnet av arrangøren. Ikke i målestokk.</figcaption>
+      </figure>
+      <dl class="svarliste">
+        <div><svg class="ikon"><use href="#i-kort"/></svg><dt>Betaling</dt><dd>Skann QR-koden på standen og betal med Vipps eller kort. Du betaler hver bonde for seg. Noen tar også kontanter.</dd></div>
+        <div><svg class="ikon"><use href="#i-hold"/></svg><dt>Holdt av</dt><dd>Det du har holdt av, ligger klart på standen til kl. 11. Du betaler når du henter.</dd></div>
+        <div><svg class="ikon"><use href="#i-pose"/></svg><dt>Ta med</dt><dd>Bærekasse eller pappeske. Pluggene står løst i brett.</dd></div>
+        <div><svg class="ikon"><use href="#i-regn"/></svg><dt>Vær</dt><dd>Markedet går i all slags vær.</dd></div>
+        <div><svg class="ikon"><use href="#i-hjul"/></svg><dt>Barnevogn og rullestol</dt><dd>Torget er flatt, og det er god plass mellom radene.</dd></div>
+        <div><svg class="ikon"><use href="#i-bil"/></svg><dt>Komme dit</dt><dd>Toget og bussen stopper i Bryne sentrum. Det er parkering ved stasjonen.</dd></div>
+        <div><svg class="ikon"><use href="#i-hund"/></svg><dt>Hund</dt><dd>Hunder i bånd er velkomne.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="kapittel" id="neste" aria-labelledby="h-neste">
+  <div class="bredde">
+    <div class="nesteflis bolgeflis">
+      <div class="pynt-neste" aria-hidden="true"><i class="m-georgine"></i><i class="m-anemone"></i></div>
+      <div>
+        <h2 id="h-neste">Få beskjed om neste marked</h2>
+        <p>Vi sier fra når det kommer et blomstermarked der du bor. Bare det.</p>
+      </div>
+      <form class="varselskjema" id="varselskjema" novalidate>
+        <fieldset class="omradevalg">
+          <legend>Hvor?</legend>
+          <label><input type="checkbox" name="omrade" value="Jæren" checked>Jæren</label>
+          <label><input type="checkbox" name="omrade" value="Stavanger og Sandnes">Stavanger og Sandnes</label>
+          <label><input type="checkbox" name="omrade" value="Dalane">Dalane</label>
+          <label><input type="checkbox" name="omrade" value="Ryfylke">Ryfylke</label>
+        </fieldset>
+        <label class="felt" for="varsel-epost">E-post</label>
+        <div class="epostrad"><input type="email" id="varsel-epost" autocomplete="email" placeholder="navn@eksempel.no" aria-describedby="varsel-feil"><button class="knapp" type="submit">Si fra til meg</button></div>
+        <p class="feil" id="varsel-feil" hidden></p>
+      </form>
+      <div class="varselok" id="varselok" tabindex="-1" hidden><b>Takk. Vi sier fra.</b><span id="varselok-tekst"></span> <button type="button" class="lenkeknapp" id="varsel-angre">Meld av</button></div>
+    </div>
+    <div class="ellerslenke">
+      <p>Markedet står også på forsiden, hos hver bonde og på kartet.</p>
+      <a class="pil" href="ellers.html">Se hvor</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="fot">
+  <div class="blomsterbunn" aria-hidden="true">
+    <i class="m-lovemunn" style="--x:2%;--h:100%"></i>
+    <i class="m-revebjelle bred" style="--x:11%;--h:72%"></i>
+    <i class="m-kosmos" style="--x:20.5%;--h:50%"></i>
+    <i class="m-skabiosa" style="--x:31%;--h:30%"></i>
+    <i class="m-valmue h" style="--x:2%;--h:84%"></i>
+    <i class="m-kosmos2 h" style="--x:17.5%;--h:50%"></i>
+    <i class="m-matrem h bred" style="--x:29.5%;--h:28%"></i>
+  </div>
+  <div class="fotinn">
+    <a class="logo" href="../anbefalt/">Blomsterkollektivet</a>
+    <a href="mailto:hei@blomsterkollektivet.no">hei@blomsterkollektivet.no</a>
+  </div>
+</footer>
+
+<a class="rundepille borte" href="#runde" id="rundepille" data-bare="for">Min runde <b id="rundepille-tall">0</b></a>
+
+<p class="skissemerke"><button type="button" class="skisseknapp" aria-expanded="false" aria-controls="skissetekst">Skisse</button><span class="skissetekst" id="skissetekst">. Fire av bøndene, datoen, varene, prisene og tallene er funnet på. Ingenting sendes.</span></p>
+
+<script src="qr.js"></script>
+<script src="marked.js"></script>
+<script src="publikum.js"></script>
+</body>
+</html>

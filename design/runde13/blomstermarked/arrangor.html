@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrangør: Vårmarked på Bryne torg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blaatrykk/blaatrykk.css">
+<link rel="stylesheet" href="../anbefalt/stil.css">
+<link rel="stylesheet" href="marked.css">
+<script>{ const r = document.documentElement; r.classList.add("js"); r.dataset.fase = new URLSearchParams(location.search).get("tilstand") === "etter" ? "etter" : "for"; }</script>
+</head>
+<body class="arrangorside">
+
+<!-- Blomstermarked, flate 3: arrangørens side. Fjola (Blom i vase) arrangerer. Blir /konto/marked/bryne27 i butikken (funnet på).
+     Sju deler i rekkefølgen arbeidet gjøres: markedet, inviter bønder, søknader, standplan, markedsføring, hvem som kommer, og etter markedet.
+     Hovedpoenget står i markedsføringen: rekkevidden er summen av følgerne til alle bøndene som er med.
+     Det man gjør her, huskes: inviterte bønder, godkjente søknader og standplanen. Godkjenner man en søknad, står bonden på markedets side. -->
+
+<a class="hopplenke" href="#innhold">Hopp til innholdet</a>
+
+<header class="meny">
+  <a class="logo" href="../anbefalt/">Blomsterkollektivet</a>
+  <button class="menyknapp" type="button" aria-expanded="false" aria-controls="hovedmeny"><span class="menystrek" aria-hidden="true"></span>Meny</button>
+  <nav class="hovedmeny" id="hovedmeny" aria-label="Min side">
+    <a href="#">Siden min</a>
+    <a href="#">Dropp</a>
+    <a href="#" aria-current="page">Marked</a>
+    <a href="#">Følgere</a>
+    <a href="#">Konto</a>
+  </nav>
+</header>
+
+<main id="innhold">
+  <section class="arrtopp bredde" aria-labelledby="tittel">
+    <p class="arrkontekst"><span class="fjes"><img src="../../assets/folk/fjola.jpg" alt="" style="--fokus:55% 35%"></span>Du arrangerer, Fjola</p>
+    <h1 id="tittel"><span id="tittel-navn">Vårmarked på Bryne torg</span></h1>
+    <ul class="arrstatus">
+      <li class="publisert">Publisert</li>
+      <li id="status-dag">Lørdag 15. mai, 10–13</li>
+      <li><b id="status-plasser">6 av 8</b> plasser</li>
+      <li><b id="status-kommer">412</b> kommer</li>
+    </ul>
+    <div class="arrknapper"><a class="knapp lett liten-k" href="index.html">Se markedets side</a><a class="pil" href="#pakken">Til markedsføringen</a></div>
+    <p class="etterbanner" data-bare="etter">Markedet var lørdag. <a class="lenke" href="#etter">Se tallene</a> og send takk til dem som kom.</p>
+  </section>
+
+  <div class="arrflate bredde">
+    <nav class="arrnav" aria-label="Delene">
+      <ol>
+        <li><a href="#markedet"><b>1</b>Markedet</a></li>
+        <li><a href="#inviter"><b>2</b>Inviter bønder</a></li>
+        <li><a href="#soknader"><b>3</b>Søknader <i id="nav-soknader">2</i></a></li>
+        <li><a href="#standplan"><b>4</b>Standplan</a></li>
+        <li><a href="#pakken"><b>5</b>Markedsføring</a></li>
+        <li><a href="#kommer"><b>6</b>Hvem kommer</a></li>
+        <li><a href="#etter"><b>7</b>Etter markedet</a></li>
+      </ol>
+    </nav>
+
+    <div class="arrdeler">
+      <!-- 1. MARKEDET: det som står på markedets side. Forhåndsvisningen til høyre følger feltene. -->
+      <section class="arrdel" id="markedet" aria-labelledby="h-markedet">
+        <h2 id="h-markedet">Markedet</h2>
+        <p class="arrunder">Det som står på markedets side, i e-posten og på plakaten.</p>
+        <div class="markedskjemaflate">
+          <form class="markedskjema" id="markedskjema" novalidate>
+            <label class="felt hel">Navn<input type="text" id="f-navn" value="Vårmarked på Bryne torg" required></label>
+            <label class="felt">Dato<input type="date" id="f-dato" value="2027-05-15"></label>
+            <div class="feltpar">
+              <label class="felt">Fra<input type="time" id="f-fra" value="10:00"></label>
+              <label class="felt">Til<input type="time" id="f-til" value="13:00"></label>
+            </div>
+            <label class="felt hel">Sted<input type="text" id="f-sted" value="Bryne torg, Time"></label>
+            <label class="felt">Antall plasser<input type="number" id="f-plasser" value="8" min="1" max="8"><small>Torgplanen har åtte i skissen.</small></label>
+            <label class="felt">Søknadsfrist<input type="date" id="f-frist" value="2027-04-15"></label>
+            <fieldset class="valgfelt hel">
+              <legend>Standleie</legend>
+              <div class="omradevalg">
+                <label><input type="radio" name="leie" value="gratis">Gratis</label>
+                <label><input type="radio" name="leie" value="fast" checked>Fast pris</label>
+                <label><input type="radio" name="leie" value="andel">Andel av salget</label>
+              </div>
+              <div class="leiedetalj" id="leie-fast"><label class="felt kort">Per stand<input type="number" id="f-leie" value="250" min="0" step="50" inputmode="numeric"></label></div>
+              <div class="leiedetalj" id="leie-andel" hidden><label class="felt kort">Prosent av salget med QR<input type="number" id="f-andel" value="5" min="0" max="30" inputmode="numeric"></label></div>
+              <label class="avkryss" id="leie-trekk"><input type="checkbox" checked> Trekk standleien fra salget på QR-koden, så ingen må betale på forhånd</label>
+            </fieldset>
+            <fieldset class="valgfelt hel">
+              <legend>Hvem kan søke?</legend>
+              <div class="omradevalg">
+                <label><input type="radio" name="hvem" value="alle" checked>Alle bønder på Blomsterkollektivet</label>
+                <label><input type="radio" name="hvem" value="inviterte">Bare de jeg inviterer</label>
+              </div>
+            </fieldset>
+            <label class="felt hel">Om markedet<textarea id="f-om" rows="3">Seks blomsterbønder fra Jæren og Dalane på samme torg. Pluggplanter, stauder, georginer og buketter.</textarea></label>
+            <div class="skjemaknapper hel"><button class="knapp" type="submit">Lagre</button><span class="liten" id="lagret-tid"></span></div>
+          </form>
+          <figure class="forhandsvis" aria-label="Slik ser kortet ut på forsiden">
+            <figcaption>Slik ser kortet ut på forsiden</figcaption>
+            <div class="markedskort" id="forhandskort"></div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 2. INVITER BØNDER: bøndene på plattformen, nærmest først. -->
+      <section class="arrdel" id="inviter" aria-labelledby="h-inviter">
+        <h2 id="h-inviter">Inviter bønder</h2>
+        <p class="arrunder">Bøndene på Blomsterkollektivet, nærmest først. De får invitasjonen på e-post og på sin egen side, og svarer der.</p>
+        <div class="medrad" id="medrad"></div>
+        <div class="sokrad-m">
+          <label class="felt" for="bondesok">Søk etter bonde, sted eller blomst</label>
+          <div class="sokfelt"><svg class="ikon" aria-hidden="true"><use href="#i-sok"/></svg><input type="search" id="bondesok" placeholder="For eksempel «Sola» eller «georgine»" autocomplete="off"></div>
+        </div>
+        <ul class="inviterliste" id="inviterliste" aria-live="polite"></ul>
+      </section>
+
+      <!-- 3. SØKNADER: med det bonden vil selge. Godkjenn gir en plass, avslå kan ha en hilsen. -->
+      <section class="arrdel" id="soknader" aria-labelledby="h-soknader">
+        <h2 id="h-soknader">Søknader</h2>
+        <p class="arrunder">Bønder som vil være med. Du ser hva de vil ta med før du svarer.</p>
+        <ul class="soknadliste" id="soknadliste"></ul>
+      </section>
+
+      <!-- 4. STANDPLAN: torget med navnene, og en liste med én plass per linje. -->
+      <section class="arrdel" id="standplan" aria-labelledby="h-standplan">
+        <h2 id="h-standplan">Standplan</h2>
+        <p class="arrunder">Trykk på en plass for å velge hvem som står der. Publikum ser planen og runden sin på den.</p>
+        <div class="planflate-m">
+          <div class="planfigur bolgeflis" id="planfigur"></div>
+          <ol class="plassliste" id="plassliste"></ol>
+        </div>
+      </section>
+
+      <!-- 5. MARKEDSFØRING: rekkevidden først, så pakken: plakat, innlegg, story, tekst og e-post. -->
+      <section class="arrdel" id="pakken" aria-labelledby="h-pakken">
+        <h2 id="h-pakken">Markedsføring</h2>
+        <p class="arrunder">Alt lages av seg selv fra markedet og bøndene som er med. Hver bonde får den samme pakken.</p>
+        <div class="rekkevidde" id="rekkevidde"></div>
+        <ul class="pakkeflater" id="pakkeflater"></ul>
+        <div class="delingsflate">
+          <div>
+            <label class="felt" for="delingstekst">Tekst til deling</label>
+            <textarea id="delingstekst" class="delingstekst" rows="9"></textarea>
+            <div class="skjemaknapper"><button type="button" class="knapp liten-k" id="kopier-tekst"><svg class="ikon" aria-hidden="true"><use href="#i-kopier"/></svg>Kopier teksten</button></div>
+            <p class="liten">Lag innlegget som samarbeid på Instagram og legg til bøndene. Da står det hos følgerne til alle.</p>
+          </div>
+          <div class="epostflate" id="epostflate"></div>
+        </div>
+      </section>
+
+      <!-- 6. HVEM KOMMER -->
+      <section class="arrdel" id="kommer" aria-labelledby="h-kommer">
+        <h2 id="h-kommer">Hvem kommer</h2>
+        <p class="arrunder">Alle som har trykket «Jeg kommer». De får en påminnelse dagen før.</p>
+        <div class="kommerflate" id="kommerflate"></div>
+      </section>
+
+      <!-- 7. ETTER MARKEDET -->
+      <section class="arrdel" id="etter" aria-labelledby="h-etter">
+        <h2 id="h-etter">Etter markedet</h2>
+        <p class="arrunder" data-bare="for">Fylles ut av seg selv når markedet er over. Tallene under er fra et tenkt marked.</p>
+        <p class="arrunder" data-bare="etter">Lørdag 15. mai, fra salget med QR-koden og «Jeg kommer».</p>
+        <div class="etterflate" id="etterflate"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="fot">
+  <div class="blomsterbunn" aria-hidden="true">
+    <i class="m-lovemunn" style="--x:2%;--h:100%"></i>
+    <i class="m-revebjelle bred" style="--x:11%;--h:72%"></i>
+    <i class="m-skabiosa" style="--x:22%;--h:30%"></i>
+    <i class="m-valmue h" style="--x:2%;--h:84%"></i>
+    <i class="m-kosmos2 h" style="--x:17.5%;--h:50%"></i>
+  </div>
+  <div class="fotinn"><a class="logo" href="../anbefalt/">Blomsterkollektivet</a></div>
+</footer>
+
+<p class="skissemerke"><button type="button" class="skisseknapp" aria-expanded="false" aria-controls="skissetekst">Skisse</button><span class="skissetekst" id="skissetekst">. Bøndene utenom Fjola og Marte, følgertallene utenom Fjolas, søknadene og alle tall er funnet på.</span></p>
+
+<script src="qr.js"></script>
+<script src="marked.js"></script>
+<script src="arrangor.js"></script>
+</body>
+</html>

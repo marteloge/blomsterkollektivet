@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonden: markedet for Blomster i Byen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blaatrykk/blaatrykk.css">
+<link rel="stylesheet" href="../anbefalt/stil.css">
+<link rel="stylesheet" href="marked.css">
+<script>{ const r = document.documentElement; r.classList.add("js"); r.dataset.fase = new URLSearchParams(location.search).get("tilstand") === "etter" ? "etter" : "for"; }</script>
+</head>
+<body class="bondeside">
+
+<!-- Blomstermarked, flate 4: bondens side for markedet. Marte (Blomster i Byen) er invitert av Fjola. Blir /konto/marked i butikken (funnet på).
+     Svar på invitasjonen, eller søk om plass på et annet marked. «Dette tar jeg med»: fra plantebiblioteket eller egen vare, med pris og antall.
+     QR-plakaten til standen, til utskrift. Det kunder har holdt av, som en pakkeliste. Og salget i løpet av dagen.
+     Det Marte legger ut her, står på markedets side og på telefonen. «Utsolgt» herfra står på telefonen. Kjøp på telefonen kommer i salget her. -->
+
+<a class="hopplenke" href="#innhold">Hopp til innholdet</a>
+
+<header class="meny">
+  <a class="logo" href="../anbefalt/">Blomsterkollektivet</a>
+  <button class="menyknapp" type="button" aria-expanded="false" aria-controls="hovedmeny"><span class="menystrek" aria-hidden="true"></span>Meny</button>
+  <nav class="hovedmeny" id="hovedmeny" aria-label="Min side">
+    <a href="#">Siden min</a>
+    <a href="#">Dropp</a>
+    <a href="#" aria-current="page">Marked</a>
+    <a href="#">Følgere</a>
+    <a href="#">Konto</a>
+  </nav>
+</header>
+
+<main id="innhold">
+  <section class="arrtopp bredde" aria-labelledby="tittel">
+    <p class="arrkontekst"><span class="fjes"><img src="../../assets/folk/marte.jpg" alt="" style="--fokus:50% 30%"></span>Blomster i Byen</p>
+    <h1 id="tittel">Marked</h1>
+    <p class="arrunder">Stå sammen med andre bønder, og nå følgerne til alle. Her svarer du, gjør klart bordet, og ser salget på dagen.</p>
+  </section>
+
+  <div class="arrflate bredde">
+    <nav class="arrnav" aria-label="Delene">
+      <ol>
+        <li><a href="#invitasjon"><b>1</b>Invitasjonen</a></li>
+        <li><a href="#sok"><b>2</b>Søk om plass</a></li>
+        <li><a href="#tarmed"><b>3</b>Dette tar jeg med</a></li>
+        <li><a href="#qrplakat"><b>4</b>QR-plakaten</a></li>
+        <li><a href="#holdt"><b>5</b>Holdt av</a></li>
+        <li><a href="#salg"><b>6</b>Salget i dag</a></li>
+      </ol>
+    </nav>
+    <div class="arrdeler">
+      <section class="arrdel" id="invitasjon" aria-labelledby="h-invitasjon">
+        <h2 id="h-invitasjon">Invitasjonen</h2>
+        <div class="invitasjon bolgeflis" id="invitasjonsflis"></div>
+      </section>
+
+      <section class="arrdel" id="sok" aria-labelledby="h-sok">
+        <h2 id="h-sok">Søk om plass</h2>
+        <p class="arrunder">Markeder i nærheten som tar imot søknader. Arrangøren ser hva du vil ta med.</p>
+        <ul class="sokliste" id="sokliste"></ul>
+      </section>
+
+      <section class="arrdel" id="tarmed" aria-labelledby="h-tarmed">
+        <h2 id="h-tarmed">Dette tar jeg med</h2>
+        <p class="arrunder">Står på markedets side, så folk kan planlegge hvem de skal gå til. Pris og omtrent hvor mange holder.</p>
+        <div class="tarmedflate">
+          <div class="biblioteksdel">
+            <label class="felt" for="biblioteksok">Fra plantebiblioteket</label>
+            <div class="sokfelt"><svg class="ikon" aria-hidden="true"><use href="#i-sok"/></svg><input type="search" id="biblioteksok" placeholder="Søk etter sort, for eksempel «scoop»" autocomplete="off"></div>
+            <ul class="klynge biblioteksklynge" id="biblioteksklynge" aria-label="Sorter i plantebiblioteket. Trykk for å legge på bordet."></ul>
+            <form class="egenvare" id="egenvare" novalidate>
+              <p class="egentittel">Eller skriv inn en egen vare</p>
+              <label class="felt hel">Navn<input type="text" id="ev-navn" placeholder="For eksempel «Vårbukett»"></label>
+              <label class="felt">Type<select id="ev-type"><option value="bukett">Bukett</option><option value="staude">Staude i potte</option><option value="plugg">Pluggplante</option><option value="knoll">Knoll</option><option value="fro">Frø</option></select></label>
+              <label class="felt">Pris i kr<input type="number" id="ev-pris" value="200" min="0" inputmode="numeric"></label>
+              <label class="felt">Omtrent hvor mange<input type="number" id="ev-antall" value="10" min="1" inputmode="numeric"></label>
+              <p class="feil hel" id="ev-feil" hidden></p>
+              <div class="skjemaknapper hel"><button class="knapp lett liten-k" type="submit">Legg på bordet</button></div>
+            </form>
+          </div>
+          <div class="bordet-ditt">
+            <h3>Bordet ditt</h3>
+            <p class="liten" id="bordsum"></p>
+            <ul class="redigerliste" id="redigerliste"></ul>
+            <a class="pil" href="index.html#stand-marte">Se det som publikum</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="arrdel" id="qrplakat" aria-labelledby="h-qrplakat">
+        <h2 id="h-qrplakat">QR-plakaten</h2>
+        <p class="arrunder">Til standen. Kunden skanner, betaler og viser deg «Betalt». Du trenger ikke røre telefonen.</p>
+        <div class="qrflate">
+          <div class="standplakat" id="standplakat"></div>
+          <div class="qrtips">
+            <ul class="punktliste">
+              <li><b>Heng den i øyehøyde ved enden av køen.</b> Da fyller folk kurven mens de venter.</li>
+              <li><b>Én til hvert bord</b> hvis du har mer enn ett.</li>
+              <li><b>Legg den i en plastlomme.</b> Det kan regne.</li>
+              <li><b>Telefonen kan ligge i lomma.</b> Du får et pling for hvert kjøp, og salget telles her.</li>
+            </ul>
+            <div class="skjemaknapper"><button type="button" class="knapp" id="skriv-qr"><svg class="ikon" aria-hidden="true"><use href="#i-skriv"/></svg>Skriv ut plakaten</button><a class="pil" href="pa-markedet.html">Slik ser kunden det</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="arrdel" id="holdt" aria-labelledby="h-holdt">
+        <h2 id="h-holdt">Holdt av</h2>
+        <p class="arrunder">Det kunder har holdt av, til henting før kl. 11. De betaler med QR-koden når de henter.</p>
+        <div class="holdtflate" id="holdtflate"></div>
+      </section>
+
+      <section class="arrdel" id="salg" aria-labelledby="h-salg">
+        <h2 id="h-salg">Salget i dag</h2>
+        <p class="arrunder" data-bare="for">Oppdateres for hvert kjøp med QR-koden. Prøv å kjøpe noe på <a class="lenke" href="pa-markedet.html">telefonen</a>, eller lag et kjøp her.</p>
+        <p class="arrunder" data-bare="etter">Lørdag 15. mai. Pengene kommer på konto mandag.</p>
+        <div class="salgsflate" id="salgsflate" aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="fot">
+  <div class="blomsterbunn" aria-hidden="true">
+    <i class="m-lovemunn" style="--x:2%;--h:100%"></i>
+    <i class="m-revebjelle bred" style="--x:11%;--h:72%"></i>
+    <i class="m-skabiosa" style="--x:22%;--h:30%"></i>
+    <i class="m-valmue h" style="--x:2%;--h:84%"></i>
+    <i class="m-kosmos2 h" style="--x:17.5%;--h:50%"></i>
+  </div>
+  <div class="fotinn"><a class="logo" href="../anbefalt/">Blomsterkollektivet</a></div>
+</footer>
+
+<p class="skissemerke"><button type="button" class="skisseknapp" aria-expanded="false" aria-controls="skissetekst">Skisse</button><span class="skissetekst" id="skissetekst">. Invitasjonen, de andre markedene, kundene, kjøpene og tallene er funnet på. Ingenting sendes eller skrives ut uten at du ber om det.</span></p>
+
+<script src="qr.js"></script>
+<script src="marked.js"></script>
+<script src="bondeside.js"></script>
+</body>
+</html>
