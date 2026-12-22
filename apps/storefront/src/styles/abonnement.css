@@ -1,0 +1,76 @@
+/* ABONNEMENTET (/admin/abonnement). Bygger på konto.css og bonde.css. Kortene og tabellen er som prisdelen i
+   design/blaatrykk/for-bonder.html, i adminfargene. Klassene har prefikset abo-. Kortene og tabellen per salg
+   (modules/bk/abonnement/nivaer.tsx) står også på /for-bonder, så de reglene er ikke bundet til .konto. */
+
+.abo { max-width: 1040px; }
+.abo-topp h1 { font-size: clamp(34px, 5.5vw, 60px); }
+.abo-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; font-size: 19px; font-weight: 600; }
+.abo-niva { padding: 6px 14px; border-radius: 999px; background: var(--kort); font: 700 13px/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+.abo-niva[data-niva="pro"], .abo-niva[data-niva="premium"] { background: var(--tittelfarge); color: var(--bunn); }
+.abo-ingress { max-width: 640px; margin-top: 8px; color: var(--dus); }
+.abo-liten { margin-top: 12px; font-size: 14px; color: var(--dus); }
+.abo-feil { margin-top: 12px; font-weight: 600; color: #B3402E; }
+.abo-kommer { display: inline-block; padding: 3px 9px; border: 1.5px dashed var(--dus); border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--dus); vertical-align: middle; white-space: nowrap; }
+
+/* PRØVEN: et fylt kort med Pro-merket, øverst så hun ser det. */
+.abo-prove { position: relative; max-width: 760px; margin-top: 36px; padding: 30px 32px 28px; border-radius: 26px; background: var(--tittelfarge); color: var(--bunn); }
+.abo-prove h2 { margin-top: 12px; font-size: clamp(28px, 3.4vw, 40px); color: var(--bunn); }
+.abo-prove p { margin-top: 10px; max-width: 600px; }
+.abo-prove .abo-liten { color: color-mix(in srgb, var(--bunn) 75%, transparent); }
+.abo-prove .abo-feil { color: var(--bunn); }
+.abo-prove .knapp { margin-top: 10px; border-color: var(--bunn); background: var(--bunn); color: var(--tittelfarge); }
+.abo-prove .knapp:hover { background: none; color: var(--bunn); }
+.abo-promerke { display: inline-block; padding: 4px 11px; border-radius: 999px; background: var(--bunn); color: var(--tittelfarge); font: 700 12px/1.2 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+.abo-provknapp { margin-top: 8px; }
+
+/* DELENE under hverandre, med strek mellom (konto.css gir .konto section). */
+.abo-del h2 { font-size: clamp(26px, 3vw, 36px); }
+
+/* DET DU BETALER NÅ */
+.abo-naa { display: grid; gap: 0; max-width: 760px; margin-top: 16px; }
+.abo-naa > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 12px 0; border-top: 1px solid var(--linje); }
+.abo-naa dt { font-weight: 600; }
+.abo-naa dd { margin: 0; }
+
+/* HVA SOM ER MED: hver funksjon med «Med» eller nivået den er med i. */
+.abo-med { display: grid; gap: 8px; max-width: 760px; margin-top: 16px; }
+.abo-med li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 18px; border-radius: 16px; background: var(--kort); }
+.abo-med li > span:first-child { flex: 1 1 260px; min-width: 0; }
+.abo-lapp { flex: none; padding: 5px 12px; border-radius: 999px; background: var(--bunn); font-size: 13.5px; font-weight: 700; }
+.abo-med li[data-har="true"] .abo-lapp { background: var(--tittelfarge); color: var(--bunn); }
+.abo-med li[data-har="false"] > span:first-child { color: var(--dus); }
+
+/* NIVÅENE: tre kort som på for-bonder. Pro er fylt, Premium har gullkant. Det hun har, er merket. */
+.abo-kort { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+.abo-pris { position: relative; padding: 30px 28px 28px; border-radius: 26px; background: var(--kort); box-shadow: 0 24px 50px -28px color-mix(in srgb, var(--blekk) 40%, transparent); }
+.abo-pris[data-niva="pro"] { background: var(--tittelfarge); color: var(--bunn); }
+.abo-pris[data-niva="premium"] { box-shadow: inset 0 0 0 2px #8A6420, 0 24px 50px -28px color-mix(in srgb, var(--blekk) 40%, transparent); }
+.abo-pris[aria-current="true"] { outline: 3px solid var(--blekk); outline-offset: 4px; }
+.abo-pris h3 { font-size: 32px; }
+.abo-pris[data-niva="pro"] h3 { color: var(--bunn); }
+.abo-pris[data-niva="premium"] h3 { color: #6E4E16; }
+.abo-belop { margin-top: 6px; font: 400 38px/1.1 var(--serif); }
+.abo-belop span { font: 600 15px var(--sans); opacity: .7; }
+.abo-pris ul { display: grid; gap: 9px; margin-top: 20px; font-size: 15px; }
+.abo-pris li { display: flex; gap: 10px; align-items: baseline; }
+.abo-pris li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; translate: 0 -2px; opacity: .6; }
+.abo-pris .abo-merke { position: absolute; right: 20px; top: 20px; margin: 0; padding: 4px 11px; border-radius: 999px; background: var(--bunn); color: var(--tittelfarge); font-size: 12.5px; font-weight: 700; }
+
+.abo-oppgrader { max-width: 760px; margin-top: 24px; padding: 22px 26px; border: 1.5px dashed var(--linje); border-radius: 22px; }
+.abo-oppgrader h3 { font: 700 18px/1.3 var(--sans); color: var(--blekk); }
+.konto section .abo-oppgrader p { margin-top: 6px; }
+.abo-oppgrader .knapp { margin-top: 14px; }
+
+/* PER SALG. Kolonnen for nivået hun har, er fremhevet. */
+.abo-tabell { margin-top: 14px; overflow-x: auto; }
+.abo-salg table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; }
+.abo-salg th, .abo-salg td { padding: 12px 14px; border-top: 1px solid var(--linje); text-align: left; font-weight: 400; }
+.abo-salg thead th { font-size: 13px; font-weight: 700; color: var(--dus); }
+.abo-salg tbody th { padding-left: 0; font-weight: 600; }
+.abo-salg [data-din] { background: var(--kort); }
+.abo-salg thead [data-din] { color: var(--blekk); border-radius: 12px 12px 0 0; }
+
+@media (max-width: 900px) {
+  .abo-kort { grid-template-columns: 1fr; }
+  .abo-prove { padding: 26px 22px 24px; }
+}
