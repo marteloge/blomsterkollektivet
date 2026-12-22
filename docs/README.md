@@ -18,6 +18,7 @@ Arbeidsnavn for en felles nettbutikk for pluggplanter. Domene: `blomsterkollekti
 | [api-og-mcp.md](api-og-mcp.md) | Plan 2026-12-20: API med personlige nøkler og MCP med OAuth, så Premium-bonden kan koble til sin egen KI |
 | [norden.md](norden.md) | Notat 2026-12-20: hva som finnes i Sverige, hva Norden betyr for betaling, navn og frakt, og hva vi bør bygge inn fra starten |
 | [kasse.md](kasse.md) | Bygget 2026-12-21: kassen, kvitteringen, bestillingene for bonden og kunden, og valgene som er tatt om betaling, frakt og vilkår |
+| [vilkar.md](vilkar.md) | Skrevet 2026-12-22: kjøpsvilkårene, personvernerklæringen og vilkårene for bønder på fire språk, lenkene, og valgene Marte må bekrefte |
 | [kart.md](kart.md) | Bygget 2026-12-21: kartet over bøndene på `/bonde`, postnummer til koordinater, filtrene og personvernet |
 | [innebygd.md](innebygd.md) | Forslag 2026-12-20: deler av bondens side (dropp, det som skjer, følg, omtaler) som widget på hennes egen nettside |
 | [folg-og-varsler.md](folg-og-varsler.md) | Forslag 2026-12-20: å følge en bonde eller en plante, nyhetsbrevet, samtykke og avmelding, e-postene som sendes, innstillingene og hva bonden ser |
@@ -481,3 +482,16 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - Ny gren `marteloge/bondeside-og-sprak`, 14 commits etter område, lagt oppå `main` med 18 commits om drift. PR #1, ikke merget.
   - Sammenslåingen: `middleware.ts` i butikken er slettet, fordi listen over tillatte sider i `main` ville stengt de nye sidene, og startmalen gir 404 fra `_startmal`. Sperren på `carts/complete` fra `main` er beholdt. Redis, `standalone` og `MEDUSA_BACKEND_URL` fra `main` er beholdt.
   - Før neste utlegging på bk-1: 31 migreringer og fire migreringsskript kjøres ved start, og `.env` trenger `BUTIKK_INTERN_NOKKEL`, `EPOST_INGEN_SVAR` og `RESEND_WEBHOOK_SECRET`. `apps/mcp` er ikke med i `deploy/`.
+
+### 2026-12-22, natt
+
+- Fra Marte: har vi bygget alt for bøndenes side? Vilkår, angrerett og personvern kan jeg skrive selv og få live. Hun legger seg, og jeg har ledelsen. Spørsmål underveis: lager Landingssiden egne sider for kurs, selvplukk og `/bonde/<bonde>/dropp/<dropp>`? «I det minste for dropp kanskje?» Hun tror ingen har bygget siden for droppet med plukking av plugger. «Vi har ikke noe live», altså ikke noe i bruk, så jeg trenger ikke være redd for bk-1.
+  - **Svar:** siden for droppet med brettet finnes på `/dropp/<dropp>`, og kassen ble bygget 21. desember. Landingssiden har bare tegnet (runde 13), blant annet en ny droppside med «Planlegg brettet». Ingen har tegnet eller bygget sider for kurs og selvplukk, eller flyttet droppet under bonden.
+  - **Bondesiden** er bygget slik planen sier. «Kommer»-kortene i admin (selvplukk, kurs, åpen hage, buketter og butikker med bestilling på siden) er bevisst satt til senere.
+  - **Natten:** droppet flyttes til `/bonde/<bonde>/dropp/<dropp>` med «Planlegg brettet» før det åpner. Kurs og selvplukk får egne sider. Kjøpsvilkår, personvern og vilkår for bønder skrives og legges ut. Alt legges ut på `bk-1`.
+  - **Lagt ut på bk-1 før arbeidet:** `main` med alt fra 20.–22. desember. Kopi av databasen først (`/opt/bk/backup/for-natt-2.sql.gz`). `BUTIKK_INTERN_NOKKEL` er laget på tjeneren uten å bli skrevet ut, og lagt inn i `deploy/compose.yml` for Medusa og butikken. Alle migreringene og fire migreringsskript kjørte. `blomsterkollektivet.no` svarer med de nye sidene.
+  - **Valg til vilkårene:**
+    - Blomsterkollektivet er ikke registrert i Enhetsregisteret. Vilkårene sier at foretak og organisasjonsnummer kommer før første bestilling.
+    - Bare næringsdrivende bønder kan selge i kassen.
+    - Pluggplanter regnes som unntatt fra angreretten (angrerettloven § 22 b). I stedet er det gratis avbestilling til fristen. Marte bør få det bekreftet av Forbrukertilsynet.
+    - Alt står i [vilkar.md](vilkar.md).
