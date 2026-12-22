@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blomster i Byen, urban blomsterbonde i Stavanger</title>
+<meta name="description" content="Blomster i Byen er Martes urbane blomstergård på Storhaug i Stavanger. Pluggplanter i dropp sendt i hele Norge, buketter, kurs, selvplukk og åpningstider for boden.">
+<link rel="canonical" href="https://blomsterkollektivet.no/bonde/blomster-i-byen">
+<meta property="og:title" content="Blomster i Byen, urban blomsterbonde i Stavanger">
+<meta property="og:url" content="https://blomsterkollektivet.no/bonde/blomster-i-byen">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Skriftene til de fire skriftparene bonden kan velge (data-skrift). I butikken lastes bare den hun har valgt. -->
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Fraunces:opsz,wght@9..144,400..600&family=Instrument+Serif&family=Bricolage+Grotesque:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="bonde.css">
+<script>document.documentElement.classList.add("js");</script>
+<!-- Strukturerte data for søkemotorer og KI-tjenester: ProfilePage, bonden som LocalBusiness med åpningstider og tilbud, Event per hendelse, FAQPage.
+     I skissen lages de av de samme listene som tegner siden (nederst). I butikken skrives de ut på serveren. -->
+<script type="application/ld+json" id="ld"></script>
+</head>
+<!-- data-tema (farger), data-skrift (skriftpar) og data-topp (oppsettet på toppen) er bondens valg i Bakrommet, «Utseende» og «Toppen».
+     I skissen kan de prøves med ?tema=skog&skrift=myk&topp=bredt. -->
+<body class="gard" data-tema="burgunder" data-skrift="klassisk" data-topp="bue">
+
+<!-- Bondens side, tredje utgave 2026-12-20. Se docs/design.md, «Bondens side», og docs/sidekart.md for adressene.
+     Adressen er /bonde/blomster-i-byen. Det er siden bonden selv deler: i Instagram-profilen, på markedet med QR-koden, i meldinger.
+     Ingen blå tegninger her (Marte 2026-12-20): siden er bondens, så det er hennes bilder som pynter.
+     Siden er hennes egen (Marte 2026-12-20): ingen topp med Blomsterkollektivet og ingen brødsmuler. Kollektivet står i én linje nederst.
+     Ekte: Blomster i Byen, Marte, Stavanger, bildet av Marte, Scoop-droppet med frist 31. januar og sending i april 2027, frakten (79 kr).
+     Funnet på for å vise designet: hvilke blomster hun dyrker og når de blomstrer, droppet «Sommerblomster», det tidligere droppet,
+     hendelsene, åpningstidene, tilbudene, teksten om gården og faktaene, og Instagram-navnet (ikke bekreftet av Marte).
+     Bildene fra gården er fra Unsplash og står for bondens egne. -->
+<span class="skisse">Skisse. Blomstene, hendelsene, omtalene og tekstene er funnet på.</span>
+
+<main>
+<!-- TOPPEN. Tre oppsett (data-topp): «bue» (portrettet i en bue), «bredt» (et liggende bilde over hele bredden, med et lite portrett),
+     og «logo» (logoen stort i midten, tre bilder under). Elementene for alle tre står her, og stilarket viser dem som hører til valget. -->
+<section class="gardtopp">
+  <figure class="toppbredt"><img id="toppbredt" src="../assets/gard/hage-sti.jpg" alt="Hagen til Blomster i Byen i juli" style="--fokus:50% 62%"></figure>
+  <div class="bredde toppgrid">
+    <div class="gardtekst">
+      <span class="toppportrett"><img src="../assets/folk/marte.jpg" alt="Marte" style="--fokus:46% 30%"></span>
+      <!-- Logoen. Uten opplastet logo vises initialene, som i stempelet. -->
+      <span class="topplogo"><img id="gardlogo" alt="Logoen til Blomster i Byen" hidden><b aria-hidden="true">BiB</b></span>
+      <h1>Blomster i Byen</h1>
+      <!-- Tittelen og stedet fyller bonden ut i profilen. Ikke alle er blomsterbønder, så hun velger tittelen selv. -->
+      <p class="gardtittel"><span id="gardtittel">Urban blomsterbonde</span><span id="gardsted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span>Storhaug, Stavanger</span></span></p>
+      <p class="pitch">Urban blomstergård midt i den tetteste trehusbyen i Stavanger. Marte dyrker sommerblomster til snitt, og sender pluggplanter i hele Norge.</p>
+      <div class="handling">
+        <a class="knapp" href="#dropp">Se åpent dropp</a>
+        <!-- FØLG. Åpner valget i en boks. Innlogget (?innlogget i skissen) følger knappen med ett trykk og blir «Følger», med en meny. -->
+        <span class="folgvelger">
+          <button type="button" class="knapp kontur ikon" data-folg aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><span data-folgtekst>Følg</span></button>
+          <span class="folgmeny" id="folgmeny" hidden>
+            <a href="konto-varsler.html">Velg hva du får</a>
+            <button type="button" data-slutt>Slutt å følge</button>
+          </span>
+        </span>
+        <button type="button" class="knapp kontur ikon" data-del><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Del</button>
+      </div>
+      <ul class="profiler">
+        <li><a href="https://www.instagram.com/blomsteribyen/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>@blomsteribyen</a></li>
+        <li><a href="#skjer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="nestetekst"></span></a></li>
+      </ul>
+    </div>
+
+    <!-- Buen: bondens eget bilde, med et bilde til lagt inntil som et fotografi på bordet. Stempelet går sakte rundt. -->
+    <div class="bue">
+      <figure class="ramme"><img src="../assets/folk/marte.jpg" alt="Marte blant blomstene i hagen i Stavanger" style="--fokus:44% 40%"></figure>
+      <figure class="lappbilde"><img src="../assets/bukett-hand.jpg" alt="En sensommerbukett med georginer, holdt ut i hagen" style="--fokus:50% 38%"></figure>
+      <div class="stempel" aria-hidden="true">
+        <svg viewBox="0 0 132 132"><defs><path id="ring" d="M66 66m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0"/></defs><text><textPath href="#ring">Blomster i Byen · Stavanger · Dropp · </textPath></text></svg>
+        <b>BiB</b>
+      </div>
+    </div>
+    <!-- Bare i oppsettet «logo»: tre bilder under teksten, lagt litt skrått som fotografier. -->
+    <ul class="toppbilder" aria-hidden="true">
+      <li><img src="../assets/bukett-hand.jpg" alt="" style="--fokus:50% 38%"></li>
+      <li><img src="../assets/folk/marte.jpg" alt="" style="--fokus:44% 36%"></li>
+      <li><img src="../assets/gard/georginer.jpg" alt=""></li>
+    </ul>
+  </div>
+
+  <!-- HØYDEPUNKTER: snarveier til alt bonden har, som runde bilder rett under toppen, slik bøndene kjenner det fra Instagram.
+       Et dropp går til droppet. «Det skjer» viser datoen for det neste. Et album åpner bildene som en serie over hele skjermen.
+       «Besøk» har grønn ring når noe er åpent akkurat nå. -->
+  <nav class="bredde hoydepunkter" aria-label="Høydepunkter">
+    <ul id="hoydepunkter"></ul>
+  </nav>
+</section>
+
+<!-- SNARVEIER. Står fast øverst når man har rullet forbi toppen. -->
+<nav class="snarvei" id="snarvei" aria-label="På siden">
+  <div class="bredde">
+    <span class="navn">Blomster i Byen</span>
+    <ul>
+      <li><a href="#tilbud">Tilbud</a></li>
+      <li><a href="#bilder">Bilder</a></li>
+      <li><a href="#skjer">Det skjer</a></li>
+      <li><a href="#dropp">Dropp</a></li>
+      <li><a href="#blomstene">Blomstene</a></li>
+      <li><a href="#sesongen">Sesongen</a></li>
+      <li><a href="#om">Om gården</a></li>
+      <li><a href="#besok">Besøk</a></li>
+      <li><a href="#omtaler">Omtaler</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a href="#sporsmal">Spørsmål</a></li>
+    </ul>
+    <button type="button" class="knapp kontur" data-del>Del</button>
+  </div>
+</nav>
+
+<!-- TILBUD. Det bonden tilbyr, som en meny: hva det er, én linje, og hva som gjelder nå. Statusen regnes ut av hendelsene og åpningstidene. -->
+<section class="bredde tilbud" id="tilbud" aria-labelledby="tilbudtittel">
+  <h2 id="tilbudtittel" data-vis>Hos Blomster i Byen</h2>
+  <p class="under" data-vis style="--i:1">Seks måter å få blomster fra Marte på.</p>
+  <ul class="tilbudliste" id="tilbudliste"></ul>
+</section>
+
+<!-- BILDESERIEN. Bondens egne bilder: gården, buketter, kurs, plugger og marked. Ruller sidelengs.
+     Et trykk på et bilde åpner det i serien over hele skjermen. -->
+<section class="bildeserie" id="bilder" aria-labelledby="bildertittel">
+  <div class="bredde serietopp">
+    <div>
+      <h2 id="bildertittel" data-vis>Fra gården</h2>
+      <p class="under" data-vis style="--i:1">Fra såing i mars til siste bukett i oktober.</p>
+    </div>
+    <div class="piler" data-vis style="--i:2">
+      <button type="button" class="pil" id="stripeforrige" aria-label="Forrige bilder"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M32 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <button type="button" class="pil" id="stripeneste" aria-label="Flere bilder"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M0 8h30M23 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+  </div>
+  <ul class="stripe" id="stripe"></ul>
+</section>
+
+<!-- DET SOM SKJER. Dropp, kurs og dager i hagen i én liste etter dato. Det neste står stort til venstre, med hvor lenge det er til.
+     Bonden legger inn hendelsene i Bakrommet. Datoene for droppene kommer fra droppene selv. Alt kan legges i kalenderen (.ics). -->
+<section class="bredde skjer" id="skjer" aria-labelledby="skjertittel">
+  <div class="radhode">
+    <div>
+      <h2 id="skjertittel" data-vis>Det som skjer</h2>
+      <p class="under" data-vis style="--i:1">Dropp, kurs og dager i hagen. Det neste står først.</p>
+    </div>
+    <div class="filtre" role="group" aria-label="Vis" id="skjerfiltre" data-vis style="--i:2">
+      <button type="button" aria-pressed="true" data-type="alle">Alt</button>
+      <button type="button" aria-pressed="false" data-type="dropp">Dropp</button>
+      <button type="button" aria-pressed="false" data-type="kurs">Kurs</button>
+      <button type="button" aria-pressed="false" data-type="besok">Besøk</button>
+    </div>
+  </div>
+  <div class="skjergrid">
+    <article class="neste" id="neste" aria-live="polite"></article>
+    <div class="agenda">
+      <ol id="agenda"></ol>
+      <div class="agendabunn">
+        <button type="button" class="smaknapp" id="visalle"></button>
+        <button type="button" class="lenkeknapp" id="allekal">Legg alt i kalenderen</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DROPPENE. Det åpne står stort. Kommende og tidligere står under. Tidligere dropp blir liggende: de viser at bonden leverer, og siden beholder innholdet. -->
+<section class="bredde droppene" id="dropp">
+  <h2 data-vis>Dropp fra Blomster i Byen</h2>
+  <p class="under" data-vis style="--i:1">Et dropp er et parti planter fra Marte. Du forhåndsbestiller, og alt du bestiller i et dropp, sendes i samme forsendelse.</p>
+  <ul class="droppliste">
+    <li data-vis style="--i:2"><article class="droppkort">
+      <div class="hoder" style="--per:5" id="scoophoder"><span class="merkelapp" id="igjen"></span></div>
+      <div class="kortinfo">
+        <div class="kortopp"><span class="status">Åpent for bestilling</span>
+          <a class="tildropp" href="dropp.html"><span>Gå til droppet</span><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M0 8h30M23 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+        <h3>Scoop</h3>
+        <p class="omdropp">Skabiosa med tette, runde blomster på lange stilker. Tretten sorter, fra hvitt til nesten svart.</p>
+        <ul class="tagger"><li>Ettårige</li><li>Snittblomster</li><li class="levering">Sendes i Norge</li></ul>
+        <div class="nar"><span><i>Bestill innen</i><b>31. januar</b></span><span><i>Sendes</i><b>April 2027</b></span></div>
+      </div>
+    </article></li>
+  </ul>
+
+  <div class="flere">
+    <div data-vis>
+      <h3>Kommer</h3>
+      <div class="kommende">
+        <span class="smahoder"><img src="../assets/blaatrykk/hoder/purity.webp" alt=""><img src="../assets/blaatrykk/hoder/zinnia-korall.webp" alt=""><img src="../assets/blaatrykk/hoder/kornblomst.webp" alt=""></span>
+        <h4>Sommerblomster</h4>
+        <p id="apner"></p>
+        <a class="lenke" href="#folg">Si fra når det åpner</a>
+      </div>
+    </div>
+    <div data-vis style="--i:1">
+      <h3>Tidligere</h3>
+      <ul class="tidligere">
+        <li><span class="smahoder"><img src="../assets/blaatrykk/hoder/zinnia-queen.webp" alt=""><img src="../assets/blaatrykk/hoder/ringblomst.webp" alt=""></span><div><b>Våren 2026</b><span>Sendt mai 2026 · 9 sorter</span></div><em>Utsolgt</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BLOMSTENE. Bondens del av plantebiblioteket. Hvert hode lenker til sorten i biblioteket. -->
+<section class="bredde blomstene" id="blomstene">
+  <div class="radhode">
+    <div>
+      <h2 data-vis>Det som vokser her</h2>
+      <p class="under" data-vis style="--i:1">Sortene Marte dyrker. Trykk på en blomst for å lese mer om den i plantebiblioteket.</p>
+    </div>
+    <div class="filtre" role="group" aria-label="Vis" id="blomsterfiltre" data-vis style="--i:2">
+      <button type="button" aria-pressed="true" data-filter="alle">Alle</button>
+      <button type="button" aria-pressed="false" data-filter="dropp">I et dropp nå</button>
+      <button type="button" aria-pressed="false" data-filter="skabiosa">Skabiosa</button>
+      <button type="button" aria-pressed="false" data-filter="kosmos">Kosmos</button>
+      <button type="button" aria-pressed="false" data-filter="andre">Andre</button>
+    </div>
+  </div>
+  <ul class="bord" id="bord"></ul>
+  <p class="tilbiblioteket">Alle sortene står i <a class="lenke" href="#">plantebiblioteket</a>, med hvem andre som dyrker dem.</p>
+</section>
+
+<!-- SESONGEN. Fra pluggen kommer i posten til blomstene kan klippes. -->
+<section class="bredde sesongen" id="sesongen">
+  <h2 data-vis>Sesongen i Stavanger</h2>
+  <p class="under" data-vis style="--i:1">Når pluggene sendes, og når blomstene står i Martes hage. I et kaldere strøk kommer de litt senere.</p>
+  <div class="kalender" id="kalender"></div>
+  <div class="forklaring"><span><i></i>Blomstrer</span><span><i class="plugg"></i>Pluggene sendes</span></div>
+</section>
+
+<!-- OM GÅRDEN. Bondens egne ord, og faktaene i korte trekk. Faktaene er felt hun fyller ut i Bakrommet, så de står likt på alle bondesider
+     og kan leses av søkemotorer og KI-tjenester. -->
+<section class="bredde omgarden" id="om" aria-labelledby="omtittel">
+  <div class="omgrid">
+    <div class="collage" data-vis>
+      <figure class="stort"><img src="../assets/gard/georginer.jpg" alt="Georginer i full blomst i august" style="--fokus:50% 50%"></figure>
+      <figure class="lite"><img src="../assets/gard/drivhus.jpg" alt="Drivhuset der alt blir sådd i mars" style="--fokus:50% 60%"></figure>
+    </div>
+    <div>
+      <h2 id="omtittel" data-vis>Om gården</h2>
+      <p class="sitat" data-vis style="--i:1">«Jeg dyrker det jeg selv vil ha i vasen, og det som tåler vinden fra havet.»</p>
+      <div class="brod" data-vis style="--i:2">
+        <p>Blomster i Byen er en hage på 400 kvadratmeter mellom trehusene på Storhaug. Marte startet med tre bed i 2021, fordi hun ikke fant blomster i butikken som lignet dem hun ville ha i vasen.</p>
+        <p>Nå dyrker hun ettårige sommerblomster til snitt: skabiosa, kosmos, zinnia og det som tåler vinden fra havet. Hun sår i drivhuset i mars, planter ut i mai og klipper fra juli til første frost. Ingenting blir sprøytet.</p>
+        <p>Pluggene hun sender, er av sorter hun har dyrket i egen hage. Det som ikke klarer seg i Stavanger, kommer ikke med i et dropp.</p>
+      </div>
+      <ul class="profiler" data-vis style="--i:3">
+        <li><a href="https://www.instagram.com/blomsteribyen/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>@blomsteribyen</a></li>
+      </ul>
+    </div>
+  </div>
+  <h3 class="smatittel" data-vis>I korte trekk</h3>
+  <dl class="gardfakta" data-vis style="--i:1">
+    <div><dt>Bonde</dt><dd>Marte</dd></div>
+    <div><dt>Hagen</dt><dd>400 m² på Storhaug, Stavanger</dd></div>
+    <div><dt>Siden</dt><dd>2021</dd></div>
+    <div><dt>Dyrker</dt><dd>14 sorter ettårige snittblomster</dd></div>
+    <div><dt>Slik</dt><dd>Uten sprøyting, plukket for hånd</dd></div>
+    <div><dt>Sender</dt><dd>Pluggplanter i hele Norge</dd></div>
+  </dl>
+</section>
+
+<!-- BESØK. Åpningstidene, med om det er åpent akkurat nå og når det åpner neste gang. Sesongen gjentar seg hvert år.
+     Den lille streken under hver sesong er året, med månedene det er åpent, som i sesongkalenderen. -->
+<section class="bredde besok" id="besok" aria-labelledby="besoktittel">
+  <h2 id="besoktittel" data-vis>Besøk gården</h2>
+  <p class="under" data-vis style="--i:1">Hagen er også hjemmet til Marte. Kom innenfor åpningstidene, eller send en e-post og avtal en tid.</p>
+  <div class="besokkort" data-vis style="--i:2">
+    <div class="statusfelt">
+      <p class="apentna" id="apentna"></p>
+      <p class="nesteapning" id="nesteapning"></p>
+      <figure class="besokbilde"><img src="../assets/gard/bukett-kosmos.jpg" alt="Buketter i boden ved porten" loading="lazy" style="--fokus:40% 55%"></figure>
+      <p class="adresse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>Storhaug, Stavanger</p>
+      <a class="knapp kontur" href="https://www.google.com/maps/search/?api=1&amp;query=Storhaug%2C%20Stavanger" target="_blank" rel="noopener">Veibeskrivelse</a>
+    </div>
+    <div class="tider">
+      <table>
+        <thead><tr><th scope="col">Hvor</th><th scope="col">Når</th><th scope="col">Sesong</th></tr></thead>
+        <tbody id="tider"></tbody>
+      </table>
+      <p class="ellers">Utenom dette: etter avtale. Skriv til <a class="lenke" href="mailto:marte@eksempel.no">marte@eksempel.no</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HVA KUNDENE SIER. Omtaler fra dem som har handlet eller vært på noe hos bonden (Marte 2026-12-20). Se docs/vurderinger.md.
+     Hver omtale er merket med hva den gjelder: en sort, bonden, et kurs eller en hendelse, og med kjøpet den kommer fra.
+     Bonden kan svare, men ikke skjule. Delen kan flyttes, men ikke slås av. Omtalene, navnene og tallene er funnet på. -->
+<section class="bredde omtaler" id="omtaler" aria-labelledby="omtalertittel">
+  <div class="omtalehode">
+    <div>
+      <h2 id="omtalertittel" data-vis>Hva kundene sier</h2>
+      <p class="under" data-vis style="--i:1">Om plantene, kursene og Marte. Bare kunder som har betalt for noe hos Blomster i Byen, får en lenke til å skrive en omtale. Marte kan svare, men ikke skjule dem.</p>
+    </div>
+    <div class="snitt" data-vis style="--i:2">
+      <p class="snittall"><b>4,8</b><span><span class="stjerner" style="--v:4.8" role="img" aria-label="4,8 av 5 stjerner">★★★★★</span><span class="antall">23 omtaler</span></span></p>
+      <ul class="fordeling" aria-label="Fordelingen av stjerner">
+        <li><span>5</span><i style="--p:78%"></i><span>18</span></li>
+        <li><span>4</span><i style="--p:13%"></i><span>3</span></li>
+        <li><span>3</span><i style="--p:9%"></i><span>2</span></li>
+        <li><span>2</span><i style="--p:0%"></i><span>0</span></li>
+        <li><span>1</span><i style="--p:0%"></i><span>0</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="omtalefilter" role="group" aria-label="Vis omtaler om">
+    <button type="button" aria-pressed="true" data-omtale="alle">Alle <span>23</span></button>
+    <button type="button" aria-pressed="false" data-omtale="sort">Sorter <span>9</span></button>
+    <button type="button" aria-pressed="false" data-omtale="bonde">Marte <span>8</span></button>
+    <button type="button" aria-pressed="false" data-omtale="kurs">Kurs <span>4</span></button>
+    <button type="button" aria-pressed="false" data-omtale="hendelse">Hendelser <span>2</span></button>
+  </div>
+  <ul class="omtaleliste" id="omtaleliste">
+    <li class="omtale" data-om="sort">
+      <div class="omtaletopp"><span class="stjerner" style="--v:5" role="img" aria-label="5 av 5 stjerner">★★★★★</span><span class="omtalemerke"><img src="../assets/blaatrykk/hoder/zinnia-queen.webp" alt="">Zinnia 'Queen Red Lime'</span></div>
+      <p class="omtaletekst">Blomstret fra juli til frosten kom. Alle som var innom, spurte hva det var.</p>
+      <div class="omtalebilder"><img src="../assets/gard/bukett-binding.jpg" alt="Bilde fra Ida: bukett med zinnia" loading="lazy"><img src="../assets/gard/hage-sti.jpg" alt="Bilde fra Ida: bedet i hagen" loading="lazy"></div>
+      <p class="hvem"><b>Ida, Bergen</b> Kjøpte i droppet Våren 2026 · august 2026</p>
+      <div class="svar"><b>Svar fra Marte</b><p>Så fint å se! Klipp ofte, så kommer det nye knopper.</p></div>
+    </li>
+    <li class="omtale" data-om="kurs">
+      <div class="omtaletopp"><span class="stjerner" style="--v:5" role="img" aria-label="5 av 5 stjerner">★★★★★</span><span class="omtalemerke">Kurs: Kranskurs</span></div>
+      <p class="omtaletekst">Koselig kveld i drivhuset, og jeg gikk hjem med en krans jeg er stolt av.</p>
+      <div class="omtalebilder"><img src="../assets/gard/kurs-bord.jpg" alt="Bilde fra Mona: bordet på kranskurset" loading="lazy"></div>
+      <p class="hvem"><b>Mona, Oslo</b> Var på Kranskurs, november 2026</p>
+    </li>
+    <li class="omtale" data-om="bonde">
+      <div class="omtaletopp"><span class="stjerner" style="--v:4" role="img" aria-label="4 av 5 stjerner">★★★★★</span><span class="omtalemerke">Marte: pakking</span></div>
+      <p class="omtaletekst">Pluggene kom godt pakket, men to hadde knekt toppen. Begge tok seg opp igjen.</p>
+      <p class="hvem"><b>Kari, Sandnes</b> Kjøpte i droppet Våren 2026 · mai 2026</p>
+      <div class="svar"><b>Svar fra Marte</b><p>Takk for at du sa fra. Nå legger vi papir mellom brettene.</p></div>
+    </li>
+    <li class="omtale" data-om="sort">
+      <div class="omtaletopp"><span class="stjerner" style="--v:3" role="img" aria-label="3 av 5 stjerner">★★★★★</span><span class="omtalemerke"><img src="../assets/blaatrykk/hoder/ringblomst.webp" alt="">Ringblomst 'Indian Prince'</span></div>
+      <p class="omtaletekst">Spirte og vokste fint, men ble lavere enn jeg trodde. Kanskje for lite sol hos meg.</p>
+      <p class="hvem"><b>Hanne, Trondheim</b> Kjøpte i droppet Våren 2026 · juli 2026</p>
+    </li>
+    <li class="omtale" data-om="hendelse" hidden>
+      <div class="omtaletopp"><span class="stjerner" style="--v:5" role="img" aria-label="5 av 5 stjerner">★★★★★</span><span class="omtalemerke">Hendelse: Midtsommer i hagen</span></div>
+      <p class="omtaletekst">En nydelig kveld. Ungene fikk plukke sin egen bukett.</p>
+      <p class="hvem"><b>Silje, Stavanger</b> Var på Midtsommer i hagen, juni 2026</p>
+    </li>
+    <li class="omtale" data-om="bonde" hidden>
+      <div class="omtaletopp"><span class="stjerner" style="--v:5" role="img" aria-label="5 av 5 stjerner">★★★★★</span><span class="omtalemerke">Marte: svar</span></div>
+      <p class="omtaletekst">Svarte samme dag da jeg lurte på når pakken kom.</p>
+      <p class="hvem"><b>Tone, Stavanger</b> Kjøpte i droppet Våren 2026 · april 2026</p>
+    </li>
+  </ul>
+  <p class="omtalebunn"><button type="button" class="knapp kontur" id="flereomtaler">Vis flere omtaler</button></p>
+</section>
+
+<!-- TA KONTAKT. En egen del bonden kan slå av (Marte 2026-12-20). Skjemaet sendes gjennom Blomsterkollektivet til bondens e-post,
+     med kundens adresse som svaradresse, så bonden ikke må vise sin egen. E-post og telefon vises bare om hun slår dem på. -->
+<section class="bredde kontakt" id="kontakt" aria-labelledby="kontakttittel">
+  <div class="kontaktinfo">
+    <h2 id="kontakttittel" data-vis>Ta kontakt</h2>
+    <p class="under" data-vis style="--i:1" id="kontaktingress">Bryllup, kurs for en gruppe, eller et spørsmål om et dropp? Skriv til Marte.</p>
+    <ul class="kontaktveier" data-vis style="--i:2">
+      <li id="kontaktsvartid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Svarer vanligvis innen to dager</span></li>
+      <li id="kontaktinsta"><a href="https://www.instagram.com/blomsteribyen/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>@blomsteribyen</a></li>
+      <li id="kontakttelefon"><a href="tel:+4790000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>900 00 000</a></li>
+      <li id="kontaktepost" hidden><a href="mailto:marte@eksempel.no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>marte@eksempel.no</a></li>
+    </ul>
+  </div>
+  <form class="kontaktskjema" id="kontaktskjema" data-vis style="--i:1">
+    <fieldset class="emner">
+      <legend>Hva gjelder det?</legend>
+      <div id="kontaktemner">
+        <label><input type="radio" name="emne" value="bryllup"><span>Bryllup og fest</span></label>
+        <label><input type="radio" name="emne" value="kurs"><span>Kurs for en gruppe</span></label>
+        <label><input type="radio" name="emne" value="dropp"><span>Et dropp</span></label>
+        <label><input type="radio" name="emne" value="annet" checked><span>Noe annet</span></label>
+      </div>
+    </fieldset>
+    <div class="kontaktfelt">
+      <label><span>Navnet ditt</span><input class="felt" name="navn" required autocomplete="name"></label>
+      <label><span>E-postadressen din</span><input class="felt" type="email" name="epost" required autocomplete="email"></label>
+    </div>
+    <label class="melding"><span>Meldingen</span><textarea name="melding" rows="5" required></textarea></label>
+    <!-- Fellen mot roboter, som på påmeldingen i dag: skjult for folk, roboter fyller den ut. -->
+    <input class="felle" name="felle" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="kontaktsend"><button class="knapp">Send til Marte</button><p>Meldingen går til Marte. Hun svarer til e-postadressen din.</p></div>
+  </form>
+</section>
+
+<!-- SPØRSMÅL OG SVAR. Svarene lages av det bonden har fylt ut, droppene og åpningstidene. Står også som FAQPage for søkemotorer og KI-tjenester. -->
+<section class="bredde sporsmal" id="sporsmal">
+  <div>
+    <h2 data-vis>Spørsmål og svar</h2>
+    <p class="under" data-vis style="--i:1">Om å handle av Blomster i Byen.</p>
+  </div>
+  <div data-vis style="--i:1">
+    <details open><summary>Sender Blomster i Byen planter i hele Norge?</summary><p>Ja. Pluggene i et dropp sendes med posten til hele Norge. Frakten er 79 kr per bestilling, og alt du bestiller i samme dropp, kommer i én forsendelse.</p></details>
+    <details><summary>Når kommer pluggene fra Scoop-droppet?</summary><p>De sendes i april 2027. Du kan bestille til og med 31. januar. Pluggene tåler ikke frost, så plant dem ut når frosten er over der du bor.</p></details>
+    <details><summary>Når kan jeg komme på besøk?</summary><p>Boden ved porten er åpen hver dag kl. 8–21 fra 1. juni til 30. september. Selvplukk er lørdager kl. 10–14 i juli og august, og du bestiller tid først. Lørdager fra mai til september står Marte på torget i Stavanger kl. 9–14. Ellers etter avtale.</p></details>
+    <details><summary>Hvor holder kursene til?</summary><p>I hagen og drivhuset på Storhaug i Stavanger. Den nøyaktige adressen står i bekreftelsen når du har meldt deg på.</p></details>
+    <details><summary>Kan jeg hente selv i Stavanger?</summary><p>Ikke for Scoop. Når et dropp har lokal henting, står det på droppet.</p></details>
+    <details><summary>Hvem er selgeren når jeg bestiller?</summary><p>Du handler av Blomster i Byen, ikke av Blomsterkollektivet. Marte pakker og sender, og står ansvarlig for bestillingen. Opplysningene om foretaket står nederst på siden.</p></details>
+    <details><summary>Hva er en pluggplante?</summary><p>En ung plante med egen rotklump, drevet frem i brett. Den blomstrer tidligere enn om du sår selv, og du får sorter som ikke finnes som frø.</p></details>
+  </div>
+</section>
+
+<!-- FØLG OG DEL -->
+<section class="bredde" id="folg">
+  <div class="folg" data-vis>
+    <!-- Følg her nede er det samme som knappen i toppen, med de tre valgene på. Hva man får, velges i boksen eller i innstillingene etterpå.
+         Nyhetsbrevet er et eget ja, og boksen er tom. Se docs/folg-og-varsler.md. -->
+    <div class="folgdel">
+      <h2>Følg Blomster i Byen</h2>
+      <p>Få en e-post når Marte åpner et dropp, når fristen nærmer seg, og når hun legger ut kurs. Ingenting annet.</p>
+      <form class="folgskjema" data-folgskjema>
+        <div class="epost"><input type="email" name="epost" required placeholder="E-postadressen din" aria-label="E-postadresse" autocomplete="email"><button class="knapp">Følg</button></div>
+        <label class="avkryss"><input type="checkbox" name="nyhetsbrev"> Send meg også nyhetsbrevet fra Blomsterkollektivet</label>
+        <p class="smaa">Du kan melde deg av i hver e-post. <a class="lenke" href="#">Slik bruker vi e-posten din</a></p>
+      </form>
+      <div class="folgtakk" data-folgtakk hidden></div>
+    </div>
+    <div class="del">
+      <div class="qr"><img src="../assets/blaatrykk/qr-blomster-i-byen.svg" alt="QR-kode til siden"></div>
+      <div>
+        <h3>Del siden</h3>
+        <p>Kjenner du noen som dyrker blomster? Send dem hit.</p>
+        <div class="lenkefelt"><code>blomsterkollektivet.no/bonde/blomster-i-byen</code></div>
+        <p style="margin:14px 0 0"><button type="button" class="smaknapp" data-del>Del eller kopier</button></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="selger" aria-labelledby="selger">
+    <h2 id="selger">Selger</h2>
+    <dl><div><dt>Foretak</dt><dd>Blomster i Byen</dd></div><div><dt>Org.nr.</dt><dd>000 000 000</dd></div><div><dt>Sted</dt><dd>Stavanger</dd></div><div><dt>E-post</dt><dd>marte@eksempel.no</dd></div></dl>
+  </section>
+</section>
+</main>
+
+<!-- BUNNEN. Siden er bondens, så kollektivet står bare her: hvem som driver siden og butikken, og en invitasjon til andre bønder. -->
+<div class="slutt" id="slutt">
+  <footer class="bredde gardbunn">
+    <p class="bunnnavn">Blomster i Byen</p>
+    <p class="laget">Siden og butikken er en del av <a href="index.html">Blomsterkollektivet</a>, der blomsterbønder selger direkte. <a class="lenke" href="mailto:hei@blomsterkollektivet.no">Lag din egen side</a></p>
+  </footer>
+</div>
+
+<!-- På mobil: stripen nederst peker til det åpne droppet når toppen er rullet forbi. -->
+<div class="droppstripe" id="droppstripe" aria-hidden="true"><div><b>Scoop er åpent</b><span id="stripeigjen"></span></div><a href="dropp.html" tabindex="-1">Bestill</a></div>
+
+<!-- SERIEN over hele skjermen, som en historie på Instagram: streker øverst for hvert bilde, trykk til høyre for neste og til venstre for forrige,
+     hold inne for å stoppe. Går videre av seg selv etter fem sekunder, og til neste album når et album er ferdig. Piltastene og Escape virker. -->
+<dialog class="historie" id="historie" aria-label="Bilder fra Blomster i Byen">
+  <div class="hramme" id="hramme">
+    <div class="hstreker" id="hstreker"></div>
+    <header class="hhode">
+      <span class="hportrett"><img src="../assets/folk/marte.jpg" alt="" style="--fokus:46% 30%"></span>
+      <span><b>Blomster i Byen</b><span id="halbum"></span></span>
+      <button type="button" class="hlukk" aria-label="Lukk" data-hlukk>×</button>
+    </header>
+    <img class="hbilde" id="hbilde" alt="">
+    <p class="htekst" id="htekst"></p>
+    <button type="button" class="hside hforrige" id="hforrige" aria-label="Forrige bilde"></button>
+    <button type="button" class="hside hneste" id="hneste" aria-label="Neste bilde"></button>
+  </div>
+</dialog>
+
+<!-- FØLG-BOKSEN. Hva man vil få (alle tre på), e-posten, og nyhetsbrevet som eget ja med tom boks.
+     Etterpå: «Du følger Blomster i Byen». Ingen bekreftelse (Marte 2026-12-20): hun følger med en gang, og får en velkomst-e-post
+     med avmelding med ett trykk, i tilfelle noen har skrevet inn adressen hennes. -->
+<dialog class="delboks folgboks" id="folgboks" aria-labelledby="folgtittel">
+  <div class="inni">
+    <header><h2 id="folgtittel">Følg Blomster i Byen</h2><button type="button" class="lukk" aria-label="Lukk" data-lukk>×</button></header>
+    <form class="folgskjema" data-folgskjema>
+      <fieldset class="folgvalg">
+        <legend>Få en e-post når</legend>
+        <label><input type="checkbox" name="dropp" checked><span><b>Marte åpner et dropp</b>Pluggplanter du kan forhåndsbestille</span></label>
+        <label><input type="checkbox" name="frist" checked><span><b>Fristen nærmer seg</b>Tre dager før det stenger</span></label>
+        <label><input type="checkbox" name="hendelser" checked><span><b>Hun legger ut kurs og dager i hagen</b>Såkurs, selvplukk, åpen hage</span></label>
+      </fieldset>
+      <label class="feltnavn" for="folgepost">E-postadressen din</label>
+      <input class="felt" id="folgepost" type="email" name="epost" required autocomplete="email" placeholder="navn@eksempel.no">
+      <label class="avkryss"><input type="checkbox" name="nyhetsbrev"> Send meg også nyhetsbrevet fra Blomsterkollektivet</label>
+      <button class="knapp">Følg Blomster i Byen</button>
+      <p class="smaa">Du kan melde deg av i hver e-post, og velge hva du får etterpå. <a class="lenke" href="#">Slik bruker vi e-posten din</a></p>
+    </form>
+    <div class="folgtakk" data-folgtakk hidden></div>
+  </div>
+</dialog>
+
+<!-- DELEBOKSEN. Navigatorens egen deling der den finnes (mobil), ellers kopier. Kortet viser delingsbildet slik det ser ut i en melding. -->
+<dialog class="delboks" id="delboks" aria-labelledby="deltittel">
+  <div class="inni">
+    <header><h2 id="deltittel">Del Blomster i Byen</h2><button type="button" class="lukk" aria-label="Lukk" data-lukk>×</button></header>
+    <div class="forhand">
+      <div class="ogkort">
+        <img src="../assets/folk/marte.jpg" alt="" style="--fokus:44% 36%">
+        <div class="ogtekst"><span class="oglogo">Blomsterkollektivet</span><span class="ognavn">Blomster i Byen</span><span class="ogsted">Urban blomsterbonde · Stavanger</span><span class="oglapp">Åpent dropp: Scoop</span></div>
+      </div>
+      <div class="ogunder"><b>Blomster i Byen, urban blomsterbonde i Stavanger</b><span>blomsterkollektivet.no</span></div>
+    </div>
+    <div class="delvalg">
+      <div class="lenkefelt"><code id="dellenke">blomsterkollektivet.no/bonde/blomster-i-byen</code><button type="button" class="smaknapp" id="kopier">Kopier</button></div>
+      <div class="knapper">
+        <button type="button" class="knapp" id="delvia">Del …</button>
+        <a class="knapp kontur" href="../assets/blaatrykk/qr-blomster-i-byen.svg" download="blomster-i-byen-qr.svg">Last ned QR-kode</a>
+      </div>
+      <div class="qr"><img src="../assets/blaatrykk/qr-blomster-i-byen.svg" alt=""></div>
+    </div>
+    <p class="tips">Lenken er kort nok til å stå i Instagram-profilen, og QR-koden kan stå på bordet når du selger på markedet.</p>
+  </div>
+</dialog>
+
+<script>
+{
+  // Utseendet i skissen: ?tema=, ?skrift= og ?topp= overstyrer bondens lagrede valg (body). Ukjente verdier ignoreres.
+  const VALG = { tema: ["burgunder", "rosa", "hvit", "beige", "skog", "hav", "solsikke", "lyng"], skrift: ["klassisk", "myk", "lett", "moderne"], topp: ["bue", "bredt", "logo"] };
+  const sok = new URLSearchParams(location.search);
+  for (const [navn, lov] of Object.entries(VALG)) if (lov.includes(sok.get(navn))) document.body.dataset[navn] = sok.get(navn);
+
+  const DAG = 864e5;
+  const idag = new Date(); idag.setHours(0, 0, 0, 0);
+  const dagerTil = d => Math.max(0, Math.ceil((d - Date.now()) / DAG));
+  const dato = d => d.toLocaleDateString("nb-NO", { day: "numeric", month: "long" });
+  const ukedag = d => d.toLocaleDateString("nb-NO", { weekday: "long" });
+  const kortdag = d => d.toLocaleDateString("nb-NO", { weekday: "short" }).replace(".", "");
+  const iso = d => d.toLocaleDateString("sv-SE");
+  const stor = s => s[0].toUpperCase() + s.slice(1);
+  const pad = n => String(n).padStart(2, "0");
+  const MND = ["jan", "feb", "mar", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "des"];
+  const G = "../assets/gard/", HODE = "../assets/blaatrykk/hoder/";
+  const SIDE = "https://blomsterkollektivet.no/bonde/blomster-i-byen";
+  const PIL = `<svg viewBox="0 0 32 16" aria-hidden="true"><path d="M0 8h30M23 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+  const KAL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>`;
+  const KLOKKE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`;
+
+  // Scoop: fristen er ekte (31. januar 2027). «Sommerblomster» er funnet på og åpner alltid om 46 dager.
+  const frist = new Date("2027-01-31T23:59:59+01:00");
+  const igjen = dagerTil(frist);
+  document.getElementById("igjen").textContent = `${igjen} ${igjen === 1 ? "dag" : "dager"} igjen å bestille`;
+  document.getElementById("stripeigjen").textContent = `${igjen} dager igjen å bestille`;
+  const sommerApner = new Date(idag.getTime() + 46 * DAG);
+  document.getElementById("apner").textContent = `Åpner ${dato(sommerApner)}. Kosmos, zinnia og kornblomst.`;
+
+  const scoop = [["focal-white", "White", "Focal Scoop · hvit"], ["banana", "Banana", "Scoop · lys gul"], ["bonbon-french-vanilla", "French Vanilla", "Bon Bon Scoop · hvit med rosa skjær"], ["marshmallow", "Marshmallow", "Scoop · rosa og hvit"], ["candy", "Candy", "Scoop · rosa"],
+    ["focal-popsicle", "Popsicle", "Focal Scoop · sterk rosa"], ["hoop-strawberry", "Strawberry", "Hoop Scoop · rosa og hvit"], ["bonbon-punch", "Punch", "Bon Bon Scoop · rosa og hvit"], ["raspberry-ripple", "Raspberry Ripple", "Scoop · klar rød"], ["red-velvet", "Red Velvet", "Scoop · mørk lilla"],
+    ["sweet-cherry", "Sweet Cherry", "Scoop · mørk lilla"], ["lavender", "Lavender", "Scoop · pastell lavendel"], ["bonbon-sweetness", "Sweetness", "Bon Bon Scoop · lys lavendel"]];
+  document.getElementById("scoophoder").insertAdjacentHTML("afterbegin", scoop.map(([h, hva, mer]) =>
+    `<button type="button" class="hodeknapp" aria-label="${hva}, ${mer}"><img src="${HODE}${h}.webp" alt="" loading="lazy"><span class="navn"><b>${hva}</b>${mer}</span></button>`).join(""));
+
+  // DET SOM SKJER. Hendelsene bonden legger inn i Bakrommet, og datoene fra droppene hennes. Funnet på, bortsett fra Scoop.
+  // dag: første dag. tid: [fra, til] i hele timer, ellers gjelder hele dagen. gjentar: RRULE i kalenderfila. gjor: [tekst, lenke], uten lenke er kalenderen handlingen.
+  // type styrer filteret: dropp, kurs eller besok. merke er det som står på lappen.
+  const AGENDA = [
+    { id: "scoop-frist", dag: "2027-01-31", type: "dropp", merke: "Dropp", tittel: "Siste dag å bestille Scoop", tekst: "Tretten sorter skabiosa, fra hvitt til nesten svart. Pluggene sendes i april.", nar: "Til midnatt", bilde: HODE + "marshmallow.webp", hode: true, gjor: ["Gå til droppet", "dropp.html"] },
+    { id: "sommer", dag: iso(sommerApner), type: "dropp", merke: "Dropp", tittel: "Sommerblomster åpner", tekst: "Kosmos, zinnia og kornblomst. Sendes i mai.", nar: "Åpner for bestilling", bilde: HODE + "zinnia-korall.webp", hode: true, gjor: ["Si fra når det åpner", "#folg"] },
+    { id: "sakurs", dag: "2027-03-13", tid: [11, 14], type: "kurs", merke: "Kurs", tittel: "Såkurs i drivhuset", tekst: "Fra frø til plugg. Du sår ditt eget brett og tar det med hjem.", pris: "350 kr", plasser: "6 av 8 plasser igjen", bilde: G + "kurs-drivhus.jpg", gjor: ["Meld deg på", "#"] },
+    { id: "scoop-sendes", dag: "2027-04-12", type: "dropp", merke: "Dropp", tittel: "Scoop sendes", tekst: "Pluggene går med posten denne uka. Du får sporing på e-post.", nar: "Uke 15", bilde: HODE + "sweet-cherry.webp", hode: true, gjor: ["Gå til droppet", "dropp.html"] },
+    { id: "pluggkurs", dag: "2027-04-24", tid: [11, 13], type: "kurs", merke: "Kurs", tittel: "Fra plugg til bukett", tekst: "Plant ut, styr og klipp. Du går hjem med ett brett plugger.", pris: "450 kr", plasser: "4 av 12 plasser igjen", bilde: G + "plugg-hender.jpg", gjor: ["Meld deg på", "#"] },
+    { id: "torget", dag: "2027-05-01", tid: [9, 14], gjentar: "FREQ=WEEKLY;UNTIL=20270925T120000Z", type: "besok", merke: "Marked", tittel: "Første lørdag på torget", tekst: "Plugger du kan plante samme dag. Marte står på torget hver lørdag til september.", nar: "Lørdager kl. 9–14 til 25. september", sted: "Torget, Stavanger", bilde: G + "marked.jpg", gjor: ["Se åpningstidene", "#besok"] },
+    { id: "boden", dag: "2027-06-01", tid: [8, 21], gjentar: "FREQ=DAILY;UNTIL=20270930T190000Z", type: "besok", merke: "Boden", tittel: "Boden ved porten åpner", tekst: "Buketter fra morgenens plukk. Selvbetjent, betal med Vipps.", nar: "Hver dag kl. 8–21 til 30. september", bilde: G + "bukett-kosmos.jpg", gjor: ["Se åpningstidene", "#besok"] },
+    { id: "midtsommer", dag: "2027-06-20", tid: [12, 16], type: "besok", merke: "Åpen hage", tittel: "Midtsommer i hagen", tekst: "Se hvor blomstene vokser, og ta med en bukett hjem. Alle er velkomne.", pris: "Gratis", bilde: G + "hage-sti.jpg", gjor: ["Legg i kalenderen", null] },
+    { id: "selvplukk", dag: "2027-07-03", tid: [10, 14], gjentar: "FREQ=WEEKLY;UNTIL=20270828T120000Z", type: "besok", merke: "Selvplukk", tittel: "Selvplukk starter", tekst: "Velg en tid, plukk det du vil ha, og betal for bøtta.", nar: "Lørdager kl. 10–14 til 28. august", pris: "Fra 250 kr bøtta", bilde: G + "georginer.jpg", gjor: ["Velg en tid", "#"] },
+    { id: "krans", dag: "2027-11-20", tid: [12, 15], type: "kurs", merke: "Kurs", tittel: "Kranskurs", tekst: "Tørkede blomster fra sommeren. Alle går hjem med hver sin krans.", pris: "550 kr", plasser: "12 plasser", bilde: G + "kurs-bord.jpg", gjor: ["Meld deg på", "#"] },
+  ].map(h => ({ ...h, d: new Date(h.dag + "T00:00") })).filter(h => h.d >= idag).sort((a, b) => a.d - b.d);
+  const hendelse = id => AGENDA.find(h => h.id === id);
+  const nar = h => h.nar ?? (h.tid ? `${stor(ukedag(h.d))} kl. ${h.tid[0]}–${h.tid[1]}` : stor(ukedag(h.d)));
+  const omDager = d => { const n = Math.round((d - idag) / DAG); return n === 0 ? "I dag" : n === 1 ? "I morgen" : `Om ${n} dager`; };
+
+  // ÅPNINGSTIDER. Bonden fyller dem ut i Bakrommet. Sesongen gjentas hvert år (måned-dag). dager: 0 er søndag. Funnet på.
+  const APNING = [
+    { sted: "Boden ved porten", den: "Boden", hva: "Buketter fra morgenens plukk. Selvbetjent, betal med Vipps.", dager: [0, 1, 2, 3, 4, 5, 6], fra: 8, til: 21, sesong: ["06-01", "09-30"] },
+    { sted: "Selvplukk i hagen", den: "Selvplukken", hva: "Bestill tid først. Bøtte og saks får du låne.", dager: [6], fra: 10, til: 14, sesong: ["07-03", "08-28"] },
+    { sted: "Standen på torget", den: "Standen på torget", hva: "Plugger og blomster i bøtter, midt i Stavanger.", dager: [6], fra: 9, til: 14, sesong: ["05-01", "09-25"], borte: true },
+  ];
+  const DAGNAVN = ["søndager", "mandager", "tirsdager", "onsdager", "torsdager", "fredager", "lørdager"];
+  const iSesong = (a, d) => { const md = iso(d).slice(5); return md >= a.sesong[0] && md <= a.sesong[1]; };
+  const apenNa = a => { const t = new Date(), h = t.getHours() + t.getMinutes() / 60; return iSesong(a, t) && a.dager.includes(t.getDay()) && h >= a.fra && h < a.til; };
+  const nesteApning = a => {
+    for (let i = 0; i < 400; i++) {
+      const d = new Date(idag); d.setDate(d.getDate() + i);
+      if (!iSesong(a, d) || !a.dager.includes(d.getDay()) || (i === 0 && new Date().getHours() >= a.fra)) continue;
+      d.setHours(a.fra); return d;
+    }
+  };
+  const sesongdag = md => { const [m, d] = md.split("-").map(Number); return new Date(idag.getFullYear(), m - 1, d); };
+  const apne = APNING.filter(apenNa);
+  const forstApner = APNING.map(a => [a, nesteApning(a)]).sort((x, y) => x[1] - y[1])[0];
+
+  // Statusen øverst i besøkskortet.
+  const apentna = document.getElementById("apentna");
+  apentna.classList.toggle("apen", apne.length > 0);
+  apentna.textContent = apne.length ? "Åpent nå" : "Stengt nå";
+  const liste = ord => ord.length > 1 ? `${ord.slice(0, -1).join(", ")} og ${ord.at(-1)}` : ord[0];
+  document.getElementById("nesteapning").textContent = apne.length
+    ? `${stor(liste(apne.map((a, i) => `${i ? a.den[0].toLowerCase() + a.den.slice(1) : a.den} til kl. ${a.til}`)))}.`
+    : `${forstApner[0].den} åpner ${ukedag(forstApner[1])} ${dato(forstApner[1])} kl. ${forstApner[0].fra}.`;
+  const na = idag.getMonth();
+  document.getElementById("tider").innerHTML = APNING.map(a => {
+    const [fra, til] = a.sesong.map(sesongdag);
+    return `<tr>
+      <th scope="row"><b>${a.sted}</b><span>${a.hva}</span></th>
+      <td><b>${a.dager.length === 7 ? "Hver dag" : stor(a.dager.map(n => DAGNAVN[n]).join(", "))}</b><span>kl. ${a.fra}–${a.til}</span>${apenNa(a) ? `<span class="chip apen">Åpent nå</span>` : ""}</td>
+      <td><b>${dato(fra)} – ${dato(til)}</b><span class="aar" aria-hidden="true">${MND.map((m, i) => `<i class="${i >= fra.getMonth() && i <= til.getMonth() ? "pa" : ""}${i === na ? " na" : ""}" title="${m}"></i>`).join("")}</span></td>
+    </tr>`;
+  }).join("");
+
+  // TILBUDENE. Statusen til høyre regnes ut av hendelsene og åpningstidene, så den aldri blir stående gammel.
+  const tilApning = a => apenNa(a) ? { tekst: "Åpent nå", apen: true } : { tekst: `Fra ${dato(nesteApning(a))}` };
+  const nesteKurs = AGENDA.find(h => h.type === "kurs");
+  const TILBUD = [
+    { navn: "Pluggplanter", tekst: "Sorter hun har prøvd i egen hage, forhåndsbestilt i dropp og sendt i hele Norge.", bilde: G + "plugg-hender.jpg", til: "#dropp", status: { tekst: "Scoop er åpent", apen: true } },
+    { navn: "Buketter", tekst: "Fra boden ved porten i sesongen, og på bestilling til bryllup og fest.", bilde: G + "bukett-binding.jpg", til: "#besok", status: tilApning(APNING[0]) },
+    { navn: "Kurs", tekst: "Såkurs i drivhuset, fra plugg til bukett, og kranskurs i november.", bilde: G + "kurs-bord.jpg", til: "#skjer", velg: "kurs", status: nesteKurs && { tekst: `Neste ${dato(nesteKurs.d)}` } },
+    { navn: "Selvplukk", tekst: "Plukk det du vil ha i hagen, og betal for bøtta.", bilde: G + "georginer.jpg", til: "#besok", status: tilApning(APNING[1]) },
+    { navn: "Marked", tekst: "Lørdager på torget i Stavanger, med plugger og bøtter fra morgenens plukk.", bilde: G + "marked.jpg", til: "#besok", status: tilApning(APNING[2]) },
+    { navn: "Åpen hage", tekst: "Midtsommer i hagen. Gratis, og alle er velkomne.", bilde: G + "hage-sti.jpg", til: "#skjer", velg: "besok", status: hendelse("midtsommer") && { tekst: dato(hendelse("midtsommer").d) } },
+  ];
+  document.getElementById("tilbudliste").innerHTML = TILBUD.map((t, i) => `<li data-vis style="--i:${i % 2}"><a href="${t.til}"${t.velg ? ` data-velg="${t.velg}"` : ""}>
+    <span class="rundt"><img src="${t.bilde}" alt="" loading="lazy"></span>
+    <h3>${t.navn}</h3>
+    <p>${t.tekst}</p>
+    ${t.status ? `<span class="chip${t.status.apen ? " apen" : ""}">${t.status.tekst}</span>` : ""}
+    <span class="pilen">${PIL}</span></a></li>`).join("");
+
+  // NESTE OG LISTA.
+  const neste = document.getElementById("neste"), agenda = document.getElementById("agenda"), visalle = document.getElementById("visalle");
+  let typeFilter = "alle", alle = false;
+  const metaliste = h => [nar(h), h.pris, h.plasser].filter(Boolean);
+  const rad = h => `<li class="rad">
+    <div class="d"><b>${h.d.getDate()}</b><span>${kortdag(h.d)}</span></div>
+    <div class="hva"><span class="merke m-${h.type}">${h.merke}</span><h4>${h.tittel}</h4><p>${metaliste(h).join(" · ")}</p></div>
+    <div class="gjor">${h.gjor[1] ? `<a class="smaknapp" href="${h.gjor[1]}">${h.gjor[0]}</a>` : ""}<button type="button" class="ical" data-ical="${h.id}" aria-label="Legg «${h.tittel}» i kalenderen" title="Legg i kalenderen">${KAL}</button></div></li>`;
+  const tegnSkjer = () => {
+    const liste = AGENDA.filter(h => typeFilter === "alle" || h.type === typeFilter);
+    const [h, ...resten] = liste;
+    neste.innerHTML = h ? `
+      <span class="nestebilde${h.hode ? " medhode" : ""}"><img src="${h.bilde}" alt=""></span>
+      <p class="nesteover">Neste</p>
+      <p class="stor"><b>${h.d.getDate()}</b><span>${h.d.toLocaleDateString("nb-NO", { month: "long" })}<br>${ukedag(h.d)}</span></p>
+      <p class="nesterad"><span class="merke m-${h.type}">${h.merke}</span><span class="omdager">${omDager(h.d)}</span></p>
+      <h3>${h.tittel}</h3>
+      <p class="nestetekst">${h.tekst}</p>
+      <dl>${[["Når", nar(h)], ["Hvor", h.sted], ["Pris", h.pris], ["Plasser", h.plasser]].filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+      <div class="knapper">${h.gjor[1] ? `<a class="knapp" href="${h.gjor[1]}">${h.gjor[0]}</a><button type="button" class="knapp kontur ikon" data-ical="${h.id}">${KAL}Legg i kalenderen</button>`
+        : `<button type="button" class="knapp ikon" data-ical="${h.id}">${KAL}Legg i kalenderen</button>`}</div>` : `<p class="nesteover">Ingenting lagt ut ennå</p>`;
+    const vises = alle ? resten : resten.slice(0, 5);
+    let mnd = "";
+    agenda.innerHTML = vises.map(h => {
+      const m = h.d.toLocaleDateString("nb-NO", { month: "long", year: "numeric" });
+      const over = m === mnd ? "" : (mnd = m, `<li class="mnd"><h3>${m}</h3></li>`);
+      return over + rad(h);
+    }).join("");
+    visalle.hidden = resten.length <= 5;
+    visalle.textContent = alle ? "Vis færre" : `Vis hele året (${resten.length})`;
+  };
+  const velgType = type => {
+    typeFilter = type; alle = false;
+    document.querySelectorAll("#skjerfiltre button").forEach(k => k.setAttribute("aria-pressed", k.dataset.type === type));
+    tegnSkjer();
+  };
+  document.getElementById("skjerfiltre").addEventListener("click", e => { const k = e.target.closest("[data-type]"); if (k) velgType(k.dataset.type); });
+  visalle.addEventListener("click", () => { alle = !alle; tegnSkjer(); });
+  document.getElementById("tilbudliste").addEventListener("click", e => { const a = e.target.closest("[data-velg]"); if (a) velgType(a.dataset.velg); });
+  tegnSkjer();
+  const forste = AGENDA[0];
+  document.getElementById("nestetekst").textContent = forste ? `Neste: ${forste.tittel[0].toLowerCase() + forste.tittel.slice(1)}, ${dato(forste.d)}` : "Det som skjer";
+
+  // KALENDERFILA. Én hendelse fra knappen ved den, eller alle. I butikken blir det en adresse man kan abonnere på: /bonde/<bonde>/kalender.ics.
+  const tekst = s => s.replace(/([,;\\])/g, "\\$1");
+  const ics = liste => {
+    const stempel = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    const vevent = h => {
+      const ymd = h.dag.replaceAll("-", "");
+      return ["BEGIN:VEVENT", `UID:${h.id}-${ymd}@blomsterkollektivet.no`, `DTSTAMP:${stempel}`,
+        ...(h.tid ? [`DTSTART;TZID=Europe/Oslo:${ymd}T${pad(h.tid[0])}0000`, `DTEND;TZID=Europe/Oslo:${ymd}T${pad(h.tid[1])}0000`] : [`DTSTART;VALUE=DATE:${ymd}`]),
+        ...(h.gjentar ? [`RRULE:${h.gjentar}`] : []),
+        `SUMMARY:${tekst(h.tittel)} (Blomster i Byen)`, `DESCRIPTION:${tekst(h.tekst)}`, `LOCATION:${tekst(h.sted ?? "Storhaug, Stavanger")}`, `URL:${SIDE}`, "END:VEVENT"];
+    };
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Blomsterkollektivet//Bondeside//NB", "X-WR-CALNAME:Blomster i Byen", ...liste.flatMap(vevent), "END:VCALENDAR"].join("\r\n");
+  };
+  const lastNed = (navn, innhold) => {
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([innhold], { type: "text/calendar" })), download: navn });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  document.getElementById("skjer").addEventListener("click", e => { const k = e.target.closest("[data-ical]"); if (k) lastNed(`${k.dataset.ical}.ics`, ics([hendelse(k.dataset.ical)])); });
+  document.getElementById("allekal").addEventListener("click", () => lastNed("blomster-i-byen.ics", ics(AGENDA)));
+
+  // BILDENE. Bonden laster dem opp i Bakrommet og velger et album for hvert. Her: Unsplash-bilder som står for hennes egne, og tekstene er funnet på.
+  // [fil, album, tekst, utsnitt]
+  const BILDER = [
+    [G + "hage-sti.jpg", "Gården", "Stien gjennom hagen i juli. Her vokser alt som blir til buketter.", "50% 60%"],
+    [G + "bukett-kosmos.jpg", "Buketter", "Kosmos og ringblomst mot veggen i boden.", "40% 60%"],
+    [G + "plugg-hender.jpg", "Plugger", "Pluggene settes ut når frosten er over.", "50% 50%"],
+    [G + "kurs-bord.jpg", "Kurs", "Kranskurs i november. Alle går hjem med hver sin.", "50% 40%"],
+    [G + "georginer.jpg", "Gården", "Georginene står i full blomst i august.", "50% 50%"],
+    [G + "marked.jpg", "Marked", "Lørdag på torget, med bøtter fra morgenens plukk.", "40% 50%"],
+    [G + "bukett-binding.jpg", "Buketter", "Hvite buketter til et bryllup i Ryfylke.", "50% 50%"],
+    [G + "drivhus.jpg", "Gården", "Drivhuset på verandaen. Her starter alt i mars.", "50% 60%"],
+    [G + "kurs-drivhus.jpg", "Kurs", "Såkurs i drivhuset: fra frø til plugg.", "50% 50%"],
+    [G + "georgine-naer.jpg", "Gården", "Georgine, tett på.", "50% 50%"],
+    ["../assets/bukett-hand.jpg", "Buketter", "Sensommerbukett med georginer og gress.", "50% 40%"],
+    ["../assets/folk/marte.jpg", "Gården", "Marte i hagen, midt i trehusbyen.", "45% 40%"],
+  ];
+  const album = navn => BILDER.filter(b => b[1] === navn);
+  const sett = new Set(JSON.parse(sessionStorage.getItem("bk-sett") || "[]"));
+
+  // HØYDEPUNKTENE. Droppene først, så det neste som skjer, albumene, besøk og blomstene.
+  const HOYDE = [
+    { navn: "Scoop", bilde: HODE + "marshmallow.webp", hode: true, lapp: "Åpent", ring: "apent", til: "#dropp" },
+    { navn: "Sommer&shy;blomster", bilde: HODE + "zinnia-korall.webp", hode: true, lapp: "Snart", ring: "snart", til: "#dropp" },
+    { navn: "Det skjer", blad: forste, til: "#skjer" },
+    ...["Gården", "Buketter", "Kurs", "Plugger", "Marked"].map(navn => ({ navn, bilde: album(navn)[0][0], fokus: album(navn)[0][3], album: navn })),
+    { navn: "Besøk", ikon: KLOKKE, til: "#besok", ...(apne.length ? { ring: "apent", lapp: "Åpent" } : {}) },
+    { navn: "Blomstene", bilde: HODE + "sensation.webp", hode: true, til: "#blomstene" },
+  ];
+  const hoydepunkter = document.getElementById("hoydepunkter");
+  const tegnHoyde = () => hoydepunkter.innerHTML = HOYDE.map((h, i) => {
+    const ring = h.ring ?? (h.album ? (sett.has(h.album) ? "sett" : "ny") : "rolig");
+    const innhold = h.bilde ? `<img src="${h.bilde}" alt="" style="--fokus:${h.fokus ?? "50% 50%"}">`
+      : h.blad ? `<span class="blad"><i>${MND[h.blad.d.getMonth()]}</i><b>${h.blad.d.getDate()}</b></span>` : h.ikon;
+    const merke = `<span class="sirkel ring-${ring}${h.hode ? " medhode" : ""}"><span class="flate">${innhold}</span>${h.lapp ? `<em>${h.lapp}</em>` : ""}</span><span class="hnavn">${h.navn}</span>`;
+    return `<li style="--i:${i}">${h.album ? `<button type="button" data-album="${h.album}">${merke}</button>` : `<a href="${h.til}">${merke}</a>`}</li>`;
+  }).join("");
+  tegnHoyde();
+
+  // STRIPEN med alle bildene. Høyden er lik, bredden følger bildet.
+  const bildestripe = document.getElementById("stripe");
+  bildestripe.innerHTML = BILDER.map(([fil, alb, tekst, fokus], i) => `<li style="--i:${i}"><button type="button" data-bilde="${i}" aria-label="${tekst}">
+    <span class="ramme${i % 3 === 1 ? " bred" : ""}"><img src="${fil}" alt="" loading="lazy" style="--fokus:${fokus}"></span>
+    <span class="bildetekst"><em>${alb}</em>${tekst}</span></button></li>`).join("");
+  const blaa = retning => bildestripe.scrollBy({ left: retning * bildestripe.clientWidth * .8, behavior: "smooth" });
+  document.getElementById("stripeforrige").addEventListener("click", () => blaa(-1));
+  document.getElementById("stripeneste").addEventListener("click", () => blaa(1));
+
+  // SERIEN. Et album, eller alle bildene når man trykker i stripen.
+  const historie = document.getElementById("historie"), hbilde = document.getElementById("hbilde"), htekst = document.getElementById("htekst");
+  const hstreker = document.getElementById("hstreker"), halbum = document.getElementById("halbum");
+  const ALBUM = ["Gården", "Buketter", "Kurs", "Plugger", "Marked"];
+  const rolig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let rekke = [], nr = 0, navn = null, tid = null, start = 0, resttid = 5000;
+  const vis = () => {
+    const [fil, alb, tekst, fokus] = rekke[nr];
+    hbilde.src = fil; hbilde.style.setProperty("--fokus", fokus); htekst.textContent = tekst;
+    halbum.textContent = navn ?? alb;
+    hstreker.innerHTML = rekke.map((_, i) => `<span class="${i < nr ? "ferdig" : i === nr ? "na" : ""}"><i></i></span>`).join("");
+    if (navn) { sett.add(navn); sessionStorage.setItem("bk-sett", JSON.stringify([...sett])); }
+    resttid = 5000; kjor();
+  };
+  const kjor = () => {
+    clearTimeout(tid);
+    if (rolig) return;
+    start = Date.now();
+    hstreker.querySelector(".na i")?.style.setProperty("animation-play-state", "running");
+    tid = setTimeout(videre, resttid);
+  };
+  const stopp = () => {
+    clearTimeout(tid); resttid -= Date.now() - start;
+    hstreker.querySelector(".na i")?.style.setProperty("animation-play-state", "paused");
+  };
+  const apneSerie = (bilder, fra, albumnavn) => { rekke = bilder; nr = fra; navn = albumnavn; historie.showModal(); vis(); };
+  const lukk = () => { clearTimeout(tid); if (historie.open) historie.close(); };
+  const videre = () => {
+    if (nr < rekke.length - 1) { nr++; return vis(); }
+    // Ferdig med et album: videre til det neste, som på Instagram. Ferdig med alle: lukk.
+    const n = navn ? ALBUM[ALBUM.indexOf(navn) + 1] : null;
+    n ? apneSerie(album(n), 0, n) : lukk();
+  };
+  const tilbake = () => { if (nr > 0) { nr--; vis(); } else vis(); };
+  historie.addEventListener("close", () => { clearTimeout(tid); tegnHoyde(); });
+  hoydepunkter.addEventListener("click", e => { const b = e.target.closest("[data-album]"); if (b) apneSerie(album(b.dataset.album), 0, b.dataset.album); });
+  bildestripe.addEventListener("click", e => { const b = e.target.closest("[data-bilde]"); if (b) apneSerie(BILDER, +b.dataset.bilde, null); });
+  // Et langt trykk stopper bare. Det skal ikke bla videre når man slipper.
+  let holdtFra = 0, holdt = false;
+  const blaHvisKort = gjor => () => { if (holdt) { holdt = false; return; } gjor(); };
+  document.getElementById("hneste").addEventListener("click", blaHvisKort(videre));
+  document.getElementById("hforrige").addEventListener("click", blaHvisKort(tilbake));
+  historie.addEventListener("click", e => { if (e.target === historie || e.target.closest("[data-hlukk]")) lukk(); });
+  historie.addEventListener("keydown", e => { if (e.key === "ArrowRight") videre(); if (e.key === "ArrowLeft") tilbake(); });
+  // Hold inne for å stoppe, som på Instagram.
+  const hramme = document.getElementById("hramme");
+  hramme.addEventListener("pointerdown", e => { if (!e.target.closest("[data-hlukk]")) { holdtFra = Date.now(); stopp(); } });
+  ["pointerup", "pointercancel"].forEach(t => hramme.addEventListener(t, () => {
+    holdt = holdtFra && Date.now() - holdtFra > 300; holdtFra = 0;
+    if (historie.open) kjor();
+  }));
+
+  // BLOMSTENE. Funnet på: hvilke sorter Marte dyrker. Hodene er de vi har.
+  const BLOMSTER = [
+    ["marshmallow", "Marshmallow Scoop", "Scabiosa atropurpurea", "skabiosa", true],
+    ["raspberry-ripple", "Raspberry Ripple Scoop", "Scabiosa atropurpurea", "skabiosa", true],
+    ["sweet-cherry", "Sweet Cherry Scoop", "Scabiosa atropurpurea", "skabiosa", true],
+    ["focal-white", "Focal Scoop White", "Scabiosa atropurpurea", "skabiosa", true],
+    ["bonbon-punch", "Bon Bon Scoop Punch", "Scabiosa atropurpurea", "skabiosa", true],
+    ["lavender", "Lavender Scoop", "Scabiosa atropurpurea", "skabiosa", true],
+    ["purity", "Purity", "Cosmos bipinnatus", "kosmos", false],
+    ["sensation", "Sensation, rosa", "Cosmos bipinnatus", "kosmos", false],
+    ["zinnia-queen", "Queen Lime Red", "Zinnia elegans", "andre", false],
+    ["zinnia-korall", "Zinnia, korall", "Zinnia elegans", "andre", false],
+    ["ringblomst", "Ringblomst", "Calendula officinalis", "andre", false],
+    ["kornblomst", "Kornblomst", "Centaurea cyanus", "andre", false],
+    ["nigella", "Jomfru i det grønne", "Nigella damascena", "andre", false],
+    ["evighet", "Evighetsblomst", "Xerochrysum bracteatum", "andre", false],
+  ];
+  const bord = document.getElementById("bord");
+  bord.innerHTML = BLOMSTER.map(([h, navn, latin, gruppe, idropp], i) =>
+    `<li class="eksemplar" data-gruppe="${gruppe}" data-dropp="${idropp}" data-vis style="--i:${i % 6}"><a href="#" style="display:contents">
+      <figure><img src="${HODE}${h}.webp" alt="" loading="lazy"></figure>
+      <span class="lapp"><b>${navn}</b><i>${latin}</i>${idropp ? `<span class="idropp">I Scoop nå</span>` : ""}</span></a></li>`).join("");
+  document.querySelectorAll("#blomsterfiltre button").forEach(knapp => knapp.addEventListener("click", () => {
+    document.querySelectorAll("#blomsterfiltre button").forEach(k => k.setAttribute("aria-pressed", k === knapp));
+    const f = knapp.dataset.filter;
+    bord.querySelectorAll(".eksemplar").forEach(e => {
+      e.hidden = !(f === "alle" || (f === "dropp" ? e.dataset.dropp === "true" : e.dataset.gruppe === f));
+      e.classList.add("inne");
+    });
+  }));
+
+  // SESONGEN. Funnet på: månedene. Fargen er blomstens egen. [hode, navn, farge, blomstrer fra, til, plugg fra, til]
+  const SESONG = [
+    ["marshmallow", "Skabiosa", "#A64B7B", 7, 10, 4, 4],
+    ["sensation", "Kosmos", "#E487B2", 7, 10],
+    ["zinnia-korall", "Zinnia", "#EE7D5C", 7, 9],
+    ["ringblomst", "Ringblomst", "#EC9A2E", 6, 10],
+    ["kornblomst", "Kornblomst", "#5577D0", 6, 8],
+    ["nigella", "Jomfru i det grønne", "#93AEDF", 6, 8],
+    ["evighet", "Evighetsblomst", "#DD8FA4", 7, 9],
+  ];
+  document.getElementById("kalender").innerHTML = `<table>
+    <thead><tr><th scope="col"><span class="visuelt-skjult">Blomst</span></th>${MND.map((m, i) => `<th scope="col"${i === na ? ' class="na"' : ""}><span class="lang">${m}</span><span class="kort" aria-hidden="true">${m[0]}</span></th>`).join("")}</tr></thead>
+    <tbody>${SESONG.map(([h, navn, c, fra, til, pfra, ptil], r) => `<tr>
+      <th scope="row"><span><img src="${HODE}${h}.webp" alt="">${navn}</span></th>
+      <td colspan="12" class="spor"><div class="rad" style="height:58px;display:grid;grid-template-columns:repeat(12,1fr)">${MND.map((_, i) => `<span style="border-left:1px solid var(--linje)${i === na ? ";background:color-mix(in srgb, var(--kort) 55%, transparent)" : ""}"></span>`).join("")}
+        ${pfra ? `<span class="strek plugg" style="--c:${c};--fra:${pfra};--til:${ptil};--i:${r}" title="Pluggene sendes"></span>` : ""}
+        <span class="strek" style="--c:${c};--fra:${fra};--til:${til};--i:${r}" title="${navn} blomstrer ${MND[fra - 1]}–${MND[til - 1]}"></span></div></td>
+    </tr>`).join("")}</tbody></table>`;
+
+  // STRUKTURERTE DATA, laget av de samme listene som siden. Se kommentaren i <head>.
+  const offset = d => { const m = -d.getTimezoneOffset(); return `${m < 0 ? "-" : "+"}${pad(Math.abs(m) / 60 | 0)}:${pad(Math.abs(m) % 60)}`; };
+  const tidspunkt = (h, t) => { const d = new Date(`${h.dag}T${pad(t)}:00`); return `${h.dag}T${pad(t)}:00${offset(d)}`; };
+  const UKEDAG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const sted = { "@type": "PostalAddress", addressLocality: "Stavanger", addressRegion: "Rogaland", addressCountry: "NO" };
+  document.getElementById("ld").textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      // Ingen BreadcrumbList: brødsmulene står ikke lenger på siden, og strukturerte data skal beskrive det som vises.
+      { "@type": "ProfilePage", "@id": SIDE, url: SIDE, name: document.title, mainEntity: { "@id": `${SIDE}#bonde` } },
+      { "@type": "LocalBusiness", "@id": `${SIDE}#bonde`, name: "Blomster i Byen", url: SIDE, description: document.querySelector(".pitch").textContent,
+        image: "https://blomsterkollektivet.no/bonde/blomster-i-byen/marte.jpg", founder: { "@type": "Person", name: "Marte" }, foundingDate: "2021",
+        parentOrganization: { "@type": "Organization", name: "Blomsterkollektivet", url: "https://blomsterkollektivet.no/" },
+        address: sted, areaServed: "NO", sameAs: ["https://www.instagram.com/blomsteribyen/"],
+        openingHoursSpecification: APNING.filter(a => !a.borte).map(a => ({ "@type": "OpeningHoursSpecification", name: a.sted, dayOfWeek: a.dager.map(n => UKEDAG[n]),
+          opens: `${pad(a.fra)}:00`, closes: `${pad(a.til)}:00`, validFrom: iso(sesongdag(a.sesong[0])), validThrough: iso(sesongdag(a.sesong[1])) })),
+        makesOffer: TILBUD.map(t => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: t.navn, description: t.tekst } })),
+        // Omtalene. Snittet og antallet gjelder alle omtalene, ikke bare de som står på siden.
+        aggregateRating: { "@type": "AggregateRating", ratingValue: 4.8, reviewCount: 23, bestRating: 5, worstRating: 1 },
+        review: [...document.querySelectorAll("#omtaleliste .omtale")].map(o => ({ "@type": "Review", reviewBody: o.querySelector(".omtaletekst").textContent,
+          author: { "@type": "Person", name: o.querySelector(".hvem b").textContent.split(",")[0] },
+          reviewRating: { "@type": "Rating", ratingValue: +o.querySelector(".stjerner").style.getPropertyValue("--v"), bestRating: 5 } })) },
+      ...AGENDA.filter(h => h.type !== "dropp").map(h => ({ "@type": "Event", name: h.tittel, description: h.tekst,
+        startDate: h.tid ? tidspunkt(h, h.tid[0]) : h.dag, ...(h.tid ? { endDate: tidspunkt(h, h.tid[1]) } : {}),
+        eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        location: { "@type": "Place", name: h.sted ?? "Blomster i Byen, Storhaug", address: sted }, organizer: { "@id": `${SIDE}#bonde` }, image: new URL(h.bilde, location.href).href,
+        ...(h.pris ? { offers: { "@type": "Offer", price: /\d+/.exec(h.pris)?.[0] ?? "0", priceCurrency: "NOK", url: `${SIDE}#skjer` } } : {}) })),
+      { "@type": "FAQPage", mainEntity: [...document.querySelectorAll("#sporsmal details")].map(d => ({ "@type": "Question", name: d.querySelector("summary").textContent,
+        acceptedAnswer: { "@type": "Answer", text: d.querySelector("p").textContent } })) },
+    ],
+  });
+
+  // TA KONTAKT. Sendes gjennom kollektivet. Skissen viser bare takken.
+  const kontaktskjema = document.getElementById("kontaktskjema");
+  kontaktskjema.addEventListener("submit", e => {
+    e.preventDefault();
+    const epost = kontaktskjema.elements.epost.value.trim();
+    kontaktskjema.innerHTML = `<div class="kontakttakk"><h3>Takk. Meldingen er sendt.</h3><p>Marte svarer vanligvis innen to dager, til <b></b>.</p></div>`;
+    kontaktskjema.querySelector("b").textContent = epost;
+  });
+
+  // FØLG. Uten innlogging: boksen, eller skjemaet nederst. Begge ender i «Du følger Blomster i Byen». Med ?innlogget: ett trykk, og knappen blir «Følger».
+  const folgboks = document.getElementById("folgboks"), folgmeny = document.getElementById("folgmeny");
+  const folgknapp = document.querySelector("[data-folg]"), folgtekst = folgknapp.querySelector("[data-folgtekst]");
+  const innlogget = new URLSearchParams(location.search).has("innlogget");
+  const melding = tekst => { const m = Object.assign(document.createElement("p"), { className: "folgmelding", role: "status", textContent: tekst }); document.body.append(m); setTimeout(() => m.remove(), 3200); };
+  // Innlogget: skjemaet nederst blir én knapp, eller «Du følger», etter hva knappen i toppen står på.
+  const dufolger = Object.assign(document.createElement("div"), { className: "dufolger" });
+  if (innlogget) {
+    const skjema = document.querySelector(".folgdel [data-folgskjema]");
+    skjema.hidden = true; skjema.after(dufolger);
+    dufolger.addEventListener("click", e => { if (e.target.closest("button")) folgknapp.click(); });
+  }
+  let folger = false;
+  const settFolger = ja => {
+    folger = ja;
+    folgknapp.classList.toggle("folger", ja);
+    folgtekst.textContent = ja ? "Følger" : "Følg";
+    folgknapp.setAttribute("aria-haspopup", ja ? "menu" : innlogget ? "false" : "dialog");
+    folgknapp.setAttribute("aria-expanded", "false");
+    folgmeny.hidden = true;
+    if (innlogget) dufolger.innerHTML = ja ? `Du følger Blomster i Byen. <a class="lenke" href="konto-varsler.html">Velg hva du får</a>`
+      : `<button type="button" class="knapp">Følg Blomster i Byen</button>`;
+  };
+  folgknapp.addEventListener("click", () => {
+    if (folger) { const apen = folgmeny.hidden; folgmeny.hidden = !apen; folgknapp.setAttribute("aria-expanded", String(apen)); return; }
+    if (innlogget) { settFolger(true); melding("Du følger Blomster i Byen"); return; }
+    folgboks.showModal();
+  });
+  folgmeny.querySelector("[data-slutt]").addEventListener("click", () => { settFolger(false); melding("Du følger ikke lenger Blomster i Byen"); });
+  settFolger(false);
+  document.addEventListener("click", e => { if (!folgmeny.hidden && !e.target.closest(".folgvelger")) { folgmeny.hidden = true; folgknapp.setAttribute("aria-expanded", "false"); } });
+  folgboks.addEventListener("click", e => { if (e.target === folgboks || e.target.closest("[data-lukk]")) folgboks.close(); });
+  document.querySelectorAll("[data-folgskjema]").forEach(skjema => skjema.addEventListener("submit", e => {
+    e.preventDefault();
+    const epost = skjema.elements.epost.value.trim(), takk = skjema.parentElement.querySelector("[data-folgtakk]");
+    takk.innerHTML = `<h3>Du følger Blomster i Byen</h3><p>Vi har sendt en velkomst-e-post til <b></b>. Der kan du også velge hva du får, eller melde deg av.</p><button type="button" class="lenkeknapp">Feil adresse? Skriv den på nytt</button>`;
+    takk.querySelector("b").textContent = epost;
+    takk.querySelector("button").addEventListener("click", () => { takk.hidden = true; skjema.hidden = false; skjema.elements.epost.focus(); });
+    skjema.hidden = true; takk.hidden = false;
+  }));
+  folgboks.addEventListener("close", () => folgboks.querySelectorAll("[data-folgskjema], [data-folgtakk]").forEach(el => el.hidden = el.hasAttribute("data-folgtakk")));
+
+  // DELING. navigator.share der den finnes (mobil, Safari). Ellers kopier.
+  const boks = document.getElementById("delboks");
+  document.querySelectorAll("[data-del]").forEach(k => k.addEventListener("click", () => boks.showModal()));
+  boks.addEventListener("click", e => { if (e.target === boks || e.target.closest("[data-lukk]")) boks.close(); });
+  const kopier = document.getElementById("kopier");
+  kopier.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(SIDE); kopier.textContent = "Kopiert"; } catch { kopier.textContent = "Marker og kopier"; }
+    setTimeout(() => kopier.textContent = "Kopier", 2000);
+  });
+  const delvia = document.getElementById("delvia");
+  if (!navigator.share) delvia.hidden = true;
+  delvia.addEventListener("click", () => navigator.share({ title: "Blomster i Byen", text: "Blomsterbonde i Stavanger", url: SIDE }).catch(() => {}));
+
+  // Navnet på en blomst i droppkortet skyves inn hvis det ellers ville gått ut over kanten av skjermen (som på forsiden).
+  document.getElementById("scoophoder").addEventListener("mouseover", e => {
+    const k = e.target.closest?.(".hodeknapp");
+    if (!k) return;
+    const s = k.querySelector(".navn");
+    s.style.setProperty("--skyv", "0px");
+    const r = s.getBoundingClientRect();
+    s.style.setProperty("--skyv", `${Math.round(r.left < 10 ? 10 - r.left : r.right > innerWidth - 10 ? innerWidth - 10 - r.right : 0)}px`);
+  });
+
+  // Inntoning når noe kommer til syne, og strekene i kalenderen tegnes ut.
+  const ser = new IntersectionObserver(treff => treff.forEach(t => { if (t.isIntersecting) { t.target.classList.add("inne"); ser.unobserve(t.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll("[data-vis], #slutt, #kalender").forEach(e => ser.observe(e));
+
+  // Snarveiene: kant når de står fast, og markering av seksjonen man er i.
+  const snarvei = document.getElementById("snarvei"), stripe = document.getElementById("droppstripe");
+  const lenker = [...snarvei.querySelectorAll("ul a")], deler = lenker.map(a => document.querySelector(a.getAttribute("href")));
+  const dropp = document.getElementById("dropp"), slutt = document.getElementById("slutt");
+  let forrige = -1;
+  const oppdater = () => {
+    const top = snarvei.getBoundingClientRect().top;
+    snarvei.classList.toggle("fast-oppe", top <= 0);
+    let aktiv = -1;
+    deler.forEach((d, i) => { if (d.getBoundingClientRect().top < innerHeight * .35) aktiv = i; });
+    lenker.forEach((a, i) => i === aktiv ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    // På mobil får ikke alle snarveiene plass. Den markerte rulles inn i raden, uten å flytte siden.
+    if (aktiv !== forrige && aktiv >= 0) {
+      const ul = lenker[aktiv].closest("ul"), li = lenker[aktiv].parentElement;
+      ul.scrollTo({ left: li.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2, behavior: "smooth" });
+    }
+    forrige = aktiv;
+    // Stripen vises når toppen er forbi, men ikke mens droppkortet selv er i bildet, og ikke helt nederst.
+    const d = dropp.getBoundingClientRect();
+    stripe.classList.toggle("vis", top <= 0 && !(d.top < innerHeight && d.bottom > 0) && slutt.getBoundingClientRect().top > innerHeight);
+  };
+  addEventListener("scroll", oppdater, { passive: true });
+  oppdater();
+}
+{
+  // OMTALENE. Fire står først. «Vis flere» viser resten. Filteret viser bare det som gjelder, og da står alle som passer.
+  const liste = document.getElementById("omtaleliste"), flere = document.getElementById("flereomtaler");
+  const filter = document.querySelectorAll(".omtalefilter [data-omtale]");
+  let valgt = "alle", alle = false;
+  const tegn = () => {
+    let n = 0;
+    liste.querySelectorAll(".omtale").forEach(o => {
+      const passer = valgt === "alle" || o.dataset.om === valgt;
+      o.hidden = !passer || (valgt === "alle" && !alle && n >= 4);
+      if (passer) n++;
+    });
+    flere.parentElement.hidden = valgt !== "alle" || alle;
+  };
+  filter.forEach(b => b.addEventListener("click", () => {
+    valgt = b.dataset.omtale;
+    filter.forEach(x => x.setAttribute("aria-pressed", x === b));
+    tegn();
+  }));
+  flere.addEventListener("click", () => { alle = true; tegn(); liste.querySelectorAll(".omtale")[4]?.querySelector(".omtaletekst").setAttribute("tabindex", "-1"); liste.querySelectorAll(".omtale")[4]?.querySelector(".omtaletekst").focus(); });
+}
+</script>
+<script src="lek.js"></script>
+</body>
+</html>

@@ -11,6 +11,16 @@ Arbeidsnavn for en felles nettbutikk for pluggplanter. Domene: `blomsterkollekti
 | [pluggbilder.md](pluggbilder.md) | Bestilling av pluggbilder til toppen på landingssiden: planter, tekst til bildeverktøyet og kontroll |
 | [import-scoop.md](import-scoop.md) | Regnestykke for import av Scoop: kostpris per plugg, hvor mye, salgspris, pakking, QR og importørrollen steg for steg |
 | [epost-kolster.md](epost-kolster.md) | Utkast til e-post på engelsk til Martin hos Kolster: sorter og brett, toll og opprinnelseserklæring, transport, levering, bilder |
+| [sidekart.md](sidekart.md) | Forslag 2026-12-20: adressene for bonde, dropp og det som kommer, hvorfor ikke kortlenker, og SEO og AEO per side |
+| [prismodell.md](prismodell.md) | Forslag 2026-12-20: hva som er gratis og hva som er Pro, pris per dropp, salg til butikker, MCP for bondens egen KI, plantedata fra de store aktørene, og underdomene eller eget domene |
+| [vurderinger.md](vurderinger.md) | Forslag 2026-12-20: omtaler og tilbakemeldinger etter et dropp, et kurs eller en hendelse, reglene, lovkravene og datamodellen |
+| [teknisk-plan.md](teknisk-plan.md) | Plan 2026-12-20: det som finnes i koden, rekkefølgen og datamodellene for alt som er tegnet i desember |
+| [api-og-mcp.md](api-og-mcp.md) | Plan 2026-12-20: API med personlige nøkler og MCP med OAuth, så Premium-bonden kan koble til sin egen KI |
+| [norden.md](norden.md) | Notat 2026-12-20: hva som finnes i Sverige, hva Norden betyr for betaling, navn og frakt, og hva vi bør bygge inn fra starten |
+| [kasse.md](kasse.md) | Bygget 2026-12-21: kassen, kvitteringen, bestillingene for bonden og kunden, og valgene som er tatt om betaling, frakt og vilkår |
+| [kart.md](kart.md) | Bygget 2026-12-21: kartet over bøndene på `/bonde`, postnummer til koordinater, filtrene og personvernet |
+| [innebygd.md](innebygd.md) | Forslag 2026-12-20: deler av bondens side (dropp, det som skjer, følg, omtaler) som widget på hennes egen nettside |
+| [folg-og-varsler.md](folg-og-varsler.md) | Forslag 2026-12-20: å følge en bonde eller en plante, nyhetsbrevet, samtykke og avmelding, e-postene som sendes, innstillingene og hva bonden ser |
 | [konsept.md](konsept.md) | Hva vi lager, for hvem, krav og åpne spørsmål |
 | [design.md](design.md) | Referanser, designrundene, hva som må bestemmes |
 | [referanser.md](referanser.md) | 30 nettsider å peke på: nordiske, lyse og rolige, pluss noen som selger det samme som oss. Galleri med skjermbilder i `design/referanser/` |
@@ -267,12 +277,203 @@ Runde 4, samme dag:
 - Fra Marte: usikker på hva som er best. Betaler hun allerede for Resend? Hun er logget inn, så jeg kan sette det opp. Hun vil ikke låses til noe. Med dropp blir det fort mer enn 100 e-poster på en dag. Er en Gmail gratis? Svar: hun betaler 20 dollar i måneden for Resend Pro og har gjort det siden mars, uten dagsgrense og med 50 000 e-poster i måneden. Resend faktureres bare månedlig, og hos oss er det én liten fil, så hun er ikke låst. En vanlig Gmail er gratis. Gjort: laget en nøkkel i Resend gjennom Chrome, som bare kan sende fra `blomsterkollektivet.no`. Resend krevde en kode sendt til kontoens e-postadresse, som Marte ga meg. Nøkkelen gikk fra siden til `.env` på tjeneren uten å bli skrevet ut, og den lokale kopien er slettet. Avsender er `Blomsterkollektivet <hei@blomsterkollektivet.no>`. Feil funnet og rettet: lenken i «glemt passord» for administrator pekte til localhost, fordi Medusa ikke kjente sin egen adresse utenfra. Nå settes `MEDUSA_BACKEND_URL` i Medusa. Prøvd på ekte, med Resends prøveadresse som mottaker: «glemt passord» for kunde og for administrator. Begge e-postene står som levert hos Resend, lenkene åpnet riktig side, nytt passord ble satt, og innlogging med det virket. Prøvebrukerne er slettet. Ikke prøvd: levering til en ekte innboks, og varslene til administrator og bønder. Åpent: hvem som leser `hei@`.
 - Fra Marte: forstår ikke, vil e-posten i Gmail være `hei@blomsterkollektivet.no`? Svar: Gmail-kontoen får sin egen adresse som slutter på `@gmail.com`, og den brukes bare til å logge inn. Kundene ser bare `hei@blomsterkollektivet.no`, både når de skriver og når de får svar. Vil hun at selve kontoen skal hete `hei@blomsterkollektivet.no`, er det Google Workspace, som koster penger.
 - Fra Marte: hva tenker jeg er best? Svar: en egen gratis Gmail-konto for butikken nå. Det koster ingenting, kundene ser ingen forskjell, og det kan byttes til en ekte postkasse senere ved å endre én regel i Cloudflare. Bytt til Google Workspace når to stykker svarer kunder hver dag og trenger å se hvem som har svart på hva. Ikke bestemt.
+- Fra Marte: `/dropp/scoop` er siden folk skal dele til, men bøndene skal markedsføre droppene sine selv, med en åpen profil som viser hva de dyrker, droppene og hendelsene. Hvordan bør adressene være, skal `/bonde` hete noe annet, og trengs en kortlenke som `/d/<id>`? Lag et skikkelig sidekart med SEO og AEO, og ta en designrunde på bondens side. Gjort: [sidekart.md](sidekart.md) med forslaget `/bonde/<bonde>` og `/bonde/<bonde>/dropp/<dropp>`, bondens innloggede sider flyttet til `/bondesider`, ingen kortlenke, og tabeller for strukturerte data og deling. Skissen `design/blaatrykk/bonde.html`, se [design.md](design.md), «Bondens side». Funnet: `robots.txt` stenger `/bonder/...` for søkemotorene, fordi `Disallow: /bonde` gjelder alt som begynner slik. Ikke rettet, og ingen adresser er flyttet. Venter på svar på tre spørsmål.
+- Fra Marte: `/bondesider` hørtes rart ut, kanskje «bakrommet» eller «admin». Svar: `/bakrommet`, og menyen heter «Bakrommet» i stedet for «Bondens sider». Ikke «admin», fordi det ordet allerede betyr Medusa-admin der hun godkjenner, i varslene og i notatene. Endret i [sidekart.md](sidekart.md). Ingenting er bygget.
+- Fra Marte: håpet på kortere lenker for å dele et dropp. Svar: droppet beholder adressen det har i dag, `/dropp/scoop` (34 tegn med domenet), i stedet for `/bonde/blomster-i-byen/dropp/scoop` (56). Bonden står i brødsmulene og i delingskortet i stedet. Ikke `/d/scoop`: det sparer bare fire tegn, og gir to adresser for samme side. Prisen er at et droppnavn må være ledig i hele butikken, som i dag. Kurs får samme form, `/kurs/<kurs>`. Endret i [sidekart.md](sidekart.md). Ingenting er bygget.
+- Fra Marte, rett etter: «Kan ha begge deler, men ha en shortcut inn.» Gjort i [sidekart.md](sidekart.md): droppet får den fulle adressen `/bonde/blomster-i-byen/dropp/scoop`, og snarveien `/d/scoop` (30 tegn med domenet) sender videre dit. Det er snarveien Del-knappen og QR-koden bruker. Den gamle `/dropp/scoop` sender også videre. Snarveien står fast om bonden bytter navn. Kurs går tilbake til `/bonde/<bonde>/kurs/<kurs>`, med snarvei når de bygges. Ingenting er bygget.
+- Fra Marte: mer bilder fra bonden, som gården, buketter og kurs, tidlig på siden som en fin bildeserie, og snarveier oppe til alt bonden har, som ser kule ut. Gjort i `design/blaatrykk/bonde.html`: høydepunkter rett under toppen, runde som på Instagram, til droppene, fem album, blomstene, sesongen og spørsmål. Ny del «Fra gården» med bildene i en stripe som ruller sidelengs. Albumene og bildene åpnes som en serie over hele skjermen. De fire tallene under toppen er tatt ut. Bildene er ti nye fra Unsplash, se `design/assets/KILDER.md`. Se [design.md](design.md), «Bondens side». Ikke bygget i butikken.
+- Fra Marte: ikke ha blåtrykk (likte resten), ha en kalender eller liste med det neste som skjer, åpningstider, tekst om gården og fakta om hva de tilbyr. Gjort i `design/blaatrykk/bonde.html`: alle de blå tegningene er tatt bort, også engen nederst. Toppen har i stedet et bilde til lagt inntil buen. Nye deler: «Hos Blomster i Byen» (seks tilbud med en lapp for det som gjelder nå), «Det som skjer» (det neste stort, og lista etter måned, med filter og kalenderfil), «Om gården» med tre avsnitt og «I korte trekk», og «Besøk gården» med åpent eller stengt nå og tidene per sted. «Kom innom» er erstattet av «Det som skjer». Strukturerte data (`LocalBusiness` med åpningstider, `Event`, `FAQPage`) lages av de samme listene. Se [design.md](design.md), «Bondens side», og [sidekart.md](sidekart.md). Ikke bygget i butikken.
+- Fra Marte: skikkelig god funksjon for å følge en bonde og følge en plante, gode innstillinger for kunden (skru av én bonde, si nei til nyhetsbrevet), valg om nyheter fra plattformen når man følger en bonde, og nyhetsbrev på forsiden. Tenk gjennom beste praksis. Alt på bondens side skal være deler bonden kan redigere, hun skal kunne velge hva som vises, og kanskje rekkefølgen. Svar i skjema: man kan følge med bare e-post. Listen er Blomsterkollektivets, og å bruke den til egen markedsføring skal kreve et abonnement. Bonden skriver ikke egne e-poster nå, bare faste e-poster om droppene («åpnet», «siste mulighet»). Toppen står først og følg og selger sist, alt imellom kan flyttes og skjules. En endring er ute når hun lagrer. Gjort: [folg-og-varsler.md](folg-og-varsler.md) med reglene (samtykke på forhånd, hvert ja for seg, bekreftelse på e-post, avmelding med ett trykk, høyst én e-post om dagen per bonde), modellen, e-postene og innstillingene. Skisser: Følg på `bonde.html` (boksen med tre valg og tom boks for nyhetsbrevet, og «Følger» med meny når man er logget inn), `konto-varsler.html` (innstillingene, også fra en e-post uten innlogging), `folg.html` (følge skabiosa eller én sort, og de fem e-postene), og `bakrommet-siden.html` (redigeringen, med forhåndsvisning som endrer seg mens hun skriver). Se [design.md](design.md), «Følge og varsler» og «Siden din i Bakrommet». De to siste skissene er laget av hjelpeagenter mot en avtalt beskrivelse, og sett gjennom i nettleseren etterpå. Ikke bygget i butikken.
+- Fra Marte: må man bekrefte at man vil følge? Hun tenker nei. Svar: nei. Loven krever det ikke, bare at samtykket kan vises. Risikoen er at noen skriver inn andres adresse, og skrivefeil. Gjort i stedet: hun følger med en gang og får en velkomst-e-post med «Var det ikke deg? Meld av med ett trykk». Endret i [folg-og-varsler.md](folg-og-varsler.md), `bonde.html` og `folg.html` (boksen sier «Du følger …», og første e-post er velkomsten), og bekreftelsessiden er tatt ut av [sidekart.md](sidekart.md).
+- Fra Marte: er datamodellen for følging og e-postlister god, og hvordan sendes e-post når noen faktisk lytter? Svar: første utgave var for tynn. Den hadde hvem som følger hva, men ikke hva som er sendt. Andre utgave i [folg-og-varsler.md](folg-og-varsler.md), «Datamodell» og «Slik blir en hendelse til e-post»: utsending (unik per hendelse) og mottaker (unik per abonnent og utsending), nyhetsbrevet som en vanlig følging, og en jobb som sender med grensene. Funnet: et dropp åpnes bare ved at noen setter status `apent`, `apner_at` gjør ingenting av seg selv, og det finnes ingen jobber. E-posttjenesten sender bare emne og HTML, så avmeldingslenken i toppen av e-posten må legges til. Ingenting er bygget.
+- Fra Marte: varslene må ha en arkitektur så de bare virker, avmelding med ett trykk er viktig, og man skal kunne melde seg av detaljert (e-posttypen, bonden, alt) så vi ikke mister kunden. Gjort i [folg-og-varsler.md](folg-og-varsler.md): «Så det bare virker» (ti regler, blant annet en nattlig jobb som fanger hendelser som gikk tapt, valgene sjekket når e-posten sendes, en avmeldingsnøkkel per e-post som virker for alltid, og en side i admin med utsendingene), og «Avmeldingen, så vi ikke mister kunden». Ett trykk melder av alt fra den bonden, fordi det er det hun forventer. Siden etterpå gir valgene. Skisse: `design/blaatrykk/varsler-av.html`, og «Ta en pause» i `konto-varsler.html`, laget av en hjelpeagent.
+- Fra Marte, om bondens side: ingen Blomsterkollektivet-logo og ingen brødsmuler, «Blomsterbonde i Stavanger» bør stå et annet sted og være en tittel hun velger selv (hun er urban blomsterbonde), sammen med stedet i profilen. Bør hun kunne velge farger og skrift, og maler for toppen? «Ta kontakt» bør være en egen del hun kan slå av. Gjort i `bonde.html`: plattformens topp og brødsmulene er borte, tittel og sted står under navnet, «Ta kontakt» er en egen del med skjema, og kollektivet står i én linje nederst. Svar: ja til farger og skrift og til maler for toppen, men faste valg. Fem fargetema, fire skriftpar og tre oppsett for toppen (Bue, Bredt bilde, Logo). Redigeringen (`bakrommet-siden.html`) har fått Utseende, Oppsett, Tittel og Sted, og Ta kontakt, laget av en hjelpeagent mot en kontrakt. Se [design.md](design.md), «Bondens side» og «Siden din i Bakrommet». `BreadcrumbList` er tatt ut av de strukturerte dataene. Ikke bygget i butikken.
+- Fra Marte: prismodell. Hva er gratis og hva er Pro? Betalt per dropp, eller billigere per dropp med abonnement? Årsabonnement fordi bøndene er sesongbaserte? Skal det å endre profilen være Pro? Salg til blomsterbutikker, eller går de bare direkte? API og MCP så bonden kan koble til sin egen KI, er det komplisert? Plantedata hentet automatisk fra de store aktørene. Skal Pro få `blomsteribyen.blomsterkollektivet.no`? Svar i [prismodell.md](prismodell.md): det som gjør bonden synlig og aktiv er gratis, også å endre profilen. Betalt der salget går gjennom butikken (200 kr og 4 % per dropp, 3 % med Pro). Pro 1 490 kr per år med egne e-poster til følgerne, statistikk, eget domene, MCP og API, og stilker til butikker. Ingen andel av salg til butikker. MCP er middels komplisert, og innloggingen er den største biten. Plantedata gjennom avtaler, ikke ved å hente fra nettsidene. Ikke underdomene, men eget domene som Pro. Alt er forslag.
+- Fra Marte: er det vanskelig å vise én bonde på et eget domene, og å bygge det? Svar i [prismodell.md](prismodell.md), «Eget domene: hvor vanskelig»: at domenet sender videre til siden er enkelt og trenger ingen kode, bare en veiledning. At siden vises på hennes domene er middels: Cloudflare for SaaS (100 domener gratis, så 0,10 dollar per domene i måneden), et felt med status i Bakrommet, og at butikken ser domenet og viser siden hennes, mens dropp, kasse og innlogging blir på blomsterkollektivet.no. Funnet: brannmuren slipper bare inn Cloudflare, så egne domener må gå gjennom Cloudflare. Hvilket sertifikat Caddy må vise, og om domenet uten `www` går, må sjekkes. Ikke bygget.
+- Fra Marte: la eget domene ligge som en idé, og endre det om Cloudflare kompliserer. Gjort: merket «idé, lagt til side» i [prismodell.md](prismodell.md).
+- Fra Marte: har vi en side som selger konseptet til blomsterbøndene? Og en forespørsel der kunden velger hvilke bønder hun sender til, med filter på farger, blomster, anledning, produkter og sted. Gjort: `for-bonder.html` (`/for-bonder`), se [design.md](design.md), «Siden for bønder». Invitasjonen nederst på forsiden peker dit. Forespørselen tegnes i `foresporsel.html` av hjelpeagenten.
+- Fra Marte: hva koster det i dag å ha en nettside? Svar i [prismodell.md](prismodell.md), «Hva det koster i dag å ha en nettside», med listepriser og kilder. En liten gård betaler rundt 2 500 kr i året for Wix eller Squarespace med domene, rundt 4 000 kr med nyhetsbrev, og rundt 3 500 kr i året pluss 2 % for Shopify med Vipps. Pro til 1 490 kr er under det. Siden for bønder har fått en tabell som sammenligner.
+- Fra Marte: bonden skal kunne velge en palett med egen fargevelger, med ferdige forslag, også en rosa, en hvit og en beige. Et forslag fyller ut feltene. Gjort i `bakrommet-siden.html` og `bonde.css`: fem felt (bakgrunn, kort og felt, overskrifter, knapper, tekst), åtte forslag, og en sjekk som sier fra når noe blir vanskelig å lese og holder «Lagre» av til det er rettet. Se [design.md](design.md), «Siden din i Bakrommet».
+- Fra Marte: noen ting skal være lukket til Pro, for eksempel egne farger og noen deler av siden, med et merke «Pro» og en boks om å oppgradere. Hva som er Pro, bestemmes senere. Betaling for kurs tas senere. Antallet følgere står bare i Bakrommet. Vi henger oss ikke opp i fargene bøndene velger. Gjort i `bakrommet-siden.html`: merket, låsen på egne farger og på Sesongen (et eksempel), linjen «Du har Gratis» og boksen «Oppgrader til Pro». Fargesjekken er bare et hint, og Lagre er aldri av. Se [prismodell.md](prismodell.md).
+- Fra Marte: vurderinger etter en handel, et kurs eller en hendelse. Kunden får en e-post, vurderer hver sort, bonden, kurset eller hendelsen med stjerner, tekst og bilder, og velger om det skal deles, bare gå til bonden, eller begge. Omtalene vises på bonden, merket med hva de gjelder. Svar i [vurderinger.md](vurderinger.md). Martes valg: to spørsmål etter et dropp (når pakken kom, og når sorten blomstrer), bonden kan ikke skjule omtaler, men svare og melde dem, fornavn og sted, gratis for alle. Gjort: «Hva kundene sier» i `bonde.html` og i listen i Bakrommet. Skjemaet, e-postene og innboksen til bonden tegnes av hjelpeagenten.
+- Fra Marte: noen bønder har egne nettsider. Kan de hente ut deler, som booking og det de selger, og vise dem der? Svar i [innebygd.md](innebygd.md): ja. Start med en ramme (iframe) fra en egen adresse, med kassen i en ny fane hos oss. Gratis med en linje om kollektivet, og uten linjen med Pro. Ikke tegnet.
+- Fra Marte: priser per kurs og hendelse på siden for bønder, for Gratis og Pro. Vurderinger bare fra verifiserte kunder som har betalt, og mange betaler med Vipps. Vet vi at betaling til bondens egen Vipps er mulig? Fjern lesbarhetssjekken helt. Hva betyr spørsmålet om widgets? Planlegg teknisk alt vi har snakket om, også API og MCP, som en tredje plan. Navnene: Gratis, Pro og Premium. Gjort:
+  - Prisene i `for-bonder.html` har tre kort og en tabell per salg. Påmelding er gratis, og betalt plass koster 4, 3 eller 2 %, det samme som dropp uten avgiften.
+  - Vurderinger krever en betalt ordre. Vipps gir e-post og telefon med profildeling, se [vurderinger.md](vurderinger.md).
+  - Vipps per bonde er dokumentert, men ikke prøvd. Det krever partneravtale og tillatelse til forskudd, se [teknisk-plan.md](teknisk-plan.md).
+  - Lesbarhetssjekken er fjernet fra `bakrommet-siden.html`.
+  - Rekkefølgen for widgets står i [innebygd.md](innebygd.md).
+  - Planene står i [teknisk-plan.md](teknisk-plan.md) og [api-og-mcp.md](api-og-mcp.md).
+  - Premium (3 490 kr, 2 %) har API og MCP, se [prismodell.md](prismodell.md).
+- Fra Marte: 3 490 kr for Premium er greit. Gir Premium oss bare 2 % i stedet for 4 %? Vipps tar vi etterpå. Ordre og pakkeliste må med i API-et, planlegg det nå. Er Stripe eller noe annet lettere, så hver bonde har sin egen konto og salget er adskilt? Gjort:
+  - Svar på andelen og regnestykket i [prismodell.md](prismodell.md).
+  - Ordre og pakkeliste i [api-og-mcp.md](api-og-mcp.md): kobling `dropp-ordre`, lesing med CSV, pakket og sendt med bekreftelse, og regler for personvern.
+  - Vipps, Stripe Connect og Dintero sammenlignet i [betaling.md](betaling.md). Stripe Connect er lettest: andelen trekkes av seg selv, Vipps er med (forhåndsversjon), og Medusa har Stripe fra før.
+- Fra Marte: Dintero har betaling ved oppmøte, perfekt for marked? Svar i [betaling.md](betaling.md): ja, det kan passe. Kunden betaler med Vipps på sin egen telefon via QR uten terminal, eller med kort på en leid terminal, og salget går til riktig bonde. Men produktet er i en tidlig fase med pilotkunder, prisene er ikke oppgitt, og vi har lovet 0 kr på markedet. Gevinsten er én oversikt og «Følg» på kvitteringen. Spør Dintero om pris på nett og marked samtidig.
+- Fra Marte: det kule er å kunne gå ut i flere land, og Sverige har mye mer blomsteraktivitet, med dropp på nettsider som ikke passer. Tenk nordisk. Svar i [norden.md](norden.md):
+  - Betalingen må ha Swish og MobilePay. Stripe og Dintero har det, Vipps direkte har det ikke.
+  - Planter over grensen krever sertifikat, så dropp blir per land på en felles plattform.
+  - «Dropp» betyr trolig intravenøs væske på svensk.
+  - Bygg inn land, valuta, en tekstliste og plantenavn per språk fra starten.
+  - Funnet i Sverige: Snittblomsfolk, Fearless Flower Farmers og Den goda floran.
+- Fra Marte: fikk ikke kjøpe .se fordi hun ikke er svensk statsborger. Svar: .se krever bare et ID-nummer fra et offentlig register, også utenlandsk, og Domeneshop er godkjent for .se. Hun kjøpte .se og .dk med sitt eget fødselsnummer. Notert i [norden.md](norden.md): flytt til selskapet senere, og slå på automatisk fornyelse.
+- Fra Marte: skal vi legge inn språkstøtte først som sist, før vi får innhold? Svar i [teknisk-plan.md](teknisk-plan.md), fase 1b: ja, for det som er felles. Det gjelder butikken, e-postene og plantebiblioteket, der `norsk_navn` blir `navn` og merkes `.translatable()` i Medusas oversettelsesmodul. Bondens innhold oversettes ikke. Norsk er eneste språk til vi åpner i Sverige.
+- Fra Marte: vi har ikke «legg ut selvplukk», «annonser blomster», «annonser kurs», «arranger åpen hage», «buketter for salg» og lignende. Det bør vises for bonden, tydelig merket «kommer». Gjort i `bakrommet-siden.html` av hjelpeagenten: blokken «Mer du kan tilby» under listen med fem kort merket «Kommer», med «Jeg vil ha dette» så vi ser hva bøndene vil ha først. «Påmelding her» i en ny hendelse og «Bestilling på siden din» i tilbudene er merket «Kommer» der de hører hjemme. Se [design.md](design.md), «Siden din i Bakrommet». Ikke bygget i butikken.
 
 ### 2026-12-21
-
 - Fra Marte: hva om hun skal ha `hei@blomsterkollektivet.dk` og `.se` også? Svar: anbefalingen står. Én Gmail-innboks kan ta imot og svare for alle tre adressene: Cloudflare sender hver av dem videre, og Gmail svarer fra den adressen kunden skrev til. Hvert domene må ligge i Cloudflare og bekreftes i Resend. Resend Pro har plass til ti domener og gratisnivået tre, så med tre land bør hun bli på Pro. Butikken sender i dag fra én avsender, så egne avsendere per land er kode som ikke finnes. Sett utenfra i dag: `.se` ble registrert 2026-12-20, men ingen av de to domenene har navnetjenere ennå.
 - Fra Marte: bør hun da lage `blomsterkollektivet@gmail.com`? Svar: ja, eller noe i nærheten hvis navnet er opptatt. Kundene ser aldri den adressen, så navnet betyr lite. Hun lager kontoen selv og sender meg adressen.
 - Fra Marte: et skjermbilde av Google-kontoen, som viser «Marte» og en adresse som slutter på `@id.gle`. Hun forstår ikke hva det er. Svar: det er en Google-konto uten Gmail. Adressen er bare Googles navn på kontoen, ikke en innboks (kilde: et svar i Googles brukerforum, ikke Googles egen hjelpeside). Lest i Chrome uten å endre noe: hun står på siden «Bekreft kontoen din» i løpet som legger Gmail til kontoen. Det som gjenstår der, er å bekrefte med telefonnummer.
 - Fra Marte: kan jeg ordne det? Hun sendte mobilnummeret sitt. Gjort: fylt inn nummeret i Googles skjema og bedt om SMS. Google avviste det: «Dette telefonnummeret har blitt brukt til bekreftelse for mange ganger.» Ingen kode ble sendt, og kontoen har fortsatt ikke Gmail. Jeg prøvde ikke på nytt. Veier videre: Fjolas nummer, eller la `hei@` gå til Martes egen Gmail inntil videre.
 - Fra Marte: kan vi prøve i morgen? Svar: ja. Der vi slapp: butikken ligger på `blomsterkollektivet.no`, og e-post ut virker. Innboksen for `hei@` er ikke flyttet, så e-post dit går fortsatt til samme innboks som før. Først i morgen: prøve Google-bekreftelsen på nytt, med Martes nummer eller Fjolas. Deretter Cloudflare og «Send e-post som» i Gmail.
 - Fra Marte: kanskje vi setter opp `hei@blomsterkollektivet.no` i Gmail med en gang. Rett etter: eller ikke, hun burde kanskje laget Gmail som privatperson og ikke som bedrift. Gjort: jeg hadde åpnet siden for mottakere i Cloudflare, og lukket den igjen uten å endre noe. Svar: ja, en konto laget «til personlig bruk» får Gmail-adresse med en gang. Men avvisningen gjaldt telefonnummeret, så en ny konto kan møte samme sperre. Ikke prøvd.
+Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kopi av databasen (`blomsterkollektivet_dropp`) og egne porter (backend 9100, butikk 8100). Martes eget oppsett på 8000/9000 er ikke rørt. Ingenting er committet eller lagt ut.
+
+- Fra Marte: bygg alt som er planlagt for bøndene, og internasjonalisering (norsk, svensk, dansk, engelsk). Hun vil ikke bli spurt underveis: valg med liten risiko tas av agenten og skrives her. Valg tatt:
+  - **Språket velges ikke i adressen.** Det kommer fra en informasjonskapsel (`sprak`), ellers fra domenet (.se gir svensk, .dk dansk, ellers norsk). Engelsk velges i språkvelgeren nederst og har ingen egne sider for søkemotorer. Språket lagres på kundekontoen når hun er logget inn.
+  - **Hva som oversettes:** butikkens tekster (next-intl, `apps/storefront/src/i18n`), e-poster og feilmeldinger fra backend (`apps/backend/src/lib/tekster`), og plantebiblioteket (Medusas oversettelsesmodul, `norsk_navn` er nå `navn`). Bondens egen tekst oversettes ikke. E-post til bonden går på bondens språk (`bonde.sprak`).
+  - **Svensk, dansk og engelsk er oversatt av agenten** og må leses av noen som har det som morsmål før lansering. Ordlisten står i `apps/storefront/src/i18n/ORDLISTE.md` (dropp heter «drop» på svensk og dansk, fordi «dropp» er intravenøs væske).
+  - **Startmalens sider** (`/ucp`, `/buy`, `/.well-known/ucp` og resten) gir 404. Koden ligger i `apps/storefront/src/app/_startmal/` til kassen kan bruke den.
+  - **Adressene:** bondens side er `/bonde/<bonde>`, listen er `/bonde`, og `/bonder/...` sendes dit (301).
+- Fra Marte: «Bakrommet» bør hete «admin». Gjort: bondens innloggede del er `/admin` på alle språk, og `/bakrommet` sendes dit (301). Martes egen Medusa-admin kalles «Medusa-admin» i dokumentene. Skissene beholder filnavnene `bakrommet-*.html`.
+- **Testkontoer** finnes bare i kopien av databasen: en Medusa-admin (`admin@test.local`) og en testbonde, «Testgården» i Stavanger (`bonde-test@test.local`, adresse `testgarden`). Ingen ekte personer er lagt inn.
+- **Bondens side, backend:**
+  - **Lagring:** innholdet ligger som JSON per del i modellen `bondeside`. Hendelser og gårdsbilder har egne modeller. Utkastet til forhåndsvisningen lagres i backend.
+  - **Regler:** toppen står først og «Følg» og «Selger» sist. Toppen, omtalene, «Følg» og «Selger» kan ikke skjules, og fargene må være fargekoder.
+  - **Ta kontakt:** skjemaet har en felle mot roboter, høyst fem meldinger i timen fra samme sted, og svar går rett til kunden. Bonden må ha e-post i profilen.
+  - **Profilen:** postnummer, organisasjonsnummer og telefon sjekkes etter landet til bonden (Norge, Sverige, Danmark).
+- **Tilbudene på bondens side har faste typer:** pluggplanter, buketter, kurs, selvplukk, marked, åpen hage, bryllup og fest, og gårdsbutikk. Alle åtte står alltid i lista, og bonden slår dem av og på og skriver sin egen tekst. Fritekst kan ikke filtreres, og filteret trengs til kartet under. Typene som er på, lagres også som en liste på bonden.
+- **Nivåene, valg tatt:**
+  - Sesongen er Pro-delen, som i skissen.
+  - «Prøv Pro gratis ut sesongen» virker uten betaling, til 31. oktober, og bare én gang per bonde. Betaling for abonnement er ikke valgt.
+  - Marte setter nivået for en bonde i Medusa-admin.
+- Fra Marte: vi har ingen side med alle bønder på et kart. Det er kult når vi går ut i flere land. Bonden registrerer en profil for å dukke opp, og det skal være filter som selvplukk, kurs og plantesalg. Svar: ikke planlagt før nå. `/bonde` er en enkel liste, og forespørselen har et filter, men ikke noe kart. Lagt inn som bolk 7: plan og skisse (`design/blaatrykk/bonder.html`, [kart.md](kart.md)), postnummer til koordinater, og `/bonde` med kart, filter og liste. Profilen finnes allerede: en godkjent bonde på Gratis har side uten å selge noe.
+- Fra Marte: legg inn PostHog for sporing og Google Search Console, senere. Notert som oppgave:
+  - PostHog i EU, enten med samtykke til informasjonskapsler (norske regler krever det for analyse) eller uten informasjonskapsler.
+  - Search Console: domenene verifiseres med DNS hos Cloudflare, og sitemapen meldes inn for .no, .se og .dk.
+  - Begge trenger Martes kontoer.
+- **Valg tatt underveis i natt** (agenten, Marte sov):
+  - **Kartet over bøndene (bolk 7):** `/bonde` har liste, filter og kart. Kartet bruker MapLibre med kartbilder fra OpenFreeMap, som er gratis og uten nøkkel, men uten garanti. Postnumre gir punkter: Kartverket for Norge, GeoNames for Sverige og Danmark. Nålen står midt i postnummeret, eller midt i kommunen hvis postnummeret har under 50 adresser. Den står på adressen bare når bonden har valgt «Hele adressen». Filtrene på tilbud krever at bonden har alle de valgte. Se [kart.md](kart.md).
+  - **Nivåene:** Pro-delen er Sesongen, som i skissen. Uten Pro vises egne farger som nærmeste fargeforslag, og fargene slettes ikke. Marte setter nivå og prøvetid i Medusa-admin, under Bønder.
+  - **Følge og varsler:** bygget etter [folg-og-varsler.md](folg-og-varsler.md).
+    - En avmeldingslenke virker bare første gang, så et valg hun tar etterpå blir stående om lenken åpnes igjen.
+    - Melder Resend at en adresse ikke finnes, eller at e-posten er merket som søppel, sperres adressen. Det krever at webhooken settes opp i Resend, se [drift.md](drift.md).
+    - Tekstene bruker gårdsnavnet, ikke bondens fornavn eller «hun».
+  - **Påmelding:**
+    - Påmelding til kurs, selvplukk og åpen hage er gratis.
+    - Er det fullt, sier siden fra. Det finnes ingen venteliste.
+    - Flytter eller sletter bonden en hendelse, får de påmeldte e-post.
+  - **Forespørsel:**
+    - Kunden velger opptil fem bønder.
+    - Bonden svarer fra sin egen e-post, siden svaradressen er kundens.
+    - Hva bonden tar av oppdrag, velger hun under Profil.
+    - Kunden kan ikke legge ved bilder, fordi bilder sendt rett til bøndene ville trengt kontroll som ikke finnes.
+  - **Widgets** (`/innebygd/<bonde>/dropp|skjer|folg`):
+    - Bare disse sidene kan vises i en ramme på andre nettsteder.
+    - Widgeten bruker temaet fra bondens side.
+    - Linjen «Gjennom Blomsterkollektivet» forsvinner med Pro.
+    - Kalenderfilen ligger på `/bonde/<bonde>/kalender.ics`.
+  - **Kassen:** se [kasse.md](kasse.md).
+    - Ett frakttillegg per dropp.
+    - Betalingen kan byttes ut, og lokalt er den en testbetaling som er tydelig merket. Testbetalingen virker bare med `BETALING_MANUELL=1`, og den skal aldri settes i drift.
+    - Uten en ekte betaling er knappen sperret.
+    - Medusas egen rute for å fullføre en handlekurv avviser brett.
+    - Vilkårene er bare de punktene butikken faktisk gjør. Juridisk tekst mangler.
+  - **Endre dropp etter at det er lagt ut:**
+    - Teksten og bildet kan endres når som helst, og fristen kan bare flyttes senere.
+    - Bonden kan legge til sorter. Lageret kan økes, eller senkes ned til det som er bestilt.
+    - Prisen kan bare endres mens droppet er lukket, og bare for sorter ingen har bestilt eller har på brettet.
+    - «Avslutt salget» setter droppet til pakkes.
+    - Marte kan be om endringer på en søknad eller et sortsforslag, og bonden kan trekke det eller rette det.
+  - **Arter og serier** rettes i Medusa-admin, med oversettelser i et eget felt ved siden av norsk. Medusas egen oversettelsesside åpner på norsk og ville skrevet over den norske teksten, så norsk kan ikke «oversettes» der.
+  - **API for Premium** (`/bondeapi/v1`):
+    - Nøklene vises én gang og lagres bare som hash.
+    - Grensen er 60 kall i minuttet.
+    - Hendelser som legges inn fra API-et, varsler ikke følgerne før bonden bekrefter.
+    - Går bonden ned fra Premium, slutter nøklene å virke med en gang.
+  - **Ordet «drop»:** svensk, dansk og engelsk bruker «drop» etter ordlisten. Noen tekster sa «dropp» og er rettet.
+  - **Bondens toppmeny:** på mobil er den en «Meny»-knapp. Butikkens toppmeny har fått «Bønder».
+  - **Mangler, som Marte må ta:** personvernerklæring og vilkår, så lenkene kan legges inn i følg-skjemaet, widgeten og kassen. Valg av betaling. Webhooken i Resend.
+- **Sidene som sto igjen:** `/for-bonder` (etter skissen), `/dropp` (alle åpne og kommende dropp), delingsbilder for bondens side og droppene, og `noindex` på bondesider uten eget innhold. Kurssider, selvplukk og dropp under `/bonde/<bonde>/dropp/<dropp>` er ikke bygget, fordi de verken har skisse eller beskrivelse.
+- **Gjennomgang av hele diffen,** med fire uavhengige gjennomganger: sikkerhet, penger og ordre, varsler og jobber, og butikken og språkene. Alt som ble funnet, er rettet og prøvd:
+  - **Kontoer og varsler:** en konto ble koblet til følgingene for samme adresse uten at adressen var bevist. Den kunne da se og endre det en annen følger, og oppheve en sperre. Nå kobles kontoen bare etter innlogging med Google, eller når hun trykker på en lenke sendt til adressen.
+  - **Avmelding:** ett trykk melder av fra e-postprogrammet (POST). Lenken i nettleseren viser en knapp, slik at programmer som sjekker lenker i e-post, ikke melder folk av.
+  - **Å følge igjen:** følger noen igjen etter å ha meldt seg av, uten å være logget inn, sendes velkomsten med «Var det ikke deg?».
+  - **Nattjobben for varsler:** den sender ikke lenger e-post om hendelser fra API-et som bonden ikke har bekreftet. Den sender heller ikke «X er åpent» for dropp som åpnet før i dag (nytt felt `apnet_at`), og ingen e-post om en hendelse som har vært.
+  - **«Tre dager igjen»:** e-posten går ikke til dem som har bestilt.
+  - **Sperrede adresser:** de får heller ikke invitasjoner til å vurdere.
+  - **Åpen omdirigering i `/sprak` og innloggingen:** en lenke kunne sende kunden til et annet nettsted. Rettet.
+  - **Grensene per avsender:** de kunne omgås med en header. Backend stoler nå bare på adressen butikken sender med en felles hemmelighet (`BUTIKK_INTERN_NOKKEL`), se [drift.md](drift.md).
+  - **Bilder:** opplastede bilder lagres uten EXIF, altså uten GPS-posisjon.
+  - **Telefonen:** den sendes ikke ut når bonden har skrudd av «vis telefon».
+  - **Låser:** Medusa hopper over låser i en arbeidsflyt som kjøres inne i en annen. Låsene på «pakket», «sendt», fraktmåten og kassen gjelder nå uansett. To trykk på «Sendt» samtidig gir én forsendelse og én e-post.
+  - **Småfeil:** «hun/hon/she» om bonden i kassen og vurderingene, svensk «dropp» der ordlisten sier «drop», «Bakrommet» i feilmeldingene fra API-et, land og valuta i de strukturerte dataene, og mellomlagringen av kalenderen.
+- **Sjekker til slutt (2026-12-21):**
+  - `tsc` er grønn i backend, butikken og `apps/mcp`.
+  - `pnpm run lint` er grønn i backend, og 16 av 16 enhetstester passerer.
+  - I butikken feiler lint bare i filer fra startmalen som ikke er endret.
+- **Testpassordet:** agentene skrev ut passordet til testbonden i sine egne logger tre ganger. Kontoen finnes bare i kopien, og passordet er byttet.
+- Marte ba om en startside for bondens admin: det som er viktig, salgstall, hvor mye som er ute, og henvendelser.
+  - `/admin` er nå «Oversikt», og droppene ligger på `/admin/dropp`. Gamle lenker til droppene er flyttet. E-posten om en ny bestilling går rett til bestillingene i droppet.
+  - Oversikten viser:
+    - **Gjør nå:** å pakke og å sende per dropp, nye forespørsler, uleste omtaler, søknader som skal rettes, og det som mangler i profilen.
+    - **Tall:** solgt i år, siste 30 dager mot de 30 før, bestillinger og følgere.
+    - **Ute nå:** solgt av totalt, plugger igjen og sortene med færrest igjen.
+    - **Salg per måned** for de siste 12 månedene.
+    - **Det som skjer**, med én rad per hendelse.
+    - **Henvendelser:** forespørsler og omtaler.
+  - Dataene kommer fra `GET /store/bonde/oversikt`, uten personopplysninger om kundene.
+  - Valg: egne salgstall vises på alle nivåer, fordi bonden trenger dem for å drive. Pro-funksjonen «Hvem som besøker siden, og hva som selger» (besøk og analyse per sort over tid) er fortsatt Pro og «Kommer».
+  - Valg: «Solgt» er det kundene har betalt, med frakt og mva, og før andelen til Blomsterkollektivet. Utbetaling vises ikke før betaling er valgt.
+
+### 2026-12-22
+
+- Fra Marte: blomsterbutikker skal kunne koble Blomsterkollektivet til sin egen KI-agent og bestille gjennom den, for eksempel «(farge) (blomst) til uke (uke) i Rogaland».
+  - Henvendelsen legges ut som et åpent oppdrag, eller sendes til bønder som passer. Det skal være en åpen markedsplass for bryllup, eventer, buketter til bedrifter og lokale blomster til butikker.
+  - Marte er usikker på hvordan markedsplassen skal fungere.
+  - Skrev [oppdrag.md](oppdrag.md): oppdrag med faste felt, sendt direkte eller åpent; bøndene svarer med tilbud i innboksen; kjøperen tar ett eller deler på flere; bonden fakturerer selv. Kjøperens agent kan finne og forhandle, men ikke binde kjøperen alene.
+  - Rekkefølgen: innboksen først, så mine blomster og ukelisten, så åpne oppdrag, så kjøperkontoer og MCP for kjøperen. Spørsmålene til Marte står der. Ikke bygget.
+- Fra Marte: alle med konto skal kunne legge ut forespørsler. Bedrifter må nok godkjennes før de kan handle, og få stempelet «Verifisert». Skal de kunne få faktura?
+  - Skrevet inn i [oppdrag.md](oppdrag.md), under «Bestemt av Marte».
+  - Forslag til verifisering: organisasjonsnummeret sjekkes automatisk mot Enhetsregisteret (åpent API), og Marte godkjenner i Medusa-admin. Stempelet er ingen kredittsjekk.
+  - Faktura: for oppdrag og stilker fakturerer bonden selv og velger om hun gir faktura. For dropp krever det en betalingsløsning med faktura for bedrifter. Dintero har det gjennom Two og Walley, men pengene er ikke garantert før Two har fått betalt.
+- Fra Marte: «Bygg innboksen ja». Bonden skal holde dialogen med kundene i appen, også om bestillinger, så all kontekst ligger på ett sted.
+  - Valg, med det jeg anbefalte, siden spørsmålene ble avbrutt og Marte sa «bygg»:
+    - **Hva som starter en samtale:** bestillinger, forespørsler (én per bonde), påmeldinger med melding, kontaktskjemaet og meldinger til bonden i omtaler.
+    - **Kunden kommer inn** med en hemmelig lenke i e-posten, uten konto, eller under «Meldinger» på Min side. En samtale kobles til en konto bare når kunden var innlogget da den ble laget, aldri fordi e-postadressen er den samme.
+    - **Svar på selve e-posten** kommer ikke frem i første runde. E-posten har «Svar her» og sier det tydelig. Kontaktskjemaet bruker ikke lenger kundens adresse som svaradresse.
+    - **E-postvarsler:** høyst én e-post per samtale hvert kvarter, på mottakerens språk.
+    - **Marte** ser bare samtaler som er meldt inn.
+    - **Sletting:** samtaler slettes 13 måneder etter siste melding.
+    - **Forespørsler** flyttes inn i innboksen. «Forespørsler» i menyen blir «Innboks», og `/admin/foresporsler` sender dit.
+    - **Systemlinjer:** når en bestilling er pakket eller sendt, kommer det en linje i samtalen.
+    - **Ikke nå:** vedlegg, svar på e-post, «Skriv til alle påmeldte», innboksen i API-et og MCP, og sanntid. Samtalen henter nye meldinger hvert 20. sekund.
+- Fra Marte: hun er usikker på hvor ideer skal stå. Blomsterabonnement er en ting. Det samme er et stempelkort, der for eksempel selvplukk nummer X, plugg nummer Y eller bukett nummer Z er gratis. Det gir kunden en grunn til å handle gjennom plattformen.
+  - Laget [ideer.md](ideer.md) som idébank, med en tabell og en lenke til `oppdrag.md`. Begge ideene står der med et forslag og spørsmål. Ikke bygget.
+- **Innboksen er bygget og bevist.**
+  - **Hva som finnes:** `/admin/innboks` for bonden, `/samtale/<nokkel>` og `/konto/meldinger` for kunden, «Innmeldte samtaler» i Medusa-admin, og «Skriv til …» på kvitteringen, bestillingen, påmeldingen og pakkelisten.
+  - **Etter to gjennomganger** (riktighet og sikkerhet) ble disse feilene rettet:
+    - bonden fikk e-post om den samme første meldingen to ganger;
+    - eldre forespørsler hadde ingen samtale;
+    - kunden så sin egen telefon og e-post i konteksten via lenken, som kan deles videre;
+    - bonden kunne åpne igjen en samtale Marte hadde lukket;
+    - bonden kunne se at kunden hadde meldt henne inn;
+    - kvitteringen fra kontaktskjemaet tok med tekst avsenderen hadde skrevet selv;
+    - grensene kunne omgås med IPv6;
+    - tallene for uleste var ulike.
+- Fra Marte (#braindump, for senere): bukettbestilling som hos Morgenlevering, men med henting på gården. Bøndene legger ut datoer som er åpne for bestillinger, og kunden ser hvem som selger lokale blomster.
+  - Leste Morgenlevering: kunden velger område og dag, bestiller dagen før og får levert neste morgen. Hver bukett viser hvem som har laget den, og blomstene har 5 dagers holdbarhetsgaranti.
+  - Lagt inn i [ideer.md](ideer.md) som «Bukettdager», med forslag og spørsmål. Ikke bygget.
+- Fra Marte: hvor vanskelig er det å koble bondens kalender til, så hun får opp bestillinger og hendelser?
+  - Svar i [ideer.md](ideer.md), «Bondens egen kalender». Nivå 1 er en privat kalenderlenke (lite, bygger på `kalender.ts`, bare lesing). Nivå 2 er å skrive i Google- eller Microsoft-kalenderen hennes (middels til stort, og Google krever godkjenning av appen). Nivå 3 er å lese kalenderen hennes, og det frarådes.
+  - Forslag: start med nivå 1, uten kundenavn i lenken. Ikke bygget.
+- Fra Marte: kalenderen (nivå 1) blir en feature, men hun ser på den senere. Sesongplanlegging med KI gjennom MCP er en idé for senere, som del av salget av snittblomster: oversikt over hva som skal sås, og hva butikkene kan se at dyrkes. Prisliste for godkjente forhandlere skal noteres.
+  - Alle tre står i [ideer.md](ideer.md). Ikke bygget.
+  - Uenigheten mellom «verifisert av Marte» (oppdrag.md) og «bonden slipper inn sine egne butikker» (stilker.md) står som et spørsmål, med forslaget at begge trengs.
+- Fra Marte: det bør lages en liste over oppdrag som sendes ut hver dag det har kommet noe nytt. Forhandlerpris: til å begynne med kan verifiserte bedrifter se de åpne listene, som en nettbutikk for dem.
+  - [oppdrag.md](oppdrag.md): den daglige listen står som bestemt, med et forslag (kl. 07, ingen e-post på tomme dager, de som passer bonden først, uten kjøperens navn). Hvem som får listen, er fortsatt et spørsmål.
+  - [ideer.md](ideer.md) og [stilker.md](stilker.md): åpne forhandlerlister for verifiserte bedrifter er bestemt. Forslaget er at bonden velger om hun har en slik liste, bekrefter hver bestilling og kan stenge ute en bedrift. Ikke bygget.
+- Fra Marte: den daglige listen over oppdrag er for Pro og Premium, og de andre må gå inn og sjekke selv. Forhandlere er blomsterbutikker, bedrifter, eventselskaper og lignende. Priser: en generell liste, og bonden kan lage et utkast til et tilbud med egne priser til en bestemt forhandler hun har et godt forhold til.
+  - Skrevet inn i [oppdrag.md](oppdrag.md), [ideer.md](ideer.md) og [stilker.md](stilker.md), med et forslag til hvordan tilbudet virker (utkast fra den generelle listen, sendes i innboksen, gjelder bare for den forhandleren, kan trekkes). Ikke bygget.
+- Fra Marte: et tilbud hører til et selskap som handler, og prisene følger selskapet så lenge tilbudet er aktivt. Bonden kan sette egne priser på enkeltblomster, ellers gjelder den generelle prisen. Prislisten er en tabell med det hun dyrker, en generell kolonne og en kolonne per selskap. Alle godkjente bønder ser oppdragene, og ingen ser dem uten å være logget inn.
+  - Skrevet inn i [ideer.md](ideer.md), «Prisliste for godkjente forhandlere», med et eksempel på tabellen og forslag (sluttdato, selskapet ser bare sin kolonne, prisen låses når bestillingen sendes). Synligheten står i [oppdrag.md](oppdrag.md). Ikke bygget.

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Takk for bestillingen — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="kasse.css">
+</head>
+<body>
+
+<!-- Kvitteringen, 2026-12-21. Se docs/kasse.md. Adressen i butikken er /bestilling/<id>. Man kommer hit rett etter betalingen,
+     og fra lenken i kvitteringen på e-post. Lenken har en nøkkel, så bare den som har den, eller kontoen som bestilte, ser siden.
+     Alt her er lagret på ordren i Medusa: linjene, summen, adressen, og selgeren slik hun sto i profilen da kunden bestilte.
+     Ekte: sortene, prisen, frakten, Blom i vase og Fjola. Funnet på: kunden, nummeret, organisasjonsnummeret og adressen til selgeren. -->
+<span class="skisse">Skisse. Navn og tall er funnet på.<span class="varianter">Se også: <a href="kasse.html">kassen</a></span></span>
+
+<header class="hode">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="index.html#dropp">Dropp</a></nav>
+</header>
+
+<main class="bredde kvittering">
+  <section class="takk" aria-labelledby="takk">
+    <div class="takkhoder" aria-hidden="true">
+      <img src="../assets/blaatrykk/hoder/marshmallow.webp" alt="">
+      <img src="../assets/blaatrykk/hoder/raspberry-ripple.webp" alt="">
+      <img src="../assets/blaatrykk/hoder/banana.webp" alt="">
+      <img src="../assets/blaatrykk/hoder/red-velvet.webp" alt="">
+    </div>
+    <h1 id="takk">Takk, Kari!</h1>
+    <p>Bestillingen er tatt imot av Blom i vase. Kvitteringen er sendt til kari.nordmann@gmail.com.</p>
+    <p class="nummer"><span>Bestilling <b>nr. 1042</b></span><span>Lagt inn <b>21. desember 2026</b></span><span>Betalt med <b>testbetaling</b></span></p>
+    <!-- Bare når betalingen er Medusas testbetaling. Da er ingen penger trukket. -->
+    <span class="testmerke">Testbestilling. Ingen penger er trukket.</span>
+  </section>
+
+  <ol class="naa" aria-label="Hva skjer nå">
+    <li><b>Nå</b>Blom i vase har fått bestillingen din. Plantene er satt av til deg.</li>
+    <li><b>April 2027</b>Pluggene pakkes og sendes, alt i samme pakke. Du får e-post når de er sendt.</li>
+    <li><b>Spørsmål?</b>Skriv til Blom i vase på post@blomivase.no, og oppgi nummeret 1042.</li>
+  </ol>
+
+  <div class="kvitteringsdeler">
+    <div>
+      <section class="kort" aria-labelledby="k1">
+        <h2 id="k1">Scoop fra Blom i vase</h2>
+        <ul class="linjer">
+          <li><span><b>Marshmallow Scoop</b>6 plugger</span><span class="belop">450 kr</span></li>
+          <li><span><b>Raspberry Ripple Scoop</b>3 plugger</span><span class="belop">225 kr</span></li>
+          <li><span><b>Banana Scoop</b>3 plugger</span><span class="belop">225 kr</span></li>
+          <li><span><b>Red Velvet Scoop</b>3 plugger</span><span class="belop">225 kr</span></li>
+        </ul>
+        <dl class="sum">
+          <div><dt>15 plugger</dt><dd>1 125 kr</dd></div>
+          <div class="spart"><dt><em class="pst">−10 %</em> Rabatt</dt><dd>−112,50 kr</dd></div>
+          <div><dt>Frakt</dt><dd>79 kr</dd></div>
+        </dl>
+        <dl class="sum" id="betale"><div class="alt"><dt>Betalt</dt><dd>1 091,50 kr</dd></div></dl>
+        <p class="smaatekst">Herav merverdiavgift 218,30 kr.</p>
+      </section>
+      <section class="kort" aria-labelledby="k2">
+        <h2 id="k2">Sendes til</h2>
+        <address>Kari Nordmann<br>Storgata 12<br>4013 Stavanger<br>Norge</address>
+        <p class="smaatekst">+47 912 34 567</p>
+      </section>
+    </div>
+    <div>
+      <!-- Selgeren slik hun sto i profilen da kunden bestilte. Gateadressen står her, men ikke i kassen og ikke på bondens side. -->
+      <aside class="selger" aria-label="Selger">
+        <div class="hvem"><span class="portrett"><img src="../assets/folk/fjola.jpg" alt="" style="--fokus:66% 46%;--zoom:3.2"></span><span><b>Blom i vase</b>Selger</span></div>
+        <dl>
+          <div><dt>Foretak</dt><dd>Blom i vase Fjola Ås</dd></div>
+          <div><dt>Org.nr.</dt><dd>912 345 678</dd></div>
+          <div><dt>Adresse</dt><dd>Gardsvegen 4, 4340 Bryne</dd></div>
+          <div><dt>E-post</dt><dd>post@blomivase.no</dd></div>
+        </dl>
+        <p class="plattform">Blomsterkollektivet er markedsplassen og tok imot bestillingen for bonden.</p>
+      </aside>
+      <div class="vilkar" id="vilkar">
+        <h3>Dette sa du ja til</h3>
+        <ul>
+          <li>Du kjøper av Blom i vase. Blomsterkollektivet er markedsplassen.</li>
+          <li>Sendes: April 2027. Alt i droppet kommer i samme pakke.</li>
+          <li>Prisene er med merverdiavgift. Frakten er 79 kr for hele bestillingen.</li>
+          <li>Dette er en testbestilling. Ingen penger trekkes.</li>
+        </ul>
+        <p class="smaatekst">Godtatt 21. desember 2026 kl. 10:14.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="videre">
+    <a class="knapp" href="dropp.html">Tilbake til Scoop</a>
+    <a class="knapp kontur" href="bonde.html">Se alt fra Blom i vase</a>
+  </div>
+</main>
+
+<footer class="bunn">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <a href="mailto:hei@blomsterkollektivet.no">hei@blomsterkollektivet.no</a>
+</footer>
+
+</body>
+</html>

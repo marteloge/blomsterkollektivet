@@ -1,0 +1,91 @@
+/* AVMELDT (varsler-av.html), 2026-12-20. Bygger på konto-varsler.css (skissemerket, kortene, beskjeden).
+   Én smal spalte: kvitteringen øverst, så alternativene, «Meld av alt», hvorfor, og lenken til alle valgene. */
+
+.avside { max-width: 760px; padding-top: 56px; padding-bottom: 140px; }
+
+/* KVITTERINGEN: bildet med et merke, teksten, og «Angre». */
+.kvittert { display: grid; grid-template-columns: auto 1fr auto; gap: 26px; align-items: center; padding: 30px 32px; border-radius: 28px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 26px 54px -28px color-mix(in srgb, var(--skygge) 42%, transparent); }
+.kvittertbilde { position: relative; width: 96px; height: 96px; }
+.avbilde { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: var(--flate); }
+.avbilde img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--fokus, 50% 50%); }
+.avbilde.hode { position: relative; background: var(--bunn); overflow: visible; }
+.avbilde.hode img { position: absolute; inset: -6%; width: 112%; height: 112%; max-width: none; object-fit: contain; }
+/* Merket: et kryss når hun er meldt av, en hake når hun får e-post, to streker i pausen. */
+.merke { position: absolute; z-index: 2; right: -4px; bottom: -4px; display: grid; place-items: center; width: 36px; height: 36px; border: 3px solid var(--kort); border-radius: 50%; background: var(--blekk); color: var(--bunn); }
+.merke svg { width: 18px; height: 18px; }
+.merke[data-merke="pa"] { background: #2F8F4E; }
+.merke[data-merke="pause"] { background: var(--tittelfarge); }
+.merke path { display: none; }
+.merke[data-merke="av"] .m-av, .merke[data-merke="pa"] .m-pa, .merke[data-merke="pause"] .m-pause { display: inline; }
+.kvittert h1 { font-size: clamp(30px, 3.2vw, 42px); line-height: 1.08; text-wrap: balance; }
+.kvittert h1:focus { outline: none; }
+.statuslinje { margin-top: 10px; font-size: 16px; color: var(--dus); }
+.statuslinje b { color: var(--blekk); }
+.angreknapp[hidden] { display: none; }
+
+/* VIL DU HELLER: hvert valg er en knapp med ikon, tittel og en linje. Det valgte har kant og hake. */
+.heller { margin-top: 64px; }
+.heller h2, .altav h2, .hvorfor h2 { font-size: clamp(30px, 3vw, 40px); }
+.hellervalg { display: grid; gap: 12px; margin-top: 20px; }
+.hellervalg button { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; width: 100%; min-height: 76px; padding: 16px 20px; border: 2px solid transparent; border-radius: 22px; background: var(--kort); text-align: left; cursor: pointer; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 18px 36px -26px color-mix(in srgb, var(--skygge) 40%, transparent); transition: border-color .2s ease, translate .2s ease; }
+.hellervalg button:hover { border-color: var(--linje); translate: 0 -1px; }
+.hellervalg button[aria-pressed="true"] { border-color: var(--tittelfarge); }
+.hellervalg .ikon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--bunn); color: var(--tittelfarge); }
+.hellervalg .ikon svg { width: 24px; height: 24px; }
+.valgtekst b { display: block; font-size: 17.5px; font-weight: 700; line-height: 1.3; }
+.valgtekst small { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.4; color: var(--dus); }
+.valgt { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--linje); border-radius: 50%; color: transparent; transition: background .2s ease, border-color .2s ease; }
+.valgt svg { width: 16px; height: 16px; }
+[aria-pressed="true"] .valgt { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--kort); }
+
+/* MELD AV ALT: en flate uten skygge, med en konturknapp. Sekundær. */
+.altav { display: flex; align-items: center; justify-content: space-between; gap: 18px 30px; margin-top: 48px; padding: 26px 28px; border-radius: 24px; background: var(--flate); }
+.altav h2 { font-size: 26px !important; }
+.altav p { margin-top: 6px; font-size: 15px; color: var(--dus); }
+.altav .knapp { flex: none; }
+.altav .knapp:disabled { opacity: .55; }
+
+/* HVORFOR: fire radioknapper i to spalter, og et felt for «Noe annet». */
+.hvorfor { margin-top: 64px; }
+.hvorfor fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.hvorfor legend { padding: 0; }
+.hvorfor legend span { display: block; margin-top: 6px; font-size: 15px; color: var(--dus); }
+.grunner { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.grunner label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 16px; border: 2px solid transparent; border-radius: 18px; background: var(--kort); font-size: 16px; font-weight: 600; cursor: pointer; }
+.grunner input { position: absolute; opacity: 0; }
+.grunner .radio { flex: none; width: 22px; height: 22px; border: 2px solid var(--linje); border-radius: 50%; transition: border .15s ease; }
+.grunner input:checked + .radio { border: 7px solid var(--tittelfarge); }
+.grunner label:has(input:checked) { border-color: var(--tittelfarge); }
+.grunner label:has(input:focus-visible) { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.annet { margin-top: 14px; }
+.annet[hidden] { display: none; }
+.annet label { display: block; font-size: 15px; font-weight: 700; }
+.annet textarea { width: 100%; margin-top: 6px; padding: 12px 16px; border: 1.5px solid var(--linje); border-radius: 18px; background: var(--kort); font: inherit; font-size: 16px; resize: vertical; }
+.annet textarea:focus { outline: none; border-color: var(--blekk); }
+.hvorfor .knapp { margin-top: 18px; }
+.takk { margin-top: 18px; padding: 18px 22px; border-radius: 18px; background: var(--kort); font-weight: 600; }
+.takk:focus { outline: none; }
+.hvorfor form[hidden], .takk[hidden] { display: none; }
+
+.noyaktig { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--linje); font-size: 16px; }
+
+@media (max-width: 900px) {
+  .avside { padding-top: 28px; }
+  .kvittert { grid-template-columns: auto 1fr; gap: 16px 18px; padding: 22px 20px; }
+  .kvittertbilde { width: 68px; height: 68px; align-self: start; }
+  .merke { width: 30px; height: 30px; right: -6px; bottom: -6px; }
+  .merke svg { width: 15px; height: 15px; }
+  .kvittert h1 { font-size: 28px; }
+  .statuslinje { font-size: 15px; }
+  .angreknapp { grid-column: 1 / -1; justify-self: start; }
+  .heller { margin-top: 48px; }
+  .hellervalg button { gap: 14px; padding: 14px; }
+  .hellervalg .ikon { width: 42px; height: 42px; }
+  .altav { flex-direction: column; align-items: flex-start; padding: 22px 20px; }
+  .grunner { grid-template-columns: 1fr; }
+  .hvorfor { margin-top: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hellervalg button, .valgt, .grunner .radio { transition: none; }
+}

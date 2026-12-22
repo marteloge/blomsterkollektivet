@@ -1,0 +1,217 @@
+/* VURDERINGEN FRA KUNDEN (vurdering.html), 2026-12-20. Siden lenken i e-posten åpner, og de tre e-postene.
+   Bygger på blaatrykk.css og folg.css (skissemerket, fanene, adresselappen, feltene og e-postrammen). Her står bare det som er nytt. */
+
+.visuelt-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+:where(.vurderside fieldset) { min-width: 0; margin: 0; padding: 0; border: 0; }
+:where(.vurderside legend) { padding: 0; }
+.vurderside textarea { font: inherit; color: inherit; }
+#skjema { scroll-margin-top: 66px; }
+.vurderside { padding: 34px 0 110px; }
+.bredde.smal { max-width: 820px; }
+
+/* TOPPEN: bonden, spørsmålet, og hvorfor omtalene er ekte. */
+.vtopp { margin-top: 28px; }
+.bondelapp { display: flex; align-items: center; gap: 12px; font-size: 14.5px; line-height: 1.3; color: var(--dus); }
+.bondelapp img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: var(--fokus, 50% 50%); }
+.bondelapp b { display: block; font-size: 16px; color: var(--blekk); }
+.vtopp h1 { margin-top: 22px; font-size: clamp(44px, 6vw, 80px); text-wrap: balance; }
+.vtopp h1:focus { outline: none; }
+.vingress { max-width: 620px; margin-top: 14px; font-size: clamp(18px, 1.5vw, 20px); }
+.ektelinje { display: flex; gap: 10px; max-width: 640px; margin-top: 20px; padding: 12px 16px; border-radius: 16px; background: var(--flate); font-size: 14.5px; line-height: 1.5; }
+.ektelinje svg { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--tittelfarge); }
+
+/* NAVNET hun vises med. */
+.navnlinje { margin-top: 26px; font-size: 15.5px; color: var(--dus); }
+.navnlinje b { color: var(--blekk); }
+.lenkeknapp { padding: 0 0 1px; border: 0; border-bottom: 1px solid currentColor; background: none; color: var(--blekk); font-size: inherit; font-weight: 600; cursor: pointer; }
+.lenkeknapp:hover { color: var(--dus); }
+.navnskjema { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 12px; }
+.navnskjema > div { flex: 1 1 180px; }
+.navnskjema label { font-size: 14px; font-weight: 700; color: var(--blekk); }
+.navnskjema .felt { margin-top: 4px; padding: 11px 16px; }
+.navnskjema .knapp { padding: 12px 24px; }
+
+/* KORTENE: ett hvitt kort per ting som vurderes. */
+#kortene { display: grid; gap: 22px; margin-top: 30px; }
+.vkort { padding: 26px 28px 28px; border-radius: 26px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -28px color-mix(in srgb, var(--skygge) 40%, transparent); }
+.vkort.mangler { box-shadow: 0 0 0 2px #B3261E; }
+.vkort.hoppet-over { background: color-mix(in srgb, var(--kort) 55%, var(--bunn)); box-shadow: none; }
+.vkort.hoppet-over .vbilde { opacity: .45; }
+.vkorthode { display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 16px; }
+.vbilde { display: grid; place-items: center; width: 76px; height: 76px; }
+.vbilde img { width: 112%; max-width: none; }
+.vbilde.rund, .vbilde.foto { border-radius: 50%; overflow: hidden; }
+.vbilde.foto { border-radius: 18px; }
+.vbilde.rund img, .vbilde.foto img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--fokus, 50% 50%); }
+.vlapp { display: inline-block; padding: 3px 11px; border-radius: 999px; background: var(--bunn); font-size: 12.5px; font-weight: 700; }
+.vnavn h2 { margin-top: 6px; font-size: clamp(26px, 3vw, 34px); color: var(--blekk); overflow-wrap: break-word; }
+.vmeta { margin-top: 3px; font-size: 14px; color: var(--dus); }
+.hoppknapp { padding: 9px 16px; border: 1px solid var(--linje); border-radius: 999px; background: none; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.hoppknapp:hover { border-color: var(--blekk); }
+.hoppknapp[aria-pressed="true"] { border-color: var(--blekk); background: var(--kort); }
+.hoppet { margin-top: 14px; font-size: 15px; color: var(--dus); }
+.vkropp { display: grid; gap: 24px; margin-top: 24px; }
+.vkropp > fieldset > legend, .tekstfelt label { margin-bottom: 10px; font-size: 15.5px; font-weight: 700; }
+.vkropp legend small, .tekstfelt label small, .framgalt small { margin-left: 6px; font-weight: 500; color: var(--dus); }
+
+/* STJERNENE: fem ekte radioknapper i én gruppe. Piltastene flytter mellom dem. Stjernene fram til den valgte (eller den man holder over) er fylt. */
+.stjernelinje { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.stjerner { display: flex; gap: 2px; }
+.stjerner label { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; color: var(--tittelfarge); cursor: pointer; }
+.stjerner input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.stjerner svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; transition: scale .15s ease; }
+.stjerner label:has(input:focus-visible) { outline: 2px solid var(--blekk); outline-offset: 0; }
+.stjerner:has(input[value="1"]:checked) label:nth-child(-n+1) svg,
+.stjerner:has(input[value="2"]:checked) label:nth-child(-n+2) svg,
+.stjerner:has(input[value="3"]:checked) label:nth-child(-n+3) svg,
+.stjerner:has(input[value="4"]:checked) label:nth-child(-n+4) svg,
+.stjerner:has(input[value="5"]:checked) label:nth-child(-n+5) svg { fill: currentColor; }
+@media (hover: hover) {
+  .stjerner:hover svg { fill: none !important; }
+  .stjerner:has(label:nth-child(1):hover) label:nth-child(-n+1) svg,
+  .stjerner:has(label:nth-child(2):hover) label:nth-child(-n+2) svg,
+  .stjerner:has(label:nth-child(3):hover) label:nth-child(-n+3) svg,
+  .stjerner:has(label:nth-child(4):hover) label:nth-child(-n+4) svg,
+  .stjerner:has(label:nth-child(5):hover) label:nth-child(-n+5) svg { fill: color-mix(in srgb, currentColor 55%, transparent) !important; }
+  .stjerner label:hover svg { scale: 1.1; }
+}
+.stjerneord { font-size: 16px; font-weight: 700; }
+.kortfeil { margin-top: 8px; font-size: 14px; font-weight: 600; color: #B3261E; }
+
+/* HVA DET GJELDER (bare for bonden): brikker som kan krysses av. */
+.brikkerad { display: flex; flex-wrap: wrap; gap: 8px; }
+.aspekt { position: relative; cursor: pointer; }
+.aspekt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.aspekt span { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 8px 16px; border: 1.5px solid var(--linje); border-radius: 999px; font-size: 15px; font-weight: 700; }
+.aspekt input:checked + span { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); }
+.aspekt input:checked + span::before { content: "✓"; }
+.aspekt input:focus-visible + span { outline: 2px solid var(--blekk); outline-offset: 2px; }
+
+/* HVEM SKAL SE DET: tre valg som kort. */
+.synvalg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.synvalg label { position: relative; display: block; cursor: pointer; }
+.synvalg input { position: absolute; left: 14px; top: 16px; width: 18px; height: 18px; margin: 0; accent-color: var(--tittelfarge); cursor: pointer; }
+.synvalg span { display: block; height: 100%; padding: 12px 14px 13px 42px; border: 1.5px solid var(--linje); border-radius: 16px; line-height: 1.3; }
+.synvalg b { display: block; font-size: 15.5px; }
+.synvalg small { display: block; margin-top: 3px; font-size: 13.5px; color: var(--dus); }
+.synvalg input:checked + span { border-color: var(--tittelfarge); box-shadow: inset 0 0 0 1px var(--tittelfarge); background: color-mix(in srgb, var(--bunn) 45%, var(--kort)); }
+.synvalg input:focus-visible + span { outline: 2px solid var(--blekk); outline-offset: 2px; }
+
+/* TEKSTEN: ett felt, eller to når hun velger «Begge». */
+.tekster { display: grid; gap: 16px; }
+.tekstfelt label { display: block; }
+.tekstfelt textarea { display: block; width: 100%; padding: 14px 18px; border: 1.5px solid var(--linje); border-radius: 18px; background: var(--kort); font-size: 16px; line-height: 1.5; resize: vertical; }
+.tekstfelt textarea:focus { outline: none; border-color: var(--blekk); }
+.tekstfelt.privat textarea { border-style: dashed; background: color-mix(in srgb, var(--bunn) 35%, var(--kort)); }
+
+/* BILDENE */
+.bildeinn { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.bildeknapp { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border: 1.5px solid var(--knapp); border-radius: 999px; color: var(--knapp); font-size: 15px; font-weight: 700; cursor: pointer; }
+.bildeknapp svg { width: 20px; height: 20px; }
+.bildeknapp:hover { background: var(--knapp); color: var(--kort); }
+.filvelger:focus-visible + .bildeknapp { outline: 2px solid var(--blekk); outline-offset: 2px; }
+.bildehjelp { font-size: 14px; color: var(--dus); }
+.bildeliste { display: flex; flex-wrap: wrap; gap: 8px; flex-basis: 100%; }
+.bildeliste:empty { display: none; }
+.bildeliste li { position: relative; width: 92px; height: 92px; }
+.bildeliste img { width: 100%; height: 100%; border-radius: 14px; object-fit: cover; }
+.fjern { position: absolute; right: -6px; top: -6px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--blekk); color: var(--bunn); font-size: 18px; line-height: 1; cursor: pointer; }
+
+/* PRØVEN: slik omtalen står på siden til bonden. Brukes også i kvitteringen. */
+.slikvises { padding: 16px 18px 18px; border-radius: 18px; background: var(--bunn); }
+.slikvisestittel { margin-bottom: 10px; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--dus); }
+.omtaleprove { padding: 16px 18px; border-radius: 16px; background: var(--kort); }
+.provetopp { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.provetopp b { font-size: 15.5px; }
+.provestjerner { display: inline-flex; gap: 1px; color: var(--tittelfarge); }
+.provestjerner i { display: block; width: 18px; height: 18px; }
+.provestjerner svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.provestjerner i.pa svg { fill: currentColor; }
+.provelapp { display: inline-block; margin-top: 8px; padding: 2px 10px; border-radius: 999px; background: var(--bunn); font-size: 13px; font-weight: 700; }
+.proveekte { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13.5px; color: var(--dus); }
+.proveekte svg { flex: none; width: 15px; height: 15px; color: var(--tittelfarge); }
+.provetekst { margin-top: 8px; font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.provetekst.tom { color: var(--dus); font-style: italic; }
+.provebilder { display: flex; gap: 6px; margin-top: 10px; }
+.provebilder img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
+.baremarte { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.baremarte svg { flex: none; width: 20px; height: 20px; color: var(--tittelfarge); }
+
+/* KOM DEN FINT FRAM? En rad per sort, med tre små valg. */
+.framkomst { margin-top: 22px; padding: 26px 28px 20px; border-radius: 26px; background: var(--kort); }
+.framkomst > legend { float: left; width: 100%; }
+.framtittel { display: block; margin-top: 6px; font: var(--tittelvekt) clamp(26px, 3vw, 34px)/1.04 var(--serif); color: var(--blekk); }
+.framhjelp { clear: both; padding-top: 8px; font-size: 15px; color: var(--dus); }
+#framliste { margin-top: 12px; }
+.framrad { display: grid; grid-template-columns: 56px 1fr; gap: 4px 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--linje); }
+.framrad img { width: 56px; scale: 1.15; }
+.framrad legend { margin-bottom: 6px; font-weight: 700; line-height: 1.3; }
+.framvalg { display: flex; flex-wrap: wrap; gap: 6px; }
+.framvalg label { position: relative; cursor: pointer; }
+.framvalg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.framvalg span { display: inline-block; padding: 7px 14px; border: 1.5px solid var(--linje); border-radius: 999px; font-size: 14.5px; font-weight: 700; }
+.framvalg input:checked + span { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); }
+.framvalg input:focus-visible + span { outline: 2px solid var(--blekk); outline-offset: 2px; }
+.framgalt { grid-column: 2; margin-top: 6px; }
+.framgalt label { font-size: 14px; font-weight: 700; }
+.framgalt .felt { margin-top: 4px; padding: 10px 16px; font-size: 15px; }
+
+/* SEND */
+.sendrad { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 30px; }
+.sendrad p { font-size: 14.5px; color: var(--dus); }
+.sendrad .knapp { padding: 16px 44px; }
+.feilsum { flex-basis: 100%; font-weight: 700; color: #B3261E; }
+.feilsum:empty { display: none; }
+
+/* KVITTERINGEN */
+.kvittering, .vtopp h1 { scroll-margin-top: 90px; }
+.kvittering { margin-top: 30px; }
+.kvitthake { width: 56px; height: 56px; color: var(--tittelfarge); }
+.kvittering h2 { margin-top: 12px; font-size: clamp(40px, 5vw, 60px); }
+.kvittering h2:focus { outline: none; }
+.kvittingress { max-width: 620px; margin-top: 10px; font-size: 18px; }
+.kvittdel { margin-top: 30px; padding: 22px 24px 24px; border-radius: 24px; background: var(--kort); }
+.kvittdel.privat { border: 1.5px dashed var(--linje); background: color-mix(in srgb, var(--kort) 50%, var(--bunn)); }
+.kvittdel h3 { font: 700 17px/1.3 var(--sans); color: var(--blekk); }
+.kvitthjelp { margin-top: 4px; font-size: 14.5px; color: var(--dus); }
+.kvittdel ul { display: grid; gap: 10px; margin-top: 14px; }
+.kvittdel .omtaleprove { background: var(--bunn); }
+.kvittdel .provelapp { background: var(--kort); }
+.kvittdel.privat li { padding: 12px 16px; border-radius: 14px; background: var(--kort); font-size: 15.5px; }
+.kvittdel.privat li p { margin-top: 4px; }
+.kvittsma { font-size: 13.5px; color: var(--dus); }
+.kvitthoppet, .kvittneste { margin-top: 18px; font-size: 15.5px; color: var(--dus); }
+.kvittregel { max-width: 640px; margin-top: 24px; padding: 14px 18px; border-radius: 16px; background: var(--flate); font-size: 15px; }
+.regelmerke { display: inline-block; margin-left: 4px; padding: 1px 9px; border: 1px dashed var(--dus); border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--dus); white-space: nowrap; }
+.kvittknapper { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
+
+/* E-POSTENE: stjernene i e-posten er lenker som åpner siden med stjernene valgt. */
+.brev > .stjernespm { margin-top: 22px; font-weight: 700; }
+.brev > .stjernerad { display: flex; gap: 4px; margin-top: 6px; }
+.stjernerad a { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #e6e6e6; border-radius: 12px; color: var(--tittelfarge); font-size: 28px; line-height: 1; }
+.stjernerad a:hover { background: var(--bunn); }
+.epostene .brevfakta dd { font-weight: 500; }
+.epostene .brevfakta dt { color: #1a1a1a; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .vurderside { padding: 22px 0 80px; }
+  .vtopp h1 { font-size: clamp(40px, 11vw, 56px); }
+  #kortene { gap: 16px; }
+  .vkort, .framkomst { padding: 20px 18px 22px; border-radius: 22px; }
+  .vkorthode { grid-template-columns: 60px 1fr; gap: 12px; }
+  .vbilde { width: 60px; height: 60px; }
+  .hoppknapp { grid-column: 1 / -1; justify-self: start; }
+  .synvalg { grid-template-columns: 1fr; }
+  .stjerner label { width: 46px; height: 46px; }
+  .stjerner svg { width: 34px; height: 34px; }
+  .framrad { grid-template-columns: 44px 1fr; }
+  .framrad img { width: 44px; }
+  .sendrad .knapp { flex: 1 1 100%; }
+  .kvittdel { padding: 18px 16px 18px; }
+  .stjernerad a { width: 44px; height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stjerner svg { transition: none; }
+}

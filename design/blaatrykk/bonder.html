@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blomsterbønder — Blomsterkollektivet</title>
+<meta name="description" content="Alle blomsterbøndene i Blomsterkollektivet på kart, i Norge, Sverige og Danmark. Se hvem som har selvplukk, kurs, pluggplanter, buketter, gårdsbutikk og åpne dropp nær deg.">
+<link rel="canonical" href="https://blomsterkollektivet.no/bonde">
+<!-- Med filter i adressen blir dette «noindex, follow» (se skriptet). Canonical peker alltid på /bonde. -->
+<meta name="robots" content="index, follow" id="robots">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="bonder.css">
+<!-- Strukturerte data: CollectionPage med ItemList av alle bøndene, uansett filter. Lages av samme liste som tegner siden. -->
+<script type="application/ld+json" id="ld"></script>
+</head>
+<body>
+
+<!-- Blomsterbønder, skisse 2026-12-21. Adressen i butikken er /bonde, «Alle bøndene» i docs/sidekart.md. Planen står i docs/kart.md.
+     Alle godkjente bønder med en side står her, også de på Gratis som ikke selger noe ennå. De søker på /konto/bli-bonde og godkjennes av Marte.
+     Listen og kartet viser de samme bøndene, og filteret gjelder begge. Adressen følger filteret (?tilbud=selvplukk,kurs&land=SE&apent=1&post=4014),
+     så et filtrert utvalg kan deles. Posisjonen fra nettleseren kommer aldri i adressen.
+     TILBUDENE er de åtte faste valgene bonden slår på og av på siden sin. Flere valgt betyr at bonden må ha alle (OG). Grunnen: tilbudene er ting
+     en gård har, som fasiliteter på et overnattingssted, og den som velger selvplukk og kurs, vil finne ett sted med begge. Med ELLER ville listen
+     blitt lengre for hvert valg, og det motsatte av det man venter. Hver brikke viser hvor mange man får om man legger den til, og en brikke som
+     gir null, kan ikke velges. Blir det likevel tomt, foreslår siden hva som kan tas bort, med antallet.
+     NÆR MEG: posisjonen fra nettleseren, eller et postnummer. Da sorteres listen etter avstand i luftlinje. Uten: åpne dropp først, så etter navn.
+     PERSONVERN: nålen står midt i postnummerområdet, ikke på adressen. Bare når bonden har valgt «Hele adressen» under Besøk på siden sin
+     (besok.adresse = «hele»), står nålen på adressen og adressen i kortet. Mange av bøndene bor der de dyrker.
+     Postnumrene i skissen slås opp på de to første sifrene, regnet ut av GeoNames. I butikken slås hele postnummeret opp (docs/kart.md).
+     KARTET: MapLibre GL JS 5 fra jsDelivr og kartfliser fra OpenFreeMap (stilen Positron, med varmere bunn). Ingen nøkkel. Kreditten står nede til høyre.
+     Ekte: Blomster i Byen, Marte, Storhaug i Stavanger (postnummer 4014), bildet av Marte og Scoop med frist 31. januar.
+     Blom i vase og bildet av Fjola er ekte navn, som i foresporsel.html.
+     Funnet på: de tolv andre bøndene, navnene og stedene deres, alle tilbudene og droppene utenom Scoop, og de to adressene som vises.
+     Punktene for områdene er regnet ut av Kartverkets adresser (Norge) og GeoNames (Sverige og Danmark). -->
+<span class="skisse">Skisse. Bøndene utenom Blomster i Byen er funnet på.<span class="varianter">Se: <a href="bonder.html">alle</a> · <a href="?tilbud=selvplukk,kurs">selvplukk og kurs</a> · <a href="?land=SE">Sverige</a> · <a href="?post=4014&amp;tilbud=buketter">nær 4014</a> · <a href="?tilbud=bryllup,kurs&amp;land=DK">ingen treff</a></span></span>
+
+<header class="hode">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="index.html#dropp">Dropp</a><a href="folg.html">Planter</a><a href="bonder.html" aria-current="page">Bønder</a><a href="#">Logg inn</a></nav>
+</header>
+
+<main class="kartside">
+  <header class="sidetopp">
+    <div>
+      <h1>Blomsterbønder</h1>
+      <p>Bøndene i Blomsterkollektivet, i Norge, Sverige og Danmark. Se hvem som har selvplukk, kurs, gårdsbutikk og åpne dropp, og hvem som er nærmest deg.</p>
+    </div>
+    <p class="blimed">Dyrker du blomster? <a class="lenke" href="for-bonder.html">Bli med</a></p>
+  </header>
+
+  <!-- FILTERET. På mobil flyttes skjemaet inn i arket nederst, og tilbake når det lukkes. -->
+  <div class="filterplass" id="filterplass">
+    <form class="filter" id="filter" novalidate></form>
+  </div>
+
+  <!-- MOBIL: antallet og filterknappen står fast øverst. -->
+  <div class="mobilrad" id="mobilrad">
+    <p id="antallmobil" aria-hidden="true"></p>
+    <button type="button" class="filterknapp" id="filterknapp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Filter<span id="filtertall"></span></button>
+  </div>
+
+  <div class="delt" id="delt" data-vis="liste">
+    <!-- LISTEN. I butikken står den i HTML-en fra serveren, så søkemotorene får den uten kartet. -->
+    <section class="liste" aria-label="Bøndene">
+      <div class="listetopp"><p id="antall" aria-live="polite"></p><p class="sortert" id="sortert"></p></div>
+      <ul class="gardsliste" id="gardsliste"></ul>
+      <div class="ingen" id="ingen" hidden>
+        <h2>Ingen bønder har alt dette</h2>
+        <p>Prøv å ta bort et av valgene:</p>
+        <div class="forslag" id="forslag"></div>
+      </div>
+      <p class="mangler">Bøndene legger seg inn selv. Dyrker du blomster? <a class="lenke" href="for-bonder.html">Søk om å bli med</a>, så står du her når du er godkjent.</p>
+    </section>
+
+    <!-- KARTET. Klynger når nålene står tett. Et trykk på en nål viser kortet, et trykk på en klynge zoomer inn. -->
+    <section class="kart" aria-label="Kart over bøndene">
+      <div class="kartflate" id="kart"></div>
+      <p class="kartmelding" id="kartmelding" hidden></p>
+      <article class="kartkort" id="kartkort" aria-live="polite" hidden></article>
+    </section>
+  </div>
+
+  <!-- MOBIL: bytter mellom listen og kartet. -->
+  <button type="button" class="bytt" id="bytt"></button>
+</main>
+
+<!-- FILTERET PÅ MOBIL: et ark nedenfra. -->
+<dialog class="ark" id="ark" aria-labelledby="arktittel">
+  <header><h2 id="arktittel">Filter</h2><button type="button" class="steng" aria-label="Lukk" data-steng>×</button></header>
+  <div class="arkinni" id="arkinni"></div>
+  <footer><button type="button" class="knapp" id="visbonder" data-steng>Vis bøndene</button></footer>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const G = "../assets/gard/", A = "../assets/";
+  const PIN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>`;
+  const SIKTE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg>`;
+  const KARTIKON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4z"/><path d="M9 4v14M15 6v14"/></svg>`;
+  const LISTEIKON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg>`;
+
+  // DE FASTE TILBUDENE, i samme rekkefølge som på bondens side (TILBUDSTYPER i koden).
+  const TILBUD = [["plugger", "Pluggplanter"], ["buketter", "Buketter"], ["kurs", "Kurs"], ["selvplukk", "Selvplukk"], ["marked", "Marked"], ["aapen_hage", "Åpen hage"], ["bryllup", "Bryllup og fest"], ["gardsbutikk", "Gårdsbutikk"]];
+  const TILBUDNAVN = Object.fromEntries(TILBUD);
+  const REKKE = Object.fromEntries(TILBUD.map(([k], i) => [k, i]));
+  const LAND = [["", "Alle"], ["NO", "Norge"], ["SE", "Sverige"], ["DK", "Danmark"]];
+  const LANDNAVN = { NO: "Norge", SE: "Sverige", DK: "Danmark" };
+
+  // BØNDENE. pos: midt i postnummerområdet, eller adressen når adresse er «hele». Bare Blomster i Byen er ekte.
+  // Tittelen er bondens egne ord, på hennes språk. dropp: det åpne droppet, eller null.
+  const BONDER = [
+    { id: "bib", navn: "Blomster i Byen", hvem: "Marte", tittel: "Urban blomsterbonde", sted: "Storhaug, Stavanger", land: "NO", post: "4014", pos: [58.967, 5.754], adresse: "omrade",
+      bilde: A + "folk/marte.jpg", fokus: "47% 32%", side: "bonde.html", tilbud: ["plugger", "buketter", "kurs", "selvplukk", "marked", "aapen_hage"], dropp: { navn: "Scoop", frist: "31. januar" } },
+    { id: "biv", navn: "Blom i vase", hvem: "Fjola", tittel: "Blomsterbonde", sted: "Grünerløkka, Oslo", land: "NO", post: "0556", pos: [59.928, 10.762], adresse: "omrade",
+      bilde: A + "folk/fjola.jpg", fokus: "66% 46%", tilbud: ["buketter", "bryllup"], dropp: null },
+    { id: "hageflekken", navn: "Hageflekken", hvem: "Ingrid", tittel: "Snittblomstbonde", sted: "Sandnes", land: "NO", post: "4306", pos: [58.845, 5.738], adresse: "omrade",
+      bilde: G + "georginer.jpg", fokus: "50% 50%", tilbud: ["buketter", "selvplukk", "bryllup", "gardsbutikk"], dropp: null },
+    { id: "steinmur", navn: "Steinmur Blomster", hvem: "Kjersti", tittel: "Blomsterbonde på Jæren", sted: "Bryne", land: "NO", post: "4340", pos: [58.733, 5.642], adresse: "omrade",
+      bilde: G + "hage-sti.jpg", fokus: "50% 60%", tilbud: ["plugger", "buketter", "aapen_hage", "bryllup"], dropp: { navn: "Jærsommer", frist: "14. februar" } },
+    { id: "bakkehagen", navn: "Bakkehagen", hvem: "Eirik", tittel: "Snittblomstbonde", sted: "Byåsen, Trondheim", land: "NO", post: "7024", pos: [63.395, 10.324], adresse: "omrade",
+      bilde: G + "bukett-kosmos.jpg", fokus: "50% 40%", tilbud: ["buketter", "selvplukk", "marked", "bryllup"], dropp: null },
+    { id: "fjellhage", navn: "Lille Fjellhage", hvem: "Solveig", tittel: "Blomsterbonde", sted: "Rådal, Bergen", land: "NO", post: "5236", pos: [60.304, 5.336], adresse: "omrade",
+      bilde: G + "drivhus.jpg", fokus: "50% 50%", tilbud: ["plugger", "buketter", "kurs"], dropp: { navn: "Fjellsommer", frist: "7. februar" } },
+    { id: "solsiden", navn: "Solsiden Blomstergård", hvem: "Hanne", tittel: "Blomsterbonde", sted: "Tolvsrød, Tønsberg", land: "NO", post: "3154", pos: [59.281, 10.469], adresse: "hele", gate: "Solsidevegen 4, 3154 Tolvsrød",
+      bilde: G + "marked.jpg", fokus: "50% 50%", tilbud: ["buketter", "kurs", "selvplukk", "aapen_hage", "gardsbutikk"], dropp: null },
+    { id: "furulia", navn: "Furulia Hagebruk", hvem: "Per Ivar", tittel: "Planteskole og blomsterbonde", sted: "Lillehammer", land: "NO", post: "2619", pos: [61.133, 10.438], adresse: "hele", gate: "Furuliavegen 12, 2619 Lillehammer",
+      bilde: G + "plugg-hender.jpg", fokus: "50% 50%", tilbud: ["plugger", "kurs", "gardsbutikk"], dropp: { navn: "Vårplugg", frist: "28. februar" } },
+    { id: "angen", navn: "Ängens Snittblommor", hvem: "Anna", tittel: "Snittblomsodlare", sted: "Kivik, Österlen", land: "SE", post: "277 30", pos: [55.689, 14.238], adresse: "hele", gate: "Ängsvägen 3, 277 30 Kivik",
+      bilde: A + "cosmos-rosa.jpg", fokus: "50% 50%", tilbud: ["buketter", "selvplukk", "aapen_hage", "gardsbutikk"], dropp: null },
+    { id: "ladan", navn: "Blomsterladan", hvem: "Karin", tittel: "Blomsterodlare", sted: "Knivsta", land: "SE", post: "741 40", pos: [59.726, 17.788], adresse: "omrade",
+      bilde: G + "kurs-drivhus.jpg", fokus: "50% 50%", tilbud: ["plugger", "buketter", "kurs"], dropp: { navn: "Dahlior 2027", frist: "20. februar" } },
+    { id: "hagaby", navn: "Hagaby Blommor", hvem: "Elin", tittel: "Snittblomsodlare", sted: "Kungälv", land: "SE", post: "442 31", pos: [57.871, 11.981], adresse: "omrade",
+      bilde: A + "scabiosa-eng.jpg", fokus: "50% 50%", tilbud: ["buketter", "marked", "bryllup"], dropp: null },
+    { id: "fjallnara", navn: "Fjällnära Blomster", hvem: "Maja", tittel: "Blomsterodlare", sted: "Östersund", land: "SE", post: "831 40", pos: [63.179, 14.636], adresse: "omrade",
+      bilde: A + "cosmos-hvit.jpg", fokus: "50% 50%", tilbud: ["plugger", "kurs", "selvplukk"], dropp: null },
+    { id: "blomstermarken", navn: "Blomstermarken", hvem: "Mette", tittel: "Blomsterbonde", sted: "Odder", land: "DK", post: "8300", pos: [55.963, 10.180], adresse: "omrade",
+      bilde: A + "scabiosa-gress.jpg", fokus: "50% 50%", tilbud: ["buketter", "selvplukk", "bryllup", "gardsbutikk"], dropp: null },
+    { id: "havegaard", navn: "Lille Havegård", hvem: "Sofie", tittel: "Snitblomstgartner", sted: "Roskilde", land: "DK", post: "4000", pos: [55.651, 12.096], adresse: "omrade",
+      bilde: A + "bukett-hand.jpg", fokus: "50% 50%", tilbud: ["plugger", "buketter", "kurs", "aapen_hage"], dropp: { navn: "Forårsplugger", frist: "1. mars" } },
+  ];
+  BONDER.forEach(b => {
+    b.handle = b.navn.toLowerCase().replace(/[æä]/g, "ae").replace(/[øö]/g, "o").replace(/å/g, "a").replace(/ü/g, "u").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    b.tilbud.sort((x, y) => REKKE[x] - REKKE[y]);
+  });
+
+  // POSTNUMRENE. Bare i skissen: snittet av punktene per to første sifre, regnet ut av GeoNames (CC BY 4.0).
+  // I butikken slås hele postnummeret opp i samme register som bøndenes punkter (docs/kart.md).
+  const PREFIKS = {
+    NO: "00 59.91 10.75;01 59.91 10.75;02 59.91 10.75;03 59.91 10.75;04 59.91 10.75;05 59.91 10.75;06 59.91 10.75;07 59.91 10.75;08 59.91 10.75;09 59.91 10.75;10 59.91 10.75;11 59.91 10.75;12 59.91 10.75;13 59.89 10.52;14 59.82 10.82;15 59.46 10.70;16 59.21 10.95;17 59.21 11.26;18 59.56 11.24;19 59.88 11.36;20 60.12 11.10;21 60.34 11.65;22 60.24 12.06;23 60.82 11.04;24 61.26 11.71;25 62.35 10.66;26 61.52 9.75;27 60.40 10.54;28 60.75 10.59;29 61.04 9.07;30 59.69 10.19;31 59.29 10.40;32 59.11 10.13;33 59.92 9.80;34 59.74 10.38;35 60.54 10.06;36 59.74 9.31;37 59.14 9.52;38 59.42 8.56;39 59.11 9.67;40 58.96 5.70;41 59.10 5.97;42 59.37 5.68;43 58.74 5.79;44 58.39 6.72;45 58.17 7.23;46 58.15 7.96;47 58.56 7.91;48 58.46 8.67;49 58.71 9.07;50 60.39 5.32;51 60.42 5.29;52 60.33 5.45;53 60.35 5.11;54 59.83 5.59;55 59.47 5.46;56 60.23 5.89;57 60.53 6.55;58 60.39 5.32;59 60.74 5.20;60 62.41 5.97;61 62.17 6.02;62 62.45 6.68;63 62.60 7.37;64 62.79 7.21;65 63.02 7.81;66 62.98 8.44;67 61.89 5.82;68 61.40 6.68;69 61.37 5.25;70 63.41 10.40;71 63.79 9.95;72 63.43 9.38;73 63.02 10.10;74 63.43 10.40;75 63.40 10.96;76 63.73 11.27;77 64.07 11.32;78 64.57 12.21;79 64.95 11.70;80 67.31 14.28;81 66.85 13.74;82 67.53 15.54;83 68.18 14.01;84 68.76 15.30;85 68.42 17.23;86 65.99 13.73;87 66.37 12.96;88 65.98 12.64;89 65.52 12.22;90 69.58 19.23;91 69.83 20.15;92 69.63 18.92;93 69.19 17.90;94 68.76 16.60;95 69.94 22.95;96 70.71 23.83;97 70.36 25.92;98 70.17 28.74;99 70.05 30.01",
+    SE: "10 59.33 18.06;11 59.33 18.06;12 59.30 18.03;13 59.26 18.27;14 59.18 17.92;15 59.17 17.58;16 59.34 17.84;17 59.35 17.97;18 59.44 18.13;19 59.52 17.87;20 55.61 13.00;21 55.60 12.99;22 55.70 13.19;23 55.51 13.10;24 55.77 13.32;25 56.04 12.70;26 56.14 12.87;27 55.53 13.90;28 56.27 13.75;29 56.05 14.29;30 56.68 12.86;31 56.82 12.85;33 57.23 13.76;34 56.79 14.15;35 56.87 14.81;36 56.81 15.16;37 56.20 15.35;38 56.76 16.27;39 56.66 16.36;40 57.71 11.97;41 57.71 11.97;42 57.68 11.96;43 57.51 12.12;44 57.92 12.20;45 58.50 11.57;46 58.32 12.37;47 58.03 11.62;50 57.72 12.94;51 57.58 12.92;52 58.03 13.50;53 58.43 13.24;54 58.53 14.01;55 57.78 14.16;56 57.78 14.14;57 57.54 15.31;58 58.42 15.61;59 58.16 15.60;60 58.59 16.18;61 58.66 16.58;62 57.53 18.44;63 59.36 16.51;64 59.15 16.66;65 59.38 13.51;66 59.24 12.92;67 59.64 12.38;68 59.76 13.70;69 59.12 14.82;70 59.27 15.21;71 59.54 15.06;72 59.62 16.55;73 59.70 16.06;74 59.86 17.54;75 59.86 17.65;76 59.84 18.66;77 60.18 15.66;78 60.52 15.00;79 60.81 15.10;80 60.67 17.14;81 60.64 17.00;82 61.57 16.62;83 63.34 14.57;84 62.56 14.90;85 62.39 17.31;86 62.43 17.29;87 62.80 17.92;88 63.32 17.02;89 63.32 18.62;90 63.83 20.26;91 64.07 18.76;92 64.80 18.37;93 65.06 20.04;94 65.40 21.32;95 65.97 23.13;96 66.06 21.11;97 65.58 22.15;98 67.50 20.99",
+    DK: "08 55.65 12.27;09 56.81 10.65;10 55.68 12.57;11 55.68 12.58;12 55.68 12.58;13 55.69 12.58;14 55.68 12.59;15 55.67 12.57;16 55.67 12.55;17 55.67 12.55;18 55.68 12.54;19 55.68 12.55;20 55.68 12.52;21 55.71 12.59;22 55.69 12.55;23 55.65 12.60;24 55.68 12.53;25 55.66 12.50;26 55.63 12.35;27 55.70 12.45;28 55.77 12.50;29 55.84 12.54;30 56.01 12.54;31 56.08 12.48;32 56.07 12.19;33 55.95 12.04;34 55.92 12.40;35 55.82 12.30;36 55.80 12.13;37 55.15 14.91;40 55.69 12.02;41 55.45 11.76;42 55.37 11.37;43 55.63 11.77;44 55.65 11.34;45 55.83 11.48;46 55.37 12.15;47 55.05 12.04;48 54.76 11.83;49 54.84 11.36;50 55.40 10.39;51 55.40 10.39;52 55.39 10.40;53 55.48 10.60;54 55.48 10.15;55 55.41 10.12;56 55.17 10.15;57 55.16 10.50;58 55.20 10.68;59 54.89 10.59;60 55.49 9.49;61 55.24 9.52;62 55.04 9.09;63 54.91 9.41;64 54.95 9.86;65 55.24 9.17;66 55.50 9.05;67 55.43 8.60;68 55.70 8.40;69 56.10 8.43;70 55.59 9.71;71 55.75 9.52;72 55.83 8.89;73 55.89 9.29;74 56.20 9.07;75 56.35 8.65;76 56.53 8.29;77 56.89 8.60;78 56.61 8.99;79 56.77 8.70;80 56.15 10.20;81 56.16 10.21;82 56.17 10.19;83 56.09 10.15;84 56.22 10.23;85 56.39 10.58;86 56.16 9.65;87 55.87 9.79;88 56.40 9.62;89 56.50 10.14;90 57.04 9.91;91 57.05 9.92;92 56.98 9.96;93 57.16 10.19;94 57.20 9.71;95 56.78 9.94;96 56.80 9.39;97 57.32 10.07;98 57.49 10.10;99 57.51 10.57",
+  };
+  const POSTPUNKT = Object.fromEntries(Object.entries(PREFIKS).map(([l, s]) => [l, Object.fromEntries(s.split(";").map(r => { const [p, la, lo] = r.split(" "); return [p, [+la, +lo]]; }))]));
+
+  // TILSTANDEN. gps er posisjonen fra nettleseren. Den lagres ikke og kommer aldri i adressen.
+  const S = { tilbud: new Set(), land: "", apent: false, post: "", gps: null };
+
+  // Et postnummer: fem siffer er svensk, fire er norsk, eller dansk når Danmark er valgt eller det står DK foran.
+  const finnPost = tekst => {
+    const t = tekst.trim().toUpperCase().replace(/\s/g, "");
+    let m, land;
+    if ((m = t.match(/^(?:SE-?)?(\d{5})$/))) land = "SE";
+    else if ((m = t.match(/^DK-?(\d{4})$/)) || (S.land === "DK" && (m = t.match(/^(\d{4})$/)))) land = "DK";
+    else if ((m = t.match(/^(?:NO-?)?(\d{4})$/))) land = "NO";
+    else return null;
+    const pos = POSTPUNKT[land][m[1].slice(0, 2)];
+    return pos ? { land, nr: land === "SE" ? `${m[1].slice(0, 3)} ${m[1].slice(3)}` : m[1], pos } : null;
+  };
+  const naerPos = () => S.gps || finnPost(S.post)?.pos || null;
+  const km = (a, b) => {
+    const r = Math.PI / 180, dLat = (b[0] - a[0]) * r, dLon = (b[1] - a[1]) * r;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLon / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(h));
+  };
+  const visKm = d => d < 1.5 ? "1 km" : d < 100 ? `${Math.round(d)} km` : `${Math.round(d / 10) * 10} km`;
+  const flertall = n => `${n} ${n === 1 ? "bonde" : "bønder"}`;
+
+  // UTVALGET. Land, åpent dropp og alle de valgte tilbudene (OG).
+  const passer = (b, s) => (!s.land || b.land === s.land) && (!s.apent || !!b.dropp) && [...s.tilbud].every(t => b.tilbud.includes(t));
+  const utvalg = s => BONDER.filter(b => passer(b, s));
+  const sorter = liste => {
+    const p = naerPos();
+    return liste.map(b => ({ b, d: p ? km(p, b.pos) : null }))
+      .sort((x, y) => p ? x.d - y.d : (!!y.b.dropp - !!x.b.dropp) || x.b.navn.localeCompare(y.b.navn, "nb"));
+  };
+
+  // SKJEMAET. Feltene har data-felt og leses og settes av les() og synk(), som i foresporsel.html.
+  $("filter").innerHTML = `
+    <div class="gruppe" role="group" aria-labelledby="g-land"><p class="gruppenavn" id="g-land">Land</p>
+      <div class="segment">${LAND.map(([k, t]) => `<label><input type="radio" name="land" value="${k}" data-felt="land"><span>${t}</span></label>`).join("")}</div></div>
+    <div class="gruppe naer" role="group" aria-labelledby="g-naer"><p class="gruppenavn" id="g-naer">Nær meg</p>
+      <button type="button" class="posknapp" id="posknapp" aria-pressed="false">${SIKTE}Bruk posisjonen min</button>
+      <span class="eller">eller</span>
+      <label class="visuelt-skjult" for="post">Postnummer</label>
+      <input id="post" class="postfelt" data-felt="post" inputmode="numeric" autocomplete="postal-code" placeholder="Postnummer" aria-describedby="naerstatus">
+      <button type="button" class="fjernnaer" id="fjernnaer" aria-label="Ta bort Nær meg" hidden>×</button>
+      <p class="naerstatus" id="naerstatus" aria-live="polite"></p></div>
+    <div class="gruppe"><label class="bryter"><input type="checkbox" data-felt="apent"><span class="spor" aria-hidden="true"></span><span>Har åpent dropp nå</span></label></div>
+    <div class="gruppe tilbudgruppe" role="group" aria-labelledby="g-tilbud">
+      <div class="gruppetopp"><p class="gruppenavn" id="g-tilbud">Tilbyr <small>Bøndene har alle du velger</small></p><button type="button" class="lenke" id="nullstill">Nullstill</button></div>
+      <div class="brikker">${TILBUD.map(([k, t]) => `<label class="brikke"><input type="checkbox" value="${k}" data-felt="tilbud"><span>${t}<small data-tall="${k}"></small></span></label>`).join("")}</div></div>`;
+
+  const skjema = $("filter");
+  // Kartet står fast under filteret. Høyden på filteret endres når brikkene brytes, så den måles, første gang før kartet lages.
+  const malFilter = () => document.documentElement.style.setProperty("--filterh", `${$("filterplass").offsetHeight}px`);
+  malFilter();
+  new ResizeObserver(malFilter).observe($("filterplass"));
+  const synk = () => skjema.querySelectorAll("[data-felt]").forEach(inp => {
+    const f = inp.dataset.felt, v = S[f];
+    if (f === "tilbud") inp.checked = v.has(inp.value);
+    else if (inp.type === "radio") inp.checked = v === inp.value;
+    else if (inp.type === "checkbox") inp.checked = v;
+    else if (document.activeElement !== inp) inp.value = v;
+  });
+  skjema.addEventListener("change", e => {
+    const inp = e.target.closest("[data-felt]");
+    if (!inp || inp.dataset.felt === "post") return;
+    const f = inp.dataset.felt;
+    if (f === "tilbud") inp.checked ? S.tilbud.add(inp.value) : S.tilbud.delete(inp.value);
+    else if (f === "land") S.land = inp.value;
+    else S[f] = inp.checked;
+    oppdater();
+  });
+  skjema.addEventListener("submit", e => e.preventDefault());
+  $("post").addEventListener("input", e => {
+    S.post = e.target.value;
+    if (S.post.trim()) S.gps = null;
+    oppdater();
+  });
+  $("nullstill").addEventListener("click", () => { Object.assign(S, { tilbud: new Set(), land: "", apent: false, post: "", gps: null }); $("post").value = ""; oppdater(); });
+  $("fjernnaer").addEventListener("click", () => { S.post = ""; S.gps = null; $("post").value = ""; oppdater(); $("post").focus(); });
+
+  // POSISJONEN fra nettleseren. Brukes bare til å sortere, og sendes ingen steder.
+  $("posknapp").addEventListener("click", () => {
+    if (S.gps) { S.gps = null; return oppdater(); }
+    const status = $("naerstatus");
+    if (!navigator.geolocation) { status.className = "naerstatus feil"; status.textContent = "Nettleseren kan ikke gi posisjonen. Skriv postnummeret i stedet."; return; }
+    status.className = "naerstatus"; status.textContent = "Finner posisjonen din …";
+    navigator.geolocation.getCurrentPosition(p => {
+      S.gps = [p.coords.latitude, p.coords.longitude]; S.post = ""; $("post").value = "";
+      oppdater();
+    }, () => {
+      status.className = "naerstatus feil"; status.textContent = "Fikk ikke posisjonen din. Skriv postnummeret i stedet.";
+      $("post").focus();
+    }, { timeout: 10000, maximumAge: 600000 });
+  });
+
+  // KORTENE i listen.
+  const lapper = (b, s = S) => `<ul class="tilbudlapper">${b.tilbud.map(t => `<li${s.tilbud.has(t) ? ' class="treff"' : ""}>${TILBUDNAVN[t]}</li>`).join("")}</ul>`;
+  const stedlinje = (b, d) => `<p class="gardsted">${PIN}<span>${b.adresse === "hele" ? b.gate : b.sted}${S.land ? "" : `, ${LANDNAVN[b.land]}`}</span>${d != null ? `<b class="km">${visKm(d)}</b>` : ""}</p>`;
+  // Droppene er per land (docs/norden.md). En svensk bondes dropp sendes bare i Sverige, og det står på kortet.
+  const droppmerke = b => b.dropp ? `<p class="droppmerke">Åpent dropp: ${b.dropp.navn} · frist ${b.dropp.frist}${b.land !== "NO" ? ` · bare i ${LANDNAVN[b.land]}` : ""}</p>` : "";
+  const kort = ({ b, d }) => `<li class="gard${b.id === apen ? " aktiv" : ""}" data-id="${b.id}">
+      <span class="gardbilde"><img src="${b.bilde}" alt="" loading="lazy" style="object-position:${b.fokus}"></span>
+      <div class="gardinfo">
+        <h2><a class="gardlenke" href="${b.side || "#"}">${b.navn}</a></h2>
+        <p class="gardhvem">${b.hvem} · ${b.tittel}</p>
+        ${stedlinje(b, d)}
+        ${lapper(b)}
+        ${droppmerke(b)}
+      </div>
+    </li>`;
+
+  // OPPDATER: listen, tallene, brikkene, adressen og kartet. Kalles etter hver endring.
+  let treff = [], apen = null;
+  const oppdater = (flytt = true) => {
+    synk();
+    treff = sorter(utvalg(S));
+    const n = treff.length, p = naerPos(), post = finnPost(S.post);
+    $("gardsliste").innerHTML = treff.map(kort).join("");
+    const antall = `<b>${flertall(n)}</b>${S.land ? ` i ${LANDNAVN[S.land]}` : ""}`;
+    $("antall").innerHTML = antall;
+    $("antallmobil").innerHTML = antall;
+    $("sortert").textContent = !n ? "" : S.gps ? "Nærmest deg først, i luftlinje" : post ? `Nærmest ${post.nr} først, i luftlinje` : "Åpne dropp først, så etter navn";
+    $("visbonder").textContent = n ? `Vis ${flertall(n)}` : "Ingen bønder passer";
+
+    // Brikkene: hvor mange man får om man legger til tilbudet. Null kan ikke velges. De valgte viser ikke tall, antallet står over listen.
+    TILBUD.forEach(([k]) => {
+      const tall = S.tilbud.has(k) ? null : utvalg({ ...S, tilbud: new Set([...S.tilbud, k]) }).length;
+      skjema.querySelector(`[data-tall="${k}"]`).textContent = tall ?? "";
+      skjema.querySelector(`input[value="${k}"][data-felt="tilbud"]`).disabled = tall === 0;
+    });
+
+    // Nær meg: knappen, feltet og linjen under.
+    const status = $("naerstatus"), felt = $("post"), skrevet = S.post.trim();
+    $("posknapp").setAttribute("aria-pressed", String(!!S.gps));
+    $("fjernnaer").hidden = !(S.gps || skrevet);
+    felt.classList.toggle("brukt", !!post);
+    const ugyldig = skrevet && !post && skrevet.replace(/\D/g, "").length >= 4;
+    felt.setAttribute("aria-invalid", String(!!ugyldig));
+    if (!status.textContent.startsWith("Finner") || S.gps) {
+      status.className = `naerstatus${ugyldig ? " feil" : ""}`;
+      status.textContent = S.gps ? "Bruker posisjonen din. Den lagres ikke."
+        : ugyldig ? "Fant ikke postnummeret. Norge og Danmark har fire siffer, Sverige fem. Dansk postnummer: skriv DK foran." : "";
+    }
+
+    // Tomt: hva hun kan ta bort, og hvor mange det gir.
+    $("ingen").hidden = n > 0;
+    if (!n) {
+      const valg = [
+        ...[...S.tilbud].map(t => [`Ta bort ${TILBUDNAVN[t]}`, { tilbud: new Set([...S.tilbud].filter(x => x !== t)) }]),
+        ...(S.land ? [[`Alle land`, { land: "" }]] : []),
+        ...(S.apent ? [["Også uten åpent dropp", { apent: false }]] : []),
+      ];
+      $("forslag").innerHTML = valg.map(([t, endring], i) => {
+        const m = utvalg({ ...S, ...endring }).length;
+        return `<button type="button" data-forslag="${i}"${m ? "" : " disabled"}>${t} <span>${flertall(m)}</span></button>`;
+      }).join("") + `<button type="button" data-forslag="nullstill">Nullstill alt <span>${flertall(BONDER.length)}</span></button>`;
+      $("forslag").onclick = e => {
+        const k = e.target.closest("[data-forslag]");
+        if (!k) return;
+        if (k.dataset.forslag === "nullstill") $("nullstill").click();
+        else { Object.assign(S, valg[+k.dataset.forslag][1]); oppdater(); }
+      };
+    }
+
+    // Filtertallet på mobil.
+    const aktive = S.tilbud.size + !!S.land + S.apent + !!p;
+    $("filtertall").textContent = aktive ? ` (${aktive})` : "";
+
+    // ADRESSEN. Filtrerte utvalg kan deles, men holdes utenfor søkemotorene (noindex, canonical til /bonde).
+    const q = [];
+    if (S.tilbud.size) q.push(`tilbud=${TILBUD.map(t => t[0]).filter(t => S.tilbud.has(t)).join(",")}`);
+    if (S.land) q.push(`land=${S.land}`);
+    if (S.apent) q.push("apent=1");
+    if (post) q.push(`post=${encodeURIComponent(S.post.replace(/\s/g, ""))}`);
+    history.replaceState(null, "", q.length ? `?${q.join("&")}` : location.pathname);
+    $("robots").content = q.length ? "noindex, follow" : "index, follow";
+
+    tegnKart(flytt);
+  };
+
+  // KARTET
+  const geo = liste => ({ type: "FeatureCollection", features: liste.map(b => ({ type: "Feature", properties: { id: b.id, navn: b.navn }, geometry: { type: "Point", coordinates: [b.pos[1], b.pos[0]] } })) });
+  const bonde = id => BONDER.find(b => b.id === id);
+  const smal = matchMedia("(max-width: 900px)");
+  const ml = window.maplibregl;
+  let kart = null, klar = false;
+
+  const settValgt = ids => { if (klar) kart.getSource("valgt").setData(geo(ids.map(bonde))); };
+  const merkKort = id => document.querySelectorAll(".gard").forEach(li => li.classList.toggle("aktiv", li.dataset.id === id));
+
+  // Kortet for én bonde på kartet.
+  const visKort = id => {
+    const b = bonde(id), d = naerPos() ? km(naerPos(), b.pos) : null;
+    apen = id;
+    $("kartkort").innerHTML = `<button type="button" class="steng" aria-label="Lukk kortet" id="stengkort">×</button>
+      <img class="kkbilde" src="${b.bilde}" alt="" style="object-position:${b.fokus}">
+      <div class="kkinfo">
+        <h3>${b.navn}</h3>
+        <p class="gardhvem">${b.hvem} · ${b.tittel}</p>
+        ${stedlinje(b, d)}
+        ${lapper(b)}
+        ${droppmerke(b)}
+        <p class="omradetekst">${b.adresse === "hele" ? "Adressen er den bonden har valgt å vise." : `Nålen står midt i postnummerområdet, ikke på adressen.`}</p>
+        <a class="knapp" href="${b.side || "#"}">Se siden</a>
+      </div>`;
+    $("kartkort").hidden = false;
+    $("stengkort").addEventListener("click", lukkKort);
+    // På mobil dekker kortet den nederste delen av kartet. Nålen flyttes til midt i det som er synlig over kortet.
+    if (smal.matches && klar) kart.easeTo({ center: [b.pos[1], b.pos[0]], offset: [0, -($("kartkort").offsetHeight + 78) / 2], duration: 400 });
+    settValgt([id]);
+    merkKort(id);
+    const li = document.querySelector(`.gard[data-id="${id}"]`);
+    if (li && !smal.matches) li.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
+  const lukkKort = () => { apen = null; $("kartkort").hidden = true; settValgt([]); merkKort(null); };
+
+  // Tilpass utsnittet: alle treffene, eller de nærmeste fire og deg. Uten treff: landet som er valgt.
+  const LANDRAMME = { NO: [[57.9, 4.6], [71.1, 31.1]], SE: [[55.3, 11.1], [69.1, 24.2]], DK: [[54.6, 8.1], [57.8, 12.7]] };
+  const passKart = (animer = true) => {
+    if (!klar || !$("kart").offsetWidth) return;
+    const p = naerPos();
+    const punkter = (p ? treff.slice(0, 4) : treff).map(x => x.b.pos);
+    if (p) punkter.push(p);
+    if (!treff.length && S.land) punkter.push(...LANDRAMME[S.land]);
+    if (!punkter.length) return;
+    const ramme = new ml.LngLatBounds();
+    punkter.forEach(([la, lo]) => ramme.extend([lo, la]));
+    kart.fitBounds(ramme, { padding: { top: 70, right: 70, bottom: smal.matches ? 110 : 70, left: 70 }, maxZoom: 9, duration: animer ? 700 : 0 });
+  };
+
+  function tegnKart(flytt = true) {
+    const melding = $("kartmelding");
+    if (!ml) return;
+    melding.hidden = treff.length > 0;
+    melding.textContent = "Ingen bønder passer. Endre filteret.";
+    if (!klar) return;
+    kart.getSource("bonder").setData(geo(treff.map(x => x.b)));
+    const p = naerPos();
+    kart.getSource("meg").setData({ type: "FeatureCollection", features: p ? [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [p[1], p[0]] } }] : [] });
+    if (apen && !treff.some(x => x.b.id === apen)) lukkKort();
+    if (flytt) passKart();
+  }
+
+  if (!ml) {
+    $("kartmelding").hidden = false;
+    $("kartmelding").textContent = "Kartet kunne ikke lastes. Listen viser de samme bøndene.";
+  } else {
+    const alle = new ml.LngLatBounds();
+    BONDER.forEach(b => alle.extend([b.pos[1], b.pos[0]]));
+    kart = new ml.Map({
+      container: "kart",
+      style: "https://tiles.openfreemap.org/styles/positron",
+      bounds: alle, fitBoundsOptions: { padding: 50 },
+      attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false,
+    });
+    kart.touchZoomRotate.disableRotation();
+    kart.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
+    // Kreditten: OpenFreeMap, OpenMapTiles og OpenStreetMap kommer fra stilen. Postnumrene legges til her.
+    // På mobil står den øverst, så verken byttknappen eller kortet nederst dekker den. Den vises først, og legger seg i (i) når man drar i kartet.
+    kart.addControl(new ml.AttributionControl({ compact: true, customAttribution: 'Postnummer: <a href="https://www.kartverket.no/">Kartverket</a>, <a href="https://www.geonames.org/">GeoNames</a>' }), smal.matches ? "top-left" : "bottom-right");
+
+    kart.on("load", () => {
+      // Varmere bunn, så kartet passer til butikkens farger.
+      [["background", "background-color", "#F7EFE8"], ["park", "fill-color", "#ECEADF"], ["landcover_wood", "fill-color", "#E7E6DA"], ["landuse_residential", "fill-color", "#F1E7DE"], ["water", "fill-color", "#CBD6DA"]]
+        .forEach(([lag, egenskap, farge]) => { if (kart.getLayer(lag)) kart.setPaintProperty(lag, egenskap, farge); });
+      // Stedsnavnene på norsk der OpenStreetMap har dem, ellers på stedets eget språk («Göteborg», ikke «Gothenburg»).
+      kart.getStyle().layers.filter(l => l.type === "symbol" && JSON.stringify(l.layout?.["text-field"] ?? "").includes("name"))
+        .forEach(l => kart.setLayoutProperty(l.id, "text-field", ["coalesce", ["get", "name:no"], ["get", "name"]]));
+
+      kart.addSource("bonder", { type: "geojson", data: geo([]), cluster: true, clusterRadius: 46, clusterMaxZoom: 10 });
+      kart.addSource("valgt", { type: "geojson", data: geo([]) });
+      kart.addSource("meg", { type: "geojson", data: geo([]) });
+      // Deg (posisjonen eller postnummeret) under nålene, så en bonde like ved ikke skjules.
+      kart.addLayer({ id: "meg", type: "circle", source: "meg",
+        paint: { "circle-color": "#000000", "circle-radius": 6, "circle-stroke-width": 3, "circle-stroke-color": "#FFFFFF" } });
+      kart.addLayer({ id: "klynger", type: "circle", source: "bonder", filter: ["has", "point_count"],
+        paint: { "circle-color": "#5E1A2B", "circle-radius": ["step", ["get", "point_count"], 17, 4, 21, 8, 25], "circle-stroke-width": 4, "circle-stroke-color": "rgba(255, 237, 224, .9)" } });
+      kart.addLayer({ id: "klyngetall", type: "symbol", source: "bonder", filter: ["has", "point_count"],
+        layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 14, "text-allow-overlap": true }, paint: { "text-color": "#FFEDE0" } });
+      kart.addLayer({ id: "punkter", type: "circle", source: "bonder", filter: ["!", ["has", "point_count"]],
+        paint: { "circle-color": "#5E1A2B", "circle-radius": 8, "circle-stroke-width": 3, "circle-stroke-color": "#FFFFFF" } });
+      kart.addLayer({ id: "punktnavn", type: "symbol", source: "bonder", filter: ["!", ["has", "point_count"]], minzoom: 6,
+        layout: { "text-field": ["get", "navn"], "text-font": ["Noto Sans Bold"], "text-size": 12.5, "text-offset": [0, 1.2], "text-anchor": "top", "text-optional": true },
+        paint: { "text-color": "#000000", "text-halo-color": "#FFFFFF", "text-halo-width": 1.6 } });
+      kart.addLayer({ id: "valgtring", type: "circle", source: "valgt", paint: { "circle-color": "#F3A9BC", "circle-opacity": .6, "circle-radius": 21 } });
+      kart.addLayer({ id: "valgtpunkt", type: "circle", source: "valgt",
+        paint: { "circle-color": "#5E1A2B", "circle-radius": 11, "circle-stroke-width": 3.5, "circle-stroke-color": "#FFFFFF" } });
+      klar = true;
+      tegnKart(false);
+      passKart(false);
+      if (apen) settValgt([apen]);
+    });
+
+    // En klynge zoomer inn. En nål viser kortet. Et trykk utenfor lukker det.
+    kart.on("click", "klynger", async e => {
+      const f = e.features[0];
+      const zoom = await kart.getSource("bonder").getClusterExpansionZoom(f.properties.cluster_id);
+      kart.easeTo({ center: f.geometry.coordinates, zoom: zoom + .3 });
+    });
+    ["punkter", "valgtpunkt"].forEach(lag => kart.on("click", lag, e => visKort(e.features[0].properties.id)));
+    kart.on("click", e => { if (klar && !kart.queryRenderedFeatures(e.point, { layers: ["punkter", "klynger", "valgtpunkt"] }).length) lukkKort(); });
+    ["klynger", "punkter", "valgtpunkt"].forEach(lag => {
+      kart.on("mouseenter", lag, e => { kart.getCanvas().style.cursor = "pointer"; if (lag === "punkter") merkKort(e.features[0].properties.id); });
+      kart.on("mouseleave", lag, () => { kart.getCanvas().style.cursor = ""; merkKort(apen); });
+    });
+  }
+
+  // Musen over et kort i listen viser nålen, også når den ligger i en klynge.
+  const liste = $("gardsliste");
+  const fra = e => e.target.closest(".gard")?.dataset.id;
+  liste.addEventListener("mouseover", e => { const id = fra(e); if (id) settValgt([id]); });
+  liste.addEventListener("focusin", e => { const id = fra(e); if (id) settValgt([id]); });
+  liste.addEventListener("mouseleave", () => settValgt(apen ? [apen] : []));
+  liste.addEventListener("focusout", () => settValgt(apen ? [apen] : []));
+
+  // MOBIL: listen eller kartet.
+  const delt = $("delt"), bytt = $("bytt");
+  const tegnBytt = () => { bytt.innerHTML = delt.dataset.vis === "kart" ? `${LISTEIKON}Liste` : `${KARTIKON}Kart`; };
+  bytt.addEventListener("click", () => {
+    delt.dataset.vis = delt.dataset.vis === "kart" ? "liste" : "kart";
+    tegnBytt();
+    scrollTo({ top: delt.getBoundingClientRect().top + scrollY - $("mobilrad").offsetHeight - 6 });
+    if (delt.dataset.vis === "kart" && klar) { kart.resize(); passKart(false); }
+  });
+  tegnBytt();
+
+  // FILTERET PÅ MOBIL: knappen åpner arket, og skjemaet flyttes dit.
+  const ark = $("ark");
+  $("filterknapp").addEventListener("click", () => { $("arkinni").append(skjema); ark.showModal(); });
+  ark.addEventListener("click", e => { if (e.target === ark || e.target.closest("[data-steng]")) ark.close(); });
+  ark.addEventListener("close", () => { $("filterplass").append(skjema); $("filterknapp").focus(); });
+
+  // STRUKTURERTE DATA: alle bøndene, alfabetisk, med adressen til siden.
+  $("ld").textContent = JSON.stringify({
+    "@context": "https://schema.org", "@type": "CollectionPage", name: "Blomsterbønder", url: "https://blomsterkollektivet.no/bonde", inLanguage: "nb",
+    description: document.querySelector('meta[name="description"]').content,
+    mainEntity: { "@type": "ItemList", numberOfItems: BONDER.length,
+      itemListElement: [...BONDER].sort((a, b) => a.navn.localeCompare(b.navn, "nb")).map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.navn, url: `https://blomsterkollektivet.no/bonde/${b.handle}` })) },
+  });
+
+  // START: filteret fra adressen.
+  const q = new URLSearchParams(location.search);
+  (q.get("tilbud") || "").split(",").filter(t => t in TILBUDNAVN).forEach(t => S.tilbud.add(t));
+  if (q.get("land") in LANDNAVN) S.land = q.get("land");
+  S.apent = q.get("apent") === "1";
+  S.post = q.get("post") || "";
+  $("post").value = S.post;
+  oppdater(false);
+}
+</script>
+</body>
+</html>

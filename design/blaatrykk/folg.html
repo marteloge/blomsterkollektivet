@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Følge en plante, og e-postene — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="folg.css">
+<script>
+  // ?innlogget viser kunden som er logget inn: hun følger med ett trykk, uten boksen.
+  if (new URLSearchParams(location.search).has("innlogget")) document.documentElement.classList.add("innlogget");
+</script>
+</head>
+<body>
+
+<!-- Følge en plante, og e-postene, 2026-12-20. Se docs/folg-og-varsler.md.
+     To deler på én side:
+     1. Toppen av siden for slekten skabiosa i plantebiblioteket, /blomst/skabiosa, med «Følg skabiosa» og «Følg» for hver sort.
+        Uten innlogging åpner knappen en boks med e-postfeltet. Nyhetsbrevet er en egen boks som står tom. Etterpå: «Du følger skabiosa».
+        Hun følger med en gang, uten å bekrefte adressen (Marte 2026-12-20). Hun får en velkomst-e-post med avmelding med ett trykk.
+        Innlogget (?innlogget) følger hun med ett trykk. Knappen blir «Følger», og et nytt trykk gir valgene «Slutt å følge» og «Velg hva du får».
+     2. De fem e-postene som sendes nå: velkomsten, droppet åpner, tre dager igjen, nytt kurs, og plantevarselet.
+        Faste tekster, samme utforming for alle bønder. Bonden skriver ingenting selv.
+     Ekte: Blomster i Byen, Marte, Stavanger, bildet av Marte, Scoop-droppet med frist 31. januar og sending i april 2027, frakten (79 kr), sortene i Scoop.
+     Funnet på: kunden og adressen hennes, teksten om skabiosa, kurset (dato, pris, plasser), avsenderadressen og organisasjonsnummeret. -->
+<span class="skisse">Skisse. Navn og tall er funnet på.<span class="varianter">Se som: <a href="folg.html">ikke logget inn</a> · <a href="?innlogget">logget inn</a></span></span>
+
+<header class="hode">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="index.html#dropp">Dropp</a><a href="#plante" aria-current="page">Planter</a><a href="bonde.html">Bønder</a><a class="minside" href="konto-varsler.html"><span class="initial" aria-hidden="true">K</span>Min side</a><a class="logginn" href="#">Logg inn</a></nav>
+</header>
+
+<!-- FANENE: de to delene av skissen. -->
+<nav class="faner" aria-label="Delene i skissen">
+  <div class="bredde"><ul>
+    <li><a href="#plante" aria-current="true">Følge en plante</a></li>
+    <li><a href="#epostene">E-postene</a></li>
+  </ul></div>
+</nav>
+
+<main>
+<!-- DEL 1: SIDEN FOR SKABIOSA I PLANTEBIBLIOTEKET -->
+<section class="plante" id="plante" aria-labelledby="plantetittel">
+  <div class="bredde">
+    <p class="adresselapp"><span>blomsterkollektivet.no</span>/blomst/skabiosa</p>
+    <div class="plantetopp">
+      <div class="plantetekst">
+        <ol class="smuler" aria-label="Brødsmuler"><li><a href="#">Plantebiblioteket</a></li><li aria-current="page">Skabiosa</li></ol>
+        <p class="overlinje">Slekt · <i>Scabiosa</i></p>
+        <h1 id="plantetittel">Skabiosa</h1>
+        <p class="pitch">Runde, tette blomster på lange stilker. Holder seg lenge i vase, og humlene elsker dem.</p>
+        <div class="folgfelt">
+          <span class="folgvalg">
+            <button type="button" class="knapp folgknapp" data-folg="skabiosa" data-navn="skabiosa" data-tittel="Følg skabiosa" data-hode="marshmallow">
+              <svg class="bjelle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg>
+              <svg class="hake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              <span class="tekst">Følg skabiosa</span>
+            </button>
+          </span>
+          <p class="folglinje">Du får bare e-post når et dropp med skabiosa åpner.</p>
+        </div>
+      </div>
+      <div class="hodeklynge" aria-hidden="true">
+        <img src="../assets/blaatrykk/hoder/sweet-cherry.webp" alt="">
+        <img src="../assets/blaatrykk/hoder/marshmallow.webp" alt="">
+        <img src="../assets/blaatrykk/hoder/banana.webp" alt="">
+        <img src="../assets/blaatrykk/hoder/lavender.webp" alt="">
+        <img src="../assets/blaatrykk/hoder/focal-white.webp" alt="">
+      </div>
+    </div>
+
+    <div class="sortdel">
+      <h2>Sorter</h2>
+      <p class="sortlinje">Er det én sort du er ute etter, kan du følge bare den.</p>
+      <ul class="sortrader">
+        <li><img src="../assets/blaatrykk/hoder/banana.webp" alt=""><div><b>Banana Scoop</b><span>Kremgul</span></div>
+          <span class="folgvalg"><button type="button" class="folgknapp liten" data-folg="banana" data-navn="Banana Scoop" data-tittel="Følg Banana Scoop" data-hode="banana" aria-label="Følg Banana Scoop"><svg class="bjelle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg><svg class="hake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="tekst">Følg</span></button></span></li>
+        <li><img src="../assets/blaatrykk/hoder/marshmallow.webp" alt=""><div><b>Marshmallow Scoop</b><span>Rosa og hvit</span></div>
+          <span class="folgvalg"><button type="button" class="folgknapp liten" data-folg="marshmallow" data-navn="Marshmallow Scoop" data-tittel="Følg Marshmallow Scoop" data-hode="marshmallow" aria-label="Følg Marshmallow Scoop"><svg class="bjelle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg><svg class="hake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="tekst">Følg</span></button></span></li>
+        <li><img src="../assets/blaatrykk/hoder/sweet-cherry.webp" alt=""><div><b>Sweet Cherry Scoop</b><span>Kirsebærrød</span></div>
+          <span class="folgvalg"><button type="button" class="folgknapp liten" data-folg="sweet-cherry" data-navn="Sweet Cherry Scoop" data-tittel="Følg Sweet Cherry Scoop" data-hode="sweet-cherry" aria-label="Følg Sweet Cherry Scoop"><svg class="bjelle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg><svg class="hake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="tekst">Følg</span></button></span></li>
+        <li><img src="../assets/blaatrykk/hoder/lavender.webp" alt=""><div><b>Lavender Scoop</b><span>Lys lilla</span></div>
+          <span class="folgvalg"><button type="button" class="folgknapp liten" data-folg="lavender" data-navn="Lavender Scoop" data-tittel="Følg Lavender Scoop" data-hode="lavender" aria-label="Følg Lavender Scoop"><svg class="bjelle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg><svg class="hake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="tekst">Følg</span></button></span></li>
+        <li><img src="../assets/blaatrykk/hoder/focal-white.webp" alt=""><div><b>Focal Scoop White</b><span>Hvit</span></div>
+          <span class="folgvalg"><button type="button" class="folgknapp liten" data-folg="focal-white" data-navn="Focal Scoop White" data-tittel="Følg Focal Scoop White" data-hode="focal-white" aria-label="Følg Focal Scoop White"><svg class="bjelle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg><svg class="hake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="tekst">Følg</span></button></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DEL 2: E-POSTENE. Hver e-post står i en ramme som ligner et e-postprogram: avsender, mottaker og emne øverst, så selve e-posten. -->
+<section class="epostene" id="epostene" aria-labelledby="eposttittel">
+  <div class="bredde">
+    <h2 id="eposttittel">E-postene</h2>
+    <p class="epostlinje">Faste tekster, like for alle bønder. Avsenderen er Blomsterkollektivet, med bondens navn foran. Hver e-post sier hvorfor du får den, og kan meldes av med ett trykk.</p>
+
+    <!-- 1. VELKOMSTEN. Ingen bekreftelse (Marte 2026-12-20): hun følger fra første trykk. Var det ikke henne, melder hun av med ett trykk. -->
+    <article class="epostvisning" aria-labelledby="emne1">
+      <div class="omepost"><span class="nr">1</span><h3>Hun følger med en ny adresse</h3><p>Til adressen, med en gang. Hun følger fra første trykk. Har noen skrevet inn adressen hennes, melder hun av med ett trykk her.</p></div>
+      <div class="klient">
+        <div class="klienthode">
+          <span class="avsenderbilde" aria-hidden="true">B</span>
+          <dl>
+            <div><dt>Fra</dt><dd><b>Blomster i Byen via Blomsterkollektivet</b> <span>&lt;varsler@blomsterkollektivet.no&gt;</span></dd></div>
+            <div><dt>Til</dt><dd>kari.nordmann@gmail.com</dd></div>
+            <div><dt>Emne</dt><dd class="emne" id="emne1">Du følger nå Blomster i Byen</dd></div>
+          </dl>
+        </div>
+        <div class="brev">
+          <p class="brevlogo">Blomsterkollektivet</p>
+          <div class="brevbonde"><img src="../assets/folk/marte.jpg" alt="" style="--fokus:47% 32%;--zoom:1.7"><span><b>Blomster i Byen</b>Marte, Stavanger</span></div>
+          <h4 class="brevtittel">Du følger nå Blomster i Byen</h4>
+          <p>Du får e-post når Marte åpner et dropp, når fristen nærmer seg, og når hun legger ut kurs og dager i hagen. Du kan slå av hver av dem.</p>
+          <a class="brevknapp" href="bonde.html">Se siden til Blomster i Byen</a>
+          <p class="dempet">Var det ikke deg? <a class="avmeld" href="varsler-av.html?type=bonde" target="_blank" rel="noopener">Meld av med ett trykk</a></p>
+          <footer class="brevbunn">
+            <p>Du får denne e-posten fordi kari.nordmann@gmail.com ble skrevet inn for å følge Blomster i Byen på blomsterkollektivet.no.</p>
+            <p><a class="avmeld" href="varsler-av.html?type=bonde" target="_blank" rel="noopener">Få ikke flere e-poster om Blomster i Byen</a> · <a href="konto-varsler.html?fra=epost">Velg hva du får</a></p>
+            <p>Blomsterkollektivet · org.nr. 000 000 000</p>
+          </footer>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. DROPPET ÅPNER -->
+    <article class="epostvisning" id="epost-dropp" aria-labelledby="emne2">
+      <div class="omepost"><span class="nr">2</span><h3>Et dropp åpner</h3><p>Til følgere av bonden med «Nye dropp» på, og følgere av en plante i droppet. Følger hun begge, får hun én e-post.</p></div>
+      <div class="klient">
+        <div class="klienthode">
+          <span class="avsenderbilde" aria-hidden="true">B</span>
+          <dl>
+            <div><dt>Fra</dt><dd><b>Blomster i Byen via Blomsterkollektivet</b> <span>&lt;varsler@blomsterkollektivet.no&gt;</span></dd></div>
+            <div><dt>Til</dt><dd>kari.nordmann@gmail.com</dd></div>
+            <div><dt>Emne</dt><dd class="emne" id="emne2">Scoop er åpent hos Blomster i Byen</dd></div>
+          </dl>
+        </div>
+        <div class="brev">
+          <p class="brevlogo">Blomsterkollektivet</p>
+          <div class="brevbonde"><img src="../assets/folk/marte.jpg" alt="" style="--fokus:47% 32%;--zoom:1.7"><span><b>Blomster i Byen</b>Marte, Stavanger</span></div>
+          <div class="brevhoder" aria-hidden="true">
+            <img src="../assets/blaatrykk/hoder/banana.webp" alt="">
+            <img src="../assets/blaatrykk/hoder/sweet-cherry.webp" alt="">
+            <img src="../assets/blaatrykk/hoder/marshmallow.webp" alt="">
+            <img src="../assets/blaatrykk/hoder/lavender.webp" alt="">
+            <img src="../assets/blaatrykk/hoder/focal-white.webp" alt="">
+          </div>
+          <h4 class="brevtittel">Scoop er åpent</h4>
+          <p>Marte har åpnet Scoop: tretten sorter skabiosa som pluggplanter. Bestill før fristen, så sender hun dem i april.</p>
+          <dl class="brevfakta">
+            <div><dt>Frist</dt><dd>31. januar</dd></div>
+            <div><dt>Sendes</dt><dd>April 2027</dd></div>
+            <div><dt>Frakt</dt><dd>79 kr</dd></div>
+          </dl>
+          <a class="brevknapp" href="dropp.html">Se droppet</a>
+          <footer class="brevbunn">
+            <p>Du får denne e-posten fordi du følger Blomster i Byen.</p>
+            <p><a class="avmeld" href="varsler-av.html?type=bonde" target="_blank" rel="noopener">Få ikke flere e-poster om Blomster i Byen</a> · <a href="konto-varsler.html?fra=epost">Velg hva du får</a></p>
+            <p>Blomsterkollektivet · org.nr. 000 000 000</p>
+          </footer>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. TRE DAGER IGJEN -->
+    <article class="epostvisning" aria-labelledby="emne3">
+      <div class="omepost"><span class="nr">3</span><h3>Tre dager før fristen</h3><p>Til følgere av bonden med «Siste dager før fristen» på. Senere: ikke til den som allerede har bestilt. Det krever ordre, som ikke finnes ennå.</p></div>
+      <div class="klient">
+        <div class="klienthode">
+          <span class="avsenderbilde" aria-hidden="true">B</span>
+          <dl>
+            <div><dt>Fra</dt><dd><b>Blomster i Byen via Blomsterkollektivet</b> <span>&lt;varsler@blomsterkollektivet.no&gt;</span></dd></div>
+            <div><dt>Til</dt><dd>kari.nordmann@gmail.com</dd></div>
+            <div><dt>Emne</dt><dd class="emne" id="emne3">Tre dager igjen: Scoop fra Blomster i Byen</dd></div>
+          </dl>
+        </div>
+        <div class="brev">
+          <p class="brevlogo">Blomsterkollektivet</p>
+          <div class="brevbonde"><img src="../assets/folk/marte.jpg" alt="" style="--fokus:47% 32%;--zoom:1.7"><span><b>Blomster i Byen</b>Marte, Stavanger</span></div>
+          <div class="nedtelling"><b>3</b><span>dager igjen<small>Fristen er 31. januar</small></span></div>
+          <h4 class="brevtittel">Siste dager for Scoop</h4>
+          <p>Droppet stenger 31. januar. Etter det kan du ikke bestille fra Scoop før neste gang Marte åpner.</p>
+          <a class="brevknapp" href="dropp.html">Se droppet</a>
+          <p class="dempet">Har du allerede bestilt, kan du se bort fra denne.</p>
+          <footer class="brevbunn">
+            <p>Du får denne e-posten fordi du følger Blomster i Byen.</p>
+            <p><a class="avmeld" href="varsler-av.html?type=frist" target="_blank" rel="noopener">Få ikke flere e-poster om Blomster i Byen</a> · <a href="konto-varsler.html?fra=epost">Velg hva du får</a></p>
+            <p>Blomsterkollektivet · org.nr. 000 000 000</p>
+          </footer>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. NYTT KURS -->
+    <article class="epostvisning" aria-labelledby="emne4">
+      <div class="omepost"><span class="nr">4</span><h3>Bonden legger ut et kurs eller en dag i hagen</h3><p>Til følgere av bonden med «Kurs og dager i hagen» på.</p></div>
+      <div class="klient">
+        <div class="klienthode">
+          <span class="avsenderbilde" aria-hidden="true">B</span>
+          <dl>
+            <div><dt>Fra</dt><dd><b>Blomster i Byen via Blomsterkollektivet</b> <span>&lt;varsler@blomsterkollektivet.no&gt;</span></dd></div>
+            <div><dt>Til</dt><dd>kari.nordmann@gmail.com</dd></div>
+            <div><dt>Emne</dt><dd class="emne" id="emne4">Nytt kurs hos Blomster i Byen: Såkurs i drivhuset</dd></div>
+          </dl>
+        </div>
+        <div class="brev">
+          <p class="brevlogo">Blomsterkollektivet</p>
+          <div class="brevbonde"><img src="../assets/folk/marte.jpg" alt="" style="--fokus:47% 32%;--zoom:1.7"><span><b>Blomster i Byen</b>Marte, Stavanger</span></div>
+          <img class="brevbilde" src="../assets/gard/kurs-drivhus.jpg" alt="Folk rundt et bord i drivhuset, med såbrett og jord">
+          <h4 class="brevtittel">Såkurs i drivhuset</h4>
+          <p>Marte viser hvordan du sår sommerblomster til snitt. Du sår ditt eget brett og tar det med hjem.</p>
+          <dl class="brevfakta">
+            <div><dt>Når</dt><dd>Lørdag 13. mars, kl. 11–14</dd></div>
+            <div><dt>Hvor</dt><dd>Storhaug, Stavanger</dd></div>
+            <div><dt>Pris</dt><dd>350 kr</dd></div>
+            <div><dt>Plasser</dt><dd>6 av 8 igjen</dd></div>
+          </dl>
+          <a class="brevknapp" href="bonde.html#skjer">Se kurset</a>
+          <footer class="brevbunn">
+            <p>Du får denne e-posten fordi du følger Blomster i Byen.</p>
+            <p><a class="avmeld" href="varsler-av.html?type=bonde" target="_blank" rel="noopener">Få ikke flere e-poster om Blomster i Byen</a> · <a href="konto-varsler.html?fra=epost">Velg hva du får</a></p>
+            <p>Blomsterkollektivet · org.nr. 000 000 000</p>
+          </footer>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. PLANTEVARSELET. Samme som nummer 2, men sier hvilken plante hun følger. -->
+    <article class="epostvisning" aria-labelledby="emne5">
+      <div class="omepost"><span class="nr">5</span><h3>Et dropp med en plante hun følger</h3><p>Til følgere av skabiosa, eller av en sort i droppet, som ikke allerede fikk nummer 2.</p></div>
+      <div class="klient">
+        <div class="klienthode">
+          <span class="avsenderbilde" aria-hidden="true">B</span>
+          <dl>
+            <div><dt>Fra</dt><dd><b>Blomster i Byen via Blomsterkollektivet</b> <span>&lt;varsler@blomsterkollektivet.no&gt;</span></dd></div>
+            <div><dt>Til</dt><dd>kari.nordmann@gmail.com</dd></div>
+            <div><dt>Emne</dt><dd class="emne" id="emne5">Skabiosa i et nytt dropp: Scoop hos Blomster i Byen</dd></div>
+          </dl>
+        </div>
+        <div class="brev">
+          <p class="brevlogo">Blomsterkollektivet</p>
+          <p class="duf"><img src="../assets/blaatrykk/hoder/marshmallow.webp" alt="">Du følger skabiosa.</p>
+          <h4 class="brevtittel">Skabiosa i et nytt dropp</h4>
+          <p>Blomster i Byen har åpnet Scoop. Scoop har tretten sorter.</p>
+          <div class="brevhoder" aria-hidden="true">
+            <img src="../assets/blaatrykk/hoder/marshmallow.webp" alt="">
+            <img src="../assets/blaatrykk/hoder/lavender.webp" alt="">
+            <img src="../assets/blaatrykk/hoder/banana.webp" alt="">
+            <img src="../assets/blaatrykk/hoder/sweet-cherry.webp" alt="">
+            <img src="../assets/blaatrykk/hoder/focal-white.webp" alt="">
+          </div>
+          <dl class="brevfakta">
+            <div><dt>Bonde</dt><dd>Blomster i Byen, Stavanger</dd></div>
+            <div><dt>Frist</dt><dd>31. januar</dd></div>
+            <div><dt>Sendes</dt><dd>April 2027</dd></div>
+          </dl>
+          <a class="brevknapp" href="dropp.html">Se droppet</a>
+          <footer class="brevbunn">
+            <p>Du får denne e-posten fordi du følger skabiosa.</p>
+            <p><a class="avmeld" href="varsler-av.html?type=plante" target="_blank" rel="noopener">Få ikke flere e-poster om skabiosa</a> · <a href="konto-varsler.html?fra=epost">Velg hva du får</a></p>
+            <p>Blomsterkollektivet · org.nr. 000 000 000</p>
+          </footer>
+        </div>
+      </div>
+    </article>
+
+    <p class="teknisk">E-postene har også <code>List-Unsubscribe</code> og <code>List-Unsubscribe-Post</code>, og den ekte HTML-en bygges med tabeller og systemskrift som reserve, siden Gloock ikke lastes i de fleste e-postprogram.</p>
+  </div>
+</section>
+</main>
+
+<!-- BOKSEN for å følge uten innlogging. To trinn: adressen, så «Du følger …». Ingen bekreftelse, bare en velkomst-e-post. -->
+<dialog class="folgboks" id="folgboks" aria-labelledby="folgtittel">
+  <div class="inni">
+    <header><span class="boksehode"><img id="bokshode" src="../assets/blaatrykk/hoder/marshmallow.webp" alt=""></span><button type="button" class="steng" aria-label="Lukk" data-steng>×</button></header>
+    <form class="trinn" id="skjema" novalidate>
+      <h2 id="folgtittel">Følg skabiosa</h2>
+      <p class="boksinfo" id="boksinfo">Du får en e-post når et dropp med skabiosa åpner, hos alle bønder. Ingenting annet.</p>
+      <label class="feltnavn" for="epostfelt">E-postadressen din</label>
+      <input class="felt" id="epostfelt" type="email" name="epost" autocomplete="email" required placeholder="navn@eksempel.no" aria-describedby="feilmelding">
+      <p class="feil" id="feilmelding" aria-live="polite"></p>
+      <label class="avkryss"><input type="checkbox" name="nyhetsbrev" id="nyhetsbrev"><span class="boks" aria-hidden="true"></span><span>Send meg også nyhetsbrevet fra Blomsterkollektivet</span></label>
+      <button class="knapp send">Følg</button>
+      <p class="smatekst">Du kan melde deg av i hver e-post. <a class="lenke" href="#">Slik bruker vi e-posten din</a></p>
+    </form>
+    <div class="trinn sjekk" id="sjekk" hidden>
+      <svg class="konvolutt" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="4"/><path d="M7 13l17 13 17-13"/></svg>
+      <h2 id="sjekktittel" tabindex="-1">Du følger skabiosa</h2>
+      <p>Vi har sendt en velkomst-e-post til <b id="sendttil"></b>.</p>
+      <p>Der kan du også velge hva du får, eller melde deg av.</p>
+      <button type="button" class="panytt lenke" id="panytt">Feil adresse? Skriv den på nytt</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="beskjed" role="status" aria-live="polite"><div class="beskjedinni" id="beskjed" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="beskjedtekst"></span></div></div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const innlogget = document.documentElement.classList.contains("innlogget");
+  const HODE = "../assets/blaatrykk/hoder/";
+
+  // Beskjeden nederst, for «Du følger skabiosa» og lignende.
+  const beskjed = $("beskjed");
+  let tid;
+  const si = tekst => {
+    clearTimeout(tid);
+    $("beskjedtekst").textContent = tekst;
+    beskjed.hidden = false;
+    beskjed.classList.remove("inn"); void beskjed.offsetWidth; beskjed.classList.add("inn");
+    tid = setTimeout(() => beskjed.hidden = true, 2600);
+  };
+
+  // IKKE LOGGET INN: knappen åpner boksen. Boksen for nyhetsbrevet starter alltid tom.
+  const boks = $("folgboks"), skjema = $("skjema"), sjekk = $("sjekk"), felt = $("epostfelt"), feil = $("feilmelding");
+  let aktiv = null;
+  const apneBoks = knapp => {
+    aktiv = knapp;
+    const navn = knapp.dataset.navn;
+    $("folgtittel").textContent = knapp.dataset.tittel;
+    $("boksinfo").textContent = `Du får en e-post når et dropp med ${navn} åpner, hos alle bønder. Ingenting annet.`;
+    $("bokshode").src = HODE + knapp.dataset.hode + ".webp";
+    skjema.reset();
+    feil.textContent = "";
+    felt.removeAttribute("aria-invalid");
+    skjema.hidden = false; sjekk.hidden = true;
+    boks.showModal();
+    felt.focus();
+  };
+  skjema.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!felt.validity.valid) {
+      feil.textContent = felt.value ? "Det ser ikke ut som en e-postadresse." : "Skriv e-postadressen din.";
+      felt.setAttribute("aria-invalid", "true");
+      felt.focus();
+      return;
+    }
+    $("sendttil").textContent = felt.value.trim();
+    $("sjekktittel").textContent = `Du følger ${aktiv.dataset.navn}`;
+    skjema.hidden = true; sjekk.hidden = false;
+    $("sjekktittel").focus();
+  });
+  felt.addEventListener("input", () => { feil.textContent = ""; felt.removeAttribute("aria-invalid"); });
+  $("panytt").addEventListener("click", () => { sjekk.hidden = true; skjema.hidden = false; felt.focus(); felt.select(); });
+  // Escape lukker av seg selv (dialog). Et trykk utenfor boksen eller på krysset lukker også.
+  boks.addEventListener("click", e => { if (e.target === boks || e.target.closest("[data-steng]")) boks.close(); });
+  boks.addEventListener("close", () => aktiv?.focus());
+
+  // LOGGET INN: ett trykk, og hun følger. Knappen blir «Følger». Et nytt trykk åpner en liten meny.
+  const settFolger = (knapp, folger) => {
+    knapp.classList.toggle("folger", folger);
+    const liten = knapp.classList.contains("liten");
+    knapp.querySelector(".tekst").textContent = folger ? "Følger" : (liten ? "Følg" : knapp.dataset.tittel);
+    if (liten) knapp.setAttribute("aria-label", folger ? `Følger ${knapp.dataset.navn}` : knapp.dataset.tittel);
+    if (folger) { knapp.setAttribute("aria-haspopup", "menu"); knapp.setAttribute("aria-expanded", "false"); }
+    else { knapp.removeAttribute("aria-haspopup"); knapp.removeAttribute("aria-expanded"); }
+  };
+  const lukkMeny = (fokus) => {
+    document.querySelectorAll(".folgmeny").forEach(m => {
+      const k = m.parentElement.querySelector(".folgknapp");
+      k.setAttribute("aria-expanded", "false");
+      m.remove();
+      if (fokus) k.focus();
+    });
+  };
+  const apneMeny = knapp => {
+    lukkMeny();
+    const meny = document.createElement("div");
+    meny.className = "folgmeny";
+    meny.setAttribute("role", "menu");
+    meny.innerHTML = `<button type="button" role="menuitem" data-slutt>Slutt å følge</button><a role="menuitem" href="konto-varsler.html">Velg hva du får</a>`;
+    knapp.after(meny);
+    knapp.setAttribute("aria-expanded", "true");
+    meny.querySelector("button").focus();
+    meny.querySelector("[data-slutt]").addEventListener("click", () => {
+      lukkMeny(true);
+      settFolger(knapp, false);
+      si(`Du følger ikke lenger ${knapp.dataset.navn}`);
+    });
+  };
+  document.addEventListener("click", e => {
+    const knapp = e.target.closest(".folgknapp");
+    if (!knapp) { if (!e.target.closest(".folgmeny")) lukkMeny(); return; }
+    if (!innlogget) return apneBoks(knapp);
+    if (knapp.classList.contains("folger")) {
+      return knapp.getAttribute("aria-expanded") === "true" ? lukkMeny(true) : apneMeny(knapp);
+    }
+    settFolger(knapp, true);
+    si(`Du følger ${knapp.dataset.navn}`);
+  });
+  // Piltastene flytter mellom valgene i menyen. Escape lukker den.
+  document.addEventListener("keydown", e => {
+    const meny = document.querySelector(".folgmeny");
+    if (!meny) return;
+    if (e.key === "Escape") { e.preventDefault(); lukkMeny(true); }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const valg = [...meny.children], i = valg.indexOf(document.activeElement);
+      valg[(i + (e.key === "ArrowDown" ? 1 : -1) + valg.length) % valg.length].focus();
+    }
+  });
+
+  // FANENE: den delen man er i, er markert.
+  const faner = [...document.querySelectorAll(".faner a")], deler = faner.map(a => document.querySelector(a.getAttribute("href")));
+  const marker = () => {
+    let i = 0;
+    deler.forEach((d, n) => { if (d.getBoundingClientRect().top < innerHeight * .4) i = n; });
+    faner.forEach((a, n) => n === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  };
+  addEventListener("scroll", marker, { passive: true });
+  marker();
+}
+</script>
+</body>
+</html>

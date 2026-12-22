@@ -1,32 +1,32 @@
 # Før forhåndsbestillingen åpner
 
-Status 2026-12-20. Marte ba om en fot i bakken: hva mangler før vi kan ta imot forhåndsbestillinger, og er designet klart?
+Status 2026-12-20, rettet 2026-12-21 for det som er bygget siden. Marte ba om en fot i bakken: hva mangler før vi kan ta imot forhåndsbestillinger, og er designet klart?
 
 Listen bygger på koden og databasen slik de er lokalt, og på sidene sett i nettleser samme dag. Ingenting er satt i drift. Det som er bygget, står i [medusa.md](medusa.md).
 
 ## Kort svar
 
-- **En kunde kan ikke bestille.** Hun kan legge plugger på brettet, og der stopper det. Kasse, betaling, ordre og kvittering finnes ikke.
-- **En bonde kan gjøre alt fram til salget.** Søke om å bli bonde, fylle ut profilen, søke om et dropp, legge til sorter som mangler, sette opp droppet og åpne det. Hun kan ikke se bestillinger, for det finnes ingen.
-- **Marte kan godkjenne alt i admin**, og får varsel når noe venter.
+- **En kunde kan bestille, men ikke betale.** Kassen, ordren, kvitteringen, bondens bestillinger og «Min side» er bygget 2026-12-21 ([kasse.md](kasse.md)). Betalingen er bare Medusas testbetaling, som er stengt uten `BETALING_MANUELL=1`. Ingen ekte betaling er koblet på.
+- **En bonde kan gjøre alt fram til salget, og pakke og sende.** Søke om å bli bonde, fylle ut profilen, søke om et dropp, legge til sorter som mangler, sette opp droppet og åpne det. Fra 2026-12-21 ser hun bestillingene, plukk- og pakkelisten, og merker dem som pakket og sendt.
+- **Marte kan godkjenne alt i Medusa-admin**, og får varsel når noe venter.
 - **Designet er klart for det som er bygget på kundesiden** (forsiden, droppet, brettet), fordi det er tegnet sammen med Marte. Resten har ingen skisse. Se «Designet» nederst.
 
 ## Må være på plass før første bestilling
 
 | Hva | Hvor det står nå |
 |---|---|
-| **Kasse** | Ikke bygget, ikke tegnet. Knappen på brettet er sperret, med teksten «Bestilling og betaling er ikke bygget ennå». Adresse, kontaktopplysninger, oppsummering og betaling mangler |
+| **Kasse** | Tegnet og bygget 2026-12-21: `/dropp/<dropp>/kasse`, med adresse, frakt, summen fra Medusa, punktene kunden sier ja til, og betalingen. Se [kasse.md](kasse.md). Mangler en ekte betaling |
 | **Vipps per bonde** | Ikke bygget. Hver bonde skal ha sitt eget salgssted, så nøklene må lagres trygt per bonde, og betalingen må velge nøkler etter droppet. Se «Trenger svar» |
-| **Ordren knyttet til droppet og bonden** | Ikke bygget. Brettet er en handlekurv som hører til ett dropp. Når den blir en ordre, må ordren peke på droppet |
-| **Frakt som fraktmåte** | Ikke bygget. Frakten står som et tall på droppet og vises på brettet. Medusa har ingen fraktmåte (0 i databasen), og uten den kan en ordre ikke fullføres |
-| **Kvittering på skjerm og e-post** | Ikke bygget |
+| **Ordren knyttet til droppet og bonden** | Bygget 2026-12-21: lenken `dropp-ordre`, og selgeren slik hun sto i profilen lagret på ordren |
+| **Frakt som fraktmåte** | Bygget 2026-12-21: én fraktmåte per dropp med droppets pris, laget første gang noen går til kassen. Hvem som frakter, og til hvilken pris, er fortsatt ikke avklart |
+| **Kvittering på skjerm og e-post** | Bygget 2026-12-21: `/bestilling/<ordre>`, e-post til kunden på hennes språk, beskjed til bonden, «Pakken er sendt» og «Ny sendetid». Ikke sendt på ordentlig før Resend er satt opp |
 | **E-post som faktisk sendes** | Koden er der (Resend), men det finnes ingen nøkkel, og domenet er ikke satt opp. I dag skrives e-postene bare i loggen lokalt. Det gjelder også «glemt passord» |
-| **Bondens bestillinger** | Ikke bygget. Bonden trenger listen over bestillinger og en pakkeliste per dropp, og statusene «pakkes» og «sendt» |
-| **Kundens bestillinger** | Ikke bygget. «Min side» har bare navnet. Bestillinger og adresser mangler |
+| **Bondens bestillinger** | Bygget 2026-12-21: `/admin/dropp/<dropp>/ordre` med plukkliste, pakkeliste, CSV, utskrift, «Pakket» og «Sendt» med sporingsnummer, og det samme i API-et. Se [kasse.md](kasse.md), «Bestillingene» |
+| **Kundens bestillinger** | Bygget 2026-12-21: `/konto/bestillinger` med status, sporing og kvitteringen. Lagrede adresser på «Min side» mangler |
 | **Vilkår, angrerett og personvern** | Finnes ikke. Bunnen av siden har bare logoen og en e-postadresse. Teksten må skrives av dere, ikke av meg. Angrerett for levende planter står som åpent spørsmål i [konsept.md](konsept.md) |
-| **Hvem selgeren er** | Bygget 2026-12-20: bonden fyller ut foretak, organisasjonsnummer, adresse og e-post på profilen, og bondens side viser dem. Kassen og kvitteringen må vise det samme. Hva loven krever vist, er ikke kontrollert |
-| **Betaling uten penger må stenges** | Stengt 2026-12-20: `POST /store/carts/:id/complete` svarer 403 «Bestilling er ikke åpnet ennå». Regionen har fortsatt bare Medusas «manuelle» betaling (`pp_system_default`). Den må ut når Vipps er inne, og sperren fjernes da |
-| **Startmalens sider må stenges** | Stengt 2026-12-20 i `middleware.ts`: alt annet enn våre egne sider svarer 404, også `/ucp/v1`, `/.well-known/ucp` og `/buy`. Koden ligger der fortsatt. Siden for «fant ikke» er fortsatt Next sin egen på engelsk |
+| **Hvem selgeren er** | Bygget 2026-12-20: bonden fyller ut foretak, organisasjonsnummer, adresse og e-post på profilen, og bondens side viser dem. Kassen viser foretak, org.nr., sted og e-post, kvitteringen også gateadressen (2026-12-21). Hva loven krever vist, er ikke kontrollert |
+| **Betaling uten penger må stenges** | Stengt 2026-12-20: `POST /store/carts/:id/complete` svarer 403 «Bestilling er ikke åpnet ennå». Kassen for dropp (2026-12-21) nekter i tillegg Medusas manuelle betaling uten `BETALING_MANUELL=1`, og variabelen må ikke settes i drift. Den manuelle betalingen bør tas ut av regionen når en ekte er inne |
+| **Startmalens sider må stenges** | Gjort 2026-12-21: koden ligger i `apps/storefront/src/app/_startmal/`, så `/no/store`, `/no/cart`, `/buy`, `/ucp/v1` og `/.well-known/ucp` gir 404. Siden for «fant ikke» er fortsatt Next sin egen på engelsk |
 | **Drift** | Butikken og Medusa kjører på `bk-1` hos Hetzner, men ingen adresse peker dit ennå. Det som gjenstår, står i [drift.md](drift.md): domenet i Cloudflare, brannmur, e-post, og kopi av backupen utenfor Hetzner |
 | **Det ekte droppet** | Databasen har et testdropp med tre sorter og én pakke. Det ekte Scoop-droppet (13 sorter, priser, antall, frist, tekst, bilde) må settes opp gjennom bondens sider |
 | **Bildene** | Alle 26 bildene i plantebiblioteket står med rettighet «uavklart». De er Danzigers. Uten et ja kan de ikke ligge ute |
@@ -35,16 +35,14 @@ Listen bygger på koden og databasen slik de er lokalt, og på sidene sett i net
 
 | Hva | Hvorfor |
 |---|---|
-| **Endre et dropp som er lagt ut** | I dag står alt fast etter at Marte har lagt det ut. Bonden kan bare åpne og stenge. Minst antall plugger må kunne rettes, og en sort må kunne tas ut av salg. Pris og sorter bør kunne endres til droppet åpner |
-| **Trekke eller rette en søknad** | Bonden kan ikke endre en søknad som venter på svar, eller et sortforslag hun har sendt |
-| **Rette plantebiblioteket i admin** | Marte kan rette en sort når hun godkjenner den, og ikke etterpå. Arter og serier kan ikke rettes i det hele tatt. Lys, høyde, bruk og dyrkeråd er tomme for sørgeskabiosa, og familie, foredler og teksten om en serie kan ingen fylle ut for nye arter og serier |
+| **Rette plantebiblioteket i Medusa-admin** | Bygget 2026-12-21: slekter, arter, serier og sorter rettes på siden «Plantebibliotek» i Medusa-admin, med oversettelsene i et eget felt ved siden av norsk. Lys, høyde, bruk og dyrkeråd er fortsatt tomme for sørgeskabiosa og må fylles ut |
 | **Egen side for «fant ikke siden»** | Den som skriver feil adresse, får Next sin svarte side på engelsk |
-| **E-post til dem som har bedt om beskjed** | Skjemaet «Si fra om neste dropp» lagrer adressen. Ingenting sendes |
+| **E-post til dem som har bedt om beskjed** | Bygget 2026-12-21: påmeldingen er en følging av nyhetsbrevet, og de som følger en bonde, en slekt eller en sort, får e-post når et dropp åpner og før fristen. Se [folg-og-varsler.md](folg-og-varsler.md). Sendes ikke på ordentlig før Resend er satt opp |
 | **Bekrefte e-postadressen ved ny konto**, og en grense for antall innloggingsforsøk | En konto kan lages med en adresse man ikke eier |
 | **Merverdiavgift per bonde** | Butikken regner 25 % for alle. En bonde som ikke er registrert, skal ikke kreve avgift |
-| **Avgiften til plattformen** | 200 kr og 4 % (se [blomsterbonder.md](blomsterbonder.md)) er ikke bygget |
+| **Avgiften til plattformen** | Satsene per nivå står i koden (`apps/backend/src/lib/niva.ts`: 200 kr og 4 % på Gratis, 3 % på Pro, 2 % på Premium), men ingenting regnes ut eller lagres på ordren, og det finnes ingen avregning |
 | **Feillogg og varsling i drift** | I dag ser ingen at noe feiler uten å lese loggen |
-| **Automatiske tester** | Det finnes ingen. Alt er prøvd for hånd i nettleser. Reglene for brett, rabatt og kjøp bør ha tester før det går penger gjennom dem |
+| **Automatiske tester** | Tre enhetstester i `apps/backend/src/lib/__tests__` (kassen, e-postene til følgerne og webhooken fra Resend). Resten er prøvd for hånd i nettleser. Reglene for brett og rabatt har ingen tester |
 | **To bønder med samme navn** | Marte har to i databasen nå: «Blomster i Byen» (har Scoop-droppet, ingen konto har tilgang) og «Blomster i byen 2» (Martes konto har tilgang). Gi kontoen tilgang til den første på siden «Bønder», og avvis den andre |
 
 ## Kan vente
@@ -80,11 +78,12 @@ Dette stopper kassen, og kan ikke løses i koden.
 | Forsiden | Tegnet med Marte (Blåtrykk), bygget |
 | Droppet og brettet | Tegnet med Marte, bygget. Også på telefon |
 | Plantebiblioteket, slekt og sort | Bygget i samme uttrykk. Ikke tegnet eller gått gjennom med Marte |
-| Bondens side i butikken (`/bonder/<navn>`) | Ny 2026-12-20, bygget i samme uttrykk. Ikke sett av Marte |
+| Bondens side i butikken (`/bonde/<bonde>`) | Bygget 2026-12-21 etter skissen `design/blaatrykk/bonde.html`. Ikke sett av Marte |
 | Logg inn, ny konto, «Min side» | Enkle skjemaer i samme uttrykk. Ingen skisse |
-| Bondens sider | Grønne, mitt forslag til farger. Søknaden, sortvelgeren og profilen er nye 2026-12-20 og ikke sett av Marte |
-| Admin | Medusas eget utseende. Sidene er laget for å virke, ikke for å være pene |
-| Kasse, kvittering, bestillinger | Finnes ikke, verken som skisse eller side |
+| Admin (bondens sider, `/admin`) | Grønne, mitt forslag til farger. «Siden din» er bygget etter `bakrommet-siden.html` og vurderingene etter `bakrommet-vurderinger.html`. Resten har ingen skisse og er ikke sett av Marte |
+| Medusa-admin | Medusas eget utseende. Sidene er laget for å virke, ikke for å være pene |
+| Kasse og kvittering | Tegnet (`design/blaatrykk/kasse.html`, `kvittering.html`) og bygget 2026-12-21. Ikke sett av Marte |
+| Bestillinger for bonden og kunden | Bygget 2026-12-21 i samme uttrykk som bondens sider og «Følger og varsler». Ingen skisse |
 | Vilkår, personvern, kontakt | Finnes ikke |
 | «Fant ikke siden» og feilsider | Next sine egne, på engelsk |
 | E-postene | Ren tekst med én lenke. Ingen utforming |

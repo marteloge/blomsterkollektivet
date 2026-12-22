@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Følger og varsler — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="konto-varsler.css">
+<script>
+  // Variantene i skissen: ?fra=epost er siden slik den åpnes fra lenken i en e-post, uten innlogging. ?tom er en kunde som ikke følger noe.
+  const VARIANT = new URLSearchParams(location.search);
+  if (VARIANT.get("fra") === "epost") document.documentElement.classList.add("fraepost");
+  if (VARIANT.has("tom")) document.documentElement.classList.add("tom");
+</script>
+</head>
+<body>
+
+<!-- Følger og varsler, 2026-12-20. Se docs/folg-og-varsler.md, «Innstillingene». Delene står i samme rekkefølge som tabellen der.
+     Adressen i butikken er /konto/varsler, under Min side. Den samme siden åpnes uten innlogging fra «Velg hva du får» i hver e-post,
+     på /varsler/<lenke>. Da kan den bare endre e-postene, ikke vise ordre eller konto (?fra=epost i skissen). ?tom viser en kunde som ikke følger noe.
+     Alt lagres med en gang. Det finnes ingen Lagre-knapp.
+     Ekte: Blomster i Byen (Marte, Stavanger), Blom i vase (Fjola, Jæren) og bildene av dem.
+     Funnet på: kunden Kari Nordmann og adressen hennes, hva hun følger og hvilke valg hun har gjort, og sidene under Min side i menyen til venstre. -->
+<span class="skisse">Skisse. Navn og tall er funnet på.<span class="varianter">Se også: <a href="?fra=epost">fra en e-post</a> · <a href="?tom">følger ingen</a> · <a href="konto-varsler.html">vanlig</a></span></span>
+
+<header class="hode">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="index.html#dropp">Dropp</a><a href="folg.html">Planter</a><a href="bonde.html">Bønder</a><a class="minside" href="#" aria-current="page"><span class="initial" aria-hidden="true">K</span>Min side</a></nav>
+</header>
+
+<!-- Fra en e-post: hun er ikke logget inn. Adressen vises bare delvis, siden lenken kan ha blitt videresendt. -->
+<div class="utlogget" role="note">
+  <div class="bredde"><div class="utloggetboks">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+    <p>Du er ikke logget inn. Denne siden kan bare endre e-postene til <b>k•••@gmail.com</b>. <a class="lenke" href="#">Logg inn for å se hele kontoen</a></p>
+  </div></div>
+</div>
+
+<div class="bredde konto">
+  <!-- Menyen under Min side. Vises ikke når siden er åpnet fra en e-post. -->
+  <nav class="kontonav" aria-label="Min side">
+    <p class="kontonavn"><b>Kari Nordmann</b>Min side</p>
+    <ul>
+      <li><a href="#">Bestillinger</a></li>
+      <li><a href="#">Adresser</a></li>
+      <li><a href="#" aria-current="page">Følger og varsler</a></li>
+      <li><a href="#">Konto</a></li>
+      <li><a href="#">Logg ut</a></li>
+    </ul>
+  </nav>
+
+  <main class="innhold">
+    <!-- ØVERST: tittelen, adressen e-postene går til, og «Stopp all e-post». -->
+    <div class="sidetopp">
+      <div>
+        <ol class="smuler" aria-label="Brødsmuler"><li><a href="#">Min side</a></li><li aria-current="page">Følger og varsler</li></ol>
+        <h1>Følger og varsler</h1>
+        <p class="sidelinje">Her bestemmer du hva vi sender deg. Alt lagres med en gang.</p>
+      </div>
+      <div class="pynt" aria-hidden="true">
+        <img src="../assets/blaatrykk/hoder/marshmallow.webp" alt="">
+        <img src="../assets/blaatrykk/hoder/sensation.webp" alt="">
+        <img src="../assets/blaatrykk/hoder/banana.webp" alt="">
+      </div>
+    </div>
+
+    <section class="postkort" aria-label="E-postadressen, Stopp all e-post og Ta en pause">
+      <div class="adresse">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>
+        <p><span>E-postene går til</span><b class="fulladresse">kari.nordmann@gmail.com</b><b class="delvisadresse">k•••@gmail.com</b></p>
+        <a class="lenke endre" href="#">Endre</a>
+      </div>
+      <div class="stoppfelt">
+        <button type="button" class="bryter stor" role="switch" aria-checked="false" id="stopp" aria-describedby="stoppforklaring">
+          <span class="brytertekst"><b>Stopp all e-post</b></span>
+          <span class="spor" aria-hidden="true"></span>
+        </button>
+        <p id="stoppforklaring" class="stopplinje">Kvitteringer for bestillinger får du uansett.</p>
+      </div>
+      <!-- TA EN PAUSE: ingen e-post en stund, så kommer den tilbake av seg selv. Stopp og pause kan ikke være på samtidig: stopp vinner.
+           Datoene er regnet fra 20. desember 2026. I butikken regnes de fra dagen hun velger. -->
+      <div class="pausefelt" id="pausefelt">
+        <div class="pausevalg" id="pausevalg">
+          <p class="pausetittel" id="pausetittel"><b>Ta en pause</b><span>Ingen e-post en stund. Så kommer den av seg selv tilbake.</span></p>
+          <div class="pauseknapper" role="group" aria-labelledby="pausetittel">
+            <button type="button" data-til="27. desember">1 uke</button>
+            <button type="button" data-til="19. januar">30 dager</button>
+            <button type="button" data-til="20. mars">3 måneder</button>
+          </div>
+        </div>
+        <div class="pausepa" id="pausepa" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>
+          <p><b id="pausetil" tabindex="-1">Pause til 19. januar</b><span>Du får ingen e-post fra oss før da. Valgene under gjelder igjen etterpå.</span></p>
+          <button type="button" class="avfolg" id="avsluttpause">Avslutt pausen</button>
+        </div>
+        <p class="pausestopp" id="pausestopp" hidden>Stopp all e-post er på, så en pause trengs ikke.</p>
+      </div>
+    </section>
+
+    <!-- Når alt er stoppet, står valgene under fortsatt, men dempet og låst. De gjelder igjen når hun slår på. -->
+    <div class="pausemelding" id="pausemelding" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>
+      <div>
+        <h2>Du får ingen e-post fra oss nå</h2>
+        <p>Valgene under er tatt vare på. Slår du på igjen, gjelder de som før.</p>
+      </div>
+      <button type="button" class="knapp" id="slapa">Slå på igjen</button>
+    </div>
+
+    <div class="valgene" id="valgene">
+
+      <!-- INGEN FØLGER: vises når hun ikke følger noen bonde eller plante (?tom, eller når hun har sluttet å følge alt). -->
+      <section class="ingen" id="ingen" aria-labelledby="ingentittel" hidden>
+        <div class="ingenhoder" aria-hidden="true">
+          <img src="../assets/blaatrykk/hoder/zinnia-korall.webp" alt="">
+          <img src="../assets/blaatrykk/hoder/marshmallow.webp" alt="">
+          <img src="../assets/blaatrykk/hoder/kornblomst.webp" alt="">
+          <img src="../assets/blaatrykk/hoder/ringblomst.webp" alt="">
+        </div>
+        <h2 id="ingentittel" tabindex="-1">Du følger ingen ennå</h2>
+        <p>Følg en bonde, så får du vite når hun åpner et dropp. Følg en plante, så får du vite når noen selger den, uansett hvilken bonde det er.</p>
+        <div class="ingenvalg">
+          <a class="knapp" href="bonde.html">Finn bønder</a>
+          <a class="knapp kontur" href="folg.html">Finn planter</a>
+        </div>
+      </section>
+
+      <!-- BØNDER DU FØLGER. Tre brytere per bonde, og «Slutt å følge». -->
+      <section class="del" id="bonder" aria-labelledby="bondertittel">
+        <header class="delhode">
+          <h2 id="bondertittel" tabindex="-1">Bønder du følger</h2>
+          <span class="antall" id="bonderantall">2</span>
+        </header>
+        <p class="delforklaring">Du får e-post fra Blomsterkollektivet, med bondens navn som avsender.</p>
+        <ul class="rader" id="bonderliste">
+          <li class="rad bonderad" data-navn="Blomster i Byen">
+            <div class="radtopp">
+              <span class="portrett"><img src="../assets/folk/marte.jpg" alt="" style="--fokus:47% 32%;--zoom:1.7"></span>
+              <div class="hvem">
+                <h3>Blomster i Byen</h3>
+                <p>Marte, Stavanger · <a class="lenke" href="bonde.html">Til siden</a></p>
+              </div>
+              <button type="button" class="avfolg">Slutt å følge</button>
+            </div>
+            <div class="brytere">
+              <button type="button" class="bryter" role="switch" aria-checked="true"><span class="brytertekst"><b>Nye dropp</b><small>Når hun åpner et dropp</small></span><span class="spor" aria-hidden="true"></span></button>
+              <button type="button" class="bryter" role="switch" aria-checked="true"><span class="brytertekst"><b>Siste dager før fristen</b><small>Tre dager før droppet stenger</small></span><span class="spor" aria-hidden="true"></span></button>
+              <button type="button" class="bryter" role="switch" aria-checked="false"><span class="brytertekst"><b>Kurs og dager i hagen</b><small>Når hun legger ut noe nytt</small></span><span class="spor" aria-hidden="true"></span></button>
+            </div>
+            <p class="hint" hidden>Du følger, men får ingen e-post om Blomster i Byen. Slå på ett av valgene, eller slutt å følge.</p>
+          </li>
+          <li class="rad bonderad" data-navn="Blom i vase">
+            <div class="radtopp">
+              <span class="portrett"><img src="../assets/folk/fjola.jpg" alt="" style="--fokus:66% 46%;--zoom:3.2"></span>
+              <div class="hvem">
+                <h3>Blom i vase</h3>
+                <p>Fjola, Jæren · <a class="lenke" href="#">Til siden</a></p>
+              </div>
+              <button type="button" class="avfolg">Slutt å følge</button>
+            </div>
+            <div class="brytere">
+              <button type="button" class="bryter" role="switch" aria-checked="true"><span class="brytertekst"><b>Nye dropp</b><small>Når hun åpner et dropp</small></span><span class="spor" aria-hidden="true"></span></button>
+              <button type="button" class="bryter" role="switch" aria-checked="false"><span class="brytertekst"><b>Siste dager før fristen</b><small>Tre dager før droppet stenger</small></span><span class="spor" aria-hidden="true"></span></button>
+              <button type="button" class="bryter" role="switch" aria-checked="false"><span class="brytertekst"><b>Kurs og dager i hagen</b><small>Når hun legger ut noe nytt</small></span><span class="spor" aria-hidden="true"></span></button>
+            </div>
+            <p class="hint" hidden>Du følger, men får ingen e-post om Blom i vase. Slå på ett av valgene, eller slutt å følge.</p>
+          </li>
+        </ul>
+        <p class="tomliste" hidden>Du følger ingen bønder. <a class="lenke" href="bonde.html">Finn bønder</a></p>
+      </section>
+
+      <!-- PLANTER DU FØLGER. En slekt (alt med skabiosa) eller én sort. Ingen brytere: det finnes bare én e-post, når et dropp med planten åpner. -->
+      <section class="del" id="planter" aria-labelledby="plantertittel">
+        <header class="delhode">
+          <h2 id="plantertittel" tabindex="-1">Planter du følger</h2>
+          <span class="antall" id="planterantall">3</span>
+        </header>
+        <p class="delforklaring">Uansett hvilken bonde som selger dem.</p>
+        <ul class="rader" id="planterliste">
+          <li class="rad planterad" data-navn="Skabiosa">
+            <span class="plantehode"><img src="../assets/blaatrykk/hoder/marshmallow.webp" alt=""></span>
+            <div class="hvem">
+              <h3>Skabiosa <span class="slag">Hele slekten</span></h3>
+              <p>Du får e-post når et dropp med skabiosa åpner, hos alle bønder.</p>
+            </div>
+            <button type="button" class="avfolg">Slutt å følge</button>
+          </li>
+          <li class="rad planterad" data-navn="Banana Scoop">
+            <span class="plantehode"><img src="../assets/blaatrykk/hoder/banana.webp" alt=""></span>
+            <div class="hvem">
+              <span class="slekt">Skabiosa</span>
+              <h3>Banana Scoop <span class="slag">Én sort</span></h3>
+              <p>Du får e-post når et dropp med Banana Scoop åpner, hos alle bønder.</p>
+            </div>
+            <button type="button" class="avfolg">Slutt å følge</button>
+          </li>
+          <li class="rad planterad" data-navn="Kosmos">
+            <span class="plantehode"><img src="../assets/blaatrykk/hoder/sensation.webp" alt=""></span>
+            <div class="hvem">
+              <h3>Kosmos <span class="slag">Hele slekten</span></h3>
+              <p>Du får e-post når et dropp med kosmos åpner, hos alle bønder.</p>
+            </div>
+            <button type="button" class="avfolg">Slutt å følge</button>
+          </li>
+        </ul>
+        <p class="tomliste" hidden>Du følger ingen planter.</p>
+        <a class="finnflere" href="folg.html">Finn flere planter i plantebiblioteket<svg viewBox="0 0 32 16" aria-hidden="true"><path d="M0 8h30M23 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </section>
+
+      <!-- NYHETSBREVET. Et eget ja, uavhengig av hvem hun følger. «Jobb» eller «Hobby» styrer hvilken utgave hun får. -->
+      <section class="del" id="nyhetsbrev" aria-labelledby="nyhetsbrevtittel">
+        <header class="delhode"><h2 id="nyhetsbrevtittel">Nyhetsbrevet fra Blomsterkollektivet</h2></header>
+        <div class="kort nyhetskort">
+          <button type="button" class="bryter" role="switch" aria-checked="true" id="nyhetsbryter"><span class="brytertekst"><b>Få nyhetsbrevet</b><small>Nye bønder, sesongen og det som kommer. Et par ganger i måneden.</small></span><span class="spor" aria-hidden="true"></span></button>
+          <fieldset class="segment" id="hvem">
+            <legend>Hva dyrker du for?</legend>
+            <div class="segmentvalg">
+              <label><input type="radio" name="hvem" value="jobb"><span>Jobb</span></label>
+              <label><input type="radio" name="hvem" value="hobby" checked><span>Hobby</span></label>
+            </div>
+            <p class="segmentforklaring">Jobb: du dyrker eller selger blomster. Hobby: du dyrker for deg selv.</p>
+          </fieldset>
+        </div>
+      </section>
+
+      <!-- HVOR OFTE. Gjelder e-postene om bønder og planter. Grensen på én e-post om dagen per bonde gjelder uansett. -->
+      <section class="del" id="takt" aria-labelledby="takttittel">
+        <header class="delhode"><h2 id="takttittel">Hvor ofte</h2></header>
+        <fieldset class="taktvalg">
+          <legend class="visuelt-skjult">Hvor ofte vil du få e-post om bønder og planter?</legend>
+          <label class="kort taktkort">
+            <input type="radio" name="takt" value="straks" checked>
+            <span class="radio" aria-hidden="true"></span>
+            <span><b>Når det skjer</b><small>Du får vite det samme dag som et dropp åpner.</small></span>
+          </label>
+          <label class="kort taktkort">
+            <input type="radio" name="takt" value="uke">
+            <span class="radio" aria-hidden="true"></span>
+            <span><b>Samlet én gang i uka</b><small>Alt fra uka i én e-post.</small></span>
+          </label>
+        </fieldset>
+        <p class="regel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Uansett får du høyst én e-post om dagen fra hver bonde.</p>
+      </section>
+    </div>
+
+    <p class="kvittering">Kvitteringer og beskjeder om en bestilling, som at den er sendt, kommer alltid og står ikke her. <a class="lenke" href="#">Slik bruker vi e-posten din</a></p>
+  </main>
+</div>
+
+<!-- BESKJEDEN nederst: «Lagret» etter hver endring, og «Angre» etter «Slutt å følge». Leses opp av skjermlesere. -->
+<div class="beskjed" id="beskjed" role="status" aria-live="polite">
+  <div class="beskjedinni" id="beskjedinni" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    <span id="beskjedtekst"></span>
+    <button type="button" id="angre" hidden>Angre</button>
+  </div>
+</div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const beskjed = $("beskjedinni"), beskjedtekst = $("beskjedtekst"), angreknapp = $("angre");
+  let beskjedtid, angre = null;
+
+  // Viser en beskjed nederst. Med en angrefunksjon står den i seks sekunder, ellers i to.
+  const si = (tekst, angreFn) => {
+    clearTimeout(beskjedtid);
+    angre = angreFn || null;
+    beskjedtekst.textContent = tekst;
+    angreknapp.hidden = !angre;
+    beskjed.hidden = false;
+    beskjed.classList.remove("inn"); void beskjed.offsetWidth; beskjed.classList.add("inn");
+    beskjedtid = setTimeout(skjul, angre ? 6000 : 2000);
+  };
+  const skjul = () => {
+    // Står fokus på «Angre» når beskjeden går, flyttes det til overskriften der raden var.
+    if (beskjed.contains(document.activeElement) && angre?.overskrift) angre.overskrift.focus();
+    beskjed.hidden = true;
+    angre = null;
+  };
+  angreknapp.addEventListener("click", () => { const a = angre; clearTimeout(beskjedtid); skjul(); a?.(); });
+  const lagret = () => si("Lagret");
+
+  // BRYTERNE. Et trykk snur dem og lagrer.
+  const snu = b => b.setAttribute("aria-checked", b.getAttribute("aria-checked") === "true" ? "false" : "true");
+  const pa = b => b.getAttribute("aria-checked") === "true";
+
+  // Hver bonde: er alle tre av, vises hintet.
+  const sjekkBonde = rad => {
+    rad.querySelector(".hint").hidden = [...rad.querySelectorAll(".brytere .bryter")].some(pa);
+  };
+  document.querySelectorAll(".bonderad").forEach(sjekkBonde);
+  document.querySelectorAll(".brytere .bryter").forEach(b => b.addEventListener("click", () => {
+    snu(b); sjekkBonde(b.closest(".bonderad")); lagret();
+  }));
+
+  // NYHETSBREVET. Er det av, er valget mellom jobb og hobby låst.
+  const nyhet = $("nyhetsbryter"), hvem = $("hvem");
+  const settNyhet = () => { hvem.disabled = !pa(nyhet); };
+  settNyhet();
+  nyhet.addEventListener("click", () => { snu(nyhet); settNyhet(); lagret(); });
+  hvem.addEventListener("change", lagret);
+  document.querySelectorAll('input[name="takt"]').forEach(r => r.addEventListener("change", lagret));
+
+  // STOPP ALL E-POST. Valgene under dempes og låses, men blir stående. «Slå på igjen» snur bryteren tilbake.
+  const stopp = $("stopp"), valgene = $("valgene"), pause = $("pausemelding");
+  // TA EN PAUSE. pauseTil er datoen, eller null. Slås «Stopp all e-post» på, avsluttes pausen (stopp vinner).
+  let pauseTil = null;
+  const settPause = () => {
+    const stoppet = pa(stopp);
+    if (stoppet) pauseTil = null;
+    $("pausevalg").hidden = !!pauseTil;
+    $("pausepa").hidden = !pauseTil;
+    if (pauseTil) $("pausetil").textContent = `Pause til ${pauseTil}`;
+    $("pausefelt").classList.toggle("lukket", stoppet);
+    document.querySelectorAll(".pauseknapper button").forEach(b => b.disabled = stoppet);
+    $("pausestopp").hidden = !stoppet;
+  };
+  document.querySelectorAll(".pauseknapper button").forEach(b => b.addEventListener("click", () => {
+    pauseTil = b.dataset.til; settPause(); $("pausetil").focus(); lagret();
+  }));
+  $("avsluttpause").addEventListener("click", () => {
+    pauseTil = null; settPause(); document.querySelector(".pauseknapper button").focus(); lagret();
+  });
+
+  const settStopp = () => {
+    const stoppet = pa(stopp);
+    valgene.classList.toggle("pause", stoppet);
+    valgene.inert = stoppet;
+    pause.hidden = !stoppet;
+    document.querySelector(".postkort").classList.toggle("stoppet", stoppet);
+    settPause();
+  };
+  stopp.addEventListener("click", () => { snu(stopp); settStopp(); lagret(); });
+  $("slapa").addEventListener("click", () => { stopp.setAttribute("aria-checked", "false"); settStopp(); stopp.focus(); lagret(); });
+
+  // TELLINGEN og det tomme. Følger hun ingen bønder og ingen planter, vises forklaringen med lenkene.
+  const lister = [$("bonderliste"), $("planterliste")];
+  const oppdaterTomt = () => {
+    let alle = 0;
+    lister.forEach(ul => {
+      const n = ul.children.length, del = ul.closest(".del");
+      alle += n;
+      del.querySelector(".antall").textContent = n;
+      del.querySelector(".tomliste").hidden = n > 0;
+    });
+    $("ingen").hidden = alle > 0;
+    $("bonder").hidden = $("planter").hidden = alle === 0;
+  };
+
+  // SLUTT Å FØLGE. Raden fjernes med en gang. «Angre» setter den tilbake på samme plass.
+  const fjern = rad => {
+    const ul = rad.parentElement, neste = rad.nextElementSibling, navn = rad.dataset.navn;
+    const overskrift = ul.closest(".del").querySelector("h2");
+    const ferdig = () => {
+      rad.remove();
+      oppdaterTomt();
+      const ingen = $("ingen");
+      const tilbake = () => {
+        ul.insertBefore(rad, neste && neste.parentElement === ul ? neste : null);
+        rad.classList.remove("ut");
+        oppdaterTomt();
+        rad.querySelector(".avfolg").focus();
+        si(`Du følger ${navn} igjen`);
+      };
+      tilbake.overskrift = ingen.hidden ? overskrift : $("ingentittel");
+      si(`Du følger ikke lenger ${navn}.`, tilbake);
+      angreknapp.focus();
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return ferdig();
+    rad.style.setProperty("--h", rad.offsetHeight + "px");
+    rad.classList.add("ut");
+    rad.addEventListener("animationend", ferdig, { once: true });
+  };
+  document.addEventListener("click", e => {
+    const k = e.target.closest(".avfolg");
+    if (k) fjern(k.closest(".rad"));
+  });
+
+  // ?tom: kunden følger ingenting.
+  if (document.documentElement.classList.contains("tom")) lister.forEach(ul => ul.replaceChildren());
+  oppdaterTomt();
+  settStopp();
+}
+</script>
+</body>
+</html>

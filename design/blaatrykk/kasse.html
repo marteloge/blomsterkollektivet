@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bestilling — Scoop fra Blom i vase — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="kasse.css">
+<script>
+  // Variantene i skissen: ?steg=levering er første trinn, før adressen er lagt inn. ?uten-betaling er butikken uten en betalingsmåte som kan brukes.
+  // Uten noe er det andre trinnet: adressen er lagret, frakten er lagt på, og summen er Medusas.
+  const VARIANT = new URLSearchParams(location.search);
+  document.documentElement.dataset.steg = VARIANT.get("steg") === "levering" ? "levering" : "betal";
+  if (VARIANT.has("uten-betaling")) document.documentElement.classList.add("utenbetaling");
+</script>
+<style>
+  /* Bare for variantene i skissen. */
+  [data-steg="levering"] .naar-betal, [data-steg="betal"] .naar-levering { display: none; }
+  .utenbetaling .medbetaling, html:not(.utenbetaling) .utenbetalingen { display: none; }
+</style>
+</head>
+<body>
+
+<!-- Kassen, 2026-12-21. Se docs/kasse.md. Adressen i butikken er /dropp/<dropp>/kasse. Man kommer hit fra «Til bestilling» i brettet.
+     Ett brett er én bestilling hos én bonde, med én frakt. Derfor er det ingen handlekurv på tvers av dropp, og ingen valg av frakt.
+     Trinn 1 lagrer navn og adresse på brettet i Medusa og legger på frakten. Trinn 2 viser summen slik Medusa har regnet den, og betalingen.
+     Summen er aldri regnet i nettleseren. Rabatten er den samme som i brettet, regnet av Medusa.
+     Ekte: sortene, prisen (75 kr per plugg), tre og tre av samme sort, frakten (79 kr), Blom i vase og Fjola.
+     Funnet på: kunden Kari Nordmann og adressen hennes, rabatten, organisasjonsnummeret og e-posten til selgeren.
+     Vilkårene er ikke skrevet. Punktene over avkryssingen er det butikken faktisk gjør, ikke juridisk tekst. -->
+<span class="skisse">Skisse. Navn og tall er funnet på.<span class="varianter">Se også: <a href="?steg=levering">første trinn</a> · <a href="?uten-betaling">uten betalingsmåte</a> · <a href="kasse.html">andre trinn</a> · <a href="kvittering.html">kvitteringen</a></span></span>
+
+<header class="hode">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="index.html#dropp">Dropp</a></nav>
+</header>
+
+<main class="bredde kasse">
+  <div>
+    <a class="tilbake" href="dropp.html"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M32 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Tilbake til Scoop</span></a>
+    <h1>Bestilling</h1>
+    <p class="kasseingress">Du bestiller fra <b>Blom i vase</b>. Alt på brettet sendes samlet i april 2027.</p>
+
+    <!-- TRINN 1: hvem og hvor. Innlogget står e-posten fast. Landet er Norge, for droppet sendes bare i Norge. -->
+    <section class="trinn naar-levering" aria-labelledby="t1">
+      <div class="trinnhode"><span class="nr">1</span><h2 id="t1">Hvem skal ha pluggene?</h2></div>
+      <p class="under">Bonden bruker adressen og telefonen når hun sender. E-posten får kvitteringen.</p>
+      <form class="felter" action="kasse.html">
+        <label class="felt hel">E-post<input type="email" name="epost" autocomplete="email" required value="kari.nordmann@gmail.com"></label>
+        <label class="felt">Fornavn<input name="fornavn" autocomplete="given-name" required value="Kari"></label>
+        <label class="felt">Etternavn<input name="etternavn" autocomplete="family-name" required value="Nordmann"></label>
+        <label class="felt hel">Adresse<input name="adresse" autocomplete="street-address" required value="Storgata 12"></label>
+        <div class="felt hel postrad">
+          <label class="felt">Postnummer<input name="postnummer" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{4}" required value="4013"></label>
+          <label class="felt">Poststed<input name="poststed" autocomplete="address-level2" required value="Stavanger"></label>
+        </div>
+        <label class="felt hel">Telefon<input type="tel" name="telefon" autocomplete="tel" value="+47 912 34 567"><small>Valgfritt. Fraktselskapet sender en melding når pakken kommer.</small></label>
+        <label class="felt hel">Land<input value="Norge" readonly><small>Droppet sendes bare i Norge.</small></label>
+        <div class="felt hel"><button type="submit" class="knapp">Gå videre</button></div>
+      </form>
+    </section>
+
+    <!-- Trinn 1 utfylt: det hun skrev, og «Endre». -->
+    <section class="trinn ferdig naar-betal" aria-labelledby="t1b">
+      <div class="trinnhode"><span class="nr">✓</span><h2 id="t1b">Sendes til</h2><a class="lenke" href="?steg=levering">Endre</a></div>
+      <p class="utfylt">Kari Nordmann<br>Storgata 12, 4013 Stavanger<span>kari.nordmann@gmail.com · +47 912 34 567</span></p>
+    </section>
+
+    <!-- TRINN 2: frakten. Ett valg, bestemt av bonden for hele droppet. -->
+    <section class="trinn" aria-labelledby="t2">
+      <div class="trinnhode"><span class="nr">2</span><h2 id="t2">Frakt</h2></div>
+      <div class="fraktvalg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg>
+        <span><b>Med posten fra Blom i vase</b>Sendes april 2027. Alt i droppet i samme pakke.</span>
+        <span class="belop">79 kr</span>
+      </div>
+    </section>
+
+    <!-- TRINN 3: se over og betal. Vises først når adressen er lagret, så summen er den Medusa har regnet med frakten. -->
+    <section class="trinn" aria-labelledby="t3">
+      <div class="trinnhode"><span class="nr">3</span><h2 id="t3">Betaling</h2></div>
+      <p class="under naar-levering">Du ser summen og betalingen når adressen er lagt inn.</p>
+      <div class="naar-betal">
+        <!-- Betalingsmåten kommer fra regionen i Medusa. Lokalt er det bare testbetalingen, og den er merket slik. -->
+        <div class="betalingsmate test medbetaling">
+          <span class="merke">TEST</span>
+          <span><b>Testbetaling</b>Ingen penger trekkes. Bare for å prøve butikken.</span>
+        </div>
+        <div class="ingenbetaling utenbetalingen" role="note">
+          <b>Betaling er ikke koblet på ennå.</b>
+          Du kan ikke bestille før den er på plass. Brettet ditt blir liggende.
+        </div>
+
+        <div class="vilkar">
+          <h3>Dette sier du ja til</h3>
+          <ul>
+            <li>Du kjøper av Blom i vase. Blomsterkollektivet er markedsplassen.</li>
+            <li>Sendes: April 2027. Alt i droppet kommer i samme pakke.</li>
+            <li>Prisene er med merverdiavgift. Frakten er 79 kr for hele bestillingen.</li>
+            <li class="medbetaling">Dette er en testbestilling. Ingen penger trekkes.</li>
+          </ul>
+        </div>
+        <!-- Vilkårene for kjøp er ikke skrevet, så avkryssingen gjelder punktene over. Når /vilkar finnes, lenkes den herfra. -->
+        <label class="godta"><input type="checkbox" required><span>Jeg har lest punktene over og godtar dem.</span></label>
+        <div class="betal">
+          <button type="button" class="knapp medbetaling">Legg inn testbestilling på 1 091,50 kr</button>
+          <button type="button" class="knapp utenbetalingen" disabled>Bestill og betal</button>
+          <p class="medbetaling">Knappen kan trykkes én gang. Får du ikke svar, er bestillingen ikke lagt inn to ganger.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="selger mobil" aria-label="Selger">
+      <div class="hvem"><span class="portrett"><img src="../assets/folk/fjola.jpg" alt="" style="--fokus:66% 46%;--zoom:3.2"></span><span><b>Blom i vase</b>Selger</span></div>
+      <dl>
+        <div><dt>Foretak</dt><dd>Blom i vase Fjola Ås</dd></div>
+        <div><dt>Org.nr.</dt><dd>912 345 678</dd></div>
+        <div><dt>Sted</dt><dd>Jæren</dd></div>
+        <div><dt>E-post</dt><dd>post@blomivase.no</dd></div>
+      </dl>
+      <p class="plattform">Blomsterkollektivet er markedsplassen og tar imot bestillingen for bonden.</p>
+    </aside>
+  </div>
+
+  <!-- BRETTET: det kunden har valgt, med summen. I første trinn står frakten fra droppet, i andre summen slik Medusa har regnet den. -->
+  <aside class="kassebrett" aria-labelledby="bt">
+    <h2 id="bt">Brettet ditt</h2>
+    <p class="fra">Scoop fra Blom i vase</p>
+    <div class="rute" aria-hidden="true">
+      <span class="hull fylt"><img src="../assets/blaatrykk/hoder/marshmallow.webp" alt=""><b>6</b></span>
+      <span class="hull fylt"><img src="../assets/blaatrykk/hoder/raspberry-ripple.webp" alt=""><b>3</b></span>
+      <span class="hull fylt"><img src="../assets/blaatrykk/hoder/banana.webp" alt=""><b>3</b></span>
+      <span class="hull fylt"><img src="../assets/blaatrykk/hoder/red-velvet.webp" alt=""><b>3</b></span>
+      <span class="hull"></span><span class="hull"></span>
+    </div>
+    <ul class="linjer">
+      <li><span><b>Marshmallow Scoop</b>6 plugger</span><span class="belop">450 kr</span></li>
+      <li><span><b>Raspberry Ripple Scoop</b>3 plugger</span><span class="belop">225 kr</span></li>
+      <li><span><b>Banana Scoop</b>3 plugger</span><span class="belop">225 kr</span></li>
+      <li><span><b>Red Velvet Scoop</b>3 plugger</span><span class="belop">225 kr</span></li>
+    </ul>
+    <dl class="sum">
+      <div><dt>15 plugger</dt><dd>1 125 kr</dd></div>
+      <div class="spart"><dt><em class="pst">−10 %</em> Du har 15 plugger</dt><dd>−112,50 kr</dd></div>
+      <div><dt>Frakt</dt><dd>79 kr</dd></div>
+    </dl>
+    <dl class="sum" id="betale">
+      <div class="alt"><dt>Å betale</dt><dd>1 091,50 kr</dd></div>
+    </dl>
+    <span class="mva naar-betal">Herav merverdiavgift 218,30 kr</span>
+    <a class="endre lenke" href="dropp.html">Endre brettet</a>
+
+    <div class="selger">
+      <div class="hvem"><span class="portrett"><img src="../assets/folk/fjola.jpg" alt="" style="--fokus:66% 46%;--zoom:3.2"></span><span><b>Blom i vase</b>Selger</span></div>
+      <dl>
+        <div><dt>Foretak</dt><dd>Blom i vase Fjola Ås</dd></div>
+        <div><dt>Org.nr.</dt><dd>912 345 678</dd></div>
+        <div><dt>Sted</dt><dd>Jæren</dd></div>
+        <div><dt>E-post</dt><dd>post@blomivase.no</dd></div>
+      </dl>
+      <p class="plattform">Blomsterkollektivet er markedsplassen og tar imot bestillingen for bonden.</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="bunn">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <a href="mailto:hei@blomsterkollektivet.no">hei@blomsterkollektivet.no</a>
+</footer>
+
+</body>
+</html>

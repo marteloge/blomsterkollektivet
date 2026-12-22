@@ -1,0 +1,291 @@
+/* FØLGER OG VARSLER (konto-varsler.html), 2026-12-20. Innstillingene for e-post, under Min side. Se docs/folg-og-varsler.md.
+   En rolig side: hvite kort på bunnfargen, burgunder bare i overskriftene og i bryterne som er på.
+   Bryterne er hele raden, så de er lette å treffe (minst 44 piksler høye). */
+
+/* SKISSEMERKET. Tas bort når siden er bygget. */
+.skisse { position: fixed; right: 14px; bottom: 14px; z-index: 40; max-width: 300px; padding: 9px 14px; border-radius: 12px; background: var(--blekk); color: var(--bunn); font-size: 12.5px; line-height: 1.35; }
+.skisse .varianter { display: block; margin-top: 4px; opacity: .75; }
+.skisse a { text-decoration: underline; text-underline-offset: 2px; }
+
+.smuler { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 14px; color: var(--dus); }
+.smuler a { font-weight: 600; color: var(--blekk); }
+.smuler li + li::before { content: "›"; margin-right: 10px; color: var(--dus); }
+.knapp.kontur { background: none; color: var(--knapp); }
+.knapp.kontur:hover { background: var(--knapp); color: var(--bunn); }
+.visuelt-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* MIN SIDE i menyen: en rund forbokstav og navnet. */
+.hode nav { align-items: center; }
+.minside { display: inline-flex; align-items: center; gap: 9px; }
+.minside .initial { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--tittelfarge); color: var(--bunn); font: 400 16px/1 var(--serif); }
+.fraepost .minside { display: none; }
+
+/* FRA EN E-POST: en stripe øverst som sier hva siden kan og ikke kan. */
+.utlogget { display: none; margin-top: 22px; }
+.fraepost .utlogget { display: block; }
+.utloggetboks { display: flex; align-items: flex-start; gap: 12px; max-width: 760px; margin: 0 auto; padding: 14px 20px; border-radius: 18px; background: var(--flate); font-size: 16px; line-height: 1.5; }
+.utloggetboks svg { flex: none; width: 22px; height: 22px; margin-top: 1px; color: var(--tittelfarge); }
+
+/* SIDEN: menyen under Min side til venstre, innstillingene i en spalte til høyre. Fra en e-post er det bare spalten, midt på. */
+.konto { display: grid; grid-template-columns: 210px minmax(0, 760px); justify-content: center; gap: 72px; padding-top: 56px; padding-bottom: 140px; }
+.fraepost .konto { grid-template-columns: minmax(0, 760px); padding-top: 40px; }
+.fraepost .kontonav, .fraepost .smuler, .fraepost .endre, .fraepost .fulladresse { display: none; }
+.delvisadresse { display: none; }
+.fraepost .delvisadresse { display: block; }
+
+.kontonav { position: sticky; top: 28px; align-self: start; padding-top: 6px; }
+.kontonavn { margin-bottom: 14px; padding-left: 16px; font-size: 14px; color: var(--dus); }
+.kontonavn b { display: block; font: 400 24px/1.1 var(--serif); color: var(--tittelfarge); }
+.kontonav ul { display: grid; gap: 2px; }
+.kontonav a { display: block; padding: 9px 16px; border-radius: 999px; font-size: 16px; font-weight: 600; color: var(--dus); }
+.kontonav a:hover { color: var(--blekk); }
+.kontonav a[aria-current] { background: var(--kort); color: var(--blekk); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 12%, transparent); }
+
+/* TOPPEN: tittelen, og tre blomsterhoder som pynt til høyre. */
+.sidetopp { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.sidetopp h1 { margin-top: 14px; font-size: clamp(44px, 5.4vw, 76px); }
+.sidelinje { margin-top: 12px; font-size: 18px; color: var(--dus); }
+.pynt { position: relative; flex: none; width: 190px; height: 120px; }
+.pynt img { position: absolute; width: 92px; filter: drop-shadow(0 12px 14px color-mix(in srgb, var(--skygge) 30%, transparent)); animation: spire .9s cubic-bezier(.2, .7, .2, 1) backwards; }
+.pynt img:nth-child(1) { left: 0; top: 22px; rotate: -10deg; }
+.pynt img:nth-child(2) { left: 54px; top: -6px; width: 100px; rotate: 6deg; animation-delay: .1s; }
+.pynt img:nth-child(3) { right: 0; top: 30px; width: 84px; rotate: 14deg; animation-delay: .2s; }
+
+/* KORTENE er hvite, med den varme skyggen fra droppkortene. */
+.postkort, .rad, .kort, .ingen { border-radius: 24px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 22px 46px -26px color-mix(in srgb, var(--skygge) 38%, transparent); }
+
+/* ADRESSEN og STOPP ALL E-POST, i samme kort øverst. Stoppet blir kortet en flate i burgunder-tonen. */
+.postkort { margin-top: 36px; overflow: hidden; transition: background .3s ease; }
+.adresse { display: flex; align-items: center; gap: 16px; padding: 20px 26px; border-bottom: 1px solid var(--linje); }
+.adresse svg { flex: none; width: 26px; height: 26px; color: var(--tittelfarge); }
+.adresse p { flex: 1; min-width: 0; line-height: 1.35; }
+.adresse p span { display: block; font-size: 14px; color: var(--dus); }
+.adresse b { font-size: 18px; overflow-wrap: anywhere; }
+.adresse .endre { font-size: 15px; }
+.stoppfelt { padding: 8px 12px 18px; }
+.stoppfelt .bryter { padding-top: 14px; padding-bottom: 6px; }
+.stopplinje { padding: 0 14px; font-size: 15px; color: var(--dus); }
+/* TA EN PAUSE: under stoppet, med tre knapper for lengden. Når pausen er på, står datoen og «Avslutt pausen» der i stedet. */
+.pausefelt { padding: 18px 26px 22px; border-top: 1px solid var(--linje); }
+.pausevalg { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; }
+.pausevalg[hidden], .pausepa[hidden], .pausestopp[hidden] { display: none; }
+.pausetittel { line-height: 1.35; }
+.pausetittel b { display: block; font-size: 16.5px; }
+.pausetittel span { display: block; margin-top: 2px; font-size: 14px; color: var(--dus); }
+.pauseknapper { display: flex; padding: 4px; border-radius: 999px; background: var(--bunn); }
+.pauseknapper button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: none; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.pauseknapper button:hover:not(:disabled) { background: var(--kort); }
+.pauseknapper button:disabled { cursor: default; }
+.pausefelt.lukket .pausevalg { opacity: .4; }
+.pausestopp { margin-top: 10px; font-size: 14px; color: var(--dus); }
+.pausepa { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; background: var(--flate); }
+.pausepa svg { flex: none; width: 28px; height: 28px; color: var(--tittelfarge); }
+.pausepa p { flex: 1; min-width: 0; line-height: 1.35; }
+.pausepa b { display: block; font: 400 24px/1.1 var(--serif); color: var(--tittelfarge); }
+.pausepa b:focus { outline: none; }
+.pausepa span { display: block; margin-top: 4px; font-size: 14px; color: var(--dus); }
+.pausepa .avfolg { background: var(--kort); }
+.postkort.stoppet { background: var(--flate); }
+.postkort.stoppet .pausefelt { border-color: color-mix(in srgb, var(--tittelfarge) 18%, transparent); }
+.postkort.stoppet .adresse { border-color: color-mix(in srgb, var(--tittelfarge) 18%, transparent); }
+
+/* BRYTEREN: en knapp med role="switch". Teksten til venstre, sporet til høyre. Hele flaten kan trykkes. */
+.bryter { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 56px; padding: 12px 14px; border: 0; border-radius: 16px; background: none; text-align: left; cursor: pointer; transition: background .15s ease; }
+.bryter:hover { background: color-mix(in srgb, var(--bunn) 60%, transparent); }
+.brytertekst { min-width: 0; line-height: 1.35; }
+.brytertekst b { display: block; font-size: 16.5px; font-weight: 700; }
+.brytertekst small { display: block; margin-top: 2px; font-size: 14px; color: var(--dus); }
+.spor { position: relative; flex: none; width: 50px; height: 30px; border-radius: 999px; background: var(--linje); transition: background .2s ease; }
+.spor::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--kort); box-shadow: 0 1px 3px rgb(0 0 0 / .25); transition: translate .22s cubic-bezier(.3, .7, .3, 1); }
+.bryter[aria-checked="true"] .spor { background: var(--tittelfarge); }
+.bryter[aria-checked="true"] .spor::after { translate: 20px 0; }
+.bryter:focus-visible { outline-offset: 0; }
+.bryter.stor b { font: 400 26px/1.1 var(--serif); color: var(--tittelfarge); }
+.bryter.stor .spor { width: 60px; height: 34px; }
+.bryter.stor .spor::after { width: 28px; height: 28px; }
+.bryter.stor[aria-checked="true"] .spor::after { translate: 26px 0; }
+
+/* PAUSEN: forklaringen står mellom kortet øverst og valgene. Valgene er dempet og låst (inert), men står der. */
+.pausemelding { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; margin-top: 16px; padding: 20px 22px; border-radius: 22px; background: var(--tittelfarge); color: var(--bunn); animation: inn .35s cubic-bezier(.2, .7, .2, 1); }
+.pausemelding[hidden] { display: none; }
+.pausemelding svg { width: 30px; height: 30px; }
+.pausemelding h2 { font-size: 26px; color: var(--bunn); }
+.pausemelding p { margin-top: 4px; font-size: 15px; opacity: .85; }
+.pausemelding .knapp { border-color: var(--bunn); background: var(--bunn); color: var(--tittelfarge); }
+.pausemelding .knapp:hover { background: none; color: var(--bunn); }
+.pausemelding .knapp:focus-visible { outline-color: var(--bunn); }
+@keyframes inn { from { opacity: 0; translate: 0 -8px; } }
+.valgene { transition: opacity .3s ease, filter .3s ease; }
+.valgene.pause { opacity: .42; filter: grayscale(.7); user-select: none; }
+
+/* DELENE */
+.del { margin-top: 64px; }
+.del[hidden] { display: none; }
+.delhode { display: flex; align-items: center; gap: 14px; }
+.delhode h2 { font-size: clamp(30px, 3vw, 40px); }
+.delhode h2:focus { outline: none; }
+.antall { min-width: 30px; padding: 3px 10px; border-radius: 999px; background: var(--flate); color: var(--tittelfarge); font-size: 14px; font-weight: 800; text-align: center; }
+.delforklaring { margin-top: 6px; font-size: 16px; color: var(--dus); }
+.rader { display: grid; gap: 16px; margin-top: 22px; }
+.tomliste { margin-top: 20px; padding: 18px 22px; border: 1.5px dashed var(--linje); border-radius: 20px; font-size: 16px; color: var(--dus); }
+.tomliste[hidden] { display: none; }
+
+/* «Slutt å følge» er en stille lenke-knapp. Den er ikke farlig, for den kan angres. */
+.avfolg { flex: none; min-height: 44px; padding: 8px 16px; border: 1px solid var(--linje); border-radius: 999px; background: none; font-size: 14.5px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.avfolg:hover { border-color: var(--blekk); }
+
+/* En rad som fjernes, faller sammen. */
+.rad.ut { overflow: hidden; animation: ut .38s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes ut {
+  from { max-height: var(--h); }
+  40% { opacity: 0; scale: .98; }
+  to { opacity: 0; scale: .98; max-height: 0; margin-bottom: -16px; padding-top: 0; padding-bottom: 0; }
+}
+
+/* BØNDENE: bildet, navnet og «Slutt å følge» øverst. Bryterne i en flate under, tre i bredden. */
+.bonderad { padding: 18px 18px 14px; }
+.radtopp { display: flex; align-items: center; gap: 16px; padding: 2px 4px 14px; }
+.portrett { flex: none; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: var(--flate); }
+.portrett img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--fokus, 50% 50%); }
+.hvem { flex: 1; min-width: 0; }
+.hvem h3 { font-size: 28px; color: var(--blekk); }
+.hvem p { margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--dus); }
+.hvem p .lenke { color: var(--blekk); }
+.brytere { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; border-radius: 18px; background: var(--bunn); }
+.brytere .bryter { align-items: flex-start; flex-direction: column; justify-content: space-between; gap: 12px; min-height: 108px; padding: 14px 16px; background: color-mix(in srgb, var(--kort) 55%, transparent); }
+.brytere .bryter:hover { background: var(--kort); }
+.brytere .bryter[aria-checked="true"] { background: var(--kort); }
+.hint { display: flex; gap: 10px; margin: 12px 4px 2px; font-size: 14.5px; line-height: 1.45; color: var(--tittelfarge); }
+.hint::before { content: "!"; flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--tittelfarge); color: var(--bunn); font-size: 13px; font-weight: 800; }
+.hint[hidden] { display: none; }
+
+/* PLANTENE: hodet, navnet med merkelappen, og linjen om hva hun får. */
+.planterad { display: flex; align-items: center; gap: 18px; padding: 16px 20px 16px 16px; }
+.plantehode { flex: none; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--bunn); }
+.plantehode img { width: 112%; max-width: none; height: auto; filter: drop-shadow(0 6px 8px color-mix(in srgb, var(--skygge) 30%, transparent)); }
+.planterad .slekt { display: block; font-size: 13px; font-weight: 700; letter-spacing: .03em; color: var(--dus); }
+.planterad h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 26px; }
+.slag { padding: 3px 10px; border-radius: 999px; background: var(--flate); color: var(--tittelfarge); font: 700 12.5px/1.3 var(--sans); letter-spacing: 0; }
+.finnflere { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; font-size: 16px; font-weight: 700; }
+.finnflere svg { width: 32px; height: 16px; overflow: visible; transition: translate .25s ease; }
+.finnflere:hover svg { translate: 8px 0; }
+
+/* NYHETSBREVET: bryteren, og valget mellom jobb og hobby som et delt felt med to knapper. */
+.kort { margin-top: 22px; }
+.nyhetskort { padding: 8px 8px 22px; }
+.segment { margin: 10px 14px 0; padding: 18px 0 0; border: 0; border-top: 1px solid var(--linje); min-width: 0; transition: opacity .2s ease; }
+.segment:disabled { opacity: .45; }
+.segment legend { float: left; margin-bottom: 10px; font-size: 15px; font-weight: 700; }
+.segmentvalg { clear: both; display: inline-flex; padding: 4px; border-radius: 999px; background: var(--bunn); }
+.segmentvalg label { position: relative; }
+.segmentvalg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.segmentvalg span { display: grid; place-items: center; min-width: 120px; min-height: 44px; padding: 0 24px; border-radius: 999px; font-size: 16px; font-weight: 700; color: var(--dus); transition: background .2s ease, color .2s ease; }
+.segmentvalg input:checked + span { background: var(--kort); color: var(--blekk); box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 6px 14px -8px color-mix(in srgb, var(--skygge) 60%, transparent); }
+.segmentvalg input:focus-visible + span { outline: 2px solid var(--blekk); outline-offset: 2px; }
+.segment:disabled .segmentvalg input { cursor: default; }
+.segmentforklaring { margin-top: 10px; font-size: 14px; color: var(--dus); }
+
+/* HVOR OFTE: to radiokort ved siden av hverandre. */
+.taktvalg { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0 0; padding: 0; border: 0; min-width: 0; }
+.taktkort { position: relative; display: flex; align-items: flex-start; gap: 14px; margin: 0; padding: 20px 20px; border: 2px solid transparent; cursor: pointer; transition: border-color .2s ease; }
+.taktkort input { position: absolute; opacity: 0; }
+.taktkort b { display: block; font-size: 17px; }
+.taktkort small { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.4; color: var(--dus); }
+.taktkort .radio { flex: none; width: 24px; height: 24px; margin-top: 1px; border: 2px solid var(--linje); border-radius: 50%; transition: border .2s ease; }
+.taktkort:has(input:checked) { border-color: var(--tittelfarge); }
+.taktkort input:checked + .radio { border: 7px solid var(--tittelfarge); }
+.taktkort:has(input:focus-visible) { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.regel { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 15px; color: var(--dus); }
+.regel svg { flex: none; width: 20px; height: 20px; }
+
+.kvittering { margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--linje); font-size: 14.5px; color: var(--dus); }
+.kvittering .lenke { color: var(--blekk); }
+
+/* INGEN FØLGER: et kort med fire hoder, forklaringen og veiene videre. */
+.ingen { margin-top: 48px; padding: 40px 32px 38px; text-align: center; }
+.ingen[hidden] { display: none; }
+.ingenhoder { display: flex; justify-content: center; margin-bottom: 18px; }
+.ingenhoder img { width: 82px; margin: 0 -8px; rotate: var(--r); animation: spire .9s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * 80ms) backwards; }
+.ingenhoder img:nth-child(1) { --r: -12deg; --i: 0; }
+.ingenhoder img:nth-child(2) { --r: 4deg; --i: 1; translate: 0 -10px; }
+.ingenhoder img:nth-child(3) { --r: -4deg; --i: 2; }
+.ingenhoder img:nth-child(4) { --r: 12deg; --i: 3; translate: 0 -6px; }
+.ingen h2 { font-size: clamp(32px, 3.4vw, 44px); }
+.ingen h2:focus { outline: none; }
+.ingen p { max-width: 480px; margin: 12px auto 26px; color: var(--dus); }
+.ingenvalg { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+/* BESKJEDEN: en svart pille nederst på midten. */
+.beskjed { position: fixed; left: 50%; bottom: 26px; z-index: 50; translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); }
+.beskjedinni { display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 18px; border-radius: 999px; background: var(--blekk); color: var(--bunn); font-size: 15.5px; font-weight: 600; box-shadow: 0 18px 40px -16px rgb(0 0 0 / .5); }
+.beskjedinni[hidden] { display: none; }
+.beskjedinni.inn { animation: opp .3s cubic-bezier(.2, .8, .2, 1); }
+@keyframes opp { from { opacity: 0; translate: 0 14px; } }
+.beskjedinni svg { flex: none; width: 18px; height: 18px; color: #9BD27A; }
+.beskjedinni button { min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--bunn); color: var(--blekk); font-size: 15px; font-weight: 800; cursor: pointer; }
+.beskjedinni button[hidden] { display: none; }
+.beskjedinni button:focus-visible { outline-color: var(--bunn); }
+
+@media (max-width: 1100px) {
+  .konto { grid-template-columns: minmax(0, 760px); gap: 0; padding-top: 28px; }
+  /* Menyen under Min side blir en rad med piller som kan rulles sidelengs. */
+  .kontonav { position: static; margin: 0 -40px 30px; padding: 0 40px; overflow-x: auto; scrollbar-width: none; }
+  .kontonav::-webkit-scrollbar { display: none; }
+  .kontonavn { display: none; }
+  .kontonav ul { display: flex; gap: 6px; }
+  .kontonav a { white-space: nowrap; padding: 8px 14px; font-size: 15px; }
+  .skisse { position: static; display: block; max-width: none; border-radius: 0; text-align: center; font-size: 12px; }
+  .skisse .varianter { display: inline; margin: 0 0 0 8px; }
+}
+
+@media (max-width: 900px) {
+  .kontonav { margin: 0 -20px 24px; padding: 0 20px; }
+  .hode nav a:not(.minside) { display: none; }
+  .utlogget { margin-top: 18px; }
+  .utloggetboks { font-size: 15px; padding: 14px 16px; }
+  .pynt { display: none; }
+  .sidetopp h1 { font-size: 44px; }
+  .sidelinje { font-size: 16px; }
+  .postkort { margin-top: 26px; }
+  .adresse { padding: 16px 18px; gap: 12px; }
+  .adresse b { font-size: 16px; }
+  .stoppfelt { padding: 4px 6px 16px; }
+  .stopplinje { padding: 0 12px; }
+  .pausefelt { padding: 16px 18px 18px; }
+  .pauseknapper { width: 100%; }
+  .pauseknapper button { flex: 1; padding: 0 8px; }
+  .pausepa { flex-wrap: wrap; }
+  .pausepa p { flex-basis: calc(100% - 42px); }
+  .pausepa .avfolg { margin-left: 42px; }
+  .bryter.stor b { font-size: 23px; }
+  .pausemelding { grid-template-columns: auto 1fr; padding: 18px; }
+  .pausemelding .knapp { grid-column: 1 / -1; text-align: center; }
+  .del { margin-top: 52px; }
+  .bonderad { padding: 14px 12px 10px; }
+  .radtopp { flex-wrap: wrap; gap: 12px 14px; padding: 2px 4px 12px; }
+  .portrett { width: 54px; height: 54px; }
+  .hvem h3 { font-size: 24px; }
+  .bonderad .hvem { flex-basis: calc(100% - 68px); }
+  .bonderad .avfolg { margin-left: 68px; }
+  .brytere { grid-template-columns: 1fr; gap: 4px; padding: 4px; }
+  .brytere .bryter { flex-direction: row; align-items: center; min-height: 64px; padding: 10px 14px; }
+  .planterad { flex-wrap: wrap; gap: 12px 14px; padding: 14px; }
+  .plantehode { width: 62px; height: 62px; }
+  .planterad .hvem { flex-basis: calc(100% - 76px); }
+  .planterad h3 { font-size: 23px; }
+  .planterad .avfolg { margin-left: 76px; }
+  .segment { margin: 8px 6px 0; }
+  .segmentvalg { display: flex; }
+  .segmentvalg label { flex: 1; }
+  .segmentvalg span { min-width: 0; }
+  .taktvalg { grid-template-columns: 1fr; gap: 10px; }
+  .regel { align-items: flex-start; }
+  .ingen { padding: 30px 20px; }
+  .ingenhoder img { width: 66px; }
+  .beskjed { bottom: calc(16px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pynt img, .ingenhoder img, .pausemelding, .beskjedinni.inn { animation: none; }
+  .spor, .spor::after, .valgene, .postkort { transition: none; }
+}
