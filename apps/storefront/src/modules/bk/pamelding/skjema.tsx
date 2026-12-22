@@ -1,6 +1,7 @@
 "use client"
 
 import { meldPa } from "@lib/bk/pamelding"
+import Personvernlenke from "@modules/bk/juss/personvernlenke"
 import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
@@ -146,7 +147,7 @@ export default function Pameldingsskjema({ handle, hendelseId, merke, pris, gang
           <input className="felle" name="felle" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <p className="psamtykke">
             {t("samtykke", { merke })}
-            {pris ? ` ${t("gratisPamelding", { merke })}` : ""}
+            {pris ? ` ${t("gratisPamelding", { merke })}` : ""} <Personvernlenke />
           </p>
           {feil && (
             <p className="pfeil" role="alert">

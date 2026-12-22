@@ -106,7 +106,23 @@ export async function kontrollerBrettForKasse(container: MedusaContainer, g: Bre
     throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.tomt")
   }
   kontrollerBrett(g)
+  await kontrollerSelger(container, g.dropp.id)
   kontrollerLager(g, await lesIgjen(container, g))
+}
+
+// Bare næringsdrivende bønder selger gjennom kassen (vilkårene, /vilkar og /vilkar-for-bonder). Da gjelder
+// forbrukerkjøpsloven og angrerettloven, og kassen kan si «Selgeren er næringsdrivende» (angrerettloven § 9 a).
+// Organisasjonsnummeret i profilen er bondens erklæring. Uten det tar kassen ikke imot bestillingen.
+async function kontrollerSelger(container: MedusaContainer, dropp_id: string) {
+  const { data } = await container.resolve(ContainerRegistrationKeys.QUERY).graph({
+    entity: "dropp",
+    fields: ["id", "bonde.orgnr"],
+    filters: { id: dropp_id },
+  })
+  const orgnr = (data[0] as { bonde?: { orgnr?: string | null } } | undefined)?.bonde?.orgnr
+  if (!orgnr?.trim()) {
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.selgerUtenForetak")
+  }
 }
 
 // Den siste kontrollen, inne i Medusas fullføring (validate-kroken i completeCartWorkflow).
@@ -278,6 +294,7 @@ export async function knyttOrdreTilDropp(container: MedusaContainer, order_id: s
   return true
 }
 
-// Versjonen av punktene kunden krysser av for i kassen. Lagres på ordren sammen med tidspunktet.
-// Byttes når punktene i kassen endres (apps/storefront/src/i18n/meldinger/*/kasse.json, «vilkar»).
-export const VILKARSVERSJON = "kasse-2026-12-21"
+// Versjonen av vilkårene kunden sier ja til i kassen: datoen kjøpsvilkårene på /vilkar gjelder fra. Lagres på ordren
+// sammen med tidspunktet. Byttes når kjøpsvilkårene (apps/storefront/src/i18n/meldinger/*/juss.json, «vilkar») eller
+// punktene i kassen (kasse.json, «vilkar») endres, og datoen på sidene byttes samtidig (juss.json, «felles.gjelderFra»).
+export const VILKARSVERSJON = "2026-12-22"

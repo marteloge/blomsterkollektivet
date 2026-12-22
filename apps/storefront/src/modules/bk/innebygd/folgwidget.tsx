@@ -1,6 +1,7 @@
 "use client"
 
 import type { Bondevalg } from "@lib/bk/folging"
+import Personvernlenke from "@modules/bk/juss/personvernlenke"
 import { useTranslations } from "next-intl"
 import { FormEvent, useRef, useState } from "react"
 import { folgFraWidget } from "./folg-handling"
@@ -144,7 +145,9 @@ export default function Folgwidget({ handle, merke, navn }: { handle: string; me
         <button className="ib-knapp" disabled={sender}>
           {t("folg", { merke })}
         </button>
-        <p className="ib-smaa">{t("samtykke")}</p>
+        <p className="ib-smaa">
+          {t("samtykke")} <Personvernlenke nyFane />
+        </p>
       </form>
     </section>
   )

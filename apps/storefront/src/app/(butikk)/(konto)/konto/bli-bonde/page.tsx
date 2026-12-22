@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function BliBonde() {
   const [kunde, bonde] = await Promise.all([hentKunde(), hentMinBonde()])
-  const t = await getTranslations("konto.bliBonde")
+  const [t, tj] = await Promise.all([getTranslations("konto.bliBonde"), getTranslations("juss.lenker")])
   if (!kunde) {
     redirect(`/logg-inn?neste=${encodeURIComponent("/konto/bli-bonde")}`)
   }
@@ -64,6 +64,15 @@ export default async function BliBonde() {
               maxLength={200}
               hjelp={t("instagramHjelp")}
             />
+            <p>
+              {tj.rich("sokBonde", {
+                lenke: (x) => (
+                  <Link className="lenke" href="/vilkar-for-bonder">
+                    {x}
+                  </Link>
+                ),
+              })}
+            </p>
           </Skjema>
         </>
       )}

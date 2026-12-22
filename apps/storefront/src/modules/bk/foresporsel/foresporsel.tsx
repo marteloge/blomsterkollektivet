@@ -3,6 +3,7 @@
 import type { Blomstvalg, Kandidat, Kandidater, Lapp, Svar } from "@lib/bk/foresporsel-typer"
 import { hentKandidater, sendForesporsel } from "@lib/bk/foresporsel"
 import { bondeadresse } from "@lib/bk/nettsted"
+import Personvernlenke from "@modules/bk/juss/personvernlenke"
 import { useFormatter, useTranslations } from "next-intl"
 import Link from "next/link"
 import { ChangeEvent, FormEvent, ReactNode, useEffect, useRef, useState, useTransition } from "react"
@@ -983,7 +984,9 @@ function Trinn3({
       </div>
       <form className="kort kontakt" noValidate onSubmit={send}>
         <h2>{t("t3.hvem")}</h2>
-        <p className="kontaktlinje">{t("t3.hvemLinje")}</p>
+        <p className="kontaktlinje">
+          {t("t3.hvemLinje")} <Personvernlenke />
+        </p>
         <div className="felter">
           <div className="felt">
             <label htmlFor="navn">{t("t3.navn")}</label>

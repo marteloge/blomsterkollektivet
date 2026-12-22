@@ -1,0 +1,61 @@
+/* VILKÅRENE OG PERSONVERNET (/vilkar, /personvern, /vilkar-for-bonder). Bygger på blaatrykk.css og toppen på «Om oss»
+   (kommer.css): smulene, en stor tittel og en ingress. Teksten står i lesbar bredde, med innholdslisten ved siden av
+   på store skjermer og over teksten på små. Alt står under .juss, så ingenting treffer andre sider. */
+.juss { padding-top: 28px; padding-bottom: 40px; }
+.juss h1 { margin-top: 30px; font-size: clamp(36px, 7vw, 72px); overflow-wrap: anywhere; }
+.juss .gjelder { margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--dus); }
+.juss .oversatt { max-width: 680px; margin-top: 14px; padding: 12px 18px; border-radius: 16px; background: var(--kort); font-size: 15.5px; line-height: 1.45; }
+.juss .inn { max-width: 680px; margin-top: 18px; font-size: 19px; }
+
+.jussoppsett { display: grid; grid-template-columns: 250px minmax(0, 700px); gap: 70px; align-items: start; margin-top: 56px; }
+
+/* Innholdslisten står fast mens man leser, og kan rulles for seg når den er høyere enn skjermen. */
+.jussinnhold { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; padding: 22px 24px; border-radius: 22px; background: var(--kort); font-size: 15px; line-height: 1.35; }
+.jussinnhold h2 { font: 700 13px/1.2 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--dus); }
+.jussinnhold h2 + :is(ol, ul) { margin-top: 10px; }
+.jussinnhold :is(ol, ul) + h2 { margin-top: 22px; }
+.jussinnhold :is(ol, ul) { list-style: none; }
+.jussinnhold li + li { margin-top: 8px; }
+.jussinnhold a:hover { color: var(--dus); }
+
+.jusstekst section { scroll-margin-top: 24px; }
+.jusstekst section + section { margin-top: 56px; }
+.jusstekst h2 { font-size: clamp(28px, 3vw, 38px); }
+.jusstekst h3 { margin-top: 26px; font-size: 22px; }
+.jusstekst p, .jusstekst ul, .jusstekst dl, .jusstekst .jusstabell { margin-top: 14px; }
+.jusstekst h2 + p, .jusstekst h2 + ul, .jusstekst h2 + dl, .jusstekst h2 + .jusstabell { margin-top: 18px; }
+.jusstekst h3 + p { margin-top: 8px; }
+.jusstekst ul { padding-left: 22px; list-style: disc; }
+.jusstekst li + li { margin-top: 6px; }
+.jusstekst .lenke { overflow-wrap: anywhere; }
+
+/* Fakta for hver behandling: Hva, Hvorfor, Grunnlag, Hvem får det, Hvor lenge. */
+.jusstekst dl { display: grid; gap: 0; padding: 6px 24px; border-radius: 22px; background: var(--kort); }
+.jusstekst dl div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 14px 0; }
+.jusstekst dl div + div { border-top: 1px solid var(--linje); }
+.jusstekst dt { font-size: 15px; font-weight: 700; color: var(--dus); }
+.jusstekst dd { font-size: 16.5px; line-height: 1.5; }
+
+.jusstabell { overflow-x: auto; border-radius: 22px; background: var(--kort); }
+.jusstabell table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.45; }
+.jusstabell :is(th, td) { padding: 12px 18px; text-align: left; vertical-align: top; }
+.jusstabell thead th { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--dus); }
+.jusstabell tbody tr { border-top: 1px solid var(--linje); }
+.jusstabell tbody th { font-weight: 600; }
+
+@media (max-width: 900px) {
+  .jussoppsett { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 36px; }
+  .jussinnhold { position: static; max-height: none; }
+  .jusstekst section + section { margin-top: 44px; }
+  .jusstekst dl { padding: 4px 18px; }
+  .jusstekst dl div { grid-template-columns: 1fr; gap: 2px; padding: 12px 0; }
+  /* Tabellene blir kort: én rad per kort, med overskriften foran hver celle. */
+  .jusstabell { overflow: visible; background: none; }
+  .jusstabell thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .jusstabell :is(table, tbody, tr, th, td) { display: block; }
+  .jusstabell tbody tr { padding: 10px 0; border: 0; border-radius: 18px; background: var(--kort); }
+  .jusstabell tbody tr + tr { margin-top: 10px; }
+  .jusstabell :is(th, td) { padding: 4px 18px; }
+  .jusstabell tbody th { overflow-wrap: anywhere; }
+  .jusstabell td::before { content: attr(data-navn) ": "; font-weight: 700; color: var(--dus); }
+}

@@ -1,0 +1,546 @@
+{
+  "felles": {
+    "gjelderFra": "Gäller från 22 december 2026",
+    "innhold": "Innehåll",
+    "lesOgsa": "Läs också",
+    "oversatt": "Det här är en översättning. Om den skiljer sig från den norska texten gäller den norska."
+  },
+  "lenker": {
+    "vilkar": "Köpvillkor",
+    "personvern": "Integritet",
+    "bonder": "Villkor för odlare",
+    "rangering": "Så sorterar vi",
+    "opplysninger": "Så använder vi uppgifterna",
+    "sokBonde": "När du ansöker godkänner du <lenke>villkoren för odlare</lenke>."
+  },
+  "vilkar": {
+    "meta": {
+      "tittel": "Köpvillkor",
+      "beskrivelse": "Villkoren när du förbeställer pluggplantor i en drop eller anmäler dig till en kurs hos en odlare via Blomsterkollektivet: vem du köper av, betalning, leverans, avbokning och ångerrätt, och så sorterar vi."
+    },
+    "tittel": "Köpvillkor",
+    "inn": "Det här gäller när du beställer pluggplantor i en drop, eller anmäler dig till en kurs eller ett evenemang hos en odlare via Blomsterkollektivet.",
+    "deler": [
+      {
+        "id": "hvem",
+        "tittel": "Vilka vi är",
+        "innhold": [
+          "Blomsterkollektivet är en marknadsplats där blomsterodlare säljer pluggplantor och håller kurser. «Vi» i de här villkoren är Blomsterkollektivet.",
+          "Blomsterkollektivet håller på att etableras. Företagsnamn, organisationsnummer och adress står här innan vi tar emot den första beställningen.",
+          "Du når oss på <epost>hei@blomsterkollektivet.no</epost>."
+        ]
+      },
+      {
+        "id": "selger",
+        "tittel": "Vem du köper av",
+        "innhold": [
+          "Du köper av odlaren som står på dropen. Hon är säljaren. Hennes företag, organisationsnummer och e-post står i kassan, och gatuadressen står på kvittot.",
+          "Bara odlare som är näringsidkare, med ett företag registrerat i Enhetsregisteret, Bolagsverket eller CVR, kan sälja via kassan. Det står i <bonder>villkoren för odlare</bonder>, och kassan säger «Säljaren är näringsidkare» vid säljaren. Därför gäller den norska konsumentköplagen och ångerrättslagen för allt du köper i kassan.",
+          { "h3": "Vem gör vad" },
+          {
+            "punkter": [
+              "<b>Odlaren</b> säljer och skickar pluggarna, står för priserna och frakten, och ansvarar för varan och för reklamationer.",
+              "<b>Vi</b> driver webbplatsen och kassan, tar emot beställningen åt odlaren, skickar kvittot, visar omdömena, och hjälper till om du och odlaren inte blir överens."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bestilling",
+        "tittel": "Så beställer du",
+        "innhold": [
+          "En drop är en förbeställning. Odlaren lägger ut ett urval sorter med en sista dag att beställa. Du fyller ett brätte och beställer före den dagen. Efter det beställer odlaren pluggarna från plantskolan utifrån beställningarna och skickar dem när de är klara.",
+          "När pluggarna skickas står i dropen och i kassan. Ändrar odlaren tiden, får du e-post om det.",
+          "Ett brätte är en beställning hos en odlare, och allt kommer i samma paket.",
+          "Avtalet är ingånget när du har beställt i kassan och fått kvittot på skärmen och via e-post. Kvittot visar vad du har köpt, priset, frakten, säljaren och punkterna du sa ja till."
+        ]
+      },
+      {
+        "id": "betaling",
+        "tittel": "Pris och betalning",
+        "innhold": [
+          "Priserna står i norska kronor med moms. Frakten står i dropen och i kassan och betalas en gång för hela beställningen. Kassan visar totalen innan du beställer.",
+          "Du betalar med betalningslösningen i kassan när du beställer. Det är för att odlaren beställer pluggarna från plantskolan utifrån beställningarna efter sista dagen, och pluggarna kan inte lagras eller säljas till någon annan om en kund inte betalar.",
+          "Butiken tar inte emot betalning ännu, så du kan inte slutföra en beställning förrän betalningslösningen är på plats. Då står det vid knappen i kassan när beloppet dras.",
+          "Kan odlaren inte leverera något du har betalat för, får du tillbaka pengarna för det."
+        ]
+      },
+      {
+        "id": "levering",
+        "tittel": "Leverans",
+        "innhold": [
+          "Odlaren skickar paketet med posten. Frakten är fast för dropen.",
+          "Risken för paketet går över till dig när du har fått det.",
+          "Pluggarna är levande växter. Packa upp dem så fort du får dem, och plantera eller sköt dem så som dropen och odlaren beskriver.",
+          "Kommer paketet för sent, eller kommer växterna fram skadade, säg till inom rimlig tid, gärna med en bild. Skriv till odlaren med «Kontakta» på hennes sida, eller till <epost>hei@blomsterkollektivet.no</epost>."
+        ]
+      },
+      {
+        "id": "angrerett",
+        "tittel": "Ångerrätt och avbokning",
+        "innhold": [
+          "Pluggplantor är levande växter som snabbt försämras. Den norska ångerrättslagen (angrerettloven) § 22 b undantar sådana varor från ångerrätten, så det finns ingen ångerrätt på pluggarna.",
+          "<b>I stället kan du avboka kostnadsfritt fram till sista dag att beställa i dropen.</b> Du får tillbaka alla pengar, på samma sätt som du betalade, inom 14 dagar.",
+          "Kassan har ingen knapp för att avboka. Skriv till odlaren med «Kontakta» på hennes sida, eller till <epost>hei@blomsterkollektivet.no</epost>, och säg vilken beställning det gäller.",
+          "Efter sista dagen har odlaren beställt pluggarna från plantskolan utifrån beställningarna, och då är beställningen bindande.",
+          "Rätten att reklamera fel gäller oavsett, se nedan."
+        ]
+      },
+      {
+        "id": "reklamasjon",
+        "tittel": "Reklamation",
+        "innhold": [
+          "Har pluggarna fel eller brister, har du rättigheter enligt den norska konsumentköplagen (forbrukerkjøpsloven). Säg till odlaren inom rimlig tid efter att du upptäckte det, gärna med en bild. Odlaren ansvarar för varan.",
+          "Blir du och odlaren inte överens, hjälper vi till. Skriv till <epost>hei@blomsterkollektivet.no</epost>."
+        ]
+      },
+      {
+        "id": "kurs",
+        "tittel": "Kurser och evenemang",
+        "innhold": [
+          "Anmälan via oss är kostnadsfri. Har kursen ett pris står det på evenemanget, och det gör du upp med odlaren.",
+          "Du avbokar med länken i e-posten fram till att evenemanget börjar. Odlaren får besked, och platsen blir ledig.",
+          "Betalda platser via kassan kommer senare. För dem gäller detta: en kurs eller ett evenemang har ett fast datum, och angrerettloven § 22 m ger då ingen ångerrätt. Villkoren för att avboka en betald plats står här innan den första kan köpas."
+        ]
+      },
+      {
+        "id": "omtaler",
+        "tittel": "Omdömen",
+        "innhold": [
+          "Efter ett köp får du ett e-postmeddelande med en länk för att bedöma det. Bara kunder som har betalat för ett köp får en sådan länk, och länken gäller bara det köpet. Så kontrollerar vi att omdömet kommer från en kund.",
+          "Omdömet visas på odlarens sida med det förnamn och den ort du anger. Du kan ändra det i 14 dagar med samma länk.",
+          "Odlaren kan svara offentligt, men kan inte dölja eller ta bort ett omdöme. Hon kan anmäla det till oss.",
+          "Vi tar bara bort ett omdöme när det bryter mot reglerna: det innehåller personuppgifter, är trakasserier, eller handlar inte om köpet. Då får du och odlaren veta vilken regel det gällde."
+        ]
+      },
+      {
+        "id": "rangering",
+        "tittel": "Så sorterar vi",
+        "innhold": [
+          "Ingen betalar för placering. Nivån odlaren har hos oss (Gratis, Pro eller Premium) påverkar inte ordningen någonstans.",
+          { "h3": "Dropsen" },
+          "På <dropp>alla drops</dropp> och på startsidan står dropsen efter sista dag att beställa, den närmaste först. En drop som inte har öppnat ännu står efter datumet den öppnar. Bara drops som är på väg eller öppna är med.",
+          { "h3": "Odlarna" },
+          "På <kart>odlarna</kart> står odlare med en öppen drop först, och sedan resten efter namn. Väljer du «Nära mig» eller skriver ett postnummer står den närmaste först, och odlare utan plats på kartan står sist. Filtren tar bort odlare men ändrar inte ordningen.",
+          { "h3": "Växtbiblioteket" },
+          "I <bibliotek>växtbiblioteket</bibliotek> står släktena och sorterna efter namn. Söker du står de bästa träffarna först. På sidan för en sort står de andra sorterna i samma serie först.",
+          { "h3": "Förfrågan" },
+          "I <foresporsel>förfrågan</foresporsel> står odlarna som passar det du har valt först. Bland dem står den som träffar flest av dina önskemål först, sedan den närmaste, och sedan efter namn. Du väljer själv vem som får förfrågan.",
+          { "h3": "Omdömena" },
+          "Omdömena på en odlares sida står med det nyaste först."
+        ]
+      },
+      {
+        "id": "klage",
+        "tittel": "Om något går fel",
+        "innhold": [
+          "Skriv först till odlaren, och sedan till oss på <epost>hei@blomsterkollektivet.no</epost>.",
+          "Blir ni inte överens kan du klaga till <forbrukerradet>Forbrukerrådet</forbrukerradet> (norska konsumentrådet). Ärendet kan sedan gå vidare till <fku>Forbrukerklageutvalget</fku> (norska konsumentklagonämnden)."
+        ]
+      },
+      {
+        "id": "endringer",
+        "tittel": "Ändringar",
+        "innhold": [
+          "Villkoren gäller från 22 december 2026. De villkor som gällde när du beställde gäller för den beställningen. Ordern sparar vilken version du sa ja till.",
+          "Hur vi använder dina uppgifter står i <personvern>integritetspolicyn</personvern>."
+        ]
+      }
+    ]
+  },
+  "personvern": {
+    "meta": {
+      "tittel": "Integritetspolicy",
+      "beskrivelse": "Vilka uppgifter Blomsterkollektivet har om dig, varför, vem som får dem, hur länge vi har dem, och kakorna i butiken."
+    },
+    "tittel": "Integritetspolicy",
+    "inn": "Här står vilka uppgifter vi har om dig, varför, vem som får dem och hur länge vi har dem.",
+    "deler": [
+      {
+        "id": "ansvarlig",
+        "tittel": "Vem som är ansvarig",
+        "innhold": [
+          "Blomsterkollektivet är personuppgiftsansvarig för uppgifterna i butiken. Blomsterkollektivet håller på att etableras. Företagsnamn, organisationsnummer och adress står här innan vi tar emot den första beställningen. Skriv till <epost>hei@blomsterkollektivet.no</epost>.",
+          "Odlaren du handlar hos är själv ansvarig för de uppgifter hon får för att leverera till dig: namn, adress och telefon på packlistan, anmälningarna till hennes kurser och evenemang, och samtalen med dig. Hon får dem bara för det, och får inte använda dem till något annat."
+        ]
+      },
+      {
+        "id": "kort",
+        "tittel": "Kort sagt",
+        "innhold": [
+          {
+            "punkter": [
+              "Vi säljer inte dina uppgifter, och vi använder inga analysverktyg eller reklam.",
+              "Odlaren ser inte din e-postadress när du köper eller skriver ett omdöme. Den ser hon bara när du anmäler dig eller skickar en förfrågan till henne.",
+              "Du kan avsluta alla e-postutskick med ett klick."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "konto",
+        "tittel": "Konto",
+        "innhold": [
+          {
+            "fakta": [
+              ["Vad", "Namn, e-postadress och lösenord. Lösenordet sparas så att ingen kan läsa det."],
+              ["Varför", "Så att du kan logga in, se dina beställningar och anmälningar, och välja vad du får via e-post."],
+              ["Rättslig grund", "Avtalet med dig (dataskyddsförordningen artikel 6.1 b)."],
+              ["Vem får det", "Bara vi. Odlaren ser inte ditt konto."],
+              ["Hur länge", "Tills du ber oss radera det. Konton raderas inte automatiskt, och det finns ingen knapp för att radera kontot. Skriv till <epost>hei@blomsterkollektivet.no</epost>, så raderar vi det."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kjop",
+        "tittel": "Köp",
+        "innhold": [
+          {
+            "fakta": [
+              ["Vad", "Namn, leveransadress, e-post och telefon om du anger det, vad du köpte, summan, ditt meddelande till odlaren, och när du sa ja till villkoren."],
+              ["Varför", "För att leverera, skicka kvittot och säga till när paketet har skickats eller tiden ändras."],
+              ["Rättslig grund", "Avtalet med dig (artikel 6.1 b), och skyldigheten att bevara räkenskaperna (artikel 6.1 c)."],
+              ["Vem får det", "Odlaren får namn, adress, telefon, vad du köpte och ditt meddelande, men inte din e-postadress. Har odlaren gett ett eget verktyg rätt att läsa beställningarna, får verktyget samma sak. Varje gång beställningarna läses loggas det. Betalningslösningen får det den behöver för betalningen."],
+              ["Hur länge", "Odlaren ser beställningen i 13 månader. Ordern raderas inte automatiskt, eftersom räkenskapsuppgifter ska sparas så länge bokföringsreglerna kräver."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pamelding",
+        "tittel": "Anmälan till kurser och evenemang",
+        "innhold": [
+          {
+            "fakta": [
+              ["Vad", "Namn, e-post, telefon om du anger det, hur många ni är, och ditt meddelande."],
+              ["Varför", "Så att odlaren vet vem som kommer och kan nå dig, och så att vi kan skicka bekräftelsen och en påminnelse dagen före."],
+              ["Rättslig grund", "Avtalet med dig (artikel 6.1 b)."],
+              ["Vem får det", "Odlaren som håller kursen eller evenemanget. Hon ser allt ovan."],
+              ["Hur länge", "Anmälan raderas inte automatiskt. Skriv till <epost>hei@blomsterkollektivet.no</epost> om du vill att den raderas."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "foresporsel",
+        "tittel": "Förfrågan",
+        "innhold": [
+          {
+            "fakta": [
+              ["Vad", "Det du önskar dig (tillfälle, datum, plats, blommor, färger, budget och din text), namn, e-post och telefon om du anger det."],
+              ["Varför", "För att skicka förfrågan till odlarna du väljer, så att de kan svara dig."],
+              ["Rättslig grund", "Det du har bett oss om (artikel 6.1 b)."],
+              ["Vem får det", "Odlarna du väljer, högst fem. De ser allt du skrev, även namn, e-post och telefon."],
+              ["Hur länge", "Förfrågan raderas inte automatiskt. Skriv till <epost>hei@blomsterkollektivet.no</epost> om du vill att den raderas."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "samtaler",
+        "tittel": "Samtal med odlaren",
+        "innhold": [
+          {
+            "fakta": [
+              ["Vad", "Meddelandena mellan dig och odlaren, och ditt namn och din e-post."],
+              ["Varför", "Så att du och odlaren kan skriva till varandra, och du får besked via e-post när hon svarar."],
+              ["Rättslig grund", "Det du har bett oss om (artikel 6.1 b)."],
+              ["Vem får det", "Odlaren. Hon ser din e-post bara när hon redan har den, från en förfrågan eller en anmälan. Vi läser ett samtal bara när det har anmälts till oss."],
+              ["Hur länge", "Samtalet raderas 13 månader efter det senaste meddelandet."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "folg",
+        "tittel": "Följa och nyhetsbrev",
+        "innhold": [
+          {
+            "fakta": [
+              ["Vad", "E-postadressen, vad du följer (odlare, växter, nyhetsbrevet), vad du vill ha e-post om, och samtycket: vad du sa ja eller nej till, när, var och vilken text du såg."],
+              ["Varför", "För att skicka e-post när en odlare du följer öppnar en drop, när sista dagen närmar sig och när hon lägger ut en kurs, och nyhetsbrevet om du har kryssat i det."],
+              ["Rättslig grund", "Ditt samtycke (artikel 6.1 a, och den norska marknadsföringslagen § 15). Att följa en odlare och att få nyhetsbrevet är två olika ja."],
+              ["Vem får det", "Bara vi. Odlaren ser hur många som följer henne, inte vilka."],
+              ["Hur länge", "Tills du avslutar. Varje e-post har en länk som avslutar med ett klick, och i <innstillinger>inställningarna</innstillinger> väljer du vad du får. Efter avslut minns vi adressen och att du avslutade, så att vi inte skickar igen."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lagret-brett",
+        "tittel": "Sparat brätte",
+        "innhold": [
+          {
+            "fakta": [
+              ["Vad", "E-postadressen (eller ditt konto), sorterna och antalet på brättet, språket, och samtycket: när, och vilken text du såg vid knappen."],
+              ["Varför", "För att skicka dig ett e-postmeddelande när dropen öppnar. Du hamnar inte på något nyhetsbrev."],
+              ["Rättslig grund", "Ditt samtycke (artikel 6.1 a)."],
+              ["Vem får det", "Bara vi. Odlaren ser det inte."],
+              ["Hur länge", "Du kan radera brättet när du vill, på dropen eller med länken i e-posten. Annars raderas det när dropen inte längre kan beställas."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "omtaler",
+        "tittel": "Omdömen och återkoppling",
+        "innhold": [
+          {
+            "fakta": [
+              ["Vad", "Dina stjärnor, din text och dina bilder, förnamn och ort, köpet det gäller, och e-posten köpet gjordes med."],
+              ["Varför", "För att visa omdömet på odlarens sida, och ge odlaren den återkoppling du skickar bara till henne."],
+              ["Rättslig grund", "Ditt samtycke när du skickar (artikel 6.1 a)."],
+              ["Vem får det", "Omdömet är offentligt, med förnamn och ort. Återkoppling bara till odlaren ser bara hon och vi. Odlaren ser aldrig din e-postadress. Svarar hon på återkoppling går svaret via e-post genom oss."],
+              ["Hur länge", "Omdömet står kvar tills du ber oss ta bort det. Återkoppling bara till odlaren raderas efter två år."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bonde",
+        "tittel": "När du är odlare",
+        "innhold": [
+          {
+            "fakta": [
+              ["Vad", "Profilen: gårdens namn, ditt namn, ort, företag, organisationsnummer, adress, e-post, telefon, bilderna och texterna på din sida, din nivå och dina drops."],
+              ["Varför", "För att visa din sida, sälja dina drops, och visa dig som säljare i kassan och på kvittot."],
+              ["Rättslig grund", "Avtalet med dig (artikel 6.1 b)."],
+              ["Vem får det", "Din sida är offentlig. Företaget, organisationsnumret, orten och e-posten står i kassan. Gatuadressen står bara på kvittot till dem som har köpt av dig."],
+              ["Hur länge", "Så länge du är med. Skriv till <epost>hei@blomsterkollektivet.no</epost> när du vill sluta."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "api",
+        "tittel": "API och AI-koppling (Premium)",
+        "innhold": [
+          {
+            "fakta": [
+              ["Vad", "API-nycklarna (sparade så att ingen kan läsa dem), kopplingarna till AI-tjänster, och en logg över varje ändring och varje läsning av beställningar, med nyckeln eller kopplingen som gjorde det."],
+              ["Varför", "Så att odlaren kan koppla sina egna verktyg till kontot och se vad de har gjort."],
+              ["Rättslig grund", "Avtalet med odlaren (artikel 6.1 b)."],
+              ["Vem får det", "Odlaren, och verktyget hon kopplar in. Ger hon ett verktyg rätt att läsa beställningar, får det namn, adress och telefon till hennes kunder. Avtalet med verktyget är hennes."],
+              ["Hur länge", "En kod för att koppla in gäller i tio minuter, åtkomsten i en timme och förnyelsen i 30 dagar. Det som har gått ut raderas varje natt. AI-tjänster som registrerade sig utan att kopplas in raderas efter 30 dagar. Loggen raderas inte automatiskt."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "grenser",
+        "tittel": "Gränser och IP-adress",
+        "innhold": [
+          {
+            "fakta": [
+              ["Vad", "Din IP-adress när du skickar ett formulär eller följer någon."],
+              ["Varför", "För att stoppa robotar och missbruk: hur många anmälningar, meddelanden och förfrågningar som kan komma från samma ställe på en timme."],
+              ["Rättslig grund", "Vårt berättigade intresse av att hålla tjänsten säker (artikel 6.1 f)."],
+              ["Vem får det", "Ingen."],
+              ["Hur länge", "Den hålls bara i serverns minne, i högst en timme. Den sparas inte i databasen eller i våra loggar."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kopier",
+        "tittel": "Kopior av databasen",
+        "innhold": [
+          {
+            "fakta": [
+              ["Vad", "Allt ovan, så som det var den natten."],
+              ["Varför", "För att kunna återställa butiken om något går fel."],
+              ["Rättslig grund", "Vårt berättigade intresse av att inte förlora data (artikel 6.1 f)."],
+              ["Vem får det", "Bara vi, på servern hos Hetzner."],
+              ["Hur länge", "Vi tar en kopia varje natt och raderar den efter sju dagar. Hetzner tar dessutom en daglig kopia av hela servern och behåller de sju senaste. Det vi har raderat kan därför ligga kvar i kopiorna i upp till två veckor."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "behandlere",
+        "tittel": "Vilka som hjälper oss",
+        "innhold": [
+          "De här leverantörerna behandlar uppgifter åt oss, enligt avtal med oss:",
+          {
+            "tabell": {
+              "hode": ["Vem", "Vad", "Var"],
+              "rader": [
+                ["Hetzner Online GmbH", "Servern som butiken och databasen körs på", "Finland (EES)"],
+                ["Cloudflare, Inc.", "All trafik till webbplatsen går genom Cloudflare, som skyddar den mot attacker. Cloudflare ser din IP-adress", "USA, EU–US Data Privacy Framework"],
+                ["Resend (Plus Five Five, Inc.)", "Skickar våra e-postmeddelanden", "USA, EU–US Data Privacy Framework"]
+              ]
+            }
+          },
+          "Cloudflare och Resend står som aktiva i listan över certifierade företag på dataprivacyframework.gov (kontrollerat 22 december 2026). Det är grunden för att uppgifter kan gå till dem i USA.",
+          "Kartan på <kart>odlarna</kart> hämtar kartbilder från OpenFreeMap (tiles.openfreemap.org). När kartan laddas får OpenFreeMap din IP-adress. Vi skickar inget annat dit.",
+          "Länkar till Instagram och Google Maps öppnar deras sidor. Där gäller deras regler.",
+          "Betalningslösningen i kassan är inte vald. Den står här innan butiken tar emot betalning."
+        ]
+      },
+      {
+        "id": "informasjonskapsler",
+        "tittel": "Kakor",
+        "innhold": [
+          "Vi använder bara kakor som behövs för det du ber om, eller som minns något du har valt. Ingen är till för analys eller reklam. Därför ber vi inte om samtycke (den norska ekomloven § 3-15).",
+          {
+            "tabell": {
+              "hode": ["Namn", "Vad", "Livslängd"],
+              "rader": [
+                ["_medusa_jwt", "Håller dig inloggad", "7 dagar"],
+                ["_medusa_pending_customer", "Medan ditt konto skapas", "1 dag"],
+                ["_medusa_cart_id", "Kundvagnen", "7 dagar"],
+                ["_bk_brett_<dropp>", "Ditt brätte i en drop", "60 dagar"],
+                ["_bk_plan_<dropp>", "Ett brätte du har sparat innan dropen öppnar", "60 dagar"],
+                ["sprak", "Språket du har valt längst ned på sidan", "1 år. Sätts bara när du väljer"]
+              ]
+            }
+          },
+          "Webbläsaren minns också två saker utan kaka: var brättet står på dropen när du flyttar det (bk-brett-plass), och vilka album du har sett på en odlares sida, tills du stänger fliken (bk-sett)."
+        ]
+      },
+      {
+        "id": "rettigheter",
+        "tittel": "Dina rättigheter",
+        "innhold": [
+          "Du kan be om:",
+          {
+            "punkter": [
+              "att få se uppgifterna vi har om dig (tillgång);",
+              "att få det som är fel rättat;",
+              "att få uppgifterna raderade;",
+              "att vi använder dem mindre (begränsning);",
+              "att få dem i ett format du kan ta med dig (dataportabilitet);",
+              "att invända mot det vi gör utifrån berättigat intresse;",
+              "att återkalla ett samtycke, när du vill."
+            ]
+          },
+          "Skriv till <epost>hei@blomsterkollektivet.no</epost>. Vi svarar inom en månad.",
+          "Du kan också klaga till <datatilsynet>Datatilsynet</datatilsynet> (norska dataskyddsmyndigheten)."
+        ]
+      },
+      {
+        "id": "endringer",
+        "tittel": "Ändringar",
+        "innhold": [
+          "Policyn gäller från 22 december 2026. Ändrar vi den står det nya datumet högst upp.",
+          "Villkoren för köp står i <vilkar>köpvillkoren</vilkar>."
+        ]
+      }
+    ]
+  },
+  "bonder": {
+    "meta": {
+      "tittel": "Villkor för odlare",
+      "beskrivelse": "Villkoren för blomsterodlare som har en sida och säljer via Blomsterkollektivet: vem som kan vara med, nivåerna och priserna, vad odlaren ansvarar för, följarna, omdömena, API och AI."
+    },
+    "tittel": "Villkor för odlare",
+    "inn": "Det här gäller dig som har en sida och säljer via Blomsterkollektivet. «Vi» är Blomsterkollektivet, och «du» är odlaren.",
+    "deler": [
+      {
+        "id": "hvem",
+        "tittel": "Vem som kan vara med",
+        "innhold": [
+          "Du ansöker på <soknad>Bli odlare</soknad>, och vi godkänner varje ansökan. När du är godkänd kan du skapa din sida, lägga ut kurser och evenemang och ansöka om drops. Varje drop godkänns av oss innan den läggs ut.",
+          "Blomsterkollektivet håller på att etableras. Företagsnamn, organisationsnummer och adress står här innan vi tar emot den första beställningen. Du når oss på <epost>hei@blomsterkollektivet.no</epost>."
+        ]
+      },
+      {
+        "id": "selge",
+        "tittel": "Att sälja i kassan",
+        "innhold": [
+          "<b>För att sälja via kassan måste du vara näringsidkare</b>, med ett företag registrerat i Enhetsregisteret, Bolagsverket eller CVR. Fyll i företaget och organisationsnumret i profilen innan dropen öppnar.",
+          "När du säljer i kassan intygar du att du är näringsidkare, och kassan säger det till kunden. Du är säljaren. Kunden köper av dig, och konsumentköplagen och ångerrättslagen gäller för försäljningen.",
+          "Kunden kan avboka kostnadsfritt fram till sista dag att beställa i dropen (<vilkar>köpvillkoren</vilkar>). Då ska hon få tillbaka pengarna."
+        ]
+      },
+      {
+        "id": "plikter",
+        "tittel": "Det du ansvarar för",
+        "innhold": [
+          {
+            "punkter": [
+              "varan, packningen och leveransen, vid den tid som står i dropen;",
+              "reklamationer och kundens rättigheter enligt konsumentköplagen;",
+              "priserna och frakten du sätter, kvitton och moms för din försäljning;",
+              "att du har rätt till bilderna och texterna du lägger ut;",
+              "att du använder kundernas uppgifter bara för att leverera: namn, adress och telefon på packlistan, anmälningarna och samtalen. Inte till marknadsföring, och inte till något annat."
+            ]
+          },
+          "Hur vi behandlar uppgifter står i <personvern>integritetspolicyn</personvern>."
+        ]
+      },
+      {
+        "id": "vi",
+        "tittel": "Det vi ansvarar för",
+        "innhold": [
+          "Vi driver webbplatsen, kassan och e-postutskicken, tar emot beställningarna åt dig, skickar kvittot, visar omdömena och hjälper till när du och en kund inte blir överens."
+        ]
+      },
+      {
+        "id": "nivaer",
+        "tittel": "Nivåer och priser",
+        "innhold": [
+          {
+            "tabell": {
+              "hode": ["Nivå", "Pris", "Drops", "Betalda kursplatser (kommer)"],
+              "rader": [
+                ["Gratis", "0 NOK", "200 NOK när dropen godkänns, och 4 % av växtförsäljningen", "4 %"],
+                ["Pro", "1 490 NOK per år", "3 % av växtförsäljningen", "3 %"],
+                ["Premium", "3 490 NOK per år", "2 % av växtförsäljningen", "2 %"]
+              ]
+            }
+          },
+          {
+            "punkter": [
+              "Anmälan utan betalning är gratis på alla nivåer.",
+              "Priserna är utan moms.",
+              "Den första säsongen är Pro gratis för odlarna som är med från början, till 31 oktober.",
+              "Vad varje nivå ger står på <forbonder>sidan för odlare</forbonder>."
+            ]
+          },
+          "Butiken tar inte emot betalning ännu. Utbetalningen till dig kommer med betalningslösningen, och då uppdaterar vi de här villkoren."
+        ]
+      },
+      {
+        "id": "folgere",
+        "tittel": "Följarna",
+        "innhold": [
+          "Listan över dem som följer dig är Blomsterkollektivets. Du ser hur många de är, inte adresserna. De får e-post från oss när du öppnar en drop, när sista dagen närmar sig och när du lägger ut en kurs."
+        ]
+      },
+      {
+        "id": "omtaler",
+        "tittel": "Omdömen",
+        "innhold": [
+          "Kunder som har betalat kan skriva omdömen om dig och dina sorter. Du kan svara offentligt och anmäla ett omdöme till oss, men inte dölja eller ta bort det."
+        ]
+      },
+      {
+        "id": "fjerne",
+        "tittel": "När vi tar bort något",
+        "innhold": [
+          "Vi kan ta bort innehåll eller stänga ett konto som bryter mot de här villkoren. Då säger vi varför."
+        ]
+      },
+      {
+        "id": "api",
+        "tittel": "API och AI (Premium)",
+        "innhold": [
+          "Med Premium kan du koppla egna verktyg och en AI-tjänst till kontot. Du ansvarar för verktyget du kopplar in och för vad det gör.",
+          "Att låta ett verktyg läsa beställningarna, med kundernas namn, adress och telefon, kräver ett eget ja från dig. Avtalet med verktyget är ditt.",
+          "Går du ned från Premium slutar nycklarna och kopplingarna att fungera direkt."
+        ]
+      },
+      {
+        "id": "endringer",
+        "tittel": "Ändringar och uppsägning",
+        "innhold": [
+          "Vi säger till via e-post 30 dagar innan vi ändrar de här villkoren.",
+          "Du kan sluta när du vill. Skriv till <epost>hei@blomsterkollektivet.no</epost>. En betald nivå gäller perioden ut som du har betalat för. Beställningar du har tagit emot ska levereras.",
+          "Norsk rätt gäller för de här villkoren. Villkoren gäller från 22 december 2026."
+        ]
+      }
+    ]
+  }
+}
