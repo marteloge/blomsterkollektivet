@@ -5,7 +5,35 @@
   },
   "liste": {
     "tittel": "Open drops — plug plants to pre-order",
-    "beskrivelse": "Open and upcoming drops from the flower farmers in Blomsterkollektivet. You pre-order plug plants, and everything in a drop ships together."
+    "beskrivelse": "A drop is a batch of plug plants from one grower. See what a plug is, how a drop works, and which drops are open and coming up.",
+    "droppene": {
+      "apent": "Open now",
+      "kommer": "Coming",
+      "tittelApne": "Open and upcoming drops",
+      "tittelKommer": "Upcoming drops",
+      "tekst": "Each grower has their own drops. Open a drop to see all the varieties, and plan your tray before it opens."
+    },
+    "topp": {
+      "tittel": "All drops",
+      "tekst": "A drop is a batch of plug plants from one grower. You order while the drop is open, and everything ships together when it’s time to plant.",
+      "seApne": "See open drops",
+      "seKommende": "See upcoming drops"
+    },
+    "slik": {
+      "tittel": "How a drop works",
+      "en": {
+        "tittel": "The grower opens a drop",
+        "tekst": "With the varieties being raised, and an order deadline."
+      },
+      "to": {
+        "tittel": "You fill your tray",
+        "tekst": "Save it before the drop opens, and order while it’s open."
+      },
+      "tre": {
+        "tittel": "Everything ships together",
+        "tekst": "When it’s time to plant. The money goes to the grower."
+      }
+    }
   },
   "forhandsvisning": {
     "tittel": "Preview",
@@ -136,6 +164,43 @@
       "ferdigTekst": "We have deleted the tray and your e-mail address. You will not get an e-mail about {dropp}.",
       "finnesIkke": "The tray no longer exists. It may already have been deleted.",
       "tilbake": "Back to {dropp}"
+    }
+  },
+  "kort": {
+    "igjen": "{dager, plural, =0 {Last day} one {# day left} other {# days left}}",
+    "apentNa": "Open now",
+    "apnerOm": "{dager, plural, =0 {Opens today} one {Opens in # day} other {Opens in # days}}",
+    "kommer": "Coming",
+    "gaTil": "Go to the drop",
+    "se": "See the whole drop",
+    "fortsett": "Continue your tray ({antall})",
+    "sendes": "Ships",
+    "sortene": "The varieties in {navn}",
+    "flere": "{antall, plural, one {and # more variety} other {and # more varieties}}",
+    "sorter": "{antall, plural, one {# variety} other {# varieties}}",
+    "tom": {
+      "tittel": "No drops right now",
+      "tekst": "When a grower puts out a drop, it shows up here. Sign up for the newsletter and we’ll let you know when a drop opens. You can also browse the growers and follow the ones you like.",
+      "brev": "Get told when a drop opens",
+      "bonder": "See the growers"
+    }
+  },
+  "plugg": {
+    "omrade": "What is a plug?",
+    "en": {
+      "alt": "Small plug with visible roots below the soil",
+      "tittel": "A young plant with its own root ball",
+      "tekst": "That’s a plug. The grower has raised it in a tray."
+    },
+    "to": {
+      "alt": "Plug with broad leaves above a drawn planting hole",
+      "tittel": "Straight into the ground",
+      "tekst": "It arrives by post, and you plant it out once the frost is over."
+    },
+    "tre": {
+      "alt": "Green plug surrounded by small drawn flowers",
+      "tittel": "Flowers sooner",
+      "tekst": "The plant is weeks ahead of seeds sown outdoors."
     }
   }
 }

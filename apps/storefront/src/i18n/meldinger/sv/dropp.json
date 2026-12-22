@@ -5,7 +5,35 @@
   },
   "liste": {
     "tittel": "Öppna drops — pluggplantor att förbeställa",
-    "beskrivelse": "Öppna och kommande drops från blomsterodlarna i Blomsterkollektivet. Du förbeställer pluggplantor, och allt i en drop skickas samlat."
+    "beskrivelse": "En drop är ett parti pluggplantor från en odlare. Se vad en plugg är, hur en drop fungerar och vilka drops som är öppna och kommer.",
+    "droppene": {
+      "apent": "Öppen nu",
+      "kommer": "Kommer",
+      "tittelApne": "Öppna och kommande drops",
+      "tittelKommer": "Kommande drops",
+      "tekst": "Varje odlare har sina drops. Gå in på en drop för att se alla sorter, och planera ditt brätte innan den öppnar."
+    },
+    "topp": {
+      "tittel": "Alla drops",
+      "tekst": "En drop är ett parti pluggplantor från en odlare. Du beställer medan dropen är öppen och får allt skickat samlat när det är dags att plantera.",
+      "seApne": "Se öppna drops",
+      "seKommende": "Se kommande drops"
+    },
+    "slik": {
+      "tittel": "Så fungerar en drop",
+      "en": {
+        "tittel": "Odlaren öppnar en drop",
+        "tekst": "Med sorterna som drivs upp och en sista dag att beställa."
+      },
+      "to": {
+        "tittel": "Du fyller ditt brätte",
+        "tekst": "Spara det innan dropen öppnar, och beställ medan den är öppen."
+      },
+      "tre": {
+        "tittel": "Allt skickas samlat",
+        "tekst": "När det är dags att plantera. Pengarna går till odlaren."
+      }
+    }
   },
   "forhandsvisning": {
     "tittel": "Förhandsvisning",
@@ -136,6 +164,43 @@
       "ferdigTekst": "Vi har raderat brättet och din e-postadress. Du får inget mejl om {dropp}.",
       "finnesIkke": "Brättet finns inte längre. Det kanske redan är raderat.",
       "tilbake": "Till {dropp}"
+    }
+  },
+  "kort": {
+    "igjen": "{dager, plural, =0 {Sista dagen} one {# dag kvar} other {# dagar kvar}}",
+    "apentNa": "Öppen nu",
+    "apnerOm": "{dager, plural, =0 {Öppnar i dag} one {Öppnar om # dag} other {Öppnar om # dagar}}",
+    "kommer": "Kommer",
+    "gaTil": "Gå till dropen",
+    "se": "Se hela dropen",
+    "fortsett": "Fortsätt med ditt brätte ({antall})",
+    "sendes": "Skickas",
+    "sortene": "Sorterna i {navn}",
+    "flere": "{antall, plural, one {och # sort till} other {och # sorter till}}",
+    "sorter": "{antall, plural, one {# sort} other {# sorter}}",
+    "tom": {
+      "tittel": "Inga drops just nu",
+      "tekst": "När en odlare lägger ut en drop syns den här. Prenumerera på nyhetsbrevet, så får du veta när en drop öppnar. Du kan också se odlarna och följa dem du gillar.",
+      "brev": "Få veta när en drop öppnar",
+      "bonder": "Se odlarna"
+    }
+  },
+  "plugg": {
+    "omrade": "Vad är en plugg?",
+    "en": {
+      "alt": "Liten plugg med synliga rötter under jordklumpen",
+      "tittel": "En ung planta med egen rotklump",
+      "tekst": "Det är en plugg. Odlaren har drivit upp den i brätten."
+    },
+    "to": {
+      "alt": "Plugg med breda blad över en tecknad planteringsgrop",
+      "tittel": "Rakt ner i jorden",
+      "tekst": "Du får den på posten och planterar ut den när frosten är över."
+    },
+    "tre": {
+      "alt": "Grön plugg omgiven av små tecknade blommor",
+      "tittel": "Blommar tidigare",
+      "tekst": "Plantan har flera veckors försprång jämfört med frö som sås ute."
     }
   }
 }

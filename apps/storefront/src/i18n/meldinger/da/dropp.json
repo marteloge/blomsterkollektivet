@@ -5,7 +5,35 @@
   },
   "liste": {
     "tittel": "Åbne drops — plugplanter til forudbestilling",
-    "beskrivelse": "Åbne og kommende drops fra blomsteravlerne i Blomsterkollektivet. Du forudbestiller plugplanter, og alt i et drop sendes samlet."
+    "beskrivelse": "Et drop er et parti plugplanter fra én avler. Se hvad en plug er, hvordan et drop fungerer, og hvilke drops der er åbne og på vej.",
+    "droppene": {
+      "apent": "Åbent nu",
+      "kommer": "Kommer",
+      "tittelApne": "Åbne og kommende drops",
+      "tittelKommer": "Kommende drops",
+      "tekst": "Hver avler har sine drops. Gå ind på et drop for at se alle sorterne, og planlæg din bakke, før det åbner."
+    },
+    "topp": {
+      "tittel": "Alle drops",
+      "tekst": "Et drop er et parti plugplanter fra én avler. Du bestiller, mens droppet er åbent, og får det hele sendt samlet, når det er tid til at plante.",
+      "seApne": "Se åbne drops",
+      "seKommende": "Se kommende drops"
+    },
+    "slik": {
+      "tittel": "Sådan fungerer et drop",
+      "en": {
+        "tittel": "Avleren åbner et drop",
+        "tekst": "Med de sorter, der drives frem, og en sidste frist for at bestille."
+      },
+      "to": {
+        "tittel": "Du fylder din bakke",
+        "tekst": "Gem den, før droppet åbner, og bestil, mens det er åbent."
+      },
+      "tre": {
+        "tittel": "Det hele sendes samlet",
+        "tekst": "Når det er tid til at plante. Pengene går til avleren."
+      }
+    }
   },
   "forhandsvisning": {
     "tittel": "Forhåndsvisning",
@@ -136,6 +164,43 @@
       "ferdigTekst": "Vi har slettet bakken og din e-mailadresse. Du får ingen e-mail om {dropp}.",
       "finnesIkke": "Bakken findes ikke længere. Måske er den allerede slettet.",
       "tilbake": "Til {dropp}"
+    }
+  },
+  "kort": {
+    "igjen": "{dager, plural, =0 {Sidste dag} one {# dag tilbage} other {# dage tilbage}}",
+    "apentNa": "Åbent nu",
+    "apnerOm": "{dager, plural, =0 {Åbner i dag} one {Åbner om # dag} other {Åbner om # dage}}",
+    "kommer": "Kommer",
+    "gaTil": "Gå til droppet",
+    "se": "Se hele droppet",
+    "fortsett": "Fortsæt med din bakke ({antall})",
+    "sendes": "Sendes",
+    "sortene": "Sorterne i {navn}",
+    "flere": "{antall, plural, one {og # sort mere} other {og # sorter mere}}",
+    "sorter": "{antall, plural, one {# sort} other {# sorter}}",
+    "tom": {
+      "tittel": "Ingen drops lige nu",
+      "tekst": "Når en avler lægger et drop ud, står det her. Tilmeld dig nyhedsbrevet, så får du besked, når et drop åbner. Du kan også se avlerne og følge dem, du kan lide.",
+      "brev": "Få besked, når et drop åbner",
+      "bonder": "Se avlerne"
+    }
+  },
+  "plugg": {
+    "omrade": "Hvad er en plug?",
+    "en": {
+      "alt": "Lille plug med synlige rødder under jordklumpen",
+      "tittel": "En ung plante med egen rodklump",
+      "tekst": "Det er en plug. Avleren har drevet den frem i bakker."
+    },
+    "to": {
+      "alt": "Plug med brede blade over et tegnet plantehul",
+      "tittel": "Direkte i jorden",
+      "tekst": "Du får den med posten og planter den ud, når frosten er overstået."
+    },
+    "tre": {
+      "alt": "Grøn plug omgivet af små tegnede blomster",
+      "tittel": "Blomstrer tidligere",
+      "tekst": "Planten har flere ugers forspring i forhold til frø, der sås ude."
     }
   }
 }

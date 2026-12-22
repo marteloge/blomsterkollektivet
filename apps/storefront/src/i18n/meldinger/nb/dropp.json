@@ -5,7 +5,35 @@
   },
   "liste": {
     "tittel": "Åpne dropp — pluggplanter på forhåndsbestilling",
-    "beskrivelse": "Åpne og kommende dropp fra blomsterbøndene i Blomsterkollektivet. Du forhåndsbestiller pluggplanter, og alt i et dropp sendes samlet."
+    "beskrivelse": "Et dropp er et parti pluggplanter fra én bonde. Se hva en plugg er, hvordan et dropp virker, og hvilke dropp som er åpne og kommer.",
+    "droppene": {
+      "apent": "Åpent nå",
+      "kommer": "Kommer",
+      "tittelApne": "Åpne og kommende dropp",
+      "tittelKommer": "Dropp som kommer",
+      "tekst": "Hver bonde har sine dropp. Gå inn på et dropp for å se alle sortene, og planlegg brettet ditt før det åpner."
+    },
+    "topp": {
+      "tittel": "Alle dropp",
+      "tekst": "Et dropp er et parti pluggplanter fra én bonde. Du bestiller mens droppet er åpent, og får alt sendt samlet når det er tid for å plante.",
+      "seApne": "Se åpne dropp",
+      "seKommende": "Se droppene som kommer"
+    },
+    "slik": {
+      "tittel": "Slik virker et dropp",
+      "en": {
+        "tittel": "Bonden åpner et dropp",
+        "tekst": "Med sortene som drives frem, og en frist for å bestille."
+      },
+      "to": {
+        "tittel": "Du fyller brettet ditt",
+        "tekst": "Lagre det før droppet åpner, og bestill mens det er åpent."
+      },
+      "tre": {
+        "tittel": "Alt sendes samlet",
+        "tekst": "Når det er tid for å plante. Pengene går til bonden."
+      }
+    }
   },
   "forhandsvisning": {
     "tittel": "Forhåndsvisning",
@@ -136,6 +164,43 @@
       "ferdigTekst": "Vi har slettet brettet og e-postadressen din. Du får ingen e-post om {dropp}.",
       "finnesIkke": "Brettet finnes ikke lenger. Kanskje det alt er slettet.",
       "tilbake": "Til {dropp}"
+    }
+  },
+  "kort": {
+    "igjen": "{dager, plural, =0 {Siste dag} one {# dag igjen} other {# dager igjen}}",
+    "apentNa": "Åpent nå",
+    "apnerOm": "{dager, plural, =0 {Åpner i dag} one {Åpner om # dag} other {Åpner om # dager}}",
+    "kommer": "Kommer",
+    "gaTil": "Gå til droppet",
+    "se": "Se hele droppet",
+    "fortsett": "Fortsett på brettet ditt ({antall})",
+    "sendes": "Sendes",
+    "sortene": "Sortene i {navn}",
+    "flere": "{antall, plural, one {og # sort til} other {og # sorter til}}",
+    "sorter": "{antall, plural, one {# sort} other {# sorter}}",
+    "tom": {
+      "tittel": "Ingen dropp akkurat nå",
+      "tekst": "Når en bonde legger ut et dropp, står det her. Meld deg på nyhetsbrevet, så får du beskjed når et dropp åpner. Du kan også se bøndene og følge dem du liker.",
+      "brev": "Få beskjed når et dropp åpner",
+      "bonder": "Se bøndene"
+    }
+  },
+  "plugg": {
+    "omrade": "Hva er en plugg?",
+    "en": {
+      "alt": "Liten plugg med synlige røtter under jordklumpen",
+      "tittel": "En ung plante med egen rotklump",
+      "tekst": "Det er en plugg. Bonden har drevet den frem i brett."
+    },
+    "to": {
+      "alt": "Plugg med brede blader over en tegnet plantegrop",
+      "tittel": "Rett i jorda",
+      "tekst": "Du får den i posten og planter den ut når frosten er over."
+    },
+    "tre": {
+      "alt": "Grønn plugg omgitt av små tegnede blomster",
+      "tittel": "Blomstrer tidligere",
+      "tekst": "Planten har flere ukers forsprang på frø som sås ute."
     }
   }
 }
