@@ -193,13 +193,13 @@
   "assistent": {
     "idag": "Du måste sätta dig vid en dator för att se vad som är beställt.",
     "tittel": "Fråga från odlingen",
-    "tekst": "Systemet är gjort för odlaren, inte för skärmen. Du kopplar din egen AI, som Claude eller ChatGPT, till butiken och skriver eller pratar med den från mobilen. Det är byggt och öppnar för Premium. Det som går ut till kunderna väntar på att du godkänner det.",
+    "tekst": "Systemet är gjort för odlaren, inte för skärmen. Planen är att du kopplar din egen AI, som Claude eller ChatGPT, till butiken och skriver eller pratar med den från mobilen. Det är byggt, men inte öppnat ännu, och kommer för Premium. Det som går ut till kunderna väntar på att du godkänner det.",
     "punkter": {
       "1": "Fråga vad som är beställt och vad som ska packas.",
       "2": "Lägg in en kurs eller ansök om en drop med vanliga ord.",
       "3": "Se förfrågningarna och svara på omdömena."
     },
-    "status": "Byggt, öppnar för Premium",
+    "status": "Byggt, inte öppnat ännu",
     "premium": "Se vad Premium kostar",
     "topp": "Din assistent",
     "etikett": "Exempel på ett samtal med assistenten",

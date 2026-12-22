@@ -193,13 +193,13 @@
   "assistent": {
     "idag": "Du skal hen til en computer for at se, hvad der er bestilt.",
     "tittel": "Spørg fra marken",
-    "tekst": "Systemet er lavet til avleren, ikke til skærmen. Du kobler din egen AI, som Claude eller ChatGPT, til butikken og skriver eller taler til den fra mobilen. Det er bygget og åbner for Premium. Det, der går ud til kunderne, venter på, at du godkender det.",
+    "tekst": "Systemet er lavet til avleren, ikke til skærmen. Planen er, at du kobler din egen AI, som Claude eller ChatGPT, til butikken og skriver eller taler til den fra mobilen. Det er bygget, men ikke åbnet endnu, og kommer til Premium. Det, der går ud til kunderne, venter på, at du godkender det.",
     "punkter": {
       "1": "Spørg, hvad der er bestilt, og hvad der skal pakkes.",
       "2": "Læg et kursus ind eller ansøg om et drop med almindelige ord.",
       "3": "Se forespørgslerne og svar på anmeldelserne."
     },
-    "status": "Bygget, åbner for Premium",
+    "status": "Bygget, ikke åbnet endnu",
     "premium": "Se, hvad Premium koster",
     "topp": "Din assistent",
     "etikett": "Eksempel på en samtale med assistenten",

@@ -2,9 +2,11 @@
 
 import { lagrePlanlagtBrett, slettPlanlagtBrett } from "@lib/bk/planlagt-brett"
 import { Brett, Dropp, Planlagtbrett } from "@lib/bk/typer"
-import { FormEvent, useCallback, useMemo, useState, useTransition } from "react"
+import { useRouter } from "next/navigation"
+import { FormEvent, useCallback, useEffect, useMemo, useState, useTransition } from "react"
 import "styles/planlegg.css"
 import { Antall } from "./bruk-brett"
+import Kontovindu, { brettnokkel } from "./kontovindu"
 import { useDroppTekst } from "./vare"
 
 // PLANLEGG BRETTET (docs/slipp.md). Før droppet åpner, fyller kunden brettet som ellers, men det ligger bare i
@@ -83,24 +85,56 @@ export type Planlegging = ReturnType<typeof usePlanlagtBrett>
 
 type Props = { dropp: Dropp; plan: Planlegging; innlogget: boolean }
 
-// Det som står nederst i brettet før droppet åpner: e-posten første gang, «Lagre brettet», og når det er lagret,
-// hvor e-posten går og «Slett brettet».
+// Det som står nederst i brettet før droppet åpner: «Lagre brettet», og når det er lagret, hvor e-posten går og
+// «Slett brettet». Uten innlogging åpner knappen kontovinduet (kontovindu.tsx). Den som heller vil lagre med bare
+// e-post, velger det der, og får feltet her.
 export default function Planlegg({ dropp, plan, innlogget }: Props) {
   const { t } = useDroppTekst()
+  const ruter = useRouter()
   const [venter, start] = useTransition()
   const [epost, setEpost] = useState("")
   const [feil, setFeil] = useState<string | null>(null)
   const [slettet, setSlettet] = useState(false)
-  const { antall, lagret, setLagret } = plan
+  const [vindu, setVindu] = useState(false)
+  const [utenKonto, setUtenKonto] = useState(false)
+  const { antall, endre, lagret, setLagret } = plan
   const noe = Object.keys(antall).length > 0
   const endret = !lagret || !likt(antall, lagret.antall)
   const trengerEpost = !lagret && !innlogget
   const samtykke = t("planlegg.samtykke", { dropp: dropp.navn })
+  const linjer = Object.entries(antall).map(([vare_id, n]) => ({ vare_id, antall: n }))
+
+  // Brettet hun hadde da hun gikk for å logge inn («Jeg har konto fra før» i kontovinduet), hentes fram igjen.
+  // Bare varer som finnes i droppet, og bare når hun ikke har lagret et brett fra før.
+  useEffect(() => {
+    let husket: unknown
+    try {
+      husket = JSON.parse(sessionStorage.getItem(brettnokkel(dropp.handle)) ?? "null")
+      sessionStorage.removeItem(brettnokkel(dropp.handle))
+    } catch {
+      return
+    }
+    if (!husket || typeof husket !== "object" || lagret) {
+      return
+    }
+    const varer = new Set([...dropp.sorter, ...dropp.pakker].map((vare) => vare.id))
+    for (const [vare_id, n] of Object.entries(husket)) {
+      if (varer.has(vare_id) && Number.isInteger(n) && (n as number) > 0) {
+        endre(vare_id, n as number)
+      }
+    }
+    // Bare første gang siden vises.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const lagre = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    // Uten konto og uten valget «bare e-post»: kontovinduet tar over.
+    if (trengerEpost && !utenKonto) {
+      setVindu(true)
+      return
+    }
     const felle = new FormData(e.currentTarget).get("nettsted")
-    const linjer = Object.entries(antall).map(([vare_id, n]) => ({ vare_id, antall: n }))
     setFeil(null)
     start(async () => {
       const svar = await lagrePlanlagtBrett(dropp.handle, {
@@ -135,56 +169,79 @@ export default function Planlegg({ dropp, plan, innlogget }: Props) {
   }
 
   return (
-    <form className="planlegg" onSubmit={lagre} aria-busy={venter}>
-      {lagret && !endret ? (
-        <p className="planlegg-lagret" role="status">
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2" />
-          </svg>
-          <span>{t("planlegg.lagret", { dropp: dropp.navn, epost: lagret.epost })}</span>
-        </p>
-      ) : (
-        <>
-          {trengerEpost && noe && (
-            <label className="planlegg-epost">
-              <span>{t("planlegg.epost")}</span>
-              <input
-                type="email"
-                name="epost"
-                required
-                autoComplete="email"
-                inputMode="email"
-                value={epost}
-                onChange={(e) => setEpost(e.target.value)}
-              />
-            </label>
-          )}
-          {/* Felle for roboter. Mennesker ser ikke feltet. */}
-          <input className="planlegg-felle" type="text" name="nettsted" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <button type="submit" className="knapp" id="videre" disabled={!noe || venter}>
-            {lagret ? t("planlegg.lagreEndringer") : t("planlegg.lagre")}
-          </button>
-          <p className="smatt">
-            {noe ? samtykke : t("planlegg.tomt", { dropp: dropp.navn })}
-            {lagret && ` ${t("planlegg.ikkeLagret")}`}
+    <>
+      {/* Utenfor skjemaet under: vinduet har sitt eget skjema, og et skjema kan ikke stå inne i et annet. */}
+      {trengerEpost && (
+        <Kontovindu
+          dropp={dropp}
+          antall={antall}
+          lagring={{ linjer, samtykke }}
+          apen={vindu}
+          lukk={() => setVindu(false)}
+          utenKonto={() => {
+            setVindu(false)
+            setUtenKonto(true)
+          }}
+          lagret={(adresse) => {
+            setVindu(false)
+            setSlettet(false)
+            setLagret({ antall: { ...antall }, epost: adresse })
+            // Hun er logget inn nå: siden hentes på nytt, så «Min side» og resten vet det.
+            ruter.refresh()
+          }}
+        />
+      )}
+      <form className="planlegg" onSubmit={lagre} aria-busy={venter}>
+        {lagret && !endret ? (
+          <p className="planlegg-lagret" role="status">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2" />
+            </svg>
+            <span>{t("planlegg.lagret", { dropp: dropp.navn, epost: lagret.epost })}</span>
           </p>
-        </>
-      )}
-      {lagret && (
-        <button type="button" className="planlegg-slett lenke" onClick={slett} disabled={venter}>
-          {t("planlegg.slett")}
-        </button>
-      )}
-      {slettet && !lagret && (
-        <p className="smatt" role="status">
-          {t("planlegg.slettet")}
-        </p>
-      )}
-      {feil && (
-        <p className="planlegg-feil" role="alert">
-          {feil}
-        </p>
-      )}
-    </form>
+        ) : (
+          <>
+            {trengerEpost && utenKonto && noe && (
+              <label className="planlegg-epost">
+                <span>{t("planlegg.epost")}</span>
+                <input
+                  type="email"
+                  name="epost"
+                  required
+                  autoComplete="email"
+                  inputMode="email"
+                  value={epost}
+                  onChange={(e) => setEpost(e.target.value)}
+                />
+              </label>
+            )}
+            {/* Felle for roboter. Mennesker ser ikke feltet. */}
+            <input className="planlegg-felle" type="text" name="nettsted" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <button type="submit" className="knapp" id="videre" disabled={!noe || venter}>
+              {lagret ? t("planlegg.lagreEndringer") : t("planlegg.lagre")}
+            </button>
+            <p className="smatt">
+              {noe ? samtykke : t("planlegg.tomt", { dropp: dropp.navn })}
+              {lagret && ` ${t("planlegg.ikkeLagret")}`}
+            </p>
+          </>
+        )}
+        {lagret && (
+          <button type="button" className="planlegg-slett lenke" onClick={slett} disabled={venter}>
+            {t("planlegg.slett")}
+          </button>
+        )}
+        {slettet && !lagret && (
+          <p className="smatt" role="status">
+            {t("planlegg.slettet")}
+          </p>
+        )}
+        {feil && (
+          <p className="planlegg-feil" role="alert">
+            {feil}
+          </p>
+        )}
+      </form>
+    </>
   )
 }

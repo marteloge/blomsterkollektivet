@@ -57,18 +57,24 @@ export async function loggInn(skjema: FormData): Promise<Skjemasvar> {
   redirect(trygg(tekst(skjema, "neste")))
 }
 
-export async function lagKonto(skjema: FormData): Promise<Skjemasvar> {
-  const navn = { first_name: tekst(skjema, "fornavn"), last_name: tekst(skjema, "etternavn") }
-  const epost = tekst(skjema, "epost").toLowerCase()
-  const passord = passordI(skjema)
+export type Nykonto = { fornavn: string; etternavn: string; epost: string; passord: string }
+
+// Lager kontoen og logger inn. Gir en feilmelding til kunden, eller null når hun er inne.
+// Feltene kommer rett fra nettleseren, så de leses som tekst uansett hva som er sendt.
+export async function opprettKonto(felt: Nykonto): Promise<string | null> {
+  const les = (verdi: unknown) => (typeof verdi === "string" ? verdi.trim() : "")
+  const navn = { first_name: les(felt?.fornavn), last_name: les(felt?.etternavn) }
+  const epost = les(felt?.epost).toLowerCase()
+  // Passord trimmes ikke: mellomrom kan være en del av det.
+  const passord = typeof felt?.passord === "string" ? felt.passord : ""
   if (!navn.first_name || !navn.last_name) {
-    return { feil: (await feiltekst())("navn") }
+    return (await feiltekst())("navn")
   }
   if (!/^\S+@\S+\.\S+$/.test(epost)) {
-    return { feil: (await feiltekst())("epost") }
+    return (await feiltekst())("epost")
   }
   if (passord.length < 8) {
-    return { feil: (await feiltekst())("passord") }
+    return (await feiltekst())("passord")
   }
 
   let finnes = false
@@ -82,8 +88,18 @@ export async function lagKonto(skjema: FormData): Promise<Skjemasvar> {
     finnes = true
   }
   const feil = await loggInnMedPassord(epost, passord, navn)
+  return feil ? (finnes ? (await feiltekst())("finnes") : feil) : null
+}
+
+export async function lagKonto(skjema: FormData): Promise<Skjemasvar> {
+  const feil = await opprettKonto({
+    fornavn: tekst(skjema, "fornavn"),
+    etternavn: tekst(skjema, "etternavn"),
+    epost: tekst(skjema, "epost"),
+    passord: passordI(skjema),
+  })
   if (feil) {
-    return { feil: finnes ? (await feiltekst())("finnes") : feil }
+    return { feil }
   }
   redirect(trygg(tekst(skjema, "neste")))
 }

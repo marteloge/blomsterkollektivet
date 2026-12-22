@@ -146,7 +146,9 @@ export default function HvemDyrker({ sorter }: { sorter: Dyrkersort[] }) {
     slekt: sorter[0]?.slekt.navn.toLowerCase() ?? "",
   }
 
-  const droppet = vist?.bonder.find((bonde) => bonde.dropp)?.dropp
+  // Droppet ligger under bonden som har det (droppadresse i lib/bk/nettsted.ts).
+  const medDropp = vist?.bonder.find((bonde) => bonde.dropp)
+  const droppet = medDropp?.dropp
 
   return (
     <div className="bibliotek">
@@ -267,7 +269,7 @@ export default function HvemDyrker({ sorter }: { sorter: Dyrkersort[] }) {
                 </ul>
                 {droppet && (
                   <p className="sortneste">
-                    <Link className="pil" href={droppadresse(droppet.handle)}>
+                    <Link className="pil" href={droppadresse(medDropp?.handle, droppet.handle)}>
                       {t(droppet.status === "apent" ? "iDroppet" : "kommerIDroppet", { navn: droppet.navn })}
                     </Link>
                   </p>

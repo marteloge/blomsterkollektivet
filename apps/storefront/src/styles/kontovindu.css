@@ -1,0 +1,44 @@
+/* NY KONTO (modules/bk/dropp/kontovindu.tsx): vinduet som kommer opp når man lagrer et planlagt brett uten konto.
+   Hentet fra skissen design/runde13/anbefalt/stil.css 2026-12-22. Sløret bak er knappefargen, halvt gjennomsiktig.
+   Vinduet har samme myke bølgekant som flisene til bøndene på forsiden (bolge.svg som maske), og skyggen ligger på
+   som filter. Øverst står blomstene fra brettet på en buet rad. */
+html:has(.kontovindu[open]) { overflow: hidden; }
+.kontovindu { width: min(500px, calc(100vw - 16px)); max-width: none; max-height: calc(100dvh - 16px); padding: 0; border: 0; background: none; color: var(--blekk); overflow: auto; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .35)); }
+.kontovindu::backdrop { background: color-mix(in srgb, var(--knapp) 58%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.kontovindu[open] { animation: kv-dukk .4s cubic-bezier(.2, .9, .3, 1.15); }
+.kontovindu[open]::backdrop { animation: kv-ton .3s ease; }
+@keyframes kv-dukk { from { opacity: 0; scale: .92; translate: 0 18px; } }
+@keyframes kv-ton { from { opacity: 0; } }
+.kv-inn { position: relative; padding: 46px 48px 42px; text-align: center; }
+.kv-inn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--kort); -webkit-mask: url("/landing/bolge.svg") center / 100% 100% no-repeat; mask: url("/landing/bolge.svg") center / 100% 100% no-repeat; }
+.kv-lukk { position: absolute; right: 30px; top: 30px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--bunn); color: var(--blekk); cursor: pointer; }
+.kv-lukk:hover { background: var(--flate); }
+.kv-lukk svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.kv-brett { display: flex; justify-content: center; align-items: center; min-height: 54px; padding: 0 40px; }
+.kv-brett img { width: 54px; max-width: none; height: 54px; margin: 0 -9px; object-fit: contain; rotate: var(--v, -8deg); }
+.kv-brett img:nth-child(2n) { --v: 7deg; translate: 0 -5px; }
+.kv-brett img:nth-child(3n) { --v: 14deg; }
+.kontovindu h2 { margin-top: 12px; font-size: clamp(27px, 6.4vw, 34px); line-height: 1.08; color: var(--tittelfarge); text-wrap: balance; }
+.kv-om { margin-top: 10px; font-size: 15.5px; line-height: 1.45; color: var(--dus); }
+.kontovindu form { display: grid; gap: 12px; margin-top: 22px; text-align: left; }
+.kv-rad { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kontovindu label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; }
+.kontovindu input { width: 100%; min-width: 0; padding: 12px 18px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font: inherit; font-size: 16px; font-weight: 400; color: inherit; }
+.kv-hjelp { font-size: 13px; font-weight: 400; color: var(--dus); }
+.kv-feil { padding: 10px 14px; border-radius: 14px; background: var(--bunn); font-size: 14.5px; line-height: 1.4; color: var(--tittelfarge); }
+.kontovindu form .knapp { margin-top: 6px; text-align: center; }
+.kontovindu form .knapp:hover { background: var(--knapp); color: var(--bunn); filter: brightness(1.15); }
+.kontovindu form .knapp:disabled { opacity: .45; cursor: default; }
+.kv-samtykke { font-size: 13px; line-height: 1.45; color: var(--dus); text-align: center; }
+.kv-lenker { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-top: 16px; font-size: 15px; }
+.kv-lenker .lenke { padding: 0 0 1px; border: 0; border-bottom: 1px solid var(--linje); background: none; font: inherit; font-weight: 600; color: inherit; cursor: pointer; }
+.kv-lenker .lenke:hover { border-bottom-color: currentColor; color: inherit; }
+
+@media (max-width: 520px) {
+  .kv-inn { padding: 44px 26px 34px; }
+  .kv-lukk { right: 20px; top: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kontovindu[open], .kontovindu[open]::backdrop { animation: none; }
+}

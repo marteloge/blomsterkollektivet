@@ -164,6 +164,13 @@
       "ferdigTekst": "Vi har raderat brättet och din e-postadress. Du får inget mejl om {dropp}.",
       "finnesIkke": "Brättet finns inte längre. Det kanske redan är raderat.",
       "tilbake": "Till {dropp}"
+    },
+    "konto": {
+      "tittel": "Skapa ett konto, så tar vi hand om brättet",
+      "om": "Ditt brätte i {dropp} sparas på kontot, och du får det via e-post när dropen öppnar.",
+      "knapp": "Skapa konto och spara brättet",
+      "utenKonto": "Spara med bara e-post",
+      "lukk": "Stäng"
     }
   },
   "kort": {
@@ -173,7 +180,7 @@
     "kommer": "Kommer",
     "gaTil": "Gå till dropen",
     "se": "Se hela dropen",
-    "fortsett": "Fortsätt med ditt brätte ({antall})",
+    "fortsett": "Fortsätt med ditt brätte",
     "sendes": "Skickas",
     "sortene": "Sorterna i {navn}",
     "flere": "{antall, plural, one {och # sort till} other {och # sorter till}}",

@@ -164,6 +164,13 @@
       "ferdigTekst": "Vi har slettet brettet og e-postadressen din. Du får ingen e-post om {dropp}.",
       "finnesIkke": "Brettet finnes ikke lenger. Kanskje det alt er slettet.",
       "tilbake": "Til {dropp}"
+    },
+    "konto": {
+      "tittel": "Lag en konto, så tar vi vare på brettet",
+      "om": "Brettet ditt i {dropp} lagres på kontoen, og du får det på e-post når droppet åpner.",
+      "knapp": "Lag konto og lagre brettet",
+      "utenKonto": "Lagre med bare e-post",
+      "lukk": "Lukk"
     }
   },
   "kort": {
@@ -173,7 +180,7 @@
     "kommer": "Kommer",
     "gaTil": "Gå til droppet",
     "se": "Se hele droppet",
-    "fortsett": "Fortsett på brettet ditt ({antall})",
+    "fortsett": "Fortsett på brettet ditt",
     "sendes": "Sendes",
     "sortene": "Sortene i {navn}",
     "flere": "{antall, plural, one {og # sort til} other {og # sorter til}}",

@@ -37,7 +37,7 @@ export default async function Priser() {
 
   return (
     <>
-      <Hode aktiv="forBonder" />
+      <Hode />
       <div className="landing">
         <main className="priser">
           <header className="bredde pristopp">

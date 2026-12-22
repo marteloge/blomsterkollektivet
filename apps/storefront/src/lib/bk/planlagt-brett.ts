@@ -7,6 +7,7 @@ import { FetchError } from "@medusajs/js-sdk"
 import { getLocale, getTranslations } from "next-intl/server"
 import { cookies } from "next/headers"
 import { klientIpHode } from "./klient-ip"
+import { Nykonto, opprettKonto } from "./konto"
 import { Planlagtbrett } from "./typer"
 
 // PLANLEGG BRETTET: brettet kunden lagrer før droppet åpner (apps/backend/src/workflows/brett/planlagt-brett.ts).
@@ -86,6 +87,21 @@ export async function lagrePlanlagtBrett(dropp: string, lagring: Lagring): Promi
     }
     return { feil: t("feil") }
   }
+}
+
+// «Lagre brettet» uten konto åpner kontovinduet (modules/bk/dropp/kontovindu.tsx): kontoen lages, hun logges inn, og
+// brettet lagres på kontoen, i ett. Går kontoen ikke (adressen er i bruk, passordet er for kort), lagres ingenting.
+export async function lagKontoOgLagreBrett(
+  dropp: string,
+  konto: Nykonto,
+  lagring: Omit<Lagring, "epost">
+): Promise<Lagresvar> {
+  const feil = await opprettKonto(konto)
+  if (feil) {
+    return { feil }
+  }
+  // Innloggingen er satt i denne forespørselen, så Medusa lagrer brettet på kontoen uten e-post i skjemaet.
+  return lagrePlanlagtBrett(dropp, lagring)
 }
 
 // Sletter brettet: fra brettet på droppsiden (nøkkelen i nettleseren eller kontoen) eller fra lenken i e-posten.

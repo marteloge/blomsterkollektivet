@@ -164,8 +164,8 @@ main, .slutt { position: relative; z-index: 1; }
 .logo { font: var(--logovekt) calc(30px * var(--logoskala)) / 1 var(--logofont); letter-spacing: var(--logospor); color: var(--tittelfarge); }
 .hode nav { display: flex; align-items: center; gap: 32px; font-size: 16px; font-weight: 600; white-space: nowrap; }
 .hode nav [aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
-/* «Meny» vises bare på smale skjermer (under). */
-.menyknapp { display: none; }
+/* «Meny» vises bare på smale skjermer (under). Står under .hode: admin har en annen .menyknapp (siden.css). */
+.hode .menyknapp { display: none; }
 /* Åpningen mellom tegningene ligger litt til venstre for midten (32–62 % av bredden), så teksten gjør det også. */
 .midt { position: relative; z-index: 1; flex: 1; display: grid; place-items: center; padding: 5vh 6% 3vh 0; text-align: center; }
 .midt > div { width: min(28%, 440px); }
@@ -520,16 +520,16 @@ html[data-brett="full"] .pakkenavn { margin-top: 24px; font-size: 16px; }
   .logo { font-size: calc(25px * var(--logoskala)); }
   /* Lenkene i toppen ligger bak knappen «Meny», og åpner seg som et kort under den (menyknapp.tsx). */
   .hode { gap: 12px; }
-  .menyknapp { display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px 9px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 15px; font-weight: 700; cursor: pointer; }
-  .menystrek, .menystrek::before { display: block; width: 14px; height: 1.5px; background: currentColor; }
-  .menystrek { position: relative; margin-top: -4px; }
-  .menystrek::before { content: ""; position: absolute; top: 5px; }
+  .hode .menyknapp { display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px 9px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 15px; font-weight: 700; cursor: pointer; }
+  .hode .menystrek, .hode .menystrek::before { display: block; width: 14px; height: 1.5px; background: currentColor; }
+  .hode .menystrek { position: relative; margin-top: -4px; }
+  .hode .menystrek::before { content: ""; position: absolute; top: 5px; }
   .js .hode nav { position: absolute; left: 16px; right: 16px; top: 66px; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px; border-radius: 24px; background: var(--kort); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--skygge) 80%, transparent); font-size: 18px; }
   .js .hode nav.apen { display: flex; }
   .js .hode nav a { padding: 13px 16px; border-radius: 14px; }
   .js .hode nav a:hover { background: var(--bunn); color: inherit; }
   /* Uten JavaScript finnes ikke knappen: lenkene står under logoen. */
-  html:not(.js) .menyknapp { display: none; }
+  html:not(.js) .hode .menyknapp { display: none; }
   html:not(.js) .hode { flex-wrap: wrap; row-gap: 10px; }
   html:not(.js) .hode nav { flex-wrap: wrap; gap: 6px 16px; font-size: 14.5px; }
 }

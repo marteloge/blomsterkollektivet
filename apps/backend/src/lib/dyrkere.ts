@@ -27,8 +27,9 @@ const portrettI = (bilder: Bildeholder[]) =>
     .sort((a, b) => a.rekkefolge - b.rekkefolge)[0]?.url ?? null
 
 // Alle godkjente sorter og alle godkjente bønder leses i to kall og kobles i minnet. Taket: arbeidet vokser med hele
-// biblioteket og alle bøndene. Blir det mange hundre sorter, bør utvalget (portrett først, MAKS_SORTER) gjøres i
-// databasen før bøndene kobles på.
+// biblioteket og alle bøndene, og bøndene leses med alle droppene sine, også de som er sendt (de siles bort under).
+// Blir det mange hundre sorter eller mange års dropp, bør utvalget (portrett først, MAKS_SORTER) gjøres i databasen,
+// og droppene hentes for seg med status SYNLIGE_DROPP, slik lib/dropp.ts gjør.
 export async function lesDyrkere(container: MedusaContainer, locale?: string) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const bondetjeneste: BondeService = container.resolve(BONDE_MODULE)

@@ -1,9 +1,9 @@
 import { droppadresse } from "@lib/bk/nettsted"
+import { hentPlanlagtBrett } from "@lib/bk/planlagt-brett"
 import { Droppkort } from "@lib/bk/typer"
 import { utsnitt } from "@modules/bk/felles/bondemerke"
 import { dagerTil } from "@modules/bk/felles/format"
-import Kortknapp from "@modules/bk/forside/kortknapp"
-import { useTranslations } from "next-intl"
+import { getTranslations } from "next-intl/server"
 import Link from "next/link"
 import { CSSProperties } from "react"
 import "styles/droppkort.css"
@@ -22,8 +22,31 @@ const perRad = (antall: number) => (antall <= 3 ? antall : antall <= 6 ? 3 : 4)
 export const apneForst = (dropp: Droppkort[]) =>
   [...dropp].sort((a, b) => Number(b.status === "apent") - Number(a.status === "apent"))
 
-export default function Droppliste({ dropp }: { dropp: Droppkort[] }) {
-  const t = useTranslations("dropp.kort")
+// Droppene som ikke er åpnet, der leseren har lagret et brett («Planlegg brettet», lib/bk/planlagt-brett.ts).
+// Brettet finnes med informasjonskapselen nettleseren har, eller med kontoen. Uten noen av delene spørres ikke Medusa.
+// Kortet skal vises selv om oppslaget feiler, så da regnes droppet som uten brett.
+// Taket: ett kall til Medusa per dropp for den som er logget inn. Derfor bare de første MAKS_OPPSLAG. Kommer det
+// mange dropp samtidig, bør Medusa få én rute som gir alle brettene kunden har lagret.
+const MAKS_OPPSLAG = 12
+const medLagretBrett = async (dropp: Droppkort[]) => {
+  const funnet = await Promise.all(
+    dropp
+      .filter((d) => d.status !== "apent")
+      .slice(0, MAKS_OPPSLAG)
+      .map(async (d) => {
+        try {
+          return (await hentPlanlagtBrett(d.handle))?.linjer.length ? d.handle : null
+        } catch {
+          return null
+        }
+      })
+  )
+  return new Set(funnet.filter((handle): handle is string => !!handle))
+}
+
+// Bare på serveren: listen leser informasjonskapslene for å finne brettene leseren har lagret.
+export default async function Droppliste({ dropp }: { dropp: Droppkort[] }) {
+  const [t, lagret] = await Promise.all([getTranslations("dropp.kort"), medLagretBrett(dropp)])
 
   if (!dropp.length) {
     return (
@@ -110,13 +133,14 @@ export default function Droppliste({ dropp }: { dropp: Droppkort[] }) {
                 )}
               </div>
               <div className="droppfot">
-                <Kortknapp
-                  dropp={d.handle}
-                  href={droppadresse(d.handle)}
-                  tekst={apent ? t("gaTil") : t("se")}
+                {/* Har leseren lagret et brett i droppet, sier knappen det, så hun kan fortsette der hun slapp. */}
+                <Link
                   className={apent ? "knapp kortlenke" : "knapp lett kortlenke"}
-                  beskrevetAv={navnId}
-                />
+                  href={droppadresse(d.bonde?.handle, d.handle)}
+                  aria-describedby={navnId}
+                >
+                  {apent ? t("gaTil") : lagret.has(d.handle) ? t("fortsett") : t("se")}
+                </Link>
               </div>
             </article>
           </li>
