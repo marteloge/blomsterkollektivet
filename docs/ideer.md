@@ -5,6 +5,7 @@ Ideer fra Marte som ikke er bestemt eller bygget. Nye ideer legges her, med dato
 | Idé | Dato | Status | Mer |
 |---|---|---|---|
 | Oppdrag: åpen markedsplass, også for butikkers KI-agenter | 2026-12-22 | Skrevet ned, med noen valg tatt | [oppdrag.md](oppdrag.md) |
+| Blomstermarked: marked med flere bønder, arrangør, QR-betaling og runden man planlegger | 2026-12-22 | Tegnet, ikke bygget | [blomstermarked.md](blomstermarked.md) |
 | Blomsterabonnement | 2026-12-22 | Bare idé | Under |
 | Stempelkort for kunder | 2026-12-22 | Bare idé | Under |
 | Bukettdager: bestill bukett og hent på gården | 2026-12-22 | Bare idé, for senere | Under |

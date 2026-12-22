@@ -18,8 +18,8 @@ Slik de er bygget 2026-12-21, sjekket i `apps/storefront/src/app`, `robots.ts`, 
 
 | Side | Adresse | Innhold | Søkemotorer | Status |
 |---|---|---|---|---|
-| Forsiden | `/` | Hva det er, pluggen, åpne dropp, nyhetsbrevet | Ja, i sidekartet | Bygget |
-| Alle dropp | `/dropp` | Åpne og kommende dropp fra alle bøndene, med de samme kortene som på forsiden. «Dropp» i toppen og «Alle dropp» på droppsiden går hit | Ja, i sidekartet | Bygget |
+| Forsiden | `/` | For den som har hage: hvem som dyrker blomsten, bøndene, droppene, mer enn planter og nyhetsbrevet. Se [landingsside.md](landingsside.md), «Bygget i butikken» | Ja, i sidekartet | Bygget, ny 2026-12-22 |
+| Alle dropp | `/dropp` | Hva en plugg er (de animerte pluggene), slik virker et dropp, og åpne og kommende dropp fra alle bøndene, med de samme kortene som på forsiden. «Dropp» i toppen og «Alle dropp» på droppsiden går hit | Ja, i sidekartet | Bygget, ny 2026-12-22 |
 | Alle bøndene | `/bonde` | Bøndene med kart, filter på tilbud og liste. Se [kart.md](kart.md) | Ja, i sidekartet. Med filter i adressen: `noindex, follow` | Bygget |
 | **Bondens side** | `/bonde/<bonde>` | Toppen, tilbudene, bildene, det som skjer, droppene, det som vokser her, sesongen, om gården, besøk og åpningstider, omtalene, ta kontakt, spørsmål og svar, følg og del, selger. Uten Blomsterkollektivets topp og uten synlige brødsmuler. `/bonder/<bonde>` sendes hit (301) | Ja. I sidekartet bare når hun har et dropp i butikken. En side nesten uten innhold har `noindex, follow` (se «Tynne sider» under). `?utkast=1` (forhåndsvisningen i admin) har `noindex` | Bygget |
 | Bondens kalender | `/bonde/<bonde>/kalender.ics` | Droppene, kursene og dagene i hagen som en kalender man kan abonnere på. Samme liste som «Det som skjer» | Ikke stengt. Er en fil, ikke en side | Bygget |
@@ -35,7 +35,8 @@ Slik de er bygget 2026-12-21, sjekket i `apps/storefront/src/app`, `robots.ts`, 
 | Plantebiblioteket | `/blomst`, `/blomst/<slekt>`, `/blomst/<slekt>/<sort>` | Sorten lenker til bøndene som dyrker den | Ja, i sidekartet. Søk og filter i adressen: `noindex, follow` | Bygget |
 | Om oss | `/om-oss` | | Ja, i sidekartet | Bygget |
 | Forespørsel | `/foresporsel` | Kunden beskriver hva hun ønsker og velger opptil fem bønder som får det. Se [design.md](design.md), «Forespørsel» | Ja, i sidekartet (trinn 1) | Bygget |
-| For bønder | `/for-bonder` | Siden som selger Blomsterkollektivet til blomsterbønder, med pris og «Søk om å bli med» (til `/konto/bli-bonde`). Invitasjonen på forsiden, lenken i bunnen og «Bli med» på `/bonde` går hit. Se [design.md](design.md), «Siden for bønder» | Ja, i sidekartet | Bygget |
+| For bønder | `/for-bonder` | Siden som selger Blomsterkollektivet til blomsterbønder: pitchen i seks seksjoner, og «Søk om å bli med» (til `/konto/bli-bonde`). Velgeren på forsiden, toppmenyen, lenken i bunnen og «Bli med» på `/bonde` går hit. Se [landingsside.md](landingsside.md), «Bygget i butikken» | Ja, i sidekartet | Bygget, ny 2026-12-22 |
+| Priser | `/priser` | Hva det koster for bonden: nivåene, tabellen per salg, et regnestykke, sammenligningen og spørsmålene. «Se prisene» på `/for-bonder` går hit | Ja, i sidekartet | Bygget 2026-12-22 |
 | Konto og innlogging | `/konto`, `/konto/bli-bonde`, `/logg-inn`, `/ny-konto`, `/glemt-passord`, `/nytt-passord` | | Nei: `robots.txt` og `noindex` | Bygget |
 | Bestillingene | `/konto/bestillinger`, `/konto/bestillinger/<ordre>` | Kundens bestillinger med status, sporing og kvitteringen | Nei: `robots.txt` og `noindex` | Bygget |
 | Følger og varsler | `/konto/varsler` | Hva kunden følger, og hva hun får. Se [folg-og-varsler.md](folg-og-varsler.md) | Nei: `robots.txt` og `noindex` | Bygget |

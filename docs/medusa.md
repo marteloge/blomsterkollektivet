@@ -69,6 +69,7 @@ API for butikken (krever butikkens publiserbare nøkkel):
 | `GET /store/plantebibliotek/slekter/:slekt` | Slekten med artene, seriene, sortene, bildene og droppene som selger noe fra den |
 | `GET /store/plantebibliotek/slekter/:slekt/:sort` | Sorten med art, slekt, serie, bilder, hvem som selger den, og andre sorter i slekten |
 | `GET /store/plantebibliotek/arter/:art/:sort` | Den samme sorten, funnet med nøkkelen søknader og utkast bruker |
+| `GET /store/plantebibliotek/dyrkere` | Høyst 40 sorter, de med portrett først, hver med bøndene som dyrker den: sorten står under «Det som vokser her» på bondens side, eller selges i et dropp som er planlagt, kommer eller er åpent. Forsiden bruker den («Hvem dyrker favoritten din?») |
 
 Søket treffer på sortsnavn, serie, slektens navn, latinsk og norsk artsnavn, andre navn, farge og egenskaper. Det siste ordet treffer også som begynnelsen på et ord, så «ban» finner Banana mens man skriver. Skrivefeil tåles når ingenting annet treffer: «bananna» finner Banana. (Medusas Postgres-søk kan begge deler. Det var ikke slått på før 2026-12-19, og det som sto her om betalt søk, var feil.) Feilstavinger er ikke på hele tiden, for da traff «rosa» alle skabiosaene: ordet ligner på slutten av «sørgeskabiosa».
 

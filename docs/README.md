@@ -6,7 +6,8 @@ Arbeidsnavn for en felles nettbutikk for pluggplanter. Domene: `blomsterkollekti
 
 | Fil | Innhold |
 |---|---|
-| [landingsside.md](landingsside.md) | Runde 13, 2026-12-21: hva vi tilbyr og hvem kunden er, tre retninger for forsiden, kritikken, anbefalingen og det Marte må ta stilling til |
+| [landingsside.md](landingsside.md) | Runde 13, 2026-12-21: hva vi tilbyr og hvem kunden er, tre retninger for forsiden, kritikken, anbefalingen og det Marte må ta stilling til. Bygget og lagt ut 2026-12-22: forsiden, siden for bønder, prissiden og «Alle dropp» |
+| [blomstermarked.md](blomstermarked.md) | Skisse 2026-12-22: marked med flere bønder, arrangør, søknad og invitasjon, QR-betaling på standen, «Dette tar jeg med» og runden man planlegger |
 | [for-lansering.md](for-lansering.md) | Status 2026-12-20: hva som må på plass før forhåndsbestillingen kan åpne, hva som trenger svar fra Marte og Fjola, og hvor designet står |
 | [forste-versjon.md](forste-versjon.md) | Vurdering 2026-12-15: hva vi har, hva som mangler og hva vi bør vurdere for å kunne ta imot bestillinger. Forslag til landingsside, bilder og fonter |
 | [pluggbilder.md](pluggbilder.md) | Bestilling av pluggbilder til toppen på landingssiden: planter, tekst til bildeverktøyet og kontroll |
@@ -563,3 +564,26 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Valg tatt uten henne, som hun må si ja eller nei til:** e-postene til kjøpere bruker unntaket for eksisterende kunder, som [folg-og-varsler.md](folg-og-varsler.md) sa vi ikke bruker. Nettleseren husker bestillingen for den som ikke er logget inn, og på en delt maskin kan nestemann legge til på den hvis hun overser navnet og adressen i kassen. Rabatten teller plugger hun alt har kjøpt. Plattformens andel i rapporten er dagens 4 %.
   - **De andre arbeidsflytene:** dropp-arbeidet fikk inn #2 og #3 i natt (droppet under bonden med «Planlegg brettet», kurs og selvplukk, vilkår, og loggen), og landingssiden kom inn etterpå. Grenen her er lagt oppå alt sammen. Det krevde tilpasning: droppet og kassen ligger nå på `/bonde/<bonde>/dropp/<dropp>`, så lenkene for tillegg går dit, og «Ikke din bestilling?» ligger på den korte adressen `/dropp/<dropp>/ny-bestilling`. Hele løpet er prøvd på nytt etter sammenslåingen, se «Prøvd» i planen.
   - **Ikke lagt ut.** Koden er i `main`, men tjeneren er ikke rørt. Neste utlegging kjører to nye migreringer for dropp-modulen (medbonde og andeler, og merket for «stenger snart»).
+
+### 2026-12-22, natt: landingssiden
+
+- **Landingssiden bygget og lagt ut** (Landingssiden-løpet, PR #4 og #5). Fra Marte: «Kan du bygge alt vi har avtalt til nå?», orden på menyen, en prisside, og alt ut når det er ferdig. Hun sov mens det gikk.
+  - **Bygget:** ny forside (`/`), siden for bønder (`/for-bonder`), prissiden (`/priser`), «Alle dropp» (`/dropp`) med pluggene, droppkort som bare viser blomstene, og kontovinduet når man lagrer et brett uten å være logget inn. Alt står i [landingsside.md](landingsside.md), «Bygget i butikken».
+  - **Menyen:** toppmenyen lenker bare til andre sider. Kapittellinjen er sidens egen meny, står fast øverst og viser kapitlet man leser.
+  - **Valg tatt uten å spørre:**
+    - To sider (`/` og `/for-bonder`) i stedet for én side i to utgaver.
+    - Det blå feltet heter «Mer enn planter», for kurs, følg, forespørsel og omtaler er bygget.
+    - Brettet før droppet åpner er Dropp-løpets. Kontovinduet er lagt oppå, og «Lagre med bare e-post» virker fortsatt. Skissens side med fliser og brett uten grense er ikke bygget.
+    - Om bonden står det «bonden», aldri «hun» eller «henne» (fra Marte i natt).
+  - **Ny rute i Medusa:** `GET /store/plantebibliotek/dyrkere`. Ingen migreringer.
+  - **Feil funnet på domenet og rettet:** språkvelgeren i bunnen sendte kunden til `https://0.0.0.0:8000/`. Den hadde ligget ute siden språkene kom.
+  - **Lagt ut:** kopi av databasen først (`/opt/bk/backup/for-landing.sql.gz`), og de forrige bildene er merket `for-landing` på tjeneren.
+  - **Bevist på domenet:**
+    - `/`, `/for-bonder`, `/priser`, `/dropp`, `/bonde`, `/blomst`, `/vilkar` gir 200, og `/konto` sender til innloggingen;
+    - toppmenyen, kapittellinjen, velgeren og «Meny» på mobil virker i Chromium på 1440 og 390, uten feil i konsollen og uten rulling sidelengs;
+    - forsiden viser de 13 sortene, og ruten `dyrkere` svarer med 13 sorter uten bønder;
+    - språkvelgeren gir engelsk og norsk igjen, på domenet;
+    - sidekartet har `/priser`.
+  - Kontovinduet og «Fortsett på brettet ditt» er bevist lokalt. `bk-1` har ingen dropp.
+  - **Det som ligger ute, er `main` ved `14825fd`.** Betalingsarbeidet (#6) kom inn i `main` etterpå og er ikke lagt ut, se over.
+  - **Blomstermarked er tegnet, ikke bygget** (fra Marte i natt, etter Instagram-kontoen til Fjola): marked med flere bønder, arrangør, søknad og invitasjon, QR-betaling på standen og runden man planlegger. Se [blomstermarked.md](blomstermarked.md) og `design/runde13/blomstermarked/`.
