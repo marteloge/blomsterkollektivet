@@ -11,7 +11,9 @@ export const GET = async (forespørsel: NextRequest) => {
   const til = forespørsel.nextUrl.searchParams.get("til")
   const trygg = tryggSti(forespørsel.nextUrl.searchParams.get("tilbake"), "/")
 
-  const svar = NextResponse.redirect(new URL(trygg, forespørsel.url), 303)
+  // Stien alene, ikke en hel adresse: bak Caddy er forespørselens egen adresse tjenerens interne (0.0.0.0:8000), og
+  // en videresending dit ender i en feilside hos kunden. Nettleseren legger selv stien til adressen hun står på.
+  const svar = new NextResponse(null, { status: 303, headers: { Location: trygg } })
   if (erSprak(til)) {
     svar.cookies.set(SPRAKKAPSEL, til, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" })
     const auth = await getAuthHeaders()
