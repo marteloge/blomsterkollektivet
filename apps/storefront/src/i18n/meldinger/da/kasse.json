@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "tittel": "Bestilling: {dropp}",
+    "kvittering": "Kvittering for bestilling {nummer}"
+  },
+  "tilbake": "Tilbage til {dropp}",
+  "tittel": "Bestilling",
+  "ingress": "Du bestiller fra <b>{merke}</b>. Alt på bakken sendes samlet: {sendes}.",
+  "stengt": "Droppet kan ikke bestilles nu. Din bakke bliver liggende.",
+  "levering": {
+    "tittel": "Hvem skal have plugplanterne?",
+    "under": "Avleren bruger adressen og telefonen, når pakken sendes. Kvitteringen går til e-mailen.",
+    "epost": "E-mail",
+    "epostInnlogget": "Kvitteringen går til e-mailen på din konto.",
+    "fornavn": "Fornavn",
+    "etternavn": "Efternavn",
+    "adresse": "Adresse",
+    "postnummer": "Postnummer",
+    "poststed": "By",
+    "telefon": "Telefon",
+    "telefonHjelp": "Valgfrit. Avleren og fragtfirmaet kan bruge det om pakken.",
+    "melding": "Besked til avleren",
+    "meldingHjelp": "Valgfrit. Avleren ser den på bestillingen og paklisten.",
+    "land": "Land",
+    "norge": "Norge",
+    "landHjelp": "Droppet sendes kun i Norge.",
+    "videre": "Gå videre",
+    "lagrer": "Gemmer …",
+    "ferdigTittel": "Sendes til",
+    "endre": "Ændr"
+  },
+  "frakt": {
+    "tittel": "Fragt",
+    "navn": "Med posten fra {merke}",
+    "under": "Sendes: {sendes}. Alt i droppet i samme pakke."
+  },
+  "betaling": {
+    "tittel": "Betaling",
+    "forst": "Du ser beløbet og betalingen, når adressen er udfyldt.",
+    "ingen": "Betaling er ikke koblet på endnu. Du kan ikke bestille, før den er på plads. Din bakke bliver liggende.",
+    "ingenTittel": "Betaling er ikke koblet på endnu.",
+    "ingenTekst": "Du kan ikke bestille, før den er på plads. Din bakke bliver liggende.",
+    "manuell": {
+      "merke": "TEST",
+      "navn": "Testbetaling",
+      "om": "Der trækkes ingen penge. Kun for at prøve butikken."
+    },
+    "knapp": "Bestil og betal {sum}",
+    "knappTest": "Læg en testbestilling på {sum}",
+    "knappUten": "Bestil og betal",
+    "bestiller": "Lægger bestillingen ind …",
+    "enGang": "Trykker du to gange, bliver det stadig kun én bestilling."
+  },
+  "vilkar": {
+    "tittel": "Det siger du ja til",
+    "tittelKvittering": "Det sagde du ja til",
+    "selger": "Du køber af {merke}. Blomsterkollektivet er markedspladsen.",
+    "sendes": "Sendes: {sendes}. Alt i droppet kommer i samme pakke.",
+    "pris": "Priserne er inklusive moms. Fragten er {frakt} for hele bestillingen.",
+    "test": "Dette er en testbestilling. Der trækkes ingen penge.",
+    "godta": "Jeg har læst punkterne ovenfor og godkender dem.",
+    "godtatt": "Godkendt {tid}."
+  },
+  "brett": {
+    "tittel": "Din bakke",
+    "fra": "{dropp} fra {merke}",
+    "endre": "Ændr bakken",
+    "frakt": "Fragt",
+    "aBetale": "At betale",
+    "betalt": "Betalt",
+    "sum": "I alt",
+    "mva": "Heraf moms {belop}",
+    "rabatt": "Rabat",
+    "pakke": "{antall, plural, one {# pakke} other {# pakker}} · {plugger, plural, one {# plug} other {# plugs}}"
+  },
+  "selger": {
+    "tittel": "Sælger",
+    "foretak": "Virksomhed",
+    "orgnr": "CVR/org.nr.",
+    "sted": "By",
+    "adresse": "Adresse",
+    "epost": "E-mail",
+    "plattform": "Blomsterkollektivet er markedspladsen og tager imod bestillingen for avleren.",
+    "plattformKvittering": "Blomsterkollektivet er markedspladsen og tog imod bestillingen for avleren."
+  },
+  "kvittering": {
+    "takk": "Tak, {navn}!",
+    "takkUtenNavn": "Tak for bestillingen!",
+    "mottatt": "Bestillingen er modtaget af {merke}. Kvitteringen er sendt til {epost}.",
+    "mottattUtenEpost": "Bestillingen er modtaget af {merke}.",
+    "nummer": "Bestilling <b>nr. {nummer}</b>",
+    "lagtInn": "Lagt ind <b>{dato}</b>",
+    "betaltMed": "Betalt med <b>testbetaling</b>",
+    "test": "Testbestilling. Der er ikke trukket nogen penge.",
+    "naTittel": "Nu",
+    "naTekst": "{merke} har fået din bestilling. Plugplanterne er sat af til dig.",
+    "sendesTekst": "Plugplanterne pakkes og sendes, alt i samme pakke.",
+    "sporsmalTittel": "Spørgsmål?",
+    "sporsmalTekst": "Skriv til {merke} på {epost}, og oplys nummer {nummer}.",
+    "sporsmalUtenEpost": "Kontakt {merke} via gårdens side, og oplys nummer {nummer}.",
+    "sendesTil": "Sendes til",
+    "seAlt": "Se alt fra {merke}"
+  },
+  "feil": {
+    "ingenBrett": "Fandt ikke din bakke. Gå tilbage til droppet og læg plugplanterne på igen.",
+    "vilkar": "Sæt kryds for at du godkender punkterne ovenfor.",
+    "ikkeKlar": "Gem navn og adresse først.",
+    "betaling": "Betalingen kunne ikke startes. Prøv igen."
+  }
+}

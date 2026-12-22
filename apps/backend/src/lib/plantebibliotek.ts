@@ -3,6 +3,7 @@ import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/util
 import type PlantebibliotekService from "../modules/plantebibliotek/service"
 import { lesSelgesI } from "./dropp"
 import { tilHandle } from "./handle"
+import { feil } from "./tekster"
 
 // PLANTEBIBLIOTEKET slik butikken leser det: slekter, og sortene under dem. Adressene er /blomst/<slekt> og
 // /blomst/<slekt>/<sort>. Bare det som er godkjent, er med: en sort er synlig når både den og arten er godkjent,
@@ -30,7 +31,7 @@ export async function finnEllerLagSlekt(bibliotek: PlantebibliotekService, artsn
   const latinsk_navn = slektsnavnI(artsnavn)
   const kort = tilHandle(latinsk_navn)
   if (!kort) {
-    throw new MedusaError(MedusaError.Types.INVALID_DATA, "Det latinske navnet må begynne med slektsnavnet.")
+    throw feil(MedusaError.Types.INVALID_DATA, "feil.latinskSlekt")
   }
   // Adressen kan være tatt av en slekt som har fått et annet ord enn sitt latinske navn.
   const opptatt = (await bibliotek.listPlanteslekts({ handle: kort }, { take: 1 })).length > 0
@@ -60,19 +61,23 @@ const portrettI = (bilder: Bilderad[]) => bilderI(bilder).find((bilde) => bilde.
 const sist = (...tider: (Date | string | null | undefined)[]) =>
   new Date(Math.max(...tider.flatMap((tid) => (tid ? [new Date(tid).getTime()] : []))))
 
+// SPRÅK: lesingene for butikken tar språket kunden ber om (req.locale, fra ?locale=sv-SE eller headeren
+// x-medusa-locale). Query bytter da ut tekstene som er oversatt i Medusa-admin, og lar resten stå på norsk.
+// Oversettelsen finnes med id-en, så hvert nivå som har tekst som kan oversettes, må ha med id.
+
 // Slektene som har noe å vise, alfabetisk. Sortene er med, så sidekartet kan lages av ett kall.
-export async function lesSlekter(container: MedusaContainer) {
+export async function lesSlekter(container: MedusaContainer, locale?: string) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data } = await query.graph({
     entity: "planteslekt",
     fields: [
-      "handle", "navn", "latinsk_navn", "updated_at",
+      "id", "handle", "navn", "latinsk_navn", "updated_at",
       "arter.status", "arter.updated_at",
       "arter.sorter.handle", "arter.sorter.fullt_navn", "arter.sorter.status", "arter.sorter.updated_at",
       "arter.sorter.bilder.url", "arter.sorter.bilder.rolle", "arter.sorter.bilder.status",
       "arter.sorter.bilder.rekkefolge",
     ],
-  })
+  }, { locale })
   return data
     .flatMap((slekt) => {
       const arter = godkjente(slekt.arter)
@@ -99,14 +104,14 @@ export async function lesSlekter(container: MedusaContainer) {
 }
 
 // Siden for en slekt: artene med fakta og dyrkeråd, sortene under hver art, og droppene som selger noe fra slekten.
-export async function lesSlekt(container: MedusaContainer, handle: string) {
+export async function lesSlekt(container: MedusaContainer, handle: string, locale?: string) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data } = await query.graph({
     entity: "planteslekt",
     fields: [
-      "handle", "navn", "latinsk_navn", "andre_navn", "omtale", "updated_at",
+      "id", "handle", "navn", "latinsk_navn", "andre_navn", "omtale", "updated_at",
       "arter.*",
-      "arter.serier.handle", "arter.serier.navn", "arter.serier.omtale", "arter.serier.foredler",
+      "arter.serier.id", "arter.serier.handle", "arter.serier.navn", "arter.serier.omtale", "arter.serier.foredler",
       "arter.sorter.id", "arter.sorter.handle", "arter.sorter.navn", "arter.sorter.fullt_navn", "arter.sorter.farge",
       "arter.sorter.fargegrupper", "arter.sorter.blomst_cm_min", "arter.sorter.blomst_cm_max",
       "arter.sorter.hoyde_cm_min", "arter.sorter.hoyde_cm_max", "arter.sorter.egenskaper", "arter.sorter.status",
@@ -114,7 +119,7 @@ export async function lesSlekt(container: MedusaContainer, handle: string) {
       "arter.sorter.bilder.*",
     ],
     filters: { handle },
-  })
+  }, { locale })
   const slekt = data[0]
   const arter = godkjente(slekt?.arter ?? [])
     .map((art) => ({ ...art, sorter: godkjente(art.sorter) }))
@@ -134,7 +139,11 @@ export async function lesSlekt(container: MedusaContainer, handle: string) {
     arter: arter.map(({ id: _id, status: _status, slekt_id: _slekt, created_at: _laget, deleted_at: _slettet, sorter, serier, ...art }) => ({
       ...art,
       // Bare seriene som har en sort å vise.
-      serier: serier.filter((serie) => serie && sorter.some((sort) => sort.serie?.handle === serie.handle)),
+      serier: serier.flatMap((serie) =>
+        serie && sorter.some((sort) => sort.serie?.handle === serie.handle)
+          ? [{ handle: serie.handle, navn: serie.navn, omtale: serie.omtale, foredler: serie.foredler }]
+          : []
+      ),
       sorter: sorter
         .map(({ id: _sortId, status: _sortstatus, ...sort }) => ({ ...sort, bilder: bilderI(sort.bilder) }))
         .sort((a, b) => a.fullt_navn.localeCompare(b.fullt_navn, "nb")),
@@ -150,7 +159,8 @@ const MAKS_ANDRE = 12
 // (art og sort). Har arten, serien, bildene, droppene den selges i, og andre sorter i slekten.
 export async function lesSortoppslag(
   container: MedusaContainer,
-  hvor: { slekt: string; sort: string } | { art: string; sort: string }
+  hvor: { slekt: string; sort: string } | { art: string; sort: string },
+  locale?: string
 ) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data } = await query.graph({
@@ -160,7 +170,7 @@ export async function lesSortoppslag(
       "bilder.*",
     ],
     filters: { handle: hvor.sort, status: "godkjent" },
-  })
+  }, { locale })
   const sort = data.find(
     (rad) =>
       rad.art.status === "godkjent" &&
@@ -207,7 +217,7 @@ export async function lesSlekterForAdmin(container: MedusaContainer) {
     entity: "planteslekt",
     fields: [
       "id", "handle", "navn", "latinsk_navn", "andre_navn", "omtale",
-      "arter.latinsk_navn", "arter.norsk_navn", "arter.status", "arter.sorter.status",
+      "arter.latinsk_navn", "arter.navn", "arter.status", "arter.sorter.status",
     ],
   })
   return data
@@ -222,7 +232,7 @@ export async function lesSlekterForAdmin(container: MedusaContainer) {
         latinsk_navn: slekt.latinsk_navn,
         andre_navn: slekt.andre_navn,
         omtale: slekt.omtale,
-        arter: arter.map((art) => ({ latinsk_navn: art.latinsk_navn, norsk_navn: art.norsk_navn, status: art.status })),
+        arter: arter.map((art) => ({ latinsk_navn: art.latinsk_navn, navn: art.navn, status: art.status })),
         antall_sorter,
         // Siden /blomst/<slekt> finnes når slekten har minst én godkjent sort i en godkjent art.
         synlig: antall_sorter > 0,

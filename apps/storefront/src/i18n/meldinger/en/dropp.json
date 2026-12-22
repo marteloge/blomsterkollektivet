@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "tittelMedBonde": "{navn} from {bonde}",
+    "beskrivelse": "{tittel}. Ships {sendes}."
+  },
+  "liste": {
+    "tittel": "Open drops — plug plants to pre-order",
+    "beskrivelse": "Open and upcoming drops from the flower farmers in Blomsterkollektivet. You pre-order plug plants, and everything in a drop ships together."
+  },
+  "forhandsvisning": {
+    "tittel": "Preview",
+    "banner": "Preview. The drop is not published."
+  },
+  "side": {
+    "alleDropp": "All drops",
+    "kiTopp": "The image is made with AI",
+    "bestillInnen": "Order deadline",
+    "dagerIgjen": "{antall, plural, one {# day} other {# days}} left",
+    "bestilling": "Ordering",
+    "stengt": "Closed",
+    "apner": "Opens {dato}",
+    "ikkeApnet": "Not open yet",
+    "sendes": "Ships",
+    "sammeForsendelse": "Everything in the drop in one shipment",
+    "frakt": "Shipping",
+    "perBestilling": "Per order",
+    "betalerTittel": "You pay when you order",
+    "betalerTekst": "Everything you order in the drop ships in one shipment.",
+    "sendesTittel": "Ships {sendes}",
+    "sendesTekst": "The plugs arrive by post, ready to plant out once the frost is over.",
+    "pluggTittel": "What is a plug?",
+    "pluggTekst": "A young plant with its own root ball, grown in a tray.",
+    "lesMer": "Read more",
+    "fraBonde": "From {bonde}",
+    "seAltFra": "See everything from {bonde}",
+    "feil": "Something went wrong. Please try again."
+  },
+  "antall": {
+    "plugger": "{antall, plural, one {# plug} other {# plugs}}",
+    "pakker": "{antall, plural, one {# pack} other {# packs}}",
+    "prosent": "{prosent}%",
+    "minusProsent": "−{prosent}%"
+  },
+  "hyller": {
+    "ferdigePakker": "Ready-made packs",
+    "ferdigePakkerUnder": "Selections put together by the grower. You can add the same pack more than once.",
+    "velgSelv": "Choose your own varieties",
+    "sortene": "The varieties",
+    "selges": "Sold in sets of {enhet} of the same variety.",
+    "rabattForste": "{prosent}% off when you have {fra} plugs",
+    "rabattNeste": "{prosent}% from {fra}",
+    "stilker": "Three stems of {navn}",
+    "faaIgjen": "Few left: {antall}",
+    "utsolgt": "Sold out",
+    "utenRabatt": "no discount"
+  },
+  "velg": {
+    "farre": "Fewer {hva}",
+    "flere": "More {hva}",
+    "leggTil": "Add",
+    "leggTilAntall": "Add {antall}",
+    "avPakken": "of the pack {navn}",
+    "leggTilAria": "{leggTil} {hva}, {belop}"
+  },
+  "brett": {
+    "tittel": "Your tray",
+    "regnerUt": "Calculating",
+    "tomt": "Empty",
+    "seBrettet": "See the tray",
+    "mindre": "Smaller",
+    "seStort": "See it large",
+    "flyttBunn": "Move the tray to the bottom",
+    "flyttHoyre": "Move the tray to the right edge",
+    "lukk": "Close",
+    "skjul": "Hide",
+    "tomtTekst": "The tray is empty. Add a pack or a variety and you will see the plugs here.",
+    "pakkenavn": "Pack: {navn}{antall, plural, one {} other {, # packs}}",
+    "fjernPakke": "Remove the pack {navn}",
+    "fjern": "Remove {navn}",
+    "utenRabatt": "No discount",
+    "duHar": "You have {antall, plural, one {# plug} other {# plugs}}",
+    "aBetale": "To pay",
+    "dytt": "You have {teller, plural, one {# plug} other {# plugs}}. <b>Just {mangler} more</b> and you get {neste}% off.",
+    "dyttIStedet": "You have {teller, plural, one {# plug} other {# plugs}}. <b>Just {mangler} more</b> and you get {neste}% off instead of {prosent}%.",
+    "utenfor": "Packs and varieties without a discount do not count.",
+    "tilBestilling": "Continue to order",
+    "forKassen": "You'll see the shipping and the full total before you order."
+  },
+  "merboks": {
+    "lukk": "Close",
+    "foto": "Photo: {navn}",
+    "lagetMedKi": "Made with AI",
+    "ikkeIRabatt": "This variety is not part of the discount.",
+    "stigeTittel": "The more plugs on the tray, the lower the price",
+    "stigeRad": "{fra}–{til} plugs",
+    "stigeFra": "{fra} or more",
+    "perPlugg": "{pris} per plug",
+    "stigenote": "All the varieties you choose yourself are counted together. Packs have a fixed price.",
+    "selges": "Sold in",
+    "selgesVerdi": "sets of {enhet} of the same variety",
+    "sendes": "Ships",
+    "igjen": "Left",
+    "lesMer": "Read more about the variety",
+    "ferdigPakke": "Ready-made pack · {antall, plural, one {# plug} other {# plugs}}",
+    "iPakken": "In the pack",
+    "pris": "Price",
+    "perPakke": "{pris} per pack",
+    "rabatt": "Discount",
+    "fastPris": "Fixed price, not part of the discount"
+  },
+  "server": {
+    "ugyldig": "Invalid request"
+  }
+}

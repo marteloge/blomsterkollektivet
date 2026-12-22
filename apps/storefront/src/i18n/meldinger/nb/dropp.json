@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "tittelMedBonde": "{navn} fra {bonde}",
+    "beskrivelse": "{tittel}. Sendes {sendes}."
+  },
+  "liste": {
+    "tittel": "Åpne dropp — pluggplanter på forhåndsbestilling",
+    "beskrivelse": "Åpne og kommende dropp fra blomsterbøndene i Blomsterkollektivet. Du forhåndsbestiller pluggplanter, og alt i et dropp sendes samlet."
+  },
+  "forhandsvisning": {
+    "tittel": "Forhåndsvisning",
+    "banner": "Forhåndsvisning. Droppet er ikke lagt ut."
+  },
+  "side": {
+    "alleDropp": "Alle dropp",
+    "kiTopp": "Bildet er laget med KI",
+    "bestillInnen": "Bestill innen",
+    "dagerIgjen": "{antall, plural, one {# dag} other {# dager}} igjen",
+    "bestilling": "Bestilling",
+    "stengt": "Stengt",
+    "apner": "Åpner {dato}",
+    "ikkeApnet": "Ikke åpnet ennå",
+    "sendes": "Sendes",
+    "sammeForsendelse": "Alt i droppet i samme forsendelse",
+    "frakt": "Frakt",
+    "perBestilling": "Per bestilling",
+    "betalerTittel": "Du betaler når du bestiller",
+    "betalerTekst": "Alt du bestiller i droppet, sendes i samme forsendelse.",
+    "sendesTittel": "Sendes {sendes}",
+    "sendesTekst": "Pluggene kommer i posten, klare til å plantes ut når frosten er over.",
+    "pluggTittel": "Hva er en plugg?",
+    "pluggTekst": "En ung plante med egen rotklump, drevet frem i brett.",
+    "lesMer": "Les mer",
+    "fraBonde": "Fra {bonde}",
+    "seAltFra": "Se alt fra {bonde}",
+    "feil": "Noe gikk galt. Prøv en gang til."
+  },
+  "antall": {
+    "plugger": "{antall, plural, one {# plugg} other {# plugger}}",
+    "pakker": "{antall, plural, one {# pakke} other {# pakker}}",
+    "prosent": "{prosent} %",
+    "minusProsent": "−{prosent} %"
+  },
+  "hyller": {
+    "ferdigePakker": "Ferdige pakker",
+    "ferdigePakkerUnder": "Utvalg bonden har satt sammen. Du kan legge til samme pakke flere ganger.",
+    "velgSelv": "Velg sortene selv",
+    "sortene": "Sortene",
+    "selges": "Selges {enhet} og {enhet} av samme sort.",
+    "rabattForste": "{prosent} % rabatt når du har {fra} plugger",
+    "rabattNeste": "{prosent} % fra {fra}",
+    "stilker": "Tre stilker av {navn}",
+    "faaIgjen": "Få igjen: {antall}",
+    "utsolgt": "Utsolgt",
+    "utenRabatt": "uten rabatt"
+  },
+  "velg": {
+    "farre": "Færre {hva}",
+    "flere": "Flere {hva}",
+    "leggTil": "Legg til",
+    "leggTilAntall": "Legg til {antall}",
+    "avPakken": "av pakken {navn}",
+    "leggTilAria": "{leggTil} {hva}, {belop}"
+  },
+  "brett": {
+    "tittel": "Brettet ditt",
+    "regnerUt": "Regner ut",
+    "tomt": "Tomt",
+    "seBrettet": "Se brettet",
+    "mindre": "Mindre",
+    "seStort": "Se stort",
+    "flyttBunn": "Flytt brettet til bunnen",
+    "flyttHoyre": "Flytt brettet til høyre kant",
+    "lukk": "Lukk",
+    "skjul": "Skjul",
+    "tomtTekst": "Brettet er tomt. Legg til en pakke eller en sort, så ser du pluggene her.",
+    "pakkenavn": "Pakke: {navn}{antall, plural, one {} other {, # pakker}}",
+    "fjernPakke": "Fjern pakken {navn}",
+    "fjern": "Fjern {navn}",
+    "utenRabatt": "Uten rabatt",
+    "duHar": "Du har {antall, plural, one {# plugg} other {# plugger}}",
+    "aBetale": "Å betale",
+    "dytt": "Du har {teller, plural, one {# plugg} other {# plugger}}. <b>Bare {mangler} til</b>, så får du {neste} % rabatt.",
+    "dyttIStedet": "Du har {teller, plural, one {# plugg} other {# plugger}}. <b>Bare {mangler} til</b>, så får du {neste} % rabatt i stedet for {prosent} %.",
+    "utenfor": "Pakker og sorter uten rabatt teller ikke.",
+    "tilBestilling": "Til bestilling",
+    "forKassen": "Du ser frakten og hele summen før du bestiller."
+  },
+  "merboks": {
+    "lukk": "Lukk",
+    "foto": "Foto: {navn}",
+    "lagetMedKi": "Laget med KI",
+    "ikkeIRabatt": "Denne sorten er ikke med i rabatten.",
+    "stigeTittel": "Jo flere plugger på brettet, jo lavere pris",
+    "stigeRad": "{fra}–{til} plugger",
+    "stigeFra": "{fra} eller flere",
+    "perPlugg": "{pris} per plugg",
+    "stigenote": "Alle sortene du velger selv, telles sammen. Pakker har fast pris.",
+    "selges": "Selges",
+    "selgesVerdi": "{enhet} og {enhet} av samme sort",
+    "sendes": "Sendes",
+    "igjen": "Igjen",
+    "lesMer": "Les mer om sorten",
+    "ferdigPakke": "Ferdig pakke · {antall, plural, one {# plugg} other {# plugger}}",
+    "iPakken": "I pakken",
+    "pris": "Pris",
+    "perPakke": "{pris} per pakke",
+    "rabatt": "Rabatt",
+    "fastPris": "Fast pris, ikke med i rabatten"
+  },
+  "server": {
+    "ugyldig": "Ugyldig forespørsel"
+  }
+}

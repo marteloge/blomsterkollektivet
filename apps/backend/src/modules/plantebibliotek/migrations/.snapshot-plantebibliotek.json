@@ -246,8 +246,8 @@
           "enumItems": [],
           "mappedType": "text"
         },
-        "norsk_navn": {
-          "name": "norsk_navn",
+        "navn": {
+          "name": "navn",
           "type": "text",
           "unsigned": false,
           "autoincrement": false,
@@ -1048,7 +1048,8 @@
           "enumItems": [
             "foreslatt",
             "godkjent",
-            "avvist"
+            "avvist",
+            "rettes"
           ],
           "mappedType": "enum"
         },
@@ -1067,6 +1068,38 @@
           "comment": null,
           "enumItems": [],
           "mappedType": "text"
+        },
+        "rettet_at": {
+          "name": "rettet_at",
+          "type": "timestamptz",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": 6,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "datetime"
+        },
+        "forrige": {
+          "name": "forrige",
+          "type": "jsonb",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "json"
         },
         "art_id": {
           "name": "art_id",

@@ -1,0 +1,199 @@
+{
+  "tittel": "The plant library",
+  "ingress": "A reference guide to the varieties our flower farmers grow.",
+  "antallSorter": "{antall, plural, one {# variety} other {# varieties}}",
+  "ogsaKalt": "Also known as {navn}.",
+  "dyrkerad": "Growing tips",
+  "smuler": "Breadcrumb",
+  "meta": {
+    "beskrivelse": "A reference guide to {antall, plural, one {# variety} other {# varieties}} grown by our flower farmers, {hvilke}.",
+    "enSlekt": "in the genus {navn}",
+    "flereSlekter": "in the genera {navn}",
+    "mangeSlekter": "in {antall} genera, including {navn}",
+    "bildeAlt": "A flower head from {navn}"
+  },
+  "sok": {
+    "etikett": "Search the plant library",
+    "plassholder": "Variety, species or colour",
+    "knapp": "Search",
+    "ingen": "No varieties match your search.",
+    "nullstillSoket": "Clear search",
+    "nullstill": "Clear",
+    "sider": "Pages",
+    "forrige": "Previous",
+    "neste": "Next",
+    "side": "Page {side} of {sider}",
+    "slekter": "Genera in the plant library"
+  },
+  "filter": {
+    "farge": "Colour",
+    "serie": "Series",
+    "levetid": "Life cycle"
+  },
+  "verdi": {
+    "farge": {
+      "hvit": "White",
+      "gul": "Yellow",
+      "oransje": "Orange",
+      "rosa": "Pink",
+      "rod": "Red",
+      "lilla": "Purple",
+      "bla": "Blue",
+      "gronn": "Green",
+      "brun": "Brown",
+      "svart": "Black"
+    },
+    "levetid": {
+      "ettarig": "Annual",
+      "toarig": "Biennial",
+      "flerarig": "Perennial"
+    },
+    "bruk": {
+      "snittblomst": "Cut flower",
+      "torkeblomst": "Dried flower",
+      "bed": "Bedding",
+      "krukke": "Containers",
+      "pollinator": "Pollinator friendly",
+      "spiselig": "Edible"
+    },
+    "lys": {
+      "sol": "Sun",
+      "halvskygge": "Partial shade",
+      "skygge": "Shade"
+    }
+  },
+  "maal": {
+    "spenn": "{min} to {max} cm"
+  },
+  "fakta": {
+    "levetid": "Life cycle",
+    "bruk": "Use",
+    "lys": "Light",
+    "hoyde": "Height",
+    "planteavstand": "Plant spacing",
+    "blomstrer": "Flowers",
+    "herdighet": "Hardiness",
+    "familie": "Family",
+    "farge": "Colour",
+    "blomst": "Flower",
+    "egenskaper": "Characteristics",
+    "serie": "Series",
+    "foredler": "Breeder"
+  },
+  "alt": {
+    "stilker": "Three stems of {navn}",
+    "portrett": "The flower head of {navn}"
+  },
+  "bilde": {
+    "stilkene": "Stems",
+    "blomsterhodet": "Flower head"
+  },
+  "kreditt": {
+    "hva": "{hva}: ",
+    "foto": "Photo: {navn}",
+    "ki": "Made with AI"
+  },
+  "art": {
+    "foredletAv": "Bred by {navn}.",
+    "andreSorter": "Other varieties",
+    "sorterAv": "Varieties of {art}"
+  },
+  "slekt": {
+    "metaTittel": "{navn}: {antall, plural, one {# variety} other {# varieties}} in the plant library",
+    "serier": "The series are {serier}.",
+    "serien": "The series is {serie}.",
+    "topp": "Genus · {antall, plural, one {# variety} other {# varieties}}",
+    "toppArter": "Genus · {antall, plural, one {# variety} other {# varieties}} in {arter, plural, one {# species} other {# species}}",
+    "artene": "Species in the genus",
+    "sorterAv": "Varieties of {navn}"
+  },
+  "sort": {
+    "blomstKort": "flower {blomst}",
+    "om": "About {art}",
+    "flereSorter": "More varieties of {slekt}",
+    "slekten": "The genus {slekt}",
+    "seAlle": "See all {antall, plural, one {# variety} other {# varieties}} of {slekt}",
+    "omSlekten": "About the genus {slekt}"
+  },
+  "hvem": {
+    "tittel": "Drops with {navn}",
+    "fra": "from {bonde}",
+    "apent": "Open now",
+    "bestillInnen": "Order by {dato}",
+    "apner": "Opens {dato}",
+    "kommer": "Coming soon",
+    "sendes": "Ships {nar}",
+    "ingen": "No drops are selling {navn} right now."
+  },
+  "faq": {
+    "tittel": "Questions and answers",
+    "blomstring": {
+      "i": "in {maned}",
+      "fraTil": "from {fra} to {til}",
+      "fra": "from {fra}",
+      "til": "until {til}"
+    },
+    "hoyde": {
+      "sporsmal": "How tall does {navn} grow?",
+      "svar": "{navnForst} grows {hoyde} tall."
+    },
+    "levetid": {
+      "sporsmal": "Is {navn} an annual or a perennial?",
+      "svar": "{navnForst} is {levetid}."
+    },
+    "blomstrer": {
+      "sporsmal": "When does {navn} flower?",
+      "svar": "{navnForst} flowers {nar}."
+    },
+    "lys": {
+      "sporsmal": "Does {navn} prefer sun or shade?",
+      "svar": "{navnForst} suits {lys}."
+    },
+    "planteavstand": {
+      "sporsmal": "How far apart should {navn} be planted?",
+      "svar": "The plant spacing for {navn} is {cm} cm."
+    },
+    "herdighet": {
+      "sporsmal": "How hardy is {navn}?",
+      "svar": "{navnForst} has hardiness {herdighet}."
+    },
+    "droppFra": "{dropp} from {bonde}",
+    "status": {
+      "apentFrist": "The drop is open now, and the order deadline is {dato}.",
+      "apent": "The drop is open now.",
+      "apner": "The drop opens {dato}.",
+      "ikkeApnet": "The drop has not opened yet."
+    },
+    "kjope": {
+      "sporsmal": "Where can I buy {navn}?",
+      "ingen": "No drops are selling {navn} right now.",
+      "ett": "{navnForst} is available in the drop {dropp}.",
+      "flere": "{navnForst} is available in the drops {dropp}."
+    },
+    "sorterISlekten": {
+      "enArt": "The plant library has {antall, plural, one {# variety} other {# varieties}} of {slekt}. {antall, plural, one {It belongs} other {All belong}} to the species {art}.",
+      "flereArter": "The plant library has {antall, plural, one {# variety} other {# varieties}} of {slekt}, across the species {arter}."
+    },
+    "antall": {
+      "sporsmal": "How many varieties of {navn} are in the plant library?"
+    },
+    "familie": {
+      "sporsmal": "Which family does {navn} belong to?",
+      "svar": "{navnForst} belongs to the family {familie}."
+    },
+    "hvaEr": {
+      "sporsmal": "What is {navn}?",
+      "svar": "{sort} is a variety of {art}.",
+      "svarSerie": "{sort} is a variety of {art} in the {serie} series.",
+      "svarSerieForedler": "{sort} is a variety of {art} in the {serie} series from {foredler}."
+    },
+    "farge": {
+      "sporsmal": "What colour is {navn}?",
+      "svar": "{navnForst} is {farge}."
+    },
+    "blomst": {
+      "sporsmal": "How big is the flower of {navn}?",
+      "svar": "The flower of {navn} is {blomst}."
+    }
+  }
+}

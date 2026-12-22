@@ -8,8 +8,9 @@ import BondePlantesort from "../links/bonde-plantesort"
 const FORSLAGSFELT = [
   "id", "handle", "navn", "fullt_navn", "farge", "fargegrupper", "blomst_cm_min", "blomst_cm_max",
   "hoyde_cm_min", "hoyde_cm_max", "egenskaper", "omtale", "status", "merknad", "created_at",
+  "rettet_at", "forrige",
   "serie.navn",
-  "art.handle", "art.latinsk_navn", "art.norsk_navn", "art.levetid", "art.bruk", "art.lys",
+  "art.handle", "art.latinsk_navn", "art.navn", "art.levetid", "art.bruk", "art.lys",
   "art.hoyde_cm_min", "art.hoyde_cm_max", "art.planteavstand_cm", "art.blomstring_fra", "art.blomstring_til",
   "art.herdighet", "art.omtale", "art.dyrkerad", "art.status",
   "art.slekt.id", "art.slekt.handle", "art.slekt.navn", "art.slekt.latinsk_navn",
@@ -64,6 +65,50 @@ export async function lesForslagForBonde(container: MedusaContainer, bonde_id: s
       // Portrettet om det finnes, ellers det første bildet hun lastet opp.
       bilde: (bilder.find((bilde) => bilde.rolle === "portrett") ?? bilder[0])?.url ?? null,
       created_at: rad.created_at,
+      rettet_at: rad.rettet_at,
+      // Det hun sendte, så skjemaet kan fylles ut når hun skal rette forslaget. Bare når det skal rettes.
+      retting:
+        rad.status === "rettes"
+          ? {
+              sort: {
+                fullt_navn: rad.fullt_navn,
+                serie: rad.serie?.navn ?? null,
+                farge: rad.farge ?? "",
+                fargegrupper: rad.fargegrupper,
+                blomst_cm_min: rad.blomst_cm_min,
+                blomst_cm_max: rad.blomst_cm_max,
+                hoyde_cm_min: rad.hoyde_cm_min,
+                hoyde_cm_max: rad.hoyde_cm_max,
+                egenskaper: rad.egenskaper,
+                omtale: rad.omtale,
+              },
+              // Fakta om arten når den er ny og foreslått sammen med sorten. Det latinske navnet kan hun ikke rette.
+              art:
+                rad.art.status === "foreslatt"
+                  ? {
+                      navn: rad.art.navn,
+                      levetid: rad.art.levetid,
+                      bruk: rad.art.bruk,
+                      lys: rad.art.lys,
+                      hoyde_cm_min: rad.art.hoyde_cm_min,
+                      hoyde_cm_max: rad.art.hoyde_cm_max,
+                      planteavstand_cm: rad.art.planteavstand_cm,
+                      blomstring_fra: rad.art.blomstring_fra,
+                      blomstring_til: rad.art.blomstring_til,
+                      herdighet: rad.art.herdighet,
+                      omtale: rad.art.omtale,
+                      dyrkerad: rad.art.dyrkerad,
+                    }
+                  : null,
+              bilder: bilder.map((bilde) => ({
+                url: bilde.url,
+                rettighet: bilde.rettighet,
+                kilde: bilde.kilde,
+                kreditering: bilde.kreditering,
+                ki_generert: bilde.ki_generert,
+              })),
+            }
+          : null,
     }
   })
 }
@@ -73,7 +118,7 @@ export async function lesValgbareArter(container: MedusaContainer, bonde_id: str
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data: arter } = await query.graph({
     entity: "planteart",
-    fields: ["id", "handle", "latinsk_navn", "norsk_navn", "status", "serier.navn", "sorter.id", "sorter.status"],
+    fields: ["id", "handle", "latinsk_navn", "navn", "status", "serier.navn", "sorter.id", "sorter.status"],
     filters: { status: ["godkjent", "foreslatt"] },
   })
   const egne = new Set(await forslagsider(container, bonde_id))
@@ -86,7 +131,7 @@ export async function lesValgbareArter(container: MedusaContainer, bonde_id: str
     .map((art) => ({
       handle: art.handle,
       latinsk_navn: art.latinsk_navn,
-      norsk_navn: art.norsk_navn,
+      navn: art.navn,
       status: art.status as "godkjent" | "foreslatt",
       serier: art.serier.flatMap((serie) => (serie ? [serie.navn] : [])),
     }))
@@ -118,6 +163,9 @@ export async function lesForslagForAdmin(container: MedusaContainer) {
       status: rad.status,
       merknad: rad.merknad,
       created_at: rad.created_at,
+      // Når bonden sist rettet forslaget, og forslaget slik det var før det. Administrator ser hva som er endret.
+      rettet_at: rad.rettet_at,
+      forrige: (rad.forrige as Record<string, unknown> | null) ?? null,
       bonde: rad.bonde ? { id: rad.bonde.id, handle: rad.bonde.handle, merke: rad.bonde.merke } : null,
       sort: {
         handle: rad.handle,
@@ -137,7 +185,7 @@ export async function lesForslagForAdmin(container: MedusaContainer) {
         handle: rad.art.handle,
         status: rad.art.status,
         latinsk_navn: rad.art.latinsk_navn,
-        norsk_navn: rad.art.norsk_navn,
+        navn: rad.art.navn,
         levetid: rad.art.levetid,
         bruk: rad.art.bruk,
         lys: rad.art.lys,

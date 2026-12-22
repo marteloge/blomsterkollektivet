@@ -1,0 +1,1690 @@
+{
+  "folgere": {
+    "antall": "{antall, plural, =0 {Ingen følger dig endnu} other {# følger dig}}",
+    "forklaring": "De får en e-mail, når du åbner et drop. Du ser antallet, ikke adresserne.",
+    "fikkBeskjed": "{antall, plural, =0 {Ingen fik besked} one {# fik besked} other {# fik besked}}"
+  },
+  "meta": {
+    "oversikt": "Oversigt",
+    "profil": "Profil",
+    "sorter": "Sorter",
+    "nyttDropp": "Ansøg om et nyt drop",
+    "dropp": "Dit drop",
+    "siden": "Din side",
+    "innebygd": "Indlejr",
+    "droppene": "Dine drops",
+    "innboks": "Indbakke"
+  },
+  "oppdrag": {
+    "tittel": "Forespørgsler",
+    "ingress": "Kunderne kan bede om noget og vælge, hvem der får spørgsmålet. Det, du krydser af her, afgør, hvilke forespørgsler du passer til.",
+    "pa": "Tag imod forespørgsler",
+    "paHjelp": "Slået fra står du ikke på listen, kunderne vælger fra.",
+    "anledninger": "Anledninger, du tager",
+    "produkter": "Det, du laver",
+    "henting": "Kunderne kan hente hos mig",
+    "radius": "Hvor langt du leverer (km)",
+    "radiusHjelp": "I luftlinje fra dit postnummer. 0 betyder, at du ikke leverer.",
+    "post": "Sender du med posten?",
+    "postValg": {
+      "nei": "Nej",
+      "plugger": "Kun plugplanter",
+      "ja": "Ja"
+    },
+    "sproyter": "Sprøjter du?",
+    "sproyterValg": {
+      "nei": "Nej, aldrig",
+      "delvis": "Nogle gange",
+      "ja": "Ja"
+    },
+    "sproyterHjelp": "Kun »Nej, aldrig« giver mærket »Uden sprøjtning«.",
+    "farger": "Dine farver",
+    "fargerTekst": "Kommer fra sorterne på din side: {farger}.",
+    "ingenFarger": "Læg sorter på din side, så ser kunderne de farver, du dyrker.",
+    "svartid": "Svartid",
+    "svartidTekst": "{svartid}. Ændres under »Kontakt« på din side.",
+    "lagre": "Gem",
+    "lagret": "Gemt."
+  },
+  "hode": {
+    "oversikt": "Oversigt",
+    "merke": "Admin",
+    "sider": "Admin",
+    "dropp": "Drops",
+    "sorter": "Sorter",
+    "profil": "Profil",
+    "ut": "Forlad admin",
+    "tilButikken": "Til butikken",
+    "minSide": "Min side",
+    "meny": "Menu",
+    "siden": "Din side",
+    "abonnement": "Abonnement",
+    "innebygd": "Indlejr",
+    "pameldinger": "Tilmeldinger",
+    "api": "API-nøgler",
+    "vurderinger": "Anmeldelser",
+    "innboks": "Indbakke",
+    "uleste": "{antall, plural, one {# samtale med nye beskeder} other {# samtaler med nye beskeder}}"
+  },
+  "enheter": {
+    "plugger": "{antall, plural, one {# plug} other {# plugs}}",
+    "sorter": "{antall, plural, one {# sort} other {# sorter}}"
+  },
+  "droppstatus": {
+    "planlagt": "Planlagt",
+    "kommer": "Annonceret",
+    "apent": "Åben",
+    "pakkes": "Pakkes",
+    "sendt": "Sendt"
+  },
+  "soknadsstatus": {
+    "soknad": "Venter på svar",
+    "avvist": "Ikke godkendt",
+    "utkast": "Kladde",
+    "til_godkjenning": "Sendt til godkendelse",
+    "lagt_ut": "Lagt ud",
+    "rettes": "Skal rettes",
+    "trukket": "Trukket tilbage"
+  },
+  "dropp": {
+    "endre": {
+      "endre": "Rediger droppet",
+      "ingress": "Droppet er lagt ud. Du kan ændre teksten, billedet og fristen, tilføje sorter og ændre antallet. Det, kunderne allerede har bestilt, ligger fast.",
+      "status": "Bestilling",
+      "statusKommer": "Droppet er annonceret, men kan ikke bestilles endnu. Du åbner det fra admin.",
+      "statusApent": "Droppet er åbent for bestilling.",
+      "statusApentTil": "Droppet er åbent for bestilling til og med {dato}.",
+      "statusAvsluttet": "Salget er afsluttet, og droppet kan ikke ændres længere.",
+      "navnHjelp": "Droppets adresse ændres ikke.",
+      "fristHjelp": "Fristen kan kun flyttes senere.",
+      "sorterTekst": "Antallet er alle de plugs, du har af sorten, også dem, der er bestilt. Du kan ikke gå under det bestilte. Sætter du antallet lig med det bestilte, er sorten udsolgt. Prisen kan kun ændres, mens droppet er lukket, og ikke når nogen har sorten i deres bakke eller har bestilt den.",
+      "bestilt": "Bestilt",
+      "bestiltAv": "{antall} bestilt",
+      "utsolgt": "Udsolgt ({antall} bestilt)",
+      "prisLastApent": "Prisen ligger fast, mens droppet er åbent.",
+      "prisLastBrett": "Prisen ligger fast, for nogen har sorten i deres bakke eller har bestilt den.",
+      "ny": "Ny i droppet",
+      "leggTil": "Tilføj sorter",
+      "leggTilHjelp": "Sorten skal være godkendt i plantebiblioteket, og du skal have mindst {enhet, plural, one {# plug} other {# plugs}} af den.",
+      "maaGodkjennes": "{navn} venter på godkendelse i plantebiblioteket og kan ikke tilføjes, før den er godkendt.",
+      "fast": "Det, der ligger fast",
+      "fastTekst": "Fragten, salgsenheden, leveringen, rabatten og pakkerne ligger fast, efter droppet er lagt ud. Kunderne har regnet med dem.",
+      "frakt": "Fragt",
+      "enhet": "Salgsenhed",
+      "levering": "Levering",
+      "rabatt": "Rabat",
+      "rabattrinn": "{prosent} % fra {fra} plugs",
+      "pakker": "Pakker",
+      "ingen": "Ingen",
+      "kr": "{belop} kr.",
+      "lagre": "Gem ændringerne",
+      "ingenEndringer": "Du har ikke ændret noget.",
+      "seIButikken": "Se droppet i butikken"
+    },
+    "avslutt": {
+      "knapp": "Afslut salget nu",
+      "sporsmal": "Afslutte salget nu?",
+      "tekst": "Ingen kan bestille fra droppet efter dette, selv om fristen ikke er udløbet. De bestillinger, der er lavet, står ved magt. Du kan ikke selv åbne droppet igen.",
+      "ja": "Ja, afslut salget",
+      "avbryt": "Annuller"
+    },
+    "trekk": {
+      "knapp": "Træk ansøgningen tilbage",
+      "sporsmal": "Trække ansøgningen tilbage?",
+      "tekst": "Ansøgningen bliver stående som trukket tilbage, og Blomsterkollektivet svarer ikke på den. Vil du alligevel have droppet, kan du ansøge igen.",
+      "ja": "Ja, træk ansøgningen tilbage",
+      "avbryt": "Annuller",
+      "trukket": "Du trak ansøgningen tilbage. Vil du alligevel have droppet, kan du ansøge igen.",
+      "sokPaNytt": "Ansøg om et nyt drop"
+    },
+    "rett": {
+      "tittel": "Ret ansøgningen",
+      "tekst": "Blomsterkollektivet beder dig rette ansøgningen. Ret det, de beder om, og send den igen. Den venter så på svar igen.",
+      "send": "Send den rettede ansøgning",
+      "rettet": "Du rettede ansøgningen {dato}."
+    }
+  },
+  "forslagsstatus": {
+    "foreslatt": "Venter på godkendelse",
+    "godkjent": "Godkendt",
+    "avvist": "Ikke godkendt",
+    "rettes": "Skal rettes"
+  },
+  "fargegrupper": {
+    "hvit": "Hvid",
+    "gul": "Gul",
+    "oransje": "Orange",
+    "rosa": "Rosa",
+    "rod": "Rød",
+    "lilla": "Lilla",
+    "bla": "Blå",
+    "gronn": "Grøn",
+    "brun": "Brun",
+    "svart": "Sort"
+  },
+  "levetid": {
+    "ettarig": "Etårig",
+    "toarig": "Toårig",
+    "flerarig": "Flerårig"
+  },
+  "bruk": {
+    "snittblomst": "Snitblomst",
+    "torkeblomst": "Tørreblomst",
+    "bed": "Bed",
+    "krukke": "Krukke",
+    "pollinator": "Til bestøvere",
+    "spiselig": "Spiselig"
+  },
+  "lys": {
+    "sol": "Sol",
+    "halvskygge": "Halvskygge",
+    "skygge": "Skygge"
+  },
+  "oversikt": {
+    "hei": "Hej, {navn}",
+    "niva": "Niveau: {niva}",
+    "offentligSide": "Se din side",
+    "sokOmNytt": "Ansøg om et nyt drop",
+    "gjorNa": {
+      "tittel": "Gør nu",
+      "aPakke": "{antall, plural, one {# bestilling at pakke} other {# bestillinger at pakke}}",
+      "aSende": "{antall, plural, one {# bestilling at sende} other {# bestillinger at sende}}",
+      "foresporsler": "{antall, plural, one {# ny forespørgsel} other {# nye forespørgsler}}",
+      "vurderinger": "{antall, plural, one {# ulæst anmeldelse} other {# ulæste anmeldelser}}",
+      "soknader": "{antall, plural, one {# ansøgning skal rettes} other {# ansøgninger skal rettes}}",
+      "profil": "Profilen mangler {deler}.",
+      "alleGjort": "Alt er gjort. Intet venter på dig nu.",
+      "samtaler": "{antall, plural, one {# samtale med nye beskeder} other {# samtaler med nye beskeder}}"
+    },
+    "tall": {
+      "tittel": "Tallene",
+      "solgtIAr": "Solgt i år",
+      "siste30": "Seneste 30 dage",
+      "bestillingerIAr": "Bestillinger i år",
+      "folgere": "Følgere",
+      "opp": "{prosent} mere end de 30 dage før",
+      "ned": "{prosent} mindre end de 30 dage før",
+      "likt": "Det samme som de 30 dage før",
+      "ingenFor": "Intet salg de 30 dage før",
+      "plugger": "{antall, plural, one {# plug} other {# plugs}}",
+      "bestillinger": "{antall, plural, one {# bestilling} other {# bestillinger}}",
+      "folgerForklaring": "Får e-mail, når du åbner et drop"
+    },
+    "ute": {
+      "tittel": "Ude nu",
+      "frist": "Sidste frist {dato} · {dager, plural, =0 {sidste dag} one {# dag tilbage} other {# dage tilbage}}",
+      "fristUte": "Fristen er udløbet",
+      "sendes": "Sendes {nar}",
+      "solgt": "{solgt} af {totalt} solgt",
+      "igjen": "{antall, plural, one {# plug tilbage} other {# plugs tilbage}}",
+      "salg": "{ordre, plural, one {# bestilling} other {# bestillinger}} · {sum}",
+      "farrest": "Færrest tilbage",
+      "utsolgt": "Udsolgt",
+      "nestenUte": "Under 10 %",
+      "sortIgjen": "{igjen} af {totalt}",
+      "bestillinger": "Bestillingerne",
+      "iButikken": "Se i butikken",
+      "tomt": "Du har ingen drops ude nu. Når et drop er lagt ud, ser du salget her."
+    },
+    "salg": {
+      "tittel": "Salg pr. måned",
+      "maned": "Måned",
+      "sum": "Salg",
+      "ordre": "Bestillinger",
+      "tomt": "Her kommer dit salg måned for måned, når du har solgt i et drop."
+    },
+    "kommende": {
+      "tittel": "Det der sker",
+      "pameldte": "{pameldte} af {plasser} tilmeldt",
+      "pameldteUten": "{pameldte} tilmeldt",
+      "alle": "Se tilmeldingerne",
+      "tomt": "Du har ingen kommende begivenheder.",
+      "leggInn": "Tilføj en begivenhed på din side"
+    },
+    "henvendelser": {
+      "tittel": "Henvendelser",
+      "vurderinger": "Anmeldelser",
+      "ny": "Ny",
+      "alleVurderinger": "Alle anmeldelser",
+      "ingenVurderinger": "Ingen anmeldelser endnu. Kunderne kan skrive en, når de har fået blomsterne.",
+      "snitt": "{snitt} af 5 i snit fra {antall, plural, one {# anmeldelse} other {# anmeldelser}}",
+      "stjerner": "{antall} af 5 stjerner",
+      "innboks": "Indbakke",
+      "alleMeldinger": "Til indbakken",
+      "ingenMeldinger": "Ingen samtaler endnu. De kommer, når kunder skriver til dig."
+    }
+  },
+  "droppene": {
+    "endreProfilen": "Ret profilen",
+    "profilenMangler": "Profilen mangler {deler}.",
+    "mangel": {
+      "bilde": "billede",
+      "omtale": "tekst om dig",
+      "firmanavn": "virksomhedens navn",
+      "orgnr": "CVR-nummer",
+      "epost": "e-mail, kunderne kan skrive til"
+    },
+    "sokOmNytt": "Ansøg om et nyt drop",
+    "droppeneDine": "Dine drops",
+    "ingenDropp": "Du har ingen drops endnu. Et drop står her, når det er lagt ud i butikken.",
+    "fristOgSendes": "Sidste frist {dato} · Sendes {nar}",
+    "sendes": "Sendes {nar}",
+    "seIButikken": "Se droppet i butikken",
+    "apne": "Åbn for bestilling",
+    "steng": "Luk for bestilling",
+    "soknaderOgUtkast": "Ansøgninger og kladder",
+    "ingenSoknader": "Du har ingen ansøgninger eller kladder.",
+    "fortsett": "Fortsæt opsætningen",
+    "apneSoknad": "Åbn",
+    "neste": {
+      "soknad": "Ansøgningen venter på svar fra Blomsterkollektivet.",
+      "avvist": "Ansøgningen blev ikke godkendt. Åbn den for at læse svaret.",
+      "utkast": "Ansøgningen er godkendt. Sæt droppet op, og send det til godkendelse.",
+      "til_godkjenning": "Droppet er sendt til godkendelse.",
+      "lagt_ut": "",
+      "rettes": "Blomsterkollektivet beder dig rette ansøgningen. Åbn den for at læse beskeden.",
+      "trukket": "Du trak ansøgningen tilbage."
+    }
+  },
+  "profil": {
+    "tittel": "Din profil",
+    "ingress": "Det her ser kunderne om dig på din side og ved dine drops.",
+    "seSiden": "Se din side i butikken"
+  },
+  "nyttDropp": {
+    "tittel": "Ansøg om et nyt drop",
+    "ingress": "Fortæl kort, hvad droppet skal være. Når ansøgningen er godkendt, sætter du selv droppet op."
+  },
+  "soknad": {
+    "soknaden": "Ansøgningen",
+    "venter": "Ansøgningen venter på svar fra Blomsterkollektivet.",
+    "ikkeGodkjent": "Ansøgningen blev ikke godkendt.",
+    "beskjed": "Besked fra Blomsterkollektivet",
+    "sendtTittel": "Sendt til godkendelse",
+    "sendtTekst": "Droppet er sendt til godkendelse og kan ikke ændres, mens det ligger der.",
+    "sorterVenter": "Nogle af sorterne venter på godkendelse i plantebiblioteket. Droppet kan ikke lægges ud, før sorterne er godkendt.",
+    "sortAvvist": "Mindst én af sorterne er ikke godkendt i plantebiblioteket. Træk droppet tilbage og fjern den, ellers kan det ikke lægges ud.",
+    "forhandsvisning": "Se forhåndsvisning",
+    "trekkTilbake": "Træk tilbage og ret",
+    "lagtUtTittel": "Lagt ud",
+    "lagtUtTekst": "Droppet er lagt ud. Du åbner det for bestilling fra admin.",
+    "tilDroppet": "Gå til droppet",
+    "tilbakeTilAdmin": "Tilbage til admin",
+    "sortene": "Sorterne",
+    "fakta": {
+      "navn": "Navn",
+      "sendes": "Sendes",
+      "pris": "Pris",
+      "sending": "Forsendelse",
+      "pakking": "Pakning",
+      "mer": "Mere om droppet"
+    }
+  },
+  "felter": {
+    "portrett": "Blomsten på {navn}",
+    "taBortHva": "Fjern {hva}",
+    "taBort": "Fjern",
+    "venter": "Venter på godkendelse",
+    "avvist": "Ikke godkendt. Fjern den."
+  },
+  "bilde": {
+    "bytt": "Skift billedet",
+    "velg": "Vælg et billede",
+    "hjelp": "Jpeg, png eller webp, højst 8 MB.",
+    "laster": "Uploader billedet.",
+    "fjern": "Fjern billedet",
+    "ikkeInnlogget": "Du er ikke logget ind længere. Log ind, og prøv igen.",
+    "ingenFil": "Fandt ikke noget billede i uploaden.",
+    "feilType": "Billedet skal være jpeg, png eller webp.",
+    "forStort": "Billedet må højst være 8 MB.",
+    "mislyktes": "Billedet blev ikke uploadet. Prøv igen."
+  },
+  "ulagret": "Du har ændringer, som ikke er gemt.",
+  "handling": {
+    "ikkeInnlogget": "Du er ikke logget ind længere. Log ind, og prøv igen.",
+    "gikkIkke": "Det gik ikke lige nu. Det, du har udfyldt, står her stadig. Prøv igen om lidt.",
+    "navnOgSendes": "Udfyld droppets navn, og hvornår det sendes.",
+    "prisSendingPakking": "Fortæl om prisen, forsendelsen og pakningen.",
+    "minstEnSort": "Vælg mindst én sort, eller skriv, hvad droppet skal indeholde.",
+    "ukjentStatus": "Ukendt status.",
+    "apnet": "Droppet er åbent for bestilling.",
+    "stengt": "Droppet er lukket for bestilling.",
+    "utkastLagret": "Kladden er gemt.",
+    "navnOgSted": "Skriv dit navn, og hvor du bor.",
+    "profilLagret": "Profilen er gemt.",
+    "avsluttet": "Salget er afsluttet.",
+    "droppLagret": "Ændringerne er gemt.",
+    "forslagTrukket": "Forslaget er trukket tilbage."
+  },
+  "oppsummering": {
+    "navn": "Navn",
+    "tekst": "Tekst",
+    "sendes": "Sendes",
+    "frist": "Sidste frist",
+    "ikkeSatt": "Ikke angivet",
+    "selgesI": "Sælges i",
+    "enhet": "{antall, plural, one {# plug} other {# plugs}} af samme sort",
+    "frakt": "Fragt",
+    "merkelapper": "Mærkater",
+    "levering": "Levering",
+    "rabatt": "Rabat",
+    "rabattrinn": "{prosent} % fra {fra} plugs",
+    "sorter": "Sorter",
+    "ingenSorter": "Ingen sorter.",
+    "vare": "{navn}: {antall, plural, one {# plug} other {# plugs}}, {pris} pr. plug",
+    "iRabatten": ", med i rabatten",
+    "venter": "Venter på godkendelse",
+    "ikkeGodkjent": "Ikke godkendt",
+    "pakker": "Pakker",
+    "pakke": "{navn}, {pris}:",
+    "pakkedel": "{antall} {navn}"
+  },
+  "oppsett": {
+    "omDroppet": "Om droppet",
+    "navn": "Droppets navn",
+    "ingress": "Kort tekst om droppet",
+    "ingressHjelp": "En eller to sætninger, der står under navnet.",
+    "sendes": "Sendes",
+    "sendesHjelp": "Med ord, for eksempel april 2027.",
+    "frist": "Sidste frist",
+    "fristHjelp": "Sidste dag, kunderne kan bestille.",
+    "enhet": "Salgsenhed",
+    "enhetHjelp": "Hvor mange plugs af samme sort der sælges sammen. Med 3 køber kunden 3, 6 eller 9 plugs af en sort.",
+    "frakt": "Fragt i kroner",
+    "fraktHjelp": "Pr. bestilling, inklusive moms.",
+    "merkelapper": "Mærkater",
+    "merkelapperHjelp": "Adskil dem med komma, for eksempel Etårige, Snitblomster.",
+    "levering": "Levering",
+    "leveringHjelp": "Adskil dem med komma, for eksempel Sendes i Norge.",
+    "toppbilde": "Billedet i toppen",
+    "toppbildeAlt": "Billedet i toppen af droppet",
+    "speilvend": "Spejlvend billedet",
+    "sortene": "Sorterne",
+    "sorteneIDroppet": "Sorterne i droppet",
+    "ingenValgt": "Der er ikke valgt nogen sorter endnu.",
+    "sort": "Sort",
+    "prisPerPlugg": "Pris pr. plug, kr.",
+    "pluggerDuHar": "Plugs, du har",
+    "rabatt": "Rabat",
+    "prisFor": "Pris pr. plug for {navn}, i kroner",
+    "pluggerAv": "Plugs, du har af {navn}",
+    "medIRabattFor": "{navn} er med i rabatten",
+    "medIRabatt": "Med i rabatten",
+    "sum": "{sorter}, {plugger} i alt.",
+    "rabattTekst": "Rabatten gælder de sorter, der er med i rabatten, regnet efter hvor mange plugs kunden køber.",
+    "fraAntall": "Fra antal plugs",
+    "prosent": "Procent",
+    "taBort": "Fjern",
+    "leggTilRabatt": "Tilføj rabat",
+    "pakker": "Færdige pakker",
+    "pakkenavn": "Pakkens navn",
+    "pakkepris": "Pris i kroner",
+    "pakketekst": "Tekst",
+    "sorterForst": "Tilføj sorter først, så kan du sætte pakken sammen.",
+    "pakkeinnhold": "Plugs af hver sort. 0 betyder, at sorten ikke er med.",
+    "tilSammen": "{plugger} i alt",
+    "taBortPakken": "Fjern pakken",
+    "leggTilPakke": "Tilføj pakke",
+    "sorterVenter": "Nogle af sorterne venter på godkendelse i plantebiblioteket. Du kan sende droppet til godkendelse, men det kan ikke lægges ud, før sorterne er godkendt.",
+    "sortAvvist": "Mindst én af sorterne er ikke godkendt i plantebiblioteket. Fjern den, ellers kan droppet ikke lægges ud.",
+    "lagre": "Gem kladde",
+    "forhandsvisning": "Se forhåndsvisning",
+    "send": "Send til godkendelse"
+  },
+  "soknadsskjema": {
+    "navn": "Droppets navn",
+    "sendes": "Hvornår sendes det",
+    "sendesHjelp": "Med ord, for eksempel april 2027.",
+    "sendesPlassholder": "April 2027",
+    "sortene": "Sorterne",
+    "sorteneTekst": "Søg de sorter frem, droppet skal have. Du kan ændre dem, når du sætter droppet op.",
+    "sorteneISoknaden": "Sorterne i ansøgningen",
+    "ingenValgt": "Der er ikke valgt nogen sorter endnu.",
+    "antallHjelp": "Skriv omtrent hvor mange plugs du har af hver sort. Ved du det ikke endnu, lader du feltet stå tomt.",
+    "pluggerAv": "Plugs af {navn}",
+    "plugger": "plugs",
+    "sum": "{sorter}.",
+    "sumMedPlugger": "{sorter}, {plugger} i alt.",
+    "prisTittel": "Pris, forsendelse og pakning",
+    "prisTekst": "Fortæl, hvordan du har tænkt dig at gøre det. Du sætter de præcise priser, når du sætter droppet op.",
+    "pris": "Pris",
+    "prisHjelp": "Hvad plugsene skal koste. For eksempel pris pr. plug, og om der bliver rabat ved flere.",
+    "sending": "Forsendelse",
+    "sendingHjelp": "Hvordan du har tænkt dig at sende. For eksempel hvem der fragter, hvor i landet du sender til, og hvad fragten koster.",
+    "pakking": "Pakning",
+    "pakkingHjelp": "Hvordan du har tænkt dig at pakke plugsene til forsendelse.",
+    "mer": "Noget mere, vi bør vide",
+    "merHjelp": "Valgfrit. Har du ikke valgt nogen sorter, så skriv, hvad droppet skal indeholde.",
+    "minstEnSort": "Vælg mindst én sort, eller skriv nederst i formularen, hvad droppet skal indeholde.",
+    "send": "Send ansøgningen"
+  },
+  "sortvelger": {
+    "sok": "Søg i plantebiblioteket",
+    "sokHjelp": "Skriv navnet på sorten, serien eller planten.",
+    "sokPlassholder": "For eksempel Banana eller skabiose",
+    "soker": "Søger.",
+    "sokfeil": "Søgningen svarer ikke lige nu. Prøv igen om lidt.",
+    "ingenTreff": "Fandt ingen sorter, der passer.",
+    "viser": "Viser {vist} af {antall} resultater. Skriv mere for at finde resten.",
+    "treff": "{antall, plural, one {# resultat} other {# resultater}}.",
+    "leggTilAlle": "Tilføj alle {antall}",
+    "finnerIkke": "Kan du ikke finde sorten?",
+    "leggDenTil": "Tilføj den",
+    "foreslatt": "Sorter, du har foreslået"
+  },
+  "sokevalg": {
+    "skrivMer": "Skriv mere for at se flere."
+  },
+  "sortoversikt": {
+    "tittel": "Sorter",
+    "ingress": "De sorter, du har foreslået til plantebiblioteket. En sort bliver kontrolleret, før den vises for andre.",
+    "leggTil": "Tilføj en sort",
+    "foreslatt": "Sorter, du har foreslået",
+    "ingen": "Du har ikke foreslået nogen sorter. Kan du ikke finde en sort i plantebiblioteket, kan du tilføje den.",
+    "seSorten": "Se sorten i plantebiblioteket",
+    "rettet": "Du rettede forslaget {dato}.",
+    "skalRettes": "Blomsterkollektivet beder dig rette forslaget.",
+    "rett": "Ret forslaget",
+    "trekk": {
+      "knapp": "Træk forslaget tilbage",
+      "sporsmal": "Trække forslaget om {sort} tilbage?",
+      "tekst": "Forslaget og de billeder, du uploadede, bliver slettet. Vil du alligevel have sorten med, kan du foreslå den igen.",
+      "ja": "Ja, træk forslaget tilbage",
+      "avbryt": "Annuller"
+    }
+  },
+  "sortforslag": {
+    "tittel": "Tilføj en sort",
+    "lukk": "Luk",
+    "lukkeSporsmal": "Vil du lukke uden at sende forslaget? Det, du har udfyldt, forsvinder.",
+    "ingress": "Sorten bliver kontrolleret, før den vises i plantebiblioteket. Du kan bruge den i droppet med det samme. Når den er godkendt, kan andre avlere også bruge sorten og billederne.",
+    "planten": "Planten",
+    "art": "Art",
+    "artHjelp": "Den art, sorten hører til. Skriv det danske eller det latinske navn, for eksempel purpur-skabiose.",
+    "artPlassholder": "Søg efter arten",
+    "artVenter": "Venter på godkendelse",
+    "artFinnesIkke": "Arten findes ikke på listen",
+    "nyArt": "Den nye art",
+    "latinskNavn": "Latinsk navn",
+    "norskNavn": "Dansk navn",
+    "norskNavnPlassholder": "Purpur-skabiose",
+    "levetid": "Levetid",
+    "velgLevetid": "Vælg levetid",
+    "flereOmArten": "Flere oplysninger om arten",
+    "bruk": "Brug",
+    "lys": "Lys",
+    "hoydeFra": "Højde fra, cm",
+    "hoydeTil": "Højde til, cm",
+    "planteavstand": "Planteafstand, cm",
+    "blomstrerFra": "Blomstrer fra",
+    "blomstrerTil": "Blomstrer til",
+    "ikkeValgt": "Ikke valgt",
+    "herdighet": "Hårdførhed",
+    "herdighetHjelp": "For flerårige, for eksempel zone 5.",
+    "artOmtale": "Beskrivelse af arten",
+    "dyrkerad": "Dyrkningsråd",
+    "sorten": "Sorten",
+    "sortnavn": "Sortens navn",
+    "sortnavnHjelp": "Hele navnet, med serien.",
+    "farge": "Farven med ord",
+    "fargePlassholder": "lysegul",
+    "fargegrupper": "Farvegrupper",
+    "fargegrupperHjelp": "Vælg mindst én. Kunderne filtrerer på dem i plantebiblioteket.",
+    "flereOmSorten": "Flere oplysninger om sorten",
+    "serie": "Serie",
+    "blomstFra": "Blomsten fra, cm",
+    "blomstTil": "Blomsten til, cm",
+    "hoydeHjelp": "Højden udfyldes kun, når sorten bliver højere eller lavere end arten.",
+    "egenskaper": "Egenskaber",
+    "egenskaperHjelp": "Adskil dem med komma, for eksempel fyldt, duft, pollenfri.",
+    "sortOmtale": "Beskrivelse af sorten",
+    "bilder": "Billeder",
+    "minstEttBilde": "Vedhæft mindst ét billede af sorten.",
+    "bildeAlt": "Billede {nummer} af sorten",
+    "rettigheter": "Hvem har rettighederne",
+    "eget": "Jeg har selv taget billedet",
+    "tillatelse": "Jeg har tilladelse til at bruge det",
+    "kilde": "Hvem har givet tilladelsen",
+    "kreditering": "Navnet, der skal stå ved billedet",
+    "ki": "Billedet er lavet med AI",
+    "taBortBildet": "Fjern billedet",
+    "flereBilder": "Tilføj flere billeder",
+    "velgBilder": "Vælg billeder",
+    "slipp": "Slip billederne her, eller tryk for at vælge. Jpeg, png eller webp, højst 8 MB.",
+    "lasterBildene": "Uploader billederne.",
+    "filfeil": "{fil}: {feil}",
+    "maksBilder": "Du kan højst vedhæfte {maks} billeder.",
+    "send": "Send forslaget",
+    "rettTittel": "Ret forslaget",
+    "rettIngress": "Ret det, Blomsterkollektivet beder om, og send forslaget igen. Det venter så på godkendelse igen.",
+    "beskjed": "Besked fra Blomsterkollektivet",
+    "artenStarFast": "Arten kan ikke skiftes. Er det latinske navn forkert, så skriv det i teksten om sorten, så retter vi det.",
+    "rettSend": "Send det rettede forslag",
+    "avbryt": "Annuller",
+    "feil": {
+      "velgArt": "Vælg den art, sorten hører til. Står den ikke på listen, vælger du «Arten findes ikke på listen».",
+      "fargegruppe": "Vælg mindst én farvegruppe.",
+      "egenskaper": "Skriv højst 12 egenskaber, hver med højst 40 tegn.",
+      "blomst": "Den mindste blomst er større end den største.",
+      "hoydeSort": "Sortens laveste højde er større end den højeste.",
+      "levetid": "Vælg artens levetid.",
+      "hoydeArt": "Artens laveste højde er større end den højeste.",
+      "rettighet": "Vælg for hvert billede, om du selv har taget det eller har tilladelse til at bruge det."
+    }
+  },
+  "profilskjema": {
+    "slikSerDeg": "Sådan ser kunderne dig",
+    "merke": "Navnet, du sælger under",
+    "merkeFast": "Navnet ligger fast og kan ikke ændres.",
+    "navn": "Dit navn",
+    "navnPlassholder": "Mette Hansen",
+    "sted": "Hvor du bor",
+    "stedPlassholder": "Skagen i Nordjylland",
+    "omDeg": "Om dig",
+    "omDegHjelp": "Står på din side og ved dine drops. {antall} af {maks} tegn.",
+    "omDegPlassholder": "Jeg dyrker georginer og løvemund på en lille gård ved havet og sender plugs om foråret.",
+    "sosiale": "Sociale medier og hjemmeside",
+    "instagramHjelp": "Brugernavnet, eller indsæt adressen til profilen.",
+    "instagramPlassholder": "@gaardsnavn",
+    "facebookHjelp": "Indsæt adressen til siden, eller skriv dens navn.",
+    "facebookPlassholder": "facebook.com/gaardsnavn",
+    "nettside": "Hjemmeside",
+    "nettsidePlassholder": "gaardsnavn.dk",
+    "selger": "Sælger",
+    "selgerTekst": "Kunderne handler hos dig, ikke hos Blomsterkollektivet. Derfor viser butikken, hvem sælgeren er.",
+    "firmanavn": "Virksomhedens navn",
+    "firmanavnHjelp": "Som det står i CVR-registeret.",
+    "firmanavnPlassholder": "Hansens Blomster",
+    "orgnr": "CVR-nummer",
+    "orgnrPlassholder": "12345678",
+    "adresse": "Adresse",
+    "adressePlassholder": "Gårdvej 12",
+    "postnummer": "Postnummer",
+    "postnummerPlassholder": "9990",
+    "poststed": "By",
+    "poststedPlassholder": "Skagen",
+    "epost": "E-mail, kunderne kan skrive til",
+    "epostPlassholder": "post@gaardsnavn.dk",
+    "telefon": "Telefon",
+    "telefonPlassholder": "12 34 56 78",
+    "lagre": "Gem profilen",
+    "bildeAlt": "Dit billede",
+    "bildeHjelp": "Tryk på det, der skal stå midt i rammen, eller træk i billedet.",
+    "zoom": "Zoom",
+    "sidelengs": "Sidelæns",
+    "oppOgNed": "Op og ned",
+    "slikStarDu": "Sådan står du ved dine drops:"
+  },
+  "siden": {
+    "tittel": "Din side",
+    "ingress": "Det kunderne ser, når de finder dig. Tryk på en del for at ændre den.",
+    "kopier": "Kopiér",
+    "kopiert": "Kopieret",
+    "markerOgKopier": "Markér og kopiér",
+    "endre": "Ændr",
+    "ulagret": "Ikke gemt",
+    "tilbake": "Tilbage",
+    "lagre": "Gem",
+    "lagrer": "Gemmer …",
+    "angre": "Fortryd ændringerne",
+    "angreKort": "Fortryd",
+    "avbryt": "Annullér",
+    "forhandsvis": "Forhåndsvis",
+    "redmerk": "Kunderne ser ændringerne, når du gemmer.",
+    "utseende": {
+      "tittel": "Udseende",
+      "egne": "Egne farver",
+      "tema": {
+        "burgunder": "Bordeaux",
+        "rosa": "Rosa",
+        "hvit": "Hvid",
+        "beige": "Beige",
+        "skog": "Skov",
+        "hav": "Hav",
+        "solsikke": "Solsikke",
+        "lyng": "Lyng"
+      },
+      "skrifter": {
+        "klassisk": "Klassisk",
+        "myk": "Blød",
+        "lett": "Let",
+        "moderne": "Moderne"
+      },
+      "merknad": "Vælg et forslag, og ændr de farver, du vil. Du ser dem til højre med det samme.",
+      "farger": "Farver",
+      "forslagHjelp": "Forslag. Når du vælger et, udfyldes farverne nedenfor.",
+      "fargeneDine": "Dine farver",
+      "endretAvDeg": "Ændret af dig",
+      "fra": "Fra {tema}",
+      "velgFarge": "{felt}, vælg farve",
+      "fargekode": "{felt}, farvekode",
+      "felt": {
+        "bunn": {
+          "navn": "Baggrund",
+          "hjelp": "Hele siden og teksten på knapperne"
+        },
+        "kort": {
+          "navn": "Kort og felter",
+          "hjelp": "Tilbuddene, dropsene og formularerne"
+        },
+        "tittel": {
+          "navn": "Overskrifter",
+          "hjelp": "Dit navn og overskrifterne"
+        },
+        "knapp": {
+          "navn": "Knapper",
+          "hjelp": "Knapperne og det, kunderne trykker på"
+        },
+        "blekk": {
+          "navn": "Tekst",
+          "hjelp": "Alt andet, du skriver"
+        }
+      },
+      "skrift": "Skrift",
+      "skriftHjelp": "Skriften i overskrifterne og dit navn. Den øvrige tekst er den samme for alle.",
+      "standard": "Nulstil til standard",
+      "prolas": "Med Pro kan du selv ændre hver farve. Forslagene ovenfor kan alle bruge.",
+      "lasOpp": "Lås op med Pro",
+      "egenUtenPro": "Uden Pro vises egne farver som det nærmeste forslag. Vælg et forslag ovenfor for at gemme."
+    },
+    "liste": {
+      "tittel": "Delene, i rækkefølge",
+      "dra": "Træk for at flytte",
+      "mer": "Mere for {del}",
+      "flyttOpp": "Flyt op",
+      "flyttNed": "Flyt ned",
+      "se": "Se den på siden",
+      "last": "Låst: {grunn}",
+      "handtak": "Flyt {del}. Brug pil op og pil ned.",
+      "plass": "Plads {plass} af {antall}",
+      "alltid": "Vises altid",
+      "vis": "Vis {del} på siden",
+      "skjult": "Skjult",
+      "vises": "Vis",
+      "tilbakestill": "Nulstil rækkefølgen",
+      "lasOpp": "Lås op"
+    },
+    "las": {
+      "topp": "Står altid øverst",
+      "folg": "Står altid nederst, så kunderne kan følge dig",
+      "selger": "Oplysningerne om sælgeren skal stå på siden",
+      "omtaler": "Anmeldelserne vises altid, så kunderne kan stole på dem"
+    },
+    "del": {
+      "utseende": {
+        "navn": "Farver og skrift",
+        "om": "Gælder hele din side."
+      },
+      "topp": {
+        "navn": "Toppen",
+        "om": "Navnet, dit billede og de runde genveje lige under."
+      },
+      "tilbud": {
+        "navn": "Hos {merke}",
+        "om": "Det, du tilbyder, som en menu. Slå det til, du laver."
+      },
+      "bilder": {
+        "navn": "Fra gården",
+        "om": "Dine billeder, sorteret i album. Albummene bliver runde genveje i toppen."
+      },
+      "skjer": {
+        "navn": "Det sker",
+        "om": "Kurser, dage i haven og markeder. Datoerne for dropsene kommer af sig selv."
+      },
+      "dropp": {
+        "navn": "Drops",
+        "om": "Det åbne drop står stort. Kommende og tidligere står nedenunder."
+      },
+      "blomstene": {
+        "navn": "Det, der vokser her",
+        "om": "Sorterne, du dyrker, fra plantebiblioteket."
+      },
+      "sesongen": {
+        "navn": "Sæsonen",
+        "om": "Hvornår blomsterne står i din have."
+      },
+      "om": {
+        "navn": "Om gården",
+        "om": "Dine egne ord, to billeder og fakta i korte træk."
+      },
+      "besok": {
+        "navn": "Besøg gården",
+        "om": "Hvornår og hvor kunderne kan komme."
+      },
+      "omtaler": {
+        "navn": "Hvad kunderne siger",
+        "om": "Anmeldelser fra dem, der har handlet eller været til noget hos dig."
+      },
+      "kontakt": {
+        "navn": "Kontakt",
+        "om": "En formular, kunderne udfylder. Svaret går til din e-mail."
+      },
+      "sporsmal": {
+        "navn": "Spørgsmål og svar",
+        "om": "Nogle svar laves af siden. Du kan tilføje dine egne."
+      },
+      "folg": {
+        "navn": "Følg og del",
+        "om": "Linket til din side og QR-koden."
+      },
+      "selger": {
+        "navn": "Sælger",
+        "om": "Din virksomhed, som den står nederst på siden."
+      }
+    },
+    "status": {
+      "topp": "Billedet, indledningen og {antall, plural, one {# genvej} other {# genveje}}",
+      "tilbud": "{antall, plural, one {# tilbud} other {# tilbud}}",
+      "bilder": "{antall, plural, one {# billede} other {# billeder}} i {album} album",
+      "skjer": "{antall, plural, one {# begivenhed} other {# begivenheder}}, næste {dato}",
+      "skjerIngen": "Ingen begivenheder endnu",
+      "dropp": "Udfyldes af dine drops",
+      "blomstene": "{antall, plural, one {# sort} other {# sorter}}",
+      "sesongen": "{antall, plural, one {# slægt} other {# slægter}}, blomstrer {fra}–{til}",
+      "sesongenIngen": "Ingen måneder valgt",
+      "sitat": "citat",
+      "tekst": "tekst",
+      "fakta": "{antall} fakta",
+      "besok": "{antall, plural, one {# sted} other {# steder}}, {adresse, select, omrade {viser kun området} other {viser hele adressen}}",
+      "kontakt": "Formular, {antall, plural, one {# emne} other {# emner}}",
+      "telefon": "telefon",
+      "epost": "e-mail",
+      "sporsmal": "Nogle laves af siden, {antall} egne",
+      "omtaler": "Vises, når den første anmeldelse kommer",
+      "folg": "Linket og QR-koden",
+      "selger": "Udfyldes under Profil",
+      "skjult": "Skjult. {status}",
+      "tom": "Tom: vises ikke, før du udfylder den",
+      "pro": "Med Pro. Vises ikke på din side nu"
+    },
+    "beskjed": {
+      "angret": "Fortrudt. Det er på siden nu.",
+      "vist": "{del} er på siden igen. Det er ude nu.",
+      "skjult": "{del} er skjult. Det er på siden nu.",
+      "flyttet": "{del} er flyttet til plads {plass} af {antall}. Det er på siden nu.",
+      "alleredeStandard": "Rækkefølgen er allerede som fra start.",
+      "tilbakestilt": "Rækkefølgen er nulstillet. Det er på siden nu.",
+      "lagret": "Gemt. Det er på siden nu.",
+      "forkastet": "Ændringerne er fjernet."
+    },
+    "forkast": {
+      "tittel": "Kassér ændringerne?",
+      "tekst": "Det, du har ændret i {del}, er ikke gemt. Kunderne ser det ikke.",
+      "ja": "Kassér"
+    },
+    "forklaring": {
+      "tittel": "Sådan virker det.",
+      "tekst": "Kontakter og rækkefølge er på siden med det samme. Det, du skriver i en del, ser du til højre med det samme, men kunderne ser det først, når du trykker «Gem»."
+    },
+    "felt": {
+      "tegn": "{antall} af {maks} tegn"
+    },
+    "bryter": {
+      "pa": "Til",
+      "av": "Fra"
+    },
+    "bilde": {
+      "nummer": "Billede {nummer}",
+      "laster": "Uploader …",
+      "lastOpp": "Upload",
+      "midten": "Midten: {x} %, {y} %",
+      "ingen": "Intet billede valgt.",
+      "bytt": "Skift billede",
+      "velg": "Vælg billede",
+      "fjern": "Fjern billedet",
+      "hjelp": "Tryk i billedet, hvor midten skal være. Piletasterne flytter den.",
+      "velgEtt": "Vælg et af dine billeder"
+    },
+    "forhand": {
+      "tilbake": "Tilbage",
+      "tittel": "Sådan ser kunderne siden",
+      "medEndringer": "Med ændringer, der ikke er gemt",
+      "somUte": "Som den er ude nu",
+      "visSom": "Vis som",
+      "datamaskin": "Computer",
+      "mobil": "Mobil",
+      "apne": "Åbn siden",
+      "nyFane": "(ny fane)",
+      "ramme": "Forhåndsvisning af din side"
+    },
+    "topp": {
+      "titler": {
+        "a": "Blomsteravler",
+        "b": "Urban blomsteravler",
+        "c": "Snitblomstavler",
+        "d": "Florist og avler",
+        "e": "Gartneri"
+      },
+      "oppsett": "Layout",
+      "oppsettEtikett": "Layout for toppen",
+      "oppsettene": {
+        "bue": {
+          "navn": "Bue",
+          "nar": "Når du har et godt portræt"
+        },
+        "bredt": {
+          "navn": "Bredt billede",
+          "nar": "Når du har et bredt billede af haven eller marken"
+        },
+        "logo": {
+          "navn": "Logo",
+          "nar": "Når du har et logo"
+        }
+      },
+      "forslag": {
+        "bredt": "Billedet er bredt.",
+        "sporsmal": "Vil du bruge layoutet Bredt billede?",
+        "ja": "Brug Bredt billede",
+        "nei": "Nej tak"
+      },
+      "navnOgTekst": "Navn og tekst",
+      "navn": "Navnet, du sælger under",
+      "navnHjelp": "Navnet ligger fast. Det er det, kunderne kender dig på.",
+      "tittel": "Titel",
+      "tittelforslag": "Forslag til titel",
+      "sted": "Sted",
+      "stedPlass": "Område og by, som Storhaug, Stavanger",
+      "sokelinje": "Står under dit navn og i søgeresultater: «{linje}».",
+      "i": "i",
+      "ingress": "Indledning",
+      "ingressHjelp": "To sætninger om, hvem du er, og hvad du laver.",
+      "bildene": "Billederne",
+      "portrett": "Portrættet",
+      "portrettBue": "Står i buen. Tryk, hvor midten skal være.",
+      "lapp": "Billedet ved siden af",
+      "lappHjelp": "Ligger op ad, som et fotografi på bordet.",
+      "bredt": "Det brede billede",
+      "bredtHjelp": "Går over hele bredden med dit navn ovenpå. Vælg midten, så det vigtigste ikke havner bag teksten.",
+      "portrettRund": "Står lille og rundt ved navnet.",
+      "logo": "Logoet",
+      "logoAlt": "Dit logo",
+      "laster": "Uploader …",
+      "byttLogo": "Skift logo",
+      "lastOppLogo": "Upload logo",
+      "logoHjelp": "Png eller webp. Gennemsigtig baggrund ser bedst ud. Indtil du uploader, står stemplet med dine initialer der.",
+      "fjernLogo": "Fjern logoet",
+      "bilder3": "Billede {nummer} af 3 under logoet",
+      "stempel": "Stemplet med initialerne",
+      "stempelHjelp": "Et rundt stempel ved dit billede.",
+      "initialer": "Initialerne i stemplet",
+      "initialerLogo": "Står i stedet for logoet, indtil du uploader et. Højst fire bogstaver.",
+      "initialerHjelp": "Står midt i det runde stempel. Højst fire bogstaver.",
+      "lenker": "Links",
+      "lenkerHjelp": "Instagram, Facebook og din hjemmeside står i toppen. Du ændrer dem i profilen.",
+      "tilProfil": "Gå til profilen",
+      "snarveier": "Genveje",
+      "snarveierHjelp": "De runde genveje lige under toppen. De udfyldes af sig selv: billedet fra albummet, datoen for det næste, der sker. Vælg, hvilke der skal stå der.",
+      "snarvei": {
+        "dropp": "Åbne drops",
+        "skjer": "Det sker",
+        "besok": "Besøg",
+        "blomstene": "Blomsterne"
+      }
+    },
+    "tilbud": {
+      "merknad": "Otte faste tilbud. Slå det til, du laver. Kunderne kan finde dig på det.",
+      "pa": "Står på siden",
+      "av": "Står ikke på siden",
+      "bryter": "{navn} på siden",
+      "bestilling": "Bestilling på din side:",
+      "kommer": "Kommer",
+      "seKommer": "Se, hvad der kommer",
+      "overskrift": "Overskrift",
+      "overskriftHjelp": "Lad feltet stå tomt for standardnavnet.",
+      "linje": "Én linje om det",
+      "bildet": "Billedet",
+      "bildetTil": "Billedet til {navn}",
+      "typer": {
+        "plugger": "Plugplanter",
+        "buketter": "Buketter",
+        "kurs": "Kurser",
+        "selvplukk": "Selvpluk",
+        "marked": "Marked",
+        "aapen_hage": "Åben have",
+        "bryllup": "Bryllup og fest",
+        "gardsbutikk": "Gårdbutik"
+      }
+    },
+    "kommer": {
+      "tittel": "Mere, du kan tilbyde",
+      "ingress": "Det her kommer i admin. Sig til, hvad du vil have først.",
+      "lapp": "Kommer",
+      "jegVil": "Det vil jeg have",
+      "vilHa": "Du vil have det",
+      "notert": "Noteret. Blomsterkollektivet ser dit ønske og laver det, flest vil have, først.",
+      "selvplukk": {
+        "tittel": "Selvpluk med bestilling",
+        "tekst": "Læg tider ud, lad kunderne bestille plads og betale for spanden."
+      },
+      "kurs": {
+        "tittel": "Kurser med tilmelding",
+        "tekst": "Tilmelding, pladser der tælles ned, betaling og påmindelse dagen før."
+      },
+      "aapen_hage": {
+        "tittel": "Åben have",
+        "tekst": "Hold en dag i haven, med tilmelding og besked til dine følgere."
+      },
+      "buketter": {
+        "tittel": "Buketter til salg",
+        "tekst": "Sælg buketter fra uge til uge, til afhentning eller levering, der hvor du bor."
+      },
+      "butikker": {
+        "tittel": "Blomster til butikker",
+        "tekst": "En ugeliste med stilke til blomsterbutikker og dem, der køber til bryllupper."
+      }
+    },
+    "bilder": {
+      "standardalbum": "Gården",
+      "lagtTil": "{antall, plural, one {# billede er lagt op} other {# billeder er lagt op}}. Skriv en linje om {antall, plural, one {det} other {dem}}.",
+      "slettTittel": "Slet billedet?",
+      "slettTekst": "Billedet fjernes fra din side med det samme. Det kan ikke hentes tilbage bagefter.",
+      "slett": "Slet billedet",
+      "slettet": "Billedet er slettet.",
+      "flyttet": "Billedet er flyttet. Det er på siden nu.",
+      "angret": "Fortrudt. Det er på siden nu.",
+      "visAlbum": "Vis album",
+      "alle": "Alle",
+      "laster": "Uploader {antall} …",
+      "lastOpp": "Upload billeder",
+      "hjelp": "Træk i håndtaget for at flytte. Tryk i billedet, hvor midten skal være.",
+      "flytt": "Flyt billede {nummer}. Brug piletasterne.",
+      "slettNummer": "Slet billede {nummer}",
+      "midten": "Midten af billede {nummer}: {x} %, {y} %",
+      "album": "Album for billede {nummer}",
+      "albumPlass": "Album",
+      "tekst": "Tekst til billede {nummer}",
+      "tekstPlass": "Skriv en linje om billedet",
+      "ingen": "Ingen billeder endnu. Delen står ikke på siden, før du har uploadet et billede."
+    },
+    "skjer": {
+      "kl": "kl. {fra}–{til}",
+      "nar": {
+        "uke": "Hver {ukedag}{tid} til {til}",
+        "maned": "Hver måned{tid} til {til}"
+      },
+      "droppApner": "{navn} åbner",
+      "droppFrist": "Sidste frist for at bestille {navn}",
+      "fraDroppet": "Fra droppet",
+      "tilMidnatt": "Til midnat",
+      "manglerTittel": "Skriv en titel først.",
+      "lagret": "«{tittel}» er gemt. Det er på siden nu.",
+      "lagtUt": "«{tittel}» er lagt på siden.",
+      "slettTittel": "Slet begivenheden?",
+      "slettTekst": "«{tittel}» fjernes fra siden med det samme.",
+      "slett": "Slet",
+      "slettet": "«{tittel}» er slettet.",
+      "typer": {
+        "kurs": "Kursus",
+        "aapen_hage": "Åben have",
+        "selvplukk": "Selvpluk",
+        "marked": "Marked",
+        "annet": "Andet"
+      },
+      "endreNavn": "Ændr {tittel}",
+      "slettNavn": "Slet {tittel}",
+      "endre": "Ændr begivenheden",
+      "ny": "Ny begivenhed",
+      "hvaSlags": "Hvilken slags",
+      "tittel": "Titel",
+      "tittelPlass": "Såkursus i drivhuset",
+      "dato": "Dato",
+      "fra": "Fra kl.",
+      "til": "Til kl.",
+      "gjentas": "Gentages",
+      "gjentasNei": "Nej",
+      "gjentasUke": "Hver uge",
+      "gjentasManed": "Hver måned",
+      "sisteGang": "Sidste gang",
+      "sted": "Sted",
+      "hagen": "Haven",
+      "annetSted": "Et andet sted",
+      "hvor": "Hvor",
+      "hvorPlass": "Torvet, Aarhus",
+      "hagenHjelp": "Kunderne ser «{sted}». Hele adressen står i bekræftelsen.",
+      "pris": "Pris",
+      "prisPlass": "250 kr, eller Gratis",
+      "plasser": "Antal pladser",
+      "plasserPlass": "Tomt: ingen grænse",
+      "pamelding": "Tilmelding",
+      "pameldingIngen": "Ingen",
+      "pameldingLenke": "Link",
+      "pameldingHer": "Tilmelding her",
+      "lenke": "Link til tilmeldingen",
+      "tekst": "Kort tekst",
+      "tekstHjelp": "Hvad man laver, og hvad man går hjem med.",
+      "bildet": "Billedet",
+      "bildetTil": "Billedet til begivenheden",
+      "midten": "Midten af billedet",
+      "fjernBilde": "Fjern billedet",
+      "lagreHendelsen": "Gem begivenheden",
+      "leggUt": "Læg på siden",
+      "avbryt": "Annullér",
+      "nyHendelse": "Ny begivenhed",
+      "ingen": "Ingen kommende begivenheder. Læg et kursus, en dag i haven eller et marked ud.",
+      "droppHjelp": "Datoerne for dropsene (når de åbner, og sidste frist for at bestille) kommer fra dine drops. Du ændrer dem i droppet.",
+      "tidligere": "Tidligere"
+    },
+    "blomstene": {
+      "merknad": "Sorterne kommer fra plantebiblioteket. Rækkefølgen her er rækkefølgen på siden.",
+      "valgte": "Valgt ({antall})",
+      "ingen": "Ingen sorter valgt endnu. Søg i biblioteket nedenfor.",
+      "opp": "Flyt {navn} op",
+      "ned": "Flyt {navn} ned",
+      "iDropp": "I et drop nu",
+      "leggTil": "Tilføj fra biblioteket",
+      "sokEtikett": "Søg i plantebiblioteket",
+      "sokPlass": "Søg efter sort eller slægt",
+      "sokFeil": "Søgningen svarer ikke lige nu. Prøv igen om lidt.",
+      "treff": "{antall, plural, one {# resultat} other {# resultater}} i biblioteket.",
+      "ingenTreff": "Ingen sort hedder det. Findes den ikke i biblioteket, kan du foreslå den under Sorter."
+    },
+    "sesongen": {
+      "merknad": "Én række pr. slægt. Vælg de måneder, blomsterne står i din have.",
+      "farge": "Farven for {navn}",
+      "maneder": "{antall, plural, one {# måned} other {# måneder}}",
+      "fjern": "Fjern {navn}",
+      "manederFor": "Månederne {navn} blomstrer",
+      "ingen": "Ingen slægter endnu.",
+      "leggTil": "Tilføj en slægt",
+      "ingenSlekter": "Slægterne for sorterne under «Det, der vokser her» står her. Vælg sorter der først."
+    },
+    "om": {
+      "faktaforslag": {
+        "a": "Haven",
+        "b": "Siden",
+        "c": "Dyrker",
+        "d": "Sådan",
+        "e": "Sender"
+      },
+      "sitat": "Citat",
+      "sitatHjelp": "Én sætning med dine egne ord. Anførselstegnene kommer af sig selv.",
+      "tekst": "Teksten",
+      "tekstHjelp": "En tom linje giver nyt afsnit. Tre korte afsnit læses bedst.",
+      "bildene": "Billederne",
+      "bilde1": "Det store billede",
+      "bilde2": "Det lille billede",
+      "fakta": "I korte træk",
+      "faktaHjelp": "Korte fakta om gården. En linje uden værdi vises ikke.",
+      "nokkel": "Navn",
+      "verdi": "Værdi",
+      "slett": "Slet {navn}",
+      "nytt": "ny oplysning",
+      "leggTil": "Tilføj fakta",
+      "eget": "Eget"
+    },
+    "besok": {
+      "stedene": "Stederne",
+      "nyttSted": "Nyt sted",
+      "fjern": "Fjern",
+      "fjernTittel": "Fjern stedet?",
+      "fjernTekst": "«{navn}» fjernes fra åbningstiderne, når du gemmer.",
+      "navn": "Navn",
+      "navnPlass": "Boden ved porten",
+      "kortTekst": "Kort tekst",
+      "dager": "Dage",
+      "apner": "Åbner kl.",
+      "stenger": "Lukker kl.",
+      "sesongFra": "Sæsonen fra",
+      "sesongTil": "til",
+      "hvertAar": "Gentages hvert år",
+      "leggTil": "Tilføj sted",
+      "adressen": "Adressen",
+      "omrade": "Kun området ({sted})",
+      "omradeHjelp": "Haven er dit hjem. Adressen står i bekræftelsen, når nogen tilmelder sig.",
+      "hele": "Hele adressen",
+      "heleHjelp": "Adressen fra profilen. Passer, når du har en bod eller butik ved vejen.",
+      "avtale": "Efter aftale",
+      "avtaleHjelp": "Står under åbningstiderne."
+    },
+    "kontakt": {
+      "ingress": "Indledning",
+      "ingressHjelp": "Står over formularen. Sig, hvad folk kan spørge om.",
+      "emner": "Hvad det drejer sig om",
+      "emnerHjelp": "Kunderne vælger ét emne, før de skriver, så du med det samme ser, hvad det drejer sig om.",
+      "slettEmne": "Slet emnet {navn}",
+      "nyttEmne": "Nyt emne",
+      "nyttEmnePlass": "Eget emne, som Begravelse",
+      "leggTil": "Tilføj",
+      "finnes": "«{navn}» står der allerede.",
+      "visEpost": "Vis din e-mailadresse",
+      "visEpostHjelp": "Kunderne skriver gennem formularen, og svaret går til {epost}. Slå til for også at vise adressen.",
+      "manglerEpost": "Du har ikke lagt en e-mail ind i profilen.",
+      "visTelefon": "Vis telefon",
+      "visTelefonHjelp": "For dem, der hellere vil ringe: {telefon}.",
+      "manglerTelefon": "Du har ikke lagt et telefonnummer ind i profilen.",
+      "endreProfil": "Ændr e-mail og telefon i profilen",
+      "svartid": "Hvor hurtigt du svarer",
+      "svartider": {
+        "dag": "Inden for en dag",
+        "to": "Inden for to dage",
+        "uke": "Inden for en uge"
+      },
+      "svartidHjelp": "Står under formularen: «Svarer normalt {svartid}»."
+    },
+    "sporsmal": {
+      "auto": "Laves af siden",
+      "autoHjelp": "Svarene opdaterer sig selv, når du ændrer et drop, åbningstiderne eller profilen.",
+      "autosporsmal": {
+        "sender": {
+          "sp": "Sender {merke} planter i hele landet?",
+          "kilde": "Svaret kommer fra dine drops og fragten."
+        },
+        "dropp": {
+          "sp": "Hvornår kommer plugplanterne?",
+          "kilde": "Svaret kommer fra fristen og forsendelsen i droppet."
+        },
+        "besok": {
+          "sp": "Hvornår kan jeg komme på besøg?",
+          "kilde": "Svaret kommer fra Besøg gården."
+        },
+        "selger": {
+          "sp": "Hvem er sælgeren, når jeg bestiller?",
+          "kilde": "Svaret kommer fra oplysningerne om sælgeren i profilen."
+        }
+      },
+      "egne": "Dine egne",
+      "sp": "Spørgsmål",
+      "svar": "Svar",
+      "opp": "Flyt spørgsmålet op",
+      "ned": "Flyt spørgsmålet ned",
+      "slett": "Slet spørgsmålet",
+      "slettTittel": "Slet spørgsmålet?",
+      "slettTekst": "Spørgsmålet og svaret fjernes fra siden, når du gemmer.",
+      "slettJa": "Slet",
+      "leggTil": "Tilføj spørgsmål"
+    },
+    "les": {
+      "dropp": "Udfyldes af dine drops. Det åbne drop står stort øverst.",
+      "frist": "Bestil senest {dato} · sendes {sendes}",
+      "sendes": "Sendes {sendes}",
+      "ingenDropp": "Du har ingen drops endnu.",
+      "tilDroppene": "Gå til dine drops",
+      "omtaler": "Anmeldelserne kommer fra dine kunder. Du kan svare på dem, men ikke ændre eller skjule dem. Det er derfor, kunderne stoler på dem.",
+      "omtalerHjelp": "Delen kan flyttes, men ikke slås fra. Den vises ikke, før du har fået den første anmeldelse.",
+      "folg": "Del linket, eller stil QR-koden på bordet, når du sælger på markedet. Den står nederst på din side.",
+      "folgHjelp": "Delen står altid nederst og ser ens ud hos alle avlere.",
+      "foretak": "Virksomhed",
+      "orgnr": "CVR-nr.",
+      "sted": "By",
+      "epost": "E-mail",
+      "mangler": "Ikke udfyldt",
+      "selger": "Udfyldes under Profil. Kunderne handler hos dig, ikke hos Blomsterkollektivet. Derfor står oplysningerne altid på siden.",
+      "endreProfil": "Ændr under Profil"
+    },
+    "pro": {
+      "gratis": "Du har Gratis.",
+      "seHva": "Se, hvad Pro giver",
+      "har": "Du har {niva, select, premium {Premium} other {Pro}}.",
+      "harProve": "Du har Pro, gratis til {dato}.",
+      "fikkProve": "Du har Pro, gratis til {dato}. Efter prøveperioden har du Gratis igen, hvis du ikke vælger Pro. Intet fornyes af sig selv.",
+      "egneFarger": "Egne farver",
+      "tittel": "Opgradér til Pro",
+      "erMed": "«{hva}» er med i Pro.",
+      "generelt": "Med Pro får du mere ud af siden og dine drops.",
+      "liste": {
+        "farger": "Dine egne farver på siden",
+        "deler": "Delene, der er mærket Pro",
+        "eposter": "Egne e-mails til dine følgere",
+        "statistikk": "Hvem der besøger siden, og hvad der sælger",
+        "andel": "3 % pr. drop i stedet for 200 kr og 4 %"
+      },
+      "pris": "1 490 kr om året.",
+      "prisProve": "Første sæson er gratis. Efter prøveperioden har du Gratis igen, hvis du ikke vælger Pro. Intet fornyes af sig selv.",
+      "prov": "Prøv Pro gratis sæsonen ud",
+      "starter": "Starter …",
+      "tilAbonnement": "Gå til abonnementet",
+      "ikkeNa": "Ikke nu",
+      "provetidUte": "Din prøveperiode udløb {dato}.",
+      "seAlt": "Se alt, der er med i Gratis og Pro"
+    }
+  },
+  "abonnement": {
+    "meta": "Abonnement",
+    "tittel": "Dit abonnement",
+    "status": {
+      "gratis": "Du har Gratis.",
+      "har": "Du har {niva}.",
+      "til": "Det gælder til og med {dato}.",
+      "prover": "Du prøver Pro gratis til og med {dato}.",
+      "over": "{niva} er udløbet, så du har Gratis igen. Det, du har lavet, er gemt og kommer tilbage med Pro.",
+      "etterProven": "Efter prøveperioden har du Gratis igen, medmindre du vælger Pro. Intet fornyes af sig selv."
+    },
+    "naa": {
+      "tittel": "Det, du betaler nu",
+      "dropp": "Drop",
+      "droppAvgift": "{avgift} kr når droppet godkendes, og {andel} % af plantesalget",
+      "droppAndel": "{andel} % af plantesalget",
+      "pamelding": "Kurser og arrangementer med tilmelding",
+      "betaling": "Kurser og arrangementer med betaling",
+      "plass": "{andel} % per plads",
+      "gratis": "0 kr",
+      "vipps": "Pengene går direkte til din Vipps, og det, Vipps tager per betaling, kommer oveni."
+    },
+    "prove": {
+      "tittel": "Prøv Pro gratis sæsonen ud",
+      "tekst": "Du får Pro til og med {dato}, med egne farver og delene markeret Pro, og 3 % per drop i stedet for 200 kr og 4 %. Det koster ingenting. Når prøveperioden er slut, har du Gratis igen, og det, du har lavet, bliver gemt.",
+      "knapp": "Prøv Pro gratis",
+      "starter": "Starter …",
+      "enGang": "Prøveperioden kan kun bruges én gang."
+    },
+    "med": {
+      "tittel": "Det er med",
+      "harDu": "Med",
+      "iNiva": "Med i {niva}",
+      "kommer": "Kommer",
+      "egne_farger": "Dine egne farver på siden",
+      "pro_deler": "Delene af siden, der er markeret Pro",
+      "egne_eposter": "Egne e-mails til dine følgere",
+      "statistikk": "Hvem der besøger siden, og hvad der sælger",
+      "widget_uten_merke": "Din side på din egen hjemmeside, uden «Gennem Blomsterkollektivet»",
+      "api": "API, så dine egne systemer kan hente og lægge ind",
+      "mcp": "Tal med din egen AI-assistent om siden, droppene og kurserne"
+    },
+    "nivaer": {
+      "tittel": "Niveauerne",
+      "iAaret": "om året",
+      "duHar": "Du har denne",
+      "forsteSesong": "Første sæson gratis",
+      "gratis": {
+        "navn": "Gratis",
+        "pris": "0 kr",
+        "punkter": {
+          "1": "Din side, med farveforslag, skrift og opsætning",
+          "2": "Følgere og de e-mails, der sendes af sig selv",
+          "3": "Kalender, åbningstider og «Kontakt»",
+          "4": "Anmeldelser og forespørgsler fra kunder"
+        }
+      },
+      "pro": {
+        "navn": "Pro",
+        "pris": "1 490 kr",
+        "punkter": {
+          "1": "Alt i Gratis",
+          "2": "Dine egne farver, og delene markeret Pro",
+          "3": "Egne e-mails til dine følgere",
+          "4": "Hvem der besøger siden, og hvad der sælger",
+          "5": "3 % per drop, uden de 200 kr"
+        }
+      },
+      "premium": {
+        "navn": "Premium",
+        "pris": "3 490 kr",
+        "punkter": {
+          "1": "Alt i Pro",
+          "2": "Tal med din egen AI-assistent om siden, droppene og kurserne",
+          "3": "API, så dine egne systemer kan hente og lægge ind",
+          "4": "2 % per drop, den laveste andel"
+        }
+      }
+    },
+    "oppgrader": {
+      "tittel": "Vil du have Pro eller Premium?",
+      "tekst": "Betaling for abonnement kommer. Indtil da sætter vi niveauet for dig: skriv til os, så ordner vi det.",
+      "lenke": "Kontakt os",
+      "emne": "Abonnement for {merke}"
+    },
+    "salg": {
+      "tittel": "Per salg",
+      "dropp": "Drop",
+      "pamelding": "Kurser og arrangementer med tilmelding",
+      "betaling": "Kurser og arrangementer med betaling",
+      "utenom": "Det, du sælger udenom, på markedet eller til butikker",
+      "droppGratis": "{avgift} kr og {andel} %",
+      "prosent": "{andel} %",
+      "perPlass": "{andel} % per plads",
+      "null": "0 kr",
+      "kommer": "Kommer",
+      "eksempel": "Et kursus til 650 kr med otte pladser giver {gratis} kr til os med Gratis, {pro} kr med Pro og {premium} kr med Premium."
+    }
+  },
+  "innebygd": {
+    "tittel": "Indlejr på din egen hjemmeside",
+    "ingress": "Har du en egen hjemmeside, kan du vise droppet, det, der sker, og et felt til at følge dig der. Kopiér koden, og indsæt den der, hvor hjemmesiden tager imod egen kode (HTML). »Bestil« og tilmeldingen åbner hos os i en ny fane, så kassen og betalingen virker.",
+    "hvor": "I Wix hedder det »Indlejr kode«, i Squarespace en kodeblok og i WordPress blokken »Tilpasset HTML«. Ikke alle deres abonnementer tager imod egen kode.",
+    "utseende": "Widgetterne har farverne og skrifttypen fra <lenke>din side</lenke> og følger med, når du ændrer dem. De sporer ingen og sætter ingen cookies.",
+    "merke": "Nederst står en lille linje, »Gennem Blomsterkollektivet«. Med <lenke>Pro</lenke> forsvinder den, og du kan bruge dine egne farver.",
+    "merkePro": "Du har Pro, så linjen »Gennem Blomsterkollektivet« vises ikke.",
+    "widget": {
+      "dropp": {
+        "navn": "Det åbne drop",
+        "tekst": "Kortet med sorterne, sidste frist og »Bestil«. Er intet drop åbent, står de kommende."
+      },
+      "skjer": {
+        "navn": "Det, der sker",
+        "tekst": "Kurser, åben have, marked og dine drops, med »Føj til kalenderen«. Det næste står først."
+      },
+      "folg": {
+        "navn": "Følg",
+        "tekst": "Feltet til e-mail og »Følg«. De, der følger dig, får samme velkomstmail og afmelding med ét klik som fra din side."
+      },
+      "omtaler": {
+        "navn": "Anmeldelserne",
+        "tekst": "Gennemsnittet og det, kunderne siger, med dine svar. Den viser alle anmeldelserne, som på din side."
+      }
+    },
+    "ramme": {
+      "dropp": "Drop fra {merke}",
+      "skjer": "Det, der sker hos {merke}",
+      "folg": "Følg {merke}",
+      "omtaler": "Anmeldelser af {merke}"
+    },
+    "kode": "Koden",
+    "kopier": "Kopiér koden",
+    "kopiert": "Kopieret",
+    "marker": "Markér og kopiér selv",
+    "forhand": "Sådan ser den ud",
+    "bredde": {
+      "navn": "Bredde",
+      "full": "Bred",
+      "mobil": "Mobil"
+    },
+    "kalender": {
+      "tittel": "Din kalender",
+      "tekst": "Kurser, åben have og fristerne i dine drops som en kalender. Kunderne kan abonnere på den fra din side, og du kan lægge den i din egen kalender eller på din hjemmeside. Den opdaterer sig selv.",
+      "adresse": "Adressen",
+      "kopier": "Kopiér adressen",
+      "abonner": "Abonnér i kalenderen",
+      "lastNed": "Download (.ics)",
+      "paSiden": "Se den på din side",
+      "google": "I Google Kalender: »Andre kalendere«, »Fra webadresse«, og indsæt adressen. Nye ting kommer med i løbet af nogle timer."
+    }
+  },
+  "api": {
+    "meta": "API-nøgler",
+    "tittel": "API-nøgler",
+    "ingress": "Med en nøgle kan dit regneark, egne systemer eller en AI-assistent læse og ændre ting på din konto, præcis som i admin. Hver nøgle får kun de adgange, du vælger. Alt, hvad nøglerne ændrer, står i loggen nederst.",
+    "beskrivelse": "Den, der sætter forbindelsen op, finder <lenke>beskrivelsen af API'et</lenke> her (OpenAPI).",
+    "las": {
+      "tittel": "API'et er med i Premium",
+      "tekst": "Med Premium kan du lave nøgler til dine egne systemer og til AI. Går du ned fra Premium, holder nøglerne op med at virke med det samme. De virker igen, når du har Premium.",
+      "lenke": "Se abonnementet"
+    },
+    "venter": {
+      "tittel": "Venter på dig",
+      "tekst": "Disse begivenheder blev lagt ind med en nøgle. De står på din side, men dine følgere får ikke e-mail om dem, før du siger ja.",
+      "send": "Send e-mail til følgerne",
+      "ok": "Markér som set",
+      "passert": "overstået, ingen e-mail",
+      "sendt": "E-mailen om «{tittel}» går til dine følgere.",
+      "ikkeSendt": "Begivenheden er overstået, så der blev ikke sendt nogen e-mail."
+    },
+    "skjema": {
+      "tittel": "Lav en nøgle",
+      "navn": "Navn på nøglen",
+      "navnEksempel": "For eksempel «Regnearket» eller «Claude»",
+      "tilganger": "Hvad skal nøglen kunne gøre?",
+      "lag": "Lav nøglen",
+      "lager": "Laver …",
+      "manglerNavn": "Giv nøglen et navn.",
+      "manglerTilgang": "Vælg mindst én adgang.",
+      "fullt": "Du har {maks} nøgler, der virker, og det er det højeste. Træk en tilbage, som du ikke bruger, for at lave en ny."
+    },
+    "grupper": {
+      "side": "Din side",
+      "hendelser": "Kurser og begivenheder",
+      "dropp": "Drop",
+      "foresporsler": "Forespørgsler",
+      "vurderinger": "Anmeldelser"
+    },
+    "tilganger": {
+      "side_les": "læse delene på siden",
+      "side_skriv": "ændre tekst, billeder og åbningstider",
+      "hendelser_les": "læse kurser og begivenheder, med antal tilmeldte",
+      "hendelser_skriv": "lægge ind og ændre begivenheder. E-mailen til følgerne venter på dig",
+      "dropp_les": "læse droppene og ansøgningerne",
+      "dropp_soknad": "lave en ansøgning om et drop, som vi godkender",
+      "foresporsler_les": "læse forespørgslerne, uden navn og kontaktoplysninger",
+      "ordre_les": "læse bestillingerne og paklisten",
+      "ordre_oppdater": "markere bestillinger som pakket eller sendt",
+      "vurderinger_les": "læse anmeldelser og tilbagemeldinger",
+      "vurderinger_svar": "svare på anmeldelser"
+    },
+    "ordre": {
+      "tittel": "Bestillinger og anmeldelser",
+      "advarsel": "Bestillingerne har navn, adresse og telefon på dine kunder. Giver du en nøgle ordre:les, kan tjenesten med nøglen se dem. Forbinder du en AI-tjeneste, er det din aftale med den, der gælder. Vælg den kun, når du har brug for den."
+    },
+    "vis": {
+      "tittel": "Her er nøglen.",
+      "tekst": "Kopiér den nu. Den vises kun denne ene gang, og vi gemmer den ikke. Mister du den, laver du en ny.",
+      "kopier": "Kopiér nøglen",
+      "kopiert": "Kopieret",
+      "ferdig": "Jeg har gemt den"
+    },
+    "liste": {
+      "tittel": "Dine nøgler",
+      "ingen": "Du har ingen nøgler endnu.",
+      "sistBrukt": "Sidst brugt {tid}",
+      "aldriBrukt": "Ikke brugt endnu",
+      "laget": "lavet {tid}",
+      "tilbakekalt": "Trukket tilbage {tid}",
+      "trekk": "Træk tilbage",
+      "sikker": "Nøglen holder op med at virke med det samme.",
+      "ja": "Ja, træk tilbage",
+      "avbryt": "Annullér"
+    },
+    "logg": {
+      "tittel": "Log",
+      "tom": "Intet er ændret med nøglerne endnu.",
+      "bakrommet": "Dig i admin",
+      "nokkel": "{kilde, select, mcp {AI-forbindelsen} other {Nøglen}} «{navn}»",
+      "flere": "Vis flere",
+      "hva": {
+        "side_endre": "Ændrede siden ({del})",
+        "hendelse_opprett": "Lagde en begivenhed ind",
+        "hendelse_endre": "Ændrede en begivenhed",
+        "hendelse_bekreft": "Bekræftede e-mailen om en begivenhed",
+        "droppsoknad_soknad": "Søgte om et drop",
+        "api_nokkel_lag_nokkel": "Lavede en nøgle",
+        "api_nokkel_trekk_tilbake": "Trak en nøgle tilbage",
+        "tilkobling_koble_til": "Forbandt AI",
+        "tilkobling_trekk_tilbake": "Fjernede AI-forbindelsen",
+        "ordre_les": "Læste bestillingerne",
+        "ordre_pakket": "Markerede en bestilling som pakket",
+        "ordre_sendt": "Markerede en bestilling som sendt"
+      }
+    },
+    "ki": "Vil du hellere bruge Claude eller ChatGPT uden nøgle? <lenke>Forbind AI</lenke>."
+  },
+  "ki": {
+    "meta": "Forbind AI",
+    "tittel": "Forbind AI",
+    "ingress": "Forbind Claude eller ChatGPT med din konto, så kan du bede AI'en lægge et kursus ind, skifte teksten om gården eller se forespørgslerne, med almindelige ord. AI'en får kun de adgange, du godkender, og det, der går ud til kunderne, venter på dig.",
+    "logg": "Alt, AI'en ændrer, står i <lenke>loggen under API-nøgler</lenke>.",
+    "las": {
+      "tittel": "Forbind AI er med i Premium",
+      "tekst": "Med Premium kan du forbinde Claude eller ChatGPT med din konto. Går du ned fra Premium, holder forbindelserne op med at virke med det samme.",
+      "lenke": "Se abonnementet"
+    },
+    "adresse": {
+      "tittel": "Adressen",
+      "tekst": "Indsæt denne adresse i Claude eller ChatGPT. Så logger du ind her og godkender, hvad AI'en må gøre.",
+      "kopier": "Kopiér adressen",
+      "kopiert": "Kopieret"
+    },
+    "slik": {
+      "tittel": "Sådan forbinder du",
+      "claude": "<b>Claude:</b> Indstillinger → Connectors → Tilføj egen connector. Kald den Blomsterkollektivet og indsæt adressen.",
+      "chatgpt": "<b>ChatGPT:</b> Indstillinger → Apps → Avancerede indstillinger → slå udviklertilstand til. Vælg så Opret app, indsæt adressen og vælg OAuth.",
+      "godkjenn": "Du kommer hertil for at logge ind og vælge adgangene. Bagefter kan du skrive til AI'en som normalt."
+    },
+    "liste": {
+      "tittel": "Forbundet",
+      "ingen": "Ingen AI er forbundet endnu.",
+      "svarTil": "via {vert}",
+      "koblet": "Forbundet {tid}",
+      "sistBrukt": "sidst brugt {tid}",
+      "aldriBrukt": "ikke brugt endnu",
+      "trekk": "Afbryd forbindelsen",
+      "sikker": "AI'en mister adgangen med det samme.",
+      "ja": "Ja, afbryd",
+      "avbryt": "Annullér",
+      "frakoblet": "{navn} er ikke længere forbundet."
+    },
+    "grupper": {
+      "side": "Din side",
+      "hendelser": "Kurser og arrangementer",
+      "dropp": "Drops",
+      "foresporsler": "Forespørgsler",
+      "ordre": "Bestillinger",
+      "vurderinger": "Anmeldelser"
+    },
+    "samtykke": {
+      "meta": "Godkend forbindelsen",
+      "tittel": "{navn} vil forbinde sig med din konto",
+      "navnOppgitt": "Navnet er det, appen siger om sig selv. Tjek adressen nedenfor.",
+      "dokument": "Appen er beskrevet af {vert}.",
+      "svarTil": "Svaret sendes til <b>{vert}</b>. Kender du ikke adressen, eller startede du ikke forbindelsen selv, så afvis.",
+      "lokal": "Svaret går til et program på denne computer. Godkend kun, hvis du selv lige har startet forbindelsen.",
+      "tilganger": "Det her må {navn} gøre",
+      "velgMinst": "Vælg mindst én adgang, eller afvis.",
+      "person": {
+        "tittel": "Personoplysninger om dine kunder",
+        "advarsel": "Med denne får {navn} adgang til navn, adresse og telefon på dine kunder. AI-tjenesten har sine egne vilkår, og aftalen med den er din. Sæt kun kryds, hvis du har brug for det."
+      },
+      "loggen": "Alt, AI'en ændrer, står i loggen, og du kan afbryde forbindelsen, når du vil, under Forbind AI.",
+      "godkjenn": "Godkend",
+      "avvis": "Afvis",
+      "sender": "Sender dig tilbage …",
+      "tilKi": "Til Forbind AI",
+      "utlopt": {
+        "tittel": "Anmodningen er udløbet",
+        "tekst": "Den er brugt eller for gammel. Start forbindelsen igen fra Claude eller ChatGPT."
+      },
+      "premium": {
+        "tittel": "Forbind AI er med i Premium",
+        "tekst": "Du kan afvise nu og forbinde, når du har Premium.",
+        "lenke": "Se abonnementet"
+      }
+    }
+  },
+  "vurderinger": {
+    "meta": "Anmeldelser",
+    "tittel": "Anmeldelser",
+    "ingress": "Det, kunderne siger om dig, sorterne, kurserne og arrangementerne. Kunder, der har betalt, får en e-mail efter købet, og kun de kan skrive en bedømmelse. Anmeldelser er med for alle avlere, uden Pro.",
+    "oversikt": "Oversigt",
+    "avFem": "ud af 5",
+    "stjerner": "{antall} ud af 5 stjerner",
+    "snittlinje": "Fra {antall, plural, one {# anmeldelse} other {# anmeldelser}}. Gennemsnittet står på din side.",
+    "ingenOmtaler": "Ingen anmeldelser endnu. Gennemsnittet kommer på din side med den første.",
+    "fordeling": "Fordelingen",
+    "fordelingRad": "anmeldelser med {stjerner} stjerner",
+    "nyePrivat": "<b>{antall, plural, =0 {Ingen nye tilbagemeldinger} one {# ny tilbagemelding} other {# nye tilbagemeldinger}}</b> kun til dig. De vises ikke på siden.",
+    "lesDem": "Læs dem",
+    "regel": "<b>Du kan ikke skjule eller slette anmeldelser.</b> Så kan kunderne stole på, at de ser alt, også det, der ikke gik så godt. Svar hellere under anmeldelsen, så ser de din side af sagen. Bryder en anmeldelse reglerne, så anmeld den til os.",
+    "ingen": "Ingen har bedømt et køb hos dig endnu. Kunder, der har betalt, får en e-mail fem dage efter, at pakken er sendt, og igen når sorterne blomstrer.",
+    "vis": "Vis",
+    "slag": {
+      "alle": "Alle",
+      "omtale": "Anmeldelser",
+      "privat": "Kun til dig",
+      "usvart": "Uden svar"
+    },
+    "gjelder": "Gælder",
+    "tag": {
+      "alle": "Alt",
+      "sort": "Sorter",
+      "bonde": "Avleren",
+      "kurs": "Kurser",
+      "hendelse": "Arrangementer"
+    },
+    "antall": "Viser {vist} af {alle}",
+    "ny": "Ny",
+    "bareDu": "Kun du ser denne",
+    "lapp": {
+      "bonde": "Avleren",
+      "bondeAspekter": "Avleren: {aspekter}",
+      "sort": "Sort: {navn}",
+      "kurs": "Kursus: {navn}",
+      "hendelse": "Arrangement: {navn}"
+    },
+    "aspekt": {
+      "pakking": "pakning",
+      "levering": "levering",
+      "svar": "svar"
+    },
+    "kilde": {
+      "ordre": "Købte i droppet {navn}",
+      "pamelding": "Var på {navn}"
+    },
+    "fram": {
+      "tittel": "Kom sorterne godt frem?",
+      "fin": "ja, fin",
+      "medtatt": "lidt medtaget",
+      "nei": "nej"
+    },
+    "bildeAlt": "Billede {nr} fra {navn}",
+    "kobling": {
+      "privat": "Sendt sammen med anmeldelsen fra {navn}.",
+      "omtale": "{navn} sendte også en besked kun til dig."
+    },
+    "seOmtalen": "Se anmeldelsen",
+    "seMeldingen": "Se beskeden",
+    "svarFra": "Svar fra {navn}",
+    "endret": "ændret",
+    "duSvarte": "Du svarede på e-mail",
+    "svarEpost": "Svar på e-mail",
+    "endreSvar": "Ændr svaret",
+    "svar": "Svar",
+    "meld": "Anmeld til os",
+    "meldt": "<b>Anmeldt til os {dato}.</b> Anmeldelsen står på siden, til vi har set på den. Du hører fra os inden for to hverdage.",
+    "meldtBeholdt": "Vi har set på anmeldelsen. Den bryder ikke reglerne og står på siden.",
+    "svarTil": "Svar til {navn}",
+    "endreSvaretDitt": "Ændr dit svar",
+    "svaretDitt": "Dit svar",
+    "hjelpPrivat": "Svaret går til {navn} på e-mail, gennem os. Kunden ser ikke din adresse, og du ser ikke kundens. Det vises ikke på siden.",
+    "hjelpOffentlig": "Svaret står under anmeldelsen med dit navn. Du kan svare én gang og ændre svaret senere. {navn} får en e-mail om svaret.",
+    "sendSvaret": "Send svaret",
+    "lagreSvaret": "Gem svaret",
+    "publiser": "Udgiv svaret",
+    "avbryt": "Annuller",
+    "meldTittel": "Hvad bryder reglerne?",
+    "grunn": {
+      "personlig": "Personoplysninger",
+      "hets": "Chikane eller grimt sprog",
+      "ikkekjop": "Handler ikke om købet",
+      "annet": "Noget andet"
+    },
+    "grunnHjelp": {
+      "personlig": "Fulde navn, adresse, telefon eller andet, der udpeger nogen",
+      "ikkekjop": "For eksempel en anden avler, eller noget, der skete et andet sted"
+    },
+    "merTekst": "Fortæl os mere",
+    "valgfritt": "Valgfrit",
+    "meldHjelp": "Uenig i anmeldelsen? Det er ikke grund nok til at anmelde den. Svar hellere under, så kunderne ser din side af sagen. Anmeldelsen står på siden, mens vi ser på den.",
+    "sendMeld": "Send til Blomsterkollektivet",
+    "skrivNoe": "Skriv noget, før du sender.",
+    "velgGrunn": "Vælg, hvad der bryder reglerne.",
+    "beskjed": {
+      "svarSendt": "Svaret er sendt til {navn} på e-mail",
+      "svarEndret": "Svaret er ændret på siden",
+      "svarUte": "Svaret er ude på siden",
+      "meldt": "Tak. Vi ser på anmeldelsen og svarer dig inden for to hverdage"
+    },
+    "tom": "Ingen bedømmelser passer.",
+    "visAlle": "Vis alle"
+  },
+  "innboks": {
+    "tittel": "Indbakke",
+    "uleste": "{antall, plural, one {# samtale med nye beskeder} other {# samtaler med nye beskeder}}",
+    "filter": "Vis",
+    "filtre": {
+      "alle": "Alle",
+      "uleste": "Ulæste",
+      "ordre": "Bestillinger",
+      "foresporsel": "Forespørgsler",
+      "pamelding": "Tilmeldinger",
+      "kontakt": "Spørgsmål",
+      "vurdering": "Anmeldelser"
+    },
+    "sok": "Søg i samtalerne",
+    "sokKnapp": "Søg",
+    "gikkIkke": "Indbakken kunne ikke hentes lige nu. Prøv igen om lidt.",
+    "velg": "Vælg en samtale på listen.",
+    "tilbake": "Til indbakken",
+    "godta": "Accepter",
+    "avsla": "Afslå",
+    "avslaHjelp": "Afslår du, får kunden en e-mail om, at du ikke kan tage opgaven.",
+    "lukk": "Luk samtalen",
+    "apne": "Åbn samtalen igen"
+  }
+}

@@ -3,17 +3,17 @@ import { trygg } from "@lib/bk/innlogging"
 import { loggInn, loggInnMedGoogle } from "@lib/bk/konto"
 import { Felt, Skjema } from "@modules/bk/konto/skjema"
 import { Metadata } from "next"
+import { getTranslations } from "next-intl/server"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 
-export const metadata: Metadata = { title: "Logg inn" }
-
-const MELDINGER: Record<string, string> = {
-  passord: "Passordet er endret. Logg inn med det nye.",
-  google: "Innloggingen med Google gikk ikke. Prøv igjen, eller logg inn med e-post og passord.",
-  finnes:
-    "Det finnes allerede en konto med e-postadressen du bruker hos Google. Logg inn med e-post og passord i stedet.",
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("konto")
+  return { title: t("loggInn.tittel") }
 }
+
+const MELDINGER = ["passord", "google", "finnes"] as const
+const erMelding = (m: string | undefined): m is (typeof MELDINGER)[number] => MELDINGER.includes(m as never)
 
 export default async function LoggInn(props: { searchParams: Promise<{ neste?: string; melding?: string }> }) {
   const { neste, melding } = await props.searchParams
@@ -21,32 +21,33 @@ export default async function LoggInn(props: { searchParams: Promise<{ neste?: s
   if (kunde) {
     redirect(trygg(neste))
   }
+  const t = await getTranslations("konto")
   const videre = neste ? `?neste=${encodeURIComponent(neste)}` : ""
 
   return (
     <div className="konto-smal">
-      <h1>Logg inn</h1>
-      {melding && MELDINGER[melding] && (
+      <h1>{t("loggInn.tittel")}</h1>
+      {erMelding(melding) && (
         <p className="konto-ok" role="status">
-          {MELDINGER[melding]}
+          {t(`loggInn.melding.${melding}`)}
         </p>
       )}
-      <Skjema handling={loggInn} knapp="Logg inn">
+      <Skjema handling={loggInn} knapp={t("loggInn.knapp")}>
         <input type="hidden" name="neste" value={neste ?? ""} />
-        <Felt tittel="E-postadresse" name="epost" type="email" autoComplete="email" required />
-        <Felt tittel="Passord" name="passord" type="password" autoComplete="current-password" required />
+        <Felt tittel={t("felt.epost")} name="epost" type="email" autoComplete="email" required />
+        <Felt tittel={t("felt.passord")} name="passord" type="password" autoComplete="current-password" required />
       </Skjema>
       {google && (
-        <Skjema handling={loggInnMedGoogle} knapp="Fortsett med Google" kontur>
+        <Skjema handling={loggInnMedGoogle} knapp={t("loggInn.google")} kontur>
           <input type="hidden" name="neste" value={neste ?? ""} />
         </Skjema>
       )}
       <p className="konto-lenker">
         <Link className="lenke" href={`/ny-konto${videre}`}>
-          Lag ny konto
+          {t("loggInn.nyKonto")}
         </Link>
         <Link className="lenke" href="/glemt-passord">
-          Glemt passordet?
+          {t("loggInn.glemt")}
         </Link>
       </p>
     </div>

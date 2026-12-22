@@ -1,0 +1,146 @@
+{
+  "meta": "Review your purchase",
+  "fantIkke": {
+    "tittel": "Link not found",
+    "tekst": "The link doesn't match. Use the link in the email from us. It only works for the purchase the email is about."
+  },
+  "utlopt": "The link is too old. It can be used for 60 days after the email arrived.",
+  "lest": "The time to make changes has passed. This is what you sent.",
+  "pakke": {
+    "tittel": "Did the plugs arrive in good shape?",
+    "ingress": "The parcel from the drop {dropp} was sent a few days ago. How was the packing, and how did the plugs look when you opened the box?",
+    "neste": "When the varieties bloom, we will ask how they turned out."
+  },
+  "blomstring": {
+    "tittel": "How did the varieties turn out?",
+    "ingress": "The varieties you bought in the drop {dropp} should be in bloom by now. Tell us how each of them turned out. If one wasn't planted out, you can skip it."
+  },
+  "ekte": "Only customers who have paid get a link here, and it only works for your purchase. That is why your review says <b>“{kilde}”</b>.",
+  "kilde": {
+    "ordre": "Bought in the drop {navn}",
+    "pamelding": "Attended {navn}"
+  },
+  "navnlinje": "Your reviews are shown with your first name and place: <b>{navn}</b>. We never show your surname or email address.",
+  "endreNavn": "Change",
+  "fornavn": "First name",
+  "sted": "Place",
+  "bruk": "Use",
+  "lapp": {
+    "bonde": "The grower",
+    "sort": "Variety",
+    "kurs": "Course",
+    "hendelse": "Event"
+  },
+  "blomstrer": "Blooms {fra}–{til}",
+  "hopp": "Skip",
+  "taMed": "Include after all",
+  "hoppet": "You are skipping this variety. It won't be included.",
+  "sporsmal": {
+    "bonde": "How was it buying from {navn}?",
+    "sort": "How happy are you with the variety?",
+    "kurs": "How happy are you with the course?",
+    "hendelse": "How happy are you?"
+  },
+  "plass": {
+    "bonde": "How was the packing, and did the parcel arrive when it should?",
+    "sort": "How did it grow? How tall did it get, and how long did it bloom?",
+    "kurs": "What did you learn, and how was it?",
+    "hendelse": "How was it?"
+  },
+  "ord": {
+    "1": "Poor",
+    "2": "Not so good",
+    "3": "OK",
+    "4": "Good",
+    "5": "Very good"
+  },
+  "stjerneValg": "{antall} of 5, {ord}",
+  "stjerner": "{antall} of 5 stars",
+  "velgStjerner": "Choose 1 to 5 stars.",
+  "aspekter": {
+    "tittel": "What is it about?",
+    "hjelp": "Choose what fits. It is shown with the review.",
+    "pakking": "Packing",
+    "levering": "Delivery",
+    "svar": "Replies"
+  },
+  "syn": {
+    "tittel": "Who should see it?",
+    "side": "Share on the page",
+    "sideHjelp": "A review anyone can read",
+    "bonde": "Only to the grower",
+    "bondeHjelp": "Only {navn} sees it",
+    "begge": "Both",
+    "beggeHjelp": "A review, and a separate message to {navn}"
+  },
+  "omtale": "Your review",
+  "omtaleHjelp": "Shown on the page",
+  "privat": "Message to {navn}",
+  "privatHjelp": "Only the grower sees it",
+  "privatPlass": "Something you want {navn} to know that doesn't need to be on the page.",
+  "bilder": {
+    "knapp": "Add photos",
+    "hjelp": "Optional, up to 6.",
+    "offentlig": "The photos are shown with the review, on the grower's page and with the variety. By adding them, you allow us to show them there.",
+    "privat": "The photos only go to {navn}.",
+    "liste": "The photos you have added",
+    "fjern": "Remove photo {nr}",
+    "laster": "Uploading …",
+    "feilType": "Use a JPEG, PNG or WebP image.",
+    "forStort": "The image is larger than 8 MB.",
+    "mislyktes": "The photo wasn't uploaded. Try again."
+  },
+  "slikVises": "How the review will look on the page",
+  "tomTekst": "Your text goes here.",
+  "bareBondenSer": "Only {navn} sees this. It is not shown on the page.",
+  "fram": {
+    "lapp": "The varieties",
+    "tittel": "Did they arrive in good shape?",
+    "hjelp": "The answer only goes to {navn}, so the grower can pack better next time. We will ask how the varieties turned out when they bloom.",
+    "fin": "Yes, fine",
+    "medtatt": "A bit battered",
+    "nei": "No",
+    "galt": "What was wrong?",
+    "valgfritt": "Optional",
+    "galtPlass": "For example: broken tip, dry soil"
+  },
+  "send": "Send",
+  "lagre": "Save changes",
+  "sender": "Sending …",
+  "endreFrist": "You can change what you send for 14 days.",
+  "feil": {
+    "mangler1": "Choose stars for {navn}.",
+    "mangler": "Choose stars for {antall} of the cards.",
+    "alleHoppet": "You have skipped all the varieties. Include at least one, or close the page.",
+    "manglerNavn": "Write your first name.",
+    "venter": "Wait until the photos have uploaded.",
+    "gikkIkke": "Something went wrong. Try again in a moment.",
+    "ikkeInnlogget": "You are no longer logged in. Log in and try again."
+  },
+  "kvitt": {
+    "tittel": "Thank you, {navn}",
+    "ute": "{antall, plural, one {Your review is} other {Your # reviews are}} now on {merke}'s page, with the name {navn}.",
+    "bareBonden": "What you wrote only went to {navn}. Nothing has been posted on the page.",
+    "offentligTittel": "On {merke}'s page now",
+    "offentligHjelp": "Anyone can read this. {navn} can reply below, but can't hide or change what you wrote.",
+    "privatTittel": "Only {navn} sees this",
+    "privatHjelp": "It is not shown on the page. If {navn} replies, you get the reply by email. The grower doesn't see your address.",
+    "ingenTekst": "No text, just the stars.",
+    "antallBilder": "{antall, plural, one {# photo} other {# photos}}",
+    "framTittel": "Did the varieties arrive in good shape?",
+    "hoppetOver": "Skipped: {navn}.",
+    "regel": "<b>Change:</b> You can do so until {frist}, with the link in the email. After that it stays as it is.",
+    "endre": "Change",
+    "tilSiden": "To {merke}'s page",
+    "fjernet": "Removed by Blomsterkollektivet because it breaks the rules for reviews: {grunn}",
+    "svarFra": "Reply from {navn}"
+  },
+  "av": {
+    "meta": "Unsubscribe from review emails",
+    "tittel": "Unsubscribe from review emails",
+    "tekst": "You won't get any more emails asking you to review a purchase. This applies to the email address used for the purchase, for all purchases.",
+    "knapp": "Unsubscribe",
+    "ferdig": "You are unsubscribed. You won't get any more emails like this.",
+    "fantIkke": "The link doesn't match. Use the link in the email from us."
+  }
+}

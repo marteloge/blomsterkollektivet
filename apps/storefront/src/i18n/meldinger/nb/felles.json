@@ -1,0 +1,33 @@
+{
+  "omOss": "Om oss",
+  "sprakvelger": "Språk",
+  "meta": {
+    "tittel": "Blomsterkollektivet — planter og blomster fra blomsterbønder",
+    "beskrivelse": "En felles nettbutikk der blomsterbønder selger pluggplanter og blomster til hager i hele Norge."
+  },
+  "hode": {
+    "pluggplanter": "Pluggplanter",
+    "dropp": "Dropp",
+    "planter": "Planter",
+    "minSide": "Min side",
+    "bonder": "Bønder"
+  },
+  "kommer": {
+    "plugg": {
+      "navn": "Pluggplanter",
+      "tekst": "Unge planter med egen rotklump, klare til å plantes ut. Du bestiller i et dropp og får dem i posten."
+    },
+    "snitt": {
+      "navn": "Snittblomster",
+      "tekst": "Blomster i sesong, dyrket av bonden som selger dem."
+    },
+    "selvplukk": {
+      "navn": "Selvplukk",
+      "tekst": "Plukk buketten selv ute på åkeren. Bonden legger ut tidene, og du melder deg på."
+    },
+    "kurs": {
+      "navn": "Kurs",
+      "tekst": "Lær av dem som dyrker blomstene."
+    }
+  }
+}

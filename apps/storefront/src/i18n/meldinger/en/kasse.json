@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "tittel": "Order: {dropp}",
+    "kvittering": "Receipt for order {nummer}"
+  },
+  "tilbake": "Back to {dropp}",
+  "tittel": "Order",
+  "ingress": "You're ordering from <b>{merke}</b>. Everything on your tray ships together: {sendes}.",
+  "stengt": "The drop can't be ordered right now. Your tray will be kept.",
+  "levering": {
+    "tittel": "Who are the plugs for?",
+    "under": "The grower uses the address and phone number to ship the package. The receipt goes to the e-mail.",
+    "epost": "E-mail",
+    "epostInnlogget": "The receipt goes to the e-mail on your account.",
+    "fornavn": "First name",
+    "etternavn": "Last name",
+    "adresse": "Address",
+    "postnummer": "Postcode",
+    "poststed": "Town",
+    "telefon": "Phone",
+    "telefonHjelp": "Optional. The grower and the carrier may use it about the parcel.",
+    "melding": "Message to the grower",
+    "meldingHjelp": "Optional. The grower sees it on the order and the packing list.",
+    "land": "Country",
+    "norge": "Norway",
+    "landHjelp": "The drop only ships within Norway.",
+    "videre": "Continue",
+    "lagrer": "Saving …",
+    "ferdigTittel": "Ships to",
+    "endre": "Change"
+  },
+  "frakt": {
+    "tittel": "Shipping",
+    "navn": "By post from {merke}",
+    "under": "Ships: {sendes}. Everything in the drop in the same parcel."
+  },
+  "betaling": {
+    "tittel": "Payment",
+    "forst": "You'll see the total and the payment once your address is in.",
+    "ingen": "Payment isn't connected yet. You can't order until it is. Your tray will be kept.",
+    "ingenTittel": "Payment isn't connected yet.",
+    "ingenTekst": "You can't order until it is. Your tray will be kept.",
+    "manuell": {
+      "merke": "TEST",
+      "navn": "Test payment",
+      "om": "No money is taken. Only for trying out the shop."
+    },
+    "knapp": "Order and pay {sum}",
+    "knappTest": "Place a test order of {sum}",
+    "knappUten": "Order and pay",
+    "bestiller": "Placing the order …",
+    "enGang": "Pressing twice still makes only one order."
+  },
+  "vilkar": {
+    "tittel": "What you're agreeing to",
+    "tittelKvittering": "What you agreed to",
+    "selger": "You're buying from {merke}. Blomsterkollektivet is the marketplace.",
+    "sendes": "Ships: {sendes}. Everything in the drop comes in the same parcel.",
+    "pris": "Prices include VAT. Shipping is {frakt} for the whole order.",
+    "test": "This is a test order. No money is taken.",
+    "godta": "I have read the points above and accept them.",
+    "godtatt": "Accepted {tid}."
+  },
+  "brett": {
+    "tittel": "Your tray",
+    "fra": "{dropp} from {merke}",
+    "endre": "Change your tray",
+    "frakt": "Shipping",
+    "aBetale": "To pay",
+    "betalt": "Paid",
+    "sum": "Total",
+    "mva": "Of which VAT {belop}",
+    "rabatt": "Discount",
+    "pakke": "{antall, plural, one {# pack} other {# packs}} · {plugger, plural, one {# plug} other {# plugs}}"
+  },
+  "selger": {
+    "tittel": "Seller",
+    "foretak": "Business",
+    "orgnr": "Org. no.",
+    "sted": "Place",
+    "adresse": "Address",
+    "epost": "E-mail",
+    "plattform": "Blomsterkollektivet is the marketplace and takes the order on the grower's behalf.",
+    "plattformKvittering": "Blomsterkollektivet is the marketplace and took the order on the grower's behalf."
+  },
+  "kvittering": {
+    "takk": "Thank you, {navn}!",
+    "takkUtenNavn": "Thank you for your order!",
+    "mottatt": "{merke} has received your order. The receipt has been sent to {epost}.",
+    "mottattUtenEpost": "{merke} has received your order.",
+    "nummer": "Order <b>no. {nummer}</b>",
+    "lagtInn": "Placed <b>{dato}</b>",
+    "betaltMed": "Paid with <b>test payment</b>",
+    "test": "Test order. No money has been taken.",
+    "naTittel": "Now",
+    "naTekst": "{merke} has your order. The plugs are set aside for you.",
+    "sendesTekst": "The plugs are packed and shipped, all in the same parcel.",
+    "sporsmalTittel": "Questions?",
+    "sporsmalTekst": "Write to {merke} at {epost} and give the number {nummer}.",
+    "sporsmalUtenEpost": "Contact {merke} through the farm's page and give the number {nummer}.",
+    "sendesTil": "Ships to",
+    "seAlt": "See everything from {merke}"
+  },
+  "feil": {
+    "ingenBrett": "Couldn't find your tray. Go back to the drop and add the plugs again.",
+    "vilkar": "Tick the box to accept the points above.",
+    "ikkeKlar": "Save your name and address first.",
+    "betaling": "The payment couldn't be started. Please try again."
+  }
+}

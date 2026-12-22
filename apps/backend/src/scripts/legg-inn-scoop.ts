@@ -55,7 +55,7 @@ export default async function leggInnScoop({ container }: { container: MedusaCon
   const art: ArtInn = {
     handle: ART,
     latinsk_navn: "Scabiosa atropurpurea",
-    norsk_navn: "Sørgeskabiosa",
+    navn: "Sørgeskabiosa",
     andre_navn: ["skabiosa", "sweet scabious", "pincushion flower"],
     // Adressen er ordet folk bruker, /blomst/skabiosa. Foreslått av Claude 2026-12-19, ikke bestemt av Marte.
     slekt: { handle: "skabiosa", navn: "Skabiosa", latinsk_navn: "Scabiosa" },

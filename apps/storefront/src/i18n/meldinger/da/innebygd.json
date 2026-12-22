@@ -1,0 +1,48 @@
+{
+  "gjennom": "Gennem Blomsterkollektivet",
+  "bestill": "Bestil",
+  "sortene": "Sorterne i droppet",
+  "ingenDropp": "Ingen drops lige nu.",
+  "seSiden": "Se siden for {merke}",
+  "leggIKalenderen": "Føj til kalenderen",
+  "seAlt": "Se alt hos {merke} ({antall})",
+  "kalender": {
+    "navn": "{merke}",
+    "beskrivelse": "Kurser, åben have og drops fra {merke}. Fra Blomsterkollektivet.",
+    "meldPa": "Tilmeld dig: {url}",
+    "merOm": "Mere om dette: {url}",
+    "seDroppet": "Se droppet: {url}"
+  },
+  "folg": {
+    "tittel": "Følg {merke}",
+    "legend": "Få en e-mail, når",
+    "valg": {
+      "dropp": {
+        "tittel": "{navn} åbner et drop",
+        "tekst": "Plugplanter, du kan forudbestille"
+      },
+      "frist": {
+        "tittel": "Fristen nærmer sig",
+        "tekst": "Tre dage før det lukker"
+      },
+      "hendelser": {
+        "tittel": "{navn} lægger kurser og havedage ud",
+        "tekst": "Såkursus, selvpluk, åben have"
+      }
+    },
+    "epost": "Din e-mailadresse",
+    "plassholder": "navn@eksempel.dk",
+    "nyhetsbrev": "Send mig også nyhedsbrevet fra Blomsterkollektivet",
+    "folg": "Følg {merke}",
+    "samtykke": "Du kan afmelde dig i hver e-mail og vælge, hvad du får bagefter.",
+    "skrivEpost": "Skriv din e-mailadresse.",
+    "ugyldigEpost": "Det ligner ikke en e-mailadresse.",
+    "velgMinstEtt": "Vælg mindst én ting, du vil have e-mail om.",
+    "feilNa": "Det lykkedes ikke lige nu. Prøv igen om lidt.",
+    "folger": "Du følger {merke}",
+    "sendt": "Vi har sendt en velkomstmail til <b>{epost}</b>.",
+    "velgEtterpa": "Der kan du også vælge, hvad du får, eller afmelde dig.",
+    "panytt": "Forkert adresse? Skriv den igen"
+  },
+  "seOmtalene": "Se alle anmeldelserne af {merke}"
+}

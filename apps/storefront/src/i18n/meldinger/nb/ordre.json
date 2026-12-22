@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "bonde": "Bestillinger: {dropp}",
+    "konto": "Bestillingene dine",
+    "en": "Bestilling {nummer}"
+  },
+  "status": {
+    "betalt": "Betalt",
+    "pakket": "Pakket",
+    "sendt": "Sendt",
+    "refundert": "Refundert"
+  },
+  "bonde": {
+    "tilbake": "Alle droppene",
+    "tittel": "Bestillinger",
+    "ingress": "{antall, plural, =0 {Ingen bestillinger ennå} one {# bestilling} other {# bestillinger}} i {dropp}, fra de siste 13 månedene. Hver gang listen åpnes, står det i loggen, fordi den har navn, adresser og telefonnumre.",
+    "tall": "{betalt} betalt · {pakket} pakket · {sendt} sendt",
+    "skrivUt": "Skriv ut",
+    "csvBestillinger": "Bestillingene som CSV",
+    "csvPakkeliste": "Plukk- og pakkelisten som CSV",
+    "plukkliste": "Plukkliste",
+    "plukkUnder": "Hver sort med antall plugger. Pluggene i pakkene er regnet med.",
+    "sort": "Sort",
+    "totalt": "Totalt",
+    "igjen": "Igjen å pakke",
+    "pakkeliste": "Pakkeliste",
+    "pakkUnder": "Hver bestilling med det som skal i pakken, sortert på postnummer.",
+    "nummer": "Nr. {nummer}",
+    "bestilt": "Bestilt {dato}",
+    "plugger": "{antall, plural, one {# plugg} other {# plugger}}",
+    "melding": "Melding fra kunden",
+    "sum": "Sum {belop}",
+    "sporing": "Sporingsnummer {nummer}",
+    "sendtDato": "Sendt {dato}",
+    "pakket": "Merk som pakket",
+    "sendt": "Merk som sendt",
+    "sporingsnummer": "Sporingsnummer",
+    "sporingHjelp": "Valgfritt. Kunden får det i e-posten om at pakken er sendt.",
+    "sendAlle": "Send alle pakkede ({antall})",
+    "sendAlleSporsmal": "{antall, plural, one {# kunde} other {# kunder}} får e-post om at pakken er sendt, uten sporingsnummer. Vil du sende?",
+    "ja": "Ja, send",
+    "avbryt": "Avbryt",
+    "ingen": "Ingen har bestilt fra droppet ennå.",
+    "bestillinger": "Bestillinger"
+  },
+  "handling": {
+    "gikkIkke": "Det gikk ikke. Prøv en gang til.",
+    "pakket": "Nr. {nummer} er merket som pakket.",
+    "sendt": "Nr. {nummer} er sendt, og kunden har fått e-post.",
+    "alleSendt": "{antall, plural, =0 {Ingen bestillinger var pakket.} one {# bestilling er sendt.} other {# bestillinger er sendt.}}",
+    "noenFeilet": "{sendt} sendt. Disse gikk ikke: nr. {numre}."
+  },
+  "konto": {
+    "tittel": "Bestillinger",
+    "ingress": "Det du har bestilt i dropp, og hvor det er.",
+    "ingen": "Du har ikke bestilt noe ennå.",
+    "seDropp": "Se droppene",
+    "fra": "{dropp} fra {merke}",
+    "nummer": "Nr. {nummer}",
+    "bestilt": "Bestilt {dato}",
+    "sendes": "Sendes: {sendes}",
+    "sendt": "Sendt {dato}",
+    "sporing": "Sporingsnummer: {nummer}",
+    "se": "Se bestillingen",
+    "apne": "Se bestillingene",
+    "tilbake": "Alle bestillingene",
+    "plugger": "{antall, plural, one {# plugg} other {# plugger}}"
+  }
+}

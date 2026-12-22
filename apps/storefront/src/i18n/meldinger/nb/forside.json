@@ -1,0 +1,76 @@
+{
+  "topp": {
+    "tittel": "Planter og blomster fra blomsterbønder",
+    "tekst": "En felles nettbutikk der blomsterbønder selger pluggplanter og blomster til hager i hele Norge, store som små.",
+    "seDropp": "Se åpne dropp",
+    "hvaErPlugg": "Hva er en plugg?"
+  },
+  "plugg": {
+    "omrade": "Om pluggplanter",
+    "steg": {
+      "en": {
+        "alt": "Liten plugg med synlige røtter under jordklumpen",
+        "tittel": "En ung plante med egen rotklump",
+        "tekst": "Det er en plugg. Bonden har drevet den frem i brett."
+      },
+      "to": {
+        "alt": "Plugg med brede blader over en tegnet plantegrop",
+        "tittel": "Rett i jorda",
+        "tekst": "Du får den i posten og planter den ut når frosten er over."
+      },
+      "tre": {
+        "alt": "Grønn plugg omgitt av små tegnede blomster",
+        "tittel": "Blomstrer tidligere",
+        "tekst": "Planten har flere ukers forsprang på frø som sås ute."
+      }
+    },
+    "seKommende": "Se kommende dropp"
+  },
+  "dropp": {
+    "tittel": "Åpne og kommende dropp",
+    "tekst": "Et dropp er et parti planter fra én bonde. Du forhåndsbestiller, og alt du bestiller i et dropp, sendes i samme forsendelse.",
+    "varsle": "Vil du vite når neste dropp åpner?",
+    "meldPa": "Meld deg på nyhetsbrevet"
+  },
+  "kommer": {
+    "tittel": "Alt på ett sted",
+    "under": "Blomsterbøndene selger selv, under sitt eget navn. Alt kommer i løpet av 2027.",
+    "lesMer": "Les mer om oss"
+  },
+  "bonde": {
+    "tittel": "Er du blomsterbonde og vil ha et dropp her?",
+    "tekst": "Blomsterkollektivet er laget for flere enn oss. Droppet står under ditt eget navn.",
+    "blimed": "Slik blir du med"
+  },
+  "brev": {
+    "tittel": "Få beskjed når noe åpner"
+  },
+  "droppliste": {
+    "ingen": "Ingen dropp er åpne akkurat nå.",
+    "igjen": "{dager, plural, one {# dag} other {# dager}} igjen å bestille",
+    "apentNa": "Åpent nå",
+    "apnerOm": "Åpner om {dager, plural, one {# dag} other {# dager}}",
+    "kommer": "Kommer",
+    "gaTil": "Gå til droppet",
+    "se": "Se droppet",
+    "bestillInnen": "Bestill innen",
+    "apner": "Åpner",
+    "sendes": "Sendes"
+  },
+  "nyhetsbrev": {
+    "epostPlassholder": "E-postadressen din",
+    "epostEtikett": "E-postadresse",
+    "hvem": "Er blomster jobb eller hobby for deg?",
+    "jobb": "Jobb",
+    "hobby": "Hobby",
+    "send": "Si fra til meg",
+    "smatt": "Du får nyhetsbrevet fra Blomsterkollektivet: nye bønder, sesongen og det som åpner. Du kan melde deg av i hver e-post.",
+    "takk": "<b>Takk.</b> Vi sier fra når noe åpner.",
+    "onske": "Er det noe du ønsker deg?",
+    "onskePlassholder": "For eksempel en blomst du savner, eller noe du lurer på",
+    "sendOnske": "Send ønsket",
+    "takkOnske": "Takk for ønsket. Vi leser alt.",
+    "feilEpost": "Det ser ikke ut som en e-postadresse.",
+    "feilNa": "Det gikk ikke akkurat nå. Prøv igjen om litt."
+  }
+}

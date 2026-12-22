@@ -1,7 +1,7 @@
 import { Bibliotekart, SelgesI, Slekt, SortISlekt } from "@lib/bk/typer"
-import { dato, flere, stor } from "@modules/bk/felles/format"
+import { stor } from "@modules/bk/felles/format"
 import { Hoyde, hoydeFor } from "./fakta"
-import { artsnavnHelt, artsnavnMidt, cmISetning, LEVETIDER, LYS, MANEDER, navnPa, somListe } from "./tekster"
+import { artsnavnHelt, artsnavnMidt, cmISetning, Formaterer, maned, navnPa, Oversetter, somListe } from "./tekster"
 
 // Spørsmål og svar på slektssiden og sortssiden, for leserne og for svarmotorene (FAQPage).
 // Hvert svar sier en opplysning fra plantebiblioteket med andre ord. Mangler opplysningen, stilles ikke spørsmålet.
@@ -10,119 +10,143 @@ import { artsnavnHelt, artsnavnMidt, cmISetning, LEVETIDER, LYS, MANEDER, navnPa
 export type Sporsmal = { sporsmal: string; svar: string }
 
 // Navnet slik det skrives midt i og først i en setning. Sortsnavn er egennavn og skrives likt begge steder.
-type Navn = { midt: string; forst: string }
+type Navn = { navn: string; navnForst: string }
 
 const artensNavn = (art: Bibliotekart): Navn => {
-  const midt = artsnavnMidt(art)
-  return { midt, forst: stor(midt) }
+  const navn = artsnavnMidt(art)
+  return { navn, navnForst: stor(navn) }
 }
+
+const dato = (format: Formaterer, tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long" })
 
 // «fra juli til september», «i juli» når månedene er like.
-const blomstring = (fra: number | null, til: number | null) => {
-  const forste = fra === null ? null : MANEDER[fra - 1]
-  const siste = til === null ? null : MANEDER[til - 1]
+const blomstring = (t: Oversetter, format: Formaterer, fra: number | null, til: number | null) => {
+  const forste = fra === null ? null : maned(format, fra)
+  const siste = til === null ? null : maned(format, til)
   if (forste && siste) {
-    return forste === siste ? `i ${forste}` : `fra ${forste} til ${siste}`
+    return forste === siste ? t("faq.blomstring.i", { maned: forste }) : t("faq.blomstring.fraTil", { fra: forste, til: siste })
   }
   if (forste) {
-    return `fra ${forste}`
+    return t("faq.blomstring.fra", { fra: forste })
   }
-  return siste ? `til ${siste}` : null
+  return siste ? t("faq.blomstring.til", { til: siste }) : null
 }
 
-const omArten = (art: Bibliotekart, navn: Navn, hoyde: Hoyde): (Sporsmal | null)[] => {
-  const hoydeTekst = cmISetning(hoyde.hoyde_cm_min, hoyde.hoyde_cm_max)
-  const blomstrer = blomstring(art.blomstring_fra, art.blomstring_til)
+const omArten = (
+  t: Oversetter,
+  format: Formaterer,
+  art: Bibliotekart,
+  navn: Navn,
+  hoyde: Hoyde
+): (Sporsmal | null)[] => {
+  const hoydeTekst = cmISetning(t, hoyde.hoyde_cm_min, hoyde.hoyde_cm_max)
+  const blomstrer = blomstring(t, format, art.blomstring_fra, art.blomstring_til)
   return [
-    hoydeTekst
-      ? { sporsmal: `Hvor høy blir ${navn.midt}?`, svar: `${navn.forst} blir ${hoydeTekst} høy.` }
-      : null,
+    hoydeTekst ? { sporsmal: t("faq.hoyde.sporsmal", navn), svar: t("faq.hoyde.svar", { ...navn, hoyde: hoydeTekst }) } : null,
     {
-      sporsmal: `Er ${navn.midt} ettårig eller flerårig?`,
-      svar: `${navn.forst} er ${navnPa(LEVETIDER, art.levetid).toLowerCase()}.`,
+      sporsmal: t("faq.levetid.sporsmal", navn),
+      svar: t("faq.levetid.svar", { ...navn, levetid: navnPa(t, "levetid", art.levetid).toLowerCase() }),
     },
-    blomstrer ? { sporsmal: `Når blomstrer ${navn.midt}?`, svar: `${navn.forst} blomstrer ${blomstrer}.` } : null,
+    blomstrer ? { sporsmal: t("faq.blomstrer.sporsmal", navn), svar: t("faq.blomstrer.svar", { ...navn, nar: blomstrer }) } : null,
     art.lys.length
       ? {
-          sporsmal: `Passer ${navn.midt} i sol eller skygge?`,
-          svar: `${navn.forst} passer i ${somListe(art.lys.map((lys) => navnPa(LYS, lys).toLowerCase()))}.`,
+          sporsmal: t("faq.lys.sporsmal", navn),
+          svar: t("faq.lys.svar", {
+            ...navn,
+            lys: somListe(format, art.lys.map((lys) => navnPa(t, "lys", lys).toLowerCase())),
+          }),
         }
       : null,
     art.planteavstand_cm !== null
       ? {
-          sporsmal: `Hvor tett skal ${navn.midt} plantes?`,
-          svar: `Planteavstanden for ${navn.midt} er ${art.planteavstand_cm} cm.`,
+          sporsmal: t("faq.planteavstand.sporsmal", navn),
+          svar: t("faq.planteavstand.svar", { ...navn, cm: art.planteavstand_cm }),
         }
       : null,
-    art.herdighet ? { sporsmal: `Hvor hardfør er ${navn.midt}?`, svar: `${navn.forst} har herdighet ${art.herdighet}.` } : null,
+    art.herdighet
+      ? { sporsmal: t("faq.herdighet.sporsmal", navn), svar: t("faq.herdighet.svar", { ...navn, herdighet: art.herdighet }) }
+      : null,
   ]
 }
 
-const droppnavn = (dropp: SelgesI) => `${dropp.navn}${dropp.bonde ? ` fra ${dropp.bonde.merke}` : ""}`
+const droppnavn = (t: Oversetter, dropp: SelgesI) =>
+  dropp.bonde ? t("faq.droppFra", { dropp: dropp.navn, bonde: dropp.bonde.merke }) : dropp.navn
 
 // Status for ett dropp som en egen setning, slik den står i listen over dropp på siden.
-const droppstatus = (dropp: SelgesI) => {
+const droppstatus = (t: Oversetter, format: Formaterer, dropp: SelgesI) => {
   if (dropp.status === "apent") {
-    return dropp.frist_at ? `Droppet er åpent nå, og fristen for å bestille er ${dato(dropp.frist_at)}.` : "Droppet er åpent nå."
+    return dropp.frist_at
+      ? t("faq.status.apentFrist", { dato: dato(format, dropp.frist_at) })
+      : t("faq.status.apent")
   }
   if (dropp.status === "kommer" || dropp.status === "planlagt") {
-    return dropp.apner_at ? `Droppet åpner ${dato(dropp.apner_at)}.` : "Droppet er ikke åpnet ennå."
+    return dropp.apner_at ? t("faq.status.apner", { dato: dato(format, dropp.apner_at) }) : t("faq.status.ikkeApnet")
   }
   return null
 }
 
-const hvorKjope = (navn: Navn, selgesI: SelgesI[]): Sporsmal => {
-  const sporsmal = `Hvor kan jeg kjøpe ${navn.midt}?`
+const hvorKjope = (t: Oversetter, format: Formaterer, navn: Navn, selgesI: SelgesI[]): Sporsmal => {
+  const sporsmal = t("faq.kjope.sporsmal", navn)
   if (!selgesI.length) {
-    return { sporsmal, svar: `Ingen dropp selger ${navn.midt} akkurat nå.` }
+    return { sporsmal, svar: t("faq.kjope.ingen", navn) }
   }
   if (selgesI.length === 1) {
-    const status = droppstatus(selgesI[0])
-    return { sporsmal, svar: `${navn.forst} finnes i droppet ${droppnavn(selgesI[0])}.${status ? ` ${status}` : ""}` }
+    const status = droppstatus(t, format, selgesI[0])
+    const svar = t("faq.kjope.ett", { ...navn, dropp: droppnavn(t, selgesI[0]) })
+    return { sporsmal, svar: status ? `${svar} ${status}` : svar }
   }
-  return { sporsmal, svar: `${navn.forst} finnes i droppene ${somListe(selgesI.map(droppnavn))}.` }
+  return {
+    sporsmal,
+    svar: t("faq.kjope.flere", { ...navn, dropp: somListe(format, selgesI.map((dropp) => droppnavn(t, dropp))) }),
+  }
 }
 
 const utenTomme = (liste: (Sporsmal | null)[]) => liste.filter((par): par is Sporsmal => par !== null)
 
 // «Plantebiblioteket har 13 sorter av Scabiosa. Alle er av arten sørgeskabiosa (Scabiosa atropurpurea).» Også i sidens beskrivelse.
-export const sorterISlekten = (slekt: Slekt) => {
+export const sorterISlekten = (t: Oversetter, format: Formaterer, slekt: Slekt) => {
   const antall = slekt.arter.reduce((sum, art) => sum + art.sorter.length, 0)
-  const sorter = `Plantebiblioteket har ${flere(antall, "sort", "sorter")} av ${slekt.navn}`
   if (slekt.arter.length === 1) {
-    return `${sorter}. ${antall === 1 ? "Den" : "Alle"} er av arten ${artsnavnHelt(slekt.arter[0])}.`
+    return t("faq.sorterISlekten.enArt", { antall, slekt: slekt.navn, art: artsnavnHelt(slekt.arter[0]) })
   }
-  return `${sorter}, fordelt på artene ${somListe(slekt.arter.map(artsnavnHelt))}.`
+  return t("faq.sorterISlekten.flereArter", {
+    antall,
+    slekt: slekt.navn,
+    arter: somListe(format, slekt.arter.map(artsnavnHelt)),
+  })
 }
 
-export const slektssporsmal = (slekt: Slekt): Sporsmal[] => {
-  const navn = { midt: slekt.navn, forst: slekt.navn }
+export const slektssporsmal = (t: Oversetter, format: Formaterer, slekt: Slekt): Sporsmal[] => {
+  const navn = { navn: slekt.navn, navnForst: slekt.navn }
   const familier = new Set(slekt.arter.map((art) => art.familie))
   const familie = familier.size === 1 ? slekt.arter[0].familie : null
   return utenTomme([
-    { sporsmal: `Hvor mange sorter av ${navn.midt} finnes i plantebiblioteket?`, svar: sorterISlekten(slekt) },
-    familie ? { sporsmal: `Hvilken familie hører ${navn.midt} til?`, svar: `${navn.forst} hører til familien ${familie}.` } : null,
-    ...slekt.arter.flatMap((art) => omArten(art, artensNavn(art), art)),
-    hvorKjope(navn, slekt.selges_i),
+    { sporsmal: t("faq.antall.sporsmal", navn), svar: sorterISlekten(t, format, slekt) },
+    familie ? { sporsmal: t("faq.familie.sporsmal", navn), svar: t("faq.familie.svar", { ...navn, familie }) } : null,
+    ...slekt.arter.flatMap((art) => omArten(t, format, art, artensNavn(art), art)),
+    hvorKjope(t, format, navn, slekt.selges_i),
   ])
 }
 
 // «Banana Scoop er en sort av sørgeskabiosa (Scabiosa atropurpurea) i serien Scoop fra Danziger.» Også i sidens beskrivelse.
-export const hvaErSorten = (sort: SortISlekt) => {
-  const serie = sort.serie
-    ? ` i serien ${sort.serie.navn}${sort.serie.foredler ? ` fra ${sort.serie.foredler}` : ""}`
-    : ""
-  return `${sort.fullt_navn} er en sort av ${artsnavnHelt(sort.art)}${serie}.`
+export const hvaErSorten = (t: Oversetter, sort: SortISlekt) => {
+  const verdier = { sort: sort.fullt_navn, art: artsnavnHelt(sort.art) }
+  if (!sort.serie) {
+    return t("faq.hvaEr.svar", verdier)
+  }
+  return sort.serie.foredler
+    ? t("faq.hvaEr.svarSerieForedler", { ...verdier, serie: sort.serie.navn, foredler: sort.serie.foredler })
+    : t("faq.hvaEr.svarSerie", { ...verdier, serie: sort.serie.navn })
 }
 
-export const sortssporsmal = (sort: SortISlekt): Sporsmal[] => {
-  const navn = { midt: sort.fullt_navn, forst: sort.fullt_navn }
-  const blomst = cmISetning(sort.blomst_cm_min, sort.blomst_cm_max)
+export const sortssporsmal = (t: Oversetter, format: Formaterer, sort: SortISlekt): Sporsmal[] => {
+  const navn = { navn: sort.fullt_navn, navnForst: sort.fullt_navn }
+  const blomst = cmISetning(t, sort.blomst_cm_min, sort.blomst_cm_max)
   return utenTomme([
-    { sporsmal: `Hva er ${navn.midt}?`, svar: hvaErSorten(sort) },
-    sort.farge ? { sporsmal: `Hvilken farge har ${navn.midt}?`, svar: `${navn.forst} er ${sort.farge}.` } : null,
-    blomst ? { sporsmal: `Hvor stor er blomsten på ${navn.midt}?`, svar: `Blomsten på ${navn.midt} er ${blomst}.` } : null,
-    ...omArten(sort.art, navn, hoydeFor(sort, sort.art)),
-    hvorKjope(navn, sort.selges_i),
+    { sporsmal: t("faq.hvaEr.sporsmal", navn), svar: hvaErSorten(t, sort) },
+    sort.farge ? { sporsmal: t("faq.farge.sporsmal", navn), svar: t("faq.farge.svar", { ...navn, farge: sort.farge }) } : null,
+    blomst ? { sporsmal: t("faq.blomst.sporsmal", navn), svar: t("faq.blomst.svar", { ...navn, blomst }) } : null,
+    ...omArten(t, format, sort.art, navn, hoydeFor(sort, sort.art)),
+    hvorKjope(t, format, navn, sort.selges_i),
   ])
 }

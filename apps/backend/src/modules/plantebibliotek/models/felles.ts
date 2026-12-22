@@ -4,6 +4,10 @@
 // Bare det som er godkjent, vises i butikken og kan legges i et dropp.
 export const STATUSER = ["foreslatt", "godkjent", "avvist"] as const
 
+// En sort bonden har foreslått, kan i tillegg stå til retting: administrator har bedt henne rette forslaget, og hun
+// sender det på nytt (blir foreslatt). Et forslag hun trekker, slettes, så navnet blir ledig igjen.
+export const SORTSTATUSER = [...STATUSER, "rettes"] as const
+
 export const LEVETIDER = ["ettarig", "toarig", "flerarig"] as const
 
 // Hva planten brukes til. Styrer filtrene i butikken.

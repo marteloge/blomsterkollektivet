@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { harValg, medFarge, medLevetid, medSerie, Soketilstand } from "./sok"
 import { FARGER, LEVETIDER, navnPa } from "./tekster"
@@ -22,8 +23,7 @@ const medAktive = (verdier: Verdi[], aktive: string[]) => [
 ]
 
 // Kjente verdier i fast rekkefølge (fargene som i regnbuen, levetid fra kortest til lengst), ukjente til slutt.
-const iRekkefolge = (verdier: Verdi[], tabell: Record<string, string>) => {
-  const rekkefolge = Object.keys(tabell)
+const iRekkefolge = (verdier: Verdi[], rekkefolge: string[]) => {
   const plass = (verdi: string) => (rekkefolge.includes(verdi) ? rekkefolge.indexOf(verdi) : rekkefolge.length)
   return [...verdier].sort((a, b) => plass(a.value) - plass(b.value))
 }
@@ -31,18 +31,19 @@ const iRekkefolge = (verdier: Verdi[], tabell: Record<string, string>) => {
 // Filtrene er lenker som slår en verdi av og på i adressen, så de virker uten JavaScript.
 // En gruppe med bare én verdi og ingenting valgt, snevrer ikke inn noe, så den vises ikke.
 export default function Filtre({ tilstand, fasetter }: { tilstand: Soketilstand; fasetter: Fasetter }) {
+  const t = useTranslations("bibliotek")
   const alle: Gruppe[] = [
     {
       id: "farge",
-      tittel: "Farge",
+      tittel: t("filter.farge"),
       verdier: iRekkefolge(medAktive(fasetter.farge, tilstand.farge), FARGER),
       aktive: tilstand.farge,
-      navn: (verdi) => navnPa(FARGER, verdi),
+      navn: (verdi) => navnPa(t, "farge", verdi),
       lenke: (verdi) => medFarge(tilstand, verdi),
     },
     {
       id: "serie",
-      tittel: "Serie",
+      tittel: t("filter.serie"),
       verdier: medAktive(fasetter.serie, tilstand.serie ? [tilstand.serie] : []),
       aktive: tilstand.serie ? [tilstand.serie] : [],
       navn: (verdi) => verdi,
@@ -50,10 +51,10 @@ export default function Filtre({ tilstand, fasetter }: { tilstand: Soketilstand;
     },
     {
       id: "levetid",
-      tittel: "Levetid",
+      tittel: t("filter.levetid"),
       verdier: iRekkefolge(medAktive(fasetter.levetid, tilstand.levetid ? [tilstand.levetid] : []), LEVETIDER),
       aktive: tilstand.levetid ? [tilstand.levetid] : [],
-      navn: (verdi) => navnPa(LEVETIDER, verdi),
+      navn: (verdi) => navnPa(t, "levetid", verdi),
       lenke: (verdi) => medLevetid(tilstand, verdi),
     },
   ]
@@ -89,7 +90,7 @@ export default function Filtre({ tilstand, fasetter }: { tilstand: Soketilstand;
       {harValg(tilstand) && (
         <p>
           <Link className="lenke bib-nullstill" href="/blomst" scroll={false}>
-            Nullstill
+            {t("sok.nullstill")}
           </Link>
         </p>
       )}

@@ -1,13 +1,14 @@
 import { sortadresse } from "@lib/bk/nettsted"
 import { Slektssort } from "@lib/bk/typer"
 import { stor } from "@modules/bk/felles/format"
+import { useTranslations } from "next-intl"
 import Link from "next/link"
 import Kreditering from "./kreditering"
 import { bildeMedRolle, portrettAlt, stilkerAlt } from "./tekster"
 
 type Props = {
   sort: Pick<Slektssort, "handle" | "navn" | "fullt_navn" | "farge" | "serie" | "bilder"> & {
-    art?: { norsk_navn: string | null; latinsk_navn: string }
+    art?: { navn: string | null; latinsk_navn: string }
   }
   // Slektens adresse. Sortens side er /blomst/<slekt>/<sort>.
   slekt: string
@@ -20,6 +21,7 @@ type Props = {
 // En sort i plantebiblioteket. Samme kort som sortene på droppsiden, men hele kortet er en lenke til sortens side.
 // Stilkene viser mest av planten, så de står i kortet når de finnes. Artens navn står bare når kortet har arten med.
 export default function Sortkort({ sort, slekt, overskrift: Overskrift = "h2", medSerie = true }: Props) {
+  const t = useTranslations("bibliotek")
   const stilker = bildeMedRolle(sort.bilder, "stilker")
   const bilde = stilker ?? bildeMedRolle(sort.bilder, "portrett")
   return (
@@ -29,7 +31,7 @@ export default function Sortkort({ sort, slekt, overskrift: Overskrift = "h2", m
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={bilde.url}
-            alt={stilker ? stilkerAlt(sort.fullt_navn) : portrettAlt(sort.fullt_navn)}
+            alt={stilker ? stilkerAlt(t, sort.fullt_navn) : portrettAlt(t, sort.fullt_navn)}
             loading="lazy"
           />
         )}
@@ -43,9 +45,9 @@ export default function Sortkort({ sort, slekt, overskrift: Overskrift = "h2", m
         </Overskrift>
         {sort.farge && <p className="om">{stor(sort.farge)}</p>}
         {sort.art && (
-          <p className="bib-artsnavn">{sort.art.norsk_navn ?? <i lang="la">{sort.art.latinsk_navn}</i>}</p>
+          <p className="bib-artsnavn">{sort.art.navn ?? <i lang="la">{sort.art.latinsk_navn}</i>}</p>
         )}
-        {bilde && <Kreditering bilder={[{ bilde, hva: stilker ? "Stilkene" : "Blomsterhodet" }]} />}
+        {bilde && <Kreditering bilder={[{ bilde, hva: stilker ? t("bilde.stilkene") : t("bilde.blomsterhodet") }]} />}
       </div>
     </li>
   )

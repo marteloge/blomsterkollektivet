@@ -1,0 +1,106 @@
+{
+  "felt": {
+    "epost": "E-postadress",
+    "passord": "Lösenord",
+    "fornavn": "Förnamn",
+    "etternavn": "Efternamn",
+    "minst8": "Minst 8 tecken."
+  },
+  "loggInn": {
+    "tittel": "Logga in",
+    "knapp": "Logga in",
+    "google": "Fortsätt med Google",
+    "nyKonto": "Skapa nytt konto",
+    "glemt": "Glömt lösenordet?",
+    "melding": {
+      "passord": "Lösenordet är ändrat. Logga in med det nya.",
+      "google": "Inloggningen med Google misslyckades. Försök igen, eller logga in med e-post och lösenord.",
+      "finnes": "Det finns redan ett konto med e-postadressen du använder hos Google. Logga in med e-post och lösenord i stället."
+    }
+  },
+  "nyKonto": {
+    "tittel": "Nytt konto",
+    "knapp": "Skapa konto",
+    "harKonto": "Jag har redan ett konto"
+  },
+  "glemtPassord": {
+    "tittel": "Glömt lösenord",
+    "ingress": "Skriv din e-postadress, så skickar vi en länk där du väljer ett nytt.",
+    "knapp": "Skicka länk",
+    "tilbake": "Tillbaka till inloggningen"
+  },
+  "nyttPassord": {
+    "tittel": "Nytt lösenord",
+    "knapp": "Spara lösenordet",
+    "felt": "Nytt lösenord",
+    "mangler": "Länken saknar något.",
+    "beOmNy": "Be om en ny"
+  },
+  "minSide": {
+    "tittel": "Mina sidor",
+    "innlogget": "Inloggad som {epost}",
+    "omDeg": "Om dig",
+    "lagre": "Spara",
+    "bonde": "Blomsterodlare",
+    "loggUt": "Logga ut"
+  },
+  "varsler": {
+    "tittel": "Följer och aviseringar",
+    "nav": "Mina sidor",
+    "minSide": "Mina sidor",
+    "konto": "Konto",
+    "loggUt": "Logga ut",
+    "lenke": "Se vilka du följer och välj vilka mejl du får.",
+    "apne": "Följer och aviseringar"
+  },
+  "bliBonde": {
+    "tittel": "Bli odlare",
+    "tilbake": "Mina sidor",
+    "ingress": "Blomsterkollektivet är en gemensam webbutik för blomsterodlare. Ansökan läses av en människa innan du kan lägga ut drops.",
+    "knapp": "Skicka ansökan",
+    "merke": "Namnet du säljer under",
+    "merkeHjelp": "Till exempel namnet på gården eller blomsterföretaget. Det blir också adressen till din sida och kan inte ändras efteråt.",
+    "navn": "Ditt namn",
+    "navnHjelp": "Så som kunderna ser det.",
+    "sted": "Ort",
+    "omtale": "Om dig och det du odlar",
+    "valgfritt": "Valfritt.",
+    "instagram": "Instagram",
+    "instagramHjelp": "Valfritt. Användarnamnet, eller klistra in adressen till profilen."
+  },
+  "status": {
+    "ingen": "Odlar du blommor och vill sälja här? Dropen står under ditt eget namn.",
+    "sok": "Ansök om att bli odlare",
+    "godkjent": "Du är odlare i Blomsterkollektivet som <b>{merke}</b>.",
+    "admin": "Gå till admin",
+    "avvist": "Ansökan för <b>{merke}</b> godkändes inte. Undrar du något, skriv till <lenke>{epost}</lenke>.",
+    "sendt": "Ansökan för <b>{merke}</b> är skickad. Den läses av en människa, och du ser svaret här."
+  },
+  "feil": {
+    "innlogging": "Fel e-postadress eller lösenord.",
+    "steg": "Inloggningen kräver ett steg som butiken inte stöder ännu.",
+    "epostOgPassord": "Skriv e-postadress och lösenord.",
+    "navn": "Skriv förnamn och efternamn.",
+    "epost": "Det ser inte ut som en e-postadress.",
+    "passord": "Lösenordet måste ha minst 8 tecken.",
+    "finnes": "Det finns redan ett konto med den här e-postadressen. Logga in i stället.",
+    "google": "Fick ingen kontakt med Google. Försök igen.",
+    "lenke": "Länken är använd eller för gammal. Be om en ny.",
+    "utlogget": "Du är inte inloggad längre. Logga in och försök igen.",
+    "soknad": "Fyll i namnet du säljer under, ditt namn och orten.",
+    "instagram": "Skriv användarnamnet på Instagram, eller klistra in adressen till profilen."
+  },
+  "ok": {
+    "lenkeSendt": "Om adressen har ett konto har vi skickat en länk dit. Länken fungerar i 15 minuter.",
+    "lagret": "Sparat."
+  },
+  "meldinger": {
+    "tittel": "Meddelanden",
+    "ingress": "Dina samtal med odlarna. Svar på mejlen kommer inte fram, så skriv här.",
+    "lenke": "Dina samtal med odlarna om beställningar, anmälningar och frågor.",
+    "uleste": "{antall, plural, one {Du har nya meddelanden i # samtal.} other {Du har nya meddelanden i # samtal.}}",
+    "apne": "Meddelanden",
+    "tilbake": "Till meddelandena",
+    "antall": "{antall, plural, one {# samtal med nya meddelanden} other {# samtal med nya meddelanden}}"
+  }
+}

@@ -9,7 +9,7 @@ const Planteserie = model.define("planteserie", {
   handle: model.text().unique(),
   navn: model.text().searchable(),
   // Kort om hva som kjennetegner serien: «De største blomstene, 8–10 cm.»
-  omtale: model.text().nullable(),
+  omtale: model.text().translatable().nullable(),
   foredler: model.text().nullable(),
   art: model.belongsTo(() => Planteart, { mappedBy: "serier" }),
   sorter: model.hasMany(() => Plantesort, { mappedBy: "serie" }),

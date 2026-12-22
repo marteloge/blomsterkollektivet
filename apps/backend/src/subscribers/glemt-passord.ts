@@ -1,9 +1,11 @@
 import { SubscriberArgs, type SubscriberConfig } from "@medusajs/medusa"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
+import { tekst } from "../lib/tekster"
 
 // Sender lenken for å sette nytt passord. Kunder får en lenke til butikken, administratorer til Medusa-admin.
 // Lokalt sendes ingenting. Da skrives lenken i loggen til serveren, så den kan prøves. Aldri ellers: lenken er nok
 // til å ta over kontoen.
+// Kunden får e-posten på språket butikken lagret på kontoen da den ble laget (metadata.sprak). Administratorer får norsk.
 export default async function glemtPassord({
   event: { data },
   container,
@@ -19,12 +21,22 @@ export default async function glemtPassord({
     container.resolve(ContainerRegistrationKeys.LOGGER).info(`Nytt passord for ${data.entity_id}: ${lenke}`)
   }
 
+  const { data: kunder } =
+    data.actor_type === "customer"
+      ? await container.resolve(ContainerRegistrationKeys.QUERY).graph({
+          entity: "customer",
+          fields: ["metadata"],
+          filters: { email: data.entity_id, has_account: true },
+        })
+      : { data: [] }
+  const sprak = kunder[0]?.metadata?.sprak
+
   await container.resolve(Modules.NOTIFICATION).createNotifications({
     to: data.entity_id,
     channel: "email",
     content: {
-      subject: "Nytt passord til Blomsterkollektivet",
-      html: `<p>Du har bedt om å sette nytt passord. <a href="${lenke}">Velg nytt passord</a>.</p><p>Lenken virker i 15 minutter. Har du ikke bedt om dette, kan du se bort fra e-posten.</p>`,
+      subject: tekst(sprak, "epost.passord.emne"),
+      html: `<p>${tekst(sprak, "epost.passord.bedtOm")} <a href="${lenke}">${tekst(sprak, "epost.passord.lenke")}</a>.</p><p>${tekst(sprak, "epost.passord.virker")}</p>`,
     },
   })
 }

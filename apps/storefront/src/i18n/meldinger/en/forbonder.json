@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "tittel": "For flower farmers",
+    "beskrivelse": "Get your own page, sell plug plants in drops, and let customers follow you. Free to start. The money goes straight to your Vipps."
+  },
+  "lenke": "For growers",
+  "topp": {
+    "over": "For flower farmers",
+    "tittel": "Your own page. Your own customers.",
+    "ingress": "Blomsterkollektivet is where flower farmers sell directly: plug plants in drops, courses, pick-your-own and bouquets. You get a page that is yours, a checkout that works, and customers who hear from you when you have something new.",
+    "sok": "Apply to join",
+    "seSide": "See a grower's page",
+    "fakta": {
+      "gratis": "<b>Free</b> to start",
+      "vipps": "The money goes <b>straight to your Vipps</b>",
+      "selger": "You are the <b>seller</b>"
+    }
+  },
+  "dette": {
+    "tittel": "What you get",
+    "under": "Everything in one place, so you can spend your time in the field.",
+    "side": {
+      "tittel": "A page that is yours",
+      "tekst": "Your name, your photos and the title you choose. Three header layouts, eight colour suggestions and four typefaces. No logo of ours at the top."
+    },
+    "dropp": {
+      "tittel": "Drops with checkout and shipping",
+      "tekst": "Pre-sales of plug plants. Customers order before the order deadline, and everything ships together. The money goes to your own Vipps."
+    },
+    "folgere": {
+      "tittel": "Followers who hear from you",
+      "tekst": "Customers follow you and get an email when you open a drop, when the deadline is near, and when you post a course. You don't write a thing."
+    },
+    "skjer": {
+      "tittel": "What's on, and opening hours",
+      "tekst": "Courses, open garden, pick-your-own and markets in one calendar customers can add to their own. The opening hours show whether you are open right now."
+    },
+    "foresporsler": {
+      "tittel": "Requests from customers",
+      "tekst": "Anyone who needs flowers for a wedding or a party finds growers by colour, flower and place, and sends you a request."
+    },
+    "bibliotek": {
+      "tittel": "The plant library",
+      "tekst": "The varieties you grow, with facts, photos and flowering time. Customers find you through the flowers they love."
+    }
+  },
+  "admin": {
+    "tittel": "Easy to keep up to date",
+    "tekst": "In admin you see your page the way customers see it, and change it part by part. Switch off what you don't use, move things around, and save. It works just as well on your phone out in the field."
+  },
+  "steg": {
+    "tittel": "How to get started",
+    "sok": {
+      "tittel": "Apply to join",
+      "tekst": "The name you sell under, where you are, and a little about what you grow."
+    },
+    "godkjent": {
+      "tittel": "We approve you",
+      "tekst": "We look over your application and let you know by email."
+    },
+    "siden": {
+      "tittel": "Make your page",
+      "tekst": "Photos, text and what you offer. It is live when you save."
+    },
+    "dropp": {
+      "tittel": "Apply for your first drop",
+      "tekst": "Choose the varieties from the plant library, set the price and deadline, and send it for approval."
+    }
+  },
+  "pris": {
+    "tittel": "What it costs",
+    "under": "Free to join. You pay when you sell.",
+    "perSalg": "Per sale",
+    "sammen": {
+      "tittel": "Next to an ordinary website",
+      "iAaret": "Per year",
+      "perSalg": "Per sale",
+      "kunder": "Customers who find you",
+      "wix": "Wix or Squarespace with a domain",
+      "wixAar": "about 2,500 kr",
+      "wixSalg": "Vipps",
+      "shopify": "Shopify with Vipps",
+      "shopifyAar": "about 3,500 kr",
+      "shopifySalg": "2 % and Vipps",
+      "selv": "The ones you reach yourself",
+      "oss": "Blomsterkollektivet, {niva}",
+      "ossSalg": "{andel} % and Vipps, on drops",
+      "ossSalgAvgift": "{avgift} kr and {andel} % and Vipps, on drops",
+      "ossKunder": "Everyone who shops in the collective",
+      "liten": "Vipps takes around 2.5–3 % and 1 kr per payment wherever you sell. We take no share of what you sell outside drops, such as to shops or at the market. The prices for Wix, Squarespace and Shopify are list prices from December 2026, in Norwegian kroner."
+    }
+  },
+  "kommer": {
+    "tittel": "Coming next",
+    "under": "We build what growers ask for first.",
+    "lapp": "Coming"
+  },
+  "sporsmal": {
+    "tittel": "Questions",
+    "foretak": {
+      "sp": "Do I need my own business?",
+      "svar": "To sell in a drop, yes. Customers pay to your own Vipps, and that requires a business and an agreement with Vipps. You can have your page, followers and calendar without one."
+    },
+    "hvem": {
+      "sp": "I'm not a «flower farmer». Can I join?",
+      "svar": "Yes. You choose your own title: urban flower farmer, cut flower grower, florist and grower, nursery. What matters is that you grow yourself."
+    },
+    "pakker": {
+      "sp": "Who packs and ships?",
+      "svar": "You do. Everything in a drop ships together, so you pack once. Shipping is shown on the drop, and the customer pays for it."
+    },
+    "kundene": {
+      "sp": "Who owns the customers?",
+      "svar": "Customers buy from you, and you are the seller. The followers are Blomsterkollektivet's list, but the emails go out in your name, and you can see how many follow you."
+    },
+    "prove": {
+      "sp": "What if I just want to try?",
+      "svar": "Make your page and post what you have. It costs nothing until you have a drop."
+    }
+  },
+  "slutt": {
+    "tittel": "Ready to show off your flowers?"
+  }
+}

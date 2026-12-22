@@ -1,0 +1,146 @@
+{
+  "meta": "Vurder kjøpet ditt",
+  "fantIkke": {
+    "tittel": "Fant ikke lenken",
+    "tekst": "Lenken stemmer ikke. Bruk lenken i e-posten fra oss. Den virker bare for kjøpet e-posten gjelder."
+  },
+  "utlopt": "Lenken er for gammel. Den kan brukes i 60 dager etter at e-posten kom.",
+  "lest": "Fristen for å endre er ute. Slik står det du sendte.",
+  "pakke": {
+    "tittel": "Kom pluggene fint fram?",
+    "ingress": "Pakken fra droppet {dropp} ble sendt for noen dager siden. Hvordan var pakkingen, og hvordan så pluggene ut da du åpnet esken?",
+    "neste": "Når sortene blomstrer, spør vi hvordan de ble."
+  },
+  "blomstring": {
+    "tittel": "Hvordan ble sortene?",
+    "ingress": "Nå skal sortene du kjøpte i droppet {dropp}, stå i blomst. Fortell hvordan hver av dem ble. Ble en ikke plantet ut, kan du hoppe over den."
+  },
+  "ekte": "Bare kunder som har betalt, får en lenke hit, og den virker bare for ditt kjøp. Derfor står det <b>«{kilde}»</b> ved omtalen din.",
+  "kilde": {
+    "ordre": "Kjøpte i droppet {navn}",
+    "pamelding": "Var på {navn}"
+  },
+  "navnlinje": "Omtalene dine vises med fornavn og sted: <b>{navn}</b>. Etternavn og e-postadresse viser vi aldri.",
+  "endreNavn": "Endre",
+  "fornavn": "Fornavn",
+  "sted": "Sted",
+  "bruk": "Bruk",
+  "lapp": {
+    "bonde": "Bonden",
+    "sort": "Sort",
+    "kurs": "Kurs",
+    "hendelse": "Hendelse"
+  },
+  "blomstrer": "Blomstrer {fra}–{til}",
+  "hopp": "Hopp over",
+  "taMed": "Ta med likevel",
+  "hoppet": "Du hopper over denne sorten. Den blir ikke med.",
+  "sporsmal": {
+    "bonde": "Hvordan var det å handle hos {navn}?",
+    "sort": "Hvor fornøyd er du med sorten?",
+    "kurs": "Hvor fornøyd er du med kurset?",
+    "hendelse": "Hvor fornøyd er du?"
+  },
+  "plass": {
+    "bonde": "Hvordan var pakkingen, og kom pakken når den skulle?",
+    "sort": "Hvordan vokste den? Hvor høy ble den, og hvor lenge blomstret den?",
+    "kurs": "Hva lærte du, og hvordan var det?",
+    "hendelse": "Hvordan var det?"
+  },
+  "ord": {
+    "1": "Dårlig",
+    "2": "Ikke så bra",
+    "3": "Greit",
+    "4": "Bra",
+    "5": "Veldig bra"
+  },
+  "stjerneValg": "{antall} av 5, {ord}",
+  "stjerner": "{antall} av 5 stjerner",
+  "velgStjerner": "Velg fra 1 til 5 stjerner.",
+  "aspekter": {
+    "tittel": "Hva gjelder det?",
+    "hjelp": "Velg det som passer. Det står ved omtalen.",
+    "pakking": "Pakking",
+    "levering": "Levering",
+    "svar": "Svar"
+  },
+  "syn": {
+    "tittel": "Hvem skal se det?",
+    "side": "Del på siden",
+    "sideHjelp": "En omtale alle kan lese",
+    "bonde": "Bare til bonden",
+    "bondeHjelp": "Bare {navn} ser det",
+    "begge": "Begge",
+    "beggeHjelp": "En omtale, og en egen melding til {navn}"
+  },
+  "omtale": "Omtalen din",
+  "omtaleHjelp": "Vises på siden",
+  "privat": "Melding til {navn}",
+  "privatHjelp": "Bare bonden ser den",
+  "privatPlass": "Noe du vil at {navn} skal vite, men som ikke trenger stå på siden.",
+  "bilder": {
+    "knapp": "Legg til bilder",
+    "hjelp": "Valgfritt, opptil 6.",
+    "offentlig": "Bildene vises med omtalen, på siden til bonden og ved sorten. Når du legger dem til, gir du oss lov til å vise dem der.",
+    "privat": "Bildene går bare til {navn}.",
+    "liste": "Bildene du har lagt til",
+    "fjern": "Fjern bilde {nr}",
+    "laster": "Laster opp …",
+    "feilType": "Bruk et bilde i JPEG, PNG eller WebP.",
+    "forStort": "Bildet er større enn 8 MB.",
+    "mislyktes": "Bildet ble ikke lastet opp. Prøv igjen."
+  },
+  "slikVises": "Slik vises omtalen på siden",
+  "tomTekst": "Teksten din kommer her.",
+  "bareBondenSer": "Bare {navn} ser dette. Det vises ikke på siden.",
+  "fram": {
+    "lapp": "Sortene",
+    "tittel": "Kom de fint fram?",
+    "hjelp": "Svaret går bare til {navn}, så bonden kan pakke bedre neste gang. Om hvordan sortene ble, spør vi når de blomstrer.",
+    "fin": "Ja, fin",
+    "medtatt": "Litt medtatt",
+    "nei": "Nei",
+    "galt": "Hva var galt?",
+    "valgfritt": "Valgfritt",
+    "galtPlass": "For eksempel: knekt topp, tørr jord"
+  },
+  "send": "Send",
+  "lagre": "Lagre endringene",
+  "sender": "Sender …",
+  "endreFrist": "Du kan endre det du sender, i 14 dager.",
+  "feil": {
+    "mangler1": "Velg stjerner for {navn}.",
+    "mangler": "Velg stjerner for {antall} av kortene.",
+    "alleHoppet": "Du har hoppet over alle sortene. Ta med minst én, eller lukk siden.",
+    "manglerNavn": "Skriv fornavnet ditt.",
+    "venter": "Vent til bildene er lastet opp.",
+    "gikkIkke": "Noe gikk galt. Prøv igjen om litt.",
+    "ikkeInnlogget": "Du er ikke logget inn lenger. Logg inn og prøv igjen."
+  },
+  "kvitt": {
+    "tittel": "Takk, {navn}",
+    "ute": "{antall, plural, one {Omtalen din er} other {De # omtalene dine er}} ute på siden til {merke}, med navnet {navn}.",
+    "bareBonden": "Det du skrev, gikk bare til {navn}. Ingenting er lagt ut på siden.",
+    "offentligTittel": "Ute på siden til {merke} nå",
+    "offentligHjelp": "Alle kan lese dette. {navn} kan svare under, men kan ikke skjule eller endre det du skrev.",
+    "privatTittel": "Bare {navn} ser dette",
+    "privatHjelp": "Det vises ikke på siden. Svarer {navn}, får du svaret på e-post. Bonden ser ikke adressen din.",
+    "ingenTekst": "Ingen tekst, bare stjernene.",
+    "antallBilder": "{antall, plural, one {# bilde} other {# bilder}}",
+    "framTittel": "Kom sortene fint fram?",
+    "hoppetOver": "Hoppet over: {navn}.",
+    "regel": "<b>Endre:</b> Det kan du gjøre fram til {frist}, med lenken i e-posten. Etter det står det som det er.",
+    "endre": "Endre",
+    "tilSiden": "Til siden til {merke}",
+    "fjernet": "Fjernet av Blomsterkollektivet fordi den bryter reglene for omtaler: {grunn}",
+    "svarFra": "Svar fra {navn}"
+  },
+  "av": {
+    "meta": "Meld av e-postene om vurderinger",
+    "tittel": "Meld av e-postene om vurderinger",
+    "tekst": "Du får ikke flere e-poster som ber deg vurdere et kjøp. Det gjelder e-postadressen kjøpet ble gjort med, for alle kjøp.",
+    "knapp": "Meld av",
+    "ferdig": "Du er meldt av. Du får ingen flere slike e-poster.",
+    "fantIkke": "Lenken stemmer ikke. Bruk lenken i e-posten fra oss."
+  }
+}

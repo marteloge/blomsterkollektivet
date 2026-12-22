@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "bonde": "Beställningar: {dropp}",
+    "konto": "Dina beställningar",
+    "en": "Beställning {nummer}"
+  },
+  "status": {
+    "betalt": "Betald",
+    "pakket": "Packad",
+    "sendt": "Skickad",
+    "refundert": "Återbetald"
+  },
+  "bonde": {
+    "tilbake": "Alla drops",
+    "tittel": "Beställningar",
+    "ingress": "{antall, plural, =0 {Inga beställningar ännu} one {# beställning} other {# beställningar}} i {dropp}, från de senaste 13 månaderna. Varje gång listan öppnas står det i loggen, eftersom den har namn, adresser och telefonnummer.",
+    "tall": "{betalt} betalda · {pakket} packade · {sendt} skickade",
+    "skrivUt": "Skriv ut",
+    "csvBestillinger": "Beställningarna som CSV",
+    "csvPakkeliste": "Plock- och packlistan som CSV",
+    "plukkliste": "Plocklista",
+    "plukkUnder": "Varje sort med antal pluggar. Pluggarna i paketen är medräknade.",
+    "sort": "Sort",
+    "totalt": "Totalt",
+    "igjen": "Kvar att packa",
+    "pakkeliste": "Packlista",
+    "pakkUnder": "Varje beställning med det som ska i paketet, sorterad på postnummer.",
+    "nummer": "Nr {nummer}",
+    "bestilt": "Beställd {dato}",
+    "plugger": "{antall, plural, one {# plugg} other {# pluggar}}",
+    "melding": "Meddelande från kunden",
+    "sum": "Summa {belop}",
+    "sporing": "Spårningsnummer {nummer}",
+    "sendtDato": "Skickad {dato}",
+    "pakket": "Markera som packad",
+    "sendt": "Markera som skickad",
+    "sporingsnummer": "Spårningsnummer",
+    "sporingHjelp": "Valfritt. Kunden får det i e-posten om att paketet är skickat.",
+    "sendAlle": "Skicka alla packade ({antall})",
+    "sendAlleSporsmal": "{antall, plural, one {# kund} other {# kunder}} får e-post om att paketet är skickat, utan spårningsnummer. Vill du skicka?",
+    "ja": "Ja, skicka",
+    "avbryt": "Avbryt",
+    "ingen": "Ingen har beställt från dropen ännu.",
+    "bestillinger": "Beställningar"
+  },
+  "handling": {
+    "gikkIkke": "Det gick inte. Försök en gång till.",
+    "pakket": "Nr {nummer} är markerad som packad.",
+    "sendt": "Nr {nummer} är skickad, och kunden har fått e-post.",
+    "alleSendt": "{antall, plural, =0 {Inga beställningar var packade.} one {# beställning är skickad.} other {# beställningar är skickade.}}",
+    "noenFeilet": "{sendt} skickade. Dessa gick inte: nr {numre}."
+  },
+  "konto": {
+    "tittel": "Beställningar",
+    "ingress": "Det du har beställt i drops, och var det är.",
+    "ingen": "Du har inte beställt något ännu.",
+    "seDropp": "Se dropen",
+    "fra": "{dropp} från {merke}",
+    "nummer": "Nr {nummer}",
+    "bestilt": "Beställd {dato}",
+    "sendes": "Skickas: {sendes}",
+    "sendt": "Skickad {dato}",
+    "sporing": "Spårningsnummer: {nummer}",
+    "se": "Se beställningen",
+    "apne": "Se beställningarna",
+    "tilbake": "Alla beställningar",
+    "plugger": "{antall, plural, one {# plugg} other {# pluggar}}"
+  }
+}

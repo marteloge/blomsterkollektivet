@@ -7,7 +7,7 @@ import "styles/konto.css"
 export const metadata: Metadata = { robots: { index: false, follow: false } }
 
 // Kontosidene: innlogging og min side. Det finnes ingen skisse for dem, så de bygger på Blåtrykk.
-// Bondens sider har sin egen ramme, i (bonde).
+// Bondens admin har sin egen ramme, i (bonde).
 export default function Kontolayout(props: { children: React.ReactNode }) {
   return (
     <div className="konto-side">
