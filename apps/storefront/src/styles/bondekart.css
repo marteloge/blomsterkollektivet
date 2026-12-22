@@ -1,0 +1,207 @@
+/* BLOMSTERBØNDER (/bonde): listen til venstre og kartet til høyre, med filteret over begge. Hentet fra skissen
+   design/blaatrykk/bonder.css 2026-12-21, og ligger oppå blaatrykk.css. Se docs/kart.md.
+   Alt står under .bondekart, rotelementet til siden, så klassene ikke treffer andre sider: stilarkene i butikken blir
+   liggende når man navigerer videre. Bondekortet heter .gardkort her, fordi .gard er rotelementet til bondens side
+   (bondeside.css). Arket med filteret på mobil ligger inne i .bondekart. */
+
+.bondekart { max-width: 1480px; margin: 0 auto; padding: 0 40px 80px; }
+.bondekart .visuelt-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bondekart button.lenke { padding: 0 0 1px; border: 0; border-bottom: 1px solid currentColor; background: none; font-size: inherit; color: inherit; cursor: pointer; }
+
+/* TOPPEN: tittelen, én linje, og lenken for bønder som vil være med. */
+.bondekart .sidetopp { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; padding-top: 40px; }
+.bondekart .sidetopp h1 { font-size: clamp(44px, 5.4vw, 76px); }
+.bondekart .sidetopp h1 + p { max-width: 640px; margin-top: 12px; font-size: 18px; color: var(--dus); }
+.bondekart .blimed { font-size: 16px; color: var(--dus); }
+.bondekart .blimed .lenke { color: var(--blekk); }
+
+/* FILTERET: land, nær meg og åpent dropp på første linje, tilbudene på den andre.
+   Står fast øverst mens man ruller, og kartet står fast under det. Høyden måles (--filterh). */
+.bondekart .filterplass { position: sticky; top: 0; z-index: 20; margin: 0 -40px; padding: 14px 40px 0; background: var(--bunn); }
+.bondekart .filter { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 34px; margin-top: 14px; padding: 18px 22px 20px; border-radius: 24px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 22px 46px -30px color-mix(in srgb, var(--skygge) 42%, transparent); }
+.bondekart .gruppe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; }
+.bondekart .gruppenavn { font-size: 14px; font-weight: 800; white-space: nowrap; }
+.bondekart .gruppenavn small { font-size: 13px; font-weight: 600; color: var(--dus); }
+.bondekart .tilbudgruppe { flex: 1 1 100%; display: block; padding-top: 16px; border-top: 1px solid var(--linje); }
+.bondekart .gruppetopp { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.bondekart .gruppetopp .lenke { font-size: 14px; color: var(--dus); }
+
+/* Landet: fire valg i én pille. */
+.bondekart .segment { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--flate); }
+.bondekart .segment label { position: relative; }
+.bondekart .segment input, .bondekart .brikke input, .bondekart .bryter input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.bondekart .segment span { display: inline-flex; align-items: center; min-height: 38px; padding: 0 15px; border-radius: 999px; font-size: 14.5px; font-weight: 700; color: var(--dus); cursor: pointer; transition: background .15s ease, color .15s ease; }
+.bondekart .segment span:hover { color: var(--blekk); }
+.bondekart .segment input:checked + span { background: var(--kort); color: var(--tittelfarge); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+
+/* Nær meg: posisjonen fra nettleseren, eller et postnummer. */
+.bondekart .posknapp { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px 0 12px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--kort); color: var(--blekk); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+.bondekart .posknapp:hover { border-color: var(--blekk); }
+.bondekart .posknapp svg { width: 18px; height: 18px; color: var(--tittelfarge); }
+.bondekart .posknapp[aria-pressed="true"] { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); }
+.bondekart .posknapp[aria-pressed="true"] svg { color: var(--bunn); }
+.bondekart .eller { font-size: 14px; color: var(--dus); }
+.bondekart .postfelt { width: 150px; min-height: 40px; padding: 0 16px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--kort); color: var(--blekk); font: inherit; font-size: 15px; }
+.bondekart .postfelt:focus { outline: none; border-color: var(--blekk); }
+.bondekart .postfelt[aria-invalid="true"] { border-color: #B3261E; }
+.bondekart .postfelt.brukt { border-color: var(--tittelfarge); }
+.bondekart .fjernnaer { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--flate); color: var(--blekk); font-size: 18px; line-height: 1; cursor: pointer; }
+.bondekart .naerstatus { flex-basis: 100%; font-size: 13.5px; color: var(--dus); }
+.bondekart .naerstatus:empty { display: none; }
+.bondekart .naerstatus.feil { font-weight: 700; color: #B3261E; }
+
+/* Bryteren for åpent dropp. */
+.bondekart .bryter { position: relative; display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.bondekart .spor { position: relative; flex: none; width: 44px; height: 26px; border-radius: 999px; background: var(--linje); transition: background .2s ease; }
+.bondekart .spor::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--kort); box-shadow: 0 1px 3px rgb(0 0 0 / .25); transition: translate .2s ease; }
+.bondekart .bryter input:checked + .spor { background: var(--tittelfarge); }
+.bondekart .bryter input:checked + .spor::after { translate: 18px 0; }
+
+/* Tilbudene: brikker med hvor mange man får. */
+.bondekart .brikker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.bondekart .brikke { position: relative; }
+.bondekart .brikke span { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 15px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 14.5px; font-weight: 600; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.bondekart .brikke small { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: var(--flate); font-size: 12px; font-weight: 800; text-align: center; color: var(--tittelfarge); }
+.bondekart .brikke span:hover { border-color: var(--blekk); }
+.bondekart .brikke input:checked + span { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); }
+.bondekart .brikke input:disabled + span { opacity: .42; cursor: not-allowed; }
+.bondekart .brikke input:disabled + span:hover { border-color: var(--linje); }
+.bondekart .brikke input:focus-visible + span, .bondekart .segment input:focus-visible + span, .bondekart .bryter input:focus-visible + .spor { outline: 2px solid var(--blekk); outline-offset: 3px; }
+
+/* LISTEN OG KARTET */
+.bondekart .mobilrad, .bondekart .bytt { display: none; }
+.bondekart .delt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 28px; align-items: start; margin-top: 26px; }
+.bondekart .listetopp { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; min-height: 36px; }
+.bondekart .antall { font-size: 16px; color: var(--dus); }
+.bondekart .antall b { font-size: 18px; color: var(--blekk); }
+.bondekart .sortert { font-size: 14px; color: var(--dus); }
+.bondekart .gardsliste { display: grid; gap: 12px; margin-top: 8px; list-style: none; }
+
+/* Bondekortet: bildet, navnet, hvem og hva, stedet (og avstanden), tilbudene og et åpent dropp. Hele kortet er en
+   lenke til siden hennes. */
+.bondekart .gardkort { position: relative; display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 18px; padding: 14px; border: 2px solid transparent; border-radius: 24px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 22px 46px -30px color-mix(in srgb, var(--skygge) 42%, transparent); transition: border-color .15s ease; }
+.bondekart .gardkort:hover, .bondekart .gardkort.aktiv { border-color: var(--tittelfarge); }
+.bondekart .gardkort:has(.gardlenke:focus-visible) { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.bondekart .gardlenke:focus-visible { outline: none; }
+.bondekart .gardlenke::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.bondekart .gardbilde { display: grid; place-items: center; width: 116px; height: 116px; border-radius: 18px; overflow: hidden; background: var(--flate); }
+.bondekart .gardbilde img { width: 100%; height: 100%; object-fit: cover; }
+.bondekart .initialer { font: var(--tittelvekt) 34px/1 var(--serif); color: var(--tittelfarge); }
+.bondekart .gardinfo { min-width: 0; padding-top: 2px; }
+.bondekart .gardinfo h2 { font-size: 28px; color: var(--blekk); }
+.bondekart .gardhvem { margin-top: 3px; font-size: 15px; line-height: 1.35; color: var(--dus); }
+.bondekart .gardsted { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 6px; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.bondekart .gardsted svg { flex: none; width: 17px; height: 17px; color: var(--tittelfarge); }
+.bondekart .km { padding: 1px 8px; border-radius: 999px; background: var(--flate); color: var(--tittelfarge); font-size: 13.5px; font-weight: 800; }
+.bondekart .tilbudlapper { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; list-style: none; }
+.bondekart .tilbudlapper li { padding: 2px 10px 3px; border: 1px solid var(--linje); border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.4; }
+.bondekart .tilbudlapper li.treff { border-color: transparent; background: var(--flate); color: var(--tittelfarge); font-weight: 800; }
+.bondekart .droppmerke { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 4px 12px 5px; border-radius: 999px; background: var(--tittelfarge); color: var(--bunn); font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+.bondekart .droppmerke::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #F3A9BC; }
+
+/* Ingen treff: hva hun kan ta bort, og hvor mange hun da får. */
+.bondekart .ingen { padding: 26px 28px; border: 1.5px dashed color-mix(in srgb, var(--blekk) 25%, var(--bunn)); border-radius: 24px; }
+.bondekart .ingen h2 { font-size: 30px; }
+.bondekart .ingen p { margin-top: 6px; font-size: 16px; color: var(--dus); }
+.bondekart .forslag { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.bondekart .forslag button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 15px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--kort); color: var(--blekk); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+.bondekart .forslag button:hover { border-color: var(--blekk); }
+.bondekart .forslag button span { font-weight: 600; color: var(--dus); }
+.bondekart .forslag button:disabled { opacity: .42; cursor: not-allowed; }
+.bondekart .mangler { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--linje); font-size: 15px; color: var(--dus); }
+.bondekart .mangler .lenke { color: var(--blekk); }
+
+/* KARTET står fast ved siden av listen mens man ruller. */
+.bondekart .kart { position: sticky; top: calc(var(--filterh, 0px) + 16px); height: calc(100svh - var(--filterh, 0px) - 32px); min-height: 440px; border-radius: 24px; overflow: hidden; background: #F4EBE3; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 22px 46px -30px color-mix(in srgb, var(--skygge) 42%, transparent); }
+.bondekart .kartflate { position: absolute; inset: 0; }
+.bondekart .kartmelding { position: absolute; left: 50%; top: 16px; z-index: 2; translate: -50% 0; max-width: calc(100% - 120px); padding: 8px 16px; border-radius: 999px; background: var(--kort); font-size: 14px; font-weight: 700; text-align: center; box-shadow: 0 6px 18px -6px rgb(0 0 0 / .3); }
+.bondekart .kartflate .maplibregl-ctrl-attrib { font: 11px/1.4 var(--sans); }
+.bondekart .kartflate .maplibregl-ctrl-group { border-radius: 14px; }
+
+/* Kortet når man trykker på en nål: bildet, navnet, stedet, tilbudene og lenken til siden. */
+.bondekart .kartkort { position: absolute; left: 14px; top: 14px; z-index: 3; width: 330px; max-width: calc(100% - 28px); border-radius: 20px; background: var(--kort); overflow: hidden; box-shadow: 0 22px 44px -14px rgb(0 0 0 / .4); animation: bondekart-kortinn .25s cubic-bezier(.2, .8, .2, 1); }
+@keyframes bondekart-kortinn { from { translate: 0 12px; opacity: 0; } }
+.bondekart .kkbilde { display: grid; place-items: center; width: 100%; height: 150px; overflow: hidden; background: var(--flate); }
+.bondekart .kkbilde img { width: 100%; height: 100%; object-fit: cover; }
+.bondekart .kkinfo { padding: 14px 18px 18px; }
+.bondekart .kkinfo h3 { font-size: 27px; color: var(--blekk); }
+.bondekart .kkinfo .gardsted { font-size: 14.5px; }
+.bondekart .omradetekst { margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--dus); }
+.bondekart .kkinfo .knapp { margin-top: 14px; padding: 11px 22px; font-size: 15px; }
+.bondekart .kartkort .steng { position: absolute; right: 10px; top: 10px; z-index: 1; }
+.bondekart .steng { display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--kort) 92%, transparent); color: var(--blekk); font-size: 24px; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgb(0 0 0 / .15); }
+
+/* FILTERARKET på mobil, som i foresporsel.html. */
+.bondekart .ark { width: 100%; max-width: 100%; max-height: 88svh; margin: auto 0 0; padding: 0; border: 0; border-radius: 26px 26px 0 0; background: var(--bunn); color: var(--blekk); }
+.bondekart .ark[open] { display: flex; flex-direction: column; animation: bondekart-arkopp .3s cubic-bezier(.2, .8, .2, 1); }
+@keyframes bondekart-arkopp { from { translate: 0 40%; opacity: 0; } }
+.bondekart .ark::backdrop { background: color-mix(in srgb, var(--blekk) 38%, transparent); }
+.bondekart .ark header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 8px; }
+.bondekart .ark h2 { font-size: 28px; }
+.bondekart .ark .steng { box-shadow: none; background: var(--kort); }
+.bondekart .arkinni { flex: 1; overflow-y: auto; padding: 0 20px; }
+.bondekart .arkinni .filter { display: block; margin: 0; padding: 0; background: none; box-shadow: none; }
+.bondekart .arkinni .gruppe { display: flex; padding: 16px 0; border-bottom: 1px solid var(--linje); }
+.bondekart .arkinni .gruppenavn { flex-basis: 100%; }
+.bondekart .arkinni .gruppetopp .gruppenavn { flex-basis: auto; }
+.bondekart .arkinni .gruppenavn small { display: block; }
+.bondekart .arkinni .tilbudgruppe { display: block; padding-top: 16px; border: 0; }
+.bondekart .arkinni .postfelt { flex: 1 1 120px; }
+.bondekart .ark footer { padding: 12px 20px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linje); }
+.bondekart .ark footer .knapp { width: 100%; }
+
+@media (max-width: 1100px) {
+  .bondekart .delt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+  .bondekart .gardkort { grid-template-columns: 90px minmax(0, 1fr); gap: 14px; }
+  .bondekart .gardbilde { width: 90px; height: 90px; }
+  .bondekart .gardinfo h2 { font-size: 24px; }
+}
+
+/* MOBIL: listen eller kartet, med en knapp som bytter, og filteret i et ark. */
+@media (max-width: 900px) {
+  .bondekart { padding: 0 20px 110px; }
+  .bondekart .sidetopp { padding-top: 26px; }
+  .bondekart .sidetopp h1 { font-size: 40px; }
+  .bondekart .sidetopp h1 + p { font-size: 16px; }
+  .bondekart .blimed { font-size: 15px; }
+  .bondekart .filterplass { display: none; }
+  .bondekart .mobilrad { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px -20px 0; padding: 8px 20px; background: color-mix(in srgb, var(--bunn) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .bondekart .antallmobil { font-size: 15px; color: var(--dus); }
+  .bondekart .antallmobil b { color: var(--blekk); }
+  .bondekart .filterknapp { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--blekk); border-radius: 999px; background: var(--kort); color: var(--blekk); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .bondekart .filterknapp svg { width: 20px; height: 20px; }
+  .bondekart .delt { display: block; margin-top: 6px; }
+  .bondekart .delt[data-visning="liste"] .kart, .bondekart .delt[data-visning="kart"] .liste { display: none; }
+  .bondekart .listetopp .antall { display: none; }
+  .bondekart .kart { position: relative; top: auto; height: calc(100svh - 76px); min-height: 420px; border-radius: 20px; }
+  .bondekart .gardkort { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; padding: 12px; border-radius: 20px; }
+  .bondekart .gardbilde { width: 76px; height: 76px; border-radius: 14px; }
+  .bondekart .initialer { font-size: 26px; }
+  .bondekart .gardinfo h2 { font-size: 23px; }
+  .bondekart .gardhvem, .bondekart .gardsted { font-size: 14px; }
+  .bondekart .gardkort .tilbudlapper, .bondekart .gardkort .droppmerke { margin-left: -90px; }
+  /* Et lite bilde til venstre for navnet, og resten under, så kortet dekker minst mulig av kartet. */
+  .bondekart .kartkort { left: 10px; right: 10px; top: auto; bottom: 78px; width: auto; max-width: none; padding: 12px 14px 14px; }
+  .bondekart .kkbilde { float: left; width: 64px; height: 64px; margin-right: 12px; border-radius: 14px; }
+  .bondekart .kkinfo { padding: 0; }
+  .bondekart .kkinfo h3 { font-size: 22px; padding-right: 34px; }
+  .bondekart .kkinfo .gardhvem { font-size: 14px; }
+  .bondekart .kkinfo .gardsted { clear: left; padding-top: 8px; }
+  .bondekart .kartkort .tilbudlapper, .bondekart .kartkort .droppmerke { margin-left: 0; }
+  .bondekart .omradetekst { margin-top: 6px; }
+  .bondekart .kartkort .steng { width: 34px; height: 34px; font-size: 21px; }
+  .bondekart .kkinfo .knapp { margin-top: 10px; padding: 9px 18px; font-size: 14.5px; }
+  .bondekart .bytt { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 40; translate: -50% 0; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--blekk); color: var(--bunn); font: inherit; font-size: 15.5px; font-weight: 700; cursor: pointer; box-shadow: 0 12px 28px -10px rgb(0 0 0 / .55); }
+  .bondekart .bytt svg { width: 19px; height: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bondekart .kartkort, .bondekart .ark[open], .bondekart .spor, .bondekart .spor::after, .bondekart .segment span, .bondekart .brikke span, .bondekart .gardkort { animation: none; transition: none; }
+}
+
+/* NÅLEN I ADMIN (Besøk på /admin/siden): et lite kart med nålen slik kundene ser den. Står under .siden. */
+.besokkart { margin-top: 14px; }
+.besokkart .besokflate { position: relative; height: 240px; border-radius: 16px; overflow: hidden; background: #F4EBE3; }
+.besokkart .besokflate .maplibregl-ctrl-attrib { font-size: 10.5px; }
+.besokkart p { margin-top: 8px; font-size: 14px; color: var(--dus); }
+.besokkart p.feil { font-weight: 700; color: #B3261E; }
