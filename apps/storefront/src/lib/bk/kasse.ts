@@ -6,10 +6,11 @@ import { getAuthHeaders } from "@lib/data/cookies"
 import { FetchError } from "@medusajs/js-sdk"
 import type { HttpTypes } from "@medusajs/types"
 import { getLocale, getTranslations } from "next-intl/server"
+import { revalidatePath } from "next/cache"
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 import { tilValgt, velgBetalingsmate, type ValgtBetaling } from "./betaling"
-import { brettkake } from "./brettkake"
+import { brettkake, lesBestillingskake, settBestillingskake } from "./brettkake"
 import { droppadresse, kasseadresse } from "./nettsted"
 import type { Kasse, Kassesvar, Kvittering } from "./kasse-typer"
 
@@ -18,6 +19,8 @@ import type { Kasse, Kassesvar, Kvittering } from "./kasse-typer"
 //   1. lagreLevering: navn, adresse og e-post lagres på brettet, og droppets frakt legges på.
 //   2. bestill: kunden har sett summen og krysset av for vilkårene. Betalingen startes hos leverandøren regionen har,
 //      og brettet blir en ordre. Kunden sendes til kvitteringen (/bestilling/<id>?nokkel=).
+// Et brett som er et tillegg til en bestilling kunden alt har i droppet, hopper over trinn 1: adressen er bestillingens,
+// og det er ingen ny frakt (apps/backend/src/lib/tillegg.ts).
 
 const HANDLE = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const ID = /^[A-Za-z0-9_]+$/
@@ -95,6 +98,7 @@ export async function lagreLevering(dropp: string, skjema: FormData): Promise<Ka
         poststed: tekst(skjema, "poststed"),
         telefon: tekst(skjema, "telefon") || undefined,
         melding: tekst(skjema, "melding") || undefined,
+        uten_varsel: skjema.get("uten_varsel") === "on",
       },
       cache: "no-store",
     })
@@ -116,7 +120,12 @@ async function fullfor(dropp: string, id: string): Promise<never> {
     `/store/brett/${encodeURIComponent(id)}/fullfor`,
     { method: "POST", headers: await hoder(), body: { vilkar: true }, cache: "no-store" }
   )
-  ;(await cookies()).delete(brettkake(dropp))
+  const kaker = await cookies()
+  kaker.delete(brettkake(dropp))
+  // Nettleseren husker bestillingen, så det hun legger på brettet senere, blir et tillegg til den.
+  if (ordre.nokkel) {
+    settBestillingskake(kaker, dropp, ordre.id, ordre.nokkel)
+  }
   redirect(`/bestilling/${ordre.id}${ordre.nokkel ? `?nokkel=${encodeURIComponent(ordre.nokkel)}` : ""}`)
 }
 
@@ -142,6 +151,14 @@ export async function bestill(dropp: string, skjema: FormData): Promise<Kassesva
     const mate = await betalingsmate(kasse.region_id)
     if (!mate) {
       return { feil: t("betaling.ingen") }
+    }
+    // Et tillegg får fraktmåten sin, til 0 kr, før betalingen startes. Summen er den samme som kunden har sett.
+    if (kasse.tillegg) {
+      await sdk.client.fetch(`/store/brett/${encodeURIComponent(id)}/tillegg`, {
+        method: "POST",
+        headers: await hoder(),
+        cache: "no-store",
+      })
     }
     // Betalingen startes hos leverandøren, med summen Medusa har regnet. Er den startet før hos den samme, brukes den.
     const { payment_collection } = await sdk.client.fetch<HttpTypes.StorePaymentCollectionResponse>(
@@ -171,6 +188,29 @@ export async function bestill(dropp: string, skjema: FormData): Promise<Kassesva
     }
     throw feil
   }
+}
+
+// Bestillingen nettleseren husker i droppet, når den fortsatt kan legges til på: droppet er åpent, og den er ikke
+// pakket. Droppsiden sier da fra om at det kunden velger, legges til på den, uten ny frakt.
+export async function hentApenBestilling(dropp: string): Promise<{ nummer: number } | null> {
+  const husket = HANDLE.test(dropp) ? lesBestillingskake(await cookies(), dropp) : null
+  const k = husket && (await hentKvittering(husket.id, husket.nokkel))
+  return k?.kan_legge_til ? { nummer: Number(k.nummer) } : null
+}
+
+// Kunden slår av eller på e-posten om droppet hun har bestilt i, fra kvitteringen. Med nøkkelen fra lenken, eller
+// kontoen som bestilte. Etterpå tegnes kvitteringen på nytt.
+export async function settDroppvarsel(id: string, nokkel: string | undefined, pa: boolean) {
+  if (!ID.test(id)) {
+    return
+  }
+  await sdk.client.fetch(`/store/bestilling/${encodeURIComponent(id)}/varsel`, {
+    method: "POST",
+    headers: await hoder(),
+    body: { nokkel, pa },
+    cache: "no-store",
+  })
+  revalidatePath(nokkel ? `/bestilling/${id}` : `/konto/bestillinger/${id}`)
 }
 
 // Kvitteringen. Den innloggede kontoen som bestilte, ser den uten nøkkel. Null når den ikke finnes eller nøkkelen er feil.

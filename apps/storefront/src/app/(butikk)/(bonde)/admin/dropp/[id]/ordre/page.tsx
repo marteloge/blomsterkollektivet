@@ -103,7 +103,12 @@ export default async function Bestillinger({ params }: Props) {
                     <span className="bonde-lapp" data-status={o.status}>
                       {ts(o.status)}
                     </span>
-                    <span className="ordre-dato">{t("bestilt", { dato: dato(o.dato) })}</span>
+                    <span className="ordre-dato">
+                      {t("bestilt", { dato: dato(o.dato) })}
+                      {/* Det kunden har lagt til senere, ligger i samme pakke og er med i linjene og summen. */}
+                      {o.tillegg.length > 0 &&
+                        ` · ${t("tillegg", { antall: o.tillegg.length, numre: o.tillegg.map((tillegg) => tillegg.nummer).join(", ") })}`}
+                    </span>
                   </div>
                   <div className="ordre-innhold">
                     <address>

@@ -1,5 +1,5 @@
 import { hentDropp, hentKunde } from "@lib/bk/api"
-import { hentKvittering } from "@lib/bk/kasse"
+import { hentKvittering, settDroppvarsel } from "@lib/bk/kasse"
 import { skrivOmBestilling } from "@lib/bk/samtale"
 import Kvittering from "@modules/bk/kasse/kvittering"
 import Kontonav from "@modules/bk/ordre/kontonav"
@@ -49,6 +49,8 @@ export default async function Bestilling({ params }: Props) {
           <Kvittering
             k={k}
             dropp={dropp}
+            leggTil={`/bestilling/${encodeURIComponent(id)}/legg-til`}
+            varsel={settDroppvarsel.bind(null, id, undefined, k.uten_droppvarsel)}
             status={
               <p className="ordre-status ordre-kunde">
                 <span className="ordre-lapp" data-status={k.status}>

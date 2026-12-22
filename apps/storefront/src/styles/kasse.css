@@ -111,6 +111,12 @@
 .kasse-smaa { margin-top: 10px; font-size: 14.5px; color: var(--dus); }
 .kasse-deler .kasse-selger { margin-top: 0; }
 .kasse-deler .kasse-vilkar { margin-top: 14px; background: var(--kort); }
+/* E-posten om droppet: en linje med en knapp som ser ut som en lenke. I kassen er avkryssingen mindre enn vilkårene. */
+.kasse-varsel { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 10px; font-size: 14.5px; color: var(--dus); }
+.kasse-varsel button { padding: 0 0 1px; border: 0; border-bottom: 1px solid currentColor; background: none; font: inherit; color: var(--blekk); cursor: pointer; }
+.kasse-neitakk { font-size: 14.5px; line-height: 1.45; color: var(--dus); }
+.kasse-neitakk .kasse-godta { margin-top: 8px; font-size: 15px; color: var(--blekk); }
+.kasse-neitakk .kasse-godta input { width: 20px; height: 20px; }
 .kasse-videre { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
 .kasse-videre .kontur { background: none; color: var(--knapp); }
 .kasse-videre .kontur:hover { background: var(--knapp); color: var(--bunn); }

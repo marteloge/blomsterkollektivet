@@ -5,7 +5,8 @@ import type { Brettgrunnlag } from "../brett"
 import { kontrollerBetalingsmater, kontrollerFrakt, kontrollerLager, MANUELL_BETALING, sammeNokkel } from "../kasse"
 
 // Reglene i kassen som har med penger å gjøre: den manuelle betalingen er stengt uten BETALING_MANUELL=1, brettet
-// må ha droppets egen frakt til droppets pris, og lageret regner med pluggene i pakkene.
+// må ha droppets egen frakt til droppets pris, bare et tillegg til en bestilling slipper frakten, og lageret regner
+// med pluggene i pakkene.
 
 const sort = (id: string) => ({
   id,
@@ -29,6 +30,8 @@ const pakke = {
 const brett = (linjer: { vare: Brettgrunnlag["linjer"][number]["vare"]; antall: number }[]): Brettgrunnlag => ({
   id: "cart_1",
   ferdig: false,
+  tillegg_til: null,
+  tillegg: null,
   salgskanal_id: "sc_1",
   sum: 0,
   a_betale: 0,
@@ -58,20 +61,18 @@ describe("kontrollerBetalingsmater", () => {
 
 describe("kontrollerFrakt", () => {
   const g = brett([{ vare: sort("a"), antall: 3 }])
+  const vanlig = { id: "so_1", dropp_id: "dropp_1", tillegg: false }
+  const forTillegg = { id: "so_t", dropp_id: "dropp_1", tillegg: true }
 
   it("godtar droppets egen fraktmåte til droppets pris", () => {
-    expect(() =>
-      kontrollerFrakt(g, [{ shipping_option_id: "so_1", belop: 79 }], [{ id: "so_1", dropp_id: "dropp_1" }])
-    ).not.toThrow()
+    expect(() => kontrollerFrakt(g, [{ shipping_option_id: "so_1", belop: 79 }], [vanlig])).not.toThrow()
   })
 
   it("nekter en fraktmåte fra et annet dropp, en annen pris, ingen frakt og to fraktmåter", () => {
     expect(() =>
-      kontrollerFrakt(g, [{ shipping_option_id: "so_2", belop: 79 }], [{ id: "so_2", dropp_id: "dropp_2" }])
+      kontrollerFrakt(g, [{ shipping_option_id: "so_2", belop: 79 }], [{ id: "so_2", dropp_id: "dropp_2", tillegg: false }])
     ).toThrow()
-    expect(() =>
-      kontrollerFrakt(g, [{ shipping_option_id: "so_1", belop: 0 }], [{ id: "so_1", dropp_id: "dropp_1" }])
-    ).toThrow()
+    expect(() => kontrollerFrakt(g, [{ shipping_option_id: "so_1", belop: 0 }], [vanlig])).toThrow()
     expect(() => kontrollerFrakt(g, [], [])).toThrow()
     expect(() =>
       kontrollerFrakt(
@@ -80,9 +81,24 @@ describe("kontrollerFrakt", () => {
           { shipping_option_id: "so_1", belop: 79 },
           { shipping_option_id: "so_1", belop: 79 },
         ],
-        [{ id: "so_1", dropp_id: "dropp_1" }]
+        [vanlig]
       )
     ).toThrow()
+  })
+
+  it("nekter et vanlig brett fraktmåten for tillegg, så frakten ikke kan hoppes over", () => {
+    expect(() => kontrollerFrakt(g, [{ shipping_option_id: "so_t", belop: 0 }], [forTillegg])).toThrow(/Frakten på brettet/)
+  })
+
+  it("godtar et tillegg bare med droppets fraktmåte for tillegg, til 0 kr", () => {
+    const tillegg = { ...g, tillegg_til: "order_1" }
+    expect(() => kontrollerFrakt(tillegg, [{ shipping_option_id: "so_t", belop: 0 }], [forTillegg])).not.toThrow()
+    expect(() => kontrollerFrakt(tillegg, [{ shipping_option_id: "so_1", belop: 79 }], [vanlig])).toThrow(/Tillegget er ikke klart/)
+    expect(() => kontrollerFrakt(tillegg, [{ shipping_option_id: "so_t", belop: 10 }], [forTillegg])).toThrow()
+    expect(() =>
+      kontrollerFrakt(tillegg, [{ shipping_option_id: "so_x", belop: 0 }], [{ id: "so_x", dropp_id: "dropp_2", tillegg: true }])
+    ).toThrow()
+    expect(() => kontrollerFrakt(tillegg, [], [])).toThrow()
   })
 })
 

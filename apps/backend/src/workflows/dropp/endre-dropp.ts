@@ -107,6 +107,8 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
     }
   }
 
+  // Sortene kundene ikke kunne kjøpe før endringen: de som er nye, og de som var utsolgt og er fylt på.
+  const fyltPa: string[] = []
   const lager: { inventory_item_id: string; location_id: string; stocked_quantity: number }[] = []
   const priser: { id: string; prices: { amount: number; currency_code: string }[] }[] = []
   const nyeVarer: { art: string; sort: string; pris: number; antall: number; med_i_rabatt: boolean }[] = []
@@ -133,6 +135,9 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
       mangler.push({ nokkel: "feil.droppendring.underSolgt", verdier: { sort: sort.navn, solgt: sort.solgt } })
     } else if (vare.antall !== sort.antall) {
       lager.push({ inventory_item_id: sort.lagervare_id, location_id: dropp.lagersted_id, stocked_quantity: vare.antall })
+      if (sort.antall <= sort.solgt && vare.antall > sort.solgt) {
+        fyltPa.push(sort.navn)
+      }
     }
     if (vare.med_i_rabatt !== undefined && vare.med_i_rabatt !== sort.med_i_rabatt) {
       mangler.push({ nokkel: "feil.droppendring.rabattFast", verdier: { sort: sort.navn } })
@@ -170,6 +175,9 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
     lager,
     priser,
     nye: nyeVarer.map((vare) => ({ vare, sort: biblioteket[sortnokkel(vare)] as Sort })),
+    // Bare et åpent dropp har kunder som kan legge til på bestillingen sin.
+    fylt_pa:
+      dropp.status === "apent" ? [...nyeVarer.map((vare) => (biblioteket[sortnokkel(vare)] as Sort).fullt_navn), ...fyltPa] : [],
     lagersted_id: dropp.lagersted_id,
     oppsett: nyeVarer.length ? await finnButikkoppsett(container) : null,
     fra_rekkefolge: Math.max(-1, ...dropp.sorter.map((sort) => sort.rekkefolge)) + 1,
@@ -348,5 +356,12 @@ export const endreDroppWorkflow = createWorkflow("endre-dropp", function (inn: E
   releaseLockStep({ key: las, executeOnSubWorkflow: true }).config({ name: "slipp-droppets-lager" })
   // Kassen: kundene som har bestilt, får e-post når sendetiden endres (src/subscribers/sendetid-endret.ts).
   emitEventStep({ eventName: "dropp.sendetid_endret", data: transform({ plan }, ({ plan }) => ({ dropp_id: plan.dropp_id, sendes: plan.felter.sendes ?? null })) })
+  // De som har bestilt, får e-post når det er kommet mer de kan legge til (src/subscribers/dropp-fylt-pa.ts).
+  when({ plan }, ({ plan }) => plan.fylt_pa.length > 0).then(() => {
+    emitEventStep({
+      eventName: "dropp.fylt_pa",
+      data: transform({ plan }, ({ plan }) => ({ dropp_id: plan.dropp_id, sorter: plan.fylt_pa })),
+    }).config({ name: "meld-fylt-pa" })
+  })
   return new WorkflowResponse(transform({ plan }, ({ plan }) => plan.handle))
 })

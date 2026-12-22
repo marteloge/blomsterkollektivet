@@ -11,6 +11,7 @@ export async function POST(req: MedusaStoreRequest & { auth_context?: AuthContex
       dropp: req.params.handle,
       salgskanal_id: req.publishable_key_context.sales_channel_ids[0],
       kunde_id: req.auth_context?.actor_id || undefined,
+      locale: req.locale,
     },
   })
   res.status(201).json({ brett: tilBrett((await lesBrettgrunnlag(req.scope, result.id))!) })

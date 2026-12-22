@@ -27,6 +27,7 @@
     "pakkUnder": "Hver bestilling med det, der skal i pakken, sorteret efter postnummer.",
     "nummer": "Nr. {nummer}",
     "bestilt": "Bestilt {dato}",
+    "tillegg": "{antall, plural, one {med tilføjelse nr. {numre}} other {med tilføjelserne nr. {numre}}}",
     "plugger": "{antall, plural, one {# plug} other {# plugs}}",
     "melding": "Besked fra kunden",
     "sum": "I alt {belop}",

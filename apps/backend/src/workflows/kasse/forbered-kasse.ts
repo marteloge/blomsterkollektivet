@@ -8,8 +8,10 @@ import {
 } from "@medusajs/medusa/core-flows"
 import { lesBrettgrunnlag } from "../../lib/brett"
 import { LAND } from "../../lib/butikk"
+import { sendTilleggslenke } from "../../lib/epost/ordre"
 import { kontrollerBrettForKasse } from "../../lib/kasse"
 import { feil, sprakFra } from "../../lib/tekster"
+import { finnApenBestilling } from "../../lib/tillegg"
 import { valider } from "../../lib/valider"
 import { type Levering, leveringSkjema } from "./skjema"
 import { sikreFraktmateWorkflow } from "./sikre-fraktmate"
@@ -17,6 +19,10 @@ import { sikreFraktmateWorkflow } from "./sikre-fraktmate"
 // FØRSTE TRINN I KASSEN: kunden har skrevet navn, adresse og e-post. Brettet kontrolleres mot reglene i droppet,
 // adressen og e-posten lagres på handlekurven, og droppets frakt legges på. Etter dette har Medusa regnet ut hele
 // summen, og den er det kunden ser i neste trinn og betaler.
+//
+// En kunde har én bestilling per dropp. Har e-posten eller kontoen alt en åpen bestilling her, stopper kassen, og
+// kunden får lenken til å legge til på den i stedet, uten ny frakt (src/lib/tillegg.ts). Et brett som alt er et
+// tillegg, har adressen fra bestillingen og går ikke gjennom dette trinnet.
 
 type Inn = Levering & { cart_id: string; kunde_id?: string; locale?: string | null }
 
@@ -25,6 +31,9 @@ const kontrollerKasseinnStep = createStep("kontroller-kasseinn", async (inn: Inn
   const g = await lesBrettgrunnlag(container, inn.cart_id)
   if (!g || g.ferdig) {
     throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeBrettet")
+  }
+  if (g.tillegg_til) {
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.tilleggAdresse")
   }
   const { data: kurver } = await container.resolve(ContainerRegistrationKeys.QUERY).graph({
     entity: "cart",
@@ -43,6 +52,18 @@ const kontrollerKasseinnStep = createStep("kontroller-kasseinn", async (inn: Inn
   if (!innlogget && !levering.epost) {
     throw feil(MedusaError.Types.INVALID_DATA, "skjema.kasse.epost")
   }
+  const apen = await finnApenBestilling(container, g.dropp.id, {
+    epost: innlogget ? kurv.email : levering.epost,
+    kunde_id: inn.kunde_id,
+  })
+  if (apen) {
+    // Eieren av bestillingen er logget inn: butikken gjør brettet til et tillegg og kommer tilbake. Alle andre får
+    // lenken på e-post, til adressen bestillingen ble gjort med. Svaret her sier ikke mer enn at den finnes.
+    if (!inn.kunde_id || apen.kunde_id !== inn.kunde_id) {
+      await sendTilleggslenke(container, apen.id)
+    }
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.harBestilling")
+  }
   const adresse = {
     first_name: levering.fornavn,
     last_name: levering.etternavn,
@@ -60,7 +81,13 @@ const kontrollerKasseinnStep = createStep("kontroller-kasseinn", async (inn: Inn
       shipping_address: adresse,
       billing_address: adresse,
       // Språket kvitteringen skal skrives på (src/lib/tekster).
-      metadata: { ...(kurv.metadata ?? {}), sprak: sprakFra(inn.locale), melding: levering.melding },
+      metadata: {
+        ...(kurv.metadata ?? {}),
+        sprak: sprakFra(inn.locale),
+        melding: levering.melding,
+        // false: kunden har sagt nei til e-post om droppet. Følger med til ordren (src/lib/kassevisning.ts).
+        droppvarsel: !levering.uten_varsel,
+      },
     },
   })
 })

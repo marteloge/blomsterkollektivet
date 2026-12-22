@@ -1,13 +1,18 @@
 import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, getVariantAvailability, MathBN, MedusaError } from "@medusajs/framework/utils"
 import DroppvareProdukt from "../links/droppvare-produkt"
+import { tilleggTil } from "./ordre"
 import { feil } from "./tekster"
+import { lesPakke } from "./tillegg"
 
 // BRETTET er kundens handlekurv i ett dropp. Her leses det, regnes ut og kontrolleres.
 // Endringene gjøres i arbeidsflytene i src/workflows/brett.
 //
 // Rabatten: pluggene kunden har valgt selv, telles sammen på tvers av sorter. Antallet avgjør hvilket rabattrinn
 // som gjelder. Pakker og sorter bonden har tatt ut av rabatten, teller ikke og får ikke avslag.
+//
+// Et brett kan være et tillegg til en bestilling kunden alt har i droppet (src/lib/tillegg.ts). Da er frakten 0 kr,
+// og pluggene hun alt har kjøpt, teller med når rabattrinnet regnes ut. Rabatten gis bare på det nye.
 
 const tall = (verdi: unknown) => MathBN.convert((verdi ?? 0) as BigNumberInput).toNumber()
 
@@ -38,6 +43,10 @@ type Linje = { linje_id: string; vare: Vare; antall: number; sum: number; a_beta
 export type Brettgrunnlag = {
   id: string
   ferdig: boolean
+  // Bestillingen brettet er et tillegg til, slik det står på handlekurven. Kan være satt av hvem som helst.
+  tillegg_til: string | null
+  // Bestillingen når den finnes i dette droppet, med pluggene i den som teller i rabatten. Ellers null.
+  tillegg: { ordre_id: string; nummer: number; tidligere: number } | null
   salgskanal_id: string | null
   sum: number
   a_betale: number
@@ -66,7 +75,7 @@ export async function lesBrettgrunnlag(container: MedusaContainer, cart_id: stri
   const { data: kurver } = await query.graph({
     entity: "cart",
     fields: [
-      "id", "completed_at", "sales_channel_id", "item_total", "original_item_total",
+      "id", "completed_at", "sales_channel_id", "item_total", "original_item_total", "metadata",
       "items.id", "items.product_id", "items.quantity", "items.total", "items.original_total",
       "promotions.code", "dropp.id",
     ],
@@ -122,13 +131,28 @@ export async function lesBrettgrunnlag(container: MedusaContainer, cart_id: stri
   }
 
   const rabattrinn = dropp.rabattrinn.flatMap((trinn) => (trinn ? [trinn] : []))
-  const teller = linjer
-    .filter((linje) => linje.vare.type === "sort" && linje.vare.med_i_rabatt)
-    .reduce((sum, linje) => sum + linje.antall, 0)
+  const tillegg_til = tilleggTil(kurv.metadata)
+  const pakke = tillegg_til ? await lesPakke(container, tillegg_til) : null
+  const iRabatt = (product_id: string | null) => varer.some((v) => v.product_id === product_id && v.type === "sort" && v.med_i_rabatt)
+  const tillegg =
+    pakke && pakke.hoved.id === tillegg_til && pakke.hoved.dropp_id === dropp.id
+      ? {
+          ordre_id: pakke.hoved.id,
+          nummer: pakke.hoved.nummer,
+          tidligere: [pakke.hoved, ...pakke.tillegg]
+            .flatMap((o) => o.linjer)
+            .reduce((sum, l) => sum + (iRabatt(l.product_id) ? l.antall : 0), 0),
+        }
+      : null
+  const teller =
+    (tillegg?.tidligere ?? 0) +
+    linjer.filter((linje) => linje.vare.type === "sort" && linje.vare.med_i_rabatt).reduce((sum, linje) => sum + linje.antall, 0)
 
   return {
     id: kurv.id,
     ferdig: !!kurv.completed_at,
+    tillegg_til,
+    tillegg,
     salgskanal_id: kurv.sales_channel_id ?? null,
     sum: tall(kurv.original_item_total),
     a_betale: tall(kurv.item_total),
@@ -153,6 +177,7 @@ export async function lesBrettgrunnlag(container: MedusaContainer, cart_id: stri
 // Brettet slik butikken får det. Navn og bilder har butikken fra droppet.
 export function tilBrett(g: Brettgrunnlag) {
   const neste = nesteTrinn(g.dropp.rabattrinn, g.teller)
+  const frakt = g.tillegg ? 0 : g.dropp.frakt
   const pluggerI = (linje: Linje) =>
     linje.vare.type === "sort" ? linje.antall : linje.antall * linje.vare.innhold.reduce((sum, i) => sum + i.antall, 0)
   return {
@@ -169,6 +194,8 @@ export function tilBrett(g: Brettgrunnlag) {
     // Plugger kunden har valgt selv, og antall pakker.
     plugger: g.linjer.filter((l) => l.vare.type === "sort").reduce((sum, l) => sum + l.antall, 0),
     pakker: g.linjer.filter((l) => l.vare.type === "pakke").reduce((sum, l) => sum + l.antall, 0),
+    // Bestillingen brettet legges til på. Da er det ingen ny frakt, og pluggene i den teller i rabatten.
+    tillegg: g.tillegg ? { nummer: g.tillegg.nummer, plugger: g.tillegg.tidligere } : null,
     rabatt: {
       teller: g.teller,
       prosent: g.trinn?.prosent ?? 0,
@@ -176,9 +203,9 @@ export function tilBrett(g: Brettgrunnlag) {
       neste: neste ? { fra: neste.fra, prosent: neste.prosent, mangler: neste.fra - g.teller } : null,
     },
     sum: g.sum,
-    frakt: g.dropp.frakt,
+    frakt,
     // Frakten er ikke lagt på handlekurven ennå. Det skjer i kassen.
-    a_betale: Math.round((g.a_betale + (g.linjer.length ? g.dropp.frakt : 0)) * 100) / 100,
+    a_betale: Math.round((g.a_betale + (g.linjer.length ? frakt : 0)) * 100) / 100,
   }
 }
 

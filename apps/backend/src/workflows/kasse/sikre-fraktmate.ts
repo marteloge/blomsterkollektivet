@@ -25,11 +25,16 @@ import { feil } from "../../lib/tekster"
 // Fraktmåten lages første gang noen går til kassen i droppet, og prisen rettes her hvis frakten på droppet er endret.
 // Da trenger ikke arbeidsflytene som lager og endrer dropp, å vite om frakt i Medusa. Lagerstedet låses mens det
 // skjer, så to kunder som kommer samtidig ikke lager to.
+//
+// Et tillegg til en bestilling kunden alt har i droppet, sendes i samme pakke og har ingen ny frakt
+// (src/lib/tillegg.ts). Det har sin egen fraktmåte per dropp, til 0 kr og merket data.tillegg. Kontrollen før kjøp
+// krever at et tillegg har den, og at et vanlig brett ikke har den.
 
-type Inn = { dropp_id: string }
+type Inn = { dropp_id: string; tillegg?: boolean }
 
 type Grunnlag = {
   dropp_id: string
+  tillegg: boolean
   navn: string
   sendes: string
   frakt: number
@@ -37,7 +42,7 @@ type Grunnlag = {
   fraktprofil_id: string
 }
 
-const lesFraktgrunnlagStep = createStep("les-fraktgrunnlag", async ({ dropp_id }: Inn, { container }) => {
+const lesFraktgrunnlagStep = createStep("les-fraktgrunnlag", async ({ dropp_id, tillegg }: Inn, { container }) => {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data: droppene } = await query.graph({
     entity: "dropp",
@@ -56,9 +61,10 @@ const lesFraktgrunnlagStep = createStep("les-fraktgrunnlag", async ({ dropp_id }
   const profil = profiler.find((p) => p.type === "default") ?? profiler[0]
   const grunnlag: Grunnlag = {
     dropp_id: dropp.id,
+    tillegg: !!tillegg,
     navn: dropp.navn,
     sendes: dropp.sendes,
-    frakt: MathBN.convert(dropp.frakt as BigNumberInput).toNumber(),
+    frakt: tillegg ? 0 : MathBN.convert(dropp.frakt as BigNumberInput).toNumber(),
     lagersted_id: dropp.bonde.stock_location.id,
     fraktprofil_id: profil.id,
   }
@@ -135,17 +141,20 @@ const sikreFraktsoneStep = createStep(
   }
 )
 
-// Droppets fraktmåte i sonen, og prisen den har nå.
+// Droppets fraktmåte i sonen, og prisen den har nå. Fraktmåten for tillegg er en egen.
 const finnFraktmateStep = createStep(
   "finn-fraktmate",
-  async ({ dropp_id, service_zone_id }: { dropp_id: string; service_zone_id: string }, { container }) => {
+  async (
+    { dropp_id, tillegg, service_zone_id }: { dropp_id: string; tillegg: boolean; service_zone_id: string },
+    { container }
+  ) => {
     const { data } = await container.resolve(ContainerRegistrationKeys.QUERY).graph({
       entity: "shipping_option",
       fields: ["id", "data", "prices.amount", "prices.currency_code"],
       filters: { service_zone_id },
     })
     // prices er et felt Medusa lager gjennom lenken til prissettet (shipping_option_price_set). Typene kjenner det ikke.
-    const fraktmate = data.find((f) => f.data?.dropp_id === dropp_id) as
+    const fraktmate = data.find((f) => f.data?.dropp_id === dropp_id && (f.data?.tillegg === true) === tillegg) as
       | { id: string; prices?: ({ amount: unknown; currency_code: string } | null)[] }
       | undefined
     const priser = fraktmate?.prices ?? []
@@ -161,26 +170,32 @@ const finnFraktmateStep = createStep(
 export const sikreFraktmateWorkflow = createWorkflow("sikre-fraktmate", (inn: Inn) => {
   const g = lesFraktgrunnlagStep(inn)
   const lasenokkel = transform({ g }, ({ g }) => `fraktmate-${g.lagersted_id}`)
-  // Arbeidsflyten kjører alltid inne i kassen (forberedKasseWorkflow). Uten executeOnSubWorkflow hopper Medusa over
-  // låsen, og to kunder i samme dropp kunne laget hver sin fraktmåte.
+  // Arbeidsflyten kjører alltid inne i kassen (forberedKasseWorkflow og leggTilFraktPaTilleggWorkflow). Uten
+  // executeOnSubWorkflow hopper Medusa over låsen, og to kunder i samme dropp kunne laget hver sin fraktmåte.
   acquireLockStep({ key: lasenokkel, timeout: 10, ttl: 60, executeOnSubWorkflow: true })
   const { service_zone_id } = sikreFraktsoneStep(transform({ g }, ({ g }) => ({ lagersted_id: g.lagersted_id })))
   const funnet = finnFraktmateStep(
-    transform({ g, service_zone_id }, ({ g, service_zone_id }) => ({ dropp_id: g.dropp_id, service_zone_id }))
+    transform({ g, service_zone_id }, ({ g, service_zone_id }) => ({
+      dropp_id: g.dropp_id,
+      tillegg: g.tillegg,
+      service_zone_id,
+    }))
   )
 
   const laget = when("lag-fraktmate", { funnet }, ({ funnet }) => !funnet.id).then(() =>
     createShippingOptionsWorkflow.runAsStep({
       input: transform({ g, service_zone_id }, ({ g, service_zone_id }) => [
         {
-          name: `Frakt: ${g.navn}`,
+          name: g.tillegg ? `I pakken fra før: ${g.navn}` : `Frakt: ${g.navn}`,
           service_zone_id,
           shipping_profile_id: g.fraktprofil_id,
           provider_id: FRAKTLEVERANDOR,
           price_type: "flat" as const,
           prices: [{ currency_code: VALUTA, amount: g.frakt }],
-          type: { label: "Frakt", description: g.sendes, code: "frakt" },
-          data: { dropp_id: g.dropp_id },
+          type: g.tillegg
+            ? { label: "Tillegg", description: g.sendes, code: "tillegg" }
+            : { label: "Frakt", description: g.sendes, code: "frakt" },
+          data: g.tillegg ? { dropp_id: g.dropp_id, tillegg: true } : { dropp_id: g.dropp_id },
           rules: [
             { attribute: "enabled_in_store", operator: "eq" as const, value: "true" },
             { attribute: "is_return", operator: "eq" as const, value: "false" },

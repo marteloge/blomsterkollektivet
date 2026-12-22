@@ -1,5 +1,5 @@
 import { hentDropp } from "@lib/bk/api"
-import { hentKvittering } from "@lib/bk/kasse"
+import { hentKvittering, settDroppvarsel } from "@lib/bk/kasse"
 import { skrivOmBestilling } from "@lib/bk/samtale"
 import Bunn from "@modules/bk/felles/bunn"
 import Hode from "@modules/bk/felles/hode"
@@ -44,7 +44,12 @@ export default async function Side({ params, searchParams }: Props) {
             <button className="knapp sa-kontur">{t("tilBonden", { navn: k.selger.merke })}</button>
           </form>
         )}
-        <Kvittering k={k} dropp={dropp} />
+        <Kvittering
+          k={k}
+          dropp={dropp}
+          leggTil={`/bestilling/${encodeURIComponent(id)}/legg-til${nokkel ? `?nokkel=${encodeURIComponent(nokkel)}` : ""}`}
+          varsel={settDroppvarsel.bind(null, id, nokkel, k.uten_droppvarsel)}
+        />
       </main>
       <Bunn />
     </div>

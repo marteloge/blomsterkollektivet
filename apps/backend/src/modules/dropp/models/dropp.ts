@@ -24,6 +24,9 @@ const Dropp = model
     apnet_at: model.dateTime().nullable(),
     // Siste frist for å bestille. Brettene låses når bonden starter pakkingen.
     frist_at: model.dateTime().nullable(),
+    // Når de som har bestilt, fikk e-posten om at droppet snart stenger (src/workflows/ordre/kjopervarsel.ts).
+    // Den sendes én gang per dropp.
+    kjopere_varslet_at: model.dateTime().nullable(),
     // Når det sendes, med ord: «April 2027».
     sendes: model.text(),
     // Hvor mange plugger av samme sort som selges sammen. For Scoop er det tre.

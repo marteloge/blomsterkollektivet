@@ -39,6 +39,11 @@
     "tittel": "Forhåndsvisning",
     "banner": "Forhåndsvisning. Droppet er ikke lagt ut."
   },
+  "tillegg": {
+    "ingenNyFrakt": "Ingen ny frakt",
+    "notis": "Du har alt <b>bestilling nr. {nummer}</b> i dette droppet. Det du velger nå, legges til på den og sendes i samme pakke, uten ny frakt.",
+    "frakt": "Frakt, i pakken med nr. {nummer}"
+  },
   "side": {
     "alleDropp": "Alle dropp",
     "kiTopp": "Bildet er laget med KI",

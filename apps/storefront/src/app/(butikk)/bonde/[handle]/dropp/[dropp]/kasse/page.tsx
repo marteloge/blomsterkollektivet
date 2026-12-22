@@ -25,6 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // KASSEN for brettet kunden har i droppet. Skissen er design/blaatrykk/kasse.html, se docs/kasse.md.
 // Trinn 1 er navn og adresse. Når de er lagret og frakten er lagt på, viser trinn 3 summen slik Medusa har regnet den,
 // og betalingen. ?endre åpner trinn 1 igjen. Uten brett sendes kunden tilbake til droppet.
+// Er brettet et tillegg til en bestilling kunden alt har i droppet, er adressen bestillingens, og det er ingen ny
+// frakt (apps/backend/src/lib/tillegg.ts). Den innloggede kunden med en åpen bestilling sendes innom
+// /bestilling/<id>/legg-til, som gjør brettet til et tillegg og kommer tilbake hit.
 export default async function Side({ params, searchParams }: Props) {
   const { handle: bondeHandle, dropp: handle } = await params
   const { endre } = await searchParams
@@ -39,13 +42,17 @@ export default async function Side({ params, searchParams }: Props) {
   if (!kasse || !kasse.brett.linjer.length) {
     redirect(droppadresse(bondeHandle, handle))
   }
+  if (kasse.apen_bestilling) {
+    redirect(`/bestilling/${kasse.apen_bestilling.id}/legg-til?til=kasse`)
+  }
   const [mate, kunde, t] = await Promise.all([
     kasse.klar ? hentBetalingsmate(kasse.region_id) : null,
     kasse.kunde.innlogget && !kasse.kunde.adresse ? hentKunde() : null,
     getTranslations("kasse"),
   ])
   const merke = kasse.selger?.merke ?? ""
-  const skjema = !kasse.klar || endre !== undefined
+  const tillegg = kasse.tillegg
+  const skjema = !tillegg && (!kasse.klar || endre !== undefined)
   const a = kasse.kunde.adresse
 
   return (
@@ -59,9 +66,11 @@ export default async function Side({ params, searchParams }: Props) {
             </svg>
             <span>{t("tilbake", { dropp: dropp.navn })}</span>
           </Link>
-          <h1>{t("tittel")}</h1>
+          <h1>{tillegg ? t("tillegg.tittel") : t("tittel")}</h1>
           <p className="kasse-ingress">
-            {t.rich("ingress", { merke, sendes: kasse.dropp.sendes, b: (del) => <b>{del}</b> })}
+            {tillegg
+              ? t.rich("tillegg.ingress", { merke, nummer: tillegg.nummer, sendes: kasse.dropp.sendes, b: (del) => <b>{del}</b> })
+              : t.rich("ingress", { merke, sendes: kasse.dropp.sendes, b: (del) => <b>{del}</b> })}
           </p>
           {!kasse.dropp.kan_bestilles && (
             <p className="kasse-stengt" role="note">
@@ -89,10 +98,13 @@ export default async function Side({ params, searchParams }: Props) {
                   ✓
                 </span>
                 <h2 id="trinn1">{t("levering.ferdigTittel")}</h2>
-                <Link className="lenke" href="?endre">
-                  {t("levering.endre")}
-                </Link>
+                {!tillegg && (
+                  <Link className="lenke" href="?endre">
+                    {t("levering.endre")}
+                  </Link>
+                )}
               </div>
+              {tillegg && <p className="kasse-under">{t("tillegg.adresse", { nummer: tillegg.nummer })}</p>}
               {a && (
                 <p className="kasse-utfylt">
                   {a.fornavn} {a.etternavn}
@@ -115,8 +127,8 @@ export default async function Side({ params, searchParams }: Props) {
                 <path d="m3 7.5 9 4.5 9-4.5M12 12v9" />
               </svg>
               <span>
-                <b>{t("frakt.navn", { merke })}</b>
-                {t("frakt.under", { sendes: kasse.dropp.sendes })}
+                <b>{tillegg ? t("tillegg.frakt", { nummer: tillegg.nummer }) : t("frakt.navn", { merke })}</b>
+                {tillegg ? t("tillegg.fraktUnder", { sendes: kasse.dropp.sendes }) : t("frakt.under", { sendes: kasse.dropp.sendes })}
               </span>
               <span className="belop">{kr(kasse.dropp.frakt)}</span>
             </div>
@@ -136,7 +148,13 @@ export default async function Side({ params, searchParams }: Props) {
                 total={kasse.sum.total}
                 kanBestilles={kasse.dropp.kan_bestilles}
                 vilkar={
-                  <Vilkar merke={merke} sendes={kasse.dropp.sendes} frakt={kasse.sum.frakt} test={!!mate?.test} />
+                  <Vilkar
+                    merke={merke}
+                    sendes={kasse.dropp.sendes}
+                    frakt={kasse.sum.frakt}
+                    test={!!mate?.test}
+                    tillegg={tillegg?.nummer}
+                  />
                 }
               />
             )}

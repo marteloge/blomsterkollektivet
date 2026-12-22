@@ -83,6 +83,14 @@ export default function Leveringsskjema(props: {
         <textarea name="melding" rows={3} maxLength={500} defaultValue={props.kunde.melding ?? ""} />
         <small>{t("meldingHjelp")}</small>
       </label>
+      {/* E-posten om droppet til dem som har bestilt (apps/backend/src/workflows/ordre/kjopervarsel.ts). Kunden kan si nei her. */}
+      <div className="kasse-neitakk hel">
+        <p>{t("varsel")}</p>
+        <label className="kasse-godta">
+          <input type="checkbox" name="uten_varsel" defaultChecked={props.kunde.uten_varsel} />
+          <span>{t("utenVarsel")}</span>
+        </label>
+      </div>
       <label className="kasse-felt hel">
         {t("land")}
         <input value={t("norge")} readOnly />

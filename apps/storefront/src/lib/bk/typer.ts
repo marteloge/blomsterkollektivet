@@ -125,8 +125,11 @@ export type Brett = {
     neste: { fra: number; prosent: number; mangler: number } | null
   }
   sum: number
+  // 0 kr når brettet er et tillegg til en bestilling kunden alt har i droppet.
   frakt: number
   a_betale: number
+  // Bestillingen brettet legges til på, og pluggene i den som teller med i rabatten. Null for et vanlig brett.
+  tillegg: { nummer: number; plugger: number } | null
 }
 
 // GET /store/dropp/:handle/planlagt-brett: brettet hun lagret før droppet åpnet, slik det kan legges i handlekurven nå.

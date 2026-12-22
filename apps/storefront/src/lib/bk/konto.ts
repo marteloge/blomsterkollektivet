@@ -6,7 +6,7 @@ import { FetchError } from "@medusajs/js-sdk"
 import { getTranslations } from "next-intl/server"
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
-import { erBrettkake } from "./brettkake"
+import { erBestillingskake, erBrettkake } from "./brettkake"
 import { NESTE_ETTER_GOOGLE, taImot, trygg } from "./innlogging"
 
 // KONTOEN: registrering, innlogging og det kunden gjør med kontoen sin. Alt går til Medusa.
@@ -125,7 +125,7 @@ export async function loggUt() {
   await removeAuthToken()
   const kaker = await cookies()
   for (const kake of kaker.getAll()) {
-    if (erBrettkake(kake.name)) {
+    if (erBrettkake(kake.name) || erBestillingskake(kake.name)) {
       kaker.delete(kake.name)
     }
   }
