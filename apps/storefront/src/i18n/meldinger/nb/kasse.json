@@ -1,4 +1,23 @@
 {
+  "tillegg": {
+    "tittel": "Legg til på bestillingen",
+    "ingress": "Du legger til på bestilling nr. {nummer} fra <b>{merke}</b>. Alt sendes i samme pakke: {sendes}.",
+    "adresse": "Tillegget sendes sammen med bestilling nr. {nummer}, til samme adresse.",
+    "frakt": "I pakken med bestilling nr. {nummer}",
+    "fraktUnder": "Ingen ny frakt. Sendes: {sendes}.",
+    "vilkar": "Prisene er med merverdiavgift. Det er ingen ny frakt: tillegget sendes i pakken med bestilling nr. {nummer}.",
+    "lagtTil": "Det er lagt til på bestilling nr. {nummer}. Alt sendes i én pakke.",
+    "senere": "Lagt til senere:",
+    "linje": "{dato}, {plugger, plural, one {# plugg} other {# plugger}}, {belop}",
+    "leggTil": "Legg til flere plugger",
+    "leggTilTekst": "Vil du ha flere plugger? Du kan legge til på bestillingen fram til droppet stenger, uten ny frakt."
+  },
+  "varsel": {
+    "pa": "Du får e-post hvis det kommer mer i droppet, og før det stenger.",
+    "av": "Du får ikke e-post om droppet.",
+    "slaAv": "Slå av",
+    "slaPa": "Slå på"
+  },
   "meta": {
     "tittel": "Bestilling: {dropp}",
     "kvittering": "Kvittering for bestilling {nummer}"
@@ -21,6 +40,8 @@
     "telefonHjelp": "Valgfritt. Bonden og fraktselskapet kan bruke det om pakken.",
     "melding": "Melding til bonden",
     "meldingHjelp": "Valgfritt. Bonden ser den på bestillingen og pakkelisten.",
+    "varsel": "Du får e-post hvis bonden legger til mer i droppet, og før det stenger. Da kan du legge til på bestillingen uten ny frakt.",
+    "utenVarsel": "Nei takk, jeg vil ikke ha e-post om dette droppet.",
     "land": "Land",
     "norge": "Norge",
     "landHjelp": "Droppet sendes bare i Norge.",

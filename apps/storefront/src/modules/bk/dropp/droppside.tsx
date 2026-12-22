@@ -18,9 +18,11 @@ import { useDroppTekst } from "./vare"
 // så siden gir dem ferdig tegnet.
 // plan er brettet hun lagret før droppet åpnet. fraEpost: hun kom fra lenken i e-posten, og brettet hentes fram med en
 // gang. innlogget: da trengs ingen e-post for å lagre.
+// bestilling er bestillingen kunden alt har i droppet, når nettleseren husker den og den fortsatt kan legges til på.
 type Props = {
   dropp: Dropp
   startbrett: Brett | null
+  bestilling?: { nummer: number } | null
   dagerIgjen: number | null
   banner?: ReactNode
   hode: ReactNode
@@ -57,7 +59,7 @@ const folgSmal = (meld: () => void) => {
 // DROPPSIDEN: toppen med bildet bonden har valgt, hyllene med pakker og sorter, og brettet som en skuff over siden.
 // Stilarket styrer skuffen med data-brett og data-plass på <html>.
 export default function Droppside(props: Props) {
-  const { dropp, startbrett, dagerIgjen, banner, hode, bunn, plan = null, fraEpost = false, innlogget = false } = props
+  const { dropp, startbrett, bestilling, dagerIgjen, banner, hode, bunn, plan = null, fraEpost = false, innlogget = false } = props
   const { t, format, kr } = useDroppTekst()
   const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long" })
   const aapent = dropp.kan_bestilles
@@ -67,6 +69,8 @@ export default function Droppside(props: Props) {
   const planlagt = usePlanlagtBrett(dropp, planlegges ? plan : null)
   const { brett, antall, venter, endre } = planlegges ? { ...planlagt, venter: false } : ekte
   const { feil, lukkFeil } = ekte
+  // Det hun velger, legges til på bestillingen hun alt har: brettet er et tillegg, eller blir det når hun legger noe på.
+  const tillegg = brett?.tillegg ?? (brett ? null : bestilling) ?? null
   const [nivaa, setNivaa] = useState<Nivaa>("lukket")
   const plass = useSyncExternalStore(folgPlass, lesPlass, (): Plass => "hoyre")
   const smal = useSyncExternalStore(folgSmal, () => matchMedia(SMAL).matches, () => false)
@@ -253,10 +257,16 @@ export default function Droppside(props: Props) {
             </div>
             <div>
               <dt>{t("side.frakt")}</dt>
-              <dd>{kr(dropp.frakt)}</dd>
-              <dd className="mer">{t("side.perBestilling")}</dd>
+              <dd>{kr(tillegg ? 0 : dropp.frakt)}</dd>
+              <dd className="mer">{tillegg ? t("tillegg.ingenNyFrakt") : t("side.perBestilling")}</dd>
             </div>
           </dl>
+          {/* Det hun velger, er et tillegg til bestillingen hun alt har i droppet (apps/backend/src/lib/tillegg.ts). */}
+          {tillegg && (
+            <p className="tilleggsnotis" role="note">
+              {t.rich("tillegg.notis", { nummer: tillegg.nummer, b: (del) => <b>{del}</b> })}
+            </p>
+          )}
           {planlegges && <p className="planlegg-inngang">{t("planlegg.inngang", { dropp: dropp.navn })}</p>}
           {vist && (
             <div className="planlegg-hentet" role="status">

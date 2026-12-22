@@ -27,6 +27,7 @@
     "pakkUnder": "Each order with what goes in the parcel, sorted by postcode.",
     "nummer": "No. {nummer}",
     "bestilt": "Ordered {dato}",
+    "tillegg": "{antall, plural, one {with addition no. {numre}} other {with additions no. {numre}}}",
     "plugger": "{antall, plural, one {# plug} other {# plugs}}",
     "melding": "Message from the customer",
     "sum": "Total {belop}",

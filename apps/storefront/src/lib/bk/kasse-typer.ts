@@ -24,6 +24,10 @@ export type Leveringsadresse = {
 // GET /store/brett/:id/kasse. Selgeren uten gateadresse: den står bare i kvitteringen.
 export type Kasse = {
   brett: Brett
+  // Bestillingen brettet legges til på. Da er adressen bestillingens, og det er ingen ny frakt.
+  tillegg: { nummer: number } | null
+  // Den innloggede kunden har alt en åpen bestilling i droppet, og brettet er ikke gjort til et tillegg til den ennå.
+  apen_bestilling: { id: string } | null
   dropp: { handle: string; navn: string; sendes: string; frakt: number; kan_bestilles: boolean }
   selger: {
     handle: string
@@ -38,7 +42,8 @@ export type Kasse = {
     poststed: string | null
     epost: string | null
   } | null
-  kunde: { epost: string | null; innlogget: boolean; adresse: Leveringsadresse | null; melding: string | null }
+  // uten_varsel: kunden har sagt nei til e-post om at det er kommet mer i droppet, og om at det snart stenger.
+  kunde: { epost: string | null; innlogget: boolean; adresse: Leveringsadresse | null; melding: string | null; uten_varsel: boolean }
   // Adressen, e-posten og frakten er lagt inn. Da er sum det som skal betales.
   klar: boolean
   region_id: string
@@ -74,6 +79,13 @@ export type Kvittering = {
   linjer: { vare_id: string | null; navn: string; type: "sort" | "pakke"; antall: number; plugger: number; sum: number }[]
   plugger: number
   sum: Kassesum
+  // Det kunden har lagt til på bestillingen senere. Linjene og summen over har det med.
+  tillegg: { nummer: string; lagt_inn: string; plugger: number; total: number }[]
+  // Droppet er åpent og bestillingen er ikke pakket: hun kan legge til flere plugger uten ny frakt.
+  kan_legge_til: boolean
+  uten_droppvarsel: boolean
+  // Nummeret på tillegget lenken gjaldt, når siden er åpnet rett etter at det ble lagt til.
+  lagt_til: string | null
   adresse: Leveringsadresse | null
   dropp: { handle: string; navn: string; sendes: string }
   selger: Ordreselger | null

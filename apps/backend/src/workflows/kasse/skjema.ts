@@ -39,8 +39,24 @@ export const leveringSkjema = z.object({
     .refine((t) => t.length <= 500, melding("skjema.kasse.melding"))
     .nullish()
     .transform((t) => t || null),
+  // Kunden vil ikke ha e-post om at det er kommet mer i droppet, og om at det snart stenger (docs/kasse.md).
+  uten_varsel: z.boolean().optional(),
 })
 export type Levering = z.output<typeof leveringSkjema>
+
+// POST /store/bestilling/:id/varsel: kunden slår e-posten om droppet av eller på (src/workflows/ordre/kjopervarsel.ts).
+export const droppvarselSkjema = z.object({
+  nokkel: z.string().max(200).optional(),
+  pa: z.boolean(),
+})
+
+// POST /store/bestilling/:id/tillegg: kunden vil legge til på bestillingen sin (src/workflows/kasse/tillegg.ts).
+export const tilleggSkjema = z.object({
+  // Nøkkelen fra lenken i e-posten. Den innloggede kontoen som eier bestillingen, trenger den ikke.
+  nokkel: z.string().max(200).optional(),
+  // Brettet kunden alt har i droppet. Det som ligger på det, blir med.
+  brett_id: z.string().max(200).optional(),
+})
 
 export const fullforSkjema = z.object({
   // Kunden har krysset av for kjøpsvilkårene i kassen.

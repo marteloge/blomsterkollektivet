@@ -9,7 +9,17 @@ import { hoderPaBrett, Selger, Vilkar } from "./felles"
 // KVITTERINGEN (/bestilling/<id>). Alt her er lagret på ordren i Medusa: linjene, summen, adressen og selgeren slik
 // hun sto i profilen da kunden bestilte. Droppet brukes bare til blomsterhodene, og kan være borte.
 // status: det som står over takken på Min side (status og sporing). Siden rundt gir <main>.
-export default function Kvittering({ k, dropp, status }: { k: Data; dropp: Dropp | null; status?: React.ReactNode }) {
+// Kunden har én bestilling per dropp. Det hun har lagt til senere, er med i linjene og summen, og står for seg under
+// dem. leggTil er lenken til å legge til mer, så lenge droppet er åpent og bestillingen ikke er pakket. varsel slår
+// e-posten om droppet av eller på (apps/backend/src/workflows/ordre/kjopervarsel.ts).
+export default function Kvittering(props: {
+  k: Data
+  dropp: Dropp | null
+  status?: React.ReactNode
+  leggTil?: string
+  varsel?: () => Promise<void>
+}) {
+  const { k, dropp, status } = props
   const t = useTranslations("kasse")
   const td = useTranslations("dropp")
   const format = useFormatter()
@@ -30,10 +40,16 @@ export default function Kvittering({ k, dropp, status }: { k: Data; dropp: Dropp
     ? [k.selger.adresse, [k.selger.postnummer, k.selger.poststed].filter(Boolean).join(" ")].filter(Boolean).join(", ")
     : ""
   const b = (del: React.ReactNode) => <b>{del}</b>
+  const kortDato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long", timeZone: "Europe/Oslo" })
 
   return (
     <div className="kasse-kvittering">
       {status}
+      {k.lagt_til && (
+        <p className="kasse-stengt" role="status">
+          {t("tillegg.lagtTil", { nummer: k.nummer })}
+        </p>
+      )}
       <section className="kasse-takk" aria-labelledby="takk">
         {hoder.length > 0 && (
           <div className="kasse-hoder" aria-hidden="true">
@@ -112,6 +128,14 @@ export default function Kvittering({ k, dropp, status }: { k: Data; dropp: Dropp
               </div>
             </dl>
             <p className="kasse-smaa">{t("brett.mva", { belop: kr(k.sum.mva) })}</p>
+            {k.tillegg.length > 0 && (
+              <p className="kasse-smaa">
+                {t("tillegg.senere")}{" "}
+                {k.tillegg
+                  .map((tillegg) => t("tillegg.linje", { dato: kortDato(tillegg.lagt_inn), plugger: tillegg.plugger, belop: kr(tillegg.total) }))
+                  .join(" · ")}
+              </p>
+            )}
           </section>
           {k.adresse && (
             <section className="kasse-kort" aria-labelledby="sendesTil">
@@ -140,10 +164,24 @@ export default function Kvittering({ k, dropp, status }: { k: Data; dropp: Dropp
         </div>
       </div>
 
+      {k.kan_legge_til && props.leggTil && <p className="kasse-ingress">{t("tillegg.leggTilTekst")}</p>}
+      {k.kan_legge_til && props.varsel && (
+        <form action={props.varsel} className="kasse-varsel" id="varsel">
+          <span>{k.uten_droppvarsel ? t("varsel.av") : t("varsel.pa")}</span>
+          <button>{k.uten_droppvarsel ? t("varsel.slaPa") : t("varsel.slaAv")}</button>
+        </form>
+      )}
       <div className="kasse-videre">
-        <Link className="knapp" href={droppadresse(k.selger?.handle, k.dropp.handle)}>
-          {t("tilbake", { dropp: k.dropp.navn })}
-        </Link>
+        {k.kan_legge_til && props.leggTil ? (
+          // Ikke <Link>: adressen gjør brettet til et tillegg, og skal ikke hentes på forhånd.
+          <a className="knapp" href={props.leggTil}>
+            {t("tillegg.leggTil")}
+          </a>
+        ) : (
+          <Link className="knapp" href={droppadresse(k.selger?.handle, k.dropp.handle)}>
+            {t("tilbake", { dropp: k.dropp.navn })}
+          </Link>
+        )}
         {k.selger && (
           <Link className="knapp kontur" href={bondeadresse(k.selger.handle)}>
             {t("kvittering.seAlt", { merke })}

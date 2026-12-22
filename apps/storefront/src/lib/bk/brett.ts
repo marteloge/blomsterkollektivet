@@ -6,12 +6,15 @@ import { FetchError } from "@medusajs/js-sdk"
 import { MEDUSA_LOCALE, Sprak } from "@i18n/sprak"
 import { getLocale, getTranslations } from "next-intl/server"
 import { cookies } from "next/headers"
-import { brettkake as kake, settBrettkake } from "./brettkake"
+import { bestillingskake, brettkake as kake, lesBestillingskake, settBrettkake } from "./brettkake"
 import { klientIpHode } from "./klient-ip"
 import { Brett } from "./typer"
 
 // BRETTET er kundens handlekurv i ett dropp. Den ligger i Medusa, og nettleseren husker bare hvilken som er hennes,
 // i en informasjonskapsel per dropp. Reglene (hele enheter, lager, rabatt) holdes av Medusa.
+//
+// Har kunden alt en bestilling i droppet, blir det nye brettet et tillegg til den, uten ny frakt: for den innloggede
+// kunden gjør Medusa det selv, og ellers bruker vi bestillingen nettleseren husker (brettkake.ts).
 
 const HANDLE = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const finnesIkke = (feil: unknown) => feil instanceof FetchError && feil.status === 404
@@ -56,12 +59,35 @@ export async function settAntall(
     return { feil: (await getTranslations("dropp"))("server.ugyldig") }
   }
   const kaker = await cookies()
+  const hoder = { ...(await getAuthHeaders()), "x-medusa-locale": MEDUSA_LOCALE[(await getLocale()) as Sprak] }
+  const tillegg = async () => {
+    const bestilling = lesBestillingskake(kaker, dropp)
+    if (!bestilling) {
+      return null
+    }
+    try {
+      return (
+        await sdk.client.fetch<{ brett: Brett }>(`/store/bestilling/${encodeURIComponent(bestilling.id)}/tillegg`, {
+          method: "POST",
+          headers: hoder,
+          body: { nokkel: bestilling.nokkel },
+          cache: "no-store",
+        })
+      ).brett
+    } catch (feil) {
+      // Bestillingen er pakket, droppet er stengt, eller hun må logge inn. Da er det et vanlig brett som gjelder.
+      if (feil instanceof FetchError && feil.status && feil.status < 500) {
+        kaker.delete(bestillingskake(dropp))
+        return null
+      }
+      throw feil
+    }
+  }
   const nytt = async () => {
-    const { brett } = await sdk.client.fetch<{ brett: Brett }>(`/store/dropp/${dropp}/brett`, {
-      method: "POST",
-      headers: await getAuthHeaders(),
-      cache: "no-store",
-    })
+    const brett =
+      (await tillegg()) ??
+      (await sdk.client.fetch<{ brett: Brett }>(`/store/dropp/${dropp}/brett`, { method: "POST", headers: hoder, cache: "no-store" }))
+        .brett
     settBrettkake(kaker, dropp, brett.id)
     return brett.id
   }

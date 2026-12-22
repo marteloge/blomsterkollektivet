@@ -319,7 +319,7 @@ export default function Brettskuff(props: Props) {
                     </div>
                   )}
                   <div>
-                    <dt>{t("side.frakt")}</dt>
+                    <dt>{regnet.tillegg ? t("tillegg.frakt", { nummer: regnet.tillegg.nummer }) : t("side.frakt")}</dt>
                     <dd>{kr(regnet.frakt)}</dd>
                   </div>
                 </>

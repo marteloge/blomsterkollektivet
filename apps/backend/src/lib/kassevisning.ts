@@ -2,8 +2,9 @@ import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MathBN, MedusaError } from "@medusajs/framework/utils"
 import { kanBestilles, lesBrettgrunnlag, tilBrett } from "./brett"
 import { MANUELL_BETALING, type Selger } from "./kasse"
-import { type Raordre, statusFor, tilBondeordre } from "./ordre"
+import { type Raordre, statusFor, tilBondeordre, tilleggTil } from "./ordre"
 import { feil } from "./tekster"
+import { finnApenBestilling, lesPakke } from "./tillegg"
 
 // Det kassen og kvitteringen i butikken viser. Alle beløp er Medusas, i kroner med merverdiavgift.
 // Butikken regner ingenting selv (docs/kasse.md).
@@ -72,13 +73,19 @@ export async function lesKasse(container: MedusaContainer, cart_id: string, kund
   }
   const bonde = kurv.dropp?.bonde
   const adresse = tilAdresse(kurv.shipping_address)
+  // Den innloggede kunden har alt en åpen bestilling i droppet, og brettet er ikke et tillegg til den ennå. Butikken
+  // gjør det til et tillegg før kassen vises (POST /store/bestilling/:id/tillegg), så hun slipper adressen og frakten.
+  const apen = !g.tillegg_til && kunde_id ? await finnApenBestilling(container, g.dropp.id, { kunde_id }) : null
   return {
     brett: tilBrett(g),
+    // Bestillingen brettet legges til på. Da er adressen bestillingens, og det er ingen ny frakt.
+    tillegg: g.tillegg ? { nummer: g.tillegg.nummer } : null,
+    apen_bestilling: apen ? { id: apen.id } : null,
     dropp: {
       handle: g.dropp.handle,
       navn: kurv.dropp?.navn ?? "",
       sendes: kurv.dropp?.sendes ?? "",
-      frakt: g.dropp.frakt,
+      frakt: g.tillegg ? 0 : g.dropp.frakt,
       kan_bestilles: kanBestilles(g.dropp),
     },
     selger: bonde
@@ -101,16 +108,19 @@ export async function lesKasse(container: MedusaContainer, cart_id: string, kund
       innlogget: !!kurv.customer?.has_account,
       adresse,
       melding: typeof kurv.metadata?.melding === "string" ? kurv.metadata.melding : null,
+      uten_varsel: kurv.metadata?.droppvarsel === false,
     },
-    // Adressen og frakten er lagt inn, så summen under er den som skal betales.
-    klar: !!(adresse && kurv.email && (kurv.shipping_methods ?? []).length),
+    // Adressen og frakten er lagt inn, så summen under er den som skal betales. Et tillegg har adressen fra
+    // bestillingen, og fraktmåten til 0 kr legges på rett før betalingen (POST /store/brett/:id/tillegg).
+    klar: !!(adresse && kurv.email && (g.tillegg || (kurv.shipping_methods ?? []).length)),
     region_id: kurv.region_id,
     sum: summer(kurv),
     betaling: (kurv.payment_collection?.payment_sessions ?? [])[0]?.provider_id ?? null,
   }
 }
 
-// Ordren slik kvitteringen og e-postene viser den. Gir null når ordren ikke er et brett.
+// Én ordre slik kvitteringen og e-postene viser den. Gir null når ordren ikke er et brett. Er ordren et tillegg til
+// en bestilling, er dette tillegget alene. Bestillingen med tilleggene foldet inn gir lesBestilling.
 export async function lesOrdre(container: MedusaContainer, order_id: string) {
   const { data: ordrer } = await container.resolve(ContainerRegistrationKeys.QUERY).graph({
     entity: "order",
@@ -122,7 +132,7 @@ export async function lesOrdre(container: MedusaContainer, order_id: string) {
       "items.id", "items.product_id", "items.product_title", "items.title", "items.quantity", "items.original_total",
       "shipping_address.*",
       "payment_collections.payments.provider_id",
-      "dropp.id", "dropp.handle", "dropp.navn", "dropp.sendes",
+      "dropp.id", "dropp.handle", "dropp.navn", "dropp.sendes", "dropp.status", "dropp.frist_at",
       "dropp.varer.id", "dropp.varer.type", "dropp.varer.innhold.antall", "dropp.varer.product.id",
       "dropp.bonde.handle", "dropp.bonde.merke", "dropp.bonde.sprak", "dropp.bonde.epost",
       "dropp.bonde.bilde", "dropp.bonde.bilde_fokus", "dropp.bonde.bilde_zoom",
@@ -164,6 +174,14 @@ export async function lesOrdre(container: MedusaContainer, order_id: string) {
     epost: ordre.email ?? null,
     lagt_inn: ordre.created_at,
     customer_id: ordre.customer_id ?? null,
+    // Bestillingen denne ordren er et tillegg til, og tilleggene som er foldet inn (bare fra lesBestilling).
+    tillegg_til: tilleggTil(metadata),
+    tillegg: [] as { id: string; nummer: string; lagt_inn: Date | string; plugger: number; total: number }[],
+    // Droppet er åpent og bestillingen er ikke pakket: kunden kan legge til flere plugger uten ny frakt.
+    kan_legge_til: false,
+    dropp_apent: kanBestilles({ status: dropp.status ?? "", frist_at: dropp.frist_at ?? null }),
+    // Kunden har sagt nei til e-post om at det er kommet mer i droppet, og om at det snart stenger.
+    uten_droppvarsel: metadata.droppvarsel === false,
     sprak: typeof metadata.sprak === "string" ? metadata.sprak : "nb",
     nokkel: typeof metadata.kvittering_nokkel === "string" ? metadata.kvittering_nokkel : null,
     vilkar: {
@@ -179,7 +197,7 @@ export async function lesOrdre(container: MedusaContainer, order_id: string) {
     plugger: linjer.reduce((sum, l) => sum + l.plugger, 0),
     sum: summer(ordre),
     adresse: tilAdresse(ordre.shipping_address),
-    dropp: { handle: dropp.handle ?? "", navn: dropp.navn ?? "", sendes: dropp.sendes ?? "" },
+    dropp: { handle: dropp.handle ?? "", navn: dropp.navn ?? "", sendes: dropp.sendes ?? "", frist_at: dropp.frist_at ?? null },
     // Selgeren slik hun sto i profilen da kunden bestilte.
     selger: (metadata.selger ?? null) as Selger | null,
     bonde: {
@@ -196,6 +214,48 @@ export async function lesOrdre(container: MedusaContainer, order_id: string) {
 
 export type Ordre = NonNullable<Awaited<ReturnType<typeof lesOrdre>>>
 
+const avrundet = (belop: number) => Math.round(belop * 100) / 100
+
+// BESTILLINGEN slik kunden ser den: én bestilling per dropp, med tilleggene foldet inn (src/lib/tillegg.ts).
+// order_id kan være bestillingen eller et av tilleggene. Linjene og summene er lagt sammen, og tilleggene står for
+// seg i feltet tillegg. Refunderte tillegg er ikke med.
+export async function lesBestilling(container: MedusaContainer, order_id: string): Promise<Ordre | null> {
+  const pakke = await lesPakke(container, order_id)
+  const hoved = pakke ? await lesOrdre(container, pakke.hoved.id) : null
+  if (!pakke || !hoved) {
+    return null
+  }
+  const deler: Ordre[] = []
+  for (const t of pakke.tillegg) {
+    const del = await lesOrdre(container, t.id)
+    if (del) {
+      deler.push(del)
+    }
+  }
+  const linjer = hoved.linjer.map((l) => ({ ...l }))
+  for (const linje of deler.flatMap((d) => d.linjer)) {
+    const samme = linjer.find((l) => l.vare_id === linje.vare_id && l.navn === linje.navn && l.type === linje.type)
+    if (samme) {
+      samme.antall += linje.antall
+      samme.plugger += linje.plugger
+      samme.sum = avrundet(samme.sum + linje.sum)
+    } else {
+      linjer.push({ ...linje })
+    }
+  }
+  const alle = [hoved, ...deler]
+  const sum = (felt: keyof Ordre["sum"]) => avrundet(alle.reduce((s, o) => s + o.sum[felt], 0))
+  return {
+    ...hoved,
+    linjer,
+    plugger: linjer.reduce((s, l) => s + l.plugger, 0),
+    sum: { varer: sum("varer"), rabatt: sum("rabatt"), frakt: sum("frakt"), mva: sum("mva"), total: sum("total") },
+    test: alle.some((o) => o.test),
+    tillegg: deler.map((d) => ({ id: d.id, nummer: d.nummer, lagt_inn: d.lagt_inn, plugger: d.plugger, total: d.sum.total })),
+    kan_legge_til: hoved.status === "betalt" && hoved.dropp_apent,
+  }
+}
+
 // Kvitteringen i butikken: det kunden selv har skrevet og kjøpt. Ingen e-poster til bonden.
 export const tilKvittering = (o: Ordre) => ({
   id: o.id,
@@ -208,6 +268,9 @@ export const tilKvittering = (o: Ordre) => ({
   linjer: o.linjer,
   plugger: o.plugger,
   sum: o.sum,
+  tillegg: o.tillegg.map((t) => ({ nummer: t.nummer, lagt_inn: t.lagt_inn, plugger: t.plugger, total: t.total })),
+  kan_legge_til: o.kan_legge_til,
+  uten_droppvarsel: o.uten_droppvarsel,
   adresse: o.adresse,
   dropp: o.dropp,
   selger: o.selger,

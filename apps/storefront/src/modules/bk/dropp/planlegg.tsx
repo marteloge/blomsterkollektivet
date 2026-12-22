@@ -52,6 +52,7 @@ export function regnUt(dropp: Dropp, antall: Antall): Brett {
     },
     sum,
     frakt: dropp.frakt,
+    tillegg: null,
     a_betale: linjer.length ? rund(etterRabatt + dropp.frakt) : 0,
   }
 }

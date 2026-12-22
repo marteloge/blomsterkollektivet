@@ -1,4 +1,23 @@
 {
+  "tillegg": {
+    "tittel": "Lägg till på beställningen",
+    "ingress": "Du lägger till på beställning nr {nummer} från <b>{merke}</b>. Allt skickas i samma paket: {sendes}.",
+    "adresse": "Tillägget skickas tillsammans med beställning nr {nummer}, till samma adress.",
+    "frakt": "I paketet med beställning nr {nummer}",
+    "fraktUnder": "Ingen ny frakt. Skickas: {sendes}.",
+    "vilkar": "Priserna är inklusive moms. Det blir ingen ny frakt: tillägget skickas i paketet med beställning nr {nummer}.",
+    "lagtTil": "Det har lagts till på beställning nr {nummer}. Allt skickas i ett paket.",
+    "senere": "Tillagt senare:",
+    "linje": "{dato}, {plugger, plural, one {# plugg} other {# pluggar}}, {belop}",
+    "leggTil": "Lägg till fler pluggar",
+    "leggTilTekst": "Vill du ha fler pluggar? Du kan lägga till på beställningen fram till att dropen stänger, utan ny frakt."
+  },
+  "varsel": {
+    "pa": "Du får mejl om det kommer mer i dropen, och innan den stänger.",
+    "av": "Du får inga mejl om dropen.",
+    "slaAv": "Stäng av",
+    "slaPa": "Slå på"
+  },
   "meta": {
     "tittel": "Beställning: {dropp}",
     "kvittering": "Kvitto för beställning {nummer}"
@@ -21,6 +40,8 @@
     "telefonHjelp": "Valfritt. Odlaren och fraktbolaget kan använda det för paketet.",
     "melding": "Meddelande till odlaren",
     "meldingHjelp": "Valfritt. Odlaren ser det på beställningen och packlistan.",
+    "varsel": "Du får mejl om odlaren lägger till mer i dropen, och innan den stänger. Då kan du lägga till på beställningen utan ny frakt.",
+    "utenVarsel": "Nej tack, jag vill inte ha mejl om den här dropen.",
     "land": "Land",
     "norge": "Norge",
     "landHjelp": "Dropen skickas bara inom Norge.",

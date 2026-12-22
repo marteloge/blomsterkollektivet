@@ -47,7 +47,7 @@ import { foresporselSkjema, mottakerstatusSkjema, oppdragSkjema } from "../workf
 // Rette arter, serier og sorter i plantebiblioteket, med oversettelser
 import { artrettingSkjema } from "../workflows/plantebibliotek/art"
 // Kassen (docs/kasse.md)
-import { fullforSkjema, leveringSkjema } from "../workflows/kasse/skjema"
+import { droppvarselSkjema, fullforSkjema, leveringSkjema, tilleggSkjema } from "../workflows/kasse/skjema"
 import { bareEgenOrdre, stengtOrdreoverforing, stoppFullforingUtenomKassen } from "../lib/kasse"
 import { sendtSkjema } from "../workflows/ordre/ordre"
 import { oversettelseSkjema, stoppOversettelseTilGrunnspraket } from "../workflows/plantebibliotek/oversettelse"
@@ -340,6 +340,25 @@ export default defineMiddlewares({
       middlewares: [
         authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }),
         validateAndTransformBody(fullforSkjema),
+      ],
+    },
+    // Tillegg til en bestilling kunden alt har i droppet, uten ny frakt (src/workflows/kasse/tillegg.ts). Kontoen som
+    // eier bestillingen, eller den som har nøkkelen fra e-posten.
+    {
+      method: ["POST"],
+      matcher: "/store/bestilling/:id/tillegg",
+      middlewares: [
+        authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }),
+        validateAndTransformBody(tilleggSkjema),
+      ],
+    },
+    // Kunden slår e-posten om droppet av eller på, med kontoen eller nøkkelen (src/workflows/ordre/kjopervarsel.ts).
+    {
+      method: ["POST"],
+      matcher: "/store/bestilling/:id/varsel",
+      middlewares: [
+        authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }),
+        validateAndTransformBody(droppvarselSkjema),
       ],
     },
     // Et brett blir en ordre bare gjennom kassen, som holder lagerlåsen for droppet (src/lib/kasse.ts).

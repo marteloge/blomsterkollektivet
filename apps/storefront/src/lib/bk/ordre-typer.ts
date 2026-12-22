@@ -18,6 +18,8 @@ export type Bondeordre = {
   melding: string | null
   sporingsnummer: string | null
   sendt_at: string | null
+  // Det kunden har lagt til på bestillingen senere. Linjene og summen over har det med, og alt går i én pakke.
+  tillegg: { id: string; nummer: number; dato: string; plugger: number; sum: number }[]
 }
 
 export type Ordredropp = { id: string; handle: string; navn: string; sendes: string; status: string }

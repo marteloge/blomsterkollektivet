@@ -1,5 +1,6 @@
 import { hentDropp, hentKunde } from "@lib/bk/api"
 import { hentBrett } from "@lib/bk/brett"
+import { hentApenBestilling } from "@lib/bk/kasse"
 import { absolutt, bondeadresse, droppadresse, NETTSTED, sidedata } from "@lib/bk/nettsted"
 import { hentPlanlagtBrett } from "@lib/bk/planlagt-brett"
 import { Dropp } from "@lib/bk/typer"
@@ -95,10 +96,11 @@ function strukturert(dropp: Dropp & { bonde: NonNullable<Dropp["bonde"]> }) {
 export default async function Side({ params, searchParams }: Props) {
   const [dropp, { brett: nokkel }] = await Promise.all([finnDroppet({ params }), searchParams])
   const planlegges = dropp.status === "planlagt" || dropp.status === "kommer"
-  const [brett, plan, kunde] = await Promise.all([
+  const [brett, plan, kunde, bestilling] = await Promise.all([
     hentBrett(dropp.handle),
     planlegges || dropp.kan_bestilles ? hentPlanlagtBrett(dropp.handle, nokkel) : null,
     planlegges ? hentKunde() : null,
+    dropp.kan_bestilles ? hentApenBestilling(dropp.handle) : null,
   ])
   return (
     <>
@@ -107,6 +109,7 @@ export default async function Side({ params, searchParams }: Props) {
         hode={<Hode />}
         bunn={<Bunn />}
         startbrett={brett}
+        bestilling={bestilling}
         plan={plan}
         fraEpost={!!nokkel && !!plan}
         innlogget={!!kunde}

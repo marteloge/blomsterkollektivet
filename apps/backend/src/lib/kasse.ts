@@ -4,6 +4,7 @@ import { ContainerRegistrationKeys, MathBN, MedusaError, Modules } from "@medusa
 import { DROPP_MODULE } from "../modules/dropp"
 import { type Brettgrunnlag, kontrollerBrett, kontrollerForKjop, lesBrettgrunnlag, lesIgjen, pluggerPerSort } from "./brett"
 import { feil } from "./tekster"
+import { type Adresse, kontrollerEnBestilling, tilAdresse } from "./tillegg"
 
 // KASSEN: reglene som gjelder når et brett skal bli en ordre. Se docs/kasse.md.
 // Kontrollene kjøres to ganger: når kunden lagrer navn og adresse (src/workflows/kasse/forbered-kasse.ts), og helt til
@@ -42,16 +43,24 @@ export function kontrollerLager(g: Brettgrunnlag, igjen: Map<string, number>) {
 }
 
 // Fraktmåten på brettet må være droppets egen, til droppets pris. Ellers kunne en kunde lagt på en billigere
-// fraktmåte fra et annet dropp gjennom Medusas vanlige ruter.
+// fraktmåte fra et annet dropp gjennom Medusas vanlige ruter. Et tillegg til en bestilling har droppets fraktmåte for
+// tillegg, til 0 kr. Et vanlig brett kan ikke ha den.
 export function kontrollerFrakt(
-  g: Brettgrunnlag,
+  g: Pick<Brettgrunnlag, "dropp" | "tillegg_til">,
   metoder: { shipping_option_id: string | null; belop: number }[],
-  fraktmater: { id: string; dropp_id: string | null }[]
+  fraktmater: { id: string; dropp_id: string | null; tillegg: boolean }[]
 ) {
   const metode = metoder[0]
   const fraktmate = metode && fraktmater.find((f) => f.id === metode.shipping_option_id)
-  if (metoder.length !== 1 || !fraktmate || fraktmate.dropp_id !== g.dropp.id || metode.belop !== g.dropp.frakt) {
-    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.frakt")
+  const tillegg = !!g.tillegg_til
+  if (
+    metoder.length !== 1 ||
+    !fraktmate ||
+    fraktmate.dropp_id !== g.dropp.id ||
+    fraktmate.tillegg !== tillegg ||
+    metode.belop !== (tillegg ? 0 : g.dropp.frakt)
+  ) {
+    throw feil(MedusaError.Types.NOT_ALLOWED, tillegg ? "feil.kasse.tilleggFrakt" : "feil.kasse.frakt")
   }
 }
 
@@ -60,6 +69,10 @@ type Kurv = {
   tom: boolean
   leverandorer: string[]
   metoder: { shipping_option_id: string | null; belop: number }[]
+  epost: string | null
+  // Kontoen brettet hører til. Null for et brett uten konto.
+  kunde_id: string | null
+  adresse: Adresse
 }
 
 async function lesKurv(container: MedusaContainer, cart_id: string): Promise<Kurv | null> {
@@ -67,9 +80,11 @@ async function lesKurv(container: MedusaContainer, cart_id: string): Promise<Kur
   const { data } = await query.graph({
     entity: "cart",
     fields: [
-      "id", "completed_at", "items.id",
+      "id", "completed_at", "items.id", "email", "customer_id", "customer.has_account",
       "payment_collection.payment_sessions.provider_id",
       "shipping_methods.shipping_option_id", "shipping_methods.amount",
+      "shipping_address.first_name", "shipping_address.last_name", "shipping_address.address_1",
+      "shipping_address.postal_code", "shipping_address.city", "shipping_address.phone",
     ],
     filters: { id: cart_id },
   })
@@ -84,6 +99,9 @@ async function lesKurv(container: MedusaContainer, cart_id: string): Promise<Kur
     metoder: (kurv.shipping_methods ?? []).flatMap((m) =>
       m ? [{ shipping_option_id: m.shipping_option_id ?? null, belop: tall(m.amount) }] : []
     ),
+    epost: kurv.email ?? null,
+    kunde_id: kurv.customer?.has_account ? (kurv.customer_id ?? null) : null,
+    adresse: tilAdresse(kurv.shipping_address),
   }
 }
 
@@ -96,7 +114,11 @@ async function lesFraktmater(container: MedusaContainer, ider: string[]) {
     fields: ["id", "data"],
     filters: { id: ider },
   })
-  return data.map((f) => ({ id: f.id, dropp_id: (f.data?.dropp_id as string | undefined) ?? null }))
+  return data.map((f) => ({
+    id: f.id,
+    dropp_id: (f.data?.dropp_id as string | undefined) ?? null,
+    tillegg: f.data?.tillegg === true,
+  }))
 }
 
 // Reglene for et brett som skal kjøpes: droppet åpent og fristen ikke ute, hele enheter, riktig rabatt,
@@ -139,6 +161,8 @@ export async function kontrollerKasse(container: MedusaContainer, cart_id: strin
     return kontrollerForKjop(container, cart_id)
   }
   await kontrollerBrettForKasse(container, g)
+  // Én bestilling per kunde per dropp: et vanlig brett når hun ikke har en åpen bestilling, ellers et tillegg til den.
+  await kontrollerEnBestilling(container, g, kurv)
   const ider = kurv.metoder.flatMap((m) => (m.shipping_option_id ? [m.shipping_option_id] : []))
   kontrollerFrakt(g, kurv.metoder, await lesFraktmater(container, ider))
 }

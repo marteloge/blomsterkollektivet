@@ -8,6 +8,10 @@ import { feil } from "./tekster"
 //
 // Statusen er Medusas: «pakket» er en forsendelse (fulfillment) som er laget, «sendt» en forsendelse som er sendt
 // (shipment), «refundert» en betaling som er refundert eller en ordre som er avbestilt. Ellers «betalt».
+//
+// En kunde har én bestilling per dropp. Legger hun til plugger senere, er tillegget en egen ordre i Medusa som peker
+// på bestillingen (metadata.tillegg_til, se src/lib/tillegg.ts). Her foldes tilleggene inn i bestillingen, så bonden
+// og kunden ser én bestilling og én pakke: linjene og summen er lagt sammen, og tilleggene står i feltet tillegg.
 
 export const ORDRESTATUSER = ["betalt", "pakket", "sendt", "refundert"] as const
 export type Ordrestatus = (typeof ORDRESTATUSER)[number]
@@ -49,6 +53,16 @@ export type Bondeordre = {
   melding: string | null
   sporingsnummer: string | null
   sendt_at: string | null
+  // Bestillingen denne er et tillegg til. Null for en vanlig bestilling. Foldede lister har ingen slike.
+  tillegg_til: string | null
+  // Tilleggene som er foldet inn i bestillingen, eldste først. Linjene og summen over har dem med.
+  tillegg: { id: string; nummer: number; dato: string; plugger: number; sum: number }[]
+}
+
+// Bestillingen en ordre er et tillegg til (metadata.tillegg_til), eller null.
+export const tilleggTil = (metadata: unknown) => {
+  const til = (metadata as { tillegg_til?: unknown } | null | undefined)?.tillegg_til
+  return typeof til === "string" && til ? til : null
 }
 
 // Ordren slik query.graph gir den med ORDREFELT. Typene fra Medusa kjenner ikke lenkene og de beregnede feltene.
@@ -113,7 +127,41 @@ export function tilBondeordre(o: Raordre, varer: Vare[]): Bondeordre {
     melding: typeof metadata.melding === "string" && metadata.melding ? metadata.melding : null,
     sporingsnummer: sporing || null,
     sendt_at: sendt ? new Date(sendt.shipped_at as string).toISOString() : null,
+    tillegg_til: tilleggTil(metadata),
+    tillegg: [],
   }
+}
+
+// Folder tilleggene inn i bestillingene de hører til. Et refundert tillegg er ikke med i pakken og tas bort.
+// Et tillegg uten bestillingen sin i listen, eller til en bestilling som er refundert, blir stående som det er:
+// da er det betalt for noe som ikke har en pakke å ligge i, og bonden må se det.
+export function foldTillegg(ordre: Bondeordre[]): Bondeordre[] {
+  const hoved = new Map(ordre.filter((o) => !o.tillegg_til).map((o) => [o.id, { ...o, linjer: o.linjer.map((l) => ({ ...l })) }]))
+  const lose: Bondeordre[] = []
+  const tillegg = ordre.filter((o) => o.tillegg_til).sort((a, b) => a.dato.localeCompare(b.dato))
+  for (const t of tillegg) {
+    const h = hoved.get(t.tillegg_til!)
+    if (t.status === "refundert" && h) {
+      continue
+    }
+    if (!h || h.status === "refundert") {
+      lose.push(t)
+      continue
+    }
+    for (const linje of t.linjer) {
+      const samme = h.linjer.find((l) => l.vare_id === linje.vare_id && l.navn === linje.navn && l.type === linje.type)
+      if (samme) {
+        samme.antall += linje.antall
+        samme.plugger += linje.plugger
+      } else {
+        h.linjer.push({ ...linje })
+      }
+    }
+    h.plugger += t.plugger
+    h.sum = Math.round((h.sum + t.sum) * 100) / 100
+    h.tillegg = [...h.tillegg, { id: t.id, nummer: t.nummer, dato: t.dato, plugger: t.plugger, sum: t.sum }]
+  }
+  return [...hoved.values(), ...lose]
 }
 
 const DROPPFELT = [
@@ -173,7 +221,7 @@ export async function lesDroppordre(container: MedusaContainer, bonde_id: string
       sendes: dropp.sendes as string,
       status: dropp.status as string,
     },
-    ordre: (ordrer as Raordre[]).map((o) => tilBondeordre(o, varer)).sort((a, b) => b.dato.localeCompare(a.dato)),
+    ordre: foldTillegg((ordrer as Raordre[]).map((o) => tilBondeordre(o, varer))).sort((a, b) => b.dato.localeCompare(a.dato)),
   }
 }
 
@@ -209,10 +257,12 @@ export async function lesAlleDroppordre(container: MedusaContainer, bonde_id: st
         frist_at: (d.frist_at as Date | string | null) ?? null,
       },
       varer,
-      ordre: (d.orders ?? []).flatMap((o) => {
-        const ra = o && ordreFor.get(o.id)
-        return ra ? [tilBondeordre(ra, varer)] : []
-      }),
+      ordre: foldTillegg(
+        (d.orders ?? []).flatMap((o) => {
+          const ra = o && ordreFor.get(o.id)
+          return ra ? [tilBondeordre(ra, varer)] : []
+        })
+      ),
     }
   })
 }
@@ -245,27 +295,24 @@ export async function lesKundeordre(container: MedusaContainer, kunde_id: string
     fields: [...ORDREFELT, "dropp.handle", "dropp.navn", "dropp.sendes"],
     filters: { customer_id: kunde_id },
   })
-  return (data as (Raordre & { dropp?: { handle: string; navn: string; sendes: string } | null })[])
-    .flatMap((o) => {
-      if (!o.dropp) {
-        return []
-      }
-      const b = tilBondeordre(o, [])
+  const ra = (data as (Raordre & { dropp?: { handle: string; navn: string; sendes: string } | null })[]).filter((o) => o.dropp)
+  // Tilleggene er foldet inn i bestillingen de hører til, så listen har én rad per pakke.
+  return foldTillegg(ra.map((o) => tilBondeordre(o, [])))
+    .map((b) => {
+      const o = ra.find((o) => o.id === b.id)!
       const selger = ((o.metadata ?? {}) as { selger?: { merke?: string } }).selger
-      return [
-        {
-          id: b.id,
-          nummer: String(b.nummer),
-          dato: b.dato,
-          status: b.status,
-          total: b.sum,
-          plugger: b.plugger,
-          dropp: { handle: o.dropp.handle, navn: o.dropp.navn, sendes: o.dropp.sendes },
-          merke: selger?.merke ?? "",
-          sporingsnummer: b.sporingsnummer,
-          sendt_at: b.sendt_at,
-        },
-      ]
+      return {
+        id: b.id,
+        nummer: String(b.nummer),
+        dato: b.dato,
+        status: b.status,
+        total: b.sum,
+        plugger: b.plugger,
+        dropp: { handle: o.dropp!.handle, navn: o.dropp!.navn, sendes: o.dropp!.sendes },
+        merke: selger?.merke ?? "",
+        sporingsnummer: b.sporingsnummer,
+        sendt_at: b.sendt_at,
+      }
     })
     .sort((a, b) => b.dato.localeCompare(a.dato))
 }

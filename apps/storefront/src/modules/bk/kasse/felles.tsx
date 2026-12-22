@@ -67,15 +67,18 @@ export function Vilkar(props: {
   frakt: number
   test: boolean
   kvittering?: { tid: string | null }
+  // Nummeret på bestillingen dette er et tillegg til. Da er det ingen ny frakt.
+  tillegg?: number
 }) {
   const t = useTranslations("kasse.vilkar")
+  const tt = useTranslations("kasse.tillegg")
   return (
     <div className="kasse-vilkar" id="vilkar">
       <h3>{props.kvittering ? t("tittelKvittering") : t("tittel")}</h3>
       <ul>
         <li>{t("selger", { merke: props.merke })}</li>
         <li>{t("sendes", { sendes: props.sendes })}</li>
-        <li>{t("pris", { frakt: kr(props.frakt) })}</li>
+        <li>{props.tillegg ? tt("vilkar", { nummer: props.tillegg }) : t("pris", { frakt: kr(props.frakt) })}</li>
         {props.test && <li>{t("test")}</li>}
         <li>
           {t.rich("lenker", {

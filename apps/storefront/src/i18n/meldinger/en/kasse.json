@@ -1,4 +1,23 @@
 {
+  "tillegg": {
+    "tittel": "Add to your order",
+    "ingress": "You're adding to order no. {nummer} from <b>{merke}</b>. Everything ships in the same parcel: {sendes}.",
+    "adresse": "The addition ships together with order no. {nummer}, to the same address.",
+    "frakt": "In the parcel with order no. {nummer}",
+    "fraktUnder": "No extra shipping. Ships: {sendes}.",
+    "vilkar": "Prices include VAT. There is no extra shipping: the addition ships in the parcel with order no. {nummer}.",
+    "lagtTil": "Order no. {nummer} has been added to. Everything ships in one parcel.",
+    "senere": "Added later:",
+    "linje": "{dato}, {plugger, plural, one {# plug} other {# plugs}}, {belop}",
+    "leggTil": "Add more plugs",
+    "leggTilTekst": "Want more plugs? You can add to your order until the drop closes, with no extra shipping."
+  },
+  "varsel": {
+    "pa": "You'll get an email if more is added to the drop, and before it closes.",
+    "av": "You won't get emails about this drop.",
+    "slaAv": "Turn off",
+    "slaPa": "Turn on"
+  },
   "meta": {
     "tittel": "Order: {dropp}",
     "kvittering": "Receipt for order {nummer}"
@@ -21,6 +40,8 @@
     "telefonHjelp": "Optional. The grower and the carrier may use it about the parcel.",
     "melding": "Message to the grower",
     "meldingHjelp": "Optional. The grower sees it on the order and the packing list.",
+    "varsel": "You'll get an email if the grower adds more to the drop, and before it closes. You can then add to your order with no extra shipping.",
+    "utenVarsel": "No thanks, I don't want emails about this drop.",
     "land": "Country",
     "norge": "Norway",
     "landHjelp": "The drop only ships within Norway.",

@@ -79,6 +79,22 @@ const finnRabattkodeStep = createStep("finn-rabattkode", async ({ cart_id }: { c
   return new StepResponse({ koder, endres })
 })
 
+// Retter rabatten på et brett etter antallet plugger det gir. Brukt når brettet blir et tillegg til en bestilling,
+// for da teller pluggene i bestillingen med (src/workflows/kasse/tillegg.ts).
+export const rettRabattPaBrettWorkflow = createWorkflow("rett-rabatt-pa-brett", function (inn: { cart_id: string }) {
+  const rabatt = finnRabattkodeStep(inn)
+  when({ rabatt }, ({ rabatt }) => rabatt.endres).then(() => {
+    updateCartPromotionsWorkflow.runAsStep({
+      input: transform({ inn, rabatt }, ({ inn, rabatt }) => ({
+        cart_id: inn.cart_id,
+        promo_codes: rabatt.koder,
+        action: PromotionActions.REPLACE,
+      })),
+    })
+  })
+  return new WorkflowResponse(transform({ inn }, ({ inn }) => ({ id: inn.cart_id })))
+})
+
 // Setter hvor mye kunden har av én vare på brettet, og retter rabatten etter det nye antallet plugger.
 export const settAntallPaBrettWorkflow = createWorkflow("sett-antall-pa-brett", function (inn: AntallInn) {
   const plan = planleggBrettendringStep(inn)
