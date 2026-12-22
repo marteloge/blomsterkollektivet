@@ -163,10 +163,48 @@ Prøvd 2026-12-21 med curl og i Chromium: som bonden lest listene (og sett lesin
 
 For å prøve API-et fikk Testgården nivået Premium i Medusa-admin, og to nøkler («Kassetest ordre» og «Kassetest ordre 2»).
 
+## Legg til på bestillingen
+
+Bygget 2026-12-22. Planen og bevisene står i [forste-dropp-betaling.md](forste-dropp-betaling.md).
+
+En kunde har én bestilling per dropp, til én adresse. Så lenge droppet er åpent og bestillingen ikke er pakket, kan hun legge til flere plugger på den, uten ny frakt. Hvert tillegg betales for seg.
+
+- **Tillegget er en egen ordre** i Medusa, med `metadata.tillegg_til` som peker på den første ordren. Den går gjennom den samme kassen, med de samme kontrollene av lager, pris og betaling.
+- **Kunden og bonden ser én bestilling.** Tilleggene foldes inn når bestillingen leses (`foldTillegg` i `src/lib/ordre.ts`, `lesBestilling` i `src/lib/kassevisning.ts`): linjene og summene legges sammen, og tilleggene står for seg i feltet `tillegg`. Det gjelder kvitteringen, Min side, bondens liste, pakkelisten og CSV-filene.
+- **Hvordan et brett blir et tillegg:**
+  - Er kunden logget inn og har en åpen bestilling i droppet, blir det nye brettet et tillegg av seg selv.
+  - Ellers husker nettleseren bestillingen etter kjøpet (kaken `_bk_bestilling_<dropp>`), og droppsiden lager tillegget når hun legger noe på brettet.
+  - Lenken «Legg til flere plugger» på kvitteringen og i e-postene (`/bestilling/<id>/legg-til?nokkel=`) gjør det samme fra en annen nettleser.
+  - `POST /store/bestilling/:id/tillegg` med `{ nokkel?, brett_id? }` er ruten bak. Kontoen som eier bestillingen, eller den som har nøkkelen. Hører bestillingen til en konto, må hun logge inn.
+- **Kassen for et tillegg** har ikke adresseskjema. Adressen og e-posten kopieres fra bestillingen, og kan ikke endres. Fraktmåten er «I pakken fra før», 0 kr, og legges på rett før betalingen (`POST /store/brett/:id/tillegg`).
+- **Rabatten:** pluggene hun alt har kjøpt i droppet, teller når rabattrinnet regnes ut. Rabatten gis bare på det nye.
+- **Stengt:** tillegg nektes når droppet ikke kan bestilles i, og når bestillingen er pakket, sendt eller refundert. Da er et nytt kjøp en ny bestilling, med frakt.
+- **Én bestilling:** prøver noen å fullføre et vanlig brett med en e-post som alt har en åpen bestilling i droppet, nektes det, og hun får lenken til å legge til. Uten konto kommer lenken på e-post.
+
+**Handlekurvens metadata er aldri bevis alene.** Kunden kan skrive til den gjennom Medusas egne ruter. Når brettet fullføres, kontrollerer kassen på nytt, under låsen på droppet og bestillingen: bestillingen finnes i samme dropp, er betalt og ikke pakket, og brettet har samme e-post og samme adresse som den. Fraktmåten til 0 kr godtas bare på et slikt brett, og et vanlig brett kan ikke ha den (`kontrollerFrakt` og `kontrollerEnBestilling`).
+
+**Pakket og sendt** gjelder hele pakken. Bonden merker bestillingen, og tilleggene følger med, tilleggene først. Kunden får én e-post om at pakken er sendt. Et tillegg kan ikke merkes alene.
+
+**E-postene om tillegget:** kunden får en kvittering for det hun la til, med hele bestillingen under. Bonden får «lagt til på bestilling nr. …», med det nye først og hele pakken under.
+
+### E-post til dem som har bestilt
+
+To e-poster, begge om at kunden kan legge til uten ny frakt (`src/workflows/ordre/kjopervarsel.ts`):
+
+| E-post | Når | Hvor ofte |
+|---|---|---|
+| «Mer er lagt til i …» | Bonden legger til en sort i et åpent dropp, eller fyller på en som var utsolgt (`dropp.fylt_pa`) | Høyst én i døgnet per bestilling |
+| «… stenger søndag 28. februar» | Tre dager før fristen (`src/jobs/frist-kjopere.ts`, hvert kvarter) | Én gang per dropp |
+
+De går til den som har en betalt bestilling som ikke er pakket. Kunden sier nei med avkryssingen i kassen («Nei takk, jeg vil ikke ha e-post om dette droppet»), eller med «Slå av» på kvitteringen, som hver e-post lenker til. Valget står på bestillingen (`metadata.droppvarsel`) og gjelder bare dette droppet. Lenken i e-posten slår ikke av når den åpnes, for e-postprogrammer åpner lenker på forhånd.
+
+Dette er markedsføring etter unntaket for eksisterende kunder, og et avvik fra [folg-og-varsler.md](folg-og-varsler.md). Marte har ikke sagt ja til det ennå.
+
 ## Ikke gjort
 
 - **Ekte betaling.** Se over.
 - **Avbestilling i kassen.** Vilkårene lover gratis avbestilling fram til fristen, men kunden må skrive til bonden eller `hei@`. Se [vilkar.md](vilkar.md).
+- **Refusjon av en bestilling med tillegg** gjøres ordre for ordre. Se «Ikke gjort, og kjente hull» i [forste-dropp-betaling.md](forste-dropp-betaling.md).
 - **Refusjon og avbestilling** i admin. Statusen «refundert» vises når Medusa har refundert, men bonden kan ikke gjøre det selv ennå.
 - **Fraktetiketter og lenke til sporing.** Sporingsnummeret står som tekst. Fraktselskapet er ikke valgt.
 - **Kassen uten betalingsmåte** er tegnet og bygget, men ikke sett i nettleser: det krever at `BETALING_MANUELL` tas bort fra butikken mens andre bruker den.
