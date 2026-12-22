@@ -2,8 +2,8 @@
 
 import { useEffect } from "react"
 
-// Inntoningen på sider uten eget skript (/dropp, /for-bonder): [data-vis] får .inne første gang det kommer til syne,
-// som på forsiden (forsideskript.tsx). Uten JavaScript er alt synlig, fordi stilarket bare skjuler under .js.
+// Inntoningen på sider uten eget skript (/dropp, /priser): [data-vis] får .inne første gang det kommer til syne,
+// som på forsiden (landingskript.tsx). Uten JavaScript er alt synlig, fordi stilarket bare skjuler under .js.
 export default function Inntoning() {
   useEffect(() => {
     const ser = new IntersectionObserver(

@@ -119,33 +119,6 @@
       "knapp": "See the map of growers"
     }
   },
-  "plugg": {
-    "omrade": "About plug plants",
-    "steg": {
-      "en": {
-        "alt": "Small plug with visible roots below the soil",
-        "tittel": "A young plant with its own root ball",
-        "tekst": "That’s a plug. The grower has raised it in a tray."
-      },
-      "to": {
-        "alt": "Plug with broad leaves above a drawn planting hole",
-        "tittel": "Straight into the ground",
-        "tekst": "It arrives by post, and you plant it out once the frost is over."
-      },
-      "tre": {
-        "alt": "Green plug surrounded by small drawn flowers",
-        "tittel": "Flowers sooner",
-        "tekst": "The plant is weeks ahead of seeds sown outdoors."
-      }
-    },
-    "seKommende": "See upcoming drops"
-  },
-  "dropp": {
-    "tittel": "Open and upcoming drops",
-    "tekst": "A drop is a batch of plants from one grower. You pre-order, and everything you order in a drop ships in the same parcel.",
-    "varsle": "Want to know when the next drop opens?",
-    "meldPa": "Sign up for the newsletter"
-  },
   "brev": {
     "tittel": "Hear when something opens",
     "tekst": "New growers, the season and what opens, straight to your inbox."
@@ -157,16 +130,10 @@
     "sok": "Apply to become a grower"
   },
   "droppliste": {
-    "ingen": "No drops are open right now.",
-    "igjen": "{dager, plural, one {# day} other {# days}} left to order",
     "apentNa": "Open now",
-    "apnerOm": "Opens in {dager, plural, one {# day} other {# days}}",
     "kommer": "Coming",
-    "gaTil": "Go to the drop",
-    "se": "See the drop",
     "bestillInnen": "Order deadline",
-    "apner": "Opens",
-    "sendes": "Ships"
+    "apner": "Opens"
   },
   "nyhetsbrev": {
     "epostPlassholder": "Your email address",
