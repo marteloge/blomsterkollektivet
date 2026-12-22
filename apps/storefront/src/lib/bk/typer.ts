@@ -79,7 +79,7 @@ export type Droppsort = {
   farge: string | null
   serie: string | null
   serieomtale: string | null
-  art: { handle: string; latinsk_navn: string; norsk_navn: string | null; slekt: { handle: string; navn: string } }
+  art: { handle: string; latinsk_navn: string; navn: string | null; slekt: { handle: string; navn: string } }
   sort: string
   portrett: Bilde | null
   stilker: Bilde | null
@@ -145,7 +145,7 @@ export type Sorttreff = {
   art: {
     handle: string
     latinsk_navn: string
-    norsk_navn: string | null
+    navn: string | null
     levetid: string
     slekt: { handle: string; navn: string }
   }
@@ -192,7 +192,7 @@ export type Sortoppslag = {
   art: Record<string, unknown> & {
     handle: string
     latinsk_navn: string
-    norsk_navn: string | null
+    navn: string | null
     familie: string | null
     levetid: string
     bruk: string[]
@@ -207,7 +207,7 @@ export type Sortoppslag = {
 export type Bibliotekart = {
   handle: string
   latinsk_navn: string
-  norsk_navn: string | null
+  navn: string | null
   andre_navn: string[]
   familie: string | null
   levetid: Levetid
@@ -283,7 +283,8 @@ export type SortISlekt = Omit<Sortoppslag, "art"> & {
 }
 
 // Bondens søknader om dropp. Se livsløpet i Medusa: soknad → utkast → til_godkjenning → lagt_ut, eller avvist.
-export type Soknadsstatus = "soknad" | "avvist" | "utkast" | "til_godkjenning" | "lagt_ut"
+// Administrator kan be henne rette søknaden (rettes → soknad), og hun kan trekke den mens den venter (trukket).
+export type Soknadsstatus = "soknad" | "avvist" | "utkast" | "til_godkjenning" | "lagt_ut" | "rettes" | "trukket"
 
 // Oppsettet bonden redigerer. Kan være ufullstendig mens det er et utkast. art og sort er adressene i plantebiblioteket.
 export type Utkast = {
@@ -319,8 +320,56 @@ export type Droppsoknad = {
   pakking: string | null
   // «art/sort» for sortene i søknaden eller utkastet som ikke er godkjent i plantebiblioteket ennå.
   venter: string[]
+  // Når hun sist rettet søknaden etter en beskjed fra administrator.
+  rettet_at: string | null
   created_at: string
   updated_at: string
+}
+
+// GET /store/bonde/dropp/:handle: et dropp som er lagt ut, slik bonden endrer det.
+// antall er alle pluggene hun har av sorten, solgt er dem som er bestilt. pa_brett: noen har sorten på brettet eller
+// har bestilt den, og da står prisen fast.
+export type Droppendringsgrunnlag = {
+  id: string
+  handle: string
+  navn: string
+  ingress: string
+  status: Droppstatus
+  kan_endres: boolean
+  sendes: string
+  frist: string | null
+  frist_at: string | null
+  enhet: number
+  frakt: number
+  tagger: string[]
+  levering: string[]
+  toppbilde: { url: string; speilet: boolean } | null
+  rabattrinn: { fra: number; prosent: number }[]
+  sorter: {
+    vare_id: string
+    nokkel: string
+    art: string
+    sort: string
+    navn: string
+    portrett: string | null
+    pris: number
+    antall: number
+    solgt: number
+    pa_brett: boolean
+    med_i_rabatt: boolean
+  }[]
+  pakker: { navn: string; pris: number; innhold: { navn: string; antall: number }[] }[]
+}
+
+// POST /store/bonde/dropp/:handle: bare det som sendes, endres. En ny sort må ha pris.
+export type Droppendring = {
+  navn?: string
+  ingress?: string
+  sendes?: string
+  tagger?: string[]
+  frist?: string
+  toppbilde?: { url: string; speilet: boolean } | null
+  varer?: { art: string; sort: string; antall: number; pris?: number; med_i_rabatt?: boolean }[]
 }
 
 // Sorter bonden foreslår til plantebiblioteket. Administrator retter og godkjenner dem i Medusa-admin.
@@ -329,7 +378,8 @@ export type Levetid = "ettarig" | "toarig" | "flerarig"
 export type Bruk = "snittblomst" | "torkeblomst" | "bed" | "krukke" | "pollinator" | "spiselig"
 export type Lys = "sol" | "halvskygge" | "skygge"
 export type Bilderolle = "portrett" | "stilker" | "plante" | "bukett" | "plugg" | "annet"
-export type Forslagsstatus = "foreslatt" | "godkjent" | "avvist"
+// rettes: administrator har bedt bonden rette forslaget. Et forslag hun trekker, slettes.
+export type Forslagsstatus = "foreslatt" | "godkjent" | "avvist" | "rettes"
 
 export type Sortfakta = {
   fullt_navn: string
@@ -347,7 +397,7 @@ export type Sortfakta = {
 
 export type Artfakta = {
   latinsk_navn: string
-  norsk_navn: string | null
+  navn: string | null
   levetid: Levetid
   bruk: Bruk[]
   lys: Lys[]
@@ -393,13 +443,25 @@ export type Sortforslag = {
   // Portrettet om det finnes, ellers det første bildet.
   bilde: string | null
   created_at: string
+  // Når hun sist rettet forslaget etter en beskjed fra administrator.
+  rettet_at: string | null
+  // Det hun sendte, når forslaget skal rettes. art er fakta om en ny art hun foreslo sammen med sorten.
+  retting: Sortretting | null
+}
+
+// POST /store/bonde/sortforslag/:id/rett. Arten kan ikke byttes, og det latinske navnet på en ny art retter
+// administrator.
+export type Sortretting = {
+  sort: Sortfakta
+  art: Omit<Artfakta, "latinsk_navn"> | null
+  bilder: Forslagsbilde[]
 }
 
 // Artene bonden kan velge for en ny sort: de godkjente, og dem hun selv har foreslått.
 export type Valgbarart = {
   handle: string
   latinsk_navn: string
-  norsk_navn: string | null
+  navn: string | null
   status: "godkjent" | "foreslatt"
   serier: string[]
 }

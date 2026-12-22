@@ -28,6 +28,10 @@ const resend =
     ? { api_key: process.env.RESEND_API_KEY, from: process.env.EPOST_FRA }
     : null
 
+// Adressen opplastede bilder får. Samme verdi som FILADRESSE i src/lib/butikk.ts (som sjekker at bildene er våre),
+// lest her fordi konfigurasjonen lastes før miljøet er satt når src importeres. Lokalt viser Medusa filene selv.
+const filadresse = process.env.FILADRESSE || "http://localhost:9000/static/"
+
 module.exports = defineConfig({
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
@@ -64,24 +68,26 @@ module.exports = defineConfig({
           { resolve: "@medusajs/medusa/workflow-engine-redis", options: { redis: { redisUrl: redis } } },
         ]
       : []),
-    // Opplastede bilder lagres med hele adressen i databasen, så fillageret må vite adressen utenfra.
-    // Lokalt er FILADRESSE ikke satt, og Medusa bruker sin egen adresse.
-    ...(process.env.FILADRESSE
-      ? [
-          {
-            resolve: "@medusajs/medusa/file",
-            options: {
-              providers: [
-                {
-                  resolve: "@medusajs/medusa/file-local",
-                  id: "local",
-                  options: { backend_url: process.env.FILADRESSE.replace(/\/$/, "") },
-                },
-              ],
-            },
-          },
-        ]
-      : []),
+    { resolve: "./src/modules/folging" },
+    { resolve: "./src/modules/kart" },
+    // Påmelding til kurs og hendelser hos bonden (bolk 4).
+    { resolve: "./src/modules/pamelding" },
+    // Forespørslene fra kundene til bøndene (bolk 4).
+    { resolve: "./src/modules/foresporsel" },
+    // API-et for bøndene på Premium: nøklene og loggen over endringene (bolk 6, docs/api-og-mcp.md).
+    { resolve: "./src/modules/bondeapi" },
+    // Koble til KI: OAuth 2.1 for MCP-tjenesten (bolk 6, docs/api-og-mcp.md, src/lib/oauth.ts).
+    { resolve: "./src/modules/oauth" },
+    // Vurderinger: omtaler og tilbakemeldinger fra kunder som har betalt (bolk 5, docs/vurderinger.md).
+    { resolve: "./src/modules/vurdering" },
+    // Innboksen: samtalene mellom bøndene og kundene (src/modules/samtale).
+    { resolve: "./src/modules/samtale" },
+    {
+      resolve: "@medusajs/medusa/file",
+      options: {
+        providers: [{ resolve: "@medusajs/medusa/file-local", id: "local", options: { backend_url: filadresse } }],
+      },
+    },
     // Varsler. Bjella i admin (feed) lagres alltid. Bare én tjeneste kan ha e-post, så uten Resend skrives e-posten
     // i loggen til serveren lokalt.
     {

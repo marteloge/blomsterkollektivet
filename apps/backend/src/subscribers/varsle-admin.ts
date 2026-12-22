@@ -20,13 +20,23 @@ async function lagVarsel(container: MedusaContainer, hendelse: string, id: strin
         }
       : null
   }
-  if (hendelse === "sortforslag.sendt") {
+  if (hendelse === "sortforslag.sendt" || hendelse === "sortforslag.rettet") {
     const { data } = await query.graph({
       entity: "plantesort",
       fields: ["fullt_navn", "art.latinsk_navn", "bonde.merke"],
       filters: { id },
     })
     const sort = data[0]
+    // Bonden har rettet forslaget (DroppEtterpaa)
+    if (sort && hendelse === "sortforslag.rettet") {
+      const merke = sort.bonde?.merke ?? "En bonde"
+      return {
+        emne: `${merke} har rettet forslaget om sorten ${sort.fullt_navn}`,
+        tekst: `${merke} har rettet forslaget om sorten ${sort.fullt_navn} (${sort.art.latinsk_navn}) og sendt det på nytt. Det venter på godkjenning.`,
+        sti: "/plantebibliotek",
+        lenketekst: "Åpne plantebiblioteket i admin",
+      }
+    }
     return sort
       ? {
           emne: `Ny sort foreslått av ${sort.bonde?.merke ?? "en bonde"}`,
@@ -42,6 +52,15 @@ async function lagVarsel(container: MedusaContainer, hendelse: string, id: strin
     return null
   }
   const merke = soknad.bonde?.merke ?? "En bonde"
+  // Bonden har rettet søknaden (DroppEtterpaa)
+  if (hendelse === "droppsoknad.rettet") {
+    return {
+      emne: `${merke} har rettet søknaden om droppet «${soknad.navn}»`,
+      tekst: `${merke} har rettet søknaden om droppet «${soknad.navn}» og sendt den på nytt. Den venter på svar.`,
+      sti: "/dropp",
+      lenketekst: "Åpne dropp i admin",
+    }
+  }
   return hendelse === "droppsoknad.sendt"
     ? {
         emne: `Ny søknad om dropp fra ${merke}`,
@@ -67,10 +86,19 @@ export default async function varsleAdmin({ event, container }: SubscriberArgs<{
   await sendEpost(container, event.name, {
     til: await adminEposter(container),
     emne: varsel.emne,
-    html: epostHtml([varsel.tekst], { href: adminLenke(container, varsel.sti), tekst: varsel.lenketekst }),
+    // Administrator leser norsk.
+    html: epostHtml("nb", [varsel.tekst], { href: adminLenke(container, varsel.sti), tekst: varsel.lenketekst }),
   })
 }
 
 export const config: SubscriberConfig = {
-  event: ["bonde.soknad_sendt", "droppsoknad.sendt", "droppsoknad.til_godkjenning", "sortforslag.sendt"],
+  event: [
+    "bonde.soknad_sendt",
+    "droppsoknad.sendt",
+    "droppsoknad.til_godkjenning",
+    "sortforslag.sendt",
+    // Bonden har rettet søknaden eller sortforslaget (DroppEtterpaa)
+    "droppsoknad.rettet",
+    "sortforslag.rettet",
+  ],
 }
