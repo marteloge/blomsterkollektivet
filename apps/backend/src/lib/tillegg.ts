@@ -150,9 +150,18 @@ export async function lesPakke(container: MedusaContainer, order_id: string): Pr
   if (!ordre?.dropp_id) {
     return null
   }
-  const hoved = ordre.tillegg_til ? await lesKundeordreMedId(container, ordre.tillegg_til) : ordre
-  if (!hoved?.dropp_id || hoved.tillegg_til || hoved.dropp_id !== ordre.dropp_id) {
+  const peker = ordre.tillegg_til ? await lesKundeordreMedId(container, ordre.tillegg_til) : null
+  // Et tillegg til en bestilling som er refundert eller borte, står alene: det er sin egen pakke (som i foldTillegg
+  // i src/lib/ordre.ts). Det kan ikke legges til på. En refundert bestilling har heller ingen tillegg i pakken.
+  if (ordre.tillegg_til && (!peker || peker.status === "refundert")) {
+    return { hoved: ordre, tillegg: [] }
+  }
+  const hoved = peker ?? ordre
+  if (hoved.tillegg_til || hoved.dropp_id !== ordre.dropp_id) {
     return null
+  }
+  if (hoved.status === "refundert") {
+    return { hoved, tillegg: [] }
   }
   const alle = await lesKundensOrdre(container, hoved.dropp_id, { epost: hoved.epost, kunde_id: hoved.kunde_id })
   return { hoved, tillegg: alle.filter((o) => o.tillegg_til === hoved.id && o.status !== "refundert") }
@@ -165,7 +174,11 @@ export async function lesEnPakke(container: MedusaContainer, bonde_id: string, o
   const en = await lesEnOrdre(container, bonde_id, order_id)
   if (en.ordre.tillegg_til) {
     const hoved = await lesKundeordreMedId(container, en.ordre.tillegg_til)
-    return { ...en, deler: [], tillegg_til_nummer: hoved?.nummer ?? null }
+    // Er bestillingen refundert, står tillegget igjen alene, og pakkes og sendes som sin egen pakke.
+    if (!hoved || hoved.status === "refundert") {
+      return { ...en, ordre: { ...en.ordre, tillegg_til: null }, deler: [], tillegg_til_nummer: null }
+    }
+    return { ...en, deler: [], tillegg_til_nummer: hoved.nummer }
   }
   const pakke = await lesPakke(container, order_id)
   const deler = []
@@ -187,11 +200,14 @@ type Kurven = { epost: string | null; kunde_id: string | null; adresse: Adresse 
 
 // Siste kontroll før et brett blir en ordre, mens handlekurven og droppets lager er låst (kontrollerKasse i
 // src/lib/kasse.ts). Et vanlig brett: kunden har ingen åpen bestilling i droppet fra før. Et tillegg: bestillingen
-// finnes i samme dropp, er betalt og ikke pakket, og e-posten og adressen er de samme.
+// finnes i samme dropp, er betalt og ikke pakket, og e-posten og adressen er de samme. Hører bestillingen til en
+// konto, må brettet høre til den samme kontoen.
 export async function kontrollerEnBestilling(container: MedusaContainer, g: Brettet, kurv: Kurven) {
   if (!g.tillegg_til) {
+    // Hit kommer den som alt har vært gjennom adressen, og så bestilte fra en annen fane eller enhet. Ingen e-post
+    // sendes herfra, så meldingen viser til kvitteringen.
     if (await finnApenBestilling(container, g.dropp.id, { epost: kurv.epost, kunde_id: kurv.kunde_id })) {
-      throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.harBestilling")
+      throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.harBestillingAlt")
     }
     return
   }
@@ -199,7 +215,12 @@ export async function kontrollerEnBestilling(container: MedusaContainer, g: Bret
   if (!hoved || hoved.tillegg_til || hoved.dropp_id !== g.dropp.id || hoved.status !== "betalt") {
     throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.tilleggStengt")
   }
-  if (!sammeEpost(hoved.epost, kurv.epost) || !sammeAdresse(hoved.adresse, kurv.adresse)) {
+  // E-posten må være skrevet likt, også store og små bokstaver: tilleggene finnes igjen med bestillingens e-post
+  // (lesPakke), og et tillegg med en annen skrivemåte ville ikke fulgt med når pakken pakkes og sendes.
+  if (!hoved.epost || hoved.epost !== kurv.epost || !sammeAdresse(hoved.adresse, kurv.adresse)) {
     throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.tilleggStemmerIkke")
+  }
+  if (hoved.har_konto && hoved.kunde_id !== kurv.kunde_id) {
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.tilleggLoggInn")
   }
 }

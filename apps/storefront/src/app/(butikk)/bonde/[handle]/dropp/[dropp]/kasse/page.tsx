@@ -77,6 +77,11 @@ export default async function Side({ params, searchParams }: Props) {
               {t("stengt")}
             </p>
           )}
+          {kasse.tillegg_stengt && (
+            <p className="kasse-stengt" role="note">
+              {t("tillegg.stengt")}
+            </p>
+          )}
 
           {skjema ? (
             <section className="kasse-trinn" aria-labelledby="trinn1">
@@ -112,6 +117,13 @@ export default async function Side({ params, searchParams }: Props) {
                   {a.adresse}, {a.postnummer} {a.poststed}
                   <span>{[kasse.kunde.epost, a.telefon].filter(Boolean).join(" · ")}</span>
                 </p>
+              )}
+              {/* Uten konto kommer bestillingen fra det nettleseren husker, og på en delt maskin kan den være en annens. */}
+              {tillegg && !kasse.kunde.innlogget && (
+                <form method="post" action={`/dropp/${handle}/ny-bestilling`} className="kasse-varsel">
+                  <span>{t("tillegg.ikkeDeg")}</span>
+                  <button>{t("tillegg.nyBestilling")}</button>
+                </form>
               )}
             </section>
           )}

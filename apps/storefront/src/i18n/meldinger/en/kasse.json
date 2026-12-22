@@ -10,7 +10,10 @@
     "senere": "Added later:",
     "linje": "{dato}, {plugger, plural, one {# plug} other {# plugs}}, {belop}",
     "leggTil": "Add more plugs",
-    "leggTilTekst": "Want more plugs? You can add to your order until the drop closes, with no extra shipping."
+    "leggTilTekst": "Want more plugs? You can add to your order until the drop closes, with no extra shipping.",
+    "ikkeDeg": "Not you?",
+    "nyBestilling": "Empty the tray and start a new order",
+    "stengt": "The order you were adding to can no longer be added to. This will be a new order, with shipping. Check the address and continue."
   },
   "varsel": {
     "pa": "You'll get an email if more is added to the drop, and before it closes.",

@@ -3,7 +3,7 @@ import { ContainerRegistrationKeys, getVariantAvailability, MathBN, MedusaError 
 import DroppvareProdukt from "../links/droppvare-produkt"
 import { tilleggTil } from "./ordre"
 import { feil } from "./tekster"
-import { lesPakke } from "./tillegg"
+import { lesPakke, sammeAdresse, sammeEpost, tilAdresse } from "./tillegg"
 
 // BRETTET er kundens handlekurv i ett dropp. Her leses det, regnes ut og kontrolleres.
 // Endringene gjøres i arbeidsflytene i src/workflows/brett.
@@ -75,8 +75,10 @@ export async function lesBrettgrunnlag(container: MedusaContainer, cart_id: stri
   const { data: kurver } = await query.graph({
     entity: "cart",
     fields: [
-      "id", "completed_at", "sales_channel_id", "item_total", "original_item_total", "metadata",
+      "id", "completed_at", "sales_channel_id", "item_total", "original_item_total", "metadata", "email",
       "items.id", "items.product_id", "items.quantity", "items.total", "items.original_total",
+      "shipping_address.first_name", "shipping_address.last_name", "shipping_address.address_1",
+      "shipping_address.postal_code", "shipping_address.city", "shipping_address.phone",
       "promotions.code", "dropp.id",
     ],
     filters: { id: cart_id },
@@ -134,8 +136,18 @@ export async function lesBrettgrunnlag(container: MedusaContainer, cart_id: stri
   const tillegg_til = tilleggTil(kurv.metadata)
   const pakke = tillegg_til ? await lesPakke(container, tillegg_til) : null
   const iRabatt = (product_id: string | null) => varer.some((v) => v.product_id === product_id && v.type === "sort" && v.med_i_rabatt)
+  // Brettet er et tillegg bare så lenge bestillingen kan legges til på, og e-posten og adressen er bestillingens.
+  // Peker tillegg_til på noe annet (bestillingen er pakket eller refundert i mellomtiden, eller noen har skrevet en
+  // annens ordre-id i feltet), er det et vanlig brett: med frakt, uten bestillingens nummer og plugger, og kassen
+  // tar pekeren bort når adressen lagres (src/workflows/kasse/forbered-kasse.ts).
   const tillegg =
-    pakke && pakke.hoved.id === tillegg_til && pakke.hoved.dropp_id === dropp.id
+    pakke &&
+    pakke.hoved.id === tillegg_til &&
+    !pakke.hoved.tillegg_til &&
+    pakke.hoved.dropp_id === dropp.id &&
+    pakke.hoved.status === "betalt" &&
+    sammeEpost(pakke.hoved.epost, kurv.email) &&
+    sammeAdresse(pakke.hoved.adresse, tilAdresse(kurv.shipping_address))
       ? {
           ordre_id: pakke.hoved.id,
           nummer: pakke.hoved.nummer,

@@ -26,6 +26,8 @@ export type Kasse = {
   brett: Brett
   // Bestillingen brettet legges til på. Da er adressen bestillingens, og det er ingen ny frakt.
   tillegg: { nummer: number } | null
+  // Brettet var et tillegg, men bestillingen kan ikke legges til på lenger. Det er en ny bestilling, med frakt.
+  tillegg_stengt: boolean
   // Den innloggede kunden har alt en åpen bestilling i droppet, og brettet er ikke gjort til et tillegg til den ennå.
   apen_bestilling: { id: string } | null
   dropp: { handle: string; navn: string; sendes: string; frakt: number; kan_bestilles: boolean }

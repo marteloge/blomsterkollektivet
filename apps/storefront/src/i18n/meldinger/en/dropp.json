@@ -42,7 +42,8 @@
   "tillegg": {
     "ingenNyFrakt": "No extra shipping",
     "notis": "You already have <b>order no. {nummer}</b> in this drop. What you choose now is added to it and ships in the same parcel, with no extra shipping.",
-    "frakt": "Shipping, in the parcel with no. {nummer}"
+    "frakt": "Shipping, in the parcel with no. {nummer}",
+    "ikkeDin": "Not your order? Empty the tray and start a new one"
   },
   "side": {
     "alleDropp": "All drops",

@@ -263,9 +263,15 @@ export default function Droppside(props: Props) {
           </dl>
           {/* Det hun velger, er et tillegg til bestillingen hun alt har i droppet (apps/backend/src/lib/tillegg.ts). */}
           {tillegg && (
-            <p className="tilleggsnotis" role="note">
-              {t.rich("tillegg.notis", { nummer: tillegg.nummer, b: (del) => <b>{del}</b> })}
-            </p>
+            <div className="tilleggsnotis" role="note">
+              <p>{t.rich("tillegg.notis", { nummer: tillegg.nummer, b: (del) => <b>{del}</b> })}</p>
+              {/* Bestillingen nettleseren husker, kan være en annens på en delt maskin. Kontoens egen kan ikke glemmes. */}
+              {bestilling && (
+                <form method="post" action={`/dropp/${dropp.handle}/ny-bestilling`}>
+                  <button>{t("tillegg.ikkeDin")}</button>
+                </form>
+              )}
+            </div>
           )}
           {planlegges && <p className="planlegg-inngang">{t("planlegg.inngang", { dropp: dropp.navn })}</p>}
           {vist && (

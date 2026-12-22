@@ -10,7 +10,10 @@
     "senere": "Tillagt senare:",
     "linje": "{dato}, {plugger, plural, one {# plugg} other {# pluggar}}, {belop}",
     "leggTil": "Lägg till fler pluggar",
-    "leggTilTekst": "Vill du ha fler pluggar? Du kan lägga till på beställningen fram till att dropen stänger, utan ny frakt."
+    "leggTilTekst": "Vill du ha fler pluggar? Du kan lägga till på beställningen fram till att dropen stänger, utan ny frakt.",
+    "ikkeDeg": "Är det här inte du?",
+    "nyBestilling": "Töm brättet och börja en ny beställning",
+    "stengt": "Det går inte längre att lägga till på beställningen. Det här blir en ny beställning, med frakt. Kontrollera adressen och gå vidare."
   },
   "varsel": {
     "pa": "Du får mejl om det kommer mer i dropen, och innan den stänger.",

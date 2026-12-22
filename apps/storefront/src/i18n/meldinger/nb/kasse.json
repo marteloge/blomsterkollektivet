@@ -10,7 +10,10 @@
     "senere": "Lagt til senere:",
     "linje": "{dato}, {plugger, plural, one {# plugg} other {# plugger}}, {belop}",
     "leggTil": "Legg til flere plugger",
-    "leggTilTekst": "Vil du ha flere plugger? Du kan legge til på bestillingen fram til droppet stenger, uten ny frakt."
+    "leggTilTekst": "Vil du ha flere plugger? Du kan legge til på bestillingen fram til droppet stenger, uten ny frakt.",
+    "ikkeDeg": "Er dette ikke deg?",
+    "nyBestilling": "Tøm brettet og start en ny bestilling",
+    "stengt": "Bestillingen du la til på, kan ikke legges til på lenger. Dette blir en ny bestilling, med frakt. Se over adressen og gå videre."
   },
   "varsel": {
     "pa": "Du får e-post hvis det kommer mer i droppet, og før det stenger.",
