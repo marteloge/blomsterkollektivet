@@ -1,0 +1,106 @@
+/* WIDGETENE (/innebygd/<bonde>/...): delene bonden bygger inn på sin egen nettside. Et eget, lite stilark: ingenting
+   fra butikken lastes, så rammen blir lett. Fargene og skriften er bondens (de samme fem fargene som på siden hennes,
+   satt på .innebygd), og avledet på samme måte som i bondeside.css. Klassene har prefikset ib-.
+   Bakgrunnen utenfor kortet er gjennomsiktig, så hjørnene viser nettsiden hennes. Høyden følger innholdet
+   (Hoydemaler), så ingenting får min-height. */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: transparent; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+.innebygd {
+  /* Forslaget «burgunder» til fargene er satt. Medusa sender alltid alle fem. */
+  --bunn: #FFEDE0; --kort: #FFFFFF; --tittelfarge: #5E1A2B; --blekk: #000; --knapp: var(--tittelfarge);
+  --dus: color-mix(in srgb, var(--blekk) 68%, var(--bunn));
+  --linje: color-mix(in srgb, var(--blekk) 15%, var(--bunn));
+  --skygge: color-mix(in srgb, var(--bunn) 35%, color-mix(in srgb, var(--tittelfarge) 45%, #6B5A4C));
+  --serif: var(--font-gloock), Georgia, serif; --tittelvekt: 400; --tittelspor: -.005em;
+  --sans: var(--font-manrope), system-ui, sans-serif;
+  padding: 22px 22px 16px; border-radius: 22px; background: var(--bunn); color: var(--blekk);
+  font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-wrap: anywhere;
+}
+.innebygd[data-skrift="myk"] { --serif: var(--font-fraunces), Georgia, serif; --tittelvekt: 500; --tittelspor: -.02em; }
+.innebygd[data-skrift="lett"] { --serif: var(--font-instrument), Georgia, serif; --tittelvekt: 400; --tittelspor: -.01em; }
+.innebygd[data-skrift="moderne"] { --serif: var(--font-bricolage), system-ui, sans-serif; --tittelvekt: 600; --tittelspor: -.04em; }
+.innebygd h2, .innebygd h3 { font: var(--tittelvekt) 1em/1.1 var(--serif); letter-spacing: var(--tittelspor); color: var(--tittelfarge); }
+.innebygd h2 { font-size: clamp(24px, 6vw, 32px); }
+.innebygd :focus-visible { outline: 2px solid var(--blekk); outline-offset: 3px; border-radius: 6px; }
+
+.ib-lenke { border-bottom: 1px solid currentColor; padding-bottom: 1px; font-weight: 600; }
+.ib-lenke:hover { color: var(--dus); }
+.ib-knapp, .ib-liten { display: inline-block; border: 1.5px solid var(--knapp); border-radius: 999px; background: var(--knapp); color: var(--bunn); font-weight: 700; white-space: nowrap; text-align: center; }
+.ib-knapp { margin-top: 18px; padding: 13px 30px; font-size: 16px; }
+.ib-liten { padding: 7px 15px; font-size: 14px; }
+.ib-knapp:hover, .ib-liten:hover { background: none; color: var(--knapp); }
+.ib-tomt { margin-top: 12px; color: var(--dus); }
+
+/* DROPPET */
+.ib-kort { margin-top: 16px; padding: 20px; border-radius: 20px; background: var(--kort); box-shadow: 0 24px 50px -34px var(--skygge); }
+.ib-hoder { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.ib-hoder li { width: 54px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--bunn); }
+.ib-hoder img { width: 100%; height: 100%; object-fit: cover; }
+.ib-status { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: var(--bunn); font-size: 13.5px; font-weight: 700; }
+.ib-prikk { width: 9px; height: 9px; border-radius: 50%; background: #2E8B57; }
+.ib-kort h3 { margin-top: 12px; font-size: clamp(22px, 5vw, 28px); }
+.ib-ingress { margin-top: 8px; color: var(--dus); }
+.ib-tagger { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.ib-tagger li { padding: 3px 11px; border: 1px solid var(--linje); border-radius: 999px; font-size: 13.5px; }
+.ib-nar { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 14px; }
+.ib-nar dt { font-size: 13px; color: var(--dus); }
+.ib-nar dd { font-weight: 700; }
+.ib-kommer { margin-top: 18px; }
+.ib-kommer h3 { margin-bottom: 8px; font-size: 20px; }
+.ib-kommer li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 12px 0; border-top: 1px solid var(--linje); }
+.ib-kommer li:first-child { border-top: 0; }
+.ib-kommer span { flex: 1 1 140px; color: var(--dus); font-size: 15px; }
+
+/* DET SOM SKJER */
+.ib-hode { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+.ib-hode .ib-lenke { font-size: 15px; }
+.ib-liste { margin-top: 14px; }
+.ib-liste li { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--linje); }
+.ib-dato { display: grid; justify-items: center; padding: 6px 0; border-radius: 14px; background: var(--kort); line-height: 1.1; }
+.ib-dato b { font: var(--tittelvekt) 24px/1 var(--serif); color: var(--tittelfarge); }
+.ib-dato span { font-size: 12.5px; color: var(--dus); }
+.ib-hva { min-width: 0; }
+.ib-hva h3 { margin-top: 4px; font-size: 19px; }
+.ib-hva p { margin-top: 3px; font-size: 14px; color: var(--dus); }
+.ib-type { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--kort); font-size: 12px; font-weight: 700; }
+.ib-mer { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--linje); font-size: 15px; }
+
+/* FØLG. Som boksen på bondens side: valgene som kort med avkrysning, e-postfeltet, nyhetsbrevet og knappen. */
+.ib-folg form { display: grid; gap: 10px; margin-top: 14px; }
+.ib-valg { display: grid; gap: 8px; margin: 0 0 6px; padding: 0; border: 0; }
+.ib-valg legend { margin-bottom: 8px; padding: 0; font-size: 14px; font-weight: 700; }
+.ib-valg label { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--kort); cursor: pointer; }
+.ib-valg input, .ib-avkryss input { flex: none; width: 19px; height: 19px; margin: 2px 0 0; accent-color: var(--knapp); }
+.ib-valg span { display: grid; font-size: 14px; color: var(--dus); line-height: 1.4; }
+.ib-valg b { font-size: 15.5px; color: var(--blekk); }
+.ib-feltnavn { font-size: 14px; font-weight: 700; }
+.ib-felt { width: 100%; padding: 12px 18px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font: 400 16px/1.4 var(--sans); color: var(--blekk); }
+.ib-felt[aria-invalid="true"] { border-color: var(--tittelfarge); }
+.ib-feil { min-height: 0; font-size: 14px; font-weight: 600; color: var(--tittelfarge); }
+.ib-feil:empty { display: none; }
+.ib-avkryss { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; cursor: pointer; }
+.ib-folg .ib-knapp { justify-self: start; margin-top: 6px; font-family: inherit; cursor: pointer; }
+.ib-folg .ib-knapp:disabled { opacity: .5; cursor: default; }
+.ib-smaa { font-size: 13px; color: var(--dus); }
+/* Fella står utenfor skjermen, ikke display: none, som noen roboter hopper over. */
+.ib-felle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ib-takk { display: grid; justify-items: start; gap: 8px; }
+.ib-takk h2:focus { outline: none; }
+.ib-konvolutt { width: 44px; height: 44px; color: var(--tittelfarge); }
+.ib-panytt { margin-top: 6px; padding: 0 0 1px; border-width: 0 0 1px; background: none; font: 600 15px/1.4 var(--sans); color: inherit; cursor: pointer; }
+
+/* «Gjennom Blomsterkollektivet»: liten og stille. Med Pro står den ikke. */
+.ib-merke { margin-top: 16px; font-size: 12.5px; color: var(--dus); text-align: right; }
+.ib-merke a:hover { color: var(--blekk); }
+
+@media (max-width: 460px) {
+  .innebygd { padding: 18px 16px 14px; border-radius: 18px; }
+  .ib-liste li { grid-template-columns: 46px 1fr; }
+  .ib-liste .ib-liten { grid-column: 2; justify-self: start; }
+  .ib-knapp { display: block; }
+}

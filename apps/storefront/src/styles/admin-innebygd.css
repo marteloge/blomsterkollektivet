@@ -1,0 +1,28 @@
+/* BYGG INN (/admin/innebygd). Bygger på konto.css og bonde.css. Klassene har prefikset ibadm-.
+   Koden står ved siden av widgeten på brede skjermer, og over den på smale. */
+.bonde-side.ibadm { max-width: 1120px; }
+.ibadm .konto-ingress { max-width: 760px; }
+.ibadm section h2 { color: var(--tittelfarge); }
+.ibadm section > p { max-width: 720px; }
+.ibadm-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 24px; margin-top: 22px; }
+.ibadm-kode { display: grid; gap: 10px; padding: 18px 20px; border-radius: 20px; background: var(--kort); }
+.ibadm-kode label, .ibadm-adresse label, .ibadm-forhandhode > span { font-size: 15px; font-weight: 700; }
+.ibadm-kode textarea { width: 100%; padding: 14px 16px; border: 0; border-radius: 14px; background: var(--bunn); color: var(--blekk); font: 400 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; word-break: break-all; }
+.ibadm-kode .knapp { justify-self: start; }
+.ibadm-forhandhode { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 10px; }
+.ibadm-forhandhode [role="group"] { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: var(--kort); }
+.ibadm-forhandhode button { padding: 6px 14px; border: 0; border-radius: 999px; background: none; font: 600 14px/1.2 var(--sans); color: var(--blekk); cursor: pointer; }
+.ibadm-forhandhode button[aria-pressed="true"] { background: var(--tittelfarge); color: var(--bunn); }
+/* Flaten bak widgeten er en nøytral «nettside», så hjørnene og fargene hennes synes som de vil gjøre hos henne. */
+.ibadm-flate { padding: 18px; border-radius: 20px; background: repeating-linear-gradient(45deg, var(--kort) 0 12px, color-mix(in srgb, var(--kort) 92%, var(--blekk)) 12px 24px); }
+.ibadm-flate iframe { display: block; width: 100%; margin: 0 auto; border: 0; transition: height .2s ease, max-width .2s ease; }
+.ibadm-adresse { display: grid; gap: 8px; margin-top: 20px; max-width: 760px; }
+.ibadm-adresse > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.ibadm-adresse input { flex: 1 1 320px; min-width: 0; padding: 12px 18px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font: 400 15px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--blekk); }
+.ibadm-lenker { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 18px; font-size: 16px; }
+.konto section .ibadm-tips { margin-top: 14px; font-size: 15px; color: var(--dus); }
+
+@media (max-width: 900px) {
+  .ibadm-grid { grid-template-columns: minmax(0, 1fr); }
+  .ibadm-flate { padding: 10px; }
+}

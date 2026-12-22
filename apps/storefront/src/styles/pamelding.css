@@ -1,0 +1,103 @@
+/* PÅMELDING (bolk 4): dialogen og skjemaet på bondens side, påmeldingssidene, og bondens liste i admin.
+   Skjemaet står alltid inne i .gard, med bondens farger (bondeside.css). */
+
+/* Dialogen. Den ligger inne i kortet «Neste», som har egne farger på knappene, så her er fargene satt på nytt. */
+.gard dialog.pameldingsboks { width: min(600px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 26px; background: var(--bunn); color: var(--blekk); text-align: left; box-shadow: 0 40px 90px -30px rgb(0 0 0 / .45); }
+.gard dialog.pameldingsboks::backdrop { background: color-mix(in srgb, var(--blekk) 38%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.gard dialog.pameldingsboks .inni { padding: 26px 28px 28px; }
+.gard dialog.pameldingsboks header { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+.gard dialog.pameldingsboks h2 { font: var(--tittelvekt, 400) clamp(26px, 5vw, 32px)/1.1 var(--serif); letter-spacing: var(--tittelspor, 0); color: var(--tittelfarge); }
+.gard dialog.pameldingsboks .lukk { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border: 1.5px solid var(--blekk); border-radius: 50%; background: none; color: var(--blekk); font-size: 24px; line-height: 1; cursor: pointer; }
+.gard dialog.pameldingsboks .lukk:hover { background: var(--blekk); color: var(--bunn); }
+.gard dialog.pameldingsboks .knapp { border-color: var(--knapp); background: var(--knapp); color: var(--bunn); }
+.gard dialog.pameldingsboks .knapp:hover { background: none; color: var(--knapp); }
+.gard .pover { margin-bottom: 6px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--dus); }
+.gard .pnar { margin-top: 6px; font-size: 15px; color: var(--dus); }
+
+/* «Fullt» der knappen ellers står. */
+.gard .pfulltmerke { display: inline-block; cursor: default; opacity: .7; }
+.gard .knapp.pfulltmerke:hover { background: var(--knapp); color: var(--bunn); }
+.gard .neste .knapp.pfulltmerke:hover { background: var(--bunn); color: var(--tittelfarge); }
+
+/* Skjemaet */
+.gard .pameldingsskjema { display: grid; gap: 14px; }
+.gard .pfelter { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.gard .pfelt { display: block; min-width: 0; }
+.gard .pfelt > span { display: block; font-size: 14px; font-weight: 700; }
+.gard .pameldingsskjema .felt { background: var(--kort); }
+.gard .pameldingsskjema select.felt { appearance: none; padding-right: 40px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 22px) 52%, calc(100% - 16px) 52%; background-size: 6px 6px; background-repeat: no-repeat; }
+.gard .pmelding textarea { display: block; width: 100%; margin-top: 6px; padding: 14px 18px; border: 1px solid var(--linje); border-radius: 20px; background: var(--kort); color: inherit; font: 16px/1.5 var(--sans); resize: vertical; }
+.gard .psamtykke { font-size: 13.5px; line-height: 1.5; color: var(--dus); }
+.gard .pfeil, .gard .pfullt { padding: 11px 16px; border-radius: 14px; background: var(--kort); color: var(--tittelfarge); font-size: 15px; font-weight: 600; }
+.gard .psend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.gard .psend .knapp:disabled { opacity: .6; }
+.gard .pameldingstakk { padding: 6px 0 2px; outline: none; }
+.gard .pameldingstakk h3 { font: var(--tittelvekt, 400) 28px/1.15 var(--serif); color: var(--tittelfarge); }
+.gard .pameldingstakk p { margin: 10px 0 18px; line-height: 1.55; }
+
+/* Påmeldingssidene: /bonde/<handle>/pamelding/<id> og /pamelding/<nokkel> */
+.gard.pside { min-height: 100vh; }
+.gard .pside-inn { width: min(680px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 80px; }
+.gard .ptilbake { display: inline-block; margin-bottom: 18px; font-size: 15px; font-weight: 600; color: var(--dus); }
+.gard .ptilbake:hover { color: var(--blekk); }
+.gard .pkort { padding: 34px 36px; border-radius: 30px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -24px color-mix(in srgb, var(--skygge) 36%, transparent); }
+.gard .pkort h1 { font: var(--tittelvekt, 400) clamp(32px, 6vw, 46px)/1.08 var(--serif); letter-spacing: var(--tittelspor, 0); color: var(--tittelfarge); overflow-wrap: anywhere; }
+.gard .pkort .felt, .gard .pkort .pmelding textarea, .gard .pkort .pfeil, .gard .pkort .pfullt { background: var(--bunn); }
+.gard .pfakta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 20px 0; }
+.gard .pfaktarad { display: contents; }
+.gard .pfakta dt { font-size: 14px; font-weight: 700; color: var(--dus); }
+.gard .pfakta dd { min-width: 0; overflow-wrap: anywhere; }
+.gard .ptekst { margin-bottom: 22px; line-height: 1.55; white-space: pre-line; }
+.gard .pskjematittel { margin: 26px 0 14px; padding-top: 22px; border-top: 1px solid var(--linje); font: var(--tittelvekt, 400) 26px/1.15 var(--serif); color: var(--tittelfarge); }
+.gard .pstatus { display: inline-block; margin-top: 14px; padding: 6px 14px; border-radius: 999px; background: #2F8F4E; color: #fff; font-size: 14px; font-weight: 700; }
+.gard .pstatus[data-status="avmeldt"] { background: var(--dus); }
+.gard .pspor p { margin-bottom: 12px; font-weight: 600; }
+
+@media (max-width: 640px) {
+  .gard dialog.pameldingsboks { width: 100%; max-width: 100%; max-height: 100dvh; height: 100dvh; margin: 0; border-radius: 0; }
+  .gard dialog.pameldingsboks .inni { padding: 20px 18px 28px; }
+  .gard .pfelter { grid-template-columns: 1fr; }
+  .gard .pside-inn { width: calc(100% - 24px); padding-top: 20px; }
+  .gard .pkort { padding: 24px 20px; border-radius: 24px; }
+  .gard .pfakta { grid-template-columns: 1fr; gap: 2px; }
+  .gard .pfakta dd { margin-bottom: 8px; }
+  .gard .psend .knapp { flex: 1 1 auto; text-align: center; }
+}
+
+/* Bondens liste: /admin/pameldinger */
+.pameldinger { display: grid; gap: 18px; margin-top: 28px; }
+.pameldinger-beskjed:empty { display: none; }
+.pameldinger-beskjed { padding: 12px 18px; border-radius: 16px; background: var(--kort); font-weight: 600; }
+.pameldinger-beskjed[data-feil] { color: #B3402E; }
+.pameldinger-tom { display: grid; justify-items: start; gap: 14px; margin-top: 28px; }
+.pameldinger-hendelse { padding: 22px 24px; scroll-margin-top: 24px; }
+.pameldinger-hendelse h2 { font-size: clamp(24px, 3.4vw, 30px); overflow-wrap: anywhere; }
+.pameldinger-gang { margin-top: 18px; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--blekk) 12%, transparent); }
+.pameldinger-gang[data-over] { opacity: .7; }
+.pameldinger-ganghode { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.pameldinger-ganghode h3 { flex: 1 1 220px; font: 700 17px/1.3 var(--sans); letter-spacing: 0; color: var(--blekk); }
+.pameldinger-ganghode .smaknapp { padding: 7px 14px; border: 1px solid var(--blekk); border-radius: 999px; background: none; font-size: 14px; font-weight: 700; cursor: pointer; }
+.pameldinger-ganghode .smaknapp:hover { background: var(--blekk); color: var(--bunn); }
+.pameldinger-gang > .bonde-tomt { margin-top: 10px; }
+.pameldinger-liste { display: grid; gap: 8px; margin-top: 12px; }
+.pameldinger-liste li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 6px 18px; align-items: center; padding: 12px 16px; border-radius: 16px; background: var(--bunn); }
+.pameldinger-liste li[data-avmeldt] { opacity: .6; }
+.pameldinger-liste li[data-avmeldt] .pameldinger-hvem b { text-decoration: line-through; }
+.pameldinger-hvem { display: flex; flex-direction: column; min-width: 0; }
+.pameldinger-hvem span { font-size: 14px; color: var(--dus); }
+.pameldinger-kontakt { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.pameldinger-kontakt a { text-decoration: underline; text-underline-offset: 3px; }
+.pameldinger-melding { grid-column: 1 / -1; font-size: 15px; font-style: italic; }
+.pameldinger-handling { grid-column: 3; grid-row: 1; justify-self: end; }
+.pameldinger > .bonde-kort { margin: 0; }
+.pameldinger-avmeldt { font-size: 14px; font-weight: 600; color: var(--dus); }
+.pameldinger-sporsmal { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; max-width: 420px; }
+.pameldinger-sporsmal p { flex-basis: 100%; text-align: right; font-size: 14px; }
+
+@media (max-width: 640px) {
+  .pameldinger-hendelse { padding: 18px 16px; }
+  .pameldinger-liste li { grid-template-columns: 1fr; }
+  .pameldinger-handling { grid-column: auto; grid-row: auto; justify-self: start; }
+  .pameldinger-sporsmal { justify-content: flex-start; }
+  .pameldinger-sporsmal p { text-align: left; }
+}
