@@ -1,0 +1,13 @@
+/* KOBLE TIL KI (/admin/ki og /admin/koble-til). Bygger på konto.css, bonde.css og api-nokler.css (apin-). Klassene
+   her har prefikset ki-. */
+
+.ki-klient { margin-top: 20px; padding: 20px 24px; border-radius: 22px; background: var(--kort); }
+.konto section .ki-klient p, .ki-klient p { margin: 0; }
+.ki-klient p + p { margin-top: 8px; }
+.ki-vert { font: 600 15px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.ki-advarsel { margin-top: 12px; padding: 12px 16px; border-radius: 14px; background: color-mix(in srgb, #B3402E 12%, var(--bunn)); color: #8C2F20; font-weight: 600; }
+.ki-samtykke { margin-top: 28px; }
+.ki-person { border-color: #B3402E; }
+.ki-adresse { max-width: 560px; }
+.ki-slik { margin-top: 24px; }
+.ki-steg { display: grid; gap: 8px; margin-top: 10px; padding-left: 22px; list-style: decimal; }
