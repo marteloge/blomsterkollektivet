@@ -1,6 +1,6 @@
 # Første dropp: betaling, tillegg uten frakt og deling mellom Fjola og Marte
 
-Status 2026-12-22: plan, ikke bygget. Koden for kassen ligger i dropp-arbeidet og er ikke committet der ennå. Marte får den committet, og byggingen her begynner etter det.
+Status 2026-12-22, natt: del 1 til 6 er bygget og prøvd lokalt med testbetalingen. Del 7, Stripe-betalingen, er ikke bygget, fordi det ikke finnes en testnøkkel. Se «Bygget» nederst. Planen under står som den ble skrevet.
 
 Henger sammen med [stripe-connect.md](stripe-connect.md) (hva Stripe kan), [betalingslosning.md](betalingslosning.md) (oppsettet), [batch-og-fordeling.md](batch-og-fordeling.md) (fordelingsnøkkelen) og [slipp.md](slipp.md) («Fyll på»).
 
@@ -99,5 +99,75 @@ Forslag: behold sperren for det første droppet.
 
 ## Det som må til før bygging
 
-1. Dropp-arbeidet committes, så kassen kan hentes inn i denne grenen.
-2. En Stripe-testnøkkel i nøkkelringen, for del 7: `security add-generic-password -a "$USER" -s stripe-test-secret-key -w 'NØKKELEN' -U`
+1. Dropp-arbeidet committes, så kassen kan hentes inn i denne grenen. Gjort.
+2. En Stripe-testnøkkel i nøkkelringen, for del 7: `security add-generic-password -a "$USER" -s stripe-test-secret-key -w 'NØKKELEN' -U`. Mangler.
+
+## Bygget
+
+Marte sa 2026-12-22, før hun la seg: bygg det du klarer, og ta valgene selv. Del 1 til 6 er bygget. Kassen, tillegget og e-postene er beskrevet i [kasse.md](kasse.md), «Legg til på bestillingen». Fordelingen står under.
+
+| Del | Status | Hvor |
+|---|---|---|
+| 1 Én ordre per kunde per dropp | Bygget | `apps/backend/src/lib/tillegg.ts`, `workflows/kasse/forbered-kasse.ts` |
+| 2 Tillegg uten frakt | Bygget | `workflows/kasse/tillegg.ts`, `lib/kasse.ts`, `workflows/kasse/fullfor-brett.ts` |
+| 3 Én pakke per kunde | Bygget | `lib/ordre.ts` (`foldTillegg`), `lib/kassevisning.ts` (`lesBestilling`), `workflows/ordre/ordre.ts` |
+| 4 E-post til dem som har kjøpt | Bygget | `workflows/ordre/kjopervarsel.ts`, `lib/epost/ordre.ts` |
+| 5 Medbonde og antall per sort | Bygget | `modules/dropp/models/medbonde.ts` og `droppandel.ts`, `workflows/dropp/fordeling.ts` |
+| 6 Rapport per dropp | Bygget | `lib/fordeling.ts`, `/admin/dropp/<dropp>/fordeling` |
+| 7 Stripe-betaling | Ikke bygget | Ingen testnøkkel, og Fjola har ikke foretak |
+
+**Tillegget er en egen ordre (måte A), ikke en ordreendring (måte B).** Ordreendringen i Medusa bekreftes før mellomlegget er betalt, og er laget for at butikken endrer ordren. Vi tar betalt på forskudd, så tillegget går gjennom den vanlige kassen med alle kontrollene, og blir en egen ordre med `metadata.tillegg_til`. Kunden og bonden ser én bestilling, fordi tilleggene foldes inn når bestillingen leses.
+
+### Medbonde og fordeling
+
+- **Hvem:** hovedbonden eier droppet, er selgeren og får pengene. En medbonde er en annen godkjent bonde. Bare hovedbonden endrer. Medbonden kan lese rapporten. Alle andre får «fant ikke».
+- **Nøkkelen:** hovedbonden skriver hvor mange plugger hver medbonde har av hver sort. Hun selv har resten. «I droppet» er pluggene på lageret og dem som alt er pakket, så andelene ikke endrer seg mens droppet pakkes.
+- **Rapporten:** det kundene betalte for hver sort, med mva og etter rabatt, uten frakt, delt etter nøkkelen. Refunderte ordre er ikke med. En ferdig pakke deles først på sortene i den. Alt regnes i øre, og øret som ikke går opp, går til den med størst rest, så summen alltid stemmer.
+- **Plattformens andel** er hovedbondens prosent av plantesalget (4 % på Gratis i dag), regnet av hver bondes del. Betalingsgebyret er ikke med, for det er ikke kjent før Stripe er på plass.
+- **Sidene:** `/admin/dropp/<dropp>/fordeling` (lenke fra listen over dropp). Rutene: `GET` og `POST /store/bonde/dropp/:handle/fordeling`, `GET /store/bonde/dropp/:handle/rapport`, `GET /store/bonde/medbonde` (droppene en bonde er medbonde i).
+- **Endringsloggen** har hver lagring, med fordelingen før og etter.
+
+### Prøvd 2026-12-22
+
+Lokalt, mot en kopi av databasen, med testbetalingen. Backend på port 9400 og butikken på 8400.
+
+- **I Chromium, som kunde uten konto:** kjøpt 3 Candy (111 kr + 99 kr frakt = 210 kr). Kvitteringen viste «Legg til flere plugger». Tilbake på droppsiden lagt 3 Lavender på brettet: siden viste «Du har alt bestilling nr. 13 i dette droppet», frakt 0 kr, og «Du har 6 plugger. Bare 6 til, så får du 5 % rabatt». Kassen viste «Legg til på bestillingen», adressen uten skjema, og frakt 0 kr. Betalt 120 kr. Kvitteringen viste én bestilling nr. 13 med begge sortene, frakt 99 kr, sum 330 kr og «Lagt til senere: 22. desember, 3 plugger, 120 kr».
+- **På mobilbredde (390 px) og svensk:** samme løp med nei-avkryssingen for e-post i kassen. Kvitteringen viste «Du får ikke e-post om droppet», og tillegget gikk gjennom med svenske tekster.
+- **Med curl:** en ny vanlig bestilling med samme e-post i samme dropp nektes («Du har alt en bestilling i dette droppet»). Fullføring av et tillegg uten fraktmåten nektes. Rabatten regnes av 3 + 9 = 12 plugger, og gis bare på de 9 nye. Feil nøkkel gir 404. Bonden ser én rad med 12 plugger. «Pakket» på tillegget alene nektes. «Pakket» og «sendt» på bestillingen tar med tilleggene, og kunden får én e-post. Tillegg etter pakking nektes.
+- **E-postene:** bonden satte Candy til utsolgt og fylte på igjen. Loggen viste e-post til de to kundene med åpen bestilling. Fristen ble flyttet til om to dager, og det jobben kjører, ble kjørt to ganger: første gang én e-post, til kunden som ikke hadde sagt nei, og andre gang ingen. Innholdet er sett ved å lage e-postene uten å sende dem, på norsk og svensk.
+- **Fordelingen i Chromium, som hovedbonden:** lagt 15 Candy på medbonden og lagret. Rapporten viste 45 og 15 plugger, 75 % og 25 %, og 815,85 kr og 271,95 kr av 1 087,80 kr. Med curl som medbonden: rapporten leses, og å lese eller endre fordelingen nektes.
+- **Tester:** `pnpm run test:unit` i backend, 24 av 24. `tsc` uten feil i backend og butikk.
+
+### Gjennomgått av en annen agent
+
+En annen agent leste hele diffen uten å ha bygget den, med vekt på pengene, tilgangen og det som skjer samtidig. Pengestien for 0 kr frakt holdt. Den fant to alvorlige feil og fire mindre, og alle er rettet og prøvd på nytt:
+
+| Funn | Rettet slik | Prøvd |
+|---|---|---|
+| Bestillingen pakkes mens kunden har et tillegg på brettet. Brettet ble da ubrukelig: kassen nektet både betaling og ny adresse | Brettet er et tillegg bare så lenge bestillingen kan legges til på. Ellers er det et vanlig brett igjen: kassen sier fra, ber om adressen på nytt og legger på frakt | curl: frakt 0 kr før pakking, 99 kr etter, ny bestilling nr. 17 på 219 kr uten peker til den gamle |
+| Delt PC: nestemann fikk brettet sitt gjort til et tillegg til forrige kundes bestilling, uten å se det | Droppsiden og kassen har «Ikke din bestilling? Tøm brettet og start en ny», og kassen viser navnet og adressen. Se «kjente hull» | Chromium: trykket i kassen, og nettleseren hadde glemt bestillingen og brettet |
+| Et tillegg til en refundert bestilling kunne verken pakkes eller sendes | Det står alene som sin egen pakke, hos bonden og hos kunden | curl: nr. 19 kansellert i Medusa-admin, nr. 20 pakket og sendt for seg |
+| Med nøkkelen fra en videresendt e-post kunne noen legge til på en bestilling som hører til en konto, ved å bygge brettet selv | Fullføringen krever at brettet hører til samme konto | curl: nektet med «Logg inn for å legge til på den». Den innloggede kunden fikk lagt til |
+| Et brett som alt hadde frakt, beholdt den i summen etter at det ble et tillegg | Den gamle frakten tas bort når brettet gjøres om | curl: 219 kr før, 120 kr etter |
+| En annens ordre-id skrevet rett i handlekurven viste nummeret og antall plugger | Brettet regnes bare som tillegg når e-posten og adressen er bestillingens | curl: ingen opplysninger, og frakt 99 kr |
+
+Feilmeldingen ved to bestillinger samtidig lovet en e-post som ikke ble sendt. Den viser nå til kvitteringen.
+
+### Ikke gjort, og kjente hull
+
+- **Stripe-betalingen (del 7).** Andelen trekkes ikke, og ingen penger går til Fjola. Alt over er prøvd med testbetalingen.
+- **Refusjon av en bestilling med tillegg** er for hånd, ordre for ordre, i Medusa-admin. Et refundert tillegg forsvinner fra bestillingen. Refunderes den første ordren mens et tillegg står igjen, er tillegget en pakke uten betalt frakt. Regelen i planen (frakten refunderes bare når alt refunderes) håndheves ikke av koden.
+- **Vurderingsinvitasjonen** etter sending nevner bare sortene i det første kjøpet.
+- **Delt PC:** nettleseren husker bestillingen i droppet (en kake, 60 dager). Den neste som bruker samme nettleser uten å være logget inn, får brettet sitt gjort til et tillegg til den forrige kundens bestilling. Kassen stopper det ikke, for brettet har fått e-posten og adressen fra bestillingen. Det som hindrer feilkjøp, er at droppsiden sier «Du har alt bestilling nr. …», at kassen viser navnet og adressen pakken går til, og at begge har «Ikke din bestilling? Tøm brettet og start en ny». Marte bør si om det holder, eller om bare innloggede skal huskes.
+- **Den som ikke er logget inn,** og prøver å bestille på nytt med samme e-post, får beskjed om at det finnes en bestilling, og lenken på e-post. Det røper at adressen har en bestilling i droppet. Høyst én e-post hvert tiende minutt.
+- **«Stenger snart»** sendes én gang per dropp. Flytter bonden fristen, sendes den ikke på nytt. Droppet merkes før e-postene går, så stopper utsendingen midt i, får resten ingen.
+- **Kunden som logger inn på en annen konto etter å ha bestilt uten,** får brettet flyttet til kontoen. Da er e-posten en annen, og tillegget blir en ny bestilling med frakt.
+- **E-postene har ikke `List-Unsubscribe`-hode.** Avmeldingen er en lenke til kvitteringen, der kunden trykker «Slå av».
+- **Medbonden vises ikke på droppsiden** for kunden. Selgeren er hovedbonden.
+
+### Valg som trenger et ja fra Marte
+
+1. **E-postene til kjøpere er markedsføring uten samtykke på forhånd.** De bygger på unntaket for eksisterende kunder: samme selger, samme slags varer, en avkryssing for å si nei i kassen, og «Slå av» i hver e-post. [folg-og-varsler.md](folg-og-varsler.md) sa at vi ikke bruker det unntaket. Sier hun nei, skrus de av ved å ta bort de to abonnentene (`src/subscribers/dropp-fylt-pa.ts` og `frist-kjopere.ts`).
+2. **Rabatten ved tillegg:** pluggene hun alt har kjøpt, teller når trinnet regnes ut, og rabatten gis bare på det nye.
+3. **Plattformens andel i rapporten** er dagens 4 % på Gratis. [verdi-og-pris.md](verdi-og-pris.md) foreslår andre satser, og de er ikke bestemt.
+4. **Kunden som har en åpen bestilling, kan ikke lage en ny i samme dropp,** heller ikke til en annen adresse. Det er regelen hun ga. Når pakken er pakket eller sendt, er et nytt kjøp en ny bestilling med frakt.

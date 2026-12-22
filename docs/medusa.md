@@ -532,7 +532,7 @@ Bestemt av Marte 2026-12-18, ikke bygget:
 | Kunde | Lagrede adresser på «Min side». Bestillingene er bygget (2026-12-21) |
 | Admin (bondens sider) | Velge bilder fra biblioteket, nøkler til betalingen når den er valgt |
 | Plantebiblioteket | Legge flere bilder på en sort som er godkjent. Tekstinnholdet (omtaler og dyrkeråd) mangler. Forslag til opplysninger med KI. Slekter, arter, serier og sorter kan rettes i Medusa-admin fra 2026-12-21 |
-| Kasse og betaling | En ekte betaling. Kassen er bygget 2026-12-21 med testbetaling |
+| Kasse og betaling | En ekte betaling. Kassen er bygget 2026-12-21 med testbetaling, og tillegg uten ny frakt 2026-12-22 |
 | Søk | Semantisk søk er ønsket, og blir viktig (Marte 2026-12-19). Beskrevet i [semantisk-sok.md](semantisk-sok.md), ikke bygget |
 
 Marte eier plattformen. Hun og Fjola registrerer seg selv.
@@ -561,6 +561,8 @@ Skrevet før byggingen startet. Der den sier noe annet enn avsnittene over, gjel
 Medusa har en offisiell guide for forhåndsbestilling: <https://docs.medusajs.com/resources/how-to-tutorials/tutorials/preorder>. Vår variant er enklere fordi hele butikken går i slipp.
 
 ## Legg til i bestillingen
+
+**Bygget 2026-12-22 etter måte A,** se [kasse.md](kasse.md), «Legg til på bestillingen». Det som heter «brett» under, ble `metadata.tillegg_til` på ordren, og fraktvalget heter «I pakken fra før». Måte B ble ikke valgt, fordi ordreendringen bekreftes før mellomlegget er betalt.
 
 Kunden har en bestilling i et åpent slipp og vil legge til plugger uten ny frakt. To måter:
 
