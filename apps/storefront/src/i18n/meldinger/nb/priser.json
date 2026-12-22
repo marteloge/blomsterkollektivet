@@ -1,1 +1,74 @@
-{}
+{
+  "meta": {
+    "tittel": "Priser for blomsterbønder",
+    "beskrivelse": "Gratis å starte. Du betaler først når du selger. Nivåene Gratis, Pro og Premium, og hva vi tar per salg."
+  },
+  "tittel": "Hva det koster",
+  "ingress": "Gratis å starte. Du betaler først når du selger.",
+  "forslag": "Prisene gjelder første sesong, og kan bli justert etter den.",
+  "nivaer": "Nivåene",
+  "perSalg": "Per salg",
+  "regn": {
+    "tittel": "Regn på det selv",
+    "tekst": "Dra i salget og antall dropp, og se hva hvert nivå koster i året.",
+    "salg": "Salg i dropp i året",
+    "antall": "Antall dropp",
+    "kr": "{belop} kr",
+    "svar": "Selger du for {belop} kr i {antall, plural, one {ett dropp} other {# dropp}} i året, betaler du:",
+    "aar": "{belop} kr i året",
+    "avgift": "{avgift} kr × {antall}",
+    "andel": "{andel} % av {belop} kr",
+    "billigst": "Billigst",
+    "liten": "Bare dropp er regnet med. Kurs og hendelser med påmelding koster ingenting. Vipps tar sin del per betaling i tillegg, uansett hvor du selger."
+  },
+  "sammen": {
+    "tittel": "Ved siden av en vanlig nettside",
+    "iAaret": "I året",
+    "perSalg": "Per salg",
+    "kunder": "Kunder som finner deg",
+    "wix": "Wix eller Squarespace med domene",
+    "wixAar": "ca. 2 500 kr",
+    "wixSalg": "Vipps",
+    "shopify": "Shopify med Vipps",
+    "shopifyAar": "ca. 3 500 kr",
+    "shopifySalg": "2 % og Vipps",
+    "selv": "De du når selv",
+    "oss": "Blomsterkollektivet, {niva}",
+    "ossSalg": "{andel} % og Vipps, på dropp",
+    "ossSalgAvgift": "{avgift} kr og {andel} % og Vipps, på dropp",
+    "ossKunder": "Alle som handler i kollektivet",
+    "liten": "Vipps tar rundt 2,5–3 % og 1 kr per betaling uansett hvor du selger. Hos oss tar vi ingen andel av det du selger utenom dropp, som til butikker eller på markedet. Prisene for Wix, Squarespace og Shopify er listepriser fra desember 2026."
+  },
+  "sporsmal": {
+    "tittel": "Spørsmål",
+    "foretak": {
+      "sp": "Må jeg ha eget foretak?",
+      "svar": "For å selge i et dropp, ja. Planen er at kundene betaler til din egen Vipps, og det krever et foretak og en avtale med Vipps. Siden din, følgerne og kalenderen kan du ha uten."
+    },
+    "betaling": {
+      "sp": "Kan kundene betale i dag?",
+      "svar": "Ikke ennå. Du kan lage siden og sette opp et dropp, men betalingen i kassen er ikke koblet på. Vi sier fra før den er klar."
+    },
+    "hvem": {
+      "sp": "Jeg er ikke en «blomsterbonde». Kan jeg være med?",
+      "svar": "Ja. Du velger tittelen selv: urban blomsterbonde, snittblomstdyrker, florist og dyrker, gartneri. Det viktige er at du dyrker selv."
+    },
+    "pakker": {
+      "sp": "Hvem pakker og sender?",
+      "svar": "Du. Alt i et dropp sendes samlet, så du pakker én gang. Frakten står på droppet, og kunden betaler den."
+    },
+    "kundene": {
+      "sp": "Hvem eier kundene?",
+      "svar": "Kundene handler av deg, og du står som selger. Følgerne er Blomsterkollektivets liste, men e-postene går ut i ditt navn, og du ser hvor mange som følger deg."
+    },
+    "prove": {
+      "sp": "Hva hvis jeg bare vil prøve?",
+      "svar": "Lag siden og legg ut det du har. Det koster ingenting før du har et dropp."
+    }
+  },
+  "slutt": {
+    "tittel": "Klar til å vise frem blomstene dine?",
+    "sok": "Søk om å bli med",
+    "tilbake": "Les mer for bønder"
+  }
+}

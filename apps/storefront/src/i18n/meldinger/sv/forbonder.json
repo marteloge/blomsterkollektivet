@@ -1,124 +1,266 @@
 {
   "meta": {
     "tittel": "För blomsterodlare",
-    "beskrivelse": "Få en egen sida, sälj pluggplantor i drops och låt kunderna följa dig. Gratis att börja. Pengarna går direkt till dig."
+    "beskrivelse": "Få en egen sida, sälj pluggplantor i drops, kurser och självplock, och låt kunderna följa dig. Gratis att börja."
   },
   "lenke": "För odlare",
-  "topp": {
-    "over": "För blomsterodlare",
-    "tittel": "Din egen sida. Dina egna kunder.",
-    "ingress": "Blomsterkollektivet är där blomsterodlare säljer direkt: pluggplantor i drops, kurser, självplock och buketter. Du får en sida som är din, en kassa som fungerar och kunder som får besked när du har något nytt.",
-    "sok": "Ansök om att vara med",
-    "seSide": "Se en odlarsida",
-    "fakta": {
-      "gratis": "<b>Gratis</b> att börja",
-      "vipps": "Pengarna går <b>direkt till dig</b>",
-      "selger": "Du står som <b>säljare</b>"
+  "idag": "I dag",
+  "eksempel": "Exempel",
+  "eksempelgard": "Exempelgården",
+  "sok": "Ansök om att vara med",
+  "sePrisene": "Se priserna",
+  "status": {
+    "na": "Fungerar nu",
+    "kommer": "Kommer"
+  },
+  "kapitler": {
+    "butikken": "Butiken",
+    "synlighet": "Synlighet",
+    "pluggsalg": "Pluggplantor",
+    "arrangementer": "Evenemang",
+    "assistent": "Assistenten",
+    "forhandlere": "Återförsäljare",
+    "kom-i-gang": "Kom igång"
+  },
+  "butikken": {
+    "idag": "Webbutik, webbplats och marknadsföring tar tiden du hellre hade lagt på odlingen.",
+    "tittel": "Du odlar blommorna. Butiken står klar.",
+    "slipper": "Det du slipper",
+    "far": "Det du får",
+    "lapper": {
+      "1": "Ta emot beställningar i meddelanden",
+      "2": "Föra in beställningarna i ett kalkylark",
+      "3": "Bygga och sköta en webbutik",
+      "4": "Ordna anmälan till kursen",
+      "5": "Påminna kunderna om sista dag",
+      "6": "Hoppas att någon hittar dig"
+    },
+    "eksempelside": {
+      "etikett": "Exempel på en odlarsida",
+      "under": "Blommor odlade nära dig",
+      "folg": "Följ",
+      "dropp": "Vårdropen",
+      "apent": "Öppen"
+    },
+    "etter": "En sida med ditt namn, dina bilder och allt du erbjuder. Drops, anmälan och aviseringar är klara.",
+    "seSide": "Se sidan för {merke}",
+    "lofter": {
+      "gratis": {
+        "tittel": "Gratis att börja",
+        "tekst": "Du betalar först när du säljer."
+      },
+      "navn": {
+        "tittel": "Ditt namn överst",
+        "tekst": "På sidan, i dropen och i mejlen till kunderna."
+      },
+      "kundene": {
+        "tittel": "Kunderna är dina",
+        "tekst": "De handlar av dig och följer dig."
+      },
+      "blomster": {
+        "tittel": "Gjort för blommor",
+        "tekst": "Drops, kurser, självplock och bröllop, inte bara en kundvagn."
+      }
+    },
+    "virker": "Din egen sida, följare, kurser med anmälan, förfrågningar och omdömen. Drops kan läggas upp.",
+    "kommer": "Betalning i kassan och för kurser, assistenten och försäljning till butiker."
+  },
+  "synlighet": {
+    "idag": "Du når dem som redan följer dig på Instagram.",
+    "tittel": "Blomsterfolk hittar dig",
+    "tekst": "Blomsterkollektivet är en marknadsplats bara för blommor. Vi bygger trafiken, och de som kommer hit letar efter det du odlar.",
+    "innganger": {
+      "dropp": {
+        "tittel": "Någon tittar på dropsen",
+        "tekst": "Din drop står där, under ditt namn."
+      },
+      "sort": {
+        "tittel": "Någon söker efter rosenskära",
+        "tekst": "Sorterna i dina drops pekar till dig."
+      },
+      "kart": {
+        "tittel": "Någon letar i närheten",
+        "tekst": "Du står på kartan, med det du erbjuder."
+      },
+      "folg": {
+        "tittel": "Någon följer dig",
+        "tekst": "De får mejl när du öppnar något."
+      }
+    },
+    "maal": "Alla vägar leder till din sida."
+  },
+  "pluggsalg": {
+    "idag": "Du sår först och hoppas att det blir sålt.",
+    "tittel": "Sälj pluggplantorna innan du sår, eller dem du har över",
+    "tekst": "I en drop förbeställer kunderna före sista dag att beställa. Du ser vad som är beställt av varje sort, driver upp det och skickar allt samlat. Har du plugg över lägger du ut dem på samma sätt.",
+    "steg": {
+      "soknad": {
+        "tittel": "Ansök om en drop",
+        "tekst": "Från din profil."
+      },
+      "sorter": {
+        "tittel": "Lägg in sorterna",
+        "tekst": "Priset, sista dag och när du skickar."
+      },
+      "del": {
+        "tittel": "Dela länken",
+        "tekst": "Kunderna beställer och du ser siffrorna."
+      }
+    },
+    "status": "Drops fungerar, betalning kommer",
+    "betaling": "Betalningen i kassan är inte inkopplad än, så ingen kan betala för en drop i dag. Planen är att kunden betalar direkt till dig.",
+    "eksempel": {
+      "dropp": "Vårdropen",
+      "tall": "214 plugg från 38 kunder",
+      "igjen": "12 dagar kvar"
     }
   },
-  "dette": {
-    "tittel": "Det här får du",
-    "under": "Allt på ett ställe, så att du kan lägga tiden på odlingen.",
-    "side": {
-      "tittel": "En sida som är din",
-      "tekst": "Ditt namn, dina bilder och den titel du själv väljer. Tre upplägg för toppen, åtta färgförslag och fyra typsnitt. Ingen logga från oss högst upp."
+  "arrangementer": {
+    "idag": "Anmälan i meddelanden, betalning i appen och platserna i huvudet.",
+    "tittel": "Sälj kurser, självplock och bröllop",
+    "tekst": "Ett system gjort för det som händer på en blomstergård, inte en vanlig kundvagn: evenemang med anmälan och platser, förfrågningar och följare som får besked.",
+    "statusNa": "Anmälan fungerar nu",
+    "statusKommer": "Betalning för kurser kommer",
+    "hendelser": {
+      "tittel": "Evenemang med anmälan",
+      "tekst": "Kurser, självplock, marknad och öppen trädgård. Du sätter datum och platser, och dina följare får besked.",
+      "drivhus": {
+        "type": "Kurs",
+        "tittel": "Såkurs i växthuset",
+        "alt": "Människor runt ett arbetsbord i ett växthus"
+      },
+      "bord": {
+        "type": "Kurs",
+        "tittel": "Från plugg till bukett",
+        "alt": "Kursdeltagare binder buketter runt ett långt bord"
+      },
+      "marked": {
+        "type": "Marknad",
+        "tittel": "Ståndet på torget",
+        "alt": "Hinkar med blommor på ett bord vid en grind"
+      },
+      "hage": {
+        "type": "Öppen trädgård",
+        "tittel": "Öppen trädgård",
+        "alt": "Stenstig genom en trädgård full av blommor"
+      },
+      "bukett": {
+        "type": "Buketter",
+        "tittel": "Fredagsbuketten",
+        "alt": "Rosenskära och ringblomma i en vas mot en mörk trävägg"
+      },
+      "selvplukk": {
+        "type": "Självplock",
+        "tittel": "Självplock i trädgården",
+        "alt": "Dahlior i många färger i en rabatt"
+      }
     },
-    "dropp": {
-      "tittel": "Drops med kassa och frakt",
-      "tekst": "Förhandsförsäljning av pluggplantor. Kunderna beställer före sista dag att beställa, och allt skickas samlat. Pengarna går direkt till dig."
+    "folg": {
+      "tittel": "Följarna får besked av sig själva",
+      "tekst": "Öppnar du en drop eller lägger ut en kurs får dina följare ett mejl.",
+      "etikett": "Exempel på mejlet följarna får",
+      "fra": "Från",
+      "via": "<b>{gard}</b> via Blomsterkollektivet",
+      "emne": "Ämne",
+      "emneTekst": "Ny kurs hos {gard}",
+      "overskrift": "Såkurs i växthuset",
+      "brodtekst": "{gard} har lagt ut en kurs. Anmäl dig medan det finns plats.",
+      "knapp": "Se kursen",
+      "fot": "Du får det här för att du följer {gard}. Avregistrera mig"
     },
-    "folgere": {
-      "tittel": "Följare som får besked",
-      "tekst": "Kunderna följer dig och får ett mejl när du öppnar en drop, när sista dagen närmar sig och när du lägger ut en kurs. Du skriver ingenting själv."
+    "foresporsel": {
+      "tittel": "Förfrågningar direkt till dig",
+      "tekst": "Kunden väljer vem som får frågan. Du svarar från admin.",
+      "ny": "Ny förfrågan",
+      "anledning": "Tillfälle",
+      "anledningVerdi": "Bröllop",
+      "blomster": "Blommor",
+      "blomsterVerdi": "Vita och rosa",
+      "sted": "Plats",
+      "stedVerdi": "Nära dig",
+      "melding": "”Vi gifter oss i augusti och vill ha blommor som är odlade i närheten.”"
     },
-    "skjer": {
-      "tittel": "Det som händer, och öppettider",
-      "tekst": "Kurser, öppen trädgård, självplock och marknader i en kalender som kunderna kan lägga till i sin egen. Öppettiderna visar om du har öppet just nu."
+    "omtaler": {
+      "tittel": "Svara på dina omdömen",
+      "tekst": "Kunderna får en fråga när varan har kommit fram. Du kan svara på varje omdöme.",
+      "sitat": "Pluggen kom väl packade och växte fint. Nästa år vill jag ha fler av de mörka.",
+      "hvem": "En kund i en drop",
+      "svarFra": "Svar från {gard}",
+      "svar": "Vad roligt att höra. Skicka gärna en bild på rabatten."
     },
-    "foresporsler": {
-      "tittel": "Förfrågningar från kunder",
-      "tekst": "Den som behöver blommor till bröllop eller fest hittar odlare efter färger, blommor och plats, och skickar en förfrågan till dig."
+    "slutt": "Vill du sälja kurser och självplock här?"
+  },
+  "assistent": {
+    "idag": "Du måste sätta dig vid en dator för att se vad som är beställt.",
+    "tittel": "Fråga från odlingen",
+    "tekst": "Systemet är gjort för odlaren, inte för skärmen. Du kopplar din egen AI, som Claude eller ChatGPT, till butiken och skriver eller pratar med den från mobilen. Det är byggt och öppnar för Premium. Det som går ut till kunderna väntar på att du godkänner det.",
+    "punkter": {
+      "1": "Fråga vad som är beställt och vad som ska packas.",
+      "2": "Lägg in en kurs eller ansök om en drop med vanliga ord.",
+      "3": "Se förfrågningarna och svara på omdömena."
     },
-    "bibliotek": {
-      "tittel": "Växtbiblioteket",
-      "tekst": "Sorterna du odlar, med fakta, bilder och blomningstid. Kunderna hittar dig genom blommorna de gillar."
+    "status": "Byggt, öppnar för Premium",
+    "premium": "Se vad Premium kostar",
+    "topp": "Din assistent",
+    "etikett": "Exempel på ett samtal med assistenten",
+    "jeg": "Du:",
+    "den": "Assistenten:",
+    "samtale": {
+      "1": "Hur mycket är beställt i vårdropen?",
+      "2": "214 plugg från 38 kunder. Candy och Lavender går bäst. Sista dag att beställa är om 12 dagar.",
+      "3": "Lägg in en såkurs lördag 13 mars, åtta platser.",
+      "4": "Kursen är inlagd och väntar på dig i admin.",
+      "5": "Vad ska packas den här veckan?",
+      "6": "Ingenting före april. Packlistan är klar när sista dagen har passerat."
+    },
+    "snakk": "Håll in för att prata",
+    "eksempel": "Exempel. Siffrorna är påhittade."
+  },
+  "forhandlere": {
+    "idag": "Buntar till butiker bestäms i meddelanden, om det blir av alls.",
+    "tittel": "Lokala snittblommor till butikerna",
+    "tekst": "Det vill vi automatisera: du lägger ut det du har den här veckan, och butiken beställer. Så vill vi få lokala snittblommor ut i butikerna.",
+    "ikke": "Det är inte byggt än. Vill du vara med och forma det?",
+    "knapp": "Säg till att du vill vara med",
+    "emne": "Snittblommor till butiker",
+    "eksempel": "Så kan det bli",
+    "uke": "Den här veckan hos {gard}",
+    "bunt": "Bunt med tio stjälkar",
+    "antall": "{antall} buntar",
+    "sorter": {
+      "skabiosa": "Praktvädd, rosa",
+      "kosmos": "Rosenskära, blandad",
+      "zinnia": "Zinnia, varma färger",
+      "kornblomst": "Blåklint"
+    },
+    "bestilling": {
+      "tittel": "En blomsterbutik beställer",
+      "tekst": "4 buntar praktvädd och 6 buntar rosenskära, till torsdag."
     }
   },
-  "admin": {
-    "tittel": "Lätt att hålla uppdaterad",
-    "tekst": "I admin ser du din sida som kunderna ser den och ändrar den del för del. Stäng av det du inte använder, flytta runt och spara. Det fungerar lika bra i mobilen ute på fältet."
-  },
-  "steg": {
+  "komIGang": {
     "tittel": "Så kommer du igång",
-    "sok": {
-      "tittel": "Ansök om att vara med",
-      "tekst": "Namnet du säljer under, var du håller till och lite om vad du odlar."
+    "steg": {
+      "sok": {
+        "tittel": "Ansök om att vara med",
+        "tekst": "Namnet du säljer under, var du håller till och lite om vad du odlar."
+      },
+      "godkjent": {
+        "tittel": "Vi godkänner dig",
+        "tekst": "Vi går igenom ansökan och hör av oss via mejl."
+      },
+      "siden": {
+        "tittel": "Gör din sida",
+        "tekst": "Bilder, text och det du erbjuder. Den är ute när du sparar."
+      },
+      "dropp": {
+        "tittel": "Ansök om din första drop",
+        "tekst": "Välj sorterna från växtbiblioteket, sätt pris och sista dag att beställa, och skicka den för godkännande."
+      }
     },
-    "godkjent": {
-      "tittel": "Vi godkänner dig",
-      "tekst": "Vi går igenom ansökan och hör av oss via mejl."
-    },
-    "siden": {
-      "tittel": "Gör din sida",
-      "tekst": "Bilder, text och det du erbjuder. Den är ute när du sparar."
-    },
-    "dropp": {
-      "tittel": "Ansök om din första drop",
-      "tekst": "Välj sorterna från växtbiblioteket, sätt pris och sista dag att beställa, och skicka den för godkännande."
+    "slutt": {
+      "tittel": "Kom igång i dag",
+      "tekst": "Ansök om att bli odlare och gör din sida. Det är gratis att börja."
     }
-  },
-  "pris": {
-    "tittel": "Vad det kostar",
-    "under": "Gratis att vara med. Du betalar när du säljer.",
-    "perSalg": "Per försäljning",
-    "sammen": {
-      "tittel": "Jämfört med en vanlig webbplats",
-      "iAaret": "Per år",
-      "perSalg": "Per försäljning",
-      "kunder": "Kunder som hittar dig",
-      "wix": "Wix eller Squarespace med domän",
-      "wixAar": "ca 2 500 kr",
-      "wixSalg": "Betalningsavgiften",
-      "shopify": "Shopify",
-      "shopifyAar": "ca 3 500 kr",
-      "shopifySalg": "2 % och betalningsavgiften",
-      "selv": "De du når själv",
-      "oss": "Blomsterkollektivet, {niva}",
-      "ossSalg": "{andel} % och betalningsavgiften, på drops",
-      "ossSalgAvgift": "{avgift} kr och {andel} % och betalningsavgiften, på drops",
-      "ossKunder": "Alla som handlar i kollektivet",
-      "liten": "Betalningstjänsten tar en avgift per betalning var du än säljer. Hos oss tar vi ingen andel av det du säljer utanför drops, som till butiker eller på marknaden. Priserna för Wix, Squarespace och Shopify är listpriser från december 2026, omräknade till norska kronor."
-    }
-  },
-  "kommer": {
-    "tittel": "Det som kommer",
-    "under": "Vi bygger det som odlarna ber om först.",
-    "lapp": "Kommer"
-  },
-  "sporsmal": {
-    "tittel": "Frågor",
-    "foretak": {
-      "sp": "Måste jag ha eget företag?",
-      "svar": "För att sälja i en drop, ja. Kunderna betalar direkt till dig, och det kräver ett företag och ett avtal med betalningstjänsten. Din sida, följarna och kalendern kan du ha utan."
-    },
-    "hvem": {
-      "sp": "Jag är inte en «blomsterodlare». Kan jag vara med?",
-      "svar": "Ja. Du väljer titeln själv: stadsodlare, snittblomsodlare, florist och odlare, handelsträdgård. Det viktiga är att du odlar själv."
-    },
-    "pakker": {
-      "sp": "Vem packar och skickar?",
-      "svar": "Du. Allt i en drop skickas samlat, så du packar en gång. Frakten står på dropen, och kunden betalar den."
-    },
-    "kundene": {
-      "sp": "Vem äger kunderna?",
-      "svar": "Kunderna handlar av dig, och du står som säljare. Följarna är Blomsterkollektivets lista, men mejlen går ut i ditt namn, och du ser hur många som följer dig."
-    },
-    "prove": {
-      "sp": "Vad händer om jag bara vill prova?",
-      "svar": "Gör din sida och lägg ut det du har. Det kostar ingenting förrän du har en drop."
-    }
-  },
-  "slutt": {
-    "tittel": "Redo att visa upp dina blommor?"
   }
 }

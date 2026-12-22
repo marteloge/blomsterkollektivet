@@ -1,93 +1,301 @@
-/* FOR BØNDER (/for-bonder), fra design/blaatrykk/for-bonder.css. Ligger oppå blaatrykk.css. Butikkens farger, uten
-   tegningene. Prisene bruker kortene og tabellen fra abonnement.css; her står bare plasseringen av dem. */
+/* PITCHEN TIL BONDEN (/for-bonder), fra design/runde13/anbefalt/stil.css («PITCHEN TIL BONDEN», «ASSISTENTEN»,
+   «FORHANDLERNE», det blå feltet m.fl.), 2026-12-22. Bygger på blaatrykk.css og landing.css. Klassene er de samme som
+   i skissen. Alt står under .pitch (<main>), fordi stilarket blir liggende når man går videre til en annen side. */
 
-.forbonder { --luft: clamp(90px, 10vw, 140px); padding-bottom: 20px; }
-.forbonder h2 { font-size: clamp(40px, 4.6vw, 64px); }
-.forbonder .under { max-width: 620px; margin-top: 16px; color: var(--dus); }
-.forbonder .knapp.kontur { background: none; color: var(--knapp); }
-.forbonder .knapp.kontur:hover { background: var(--knapp); color: var(--bunn); }
-.forbonder .kommer { display: inline-block; padding: 3px 9px; border: 1.5px dashed var(--dus); border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--dus); vertical-align: middle; }
+/* TALLET: hver seksjon med data-pitch får et tall i strek over overskriften. */
+.pitch { counter-reset: pitch; }
+.pitch [data-pitch] { counter-increment: pitch; }
+.pitch [data-pitch] .kapittelhode::before { content: counter(pitch, decimal-leading-zero); display: block; margin-bottom: 16px; font: 400 clamp(44px, 4.4vw, 64px)/1 var(--serif); color: transparent; -webkit-text-stroke: 1.5px var(--trykk); }
+.pitch .tegnebrett .kapittelhode::before { -webkit-text-stroke-color: var(--bunn); }
+.pitch .idag { display: flex; align-items: baseline; gap: 10px; font-size: 16px; line-height: 1.45; color: var(--dus); }
+.pitch .idag b { flex: none; padding: 3px 10px 4px; border-radius: 999px; background: var(--flate); color: var(--blekk); font-size: 13px; }
+.pitch .idag + h2 { margin-top: 14px; }
+.pitch .tegnebrett .idag { color: var(--lys); }
+.pitch .tegnebrett .idag b { background: color-mix(in srgb, var(--bunn) 18%, transparent); color: var(--bunn); }
+.pitch .pitchflate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 90px); align-items: center; }
+.pitch .pitchflate.snudd > .kapittelhode { order: 2; }
+.pitch .pitchvalg { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 26px; }
+.pitch .kapittelhode > p.liten { max-width: 520px; margin-top: 14px; font-size: 14px; }
+.pitch .kapittelhode > .kmerke { margin-top: 20px; }
+.pitch :is(.lapper, .soyler) li:nth-child(2) { --i: 1; }
+.pitch :is(.lapper, .soyler) li:nth-child(3) { --i: 2; }
+.pitch :is(.lapper, .soyler) li:nth-child(4) { --i: 3; }
+.pitch :is(.lapper, .soyler) li:nth-child(5) { --i: 4; }
+.pitch :is(.lapper, .soyler) li:nth-child(6) { --i: 5; }
+/* «Eksempel» som en liten pille over det som er funnet på. */
+.pitch :is(.bondevisning, .bestillinger, .omtale, .foresporsel, .epost-kort, .maal, #skjer) .eksempel { display: inline-block; padding: 4px 11px 5px; border-radius: 999px; background: var(--bunn); color: var(--blekk); }
+.pitch .bondevisning > .eksempel { margin-bottom: 10px; background: var(--kort); }
 
-/* TOPPEN: teksten til venstre, tre bondesider i vifte til høyre. Uten godkjente bønder står teksten alene. */
-.fbtopp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 4vw; align-items: center; padding-top: 60px; }
-.fbtopp[data-uten-vifte] { grid-template-columns: minmax(0, 1fr); }
-.fbover { font-size: 15px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--tittelfarge); }
-.fbtekst h1 { margin-top: 18px; font-size: clamp(46px, 6.4vw, 100px); line-height: .95; text-wrap: balance; }
-.fbingress { max-width: 520px; margin-top: 24px; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.55; }
-.fbknapper { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.fbfakta { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 28px; font-size: 15px; color: var(--dus); }
-.fbfakta b { color: var(--blekk); }
+/* 01 BUTIKKEN: lappene med det bonden gjør selv i dag, en pil, og siden i et vindu. Lappene strykes én og én når de
+   kommer til syne. Uten skript og med mindre bevegelse står de strøket fra start. Under: fire løfter, og status. */
+.pitch .k-hvorfor .kapittelhode { max-width: 760px; }
+.pitch .forogetter { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: clamp(16px, 3vw, 44px); align-items: start; margin-top: 44px; }
+.pitch .hvalapp { margin-bottom: 16px; font-size: 14px; font-weight: 700; color: var(--dus); }
+.pitch .lapper { display: grid; justify-items: start; gap: 12px; }
+.pitch .lapper li { position: relative; padding: 12px 16px 13px; border-radius: 4px; background: var(--kort); color: var(--dus); font-size: 15.5px; font-weight: 600; line-height: 1.3; white-space: nowrap; rotate: var(--v, -1.6deg); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 20%, transparent), 0 16px 22px -14px color-mix(in srgb, var(--skygge) 60%, transparent); transition: color .3s calc(var(--i, 0) * .22s + .5s); }
+.pitch .lapper li:nth-child(2n) { --v: 1.8deg; }
+.pitch .lapper li:nth-child(3n) { --v: -2.8deg; translate: 8px 0; }
+.pitch .lapper li::after { content: ""; position: absolute; left: 9px; right: 9px; top: 52%; height: 2.5px; border-radius: 2px; background: var(--trykk); rotate: -2deg; transform-origin: 0 50%; transition: scale .45s cubic-bezier(.3, .7, .2, 1) calc(var(--i, 0) * .22s + .25s); }
+html.fester .pitch .lapper:not(.spiller) li { color: var(--blekk); }
+html.fester .pitch .lapper:not(.spiller) li::after { scale: 0 1; }
+.pitch .blir { align-self: center; width: clamp(56px, 7vw, 108px); fill: none; stroke: var(--trykk); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pitch .etter { min-width: 0; }
+.pitch .etter-tekst { margin-top: 22px; font-size: 16.5px; line-height: 1.5; color: var(--dus); }
+.pitch .etter-tekst .pil { display: flex; width: max-content; max-width: 100%; margin-top: 10px; }
+.pitch .bondevisning { margin: 0; }
+.pitch .vindu { overflow: hidden; border-radius: 16px; background: var(--kort); rotate: -1.6deg; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 14%, transparent), 0 30px 60px -30px color-mix(in srgb, var(--skygge) 70%, transparent); transition: rotate .4s cubic-bezier(.2, .8, .2, 1.2); }
+.pitch .vindu::before { content: ""; display: block; height: 28px; background: radial-gradient(circle at 18px 14px, var(--linje) 4.5px, transparent 5px), radial-gradient(circle at 34px 14px, var(--linje) 4.5px, transparent 5px), radial-gradient(circle at 50px 14px, var(--linje) 4.5px, transparent 5px); }
+.pitch .bondevisning:hover .vindu { rotate: 0deg; }
+/* Den ekte bondesiden: rammen er 1440 × 900 og skaleres til bredden av vinduet (--s fra pitchskript.tsx). */
+.pitch .vindu:has(iframe) { --s: .48; position: relative; }
+.pitch .vindu:has(iframe)::after { content: ""; display: block; aspect-ratio: 1440 / 900; }
+.pitch .vindu iframe { position: absolute; left: 0; top: 28px; width: 1440px; height: 900px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
+/* Eksempelet uten bonde: en liten bondeside bygget i HTML, med navnet, et bilde og et dropp. */
+.pitch .eksempelside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; padding-bottom: 22px; }
+.pitch .eksempelside::before { grid-column: 1 / -1; }
+.pitch .es-tekst { align-self: center; min-width: 0; padding: 22px 18px 18px 26px; font-size: 14px; color: var(--dus); }
+.pitch .es-navn { font: 400 clamp(24px, 2.4vw, 36px)/1 var(--serif); color: var(--tittelfarge); overflow-wrap: anywhere; }
+.pitch .es-tekst p + p { margin-top: 8px; }
+.pitch .es-folg { display: inline-block; margin-top: 14px; padding: 7px 16px 8px; border-radius: 999px; background: var(--knapp); color: var(--bunn); font-size: 13.5px; font-weight: 700; }
+.pitch .es-bilde { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 120px 120px 12px 12px; padding-right: 18px; }
+.pitch .es-dropp { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 16px 18px 0 26px; padding: 10px 14px; border-radius: 16px; background: var(--bunn); font-size: 15px; }
+.pitch .es-dropp b { font: 400 21px/1 var(--serif); color: var(--blekk); }
+.pitch .es-hoder { display: flex; }
+.pitch .es-hoder img { width: 34px; height: 34px; margin-right: -10px; object-fit: contain; }
+.pitch .es-apent { margin-left: auto; padding: 4px 11px 5px; border-radius: 999px; background: var(--kort); font-size: 13px; font-weight: 700; }
+.pitch .lofter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 60px; }
+.pitch .lofter li { padding: 22px 22px 24px; border-radius: 24px; background: var(--flate); font-size: 15.5px; line-height: 1.5; color: var(--dus); }
+.pitch .lofter b { display: block; margin-bottom: 6px; font: 400 clamp(24px, 2.1vw, 30px)/1.1 var(--serif); color: var(--blekk); }
+.pitch .statuslinje { display: grid; gap: 10px; margin-top: 26px; font-size: 15px; color: var(--dus); }
+.pitch .statuslinje .status { margin-right: 6px; }
 
-/* Rammene: bondesiden i full bredde (1440 × 900), skalert ned. */
-.forvifte { position: relative; aspect-ratio: 1 / .95; }
-.skjerm { --s: .29; position: absolute; margin: 0; width: calc(1440px * var(--s)); }
-.skjerminni { width: 100%; height: calc(900px * var(--s)); border-radius: 14px; overflow: hidden; background: var(--kort); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--skygge) 90%, transparent), 0 0 0 1px color-mix(in srgb, var(--blekk) 8%, transparent); }
-.skjerm iframe { width: 1440px; height: 900px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
-.skjerm figcaption { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--dus); text-align: center; }
-.s1 { left: 0; top: 0; rotate: -4deg; }
-.s2 { right: 0; top: 26%; rotate: 3deg; }
-.s3 { left: 6%; bottom: 0; rotate: -1deg; z-index: 1; }
+/* 02 SYNLIGHET: fire veier inn som piller, hver med en pil mot flisen til høyre, som er bondens side. */
+.pitch .ring { display: grid; place-items: center; width: 72px; height: 72px; padding: 3px; border: 2px solid var(--trykk); border-radius: 50%; background: var(--kort) content-box; }
+.pitch .ring img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: contain; }
+.pitch .ring svg { width: 26px; height: 26px; fill: none; stroke: var(--trykk); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pitch .veier { display: grid; grid-template-columns: minmax(0, 1fr) clamp(150px, 15vw, 204px); gap: 14px; align-items: center; }
+.pitch .innganger { display: grid; gap: 10px; }
+.pitch .innganger li { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding: 9px 52px 9px 9px; border-radius: 999px; background: var(--kort); font-size: 14.5px; line-height: 1.35; color: var(--dus); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 16px 30px -22px color-mix(in srgb, var(--skygge) 60%, transparent); }
+.pitch .innganger li:nth-child(odd) { translate: -12px 0; }
+.pitch .innganger li::after { content: ""; position: absolute; right: 16px; top: 50%; width: 26px; height: 12px; margin-top: -6px; background: var(--trykk); -webkit-mask: var(--pilmaske) no-repeat center / contain; mask: var(--pilmaske) no-repeat center / contain; }
+.pitch .innganger b { display: block; font-size: 16px; color: var(--blekk); }
+.pitch .innganger .ring { width: 54px; height: 54px; }
+.pitch .innganger .status { margin-left: 8px; padding: 2px 8px 3px 7px; background: var(--bunn); font-size: 11.5px; vertical-align: 1px; }
+.pitch .innganger .status::before { width: 7px; height: 7px; }
+.pitch .maal { position: relative; isolation: isolate; padding: 16px 16px 20px; text-align: center; filter: drop-shadow(0 16px 18px color-mix(in srgb, var(--skygge) 26%, transparent)); }
+.pitch .maal::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--kort); -webkit-mask: url("/landing/bolge.svg") center / 100% 100% no-repeat; mask: url("/landing/bolge.svg") center / 100% 100% no-repeat; }
+.pitch .kortbilde { position: relative; display: grid; place-items: center; margin: 0; overflow: hidden; aspect-ratio: 1; border-radius: 12px; background: var(--flate); }
+.pitch .kortbilde img { width: 100%; height: 100%; object-fit: cover; }
+.pitch .kortbilde .initialer { font: 400 40px/1 var(--serif); color: var(--tittelfarge); }
+.pitch .maal p { margin-top: 10px; font-size: 13.5px; line-height: 1.35; color: var(--dus); }
+.pitch .maal b { display: block; margin-bottom: 3px; font: 400 21px/1.1 var(--serif); color: var(--blekk); }
+.pitch .maal b a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pitch .maal .eksempel { margin-bottom: 6px; background: var(--flate); }
 
-/* DELENE */
-.fbdel { padding-top: var(--luft); }
-.fbkort { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
-.fbkort li { padding: 28px 28px 30px; border-radius: 24px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -28px color-mix(in srgb, var(--skygge) 36%, transparent); }
-.fbkort .ikon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--flate); color: var(--tittelfarge); }
-.fbkort svg { width: 24px; height: 24px; }
-.fbkort h3 { margin-top: 18px; font-size: 26px; }
-.fbkort p { margin-top: 10px; font-size: 15.5px; line-height: 1.55; color: var(--dus); }
+/* 03 PLUGGPLANTER: det bonden ser i et dropp. Søyler i trykkfargen som vokser når de kommer til syne. */
+.pitch .steg { counter-reset: steg; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; margin-top: 30px; }
+.pitch .steg li { counter-increment: steg; display: grid; grid-template-columns: 34px 1fr; align-content: start; padding: 14px 0 0; border-top: 1px solid var(--linje); font-size: 16px; color: var(--dus); }
+.pitch .steg li::before { content: counter(steg) "."; grid-row: span 2; font: 400 22px/1.1 var(--serif); color: var(--blekk); }
+.pitch .steg b { display: block; color: var(--blekk); font-size: 17px; }
+.pitch .k-pluggsalg .steg { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 26px; }
+.pitch .bestillinger { margin: 0; padding: 22px 26px; border-radius: 28px; background: var(--kort); rotate: -1.2deg; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -24px color-mix(in srgb, var(--skygge) 36%, transparent); }
+.pitch .b-topp { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 14px; margin-top: 14px; }
+.pitch .b-topp h3 { font-size: 36px; line-height: 1; }
+.pitch .b-topp p { grid-column: 1; font-size: 15px; color: var(--dus); }
+.pitch .b-topp .lapp { grid-column: 2; grid-row: 1 / span 2; padding: 6px 14px 7px; border-radius: 999px; background: var(--bunn); font-size: 14px; font-weight: 700; }
+.pitch .soyler { display: grid; gap: 6px; margin-top: 18px; }
+.pitch .soyler li { display: grid; grid-template-columns: 38px minmax(0, 104px) minmax(0, 1fr) 26px; align-items: center; gap: 10px; font-size: 14.5px; }
+.pitch .soyler img { width: 38px; height: 38px; object-fit: contain; }
+.pitch .soyler b { font-weight: 600; }
+.pitch .soyle { height: 14px; border-radius: 999px; background: var(--bunn); overflow: hidden; }
+.pitch .soyle::before { content: ""; display: block; width: calc(var(--n) / var(--maks) * 100%); height: 100%; border-radius: inherit; background: var(--trykk); transform-origin: 0 50%; transition: scale .8s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 90ms + .2s); }
+html.fester .pitch .soyler:not(.spiller) .soyle::before { scale: 0 1; }
+.pitch .soyler i { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
 
-/* LETT Å HOLDE VED LIKE: teksten til venstre, en bondeside på mobil (390 × 844) til høyre. */
-.fbbak { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5vw; align-items: center; padding-top: var(--luft); }
-.fbbak[data-uten-bilde] { grid-template-columns: minmax(0, 1fr); }
-.bakbilde { --s: .7; margin: 0; width: calc(390px * var(--s)); justify-self: end; }
-.bakbilde .skjerminni { height: calc(844px * var(--s)); border-radius: 26px; }
-.bakbilde iframe { width: 390px; height: 844px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
+/* 04 ARRANGEMENTER, PÅ TEGNEBRETTET: ett blått felt med avrundede hjørner. Blåtrykk snudd: lys tekst og lyse tegninger
+   på trykkfargen. Kortene er hvite, med svart tekst. --lys er den dempede teksten på blått. */
+.pitch .m-pion, .pitch .m-ranunkel, .pitch .m-tulipan { display: block; flex: none; aspect-ratio: var(--ar); background: var(--trykk); -webkit-mask: var(--motiv) no-repeat center bottom / contain; mask: var(--motiv) no-repeat center bottom / contain; transform-origin: 50% 100%; }
+.pitch .m-pion { --motiv: url("/blaatrykk/snittblomster/pion.svg"); --ar: 539 / 891; }
+.pitch .m-ranunkel { --motiv: url("/blaatrykk/snittblomster/ranunkel.svg"); --ar: 529 / 901; }
+.pitch .m-tulipan { --motiv: url("/blaatrykk/snittblomster/tulipan.svg"); --ar: 525 / 911; }
+.pitch .k-snart { padding-top: clamp(84px, 7vw, 110px); }
+.pitch .tegnebrett { position: relative; margin: 0 20px; padding: clamp(60px, 6vw, 84px) 0 clamp(64px, 6vw, 90px); border-radius: 44px; background: var(--trykk); color: var(--bunn); --lys: color-mix(in srgb, var(--bunn) 86%, var(--trykk)); }
+.pitch .tegnebrett > .bredde { position: relative; }
+.pitch .tegnebrett h2, .pitch .bandtittel { color: var(--bunn); }
+.pitch .tegnebrett .kapittelhode > p { color: var(--lys); }
+.pitch .tegnebrett :focus-visible { outline-color: var(--bunn); }
+.pitch .tegnebrett .status { background: var(--bunn); }
+.pitch .tegnebrett :is(.epost-kort, .foresporsel, .omtale, .snartslutt) { color: var(--blekk); box-shadow: 0 26px 44px -24px rgb(0 0 0 / .5); }
+.pitch .tegnebrett :is(.epost-kort, .foresporsel, .omtale, .snartslutt) :focus-visible { outline-color: var(--blekk); }
+.pitch .brettpynt { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.pitch .brettpynt i { position: absolute; bottom: -3%; background: color-mix(in srgb, var(--bunn) 30%, var(--trykk)); }
+.pitch .brettpynt .m-pion { left: -1.5%; height: min(46%, 620px); rotate: 9deg; }
+.pitch .brettpynt .m-ranunkel { right: -1.5%; height: min(50%, 680px); rotate: -7deg; }
+.pitch .snarttopp { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
+.pitch .pynt { flex: none; display: flex; align-items: flex-end; pointer-events: none; }
+.pitch .pynt i { height: 100%; animation: vai var(--tid, 7s) ease-in-out calc(var(--tid, 7s) * -.5) infinite alternate; }
+.pitch .pynt i:nth-child(2n) { --tid: 5.5s; --vai: 1.5deg; }
+.pitch .pynt-snart { height: clamp(150px, 15vw, 210px); }
+.pitch .pynt-snart i { background: var(--bunn); }
+.pitch .pynt-snart .m-ranunkel { height: 82%; margin-left: -6px; }
+.pitch .snartdel { min-width: 0; }
+.pitch .snartdel > p:not(.eksempel) { margin-top: 6px; font-size: 15.5px; line-height: 1.45; color: var(--lys); }
+.pitch .bandtittel { font-size: clamp(24px, 2.1vw, 30px); text-wrap: balance; }
+.pitch #skjer { margin-top: 44px; }
+.pitch #skjer > .eksempel { margin-top: 14px; }
+.pitch .snartrad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; align-items: start; margin-top: 68px; }
+.pitch .snartslutt { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 64px; padding: 22px 24px 22px 34px; border-radius: 999px; background: var(--bunn); }
+.pitch .snartslutt p { font: 400 clamp(22px, 2.1vw, 30px)/1.15 var(--serif); }
+/* Kurs, selvplukk og buketter: bildene bonden legger ut, som fotografier med hvit kant, litt på skrå. */
+.pitch .hendelser { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.pitch .hendelser li { position: relative; padding: 8px 8px 14px; border-radius: 5px; background: var(--kort); color: var(--blekk); rotate: var(--v, 0deg); box-shadow: 0 1px 2px rgb(0 0 0 / .18), 0 20px 30px -16px rgb(0 0 0 / .5); transition: rotate .35s cubic-bezier(.2, .8, .2, 1.3), translate .35s cubic-bezier(.2, .8, .2, 1.3); }
+.pitch .hendelser li:nth-child(odd) { --v: -2.4deg; }
+.pitch .hendelser li:nth-child(even) { --v: 1.8deg; translate: 0 10px; }
+.pitch .hendelser li:nth-child(3n) { --v: .9deg; }
+.pitch .hendelser li:hover { rotate: 0deg; translate: 0 -6px; z-index: 1; }
+.pitch .hendelser img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 2px; }
+.pitch .hendelser li > div { padding: 10px 4px 0; }
+.pitch .hendelser .type { font-size: 12.5px; font-weight: 700; color: var(--trykk); }
+.pitch .hendelser h4 { margin: 2px 0 0; font: 400 19px/1.1 var(--serif); }
+/* Følg: e-posten er bygget i HTML. */
+.pitch .epost-kort { position: relative; margin-top: 14px; border-radius: 22px; background: var(--kort); overflow: hidden; }
+.pitch .epost-kort > .eksempel { margin: 14px 0 0 22px; }
+.pitch .epost-hode { padding: 12px 22px; border-bottom: 1px solid var(--linje); font-size: 13.5px; line-height: 1.5; }
+.pitch .epost-hode div { display: flex; gap: 12px; }
+.pitch .epost-hode dt { flex: none; width: 46px; color: var(--dus); }
+.pitch .epost-kropp { padding: 18px 22px 22px; }
+.pitch .epost-logo { font: 400 17px/1 var(--serif); color: var(--tittelfarge); }
+.pitch .epost-kropp h3 { margin-top: 14px; font-size: 28px; }
+.pitch .epost-kropp > p:not(.epost-logo) { margin-top: 8px; font-size: 15.5px; line-height: 1.55; }
+.pitch .epost-hoder { display: flex; justify-content: center; margin: 12px 0 0; }
+.pitch .epost-hoder img { width: 15%; height: auto; aspect-ratio: 1; object-fit: contain; margin: 0 -1%; }
+.pitch .epost-knapp { display: inline-block; margin-top: 16px; padding: 10px 20px; border-radius: 999px; background: var(--knapp); color: var(--bunn); font-size: 14.5px; font-weight: 600; }
+.pitch .epost-fot { padding: 12px 22px 15px; border-top: 1px solid var(--linje); font-size: 12.5px; color: var(--dus); }
+/* Forespørselen slik bonden får den. */
+.pitch .foresporsel { margin: 16px 0 0; padding: 20px 22px 22px; border-radius: 24px; background: var(--kort); }
+.pitch .foresporsel h4 { margin: 12px 0 0; font: 400 26px/1.1 var(--serif); }
+.pitch .fs-felt { margin-top: 10px; border-top: 1px solid var(--linje); }
+.pitch .fs-felt div { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--linje); font-size: 14.5px; }
+.pitch .fs-felt dt { color: var(--dus); }
+.pitch .fs-felt dd { font-weight: 700; text-align: right; }
+.pitch .fs-sammen { margin: 14px 0 0; padding: 13px 16px; border-radius: 16px; background: var(--bunn); font-size: 15px; line-height: 1.45; }
+/* Omtalen med bondens svar. */
+.pitch .omtale { margin: 16px 0 0; padding: 22px 24px 24px; border-radius: 24px; background: var(--kort); }
+.pitch .omtale blockquote { margin: 14px 0 0; font: 400 clamp(21px, 1.8vw, 25px)/1.25 var(--serif); }
+.pitch .omtale figcaption { margin-top: 12px; font-size: 15px; color: var(--dus); }
+.pitch .svar { margin-top: 18px; padding: 16px 18px; border-radius: 18px; background: var(--bunn); font-size: 15px; line-height: 1.5; }
+.pitch .svar b { display: block; }
 
-/* STEGENE */
-.steg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 44px; counter-reset: steg; }
-.steg li { counter-increment: steg; padding-top: 18px; border-top: 2px solid var(--tittelfarge); }
-.steg li::before { content: counter(steg); display: block; font: 400 52px/1 var(--serif); color: var(--tittelfarge); }
-.steg b { display: block; margin-top: 12px; font-size: 18px; }
-.steg span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--dus); }
+/* 05 ASSISTENTEN: teksten til venstre, en telefon med en samtale til høyre. Boblene kommer én og én første gang
+   telefonen er i bildet. */
+.pitch .assistentflate { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(40px, 7vw, 110px); align-items: center; }
+.pitch .punkter { display: grid; gap: 12px; margin-top: 24px; font-size: 17px; }
+.pitch .punkter li { display: grid; grid-template-columns: 9px 1fr; gap: 14px; }
+.pitch .punkter li::before { content: ""; width: 9px; height: 9px; margin-top: 9px; border-radius: 50%; background: var(--trykk); }
+.pitch .telefon { width: 372px; max-width: 100%; margin: 0 20px 0 0; padding: 12px 14px 16px; border-radius: 46px; background: var(--kort); rotate: 2.2deg; box-shadow: 0 0 0 9px color-mix(in srgb, var(--blekk) 88%, var(--bunn)), 0 40px 70px -30px color-mix(in srgb, var(--skygge) 80%, transparent); }
+.pitch .telefontopp { display: flex; align-items: center; gap: 10px; padding: 10px 8px 14px; border-bottom: 1px solid var(--linje); font-size: 14.5px; font-weight: 700; }
+.pitch .ansikt { flex: none; display: block; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--bunn); }
+.pitch .ansikt img { width: 100%; height: 100%; object-fit: contain; }
+.pitch .samtale { display: grid; gap: 8px; padding: 16px 4px 4px; }
+.pitch .samtale li { max-width: 88%; padding: 10px 15px 11px; border-radius: 20px; font-size: 15px; line-height: 1.4; }
+.pitch .samtale .jeg { justify-self: end; border-bottom-right-radius: 6px; background: var(--knapp); color: var(--bunn); }
+.pitch .samtale .den { justify-self: start; border-bottom-left-radius: 6px; background: var(--bunn); }
+html.fester .pitch .telefon:not(.spiller) .samtale li { opacity: 0; }
+html.fester .pitch .telefon.spiller .samtale li { animation: pitch-boble .45s cubic-bezier(.2, .9, .3, 1.2) backwards; animation-delay: calc(var(--n) * .34s + .1s); }
+.pitch .samtale li:nth-child(1) { --n: 0; }
+.pitch .samtale li:nth-child(2) { --n: 1; }
+.pitch .samtale li:nth-child(3) { --n: 2.4; }
+.pitch .samtale li:nth-child(4) { --n: 3.4; }
+.pitch .samtale li:nth-child(5) { --n: 4.8; }
+.pitch .samtale li:nth-child(6) { --n: 5.8; }
+@keyframes pitch-boble { from { opacity: 0; translate: 0 10px; scale: .92; } }
+.pitch .snakk { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 16px; padding: 12px; border-radius: 999px; background: var(--trykk); color: var(--bunn); font-size: 15px; font-weight: 700; }
+.pitch .snakk svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.pitch .telefon figcaption { margin-top: 10px; font-size: 12.5px; color: var(--dus); text-align: center; }
 
-/* PRIS: kortene og tabellene fra abonnement.css. */
-.priser { margin-top: 40px; }
-.priser .abo-kort { margin-top: 0; gap: 20px; }
-.sammen { max-width: 980px; margin-top: 40px; }
-.sammen h3 { font: 700 15px var(--sans); color: var(--dus); }
+/* 06 FORHANDLERNE: en arbeidstegning av tanken til venstre, med stiplet kant siden det ikke er bygget, og oppdraget
+   til høyre. */
+.pitch .forhandlerflate { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(56px, 8vw, 110px); align-items: center; }
+.pitch .ukeliste { margin: 0 0 34px; padding: 22px 26px 4px; border: 1.5px dashed var(--trykk); border-radius: 28px; background: color-mix(in srgb, var(--kort) 62%, transparent); rotate: -1.4deg; }
+.pitch .ukeliste .eksempel { color: var(--trykk); }
+.pitch .ukeliste h3 { margin-top: 4px; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.1; }
+.pitch .ukeliste ul { margin-top: 14px; }
+.pitch .ukeliste li { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--linje); font-size: 13.5px; line-height: 1.3; color: var(--dus); }
+.pitch .ukeliste li img { width: 46px; height: 46px; object-fit: contain; }
+.pitch .ukeliste li b { display: block; font-size: 16px; color: var(--blekk); }
+.pitch .ukeliste li i { font-style: normal; font-size: 15px; font-weight: 700; color: var(--blekk); white-space: nowrap; }
+.pitch .ukeliste figcaption { width: max-content; max-width: 88%; margin: 10px -40px -34px auto; padding: 14px 18px 15px; border-radius: 20px 20px 4px 20px; background: var(--trykk); color: var(--bunn); font-size: 14.5px; line-height: 1.4; rotate: 3.4deg; box-shadow: 0 20px 30px -18px color-mix(in srgb, var(--trykk) 70%, transparent); }
+.pitch .ukeliste figcaption b { display: block; }
+.pitch .k-forhandlere .kapittelhode > p + p { margin-top: 10px; }
 
-/* KOMMER */
-.kommerliste { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 36px; }
-.kommerliste li { display: grid; gap: 10px; justify-items: start; align-content: start; padding: 12px 12px 16px; border: 1.5px dashed var(--linje); border-radius: 20px; }
-.kommerliste img { width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; object-fit: cover; filter: saturate(.75); opacity: .9; }
-.kommerliste b { font-size: 16px; line-height: 1.3; }
+/* SLIK KOMMER DU I GANG: fire steg på rad, og avslutningen på en avrundet flate i den dempede bunnfargen. */
+.pitch .k-forbonder { padding-bottom: clamp(30px, 4vw, 60px); }
+.pitch .forbonderflate { margin-top: clamp(56px, 6vw, 80px); padding: clamp(44px, 5vw, 64px) 28px clamp(48px, 5vw, 68px); border-radius: 44px; background: var(--flate); text-align: center; }
+.pitch .forbonderflate .kapittelhode { margin: 0 auto; }
+.pitch .forbonderflate .knapprad { margin-top: 26px; }
 
-/* SPØRSMÅL */
-.fbsporsmal { display: grid; grid-template-columns: 1fr 1.6fr; gap: 6vw; }
-.fbsporsmal details { border-bottom: 1px solid var(--linje); }
-.fbsporsmal details:first-child { border-top: 1px solid var(--linje); }
-.fbsporsmal summary { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; font-size: 18px; font-weight: 600; cursor: pointer; list-style: none; }
-.fbsporsmal summary::-webkit-details-marker { display: none; }
-.fbsporsmal summary::after { content: "+"; font-size: 24px; line-height: 1; transition: rotate .25s ease; }
-.fbsporsmal details[open] summary::after { rotate: 45deg; }
-.fbsporsmal details p { max-width: 620px; padding-bottom: 22px; color: var(--dus); }
-
-.fbslutt { display: grid; justify-items: center; gap: 26px; padding-top: var(--luft); text-align: center; }
-
-@media (max-width: 1100px) {
-  .fbkort { grid-template-columns: 1fr 1fr; }
-  .kommerliste { grid-template-columns: repeat(3, 1fr); }
-  .steg { grid-template-columns: 1fr 1fr; }
+@media (max-width: 1240px) {
+  .pitch .hendelser { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 22px; }
+  .pitch .hendelser img { aspect-ratio: 4 / 3; }
+  .pitch .lofter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 1100px) {
+  .pitch .assistentflate, .pitch .pitchflate { gap: 36px; }
+  .pitch .forhandlerflate { gap: 56px; }
+  .pitch .forogetter { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 20px; }
+  .pitch .blir { align-self: auto; width: 64px; margin-left: 40px; rotate: 62deg; }
+  .pitch .etter { width: 100%; max-width: 720px; }
+  .pitch .snartrad { grid-template-columns: 1fr 1fr; gap: 44px 30px; }
+  .pitch #omtaler { grid-column: 1 / -1; max-width: 560px; }
+  .pitch .steg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
+}
+
 @media (max-width: 900px) {
-  .forbonder { --luft: 76px; }
-  .fbtopp { grid-template-columns: 1fr; padding-top: 30px; }
-  .forvifte { margin-top: 20px; }
-  .skjerm { --s: .19; }
-  .s1 { left: 0; } .s2 { right: 0; } .s3 { left: 18%; }
-  .fbkort, .steg { grid-template-columns: 1fr; }
-  .fbbak, .fbsporsmal { grid-template-columns: 1fr; gap: 30px; }
-  .bakbilde { --s: .62; justify-self: center; }
-  .kommerliste { grid-template-columns: 1fr 1fr; }
+  .pitch .pynt { display: none; }
+  .pitch .lofter { gap: 10px; margin-top: 40px; }
+  .pitch .lofter li { padding: 18px 18px 20px; border-radius: 20px; }
+  .pitch .lofter b { font-size: 22px; }
+  .pitch .lapper li { padding: 10px 13px 11px; font-size: 14.5px; white-space: normal; }
+  .pitch .pitchflate, .pitch .forhandlerflate { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .pitch .pitchflate.snudd > .kapittelhode { order: 0; }
+  .pitch .forhandlerflate > .kapittelhode { order: -1; }
+  .pitch .veier { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .pitch .innganger li { padding-right: 16px; border-radius: 32px; }
+  .pitch .innganger li:nth-child(odd) { translate: none; }
+  .pitch .innganger li::after { display: none; }
+  .pitch .maal { justify-self: center; width: 200px; }
+  .pitch .bestillinger, .pitch .ukeliste { rotate: none; }
+  .pitch .bestillinger { padding: 18px; border-radius: 24px; }
+  .pitch .soyler li { grid-template-columns: 34px minmax(0, 92px) minmax(0, 1fr) 24px; gap: 8px; }
+  .pitch .ukeliste { padding: 18px 18px 4px; border-radius: 24px; }
+  .pitch .ukeliste figcaption { margin-right: -8px; }
+  .pitch .eksempelside { grid-template-columns: minmax(0, 1fr); }
+  .pitch .es-tekst { padding: 16px 18px 12px; }
+  .pitch .es-bilde { aspect-ratio: 16 / 9; padding: 0 18px; border-radius: 12px; }
+  .pitch .es-dropp { margin: 14px 18px 0; }
+  .pitch .steg { grid-template-columns: 1fr; gap: 14px; margin-top: 22px; }
+
+  .pitch .assistentflate { grid-template-columns: 1fr; gap: 34px; }
+  .pitch .telefon { width: auto; margin: 0 9px; rotate: none; }
+
+  /* Det blå feltet går nesten ut til kanten. */
+  .pitch .tegnebrett { margin: 0 8px; padding: 56px 0 60px; border-radius: 32px; }
+  .pitch .tegnebrett > .bredde { padding: 0 16px; }
+  .pitch .brettpynt { display: none; }
+  .pitch #skjer { margin-top: 34px; }
+  .pitch .snartslutt { margin-top: 44px; padding: 22px; border-radius: 28px; }
+  .pitch .snartslutt .knapp { width: 100%; text-align: center; }
+  .pitch .snartrad { grid-template-columns: 1fr; gap: 46px; margin-top: 44px; }
+  /* Bildene ruller sidelengs. Feltet rundt har luft over og under, så skyggen og skråstillingen ikke kuttes. */
+  .pitch .hendelser { display: flex; gap: 16px; margin: 6px -16px 0; padding: 16px 20px 30px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .pitch .hendelser::-webkit-scrollbar { display: none; }
+  .pitch .hendelser li { flex: 0 0 62%; scroll-snap-align: start; }
+  .pitch .hendelser img { aspect-ratio: 1; }
+  .pitch .k-forbonder .forbonderflate { margin-left: -12px; margin-right: -12px; padding: 44px 20px 48px; border-radius: 32px; }
+}
+
+/* Mindre bevegelse: ingenting vaier, strykes eller vokser. Alt står i sluttilstanden (html.fester settes ikke). */
+@media (prefers-reduced-motion: reduce) {
+  .pitch .pynt i { animation: none; }
+  .pitch .hendelser li, .pitch .vindu, .pitch .lapper li, .pitch .lapper li::after, .pitch .soyle::before { transition: none; }
 }
