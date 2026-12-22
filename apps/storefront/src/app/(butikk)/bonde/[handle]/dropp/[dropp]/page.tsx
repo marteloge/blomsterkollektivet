@@ -1,0 +1,119 @@
+import { hentDropp, hentKunde } from "@lib/bk/api"
+import { hentBrett } from "@lib/bk/brett"
+import { absolutt, bondeadresse, droppadresse, NETTSTED, sidedata } from "@lib/bk/nettsted"
+import { hentPlanlagtBrett } from "@lib/bk/planlagt-brett"
+import { Dropp } from "@lib/bk/typer"
+import StrukturertData from "@modules/bk/bibliotek/strukturert-data"
+import Droppside from "@modules/bk/dropp/droppside"
+import Bunn from "@modules/bk/felles/bunn"
+import { dagerTil } from "@modules/bk/felles/format"
+import Hode from "@modules/bk/felles/hode"
+import { Metadata } from "next"
+import { getTranslations } from "next-intl/server"
+import { notFound, permanentRedirect } from "next/navigation"
+
+type Props = {
+  params: Promise<{ handle: string; dropp: string }>
+  // brett: nøkkelen fra e-posten «<dropp> har åpnet, brettet ditt venter». Da hentes brettet hun lagret fram.
+  searchParams: Promise<{ brett?: string }>
+}
+
+// Droppet ligger under bonden sin. Står en annen bonde i adressen (hun har byttet navn), sendes kunden til riktig.
+async function finnDroppet({ params }: Pick<Props, "params">) {
+  const { handle, dropp: droppHandle } = await params
+  const dropp = await hentDropp(droppHandle)
+  if (!dropp?.bonde) {
+    notFound()
+  }
+  if (dropp.bonde.handle !== handle) {
+    permanentRedirect(droppadresse(dropp.bonde.handle, dropp.handle))
+  }
+  return { ...dropp, bonde: dropp.bonde }
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const dropp = await finnDroppet({ params })
+  const t = await getTranslations("dropp.meta")
+  const tittel = t("tittelMedBonde", { navn: dropp.navn, bonde: dropp.bonde.merke })
+  return sidedata({
+    tittel,
+    beskrivelse:
+      dropp.ingress ||
+      t("beskrivelse", { tittel, sendes: `${dropp.sendes.charAt(0).toLowerCase()}${dropp.sendes.slice(1)}` }),
+    sti: droppadresse(dropp.bonde.handle, dropp.handle),
+    // Delingsbildet lages av opengraph-image.tsx ved siden av denne filen.
+    bilde: null,
+  })
+}
+
+// STRUKTURERTE DATA (docs/sidekart.md, «Søkemotorer og KI-tjenester»): en Product per sort med Offer, og
+// BreadcrumbList Blomsterkollektivet › bonden › droppet. Mens droppet tar imot bestillinger eller kommer, er tilbudet
+// en forhåndsbestilling (PreOrder) med fristen som priceValidUntil. Når det pakkes eller er sendt, og når en sort er
+// borte, er det SoldOut. Siden blir stående.
+function strukturert(dropp: Dropp & { bonde: NonNullable<Dropp["bonde"]> }) {
+  const url = absolutt(droppadresse(dropp.bonde.handle, dropp.handle))
+  const ferdig = dropp.status === "pakkes" || dropp.status === "sendt"
+  const selger = { "@type": "Organization", name: dropp.bonde.merke, url: absolutt(bondeadresse(dropp.bonde.handle)) }
+  return {
+    "@graph": [
+      ...dropp.sorter.map((sort) => ({
+        "@type": "Product",
+        name: sort.fullt_navn,
+        description: [sort.serie, sort.farge].filter(Boolean).join(" · ") || undefined,
+        ...(sort.portrett ? { image: absolutt(sort.portrett.url) } : {}),
+        url,
+        offers: {
+          "@type": "Offer",
+          url,
+          price: sort.pris,
+          priceCurrency: "NOK",
+          availability:
+            ferdig || sort.igjen < dropp.enhet ? "https://schema.org/SoldOut" : "https://schema.org/PreOrder",
+          ...(dropp.frist_at ? { priceValidUntil: dropp.frist_at.slice(0, 10) } : {}),
+          seller: selger,
+          shippingDetails: {
+            "@type": "OfferShippingDetails",
+            shippingRate: { "@type": "MonetaryAmount", value: dropp.frakt, currency: "NOK" },
+            shippingDestination: { "@type": "DefinedRegion", addressCountry: "NO" },
+          },
+        },
+      })),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: NETTSTED, item: absolutt("/") },
+          { "@type": "ListItem", position: 2, name: dropp.bonde.merke, item: absolutt(bondeadresse(dropp.bonde.handle)) },
+          { "@type": "ListItem", position: 3, name: dropp.navn, item: url },
+        ],
+      },
+    ],
+  }
+}
+
+// Droppsiden: hit kommer man fra «Gå til droppet» på forsiden og bondens side. Man legger ferdige pakker og
+// enkeltsorter på brettet. Før droppet åpner, kan brettet planlegges og lagres.
+export default async function Side({ params, searchParams }: Props) {
+  const [dropp, { brett: nokkel }] = await Promise.all([finnDroppet({ params }), searchParams])
+  const planlegges = dropp.status === "planlagt" || dropp.status === "kommer"
+  const [brett, plan, kunde] = await Promise.all([
+    hentBrett(dropp.handle),
+    planlegges || dropp.kan_bestilles ? hentPlanlagtBrett(dropp.handle, nokkel) : null,
+    planlegges ? hentKunde() : null,
+  ])
+  return (
+    <>
+      <Droppside
+        dropp={dropp}
+        hode={<Hode />}
+        bunn={<Bunn />}
+        startbrett={brett}
+        plan={plan}
+        fraEpost={!!nokkel && !!plan}
+        innlogget={!!kunde}
+        // Regnes ut her, så serveren og nettleseren viser samme tall.
+        dagerIgjen={dropp.frist_at ? dagerTil(dropp.frist_at) : null}
+      />
+      <StrukturertData data={strukturert(dropp)} />
+    </>
+  )
+}

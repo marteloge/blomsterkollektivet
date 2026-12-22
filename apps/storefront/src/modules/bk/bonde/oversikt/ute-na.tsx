@@ -1,3 +1,4 @@
+import { droppsnarvei } from "@lib/bk/nettsted"
 import type { Bondeoversikt } from "@lib/bk/oversikt"
 import { getTranslations } from "next-intl/server"
 import Link from "next/link"
@@ -83,7 +84,7 @@ export default async function UteNa({ o }: { o: Bondeoversikt }) {
                   <Link className="bonde-tekstknapp" href={`/admin/dropp/${dropp.handle}/ordre`}>
                     {t("bestillinger")}
                   </Link>
-                  <Link className="bonde-tekstknapp" href={`/dropp/${dropp.handle}`}>
+                  <Link className="bonde-tekstknapp" href={droppsnarvei(dropp.handle)}>
                     {t("iButikken")}
                   </Link>
                 </p>

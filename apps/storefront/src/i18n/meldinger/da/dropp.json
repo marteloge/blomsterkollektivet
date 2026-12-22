@@ -110,5 +110,32 @@
   },
   "server": {
     "ugyldig": "Ugyldig forespørgsel"
+  },
+  "planlegg": {
+    "inngang": "Droppet er ikke åbnet endnu, men du kan planlægge din bakke nu. Gem den, så får du den på e-mail, når {dropp} åbner, klar til at bestille.",
+    "epost": "Din e-mailadresse",
+    "lagre": "Gem bakken",
+    "lagreEndringer": "Gem ændringerne",
+    "samtykke": "Vi sender dig én e-mail, når {dropp} åbner, med din bakke. Ingen andre e-mails, og du kan slette bakken, når du vil.",
+    "tomt": "Læg noget i bakken, så kan du gemme den og få den på e-mail, når {dropp} åbner.",
+    "ikkeLagret": "Ændringerne er ikke gemt.",
+    "lagret": "Bakken er gemt. Vi sender den til {epost}, når {dropp} åbner.",
+    "slett": "Slet bakken",
+    "slettet": "Bakken er slettet. Du får ingen e-mail om den.",
+    "feil": "Noget gik galt. Prøv igen om lidt.",
+    "hentet": "Her er bakken, du gemte, klar til at bestille.",
+    "tilbud": "Du gemte en bakke, før droppet åbnede.",
+    "hentFram": "Læg den i bakken",
+    "mindre": "{navn}: {fikk} tilbage, du gemte {onsket}.",
+    "borte": "{navn} er udsolgt og er taget ud af bakken.",
+    "side": {
+      "tittel": "Slet bakken, du gemte",
+      "tekst": "Bakken, du gemte i {dropp} fra {bonde}, slettes sammen med din e-mailadresse. Du får ingen e-mail om den.",
+      "knapp": "Slet bakken",
+      "ferdig": "Bakken er slettet",
+      "ferdigTekst": "Vi har slettet bakken og din e-mailadresse. Du får ingen e-mail om {dropp}.",
+      "finnesIkke": "Bakken findes ikke længere. Måske er den allerede slettet.",
+      "tilbake": "Til {dropp}"
+    }
   }
 }

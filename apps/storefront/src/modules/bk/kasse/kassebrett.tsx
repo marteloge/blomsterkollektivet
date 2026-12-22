@@ -90,7 +90,7 @@ export default function Kassebrett({ kasse, dropp }: { kasse: Kasse; dropp: Drop
         </div>
       </dl>
       {klar && <span className="kasse-mva">{t("brett.mva", { belop: kr(sum.mva) })}</span>}
-      <Link className="lenke kasse-endre" href={droppadresse(kasse.dropp.handle)}>
+      <Link className="lenke kasse-endre" href={droppadresse(kasse.selger?.handle, kasse.dropp.handle)}>
         {t("brett.endre")}
       </Link>
       {kasse.selger && <Selger selger={{ ...kasse.selger, sted: kasse.selger.poststed || kasse.selger.sted }} />}

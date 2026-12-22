@@ -15,6 +15,7 @@ import { profilInnSkjema } from "../workflows/bonde/oppdater-bonde"
 import { slektrettingSkjema } from "../workflows/plantebibliotek/slekt"
 import { forslagsrettingSkjema, sortbehandlingSkjema, sortforslagSkjema } from "../workflows/plantebibliotek/sortforslag"
 import { antallSkjema } from "../workflows/brett/sett-antall-pa-brett"
+import { planlagtBrettSkjema } from "../workflows/brett/planlagt-brett"
 import { behandlingSkjema as droppbehandlingSkjema } from "../workflows/dropp/droppsoknad"
 import { droppstatusSkjema } from "../workflows/dropp/sett-droppstatus"
 import { droppendringSkjema, droppsoknadSkjema, lagreUtkastSkjema } from "../workflows/dropp/skjema"
@@ -111,6 +112,20 @@ export default defineMiddlewares({
       method: ["POST"],
       matcher: "/store/dropp/:handle/brett",
       middlewares: [authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true })],
+    },
+    // Planlegg brettet: kontoen brukes når hun er logget inn, ellers e-posten og nøkkelen.
+    {
+      method: ["GET", "DELETE"],
+      matcher: "/store/dropp/:handle/planlagt-brett",
+      middlewares: [authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true })],
+    },
+    {
+      method: ["POST"],
+      matcher: "/store/dropp/:handle/planlagt-brett",
+      middlewares: [
+        authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }),
+        validateAndTransformBody(planlagtBrettSkjema),
+      ],
     },
     // Bondens ruter krever en innlogget kunde. Om kontoen hører til en bonde, avgjør rutene selv.
     // Skråstreken er med, ellers treffer den også bondenes offentlige sider under /store/bonder.

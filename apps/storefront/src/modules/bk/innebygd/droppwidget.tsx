@@ -63,7 +63,7 @@ export default async function Droppwidget({ bonde }: { bonde: BondesideOffentlig
                 <dd>{d.sendes}</dd>
               </div>
             </dl>
-            <a className="ib-knapp" href={droppadresse(d.handle)} target="_blank" rel="noopener">
+            <a className="ib-knapp" href={droppadresse(bonde.handle, d.handle)} target="_blank" rel="noopener">
               {ti("bestill")}
             </a>
           </article>
@@ -78,7 +78,7 @@ export default async function Droppwidget({ bonde }: { bonde: BondesideOffentlig
               <li key={d.handle}>
                 <b>{d.navn}</b>
                 <span>{d.apner_at ? t("apner", { dato: dato(d.apner_at) }) : t("apnerSnart")}</span>
-                <a className="ib-lenke" href={droppadresse(d.handle)} target="_blank" rel="noopener">
+                <a className="ib-lenke" href={droppadresse(bonde.handle, d.handle)} target="_blank" rel="noopener">
                   {t("seDroppet")}
                 </a>
               </li>

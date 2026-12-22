@@ -6,14 +6,13 @@ import { notFound } from "next/navigation"
 
 // DELINGSBILDET for droppet: toppbildet til droppet, ellers bildet til bonden. Navnet på droppet, bonden og stedet,
 // og fristen eller når det åpner. I butikkens farger, som droppsiden. Teksten er på språket lenken åpnes på.
-// Droppet flytter til /bonde/<bonde>/dropp/<dropp> (docs/sidekart.md); bildet følger med mappen.
 
 export const size = STORRELSE
 export const contentType = "image/png"
 export const alt = NETTSTED
 
-export default async function Delingsbilde({ params }: { params: Promise<{ handle: string }> }) {
-  const dropp = await hentDropp((await params).handle)
+export default async function Delingsbilde({ params }: { params: Promise<{ handle: string; dropp: string }> }) {
+  const dropp = await hentDropp((await params).dropp)
   if (!dropp) {
     notFound()
   }

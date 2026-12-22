@@ -1,5 +1,6 @@
 "use client"
 
+import { kasseadresse } from "@lib/bk/nettsted"
 import { Brett, Dropp, Droppsort } from "@lib/bk/typer"
 import { stor } from "@modules/bk/felles/format"
 import { useTranslations } from "next-intl"
@@ -26,6 +27,8 @@ type Props = {
   sprett: boolean
   // Økes hver gang noe legges til mens skuffen er lukket. Da dulter fliken.
   dult: number
+  // Før droppet åpner: «Lagre brettet» (planlegg.tsx) står der knappen til bestilling ellers står.
+  lagre?: ReactNode
 }
 
 // «12 plugger og 2 pakker»
@@ -344,18 +347,23 @@ export default function Brettskuff(props: Props) {
                   {utenfor && ` ${t("brett.utenfor")}`}
                 </p>
               )}
-              {/* Til kassen (/dropp/<dropp>/kasse). Sperret mens brettet er tomt, mens en endring er underveis, og
-                  når droppet ikke kan bestilles. Kassen leser brettet fra Medusa, så den må vente på siste endring. */}
-              {noe && regnet && !venter && dropp.kan_bestilles ? (
-                <Link className="knapp" id="videre" href={`/dropp/${dropp.handle}/kasse`}>
-                  {t("brett.tilBestilling")}
-                </Link>
-              ) : (
-                <button type="button" className="knapp" id="videre" disabled>
-                  {t("brett.tilBestilling")}
-                </button>
+              {/* Til kassen (/bonde/<bonde>/dropp/<dropp>/kasse). Sperret mens brettet er tomt, mens en endring er
+                  underveis, og når droppet ikke kan bestilles. Kassen leser brettet fra Medusa, så den må vente på
+                  siste endring. Før droppet åpner, står «Lagre brettet» her i stedet. */}
+              {props.lagre ?? (
+                <>
+                  {noe && regnet && !venter && dropp.kan_bestilles && dropp.bonde ? (
+                    <Link className="knapp" id="videre" href={kasseadresse(dropp.bonde.handle, dropp.handle)}>
+                      {t("brett.tilBestilling")}
+                    </Link>
+                  ) : (
+                    <button type="button" className="knapp" id="videre" disabled>
+                      {t("brett.tilBestilling")}
+                    </button>
+                  )}
+                  <p className="smatt">{t("brett.forKassen")}</p>
+                </>
               )}
-              <p className="smatt">{t("brett.forKassen")}</p>
             </div>
           </div>
         </div>

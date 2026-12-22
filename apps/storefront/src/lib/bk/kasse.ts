@@ -10,6 +10,7 @@ import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 import { tilValgt, velgBetalingsmate, type ValgtBetaling } from "./betaling"
 import { brettkake } from "./brettkake"
+import { droppadresse, kasseadresse } from "./nettsted"
 import type { Kasse, Kassesvar, Kvittering } from "./kasse-typer"
 
 // KASSEN: brettet i ett dropp blir en bestilling hos bonden (docs/kasse.md). Medusa holder reglene og regner summen.
@@ -30,8 +31,6 @@ const brettId = async (dropp: string) => (HANDLE.test(dropp) ? (await cookies())
 
 // Meldingen fra Medusa når det er noe kunden kan rette (en regel i droppet, et felt). Ellers kastes feilen videre.
 const kundefeil = (feil: unknown) => (feil instanceof FetchError && feil.status && feil.status < 500 ? feil.message : null)
-
-const kasseadresse = (dropp: string) => `/dropp/${dropp}/kasse`
 
 // Kassen for brettet kunden har i droppet. Null når hun ikke har noe brett der, eller brettet er kjøpt.
 export async function hentKasse(dropp: string): Promise<Kasse | null> {
@@ -82,8 +81,9 @@ export async function lagreLevering(dropp: string, skjema: FormData): Promise<Ka
   if (!id) {
     return { feil: t("feil.ingenBrett") }
   }
+  let selger: string | undefined
   try {
-    await sdk.client.fetch(`/store/brett/${encodeURIComponent(id)}/kasse`, {
+    const { kasse } = await sdk.client.fetch<{ kasse: Kasse }>(`/store/brett/${encodeURIComponent(id)}/kasse`, {
       method: "POST",
       headers: await hoder(),
       body: {
@@ -98,6 +98,7 @@ export async function lagreLevering(dropp: string, skjema: FormData): Promise<Ka
       },
       cache: "no-store",
     })
+    selger = kasse.selger?.handle
   } catch (feil) {
     const melding = kundefeil(feil)
     if (melding) {
@@ -105,7 +106,8 @@ export async function lagreLevering(dropp: string, skjema: FormData): Promise<Ka
     }
     throw feil
   }
-  redirect(kasseadresse(dropp))
+  // Kassen ligger under bonden (docs/sidekart.md). Uten selger går snarveien via droppet.
+  redirect(selger ? kasseadresse(selger, dropp) : droppadresse(null, dropp))
 }
 
 // Fullfører brettet og sender kunden til kvitteringen. Medusa gir den samme ordren tilbake om det skjer to ganger.

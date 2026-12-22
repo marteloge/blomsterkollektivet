@@ -110,5 +110,32 @@
   },
   "server": {
     "ugyldig": "Invalid request"
+  },
+  "planlegg": {
+    "inngang": "The drop is not open yet, but you can plan your tray now. Save it and we will e-mail it to you when {dropp} opens, ready to order.",
+    "epost": "Your e-mail address",
+    "lagre": "Save the tray",
+    "lagreEndringer": "Save changes",
+    "samtykke": "We will send you one e-mail when {dropp} opens, with your tray. No other e-mails, and you can delete the tray whenever you like.",
+    "tomt": "Put something in the tray and you can save it and get it by e-mail when {dropp} opens.",
+    "ikkeLagret": "The changes are not saved.",
+    "lagret": "The tray is saved. We will send it to {epost} when {dropp} opens.",
+    "slett": "Delete the tray",
+    "slettet": "The tray is deleted. You will not get an e-mail about it.",
+    "feil": "Something went wrong. Try again in a moment.",
+    "hentet": "Here is the tray you saved, ready to order.",
+    "tilbud": "You saved a tray before the drop opened.",
+    "hentFram": "Put it in the tray",
+    "mindre": "{navn}: {fikk} left, you saved {onsket}.",
+    "borte": "{navn} is sold out and has been taken out of the tray.",
+    "side": {
+      "tittel": "Delete the tray you saved",
+      "tekst": "The tray you saved in {dropp} from {bonde} will be deleted, along with your e-mail address. You will not get an e-mail about it.",
+      "knapp": "Delete the tray",
+      "ferdig": "The tray is deleted",
+      "ferdigTekst": "We have deleted the tray and your e-mail address. You will not get an e-mail about {dropp}.",
+      "finnesIkke": "The tray no longer exists. It may already have been deleted.",
+      "tilbake": "Back to {dropp}"
+    }
   }
 }

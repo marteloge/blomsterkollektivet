@@ -13,7 +13,12 @@ export const absolutt = (sti: string) => new URL(sti, getBaseURL()).toString()
 
 export const slektsadresse = (slekt: string) => `/blomst/${slekt}`
 export const sortadresse = (slekt: string, sort: string) => `/blomst/${slekt}/${sort}`
-export const droppadresse = (dropp: string) => `/dropp/${dropp}`
+// Droppet ligger under bonden (docs/sidekart.md). Uten bonden er snarveien det eneste som finnes, og den sender videre
+// til den fulle adressen (app/d/[handle]/route.ts).
+export const droppsnarvei = (dropp: string) => `/d/${dropp}`
+export const droppadresse = (bonde: string | null | undefined, dropp: string) =>
+  bonde ? `/bonde/${bonde}/dropp/${dropp}` : droppsnarvei(dropp)
+export const kasseadresse = (bonde: string, dropp: string) => `${droppadresse(bonde, dropp)}/kasse`
 export const bondeadresse = (bonde: string) => `/bonde/${bonde}`
 
 // Next.js slår ikke sammen openGraph fra layouten og siden: sidens openGraph erstatter hele layoutens.

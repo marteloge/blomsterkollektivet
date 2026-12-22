@@ -9,6 +9,7 @@ import type BondeapiService from "../../modules/bondeapi/service"
 import { DROPP_MODULE } from "../../modules/dropp"
 import type DroppService from "../../modules/dropp/service"
 import type { Utsendingstype } from "../../modules/folging/models/felles"
+import { eposterMedPlanlagtBrett } from "../brett/planlagt-brett"
 import { folgingene, type Grunn } from "./felles"
 
 // UTSENDINGENE: en hendelse (dropp.apnet, dropp.frist_snart, hendelse.lagt_ut) blir én utsending, med én mottaker per
@@ -125,6 +126,10 @@ export async function lagUtsending(container: MedusaContainer, inn: Utsendingsin
     throw e
   }
   const na = new Date()
+  // Har hun lagret et brett i droppet, får hun e-posten om brettet (src/workflows/brett/planlagt-brett.ts), ikke
+  // denne i tillegg: høyst én e-post om at droppet åpnet.
+  const planlagt =
+    inn.type === "dropp_apnet" && abonnenter.length ? await eposterMedPlanlagtBrett(container, inn.kilde_id) : null
   if (abonnenter.length) {
     await tjeneste.createMottakers(
       abonnenter.map((a) => {
@@ -136,7 +141,9 @@ export async function lagUtsending(container: MedusaContainer, inn: Utsendingsin
               ? "Hun har pause"
               : treff.bestilt?.has(a.epost)
                 ? "Har bestilt i droppet"
-                : null
+                : planlagt?.has(a.epost.toLowerCase())
+                  ? "Får e-posten om brettet hun lagret"
+                  : null
         const grunner = perAbonnent.get(a.id)!.sort(
           (x, y) => Number(y.mal_type === "bonde") - Number(x.mal_type === "bonde")
         )

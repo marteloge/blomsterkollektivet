@@ -129,6 +129,17 @@ export type Brett = {
   a_betale: number
 }
 
+// GET /store/dropp/:handle/planlagt-brett: brettet hun lagret før droppet åpnet, slik det kan legges i handlekurven nå.
+// fjernet er det som er borte eller blitt mindre siden hun lagret (fikk er det som er igjen av det).
+export type Planlagtbrett = {
+  nokkel: string
+  // Maskert: «k•••@gmail.com».
+  epost: string
+  linjer: { vare_id: string; antall: number }[]
+  fjernet: { navn: string; onsket: number; fikk: number; type: "sort" | "pakke" }[]
+  sendt: boolean
+}
+
 // Plantebiblioteket.
 export type Biblioteksbilde = Bilde & { rolle: string; rekkefolge: number }
 
