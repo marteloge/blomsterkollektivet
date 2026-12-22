@@ -1,0 +1,48 @@
+{
+  "gjennom": "Gjennom Blomsterkollektivet",
+  "bestill": "Bestill",
+  "sortene": "Sortene i droppet",
+  "ingenDropp": "Ingen dropp akkurat nå.",
+  "seSiden": "Se siden til {merke}",
+  "leggIKalenderen": "Legg i kalenderen",
+  "seAlt": "Se alt hos {merke} ({antall})",
+  "kalender": {
+    "navn": "{merke}",
+    "beskrivelse": "Kurs, åpen hage og dropp fra {merke}. Fra Blomsterkollektivet.",
+    "meldPa": "Meld deg på: {url}",
+    "merOm": "Mer om dette: {url}",
+    "seDroppet": "Se droppet: {url}"
+  },
+  "folg": {
+    "tittel": "Følg {merke}",
+    "legend": "Få en e-post når",
+    "valg": {
+      "dropp": {
+        "tittel": "{navn} åpner et dropp",
+        "tekst": "Pluggplanter du kan forhåndsbestille"
+      },
+      "frist": {
+        "tittel": "Fristen nærmer seg",
+        "tekst": "Tre dager før det stenger"
+      },
+      "hendelser": {
+        "tittel": "{navn} legger ut kurs og dager i hagen",
+        "tekst": "Såkurs, selvplukk, åpen hage"
+      }
+    },
+    "epost": "E-postadressen din",
+    "plassholder": "navn@eksempel.no",
+    "nyhetsbrev": "Send meg også nyhetsbrevet fra Blomsterkollektivet",
+    "folg": "Følg {merke}",
+    "samtykke": "Du kan melde deg av i hver e-post, og velge hva du får etterpå.",
+    "skrivEpost": "Skriv e-postadressen din.",
+    "ugyldigEpost": "Det ser ikke ut som en e-postadresse.",
+    "velgMinstEtt": "Velg minst én ting du vil få e-post om.",
+    "feilNa": "Det gikk ikke akkurat nå. Prøv igjen om litt.",
+    "folger": "Du følger {merke}",
+    "sendt": "Vi har sendt en velkomst-e-post til <b>{epost}</b>.",
+    "velgEtterpa": "Der kan du også velge hva du får, eller melde deg av.",
+    "panytt": "Feil adresse? Skriv den på nytt"
+  },
+  "seOmtalene": "Se alle omtalene hos {merke}"
+}

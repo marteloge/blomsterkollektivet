@@ -1,0 +1,76 @@
+{
+  "topp": {
+    "tittel": "Plants and flowers from flower farmers",
+    "tekst": "A shared online shop where flower farmers sell plug plants and flowers for gardens big and small.",
+    "seDropp": "See open drops",
+    "hvaErPlugg": "What is a plug?"
+  },
+  "plugg": {
+    "omrade": "About plug plants",
+    "steg": {
+      "en": {
+        "alt": "Small plug with visible roots below the soil",
+        "tittel": "A young plant with its own root ball",
+        "tekst": "That’s a plug. The grower has raised it in a tray."
+      },
+      "to": {
+        "alt": "Plug with broad leaves above a drawn planting hole",
+        "tittel": "Straight into the ground",
+        "tekst": "It arrives by post, and you plant it out once the frost is over."
+      },
+      "tre": {
+        "alt": "Green plug surrounded by small drawn flowers",
+        "tittel": "Flowers sooner",
+        "tekst": "The plant is weeks ahead of seeds sown outdoors."
+      }
+    },
+    "seKommende": "See upcoming drops"
+  },
+  "dropp": {
+    "tittel": "Open and upcoming drops",
+    "tekst": "A drop is a batch of plants from one grower. You pre-order, and everything you order in a drop ships in the same parcel.",
+    "varsle": "Want to know when the next drop opens?",
+    "meldPa": "Sign up for the newsletter"
+  },
+  "kommer": {
+    "tittel": "Everything in one place",
+    "under": "The flower farmers sell for themselves, under their own name. It all arrives during 2027.",
+    "lesMer": "Read more about us"
+  },
+  "bonde": {
+    "tittel": "Are you a flower farmer who wants a drop here?",
+    "tekst": "Blomsterkollektivet is made for more than just us. The drop is under your own name.",
+    "blimed": "How to join"
+  },
+  "brev": {
+    "tittel": "Hear when something opens"
+  },
+  "droppliste": {
+    "ingen": "No drops are open right now.",
+    "igjen": "{dager, plural, one {# day} other {# days}} left to order",
+    "apentNa": "Open now",
+    "apnerOm": "Opens in {dager, plural, one {# day} other {# days}}",
+    "kommer": "Coming",
+    "gaTil": "Go to the drop",
+    "se": "See the drop",
+    "bestillInnen": "Order deadline",
+    "apner": "Opens",
+    "sendes": "Ships"
+  },
+  "nyhetsbrev": {
+    "epostPlassholder": "Your email address",
+    "epostEtikett": "Email address",
+    "hvem": "Are flowers work or a hobby for you?",
+    "jobb": "Work",
+    "hobby": "Hobby",
+    "send": "Let me know",
+    "smatt": "You get the Blomsterkollektivet newsletter: new growers, the season and what opens. You can unsubscribe in every email.",
+    "takk": "<b>Thanks.</b> We’ll let you know when something opens.",
+    "onske": "Is there anything you’d like?",
+    "onskePlassholder": "For example a flower you miss, or something you’re wondering about",
+    "sendOnske": "Send wish",
+    "takkOnske": "Thanks for your wish. We read everything.",
+    "feilEpost": "That doesn’t look like an email address.",
+    "feilNa": "That didn’t work just now. Please try again shortly."
+  }
+}

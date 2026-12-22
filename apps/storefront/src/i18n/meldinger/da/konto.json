@@ -1,0 +1,106 @@
+{
+  "felt": {
+    "epost": "E-mailadresse",
+    "passord": "Adgangskode",
+    "fornavn": "Fornavn",
+    "etternavn": "Efternavn",
+    "minst8": "Mindst 8 tegn."
+  },
+  "loggInn": {
+    "tittel": "Log ind",
+    "knapp": "Log ind",
+    "google": "Fortsæt med Google",
+    "nyKonto": "Opret ny konto",
+    "glemt": "Glemt adgangskoden?",
+    "melding": {
+      "passord": "Adgangskoden er ændret. Log ind med den nye.",
+      "google": "Login med Google mislykkedes. Prøv igen, eller log ind med e-mail og adgangskode.",
+      "finnes": "Der findes allerede en konto med den e-mailadresse, du bruger hos Google. Log ind med e-mail og adgangskode i stedet."
+    }
+  },
+  "nyKonto": {
+    "tittel": "Ny konto",
+    "knapp": "Opret konto",
+    "harKonto": "Jeg har allerede en konto"
+  },
+  "glemtPassord": {
+    "tittel": "Glemt adgangskode",
+    "ingress": "Skriv din e-mailadresse, så sender vi et link, hvor du vælger en ny.",
+    "knapp": "Send link",
+    "tilbake": "Tilbage til login"
+  },
+  "nyttPassord": {
+    "tittel": "Ny adgangskode",
+    "knapp": "Gem adgangskoden",
+    "felt": "Ny adgangskode",
+    "mangler": "Der mangler noget i linket.",
+    "beOmNy": "Bed om et nyt"
+  },
+  "minSide": {
+    "tittel": "Min side",
+    "innlogget": "Logget ind som {epost}",
+    "omDeg": "Om dig",
+    "lagre": "Gem",
+    "bonde": "Blomsteravler",
+    "loggUt": "Log ud"
+  },
+  "varsler": {
+    "tittel": "Følger og notifikationer",
+    "nav": "Min side",
+    "minSide": "Min side",
+    "konto": "Konto",
+    "loggUt": "Log ud",
+    "lenke": "Se hvem du følger, og vælg hvilke e-mails du får.",
+    "apne": "Følger og notifikationer"
+  },
+  "bliBonde": {
+    "tittel": "Bliv avler",
+    "tilbake": "Min side",
+    "ingress": "Blomsterkollektivet er en fælles webshop for blomsteravlere. Ansøgningen bliver læst af et menneske, før du kan lægge drops ud.",
+    "knapp": "Send ansøgningen",
+    "merke": "Navnet du sælger under",
+    "merkeHjelp": "For eksempel navnet på gården eller blomstervirksomheden. Det bliver også adressen til din side og kan ikke ændres bagefter.",
+    "navn": "Dit navn",
+    "navnHjelp": "Sådan som kunderne ser det.",
+    "sted": "Sted",
+    "omtale": "Om dig og det, du dyrker",
+    "valgfritt": "Valgfrit.",
+    "instagram": "Instagram",
+    "instagramHjelp": "Valgfrit. Brugernavnet, eller indsæt adressen til profilen."
+  },
+  "status": {
+    "ingen": "Dyrker du blomster og vil sælge her? Droppet står under dit eget navn.",
+    "sok": "Ansøg om at blive avler",
+    "godkjent": "Du er avler i Blomsterkollektivet som <b>{merke}</b>.",
+    "admin": "Gå til admin",
+    "avvist": "Ansøgningen for <b>{merke}</b> blev ikke godkendt. Har du spørgsmål, så skriv til <lenke>{epost}</lenke>.",
+    "sendt": "Ansøgningen for <b>{merke}</b> er sendt. Den bliver læst af et menneske, og du ser svaret her."
+  },
+  "feil": {
+    "innlogging": "Forkert e-mailadresse eller adgangskode.",
+    "steg": "Login kræver et trin, som butikken ikke understøtter endnu.",
+    "epostOgPassord": "Skriv e-mailadresse og adgangskode.",
+    "navn": "Skriv fornavn og efternavn.",
+    "epost": "Det ligner ikke en e-mailadresse.",
+    "passord": "Adgangskoden skal have mindst 8 tegn.",
+    "finnes": "Der findes allerede en konto med denne e-mailadresse. Log ind i stedet.",
+    "google": "Fik ikke kontakt med Google. Prøv igen.",
+    "lenke": "Linket er brugt eller for gammelt. Bed om et nyt.",
+    "utlogget": "Du er ikke logget ind længere. Log ind og prøv igen.",
+    "soknad": "Udfyld navnet du sælger under, dit navn og stedet.",
+    "instagram": "Skriv brugernavnet på Instagram, eller indsæt adressen til profilen."
+  },
+  "ok": {
+    "lenkeSendt": "Har adressen en konto, er der sendt et link dertil. Linket virker i 15 minutter.",
+    "lagret": "Gemt."
+  },
+  "meldinger": {
+    "tittel": "Beskeder",
+    "ingress": "Dine samtaler med avlerne. Svar på e-mailene kommer ikke frem, så skriv her.",
+    "lenke": "Dine samtaler med avlerne om bestillinger, tilmeldinger og spørgsmål.",
+    "uleste": "{antall, plural, one {Du har nye beskeder i # samtale.} other {Du har nye beskeder i # samtaler.}}",
+    "apne": "Beskeder",
+    "tilbake": "Til beskederne",
+    "antall": "{antall, plural, one {# samtale med nye beskeder} other {# samtaler med nye beskeder}}"
+  }
+}

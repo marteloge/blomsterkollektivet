@@ -1,0 +1,103 @@
+{
+  "meta": "Samtal",
+  "du": "Du",
+  "med": "Samtal med {navn}",
+  "meldinger": "Meddelanden",
+  "ingenMeldinger": "Inga meddelanden än.",
+  "type": {
+    "ordre": "Beställning",
+    "foresporsel": "Förfrågan",
+    "pamelding": "Anmälan",
+    "kontakt": "Fråga",
+    "vurdering": "Omdöme"
+  },
+  "liste": {
+    "ingen": "Inga samtal än.",
+    "ulest": "{antall, plural, one {# oläst} other {# olästa}}",
+    "lukket": "Stängt"
+  },
+  "skriv": {
+    "etikett": "Skriv till {navn}",
+    "hjelp": "Enter ger ny rad. Ctrl+Enter eller Cmd+Enter skickar.",
+    "send": "Skicka",
+    "sender": "Skickar …"
+  },
+  "meld": {
+    "knapp": "Anmäl",
+    "grunn": "Vad är fel?",
+    "hjelp": "Blomsterkollektivet läser samtalet och kan stänga det.",
+    "send": "Skicka till Blomsterkollektivet",
+    "meldt": "Samtalet är anmält. Blomsterkollektivet tittar på det."
+  },
+  "lukket": {
+    "bonde": "Samtalet är stängt. Öppna det igen för att skriva.",
+    "kunde": "Samtalet är stängt, så du kan inte skriva mer här. Vill du något mer, kontakta {navn} på hennes sida.",
+    "bondeAdmin": "Blomsterkollektivet har stängt samtalet. Du kan inte öppna det igen själv.",
+    "bondeKunde": "Kunden har stängt samtalet. Du kan inte öppna det igen själv."
+  },
+  "fantIkke": {
+    "tittel": "Hittade inte samtalet",
+    "tekst": "Länken fungerar inte. Den kan vara felskriven, eller så är samtalet raderat."
+  },
+  "knapp": {
+    "tilKunden": "Skriv till kunden",
+    "tilBonden": "Skriv till {navn}"
+  },
+  "feil": {
+    "gikkIkke": "Det gick inte just nu. Det du skrev finns kvar här. Försök igen om en stund.",
+    "utlogget": "Du är inte inloggad längre. Logga in och försök igen.",
+    "forMange": "Du har skickat många meddelanden på kort tid. Försök igen om en timme.",
+    "tom": "Skriv ett meddelande först.",
+    "forLang": "Meddelandet får vara högst 4000 tecken.",
+    "grunn": "Skriv vad som är fel."
+  },
+  "system": {
+    "ordre": {
+      "pakket": "Beställningen är packad.",
+      "sendt": "Paketet är skickat, spårningsnummer {sporingsnummer}.",
+      "sendtUtenSporing": "Paketet är skickat."
+    },
+    "foresporsel": {
+      "godtatt": "Förfrågan är godkänd.",
+      "avslatt": "Förfrågan är avböjd."
+    },
+    "samtale": {
+      "lukket": "Samtalet är stängt.",
+      "apnet": "Samtalet är öppnat igen."
+    }
+  },
+  "kontekst": {
+    "tittel": "Vad samtalet gäller",
+    "ordre": "Beställning {nummer}",
+    "dropp": "Drop",
+    "bestilt": "Beställd",
+    "status": "Status",
+    "varer": "Varor",
+    "sum": "Summa",
+    "sporing": "Spårning",
+    "adresse": "Adress",
+    "telefon": "Telefon",
+    "pakkelisten": "Till packlistan",
+    "bestillingen": "Se beställningen",
+    "foresporsel": "Förfrågan",
+    "andre": "Skickad till",
+    "andreAntall": "{antall, plural, =0 {bara dig} one {dig och # annan odlare} other {dig och # andra odlare}}",
+    "foresporselstatus": {
+      "sendt": "Ny",
+      "lest": "Läst",
+      "svart": "Godkänd",
+      "avslatt": "Avböjd"
+    },
+    "nar": "När",
+    "plasser": "Platser",
+    "pameldingstatus": {
+      "aktiv": "Anmäld",
+      "avmeldt": "Avbokad"
+    },
+    "kontakt": "Fråga från odlarens sida",
+    "vurdering": "Omdöme",
+    "stjerner": "Stjärnor",
+    "stjernerAv": "{antall} av 5 stjärnor",
+    "gjelder": "Gäller"
+  }
+}

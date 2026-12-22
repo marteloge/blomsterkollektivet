@@ -1,0 +1,199 @@
+{
+  "tittel": "Plantebiblioteket",
+  "ingress": "Et oppslagsverk over sortene blomsterbøndene dyrker.",
+  "antallSorter": "{antall, plural, one {# sort} other {# sorter}}",
+  "ogsaKalt": "Også kalt {navn}.",
+  "dyrkerad": "Dyrkeråd",
+  "smuler": "Brødsmulesti",
+  "meta": {
+    "beskrivelse": "Et oppslagsverk over {antall, plural, one {# sort} other {# sorter}} som blomsterbøndene dyrker, {hvilke}.",
+    "enSlekt": "i slekten {navn}",
+    "flereSlekter": "i slektene {navn}",
+    "mangeSlekter": "i {antall} slekter, blant dem {navn}",
+    "bildeAlt": "Et blomsterhode fra {navn}"
+  },
+  "sok": {
+    "etikett": "Søk i plantebiblioteket",
+    "plassholder": "Sort, art eller farge",
+    "knapp": "Søk",
+    "ingen": "Ingen sorter passer til søket.",
+    "nullstillSoket": "Nullstill søket",
+    "nullstill": "Nullstill",
+    "sider": "Sider",
+    "forrige": "Forrige",
+    "neste": "Neste",
+    "side": "Side {side} av {sider}",
+    "slekter": "Slektene i plantebiblioteket"
+  },
+  "filter": {
+    "farge": "Farge",
+    "serie": "Serie",
+    "levetid": "Levetid"
+  },
+  "verdi": {
+    "farge": {
+      "hvit": "Hvit",
+      "gul": "Gul",
+      "oransje": "Oransje",
+      "rosa": "Rosa",
+      "rod": "Rød",
+      "lilla": "Lilla",
+      "bla": "Blå",
+      "gronn": "Grønn",
+      "brun": "Brun",
+      "svart": "Svart"
+    },
+    "levetid": {
+      "ettarig": "Ettårig",
+      "toarig": "Toårig",
+      "flerarig": "Flerårig"
+    },
+    "bruk": {
+      "snittblomst": "Snittblomst",
+      "torkeblomst": "Tørkeblomst",
+      "bed": "Bed",
+      "krukke": "Krukke",
+      "pollinator": "Pollinatorvennlig",
+      "spiselig": "Spiselig"
+    },
+    "lys": {
+      "sol": "Sol",
+      "halvskygge": "Halvskygge",
+      "skygge": "Skygge"
+    }
+  },
+  "maal": {
+    "spenn": "fra {min} til {max} cm"
+  },
+  "fakta": {
+    "levetid": "Levetid",
+    "bruk": "Bruk",
+    "lys": "Lys",
+    "hoyde": "Høyde",
+    "planteavstand": "Planteavstand",
+    "blomstrer": "Blomstrer",
+    "herdighet": "Herdighet",
+    "familie": "Familie",
+    "farge": "Farge",
+    "blomst": "Blomst",
+    "egenskaper": "Egenskaper",
+    "serie": "Serie",
+    "foredler": "Foredler"
+  },
+  "alt": {
+    "stilker": "Tre stilker av {navn}",
+    "portrett": "Blomsterhodet til {navn}"
+  },
+  "bilde": {
+    "stilkene": "Stilkene",
+    "blomsterhodet": "Blomsterhodet"
+  },
+  "kreditt": {
+    "hva": "{hva}: ",
+    "foto": "Foto: {navn}",
+    "ki": "Laget med KI"
+  },
+  "art": {
+    "foredletAv": "Foredlet av {navn}.",
+    "andreSorter": "Andre sorter",
+    "sorterAv": "Sorter av {art}"
+  },
+  "slekt": {
+    "metaTittel": "{navn}: {antall, plural, one {# sort} other {# sorter}} i plantebiblioteket",
+    "serier": "Seriene er {serier}.",
+    "serien": "Serien er {serie}.",
+    "topp": "Slekt · {antall, plural, one {# sort} other {# sorter}}",
+    "toppArter": "Slekt · {antall, plural, one {# sort} other {# sorter}} i {arter, plural, one {# art} other {# arter}}",
+    "artene": "Artene i slekten",
+    "sorterAv": "Sorter av {navn}"
+  },
+  "sort": {
+    "blomstKort": "blomst {blomst}",
+    "om": "Om {art}",
+    "flereSorter": "Flere sorter av {slekt}",
+    "slekten": "Slekten {slekt}",
+    "seAlle": "Se alle {antall, plural, one {# sort} other {# sorter}} av {slekt}",
+    "omSlekten": "Om slekten {slekt}"
+  },
+  "hvem": {
+    "tittel": "Dropp med {navn}",
+    "fra": "fra {bonde}",
+    "apent": "Åpent nå",
+    "bestillInnen": "Bestill innen {dato}",
+    "apner": "Åpner {dato}",
+    "kommer": "Kommer",
+    "sendes": "Sendes {nar}",
+    "ingen": "Ingen dropp selger {navn} akkurat nå."
+  },
+  "faq": {
+    "tittel": "Spørsmål og svar",
+    "blomstring": {
+      "i": "i {maned}",
+      "fraTil": "fra {fra} til {til}",
+      "fra": "fra {fra}",
+      "til": "til {til}"
+    },
+    "hoyde": {
+      "sporsmal": "Hvor høy blir {navn}?",
+      "svar": "{navnForst} blir {hoyde} høy."
+    },
+    "levetid": {
+      "sporsmal": "Er {navn} ettårig eller flerårig?",
+      "svar": "{navnForst} er {levetid}."
+    },
+    "blomstrer": {
+      "sporsmal": "Når blomstrer {navn}?",
+      "svar": "{navnForst} blomstrer {nar}."
+    },
+    "lys": {
+      "sporsmal": "Passer {navn} i sol eller skygge?",
+      "svar": "{navnForst} passer i {lys}."
+    },
+    "planteavstand": {
+      "sporsmal": "Hvor tett skal {navn} plantes?",
+      "svar": "Planteavstanden for {navn} er {cm} cm."
+    },
+    "herdighet": {
+      "sporsmal": "Hvor hardfør er {navn}?",
+      "svar": "{navnForst} har herdighet {herdighet}."
+    },
+    "droppFra": "{dropp} fra {bonde}",
+    "status": {
+      "apentFrist": "Droppet er åpent nå, og fristen for å bestille er {dato}.",
+      "apent": "Droppet er åpent nå.",
+      "apner": "Droppet åpner {dato}.",
+      "ikkeApnet": "Droppet er ikke åpnet ennå."
+    },
+    "kjope": {
+      "sporsmal": "Hvor kan jeg kjøpe {navn}?",
+      "ingen": "Ingen dropp selger {navn} akkurat nå.",
+      "ett": "{navnForst} finnes i droppet {dropp}.",
+      "flere": "{navnForst} finnes i droppene {dropp}."
+    },
+    "sorterISlekten": {
+      "enArt": "Plantebiblioteket har {antall, plural, one {# sort} other {# sorter}} av {slekt}. {antall, plural, one {Den} other {Alle}} er av arten {art}.",
+      "flereArter": "Plantebiblioteket har {antall, plural, one {# sort} other {# sorter}} av {slekt}, fordelt på artene {arter}."
+    },
+    "antall": {
+      "sporsmal": "Hvor mange sorter av {navn} finnes i plantebiblioteket?"
+    },
+    "familie": {
+      "sporsmal": "Hvilken familie hører {navn} til?",
+      "svar": "{navnForst} hører til familien {familie}."
+    },
+    "hvaEr": {
+      "sporsmal": "Hva er {navn}?",
+      "svar": "{sort} er en sort av {art}.",
+      "svarSerie": "{sort} er en sort av {art} i serien {serie}.",
+      "svarSerieForedler": "{sort} er en sort av {art} i serien {serie} fra {foredler}."
+    },
+    "farge": {
+      "sporsmal": "Hvilken farge har {navn}?",
+      "svar": "{navnForst} er {farge}."
+    },
+    "blomst": {
+      "sporsmal": "Hvor stor er blomsten på {navn}?",
+      "svar": "Blomsten på {navn} er {blomst}."
+    }
+  }
+}

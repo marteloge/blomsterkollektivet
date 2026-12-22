@@ -1,4 +1,5 @@
 import { z } from "@medusajs/framework/zod"
+import { norsk } from "../../lib/tekster"
 import {
   BILDEROLLER,
   BRUK,
@@ -14,7 +15,7 @@ import {
 // så det er her de holdes til de faste verdiene.
 
 // Adresser er små bokstaver, tall og bindestrek. De trykkes i QR-koder, så de må tåle å stå i en lenke.
-export const handle = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Bare små bokstaver, tall og bindestrek")
+export const handle = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, norsk("skjema.handle"))
 export const cm = z.number().int().positive().max(1000)
 export const maaned = z.number().int().min(1).max(12)
 export const fraTil = (fra: string, til: string) => (v: Record<string, unknown>) =>
@@ -63,8 +64,8 @@ export const sortSkjema = z
     status: z.enum(STATUSER).default("foreslatt"),
     bilder: z.array(bildeSkjema).default([]),
   })
-  .refine(fraTil("blomst_cm_min", "blomst_cm_max"), "Minste blomst er større enn største")
-  .refine(fraTil("hoyde_cm_min", "hoyde_cm_max"), "Laveste høyde er større enn høyeste")
+  .refine(fraTil("blomst_cm_min", "blomst_cm_max"), norsk("skjema.blomstMinMax"))
+  .refine(fraTil("hoyde_cm_min", "hoyde_cm_max"), norsk("skjema.hoydeMinMax"))
   // Portrettet er det frilagte blomsterhodet som vises på pluggbrettet når man handler. Uten det kan ikke sorten
   // vises der, så en sort kan ikke godkjennes før den har ett (Marte 2026-12-18).
   .refine(
@@ -92,7 +93,7 @@ export const artSkjema = z
   .object({
     handle,
     latinsk_navn: z.string().min(1),
-    norsk_navn: z.string().optional(),
+    navn: z.string().optional(),
     andre_navn: z.array(z.string()).default([]),
     slekt: slektSkjema,
     familie: z.string().optional(),
@@ -112,7 +113,7 @@ export const artSkjema = z
     sorter: z.array(sortSkjema).default([]),
     bilder: z.array(bildeSkjema).default([]),
   })
-  .refine(fraTil("hoyde_cm_min", "hoyde_cm_max"), "Laveste høyde er større enn høyeste")
+  .refine(fraTil("hoyde_cm_min", "hoyde_cm_max"), norsk("skjema.hoydeMinMax"))
   .refine(
     (a) => a.sorter.every((s) => !s.serie || a.serier.some((serie) => serie.handle === s.serie)),
     "En sort viser til en serie som ikke står i arten"

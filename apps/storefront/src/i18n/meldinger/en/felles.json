@@ -1,0 +1,33 @@
+{
+  "omOss": "About us",
+  "sprakvelger": "Language",
+  "meta": {
+    "tittel": "Blomsterkollektivet — plants and flowers from flower farmers",
+    "beskrivelse": "A shared online shop where flower farmers sell plug plants and flowers for gardens across the Nordics."
+  },
+  "hode": {
+    "pluggplanter": "Plug plants",
+    "dropp": "Drops",
+    "planter": "Plants",
+    "minSide": "My account",
+    "bonder": "Growers"
+  },
+  "kommer": {
+    "plugg": {
+      "navn": "Plug plants",
+      "tekst": "Young plants with their own root ball, ready to plant out. You order in a drop and get them by post."
+    },
+    "snitt": {
+      "navn": "Cut flowers",
+      "tekst": "Seasonal flowers, grown by the grower who sells them."
+    },
+    "selvplukk": {
+      "navn": "Pick your own",
+      "tekst": "Pick your bouquet yourself out in the field. The grower posts the times, and you sign up."
+    },
+    "kurs": {
+      "navn": "Courses",
+      "tekst": "Learn from the people who grow the flowers."
+    }
+  }
+}

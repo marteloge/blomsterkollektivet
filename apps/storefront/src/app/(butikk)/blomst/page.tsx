@@ -1,6 +1,5 @@
 import { hentSlekter, sokSorter } from "@lib/bk/api"
 import { sidedata } from "@lib/bk/nettsted"
-import { flere } from "@modules/bk/felles/format"
 import Filtre from "@modules/bk/bibliotek/filtre"
 import Slektrad from "@modules/bk/bibliotek/slektrad"
 import { adresse, lesSok, PER_SIDE, Sokeparametre } from "@modules/bk/bibliotek/sok"
@@ -8,6 +7,7 @@ import Sokefelt from "@modules/bk/bibliotek/sokefelt"
 import Sortkort from "@modules/bk/bibliotek/sortkort"
 import { somListe } from "@modules/bk/bibliotek/tekster"
 import { Metadata } from "next"
+import { getFormatter, getTranslations } from "next-intl/server"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { cache } from "react"
@@ -25,31 +25,38 @@ const SOKEPARAMETRE = ["q", "farge", "serie", "levetid", "side"]
 const FLEST_I_BESKRIVELSEN = 6
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const [parametre, slekter] = await Promise.all([props.searchParams, slekterNa()])
+  const [parametre, slekter, t, format] = await Promise.all([
+    props.searchParams,
+    slekterNa(),
+    getTranslations("bibliotek"),
+    getFormatter(),
+  ])
   const antall = slekter.reduce((sum, slekt) => sum + slekt.antall_sorter, 0)
   const navn = slekter.map((slekt) => slekt.navn)
   const hvilke =
     slekter.length === 1
-      ? `i slekten ${navn[0]}`
+      ? t("meta.enSlekt", { navn: navn[0] })
       : slekter.length <= FLEST_I_BESKRIVELSEN
-        ? `i slektene ${somListe(navn)}`
-        : `i ${slekter.length} slekter, blant dem ${somListe(navn.slice(0, FLEST_I_BESKRIVELSEN))}`
+        ? t("meta.flereSlekter", { navn: somListe(format, navn) })
+        : t("meta.mangeSlekter", {
+            antall: slekter.length,
+            navn: somListe(format, navn.slice(0, FLEST_I_BESKRIVELSEN)),
+          })
   const medBilde = slekter.find((slekt) => slekt.portrett)
   return {
-    ...sidedata({
-      tittel: "Plantebiblioteket",
-      beskrivelse: antall
-        ? `Et oppslagsverk over ${flere(antall, "sort", "sorter")} som blomsterbøndene dyrker, ${hvilke}.`
-        : "Et oppslagsverk over sortene blomsterbøndene dyrker.",
+    ...(await sidedata({
+      tittel: t("tittel"),
+      beskrivelse: antall ? t("meta.beskrivelse", { antall, hvilke }) : t("ingress"),
       sti: "/blomst",
-      bilde: medBilde?.portrett ? { url: medBilde.portrett, alt: `Et blomsterhode fra ${medBilde.navn}` } : null,
-    }),
+      bilde: medBilde?.portrett ? { url: medBilde.portrett, alt: t("meta.bildeAlt", { navn: medBilde.navn }) } : null,
+    })),
     robots: SOKEPARAMETRE.some((navn) => navn in parametre) ? { index: false, follow: true } : undefined,
   }
 }
 
 export default async function Plantebiblioteket(props: Props) {
   const tilstand = lesSok(await props.searchParams)
+  const t = await getTranslations("bibliotek")
   const grunn = {
     q: tilstand.q || undefined,
     farge: tilstand.farge.join(",") || undefined,
@@ -78,19 +85,19 @@ export default async function Plantebiblioteket(props: Props) {
 
   return (
     <div className="bredde bib-sokeside">
-      <h1>Plantebiblioteket</h1>
-      <p className="bib-ingress">Et oppslagsverk over sortene blomsterbøndene dyrker.</p>
+      <h1>{t("tittel")}</h1>
+      <p className="bib-ingress">{t("ingress")}</p>
       <Slektrad slekter={slekter} />
       <Sokefelt tilstand={tilstand} />
       <Filtre tilstand={tilstand} fasetter={fasetter} />
 
       <p className="bib-antall" role="status">
-        {svar.count ? flere(svar.count, "sort", "sorter") : "Ingen sorter passer til søket."}
+        {svar.count ? t("antallSorter", { antall: svar.count }) : t("sok.ingen")}
       </p>
       {svar.count === 0 && (
         <p className="bib-tomt">
           <Link className="lenke" href="/blomst">
-            Nullstill søket
+            {t("sok.nullstillSoket")}
           </Link>
         </p>
       )}
@@ -103,20 +110,18 @@ export default async function Plantebiblioteket(props: Props) {
       )}
 
       {sider > 1 && (
-        <nav className="bib-sider" aria-label="Sider">
+        <nav className="bib-sider" aria-label={t("sok.sider")}>
           {tilstand.side > 1 ? (
             <Link className="lenke" href={adresse({ ...tilstand, side: tilstand.side - 1 })} rel="prev">
-              Forrige
+              {t("sok.forrige")}
             </Link>
           ) : (
             <span />
           )}
-          <span>
-            Side {tilstand.side} av {sider}
-          </span>
+          <span>{t("sok.side", { side: tilstand.side, sider })}</span>
           {tilstand.side < sider ? (
             <Link className="lenke" href={adresse({ ...tilstand, side: tilstand.side + 1 })} rel="next">
-              Neste
+              {t("sok.neste")}
             </Link>
           ) : (
             <span />

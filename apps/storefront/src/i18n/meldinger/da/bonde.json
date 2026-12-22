@@ -1,0 +1,370 @@
+{
+  "kart": {
+    "tittel": "Blomsteravlere",
+    "beskrivelse": "Alle blomsteravlerne i {nettsted} på et kort, i Norge, Sverige og Danmark. Se hvem der har selvpluk, kurser, plugplanter, buketter, gårdbutik og åbne drops nær dig.",
+    "ingress": "Avlerne i {nettsted}, i Norge, Sverige og Danmark. Se hvem der har selvpluk, kurser, gårdbutik og åbne drops, og hvem der er nærmest dig.",
+    "blimed": "Dyrker du blomster? <lenke>Vær med</lenke>",
+    "foresporsel": "Vil du have noget lavet?",
+    "mangler": "Avlerne lægger sig selv ind. Dyrker du blomster? <lenke>Ansøg om at være med</lenke>, så står du her, når du er godkendt.",
+    "bonder": "{antall, plural, one {# avler} other {# avlere}}",
+    "iLand": " i {land}",
+    "land": {
+      "alle": "Alle",
+      "NO": "Norge",
+      "SE": "Sverige",
+      "DK": "Danmark"
+    },
+    "filter": {
+      "tittel": "Filter",
+      "land": "Land",
+      "naer": "Nær mig",
+      "posisjon": "Brug min position",
+      "eller": "eller",
+      "postnummer": "Postnummer",
+      "fjernNaer": "Fjern Nær mig",
+      "apent": "Har åbent drop nu",
+      "tilbyr": "Tilbyder",
+      "tilbyrHjelp": "Avlerne har alt, du vælger",
+      "nullstill": "Nulstil",
+      "lukk": "Luk",
+      "vis": "Vis {antall, plural, one {# avler} other {# avlere}}",
+      "ingenPasser": "Ingen avlere passer"
+    },
+    "naer": {
+      "finner": "Finder din position …",
+      "posisjon": "Bruger din position. Den gemmes ikke.",
+      "kanIkke": "Browseren kan ikke give positionen. Skriv postnummeret i stedet.",
+      "fikkIkke": "Fik ikke din position. Skriv postnummeret i stedet.",
+      "ugyldig": "Fandt ikke postnummeret. Danmark og Norge har fire cifre, Sverige fem. Dansk postnummer: skriv DK foran, eller vælg Danmark."
+    },
+    "sortert": {
+      "deg": "Nærmest dig først, i fugleflugt",
+      "post": "Nærmest {post} først, i fugleflugt",
+      "standard": "Åbne drops først, derefter efter navn"
+    },
+    "kort": {
+      "dropp": "Åbent drop: {navn} · sidste frist {frist}",
+      "droppUtenFrist": "Åbent drop: {navn}",
+      "bareI": "kun i {land}",
+      "omrade": "Nålen står midt i postnummerområdet, ikke på adressen.",
+      "kommune": "Nålen står midt i kommunen, ikke på adressen.",
+      "adresse": "Adressen er den, avleren har valgt at vise.",
+      "utenKart": "Står ikke på kortet endnu.",
+      "seSiden": "Se siden",
+      "lukk": "Luk kortet"
+    },
+    "ingen": {
+      "tittel": "Ingen avlere har alt dette",
+      "tekst": "Prøv at fjerne et af valgene:",
+      "taBort": "Fjern {navn}",
+      "alleLand": "Alle lande",
+      "utenApent": "Også uden åbent drop",
+      "nullstill": "Nulstil alt"
+    },
+    "kartet": {
+      "navn": "Kort over avlerne",
+      "liste": "Avlerne",
+      "ingenPasser": "Ingen avlere passer. Ændr filteret.",
+      "lasterIkke": "Kortet kunne ikke indlæses. Listen viser de samme avlere.",
+      "kreditt": "Postnummer",
+      "kart": "Kort",
+      "tilListen": "Liste"
+    },
+    "besok": {
+      "tittel": "Nålen på kortet over avlerne",
+      "omrade": "Sådan ser kunderne dig: midt i postnummerområdet, ikke på adressen.",
+      "kommune": "Sådan ser kunderne dig: midt i kommunen, fordi dit postnummer har få adresser.",
+      "adresse": "Nålen står på din adresse. Træk den, hvis den ikke står rigtigt.",
+      "start": "Nålen står midt i postnummerområdet. Træk den derhen, hvor kunderne skal komme.",
+      "ulagret": "Gem Besøg for at se nålen, som kunderne ser den.",
+      "utenPostnummer": "Skriv postnummeret i profilen, så kommer du med på kortet over avlerne.",
+      "profil": "Til profilen",
+      "flyttet": "Nålen er flyttet.",
+      "lasterIkke": "Kortet kunne ikke indlæses."
+    }
+  },
+  "side": {
+    "tittel": "{merke}, {sted}",
+    "tittelYrke": "{merke}, {yrke} i {sted}",
+    "beskrivelse": "{merke} er {navn} i {sted} og sælger gennem {nettsted}."
+  },
+  "topp": {
+    "hoydepunkter": "Højdepunkter",
+    "paSiden": "På siden",
+    "del": "Del",
+    "bestill": "Bestil",
+    "bildeAv": "Billede fra {merke}",
+    "logo": "Logoet for {merke}",
+    "portrett": "{navn} på gården",
+    "stempelDropp": "Drop",
+    "apent": "Åbent",
+    "snart": "Snart",
+    "detSkjer": "Det sker",
+    "besok": "Besøg",
+    "blomstene": "Blomsterne",
+    "seApentDropp": "Se åbent drop",
+    "seDroppene": "Se drops",
+    "taKontakt": "Kontakt",
+    "neste": "Næste: {tittel}, {dato}"
+  },
+  "deler": {
+    "tilbud": "Tilbud",
+    "bilder": "Billeder",
+    "skjer": "Det sker",
+    "dropp": "Drops",
+    "blomstene": "Blomsterne",
+    "sesongen": "Sæsonen",
+    "om": "Om gården",
+    "besok": "Besøg",
+    "kontakt": "Kontakt",
+    "sporsmal": "Spørgsmål",
+    "omtaler": "Anmeldelser"
+  },
+  "tilbud": {
+    "tittel": "Hos {merke}",
+    "under": "{antall, plural, one {Én måde} other {# måder}} at få blomster fra {navn} på.",
+    "apentDropp": "{navn} er åbent",
+    "apner": "Åbner {dato}",
+    "neste": "Næste {dato}",
+    "navn": {
+      "plugger": "Plugplanter",
+      "buketter": "Buketter",
+      "kurs": "Kurser",
+      "selvplukk": "Selvpluk",
+      "marked": "Marked",
+      "aapen_hage": "Åben have",
+      "bryllup": "Bryllup og fest",
+      "gardsbutikk": "Gårdbutik"
+    }
+  },
+  "bilder": {
+    "tittel": "Fra gården",
+    "under": "Billeder fra {merke}, gennem hele sæsonen.",
+    "forrige": "Forrige billeder",
+    "flere": "Flere billeder",
+    "album": "Vis album",
+    "alle": "Alle",
+    "serie": "Billeder fra {merke}",
+    "lukk": "Luk",
+    "forrigeBilde": "Forrige billede",
+    "nesteBilde": "Næste billede"
+  },
+  "skjer": {
+    "tittel": "Det der sker",
+    "under": "Drops, kurser og dage i haven. Det næste står først.",
+    "vis": "Vis",
+    "gruppe": {
+      "alle": "Alt",
+      "dropp": "Drops",
+      "kurs": "Kurser",
+      "besok": "Besøg"
+    },
+    "neste": "Næste",
+    "ingenting": "Intet lagt ud endnu",
+    "omDager": "{dager, plural, =0 {I dag} =1 {I morgen} other {Om # dage}}",
+    "nar": "Hvornår",
+    "hvor": "Hvor",
+    "pris": "Pris",
+    "plasser": "Pladser",
+    "antallPlasser": "{antall, plural, one {# plads} other {# pladser}}",
+    "visAlle": "Vis hele året ({antall})",
+    "visFaerre": "Vis færre",
+    "merke": {
+      "dropp": "Drop",
+      "kurs": "Kursus",
+      "aapen_hage": "Åben have",
+      "selvplukk": "Selvpluk",
+      "marked": "Marked",
+      "annet": "Begivenhed"
+    },
+    "frist": "Sidste dag at bestille {navn}",
+    "tilKl": "Til kl. {tid}",
+    "tilMidnatt": "Til midnat",
+    "apner": "{navn} åbner",
+    "apnerForBestilling": "Åbner for bestilling",
+    "gaTilDroppet": "Gå til droppet",
+    "seDroppet": "Se droppet",
+    "meldPa": "Tilmeld dig",
+    "hverManed": "Hver måned",
+    "til": "til {dato}",
+    "kl": "kl. {fra}–{til}",
+    "klFra": "kl. {fra}"
+  },
+  "dropp": {
+    "tittel": "Drops fra {merke}",
+    "under": "Et drop er et parti planter fra {navn}. Du forudbestiller, og alt, hvad du bestiller i et drop, sendes i samme forsendelse.",
+    "apent": "Åbent for bestilling",
+    "gaTil": "Gå til droppet",
+    "igjen": "{dager, plural, =0 {Sidste dag at bestille} one {# dag tilbage at bestille} other {# dage tilbage at bestille}}",
+    "bestillInnen": "Bestil senest",
+    "sendes": "Sendes",
+    "kommer": "Kommer",
+    "apner": "Åbner {dato}.",
+    "apnerSnart": "Åbner snart.",
+    "seDroppet": "Se droppet",
+    "stripe": "{navn} er åbent"
+  },
+  "blomstene": {
+    "tittel": "Det, der vokser her",
+    "under": "Sorterne {navn} dyrker. Tryk på en blomst for at læse mere om den i plantebiblioteket.",
+    "vis": "Vis",
+    "alle": "Alle",
+    "iDropp": "I et drop nu",
+    "andre": "Andre",
+    "iDroppNa": "I et drop nu",
+    "biblioteket": "Alle sorterne står i <lenke>plantebiblioteket</lenke>, med hvem der ellers dyrker dem."
+  },
+  "sesongen": {
+    "tittel": "Sæsonen i {sted}",
+    "under": "Hvornår blomsterne står i haven hos {navn}. Et koldere sted kommer de lidt senere.",
+    "blomst": "Blomst",
+    "blomstrer": "Blomstrer {perioder}",
+    "forklaring": "Blomstrer"
+  },
+  "om": {
+    "tittel": "Om gården",
+    "korte": "Kort fortalt",
+    "bonde": "Avler",
+    "sitat": "»{sitat}«"
+  },
+  "besok": {
+    "tittel": "Besøg gården",
+    "under": "Kom inden for åbningstiderne, eller kontakt {navn} og aftal en tid.",
+    "apentNa": "Åbent nu",
+    "stengtNa": "Lukket nu",
+    "aapenTil": "{sted} til kl. {tid}",
+    "apnerNeste": "{sted} åbner {ukedag} {dato} kl. {tid}",
+    "veibeskrivelse": "Rutevejledning",
+    "hvor": "Hvor",
+    "nar": "Hvornår",
+    "sesong": "Sæson",
+    "hverDag": "Hver dag",
+    "heleAret": "Hele året",
+    "kl": "kl. {fra}–{til}",
+    "skrivTil": "Skriv til <lenke>{epost}</lenke>.",
+    "ukedager": {
+      "0": "mandage",
+      "1": "tirsdage",
+      "2": "onsdage",
+      "3": "torsdage",
+      "4": "fredage",
+      "5": "lørdage",
+      "6": "søndage"
+    }
+  },
+  "kontakt": {
+    "tittel": "Kontakt",
+    "ingress": "Har du et spørgsmål? Skriv til {navn}.",
+    "svartid": {
+      "dag": "Svarer som regel inden for en dag",
+      "to": "Svarer som regel inden for to dage",
+      "uke": "Svarer som regel inden for en uge"
+    },
+    "svarer": {
+      "dag": "{navn} svarer som regel inden for en dag. Du får en e-mail til <b>{epost}</b> med et link til svaret.",
+      "to": "{navn} svarer som regel inden for to dage. Du får en e-mail til <b>{epost}</b> med et link til svaret.",
+      "uke": "{navn} svarer som regel inden for en uge. Du får en e-mail til <b>{epost}</b> med et link til svaret."
+    },
+    "takk": "Tak. Beskeden er sendt.",
+    "emne": "Hvad drejer det sig om?",
+    "navn": "Dit navn",
+    "epost": "Din e-mailadresse",
+    "melding": "Beskeden",
+    "sender": "Sender …",
+    "send": "Send til {navn}",
+    "gaarTil": "Beskeden går til {navn}. Svaret kommer i en e-mail med et link til samtalen. Svar på selve e-mailen kommer ikke frem.",
+    "forMange": "Du har sendt mange beskeder på kort tid. Prøv igen om en time.",
+    "feilInnhold": "Noget i beskeden er ikke rigtigt. Se det igennem, og prøv igen.",
+    "feilNa": "Beskeden blev ikke sendt. Prøv igen om lidt."
+  },
+  "sporsmal": {
+    "tittel": "Spørgsmål og svar",
+    "under": "Om at handle hos {merke}.",
+    "dropp": {
+      "sp": "Hvordan får jeg planter fra {merke}?",
+      "svar": "Du forudbestiller i et drop, og alt, hvad du bestiller i samme drop, sendes i én forsendelse. Hvor det sendes hen, og hvad fragten koster, står på hvert drop."
+    },
+    "sendes": {
+      "sp": "Hvornår kommer plugplanterne fra {navn}?",
+      "svar": "De sendes {sendes}.",
+      "svarFrist": "De sendes {sendes}. Du kan bestille til og med {frist}."
+    },
+    "besok": {
+      "sp": "Hvornår kan jeg komme på besøg?",
+      "sted": "{sted}: {dager} {tid}, {sesong}."
+    },
+    "kurs": {
+      "sp": "Hvornår er det næste kursus hos {merke}?",
+      "svar": "Det næste er {kurs}. Alle står under »Det der sker«."
+    },
+    "selger": {
+      "sp": "Hvem er sælgeren, når jeg bestiller?",
+      "svar": "Du handler hos {merke}, ikke hos Blomsterkollektivet. {navn} pakker og sender og står til ansvar for bestillingen. Oplysningerne om sælgeren står nederst på siden."
+    },
+    "plugg": {
+      "sp": "Hvad er en plugplante?",
+      "svar": "En ung plante med sin egen rodklump, drevet frem i bakke. Den blomstrer tidligere, end hvis du sår selv, og du får sorter, der ikke findes som frø."
+    }
+  },
+  "folg": {
+    "tittel": "Del siden",
+    "tekst": "Kender du nogen, der dyrker blomster? Send dem herhen.",
+    "qr": "QR-kode til siden for {merke}",
+    "delEllerKopier": "Del eller kopiér",
+    "lastNedQr": "Hent QR-kode"
+  },
+  "selger": {
+    "tittel": "Sælger",
+    "foretak": "Virksomhed",
+    "orgnr": "Org.nr.",
+    "sted": "Sted",
+    "epost": "E-mail"
+  },
+  "deling": {
+    "tittel": "Del {merke}",
+    "lukk": "Luk",
+    "kopier": "Kopiér",
+    "kopiert": "Kopieret",
+    "marker": "Markér og kopiér",
+    "delVia": "Del …",
+    "lastNedQr": "Hent QR-kode",
+    "tips": "Linket er kort nok til Instagram-profilen, og QR-koden kan stå på bordet, når du sælger på markedet.",
+    "apentDropp": "Åbent drop: {navn}"
+  },
+  "bunn": {
+    "laget": "Siden og butikken er en del af <nettsted>Blomsterkollektivet</nettsted>, hvor blomsteravlere sælger direkte. <lenke>Lav din egen side</lenke>"
+  },
+  "omtaler": {
+    "tittel": "Hvad kunderne siger",
+    "under": "Om planterne, kurserne og {navn}. Kun kunder, der har betalt for noget hos {merke}, får et link til at skrive en anmeldelse. {navn} kan svare, men ikke skjule dem.",
+    "snitt": "{snitt} ud af 5 stjerner",
+    "antall": "{antall, plural, one {# anmeldelse} other {# anmeldelser}}",
+    "fordeling": "Fordelingen af stjerner",
+    "fordelingRad": "{antall} med {stjerner} stjerner",
+    "filter": "Vis anmeldelser om",
+    "alle": "Alle",
+    "sort": "Sorter",
+    "kurs": "Kurser",
+    "hendelse": "Arrangementer",
+    "merke": {
+      "bonde": "{navn}",
+      "bondeAspekter": "{navn}: {aspekter}",
+      "kurs": "Kursus: {navn}",
+      "hendelse": "Arrangement: {navn}"
+    },
+    "aspekt": {
+      "pakking": "pakning",
+      "levering": "levering",
+      "svar": "svar"
+    },
+    "stjerner": "{antall} ud af 5 stjerner",
+    "bildeAlt": "Billede {nr} fra {navn}",
+    "svar": "Svar fra {navn}",
+    "flere": "Vis flere anmeldelser",
+    "kilde": {
+      "ordre": "Købte i droppet {navn}",
+      "pamelding": "Var på {navn}"
+    },
+    "ingen": "Ingen har skrevet en anmeldelse endnu. Kunder, der har betalt for noget hos {merke}, får et link på e-mail."
+  }
+}

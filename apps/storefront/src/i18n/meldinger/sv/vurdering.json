@@ -1,0 +1,146 @@
+{
+  "meta": "Betygsätt ditt köp",
+  "fantIkke": {
+    "tittel": "Hittade inte länken",
+    "tekst": "Länken stämmer inte. Använd länken i mejlet från oss. Den fungerar bara för köpet mejlet gäller."
+  },
+  "utlopt": "Länken är för gammal. Den kan användas i 60 dagar efter att mejlet kom.",
+  "lest": "Tiden för att ändra har gått ut. Så här står det du skickade.",
+  "pakke": {
+    "tittel": "Kom pluggarna fram i fint skick?",
+    "ingress": "Paketet från dropen {dropp} skickades för några dagar sedan. Hur var förpackningen, och hur såg pluggarna ut när du öppnade lådan?",
+    "neste": "När sorterna blommar frågar vi hur de blev."
+  },
+  "blomstring": {
+    "tittel": "Hur blev sorterna?",
+    "ingress": "Nu borde sorterna du köpte i dropen {dropp} stå i blom. Berätta hur var och en blev. Planterades någon inte ut kan du hoppa över den."
+  },
+  "ekte": "Bara kunder som har betalat får en länk hit, och den fungerar bara för ditt köp. Därför står det <b>”{kilde}”</b> vid ditt omdöme.",
+  "kilde": {
+    "ordre": "Köpte i dropen {navn}",
+    "pamelding": "Var på {navn}"
+  },
+  "navnlinje": "Dina omdömen visas med förnamn och ort: <b>{navn}</b>. Efternamn och mejladress visar vi aldrig.",
+  "endreNavn": "Ändra",
+  "fornavn": "Förnamn",
+  "sted": "Ort",
+  "bruk": "Använd",
+  "lapp": {
+    "bonde": "Odlaren",
+    "sort": "Sort",
+    "kurs": "Kurs",
+    "hendelse": "Evenemang"
+  },
+  "blomstrer": "Blommar {fra}–{til}",
+  "hopp": "Hoppa över",
+  "taMed": "Ta med ändå",
+  "hoppet": "Du hoppar över den här sorten. Den kommer inte med.",
+  "sporsmal": {
+    "bonde": "Hur var det att handla hos {navn}?",
+    "sort": "Hur nöjd är du med sorten?",
+    "kurs": "Hur nöjd är du med kursen?",
+    "hendelse": "Hur nöjd är du?"
+  },
+  "plass": {
+    "bonde": "Hur var förpackningen, och kom paketet när det skulle?",
+    "sort": "Hur växte den? Hur hög blev den, och hur länge blommade den?",
+    "kurs": "Vad lärde du dig, och hur var det?",
+    "hendelse": "Hur var det?"
+  },
+  "ord": {
+    "1": "Dåligt",
+    "2": "Inte så bra",
+    "3": "Okej",
+    "4": "Bra",
+    "5": "Mycket bra"
+  },
+  "stjerneValg": "{antall} av 5, {ord}",
+  "stjerner": "{antall} av 5 stjärnor",
+  "velgStjerner": "Välj 1 till 5 stjärnor.",
+  "aspekter": {
+    "tittel": "Vad gäller det?",
+    "hjelp": "Välj det som passar. Det står vid omdömet.",
+    "pakking": "Förpackning",
+    "levering": "Leverans",
+    "svar": "Svar"
+  },
+  "syn": {
+    "tittel": "Vem ska se det?",
+    "side": "Dela på sidan",
+    "sideHjelp": "Ett omdöme alla kan läsa",
+    "bonde": "Bara till odlaren",
+    "bondeHjelp": "Bara {navn} ser det",
+    "begge": "Båda",
+    "beggeHjelp": "Ett omdöme, och ett eget meddelande till {navn}"
+  },
+  "omtale": "Ditt omdöme",
+  "omtaleHjelp": "Visas på sidan",
+  "privat": "Meddelande till {navn}",
+  "privatHjelp": "Bara odlaren ser det",
+  "privatPlass": "Något du vill att {navn} ska veta, men som inte behöver stå på sidan.",
+  "bilder": {
+    "knapp": "Lägg till bilder",
+    "hjelp": "Valfritt, upp till 6.",
+    "offentlig": "Bilderna visas med omdömet, på odlarens sida och vid sorten. När du lägger till dem ger du oss lov att visa dem där.",
+    "privat": "Bilderna går bara till {navn}.",
+    "liste": "Bilderna du har lagt till",
+    "fjern": "Ta bort bild {nr}",
+    "laster": "Laddar upp …",
+    "feilType": "Använd en bild i JPEG, PNG eller WebP.",
+    "forStort": "Bilden är större än 8 MB.",
+    "mislyktes": "Bilden laddades inte upp. Försök igen."
+  },
+  "slikVises": "Så visas omdömet på sidan",
+  "tomTekst": "Din text kommer här.",
+  "bareBondenSer": "Bara {navn} ser det här. Det visas inte på sidan.",
+  "fram": {
+    "lapp": "Sorterna",
+    "tittel": "Kom de fram i fint skick?",
+    "hjelp": "Svaret går bara till {navn}, så att odlaren kan packa bättre nästa gång. Hur sorterna blev frågar vi när de blommar.",
+    "fin": "Ja, fin",
+    "medtatt": "Lite medfaren",
+    "nei": "Nej",
+    "galt": "Vad var fel?",
+    "valgfritt": "Valfritt",
+    "galtPlass": "Till exempel: knäckt topp, torr jord"
+  },
+  "send": "Skicka",
+  "lagre": "Spara ändringarna",
+  "sender": "Skickar …",
+  "endreFrist": "Du kan ändra det du skickar i 14 dagar.",
+  "feil": {
+    "mangler1": "Välj stjärnor för {navn}.",
+    "mangler": "Välj stjärnor för {antall} av korten.",
+    "alleHoppet": "Du har hoppat över alla sorter. Ta med minst en, eller stäng sidan.",
+    "manglerNavn": "Skriv ditt förnamn.",
+    "venter": "Vänta tills bilderna är uppladdade.",
+    "gikkIkke": "Något gick fel. Försök igen om en stund.",
+    "ikkeInnlogget": "Du är inte inloggad längre. Logga in och försök igen."
+  },
+  "kvitt": {
+    "tittel": "Tack, {navn}",
+    "ute": "{antall, plural, one {Ditt omdöme är} other {Dina # omdömen är}} ute på sidan till {merke}, med namnet {navn}.",
+    "bareBonden": "Det du skrev gick bara till {navn}. Inget har lagts ut på sidan.",
+    "offentligTittel": "Ute på sidan till {merke} nu",
+    "offentligHjelp": "Alla kan läsa det här. {navn} kan svara under, men kan inte dölja eller ändra det du skrev.",
+    "privatTittel": "Bara {navn} ser det här",
+    "privatHjelp": "Det visas inte på sidan. Svarar {navn} får du svaret via mejl. Odlaren ser inte din adress.",
+    "ingenTekst": "Ingen text, bara stjärnorna.",
+    "antallBilder": "{antall, plural, one {# bild} other {# bilder}}",
+    "framTittel": "Kom sorterna fram i fint skick?",
+    "hoppetOver": "Hoppade över: {navn}.",
+    "regel": "<b>Ändra:</b> Det kan du göra fram till {frist}, med länken i mejlet. Efter det står det som det är.",
+    "endre": "Ändra",
+    "tilSiden": "Till sidan för {merke}",
+    "fjernet": "Borttaget av Blomsterkollektivet eftersom det bryter mot reglerna för omdömen: {grunn}",
+    "svarFra": "Svar från {navn}"
+  },
+  "av": {
+    "meta": "Avregistrera mejlen om omdömen",
+    "tittel": "Avregistrera mejlen om omdömen",
+    "tekst": "Du får inga fler mejl som ber dig betygsätta ett köp. Det gäller mejladressen köpet gjordes med, för alla köp.",
+    "knapp": "Avregistrera",
+    "ferdig": "Du är avregistrerad. Du får inga fler sådana mejl.",
+    "fantIkke": "Länken stämmer inte. Använd länken i mejlet från oss."
+  }
+}

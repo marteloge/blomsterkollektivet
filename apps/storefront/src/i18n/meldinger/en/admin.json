@@ -1,0 +1,1690 @@
+{
+  "folgere": {
+    "antall": "{antall, plural, =0 {No one follows you yet} one {# person follows you} other {# people follow you}}",
+    "forklaring": "They get an email when you open a drop. You see the number, not the addresses.",
+    "fikkBeskjed": "{antall, plural, =0 {No one was notified} one {# was notified} other {# were notified}}"
+  },
+  "meta": {
+    "oversikt": "Overview",
+    "profil": "Profile",
+    "sorter": "Varieties",
+    "nyttDropp": "Apply for a new drop",
+    "dropp": "Your drop",
+    "siden": "Your page",
+    "innebygd": "Embed",
+    "droppene": "Your drops",
+    "innboks": "Inbox"
+  },
+  "oppdrag": {
+    "tittel": "Requests",
+    "ingress": "Customers can ask for something to be made and choose who gets the request. What you tick here decides which requests you match.",
+    "pa": "Accept requests",
+    "paHjelp": "When off, you're not in the list customers choose from.",
+    "anledninger": "Occasions you take",
+    "produkter": "What you make",
+    "henting": "Customers can collect from me",
+    "radius": "How far you deliver (km)",
+    "radiusHjelp": "As the crow flies from your postcode. 0 means you don't deliver.",
+    "post": "Do you send by post?",
+    "postValg": {
+      "nei": "No",
+      "plugger": "Only plug plants",
+      "ja": "Yes"
+    },
+    "sproyter": "Do you spray?",
+    "sproyterValg": {
+      "nei": "No, never",
+      "delvis": "Sometimes",
+      "ja": "Yes"
+    },
+    "sproyterHjelp": "Only “No, never” gives the “Unsprayed” badge.",
+    "farger": "Your colours",
+    "fargerTekst": "Taken from the varieties on your page: {farger}.",
+    "ingenFarger": "Add varieties to your page, and customers will see the colours you grow.",
+    "svartid": "Response time",
+    "svartidTekst": "{svartid}. Change it under “Contact” on your page.",
+    "lagre": "Save",
+    "lagret": "Saved."
+  },
+  "hode": {
+    "oversikt": "Overview",
+    "merke": "Admin",
+    "sider": "Admin",
+    "dropp": "Drops",
+    "sorter": "Varieties",
+    "profil": "Profile",
+    "ut": "Leave admin",
+    "tilButikken": "To the shop",
+    "minSide": "My account",
+    "meny": "Menu",
+    "siden": "Your page",
+    "abonnement": "Subscription",
+    "innebygd": "Embed",
+    "pameldinger": "Sign-ups",
+    "api": "API keys",
+    "vurderinger": "Reviews",
+    "innboks": "Inbox",
+    "uleste": "{antall, plural, one {# conversation with new messages} other {# conversations with new messages}}"
+  },
+  "enheter": {
+    "plugger": "{antall, plural, one {# plug} other {# plugs}}",
+    "sorter": "{antall, plural, one {# variety} other {# varieties}}"
+  },
+  "droppstatus": {
+    "planlagt": "Planned",
+    "kommer": "Announced",
+    "apent": "Open",
+    "pakkes": "Packing",
+    "sendt": "Shipped"
+  },
+  "soknadsstatus": {
+    "soknad": "Awaiting reply",
+    "avvist": "Not approved",
+    "utkast": "Draft",
+    "til_godkjenning": "Sent for approval",
+    "lagt_ut": "Published",
+    "rettes": "To be corrected",
+    "trukket": "Withdrawn"
+  },
+  "dropp": {
+    "endre": {
+      "endre": "Edit the drop",
+      "ingress": "The drop is published. You can change the text, the photo and the order deadline, add varieties and change the quantities. What customers have already ordered stays as it is.",
+      "status": "Orders",
+      "statusKommer": "The drop is announced but can't be ordered yet. You open it from admin.",
+      "statusApent": "The drop is open for orders.",
+      "statusApentTil": "The drop is open for orders until {dato}.",
+      "statusAvsluttet": "The sale has ended, and the drop can no longer be changed.",
+      "navnHjelp": "The address of the drop doesn't change.",
+      "fristHjelp": "The order deadline can only be moved later.",
+      "sorterTekst": "The quantity is all the plugs you have of the variety, including those already ordered. You can't go below what has been ordered. Set the quantity equal to the ordered amount and the variety is sold out. The price can only be changed while the drop is closed, and not when someone has the variety on their tray or has ordered it.",
+      "bestilt": "Ordered",
+      "bestiltAv": "{antall} ordered",
+      "utsolgt": "Sold out ({antall} ordered)",
+      "prisLastApent": "The price is fixed while the drop is open.",
+      "prisLastBrett": "The price is fixed, because someone has the variety on their tray or has ordered it.",
+      "ny": "New in the drop",
+      "leggTil": "Add varieties",
+      "leggTilHjelp": "The variety must be approved in the plant library, and you need at least {enhet, plural, one {# plug} other {# plugs}} of it.",
+      "maaGodkjennes": "{navn} is awaiting approval in the plant library and can't be added until it is approved.",
+      "fast": "What stays fixed",
+      "fastTekst": "Shipping, the sales unit, delivery, the discount and the bundles stay fixed once the drop is published. Customers have counted on them.",
+      "frakt": "Shipping",
+      "enhet": "Sales unit",
+      "levering": "Delivery",
+      "rabatt": "Discount",
+      "rabattrinn": "{prosent} % from {fra} plugs",
+      "pakker": "Bundles",
+      "ingen": "None",
+      "kr": "NOK {belop}",
+      "lagre": "Save the changes",
+      "ingenEndringer": "You haven't changed anything.",
+      "seIButikken": "See the drop in the shop"
+    },
+    "avslutt": {
+      "knapp": "End the sale now",
+      "sporsmal": "End the sale now?",
+      "tekst": "No one can order from the drop after this, even though the order deadline hasn't passed. Orders already placed stand. You can't open the drop again yourself.",
+      "ja": "Yes, end the sale",
+      "avbryt": "Cancel"
+    },
+    "trekk": {
+      "knapp": "Withdraw the application",
+      "sporsmal": "Withdraw the application?",
+      "tekst": "The application stays as withdrawn, and Blomsterkollektivet won't reply to it. If you still want the drop, you can apply again.",
+      "ja": "Yes, withdraw the application",
+      "avbryt": "Cancel",
+      "trukket": "You withdrew the application. If you still want the drop, you can apply again.",
+      "sokPaNytt": "Apply for a new drop"
+    },
+    "rett": {
+      "tittel": "Correct the application",
+      "tekst": "Blomsterkollektivet asks you to correct the application. Correct what they ask for and send it again. It will then await a reply again.",
+      "send": "Send the corrected application",
+      "rettet": "You corrected the application on {dato}."
+    }
+  },
+  "forslagsstatus": {
+    "foreslatt": "Awaiting approval",
+    "godkjent": "Approved",
+    "avvist": "Not approved",
+    "rettes": "To be corrected"
+  },
+  "fargegrupper": {
+    "hvit": "White",
+    "gul": "Yellow",
+    "oransje": "Orange",
+    "rosa": "Pink",
+    "rod": "Red",
+    "lilla": "Purple",
+    "bla": "Blue",
+    "gronn": "Green",
+    "brun": "Brown",
+    "svart": "Black"
+  },
+  "levetid": {
+    "ettarig": "Annual",
+    "toarig": "Biennial",
+    "flerarig": "Perennial"
+  },
+  "bruk": {
+    "snittblomst": "Cut flower",
+    "torkeblomst": "Dried flower",
+    "bed": "Bedding",
+    "krukke": "Container",
+    "pollinator": "For pollinators",
+    "spiselig": "Edible"
+  },
+  "lys": {
+    "sol": "Sun",
+    "halvskygge": "Partial shade",
+    "skygge": "Shade"
+  },
+  "oversikt": {
+    "hei": "Hi, {navn}",
+    "niva": "Plan: {niva}",
+    "offentligSide": "See your page",
+    "sokOmNytt": "Apply for a new drop",
+    "gjorNa": {
+      "tittel": "To do",
+      "aPakke": "{antall, plural, one {# order to pack} other {# orders to pack}}",
+      "aSende": "{antall, plural, one {# order to ship} other {# orders to ship}}",
+      "foresporsler": "{antall, plural, one {# new request} other {# new requests}}",
+      "vurderinger": "{antall, plural, one {# unread review} other {# unread reviews}}",
+      "soknader": "{antall, plural, one {# application to correct} other {# applications to correct}}",
+      "profil": "Your profile is missing {deler}.",
+      "alleGjort": "All done. Nothing is waiting for you right now.",
+      "samtaler": "{antall, plural, one {# conversation with new messages} other {# conversations with new messages}}"
+    },
+    "tall": {
+      "tittel": "The numbers",
+      "solgtIAr": "Sold this year",
+      "siste30": "Last 30 days",
+      "bestillingerIAr": "Orders this year",
+      "folgere": "Followers",
+      "opp": "{prosent} more than the 30 days before",
+      "ned": "{prosent} less than the 30 days before",
+      "likt": "The same as the 30 days before",
+      "ingenFor": "No sales the 30 days before",
+      "plugger": "{antall, plural, one {# plug} other {# plugs}}",
+      "bestillinger": "{antall, plural, one {# order} other {# orders}}",
+      "folgerForklaring": "Get an email when you open a drop"
+    },
+    "ute": {
+      "tittel": "Out now",
+      "frist": "Order deadline {dato} · {dager, plural, =0 {last day} one {# day left} other {# days left}}",
+      "fristUte": "The deadline has passed",
+      "sendes": "Ships {nar}",
+      "solgt": "{solgt} of {totalt} sold",
+      "igjen": "{antall, plural, one {# plug left} other {# plugs left}}",
+      "salg": "{ordre, plural, one {# order} other {# orders}} · {sum}",
+      "farrest": "Fewest left",
+      "utsolgt": "Sold out",
+      "nestenUte": "Under 10%",
+      "sortIgjen": "{igjen} of {totalt}",
+      "bestillinger": "Orders",
+      "iButikken": "See in the shop",
+      "tomt": "You have no drops out right now. Once a drop is published, you'll see its sales here."
+    },
+    "salg": {
+      "tittel": "Sales per month",
+      "maned": "Month",
+      "sum": "Sales",
+      "ordre": "Orders",
+      "tomt": "Your sales will show here month by month once you've sold in a drop."
+    },
+    "kommende": {
+      "tittel": "Coming up",
+      "pameldte": "{pameldte} of {plasser} signed up",
+      "pameldteUten": "{pameldte} signed up",
+      "alle": "See sign-ups",
+      "tomt": "You have no upcoming events.",
+      "leggInn": "Add an event on your page"
+    },
+    "henvendelser": {
+      "tittel": "Messages",
+      "vurderinger": "Reviews",
+      "ny": "New",
+      "alleVurderinger": "All reviews",
+      "ingenVurderinger": "No reviews yet. Customers can write one once they've received their flowers.",
+      "snitt": "{snitt} of 5 on average from {antall, plural, one {# review} other {# reviews}}",
+      "stjerner": "{antall} of 5 stars",
+      "innboks": "Inbox",
+      "alleMeldinger": "To the inbox",
+      "ingenMeldinger": "No conversations yet. They arrive when customers write to you."
+    }
+  },
+  "droppene": {
+    "endreProfilen": "Edit profile",
+    "profilenMangler": "Your profile is missing {deler}.",
+    "mangel": {
+      "bilde": "a photo",
+      "omtale": "a text about you",
+      "firmanavn": "the business name",
+      "orgnr": "the organisation number",
+      "epost": "an email customers can write to"
+    },
+    "sokOmNytt": "Apply for a new drop",
+    "droppeneDine": "Your drops",
+    "ingenDropp": "You have no drops yet. A drop shows up here once it is published in the shop.",
+    "fristOgSendes": "Order deadline {dato} · Ships {nar}",
+    "sendes": "Ships {nar}",
+    "seIButikken": "See the drop in the shop",
+    "apne": "Open for orders",
+    "steng": "Close for orders",
+    "soknaderOgUtkast": "Applications and drafts",
+    "ingenSoknader": "You have no applications or drafts.",
+    "fortsett": "Continue setup",
+    "apneSoknad": "Open",
+    "neste": {
+      "soknad": "The application is awaiting a reply from Blomsterkollektivet.",
+      "avvist": "The application was not approved. Open it to read the reply.",
+      "utkast": "The application is approved. Set up the drop and send it for approval.",
+      "til_godkjenning": "The drop has been sent for approval.",
+      "lagt_ut": "",
+      "rettes": "Blomsterkollektivet asks you to correct the application. Open it to read the message.",
+      "trukket": "You withdrew the application."
+    }
+  },
+  "profil": {
+    "tittel": "Your profile",
+    "ingress": "This is what customers see about you on your page and with your drops.",
+    "seSiden": "See your page in the shop"
+  },
+  "nyttDropp": {
+    "tittel": "Apply for a new drop",
+    "ingress": "Briefly describe what the drop will be. Once the application is approved, you set up the drop yourself."
+  },
+  "soknad": {
+    "soknaden": "The application",
+    "venter": "The application is awaiting a reply from Blomsterkollektivet.",
+    "ikkeGodkjent": "The application was not approved.",
+    "beskjed": "Message from Blomsterkollektivet",
+    "sendtTittel": "Sent for approval",
+    "sendtTekst": "The drop has been sent for approval and cannot be changed while it is there.",
+    "sorterVenter": "Some of the varieties are awaiting approval in the plant library. The drop cannot be published until they are approved.",
+    "sortAvvist": "At least one of the varieties is not approved in the plant library. Withdraw the drop and remove it, or the drop cannot be published.",
+    "forhandsvisning": "See preview",
+    "trekkTilbake": "Withdraw and edit",
+    "lagtUtTittel": "Published",
+    "lagtUtTekst": "The drop is published. You open it for orders from admin.",
+    "tilDroppet": "Go to the drop",
+    "tilbakeTilAdmin": "Back to admin",
+    "sortene": "Varieties",
+    "fakta": {
+      "navn": "Name",
+      "sendes": "Ships",
+      "pris": "Price",
+      "sending": "Shipping",
+      "pakking": "Packing",
+      "mer": "More about the drop"
+    }
+  },
+  "felter": {
+    "portrett": "Flower of {navn}",
+    "taBortHva": "Remove {hva}",
+    "taBort": "Remove",
+    "venter": "Awaiting approval",
+    "avvist": "Not approved. Remove it."
+  },
+  "bilde": {
+    "bytt": "Change photo",
+    "velg": "Choose a photo",
+    "hjelp": "Jpeg, png or webp, max 8 MB.",
+    "laster": "Uploading the photo.",
+    "fjern": "Remove photo",
+    "ikkeInnlogget": "You are no longer logged in. Log in and try again.",
+    "ingenFil": "No photo found in the upload.",
+    "feilType": "The photo must be jpeg, png or webp.",
+    "forStort": "The photo can be at most 8 MB.",
+    "mislyktes": "The photo was not uploaded. Try again."
+  },
+  "ulagret": "You have unsaved changes.",
+  "handling": {
+    "ikkeInnlogget": "You are no longer logged in. Log in and try again.",
+    "gikkIkke": "That didn't work right now. What you filled in is still here. Try again in a moment.",
+    "navnOgSendes": "Fill in the name of the drop and when it ships.",
+    "prisSendingPakking": "Tell us about the price, shipping and packing.",
+    "minstEnSort": "Choose at least one variety, or write what the drop will contain.",
+    "ukjentStatus": "Unknown status.",
+    "apnet": "The drop is open for orders.",
+    "stengt": "The drop is closed for orders.",
+    "utkastLagret": "The draft is saved.",
+    "navnOgSted": "Write your name and where you are based.",
+    "profilLagret": "The profile is saved.",
+    "avsluttet": "The sale has ended.",
+    "droppLagret": "The changes are saved.",
+    "forslagTrukket": "The suggestion has been withdrawn."
+  },
+  "oppsummering": {
+    "navn": "Name",
+    "tekst": "Text",
+    "sendes": "Ships",
+    "frist": "Order deadline",
+    "ikkeSatt": "Not set",
+    "selgesI": "Sold in",
+    "enhet": "{antall, plural, one {# plug} other {# plugs}} of the same variety",
+    "frakt": "Shipping",
+    "merkelapper": "Tags",
+    "levering": "Delivery",
+    "rabatt": "Discount",
+    "rabattrinn": "{prosent}% from {fra} plugs",
+    "sorter": "Varieties",
+    "ingenSorter": "No varieties.",
+    "vare": "{navn}: {antall, plural, one {# plug} other {# plugs}}, {pris} per plug",
+    "iRabatten": ", included in the discount",
+    "venter": "Awaiting approval",
+    "ikkeGodkjent": "Not approved",
+    "pakker": "Bundles",
+    "pakke": "{navn}, {pris}:",
+    "pakkedel": "{antall} {navn}"
+  },
+  "oppsett": {
+    "omDroppet": "About the drop",
+    "navn": "Name of the drop",
+    "ingress": "Short text about the drop",
+    "ingressHjelp": "One or two sentences shown under the name.",
+    "sendes": "Ships",
+    "sendesHjelp": "In words, for example April 2027.",
+    "frist": "Order deadline",
+    "fristHjelp": "The last day customers can order.",
+    "enhet": "Sales unit",
+    "enhetHjelp": "How many plugs of the same variety are sold together. With 3, the customer buys 3, 6 or 9 plugs of a variety.",
+    "frakt": "Shipping in kroner",
+    "fraktHjelp": "Per order, including VAT.",
+    "merkelapper": "Tags",
+    "merkelapperHjelp": "Separate them with commas, for example Annuals, Cut flowers.",
+    "levering": "Delivery",
+    "leveringHjelp": "Separate them with commas, for example Ships within Norway.",
+    "toppbilde": "The header photo",
+    "toppbildeAlt": "The photo at the top of the drop",
+    "speilvend": "Mirror the photo",
+    "sortene": "Varieties",
+    "sorteneIDroppet": "Varieties in the drop",
+    "ingenValgt": "No varieties chosen yet.",
+    "sort": "Variety",
+    "prisPerPlugg": "Price per plug, NOK",
+    "pluggerDuHar": "Plugs you have",
+    "rabatt": "Discount",
+    "prisFor": "Price per plug for {navn}, in kroner",
+    "pluggerAv": "Plugs you have of {navn}",
+    "medIRabattFor": "{navn} is included in the discount",
+    "medIRabatt": "Included in the discount",
+    "sum": "{sorter}, {plugger} in total.",
+    "rabattTekst": "The discount applies to the varieties included in it, based on how many plugs the customer buys.",
+    "fraAntall": "From number of plugs",
+    "prosent": "Percent",
+    "taBort": "Remove",
+    "leggTilRabatt": "Add discount",
+    "pakker": "Ready-made bundles",
+    "pakkenavn": "Name of the bundle",
+    "pakkepris": "Price in kroner",
+    "pakketekst": "Text",
+    "sorterForst": "Add varieties first, then you can put the bundle together.",
+    "pakkeinnhold": "Plugs of each variety. 0 means the variety is not included.",
+    "tilSammen": "{plugger} in total",
+    "taBortPakken": "Remove bundle",
+    "leggTilPakke": "Add bundle",
+    "sorterVenter": "Some of the varieties are awaiting approval in the plant library. You can send the drop for approval, but it cannot be published until they are approved.",
+    "sortAvvist": "At least one of the varieties is not approved in the plant library. Remove it, or the drop cannot be published.",
+    "lagre": "Save draft",
+    "forhandsvisning": "See preview",
+    "send": "Send for approval"
+  },
+  "soknadsskjema": {
+    "navn": "Name of the drop",
+    "sendes": "When does it ship",
+    "sendesHjelp": "In words, for example April 2027.",
+    "sendesPlassholder": "April 2027",
+    "sortene": "Varieties",
+    "sorteneTekst": "Search for the varieties the drop will have. You can change them when you set up the drop.",
+    "sorteneISoknaden": "Varieties in the application",
+    "ingenValgt": "No varieties chosen yet.",
+    "antallHjelp": "Write roughly how many plugs you have of each variety. If you don't know yet, leave the field empty.",
+    "pluggerAv": "Plugs of {navn}",
+    "plugger": "plugs",
+    "sum": "{sorter}.",
+    "sumMedPlugger": "{sorter}, {plugger} in total.",
+    "prisTittel": "Price, shipping and packing",
+    "prisTekst": "Tell us how you plan to do it. You set the exact prices when you set up the drop.",
+    "pris": "Price",
+    "prisHjelp": "What the plugs will cost. For example price per plug, and whether there is a discount for more.",
+    "sending": "Shipping",
+    "sendingHjelp": "How you plan to ship. For example who carries it, where you ship to, and what shipping costs.",
+    "pakking": "Packing",
+    "pakkingHjelp": "How you plan to pack the plugs for shipping.",
+    "mer": "Anything else we should know",
+    "merHjelp": "Optional. If you haven't chosen any varieties, write what the drop will contain.",
+    "minstEnSort": "Choose at least one variety, or write what the drop will contain at the bottom of the form.",
+    "send": "Send application"
+  },
+  "sortvelger": {
+    "sok": "Search the plant library",
+    "sokHjelp": "Write the name of the variety, series or plant.",
+    "sokPlassholder": "For example Banana or scabiosa",
+    "soker": "Searching.",
+    "sokfeil": "Search is not responding right now. Try again in a moment.",
+    "ingenTreff": "No matching varieties found.",
+    "viser": "Showing {vist} of {antall} results. Type more to find the rest.",
+    "treff": "{antall, plural, one {# result} other {# results}}.",
+    "leggTilAlle": "Add all {antall}",
+    "finnerIkke": "Can't find the variety?",
+    "leggDenTil": "Add it",
+    "foreslatt": "Varieties you have suggested"
+  },
+  "sokevalg": {
+    "skrivMer": "Type more to see more."
+  },
+  "sortoversikt": {
+    "tittel": "Varieties",
+    "ingress": "The varieties you have suggested for the plant library. A variety is reviewed before it is shown to others.",
+    "leggTil": "Add a variety",
+    "foreslatt": "Varieties you have suggested",
+    "ingen": "You haven't suggested any varieties. If you can't find a variety in the plant library, you can add it.",
+    "seSorten": "See the variety in the plant library",
+    "rettet": "You corrected the suggestion on {dato}.",
+    "skalRettes": "Blomsterkollektivet asks you to correct the suggestion.",
+    "rett": "Correct the suggestion",
+    "trekk": {
+      "knapp": "Withdraw the suggestion",
+      "sporsmal": "Withdraw the suggestion for {sort}?",
+      "tekst": "The suggestion and the photos you uploaded will be deleted. If you still want the variety, you can suggest it again.",
+      "ja": "Yes, withdraw the suggestion",
+      "avbryt": "Cancel"
+    }
+  },
+  "sortforslag": {
+    "tittel": "Add a variety",
+    "lukk": "Close",
+    "lukkeSporsmal": "Close without sending the suggestion? What you filled in will be lost.",
+    "ingress": "The variety is reviewed before it appears in the plant library. You can use it in your drop right away. Once approved, other growers can use the variety and the photos too.",
+    "planten": "The plant",
+    "art": "Species",
+    "artHjelp": "The species the variety belongs to. Write the common or the Latin name, for example sweet scabious.",
+    "artPlassholder": "Search for the species",
+    "artVenter": "Awaiting approval",
+    "artFinnesIkke": "The species is not in the list",
+    "nyArt": "The new species",
+    "latinskNavn": "Latin name",
+    "norskNavn": "Common name",
+    "norskNavnPlassholder": "Sweet scabious",
+    "levetid": "Life cycle",
+    "velgLevetid": "Choose life cycle",
+    "flereOmArten": "More details about the species",
+    "bruk": "Use",
+    "lys": "Light",
+    "hoydeFra": "Height from, cm",
+    "hoydeTil": "Height to, cm",
+    "planteavstand": "Plant spacing, cm",
+    "blomstrerFra": "Flowers from",
+    "blomstrerTil": "Flowers until",
+    "ikkeValgt": "Not chosen",
+    "herdighet": "Hardiness",
+    "herdighetHjelp": "For perennials, for example H5.",
+    "artOmtale": "Description of the species",
+    "dyrkerad": "Growing advice",
+    "sorten": "The variety",
+    "sortnavn": "Name of the variety",
+    "sortnavnHjelp": "The full name, including the series.",
+    "farge": "The colour in words",
+    "fargePlassholder": "pale yellow",
+    "fargegrupper": "Colour groups",
+    "fargegrupperHjelp": "Choose at least one. Customers filter by them in the plant library.",
+    "flereOmSorten": "More details about the variety",
+    "serie": "Series",
+    "blomstFra": "Flower from, cm",
+    "blomstTil": "Flower to, cm",
+    "hoydeHjelp": "Only fill in the height when the variety grows taller or shorter than the species.",
+    "egenskaper": "Characteristics",
+    "egenskaperHjelp": "Separate them with commas, for example double, scented, pollen-free.",
+    "sortOmtale": "Description of the variety",
+    "bilder": "Photos",
+    "minstEttBilde": "Attach at least one photo of the variety.",
+    "bildeAlt": "Photo {nummer} of the variety",
+    "rettigheter": "Who holds the rights",
+    "eget": "I took the photo myself",
+    "tillatelse": "I have permission to use it",
+    "kilde": "Who gave permission",
+    "kreditering": "The name to credit with the photo",
+    "ki": "The photo was made with AI",
+    "taBortBildet": "Remove photo",
+    "flereBilder": "Add more photos",
+    "velgBilder": "Choose photos",
+    "slipp": "Drop the photos here, or tap to choose. Jpeg, png or webp, max 8 MB.",
+    "lasterBildene": "Uploading the photos.",
+    "filfeil": "{fil}: {feil}",
+    "maksBilder": "You can attach at most {maks} photos.",
+    "send": "Send suggestion",
+    "rettTittel": "Correct the suggestion",
+    "rettIngress": "Correct what Blomsterkollektivet asks for and send the suggestion again. It will then await approval again.",
+    "beskjed": "Message from Blomsterkollektivet",
+    "artenStarFast": "The species can't be changed. If the Latin name is wrong, say so in the text about the variety and we'll correct it.",
+    "rettSend": "Send the corrected suggestion",
+    "avbryt": "Cancel",
+    "feil": {
+      "velgArt": "Choose the species the variety belongs to. If it is not in the list, choose «The species is not in the list».",
+      "fargegruppe": "Choose at least one colour group.",
+      "egenskaper": "Write at most 12 characteristics, each at most 40 characters.",
+      "blomst": "The smallest flower is larger than the largest.",
+      "hoydeSort": "The lowest height of the variety is greater than the highest.",
+      "levetid": "Choose the life cycle of the species.",
+      "hoydeArt": "The lowest height of the species is greater than the highest.",
+      "rettighet": "For each photo, choose whether you took it yourself or have permission to use it."
+    }
+  },
+  "profilskjema": {
+    "slikSerDeg": "How customers see you",
+    "merke": "The name you sell under",
+    "merkeFast": "The name is fixed and cannot be changed.",
+    "navn": "Your name",
+    "navnPlassholder": "Jane Smith",
+    "sted": "Where you are based",
+    "stedPlassholder": "Nærbø in Jæren",
+    "omDeg": "About you",
+    "omDegHjelp": "Shown on your page and with your drops. {antall} of {maks} characters.",
+    "omDegPlassholder": "I grow dahlias and snapdragons on a small farm by the sea, and ship plugs in spring.",
+    "sosiale": "Social media and website",
+    "instagramHjelp": "The username, or paste the address of the profile.",
+    "instagramPlassholder": "@farmname",
+    "facebookHjelp": "Paste the address of the page, or write its name.",
+    "facebookPlassholder": "facebook.com/farmname",
+    "nettside": "Website",
+    "nettsidePlassholder": "farmname.com",
+    "selger": "Seller",
+    "selgerTekst": "Customers buy from you, not from Blomsterkollektivet. That is why the shop shows who the seller is.",
+    "firmanavn": "Business name",
+    "firmanavnHjelp": "As registered in the business register.",
+    "firmanavnPlassholder": "Smith Flowers",
+    "orgnr": "Organisation number",
+    "orgnrPlassholder": "123 456 789",
+    "adresse": "Address",
+    "adressePlassholder": "Farm Road 12",
+    "postnummer": "Postcode",
+    "postnummerPlassholder": "4365",
+    "poststed": "Town",
+    "poststedPlassholder": "Nærbø",
+    "epost": "Email customers can write to",
+    "epostPlassholder": "hello@farmname.com",
+    "telefon": "Phone",
+    "telefonPlassholder": "912 34 567",
+    "lagre": "Save profile",
+    "bildeAlt": "Your photo",
+    "bildeHjelp": "Tap what should be in the middle of the frame, or drag the photo.",
+    "zoom": "Zoom",
+    "sidelengs": "Sideways",
+    "oppOgNed": "Up and down",
+    "slikStarDu": "How you appear with your drops:"
+  },
+  "siden": {
+    "tittel": "Your page",
+    "ingress": "What customers see when they find you. Tap a part to change it.",
+    "kopier": "Copy",
+    "kopiert": "Copied",
+    "markerOgKopier": "Select and copy",
+    "endre": "Change",
+    "ulagret": "Not saved",
+    "tilbake": "Back",
+    "lagre": "Save",
+    "lagrer": "Saving …",
+    "angre": "Undo changes",
+    "angreKort": "Undo",
+    "avbryt": "Cancel",
+    "forhandsvis": "Preview",
+    "redmerk": "Customers see the changes when you save.",
+    "utseende": {
+      "tittel": "Look",
+      "egne": "Your own colours",
+      "tema": {
+        "burgunder": "Burgundy",
+        "rosa": "Pink",
+        "hvit": "White",
+        "beige": "Beige",
+        "skog": "Forest",
+        "hav": "Sea",
+        "solsikke": "Sunflower",
+        "lyng": "Heather"
+      },
+      "skrifter": {
+        "klassisk": "Classic",
+        "myk": "Soft",
+        "lett": "Light",
+        "moderne": "Modern"
+      },
+      "merknad": "Pick a suggestion, and change the colours you like. You see them on the right straight away.",
+      "farger": "Colours",
+      "forslagHjelp": "Suggestions. When you pick one, the colours below are filled in.",
+      "fargeneDine": "Your colours",
+      "endretAvDeg": "Changed by you",
+      "fra": "From {tema}",
+      "velgFarge": "{felt}, pick colour",
+      "fargekode": "{felt}, colour code",
+      "felt": {
+        "bunn": {
+          "navn": "Background",
+          "hjelp": "The whole page, and the text on buttons"
+        },
+        "kort": {
+          "navn": "Cards and fields",
+          "hjelp": "Offers, drops and forms"
+        },
+        "tittel": {
+          "navn": "Headings",
+          "hjelp": "Your name and the headings"
+        },
+        "knapp": {
+          "navn": "Buttons",
+          "hjelp": "Buttons and what customers tap"
+        },
+        "blekk": {
+          "navn": "Text",
+          "hjelp": "Everything else you write"
+        }
+      },
+      "skrift": "Typeface",
+      "skriftHjelp": "The typeface for headings and your name. Other text is the same for everyone.",
+      "standard": "Reset to default",
+      "prolas": "With Pro you can change each colour yourself. Everyone can use the suggestions above.",
+      "lasOpp": "Unlock with Pro",
+      "egenUtenPro": "Without Pro, your own colours show as the nearest suggestion. Pick a suggestion above to save."
+    },
+    "liste": {
+      "tittel": "The parts, in order",
+      "dra": "Drag to move",
+      "mer": "More for {del}",
+      "flyttOpp": "Move up",
+      "flyttNed": "Move down",
+      "se": "See it on the page",
+      "last": "Locked: {grunn}",
+      "handtak": "Move {del}. Use arrow up and arrow down.",
+      "plass": "Position {plass} of {antall}",
+      "alltid": "Always shown",
+      "vis": "Show {del} on the page",
+      "skjult": "Hidden",
+      "vises": "Show",
+      "tilbakestill": "Reset the order",
+      "lasOpp": "Unlock"
+    },
+    "las": {
+      "topp": "Always at the top",
+      "folg": "Always at the bottom, so customers can follow you",
+      "selger": "The seller details must be on the page",
+      "omtaler": "Reviews are always shown, so customers can trust them"
+    },
+    "del": {
+      "utseende": {
+        "navn": "Colours and typeface",
+        "om": "Applies to your whole page."
+      },
+      "topp": {
+        "navn": "The top",
+        "om": "Your name, your picture and the round shortcuts right below."
+      },
+      "tilbud": {
+        "navn": "At {merke}",
+        "om": "What you offer, as a menu. Switch on what you do."
+      },
+      "bilder": {
+        "navn": "From the farm",
+        "om": "Your photos, sorted into albums. The albums become round shortcuts at the top."
+      },
+      "skjer": {
+        "navn": "What's on",
+        "om": "Courses, garden days and markets. Dates for the drops are added by themselves."
+      },
+      "dropp": {
+        "navn": "Drops",
+        "om": "The open drop is shown large. Upcoming and past ones below."
+      },
+      "blomstene": {
+        "navn": "What grows here",
+        "om": "The varieties you grow, from the plant library."
+      },
+      "sesongen": {
+        "navn": "The season",
+        "om": "When the flowers bloom in your garden."
+      },
+      "om": {
+        "navn": "About the farm",
+        "om": "Your own words, two photos and the key facts."
+      },
+      "besok": {
+        "navn": "Visit the farm",
+        "om": "When and where customers can come."
+      },
+      "omtaler": {
+        "navn": "What customers say",
+        "om": "Reviews from people who have bought from you or been to something you ran."
+      },
+      "kontakt": {
+        "navn": "Get in touch",
+        "om": "A form customers fill in. The reply goes to your e-mail."
+      },
+      "sporsmal": {
+        "navn": "Questions and answers",
+        "om": "Some answers are made by the page. You can add your own."
+      },
+      "folg": {
+        "navn": "Follow and share",
+        "om": "The link to your page and the QR code."
+      },
+      "selger": {
+        "navn": "Seller",
+        "om": "Your business, as shown at the bottom of the page."
+      }
+    },
+    "status": {
+      "topp": "Picture, intro and {antall, plural, one {# shortcut} other {# shortcuts}}",
+      "tilbud": "{antall, plural, one {# offer} other {# offers}}",
+      "bilder": "{antall, plural, one {# photo} other {# photos}} in {album, plural, one {# album} other {# albums}}",
+      "skjer": "{antall, plural, one {# event} other {# events}}, next {dato}",
+      "skjerIngen": "No events yet",
+      "dropp": "Filled in from your drops",
+      "blomstene": "{antall, plural, one {# variety} other {# varieties}}",
+      "sesongen": "{antall, plural, one {# genus} other {# genera}}, blooming {fra}–{til}",
+      "sesongenIngen": "No months chosen",
+      "sitat": "quote",
+      "tekst": "text",
+      "fakta": "{antall, plural, one {# fact} other {# facts}}",
+      "besok": "{antall, plural, one {# place} other {# places}}, {adresse, select, omrade {showing only the area} other {showing the full address}}",
+      "kontakt": "Form, {antall, plural, one {# topic} other {# topics}}",
+      "telefon": "phone",
+      "epost": "e-mail",
+      "sporsmal": "Some made by the page, {antall} of your own",
+      "omtaler": "Shown when the first review arrives",
+      "folg": "The link and the QR code",
+      "selger": "Filled in under Profile",
+      "skjult": "Hidden. {status}",
+      "tom": "Empty: not shown until you fill it in",
+      "pro": "With Pro. Not shown on your page now"
+    },
+    "beskjed": {
+      "angret": "Undone. It's live on your page now.",
+      "vist": "{del} is back on the page. It's live now.",
+      "skjult": "{del} is hidden. It's live on your page now.",
+      "flyttet": "{del} moved to position {plass} of {antall}. It's live on your page now.",
+      "alleredeStandard": "The order is already as it was from the start.",
+      "tilbakestilt": "The order is reset. It's live on your page now.",
+      "lagret": "Saved. It's live on your page now.",
+      "forkastet": "Your changes are removed."
+    },
+    "forkast": {
+      "tittel": "Discard changes?",
+      "tekst": "What you changed in {del} is not saved. Customers don't see it.",
+      "ja": "Discard"
+    },
+    "forklaring": {
+      "tittel": "How it works.",
+      "tekst": "Switches and order go live straight away. What you write in a part shows on the right straight away, but customers only see it when you press «Save»."
+    },
+    "felt": {
+      "tegn": "{antall} of {maks} characters"
+    },
+    "bryter": {
+      "pa": "On",
+      "av": "Off"
+    },
+    "bilde": {
+      "nummer": "Photo {nummer}",
+      "laster": "Uploading …",
+      "lastOpp": "Upload",
+      "midten": "Centre: {x} %, {y} %",
+      "ingen": "No photo chosen.",
+      "bytt": "Change photo",
+      "velg": "Choose photo",
+      "fjern": "Remove photo",
+      "hjelp": "Tap the photo where the centre should be. The arrow keys move it.",
+      "velgEtt": "Choose one of your photos"
+    },
+    "forhand": {
+      "tilbake": "Back",
+      "tittel": "How customers see the page",
+      "medEndringer": "With changes that aren't saved",
+      "somUte": "As it is live now",
+      "visSom": "Show as",
+      "datamaskin": "Computer",
+      "mobil": "Mobile",
+      "apne": "Open the page",
+      "nyFane": "(new tab)",
+      "ramme": "Preview of your page"
+    },
+    "topp": {
+      "titler": {
+        "a": "Flower farmer",
+        "b": "Urban flower farmer",
+        "c": "Cut flower grower",
+        "d": "Florist and grower",
+        "e": "Nursery"
+      },
+      "oppsett": "Layout",
+      "oppsettEtikett": "Layout for the top",
+      "oppsettene": {
+        "bue": {
+          "navn": "Arch",
+          "nar": "When you have a good portrait"
+        },
+        "bredt": {
+          "navn": "Wide photo",
+          "nar": "When you have a wide photo of the garden or field"
+        },
+        "logo": {
+          "navn": "Logo",
+          "nar": "When you have a logo"
+        }
+      },
+      "forslag": {
+        "bredt": "The photo is wide.",
+        "sporsmal": "Do you want to use the Wide photo layout?",
+        "ja": "Use Wide photo",
+        "nei": "No thanks"
+      },
+      "navnOgTekst": "Name and text",
+      "navn": "The name you sell under",
+      "navnHjelp": "The name is fixed. It's how customers know you.",
+      "tittel": "Title",
+      "tittelforslag": "Title suggestions",
+      "sted": "Place",
+      "stedPlass": "Area and town, like Storhaug, Stavanger",
+      "sokelinje": "Shown under your name, and in search results: «{linje}».",
+      "i": "in",
+      "ingress": "Intro",
+      "ingressHjelp": "Two sentences about who you are and what you do.",
+      "bildene": "The photos",
+      "portrett": "The portrait",
+      "portrettBue": "Sits in the arch. Tap where the centre should be.",
+      "lapp": "The photo beside it",
+      "lappHjelp": "Lies alongside, like a print on the table.",
+      "bredt": "The wide photo",
+      "bredtHjelp": "Spans the full width, with your name on top. Choose the centre so the important part isn't behind the text.",
+      "portrettRund": "Small and round by your name.",
+      "logo": "The logo",
+      "logoAlt": "Your logo",
+      "laster": "Uploading …",
+      "byttLogo": "Change logo",
+      "lastOppLogo": "Upload logo",
+      "logoHjelp": "Png or webp. A transparent background looks best. Until you upload one, the stamp with your initials is shown.",
+      "fjernLogo": "Remove the logo",
+      "bilder3": "Photo {nummer} of 3 under the logo",
+      "stempel": "The stamp with your initials",
+      "stempelHjelp": "A round stamp by your photo.",
+      "initialer": "Initials in the stamp",
+      "initialerLogo": "Shown instead of the logo until you upload one. Four letters at most.",
+      "initialerHjelp": "Sits in the middle of the round stamp. Four letters at most.",
+      "lenker": "Links",
+      "lenkerHjelp": "Instagram, Facebook and your website are shown at the top. You change them in your profile.",
+      "tilProfil": "Go to your profile",
+      "snarveier": "Shortcuts",
+      "snarveierHjelp": "The round shortcuts right below the top. They fill themselves in: the photo from the album, the date of what's next. Choose which ones to show.",
+      "snarvei": {
+        "dropp": "Open drops",
+        "skjer": "What's on",
+        "besok": "Visit",
+        "blomstene": "The flowers"
+      }
+    },
+    "tilbud": {
+      "merknad": "Eight fixed offers. Switch on what you do. Customers can find you by it.",
+      "pa": "On the page",
+      "av": "Not on the page",
+      "bryter": "{navn} on the page",
+      "bestilling": "Ordering on your page:",
+      "kommer": "Coming",
+      "seKommer": "See what's coming",
+      "overskrift": "Heading",
+      "overskriftHjelp": "Leave empty for the standard name.",
+      "linje": "One line about it",
+      "bildet": "Photo",
+      "bildetTil": "Photo for {navn}",
+      "typer": {
+        "plugger": "Plug plants",
+        "buketter": "Bouquets",
+        "kurs": "Courses",
+        "selvplukk": "Pick your own",
+        "marked": "Markets",
+        "aapen_hage": "Open garden",
+        "bryllup": "Weddings and parties",
+        "gardsbutikk": "Farm shop"
+      }
+    },
+    "kommer": {
+      "tittel": "More you can offer",
+      "ingress": "This is coming to admin. Tell us what you want first.",
+      "lapp": "Coming",
+      "jegVil": "I want this",
+      "vilHa": "You want this",
+      "notert": "Noted. Blomsterkollektivet can see your wish and builds what most growers want first.",
+      "selvplukk": {
+        "tittel": "Pick your own with booking",
+        "tekst": "Post times, let customers book a slot and pay for the bucket."
+      },
+      "kurs": {
+        "tittel": "Courses with sign-up",
+        "tekst": "Sign-up, places counting down, payment and a reminder the day before."
+      },
+      "aapen_hage": {
+        "tittel": "Open garden",
+        "tekst": "Host a day in the garden, with sign-up and a note to your followers."
+      },
+      "buketter": {
+        "tittel": "Bouquets for sale",
+        "tekst": "Sell bouquets week by week, for pickup or delivery where you live."
+      },
+      "butikker": {
+        "tittel": "Flowers for shops",
+        "tekst": "A weekly list of stems for florists and wedding buyers."
+      }
+    },
+    "bilder": {
+      "standardalbum": "The farm",
+      "lagtTil": "{antall, plural, one {# photo is posted} other {# photos are posted}}. Write a line about {antall, plural, one {it} other {them}}.",
+      "slettTittel": "Delete the photo?",
+      "slettTekst": "The photo is removed from your page straight away. It can't be brought back afterwards.",
+      "slett": "Delete photo",
+      "slettet": "The photo is deleted.",
+      "flyttet": "The photo is moved. It's live on your page now.",
+      "angret": "Undone. It's live on your page now.",
+      "visAlbum": "Show album",
+      "alle": "All",
+      "laster": "Uploading {antall} …",
+      "lastOpp": "Upload photos",
+      "hjelp": "Drag the handle to move. Tap the photo where the centre should be.",
+      "flytt": "Move photo {nummer}. Use the arrow keys.",
+      "slettNummer": "Delete photo {nummer}",
+      "midten": "Centre of photo {nummer}: {x} %, {y} %",
+      "album": "Album for photo {nummer}",
+      "albumPlass": "Album",
+      "tekst": "Caption for photo {nummer}",
+      "tekstPlass": "Write a line about the photo",
+      "ingen": "No photos yet. The part isn't shown on the page until you upload a photo."
+    },
+    "skjer": {
+      "kl": "{fra}–{til}",
+      "nar": {
+        "uke": "Every {ukedag}{tid} until {til}",
+        "maned": "Every month{tid} until {til}"
+      },
+      "droppApner": "{navn} opens",
+      "droppFrist": "Last day to order {navn}",
+      "fraDroppet": "From the drop",
+      "tilMidnatt": "Until midnight",
+      "manglerTittel": "Write a title first.",
+      "lagret": "«{tittel}» is saved. It's live on your page now.",
+      "lagtUt": "«{tittel}» is posted on your page.",
+      "slettTittel": "Delete the event?",
+      "slettTekst": "«{tittel}» is removed from the page straight away.",
+      "slett": "Delete",
+      "slettet": "«{tittel}» is deleted.",
+      "typer": {
+        "kurs": "Course",
+        "aapen_hage": "Open garden",
+        "selvplukk": "Pick your own",
+        "marked": "Market",
+        "annet": "Other"
+      },
+      "endreNavn": "Edit {tittel}",
+      "slettNavn": "Delete {tittel}",
+      "endre": "Edit the event",
+      "ny": "New event",
+      "hvaSlags": "What kind",
+      "tittel": "Title",
+      "tittelPlass": "Sowing course in the greenhouse",
+      "dato": "Date",
+      "fra": "From",
+      "til": "To",
+      "gjentas": "Repeats",
+      "gjentasNei": "No",
+      "gjentasUke": "Every week",
+      "gjentasManed": "Every month",
+      "sisteGang": "Last time",
+      "sted": "Place",
+      "hagen": "The garden",
+      "annetSted": "Somewhere else",
+      "hvor": "Where",
+      "hvorPlass": "The market square, Stavanger",
+      "hagenHjelp": "Customers see «{sted}». The full address is in the confirmation.",
+      "pris": "Price",
+      "prisPlass": "£25, or Free",
+      "plasser": "Number of places",
+      "plasserPlass": "Empty: no limit",
+      "pamelding": "Sign-up",
+      "pameldingIngen": "None",
+      "pameldingLenke": "Link",
+      "pameldingHer": "Sign-up here",
+      "lenke": "Link to the sign-up",
+      "tekst": "Short text",
+      "tekstHjelp": "What people do, and what they take home.",
+      "bildet": "Photo",
+      "bildetTil": "Photo for the event",
+      "midten": "Centre of the photo",
+      "fjernBilde": "Remove photo",
+      "lagreHendelsen": "Save the event",
+      "leggUt": "Post on the page",
+      "avbryt": "Cancel",
+      "nyHendelse": "New event",
+      "ingen": "No upcoming events. Post a course, a garden day or a market.",
+      "droppHjelp": "Dates for your drops (when they open, and the last day to order) come from your drops. You change them in the drop.",
+      "tidligere": "Past"
+    },
+    "blomstene": {
+      "merknad": "The varieties come from the plant library. The order here is the order on the page.",
+      "valgte": "Chosen ({antall})",
+      "ingen": "No varieties chosen yet. Search the library below.",
+      "opp": "Move {navn} up",
+      "ned": "Move {navn} down",
+      "leggTil": "Add from the library",
+      "sokEtikett": "Search the plant library",
+      "sokPlass": "Search for a variety or genus",
+      "sokFeil": "The search isn't answering right now. Try again in a moment.",
+      "treff": "{antall, plural, one {# match} other {# matches}} in the library.",
+      "ingenTreff": "No variety is called that. If it isn't in the library, you can suggest it under Varieties.",
+      "iDropp": "In a drop now"
+    },
+    "sesongen": {
+      "merknad": "One row per genus. Choose the months the flowers bloom in your garden.",
+      "farge": "Colour for {navn}",
+      "maneder": "{antall, plural, one {# month} other {# months}}",
+      "fjern": "Remove {navn}",
+      "manederFor": "The months {navn} blooms",
+      "ingen": "No genera yet.",
+      "leggTil": "Add a genus",
+      "ingenSlekter": "The genera of the varieties under «What grows here» show up here. Choose varieties there first."
+    },
+    "om": {
+      "faktaforslag": {
+        "a": "The garden",
+        "b": "Since",
+        "c": "Grows",
+        "d": "How",
+        "e": "Ships"
+      },
+      "sitat": "Quote",
+      "sitatHjelp": "One sentence in your own words. The quotation marks are added for you.",
+      "tekst": "The text",
+      "tekstHjelp": "An empty line starts a new paragraph. Three short paragraphs read best.",
+      "bildene": "The photos",
+      "bilde1": "The large photo",
+      "bilde2": "The small photo",
+      "fakta": "Key facts",
+      "faktaHjelp": "Short facts about the farm. A fact without a value isn't shown.",
+      "nokkel": "Name",
+      "verdi": "Value",
+      "slett": "Delete {navn}",
+      "nytt": "new fact",
+      "leggTil": "Add facts",
+      "eget": "Your own"
+    },
+    "besok": {
+      "stedene": "The places",
+      "nyttSted": "New place",
+      "fjern": "Remove",
+      "fjernTittel": "Remove the place?",
+      "fjernTekst": "«{navn}» is removed from the opening hours when you save.",
+      "navn": "Name",
+      "navnPlass": "The stall by the gate",
+      "kortTekst": "Short text",
+      "dager": "Days",
+      "apner": "Opens",
+      "stenger": "Closes",
+      "sesongFra": "Season from",
+      "sesongTil": "to",
+      "hvertAar": "Repeats every year",
+      "leggTil": "Add place",
+      "adressen": "The address",
+      "omrade": "Only the area ({sted})",
+      "omradeHjelp": "The garden is your home. The address is in the confirmation when someone signs up.",
+      "hele": "The full address",
+      "heleHjelp": "The address from your profile. Suits a stall or shop by the road.",
+      "avtale": "By appointment",
+      "avtaleHjelp": "Shown below the opening hours."
+    },
+    "kontakt": {
+      "ingress": "Intro",
+      "ingressHjelp": "Shown above the form. Say what people can ask about.",
+      "emner": "What it's about",
+      "emnerHjelp": "Customers pick a topic before they write, so you see straight away what it's about.",
+      "slettEmne": "Delete the topic {navn}",
+      "nyttEmne": "New topic",
+      "nyttEmnePlass": "Your own topic, like Funerals",
+      "leggTil": "Add",
+      "finnes": "«{navn}» is already there.",
+      "visEpost": "Show your e-mail address",
+      "visEpostHjelp": "Customers write through the form, and the reply goes to {epost}. Switch on to show the address too.",
+      "manglerEpost": "You haven't added an e-mail in your profile.",
+      "visTelefon": "Show phone",
+      "visTelefonHjelp": "For those who'd rather call: {telefon}.",
+      "manglerTelefon": "You haven't added a phone number in your profile.",
+      "endreProfil": "Change e-mail and phone in your profile",
+      "svartid": "How fast you reply",
+      "svartider": {
+        "dag": "Within a day",
+        "to": "Within two days",
+        "uke": "Within a week"
+      },
+      "svartidHjelp": "Shown below the form: «Usually replies {svartid}»."
+    },
+    "sporsmal": {
+      "auto": "Made by the page",
+      "autoHjelp": "The answers update themselves when you change a drop, the opening hours or your profile.",
+      "autosporsmal": {
+        "sender": {
+          "sp": "Does {merke} ship plants across the country?",
+          "kilde": "The answer comes from your drops and shipping."
+        },
+        "dropp": {
+          "sp": "When do the plugs arrive?",
+          "kilde": "The answer comes from the deadline and shipping in the drop."
+        },
+        "besok": {
+          "sp": "When can I visit?",
+          "kilde": "The answer comes from Visit the farm."
+        },
+        "selger": {
+          "sp": "Who is the seller when I order?",
+          "kilde": "The answer comes from the seller details in your profile."
+        }
+      },
+      "egne": "Your own",
+      "sp": "Question",
+      "svar": "Answer",
+      "opp": "Move the question up",
+      "ned": "Move the question down",
+      "slett": "Delete the question",
+      "slettTittel": "Delete the question?",
+      "slettTekst": "The question and answer are removed from the page when you save.",
+      "slettJa": "Delete",
+      "leggTil": "Add question"
+    },
+    "les": {
+      "dropp": "Filled in from your drops. The open drop is shown large at the top.",
+      "frist": "Order by {dato} · ships {sendes}",
+      "sendes": "Ships {sendes}",
+      "ingenDropp": "You have no drops yet.",
+      "tilDroppene": "Go to your drops",
+      "omtaler": "Reviews come from your customers. You can reply to them, but not change or hide them. That's why customers trust them.",
+      "omtalerHjelp": "The part can be moved, but not switched off. It isn't shown until you get your first review.",
+      "folg": "Share the link, or put the QR code on your table at the market. It's at the bottom of your page.",
+      "folgHjelp": "This part is always at the bottom and looks the same for every grower.",
+      "foretak": "Business",
+      "orgnr": "Org. no.",
+      "sted": "Place",
+      "epost": "E-mail",
+      "mangler": "Not filled in",
+      "selger": "Filled in under Profile. Customers buy from you, not from Blomsterkollektivet. That's why the details are always on the page.",
+      "endreProfil": "Change under Profile"
+    },
+    "pro": {
+      "gratis": "You're on Free.",
+      "seHva": "See what Pro gives",
+      "har": "You have {niva, select, premium {Premium} other {Pro}}.",
+      "harProve": "You have Pro, free until {dato}.",
+      "fikkProve": "You have Pro, free until {dato}. After the trial you're back on Free, unless you choose Pro. Nothing renews by itself.",
+      "egneFarger": "Your own colours",
+      "tittel": "Upgrade to Pro",
+      "erMed": "«{hva}» is part of Pro.",
+      "generelt": "With Pro you get more out of your page and your drops.",
+      "liste": {
+        "farger": "Your own colours on the page",
+        "deler": "The parts marked Pro",
+        "eposter": "Your own e-mails to your followers",
+        "statistikk": "Who visits the page, and what sells",
+        "andel": "3 % per drop, instead of NOK 200 and 4 %"
+      },
+      "pris": "NOK 1,490 a year.",
+      "prisProve": "The first season is free. After the trial you're back on Free, unless you choose Pro. Nothing renews by itself.",
+      "prov": "Try Pro free for the season",
+      "starter": "Starting …",
+      "tilAbonnement": "Go to your subscription",
+      "ikkeNa": "Not now",
+      "provetidUte": "Your trial ended {dato}.",
+      "seAlt": "See everything in Free and Pro"
+    }
+  },
+  "abonnement": {
+    "meta": "Subscription",
+    "tittel": "Your subscription",
+    "status": {
+      "gratis": "You have Free.",
+      "har": "You have {niva}.",
+      "til": "It lasts until {dato}.",
+      "prover": "You're trying Pro for free until {dato}.",
+      "over": "{niva} has ended, so you're on Free again. What you made is saved and comes back with Pro.",
+      "etterProven": "After the trial you're on Free again, unless you choose Pro. Nothing renews by itself."
+    },
+    "naa": {
+      "tittel": "What you pay now",
+      "dropp": "Drop",
+      "droppAvgift": "{avgift} kr when the drop is approved, and {andel} % of plant sales",
+      "droppAndel": "{andel} % of plant sales",
+      "pamelding": "Courses and events with sign-up",
+      "betaling": "Courses and events with payment",
+      "plass": "{andel} % per place",
+      "gratis": "0 kr",
+      "vipps": "The money goes straight to your Vipps, and the Vipps fee per payment comes on top."
+    },
+    "prove": {
+      "tittel": "Try Pro free for the season",
+      "tekst": "You get Pro until {dato}, with your own colours and the parts marked Pro, and 3 % per drop instead of 200 kr and 4 %. It costs nothing. When the trial ends you're on Free again, and what you made is saved.",
+      "knapp": "Try Pro for free",
+      "starter": "Starting …",
+      "enGang": "The trial can only be used once."
+    },
+    "med": {
+      "tittel": "What's included",
+      "harDu": "Included",
+      "iNiva": "Included in {niva}",
+      "kommer": "Coming",
+      "egne_farger": "Your own colours on the page",
+      "pro_deler": "The parts of the page marked Pro",
+      "egne_eposter": "Your own emails to your followers",
+      "statistikk": "Who visits the page, and what sells",
+      "widget_uten_merke": "Your page on your own website, without «Through Blomsterkollektivet»",
+      "api": "API, so your own systems can fetch and add things",
+      "mcp": "Talk to your own AI assistant about the page, the drops and the courses"
+    },
+    "nivaer": {
+      "tittel": "The tiers",
+      "iAaret": "a year",
+      "duHar": "You have this",
+      "forsteSesong": "First season free",
+      "gratis": {
+        "navn": "Free",
+        "pris": "0 kr",
+        "punkter": {
+          "1": "Your page, with colour suggestions, fonts and layouts",
+          "2": "Followers and the emails that go out by themselves",
+          "3": "Calendar, opening hours and «Get in touch»",
+          "4": "Reviews and requests from customers"
+        }
+      },
+      "pro": {
+        "navn": "Pro",
+        "pris": "1 490 kr",
+        "punkter": {
+          "1": "Everything in Free",
+          "2": "Your own colours, and the parts marked Pro",
+          "3": "Your own emails to your followers",
+          "4": "Who visits the page, and what sells",
+          "5": "3 % per drop, without the 200 kr"
+        }
+      },
+      "premium": {
+        "navn": "Premium",
+        "pris": "3 490 kr",
+        "punkter": {
+          "1": "Everything in Pro",
+          "2": "Talk to your own AI assistant about the page, the drops and the courses",
+          "3": "API, so your own systems can fetch and add things",
+          "4": "2 % per drop, the lowest share"
+        }
+      }
+    },
+    "oppgrader": {
+      "tittel": "Want Pro or Premium?",
+      "tekst": "Payment for subscriptions is coming. Until then we set the tier for you: write to us and we'll sort it out.",
+      "lenke": "Get in touch",
+      "emne": "Subscription for {merke}"
+    },
+    "salg": {
+      "tittel": "Per sale",
+      "dropp": "Drop",
+      "pamelding": "Courses and events with sign-up",
+      "betaling": "Courses and events with payment",
+      "utenom": "What you sell elsewhere, at the market or to shops",
+      "droppGratis": "{avgift} kr and {andel} %",
+      "prosent": "{andel} %",
+      "perPlass": "{andel} % per place",
+      "null": "0 kr",
+      "kommer": "Coming",
+      "eksempel": "A course at 650 kr with eight places gives us {gratis} kr with Free, {pro} kr with Pro and {premium} kr with Premium."
+    }
+  },
+  "innebygd": {
+    "tittel": "Embed on your own website",
+    "ingress": "If you have your own website, you can show your drop, what's on and a field to follow you there. Copy the code and paste it where your website accepts custom code (HTML). “Order” and sign-up open with us in a new tab, so checkout and payment work.",
+    "hvor": "In Wix it's called “Embed code”, in Squarespace a code block and in WordPress the “Custom HTML” block. Not all of their plans accept custom code.",
+    "utseende": "The widgets use the colours and font from <lenke>your page</lenke>, and follow along when you change them. They track no one and set no cookies.",
+    "merke": "At the bottom there's a small line, “Through Blomsterkollektivet”. With <lenke>Pro</lenke> it goes away, and you can use your own colours.",
+    "merkePro": "You have Pro, so the line “Through Blomsterkollektivet” isn't shown.",
+    "widget": {
+      "dropp": {
+        "navn": "The open drop",
+        "tekst": "The card with the varieties, the order deadline and “Order”. If no drop is open, the upcoming ones are shown."
+      },
+      "skjer": {
+        "navn": "What's on",
+        "tekst": "Courses, open garden, markets and your drops, with “Add to calendar”. The next one comes first."
+      },
+      "folg": {
+        "navn": "Follow",
+        "tekst": "The email field and “Follow”. Your followers get the same welcome email and one-click unsubscribe as from your page."
+      },
+      "omtaler": {
+        "navn": "Reviews",
+        "tekst": "The average and what customers say, with your replies. It shows all the reviews, as on your page."
+      }
+    },
+    "ramme": {
+      "dropp": "Drop from {merke}",
+      "skjer": "What's on at {merke}",
+      "folg": "Follow {merke}",
+      "omtaler": "Reviews of {merke}"
+    },
+    "kode": "The code",
+    "kopier": "Copy the code",
+    "kopiert": "Copied",
+    "marker": "Select and copy it yourself",
+    "forhand": "How it looks",
+    "bredde": {
+      "navn": "Width",
+      "full": "Wide",
+      "mobil": "Mobile"
+    },
+    "kalender": {
+      "tittel": "Your calendar",
+      "tekst": "Courses, open garden and the order deadlines in your drops as a calendar. Customers can subscribe to it from your page, and you can add it to your own calendar or your website. It updates itself.",
+      "adresse": "The address",
+      "kopier": "Copy the address",
+      "abonner": "Subscribe in your calendar",
+      "lastNed": "Download (.ics)",
+      "paSiden": "See it on your page",
+      "google": "In Google Calendar: “Other calendars”, “From URL”, and paste the address. New things appear within a few hours."
+    }
+  },
+  "api": {
+    "meta": "API keys",
+    "tittel": "API keys",
+    "ingress": "With a key, your spreadsheet, your own systems or an AI assistant can read and change things on your account, just like in admin. Each key only gets the scopes you choose. Everything the keys change is in the log at the bottom.",
+    "beskrivelse": "Whoever sets up the connection can find <lenke>the API description</lenke> here (OpenAPI).",
+    "las": {
+      "tittel": "The API is part of Premium",
+      "tekst": "With Premium you can create keys for your own systems and for AI. If you leave Premium, the keys stop working right away. They work again once you have Premium.",
+      "lenke": "See your plan"
+    },
+    "venter": {
+      "tittel": "Waiting for you",
+      "tekst": "These events were added with a key. They're on your page, but your followers won't get an e-mail about them until you say yes.",
+      "send": "E-mail your followers",
+      "ok": "Mark as seen",
+      "passert": "past, no e-mail",
+      "sendt": "The e-mail about «{tittel}» is going to your followers.",
+      "ikkeSendt": "The event is in the past, so no e-mail was sent."
+    },
+    "skjema": {
+      "tittel": "Create a key",
+      "navn": "Key name",
+      "navnEksempel": "For example «Spreadsheet» or «Claude»",
+      "tilganger": "What should the key be able to do?",
+      "lag": "Create the key",
+      "lager": "Creating …",
+      "manglerNavn": "Give the key a name.",
+      "manglerTilgang": "Choose at least one scope.",
+      "fullt": "You have {maks} working keys, which is the maximum. Revoke one you don't use to create a new one."
+    },
+    "grupper": {
+      "side": "Your page",
+      "hendelser": "Courses and events",
+      "dropp": "Drops",
+      "foresporsler": "Requests",
+      "vurderinger": "Reviews"
+    },
+    "tilganger": {
+      "side_les": "read the sections of your page",
+      "side_skriv": "change text, images and opening hours",
+      "hendelser_les": "read courses and events, with the number signed up",
+      "hendelser_skriv": "add and change events. The e-mail to followers waits for you",
+      "dropp_les": "read your drops and applications",
+      "dropp_soknad": "create an application for a drop, which we approve",
+      "foresporsler_les": "read requests, without names and contact details",
+      "ordre_les": "read orders and the packing list",
+      "ordre_oppdater": "mark orders as packed or shipped",
+      "vurderinger_les": "read reviews and feedback",
+      "vurderinger_svar": "reply to reviews"
+    },
+    "ordre": {
+      "tittel": "Orders and reviews",
+      "advarsel": "Orders contain your customers' names, addresses and phone numbers. If you give a key ordre:les, the service holding the key can see them. If you connect an AI service, your agreement with it applies. Only choose it when you need it."
+    },
+    "vis": {
+      "tittel": "Here is the key.",
+      "tekst": "Copy it now. It's only shown this once, and we don't store it. If you lose it, create a new one.",
+      "kopier": "Copy the key",
+      "kopiert": "Copied",
+      "ferdig": "I've saved it"
+    },
+    "liste": {
+      "tittel": "Your keys",
+      "ingen": "You don't have any keys yet.",
+      "sistBrukt": "Last used {tid}",
+      "aldriBrukt": "Not used yet",
+      "laget": "created {tid}",
+      "tilbakekalt": "Revoked {tid}",
+      "trekk": "Revoke",
+      "sikker": "The key stops working right away.",
+      "ja": "Yes, revoke",
+      "avbryt": "Cancel"
+    },
+    "logg": {
+      "tittel": "Log",
+      "tom": "Nothing has been changed with the keys yet.",
+      "bakrommet": "You in admin",
+      "nokkel": "{kilde, select, mcp {The AI connection} other {The key}} «{navn}»",
+      "flere": "Show more",
+      "hva": {
+        "side_endre": "Changed your page ({del})",
+        "hendelse_opprett": "Added an event",
+        "hendelse_endre": "Changed an event",
+        "hendelse_bekreft": "Confirmed the e-mail about an event",
+        "droppsoknad_soknad": "Applied for a drop",
+        "api_nokkel_lag_nokkel": "Created a key",
+        "api_nokkel_trekk_tilbake": "Revoked a key",
+        "tilkobling_koble_til": "Connected AI",
+        "tilkobling_trekk_tilbake": "Disconnected AI",
+        "ordre_les": "Read the orders",
+        "ordre_pakket": "Marked an order as packed",
+        "ordre_sendt": "Marked an order as shipped"
+      }
+    },
+    "ki": "Would you rather use Claude or ChatGPT without a key? <lenke>Connect AI</lenke>."
+  },
+  "ki": {
+    "meta": "Connect AI",
+    "tittel": "Connect AI",
+    "ingress": "Connect Claude or ChatGPT to your account, and you can ask the AI to add a course, change the text about the farm or look at your requests, in plain words. The AI only gets the scopes you approve, and anything that goes out to customers waits for you.",
+    "logg": "Everything the AI changes is in the <lenke>log under API keys</lenke>.",
+    "las": {
+      "tittel": "Connect AI is part of Premium",
+      "tekst": "With Premium you can connect Claude or ChatGPT to your account. If you move down from Premium, the connections stop working right away.",
+      "lenke": "See the subscription"
+    },
+    "adresse": {
+      "tittel": "The address",
+      "tekst": "Paste this address into Claude or ChatGPT. Then you log in here and approve what the AI may do.",
+      "kopier": "Copy the address",
+      "kopiert": "Copied"
+    },
+    "slik": {
+      "tittel": "How to connect",
+      "claude": "<b>Claude:</b> Settings → Connectors → Add custom connector. Name it Blomsterkollektivet and paste the address.",
+      "chatgpt": "<b>ChatGPT:</b> Settings → Apps → Advanced settings → turn on developer mode. Then choose Create app, paste the address and choose OAuth.",
+      "godkjenn": "You come here to log in and choose the scopes. After that you can write to the AI as usual."
+    },
+    "liste": {
+      "tittel": "Connected",
+      "ingen": "No AI is connected yet.",
+      "svarTil": "via {vert}",
+      "koblet": "Connected {tid}",
+      "sistBrukt": "last used {tid}",
+      "aldriBrukt": "not used yet",
+      "trekk": "Disconnect",
+      "sikker": "The AI loses access right away.",
+      "ja": "Yes, disconnect",
+      "avbryt": "Cancel",
+      "frakoblet": "{navn} is disconnected."
+    },
+    "grupper": {
+      "side": "Your page",
+      "hendelser": "Courses and events",
+      "dropp": "Drops",
+      "foresporsler": "Requests",
+      "ordre": "Orders",
+      "vurderinger": "Reviews"
+    },
+    "samtykke": {
+      "meta": "Approve the connection",
+      "tittel": "{navn} wants to connect to your account",
+      "navnOppgitt": "The name is what the app says about itself. Check the address below.",
+      "dokument": "The app is described by {vert}.",
+      "svarTil": "The answer is sent to <b>{vert}</b>. If you don't recognise the address, or didn't start the connection yourself, deny.",
+      "lokal": "The answer goes to a program on this computer. Only approve if you just started the connection yourself.",
+      "tilganger": "What {navn} may do",
+      "velgMinst": "Choose at least one scope, or deny.",
+      "person": {
+        "tittel": "Personal data about your customers",
+        "advarsel": "With this, {navn} can see the names, addresses and phone numbers of your customers. The AI service has its own terms, and the agreement with it is yours. Only tick it if you need it."
+      },
+      "loggen": "Everything the AI changes is in the log, and you can disconnect it whenever you like under Connect AI.",
+      "godkjenn": "Approve",
+      "avvis": "Deny",
+      "sender": "Sending you back …",
+      "tilKi": "To Connect AI",
+      "utlopt": {
+        "tittel": "The request has expired",
+        "tekst": "It has been used or is too old. Start the connection again from Claude or ChatGPT."
+      },
+      "premium": {
+        "tittel": "Connect AI is part of Premium",
+        "tekst": "You can deny now, and connect when you have Premium.",
+        "lenke": "See the subscription"
+      }
+    }
+  },
+  "vurderinger": {
+    "meta": "Reviews",
+    "tittel": "Reviews",
+    "ingress": "What customers say about you, the varieties, the courses and the events. Customers who have paid get an email after the purchase, and only they can write a review. Reviews are included for all growers, without Pro.",
+    "oversikt": "Overview",
+    "avFem": "of 5",
+    "stjerner": "{antall} of 5 stars",
+    "snittlinje": "From {antall, plural, one {# review} other {# reviews}}. The average is shown on your page.",
+    "ingenOmtaler": "No reviews yet. The average appears on your page with the first one.",
+    "fordeling": "Distribution",
+    "fordelingRad": "reviews with {stjerner} stars",
+    "nyePrivat": "<b>{antall, plural, =0 {No new feedback} one {# new piece of feedback} other {# new pieces of feedback}}</b> for you only. Not shown on the page.",
+    "lesDem": "Read them",
+    "regel": "<b>You can't hide or delete reviews.</b> That way customers can trust they see everything, including what didn't go so well. Reply below the review instead, so they see your side. If a review breaks the rules, report it to us.",
+    "ingen": "No one has reviewed a purchase from you yet. Customers who have paid get an email five days after the parcel is sent, and again when the varieties bloom.",
+    "vis": "Show",
+    "slag": {
+      "alle": "All",
+      "omtale": "Reviews",
+      "privat": "Only to you",
+      "usvart": "No reply"
+    },
+    "gjelder": "About",
+    "tag": {
+      "alle": "Everything",
+      "sort": "Varieties",
+      "bonde": "The grower",
+      "kurs": "Courses",
+      "hendelse": "Events"
+    },
+    "antall": "Showing {vist} of {alle}",
+    "ny": "New",
+    "bareDu": "Only you see this",
+    "lapp": {
+      "bonde": "The grower",
+      "bondeAspekter": "The grower: {aspekter}",
+      "sort": "Variety: {navn}",
+      "kurs": "Course: {navn}",
+      "hendelse": "Event: {navn}"
+    },
+    "aspekt": {
+      "pakking": "packing",
+      "levering": "delivery",
+      "svar": "replies"
+    },
+    "kilde": {
+      "ordre": "Bought in the drop {navn}",
+      "pamelding": "Attended {navn}"
+    },
+    "fram": {
+      "tittel": "Did the varieties arrive in good shape?",
+      "fin": "yes, fine",
+      "medtatt": "a bit battered",
+      "nei": "no"
+    },
+    "bildeAlt": "Photo {nr} from {navn}",
+    "kobling": {
+      "privat": "Sent together with the review from {navn}.",
+      "omtale": "{navn} also sent a message only to you."
+    },
+    "seOmtalen": "See the review",
+    "seMeldingen": "See the message",
+    "svarFra": "Reply from {navn}",
+    "endret": "edited",
+    "duSvarte": "You replied by email",
+    "svarEpost": "Reply by email",
+    "endreSvar": "Edit the reply",
+    "svar": "Reply",
+    "meld": "Report to us",
+    "meldt": "<b>Reported to us {dato}.</b> The review stays on the page until we have looked at it. You will hear from us within two working days.",
+    "meldtBeholdt": "We have looked at the review. It doesn't break the rules and stays on the page.",
+    "svarTil": "Reply to {navn}",
+    "endreSvaretDitt": "Edit your reply",
+    "svaretDitt": "Your reply",
+    "hjelpPrivat": "The reply goes to {navn} by email, through us. The customer doesn't see your address, and you don't see theirs. It is not shown on the page.",
+    "hjelpOffentlig": "The reply is shown below the review, with your name. You can reply once, and edit the reply later. {navn} gets an email about the reply.",
+    "sendSvaret": "Send the reply",
+    "lagreSvaret": "Save the reply",
+    "publiser": "Publish the reply",
+    "avbryt": "Cancel",
+    "meldTittel": "What breaks the rules?",
+    "grunn": {
+      "personlig": "Personal information",
+      "hets": "Harassment or abusive language",
+      "ikkekjop": "Not about the purchase",
+      "annet": "Something else"
+    },
+    "grunnHjelp": {
+      "personlig": "Full name, address, phone or anything else that identifies someone",
+      "ikkekjop": "For example another grower, or something that happened elsewhere"
+    },
+    "merTekst": "Tell us more",
+    "valgfritt": "Optional",
+    "meldHjelp": "Disagree with the review? That's not reason enough to report it. Reply below instead, so customers see your side. The review stays on the page while we look at it.",
+    "sendMeld": "Send to Blomsterkollektivet",
+    "skrivNoe": "Write something before you send.",
+    "velgGrunn": "Choose what breaks the rules.",
+    "beskjed": {
+      "svarSendt": "The reply has been emailed to {navn}",
+      "svarEndret": "The reply has been updated on the page",
+      "svarUte": "The reply is on the page",
+      "meldt": "Thank you. We'll look at the review and get back to you within two working days"
+    },
+    "tom": "No reviews match.",
+    "visAlle": "Show all"
+  },
+  "innboks": {
+    "tittel": "Inbox",
+    "uleste": "{antall, plural, one {# conversation with new messages} other {# conversations with new messages}}",
+    "filter": "Show",
+    "filtre": {
+      "alle": "All",
+      "uleste": "Unread",
+      "ordre": "Orders",
+      "foresporsel": "Requests",
+      "pamelding": "Sign-ups",
+      "kontakt": "Questions",
+      "vurdering": "Reviews"
+    },
+    "sok": "Search conversations",
+    "sokKnapp": "Search",
+    "gikkIkke": "The inbox couldn't be loaded right now. Try again in a moment.",
+    "velg": "Choose a conversation in the list.",
+    "tilbake": "To the inbox",
+    "godta": "Accept",
+    "avsla": "Decline",
+    "avslaHjelp": "If you decline, the customer gets an email saying you can't take the job.",
+    "lukk": "Close the conversation",
+    "apne": "Reopen the conversation"
+  }
+}

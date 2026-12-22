@@ -1,0 +1,103 @@
+{
+  "meta": "Samtale",
+  "du": "Du",
+  "med": "Samtale med {navn}",
+  "meldinger": "Beskeder",
+  "ingenMeldinger": "Ingen beskeder endnu.",
+  "type": {
+    "ordre": "Bestilling",
+    "foresporsel": "Forespørgsel",
+    "pamelding": "Tilmelding",
+    "kontakt": "Spørgsmål",
+    "vurdering": "Anmeldelse"
+  },
+  "liste": {
+    "ingen": "Ingen samtaler endnu.",
+    "ulest": "{antall, plural, one {# ulæst} other {# ulæste}}",
+    "lukket": "Lukket"
+  },
+  "skriv": {
+    "etikett": "Skriv til {navn}",
+    "hjelp": "Enter giver ny linje. Ctrl+Enter eller Cmd+Enter sender.",
+    "send": "Send",
+    "sender": "Sender …"
+  },
+  "meld": {
+    "knapp": "Anmeld",
+    "grunn": "Hvad er galt?",
+    "hjelp": "Blomsterkollektivet læser samtalen og kan lukke den.",
+    "send": "Send til Blomsterkollektivet",
+    "meldt": "Samtalen er anmeldt. Blomsterkollektivet ser på den."
+  },
+  "lukket": {
+    "bonde": "Samtalen er lukket. Åbn den igen for at skrive.",
+    "kunde": "Samtalen er lukket, så du kan ikke skrive mere her. Vil du mere, så kontakt {navn} på hendes side.",
+    "bondeAdmin": "Blomsterkollektivet har lukket samtalen. Du kan ikke selv åbne den igen.",
+    "bondeKunde": "Kunden har lukket samtalen. Du kan ikke selv åbne den igen."
+  },
+  "fantIkke": {
+    "tittel": "Fandt ikke samtalen",
+    "tekst": "Linket virker ikke. Det kan være skrevet forkert, eller samtalen er slettet."
+  },
+  "knapp": {
+    "tilKunden": "Skriv til kunden",
+    "tilBonden": "Skriv til {navn}"
+  },
+  "feil": {
+    "gikkIkke": "Det gik ikke lige nu. Det du skrev, står her stadig. Prøv igen om lidt.",
+    "utlogget": "Du er ikke logget ind længere. Log ind og prøv igen.",
+    "forMange": "Du har sendt mange beskeder på kort tid. Prøv igen om en time.",
+    "tom": "Skriv en besked først.",
+    "forLang": "Beskeden må højst være 4000 tegn.",
+    "grunn": "Skriv hvad der er galt."
+  },
+  "system": {
+    "ordre": {
+      "pakket": "Bestillingen er pakket.",
+      "sendt": "Pakken er sendt, sporingsnummer {sporingsnummer}.",
+      "sendtUtenSporing": "Pakken er sendt."
+    },
+    "foresporsel": {
+      "godtatt": "Forespørgslen er accepteret.",
+      "avslatt": "Forespørgslen er afslået."
+    },
+    "samtale": {
+      "lukket": "Samtalen er lukket.",
+      "apnet": "Samtalen er åbnet igen."
+    }
+  },
+  "kontekst": {
+    "tittel": "Hvad samtalen handler om",
+    "ordre": "Bestilling {nummer}",
+    "dropp": "Drop",
+    "bestilt": "Bestilt",
+    "status": "Status",
+    "varer": "Varer",
+    "sum": "Sum",
+    "sporing": "Sporing",
+    "adresse": "Adresse",
+    "telefon": "Telefon",
+    "pakkelisten": "Til paklisten",
+    "bestillingen": "Se bestillingen",
+    "foresporsel": "Forespørgsel",
+    "andre": "Sendt til",
+    "andreAntall": "{antall, plural, =0 {kun dig} one {dig og # anden avler} other {dig og # andre avlere}}",
+    "foresporselstatus": {
+      "sendt": "Ny",
+      "lest": "Læst",
+      "svart": "Accepteret",
+      "avslatt": "Afslået"
+    },
+    "nar": "Hvornår",
+    "plasser": "Pladser",
+    "pameldingstatus": {
+      "aktiv": "Tilmeldt",
+      "avmeldt": "Afmeldt"
+    },
+    "kontakt": "Spørgsmål fra avlerens side",
+    "vurdering": "Anmeldelse",
+    "stjerner": "Stjerner",
+    "stjernerAv": "{antall} af 5 stjerner",
+    "gjelder": "Gælder"
+  }
+}

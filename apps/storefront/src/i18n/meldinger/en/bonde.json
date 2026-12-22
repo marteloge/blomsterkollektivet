@@ -1,0 +1,370 @@
+{
+  "kart": {
+    "tittel": "Flower farmers",
+    "beskrivelse": "All the flower farmers in {nettsted} on a map, in Norway, Sweden and Denmark. See who offers pick-your-own, workshops, plug plants, bouquets, a farm shop and open drops near you.",
+    "ingress": "The growers in {nettsted}, in Norway, Sweden and Denmark. See who offers pick-your-own, workshops, a farm shop and open drops, and who is closest to you.",
+    "blimed": "Do you grow flowers? <lenke>Join us</lenke>",
+    "foresporsel": "Want something made?",
+    "mangler": "The growers add themselves. Do you grow flowers? <lenke>Apply to join</lenke>, and you’ll be listed here once you’re approved.",
+    "bonder": "{antall, plural, one {# grower} other {# growers}}",
+    "iLand": " in {land}",
+    "land": {
+      "alle": "All",
+      "NO": "Norway",
+      "SE": "Sweden",
+      "DK": "Denmark"
+    },
+    "filter": {
+      "tittel": "Filter",
+      "land": "Country",
+      "naer": "Near me",
+      "posisjon": "Use my location",
+      "eller": "or",
+      "postnummer": "Postcode",
+      "fjernNaer": "Remove Near me",
+      "apent": "Has an open drop now",
+      "tilbyr": "Offers",
+      "tilbyrHjelp": "The growers have everything you choose",
+      "nullstill": "Reset",
+      "lukk": "Close",
+      "vis": "Show {antall, plural, one {# grower} other {# growers}}",
+      "ingenPasser": "No growers match"
+    },
+    "naer": {
+      "finner": "Finding your location …",
+      "posisjon": "Using your location. It isn’t stored.",
+      "kanIkke": "Your browser can’t give your location. Type your postcode instead.",
+      "fikkIkke": "Couldn’t get your location. Type your postcode instead.",
+      "ugyldig": "Couldn’t find the postcode. Norway and Denmark have four digits, Sweden five. Danish postcode: type DK in front."
+    },
+    "sortert": {
+      "deg": "Closest to you first, as the crow flies",
+      "post": "Closest to {post} first, as the crow flies",
+      "standard": "Open drops first, then by name"
+    },
+    "kort": {
+      "dropp": "Open drop: {navn} · order by {frist}",
+      "droppUtenFrist": "Open drop: {navn}",
+      "bareI": "only in {land}",
+      "omrade": "The pin is in the middle of the postcode area, not at the address.",
+      "kommune": "The pin is in the middle of the municipality, not at the address.",
+      "adresse": "This is the address the grower has chosen to show.",
+      "utenKart": "Not on the map yet.",
+      "seSiden": "See the page",
+      "lukk": "Close the card"
+    },
+    "ingen": {
+      "tittel": "No grower has all of this",
+      "tekst": "Try removing one of your choices:",
+      "taBort": "Remove {navn}",
+      "alleLand": "All countries",
+      "utenApent": "Also without an open drop",
+      "nullstill": "Reset everything"
+    },
+    "kartet": {
+      "navn": "Map of the growers",
+      "liste": "The growers",
+      "ingenPasser": "No growers match. Change the filter.",
+      "lasterIkke": "The map couldn’t load. The list shows the same growers.",
+      "kreditt": "Postcodes",
+      "kart": "Map",
+      "tilListen": "List"
+    },
+    "besok": {
+      "tittel": "Your pin on the map of the growers",
+      "omrade": "How customers see you: in the middle of the postcode area, not at your address.",
+      "kommune": "How customers see you: in the middle of the municipality, because your postcode has few addresses.",
+      "adresse": "The pin is at your address. Drag it if it isn’t in the right place.",
+      "start": "The pin is in the middle of the postcode area. Drag it to where customers should come.",
+      "ulagret": "Save Visit to see the pin the way customers see it.",
+      "utenPostnummer": "Add your postcode to your profile to appear on the map of the growers.",
+      "profil": "To your profile",
+      "flyttet": "The pin has been moved.",
+      "lasterIkke": "The map couldn’t load."
+    }
+  },
+  "side": {
+    "tittel": "{merke}, {sted}",
+    "tittelYrke": "{merke}, {yrke} in {sted}",
+    "beskrivelse": "{merke} is {navn} in {sted}, selling through {nettsted}."
+  },
+  "topp": {
+    "hoydepunkter": "Highlights",
+    "paSiden": "On this page",
+    "del": "Share",
+    "bestill": "Order",
+    "bildeAv": "Photo from {merke}",
+    "logo": "The {merke} logo",
+    "portrett": "{navn} at the farm",
+    "stempelDropp": "Drops",
+    "apent": "Open",
+    "snart": "Soon",
+    "detSkjer": "What's on",
+    "besok": "Visit",
+    "blomstene": "The flowers",
+    "seApentDropp": "See the open drop",
+    "seDroppene": "See the drops",
+    "taKontakt": "Get in touch",
+    "neste": "Next: {tittel}, {dato}"
+  },
+  "deler": {
+    "tilbud": "Offers",
+    "bilder": "Photos",
+    "skjer": "What's on",
+    "dropp": "Drops",
+    "blomstene": "The flowers",
+    "sesongen": "The season",
+    "om": "About the farm",
+    "besok": "Visit",
+    "kontakt": "Contact",
+    "sporsmal": "Questions",
+    "omtaler": "Reviews"
+  },
+  "tilbud": {
+    "tittel": "At {merke}",
+    "under": "{antall, plural, one {One way} other {# ways}} to get flowers from {navn}.",
+    "apentDropp": "{navn} is open",
+    "apner": "Opens {dato}",
+    "neste": "Next {dato}",
+    "navn": {
+      "plugger": "Plug plants",
+      "buketter": "Bouquets",
+      "kurs": "Courses",
+      "selvplukk": "Pick your own",
+      "marked": "Market",
+      "aapen_hage": "Open garden",
+      "bryllup": "Weddings and parties",
+      "gardsbutikk": "Farm shop"
+    }
+  },
+  "bilder": {
+    "tittel": "From the farm",
+    "under": "Photos from {merke}, all through the season.",
+    "forrige": "Previous photos",
+    "flere": "More photos",
+    "album": "Show album",
+    "alle": "All",
+    "serie": "Photos from {merke}",
+    "lukk": "Close",
+    "forrigeBilde": "Previous photo",
+    "nesteBilde": "Next photo"
+  },
+  "skjer": {
+    "tittel": "What's on",
+    "under": "Drops, courses and days in the garden. The next one comes first.",
+    "vis": "Show",
+    "gruppe": {
+      "alle": "All",
+      "dropp": "Drops",
+      "kurs": "Courses",
+      "besok": "Visits"
+    },
+    "neste": "Next",
+    "ingenting": "Nothing posted yet",
+    "omDager": "{dager, plural, =0 {Today} =1 {Tomorrow} other {In # days}}",
+    "nar": "When",
+    "hvor": "Where",
+    "pris": "Price",
+    "plasser": "Places",
+    "antallPlasser": "{antall, plural, one {# place} other {# places}}",
+    "visAlle": "Show the whole year ({antall})",
+    "visFaerre": "Show fewer",
+    "merke": {
+      "dropp": "Drop",
+      "kurs": "Course",
+      "aapen_hage": "Open garden",
+      "selvplukk": "Pick your own",
+      "marked": "Market",
+      "annet": "Event"
+    },
+    "frist": "Last day to order {navn}",
+    "tilKl": "Until {tid}",
+    "tilMidnatt": "Until midnight",
+    "apner": "{navn} opens",
+    "apnerForBestilling": "Opens for pre-orders",
+    "gaTilDroppet": "Go to the drop",
+    "seDroppet": "See the drop",
+    "meldPa": "Sign up",
+    "hverManed": "Every month",
+    "til": "until {dato}",
+    "kl": "{fra}–{til}",
+    "klFra": "from {fra}"
+  },
+  "dropp": {
+    "tittel": "Drops from {merke}",
+    "under": "A drop is a batch of plants from {navn}. You pre-order, and everything you order in a drop is sent in the same shipment.",
+    "apent": "Open for orders",
+    "gaTil": "Go to the drop",
+    "igjen": "{dager, plural, =0 {Last day to order} one {# day left to order} other {# days left to order}}",
+    "bestillInnen": "Order by",
+    "sendes": "Ships",
+    "kommer": "Coming",
+    "apner": "Opens {dato}.",
+    "apnerSnart": "Opens soon.",
+    "seDroppet": "See the drop",
+    "stripe": "{navn} is open"
+  },
+  "blomstene": {
+    "tittel": "What grows here",
+    "under": "The varieties {navn} grows. Tap a flower to read more about it in the plant library.",
+    "vis": "Show",
+    "alle": "All",
+    "iDropp": "In a drop now",
+    "andre": "Others",
+    "iDroppNa": "In a drop now",
+    "biblioteket": "All the varieties are in <lenke>the plant library</lenke>, with who else grows them."
+  },
+  "sesongen": {
+    "tittel": "The season in {sted}",
+    "under": "When the flowers are out in {navn}'s garden. In a colder place they come a little later.",
+    "blomst": "Flower",
+    "blomstrer": "Flowers {perioder}",
+    "forklaring": "Flowering"
+  },
+  "om": {
+    "tittel": "About the farm",
+    "korte": "In short",
+    "bonde": "Grower",
+    "sitat": "“{sitat}”"
+  },
+  "besok": {
+    "tittel": "Visit the farm",
+    "under": "Come during opening hours, or get in touch with {navn} to arrange a time.",
+    "apentNa": "Open now",
+    "stengtNa": "Closed now",
+    "aapenTil": "{sted} until {tid}",
+    "apnerNeste": "{sted} opens {ukedag} {dato} at {tid}",
+    "veibeskrivelse": "Directions",
+    "hvor": "Where",
+    "nar": "When",
+    "sesong": "Season",
+    "hverDag": "Every day",
+    "heleAret": "All year",
+    "kl": "{fra}–{til}",
+    "skrivTil": "Write to <lenke>{epost}</lenke>.",
+    "ukedager": {
+      "0": "Mondays",
+      "1": "Tuesdays",
+      "2": "Wednesdays",
+      "3": "Thursdays",
+      "4": "Fridays",
+      "5": "Saturdays",
+      "6": "Sundays"
+    }
+  },
+  "kontakt": {
+    "tittel": "Get in touch",
+    "ingress": "Have a question? Write to {navn}.",
+    "svartid": {
+      "dag": "Usually replies within a day",
+      "to": "Usually replies within two days",
+      "uke": "Usually replies within a week"
+    },
+    "svarer": {
+      "dag": "{navn} usually replies within a day. You'll get an email at <b>{epost}</b> with a link to the reply.",
+      "to": "{navn} usually replies within two days. You'll get an email at <b>{epost}</b> with a link to the reply.",
+      "uke": "{navn} usually replies within a week. You'll get an email at <b>{epost}</b> with a link to the reply."
+    },
+    "takk": "Thank you. Your message has been sent.",
+    "emne": "What is it about?",
+    "navn": "Your name",
+    "epost": "Your email address",
+    "melding": "Message",
+    "sender": "Sending …",
+    "send": "Send to {navn}",
+    "gaarTil": "The message goes to {navn}. The reply comes in an email with a link to the conversation. Replies to the email itself don't arrive.",
+    "forMange": "You have sent a lot of messages in a short time. Please try again in an hour.",
+    "feilInnhold": "Something in the message isn't right. Please check it and try again.",
+    "feilNa": "The message wasn't sent. Please try again in a moment."
+  },
+  "sporsmal": {
+    "tittel": "Questions and answers",
+    "under": "About buying from {merke}.",
+    "dropp": {
+      "sp": "How do I get plants from {merke}?",
+      "svar": "You pre-order in a drop, and everything you order in the same drop is sent in one shipment. Where it ships and what shipping costs is shown on each drop."
+    },
+    "sendes": {
+      "sp": "When do the plugs from {navn} arrive?",
+      "svar": "They ship {sendes}.",
+      "svarFrist": "They ship {sendes}. You can order until {frist}."
+    },
+    "besok": {
+      "sp": "When can I visit?",
+      "sted": "{sted}: {dager} {tid}, {sesong}."
+    },
+    "kurs": {
+      "sp": "When is the next course at {merke}?",
+      "svar": "The next one is {kurs}. They are all listed under “What's on”."
+    },
+    "selger": {
+      "sp": "Who is the seller when I order?",
+      "svar": "You buy from {merke}, not from Blomsterkollektivet. {navn} packs and ships, and is responsible for the order. The seller details are at the bottom of the page."
+    },
+    "plugg": {
+      "sp": "What is a plug plant?",
+      "svar": "A young plant with its own root ball, grown on in a tray. It flowers earlier than if you sow it yourself, and you get varieties that aren't sold as seed."
+    }
+  },
+  "folg": {
+    "tittel": "Share this page",
+    "tekst": "Know someone who grows flowers? Send them here.",
+    "qr": "QR code for the {merke} page",
+    "delEllerKopier": "Share or copy",
+    "lastNedQr": "Download QR code"
+  },
+  "selger": {
+    "tittel": "Seller",
+    "foretak": "Company",
+    "orgnr": "Company no.",
+    "sted": "Location",
+    "epost": "Email"
+  },
+  "deling": {
+    "tittel": "Share {merke}",
+    "lukk": "Close",
+    "kopier": "Copy",
+    "kopiert": "Copied",
+    "marker": "Select and copy",
+    "delVia": "Share …",
+    "lastNedQr": "Download QR code",
+    "tips": "The link is short enough for an Instagram bio, and the QR code can sit on the table when you sell at the market.",
+    "apentDropp": "Open drop: {navn}"
+  },
+  "bunn": {
+    "laget": "This page and shop are part of <nettsted>Blomsterkollektivet</nettsted>, where flower farmers sell direct. <lenke>Make your own page</lenke>"
+  },
+  "omtaler": {
+    "tittel": "What customers say",
+    "under": "About the plants, the courses and {navn}. Only customers who have paid for something from {merke} get a link to write a review. {navn} can reply, but not hide them.",
+    "snitt": "{snitt} of 5 stars",
+    "antall": "{antall, plural, one {# review} other {# reviews}}",
+    "fordeling": "Distribution of stars",
+    "fordelingRad": "{antall} with {stjerner} stars",
+    "filter": "Show reviews about",
+    "alle": "All",
+    "sort": "Varieties",
+    "kurs": "Courses",
+    "hendelse": "Events",
+    "merke": {
+      "bonde": "{navn}",
+      "bondeAspekter": "{navn}: {aspekter}",
+      "kurs": "Course: {navn}",
+      "hendelse": "Event: {navn}"
+    },
+    "aspekt": {
+      "pakking": "packing",
+      "levering": "delivery",
+      "svar": "replies"
+    },
+    "stjerner": "{antall} of 5 stars",
+    "bildeAlt": "Photo {nr} from {navn}",
+    "svar": "Reply from {navn}",
+    "flere": "Show more reviews",
+    "kilde": {
+      "ordre": "Bought in the drop {navn}",
+      "pamelding": "Attended {navn}"
+    },
+    "ingen": "No one has written a review yet. Customers who have paid for something from {merke} get a link by email."
+  }
+}

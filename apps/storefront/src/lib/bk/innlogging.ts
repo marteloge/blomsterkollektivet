@@ -2,14 +2,15 @@ import "server-only"
 import { sdk } from "@lib/config"
 import { setAuthToken } from "@lib/data/cookies"
 import { FetchError } from "@medusajs/js-sdk"
+import { finnSprak } from "@i18n/request"
 import { cookies } from "next/headers"
 import { brettkake, erBrettkake, settBrettkake } from "./brettkake"
+import { tryggSti } from "./trygg-sti"
 
 // Det som skjer når noen har bevist hvem de er, med passord eller hos Google. Bare på serveren.
 
-// Bare adresser i butikken. Ellers kunne en lenke sendt kunden videre til et annet nettsted etter innlogging.
-export const trygg = (neste: string | undefined) =>
-  neste && /^\/(?!\/)/.test(neste) && !neste.includes("\\") ? neste : "/konto"
+// Bare adresser i butikken (trygg-sti.ts). Ellers kunne en lenke sendt kunden videre til et annet nettsted.
+export const trygg = (neste: string | undefined) => tryggSti(neste, "/konto")
 
 // Husker hvor kunden skulle, mens hun er hos Google.
 export const NESTE_ETTER_GOOGLE = "_bk_neste"
@@ -26,7 +27,8 @@ export async function taImot(token: string, kunde: Nykunde) {
     .then(() => true)
     .catch(() => false)
   if (!finnes) {
-    await sdk.store.customer.create(kunde, {}, auth)
+    // Språket hun bruker nå, blir språket i e-postene fra oss (metadata.sprak). /sprak oppdaterer det når hun bytter.
+    await sdk.store.customer.create({ ...kunde, metadata: { sprak: await finnSprak() } }, {}, auth)
     token = (await sdk.client.fetch<{ token: string }>("/auth/token/refresh", { method: "POST", headers: auth })).token
   }
   await setAuthToken(token)

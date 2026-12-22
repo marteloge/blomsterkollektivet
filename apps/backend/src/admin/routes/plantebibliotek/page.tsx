@@ -1,33 +1,35 @@
 import { defineRouteConfig } from "@medusajs/admin-sdk"
-import {
-  Button,
-  Checkbox,
-  Container,
-  Heading,
-  Input,
-  Label,
-  Select,
-  StatusBadge,
-  Tabs,
-  Text,
-  Textarea,
-  toast,
-  usePrompt,
-} from "@medusajs/ui"
+import { Button, Container, Heading, Label, Select, StatusBadge, Tabs, Text, Textarea, toast, usePrompt } from "@medusajs/ui"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { ChangeEvent, ReactNode, useState } from "react"
+import { ChangeEvent, useState } from "react"
+import { Arter } from "./arter"
+import {
+  Avkrysning,
+  BRUK,
+  ellerNull,
+  Felt,
+  FARGEGRUPPER,
+  LEVETID,
+  LYS,
+  Manedsfelt,
+  somTall,
+  somTekst,
+  Tekstboks,
+  Tekstfelt,
+  type Bruk,
+  type Fargegruppe,
+  type Levetid,
+  type Lys,
+} from "./felter"
 import { GYLDIG_ADRESSE, kall, somListe } from "./kall"
 import { Slekter } from "./slekter"
 
 // PLANTEBIBLIOTEKET: her behandler administrator sortene bøndene har foreslått. Bonden foreslår sorten i butikken,
 // administrator retter fakta, legger inn det frilagte blomsterhodet og godkjenner. Først da vises sorten i biblioteket.
+// Under «Arter» og «Slekter» retter hun det som er godkjent, med oversettelsene ved siden av den norske teksten.
 
-type Fargegruppe = "hvit" | "gul" | "oransje" | "rosa" | "rod" | "lilla" | "bla" | "gronn" | "brun" | "svart"
-type Levetid = "ettarig" | "toarig" | "flerarig"
-type Bruk = "snittblomst" | "torkeblomst" | "bed" | "krukke" | "pollinator" | "spiselig"
-type Lys = "sol" | "halvskygge" | "skygge"
 type Bilderolle = "portrett" | "stilker" | "plante" | "bukett" | "plugg" | "annet"
-type Forslagsstatus = "foreslatt" | "godkjent" | "avvist"
+type Forslagsstatus = "foreslatt" | "godkjent" | "avvist" | "rettes"
 
 type Sortfakta = {
   fullt_navn: string
@@ -44,7 +46,7 @@ type Sortfakta = {
 
 type Artfakta = {
   latinsk_navn: string
-  norsk_navn: string | null
+  navn: string | null
   levetid: Levetid
   bruk: Bruk[]
   lys: Lys[]
@@ -58,11 +60,20 @@ type Artfakta = {
   dyrkerad: string | null
 }
 
+// Forslaget slik det var før bonden rettet det. art er med når arten er ny.
+type ForrigeForslag = {
+  sort: Partial<Sortfakta>
+  art: Partial<Artfakta> | null
+  bilder: { url: string; rettighet: string; kilde: string | null; kreditering: string | null; ki_generert: boolean }[]
+}
+
 type AdminSortforslag = {
   id: string
   status: Forslagsstatus
   merknad: string | null
   created_at: string
+  rettet_at: string | null
+  forrige: ForrigeForslag | null
   bonde: { id: string; handle: string; merke: string } | null
   sort: Sortfakta & { handle: string; navn: string }
   art: Artfakta & {
@@ -90,51 +101,88 @@ type Godkjenning = {
 }
 
 type Avvisning = { handling: "avvis"; merknad?: string }
+type Retting = { handling: "be_om_retting"; merknad: string }
 
-const STATUS: Record<Forslagsstatus, { tekst: string; farge: "orange" | "green" | "red" }> = {
+const STATUS: Record<Forslagsstatus, { tekst: string; farge: "orange" | "green" | "red" | "grey" }> = {
   foreslatt: { tekst: "Foreslått", farge: "orange" },
   godkjent: { tekst: "Godkjent", farge: "green" },
   avvist: { tekst: "Avvist", farge: "red" },
+  rettes: { tekst: "Bonden retter forslaget", farge: "grey" },
 }
 
-const FARGEGRUPPER: Record<Fargegruppe, string> = {
-  hvit: "Hvit",
-  gul: "Gul",
-  oransje: "Oransje",
-  rosa: "Rosa",
-  rod: "Rød",
-  lilla: "Lilla",
-  bla: "Blå",
-  gronn: "Grønn",
-  brun: "Brun",
-  svart: "Svart",
-}
-
-const LEVETID: Record<Levetid, string> = {
-  ettarig: "Ettårig",
-  toarig: "Toårig",
-  flerarig: "Flerårig",
-}
-
-const BRUK: Record<Bruk, string> = {
-  snittblomst: "Snittblomst",
-  torkeblomst: "Tørkeblomst",
-  bed: "Bed",
-  krukke: "Krukke",
-  pollinator: "For pollinatorer",
-  spiselig: "Spiselig",
-}
-
-const LYS: Record<Lys, string> = {
-  sol: "Sol",
-  halvskygge: "Halvskygge",
-  skygge: "Skygge",
-}
-
-const MANEDER = [
-  "Januar", "Februar", "Mars", "April", "Mai", "Juni",
-  "Juli", "August", "September", "Oktober", "November", "Desember",
+// Feltene administrator ser endringene i når bonden har rettet et forslag.
+const SORTFELT: [keyof Sortfakta, string][] = [
+  ["fullt_navn", "Navn"],
+  ["serie", "Serie"],
+  ["farge", "Farge"],
+  ["fargegrupper", "Fargegrupper"],
+  ["blomst_cm_min", "Blomst fra (cm)"],
+  ["blomst_cm_max", "Blomst til (cm)"],
+  ["hoyde_cm_min", "Høyde fra (cm)"],
+  ["hoyde_cm_max", "Høyde til (cm)"],
+  ["egenskaper", "Egenskaper"],
+  ["omtale", "Om sorten"],
 ]
+const ARTFELT: [keyof Artfakta, string][] = [
+  ["navn", "Norsk navn på arten"],
+  ["levetid", "Levetid"],
+  ["bruk", "Bruk"],
+  ["lys", "Lys"],
+  ["hoyde_cm_min", "Artens høyde fra (cm)"],
+  ["hoyde_cm_max", "Artens høyde til (cm)"],
+  ["planteavstand_cm", "Planteavstand (cm)"],
+  ["blomstring_fra", "Blomstrer fra (måned)"],
+  ["blomstring_til", "Blomstrer til (måned)"],
+  ["herdighet", "Herdighet"],
+  ["omtale", "Om arten"],
+  ["dyrkerad", "Dyrkeråd"],
+]
+
+const visVerdi = (verdi: unknown) =>
+  Array.isArray(verdi) ? verdi.join(", ") || "Tomt" : verdi === null || verdi === undefined || verdi === "" ? "Tomt" : String(verdi)
+
+// Hva bonden endret da hun rettet forslaget: feltene som er annerledes, med det som sto der før.
+function Endringer({ forslag }: { forslag: AdminSortforslag }) {
+  const forrige = forslag.forrige
+  if (!forrige) {
+    return null
+  }
+  const sortendringer = SORTFELT.filter(([felt]) => visVerdi(forrige.sort[felt]) !== visVerdi(forslag.sort[felt]))
+  const artendringer = forrige.art
+    ? ARTFELT.filter(([felt]) => visVerdi(forrige.art?.[felt]) !== visVerdi(forslag.art[felt]))
+    : []
+  const for_ = [
+    ...sortendringer.map(([felt, navn]) => ({ navn, verdi: forrige.sort[felt] })),
+    ...artendringer.map(([felt, navn]) => ({ navn, verdi: forrige.art?.[felt] })),
+  ]
+  const bilderFor = forrige.bilder.map((bilde) => bilde.url)
+  const bilderNa = forslag.bilder.map((bilde) => bilde.url)
+  const nyeBilder = bilderNa.filter((url) => !bilderFor.includes(url)).length
+  const borteBilder = bilderFor.filter((url) => !bilderNa.includes(url)).length
+
+  return (
+    <div className="flex flex-col gap-y-2 rounded-md border border-dashed p-3">
+      <Text size="small" weight="plus">
+        Endret av bonden
+      </Text>
+      {for_.length + nyeBilder + borteBilder === 0 && (
+        <Text size="small" className="text-ui-fg-subtle">
+          Hun sendte forslaget på nytt uten å endre noe.
+        </Text>
+      )}
+      {for_.map(({ navn, verdi }) => (
+        <Felt key={navn} navn={navn}>
+          Før: {visVerdi(verdi)}
+        </Felt>
+      ))}
+      {nyeBilder + borteBilder > 0 && (
+        <Felt navn="Bilder">
+          {nyeBilder} nye, {borteBilder} tatt bort
+        </Felt>
+      )}
+    </div>
+  )
+}
 
 const ROLLER: Record<Bilderolle, string> = {
   portrett: "Frilagt blomsterhode",
@@ -156,18 +204,6 @@ const MAKS_BYTE = 8 * 1024 * 1024
 
 const dato = (verdi: string) => new Date(verdi).toLocaleDateString("nb-NO")
 
-// Skjemaet holder tall som tekst, så et tomt felt kan skilles fra 0.
-const somTekst = (tall: number | null) => (tall === null ? "" : String(tall))
-const somTall = (tekst: string) => {
-  const renset = tekst.trim()
-  if (!renset) {
-    return null
-  }
-  const tall = Number(renset)
-  return Number.isFinite(tall) ? tall : null
-}
-const ellerNull = (tekst: string) => tekst.trim() || null
-
 const lesSomBase64 = (fil: File) =>
   new Promise<string>((ok, feil) => {
     const leser = new FileReader()
@@ -178,146 +214,6 @@ const lesSomBase64 = (fil: File) =>
     leser.onerror = () => feil(new Error("Klarte ikke å lese filen."))
     leser.readAsDataURL(fil)
   })
-
-function Felt({ navn, children }: { navn: string; children: ReactNode }) {
-  return (
-    <div>
-      <Text size="small" weight="plus">
-        {navn}
-      </Text>
-      <Text size="small" className="text-ui-fg-subtle">
-        {children}
-      </Text>
-    </div>
-  )
-}
-
-function Tekstfelt({
-  id,
-  navn,
-  verdi,
-  endre,
-  type = "text",
-  hjelp,
-}: {
-  id: string
-  navn: string
-  verdi: string
-  endre: (verdi: string) => void
-  type?: "text" | "number"
-  hjelp?: string
-}) {
-  return (
-    <div className="flex flex-col gap-y-1">
-      <Label htmlFor={id} size="small">
-        {navn}
-      </Label>
-      <Input id={id} type={type} size="small" value={verdi} onChange={(e) => endre(e.target.value)} />
-      {hjelp && (
-        <Text size="xsmall" className="text-ui-fg-subtle">
-          {hjelp}
-        </Text>
-      )}
-    </div>
-  )
-}
-
-// Måneden velges med navn. Verdien er tallet som tekst, «5» for mai, og tom tekst når ingen er valgt,
-// slik de andre feltene i skjemaet holder tallene sine.
-function Manedsfelt({
-  id,
-  navn,
-  verdi,
-  endre,
-}: {
-  id: string
-  navn: string
-  verdi: string
-  endre: (verdi: string) => void
-}) {
-  return (
-    <div className="flex flex-col gap-y-1">
-      <Label htmlFor={id} size="small">
-        {navn}
-      </Label>
-      {/* Nedtrekket godtar ikke tom tekst som verdi, så «ingen» står for den. */}
-      <Select value={verdi || "ingen"} onValueChange={(valgt) => endre(valgt === "ingen" ? "" : valgt)}>
-        <Select.Trigger id={id}>
-          <Select.Value />
-        </Select.Trigger>
-        <Select.Content>
-          <Select.Item value="ingen">Ikke valgt</Select.Item>
-          {MANEDER.map((maned, i) => (
-            <Select.Item key={maned} value={String(i + 1)}>
-              {maned}
-            </Select.Item>
-          ))}
-        </Select.Content>
-      </Select>
-    </div>
-  )
-}
-
-function Tekstboks({
-  id,
-  navn,
-  verdi,
-  endre,
-}: {
-  id: string
-  navn: string
-  verdi: string
-  endre: (verdi: string) => void
-}) {
-  return (
-    <div className="flex flex-col gap-y-1">
-      <Label htmlFor={id} size="small">
-        {navn}
-      </Label>
-      <Textarea id={id} value={verdi} onChange={(e) => endre(e.target.value)} />
-    </div>
-  )
-}
-
-function Avkrysning<T extends string>({
-  id,
-  navn,
-  valg,
-  valgt,
-  endre,
-}: {
-  id: string
-  navn: string
-  valg: Record<T, string>
-  valgt: T[]
-  endre: (valgt: T[]) => void
-}) {
-  const nokler = Object.keys(valg) as T[]
-  return (
-    <div className="flex flex-col gap-y-1">
-      <Text size="small" weight="plus">
-        {navn}
-      </Text>
-      <div className="flex flex-wrap gap-x-4 gap-y-2">
-        {nokler.map((nokkel) => (
-          <div key={nokkel} className="flex items-center gap-x-2">
-            <Checkbox
-              id={`${id}-${nokkel}`}
-              checked={valgt.includes(nokkel)}
-              onCheckedChange={(pa) =>
-                // Behold rekkefølgen fra listen, så det som sendes, er stabilt.
-                endre(nokler.filter((n) => (n === nokkel ? pa === true : valgt.includes(n))))
-              }
-            />
-            <Label htmlFor={`${id}-${nokkel}`} size="small">
-              {valg[nokkel]}
-            </Label>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 type Sortskjema = {
   fullt_navn: string
@@ -337,7 +233,7 @@ type Sortskjema = {
 type Artskjema = {
   handle: string
   latinsk_navn: string
-  norsk_navn: string
+  navn: string
   levetid: Levetid
   bruk: Bruk[]
   lys: Lys[]
@@ -369,7 +265,7 @@ const tilSortskjema = (sort: AdminSortforslag["sort"]): Sortskjema => ({
 const tilArtskjema = (art: AdminSortforslag["art"]): Artskjema => ({
   handle: art.handle,
   latinsk_navn: art.latinsk_navn,
-  norsk_navn: art.norsk_navn ?? "",
+  navn: art.navn ?? "",
   levetid: art.levetid,
   bruk: art.bruk,
   lys: art.lys,
@@ -407,7 +303,8 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
     Object.fromEntries(forslag.bilder.map((bilde) => [bilde.id, bilde.rolle])),
   )
   const [portrett, setPortrett] = useState<string | null>(null)
-  const [avviser, setAvviser] = useState(false)
+  // Avvisning eller be om endringer: begge trenger en beskjed til bonden før de sendes.
+  const [beskjedFor, setBeskjedFor] = useState<"avvis" | "be_om_retting" | null>(null)
   const [merknad, setMerknad] = useState("")
 
   const endreSort = <K extends keyof Sortskjema>(felt: K) => (verdi: Sortskjema[K]) =>
@@ -416,10 +313,10 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
     setArt((forrige) => ({ ...forrige, [felt]: verdi }))
 
   const endring = useMutation({
-    mutationFn: (innhold: Godkjenning | Avvisning) =>
+    mutationFn: (innhold: Godkjenning | Avvisning | Retting) =>
       kall(`/admin/plantebibliotek/forslag/${forslag.id}`, "POST", innhold),
     onSuccess: () => {
-      setAvviser(false)
+      setBeskjedFor(null)
       setMerknad("")
       return klient.invalidateQueries({ queryKey: ["plantebibliotek-forslag"] })
     },
@@ -502,7 +399,7 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
         ? {
             handle: art.handle.trim(),
             latinsk_navn: art.latinsk_navn.trim(),
-            norsk_navn: ellerNull(art.norsk_navn),
+            navn: ellerNull(art.navn),
             levetid: art.levetid,
             bruk: art.bruk,
             lys: art.lys,
@@ -590,7 +487,7 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
         <Heading level="h3">Arten</Heading>
         <Text size="small">
           {forslag.art.latinsk_navn}
-          {forslag.art.norsk_navn ? ` (${forslag.art.norsk_navn})` : ""}
+          {forslag.art.navn ? ` (${forslag.art.navn})` : ""}
         </Text>
         {nySlekt ? (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -620,7 +517,7 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
                 verdi={art.latinsk_navn}
                 endre={endreArt("latinsk_navn")}
               />
-              <Tekstfelt id={id("art-norsk")} navn="Norsk navn" verdi={art.norsk_navn} endre={endreArt("norsk_navn")} />
+              <Tekstfelt id={id("art-norsk")} navn="Norsk navn" verdi={art.navn} endre={endreArt("navn")} />
               <Tekstfelt
                 id={id("art-handle")}
                 navn="Nøkkel for arten"
@@ -743,19 +640,27 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
         </div>
       </div>
 
-      {avviser ? (
+      {beskjedFor ? (
         <div className="flex flex-col gap-y-2">
           <Textarea
             value={merknad}
             onChange={(e) => setMerknad(e.target.value)}
-            placeholder="Hvorfor sorten ikke blir godkjent"
+            placeholder={
+              beskjedFor === "avvis" ? "Hvorfor sorten ikke blir godkjent" : "Hva bonden skal rette i forslaget"
+            }
             aria-label="Beskjed til bonden"
           />
           <div className="flex gap-x-2">
             <Button
               size="small"
-              disabled={endring.isPending}
-              onClick={() => endring.mutate({ handling: "avvis", merknad: merknad.trim() || undefined })}
+              disabled={endring.isPending || (beskjedFor === "be_om_retting" && !merknad.trim())}
+              onClick={() =>
+                endring.mutate(
+                  beskjedFor === "avvis"
+                    ? { handling: "avvis", merknad: merknad.trim() || undefined }
+                    : { handling: "be_om_retting", merknad: merknad.trim() }
+                )
+              }
             >
               Send
             </Button>
@@ -764,7 +669,7 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
               variant="secondary"
               disabled={endring.isPending}
               onClick={() => {
-                setAvviser(false)
+                setBeskjedFor(null)
                 setMerknad("")
               }}
             >
@@ -778,7 +683,10 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
             <Button size="small" disabled={opptatt || !harPortrett} onClick={godkjenn}>
               Godkjenn sorten
             </Button>
-            <Button size="small" variant="secondary" disabled={opptatt} onClick={() => setAvviser(true)}>
+            <Button size="small" variant="secondary" disabled={opptatt} onClick={() => setBeskjedFor("be_om_retting")}>
+              Be om endringer
+            </Button>
+            <Button size="small" variant="secondary" disabled={opptatt} onClick={() => setBeskjedFor("avvis")}>
               Avvis
             </Button>
           </div>
@@ -823,6 +731,12 @@ function Forslagskort({ forslag, apenFraStart }: { forslag: AdminSortforslag; ap
         </div>
       </div>
 
+      {venter && forslag.rettet_at && (
+        <>
+          <Felt navn={`Rettet ${dato(forslag.rettet_at)}, etter beskjeden din`}>{forslag.merknad ?? ""}</Felt>
+          <Endringer forslag={forslag} />
+        </>
+      )}
       {venter ? (
         // Skjemaet skjules bare, så det hun har rettet, står der når hun åpner det igjen.
         <div hidden={!apen}>
@@ -864,12 +778,13 @@ const Plantebibliotek = () => {
       <Container>
         <Heading>Plantebibliotek</Heading>
         <Text size="small" className="text-ui-fg-subtle">
-          Sortene bøndene har foreslått, og slektene i plantebiblioteket.
+          Sortene bøndene har foreslått, og artene, seriene, sortene og slektene i plantebiblioteket med oversettelser.
         </Text>
       </Container>
       <Tabs defaultValue="forslag">
         <Tabs.List>
           <Tabs.Trigger value="forslag">Forslag{antallVenter ? ` (${antallVenter})` : ""}</Tabs.Trigger>
+          <Tabs.Trigger value="arter">Arter</Tabs.Trigger>
           <Tabs.Trigger value="slekter">Slekter</Tabs.Trigger>
         </Tabs.List>
         <Tabs.Content value="forslag" className="mt-3 flex flex-col gap-y-3">
@@ -882,6 +797,9 @@ const Plantebibliotek = () => {
           {data?.forslag.map((forslag) => (
             <Forslagskort key={forslag.id} forslag={forslag} apenFraStart={forslag.id === ventende[0]?.id} />
           ))}
+        </Tabs.Content>
+        <Tabs.Content value="arter" className="mt-3">
+          <Arter />
         </Tabs.Content>
         <Tabs.Content value="slekter" className="mt-3">
           <Slekter />

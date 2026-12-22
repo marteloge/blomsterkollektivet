@@ -1,8 +1,11 @@
+import { useTranslations } from "next-intl"
 import Link from "next/link"
 
 // Toppen av siden: logoen og lenkene. På forsiden går lenkene til seksjonene på samme side.
-// «data-hopp» lar forsiden hoppe rett til droppene uten å rulle gjennom pluggseksjonen.
+// «data-hopp» lar forsiden hoppe rett til droppene uten å rulle gjennom pluggseksjonen. Fra de andre sidene går
+// «Dropp» til listen over alle dropp (/dropp).
 export default function Hode({ forside = false }: { forside?: boolean }) {
+  const t = useTranslations("felles.hode")
   const anker = (id: string) => (forside ? `#${id}` : `/#${id}`)
   return (
     <header className="hode">
@@ -16,14 +19,19 @@ export default function Hode({ forside = false }: { forside?: boolean }) {
         </Link>
       )}
       <nav>
-        <a href={anker("plugg")}>Pluggplanter</a>
-        <a href={anker("dropp")} data-hopp={forside ? "" : undefined}>
-          Dropp
-        </a>
-        <Link href="/blomst">Planter</Link>
+        <a href={anker("plugg")}>{t("pluggplanter")}</a>
+        {forside ? (
+          <a href="#dropp" data-hopp="">
+            {t("dropp")}
+          </a>
+        ) : (
+          <Link href="/dropp">{t("dropp")}</Link>
+        )}
+        <Link href="/blomst">{t("planter")}</Link>
+        <Link href="/bonde">{t("bonder")}</Link>
         {/* Lenken er den samme enten man er logget inn eller ikke: /konto sender videre til innloggingen. */}
-        <Link className="minside" href="/konto" aria-label="Min side">
-          <span>Min side</span>
+        <Link className="minside" href="/konto" aria-label={t("minSide")}>
+          <span>{t("minSide")}</span>
           {/* På mobil er det ikke plass til teksten. Da vises figuren i stedet (blaatrykk.css). */}
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
             <circle cx="10" cy="6.5" r="3.6" />

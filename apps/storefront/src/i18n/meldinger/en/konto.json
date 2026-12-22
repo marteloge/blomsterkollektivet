@@ -1,0 +1,106 @@
+{
+  "felt": {
+    "epost": "Email address",
+    "passord": "Password",
+    "fornavn": "First name",
+    "etternavn": "Last name",
+    "minst8": "At least 8 characters."
+  },
+  "loggInn": {
+    "tittel": "Log in",
+    "knapp": "Log in",
+    "google": "Continue with Google",
+    "nyKonto": "Create an account",
+    "glemt": "Forgot your password?",
+    "melding": {
+      "passord": "Your password has been changed. Log in with the new one.",
+      "google": "Logging in with Google didn't work. Try again, or log in with email and password.",
+      "finnes": "There is already an account with the email address you use with Google. Log in with email and password instead."
+    }
+  },
+  "nyKonto": {
+    "tittel": "New account",
+    "knapp": "Create account",
+    "harKonto": "I already have an account"
+  },
+  "glemtPassord": {
+    "tittel": "Forgot password",
+    "ingress": "Enter your email address and we'll send you a link to choose a new one.",
+    "knapp": "Send link",
+    "tilbake": "Back to login"
+  },
+  "nyttPassord": {
+    "tittel": "New password",
+    "knapp": "Save password",
+    "felt": "New password",
+    "mangler": "Something is missing from the link.",
+    "beOmNy": "Request a new one"
+  },
+  "minSide": {
+    "tittel": "My account",
+    "innlogget": "Logged in as {epost}",
+    "omDeg": "About you",
+    "lagre": "Save",
+    "bonde": "Flower farmer",
+    "loggUt": "Log out"
+  },
+  "varsler": {
+    "tittel": "Following and emails",
+    "nav": "My account",
+    "minSide": "My account",
+    "konto": "Account",
+    "loggUt": "Log out",
+    "lenke": "See who you follow, and choose which emails you get.",
+    "apne": "Following and emails"
+  },
+  "bliBonde": {
+    "tittel": "Become a grower",
+    "tilbake": "My account",
+    "ingress": "Blomsterkollektivet is a shared online shop for flower farmers. Your application is read by a person before you can post drops.",
+    "knapp": "Send application",
+    "merke": "The name you sell under",
+    "merkeHjelp": "For example the name of your farm or flower business. It also becomes the address of your page and can't be changed later.",
+    "navn": "Your name",
+    "navnHjelp": "As customers see it.",
+    "sted": "Location",
+    "omtale": "About you and what you grow",
+    "valgfritt": "Optional.",
+    "instagram": "Instagram",
+    "instagramHjelp": "Optional. Your username, or paste the address of your profile."
+  },
+  "status": {
+    "ingen": "Do you grow flowers and want to sell here? The drop is under your own name.",
+    "sok": "Apply to become a grower",
+    "godkjent": "You are a grower in Blomsterkollektivet as <b>{merke}</b>.",
+    "admin": "Go to admin",
+    "avvist": "The application for <b>{merke}</b> was not approved. If you have any questions, write to <lenke>{epost}</lenke>.",
+    "sendt": "The application for <b>{merke}</b> has been sent. It will be read by a person, and you'll see the answer here."
+  },
+  "feil": {
+    "innlogging": "Wrong email address or password.",
+    "steg": "This login requires a step the shop doesn't support yet.",
+    "epostOgPassord": "Enter your email address and password.",
+    "navn": "Enter your first and last name.",
+    "epost": "That doesn't look like an email address.",
+    "passord": "The password must be at least 8 characters.",
+    "finnes": "There is already an account with this email address. Log in instead.",
+    "google": "Couldn't reach Google. Try again.",
+    "lenke": "The link has been used or is too old. Request a new one.",
+    "utlogget": "You're no longer logged in. Log in and try again.",
+    "soknad": "Fill in the name you sell under, your name and your location.",
+    "instagram": "Enter your Instagram username, or paste the address of your profile."
+  },
+  "ok": {
+    "lenkeSendt": "If the address has an account, a link has been sent to it. The link works for 15 minutes.",
+    "lagret": "Saved."
+  },
+  "meldinger": {
+    "tittel": "Messages",
+    "ingress": "Your conversations with the growers. Replies to the emails don't arrive, so write here.",
+    "lenke": "Your conversations with the growers about orders, sign-ups and questions.",
+    "uleste": "{antall, plural, one {You have new messages in # conversation.} other {You have new messages in # conversations.}}",
+    "apne": "Messages",
+    "tilbake": "To your messages",
+    "antall": "{antall, plural, one {# conversation with new messages} other {# conversations with new messages}}"
+  }
+}

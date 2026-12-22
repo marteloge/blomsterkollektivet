@@ -42,7 +42,7 @@ type Rad = {
   art: {
     handle: string
     latinsk_navn: string
-    norsk_navn: string | null
+    navn: string | null
     andre_navn: string[] | null
     slekt: { navn: string; latinsk_navn: string; andre_navn: string[] | null }
     levetid: string
@@ -69,7 +69,7 @@ function tilDokument(rad: Rad): Dokument | null {
     navn: rad.navn,
     serie: rad.serie?.navn ?? null,
     art_latinsk: rad.art.latinsk_navn,
-    art_norsk: rad.art.norsk_navn,
+    art_norsk: rad.art.navn,
     andre_navn: [...(rad.andre_navn ?? []), ...(rad.art.andre_navn ?? []), ...(rad.art.slekt.andre_navn ?? [])],
     slekt: rad.art.slekt.latinsk_navn,
     slekt_navn: rad.art.slekt.navn,
@@ -85,7 +85,7 @@ function tilDokument(rad: Rad): Dokument | null {
 const kilde = {
   fields: [
     "id", "handle", "navn", "fullt_navn", "andre_navn", "farge", "fargegrupper", "egenskaper", "status",
-    "art.handle", "art.latinsk_navn", "art.norsk_navn", "art.andre_navn", "art.levetid", "art.bruk", "art.status",
+    "art.handle", "art.latinsk_navn", "art.navn", "art.andre_navn", "art.levetid", "art.bruk", "art.status",
     "art.slekt.navn", "art.slekt.latinsk_navn", "art.slekt.andre_navn",
     "serie.navn",
     "bilder.url", "bilder.rolle", "bilder.status", "bilder.rekkefolge",

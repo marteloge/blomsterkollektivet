@@ -1,12 +1,14 @@
 "use client"
 
 import { meldPaNyhetsbrev, Pamelding } from "@lib/bk/brett"
+import { useTranslations } from "next-intl"
 import { FormEvent, useEffect, useRef, useState, useTransition } from "react"
 
 type Trinn = "adresse" | "onske" | "ferdig"
 
 // Påmeldingen til nyhetsbrevet, fra design/blaatrykk/kommer.html. Først adressen og ett valg, så et ønske for den som har ett.
 export default function Nyhetsbrev() {
+  const t = useTranslations("forside.nyhetsbrev")
   const [trinn, settTrinn] = useState<Trinn>("adresse")
   const [feil, settFeil] = useState<string | null>(null)
   const [venter, start] = useTransition()
@@ -67,31 +69,31 @@ export default function Nyhetsbrev() {
           type="email"
           name="epost"
           required
-          placeholder="E-postadressen din"
-          aria-label="E-postadresse"
+          placeholder={t("epostPlassholder")}
+          aria-label={t("epostEtikett")}
           autoComplete="email"
           aria-invalid={feil ? true : undefined}
         />
         {/* Felle for roboter: mennesker ser ikke feltet og fyller det ikke ut. Ikke display:none, for det hopper mange roboter over. */}
         <input className="felle" type="text" name="felle" tabIndex={-1} autoComplete="off" aria-hidden="true" />
         <fieldset className="hvem">
-          <legend>Er blomster jobb eller hobby for deg?</legend>
+          <legend>{t("hvem")}</legend>
           <div>
             <label>
               <input type="radio" name="hvem" value="jobb" required />
-              <span>Jobb</span>
+              <span>{t("jobb")}</span>
             </label>
             <label>
               <input type="radio" name="hvem" value="hobby" />
-              <span>Hobby</span>
+              <span>{t("hobby")}</span>
             </label>
           </div>
         </fieldset>
         <button className="knapp" disabled={venter}>
-          Si fra til meg
+          {t("send")}
         </button>
         {feilmelding}
-        <p className="smatt">Vi bruker adressen til å si fra når noe åpner. Du kan melde deg av når du vil.</p>
+        <p className="smatt">{t("smatt")}</p>
       </form>
     )
   }
@@ -99,26 +101,26 @@ export default function Nyhetsbrev() {
   return (
     <div className="takk" id="nyhetsbrev" role="status" tabIndex={-1} ref={takk}>
       <p className="takktekst">
-        <b>Takk.</b> Vi sier fra når noe åpner.
+        {t.rich("takk", { b: (tekst) => <b>{tekst}</b> })}
       </p>
       {trinn === "onske" ? (
         <form className="onske" onSubmit={sendOnske}>
-          <label htmlFor="onsketekst">Er det noe du ønsker deg?</label>
+          <label htmlFor="onsketekst">{t("onske")}</label>
           <textarea
             id="onsketekst"
             name="onske"
             rows={3}
             maxLength={1000}
             required
-            placeholder="For eksempel en blomst du savner, eller noe du lurer på"
+            placeholder={t("onskePlassholder")}
           />
           <button className="knapp lett" disabled={venter}>
-            Send ønsket
+            {t("sendOnske")}
           </button>
           {feilmelding}
         </form>
       ) : (
-        <p className="takktekst">Takk for ønsket. Vi leser alt.</p>
+        <p className="takktekst">{t("takkOnske")}</p>
       )}
     </div>
   )

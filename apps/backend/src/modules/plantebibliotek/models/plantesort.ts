@@ -1,5 +1,5 @@
 import { model } from "@medusajs/framework/utils"
-import { STATUSER } from "./felles"
+import { SORTSTATUSER } from "./felles"
 import Planteart from "./planteart"
 import Plantebilde from "./plantebilde"
 import Planteserie from "./planteserie"
@@ -28,10 +28,16 @@ const Plantesort = model
     hoyde_cm_max: model.number().nullable(),
     // Frie merkelapper: «fylt», «pollenfri», «tofarget», «duft».
     egenskaper: model.array().default([]),
-    omtale: model.text().nullable(),
-    status: model.enum([...STATUSER]).default("foreslatt"),
-    // Beskjed fra administrator til bonden som foreslo sorten, når forslaget avvises.
+    // Omtalen oversettes. Sortsnavnet er et handelsnavn og står likt på alle språk.
+    omtale: model.text().translatable().nullable(),
+    status: model.enum([...SORTSTATUSER]).default("foreslatt"),
+    // Beskjed fra administrator til bonden som foreslo sorten, når forslaget avvises eller skal rettes.
+    // Når bonden har rettet det, står beskjeden igjen, så administrator ser hva hun ba om.
     merknad: model.text().nullable(),
+    // Når bonden sist rettet forslaget og sendte det på nytt, og forslaget slik det var før det (fakta om sorten,
+    // om en ny art, og bildene). Administrator ser hva som er endret.
+    rettet_at: model.dateTime().nullable(),
+    forrige: model.json().nullable(),
     art: model.belongsTo(() => Planteart, { mappedBy: "sorter" }),
     serie: model.belongsTo(() => Planteserie, { mappedBy: "sorter" }).nullable(),
     bilder: model.hasMany(() => Plantebilde, { mappedBy: "sort" }),

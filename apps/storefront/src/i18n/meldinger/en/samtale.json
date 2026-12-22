@@ -1,0 +1,103 @@
+{
+  "meta": "Conversation",
+  "du": "You",
+  "med": "Conversation with {navn}",
+  "meldinger": "Messages",
+  "ingenMeldinger": "No messages yet.",
+  "type": {
+    "ordre": "Order",
+    "foresporsel": "Request",
+    "pamelding": "Sign-up",
+    "kontakt": "Question",
+    "vurdering": "Review"
+  },
+  "liste": {
+    "ingen": "No conversations yet.",
+    "ulest": "{antall} unread",
+    "lukket": "Closed"
+  },
+  "skriv": {
+    "etikett": "Write to {navn}",
+    "hjelp": "Enter adds a new line. Ctrl+Enter or Cmd+Enter sends.",
+    "send": "Send",
+    "sender": "Sending …"
+  },
+  "meld": {
+    "knapp": "Report",
+    "grunn": "What is wrong?",
+    "hjelp": "Blomsterkollektivet reads the conversation and can close it.",
+    "send": "Send to Blomsterkollektivet",
+    "meldt": "The conversation has been reported. Blomsterkollektivet is looking at it."
+  },
+  "lukket": {
+    "bonde": "The conversation is closed. Reopen it to write.",
+    "kunde": "The conversation is closed, so you can't write more here. If you need anything else, contact {navn} on her page.",
+    "bondeAdmin": "Blomsterkollektivet has closed the conversation. You can't reopen it yourself.",
+    "bondeKunde": "The customer has closed the conversation. You can't reopen it yourself."
+  },
+  "fantIkke": {
+    "tittel": "Conversation not found",
+    "tekst": "The link doesn't work. It may be mistyped, or the conversation has been deleted."
+  },
+  "knapp": {
+    "tilKunden": "Write to the customer",
+    "tilBonden": "Write to {navn}"
+  },
+  "feil": {
+    "gikkIkke": "That didn't work right now. What you wrote is still here. Try again in a moment.",
+    "utlogget": "You're no longer logged in. Log in and try again.",
+    "forMange": "You've sent many messages in a short time. Try again in an hour.",
+    "tom": "Write a message first.",
+    "forLang": "A message can be at most 4000 characters.",
+    "grunn": "Write what is wrong."
+  },
+  "system": {
+    "ordre": {
+      "pakket": "The order has been packed.",
+      "sendt": "The parcel has been sent, tracking number {sporingsnummer}.",
+      "sendtUtenSporing": "The parcel has been sent."
+    },
+    "foresporsel": {
+      "godtatt": "The request has been accepted.",
+      "avslatt": "The request has been declined."
+    },
+    "samtale": {
+      "lukket": "The conversation is closed.",
+      "apnet": "The conversation has been reopened."
+    }
+  },
+  "kontekst": {
+    "tittel": "What the conversation is about",
+    "ordre": "Order {nummer}",
+    "dropp": "Drop",
+    "bestilt": "Ordered",
+    "status": "Status",
+    "varer": "Items",
+    "sum": "Total",
+    "sporing": "Tracking",
+    "adresse": "Address",
+    "telefon": "Phone",
+    "pakkelisten": "To the packing list",
+    "bestillingen": "See the order",
+    "foresporsel": "Request",
+    "andre": "Sent to",
+    "andreAntall": "{antall, plural, =0 {only you} one {you and # other grower} other {you and # other growers}}",
+    "foresporselstatus": {
+      "sendt": "New",
+      "lest": "Read",
+      "svart": "Accepted",
+      "avslatt": "Declined"
+    },
+    "nar": "When",
+    "plasser": "Places",
+    "pameldingstatus": {
+      "aktiv": "Signed up",
+      "avmeldt": "Cancelled"
+    },
+    "kontakt": "Question from the grower's page",
+    "vurdering": "Review",
+    "stjerner": "Stars",
+    "stjernerAv": "{antall} of 5 stars",
+    "gjelder": "Regarding"
+  }
+}

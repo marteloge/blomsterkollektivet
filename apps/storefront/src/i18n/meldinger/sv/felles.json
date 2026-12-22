@@ -1,0 +1,33 @@
+{
+  "omOss": "Om oss",
+  "sprakvelger": "Språk",
+  "meta": {
+    "tittel": "Blomsterkollektivet — plantor och blommor från blomsterodlare",
+    "beskrivelse": "En gemensam webbutik där blomsterodlare säljer pluggplantor och blommor till trädgårdar i hela Norden."
+  },
+  "hode": {
+    "pluggplanter": "Pluggplantor",
+    "dropp": "Drops",
+    "planter": "Växter",
+    "minSide": "Mina sidor",
+    "bonder": "Odlare"
+  },
+  "kommer": {
+    "plugg": {
+      "navn": "Pluggplantor",
+      "tekst": "Unga plantor med egen rotklump, redo att planteras ut. Du beställer i en drop och får dem på posten."
+    },
+    "snitt": {
+      "navn": "Snittblommor",
+      "tekst": "Blommor i säsong, odlade av odlaren som säljer dem."
+    },
+    "selvplukk": {
+      "navn": "Självplock",
+      "tekst": "Plocka buketten själv ute på fältet. Odlaren lägger ut tiderna och du anmäler dig."
+    },
+    "kurs": {
+      "navn": "Kurser",
+      "tekst": "Lär av dem som odlar blommorna."
+    }
+  }
+}

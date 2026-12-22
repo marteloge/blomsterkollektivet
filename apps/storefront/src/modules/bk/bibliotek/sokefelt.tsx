@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { useRouter } from "next/navigation"
 import { FormEvent, useEffect, useRef, useState } from "react"
 import { adresse, filterparametre, Soketilstand } from "./sok"
@@ -7,6 +8,7 @@ import { adresse, filterparametre, Soketilstand } from "./sok"
 // Søkefeltet er et vanlig skjema, så det virker uten JavaScript. Med JavaScript skiftes adressen mens man skriver,
 // og treffene følger etter uten at siden lastes på nytt.
 export default function Sokefelt({ tilstand }: { tilstand: Soketilstand }) {
+  const t = useTranslations("bibliotek")
   const router = useRouter()
   const [verdi, settVerdi] = useState(tilstand.q)
   // Det siste vi la i adressen. Treff som kommer tilbake fra det, skal ikke overskrive det man har skrevet siden.
@@ -48,7 +50,7 @@ export default function Sokefelt({ tilstand }: { tilstand: Soketilstand }) {
   return (
     <form className="bib-sok" role="search" method="get" action="/blomst" onSubmit={send}>
       <label className="bib-skjult" htmlFor="bib-q">
-        Søk i plantebiblioteket
+        {t("sok.etikett")}
       </label>
       <input
         id="bib-q"
@@ -56,7 +58,7 @@ export default function Sokefelt({ tilstand }: { tilstand: Soketilstand }) {
         name="q"
         value={verdi}
         onChange={(hendelse) => settVerdi(hendelse.target.value)}
-        placeholder="Sort, art eller farge"
+        placeholder={t("sok.plassholder")}
         autoComplete="off"
         enterKeyHint="search"
       />
@@ -64,7 +66,7 @@ export default function Sokefelt({ tilstand }: { tilstand: Soketilstand }) {
         <input key={navn} type="hidden" name={navn} value={filter} />
       ))}
       <button className="knapp" type="submit">
-        Søk
+        {t("sok.knapp")}
       </button>
     </form>
   )

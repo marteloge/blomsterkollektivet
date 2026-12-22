@@ -1,0 +1,33 @@
+{
+  "omOss": "Om os",
+  "sprakvelger": "Sprog",
+  "meta": {
+    "tittel": "Blomsterkollektivet — planter og blomster fra blomsteravlere",
+    "beskrivelse": "En fælles webshop, hvor blomsteravlere sælger plugplanter og blomster til haver i hele Norden."
+  },
+  "hode": {
+    "pluggplanter": "Plugplanter",
+    "dropp": "Drops",
+    "planter": "Planter",
+    "minSide": "Min side",
+    "bonder": "Avlere"
+  },
+  "kommer": {
+    "plugg": {
+      "navn": "Plugplanter",
+      "tekst": "Unge planter med egen rodklump, klar til at blive plantet ud. Du bestiller i et drop og får dem med posten."
+    },
+    "snitt": {
+      "navn": "Snitblomster",
+      "tekst": "Blomster i sæson, dyrket af avleren, der sælger dem."
+    },
+    "selvplukk": {
+      "navn": "Selvpluk",
+      "tekst": "Pluk selv buketten ude på marken. Avleren lægger tiderne ud, og du tilmelder dig."
+    },
+    "kurs": {
+      "navn": "Kurser",
+      "tekst": "Lær af dem, der dyrker blomsterne."
+    }
+  }
+}

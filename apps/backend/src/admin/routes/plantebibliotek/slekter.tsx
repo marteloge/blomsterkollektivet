@@ -2,6 +2,7 @@ import { Button, Container, Heading, Input, Label, StatusBadge, Text, Textarea, 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 import { GYLDIG_ADRESSE, kall, somListe } from "./kall"
+import { Oversettelser, type Oversatt } from "./oversettelser"
 
 type AdminSlekt = {
   id: string
@@ -10,10 +11,11 @@ type AdminSlekt = {
   latinsk_navn: string
   andre_navn: string[]
   omtale: string | null
-  arter: { latinsk_navn: string; norsk_navn: string | null; status: "foreslatt" | "godkjent" }[]
+  arter: { latinsk_navn: string; navn: string | null; status: "foreslatt" | "godkjent" }[]
   antall_sorter: number
   synlig: boolean
   lenke: string
+  oversettelser: Oversatt
 }
 
 type Slektsendring = { handle: string; navn: string; andre_navn: string[]; omtale: string | null }
@@ -115,7 +117,7 @@ function Slektskort({ slekt }: { slekt: AdminSlekt }) {
           <div key={art.latinsk_navn} className="flex items-center gap-x-2">
             <Text size="small">
               {art.latinsk_navn}
-              {art.norsk_navn ? ` (${art.norsk_navn})` : ""}
+              {art.navn ? ` (${art.navn})` : ""}
             </Text>
             <StatusBadge color={art.status === "godkjent" ? "green" : "orange"}>
               {art.status === "godkjent" ? "Godkjent" : "Foreslått"}
@@ -161,6 +163,16 @@ function Slektskort({ slekt }: { slekt: AdminSlekt }) {
           Lagre slekten
         </Button>
       </div>
+      <Oversettelser
+        modell="planteslekt"
+        id={slekt.id}
+        felter={[
+          { felt: "navn", navn: "Navn", norsk: slekt.navn, maks: 60 },
+          { felt: "omtale", navn: "Omtale", norsk: slekt.omtale, maks: MAKS_OMTALE },
+        ]}
+        oversatt={slekt.oversettelser}
+        sporring="plantebibliotek-slekter"
+      />
     </Container>
   )
 }

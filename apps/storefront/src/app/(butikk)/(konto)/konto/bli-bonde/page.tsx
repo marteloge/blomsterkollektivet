@@ -3,13 +3,18 @@ import { sokOmBonde } from "@lib/bk/konto"
 import Bondestatus from "@modules/bk/konto/bondestatus"
 import { Felt, Skjema, Tekstfelt } from "@modules/bk/konto/skjema"
 import { Metadata } from "next"
+import { getTranslations } from "next-intl/server"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 
-export const metadata: Metadata = { title: "Bli bonde" }
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("konto")
+  return { title: t("bliBonde.tittel") }
+}
 
 export default async function BliBonde() {
   const [kunde, bonde] = await Promise.all([hentKunde(), hentMinBonde()])
+  const t = await getTranslations("konto.bliBonde")
   if (!kunde) {
     redirect(`/logg-inn?neste=${encodeURIComponent("/konto/bli-bonde")}`)
   }
@@ -20,9 +25,9 @@ export default async function BliBonde() {
         <svg viewBox="0 0 32 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
           <path d="M32 8H1M8 1 1 8l7 7" />
         </svg>
-        Min side
+        {t("tilbake")}
       </Link>
-      <h1>Bli bonde</h1>
+      <h1>{t("tittel")}</h1>
       {bonde ? (
         <div className="konto-ingress">
           <Bondestatus bonde={bonde} />
@@ -30,35 +35,34 @@ export default async function BliBonde() {
       ) : (
         <>
           <p className="konto-ingress">
-            Blomsterkollektivet er en felles nettbutikk for blomsterbønder. Søknaden blir lest av et menneske før du
-            kan legge ut dropp.
+            {t("ingress")}
           </p>
-          <Skjema handling={sokOmBonde} knapp="Send søknaden">
+          <Skjema handling={sokOmBonde} knapp={t("knapp")}>
             <Felt
-              tittel="Navnet du selger under"
+              tittel={t("merke")}
               name="merke"
               minLength={2}
               maxLength={60}
               required
-              hjelp="For eksempel navnet på gården eller blomsterbedriften. Det blir også adressen til siden din, og kan ikke endres etterpå."
+              hjelp={t("merkeHjelp")}
             />
             <div className="konto-rad">
               <Felt
-                tittel="Navnet ditt"
+                tittel={t("navn")}
                 name="navn"
                 maxLength={60}
                 defaultValue={kunde.first_name ?? ""}
                 required
-                hjelp="Slik kundene ser det."
+                hjelp={t("navnHjelp")}
               />
-              <Felt tittel="Sted" name="sted" maxLength={60} required />
+              <Felt tittel={t("sted")} name="sted" maxLength={60} required />
             </div>
-            <Tekstfelt tittel="Om deg og det du dyrker" name="omtale" maxLength={600} hjelp="Valgfritt." />
+            <Tekstfelt tittel={t("omtale")} name="omtale" maxLength={600} hjelp={t("valgfritt")} />
             <Felt
-              tittel="Instagram"
+              tittel={t("instagram")}
               name="instagram"
               maxLength={200}
-              hjelp="Valgfritt. Brukernavnet, eller lim inn adressen til profilen."
+              hjelp={t("instagramHjelp")}
             />
           </Skjema>
         </>

@@ -8,17 +8,20 @@ import Kreditering from "@modules/bk/bibliotek/kreditering"
 import { hvaErSorten, sortssporsmal } from "@modules/bk/bibliotek/sporsmal"
 import SporsmalOgSvar from "@modules/bk/bibliotek/sporsmal-og-svar"
 import StrukturertData from "@modules/bk/bibliotek/strukturert-data"
+import { Folgknapp } from "@modules/bk/folg/folgknapp"
 import {
   artsnavnMidt,
   bildeMedRolle,
   cm,
-  LEVETIDER,
+  Formaterer,
   navnPa,
+  Oversetter,
   portrettAlt,
   stilkerAlt,
 } from "@modules/bk/bibliotek/tekster"
-import { flere, stor } from "@modules/bk/felles/format"
+import { stor } from "@modules/bk/felles/format"
 import { Metadata } from "next"
+import { getFormatter, getTranslations } from "next-intl/server"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { cache, ReactNode } from "react"
@@ -31,13 +34,13 @@ type Props = { params: Promise<{ slekt: string; sort: string }> }
 const hent = cache(hentSortISlekt)
 
 // Stilkene viser mest av planten, så de deles først. Uten dem blomsterhodet.
-const delingsbilde = (sort: SortISlekt) => {
+const delingsbilde = (t: Oversetter, sort: SortISlekt) => {
   const stilker = bildeMedRolle(sort.bilder, "stilker")
   if (stilker) {
-    return { url: stilker.url, alt: stilkerAlt(sort.fullt_navn) }
+    return { url: stilker.url, alt: stilkerAlt(t, sort.fullt_navn) }
   }
   const portrett = bildeMedRolle(sort.bilder, "portrett")
-  return portrett ? { url: portrett.url, alt: portrettAlt(sort.fullt_navn) } : null
+  return portrett ? { url: portrett.url, alt: portrettAlt(t, sort.fullt_navn) } : null
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
@@ -46,30 +49,31 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   if (!sort) {
     return {}
   }
+  const t = await getTranslations("bibliotek")
   const blomst = cm(sort.blomst_cm_min, sort.blomst_cm_max)
   const kort = [
     sort.farge,
-    blomst && `blomst ${blomst}`,
-    navnPa(LEVETIDER, sort.art.levetid).toLowerCase(),
+    blomst && t("sort.blomstKort", { blomst }),
+    navnPa(t, "levetid", sort.art.levetid).toLowerCase(),
   ].filter(Boolean)
   return sidedata({
-    tittel: `${sort.fullt_navn} (${sort.art.norsk_navn ?? sort.art.latinsk_navn})`,
-    beskrivelse: [hvaErSorten(sort), `${stor(kort.join(", "))}.`, sort.omtale].filter(Boolean).join(" "),
+    tittel: `${sort.fullt_navn} (${sort.art.navn ?? sort.art.latinsk_navn})`,
+    beskrivelse: [hvaErSorten(t, sort), `${stor(kort.join(", "))}.`, sort.omtale].filter(Boolean).join(" "),
     sti: sortadresse(sort.art.slekt.handle, sort.handle),
-    bilde: delingsbilde(sort),
+    bilde: delingsbilde(t, sort),
   })
 }
 
 // Bare radene som har en verdi.
-const fakta = (sort: SortISlekt) =>
+const fakta = (t: Oversetter, format: Formaterer, sort: SortISlekt) =>
   (
     [
-      ["Farge", sort.farge && stor(sort.farge)],
-      ["Blomst", cm(sort.blomst_cm_min, sort.blomst_cm_max)],
-      ["Egenskaper", sort.egenskaper.length > 0 && stor(sort.egenskaper.join(", "))],
-      ...artsfakta(sort.art, hoydeFor(sort, sort.art)),
+      [t("fakta.farge"), sort.farge && stor(sort.farge)],
+      [t("fakta.blomst"), cm(sort.blomst_cm_min, sort.blomst_cm_max)],
+      [t("fakta.egenskaper"), sort.egenskaper.length > 0 && stor(sort.egenskaper.join(", "))],
+      ...artsfakta(t, format, sort.art, hoydeFor(sort, sort.art)),
       [
-        "Serie",
+        t("fakta.serie"),
         sort.serie && (
           <>
             {sort.serie.navn}
@@ -77,7 +81,7 @@ const fakta = (sort: SortISlekt) =>
           </>
         ),
       ],
-      ["Foredler", sort.serie?.foredler],
+      [t("fakta.foredler"), sort.serie?.foredler],
     ] as [string, ReactNode][]
   ).filter(([, verdi]) => verdi)
 
@@ -85,7 +89,7 @@ const fakta = (sort: SortISlekt) =>
 const taxon = (sort: SortISlekt, bilder: string[]) => {
   const { art } = sort
   const { slekt } = art
-  const artsnavn = [art.norsk_navn, ...art.andre_navn].filter(Boolean)
+  const artsnavn = [art.navn, ...art.andre_navn].filter(Boolean)
   return {
     "@type": "Taxon",
     name: sort.fullt_navn,
@@ -117,20 +121,35 @@ export default async function Sortside(props: Props) {
   if (!sort) {
     notFound()
   }
+  const [t, tf, format] = await Promise.all([
+    getTranslations("bibliotek"),
+    getTranslations("folg.plante"),
+    getFormatter(),
+  ])
   const { art } = sort
   const { slekt } = art
   const stilker = bildeMedRolle(sort.bilder, "stilker")
   const portrett = bildeMedRolle(sort.bilder, "portrett")
   const bilder = [
-    stilker && { bilde: stilker, hva: "Stilkene", alt: stilkerAlt(sort.fullt_navn), klasse: "bib-stilker" },
-    portrett && { bilde: portrett, hva: "Blomsterhodet", alt: portrettAlt(sort.fullt_navn), klasse: "bib-portrett" },
+    stilker && {
+      bilde: stilker,
+      hva: t("bilde.stilkene"),
+      alt: stilkerAlt(t, sort.fullt_navn),
+      klasse: "bib-stilker",
+    },
+    portrett && {
+      bilde: portrett,
+      hva: t("bilde.blomsterhodet"),
+      alt: portrettAlt(t, sort.fullt_navn),
+      klasse: "bib-portrett",
+    },
   ].filter((bilde) => bilde !== null)
 
   return (
     <div className="bredde bib-sortside">
       <Brodsmuler
         ledd={[
-          { navn: "Plantebiblioteket", sti: "/blomst" },
+          { navn: t("tittel"), sti: "/blomst" },
           { navn: slekt.navn, sti: slektsadresse(slekt.handle) },
           { navn: sort.fullt_navn, sti: sortadresse(slekt.handle, sort.handle) },
         ]}
@@ -141,10 +160,21 @@ export default async function Sortside(props: Props) {
           {sort.serie && <p className="serie">{sort.serie.navn}</p>}
           <h1>{sort.fullt_navn}</h1>
           <p className="bib-arten">
-            {art.norsk_navn && <>{art.norsk_navn} · </>}
+            {art.navn && <>{art.navn} · </>}
             <i lang="la">{art.latinsk_navn}</i>
           </p>
           {sort.omtale && <p className="bib-omtale">{sort.omtale}</p>}
+          <div className="folgfelt">
+            <Folgknapp
+              variant="stor"
+              info={{
+                mal: { type: "sort", slekt: slekt.handle, handle: sort.handle },
+                navn: sort.fullt_navn,
+                bilde: portrett?.url ?? null,
+              }}
+            />
+            <p className="folglinje">{tf("linje", { navn: sort.fullt_navn })}</p>
+          </div>
         </header>
 
         {bilder.length > 0 && (
@@ -163,7 +193,7 @@ export default async function Sortside(props: Props) {
 
         <div className="bib-resten">
           <dl className="fakta bib-fakta">
-            {fakta(sort).map(([navn, verdi]) => (
+            {fakta(t, format, sort).map(([navn, verdi]) => (
               <div key={navn}>
                 <dt>{navn}</dt>
                 <dd>{verdi}</dd>
@@ -173,11 +203,11 @@ export default async function Sortside(props: Props) {
 
           {(art.omtale || art.dyrkerad) && (
             <section className="bib-omarten" aria-labelledby="bib-omarten">
-              <h2 id="bib-omarten">Om {artsnavnMidt(art)}</h2>
+              <h2 id="bib-omarten">{t("sort.om", { art: artsnavnMidt(art) })}</h2>
               {art.omtale && <p>{art.omtale}</p>}
               {art.dyrkerad && (
                 <>
-                  <h3>Dyrkeråd</h3>
+                  <h3>{t("dyrkerad")}</h3>
                   <p>{art.dyrkerad}</p>
                 </>
               )}
@@ -189,7 +219,11 @@ export default async function Sortside(props: Props) {
       </div>
 
       <section className="bib-blokk" aria-labelledby="bib-islekten">
-        <h2 id="bib-islekten">{sort.i_slekten.length ? `Flere sorter av ${slekt.navn}` : `Slekten ${slekt.navn}`}</h2>
+        <h2 id="bib-islekten">
+          {sort.i_slekten.length
+            ? t("sort.flereSorter", { slekt: slekt.navn })
+            : t("sort.slekten", { slekt: slekt.navn })}
+        </h2>
         {sort.i_slekten.length > 0 && (
           <ul className="bib-naboer">
             {sort.i_slekten.map((nabo) => (
@@ -210,13 +244,13 @@ export default async function Sortside(props: Props) {
         <p className="bib-allesorter">
           <Link className="lenke" href={slektsadresse(slekt.handle)}>
             {sort.antall_i_slekten > 1
-              ? `Se alle ${flere(sort.antall_i_slekten, "sort", "sorter")} av ${slekt.navn}`
-              : `Om slekten ${slekt.navn}`}
+              ? t("sort.seAlle", { antall: sort.antall_i_slekten, slekt: slekt.navn })
+              : t("sort.omSlekten", { slekt: slekt.navn })}
           </Link>
         </p>
       </section>
 
-      <SporsmalOgSvar par={sortssporsmal(sort)} />
+      <SporsmalOgSvar par={sortssporsmal(t, format, sort)} />
 
       <StrukturertData data={taxon(sort, bilder.map(({ bilde }) => bilde.url))} />
     </div>

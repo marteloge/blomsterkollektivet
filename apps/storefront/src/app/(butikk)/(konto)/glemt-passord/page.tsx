@@ -1,21 +1,26 @@
 import { glemtPassord } from "@lib/bk/konto"
 import { Felt, Skjema } from "@modules/bk/konto/skjema"
 import { Metadata } from "next"
+import { getTranslations } from "next-intl/server"
 import Link from "next/link"
 
-export const metadata: Metadata = { title: "Glemt passord" }
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("konto.glemtPassord")
+  return { title: t("tittel") }
+}
 
-export default function GlemtPassord() {
+export default async function GlemtPassord() {
+  const t = await getTranslations("konto")
   return (
     <div className="konto-smal">
-      <h1>Glemt passord</h1>
-      <p className="konto-ingress">Skriv e-postadressen din, så sender vi en lenke der du velger et nytt.</p>
-      <Skjema handling={glemtPassord} knapp="Send lenke">
-        <Felt tittel="E-postadresse" name="epost" type="email" autoComplete="email" required />
+      <h1>{t("glemtPassord.tittel")}</h1>
+      <p className="konto-ingress">{t("glemtPassord.ingress")}</p>
+      <Skjema handling={glemtPassord} knapp={t("glemtPassord.knapp")}>
+        <Felt tittel={t("felt.epost")} name="epost" type="email" autoComplete="email" required />
       </Skjema>
       <p className="konto-lenker">
         <Link className="lenke" href="/logg-inn">
-          Tilbake til innlogging
+          {t("glemtPassord.tilbake")}
         </Link>
       </p>
     </div>

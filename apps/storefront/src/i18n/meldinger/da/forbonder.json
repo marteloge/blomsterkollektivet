@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "tittel": "For blomsteravlere",
+    "beskrivelse": "Få din egen side, sælg plugplanter i drops, og lad kunderne følge dig. Gratis at starte. Pengene går direkte til dig."
+  },
+  "lenke": "For avlere",
+  "topp": {
+    "over": "For blomsteravlere",
+    "tittel": "Din egen side. Dine egne kunder.",
+    "ingress": "Blomsterkollektivet er der, hvor blomsteravlere sælger direkte: plugplanter i drops, kurser, selvpluk og buketter. Du får en side, der er din, en kasse, der virker, og kunder, der får besked, når du har noget nyt.",
+    "sok": "Ansøg om at være med",
+    "seSide": "Se en avlerside",
+    "fakta": {
+      "gratis": "<b>Gratis</b> at starte",
+      "vipps": "Pengene går <b>direkte til dig</b>",
+      "selger": "Du står som <b>sælger</b>"
+    }
+  },
+  "dette": {
+    "tittel": "Det får du",
+    "under": "Alt samlet ét sted, så du kan bruge tiden på marken.",
+    "side": {
+      "tittel": "En side, der er din",
+      "tekst": "Dit navn, dine billeder og den titel, du selv vælger. Tre opsætninger af toppen, otte farveforslag og fire skrifttyper. Intet logo fra os øverst."
+    },
+    "dropp": {
+      "tittel": "Drops med kasse og fragt",
+      "tekst": "Forsalg af plugplanter. Kunderne bestiller før sidste frist, og alt sendes samlet. Pengene går direkte til dig."
+    },
+    "folgere": {
+      "tittel": "Følgere, der får besked",
+      "tekst": "Kunderne følger dig og får en e-mail, når du åbner et drop, når fristen nærmer sig, og når du lægger et kursus ud. Du skriver ikke noget selv."
+    },
+    "skjer": {
+      "tittel": "Det, der sker, og åbningstider",
+      "tekst": "Kurser, åben have, selvpluk og marked i én kalender, som kunderne kan føje til deres egen. Åbningstiderne viser, om du har åbent lige nu."
+    },
+    "foresporsler": {
+      "tittel": "Forespørgsler fra kunder",
+      "tekst": "Den, der skal bruge blomster til bryllup eller fest, finder avlere efter farver, blomster og sted og sender dig en forespørgsel."
+    },
+    "bibliotek": {
+      "tittel": "Plantebiblioteket",
+      "tekst": "Sorterne, du dyrker, med fakta, billeder og blomstringstid. Kunderne finder dig gennem de blomster, de kan lide."
+    }
+  },
+  "admin": {
+    "tittel": "Let at holde ved lige",
+    "tekst": "I admin ser du din side, som kunderne ser den, og ændrer den del for del. Slå det fra, du ikke bruger, flyt rundt, og gem. Det virker lige så godt på mobilen ude på marken."
+  },
+  "steg": {
+    "tittel": "Sådan kommer du i gang",
+    "sok": {
+      "tittel": "Ansøg om at være med",
+      "tekst": "Navnet, du sælger under, hvor du holder til, og lidt om, hvad du dyrker."
+    },
+    "godkjent": {
+      "tittel": "Vi godkender dig",
+      "tekst": "Vi ser ansøgningen igennem og giver besked på e-mail."
+    },
+    "siden": {
+      "tittel": "Lav din side",
+      "tekst": "Billeder, tekst og det, du tilbyder. Den er ude, når du gemmer."
+    },
+    "dropp": {
+      "tittel": "Ansøg om dit første drop",
+      "tekst": "Vælg sorterne fra plantebiblioteket, sæt pris og frist, og send det til godkendelse."
+    }
+  },
+  "pris": {
+    "tittel": "Hvad det koster",
+    "under": "Gratis at være med. Du betaler, når du sælger.",
+    "perSalg": "Per salg",
+    "sammen": {
+      "tittel": "Ved siden af en almindelig hjemmeside",
+      "iAaret": "Om året",
+      "perSalg": "Per salg",
+      "kunder": "Kunder, der finder dig",
+      "wix": "Wix eller Squarespace med domæne",
+      "wixAar": "ca. 2 500 kr",
+      "wixSalg": "Betalingsgebyret",
+      "shopify": "Shopify",
+      "shopifyAar": "ca. 3 500 kr",
+      "shopifySalg": "2 % og betalingsgebyret",
+      "selv": "Dem, du selv når",
+      "oss": "Blomsterkollektivet, {niva}",
+      "ossSalg": "{andel} % og betalingsgebyret, på drops",
+      "ossSalgAvgift": "{avgift} kr og {andel} % og betalingsgebyret, på drops",
+      "ossKunder": "Alle, der handler i kollektivet",
+      "liten": "Betalingstjenesten tager et gebyr per betaling, uanset hvor du sælger. Hos os tager vi ingen andel af det, du sælger uden for drops, som til butikker eller på markedet. Priserne for Wix, Squarespace og Shopify er listepriser fra december 2026, omregnet til norske kroner."
+    }
+  },
+  "kommer": {
+    "tittel": "Det, der kommer",
+    "under": "Vi bygger det, avlerne beder om, først.",
+    "lapp": "Kommer"
+  },
+  "sporsmal": {
+    "tittel": "Spørgsmål",
+    "foretak": {
+      "sp": "Skal jeg have egen virksomhed?",
+      "svar": "For at sælge i et drop, ja. Kunderne betaler direkte til dig, og det kræver en virksomhed og en aftale med betalingstjenesten. Din side, følgerne og kalenderen kan du have uden."
+    },
+    "hvem": {
+      "sp": "Jeg er ikke «blomsteravler». Kan jeg være med?",
+      "svar": "Ja. Du vælger selv titlen: urban blomsteravler, snitblomstavler, florist og avler, gartneri. Det vigtige er, at du selv dyrker."
+    },
+    "pakker": {
+      "sp": "Hvem pakker og sender?",
+      "svar": "Du. Alt i et drop sendes samlet, så du pakker én gang. Fragten står på droppet, og kunden betaler den."
+    },
+    "kundene": {
+      "sp": "Hvem ejer kunderne?",
+      "svar": "Kunderne handler hos dig, og du står som sælger. Følgerne er Blomsterkollektivets liste, men e-mailene går ud i dit navn, og du kan se, hvor mange der følger dig."
+    },
+    "prove": {
+      "sp": "Hvad hvis jeg bare vil prøve?",
+      "svar": "Lav din side, og læg det ud, du har. Det koster ikke noget, før du har et drop."
+    }
+  },
+  "slutt": {
+    "tittel": "Klar til at vise dine blomster frem?"
+  }
+}

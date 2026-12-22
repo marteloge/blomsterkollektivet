@@ -1,0 +1,146 @@
+{
+  "meta": "Bedøm dit køb",
+  "fantIkke": {
+    "tittel": "Fandt ikke linket",
+    "tekst": "Linket passer ikke. Brug linket i e-mailen fra os. Det virker kun for det køb, e-mailen gælder."
+  },
+  "utlopt": "Linket er for gammelt. Det kan bruges i 60 dage, efter e-mailen kom.",
+  "lest": "Fristen for at ændre er udløbet. Sådan står det, du sendte.",
+  "pakke": {
+    "tittel": "Kom plugplanterne godt frem?",
+    "ingress": "Pakken fra droppet {dropp} blev sendt for nogle dage siden. Hvordan var pakningen, og hvordan så plugplanterne ud, da du åbnede kassen?",
+    "neste": "Når sorterne blomstrer, spørger vi, hvordan de blev."
+  },
+  "blomstring": {
+    "tittel": "Hvordan blev sorterne?",
+    "ingress": "Nu burde sorterne, du købte i droppet {dropp}, stå i blomst. Fortæl, hvordan hver af dem blev. Blev en ikke plantet ud, kan du springe den over."
+  },
+  "ekte": "Kun kunder, der har betalt, får et link hertil, og det virker kun for dit køb. Derfor står der <b>»{kilde}«</b> ved din anmeldelse.",
+  "kilde": {
+    "ordre": "Købte i droppet {navn}",
+    "pamelding": "Var på {navn}"
+  },
+  "navnlinje": "Dine anmeldelser vises med fornavn og by: <b>{navn}</b>. Efternavn og e-mailadresse viser vi aldrig.",
+  "endreNavn": "Ændr",
+  "fornavn": "Fornavn",
+  "sted": "By",
+  "bruk": "Brug",
+  "lapp": {
+    "bonde": "Avleren",
+    "sort": "Sort",
+    "kurs": "Kursus",
+    "hendelse": "Arrangement"
+  },
+  "blomstrer": "Blomstrer {fra}–{til}",
+  "hopp": "Spring over",
+  "taMed": "Tag med alligevel",
+  "hoppet": "Du springer denne sort over. Den kommer ikke med.",
+  "sporsmal": {
+    "bonde": "Hvordan var det at handle hos {navn}?",
+    "sort": "Hvor tilfreds er du med sorten?",
+    "kurs": "Hvor tilfreds er du med kurset?",
+    "hendelse": "Hvor tilfreds er du?"
+  },
+  "plass": {
+    "bonde": "Hvordan var pakningen, og kom pakken, når den skulle?",
+    "sort": "Hvordan voksede den? Hvor høj blev den, og hvor længe blomstrede den?",
+    "kurs": "Hvad lærte du, og hvordan var det?",
+    "hendelse": "Hvordan var det?"
+  },
+  "ord": {
+    "1": "Dårligt",
+    "2": "Ikke så godt",
+    "3": "Okay",
+    "4": "Godt",
+    "5": "Rigtig godt"
+  },
+  "stjerneValg": "{antall} ud af 5, {ord}",
+  "stjerner": "{antall} ud af 5 stjerner",
+  "velgStjerner": "Vælg 1 til 5 stjerner.",
+  "aspekter": {
+    "tittel": "Hvad gælder det?",
+    "hjelp": "Vælg det, der passer. Det står ved anmeldelsen.",
+    "pakking": "Pakning",
+    "levering": "Levering",
+    "svar": "Svar"
+  },
+  "syn": {
+    "tittel": "Hvem skal se det?",
+    "side": "Del på siden",
+    "sideHjelp": "En anmeldelse, alle kan læse",
+    "bonde": "Kun til avleren",
+    "bondeHjelp": "Kun {navn} ser det",
+    "begge": "Begge",
+    "beggeHjelp": "En anmeldelse og en særskilt besked til {navn}"
+  },
+  "omtale": "Din anmeldelse",
+  "omtaleHjelp": "Vises på siden",
+  "privat": "Besked til {navn}",
+  "privatHjelp": "Kun avleren ser den",
+  "privatPlass": "Noget, du vil have, at {navn} skal vide, men som ikke behøver stå på siden.",
+  "bilder": {
+    "knapp": "Tilføj billeder",
+    "hjelp": "Valgfrit, op til 6.",
+    "offentlig": "Billederne vises med anmeldelsen, på avlerens side og ved sorten. Når du tilføjer dem, giver du os lov til at vise dem der.",
+    "privat": "Billederne går kun til {navn}.",
+    "liste": "Billederne, du har tilføjet",
+    "fjern": "Fjern billede {nr}",
+    "laster": "Uploader …",
+    "feilType": "Brug et billede i JPEG, PNG eller WebP.",
+    "forStort": "Billedet er større end 8 MB.",
+    "mislyktes": "Billedet blev ikke uploadet. Prøv igen."
+  },
+  "slikVises": "Sådan vises anmeldelsen på siden",
+  "tomTekst": "Din tekst kommer her.",
+  "bareBondenSer": "Kun {navn} ser dette. Det vises ikke på siden.",
+  "fram": {
+    "lapp": "Sorterne",
+    "tittel": "Kom de godt frem?",
+    "hjelp": "Svaret går kun til {navn}, så avleren kan pakke bedre næste gang. Hvordan sorterne blev, spørger vi om, når de blomstrer.",
+    "fin": "Ja, fin",
+    "medtatt": "Lidt medtaget",
+    "nei": "Nej",
+    "galt": "Hvad var galt?",
+    "valgfritt": "Valgfrit",
+    "galtPlass": "For eksempel: knækket top, tør jord"
+  },
+  "send": "Send",
+  "lagre": "Gem ændringerne",
+  "sender": "Sender …",
+  "endreFrist": "Du kan ændre det, du sender, i 14 dage.",
+  "feil": {
+    "mangler1": "Vælg stjerner for {navn}.",
+    "mangler": "Vælg stjerner for {antall} af kortene.",
+    "alleHoppet": "Du har sprunget alle sorterne over. Tag mindst én med, eller luk siden.",
+    "manglerNavn": "Skriv dit fornavn.",
+    "venter": "Vent, til billederne er uploadet.",
+    "gikkIkke": "Noget gik galt. Prøv igen om lidt.",
+    "ikkeInnlogget": "Du er ikke logget ind længere. Log ind, og prøv igen."
+  },
+  "kvitt": {
+    "tittel": "Tak, {navn}",
+    "ute": "{antall, plural, one {Din anmeldelse er} other {Dine # anmeldelser er}} ude på siden til {merke}, med navnet {navn}.",
+    "bareBonden": "Det, du skrev, gik kun til {navn}. Intet er lagt ud på siden.",
+    "offentligTittel": "Ude på siden til {merke} nu",
+    "offentligHjelp": "Alle kan læse dette. {navn} kan svare under, men kan ikke skjule eller ændre det, du skrev.",
+    "privatTittel": "Kun {navn} ser dette",
+    "privatHjelp": "Det vises ikke på siden. Svarer {navn}, får du svaret på e-mail. Avleren ser ikke din adresse.",
+    "ingenTekst": "Ingen tekst, kun stjernerne.",
+    "antallBilder": "{antall, plural, one {# billede} other {# billeder}}",
+    "framTittel": "Kom sorterne godt frem?",
+    "hoppetOver": "Sprunget over: {navn}.",
+    "regel": "<b>Ændr:</b> Det kan du gøre frem til {frist}, med linket i e-mailen. Derefter står det, som det er.",
+    "endre": "Ændr",
+    "tilSiden": "Til siden for {merke}",
+    "fjernet": "Fjernet af Blomsterkollektivet, fordi den bryder reglerne for anmeldelser: {grunn}",
+    "svarFra": "Svar fra {navn}"
+  },
+  "av": {
+    "meta": "Afmeld e-mails om bedømmelser",
+    "tittel": "Afmeld e-mails om bedømmelser",
+    "tekst": "Du får ikke flere e-mails, der beder dig bedømme et køb. Det gælder den e-mailadresse, købet blev gjort med, for alle køb.",
+    "knapp": "Afmeld",
+    "ferdig": "Du er afmeldt. Du får ikke flere af den slags e-mails.",
+    "fantIkke": "Linket passer ikke. Brug linket i e-mailen fra os."
+  }
+}

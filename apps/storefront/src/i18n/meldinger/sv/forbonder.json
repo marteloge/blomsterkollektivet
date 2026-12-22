@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "tittel": "För blomsterodlare",
+    "beskrivelse": "Få en egen sida, sälj pluggplantor i drops och låt kunderna följa dig. Gratis att börja. Pengarna går direkt till dig."
+  },
+  "lenke": "För odlare",
+  "topp": {
+    "over": "För blomsterodlare",
+    "tittel": "Din egen sida. Dina egna kunder.",
+    "ingress": "Blomsterkollektivet är där blomsterodlare säljer direkt: pluggplantor i drops, kurser, självplock och buketter. Du får en sida som är din, en kassa som fungerar och kunder som får besked när du har något nytt.",
+    "sok": "Ansök om att vara med",
+    "seSide": "Se en odlarsida",
+    "fakta": {
+      "gratis": "<b>Gratis</b> att börja",
+      "vipps": "Pengarna går <b>direkt till dig</b>",
+      "selger": "Du står som <b>säljare</b>"
+    }
+  },
+  "dette": {
+    "tittel": "Det här får du",
+    "under": "Allt på ett ställe, så att du kan lägga tiden på odlingen.",
+    "side": {
+      "tittel": "En sida som är din",
+      "tekst": "Ditt namn, dina bilder och den titel du själv väljer. Tre upplägg för toppen, åtta färgförslag och fyra typsnitt. Ingen logga från oss högst upp."
+    },
+    "dropp": {
+      "tittel": "Drops med kassa och frakt",
+      "tekst": "Förhandsförsäljning av pluggplantor. Kunderna beställer före sista dag att beställa, och allt skickas samlat. Pengarna går direkt till dig."
+    },
+    "folgere": {
+      "tittel": "Följare som får besked",
+      "tekst": "Kunderna följer dig och får ett mejl när du öppnar en drop, när sista dagen närmar sig och när du lägger ut en kurs. Du skriver ingenting själv."
+    },
+    "skjer": {
+      "tittel": "Det som händer, och öppettider",
+      "tekst": "Kurser, öppen trädgård, självplock och marknader i en kalender som kunderna kan lägga till i sin egen. Öppettiderna visar om du har öppet just nu."
+    },
+    "foresporsler": {
+      "tittel": "Förfrågningar från kunder",
+      "tekst": "Den som behöver blommor till bröllop eller fest hittar odlare efter färger, blommor och plats, och skickar en förfrågan till dig."
+    },
+    "bibliotek": {
+      "tittel": "Växtbiblioteket",
+      "tekst": "Sorterna du odlar, med fakta, bilder och blomningstid. Kunderna hittar dig genom blommorna de gillar."
+    }
+  },
+  "admin": {
+    "tittel": "Lätt att hålla uppdaterad",
+    "tekst": "I admin ser du din sida som kunderna ser den och ändrar den del för del. Stäng av det du inte använder, flytta runt och spara. Det fungerar lika bra i mobilen ute på fältet."
+  },
+  "steg": {
+    "tittel": "Så kommer du igång",
+    "sok": {
+      "tittel": "Ansök om att vara med",
+      "tekst": "Namnet du säljer under, var du håller till och lite om vad du odlar."
+    },
+    "godkjent": {
+      "tittel": "Vi godkänner dig",
+      "tekst": "Vi går igenom ansökan och hör av oss via mejl."
+    },
+    "siden": {
+      "tittel": "Gör din sida",
+      "tekst": "Bilder, text och det du erbjuder. Den är ute när du sparar."
+    },
+    "dropp": {
+      "tittel": "Ansök om din första drop",
+      "tekst": "Välj sorterna från växtbiblioteket, sätt pris och sista dag att beställa, och skicka den för godkännande."
+    }
+  },
+  "pris": {
+    "tittel": "Vad det kostar",
+    "under": "Gratis att vara med. Du betalar när du säljer.",
+    "perSalg": "Per försäljning",
+    "sammen": {
+      "tittel": "Jämfört med en vanlig webbplats",
+      "iAaret": "Per år",
+      "perSalg": "Per försäljning",
+      "kunder": "Kunder som hittar dig",
+      "wix": "Wix eller Squarespace med domän",
+      "wixAar": "ca 2 500 kr",
+      "wixSalg": "Betalningsavgiften",
+      "shopify": "Shopify",
+      "shopifyAar": "ca 3 500 kr",
+      "shopifySalg": "2 % och betalningsavgiften",
+      "selv": "De du når själv",
+      "oss": "Blomsterkollektivet, {niva}",
+      "ossSalg": "{andel} % och betalningsavgiften, på drops",
+      "ossSalgAvgift": "{avgift} kr och {andel} % och betalningsavgiften, på drops",
+      "ossKunder": "Alla som handlar i kollektivet",
+      "liten": "Betalningstjänsten tar en avgift per betalning var du än säljer. Hos oss tar vi ingen andel av det du säljer utanför drops, som till butiker eller på marknaden. Priserna för Wix, Squarespace och Shopify är listpriser från december 2026, omräknade till norska kronor."
+    }
+  },
+  "kommer": {
+    "tittel": "Det som kommer",
+    "under": "Vi bygger det som odlarna ber om först.",
+    "lapp": "Kommer"
+  },
+  "sporsmal": {
+    "tittel": "Frågor",
+    "foretak": {
+      "sp": "Måste jag ha eget företag?",
+      "svar": "För att sälja i en drop, ja. Kunderna betalar direkt till dig, och det kräver ett företag och ett avtal med betalningstjänsten. Din sida, följarna och kalendern kan du ha utan."
+    },
+    "hvem": {
+      "sp": "Jag är inte en «blomsterodlare». Kan jag vara med?",
+      "svar": "Ja. Du väljer titeln själv: stadsodlare, snittblomsodlare, florist och odlare, handelsträdgård. Det viktiga är att du odlar själv."
+    },
+    "pakker": {
+      "sp": "Vem packar och skickar?",
+      "svar": "Du. Allt i en drop skickas samlat, så du packar en gång. Frakten står på dropen, och kunden betalar den."
+    },
+    "kundene": {
+      "sp": "Vem äger kunderna?",
+      "svar": "Kunderna handlar av dig, och du står som säljare. Följarna är Blomsterkollektivets lista, men mejlen går ut i ditt namn, och du ser hur många som följer dig."
+    },
+    "prove": {
+      "sp": "Vad händer om jag bara vill prova?",
+      "svar": "Gör din sida och lägg ut det du har. Det kostar ingenting förrän du har en drop."
+    }
+  },
+  "slutt": {
+    "tittel": "Redo att visa upp dina blommor?"
+  }
+}

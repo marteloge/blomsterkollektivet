@@ -9,12 +9,12 @@ const Planteslekt = model.define("planteslekt", {
   // Adressen. Administrator velger ordet folk bruker, som ikke alltid er det latinske: «georgine» for Dahlia.
   handle: model.text().unique(),
   // Navnet slik det står i overskriften: «Skabiosa».
-  navn: model.text().searchable(),
+  navn: model.text().searchable().translatable(),
   // Det latinske slektsnavnet, «Scabiosa». En ny art finner slekten sin på dette, det første ordet i artsnavnet.
   latinsk_navn: model.text().unique(),
   // Andre navn folk søker på: «dahlia» når adressen er «georgine».
   andre_navn: model.array().default([]),
-  omtale: model.text().nullable(),
+  omtale: model.text().translatable().nullable(),
   arter: model.hasMany(() => Planteart, { mappedBy: "slekt" }),
 })
 

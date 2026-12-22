@@ -1,0 +1,48 @@
+{
+  "gjennom": "Through Blomsterkollektivet",
+  "bestill": "Order",
+  "sortene": "The varieties in the drop",
+  "ingenDropp": "No drops right now.",
+  "seSiden": "See {merke}'s page",
+  "leggIKalenderen": "Add to calendar",
+  "seAlt": "See everything at {merke} ({antall})",
+  "kalender": {
+    "navn": "{merke}",
+    "beskrivelse": "Courses, open garden and drops from {merke}. From Blomsterkollektivet.",
+    "meldPa": "Sign up: {url}",
+    "merOm": "More about this: {url}",
+    "seDroppet": "See the drop: {url}"
+  },
+  "folg": {
+    "tittel": "Follow {merke}",
+    "legend": "Get an email when",
+    "valg": {
+      "dropp": {
+        "tittel": "{navn} opens a drop",
+        "tekst": "Plug plants you can pre-order"
+      },
+      "frist": {
+        "tittel": "The order deadline is near",
+        "tekst": "Three days before it closes"
+      },
+      "hendelser": {
+        "tittel": "{navn} posts courses and garden days",
+        "tekst": "Sowing courses, pick-your-own, open garden"
+      }
+    },
+    "epost": "Your email address",
+    "plassholder": "name@example.com",
+    "nyhetsbrev": "Also send me the Blomsterkollektivet newsletter",
+    "folg": "Follow {merke}",
+    "samtykke": "You can unsubscribe in every email, and choose what you get afterwards.",
+    "skrivEpost": "Enter your email address.",
+    "ugyldigEpost": "That doesn't look like an email address.",
+    "velgMinstEtt": "Choose at least one thing to get emails about.",
+    "feilNa": "That didn't work just now. Please try again shortly.",
+    "folger": "You follow {merke}",
+    "sendt": "We've sent a welcome email to <b>{epost}</b>.",
+    "velgEtterpa": "There you can also choose what you get, or unsubscribe.",
+    "panytt": "Wrong address? Enter it again"
+  },
+  "seOmtalene": "See all reviews of {merke}"
+}

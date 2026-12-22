@@ -1,27 +1,32 @@
 import { Droppkort } from "@lib/bk/typer"
 import Bondemerke from "@modules/bk/felles/bondemerke"
-import { dagerTil, dato, flere } from "@modules/bk/felles/format"
+import { dagerTil } from "@modules/bk/felles/format"
+import { useFormatter, useTranslations } from "next-intl"
 import Link from "next/link"
 import { CSSProperties } from "react"
 
 // Hoder per rad: én mer enn kvadratroten, så 13 gir 5 og 8 gir 4 som i skissen. Aldri flere enn det finnes, så 3 står på én rad.
 const perRad = (antall: number) => Math.max(1, Math.min(antall, Math.ceil(Math.sqrt(antall)) + 1))
 
-// Merkelappen sier hvor mye det haster.
-const merkelapp = (d: Droppkort) => {
-  if (d.status === "apent") {
-    return d.frist_at ? `${flere(dagerTil(d.frist_at), "dag", "dager")} igjen å bestille` : "Åpent nå"
-  }
-  if ((d.status === "kommer" || d.status === "planlagt") && d.apner_at) {
-    return `Åpner om ${dagerTil(d.apner_at)} dager`
-  }
-  return "Kommer"
-}
-
 // Hold over en blomst (eller trykk på den) for å se hva den heter. Lenken øverst til høyre går til droppet (nederst på mobil).
 export default function Droppliste({ dropp }: { dropp: Droppkort[] }) {
+  const t = useTranslations("forside.droppliste")
+  const format = useFormatter()
+  const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long" })
+
+  // Merkelappen sier hvor mye det haster.
+  const merkelapp = (d: Droppkort) => {
+    if (d.status === "apent") {
+      return d.frist_at ? t("igjen", { dager: dagerTil(d.frist_at) }) : t("apentNa")
+    }
+    if ((d.status === "kommer" || d.status === "planlagt") && d.apner_at) {
+      return t("apnerOm", { dager: dagerTil(d.apner_at) })
+    }
+    return t("kommer")
+  }
+
   if (!dropp.length) {
-    return <p>Ingen dropp er åpne akkurat nå.</p>
+    return <p>{t("ingen")}</p>
   }
   return (
     <ul className="droppliste" id="droppliste">
@@ -47,7 +52,7 @@ export default function Droppliste({ dropp }: { dropp: Droppkort[] }) {
                 <div className="kortopp">
                   {d.bonde && <Bondemerke bonde={d.bonde} />}
                   <Link className="tildropp" href={`/dropp/${d.handle}`}>
-                    <span>{d.status === "apent" ? "Gå til droppet" : "Se droppet"}</span>
+                    <span>{d.status === "apent" ? t("gaTil") : t("se")}</span>
                     <svg viewBox="0 0 32 16" aria-hidden="true">
                       <path d="M0 8h30M23 1l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.6" />
                     </svg>
@@ -68,17 +73,17 @@ export default function Droppliste({ dropp }: { dropp: Droppkort[] }) {
                 <div className="nar">
                   {d.frist_at ? (
                     <span>
-                      <i>Bestill innen</i>
+                      <i>{t("bestillInnen")}</i>
                       <b>{dato(d.frist_at)}</b>
                     </span>
                   ) : d.apner_at ? (
                     <span>
-                      <i>Åpner</i>
+                      <i>{t("apner")}</i>
                       <b>{dato(d.apner_at)}</b>
                     </span>
                   ) : null}
                   <span>
-                    <i>Sendes</i>
+                    <i>{t("sendes")}</i>
                     <b>{d.sendes}</b>
                   </span>
                 </div>

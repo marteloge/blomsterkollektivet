@@ -7,6 +7,7 @@ import KommerKort from "@modules/bk/felles/kommer-kort"
 import Droppliste from "@modules/bk/forside/droppliste"
 import Forsideskript from "@modules/bk/forside/forsideskript"
 import Nyhetsbrev from "@modules/bk/forside/nyhetsbrev"
+import { getTranslations } from "next-intl/server"
 import Link from "next/link"
 import { CSSProperties } from "react"
 import "styles/kommer.css"
@@ -55,7 +56,7 @@ const NETTSTEDET = {
 const ORGANISASJONEN = { "@type": "Organization", name: NETTSTED, url: absolutt("/"), email: EPOST }
 
 export default async function Forside() {
-  const dropp = await hentDroppliste()
+  const [dropp, t] = await Promise.all([hentDroppliste(), getTranslations("forside")])
   return (
     <>
       {/* Klassen .js på <html> slår på inntoningene i stilarket. Den settes i app/(butikk)/layout.tsx. */}
@@ -91,17 +92,14 @@ export default async function Forside() {
           <Hode forside />
           <section className="midt">
             <div>
-              <h1>Planter og blomster fra blomsterbønder</h1>
-              <p>
-                En felles nettbutikk der blomsterbønder selger pluggplanter og blomster til hager i hele Norge, store som
-                små.
-              </p>
+              <h1>{t("topp.tittel")}</h1>
+              <p>{t("topp.tekst")}</p>
               <div className="valg">
                 <a className="knapp" href="#dropp" data-hopp="">
-                  Se åpne dropp
+                  {t("topp.seDropp")}
                 </a>
                 <a className="lenke" href="#plugg">
-                  Hva er en plugg?
+                  {t("topp.hvaErPlugg")}
                 </a>
               </div>
             </div>
@@ -110,13 +108,13 @@ export default async function Forside() {
       </div>
 
       <main>
-        <section className="plugg" id="plugg" aria-label="Om pluggplanter">
+        <section className="plugg" id="plugg" aria-label={t("plugg.omrade")}>
           <div className="scene" data-overgang="sent">
             <ol className="pluggrad" id="pluggrad">
               <li>
                 <figure className="motiv">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="foto" src="/blaatrykk/plugg/01.webp" alt="Liten plugg med synlige røtter under jordklumpen" />
+                  <img className="foto" src="/blaatrykk/plugg/01.webp" alt={t("plugg.steg.en.alt")} />
                   <span className="strek"></span>
                   <svg
                     className="dekor"
@@ -136,13 +134,13 @@ export default async function Forside() {
                     </g>
                   </svg>
                 </figure>
-                <b>En ung plante med egen rotklump</b>
-                <span>Det er en plugg. Bonden har drevet den frem i brett.</span>
+                <b>{t("plugg.steg.en.tittel")}</b>
+                <span>{t("plugg.steg.en.tekst")}</span>
               </li>
               <li>
                 <figure className="motiv">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="foto" src="/blaatrykk/plugg/02.webp" alt="Plugg med brede blader over en tegnet plantegrop" />
+                  <img className="foto" src="/blaatrykk/plugg/02.webp" alt={t("plugg.steg.to.alt")} />
                   <span className="strek"></span>
                   <svg
                     className="dekor"
@@ -181,41 +179,38 @@ export default async function Forside() {
                     </g>
                   </svg>
                 </figure>
-                <b>Rett i jorda</b>
-                <span>Du får den i posten og planter den ut når frosten er over.</span>
+                <b>{t("plugg.steg.to.tittel")}</b>
+                <span>{t("plugg.steg.to.tekst")}</span>
               </li>
               <li>
                 <figure className="motiv">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="foto" src="/blaatrykk/plugg/03.webp" alt="Grønn plugg omgitt av små tegnede blomster" />
+                  <img className="foto" src="/blaatrykk/plugg/03.webp" alt={t("plugg.steg.tre.alt")} />
                   <span className="strek"></span>
                   <span className="blom blom-1"></span>
                   <span className="blom blom-2"></span>
                   <span className="blom blom-3"></span>
                 </figure>
-                <b>Blomstrer tidligere</b>
-                <span>Planten har flere ukers forsprang på frø som sås ute.</span>
+                <b>{t("plugg.steg.tre.tittel")}</b>
+                <span>{t("plugg.steg.tre.tekst")}</span>
               </li>
             </ol>
             <a className="knapp" href="#dropp">
-              Se kommende dropp
+              {t("plugg.seKommende")}
             </a>
           </div>
         </section>
 
         <section className="dropp" id="dropp">
           <div className="bredde" data-overgang="">
-            <h2>Åpne og kommende dropp</h2>
-            <p>
-              Et dropp er et parti planter fra én bonde. Du forhåndsbestiller, og alt du bestiller i et dropp, sendes i
-              samme forsendelse.
-            </p>
+            <h2>{t("dropp.tittel")}</h2>
+            <p>{t("dropp.tekst")}</p>
             <Droppliste dropp={dropp} />
             <div className="varsle" data-vis="">
               <p>
-                Vil du vite når neste dropp åpner?{" "}
+                {t("dropp.varsle")}{" "}
                 <a className="lenke" href="#nyhetsbrev">
-                  Meld deg på nyhetsbrevet
+                  {t("dropp.meldPa")}
                 </a>
               </p>
             </div>
@@ -223,14 +218,14 @@ export default async function Forside() {
         </section>
 
         <section className="kommer bredde" id="kommer">
-          <h2 data-vis="">Alt på ett sted</h2>
+          <h2 data-vis="">{t("kommer.tittel")}</h2>
           <p className="under" data-vis="" style={{ "--i": 1 } as CSSProperties}>
-            Blomsterbøndene selger selv, under sitt eget navn. Alt kommer i løpet av 2027.
+            {t("kommer.under")}
           </p>
           <KommerKort />
           <p className="mer">
             <Link className="lenke" href="/om-oss">
-              Les mer om oss
+              {t("kommer.lesMer")}
             </Link>
           </p>
         </section>
@@ -245,21 +240,16 @@ export default async function Forside() {
         </div>
         <div data-overgang="">
           <section className="bredde tekst">
-            <h2 data-vis="">Er du blomsterbonde og vil ha et dropp her?</h2>
+            <h2 data-vis="">{t("bonde.tittel")}</h2>
             <p data-vis="" style={{ "--i": 1 } as CSSProperties}>
-              Blomsterkollektivet er laget for flere enn oss. Droppet står under ditt eget navn.
+              {t("bonde.tekst")}
             </p>
-            <a
-              className="knapp"
-              data-vis=""
-              style={{ "--i": 2 } as CSSProperties}
-              href={`mailto:${EPOST}?subject=Dropp%20i%20Blomsterkollektivet`}
-            >
-              Ta kontakt
-            </a>
+            <Link className="knapp" data-vis="" style={{ "--i": 2 } as CSSProperties} href="/for-bonder">
+              {t("bonde.blimed")}
+            </Link>
           </section>
           <section className="bredde brev">
-            <h2>Få beskjed når noe åpner</h2>
+            <h2>{t("brev.tittel")}</h2>
             <Nyhetsbrev />
           </section>
           <Bunn forside />

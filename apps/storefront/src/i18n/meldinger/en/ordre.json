@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "bonde": "Orders: {dropp}",
+    "konto": "Your orders",
+    "en": "Order {nummer}"
+  },
+  "status": {
+    "betalt": "Paid",
+    "pakket": "Packed",
+    "sendt": "Shipped",
+    "refundert": "Refunded"
+  },
+  "bonde": {
+    "tilbake": "All drops",
+    "tittel": "Orders",
+    "ingress": "{antall, plural, =0 {No orders yet} one {# order} other {# orders}} in {dropp}, from the last 13 months. Each time the list is opened, it's noted in the log, because it has names, addresses and phone numbers.",
+    "tall": "{betalt} paid · {pakket} packed · {sendt} shipped",
+    "skrivUt": "Print",
+    "csvBestillinger": "Orders as CSV",
+    "csvPakkeliste": "Pick and packing list as CSV",
+    "plukkliste": "Pick list",
+    "plukkUnder": "Each variety with the number of plugs. Plugs in packs are included.",
+    "sort": "Variety",
+    "totalt": "Total",
+    "igjen": "Left to pack",
+    "pakkeliste": "Packing list",
+    "pakkUnder": "Each order with what goes in the parcel, sorted by postcode.",
+    "nummer": "No. {nummer}",
+    "bestilt": "Ordered {dato}",
+    "plugger": "{antall, plural, one {# plug} other {# plugs}}",
+    "melding": "Message from the customer",
+    "sum": "Total {belop}",
+    "sporing": "Tracking number {nummer}",
+    "sendtDato": "Shipped {dato}",
+    "pakket": "Mark as packed",
+    "sendt": "Mark as shipped",
+    "sporingsnummer": "Tracking number",
+    "sporingHjelp": "Optional. The customer gets it in the e-mail saying the parcel has shipped.",
+    "sendAlle": "Ship all packed ({antall})",
+    "sendAlleSporsmal": "{antall, plural, one {# customer gets} other {# customers get}} an e-mail saying the parcel has shipped, without a tracking number. Ship them?",
+    "ja": "Yes, ship",
+    "avbryt": "Cancel",
+    "ingen": "No one has ordered from the drop yet.",
+    "bestillinger": "Orders"
+  },
+  "handling": {
+    "gikkIkke": "That didn't work. Please try again.",
+    "pakket": "No. {nummer} is marked as packed.",
+    "sendt": "No. {nummer} is shipped, and the customer has been e-mailed.",
+    "alleSendt": "{antall, plural, =0 {No orders were packed.} one {# order is shipped.} other {# orders are shipped.}}",
+    "noenFeilet": "{sendt} shipped. These failed: no. {numre}."
+  },
+  "konto": {
+    "tittel": "Orders",
+    "ingress": "What you've ordered in drops, and where it is.",
+    "ingen": "You haven't ordered anything yet.",
+    "seDropp": "See the drops",
+    "fra": "{dropp} from {merke}",
+    "nummer": "No. {nummer}",
+    "bestilt": "Ordered {dato}",
+    "sendes": "Ships: {sendes}",
+    "sendt": "Shipped {dato}",
+    "sporing": "Tracking number: {nummer}",
+    "se": "See the order",
+    "apne": "See your orders",
+    "tilbake": "All orders",
+    "plugger": "{antall, plural, one {# plug} other {# plugs}}"
+  }
+}

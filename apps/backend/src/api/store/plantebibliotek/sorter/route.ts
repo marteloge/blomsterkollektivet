@@ -74,13 +74,15 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
         entity: "plantesort",
         fields: [
           "id", "handle", "navn", "fullt_navn", "farge", "fargegrupper", "blomst_cm_min", "blomst_cm_max", "egenskaper",
-          "art.handle", "art.latinsk_navn", "art.norsk_navn", "art.levetid", "art.slekt.handle", "art.slekt.navn",
+          // Id-ene på arten og slekten trengs for å finne oversettelsene av navnene.
+          "art.id", "art.handle", "art.latinsk_navn", "art.navn", "art.levetid",
+          "art.slekt.id", "art.slekt.handle", "art.slekt.navn",
           "serie.handle", "serie.navn",
           "bilder.url", "bilder.rolle", "bilder.alt", "bilder.kreditering", "bilder.rettighet", "bilder.ki_generert",
           "bilder.rekkefolge", "bilder.status",
         ],
         filters: { id: ids },
-      })
+      }, { locale: req.locale })
     : { data: [] }
   const etterId = new Map(data.map((sort) => [sort.id, sort]))
 
