@@ -137,6 +137,7 @@ Lokalt, mot en kopi av databasen, med testbetalingen. Backend på port 9400 og b
 - **E-postene:** bonden satte Candy til utsolgt og fylte på igjen. Loggen viste e-post til de to kundene med åpen bestilling. Fristen ble flyttet til om to dager, og det jobben kjører, ble kjørt to ganger: første gang én e-post, til kunden som ikke hadde sagt nei, og andre gang ingen. Innholdet er sett ved å lage e-postene uten å sende dem, på norsk og svensk.
 - **Fordelingen i Chromium, som hovedbonden:** lagt 15 Candy på medbonden og lagret. Rapporten viste 45 og 15 plugger, 75 % og 25 %, og 815,85 kr og 271,95 kr av 1 087,80 kr. Med curl som medbonden: rapporten leses, og å lese eller endre fordelingen nektes.
 - **Tester:** `pnpm run test:unit` i backend, 24 av 24. `tsc` uten feil i backend og butikk.
+- **På nytt etter at grenen ble lagt oppå `main`,** der droppet og kassen er flyttet til `/bonde/<bonde>/dropp/<dropp>`: i Chromium kjøpt 3 Banana (213 kr), trykket «Legg til flere plugger» på kvitteringen, lagt til 3 Candy uten frakt (111 kr), og sett én bestilling nr. 22 på 324 kr med frakt 99 kr én gang. `POST /dropp/<dropp>/ny-bestilling` slettet begge kakene og sendte videre til droppet under bonden. Rettelsene etter gjennomgangen ble kjørt om igjen med samme svar. De to nye migreringene ligger etter den som kom med «Planlegg brettet», og `medusa db:generate dropp` fant ingen forskjell mellom modellene og migreringene.
 
 ### Gjennomgått av en annen agent
 
