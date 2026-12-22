@@ -495,3 +495,17 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
     - Bare næringsdrivende bønder kan selge i kassen.
     - Pluggplanter regnes som unntatt fra angreretten (angrerettloven § 22 b). I stedet er det gratis avbestilling til fristen. Marte bør få det bekreftet av Forbrukertilsynet.
     - Alt står i [vilkar.md](vilkar.md).
+- **Gjort i natt, og lagt ut på `blomsterkollektivet.no`** (PR #2, merget, lagt ut, ny kopi av databasen først):
+  - Droppet ligger på `/bonde/<bonde>/dropp/<dropp>`, og de gamle adressene sender videre med 301. Før droppet åpner, kan kunden lagre brettet og få én e-post når det åpner.
+  - `/bonde/<bonde>/kurs/<kurs>` og `/bonde/<bonde>/selvplukk` har egne sider.
+  - `/vilkar`, `/personvern` og `/vilkar-for-bonder` finnes på fire språk, og bunnen, kassen og skjemaene lenker dit.
+  - Kassen avviser bønder uten organisasjonsnummer.
+  - Sitemapen har med alle godkjente bønder, kursene og selvplukket deres, og vilkårene.
+  - **Bevist på domenet:**
+    - de tre vilkårssidene gir 200 på fire språk, med riktig `lang`;
+    - bunnen lenker til vilkårene;
+    - sitemapen er riktig;
+    - de to nye migreringene kjørte;
+    - skjermbilder av `/vilkar` på 1440 og `/personvern` på 390, uten vannrett rulling.
+  - Droppet og kursene finnes ikke på `bk-1`, for den har ingen bønder. De er bevist lokalt.
+  - **Testpassord:** en agent skrev ut passordet til den lokale testbonden. Det er byttet og virker.
