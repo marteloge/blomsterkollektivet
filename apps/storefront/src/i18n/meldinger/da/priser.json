@@ -1,1 +1,74 @@
-{}
+{
+  "meta": {
+    "tittel": "Priser for blomsteravlere",
+    "beskrivelse": "Gratis at starte. Du betaler først, når du sælger. Niveauerne Gratis, Pro og Premium, og hvad vi tager per salg."
+  },
+  "tittel": "Hvad det koster",
+  "ingress": "Gratis at starte. Du betaler først, når du sælger.",
+  "forslag": "Priserne gælder første sæson og kan blive justeret efter den.",
+  "nivaer": "Niveauerne",
+  "perSalg": "Per salg",
+  "regn": {
+    "tittel": "Regn selv efter",
+    "tekst": "Træk i salget og antallet af drops, og se, hvad hvert niveau koster om året.",
+    "salg": "Salg i drops om året",
+    "antall": "Antal drops",
+    "kr": "{belop} kr",
+    "svar": "Sælger du for {belop} kr i {antall, plural, one {ét drop} other {# drops}} om året, betaler du:",
+    "aar": "{belop} kr om året",
+    "avgift": "{avgift} kr × {antall}",
+    "andel": "{andel} % af {belop} kr",
+    "billigst": "Billigst",
+    "liten": "Kun drops er regnet med. Kurser og arrangementer med tilmelding koster ingenting. Betalingstjenesten tager sin del per betaling oveni, uanset hvor du sælger."
+  },
+  "sammen": {
+    "tittel": "Ved siden af en almindelig hjemmeside",
+    "iAaret": "Om året",
+    "perSalg": "Per salg",
+    "kunder": "Kunder, der finder dig",
+    "wix": "Wix eller Squarespace med domæne",
+    "wixAar": "ca. 2 500 kr",
+    "wixSalg": "Betalingsgebyret",
+    "shopify": "Shopify",
+    "shopifyAar": "ca. 3 500 kr",
+    "shopifySalg": "2 % og betalingsgebyret",
+    "selv": "Dem, du selv når",
+    "oss": "Blomsterkollektivet, {niva}",
+    "ossSalg": "{andel} % og betalingsgebyret, på drops",
+    "ossSalgAvgift": "{avgift} kr og {andel} % og betalingsgebyret, på drops",
+    "ossKunder": "Alle, der handler i kollektivet",
+    "liten": "Betalingstjenesten tager et gebyr per betaling, uanset hvor du sælger. Hos os tager vi ingen andel af det, du sælger uden for drops, som til butikker eller på markedet. Priserne for Wix, Squarespace og Shopify er listepriser fra december 2026, omregnet til norske kroner."
+  },
+  "sporsmal": {
+    "tittel": "Spørgsmål",
+    "foretak": {
+      "sp": "Skal jeg have egen virksomhed?",
+      "svar": "For at sælge i et drop, ja. Planen er, at kunderne betaler direkte til dig, og det kræver en virksomhed og en aftale med betalingstjenesten. Din side, følgerne og kalenderen kan du have uden."
+    },
+    "betaling": {
+      "sp": "Kan kunderne betale i dag?",
+      "svar": "Ikke endnu. Du kan lave din side og sætte et drop op, men betalingen i kassen er ikke koblet på. Vi siger til, før den er klar."
+    },
+    "hvem": {
+      "sp": "Jeg er ikke «blomsteravler». Kan jeg være med?",
+      "svar": "Ja. Du vælger selv titlen: urban blomsteravler, snitblomstavler, florist og avler, gartneri. Det vigtige er, at du selv dyrker."
+    },
+    "pakker": {
+      "sp": "Hvem pakker og sender?",
+      "svar": "Du. Alt i et drop sendes samlet, så du pakker én gang. Fragten står på droppet, og kunden betaler den."
+    },
+    "kundene": {
+      "sp": "Hvem ejer kunderne?",
+      "svar": "Kunderne handler hos dig, og du står som sælger. Følgerne er Blomsterkollektivets liste, men e-mailene går ud i dit navn, og du kan se, hvor mange der følger dig."
+    },
+    "prove": {
+      "sp": "Hvad hvis jeg bare vil prøve?",
+      "svar": "Lav din side, og læg det ud, du har. Det koster ikke noget, før du har et drop."
+    }
+  },
+  "slutt": {
+    "tittel": "Klar til at vise dine blomster frem?",
+    "sok": "Ansøg om at være med",
+    "tilbake": "Læs mere for avlere"
+  }
+}

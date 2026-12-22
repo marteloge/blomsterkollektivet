@@ -1,124 +1,266 @@
 {
   "meta": {
     "tittel": "For flower farmers",
-    "beskrivelse": "Get your own page, sell plug plants in drops, and let customers follow you. Free to start. The money goes straight to your Vipps."
+    "beskrivelse": "Get your own page, sell plug plants in drops, courses and pick-your-own, and let customers follow you. Free to start."
   },
   "lenke": "For growers",
-  "topp": {
-    "over": "For flower farmers",
-    "tittel": "Your own page. Your own customers.",
-    "ingress": "Blomsterkollektivet is where flower farmers sell directly: plug plants in drops, courses, pick-your-own and bouquets. You get a page that is yours, a checkout that works, and customers who hear from you when you have something new.",
-    "sok": "Apply to join",
-    "seSide": "See a grower's page",
-    "fakta": {
-      "gratis": "<b>Free</b> to start",
-      "vipps": "The money goes <b>straight to your Vipps</b>",
-      "selger": "You are the <b>seller</b>"
+  "idag": "Today",
+  "eksempel": "Example",
+  "eksempelgard": "Example Farm",
+  "sok": "Apply to join",
+  "sePrisene": "See the prices",
+  "status": {
+    "na": "Works now",
+    "kommer": "Coming"
+  },
+  "kapitler": {
+    "butikken": "The shop",
+    "synlighet": "Visibility",
+    "pluggsalg": "Plug plants",
+    "arrangementer": "Events",
+    "assistent": "The assistant",
+    "forhandlere": "Retailers",
+    "kom-i-gang": "Get started"
+  },
+  "butikken": {
+    "idag": "Online shop, website and marketing take the time you would rather spend in the field.",
+    "tittel": "You grow the flowers. The shop is ready.",
+    "slipper": "What you skip",
+    "far": "What you get",
+    "lapper": {
+      "1": "Taking orders in messages",
+      "2": "Keeping orders in a spreadsheet",
+      "3": "Building and running an online shop",
+      "4": "Setting up sign-up for the course",
+      "5": "Reminding customers of the deadline",
+      "6": "Hoping someone finds you"
+    },
+    "eksempelside": {
+      "etikett": "Example of a grower page",
+      "under": "Flowers grown near you",
+      "folg": "Follow",
+      "dropp": "The spring drop",
+      "apent": "Open"
+    },
+    "etter": "One page with your name, your pictures and everything you offer. Drops, sign-up and notifications are set up.",
+    "seSide": "See the page for {merke}",
+    "lofter": {
+      "gratis": {
+        "tittel": "Free to start",
+        "tekst": "You only pay when you sell."
+      },
+      "navn": {
+        "tittel": "Your name on top",
+        "tekst": "On the page, in the drop and in the emails to customers."
+      },
+      "kundene": {
+        "tittel": "The customers are yours",
+        "tekst": "They buy from you, and follow you."
+      },
+      "blomster": {
+        "tittel": "Made for flowers",
+        "tekst": "Drops, courses, pick-your-own and weddings, not just a shopping cart."
+      }
+    },
+    "virker": "Your own page, followers, courses with sign-up, requests and reviews. Drops can be set up.",
+    "kommer": "Payment at checkout and for courses, the assistant, and sales to shops."
+  },
+  "synlighet": {
+    "idag": "You reach the people who already follow you on Instagram.",
+    "tittel": "Flower people find you",
+    "tekst": "Blomsterkollektivet is a marketplace just for flowers. We build the traffic, and the people who come here are looking for what you grow.",
+    "innganger": {
+      "dropp": {
+        "tittel": "Someone browses the drops",
+        "tekst": "Your drop is there, under your name."
+      },
+      "sort": {
+        "tittel": "Someone searches for cosmos",
+        "tekst": "The varieties in your drops point to you."
+      },
+      "kart": {
+        "tittel": "Someone looks nearby",
+        "tekst": "You are on the map, with what you offer."
+      },
+      "folg": {
+        "tittel": "Someone follows you",
+        "tekst": "They get an email when you open something."
+      }
+    },
+    "maal": "Every road ends at your page."
+  },
+  "pluggsalg": {
+    "idag": "You sow first, and hope it sells.",
+    "tittel": "Sell your plug plants before you sow, or the ones you have left over",
+    "tekst": "In a drop, customers pre-order before the order deadline. You see how much of each variety is ordered, grow it on, and ship everything together. Have plugs left over? Put them out the same way.",
+    "steg": {
+      "soknad": {
+        "tittel": "Apply for a drop",
+        "tekst": "From your profile."
+      },
+      "sorter": {
+        "tittel": "Add the varieties",
+        "tekst": "The price, the deadline and when you ship."
+      },
+      "del": {
+        "tittel": "Share the link",
+        "tekst": "Customers order, and you see the numbers."
+      }
+    },
+    "status": "Drops work, payment is coming",
+    "betaling": "Payment at checkout is not connected yet, so nobody can pay for a drop today. The plan is for customers to pay with Vipps, straight to your own merchant account.",
+    "eksempel": {
+      "dropp": "The spring drop",
+      "tall": "214 plugs from 38 customers",
+      "igjen": "12 days left"
     }
   },
-  "dette": {
-    "tittel": "What you get",
-    "under": "Everything in one place, so you can spend your time in the field.",
-    "side": {
-      "tittel": "A page that is yours",
-      "tekst": "Your name, your photos and the title you choose. Three header layouts, eight colour suggestions and four typefaces. No logo of ours at the top."
+  "arrangementer": {
+    "idag": "Sign-ups in messages, payment in Vipps and the places in your head.",
+    "tittel": "Sell courses, pick-your-own and weddings",
+    "tekst": "A system made for what happens on a flower farm, not an ordinary shopping cart: events with sign-up and places, requests, and followers who get notified.",
+    "statusNa": "Sign-up works now",
+    "statusKommer": "Payment for courses is coming",
+    "hendelser": {
+      "tittel": "Events with sign-up",
+      "tekst": "Courses, pick-your-own, markets and open gardens. You set the date and places, and your followers are notified.",
+      "drivhus": {
+        "type": "Course",
+        "tittel": "Sowing course in the greenhouse",
+        "alt": "People around a work table in a greenhouse"
+      },
+      "bord": {
+        "type": "Course",
+        "tittel": "From plug to bouquet",
+        "alt": "Course participants tying bouquets around a long table"
+      },
+      "marked": {
+        "type": "Market",
+        "tittel": "The stall in the square",
+        "alt": "Buckets of flowers on a table by a gate"
+      },
+      "hage": {
+        "type": "Open garden",
+        "tittel": "Open garden",
+        "alt": "Stone path through a garden full of flowers"
+      },
+      "bukett": {
+        "type": "Bouquets",
+        "tittel": "The Friday bouquet",
+        "alt": "Cosmos and calendula in a vase against a dark wooden wall"
+      },
+      "selvplukk": {
+        "type": "Pick-your-own",
+        "tittel": "Pick-your-own in the garden",
+        "alt": "Dahlias in many colours in a bed"
+      }
     },
-    "dropp": {
-      "tittel": "Drops with checkout and shipping",
-      "tekst": "Pre-sales of plug plants. Customers order before the order deadline, and everything ships together. The money goes to your own Vipps."
+    "folg": {
+      "tittel": "Followers are notified automatically",
+      "tekst": "When you open a drop or post a course, your followers get an email.",
+      "etikett": "Example of the email followers get",
+      "fra": "From",
+      "via": "<b>{gard}</b> via Blomsterkollektivet",
+      "emne": "Subject",
+      "emneTekst": "New course at {gard}",
+      "overskrift": "Sowing course in the greenhouse",
+      "brodtekst": "{gard} has posted a course. Sign up while there is room.",
+      "knapp": "See the course",
+      "fot": "You get this because you follow {gard}. Unsubscribe"
     },
-    "folgere": {
-      "tittel": "Followers who hear from you",
-      "tekst": "Customers follow you and get an email when you open a drop, when the deadline is near, and when you post a course. You don't write a thing."
+    "foresporsel": {
+      "tittel": "Requests straight to you",
+      "tekst": "The customer chooses who gets the question. You reply from admin.",
+      "ny": "New request",
+      "anledning": "Occasion",
+      "anledningVerdi": "Wedding",
+      "blomster": "Flowers",
+      "blomsterVerdi": "White and pink",
+      "sted": "Place",
+      "stedVerdi": "Near you",
+      "melding": "“We are getting married in August and would like flowers grown nearby.”"
     },
-    "skjer": {
-      "tittel": "What's on, and opening hours",
-      "tekst": "Courses, open garden, pick-your-own and markets in one calendar customers can add to their own. The opening hours show whether you are open right now."
+    "omtaler": {
+      "tittel": "Reply to your reviews",
+      "tekst": "Customers are asked when their order has arrived. You can reply to every review.",
+      "sitat": "The plugs arrived well packed and grew nicely. Next year I want more of the dark ones.",
+      "hvem": "A customer in a drop",
+      "svarFra": "Reply from {gard}",
+      "svar": "So nice to hear. Feel free to send a picture of the bed."
     },
-    "foresporsler": {
-      "tittel": "Requests from customers",
-      "tekst": "Anyone who needs flowers for a wedding or a party finds growers by colour, flower and place, and sends you a request."
+    "slutt": "Want to sell courses and pick-your-own here?"
+  },
+  "assistent": {
+    "idag": "You have to get to a computer to see what has been ordered.",
+    "tittel": "Ask from the field",
+    "tekst": "The system is made for the grower, not for the screen. You connect your own AI, such as Claude or ChatGPT, to the shop, and write or talk to it from your phone. It is built, and opens for Premium. Anything that goes out to customers waits for your approval.",
+    "punkter": {
+      "1": "Ask what has been ordered, and what needs packing.",
+      "2": "Add a course or apply for a drop in plain words.",
+      "3": "See the requests and reply to reviews."
     },
-    "bibliotek": {
-      "tittel": "The plant library",
-      "tekst": "The varieties you grow, with facts, photos and flowering time. Customers find you through the flowers they love."
+    "status": "Built, opening for Premium",
+    "premium": "See what Premium costs",
+    "topp": "Your assistant",
+    "etikett": "Example of a conversation with the assistant",
+    "jeg": "You:",
+    "den": "Assistant:",
+    "samtale": {
+      "1": "How much has been ordered in the spring drop?",
+      "2": "214 plugs from 38 customers. Candy and Lavender sell best. The deadline is in 12 days.",
+      "3": "Add a sowing course on Saturday 13 March, eight places.",
+      "4": "The course is added and waiting for you in admin.",
+      "5": "What needs packing this week?",
+      "6": "Nothing before April. The packing list is ready when the deadline has passed."
+    },
+    "snakk": "Hold to talk",
+    "eksempel": "Example. The numbers are made up."
+  },
+  "forhandlere": {
+    "idag": "Bunches for shops are agreed by message, if it happens at all.",
+    "tittel": "Local cut flowers for the shops",
+    "tekst": "That is what we want to automate: you post what you have this week, and the shop orders. That is how we want to get local cut flowers into the shops.",
+    "ikke": "It is not built yet. Want to help shape it?",
+    "knapp": "Tell us you want to join",
+    "emne": "Cut flowers for shops",
+    "eksempel": "How it could look",
+    "uke": "This week at {gard}",
+    "bunt": "Bunch of ten stems",
+    "antall": "{antall} bunches",
+    "sorter": {
+      "skabiosa": "Scabiosa, pink",
+      "kosmos": "Cosmos, mixed",
+      "zinnia": "Zinnia, warm colours",
+      "kornblomst": "Cornflower"
+    },
+    "bestilling": {
+      "tittel": "A florist orders",
+      "tekst": "4 bunches of scabiosa and 6 bunches of cosmos, for Thursday."
     }
   },
-  "admin": {
-    "tittel": "Easy to keep up to date",
-    "tekst": "In admin you see your page the way customers see it, and change it part by part. Switch off what you don't use, move things around, and save. It works just as well on your phone out in the field."
-  },
-  "steg": {
+  "komIGang": {
     "tittel": "How to get started",
-    "sok": {
-      "tittel": "Apply to join",
-      "tekst": "The name you sell under, where you are, and a little about what you grow."
+    "steg": {
+      "sok": {
+        "tittel": "Apply to join",
+        "tekst": "The name you sell under, where you are, and a little about what you grow."
+      },
+      "godkjent": {
+        "tittel": "We approve you",
+        "tekst": "We look over your application and let you know by email."
+      },
+      "siden": {
+        "tittel": "Make your page",
+        "tekst": "Photos, text and what you offer. It is live when you save."
+      },
+      "dropp": {
+        "tittel": "Apply for your first drop",
+        "tekst": "Choose the varieties from the plant library, set the price and deadline, and send it for approval."
+      }
     },
-    "godkjent": {
-      "tittel": "We approve you",
-      "tekst": "We look over your application and let you know by email."
-    },
-    "siden": {
-      "tittel": "Make your page",
-      "tekst": "Photos, text and what you offer. It is live when you save."
-    },
-    "dropp": {
-      "tittel": "Apply for your first drop",
-      "tekst": "Choose the varieties from the plant library, set the price and deadline, and send it for approval."
+    "slutt": {
+      "tittel": "Get started today",
+      "tekst": "Apply to become a grower, and make your page. It is free to start."
     }
-  },
-  "pris": {
-    "tittel": "What it costs",
-    "under": "Free to join. You pay when you sell.",
-    "perSalg": "Per sale",
-    "sammen": {
-      "tittel": "Next to an ordinary website",
-      "iAaret": "Per year",
-      "perSalg": "Per sale",
-      "kunder": "Customers who find you",
-      "wix": "Wix or Squarespace with a domain",
-      "wixAar": "about 2,500 kr",
-      "wixSalg": "Vipps",
-      "shopify": "Shopify with Vipps",
-      "shopifyAar": "about 3,500 kr",
-      "shopifySalg": "2 % and Vipps",
-      "selv": "The ones you reach yourself",
-      "oss": "Blomsterkollektivet, {niva}",
-      "ossSalg": "{andel} % and Vipps, on drops",
-      "ossSalgAvgift": "{avgift} kr and {andel} % and Vipps, on drops",
-      "ossKunder": "Everyone who shops in the collective",
-      "liten": "Vipps takes around 2.5–3 % and 1 kr per payment wherever you sell. We take no share of what you sell outside drops, such as to shops or at the market. The prices for Wix, Squarespace and Shopify are list prices from December 2026, in Norwegian kroner."
-    }
-  },
-  "kommer": {
-    "tittel": "Coming next",
-    "under": "We build what growers ask for first.",
-    "lapp": "Coming"
-  },
-  "sporsmal": {
-    "tittel": "Questions",
-    "foretak": {
-      "sp": "Do I need my own business?",
-      "svar": "To sell in a drop, yes. Customers pay to your own Vipps, and that requires a business and an agreement with Vipps. You can have your page, followers and calendar without one."
-    },
-    "hvem": {
-      "sp": "I'm not a «flower farmer». Can I join?",
-      "svar": "Yes. You choose your own title: urban flower farmer, cut flower grower, florist and grower, nursery. What matters is that you grow yourself."
-    },
-    "pakker": {
-      "sp": "Who packs and ships?",
-      "svar": "You do. Everything in a drop ships together, so you pack once. Shipping is shown on the drop, and the customer pays for it."
-    },
-    "kundene": {
-      "sp": "Who owns the customers?",
-      "svar": "Customers buy from you, and you are the seller. The followers are Blomsterkollektivet's list, but the emails go out in your name, and you can see how many follow you."
-    },
-    "prove": {
-      "sp": "What if I just want to try?",
-      "svar": "Make your page and post what you have. It costs nothing until you have a drop."
-    }
-  },
-  "slutt": {
-    "tittel": "Ready to show off your flowers?"
   }
 }

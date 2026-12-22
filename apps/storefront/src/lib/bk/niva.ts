@@ -18,7 +18,7 @@ export const FUNKSJONER = {
 export type Funksjon = keyof typeof FUNKSJONER
 
 // Det vi tar per salg på hvert nivå, i prosent og kroner (ANDELER i apps/backend/src/lib/niva.ts, som avgjør).
-// Står her for tabellene på /admin/abonnement og /for-bonder. Det en bonde faktisk betaler, kommer fra Medusa.
+// Står her for tabellene på /admin/abonnement og /priser. Det en bonde faktisk betaler, kommer fra Medusa.
 export const ANDELER: Record<Niva, Abonnement["andeler"]> = {
   gratis: { andel_dropp: 4, andel_plass: 4, fast_avgift_dropp: 200 },
   pro: { andel_dropp: 3, andel_plass: 3, fast_avgift_dropp: 0 },

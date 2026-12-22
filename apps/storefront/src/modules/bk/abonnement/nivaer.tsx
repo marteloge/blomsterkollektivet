@@ -2,7 +2,7 @@ import { ANDELER, Niva, NIVAER } from "@lib/bk/niva"
 import { getTranslations } from "next-intl/server"
 
 // NIVÅENE og prisen per salg, som i prisdelen av design/blaatrykk/for-bonder.html. Brukes på /admin/abonnement,
-// der nivået hun har er merket, og på /for-bonder, der ingen nivå er valgt. Stilen står i styles/abonnement.css.
+// der nivået hun har er merket, og på /priser, der ingen nivå er valgt. Stilen står i styles/abonnement.css.
 // Tallene kommer fra ANDELER (lib/bk/niva.ts) og årsprisen fra tekstene (admin.abonnement.nivaer.<niva>.pris).
 
 const PUNKTER: Record<Niva, string[]> = {
@@ -17,7 +17,7 @@ const KURS = 650 * 8
 type Props = {
   // Nivået hun har. Uten det er ingen kort eller kolonne merket.
   aktiv?: Niva
-  // Pro får merket «Første sesong gratis» når hun kan prøve, eller på /for-bonder.
+  // Pro får merket «Første sesong gratis» når hun kan prøve, eller på /priser.
   forsteSesong: boolean
 }
 
