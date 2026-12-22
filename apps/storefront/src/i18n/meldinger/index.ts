@@ -36,6 +36,8 @@ export const NAVNEROM = [
   "landing",
   // Prissiden (/priser)
   "priser",
+  // Brettet man planlegger og lagrer før et dropp åpner (modules/bk/dropp)
+  "brettplan",
 ] as const
 export type Navnerom = (typeof NAVNEROM)[number]
 
