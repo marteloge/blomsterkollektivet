@@ -4,6 +4,8 @@ Status 2026-12-16: undersøkt, ikke avgjort. Dere vil bruke Vipps og ta betalt v
 
 Retning fra Marte 2026-12-11: den bonden som har slippet er selger og får betalingen på sitt eget Vipps-salgssted. For Scoop er det Fjola. Se [blomsterbonder.md](blomsterbonder.md).
 
+Valg av betalingsløsning, utbetaling til bøndene og Norden er undersøkt 2026-12-21 i [betalingslosning.md](betalingslosning.md).
+
 ## Kort
 
 - **Butikkene gjør det ulikt.** Noen trekker beløpet ved bestilling og sier det rett ut. Andre bruker standardvilkårene, der betalingen kreves når varen sendes.
