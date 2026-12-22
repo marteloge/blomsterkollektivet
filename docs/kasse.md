@@ -102,13 +102,13 @@ Lokalt skrives bare mottakeren i loggen. Innholdet er sett ved å lage e-postene
 
 ## Vilkår
 
-**Det finnes ingen vilkår, og jeg har ikke skrevet dem.** `/vilkar` finnes ikke, og ingen annen side om kjøp, angrerett eller personvern ([for-lansering.md](for-lansering.md)). Kassen lenker derfor ikke til noe. Over avkryssingen står bare det butikken faktisk gjør: hvem som selger, når det sendes, at prisene er med merverdiavgift og hva frakten er, og om betalingen er en test. Avkryssingen er «Jeg har lest punktene over og godtar dem.» Punktene står også på kvitteringen, med tidspunktet hun sa ja, og e-posten lenker dit.
+**Skrevet 2026-12-22** ([vilkar.md](vilkar.md)): kjøpsvilkårene på `/vilkar`, personvernerklæringen på `/personvern` og vilkårene for bønder på `/vilkar-for-bonder`. Over avkryssingen står hvem som selger, når det sendes, at prisene er med merverdiavgift og hva frakten er, om betalingen er en test, og et punkt om at kjøpsvilkårene gjelder, med gratis avbestilling fram til fristen og uten angrerett på levende planter, med lenker til `/vilkar` og `/personvern` (`Vilkar` i `apps/storefront/src/modules/bk/kasse/felles.tsx`). Avkryssingen er «Jeg har lest punktene over og godtar dem.» Punktene står også på kvitteringen, med tidspunktet hun sa ja, og e-posten lenker dit.
 
-Når vilkårene er skrevet: legg `/vilkar` inn i punktene (`Vilkar` i `apps/storefront/src/modules/bk/kasse/felles.tsx`), og bytt `VILKARSVERSJON` i `src/lib/kasse.ts`, så ordren viser hvilke vilkår som gjaldt.
+`VILKARSVERSJON` i `src/lib/kasse.ts` er `"2026-12-22"`, datoen kjøpsvilkårene gjelder fra, og lagres på ordren. Endres vilkårene eller punktene, byttes den sammen med datoen på sidene.
 
 ## Selgeren
 
-Kassen viser bonden som selger og Blomsterkollektivet som markedsplassen: merket, foretaket, organisasjonsnummeret, stedet og e-posten. **Gateadressen står bare i kvitteringen og e-posten** til den som har kjøpt, ikke i kassen, som alle med et brett kan se, og ikke på bondens side. Hva loven krever vist før kjøpet, er ikke kontrollert. Står det at gateadressen skal vises før kunden betaler, er det én linje i `Selger`.
+Kassen viser bonden som selger og Blomsterkollektivet som markedsplassen: merket, foretaket, organisasjonsnummeret, stedet og e-posten. Har bonden organisasjonsnummer, står «Selgeren er næringsdrivende» under (angrerettloven § 9 a b). **Gateadressen står bare i kvitteringen og e-posten** til den som har kjøpt, ikke i kassen, som alle med et brett kan se, og ikke på bondens side. Hva loven krever vist før kjøpet, er ikke kontrollert. Står det at gateadressen skal vises før kunden betaler, er det én linje i `Selger`.
 
 ## Det en ekte betalingsleverandør trenger
 
@@ -166,7 +166,7 @@ For å prøve API-et fikk Testgården nivået Premium i Medusa-admin, og to nøk
 ## Ikke gjort
 
 - **Ekte betaling.** Se over.
-- **Vilkår, angrerett og personvern.** Se «Vilkår».
+- **Avbestilling i kassen.** Vilkårene lover gratis avbestilling fram til fristen, men kunden må skrive til bonden eller `hei@`. Se [vilkar.md](vilkar.md).
 - **Refusjon og avbestilling** i admin. Statusen «refundert» vises når Medusa har refundert, men bonden kan ikke gjøre det selv ennå.
 - **Fraktetiketter og lenke til sporing.** Sporingsnummeret står som tekst. Fraktselskapet er ikke valgt.
 - **Kassen uten betalingsmåte** er tegnet og bygget, men ikke sett i nettleser: det krever at `BETALING_MANUELL` tas bort fra butikken mens andre bruker den.

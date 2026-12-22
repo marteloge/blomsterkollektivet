@@ -2,6 +2,7 @@ import type { Dropp } from "@lib/bk/typer"
 import { utsnitt } from "@modules/bk/felles/bondemerke"
 import { kr } from "@modules/bk/felles/format"
 import { useTranslations } from "next-intl"
+import Link from "next/link"
 
 // Delene kassen og kvitteringen har felles: selgeren, punktene kunden sier ja til, og blomsterhodene på brettet.
 
@@ -50,13 +51,16 @@ export function Selger({ selger, kvittering = false, mobil = false }: { selger: 
           ) : null
         )}
       </dl>
+      {/* Angrerettloven § 9 a b: om selgeren er næringsdrivende. Bare bønder med foretak kan selge i kassen (/vilkar-for-bonder),
+          og organisasjonsnummeret i profilen er erklæringen. Uten det sier kassen ingenting den ikke vet. */}
+      {selger.orgnr && <p className="kasse-plattform">{t("naeringsdrivende")}</p>}
       <p className="kasse-plattform">{kvittering ? t("plattformKvittering") : t("plattform")}</p>
     </aside>
   )
 }
 
-// Punktene over avkryssingen. Bare det butikken faktisk gjør: hvem som selger, når det sendes, at prisene er med
-// merverdiavgift, hva frakten er, og om betalingen er en test. Vilkårene for kjøp er ikke skrevet (docs/kasse.md).
+// Punktene over avkryssingen: hvem som selger, når det sendes, at prisene er med merverdiavgift, hva frakten er, om
+// betalingen er en test, og lenkene til kjøpsvilkårene og personvernet (docs/kasse.md, «Vilkår»).
 export function Vilkar(props: {
   merke: string
   sendes: string
@@ -73,6 +77,20 @@ export function Vilkar(props: {
         <li>{t("sendes", { sendes: props.sendes })}</li>
         <li>{t("pris", { frakt: kr(props.frakt) })}</li>
         {props.test && <li>{t("test")}</li>}
+        <li>
+          {t.rich("lenker", {
+            vilkar: (x) => (
+              <Link className="lenke" href="/vilkar" target="_blank">
+                {x}
+              </Link>
+            ),
+            personvern: (x) => (
+              <Link className="lenke" href="/personvern" target="_blank">
+                {x}
+              </Link>
+            ),
+          })}
+        </li>
       </ul>
       {props.kvittering?.tid && <p className="godtatt">{t("godtatt", { tid: props.kvittering.tid })}</p>}
     </div>

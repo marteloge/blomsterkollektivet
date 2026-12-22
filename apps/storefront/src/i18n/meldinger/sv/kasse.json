@@ -59,7 +59,8 @@
     "pris": "Priserna är inklusive moms. Frakten är {frakt} för hela beställningen.",
     "test": "Det här är en testbeställning. Inga pengar dras.",
     "godta": "Jag har läst punkterna ovan och godkänner dem.",
-    "godtatt": "Godkänt {tid}."
+    "godtatt": "Godkänt {tid}.",
+    "lenker": "Köpvillkoren gäller, med kostnadsfri avbokning fram till sista dag att beställa och utan ångerrätt för levande växter. Läs <vilkar>köpvillkoren</vilkar> och <personvern>integritetspolicyn</personvern>."
   },
   "brett": {
     "tittel": "Ditt brätte",
@@ -81,7 +82,8 @@
     "adresse": "Adress",
     "epost": "E-post",
     "plattform": "Blomsterkollektivet är marknadsplatsen och tar emot beställningen åt odlaren.",
-    "plattformKvittering": "Blomsterkollektivet är marknadsplatsen och tog emot beställningen åt odlaren."
+    "plattformKvittering": "Blomsterkollektivet är marknadsplatsen och tog emot beställningen åt odlaren.",
+    "naeringsdrivende": "Säljaren är näringsidkare."
   },
   "kvittering": {
     "takk": "Tack, {navn}!",

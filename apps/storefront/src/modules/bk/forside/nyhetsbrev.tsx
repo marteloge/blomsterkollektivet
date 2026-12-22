@@ -1,6 +1,7 @@
 "use client"
 
 import { meldPaNyhetsbrev, Pamelding } from "@lib/bk/brett"
+import Personvernlenke from "@modules/bk/juss/personvernlenke"
 import { useTranslations } from "next-intl"
 import { FormEvent, useEffect, useRef, useState, useTransition } from "react"
 
@@ -93,7 +94,9 @@ export default function Nyhetsbrev() {
           {t("send")}
         </button>
         {feilmelding}
-        <p className="smatt">{t("smatt")}</p>
+        <p className="smatt">
+          {t("smatt")} <Personvernlenke />
+        </p>
       </form>
     )
   }

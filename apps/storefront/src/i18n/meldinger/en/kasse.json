@@ -59,7 +59,8 @@
     "pris": "Prices include VAT. Shipping is {frakt} for the whole order.",
     "test": "This is a test order. No money is taken.",
     "godta": "I have read the points above and accept them.",
-    "godtatt": "Accepted {tid}."
+    "godtatt": "Accepted {tid}.",
+    "lenker": "The terms of purchase apply, with free cancellation up to the order deadline and no right of withdrawal for live plants. Read the <vilkar>terms of purchase</vilkar> and the <personvern>privacy notice</personvern>."
   },
   "brett": {
     "tittel": "Your tray",
@@ -81,7 +82,8 @@
     "adresse": "Address",
     "epost": "E-mail",
     "plattform": "Blomsterkollektivet is the marketplace and takes the order on the grower's behalf.",
-    "plattformKvittering": "Blomsterkollektivet is the marketplace and took the order on the grower's behalf."
+    "plattformKvittering": "Blomsterkollektivet is the marketplace and took the order on the grower's behalf.",
+    "naeringsdrivende": "The seller is a trader."
   },
   "kvittering": {
     "takk": "Thank you, {navn}!",

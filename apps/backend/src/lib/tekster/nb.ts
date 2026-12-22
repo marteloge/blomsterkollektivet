@@ -464,6 +464,7 @@ export const nb = {
   "feil.kasse.frakt": "Frakten på brettet stemmer ikke med droppet. Gå tilbake til kassen og lagre adressen på nytt.",
   "feil.kasse.ikkeLevering": "Skriv navn, adresse og e-post før du bestiller.",
   "feil.kasse.tomt": "Brettet er tomt.",
+  "feil.kasse.selgerUtenForetak": "Bonden har ikke lagt inn foretaket sitt ennå, så droppet kan ikke ta imot bestillinger. Prøv igjen senere, eller skriv til bonden.",
   "feil.kasse.brukKassen": "Et brett kan bare bestilles gjennom kassen i droppet.",
   "feil.kasse.fantIkkeBestillingen": "Fant ikke bestillingen.",
   "skjema.kasse.epost": "Skriv en gyldig e-postadresse, som navn@eksempel.no.",
@@ -618,6 +619,23 @@ export const nb = {
   "skjema.samtale.tekst": "Skriv en melding.",
   "skjema.samtale.forLang": "En melding kan være opptil 4000 tegn.",
   "skjema.samtale.grunn": "Skriv hvorfor du melder inn samtalen.",
+  // Planlegg brettet (src/workflows/brett/planlagt-brett.ts, src/lib/epost/planlagt-brett.ts)
+  "feil.planlagtBrett.kanIkkeLagres": "Et brett kan bare lagres før droppet åpner.",
+  "feil.planlagtBrett.fantIkke": "Fant ikke brettet. Kanskje det er slettet.",
+  "feil.planlagtBrett.forMange": "Du har lagret brettet mange ganger på kort tid. Prøv igjen om en time.",
+  "feil.planlagtBrett.epost": "Skriv e-postadressen din, så får du brettet når droppet åpner.",
+  "feil.planlagtBrett.tomt": "Brettet er tomt. Legg til noe før du lagrer.",
+  "skjema.planlagtBrett.epost": "Det ser ikke ut som en e-postadresse.",
+  "skjema.planlagtBrett.linjer": "Brettet kan ha opptil 100 linjer.",
+  "epost.planlagtBrett.emne": "{dropp} har åpnet, brettet ditt venter",
+  "epost.planlagtBrett.tekst": "Du lagret et brett i {dropp} fra {merke}. Nå kan du bestille det: trykk på knappen, så ligger brettet klart.",
+  "epost.planlagtBrett.frist": "Bestill innen {dato}.",
+  "epost.planlagtBrett.lageret": "Er noe blitt utsolgt siden du lagret, ser du det når du åpner brettet.",
+  "epost.planlagtBrett.lenke": "Hent brettet og bestill",
+  "epost.planlagtBrett.fordi": "Du får denne e-posten fordi du lagret et brett i {dropp} og ba om beskjed når det åpner. Det er den eneste e-posten du får om brettet.",
+  "epost.planlagtBrett.slett": "Slett brettet",
+  "epost.planlagtBrett.plugger": "{antall, plural, one {# plugg} other {# plugger}}",
+  "epost.planlagtBrett.pakker": "{antall, plural, one {# pakke} other {# pakker}}",
 }
 
 export type Nokkel = keyof typeof nb

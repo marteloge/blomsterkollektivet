@@ -1,0 +1,546 @@
+{
+  "felles": {
+    "gjelderFra": "Gjelder fra 22. desember 2026",
+    "innhold": "Innhold",
+    "lesOgsa": "Les også",
+    "oversatt": "Dette er en oversettelse. Den norske teksten gjelder hvis de er ulike."
+  },
+  "lenker": {
+    "vilkar": "Kjøpsvilkår",
+    "personvern": "Personvern",
+    "bonder": "Vilkår for bønder",
+    "rangering": "Slik sorterer vi",
+    "opplysninger": "Slik bruker vi opplysningene",
+    "sokBonde": "Når du søker, godtar du <lenke>vilkårene for bønder</lenke>."
+  },
+  "vilkar": {
+    "meta": {
+      "tittel": "Kjøpsvilkår",
+      "beskrivelse": "Vilkårene når du bestiller pluggplanter i et dropp eller melder deg på et kurs hos en bonde gjennom Blomsterkollektivet: hvem du kjøper av, betaling, levering, avbestilling og angrerett, og slik sorterer vi."
+    },
+    "tittel": "Kjøpsvilkår",
+    "inn": "Dette gjelder når du bestiller pluggplanter i et dropp, eller melder deg på et kurs eller en hendelse hos en bonde gjennom Blomsterkollektivet.",
+    "deler": [
+      {
+        "id": "hvem",
+        "tittel": "Hvem vi er",
+        "innhold": [
+          "Blomsterkollektivet er en markedsplass der blomsterbønder selger pluggplanter og holder kurs. «Vi» i disse vilkårene er Blomsterkollektivet.",
+          "Blomsterkollektivet er under etablering. Foretaksnavn, organisasjonsnummer og adresse står her før vi tar imot den første bestillingen.",
+          "Du når oss på <epost>hei@blomsterkollektivet.no</epost>."
+        ]
+      },
+      {
+        "id": "selger",
+        "tittel": "Hvem du kjøper av",
+        "innhold": [
+          "Du kjøper av bonden som står på droppet. Hun er selgeren. Foretaket, organisasjonsnummeret og e-posten hennes står i kassen, og gateadressen står på kvitteringen.",
+          "Bare bønder som er næringsdrivende, med et foretak registrert i Enhetsregisteret, Bolagsverket eller CVR, kan selge gjennom kassen. Det står i <bonder>vilkårene for bønder</bonder>, og kassen sier «Selgeren er næringsdrivende» ved selgeren. Derfor gjelder forbrukerkjøpsloven og angrerettloven for alt du kjøper i kassen.",
+          { "h3": "Hvem gjør hva" },
+          {
+            "punkter": [
+              "<b>Bonden</b> selger og sender pluggene, står bak prisene og frakten, og er ansvarlig for varen og for reklamasjoner.",
+              "<b>Vi</b> driver nettstedet og kassen, tar imot bestillingen for bonden, sender kvitteringen, viser omtalene, og hjelper hvis du og bonden ikke blir enige."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bestilling",
+        "tittel": "Slik bestiller du",
+        "innhold": [
+          "Et dropp er en forhåndsbestilling. Bonden legger ut et utvalg sorter med en frist. Du fyller et brett og bestiller før fristen. Etter fristen bestiller bonden pluggene fra gartneriet ut fra bestillingene, og sender dem når de er klare.",
+          "Når pluggene sendes, står i droppet og i kassen. Endrer bonden sendetiden, får du e-post om det.",
+          "Et brett er én bestilling hos én bonde, og alt kommer i samme pakke.",
+          "Avtalen er inngått når du har bestilt i kassen og fått kvitteringen på skjermen og på e-post. Kvitteringen viser hva du har kjøpt, prisen, frakten, selgeren og punktene du sa ja til."
+        ]
+      },
+      {
+        "id": "betaling",
+        "tittel": "Pris og betaling",
+        "innhold": [
+          "Prisene står i kroner med merverdiavgift. Frakten står i droppet og i kassen, og betales én gang for hele bestillingen. Kassen viser totalen før du bestiller.",
+          "Du betaler med betalingsløsningen i kassen når du bestiller. Det er fordi bonden bestiller pluggene fra gartneriet ut fra bestillingene etter fristen, og pluggene kan ikke lagres eller selges til andre hvis en kunde ikke betaler.",
+          "Butikken tar ikke imot betaling ennå, så du kan ikke fullføre en bestilling før betalingsløsningen er på plass. Da står det ved knappen i kassen når beløpet trekkes.",
+          "Kan bonden ikke levere noe du har betalt for, får du pengene for det tilbake."
+        ]
+      },
+      {
+        "id": "levering",
+        "tittel": "Levering",
+        "innhold": [
+          "Bonden sender pakken med posten. Frakten er fast for droppet.",
+          "Risikoen for pakken går over til deg når du har fått den.",
+          "Pluggene er levende planter. Pakk dem opp med en gang du får dem, og plant eller stell dem slik droppet og bonden beskriver.",
+          "Kommer pakken for sent, eller kommer plantene skadet fram, si fra innen rimelig tid, gjerne med bilde. Skriv til bonden med «Ta kontakt» på siden hennes, eller til <epost>hei@blomsterkollektivet.no</epost>."
+        ]
+      },
+      {
+        "id": "angrerett",
+        "tittel": "Angrerett og avbestilling",
+        "innhold": [
+          "Pluggplanter er levende planter som forringes raskt. Angrerettloven § 22 b unntar slike varer fra angreretten, så det er ikke angrerett på pluggene.",
+          "<b>I stedet kan du avbestille gratis fram til fristen i droppet.</b> Du får alle pengene tilbake, på samme måte som du betalte, innen 14 dager.",
+          "Kassen har ingen knapp for å avbestille. Skriv til bonden med «Ta kontakt» på siden hennes, eller til <epost>hei@blomsterkollektivet.no</epost>, og si hvilken bestilling det gjelder.",
+          "Etter fristen har bonden bestilt pluggene fra gartneriet ut fra bestillingene, og da er bestillingen bindende.",
+          "Retten til å klage på feil og mangler gjelder uansett, se under."
+        ]
+      },
+      {
+        "id": "reklamasjon",
+        "tittel": "Reklamasjon",
+        "innhold": [
+          "Er det feil eller mangel ved pluggene, har du rettigheter etter forbrukerkjøpsloven. Si fra til bonden innen rimelig tid etter at du oppdaget det, gjerne med bilde. Bonden er ansvarlig for varen.",
+          "Blir du og bonden ikke enige, hjelper vi. Skriv til <epost>hei@blomsterkollektivet.no</epost>."
+        ]
+      },
+      {
+        "id": "kurs",
+        "tittel": "Kurs og hendelser",
+        "innhold": [
+          "Påmelding gjennom oss er gratis. Har kurset en pris, står den på hendelsen, og den gjør du opp med bonden.",
+          "Du melder deg av med lenken i e-posten fram til hendelsen begynner. Bonden får beskjed, og plassen blir ledig.",
+          "Betalte plasser gjennom kassen kommer senere. For dem gjelder dette: et kurs eller en hendelse har en fast dato, og angrerettloven § 22 m gir da ikke angrerett. Vilkårene for å avbestille en betalt plass står her før den første kan kjøpes."
+        ]
+      },
+      {
+        "id": "omtaler",
+        "tittel": "Omtaler",
+        "innhold": [
+          "Etter et kjøp får du en e-post med en lenke til å vurdere det. Bare kunder som har betalt for et kjøp, får en slik lenke, og lenken gjelder bare det kjøpet. Slik kontrollerer vi at omtalen kommer fra en kunde.",
+          "Omtalen står på siden til bonden med fornavnet og stedet du oppgir. Du kan endre den i 14 dager med den samme lenken.",
+          "Bonden kan svare offentlig, men kan ikke skjule eller slette en omtale. Hun kan melde den til oss.",
+          "Vi fjerner en omtale bare når den bryter reglene: den har personopplysninger, er sjikane, eller handler ikke om kjøpet. Da får du og bonden vite hvilken regel det gjaldt."
+        ]
+      },
+      {
+        "id": "rangering",
+        "tittel": "Slik sorterer vi",
+        "innhold": [
+          "Ingen betaler for plassering. Nivået bonden har hos oss (Gratis, Pro eller Premium), påvirker ikke rekkefølgen noe sted.",
+          { "h3": "Droppene" },
+          "På <dropp>alle dropp</dropp> og på forsiden står droppene etter fristen, den nærmeste først. Et dropp som ikke har åpnet ennå, står etter datoen det åpner. Bare dropp som er på vei eller åpne, er med.",
+          { "h3": "Bøndene" },
+          "På <kart>bøndene</kart> står bønder med et åpent dropp først, og så resten etter navn. Velger du «Nær meg» eller skriver et postnummer, står den nærmeste først, og bønder uten plass på kartet står sist. Filtrene tar bort bønder, men endrer ikke rekkefølgen.",
+          { "h3": "Plantebiblioteket" },
+          "I <bibliotek>plantebiblioteket</bibliotek> står slektene og sortene etter navn. Søker du, står de beste treffene først. På siden for en sort står de andre sortene i samme serie først.",
+          { "h3": "Forespørselen" },
+          "I <foresporsel>forespørselen</foresporsel> står bøndene som passer det du har valgt, først. Blant dem står den som treffer flest av ønskene dine først, så den nærmeste, og så etter navn. Du velger selv hvem som får forespørselen.",
+          { "h3": "Omtalene" },
+          "Omtalene på siden til en bonde står med den nyeste først."
+        ]
+      },
+      {
+        "id": "klage",
+        "tittel": "Hvis noe går galt",
+        "innhold": [
+          "Skriv først til bonden, og så til oss på <epost>hei@blomsterkollektivet.no</epost>.",
+          "Blir dere ikke enige, kan du klage til <forbrukerradet>Forbrukerrådet</forbrukerradet>. Saken kan så gå videre til <fku>Forbrukerklageutvalget</fku>."
+        ]
+      },
+      {
+        "id": "endringer",
+        "tittel": "Endringer",
+        "innhold": [
+          "Vilkårene gjelder fra 22. desember 2026. Vilkårene som gjaldt da du bestilte, gjelder for den bestillingen. Ordren lagrer hvilken versjon du sa ja til.",
+          "Hvordan vi bruker opplysningene dine, står i <personvern>personvernerklæringen</personvern>."
+        ]
+      }
+    ]
+  },
+  "personvern": {
+    "meta": {
+      "tittel": "Personvernerklæring",
+      "beskrivelse": "Hvilke opplysninger Blomsterkollektivet har om deg, hvorfor, hvem som får dem, hvor lenge vi har dem, og informasjonskapslene i butikken."
+    },
+    "tittel": "Personvernerklæring",
+    "inn": "Her står hvilke opplysninger vi har om deg, hvorfor, hvem som får dem og hvor lenge vi har dem.",
+    "deler": [
+      {
+        "id": "ansvarlig",
+        "tittel": "Hvem som er ansvarlig",
+        "innhold": [
+          "Blomsterkollektivet er behandlingsansvarlig for opplysningene i butikken. Blomsterkollektivet er under etablering. Foretaksnavn, organisasjonsnummer og adresse står her før vi tar imot den første bestillingen. Skriv til <epost>hei@blomsterkollektivet.no</epost>.",
+          "Bonden du handler hos, er selv ansvarlig for opplysningene hun får for å levere til deg: navn, adresse og telefon på pakkelisten, påmeldingene til kursene og hendelsene hennes, og samtalene med deg. Hun får dem bare til det, og kan ikke bruke dem til noe annet."
+        ]
+      },
+      {
+        "id": "kort",
+        "tittel": "Kort fortalt",
+        "innhold": [
+          {
+            "punkter": [
+              "Vi selger ikke opplysningene dine, og vi bruker ingen analyseverktøy eller reklame.",
+              "Bonden ser ikke e-postadressen din når du kjøper eller skriver en omtale. Den ser hun bare når du melder deg på eller sender en forespørsel til henne.",
+              "Du kan melde deg av alle e-poster med ett trykk."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "konto",
+        "tittel": "Konto",
+        "innhold": [
+          {
+            "fakta": [
+              ["Hva", "Navn, e-postadresse og passord. Passordet lagres slik at ingen kan lese det."],
+              ["Hvorfor", "Så du kan logge inn, se bestillingene og påmeldingene dine, og velge hva du får på e-post."],
+              ["Grunnlag", "Avtalen med deg (personvernforordningen artikkel 6 nr. 1 b)."],
+              ["Hvem får det", "Bare vi. Bonden ser ikke kontoen din."],
+              ["Hvor lenge", "Til du ber oss slette den. Kontoer slettes ikke av seg selv, og det finnes ingen knapp for å slette kontoen. Skriv til <epost>hei@blomsterkollektivet.no</epost>, så sletter vi den."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kjop",
+        "tittel": "Kjøp",
+        "innhold": [
+          {
+            "fakta": [
+              ["Hva", "Navn, leveringsadresse, e-post og telefon hvis du oppgir den, det du kjøpte, summen, meldingen din til bonden, og når du sa ja til vilkårene."],
+              ["Hvorfor", "For å levere, sende kvitteringen og si fra når pakken er sendt eller sendetiden endres."],
+              ["Grunnlag", "Avtalen med deg (artikkel 6 nr. 1 b), og plikten til å ta vare på regnskapet (artikkel 6 nr. 1 c)."],
+              ["Hvem får det", "Bonden får navn, adresse, telefon, det du kjøpte og meldingen din, men ikke e-postadressen din. Har bonden gitt et eget verktøy lov til å lese bestillingene, får verktøyet det samme. Hver gang bestillingene leses, logges det. Betalingsløsningen får det den trenger for betalingen."],
+              ["Hvor lenge", "Bonden ser bestillingen i 13 måneder. Ordren slettes ikke av seg selv, fordi regnskapsopplysninger skal tas vare på så lenge bokføringsreglene krever."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pamelding",
+        "tittel": "Påmelding til kurs og hendelser",
+        "innhold": [
+          {
+            "fakta": [
+              ["Hva", "Navn, e-post, telefon hvis du oppgir den, hvor mange dere er, og meldingen din."],
+              ["Hvorfor", "Så bonden vet hvem som kommer og kan nå deg, og så vi kan sende bekreftelsen og en påminnelse dagen før."],
+              ["Grunnlag", "Avtalen med deg (artikkel 6 nr. 1 b)."],
+              ["Hvem får det", "Bonden som holder kurset eller hendelsen. Hun ser alt over."],
+              ["Hvor lenge", "Påmeldingen slettes ikke av seg selv. Skriv til <epost>hei@blomsterkollektivet.no</epost> hvis du vil ha den slettet."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "foresporsel",
+        "tittel": "Forespørsel",
+        "innhold": [
+          {
+            "fakta": [
+              ["Hva", "Det du ønsker deg (anledning, dato, sted, blomster, farger, budsjett og teksten din), navn, e-post og telefon hvis du oppgir den."],
+              ["Hvorfor", "For å sende forespørselen til bøndene du velger, så de kan svare deg."],
+              ["Grunnlag", "Det du har bedt oss om (artikkel 6 nr. 1 b)."],
+              ["Hvem får det", "Bøndene du velger, høyst fem. De ser alt du skrev, også navn, e-post og telefon."],
+              ["Hvor lenge", "Forespørselen slettes ikke av seg selv. Skriv til <epost>hei@blomsterkollektivet.no</epost> hvis du vil ha den slettet."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "samtaler",
+        "tittel": "Samtaler med bonden",
+        "innhold": [
+          {
+            "fakta": [
+              ["Hva", "Meldingene mellom deg og bonden, og navnet og e-posten din."],
+              ["Hvorfor", "Så du og bonden kan skrive sammen, og du får beskjed på e-post når hun svarer."],
+              ["Grunnlag", "Det du har bedt oss om (artikkel 6 nr. 1 b)."],
+              ["Hvem får det", "Bonden. Hun ser e-posten din bare når hun har den fra før, fra en forespørsel eller en påmelding. Vi leser en samtale bare når den er meldt til oss."],
+              ["Hvor lenge", "Samtalen slettes 13 måneder etter siste melding."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "folg",
+        "tittel": "Følg og nyhetsbrev",
+        "innhold": [
+          {
+            "fakta": [
+              ["Hva", "E-postadressen, hva du følger (bønder, planter, nyhetsbrevet), hva du vil ha e-post om, og samtykket: hva du sa ja eller nei til, når, hvor og hvilken tekst du så."],
+              ["Hvorfor", "For å sende e-post når en bonde du følger åpner et dropp, når fristen nærmer seg og når hun legger ut et kurs, og nyhetsbrevet hvis du har krysset av for det."],
+              ["Grunnlag", "Samtykket ditt (artikkel 6 nr. 1 a, og markedsføringsloven § 15). Å følge en bonde og å få nyhetsbrevet er to ulike ja."],
+              ["Hvem får det", "Bare vi. Bonden ser hvor mange som følger henne, ikke hvem."],
+              ["Hvor lenge", "Til du melder deg av. Hver e-post har en lenke som melder deg av med ett trykk, og i <innstillinger>innstillingene</innstillinger> velger du hva du får. Etter avmelding husker vi adressen og at du meldte deg av, så vi ikke sender igjen."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lagret-brett",
+        "tittel": "Lagret brett",
+        "innhold": [
+          {
+            "fakta": [
+              ["Hva", "E-postadressen (eller kontoen din), sortene og antallet på brettet, språket, og samtykket: når og hvilken tekst du så ved knappen."],
+              ["Hvorfor", "For å sende deg én e-post når droppet åpner. Du kommer ikke på noe nyhetsbrev."],
+              ["Grunnlag", "Samtykket ditt (artikkel 6 nr. 1 a)."],
+              ["Hvem får det", "Bare vi. Bonden ser det ikke."],
+              ["Hvor lenge", "Du kan slette brettet når du vil, på droppet eller med lenken i e-posten. Ellers slettes det når droppet ikke lenger kan bestilles."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "omtaler",
+        "tittel": "Omtaler og tilbakemeldinger",
+        "innhold": [
+          {
+            "fakta": [
+              ["Hva", "Stjernene, teksten og bildene dine, fornavn og sted, kjøpet det gjelder, og e-posten kjøpet ble gjort med."],
+              ["Hvorfor", "For å vise omtalen på siden til bonden, og gi bonden tilbakemeldingen du sender bare til henne."],
+              ["Grunnlag", "Samtykket ditt når du sender (artikkel 6 nr. 1 a)."],
+              ["Hvem får det", "Omtalen er offentlig, med fornavn og sted. En tilbakemelding bare til bonden ser bare hun og vi. Bonden ser aldri e-postadressen din. Svarer hun på en tilbakemelding, går svaret på e-post gjennom oss."],
+              ["Hvor lenge", "Omtalen står til du ber oss fjerne den. Tilbakemeldinger bare til bonden slettes etter to år."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bonde",
+        "tittel": "Når du er bonde",
+        "innhold": [
+          {
+            "fakta": [
+              ["Hva", "Profilen: navnet på gården, navnet ditt, sted, foretak, organisasjonsnummer, adresse, e-post, telefon, bildene og tekstene på siden din, nivået ditt og droppene dine."],
+              ["Hvorfor", "For å vise siden din, selge droppene dine, og vise deg som selger i kassen og på kvitteringen."],
+              ["Grunnlag", "Avtalen med deg (artikkel 6 nr. 1 b)."],
+              ["Hvem får det", "Siden din er offentlig. Foretaket, organisasjonsnummeret, stedet og e-posten står i kassen. Gateadressen står bare på kvitteringen til dem som har kjøpt av deg."],
+              ["Hvor lenge", "Så lenge du er med. Skriv til <epost>hei@blomsterkollektivet.no</epost> når du vil slutte."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "api",
+        "tittel": "API og KI-tilkobling (Premium)",
+        "innhold": [
+          {
+            "fakta": [
+              ["Hva", "API-nøklene (vi lagrer dem slik at ingen kan lese dem), tilkoblingene til KI-tjenester, og en logg over hver endring og hver lesing av bestillinger, med nøkkelen eller tilkoblingen som gjorde det."],
+              ["Hvorfor", "Så bonden kan koble sine egne verktøy til kontoen og se hva de har gjort."],
+              ["Grunnlag", "Avtalen med bonden (artikkel 6 nr. 1 b)."],
+              ["Hvem får det", "Bonden, og verktøyet hun kobler til. Gir hun et verktøy lov til å lese bestillinger, får det navn, adresse og telefon til kundene hennes. Avtalen med verktøyet er hennes."],
+              ["Hvor lenge", "En kode for å koble til gjelder i ti minutter, tilgangen i en time, og fornyingen i 30 dager. Det som er gått ut, slettes hver natt. KI-tjenester som registrerte seg uten å bli koblet til, slettes etter 30 dager. Loggen slettes ikke av seg selv."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "grenser",
+        "tittel": "Grenser og IP-adresse",
+        "innhold": [
+          {
+            "fakta": [
+              ["Hva", "IP-adressen din når du sender et skjema eller følger noen."],
+              ["Hvorfor", "For å stoppe roboter og misbruk: hvor mange påmeldinger, meldinger og forespørsler som kan komme fra samme sted på en time."],
+              ["Grunnlag", "Vår berettigede interesse i å holde tjenesten trygg (artikkel 6 nr. 1 f)."],
+              ["Hvem får det", "Ingen."],
+              ["Hvor lenge", "Den holdes bare i minnet på tjeneren, i høyst en time. Den lagres ikke i databasen eller i loggene våre."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kopier",
+        "tittel": "Kopier av databasen",
+        "innhold": [
+          {
+            "fakta": [
+              ["Hva", "Alt over, slik det sto den natten."],
+              ["Hvorfor", "For å kunne hente butikken tilbake hvis noe går galt."],
+              ["Grunnlag", "Vår berettigede interesse i å ikke miste data (artikkel 6 nr. 1 f)."],
+              ["Hvem får det", "Bare vi, på tjeneren hos Hetzner."],
+              ["Hvor lenge", "Vi tar en kopi hver natt og sletter den etter sju dager. Hetzner tar i tillegg en daglig kopi av hele tjeneren og beholder de sju siste. Det vi har slettet, kan derfor ligge i kopiene i opptil to uker."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "behandlere",
+        "tittel": "Hvem som hjelper oss",
+        "innhold": [
+          "Disse leverandørene behandler opplysninger for oss, etter avtale med oss:",
+          {
+            "tabell": {
+              "hode": ["Hvem", "Hva", "Hvor"],
+              "rader": [
+                ["Hetzner Online GmbH", "Tjeneren butikken og databasen kjører på", "Finland (EØS)"],
+                ["Cloudflare, Inc.", "All trafikk til nettstedet går gjennom Cloudflare, som beskytter det mot angrep. Cloudflare ser IP-adressen din", "USA, EU–US Data Privacy Framework"],
+                ["Resend (Plus Five Five, Inc.)", "Sender e-postene fra oss", "USA, EU–US Data Privacy Framework"]
+              ]
+            }
+          },
+          "Cloudflare og Resend står som aktive i listen over sertifiserte selskaper på dataprivacyframework.gov (sjekket 22. desember 2026). Det er grunnlaget for at opplysninger kan gå til dem i USA.",
+          "Kartet på <kart>bøndene</kart> henter kartbilder fra OpenFreeMap (tiles.openfreemap.org). Når kartet lastes, får OpenFreeMap IP-adressen din. Vi sender ingenting annet dit.",
+          "Lenker til Instagram og Google Maps åpner sidene deres. Da gjelder reglene deres.",
+          "Betalingsløsningen i kassen er ikke valgt. Den står her før butikken tar imot betaling."
+        ]
+      },
+      {
+        "id": "informasjonskapsler",
+        "tittel": "Informasjonskapsler",
+        "innhold": [
+          "Vi bruker bare informasjonskapsler som trengs for det du ber om, eller som husker noe du har valgt. Ingen er til analyse eller reklame. Derfor spør vi ikke om samtykke (ekomloven § 3-15).",
+          {
+            "tabell": {
+              "hode": ["Navn", "Hva", "Levetid"],
+              "rader": [
+                ["_medusa_jwt", "Holder deg innlogget", "7 dager"],
+                ["_medusa_pending_customer", "Mens kontoen din blir laget", "1 dag"],
+                ["_medusa_cart_id", "Handlekurven", "7 dager"],
+                ["_bk_brett_<dropp>", "Brettet ditt i et dropp", "60 dager"],
+                ["_bk_plan_<dropp>", "Et brett du har lagret før droppet åpner", "60 dager"],
+                ["sprak", "Språket du har valgt nederst på siden", "1 år. Settes bare når du velger"]
+              ]
+            }
+          },
+          "Nettleseren husker også to ting uten informasjonskapsel: hvor brettet står på droppet når du flytter det (bk-brett-plass), og hvilke album du har sett på siden til en bonde, til du lukker fanen (bk-sett)."
+        ]
+      },
+      {
+        "id": "rettigheter",
+        "tittel": "Rettighetene dine",
+        "innhold": [
+          "Du kan be om:",
+          {
+            "punkter": [
+              "å få se opplysningene vi har om deg (innsyn);",
+              "å få rettet det som er feil;",
+              "å få slettet opplysningene;",
+              "at vi bruker dem mindre (begrensning);",
+              "å få dem i et format du kan ta med deg (dataportabilitet);",
+              "å protestere mot det vi gjør ut fra berettiget interesse;",
+              "å trekke tilbake et samtykke, når du vil."
+            ]
+          },
+          "Skriv til <epost>hei@blomsterkollektivet.no</epost>. Vi svarer innen en måned.",
+          "Du kan også klage til <datatilsynet>Datatilsynet</datatilsynet>."
+        ]
+      },
+      {
+        "id": "endringer",
+        "tittel": "Endringer",
+        "innhold": [
+          "Erklæringen gjelder fra 22. desember 2026. Endrer vi den, står den nye datoen øverst.",
+          "Vilkårene for kjøp står i <vilkar>kjøpsvilkårene</vilkar>."
+        ]
+      }
+    ]
+  },
+  "bonder": {
+    "meta": {
+      "tittel": "Vilkår for bønder",
+      "beskrivelse": "Vilkårene for blomsterbønder som har en side og selger gjennom Blomsterkollektivet: hvem som kan være med, nivåene og prisene, hva bonden står for, følgerne, omtalene, API og KI."
+    },
+    "tittel": "Vilkår for bønder",
+    "inn": "Dette gjelder for deg som har en side og selger gjennom Blomsterkollektivet. «Vi» er Blomsterkollektivet, og «du» er bonden.",
+    "deler": [
+      {
+        "id": "hvem",
+        "tittel": "Hvem som kan være med",
+        "innhold": [
+          "Du søker på <soknad>Bli bonde</soknad>, og vi godkjenner hver søknad. Når du er godkjent, kan du lage siden din, legge ut kurs og hendelser og søke om dropp. Hvert dropp godkjennes av oss før det legges ut.",
+          "Blomsterkollektivet er under etablering. Foretaksnavn, organisasjonsnummer og adresse står her før vi tar imot den første bestillingen. Du når oss på <epost>hei@blomsterkollektivet.no</epost>."
+        ]
+      },
+      {
+        "id": "selge",
+        "tittel": "Å selge i kassen",
+        "innhold": [
+          "<b>For å selge gjennom kassen må du være næringsdrivende</b>, med et foretak registrert i Enhetsregisteret, Bolagsverket eller CVR. Fyll ut foretaket og organisasjonsnummeret i profilen før droppet åpner.",
+          "Når du selger i kassen, erklærer du at du er næringsdrivende, og kassen sier det til kunden. Du er selgeren. Kunden kjøper av deg, og forbrukerkjøpsloven og angrerettloven gjelder for salget.",
+          "Kunden kan avbestille gratis fram til fristen i droppet (<vilkar>kjøpsvilkårene</vilkar>). Da skal hun få pengene tilbake."
+        ]
+      },
+      {
+        "id": "plikter",
+        "tittel": "Det du står for",
+        "innhold": [
+          {
+            "punkter": [
+              "varen, pakkingen og leveringen, til tiden som står i droppet;",
+              "reklamasjoner og kundens rettigheter etter forbrukerkjøpsloven;",
+              "prisene og frakten du setter, kvitteringer og merverdiavgift for salget ditt;",
+              "at du har rett til bildene og tekstene du legger ut;",
+              "at du bruker kundenes opplysninger bare til å levere: navn, adresse og telefon på pakkelisten, påmeldingene og samtalene. Ikke til markedsføring, og ikke til noe annet."
+            ]
+          },
+          "Hvordan vi behandler opplysninger, står i <personvern>personvernerklæringen</personvern>."
+        ]
+      },
+      {
+        "id": "vi",
+        "tittel": "Det vi står for",
+        "innhold": [
+          "Vi driver nettstedet, kassen og e-postene, tar imot bestillingene for deg, sender kvitteringen, viser omtalene, og hjelper når du og en kunde ikke blir enige."
+        ]
+      },
+      {
+        "id": "nivaer",
+        "tittel": "Nivåer og priser",
+        "innhold": [
+          {
+            "tabell": {
+              "hode": ["Nivå", "Pris", "Dropp", "Betalte plasser på kurs (kommer)"],
+              "rader": [
+                ["Gratis", "0 kr", "200 kr når droppet godkjennes, og 4 % av plantesalget", "4 %"],
+                ["Pro", "1 490 kr i året", "3 % av plantesalget", "3 %"],
+                ["Premium", "3 490 kr i året", "2 % av plantesalget", "2 %"]
+              ]
+            }
+          },
+          {
+            "punkter": [
+              "Påmelding uten betaling er gratis på alle nivåer.",
+              "Prisene er uten merverdiavgift.",
+              "Den første sesongen er Pro gratis for bøndene som er med fra starten, til 31. oktober.",
+              "Hva hvert nivå gir, står på <forbonder>siden for bønder</forbonder>."
+            ]
+          },
+          "Butikken tar ikke imot betaling ennå. Utbetalingen til deg kommer med betalingsløsningen, og da oppdaterer vi disse vilkårene."
+        ]
+      },
+      {
+        "id": "folgere",
+        "tittel": "Følgerne",
+        "innhold": [
+          "Listen over dem som følger deg, er Blomsterkollektivets. Du ser hvor mange de er, ikke adressene. De får e-post fra oss når du åpner et dropp, når fristen nærmer seg og når du legger ut et kurs."
+        ]
+      },
+      {
+        "id": "omtaler",
+        "tittel": "Omtaler",
+        "innhold": [
+          "Kunder som har betalt, kan skrive omtaler av deg og sortene dine. Du kan svare offentlig og melde en omtale til oss, men ikke skjule eller slette den."
+        ]
+      },
+      {
+        "id": "fjerne",
+        "tittel": "Når vi fjerner noe",
+        "innhold": [
+          "Vi kan fjerne innhold eller stenge en konto som bryter disse vilkårene. Da sier vi fra hvorfor."
+        ]
+      },
+      {
+        "id": "api",
+        "tittel": "API og KI (Premium)",
+        "innhold": [
+          "Med Premium kan du koble egne verktøy og en KI-tjeneste til kontoen. Du er ansvarlig for verktøyet du kobler til, og for hva det gjør.",
+          "Å la et verktøy lese bestillingene, med kundenes navn, adresse og telefon, krever et eget ja fra deg. Avtalen med verktøyet er din.",
+          "Går du ned fra Premium, slutter nøklene og tilkoblingene å virke med en gang."
+        ]
+      },
+      {
+        "id": "endringer",
+        "tittel": "Endringer og oppsigelse",
+        "innhold": [
+          "Vi sier fra på e-post 30 dager før vi endrer disse vilkårene.",
+          "Du kan slutte når du vil. Skriv til <epost>hei@blomsterkollektivet.no</epost>. Et betalt nivå gjelder ut perioden du har betalt for. Bestillinger du har tatt imot, skal leveres.",
+          "Norsk rett gjelder for disse vilkårene. Vilkårene gjelder fra 22. desember 2026."
+        ]
+      }
+    ]
+  }
+}

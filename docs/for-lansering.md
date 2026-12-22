@@ -23,7 +23,7 @@ Listen bygger på koden og databasen slik de er lokalt, og på sidene sett i net
 | **E-post som faktisk sendes** | Koden er der (Resend), men det finnes ingen nøkkel, og domenet er ikke satt opp. I dag skrives e-postene bare i loggen lokalt. Det gjelder også «glemt passord» |
 | **Bondens bestillinger** | Bygget 2026-12-21: `/admin/dropp/<dropp>/ordre` med plukkliste, pakkeliste, CSV, utskrift, «Pakket» og «Sendt» med sporingsnummer, og det samme i API-et. Se [kasse.md](kasse.md), «Bestillingene» |
 | **Kundens bestillinger** | Bygget 2026-12-21: `/konto/bestillinger` med status, sporing og kvitteringen. Lagrede adresser på «Min side» mangler |
-| **Vilkår, angrerett og personvern** | Finnes ikke. Bunnen av siden har bare logoen og en e-postadresse. Teksten må skrives av dere, ikke av meg. Angrerett for levende planter står som åpent spørsmål i [konsept.md](konsept.md) |
+| **Vilkår, angrerett og personvern** | Skrevet og lagt ut 2026-12-22 på fire språk ([vilkar.md](vilkar.md)): `/vilkar` med angrerett og «Slik sorterer vi», `/personvern` og `/vilkar-for-bonder`, med lenker fra bunnen, kassen og skjemaene. Marte må bekrefte valgene i [vilkar.md](vilkar.md), spørre Forbrukertilsynet om angrerett for levende pluggplanter, og fylle inn foretaksnavn, organisasjonsnummer og adresse for Blomsterkollektivet før første bestilling |
 | **Hvem selgeren er** | Bygget 2026-12-20: bonden fyller ut foretak, organisasjonsnummer, adresse og e-post på profilen, og bondens side viser dem. Kassen viser foretak, org.nr., sted og e-post, kvitteringen også gateadressen (2026-12-21). Hva loven krever vist, er ikke kontrollert |
 | **Betaling uten penger må stenges** | Stengt 2026-12-20: `POST /store/carts/:id/complete` svarer 403 «Bestilling er ikke åpnet ennå». Kassen for dropp (2026-12-21) nekter i tillegg Medusas manuelle betaling uten `BETALING_MANUELL=1`, og variabelen må ikke settes i drift. Den manuelle betalingen bør tas ut av regionen når en ekte er inne |
 | **Startmalens sider må stenges** | Gjort 2026-12-21: koden ligger i `apps/storefront/src/app/_startmal/`, så `/no/store`, `/no/cart`, `/buy`, `/ucp/v1` og `/.well-known/ucp` gir 404. Siden for «fant ikke» er fortsatt Next sin egen på engelsk |
@@ -64,7 +64,7 @@ Dette stopper kassen, og kan ikke løses i koden.
 4. **Frakt.** Hvem frakter levende planter, hvor i landet, og til hvilken pris? Marte har snakket med Bring (2026-12-20). Hva de ble enige om, er ikke ført her.
 5. **E-post.** Utsending virker (2026-12-20): Resend, fra `Blomsterkollektivet <hei@blomsterkollektivet.no>`, med en nøkkel som bare kan sende fra dette domenet. Marte har Resend Pro fra før, uten dagsgrense og med 50 000 e-poster i måneden. Åpent: hvem som leser `hei@`. Cloudflare sender adressen videre til én innboks utenfor domenet, og Marte må si om den er riktig. Forslaget er en felles gratis Gmail-konto for Marte og Fjola, som svarer som `hei@` gjennom Resend.
 6. **Drift.** Hvor skal det kjøre? Medusa Cloud er det enkleste og har søket som trengs for semantisk søk. Egen tjener er mer arbeid og gir mer kontroll. Prisene er ikke sammenlignet.
-7. **Vilkår, angrerett og personvern.** Tekstene må skrives, helst lest av noen som kan forbrukerkjøp.
+7. **Vilkår, angrerett og personvern.** Skrevet 2026-12-22 ([vilkar.md](vilkar.md)). Bør leses av noen som kan forbrukerkjøp, og Forbrukertilsynet bør svare på om levende pluggplanter er unntatt fra angreretten.
 8. **Danziger.** Tillatelse til å selge Scoop videre til privatkunder og til å bruke bildene.
 9. **Adressen til bonden.** Skal gateadressen vises på bondens side? Den lagres, men vises ikke nå, fordi den for mange er hjemmeadressen.
 10. **Domenet.** `blomsterkollektivet.no` viser i dag en skisse Marte har laget av en floristtjeneste («Finn din florist», på undersidene kalt «Knopp»). Det finnes ingen tjeneste bak, så siden kan byttes ut. Den lover tilbud fra tre florister innen 48 timer og har et påmeldingsskjema, og bør derfor ikke bli liggende under navnet. `lokaleblomster.no` er også Martes og står parkert.
@@ -84,7 +84,7 @@ Dette stopper kassen, og kan ikke løses i koden.
 | Medusa-admin | Medusas eget utseende. Sidene er laget for å virke, ikke for å være pene |
 | Kasse og kvittering | Tegnet (`design/blaatrykk/kasse.html`, `kvittering.html`) og bygget 2026-12-21. Ikke sett av Marte |
 | Bestillinger for bonden og kunden | Bygget 2026-12-21 i samme uttrykk som bondens sider og «Følger og varsler». Ingen skisse |
-| Vilkår, personvern, kontakt | Finnes ikke |
+| Vilkår og personvern | Bygget 2026-12-22 i samme uttrykk som «Om oss», med innholdsliste. Ingen skisse, ikke sett av Marte |
 | «Fant ikke siden» og feilsider | Next sine egne, på engelsk |
 | E-postene | Ren tekst med én lenke. Ingen utforming |
 

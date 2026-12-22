@@ -11,6 +11,7 @@ import {
 } from "@lib/bk/vurdering"
 import { bondeadresse } from "@lib/bk/nettsted"
 import { utsnitt } from "@modules/bk/felles/bondemerke"
+import Personvernlenke from "@modules/bk/juss/personvernlenke"
 import { useFormatter, useTranslations } from "next-intl"
 import Link from "next/link"
 import { ChangeEvent, FormEvent, useEffect, useRef, useState, useTransition } from "react"
@@ -770,7 +771,9 @@ export default function Vurderingsskjemaet({ lenke, data: forste, startStjerner 
           <button className="knapp" disabled={sender}>
             {sender ? t("sender") : data.sendt.length ? t("lagre") : t("send")}
           </button>
-          <p>{t("endreFrist")}</p>
+          <p>
+            {t("endreFrist")} <Personvernlenke />
+          </p>
         </div>
       </form>
     </>

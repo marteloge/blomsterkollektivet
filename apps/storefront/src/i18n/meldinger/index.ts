@@ -28,6 +28,10 @@ export const NAVNEROM = [
   "forbonder",
   // Samtalene mellom bonden og kunden: innboksen, /samtale/<nokkel> og Meldinger på Min side
   "samtale",
+  // Sidene for kurs og selvplukk hos bonden (/bonde/<bonde>/kurs/<kurs>, /bonde/<bonde>/selvplukk)
+  "hendelse",
+  // Vilkårene, angreretten og personvernet (/vilkar, /personvern, /vilkar-for-bonder)
+  "juss",
 ] as const
 export type Navnerom = (typeof NAVNEROM)[number]
 
@@ -37,13 +41,14 @@ type Tekster = { [nokkel: string]: string | Tekster }
 const last = async (sprak: Sprak, navnerom: Navnerom): Promise<Tekster> =>
   (await import(`./${sprak}/${navnerom}.json`)).default as Tekster
 
-// Legger tekstene for språket oppå de norske, nøkkel for nøkkel.
+// Legger tekstene for språket oppå de norske, nøkkel for nøkkel. En liste (juss.json) byttes ut hel: blandet med den
+// norske blir den et objekt, og rekkefølgen og lengden er språkets egen.
 const flett = (norsk: Tekster, annet: Tekster): Tekster => {
   const ut: Tekster = { ...norsk }
   for (const [nokkel, verdi] of Object.entries(annet)) {
     const grunn = ut[nokkel]
     ut[nokkel] =
-      typeof verdi === "object" && typeof grunn === "object" ? flett(grunn, verdi) : verdi
+      typeof verdi === "object" && typeof grunn === "object" && !Array.isArray(verdi) ? flett(grunn, verdi) : verdi
   }
   return ut
 }

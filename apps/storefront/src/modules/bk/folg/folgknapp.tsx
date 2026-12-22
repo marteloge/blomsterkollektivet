@@ -1,6 +1,7 @@
 "use client"
 
 import type { Bondevalg, Folgemal } from "@lib/bk/folging"
+import Personvernlenke from "@modules/bk/juss/personvernlenke"
 import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -378,7 +379,9 @@ function Folgskjema(props: { info: Folgeinfo; tittelId: string; medValg: boolean
           {medValg ? t("sendNavn", { navn: info.navn }) : t("send")}
         </button>
       )}
-      <p className="smatekst">{t("smaa")}</p>
+      <p className="smatekst">
+        {t("smaa")} <Personvernlenke />
+      </p>
     </form>
   )
 }

@@ -1,0 +1,546 @@
+{
+  "felles": {
+    "gjelderFra": "In force from 22 December 2026",
+    "innhold": "Contents",
+    "lesOgsa": "Read also",
+    "oversatt": "This is a translation. If it differs from the Norwegian text, the Norwegian text applies."
+  },
+  "lenker": {
+    "vilkar": "Terms of purchase",
+    "personvern": "Privacy",
+    "bonder": "Terms for growers",
+    "rangering": "How we sort",
+    "opplysninger": "How we use your details",
+    "sokBonde": "By applying, you accept the <lenke>terms for growers</lenke>."
+  },
+  "vilkar": {
+    "meta": {
+      "tittel": "Terms of purchase",
+      "beskrivelse": "The terms when you pre-order plug plants in a drop or sign up for a course with a grower through Blomsterkollektivet: who you buy from, payment, delivery, cancellation and right of withdrawal, and how we sort."
+    },
+    "tittel": "Terms of purchase",
+    "inn": "These terms apply when you order plug plants in a drop, or sign up for a course or an event with a grower through Blomsterkollektivet.",
+    "deler": [
+      {
+        "id": "hvem",
+        "tittel": "Who we are",
+        "innhold": [
+          "Blomsterkollektivet is a marketplace where flower farmers sell plug plants and run courses. «We» in these terms means Blomsterkollektivet.",
+          "Blomsterkollektivet is being established. The company name, organisation number and address will be shown here before we accept the first order.",
+          "You can reach us at <epost>hei@blomsterkollektivet.no</epost>."
+        ]
+      },
+      {
+        "id": "selger",
+        "tittel": "Who you buy from",
+        "innhold": [
+          "You buy from the grower named on the drop. She is the seller. Her company, organisation number and email are shown at checkout, and her street address is on the receipt.",
+          "Only growers who are traders, with a company registered in the Norwegian Register of Business Enterprises (Enhetsregisteret), Bolagsverket or CVR, can sell through the checkout. This is stated in the <bonder>terms for growers</bonder>, and the checkout says «The seller is a trader» next to the seller. That is why the Norwegian Consumer Purchases Act and Cancellation Act apply to everything you buy at checkout.",
+          { "h3": "Who does what" },
+          {
+            "punkter": [
+              "<b>The grower</b> sells and ships the plugs, sets the prices and shipping, and is responsible for the goods and for complaints.",
+              "<b>We</b> run the website and the checkout, take the order on behalf of the grower, send the receipt, show the reviews, and help if you and the grower cannot agree."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bestilling",
+        "tittel": "How to order",
+        "innhold": [
+          "A drop is a pre-order. The grower offers a selection of varieties with an order deadline. You fill a tray and order before the deadline. After the deadline, the grower orders the plugs from the nursery based on the orders, and ships them when they are ready.",
+          "When the plugs are shipped is stated in the drop and at checkout. If the grower changes the shipping time, you get an email about it.",
+          "A tray is one order with one grower, and everything comes in the same parcel.",
+          "The agreement is made when you have ordered at checkout and received the receipt on screen and by email. The receipt shows what you bought, the price, shipping, the seller and the points you agreed to."
+        ]
+      },
+      {
+        "id": "betaling",
+        "tittel": "Price and payment",
+        "innhold": [
+          "Prices are in Norwegian kroner including VAT. Shipping is stated in the drop and at checkout, and is paid once for the whole order. The checkout shows the total before you order.",
+          "You pay with the payment solution at checkout when you order. This is because the grower orders the plugs from the nursery based on the orders after the deadline, and the plugs cannot be stored or sold to others if a customer does not pay.",
+          "The shop does not accept payment yet, so you cannot complete an order until the payment solution is in place. When it is, the checkout will say next to the button when the amount is charged.",
+          "If the grower cannot deliver something you have paid for, you get the money for it back."
+        ]
+      },
+      {
+        "id": "levering",
+        "tittel": "Delivery",
+        "innhold": [
+          "The grower sends the parcel by post. Shipping is a fixed price for the drop.",
+          "The risk for the parcel passes to you when you have received it.",
+          "The plugs are live plants. Unpack them as soon as they arrive, and plant or care for them as the drop and the grower describe.",
+          "If the parcel is late, or the plants arrive damaged, let us know within a reasonable time, preferably with a photo. Write to the grower with «Get in touch» on her page, or to <epost>hei@blomsterkollektivet.no</epost>."
+        ]
+      },
+      {
+        "id": "angrerett",
+        "tittel": "Right of withdrawal and cancellation",
+        "innhold": [
+          "Plug plants are live plants that deteriorate quickly. Section 22 b of the Norwegian Cancellation Act (angrerettloven) exempts such goods from the right of withdrawal, so there is no right of withdrawal for the plugs.",
+          "<b>Instead, you can cancel free of charge up to the order deadline of the drop.</b> You get all your money back, the same way you paid, within 14 days.",
+          "The checkout has no cancel button. Write to the grower with «Get in touch» on her page, or to <epost>hei@blomsterkollektivet.no</epost>, and say which order it is.",
+          "After the deadline, the grower has ordered the plugs from the nursery based on the orders, and the order is binding.",
+          "Your right to complain about defects applies regardless, see below."
+        ]
+      },
+      {
+        "id": "reklamasjon",
+        "tittel": "Complaints",
+        "innhold": [
+          "If the plugs are faulty or defective, you have rights under the Norwegian Consumer Purchases Act. Tell the grower within a reasonable time after you noticed it, preferably with a photo. The grower is responsible for the goods.",
+          "If you and the grower cannot agree, we will help. Write to <epost>hei@blomsterkollektivet.no</epost>."
+        ]
+      },
+      {
+        "id": "kurs",
+        "tittel": "Courses and events",
+        "innhold": [
+          "Signing up through us is free. If the course has a price, it is shown on the event, and you settle it with the grower.",
+          "You can cancel with the link in the email until the event starts. The grower is told, and your place becomes free.",
+          "Paid places through the checkout will come later. For those, this applies: a course or event has a fixed date, and section 22 m of the Cancellation Act then gives no right of withdrawal. The terms for cancelling a paid place will be shown here before the first one can be bought."
+        ]
+      },
+      {
+        "id": "omtaler",
+        "tittel": "Reviews",
+        "innhold": [
+          "After a purchase you get an email with a link to review it. Only customers who have paid for a purchase get such a link, and the link only works for that purchase. That is how we check that a review comes from a customer.",
+          "The review is shown on the grower’s page with the first name and place you give. You can edit it for 14 days with the same link.",
+          "The grower can reply publicly, but cannot hide or delete a review. She can report it to us.",
+          "We only remove a review when it breaks the rules: it contains personal data, is harassment, or is not about the purchase. Then you and the grower are told which rule applied."
+        ]
+      },
+      {
+        "id": "rangering",
+        "tittel": "How we sort",
+        "innhold": [
+          "Nobody pays for placement. The plan a grower has with us (Free, Pro or Premium) does not affect the order anywhere.",
+          { "h3": "Drops" },
+          "On <dropp>all drops</dropp> and on the front page, drops are sorted by order deadline, the nearest first. A drop that has not opened yet is sorted by the date it opens. Only drops that are coming up or open are shown.",
+          { "h3": "Growers" },
+          "On <kart>the growers</kart>, growers with an open drop come first, then the rest by name. If you choose «Near me» or enter a postcode, the nearest comes first, and growers without a place on the map come last. The filters remove growers, but do not change the order.",
+          { "h3": "The plant library" },
+          "In <bibliotek>the plant library</bibliotek>, genera and varieties are sorted by name. If you search, the best matches come first. On the page for a variety, the other varieties in the same series come first.",
+          { "h3": "The request" },
+          "In <foresporsel>the request</foresporsel>, the growers who match what you chose come first. Among them, the one who matches most of your wishes comes first, then the nearest, then by name. You choose who gets the request.",
+          { "h3": "Reviews" },
+          "Reviews on a grower’s page are shown newest first."
+        ]
+      },
+      {
+        "id": "klage",
+        "tittel": "If something goes wrong",
+        "innhold": [
+          "Write to the grower first, and then to us at <epost>hei@blomsterkollektivet.no</epost>.",
+          "If you cannot agree, you can complain to <forbrukerradet>Forbrukerrådet</forbrukerradet> (the Norwegian Consumer Council). The case can then go on to <fku>Forbrukerklageutvalget</fku> (the Consumer Complaints Board)."
+        ]
+      },
+      {
+        "id": "endringer",
+        "tittel": "Changes",
+        "innhold": [
+          "These terms apply from 22 December 2026. The terms in force when you ordered apply to that order. The order records which version you agreed to.",
+          "How we use your details is described in the <personvern>privacy notice</personvern>."
+        ]
+      }
+    ]
+  },
+  "personvern": {
+    "meta": {
+      "tittel": "Privacy notice",
+      "beskrivelse": "What details Blomsterkollektivet has about you, why, who gets them, how long we keep them, and the cookies in the shop."
+    },
+    "tittel": "Privacy notice",
+    "inn": "This explains what details we have about you, why, who gets them and how long we keep them.",
+    "deler": [
+      {
+        "id": "ansvarlig",
+        "tittel": "Who is responsible",
+        "innhold": [
+          "Blomsterkollektivet is the controller for the details in the shop. Blomsterkollektivet is being established. The company name, organisation number and address will be shown here before we accept the first order. Write to <epost>hei@blomsterkollektivet.no</epost>.",
+          "The grower you buy from is herself the controller for the details she gets in order to deliver to you: name, address and phone on the packing list, sign-ups for her courses and events, and her conversations with you. She only gets them for that purpose, and may not use them for anything else."
+        ]
+      },
+      {
+        "id": "kort",
+        "tittel": "In short",
+        "innhold": [
+          {
+            "punkter": [
+              "We do not sell your details, and we use no analytics or advertising tools.",
+              "The grower does not see your email address when you buy or write a review. She only sees it when you sign up or send her a request.",
+              "You can unsubscribe from every email with one click."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "konto",
+        "tittel": "Account",
+        "innhold": [
+          {
+            "fakta": [
+              ["What", "Name, email address and password. The password is stored so that nobody can read it."],
+              ["Why", "So you can log in, see your orders and sign-ups, and choose what you get by email."],
+              ["Legal basis", "The agreement with you (GDPR Article 6(1)(b))."],
+              ["Who gets it", "Only us. The grower does not see your account."],
+              ["How long", "Until you ask us to delete it. Accounts are not deleted automatically, and there is no button to delete your account. Write to <epost>hei@blomsterkollektivet.no</epost> and we will delete it."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kjop",
+        "tittel": "Purchases",
+        "innhold": [
+          {
+            "fakta": [
+              ["What", "Name, delivery address, email and phone if you give it, what you bought, the total, your message to the grower, and when you agreed to the terms."],
+              ["Why", "To deliver, send the receipt and tell you when the parcel is shipped or the shipping time changes."],
+              ["Legal basis", "The agreement with you (Article 6(1)(b)), and the duty to keep accounting records (Article 6(1)(c))."],
+              ["Who gets it", "The grower gets your name, address, phone, what you bought and your message, but not your email address. If the grower has allowed a tool of her own to read orders, the tool gets the same. Every time orders are read, it is logged. The payment solution gets what it needs for the payment."],
+              ["How long", "The grower sees the order for 13 months. The order is not deleted automatically, because accounting records must be kept as long as the bookkeeping rules require."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pamelding",
+        "tittel": "Signing up for courses and events",
+        "innhold": [
+          {
+            "fakta": [
+              ["What", "Name, email, phone if you give it, how many of you there are, and your message."],
+              ["Why", "So the grower knows who is coming and can reach you, and so we can send the confirmation and a reminder the day before."],
+              ["Legal basis", "The agreement with you (Article 6(1)(b))."],
+              ["Who gets it", "The grower running the course or event. She sees all of the above."],
+              ["How long", "The sign-up is not deleted automatically. Write to <epost>hei@blomsterkollektivet.no</epost> if you want it deleted."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "foresporsel",
+        "tittel": "Requests",
+        "innhold": [
+          {
+            "fakta": [
+              ["What", "What you are looking for (occasion, date, place, flowers, colours, budget and your text), name, email and phone if you give it."],
+              ["Why", "To send the request to the growers you choose, so they can reply to you."],
+              ["Legal basis", "What you have asked us to do (Article 6(1)(b))."],
+              ["Who gets it", "The growers you choose, at most five. They see everything you wrote, including name, email and phone."],
+              ["How long", "The request is not deleted automatically. Write to <epost>hei@blomsterkollektivet.no</epost> if you want it deleted."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "samtaler",
+        "tittel": "Conversations with the grower",
+        "innhold": [
+          {
+            "fakta": [
+              ["What", "The messages between you and the grower, and your name and email."],
+              ["Why", "So you and the grower can write to each other, and you get an email when she replies."],
+              ["Legal basis", "What you have asked us to do (Article 6(1)(b))."],
+              ["Who gets it", "The grower. She only sees your email when she already has it, from a request or a sign-up. We only read a conversation when it has been reported to us."],
+              ["How long", "The conversation is deleted 13 months after the last message."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "folg",
+        "tittel": "Following and the newsletter",
+        "innhold": [
+          {
+            "fakta": [
+              ["What", "Your email address, what you follow (growers, plants, the newsletter), what you want emails about, and your consent: what you said yes or no to, when, where and which text you saw."],
+              ["Why", "To email you when a grower you follow opens a drop, when the deadline is near and when she posts a course, and the newsletter if you ticked the box for it."],
+              ["Legal basis", "Your consent (Article 6(1)(a), and section 15 of the Norwegian Marketing Control Act). Following a grower and getting the newsletter are two separate yeses."],
+              ["Who gets it", "Only us. The grower sees how many follow her, not who."],
+              ["How long", "Until you unsubscribe. Every email has a link that unsubscribes you with one click, and in <innstillinger>the settings</innstillinger> you choose what you get. After you unsubscribe, we remember the address and that you unsubscribed, so we do not send again."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lagret-brett",
+        "tittel": "Saved trays",
+        "innhold": [
+          {
+            "fakta": [
+              ["What", "Your email address (or your account), the varieties and quantities on the tray, the language, and your consent: when, and which text you saw next to the button."],
+              ["Why", "To send you one email when the drop opens. You are not added to any newsletter."],
+              ["Legal basis", "Your consent (Article 6(1)(a))."],
+              ["Who gets it", "Only us. The grower does not see it."],
+              ["How long", "You can delete the tray whenever you like, on the drop or with the link in the email. Otherwise it is deleted when the drop can no longer be ordered."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "omtaler",
+        "tittel": "Reviews and feedback",
+        "innhold": [
+          {
+            "fakta": [
+              ["What", "Your stars, text and photos, first name and place, the purchase it is about, and the email used for the purchase."],
+              ["Why", "To show the review on the grower’s page, and give the grower the feedback you send only to her."],
+              ["Legal basis", "Your consent when you send it (Article 6(1)(a))."],
+              ["Who gets it", "The review is public, with first name and place. Feedback only for the grower is seen only by her and us. The grower never sees your email address. If she replies to feedback, the reply goes by email through us."],
+              ["How long", "The review stays until you ask us to remove it. Feedback only for the grower is deleted after two years."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bonde",
+        "tittel": "If you are a grower",
+        "innhold": [
+          {
+            "fakta": [
+              ["What", "Your profile: the name of the farm, your name, place, company, organisation number, address, email, phone, the photos and texts on your page, your plan and your drops."],
+              ["Why", "To show your page, sell your drops, and show you as the seller at checkout and on the receipt."],
+              ["Legal basis", "The agreement with you (Article 6(1)(b))."],
+              ["Who gets it", "Your page is public. Your company, organisation number, place and email are shown at checkout. Your street address is only on the receipt of those who have bought from you."],
+              ["How long", "As long as you are with us. Write to <epost>hei@blomsterkollektivet.no</epost> when you want to leave."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "api",
+        "tittel": "API and AI connection (Premium)",
+        "innhold": [
+          {
+            "fakta": [
+              ["What", "The API keys (stored so that nobody can read them), connections to AI services, and a log of every change and every reading of orders, with the key or connection that did it."],
+              ["Why", "So the grower can connect her own tools to her account and see what they have done."],
+              ["Legal basis", "The agreement with the grower (Article 6(1)(b))."],
+              ["Who gets it", "The grower, and the tool she connects. If she allows a tool to read orders, it gets the name, address and phone of her customers. The agreement with the tool is hers."],
+              ["How long", "A code for connecting is valid for ten minutes, access for one hour, and renewal for 30 days. What has expired is deleted every night. AI services that registered without being connected are deleted after 30 days. The log is not deleted automatically."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "grenser",
+        "tittel": "Limits and IP address",
+        "innhold": [
+          {
+            "fakta": [
+              ["What", "Your IP address when you send a form or follow someone."],
+              ["Why", "To stop bots and misuse: how many sign-ups, messages and requests can come from the same place in an hour."],
+              ["Legal basis", "Our legitimate interest in keeping the service safe (Article 6(1)(f))."],
+              ["Who gets it", "Nobody."],
+              ["How long", "It is only held in the server’s memory, for at most one hour. It is not stored in the database or in our logs."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kopier",
+        "tittel": "Database backups",
+        "innhold": [
+          {
+            "fakta": [
+              ["What", "Everything above, as it was that night."],
+              ["Why", "To be able to restore the shop if something goes wrong."],
+              ["Legal basis", "Our legitimate interest in not losing data (Article 6(1)(f))."],
+              ["Who gets it", "Only us, on the server at Hetzner."],
+              ["How long", "We make a backup every night and delete it after seven days. Hetzner also makes a daily copy of the whole server and keeps the last seven. Something we have deleted can therefore remain in the backups for up to two weeks."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "behandlere",
+        "tittel": "Who helps us",
+        "innhold": [
+          "These providers process details on our behalf, under an agreement with us:",
+          {
+            "tabell": {
+              "hode": ["Who", "What", "Where"],
+              "rader": [
+                ["Hetzner Online GmbH", "The server the shop and database run on", "Finland (EEA)"],
+                ["Cloudflare, Inc.", "All traffic to the website goes through Cloudflare, which protects it from attacks. Cloudflare sees your IP address", "USA, EU–US Data Privacy Framework"],
+                ["Resend (Plus Five Five, Inc.)", "Sends our emails", "USA, EU–US Data Privacy Framework"]
+              ]
+            }
+          },
+          "Cloudflare and Resend are listed as active in the list of certified companies on dataprivacyframework.gov (checked 22 December 2026). That is the basis for details going to them in the USA.",
+          "The map on <kart>the growers</kart> loads map images from OpenFreeMap (tiles.openfreemap.org). When the map loads, OpenFreeMap gets your IP address. We send nothing else there.",
+          "Links to Instagram and Google Maps open their pages. Their rules apply there.",
+          "The payment solution at checkout has not been chosen. It will be listed here before the shop accepts payment."
+        ]
+      },
+      {
+        "id": "informasjonskapsler",
+        "tittel": "Cookies",
+        "innhold": [
+          "We only use cookies that are needed for what you ask for, or that remember something you have chosen. None are for analytics or advertising. That is why we do not ask for consent (section 3-15 of the Norwegian Electronic Communications Act).",
+          {
+            "tabell": {
+              "hode": ["Name", "What", "Lifetime"],
+              "rader": [
+                ["_medusa_jwt", "Keeps you logged in", "7 days"],
+                ["_medusa_pending_customer", "While your account is being created", "1 day"],
+                ["_medusa_cart_id", "The shopping cart", "7 days"],
+                ["_bk_brett_<dropp>", "Your tray in a drop", "60 days"],
+                ["_bk_plan_<dropp>", "A tray you saved before the drop opens", "60 days"],
+                ["sprak", "The language you chose at the bottom of the page", "1 year. Only set when you choose"]
+              ]
+            }
+          },
+          "Your browser also remembers two things without a cookie: where the tray sits on the drop when you move it (bk-brett-plass), and which albums you have seen on a grower’s page, until you close the tab (bk-sett)."
+        ]
+      },
+      {
+        "id": "rettigheter",
+        "tittel": "Your rights",
+        "innhold": [
+          "You can ask:",
+          {
+            "punkter": [
+              "to see the details we have about you (access);",
+              "to have what is wrong corrected;",
+              "to have the details deleted;",
+              "that we use them less (restriction);",
+              "to get them in a format you can take with you (data portability);",
+              "to object to what we do based on legitimate interest;",
+              "to withdraw a consent, whenever you like."
+            ]
+          },
+          "Write to <epost>hei@blomsterkollektivet.no</epost>. We reply within one month.",
+          "You can also complain to <datatilsynet>Datatilsynet</datatilsynet> (the Norwegian Data Protection Authority)."
+        ]
+      },
+      {
+        "id": "endringer",
+        "tittel": "Changes",
+        "innhold": [
+          "This notice applies from 22 December 2026. If we change it, the new date is shown at the top.",
+          "The terms for purchases are in the <vilkar>terms of purchase</vilkar>."
+        ]
+      }
+    ]
+  },
+  "bonder": {
+    "meta": {
+      "tittel": "Terms for growers",
+      "beskrivelse": "The terms for flower farmers who have a page and sell through Blomsterkollektivet: who can join, the plans and prices, what the grower is responsible for, followers, reviews, API and AI."
+    },
+    "tittel": "Terms for growers",
+    "inn": "These terms apply to you who have a page and sell through Blomsterkollektivet. «We» means Blomsterkollektivet, and «you» means the grower.",
+    "deler": [
+      {
+        "id": "hvem",
+        "tittel": "Who can join",
+        "innhold": [
+          "You apply at <soknad>Become a grower</soknad>, and we approve every application. Once approved, you can create your page, post courses and events, and apply for drops. We approve every drop before it is published.",
+          "Blomsterkollektivet is being established. The company name, organisation number and address will be shown here before we accept the first order. You can reach us at <epost>hei@blomsterkollektivet.no</epost>."
+        ]
+      },
+      {
+        "id": "selge",
+        "tittel": "Selling at checkout",
+        "innhold": [
+          "<b>To sell through the checkout you must be a trader</b>, with a company registered in Enhetsregisteret, Bolagsverket or CVR. Fill in your company and organisation number in your profile before the drop opens.",
+          "When you sell at checkout, you declare that you are a trader, and the checkout tells the customer. You are the seller. The customer buys from you, and the Consumer Purchases Act and the Cancellation Act apply to the sale.",
+          "The customer can cancel free of charge up to the order deadline of the drop (<vilkar>terms of purchase</vilkar>). She must then get her money back."
+        ]
+      },
+      {
+        "id": "plikter",
+        "tittel": "What you are responsible for",
+        "innhold": [
+          {
+            "punkter": [
+              "the goods, packing and delivery, on the date stated in the drop;",
+              "complaints and the customer’s rights under the Consumer Purchases Act;",
+              "the prices and shipping you set, receipts and VAT for your sales;",
+              "that you have the rights to the photos and texts you post;",
+              "that you only use customers’ details to deliver: name, address and phone on the packing list, sign-ups and conversations. Not for marketing, and not for anything else."
+            ]
+          },
+          "How we process details is described in the <personvern>privacy notice</personvern>."
+        ]
+      },
+      {
+        "id": "vi",
+        "tittel": "What we are responsible for",
+        "innhold": [
+          "We run the website, the checkout and the emails, take orders on your behalf, send the receipt, show the reviews, and help when you and a customer cannot agree."
+        ]
+      },
+      {
+        "id": "nivaer",
+        "tittel": "Plans and prices",
+        "innhold": [
+          {
+            "tabell": {
+              "hode": ["Plan", "Price", "Drops", "Paid course places (coming)"],
+              "rader": [
+                ["Free", "NOK 0", "NOK 200 when the drop is approved, and 4% of plant sales", "4%"],
+                ["Pro", "NOK 1,490 a year", "3% of plant sales", "3%"],
+                ["Premium", "NOK 3,490 a year", "2% of plant sales", "2%"]
+              ]
+            }
+          },
+          {
+            "punkter": [
+              "Sign-ups without payment are free on all plans.",
+              "Prices exclude VAT.",
+              "In the first season, Pro is free for the growers who join from the start, until 31 October.",
+              "What each plan includes is on <forbonder>the page for growers</forbonder>."
+            ]
+          },
+          "The shop does not accept payment yet. Payouts to you will come with the payment solution, and we will update these terms then."
+        ]
+      },
+      {
+        "id": "folgere",
+        "tittel": "Followers",
+        "innhold": [
+          "The list of people who follow you belongs to Blomsterkollektivet. You see how many there are, not their addresses. They get emails from us when you open a drop, when the deadline is near and when you post a course."
+        ]
+      },
+      {
+        "id": "omtaler",
+        "tittel": "Reviews",
+        "innhold": [
+          "Customers who have paid can review you and your varieties. You can reply publicly and report a review to us, but not hide or delete it."
+        ]
+      },
+      {
+        "id": "fjerne",
+        "tittel": "When we remove something",
+        "innhold": [
+          "We can remove content or close an account that breaks these terms. We will tell you why."
+        ]
+      },
+      {
+        "id": "api",
+        "tittel": "API and AI (Premium)",
+        "innhold": [
+          "With Premium you can connect your own tools and an AI service to your account. You are responsible for the tool you connect and for what it does.",
+          "Letting a tool read orders, with customers’ names, addresses and phone numbers, requires a separate yes from you. The agreement with the tool is yours.",
+          "If you move down from Premium, the keys and connections stop working at once."
+        ]
+      },
+      {
+        "id": "endringer",
+        "tittel": "Changes and leaving",
+        "innhold": [
+          "We will tell you by email 30 days before we change these terms.",
+          "You can leave whenever you like. Write to <epost>hei@blomsterkollektivet.no</epost>. A paid plan runs to the end of the period you have paid for. Orders you have accepted must be delivered.",
+          "Norwegian law applies to these terms. These terms apply from 22 December 2026."
+        ]
+      }
+    ]
+  }
+}

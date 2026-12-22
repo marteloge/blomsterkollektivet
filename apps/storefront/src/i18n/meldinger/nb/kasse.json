@@ -59,7 +59,8 @@
     "pris": "Prisene er med merverdiavgift. Frakten er {frakt} for hele bestillingen.",
     "test": "Dette er en testbestilling. Ingen penger trekkes.",
     "godta": "Jeg har lest punktene over og godtar dem.",
-    "godtatt": "Godtatt {tid}."
+    "godtatt": "Godtatt {tid}.",
+    "lenker": "Kjøpsvilkårene gjelder, med gratis avbestilling fram til fristen og uten angrerett på levende planter. Les <vilkar>kjøpsvilkårene</vilkar> og <personvern>personvernerklæringen</personvern>."
   },
   "brett": {
     "tittel": "Brettet ditt",
@@ -81,7 +82,8 @@
     "adresse": "Adresse",
     "epost": "E-post",
     "plattform": "Blomsterkollektivet er markedsplassen og tar imot bestillingen for bonden.",
-    "plattformKvittering": "Blomsterkollektivet er markedsplassen og tok imot bestillingen for bonden."
+    "plattformKvittering": "Blomsterkollektivet er markedsplassen og tok imot bestillingen for bonden.",
+    "naeringsdrivende": "Selgeren er næringsdrivende."
   },
   "kvittering": {
     "takk": "Takk, {navn}!",

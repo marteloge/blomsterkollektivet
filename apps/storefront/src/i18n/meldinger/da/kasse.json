@@ -59,7 +59,8 @@
     "pris": "Priserne er inklusive moms. Fragten er {frakt} for hele bestillingen.",
     "test": "Dette er en testbestilling. Der trækkes ingen penge.",
     "godta": "Jeg har læst punkterne ovenfor og godkender dem.",
-    "godtatt": "Godkendt {tid}."
+    "godtatt": "Godkendt {tid}.",
+    "lenker": "Købsbetingelserne gælder, med gratis afbestilling frem til sidste frist og uden fortrydelsesret på levende planter. Læs <vilkar>købsbetingelserne</vilkar> og <personvern>privatlivspolitikken</personvern>."
   },
   "brett": {
     "tittel": "Din bakke",
@@ -81,7 +82,8 @@
     "adresse": "Adresse",
     "epost": "E-mail",
     "plattform": "Blomsterkollektivet er markedspladsen og tager imod bestillingen for avleren.",
-    "plattformKvittering": "Blomsterkollektivet er markedspladsen og tog imod bestillingen for avleren."
+    "plattformKvittering": "Blomsterkollektivet er markedspladsen og tog imod bestillingen for avleren.",
+    "naeringsdrivende": "Sælgeren er erhvervsdrivende."
   },
   "kvittering": {
     "takk": "Tak, {navn}!",
