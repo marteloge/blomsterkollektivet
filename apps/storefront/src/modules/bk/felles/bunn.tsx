@@ -5,22 +5,18 @@ import Sprakvelger from "./sprakvelger"
 
 export const EPOST = "hei@blomsterkollektivet.no"
 
-// Bunnen av siden. På forsiden står logoen som tekst, for der er man allerede.
+// Bunnen av siden.
 // useTranslations, ikke getTranslations: bunnen brukes også inne i komponenter i nettleseren.
-export default function Bunn({ forside = false }: { forside?: boolean }) {
+export default function Bunn() {
   const t = useTranslations("felles")
   const tf = useTranslations("foresporsel")
   const tb = useTranslations("forbonder")
   const tj = useTranslations("juss.lenker")
   return (
     <footer className="bunn">
-      {forside ? (
-        <span className="logo">Blomsterkollektivet</span>
-      ) : (
-        <Link className="logo" href="/">
-          Blomsterkollektivet
-        </Link>
-      )}
+      <Link className="logo" href="/">
+        Blomsterkollektivet
+      </Link>
       <a href={`mailto:${EPOST}`}>{EPOST}</a>
       <Link href="/om-oss">{t("omOss")}</Link>
       <Link href="/for-bonder">{tb("lenke")}</Link>

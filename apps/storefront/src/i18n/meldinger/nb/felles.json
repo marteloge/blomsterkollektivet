@@ -6,11 +6,13 @@
     "beskrivelse": "En felles nettbutikk der blomsterbønder selger pluggplanter og blomster til hager i hele Norge."
   },
   "hode": {
-    "pluggplanter": "Pluggplanter",
     "dropp": "Dropp",
     "planter": "Planter",
+    "bonder": "Bønder",
+    "forBonder": "For bønder",
     "minSide": "Min side",
-    "bonder": "Bønder"
+    "meny": "Meny",
+    "hovedmeny": "Hovedmeny"
   },
   "kommer": {
     "plugg": {

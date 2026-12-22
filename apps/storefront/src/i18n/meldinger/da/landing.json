@@ -1,0 +1,25 @@
+{
+  "hopp": "Spring til kapitlerne",
+  "velger": {
+    "etikett": "Hvem er siden til?",
+    "hage": "<l>Til dig med </l>have",
+    "bonde": "<l>Til </l>blomsteravlere",
+    "bondeKort": "<l>Til </l>avlere"
+  },
+  "topp": {
+    "hage": {
+      "tittel": "Planter og blomster fra lokale blomsteravlere",
+      "tekst": "En fælles webshop, hvor blomsteravlere sælger plugplanter og blomster til haver, store som små.",
+      "knapp": "Se hvad du kan plante",
+      "knappApent": "Se hvad du kan bestille"
+    },
+    "bonde": {
+      "tittel": "Mere tid til blomsterne",
+      "tekst": "Blomster tager tid. Webshop og hjemmeside skal ikke tage resten. Her sælger du under dit eget navn, der hvor blomsterfolk leder.",
+      "knapp": "Se hvad du får"
+    }
+  },
+  "kapitler": {
+    "etikett": "Kapitler"
+  }
+}

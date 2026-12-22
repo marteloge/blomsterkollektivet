@@ -6,11 +6,13 @@
     "beskrivelse": "A shared online shop where flower farmers sell plug plants and flowers for gardens across the Nordics."
   },
   "hode": {
-    "pluggplanter": "Plug plants",
     "dropp": "Drops",
     "planter": "Plants",
+    "bonder": "Growers",
+    "forBonder": "For growers",
     "minSide": "My account",
-    "bonder": "Growers"
+    "meny": "Menu",
+    "hovedmeny": "Main menu"
   },
   "kommer": {
     "plugg": {

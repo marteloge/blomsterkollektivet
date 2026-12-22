@@ -32,6 +32,10 @@ export const NAVNEROM = [
   "hendelse",
   // Vilkårene, angreretten og personvernet (/vilkar, /personvern, /vilkar-for-bonder)
   "juss",
+  // Det forsiden og siden for bønder har felles: toppen, velgeren og kapittellinjen (modules/bk/landing)
+  "landing",
+  // Prissiden (/priser)
+  "priser",
 ] as const
 export type Navnerom = (typeof NAVNEROM)[number]
 
