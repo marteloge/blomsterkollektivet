@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { useEffect, useRef } from "react"
 
 type Props = {
@@ -19,6 +20,7 @@ type Props = {
 // ANTALL. Samme kontroll på kortet og i boksen med mer informasjon: «Legg til», og så minus og pluss.
 // En sort går i steg på enheten i droppet, en pakke i steg på én. Prisen her er uten rabatt. Rabatten står samlet på brettet.
 export default function Velg({ tekst, belop, leggTil, leggTilBelop, hva, antall, steg, maks, endre }: Props) {
+  const t = useTranslations("dropp")
   const boks = useRef<HTMLDivElement>(null)
   // Knappen man trykket på, kan bli borte når kontrollen bytter mellom «Legg til» og telleren, eller når pluss blir
   // slått av. Da flyttes fokus til knappen som gjør det samme, ellers til den første som kan brukes.
@@ -43,14 +45,14 @@ export default function Velg({ tekst, belop, leggTil, leggTilBelop, hva, antall,
     <div className="velg" ref={boks}>
       {antall ? (
         <div className="teller">
-          <button type="button" data-d="-1" aria-label={`Færre ${hva}`} onClick={() => trykk(-1)}>
+          <button type="button" data-d="-1" aria-label={t("velg.farre", { hva })} onClick={() => trykk(-1)}>
             −
           </button>
           <span>
             <b>{tekst}</b>
             {belop}
           </span>
-          <button type="button" data-d="1" aria-label={`Flere ${hva}`} disabled={antall >= maks} onClick={() => trykk(1)}>
+          <button type="button" data-d="1" aria-label={t("velg.flere", { hva })} disabled={antall >= maks} onClick={() => trykk(1)}>
             +
           </button>
         </div>
@@ -59,14 +61,14 @@ export default function Velg({ tekst, belop, leggTil, leggTilBelop, hva, antall,
           type="button"
           className="leggtil"
           data-d="1"
-          aria-label={`${leggTil} ${hva}, ${leggTilBelop}`}
+          aria-label={t("velg.leggTilAria", { leggTil, hva, belop: leggTilBelop })}
           onClick={() => trykk(1)}
         >
           {leggTil} <span>{leggTilBelop}</span>
         </button>
       ) : (
         <button type="button" className="leggtil" disabled>
-          Utsolgt
+          {t("hyller.utsolgt")}
         </button>
       )}
     </div>

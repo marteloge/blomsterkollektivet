@@ -2,8 +2,11 @@ import { hentDropp } from "@lib/bk/api"
 import { droppadresse, sidedata } from "@lib/bk/nettsted"
 import { hentBrett } from "@lib/bk/brett"
 import Droppside from "@modules/bk/dropp/droppside"
+import Bunn from "@modules/bk/felles/bunn"
+import Hode from "@modules/bk/felles/hode"
 import { dagerTil } from "@modules/bk/felles/format"
 import { Metadata } from "next"
+import { getTranslations } from "next-intl/server"
 import { notFound } from "next/navigation"
 
 type Props = { params: Promise<{ handle: string }> }
@@ -13,12 +16,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!dropp) {
     return {}
   }
-  const tittel = dropp.bonde ? `${dropp.navn} fra ${dropp.bonde.merke}` : dropp.navn
+  const t = await getTranslations("dropp.meta")
+  const tittel = dropp.bonde ? t("tittelMedBonde", { navn: dropp.navn, bonde: dropp.bonde.merke }) : dropp.navn
   return sidedata({
     tittel,
-    beskrivelse: dropp.ingress || `${tittel}. Sendes ${dropp.sendes.charAt(0).toLowerCase()}${dropp.sendes.slice(1)}.`,
+    beskrivelse:
+      dropp.ingress ||
+      t("beskrivelse", { tittel, sendes: `${dropp.sendes.charAt(0).toLowerCase()}${dropp.sendes.slice(1)}` }),
     sti: droppadresse(dropp.handle),
-    bilde: dropp.toppbilde && { url: dropp.toppbilde.url, alt: tittel },
+    // Delingsbildet lages av opengraph-image.tsx ved siden av denne filen.
+    bilde: null,
   })
 }
 
@@ -32,6 +39,8 @@ export default async function Side({ params }: Props) {
   return (
     <Droppside
       dropp={dropp}
+      hode={<Hode />}
+      bunn={<Bunn />}
       startbrett={brett}
       // Regnes ut her, så serveren og nettleseren viser samme tall.
       dagerIgjen={dropp.frist_at ? dagerTil(dropp.frist_at) : null}

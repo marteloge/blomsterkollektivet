@@ -18,4 +18,6 @@ export const VARETYPER = ["sort", "pakke"] as const
 //   utkast:          søknaden er godkjent, bonden setter opp droppet
 //   til_godkjenning: bonden er ferdig, utkastet er låst til administrator har sett på det
 //   lagt_ut:         droppet finnes
-export const SOKNADSSTATUSER = ["soknad", "avvist", "utkast", "til_godkjenning", "lagt_ut"] as const
+//   rettes:          administrator har bedt bonden rette søknaden. Hun retter og sender den på nytt (blir soknad)
+//   trukket:         bonden trakk søknaden før den ble behandlet
+export const SOKNADSSTATUSER = ["soknad", "avvist", "utkast", "til_godkjenning", "lagt_ut", "rettes", "trukket"] as const

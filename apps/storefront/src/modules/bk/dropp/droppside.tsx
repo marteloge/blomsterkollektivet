@@ -1,10 +1,8 @@
 "use client"
 
+import { bondeadresse } from "@lib/bk/nettsted"
 import { Brett, Dropp } from "@lib/bk/typer"
 import Bondemerke, { utsnitt } from "@modules/bk/felles/bondemerke"
-import Bunn from "@modules/bk/felles/bunn"
-import { dato, flere, kr } from "@modules/bk/felles/format"
-import Hode from "@modules/bk/felles/hode"
 import Link from "next/link"
 import { CSSProperties, ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 import "styles/bondeprofil.css"
@@ -12,9 +10,11 @@ import Brettskuff, { Nivaa, Plass } from "./brettskuff"
 import { useBrett } from "./bruk-brett"
 import Hyller from "./hyller"
 import Merboks from "./merboks"
+import { useDroppTekst } from "./vare"
 
-// banner står over hele siden, for eksempel stripen i bondens forhåndsvisning.
-type Props = { dropp: Dropp; startbrett: Brett | null; dagerIgjen: number | null; banner?: ReactNode }
+// banner står over hele siden, for eksempel stripen i bondens forhåndsvisning. Hode og bunn er serverkomponenter,
+// så siden gir dem ferdig tegnet.
+type Props = { dropp: Dropp; startbrett: Brett | null; dagerIgjen: number | null; banner?: ReactNode; hode: ReactNode; bunn: ReactNode }
 
 // PLASSEN. Skuffen står i høyre kant eller langs bunnen. Kunden bytter med knappen i skuffen, og valget huskes i nettleseren.
 // Uten et lagret valg står skuffen langs bunnen når vinduet er smalere enn 1280 px, for der dekker en skuff i kanten mange kort.
@@ -42,7 +42,9 @@ const folgSmal = (meld: () => void) => {
 
 // DROPPSIDEN: toppen med bildet bonden har valgt, hyllene med pakker og sorter, og brettet som en skuff over siden.
 // Stilarket styrer skuffen med data-brett og data-plass på <html>.
-export default function Droppside({ dropp, startbrett, dagerIgjen, banner }: Props) {
+export default function Droppside({ dropp, startbrett, dagerIgjen, banner, hode, bunn }: Props) {
+  const { t, format, kr } = useDroppTekst()
+  const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long" })
   const aapent = dropp.kan_bestilles
   const { brett, antall, venter, feil, endre, lukkFeil } = useBrett(dropp, startbrett)
   const [nivaa, setNivaa] = useState<Nivaa>("lukket")
@@ -137,7 +139,7 @@ export default function Droppside({ dropp, startbrett, dagerIgjen, banner }: Pro
     <div className="droppside">
       {banner}
       <div inert={dekker}>
-        <Hode />
+        {hode}
       </div>
       <main inert={dekker}>
         {/* TOPPEN. Bildet velger bonden selv for hvert dropp. Det dekker hele toppen, også bak logoen, og er duset ned
@@ -154,11 +156,11 @@ export default function Droppside({ dropp, startbrett, dagerIgjen, banner }: Pro
             </figure>
           )}
           <div className="bredde topptekst">
-            <Link className="tilbake" href="/#dropp">
+            <Link className="tilbake" href="/dropp">
               <svg viewBox="0 0 32 16" aria-hidden="true">
                 <path d="M32 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" strokeWidth="1.6" />
               </svg>
-              <span>Alle dropp</span>
+              <span>{t("side.alleDropp")}</span>
             </Link>
             {bonde && <Bondemerke bonde={bonde} />}
             <h1>{dropp.navn}</h1>
@@ -174,36 +176,36 @@ export default function Droppside({ dropp, startbrett, dagerIgjen, banner }: Pro
               ))}
             </ul>
           </div>
-          {topp?.ki_generert && <p className="bildemerke paa-topp">Bildet er laget med KI</p>}
+          {topp?.ki_generert && <p className="bildemerke paa-topp">{t("side.kiTopp")}</p>}
         </section>
         <div className="bredde toppfakta">
           <dl className="nokkel">
             {aapent && dropp.frist_at && dagerIgjen !== null && (
               <div>
-                <dt>Bestill innen</dt>
+                <dt>{t("side.bestillInnen")}</dt>
                 <dd>{dato(dropp.frist_at)}</dd>
-                <dd className="mer">{flere(dagerIgjen, "dag", "dager")} igjen</dd>
+                <dd className="mer">{t("side.dagerIgjen", { antall: dagerIgjen })}</dd>
               </div>
             )}
             {!aapent && (
               <div>
-                <dt>Bestilling</dt>
+                <dt>{t("side.bestilling")}</dt>
                 {dropp.status === "apent" || dropp.status === "pakkes" || dropp.status === "sendt" ? (
-                  <dd>Stengt</dd>
+                  <dd>{t("side.stengt")}</dd>
                 ) : (
-                  <dd>{dropp.apner_at ? `Åpner ${dato(dropp.apner_at)}` : "Ikke åpnet ennå"}</dd>
+                  <dd>{dropp.apner_at ? t("side.apner", { dato: dato(dropp.apner_at) }) : t("side.ikkeApnet")}</dd>
                 )}
               </div>
             )}
             <div>
-              <dt>Sendes</dt>
+              <dt>{t("side.sendes")}</dt>
               <dd>{dropp.sendes}</dd>
-              <dd className="mer">Alt i droppet i samme forsendelse</dd>
+              <dd className="mer">{t("side.sammeForsendelse")}</dd>
             </div>
             <div>
-              <dt>Frakt</dt>
+              <dt>{t("side.frakt")}</dt>
               <dd>{kr(dropp.frakt)}</dd>
-              <dd className="mer">Per bestilling</dd>
+              <dd className="mer">{t("side.perBestilling")}</dd>
             </div>
           </dl>
         </div>
@@ -212,19 +214,19 @@ export default function Droppside({ dropp, startbrett, dagerIgjen, banner }: Pro
 
         <section className="bredde praktisk">
           <div>
-            <h3>Du betaler når du bestiller</h3>
-            <p>Alt du bestiller i droppet, sendes i samme forsendelse.</p>
+            <h3>{t("side.betalerTittel")}</h3>
+            <p>{t("side.betalerTekst")}</p>
           </div>
           <div>
-            <h3>Sendes {dropp.sendes.toLowerCase()}</h3>
-            <p>Pluggene kommer i posten, klare til å plantes ut når frosten er over.</p>
+            <h3>{t("side.sendesTittel", { sendes: dropp.sendes.toLowerCase() })}</h3>
+            <p>{t("side.sendesTekst")}</p>
           </div>
           <div>
-            <h3>Hva er en plugg?</h3>
+            <h3>{t("side.pluggTittel")}</h3>
             <p>
-              En ung plante med egen rotklump, drevet frem i brett.{" "}
+              {t("side.pluggTekst")}{" "}
               <Link className="lenke" href="/#plugg">
-                Les mer
+                {t("side.lesMer")}
               </Link>
             </p>
           </div>
@@ -244,7 +246,7 @@ export default function Droppside({ dropp, startbrett, dagerIgjen, banner }: Pro
               </span>
             )}
             <div>
-              <h2>Fra {bonde.merke}</h2>
+              <h2>{t("side.fraBonde", { bonde: bonde.merke })}</h2>
               {bonde.omtale && <p>{bonde.omtale}</p>}
               <p className="bp-lenker">
                 {bonde.instagram && (
@@ -267,8 +269,8 @@ export default function Droppside({ dropp, startbrett, dagerIgjen, banner }: Pro
                     {new URL(bonde.nettside).host.replace(/^www\./, "")}
                   </a>
                 )}
-                <Link className="lenke" href={`/bonder/${bonde.handle}`}>
-                  Se alt fra {bonde.merke}
+                <Link className="lenke" href={bondeadresse(bonde.handle)}>
+                  {t("side.seAltFra", { bonde: bonde.merke })}
                 </Link>
               </p>
             </div>
@@ -276,7 +278,7 @@ export default function Droppside({ dropp, startbrett, dagerIgjen, banner }: Pro
         )}
       </main>
       <div inert={dekker}>
-        <Bunn />
+        {bunn}
       </div>
 
       {aapent && (

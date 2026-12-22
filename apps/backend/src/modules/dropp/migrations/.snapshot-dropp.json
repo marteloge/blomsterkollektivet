@@ -172,6 +172,22 @@
           "enumItems": [],
           "mappedType": "datetime"
         },
+        "apnet_at": {
+          "name": "apnet_at",
+          "type": "timestamptz",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": 6,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "datetime"
+        },
         "frist_at": {
           "name": "frist_at",
           "type": "timestamptz",
@@ -517,7 +533,9 @@
             "avvist",
             "utkast",
             "til_godkjenning",
-            "lagt_ut"
+            "lagt_ut",
+            "rettes",
+            "trukket"
           ],
           "mappedType": "enum"
         },
@@ -536,6 +554,38 @@
           "comment": null,
           "enumItems": [],
           "mappedType": "text"
+        },
+        "rettet_at": {
+          "name": "rettet_at",
+          "type": "timestamptz",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": 6,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "datetime"
+        },
+        "forrige": {
+          "name": "forrige",
+          "type": "jsonb",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "json"
         },
         "utkast": {
           "name": "utkast",

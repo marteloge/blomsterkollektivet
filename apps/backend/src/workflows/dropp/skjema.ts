@@ -1,8 +1,9 @@
 import { z } from "@medusajs/framework/zod"
 import { tilHandle } from "../../lib/handle"
+import { type Del, norsk } from "../../lib/tekster"
 import { DROPPSTATUSER } from "../../modules/dropp/models/felles"
 
-const handle = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Bare små bokstaver, tall og bindestrek")
+const handle = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, norsk("skjema.handle"))
 
 // En sort pekes ut med arten og sorten i plantebiblioteket: «scabiosa-atropurpurea» og «banana-scoop».
 const sortref = { art: handle, sort: handle }
@@ -62,14 +63,14 @@ export const droppSkjema = z
       )
       .default([]),
   })
-  .refine((d) => unike(d.varer.map(sortnokkel)), "Samme sort står to ganger i droppet")
-  .refine((d) => unike(d.pakker.map((p) => p.handle)), "To pakker har samme adresse")
-  .refine((d) => unike(d.rabattrinn.map((r) => String(r.fra))), "To rabattrinn starter på samme antall")
-  .refine((d) => d.pakker.every((p) => unike(p.innhold.map(sortnokkel))), "Samme sort står to ganger i en pakke")
+  .refine((d) => unike(d.varer.map(sortnokkel)), norsk("skjema.dropp.sammeSort"))
+  .refine((d) => unike(d.pakker.map((p) => p.handle)), norsk("skjema.dropp.pakkeadresse"))
+  .refine((d) => unike(d.rabattrinn.map((r) => String(r.fra))), norsk("skjema.dropp.rabattrinn"))
+  .refine((d) => d.pakker.every((p) => unike(p.innhold.map(sortnokkel))), norsk("skjema.dropp.sammeSortIPakke"))
   .refine((d) => {
     const iDroppet = new Set(d.varer.map(sortnokkel))
     return d.pakker.every((p) => p.innhold.every((linje) => iDroppet.has(sortnokkel(linje))))
-  }, "En pakke inneholder en sort som ikke er med i droppet")
+  }, norsk("skjema.dropp.pakkeUtenfor"))
 
 export type DroppInn = z.input<typeof droppSkjema>
 export type NyttDropp = z.output<typeof droppSkjema>
@@ -86,13 +87,13 @@ export const droppsoknadSkjema = z
       .array(z.object({ ...sortref, antall: z.number().int().min(0).max(100000).default(0) }))
       .max(200)
       .default([]),
-    prising: plan("Fortell hva pluggene skal koste"),
-    sending: plan("Fortell hvordan du skal sende"),
-    pakking: plan("Fortell hvordan du skal pakke"),
+    prising: plan(norsk("skjema.droppsoknad.prising")),
+    sending: plan(norsk("skjema.droppsoknad.sending")),
+    pakking: plan(norsk("skjema.droppsoknad.pakking")),
     innhold: z.string().trim().max(1000).default(""),
   })
-  .refine((s) => s.sorter.length > 0 || !!s.innhold, "Velg minst én sort, eller skriv hva droppet skal inneholde")
-  .refine((s) => unike(s.sorter.map(sortnokkel)), "Samme sort står to ganger i søknaden")
+  .refine((s) => s.sorter.length > 0 || !!s.innhold, norsk("skjema.droppsoknad.sortEllerInnhold"))
+  .refine((s) => unike(s.sorter.map(sortnokkel)), norsk("skjema.droppsoknad.sammeSort"))
 
 // UTKASTET: oppsettet bonden redigerer etter at søknaden er godkjent. Det lagres som det er, også halvferdig:
 // tomme tekster og ingen sorter er lov. Her kontrolleres bare form og størrelse. Om det kan legges ut,
@@ -150,6 +151,41 @@ export const tomtUtkast = (soknad: {
   pakker: [],
 })
 
+// ENDRING AV ET DROPP SOM ER LAGT UT. Bare feltene som sendes, endres. Reglene som avhenger av droppet, som at
+// lageret ikke kan bli mindre enn det som er bestilt, kontrolleres i arbeidsflyten (endre-dropp.ts).
+//   varer: sortene som endres eller legges til. En sort som er i droppet, får nytt antall og eventuelt ny pris.
+//          En ny sort må ha pris. med_i_rabatt gjelder bare nye sorter.
+// Frakt, salgsenhet, levering, rabattrinn og pakker står fast etter at droppet er lagt ut.
+// Lengdekravene er refine, ikke min: Medusa skriver om min-feil til engelsk, og da blir de ikke oversatt.
+export const droppendringSkjema = z.object({
+  navn: z.string().trim().max(60).refine((s) => s.length >= 2, norsk("feil.utkast.navn")).optional(),
+  ingress: z.string().trim().max(400).refine((s) => s.length >= 1, norsk("feil.utkast.ingress")).optional(),
+  sendes: z.string().trim().max(60).refine((s) => s.length >= 1, norsk("feil.utkast.sendes")).optional(),
+  tagger: z.array(z.string().trim().min(1).max(40)).max(8).optional(),
+  // Siste dag for bestilling: «2027-01-31».
+  frist: z.iso.date().optional(),
+  toppbilde: z.object({ url: z.string().min(1).max(500), speilet: z.boolean() }).nullable().optional(),
+  varer: z
+    .array(
+      z.object({
+        ...sortref,
+        antall: z.number().int().min(0).max(100000),
+        // At prisen er over 0, kontrolleres i arbeidsflyten, så meldingen kan si hvilken sort det gjelder.
+        pris: z.number().min(0).max(100000).optional(),
+        med_i_rabatt: z.boolean().optional(),
+      })
+    )
+    .max(200)
+    .refine((varer) => unike(varer.map(sortnokkel)), norsk("skjema.dropp.sammeSort"))
+    .optional(),
+})
+
+export type Droppendring = z.infer<typeof droppendringSkjema>
+
+// Dagen en frist er, norsk tid: «2027-01-31». Motsatt av sluttenAvDagen.
+export const fristdag = (frist: Date | string) =>
+  new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Oslo" }).format(new Date(frist))
+
 // Fristen er ut den dagen bonden har valgt, norsk tid. Norge er én eller to timer foran UTC, etter årstiden.
 export function sluttenAvDagen(dato: string) {
   const klokka = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Oslo", hour: "2-digit", hourCycle: "h23" })
@@ -157,24 +193,25 @@ export function sluttenAvDagen(dato: string) {
   return klokka.format(sommer) === "23" ? sommer : new Date(`${dato}T23:59:59+01:00`)
 }
 
-// Det som mangler før utkastet kan sendes til godkjenning, skrevet for bonden. Tom liste betyr at det er klart.
-export function manglerIUtkast(utkast: Utkast, naa = new Date()): string[] {
-  const mangler: string[] = []
-  if (utkast.navn.length < 2) mangler.push("Droppet mangler navn.")
-  if (!utkast.ingress) mangler.push("Skriv en kort tekst om droppet.")
-  if (!utkast.sendes) mangler.push("Skriv når droppet sendes.")
-  if (!utkast.frist) mangler.push("Velg siste dag for bestilling.")
-  else if (sluttenAvDagen(utkast.frist) <= naa) mangler.push("Siste dag for bestilling er allerede passert.")
-  if (utkast.enhet < 1) mangler.push("Salgsenheten må være minst 1.")
-  if (!utkast.varer.length) mangler.push("Legg til minst én sort.")
-  if (utkast.varer.some((vare) => vare.pris <= 0)) mangler.push("Alle sortene må ha en pris.")
+// Det som mangler før utkastet kan sendes til godkjenning, skrevet for bonden (src/lib/tekster).
+// Tom liste betyr at det er klart.
+export function manglerIUtkast(utkast: Utkast, naa = new Date()): Del[] {
+  const mangler: Del[] = []
+  if (utkast.navn.length < 2) mangler.push({ nokkel: "feil.utkast.navn" })
+  if (!utkast.ingress) mangler.push({ nokkel: "feil.utkast.ingress" })
+  if (!utkast.sendes) mangler.push({ nokkel: "feil.utkast.sendes" })
+  if (!utkast.frist) mangler.push({ nokkel: "feil.utkast.frist" })
+  else if (sluttenAvDagen(utkast.frist) <= naa) mangler.push({ nokkel: "feil.utkast.fristPassert" })
+  if (utkast.enhet < 1) mangler.push({ nokkel: "feil.utkast.enhet" })
+  if (!utkast.varer.length) mangler.push({ nokkel: "feil.utkast.varer" })
+  if (utkast.varer.some((vare) => vare.pris <= 0)) mangler.push({ nokkel: "feil.utkast.pris" })
   if (utkast.varer.some((vare) => vare.antall < utkast.enhet))
-    mangler.push(`Alle sortene må ha minst ${utkast.enhet} ${utkast.enhet === 1 ? "plugg" : "plugger"} å selge.`)
+    mangler.push({ nokkel: "feil.utkast.antall", verdier: { enhet: utkast.enhet } })
   if (utkast.rabattrinn.some((trinn) => trinn.fra < 1 || trinn.prosent <= 0))
-    mangler.push("Et rabattrinn mangler antall plugger eller prosent.")
-  if (utkast.pakker.some((pakke) => !pakke.navn)) mangler.push("En pakke mangler navn.")
-  if (utkast.pakker.some((pakke) => pakke.pris <= 0)) mangler.push("Alle pakkene må ha en pris.")
-  if (utkast.pakker.some((pakke) => !pakke.innhold.length)) mangler.push("En pakke er tom.")
+    mangler.push({ nokkel: "feil.utkast.rabattrinn" })
+  if (utkast.pakker.some((pakke) => !pakke.navn)) mangler.push({ nokkel: "feil.utkast.pakkenavn" })
+  if (utkast.pakker.some((pakke) => pakke.pris <= 0)) mangler.push({ nokkel: "feil.utkast.pakkepris" })
+  if (utkast.pakker.some((pakke) => !pakke.innhold.length)) mangler.push({ nokkel: "feil.utkast.tomPakke" })
   return mangler
 }
 

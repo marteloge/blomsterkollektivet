@@ -1,0 +1,48 @@
+import { z } from "@medusajs/framework/zod"
+import { norsk, type Nokkel } from "../../lib/tekster"
+
+// SKJEMAENE i kassen (POST /store/brett/:id/kasse og /fullfor). Formen er den samme som i
+// apps/storefront/src/lib/bk/kasse.ts. Meldingene kommer fra src/lib/tekster og oversettes når feilen sendes.
+
+const melding = (nokkel: Nokkel) => ({ message: norsk(nokkel) })
+const tekst = (maks: number, nokkel: Nokkel) =>
+  z
+    .string()
+    .trim()
+    .refine((t) => t.length > 0 && t.length <= maks, melding(nokkel))
+
+export const leveringSkjema = z.object({
+  // Innlogget brukes e-posten på kontoen, og feltet kan stå tomt.
+  epost: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .refine((a) => !a || (a.length <= 200 && z.email().safeParse(a).success), melding("skjema.kasse.epost"))
+    .optional(),
+  fornavn: tekst(100, "skjema.kasse.fornavn"),
+  etternavn: tekst(100, "skjema.kasse.etternavn"),
+  adresse: tekst(200, "skjema.kasse.adresse"),
+  postnummer: z.string().trim().regex(/^\d{4}$/, norsk("skjema.kasse.postnummer")),
+  poststed: tekst(100, "skjema.kasse.poststed"),
+  // Valgfritt. Sifre, mellomrom og plusstegn foran, som «+47 912 34 567». Tomt blir null. Arbeidsflyten leser
+  // skjemaet på nytt etter mellomvaren, så null må også godtas.
+  telefon: z
+    .string()
+    .trim()
+    .refine((t) => !t || /^\+?[0-9 ]{8,20}$/.test(t), melding("skjema.kasse.telefon"))
+    .nullish()
+    .transform((t) => t || null),
+  // Melding til bonden, som «Ring før dere kommer». Bonden ser den på bestillingen og pakkelisten.
+  melding: z
+    .string()
+    .trim()
+    .refine((t) => t.length <= 500, melding("skjema.kasse.melding"))
+    .nullish()
+    .transform((t) => t || null),
+})
+export type Levering = z.output<typeof leveringSkjema>
+
+export const fullforSkjema = z.object({
+  // Kunden har krysset av for kjøpsvilkårene i kassen.
+  vilkar: z.literal(true, melding("skjema.kasse.vilkar")),
+})

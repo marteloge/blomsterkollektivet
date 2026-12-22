@@ -3,7 +3,7 @@
 import { Dropp } from "@lib/bk/typer"
 import { stor } from "@modules/bk/felles/format"
 import { Antall } from "./bruk-brett"
-import { FAA, hoderI, rabattekst, velgPakke, velgSort } from "./vare"
+import { FAA, hoderI, rabattekst, useDroppTekst, velgPakke, velgSort } from "./vare"
 import Velg from "./velg"
 
 type Props = {
@@ -18,9 +18,11 @@ type Props = {
 // HYLLENE: de ferdige pakkene øverst, enkeltsortene under. Navnet på kortet er en knapp som åpner mer informasjon,
 // og hele kortet over «Legg til» kan trykkes.
 export default function Hyller({ dropp, antall, aapent, endre, apne }: Props) {
+  const tekst = useDroppTekst()
+  const { t } = tekst
   const omSalg = [
-    dropp.enhet > 1 ? `Selges ${dropp.enhet} og ${dropp.enhet} av samme sort.` : "",
-    dropp.rabattrinn.length ? `${stor(rabattekst(dropp))}.` : "",
+    dropp.enhet > 1 ? t("hyller.selges", { enhet: dropp.enhet }) : "",
+    dropp.rabattrinn.length ? `${stor(rabattekst(tekst, dropp))}.` : "",
   ]
     .filter(Boolean)
     .join(" ")
@@ -30,8 +32,8 @@ export default function Hyller({ dropp, antall, aapent, endre, apne }: Props) {
       <div className="hyller">
         {dropp.pakker.length > 0 && (
           <section id="pakker">
-            <h2>Ferdige pakker</h2>
-            <p className="under">Utvalg bonden har satt sammen. Du kan legge til samme pakke flere ganger.</p>
+            <h2>{t("hyller.ferdigePakker")}</h2>
+            <p className="under">{t("hyller.ferdigePakkerUnder")}</p>
             <ul className="pakkeliste" id="pakkeliste">
               {dropp.pakker.map((pakke) => (
                 <li className="pakke" key={pakke.id}>
@@ -44,21 +46,21 @@ export default function Hyller({ dropp, antall, aapent, endre, apne }: Props) {
                         )
                     )}
                   </div>
-                  <p className="serie">{pakke.plugger} plugger</p>
+                  <p className="serie">{t("antall.plugger", { antall: pakke.plugger })}</p>
                   <h3>
                     <button type="button" className="apne" onClick={() => apne(`p:${pakke.id}`)}>
                       {pakke.navn}
                     </button>
                   </h3>
                   <p className="om">{pakke.tekst}</p>
-                  {aapent && <Velg {...velgPakke(pakke, antall[pakke.id] ?? 0)} endre={(n) => endre(pakke.id, n)} />}
+                  {aapent && <Velg {...velgPakke(tekst, pakke, antall[pakke.id] ?? 0)} endre={(n) => endre(pakke.id, n)} />}
                 </li>
               ))}
             </ul>
           </section>
         )}
         <section id="sorter">
-          <h2>{dropp.pakker.length ? "Velg sortene selv" : "Sortene"}</h2>
+          <h2>{dropp.pakker.length ? t("hyller.velgSelv") : t("hyller.sortene")}</h2>
           {omSalg && (
             <p className="under" id="omsalg">
               {omSalg}
@@ -74,12 +76,12 @@ export default function Hyller({ dropp, antall, aapent, endre, apne }: Props) {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={bilde.url}
-                        alt={sort.stilker ? `Tre stilker av ${sort.fullt_navn}` : sort.fullt_navn}
+                        alt={sort.stilker ? t("hyller.stilker", { navn: sort.fullt_navn }) : sort.fullt_navn}
                         loading="lazy"
                       />
                     )}
                     {aapent && sort.igjen <= FAA && (
-                      <span className="faa">{sort.igjen >= dropp.enhet ? `Få igjen: ${sort.igjen}` : "Utsolgt"}</span>
+                      <span className="faa">{sort.igjen >= dropp.enhet ? t("hyller.faaIgjen", { antall: sort.igjen }) : t("hyller.utsolgt")}</span>
                     )}
                   </div>
                   <p className="serie">{sort.serie}</p>
@@ -90,9 +92,9 @@ export default function Hyller({ dropp, antall, aapent, endre, apne }: Props) {
                   </h3>
                   <p className="om">
                     {stor(sort.farge ?? "")}
-                    {!sort.med_i_rabatt && dropp.rabattrinn.length > 0 && " · uten rabatt"}
+                    {!sort.med_i_rabatt && dropp.rabattrinn.length > 0 && ` · ${t("hyller.utenRabatt")}`}
                   </p>
-                  {aapent && <Velg {...velgSort(dropp, sort, antall[sort.id] ?? 0)} endre={(n) => endre(sort.id, n)} />}
+                  {aapent && <Velg {...velgSort(tekst, dropp, sort, antall[sort.id] ?? 0)} endre={(n) => endre(sort.id, n)} />}
                 </li>
               )
             })}

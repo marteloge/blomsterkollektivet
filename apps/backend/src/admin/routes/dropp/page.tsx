@@ -18,9 +18,31 @@ import { Link } from "react-router-dom";
 // administrator godkjenner søknaden og legger ut droppet når bonden har sendt det til godkjenning.
 
 type Soknadsstatus =
-  "soknad" | "avvist" | "utkast" | "til_godkjenning" | "lagt_ut";
+  | "soknad"
+  | "avvist"
+  | "utkast"
+  | "til_godkjenning"
+  | "lagt_ut"
+  | "rettes"
+  | "trukket";
 
-type Handling = "godkjenn" | "avvis" | "legg_ut" | "send_tilbake";
+type Handling =
+  | "godkjenn"
+  | "avvis"
+  | "legg_ut"
+  | "send_tilbake"
+  | "be_om_retting";
+
+// Det bonden skrev i søknaden. «forrige» er søknaden slik den var før hun rettet den.
+type Soknadsfelt = {
+  navn: string;
+  sendes: string;
+  sorter: { art: string; sort: string; antall?: number }[];
+  prising: string | null;
+  sending: string | null;
+  pakking: string | null;
+  innhold: string;
+};
 
 type Utkast = {
   navn: string;
@@ -62,6 +84,8 @@ type AdminSoknad = {
   venter: string[];
   status: Soknadsstatus;
   merknad: string | null;
+  rettet_at: string | null;
+  forrige: Soknadsfelt | null;
   utkast: Utkast | null;
   nokkel: string;
   dropp: string | null;
@@ -81,13 +105,65 @@ const STATUS: Record<
   utkast: { tekst: "Utkast hos bonden", farge: "grey" },
   til_godkjenning: { tekst: "Venter på godkjenning", farge: "blue" },
   lagt_ut: { tekst: "Lagt ut", farge: "green" },
+  rettes: { tekst: "Bonden retter søknaden", farge: "grey" },
+  trukket: { tekst: "Trukket av bonden", farge: "grey" },
 };
 
 // Handlingene som trenger en beskjed til bonden før de sendes.
 const MED_BESKJED: Partial<Record<Handling, string>> = {
   avvis: "Hvorfor søknaden ikke blir godkjent",
   send_tilbake: "Hva bonden bør endre",
+  be_om_retting: "Hva bonden skal rette i søknaden",
 };
+
+const FELTNAVN: Record<Exclude<keyof Soknadsfelt, "sorter">, string> = {
+  navn: "Navn",
+  sendes: "Sendes",
+  prising: "Pris",
+  sending: "Sending",
+  pakking: "Pakking",
+  innhold: "Mer fra bonden",
+};
+
+// Hva bonden endret da hun rettet søknaden: feltene som er annerledes, med det som sto der før.
+function Endringer({ soknad }: { soknad: AdminSoknad }) {
+  const forrige = soknad.forrige;
+  if (!forrige) {
+    return null;
+  }
+  const sortnavn = (sort: { art: string; sort: string }) =>
+    soknad.sortnavn[`${sort.art}/${sort.sort}`] ?? `${sort.art}/${sort.sort}`;
+  const somTekst = (sorter: { art: string; sort: string; antall?: number }[]) =>
+    sorter
+      .map((sort) =>
+        sort.antall ? `${sortnavn(sort)} (${sort.antall})` : sortnavn(sort),
+      )
+      .join(", ") || "Ingen";
+  const felt = (Object.keys(FELTNAVN) as (keyof typeof FELTNAVN)[]).filter(
+    (navn) => (forrige[navn] ?? "") !== (soknad[navn] ?? ""),
+  );
+  const sorterFor = somTekst(forrige.sorter ?? []);
+  const sorterNa = somTekst(soknad.sorter);
+
+  return (
+    <div className="flex flex-col gap-y-2 rounded-md border border-dashed p-3">
+      <Text size="small" weight="plus">
+        Endret av bonden
+      </Text>
+      {felt.length === 0 && sorterFor === sorterNa && (
+        <Text size="small" className="text-ui-fg-subtle">
+          Hun sendte søknaden på nytt uten å endre noe.
+        </Text>
+      )}
+      {felt.map((navn) => (
+        <Felt key={navn} navn={FELTNAVN[navn]}>
+          Før: {forrige[navn] || "Tomt"}
+        </Felt>
+      ))}
+      {sorterFor !== sorterNa && <Felt navn="Sortene">Før: {sorterFor}</Felt>}
+    </div>
+  );
+}
 
 const kr = (belop: number) => `${belop} kr`;
 
@@ -333,8 +409,17 @@ function Soknadskort({ soknad }: { soknad: AdminSoknad }) {
           .
         </Felt>
       )}
-      {soknad.merknad && (
-        <Felt navn="Beskjed til bonden">{soknad.merknad}</Felt>
+      {soknad.status === "soknad" && soknad.rettet_at ? (
+        <>
+          <Felt navn={`Rettet ${dato(soknad.rettet_at)}, etter beskjeden din`}>
+            {soknad.merknad ?? ""}
+          </Felt>
+          <Endringer soknad={soknad} />
+        </>
+      ) : (
+        soknad.merknad && (
+          <Felt navn="Beskjed til bonden">{soknad.merknad}</Felt>
+        )
       )}
 
       {soknad.status === "lagt_ut" && soknad.dropp && (
@@ -384,6 +469,14 @@ function Soknadskort({ soknad }: { soknad: AdminSoknad }) {
                 onClick={() => endring.mutate({ handling: "godkjenn" })}
               >
                 Godkjenn søknaden
+              </Button>
+              <Button
+                size="small"
+                variant="secondary"
+                disabled={endring.isPending}
+                onClick={() => setBeskjedFor("be_om_retting")}
+              >
+                Be om endringer
               </Button>
               <Button
                 size="small"

@@ -3,6 +3,7 @@ import { createStep, createWorkflow, StepResponse, transform, WorkflowResponse }
 import { createCartWorkflow, createRemoteLinkStep } from "@medusajs/medusa/core-flows"
 import { kanBestilles } from "../../lib/brett"
 import { VALUTA } from "../../lib/butikk"
+import { feil } from "../../lib/tekster"
 import { DROPP_MODULE } from "../../modules/dropp"
 
 // Er kunden logget inn, blir brettet hennes med en gang. Ellers blir det hennes når hun logger inn.
@@ -17,10 +18,10 @@ const finnAapentDroppStep = createStep("finn-aapent-dropp", async ({ dropp: hand
   })
   const dropp = droppene[0]
   if (!dropp) {
-    throw new MedusaError(MedusaError.Types.NOT_FOUND, `Fant ikke droppet ${handle}`)
+    throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeDroppetMedAdresse", { handle })
   }
   if (!kanBestilles(dropp)) {
-    throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "Droppet er ikke åpent for bestilling")
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.ikkeApent")
   }
   const { data: regioner } = await query.graph({
     entity: "region",

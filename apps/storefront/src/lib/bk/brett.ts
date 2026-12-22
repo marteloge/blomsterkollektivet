@@ -3,8 +3,11 @@
 import { sdk } from "@lib/config"
 import { getAuthHeaders } from "@lib/data/cookies"
 import { FetchError } from "@medusajs/js-sdk"
+import { MEDUSA_LOCALE, Sprak } from "@i18n/sprak"
+import { getLocale, getTranslations } from "next-intl/server"
 import { cookies } from "next/headers"
 import { brettkake as kake, settBrettkake } from "./brettkake"
+import { klientIpHode } from "./klient-ip"
 import { Brett } from "./typer"
 
 // BRETTET er kundens handlekurv i ett dropp. Den ligger i Medusa, og nettleseren husker bare hvilken som er hennes,
@@ -50,7 +53,7 @@ export async function settAntall(
   antall: number
 ): Promise<{ brett: Brett } | { feil: string }> {
   if (!HANDLE.test(dropp) || typeof vare_id !== "string" || !Number.isInteger(antall) || antall < 0) {
-    return { feil: "Ugyldig forespørsel" }
+    return { feil: (await getTranslations("dropp"))("server.ugyldig") }
   }
   const kaker = await cookies()
   const nytt = async () => {
@@ -86,14 +89,22 @@ export type Pamelding = { epost: string; hvem: "jobb" | "hobby"; onske?: string;
 
 // Nyhetsbrevet på forsiden. Andre trinn sender adressen og valget på nytt sammen med ønsket, så tjeneren trenger ingen økt.
 export async function meldPaNyhetsbrev(pamelding: Pamelding): Promise<{ ok: true } | { feil: string }> {
+  const t = await getTranslations("forside.nyhetsbrev")
   try {
-    await sdk.client.fetch("/store/varsel", { method: "POST", body: pamelding, cache: "no-store" })
+    // Medusa teller påmeldinger per avsender i timen, så kundens adresse sendes med (se klient-ip.ts).
+    // Språket sendes med, så velkomst-e-posten kommer på språket hun meldte seg på.
+    await sdk.client.fetch("/store/varsel", {
+      method: "POST",
+      body: pamelding,
+      headers: { ...(await klientIpHode()), "x-medusa-locale": MEDUSA_LOCALE[(await getLocale()) as Sprak] },
+      cache: "no-store",
+    })
     return { ok: true }
   } catch (feil) {
     // Tjeneren avviser bare det som er sendt inn, og det eneste kunden kan rette på, er adressen.
     if (feil instanceof FetchError && feil.status && feil.status >= 400 && feil.status < 500) {
-      return { feil: "Det ser ikke ut som en e-postadresse." }
+      return { feil: t("feilEpost") }
     }
-    return { feil: "Det gikk ikke akkurat nå. Prøv igjen om litt." }
+    return { feil: t("feilNa") }
   }
 }

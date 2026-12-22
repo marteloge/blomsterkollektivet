@@ -2,6 +2,7 @@
 
 import { settAntall } from "@lib/bk/brett"
 import { Brett, Dropp } from "@lib/bk/typer"
+import { useTranslations } from "next-intl"
 import { useCallback, useRef, useState } from "react"
 
 // Hvor mye kunden har av hver vare: antall plugger for en sort, antall pakker for en pakke.
@@ -14,6 +15,7 @@ const fraBrett = (brett: Brett | null): Antall =>
 // Endringene sendes til Medusa én om gangen, og summen og rabatten er alltid den Medusa har regnet ut.
 // Sier Medusa nei (for få igjen, fristen er ute), vises meldingen, og antallene settes tilbake til det som gjelder.
 export function useBrett(dropp: Dropp, startbrett: Brett | null) {
+  const t = useTranslations("dropp")
   const [brett, setBrett] = useState(startbrett)
   const [antall, setAntall] = useState<Antall>(() => fraBrett(startbrett))
   const [venter, setVenter] = useState(false)
@@ -44,13 +46,13 @@ export function useBrett(dropp: Dropp, startbrett: Brett | null) {
       }
     } catch {
       usendt.current.clear()
-      setFeil("Noe gikk galt. Prøv en gang til.")
+      setFeil(t("side.feil"))
     } finally {
       sender.current = false
       setVenter(false)
       setAntall(fraBrett(gjeldende.current))
     }
-  }, [dropp.handle])
+  }, [dropp.handle, t])
 
   const endre = useCallback(
     (vare_id: string, n: number) => {

@@ -6,6 +6,7 @@ import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/util
 import { createRemoteLinkStep, emitEventStep } from "@medusajs/medusa/core-flows"
 import { erOpplastet } from "../../lib/bilder"
 import { lesSortstatus, nokkelFor } from "../../lib/sortforslag"
+import { feil, feilAv } from "../../lib/tekster"
 import { valider } from "../../lib/valider"
 import { BONDE_MODULE } from "../../modules/bonde"
 import { DROPP_MODULE } from "../../modules/dropp"
@@ -20,14 +21,6 @@ import { droppsoknadSkjema, manglerIUtkast, tilDroppInn, tomtUtkast, Utkast } fr
 
 type Status = (typeof SOKNADSSTATUSER)[number]
 
-const STATUSORD: Record<Status, string> = {
-  soknad: "ikke behandlet ennå",
-  avvist: "avvist",
-  utkast: "et utkast hos bonden",
-  til_godkjenning: "sendt til godkjenning",
-  lagt_ut: "lagt ut",
-}
-
 type SoknadInn = z.input<typeof droppsoknadSkjema> & { bonde_id: string }
 
 // Sortene bonden kan ha i en søknad eller et utkast: de som er godkjent i biblioteket, og de hun selv har foreslått
@@ -38,10 +31,9 @@ async function kontrollerSorter(container: MedusaContainer, sorter: { art: strin
   for (const sort of sorter) {
     const funnet = status.get(nokkelFor(sort))
     if (!funnet || funnet.avvist || (!funnet.klar && funnet.foreslatt_av !== bonde_id)) {
-      throw new MedusaError(
-        MedusaError.Types.INVALID_DATA,
-        `${funnet?.fullt_navn ?? nokkelFor(sort)} kan ikke brukes. Den finnes ikke i plantebiblioteket, eller er ikke godkjent.`
-      )
+      throw feil(MedusaError.Types.INVALID_DATA, "feil.sortKanIkkeBrukes", {
+        sort: funnet?.fullt_navn ?? nokkelFor(sort),
+      })
     }
     if (!funnet.klar) {
       venter.push(nokkelFor(sort))
@@ -85,24 +77,45 @@ export const sokOmDroppWorkflow = createWorkflow("sok-om-dropp", function (inn: 
   return new WorkflowResponse(id)
 })
 
+// Det bonden skrev i søknaden. Når hun retter den, tas det vare på slik det var (droppsoknad.forrige).
+type Soknadsfelt = {
+  navn: string
+  sendes: string
+  sorter: Record<string, unknown>
+  prising: string | null
+  sending: string | null
+  pakking: string | null
+  innhold: string
+}
+
 // Én endring av en søknad: hvilken status den må ha, og hva som settes. Med bonde_id må søknaden være bondens.
 type Endring = {
   id: string
   bonde_id?: string
   fra: Status[]
-  sett: { status?: Status; merknad?: string | null; utkast?: Utkast; dropp_handle?: string }
+  sett: Partial<Soknadsfelt> & {
+    status?: Status
+    merknad?: string | null
+    utkast?: Utkast
+    dropp_handle?: string
+    rettet_at?: Date
+    forrige?: Record<string, unknown>
+  }
 }
 
 async function lesSoknad(container: MedusaContainer, id: string, bonde_id?: string) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data } = await query.graph({
     entity: "droppsoknad",
-    fields: ["id", "navn", "sendes", "sorter", "status", "merknad", "utkast", "dropp_handle", "bonde.id", "bonde.handle"],
+    fields: [
+      "id", "navn", "sendes", "sorter", "innhold", "prising", "sending", "pakking", "status", "merknad", "utkast",
+      "dropp_handle", "rettet_at", "forrige", "bonde.id", "bonde.handle",
+    ],
     filters: { id },
   })
   const soknad = data[0]
   if (!soknad?.bonde || (bonde_id && soknad.bonde.id !== bonde_id)) {
-    throw new MedusaError(MedusaError.Types.NOT_FOUND, "Fant ikke søknaden")
+    throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeSoknaden")
   }
   return {
     ...soknad,
@@ -114,7 +127,7 @@ async function lesSoknad(container: MedusaContainer, id: string, bonde_id?: stri
 
 const kreverStatus = (soknad: { status: Status }, fra: Status[]) => {
   if (!fra.includes(soknad.status)) {
-    throw new MedusaError(MedusaError.Types.NOT_ALLOWED, `Søknaden er ${STATUSORD[soknad.status]}, og kan ikke endres slik`)
+    throw feil(MedusaError.Types.NOT_ALLOWED, `feil.soknadKanIkkeEndres.${soknad.status}`)
   }
 }
 
@@ -125,13 +138,12 @@ const endreDroppsoknadStep = createStep(
     const soknad = await lesSoknad(container, id, bonde_id)
     kreverStatus(soknad, fra)
     await droppene.updateDroppsoknads({ id, ...sett })
-    return new StepResponse(id, {
-      id,
-      status: soknad.status,
-      merknad: soknad.merknad,
-      utkast: soknad.utkast,
-      dropp_handle: soknad.dropp_handle,
-    })
+    // Det som var før, for feltene som ble satt. Går resten av arbeidsflyten galt, settes de tilbake.
+    const forrige: Record<string, unknown> = { id }
+    for (const felt of Object.keys(sett)) {
+      forrige[felt] = soknad[felt as keyof typeof soknad] ?? null
+    }
+    return new StepResponse(id, forrige)
   },
   async (forrige, { container }) => {
     if (forrige) {
@@ -167,15 +179,16 @@ async function kontrollerUtkast(
   strengt: boolean
 ) {
   if (!utkast) {
-    throw new MedusaError(MedusaError.Types.INVALID_DATA, "Søknaden har ikke noe utkast")
+    throw feil(MedusaError.Types.INVALID_DATA, "feil.ingenUtkast")
   }
   const mangler = manglerIUtkast(utkast)
   if (utkast.toppbilde && !erOpplastet(utkast.toppbilde.url)) {
-    mangler.push("Bildet i toppen må lastes opp på nytt.")
+    mangler.push({ nokkel: "feil.toppbildet" })
   }
   if (mangler.length) {
-    throw new MedusaError(MedusaError.Types.INVALID_DATA, mangler.join(" "))
+    throw feilAv(MedusaError.Types.INVALID_DATA, mangler)
   }
+  // Strengt er når administrator legger ut droppet. Meldingene er til henne, på norsk.
   if (strengt) {
     const status = await lesSortstatus(container, utkast.varer)
     const ikkeKlare = utkast.varer.filter((vare) => !status.get(nokkelFor(vare))?.klar)
@@ -225,6 +238,63 @@ export const sendTilGodkjenningWorkflow = createWorkflow(
   }
 )
 
+// Bonden trekker søknaden mens den venter på svar, eller mens hun er bedt om å rette den. Den står igjen som trukket,
+// så hun ser hva hun søkte om. Vil hun likevel ha droppet, søker hun på nytt.
+export const trekkSoknadWorkflow = createWorkflow(
+  "trekk-soknad",
+  function (inn: { id: string; bonde_id: string }) {
+    const id = endreDroppsoknadStep(
+      transform({ inn }, ({ inn }) => ({
+        ...inn,
+        fra: ["soknad" as const, "rettes" as const],
+        sett: { status: "trukket" as const },
+      }))
+    )
+    return new WorkflowResponse(id)
+  }
+)
+
+// Bonden har rettet søknaden etter beskjeden fra administrator, og sender den på nytt. Det samme skjemaet som da hun
+// søkte, kontrollert på samme måte. Beskjeden står igjen, og søknaden slik den var, tas vare på, så administrator
+// ser hva hun ba om og hva som er endret.
+const finnRettingStep = createStep(
+  "finn-retting",
+  async ({ id, bonde_id, ...inn }: SoknadInn & { id: string }, { container }) => {
+    const soknad = await lesSoknad(container, id, bonde_id)
+    kreverStatus(soknad, ["rettes"])
+    const rettet = valider(droppsoknadSkjema, inn)
+    await kontrollerSorter(container, rettet.sorter, bonde_id)
+    const endring: Endring = {
+      id,
+      bonde_id,
+      fra: ["rettes"],
+      sett: {
+        ...rettet,
+        sorter: rettet.sorter as unknown as Record<string, unknown>,
+        status: "soknad",
+        rettet_at: new Date(),
+        forrige: {
+          navn: soknad.navn,
+          sendes: soknad.sendes,
+          sorter: soknad.sorter,
+          prising: soknad.prising,
+          sending: soknad.sending,
+          pakking: soknad.pakking,
+          innhold: soknad.innhold,
+        },
+      },
+    }
+    return new StepResponse(endring)
+  }
+)
+
+export const rettSoknadWorkflow = createWorkflow("rett-soknad", function (inn: SoknadInn & { id: string }) {
+  const id = endreDroppsoknadStep(finnRettingStep(inn))
+  // Administrator får beskjed (src/subscribers/varsle-admin.ts).
+  emitEventStep({ eventName: "droppsoknad.rettet", data: transform({ id }, ({ id }) => ({ id })) })
+  return new WorkflowResponse(id)
+})
+
 // Bonden angrer og vil endre mer.
 export const trekkDroppsoknadWorkflow = createWorkflow(
   "trekk-droppsoknad",
@@ -240,26 +310,36 @@ export const trekkDroppsoknadWorkflow = createWorkflow(
   }
 )
 
-export const behandlingSkjema = z.object({
-  handling: z.enum(["godkjenn", "avvis", "legg_ut", "send_tilbake"]),
-  merknad: z.string().trim().max(1000).optional(),
-})
+// be_om_retting: søknaden går tilbake til bonden, som retter den og sender den på nytt. Beskjeden må sies.
+export const behandlingSkjema = z
+  .object({
+    handling: z.enum(["godkjenn", "avvis", "legg_ut", "send_tilbake", "be_om_retting"]),
+    merknad: z.string().trim().max(1000).optional(),
+  })
+  .refine((b) => b.handling !== "be_om_retting" || !!b.merknad, {
+    message: "Skriv hva bonden skal rette",
+    path: ["merknad"],
+  })
 
-type Behandling = { id: string; handling: "godkjenn" | "avvis" | "send_tilbake"; merknad?: string }
+type Behandling = {
+  id: string
+  handling: "godkjenn" | "avvis" | "send_tilbake" | "be_om_retting"
+  merknad?: string
+}
 
 const finnBehandlingStep = createStep("finn-behandling", async (inn: Behandling, { container }) => {
   const soknad = await lesSoknad(container, inn.id)
   const merknad = inn.merknad || null
-  const endring: Endring =
-    inn.handling === "godkjenn"
-      ? { id: inn.id, fra: ["soknad"], sett: { status: "utkast", merknad: null, utkast: tomtUtkast(soknad) } }
-      : inn.handling === "avvis"
-        ? { id: inn.id, fra: ["soknad"], sett: { status: "avvist", merknad } }
-        : { id: inn.id, fra: ["til_godkjenning"], sett: { status: "utkast", merknad } }
-  return new StepResponse(endring)
+  const endringer: Record<Behandling["handling"], Endring> = {
+    godkjenn: { id: inn.id, fra: ["soknad"], sett: { status: "utkast", merknad: null, utkast: tomtUtkast(soknad) } },
+    avvis: { id: inn.id, fra: ["soknad"], sett: { status: "avvist", merknad } },
+    be_om_retting: { id: inn.id, fra: ["soknad"], sett: { status: "rettes", merknad } },
+    send_tilbake: { id: inn.id, fra: ["til_godkjenning"], sett: { status: "utkast", merknad } },
+  }
+  return new StepResponse(endringer[inn.handling])
 })
 
-// Administrator godkjenner eller avviser en søknad, eller sender et utkast tilbake til bonden.
+// Administrator godkjenner, avviser eller ber bonden rette en søknad, eller sender et utkast tilbake til bonden.
 export const behandleDroppsoknadWorkflow = createWorkflow("behandle-droppsoknad", function (inn: Behandling) {
   const id = endreDroppsoknadStep(finnBehandlingStep(inn))
   // Hva som ble bestemt, står ikke på søknaden etterpå, så det følger med til bonden (src/subscribers/varsle-bonde.ts).

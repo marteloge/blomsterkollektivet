@@ -3,6 +3,7 @@ import { MedusaError } from "@medusajs/framework/utils"
 import { z } from "@medusajs/framework/zod"
 import { krevGodkjentBonde } from "../../../../../lib/bonde"
 import { lesSoknadForBonde } from "../../../../../lib/droppsoknad"
+import { feil } from "../../../../../lib/tekster"
 import { lagreUtkastWorkflow } from "../../../../../workflows/dropp/droppsoknad"
 import { lagreUtkastSkjema } from "../../../../../workflows/dropp/skjema"
 
@@ -11,7 +12,7 @@ export async function GET(req: AuthenticatedMedusaRequest, res: MedusaResponse) 
   const bonde = await krevGodkjentBonde(req.scope, req.auth_context.actor_id)
   const soknad = await lesSoknadForBonde(req.scope, req.params.id, bonde.id)
   if (!soknad) {
-    throw new MedusaError(MedusaError.Types.NOT_FOUND, "Fant ikke søknaden")
+    throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeSoknaden")
   }
   res.json({ soknad })
 }

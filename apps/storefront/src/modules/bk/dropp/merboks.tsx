@@ -1,11 +1,12 @@
 "use client"
 
 import { Bilde, Dropp, Droppsort } from "@lib/bk/typer"
-import { kr, stor } from "@modules/bk/felles/format"
+import { stor } from "@modules/bk/felles/format"
+import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { useEffect, useRef } from "react"
 import { Antall } from "./bruk-brett"
-import { FAA, hoderI, velgPakke, velgSort } from "./vare"
+import { DroppTekst, FAA, hoderI, useDroppTekst, velgPakke, velgSort } from "./vare"
 import Velg from "./velg"
 
 type Props = {
@@ -22,43 +23,54 @@ type Props = {
 
 // Hvem som har tatt bildet, og om det er laget med KI. Skal alltid stå ved bildet.
 export function Bildemerke({ bilde }: { bilde: Bilde | null }) {
-  const tekst = [bilde?.kreditering && `Foto: ${bilde.kreditering}`, bilde?.ki_generert && "Laget med KI"].filter(Boolean)
+  const t = useTranslations("dropp")
+  const tekst = [
+    bilde?.kreditering && t("merboks.foto", { navn: bilde.kreditering }),
+    bilde?.ki_generert && t("merboks.lagetMedKi"),
+  ].filter(Boolean)
   return tekst.length ? <p className="bildemerke">{tekst.join(" · ")}</p> : null
 }
 
 // Stigen viser prisen per plugg for sorten på hvert trinn. Trinnet man står på med det som ligger på brettet, er merket.
-function Stige({ dropp, sort, teller }: { dropp: Dropp; sort: Droppsort; teller: number }) {
+function Stige({ dropp, sort, teller, tekst }: { dropp: Dropp; sort: Droppsort; teller: number; tekst: DroppTekst }) {
+  const { t, kr } = tekst
   if (!dropp.rabattrinn.length) {
     return null
   }
   if (!sort.med_i_rabatt) {
-    return <p className="stigenote alene">Denne sorten er ikke med i rabatten.</p>
+    return <p className="stigenote alene">{t("merboks.ikkeIRabatt")}</p>
   }
   const rader = [{ fra: dropp.enhet, prosent: 0 }, ...dropp.rabattrinn]
   return (
     <>
       <table className="stige">
-        <caption>Jo flere plugger på brettet, jo lavere pris</caption>
+        <caption>{t("merboks.stigeTittel")}</caption>
         <tbody>
           {rader.map((rad, i) => {
             const til = rader[i + 1]?.fra
             return (
               <tr key={rad.fra} className={teller >= rad.fra && (!til || teller < til) ? "her" : undefined}>
-                <th scope="row">{til ? `${rad.fra}–${til - 1} plugger` : `${rad.fra} eller flere`}</th>
-                <td>{kr(Math.round(sort.pris * (100 - rad.prosent)) / 100)} per plugg</td>
-                <td>{rad.prosent > 0 && <em className="pst">−{rad.prosent} %</em>}</td>
+                <th scope="row">
+                  {til ? t("merboks.stigeRad", { fra: rad.fra, til: til - 1 }) : t("merboks.stigeFra", { fra: rad.fra })}
+                </th>
+                <td>{t("merboks.perPlugg", { pris: kr(Math.round(sort.pris * (100 - rad.prosent)) / 100) })}</td>
+                <td>
+                  {rad.prosent > 0 && <em className="pst">{t("antall.minusProsent", { prosent: rad.prosent })}</em>}
+                </td>
               </tr>
             )
           })}
         </tbody>
       </table>
-      <p className="stigenote">Alle sortene du velger selv, telles sammen. Pakker har fast pris.</p>
+      <p className="stigenote">{t("merboks.stigenote")}</p>
     </>
   )
 }
 
 // MER INFORMASJON om en pakke eller en sort. Åpnes når man trykker på kortet.
 export default function Merboks({ dropp, antall, aapent, teller, apen, lukk, endre }: Props) {
+  const tekst = useDroppTekst()
+  const { t, kr } = tekst
   const boks = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     if (apen && !boks.current?.open) {
@@ -83,7 +95,7 @@ export default function Merboks({ dropp, antall, aapent, teller, apen, lukk, end
       onClick={(e) => e.target === boks.current && lukk()}
     >
       {(sort || pakke) && (
-        <button type="button" className="lukk" aria-label="Lukk" onClick={lukk}>
+        <button type="button" className="lukk" aria-label={t("merboks.lukk")} onClick={lukk}>
           ×
         </button>
       )}
@@ -94,7 +106,7 @@ export default function Merboks({ dropp, antall, aapent, teller, apen, lukk, end
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={(sort.stilker ?? sort.portrett)!.url}
-                alt={sort.stilker ? `Tre stilker av ${sort.fullt_navn}` : sort.fullt_navn}
+                alt={sort.stilker ? t("hyller.stilker", { navn: sort.fullt_navn }) : sort.fullt_navn}
               />
             )}
             <Bildemerke bilde={sort.stilker ?? sort.portrett} />
@@ -106,32 +118,30 @@ export default function Merboks({ dropp, antall, aapent, teller, apen, lukk, end
             <dl className="fakta">
               {dropp.enhet > 1 && (
                 <div>
-                  <dt>Selges</dt>
-                  <dd>
-                    {dropp.enhet} og {dropp.enhet} av samme sort
-                  </dd>
+                  <dt>{t("merboks.selges")}</dt>
+                  <dd>{t("merboks.selgesVerdi", { enhet: dropp.enhet })}</dd>
                 </div>
               )}
               <div>
-                <dt>Sendes</dt>
+                <dt>{t("merboks.sendes")}</dt>
                 <dd>{dropp.sendes}</dd>
               </div>
               {aapent && sort.igjen <= FAA && (
                 <div>
-                  <dt>Igjen</dt>
-                  <dd>{sort.igjen} plugger</dd>
+                  <dt>{t("merboks.igjen")}</dt>
+                  <dd>{t("antall.plugger", { antall: sort.igjen })}</dd>
                 </div>
               )}
             </dl>
             <div className="stigeplass">
-              <Stige dropp={dropp} sort={sort} teller={teller} />
+              <Stige dropp={dropp} sort={sort} teller={teller} tekst={tekst} />
             </div>
             <p className="merlenke">
               <Link className="lenke" href={`/blomst/${sort.art.slekt.handle}/${sort.sort}`}>
-                Les mer om sorten
+                {t("merboks.lesMer")}
               </Link>
             </p>
-            {aapent && <Velg {...velgSort(dropp, sort, antall[sort.id] ?? 0)} endre={(n) => endre(sort.id, n)} />}
+            {aapent && <Velg {...velgSort(tekst, dropp, sort, antall[sort.id] ?? 0)} endre={(n) => endre(sort.id, n)} />}
           </div>
         </div>
       )}
@@ -147,10 +157,10 @@ export default function Merboks({ dropp, antall, aapent, teller, apen, lukk, end
             )}
           </div>
           <div>
-            <p className="serie">Ferdig pakke · {pakke.plugger} plugger</p>
+            <p className="serie">{t("merboks.ferdigPakke", { antall: pakke.plugger })}</p>
             <h2 id="mertittel">{pakke.navn}</h2>
             <p className="om">{pakke.tekst}</p>
-            <h3>I pakken</h3>
+            <h3>{t("merboks.iPakken")}</h3>
             <ul className="ipakken">
               {pakke.innhold.map((linje) => {
                 const s = dropp.sorter.find((sort) => sort.id === linje.vare_id)
@@ -169,21 +179,21 @@ export default function Merboks({ dropp, antall, aapent, teller, apen, lukk, end
             </ul>
             <dl className="fakta">
               <div>
-                <dt>Pris</dt>
-                <dd>{kr(pakke.pris)} per pakke</dd>
+                <dt>{t("merboks.pris")}</dt>
+                <dd>{t("merboks.perPakke", { pris: kr(pakke.pris) })}</dd>
               </div>
               {dropp.rabattrinn.length > 0 && (
                 <div>
-                  <dt>Rabatt</dt>
-                  <dd>Fast pris, ikke med i rabatten</dd>
+                  <dt>{t("merboks.rabatt")}</dt>
+                  <dd>{t("merboks.fastPris")}</dd>
                 </div>
               )}
               <div>
-                <dt>Sendes</dt>
+                <dt>{t("merboks.sendes")}</dt>
                 <dd>{dropp.sendes}</dd>
               </div>
             </dl>
-            {aapent && <Velg {...velgPakke(pakke, antall[pakke.id] ?? 0)} endre={(n) => endre(pakke.id, n)} />}
+            {aapent && <Velg {...velgPakke(tekst, pakke, antall[pakke.id] ?? 0)} endre={(n) => endre(pakke.id, n)} />}
           </div>
         </div>
       )}

@@ -15,6 +15,7 @@ import {
   updateLineItemInCartWorkflow,
 } from "@medusajs/medusa/core-flows"
 import { kanBestilles, lesBrettgrunnlag, lesIgjen, pluggerPerSort } from "../../lib/brett"
+import { feil } from "../../lib/tekster"
 import { valider } from "../../lib/valider"
 
 export const antallSkjema = z.object({
@@ -25,28 +26,23 @@ export const antallSkjema = z.object({
 
 type AntallInn = z.input<typeof antallSkjema> & { cart_id: string }
 
-const ikkeLov = (melding: string) => new MedusaError(MedusaError.Types.NOT_ALLOWED, melding)
-
 // Bestemmer hva som skal gjøres med handlekurven, og stopper det som bryter reglene i droppet:
 // droppet må være åpent, en sort selges i hele enheter, og det må være nok plugger igjen.
 const planleggBrettendringStep = createStep("planlegg-brettendring", async (inn: AntallInn, { container }) => {
   const { vare_id, antall } = valider(antallSkjema, inn)
   const g = await lesBrettgrunnlag(container, inn.cart_id)
   if (!g || g.ferdig) {
-    throw new MedusaError(MedusaError.Types.NOT_FOUND, "Fant ikke brettet")
+    throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeBrettet")
   }
   if (!kanBestilles(g.dropp)) {
-    throw ikkeLov("Droppet er ikke åpent for bestilling")
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.ikkeApent")
   }
   const vare = g.dropp.varer.find((v) => v.id === vare_id)
   if (!vare) {
-    throw new MedusaError(MedusaError.Types.INVALID_DATA, "Varen er ikke med i droppet")
+    throw feil(MedusaError.Types.INVALID_DATA, "feil.ikkeIDroppet")
   }
   if (vare.type === "sort" && antall % g.dropp.enhet !== 0) {
-    throw new MedusaError(
-      MedusaError.Types.INVALID_DATA,
-      `${vare.navn} selges ${g.dropp.enhet} og ${g.dropp.enhet} av samme sort`
-    )
+    throw feil(MedusaError.Types.INVALID_DATA, "feil.heleEnheterAvSort", { vare: vare.navn, enhet: g.dropp.enhet })
   }
 
   const linje = g.linjer.find((l) => l.vare.id === vare.id)
@@ -63,8 +59,8 @@ const planleggBrettendringStep = createStep("planlegg-brettendring", async (inn:
     for (const sort_id of berorte) {
       const finnes = igjen.get(sort_id) ?? 0
       if ((bruk.get(sort_id) ?? 0) > finnes) {
-        const navn = g.dropp.varer.find((v) => v.id === sort_id)?.navn
-        throw ikkeLov(`Det er bare ${finnes} igjen av ${navn}`)
+        const navn = g.dropp.varer.find((v) => v.id === sort_id)?.navn ?? ""
+        throw feil(MedusaError.Types.NOT_ALLOWED, "feil.bareIgjen", { antall: finnes, vare: navn })
       }
     }
   }
@@ -76,7 +72,7 @@ const planleggBrettendringStep = createStep("planlegg-brettendring", async (inn:
 const finnRabattkodeStep = createStep("finn-rabattkode", async ({ cart_id }: { cart_id: string }, { container }) => {
   const g = await lesBrettgrunnlag(container, cart_id)
   if (!g) {
-    throw new MedusaError(MedusaError.Types.NOT_FOUND, "Fant ikke brettet")
+    throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeBrettet")
   }
   const koder = g.trinn ? [g.trinn.kampanjekode] : []
   const endres = koder.length !== g.koder.length || koder.some((kode) => !g.koder.includes(kode))

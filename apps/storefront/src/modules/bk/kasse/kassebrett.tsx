@@ -1,0 +1,99 @@
+import type { Kasse } from "@lib/bk/kasse-typer"
+import { droppadresse } from "@lib/bk/nettsted"
+import type { Dropp } from "@lib/bk/typer"
+import { kr, stor } from "@modules/bk/felles/format"
+import { useTranslations } from "next-intl"
+import Link from "next/link"
+import { hoderPaBrett, Selger } from "./felles"
+
+// BRETTET i kassen: rundene med blomsterhodene, linjene og summen, som skuffen på droppsiden.
+// Før adressen er lagt inn, står frakten fra droppet og summen brettet har. Etterpå er alt Medusas sum for
+// handlekurven, med frakten lagt på og merverdiavgiften som er med. Ingenting regnes ut her.
+export default function Kassebrett({ kasse, dropp }: { kasse: Kasse; dropp: Dropp }) {
+  const t = useTranslations("kasse")
+  const td = useTranslations("dropp")
+  const { brett, sum, klar } = kasse
+  const hoder = hoderPaBrett(dropp, brett.linjer)
+  // Rutene fylles opp til hele rader, så brettet ser ut som et brett.
+  const tomme = (6 - (hoder.length % 6)) % 6
+  const varer = klar ? sum.varer : brett.sum
+  const rabatt = klar ? sum.rabatt : brett.rabatt.belop
+  const frakt = klar ? sum.frakt : brett.frakt
+  const total = klar ? sum.total : brett.a_betale
+  const hva = [
+    brett.plugger && td("antall.plugger", { antall: brett.plugger }),
+    brett.pakker && td("antall.pakker", { antall: brett.pakker }),
+  ]
+    .filter(Boolean)
+    .join(" · ")
+
+  return (
+    <aside className="kasse-brett" aria-labelledby="kassebrett">
+      <h2 id="kassebrett">{t("brett.tittel")}</h2>
+      <p className="kasse-fra">{t("brett.fra", { dropp: kasse.dropp.navn, merke: kasse.selger?.merke ?? "" })}</p>
+      {hoder.length > 0 && (
+        <div className="rute" aria-hidden="true">
+          {hoder.map(({ sort, n }) => (
+            <span className="hull fylt" key={sort.id}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {sort.portrett && <img src={sort.portrett.url} alt="" />}
+              <b>{n}</b>
+            </span>
+          ))}
+          {Array.from({ length: tomme }, (_, i) => (
+            <span className="hull" key={`tom-${i}`} />
+          ))}
+        </div>
+      )}
+      <ul className="linjer">
+        {brett.linjer.map((linje) => {
+          const navn =
+            linje.type === "pakke"
+              ? dropp.pakker.find((p) => p.id === linje.vare_id)?.navn
+              : dropp.sorter.find((s) => s.id === linje.vare_id)?.fullt_navn
+          return (
+            <li key={linje.vare_id}>
+              <span>
+                <b>{navn}</b>
+                {linje.type === "pakke"
+                  ? t("brett.pakke", { antall: linje.antall, plugger: linje.plugger })
+                  : td("antall.plugger", { antall: linje.antall })}
+              </span>
+              <span className="belop">{kr(linje.sum)}</span>
+            </li>
+          )
+        })}
+      </ul>
+      <dl className="sum kasse-sum">
+        <div>
+          <dt>{stor(hva)}</dt>
+          <dd>{kr(varer)}</dd>
+        </div>
+        {rabatt > 0 && (
+          <div className="spart">
+            <dt>
+              <em className="pst">{td("antall.minusProsent", { prosent: brett.rabatt.prosent })}</em>{" "}
+              {td("brett.duHar", { antall: brett.rabatt.teller })}
+            </dt>
+            <dd>−{kr(rabatt)}</dd>
+          </div>
+        )}
+        <div>
+          <dt>{t("brett.frakt")}</dt>
+          <dd>{kr(frakt)}</dd>
+        </div>
+      </dl>
+      <dl className="sum kasse-betale">
+        <div className="alt">
+          <dt>{t("brett.aBetale")}</dt>
+          <dd>{kr(total)}</dd>
+        </div>
+      </dl>
+      {klar && <span className="kasse-mva">{t("brett.mva", { belop: kr(sum.mva) })}</span>}
+      <Link className="lenke kasse-endre" href={droppadresse(kasse.dropp.handle)}>
+        {t("brett.endre")}
+      </Link>
+      {kasse.selger && <Selger selger={{ ...kasse.selger, sted: kasse.selger.poststed || kasse.selger.sted }} />}
+    </aside>
+  )
+}
