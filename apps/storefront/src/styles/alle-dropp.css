@@ -1,0 +1,22 @@
+/* ALLE DROPP (/dropp), fra design/runde13/anbefalt/stil.css («ALLE DROPP» og «Tre steg på rad»). Bygger på blaatrykk.css og landing.css.
+   Alt står under .alledropp, så ingenting treffer andre sider når stilarket blir liggende. Pluggene har stilen sin i blaatrykk.css,
+   og droppkortene i droppkort.css. */
+
+/* Toppen: overskriften stor, ingressen og knappen ned til droppene. */
+.alledropp .sidetopp { padding-top: clamp(56px, 7vw, 100px); }
+.alledropp .sidetopp h1 { font-size: clamp(52px, 7.4vw, 104px); line-height: 1; }
+.alledropp .sidetopp p { max-width: 640px; margin-top: 22px; font-size: clamp(18px, 1.4vw, 20px); color: var(--dus); }
+.alledropp .sidetopp .knapp { margin-top: 30px; }
+
+/* SLIK VIRKER ET DROPP: tre steg på rad, med tallet i overskriftsskriften til venstre. */
+.alledropp .steg { counter-reset: steg; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 30px; }
+.alledropp .steg li { counter-increment: steg; display: grid; grid-template-columns: 34px 1fr; align-content: start; padding: 14px 0 0; border-top: 1px solid var(--linje); font-size: 16px; color: var(--dus); }
+.alledropp .steg li::before { content: counter(steg) "."; grid-row: span 2; font: 400 22px/1.1 var(--serif); color: var(--blekk); }
+.alledropp .steg b { display: block; color: var(--blekk); font-size: 17px; }
+
+/* Luft under droppene, før bunnen. */
+.alledropp .k-dropp { padding-bottom: clamp(80px, 8vw, 120px); }
+
+@media (max-width: 900px) {
+  .alledropp .steg { grid-template-columns: 1fr; gap: 14px; margin-top: 22px; }
+}

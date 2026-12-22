@@ -1,18 +1,20 @@
 import { hentDroppliste } from "@lib/bk/api"
-import { absolutt, droppadresse, NETTSTED, sidedata } from "@lib/bk/nettsted"
-import Brodsmuler from "@modules/bk/bibliotek/brodsmuler"
+import { absolutt, droppadresse, sidedata } from "@lib/bk/nettsted"
+import Pluggene from "@modules/bk/alledropp/pluggene"
 import StrukturertData from "@modules/bk/bibliotek/strukturert-data"
 import Bunn from "@modules/bk/felles/bunn"
 import Hode from "@modules/bk/felles/hode"
 import Inntoning from "@modules/bk/felles/inntoning"
-import Droppliste from "@modules/bk/forside/droppliste"
+import Droppliste, { apneForst } from "@modules/bk/forside/droppliste"
 import { Metadata } from "next"
+import { CSSProperties } from "react"
 import { getLocale, getTranslations } from "next-intl/server"
-import Link from "next/link"
-import "styles/bibliotek.css"
+import "styles/landing.css"
+import "styles/alle-dropp.css"
 
-// Alle dropp: /dropp, de åpne og kommende droppene fra alle bøndene (docs/sidekart.md). Samme liste og samme kort
-// som på forsiden (#dropp). Søkemotorene får siden som CollectionPage med droppene som ItemList.
+// ALLE DROPP: /dropp, fra design/runde13/anbefalt/alle-dropp.html. Klassene er de samme som i skissen.
+// Hva et dropp er, Martes animerte plugger (#plugg), slik virker et dropp, og droppene fra alle bøndene (#droppene):
+// de åpne først, så de som kommer. Samme kort som på forsiden. Søkemotorene får siden som CollectionPage med droppene som ItemList.
 
 const tekster = async () => {
   const t = await getTranslations("dropp.liste")
@@ -23,37 +25,71 @@ export async function generateMetadata(): Promise<Metadata> {
   return sidedata({ ...(await tekster()), sti: "/dropp", bilde: null })
 }
 
+const STEG = ["en", "to", "tre"] as const
+
 export default async function AlleDropp() {
-  const [dropp, { tittel, beskrivelse }, t, felles, sprak] = await Promise.all([
+  const [hentet, { tittel, beskrivelse }, t, sprak] = await Promise.all([
     hentDroppliste(),
     tekster(),
-    getTranslations("forside.dropp"),
-    getTranslations("felles.hode"),
+    getTranslations("dropp.liste"),
     getLocale(),
   ])
+  const dropp = apneForst(hentet)
+  const apent = dropp.some((ett) => ett.status === "apent")
 
   return (
     <>
-      <Hode />
-      <main className="bredde alle-dropp">
-        <Brodsmuler
-          ledd={[
-            { navn: NETTSTED, sti: "/" },
-            { navn: felles("dropp"), sti: "/dropp" },
-          ]}
-        />
-        <h1>{t("tittel")}</h1>
-        <p className="under">{t("tekst")}</p>
-        <Droppliste dropp={dropp} />
-        <div className="varsle">
-          <p>
-            {t("varsle")}{" "}
-            <Link className="lenke" href="/#nyhetsbrev">
-              {t("meldPa")}
-            </Link>
-          </p>
-        </div>
-      </main>
+      <Hode aktiv="dropp" />
+      <div className="landing">
+        <main className="alledropp">
+          <section className="sidetopp" aria-labelledby="alledropp-tittel">
+            <div className="bredde">
+              <h1 id="alledropp-tittel">{t("topp.tittel")}</h1>
+              <p>{t("topp.tekst")}</p>
+              <a className="knapp" href="#droppene">
+                {apent ? t("topp.seApne") : t("topp.seKommende")}
+              </a>
+            </div>
+          </section>
+
+          <Pluggene />
+
+          <section className="kapittel" aria-labelledby="alledropp-slik">
+            <div className="bredde">
+              <header className="kapittelhode" data-vis="">
+                <h2 id="alledropp-slik">{t("slik.tittel")}</h2>
+              </header>
+              <ol className="steg">
+                {STEG.map((steg, i) => (
+                  <li key={steg} data-vis="" style={{ "--i": i } as CSSProperties}>
+                    <b>{t(`slik.${steg}.tittel`)}</b>
+                    {t(`slik.${steg}.tekst`)}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+
+          <section className="kapittel k-dropp" id="droppene" aria-labelledby="alledropp-droppene">
+            <div className="bredde">
+              <header className="kapittelhode" data-vis="">
+                {dropp.length > 0 && (
+                  <p className="kmerke">
+                    {apent ? (
+                      <span className="status s-na">{t("droppene.apent")}</span>
+                    ) : (
+                      <span className="status s-forst">{t("droppene.kommer")}</span>
+                    )}
+                  </p>
+                )}
+                <h2 id="alledropp-droppene">{apent ? t("droppene.tittelApne") : t("droppene.tittelKommer")}</h2>
+                {dropp.length > 0 && <p>{t("droppene.tekst")}</p>}
+              </header>
+              <Droppliste dropp={dropp} />
+            </div>
+          </section>
+        </main>
+      </div>
       <Bunn />
       <Inntoning />
       <StrukturertData
