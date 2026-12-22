@@ -1,0 +1,30 @@
+{
+  "lenke": {
+    "omKurset": "Om kurset",
+    "seTidene": "Se tiderne"
+  },
+  "kurs": {
+    "meta": "{tittel}, kursus hos {merke}",
+    "beskrivelse": "{tittel} er et kursus hos {merke} i {sted}. Se datoerne, prisen og ledige pladser, og tilmeld dig.",
+    "over": "Kursus hos {merke}",
+    "holdesAv": "Holdes af",
+    "datoer": "Datoerne",
+    "ingenDatoer": "Der er ikke flere datoer.",
+    "leggIKalenderen": "Føj til kalenderen",
+    "del": "Del",
+    "tilbake": "Til siden for {merke}"
+  },
+  "selvplukk": {
+    "over": "Selvpluk",
+    "tittel": "Selvpluk hos {merke}",
+    "beskrivelse": "Dagene og tiderne for selvpluk hos {merke} i {sted}.",
+    "under": "Pluk dine egne blomster direkte fra marken. Her er dagene og tiderne i sæsonen.",
+    "apningstider": "Åbningstider i haven",
+    "apningstiderUnder": "Haven er også åben for besøg på disse tider.",
+    "leggIKalenderen": "Føj til kalenderen"
+  },
+  "admin": {
+    "adresse": "Adresse",
+    "seSiden": "Se siden"
+  }
+}

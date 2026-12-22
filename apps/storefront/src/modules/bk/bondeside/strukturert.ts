@@ -3,6 +3,7 @@ import { Besokssted, Hendelse, Tilbud } from "@lib/bk/bondeside-typer"
 import type { Omtaler } from "@lib/bk/vurdering"
 import { absolutt, NETTSTED } from "@lib/bk/nettsted"
 import { getBaseURL } from "@lib/util/env"
+import { hendelseside } from "@modules/bk/hendelse/adresser"
 import { nesteGang } from "./agenda"
 import { trygg } from "./lenker"
 import { Sidedata } from "./sidedata"
@@ -17,7 +18,7 @@ const UKEDAG = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturda
 const OFFSET = new Intl.DateTimeFormat("en", { timeZone: "Europe/Oslo", timeZoneName: "longOffset" })
 
 // «2027-03-13T11:00:00+01:00»: klokkeslettet i norsk tid, med forskjellen fra UTC den dagen (sommertid eller ikke).
-const tidspunkt = (dato: string, klokke: string) => {
+export const tidspunkt = (dato: string, klokke: string) => {
   const sone = OFFSET.formatToParts(new Date(`${dato}T${klokke}:00Z`)).find((d) => d.type === "timeZoneName")?.value
   const forskjell = sone?.replace("GMT", "") || "+00:00"
   return `${dato}T${klokke}:00${forskjell}`
@@ -131,10 +132,13 @@ export const lagStrukturert = (p: {
           return []
         }
         const pris = h.pris ? /\d+/.exec(h.pris.replace(/\s/g, ""))?.[0] ?? "0" : null
+        // Kurset og selvplukken har egne sider. Der står hele hendelsen.
+        const egen = hendelseside(bonde.handle, h)
         return [
           {
             "@type": "Event",
             name: h.tittel,
+            url: egen ? absolutt(egen) : undefined,
             description: h.tekst ?? undefined,
             startDate: h.fra ? tidspunkt(dato, h.fra) : dato,
             endDate: h.til ? tidspunkt(dato, h.til) : undefined,
@@ -148,7 +152,12 @@ export const lagStrukturert = (p: {
             organizer: { "@id": id },
             image: h.bilde ? absolutt(h.bilde) : undefined,
             offers: pris
-              ? { "@type": "Offer", price: pris, priceCurrency: valuta, url: trygg(h.lenke) ?? `${url}#skjer` }
+              ? {
+                  "@type": "Offer",
+                  price: pris,
+                  priceCurrency: valuta,
+                  url: trygg(h.lenke) ?? (egen ? absolutt(egen) : `${url}#skjer`),
+                }
               : undefined,
           },
         ]

@@ -1,0 +1,30 @@
+{
+  "lenke": {
+    "omKurset": "About the course",
+    "seTidene": "See the times"
+  },
+  "kurs": {
+    "meta": "{tittel}, a course with {merke}",
+    "beskrivelse": "{tittel} is a course with {merke} in {sted}. See the dates, price and places left, and sign up.",
+    "over": "Course with {merke}",
+    "holdesAv": "Held by",
+    "datoer": "Dates",
+    "ingenDatoer": "There are no more dates.",
+    "leggIKalenderen": "Add to calendar",
+    "del": "Share",
+    "tilbake": "To {merke}'s page"
+  },
+  "selvplukk": {
+    "over": "Pick your own",
+    "tittel": "Pick your own at {merke}",
+    "beskrivelse": "The days and times for pick-your-own at {merke} in {sted}.",
+    "under": "Pick your own flowers straight from the field. Here are the days and times this season.",
+    "apningstider": "Garden opening hours",
+    "apningstiderUnder": "The garden is also open for visits at these times.",
+    "leggIKalenderen": "Add to calendar"
+  },
+  "admin": {
+    "adresse": "Address",
+    "seSiden": "See the page"
+  }
+}

@@ -265,7 +265,7 @@ export async function lesHendelser(container: MedusaContainer, bonde_id: string,
   const { data } = await query.graph({
     entity: "hendelse",
     fields: [
-      "id", "type", "tittel", "tekst", "dato", "fra", "til", "gjentas", "gjentas_til", "sted", "sted_tekst", "pris",
+      "id", "type", "tittel", "handle", "tekst", "dato", "fra", "til", "gjentas", "gjentas_til", "sted", "sted_tekst", "pris",
       "plasser", "pamelding", "lenke", "bilde", "bilde_fokus",
     ],
     filters: alle ? { bonde_id } : { bonde_id, dato: { $lte: omEttAar } },

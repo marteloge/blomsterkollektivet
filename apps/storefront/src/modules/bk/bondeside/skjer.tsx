@@ -15,6 +15,7 @@ const VIS_FORST = 5
 export default function Skjer({ punkter, kalender }: { punkter: Agendapunkt[]; kalender: string }) {
   const t = useTranslations("bonde.skjer")
   const ti = useTranslations("innebygd")
+  const th = useTranslations("hendelse.lenke")
   const [gruppe, settGruppe] = useState<Agendagruppe | "alle">("alle")
   const [alle, settAlle] = useState(false)
   const grupper = (["dropp", "kurs", "besok"] as const).filter((g) => punkter.some((p) => p.gruppe === g))
@@ -93,7 +94,7 @@ export default function Skjer({ punkter, kalender }: { punkter: Agendapunkt[]; k
                 <span className={`merke m-${neste.gruppe}`}>{neste.merke}</span>
                 <span className="omdager">{neste.omDager}</span>
               </p>
-              <h3>{neste.tittel}</h3>
+              <h3>{neste.side ? <a href={neste.side}>{neste.tittel}</a> : neste.tittel}</h3>
               {neste.tekst && <p className="nestetekst">{neste.tekst}</p>}
               <dl>
                 {neste.fakta.map((f) => (
@@ -103,9 +104,14 @@ export default function Skjer({ punkter, kalender }: { punkter: Agendapunkt[]; k
                   </Fragment>
                 ))}
               </dl>
-              {neste.pamelding && (
+              {(neste.pamelding || neste.side) && (
                 <div className="knapper">
-                  <MeldPaKnapp punkt={{ ...neste, pamelding: neste.pamelding }} klasse="knapp" />
+                  {neste.pamelding && <MeldPaKnapp punkt={{ ...neste, pamelding: neste.pamelding }} klasse="knapp" />}
+                  {neste.side && (
+                    <a className="knapp kontur" href={neste.side}>
+                      {th(neste.type === "kurs" ? "omKurset" : "seTidene")}
+                    </a>
+                  )}
                 </div>
               )}
               {neste.gjor && (
@@ -140,7 +146,7 @@ export default function Skjer({ punkter, kalender }: { punkter: Agendapunkt[]; k
                   </div>
                   <div className="hva">
                     <span className={`merke m-${p.gruppe}`}>{p.merke}</span>
-                    <h4>{p.tittel}</h4>
+                    <h4>{p.side ? <a href={p.side}>{p.tittel}</a> : p.tittel}</h4>
                     <p>{p.meta}</p>
                   </div>
                   {p.pamelding && (

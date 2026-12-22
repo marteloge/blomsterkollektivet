@@ -1,6 +1,6 @@
 # Sidekart og adresser
 
-Forslag 2026-12-20. Delvis bygget 2026-12-21: bondens side på `/bonde/<bonde>`, listen `/bonde`, admin på `/admin`, `/dropp` med alle droppene, `/for-bonder`, og alle de nye sidene i tabellen under. Droppet ligger fortsatt på `/dropp/<dropp>`.
+Forslag 2026-12-20. Delvis bygget 2026-12-21: bondens side på `/bonde/<bonde>`, listen `/bonde`, admin på `/admin`, `/dropp` med alle droppene, `/for-bonder`, og alle de nye sidene i tabellen under. Droppet ligger under bonden, på `/bonde/<bonde>/dropp/<dropp>`, fra 2026-12-22.
 
 Marte vil at bøndene skal markedsføre droppene sine selv, og at hver bonde skal ha en åpen side med blomstene hun dyrker, droppene, hendelsene og hvem hun er. Lenken bonden deler, er derfor bondens egen side, ikke forsiden. Skissen er [`../design/blaatrykk/bonde.html`](../design/blaatrykk/bonde.html), se [design.md](design.md), «Bondens side».
 
@@ -25,12 +25,13 @@ Slik de er bygget 2026-12-21, sjekket i `apps/storefront/src/app`, `robots.ts`, 
 | Bondens kalender | `/bonde/<bonde>/kalender.ics` | Droppene, kursene og dagene i hagen som en kalender man kan abonnere på. Samme liste som «Det som skjer» | Ikke stengt. Er en fil, ikke en side | Bygget |
 | Påmelding | `/bonde/<bonde>/pamelding/<hendelse>?dato=…` | Påmeldingen til et kurs eller en dag på egen side. Virker uten JavaScript, og widgetene åpner den | `noindex, follow` | Bygget |
 | Påmeldingen hennes | `/pamelding/<nøkkel>` | Lenken i e-postene: hva hun er påmeldt, og «Meld av» | `noindex`, og sender ikke adressen videre (`no-referrer`) | Bygget |
-| **Et dropp** | `/dropp/<dropp>` | Pakker, sorter og brettet | Ja, i sidekartet | Bygget. Skal flytte til `/bonde/<bonde>/dropp/<dropp>`, ikke gjort |
-| **Snarvei til et dropp** | `/d/<dropp>` | Ingen side, bare videresending. Det er denne Del-knappen og QR-koden skal bruke | Nei, de følger videresendingen | Bygget som 307 til `/dropp/<dropp>`. Blir 301 når droppet flytter |
-| Kassen | `/dropp/<dropp>/kasse` | Adresse, frakt og betaling for brettet i droppet. Se [kasse.md](kasse.md). Flytter med droppet | `noindex` | Bygget |
+| **Et dropp** | `/bonde/<bonde>/dropp/<dropp>` | Pakker, sorter og brettet. Før droppet åpner: «Planlegg brettet» (se [slipp.md](slipp.md)). `?brett=<nøkkel>` fra e-posten henter fram brettet hun lagret. Står en annen bonde i adressen, sendes kunden til riktig (308) | Ja, i sidekartet. Kanonisk adresse og delingsbilde her | Bygget, flyttet 2026-12-22. Den gamle `/dropp/<dropp>` sendes hit (301), ukjent dropp gir 404 |
+| **Snarvei til et dropp** | `/d/<dropp>` | Ingen side, bare videresending. Det er denne Del-knappen og QR-koden skal bruke | Nei, de følger videresendingen | Bygget: 301 rett til `/bonde/<bonde>/dropp/<dropp>` (`app/d/[handle]/route.ts`), ukjent dropp gir 404 |
+| Kassen | `/bonde/<bonde>/dropp/<dropp>/kasse` | Adresse, frakt og betaling for brettet i droppet. Se [kasse.md](kasse.md) | `noindex` | Bygget, flyttet med droppet 2026-12-22. `/dropp/<dropp>/kasse` sendes hit (301) |
+| Slett et planlagt brett | `/bonde/<bonde>/dropp/<dropp>/brett/<nøkkel>/slett` | Lenken nederst i e-posten om et planlagt brett. Knappen «Slett brettet», så lenkeskannere ikke sletter. Se [slipp.md](slipp.md) | `noindex`, `no-referrer` | Bygget 2026-12-22 |
 | Kvitteringen | `/bestilling/<ordre>?nokkel=<nøkkel>` | Bestillingen etter betalingen og fra e-posten. Hører til kunden, ikke droppet, så den flytter ikke | `noindex` | Bygget |
-| Kurs (2027) | `/bonde/<bonde>/kurs/<kurs>` | Ett kurs med dato, pris og påmelding. Får snarvei på samme måte | Ja | Ikke bygget. Kursene står i dag på bondens side, med påmeldingen over |
-| Selvplukk (2027) | `/bonde/<bonde>/selvplukk` | Tidene i sesongen | Ja | Ikke bygget |
+| Kurs | `/bonde/<bonde>/kurs/<kurs>` | Ett kurs med alle datoene som er igjen, pris, ledige plasser, hvor og hvem, i bondens farger. Påmelding, følg, del og `kalender.ics` for kurset. `<kurs>` lages av tittelen og endres aldri. Bare typen `kurs` har egen side. Se [kurs-og-selvplukk.md](kurs-og-selvplukk.md) | Ja. Passert eller slettet: 404 | Bygget |
+| Selvplukk | `/bonde/<bonde>/selvplukk` | Selvplukkdagene hun har lagt inn, med datoene og påmelding, og åpningstidene i hagen. Se [kurs-og-selvplukk.md](kurs-og-selvplukk.md) | Ja. Uten selvplukkdager: 404 | Bygget |
 | Plantebiblioteket | `/blomst`, `/blomst/<slekt>`, `/blomst/<slekt>/<sort>` | Sorten lenker til bøndene som dyrker den | Ja, i sidekartet. Søk og filter i adressen: `noindex, follow` | Bygget |
 | Om oss | `/om-oss` | | Ja, i sidekartet | Bygget |
 | Forespørsel | `/foresporsel` | Kunden beskriver hva hun ønsker og velger opptil fem bønder som får det. Se [design.md](design.md), «Forespørsel» | Ja, i sidekartet (trinn 1) | Bygget |
@@ -56,9 +57,9 @@ Slik de er bygget 2026-12-21, sjekket i `apps/storefront/src/app`, `robots.ts`, 
 | | `/admin/innebygd` | Koden til widgetene | | Bygget |
 | | `/admin/api`, `/admin/ki`, `/admin/koble-til` | API-nøklene og loggen, «Koble til KI», og godkjenningen når Claude eller ChatGPT ber om tilgang. Se [api-og-mcp.md](api-og-mcp.md) | | Bygget |
 
-Videresendinger som er bygget (`apps/storefront/next.config.js`): `/bonder` og `/bonder/<bonde>` til `/bonde` og `/bonde/<bonde>` (301), `/bakrommet/...`, `/bonde/profil`, `/bonde/sorter` og `/bonde/dropp/...` til `/admin/...` (301, og 308 for bildeopplastingen, som sendes med `POST`), og `/d/<dropp>` til `/dropp/<dropp>` (307).
+Videresendinger som er bygget (`apps/storefront/next.config.js`): `/bonder` og `/bonder/<bonde>` til `/bonde` og `/bonde/<bonde>` (301), `/bakrommet/...`, `/bonde/profil`, `/bonde/sorter` og `/bonde/dropp/...` til `/admin/...` (301, og 308 for bildeopplastingen, som sendes med `POST`). Snarveien `/d/<dropp>` og den gamle `/dropp/<dropp>` og `/dropp/<dropp>/kasse` sendes til droppets fulle adresse (301) av rutene `app/d/[handle]/route.ts` og `app/(butikk)/dropp/[handle]/route.ts`, for de må slå opp bonden til droppet. Spørringen følger med.
 
-Planen videre: `/d/<dropp>` og `/dropp/<dropp>` til `/bonde/<bonde>/dropp/<dropp>` (301). Den gamle `/dropp/<dropp>` er ikke delt ennå, men det koster lite og fanger lenker fra testingen.
+Den gamle `/dropp/<dropp>` var ikke delt, men videresendingen koster lite og fanger lenker fra testingen.
 
 Hvor lange lenkene blir:
 
@@ -154,7 +155,7 @@ Bygget 2026-12-21: de strukturerte dataene på bondens side (`ProfilePage`, `Loc
 
 1. Bondens sider flyttes til `/admin`: rutene, menyen (som heter «Admin»), lenkene i e-postvarslene, vakten som sender til innlogging, og `robots.txt`. Gjort 2026-12-21.
 2. Bondens side flyttes til `/bonde/<bonde>`, med videresending fra `/bonder/<bonde>`. Ny side `/bonde` med alle bøndene. Gjort 2026-12-21.
-3. Ikke gjort. Droppet flyttes til `/bonde/<bonde>/dropp/<dropp>`. `/d/<dropp>` og den gamle `/dropp/<dropp>` sender videre dit. `/dropp` er allerede listen over alle dropp (bygget 2026-12-21). `droppadresse()` får bonden med, og alle som bruker den, følger med. Del-knappen og QR-koden bruker snarveien.
+3. Gjort 2026-12-22. Droppet ligger på `/bonde/<bonde>/dropp/<dropp>`, med kassen under. `/d/<dropp>` og den gamle `/dropp/<dropp>` sender videre dit (301). `/dropp` er listen over alle dropp. `droppadresse(bonde, dropp)` har bonden med, og lenkene i butikken og i e-postene følger med. Strukturerte data på droppet: `Product` per sort med `Offer` og `BreadcrumbList`. Del-knappen og QR-koden på droppsiden er ikke bygget.
 4. Delingsbilde og Del-boks for bonde og dropp. Del-boksen med lenke og QR-kode er bygget på bondens side. Delingsbildene er bygget 2026-12-21.
 5. Strukturerte data, sidekart, `llms.txt` og `robots.txt` etter tabellene over. Gjort for bondens side, se over.
 6. Bondens side bygges etter skissen: toppbilde, høydepunkter, bildene med album, det som vokser her, sesongen, spørsmål og svar, følg. Gjort 2026-12-21. Kurs og selvplukk har ikke egne sider.

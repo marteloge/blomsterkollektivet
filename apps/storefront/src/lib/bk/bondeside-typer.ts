@@ -127,6 +127,8 @@ export type Hendelse = {
   id: string
   type: (typeof HENDELSESTYPER)[number]
   tittel: string
+  // Adressen til kurset (/bonde/<bonde>/kurs/<handle>). Lages av tittelen og endres aldri.
+  handle: string
   tekst: string | null
   dato: string
   fra: string | null

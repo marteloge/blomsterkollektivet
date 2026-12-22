@@ -2,6 +2,7 @@ import { MedusaError } from "@medusajs/framework/utils"
 import { createStep, createWorkflow, StepResponse, transform, when, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
 import { emitEventStep } from "@medusajs/medusa/core-flows"
 import { osloDato } from "../../lib/folging"
+import { tilHandle } from "../../lib/handle"
 import { feil } from "../../lib/tekster"
 import { BONDE_MODULE } from "../../modules/bonde"
 import type BondeService from "../../modules/bonde/service"
@@ -73,7 +74,16 @@ const opprettHendelseStep = createStep(
     }
     const hendelse = inn as Hendelsefelt
     kontroller(hendelse)
-    const ny = await bonder.createHendelses({ bonde_id, ...ryddet(hendelse) })
+    // Adressen er tittelen. Finnes den alt hos bonden, får den et tall etter: «kransekurs-2».
+    const tatt = new Set(
+      (await bonder.listHendelses({ bonde_id }, { select: ["handle"], take: MAKS })).map((h) => h.handle)
+    )
+    const grunn = tilHandle(hendelse.tittel) || "hendelse"
+    let handle = grunn
+    for (let n = 2; tatt.has(handle); n++) {
+      handle = `${grunn}-${n}`
+    }
+    const ny = await bonder.createHendelses({ bonde_id, handle, ...ryddet(hendelse) })
     return new StepResponse(ny.id, ny.id)
   },
   async (id, { container }) => {

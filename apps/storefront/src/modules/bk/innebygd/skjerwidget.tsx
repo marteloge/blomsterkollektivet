@@ -3,6 +3,7 @@ import { bondeadresse } from "@lib/bk/nettsted"
 import { lagAgenda } from "@modules/bk/bondeside/agenda"
 import { iOslo } from "@modules/bk/bondeside/tid"
 import { getTranslations } from "next-intl/server"
+import { hendelseside } from "@modules/bk/hendelse/adresser"
 import { kalenderadresse, pameldingsadresse } from "./adresser"
 
 // DET SOM SKJER på bondens egen nettside: kurs, åpen hage, marked og droppene, med «Legg i kalenderen».
@@ -20,6 +21,8 @@ export default async function Skjerwidget({ bonde }: { bonde: BondesideOffentlig
     na,
   })
   const pamelding = new Set(bonde.hendelser.filter((h) => h.pamelding === "her").map((h) => h.id))
+  // Kurset og selvplukken har egne sider. Tittelen lenker dit.
+  const sider = new Map(bonde.hendelser.map((h) => [h.id, hendelseside(bonde.handle, h)]))
   const vises = agenda.slice(0, VIS)
 
   return (
@@ -38,6 +41,7 @@ export default async function Skjerwidget({ bonde }: { bonde: BondesideOffentlig
             const gjor = pamelding.has(p.id)
               ? { tekst: t("meldPa"), href: pameldingsadresse(bonde.handle, p.id, p.dato) }
               : p.gjor
+            const side = sider.get(p.id)
             return (
               <li key={p.id}>
                 <p className="ib-dato">
@@ -46,7 +50,15 @@ export default async function Skjerwidget({ bonde }: { bonde: BondesideOffentlig
                 </p>
                 <div className="ib-hva">
                   <span className={`ib-type m-${p.gruppe}`}>{p.merke}</span>
-                  <h3>{p.tittel}</h3>
+                  <h3>
+                    {side ? (
+                      <a href={side} target="_blank" rel="noopener">
+                        {p.tittel}
+                      </a>
+                    ) : (
+                      p.tittel
+                    )}
+                  </h3>
                   <p>
                     {p.maned} · {p.meta}
                   </p>
