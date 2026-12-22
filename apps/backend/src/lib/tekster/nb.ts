@@ -666,6 +666,16 @@ export const nb = {
   "epost.planlagtBrett.slett": "Slett brettet",
   "epost.planlagtBrett.plugger": "{antall, plural, one {# plugg} other {# plugger}}",
   "epost.planlagtBrett.pakker": "{antall, plural, one {# pakke} other {# pakker}}",
+  // Medbønder og fordelingsnøkkel (src/workflows/dropp/fordeling.ts)
+  "feil.fordeling.ikkeHovedbonde": "Bare bonden som eier droppet, kan endre medbøndene og fordelingen.",
+  "feil.fordeling.fantIkkeBonden": "Fant ingen godkjent bonde med adressen {bonde}.",
+  "feil.fordeling.segSelv": "Du eier droppet, og kan ikke være medbonde i det.",
+  "feil.fordeling.ikkeMedbonde": "{bonde} må være medbonde i droppet for å ha plugger i en sort.",
+  "feil.fordeling.ikkeSort": "Fant ikke sorten i droppet. Bare sorter har fordeling, ikke pakker.",
+  "feil.fordeling.dobbel": "{bonde} står to ganger på {sort}.",
+  "feil.fordeling.overLager":
+    "Medbøndene har {antall, plural, one {# plugg} other {# plugger}} av {sort}, men droppet har bare {lager}.",
+  "skjema.fordeling.antall": "Antallet plugger må være et helt tall, 0 eller mer.",
 }
 
 export type Nokkel = keyof typeof nb

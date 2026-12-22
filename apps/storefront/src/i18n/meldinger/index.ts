@@ -38,6 +38,8 @@ export const NAVNEROM = [
   "priser",
   // Brettet man planlegger og lagrer før et dropp åpner (modules/bk/dropp)
   "brettplan",
+  // Medbønder og fordelingen av salget i et dropp (/admin/dropp/<dropp>/fordeling)
+  "fordeling",
 ] as const
 export type Navnerom = (typeof NAVNEROM)[number]
 

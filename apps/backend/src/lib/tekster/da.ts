@@ -657,4 +657,13 @@ export const da: Tekster = {
   "epost.planlagtBrett.slett": "Slet bakken",
   "epost.planlagtBrett.plugger": "{antall, plural, one {# plug} other {# plugs}}",
   "epost.planlagtBrett.pakker": "{antall, plural, one {# pakke} other {# pakker}}",
+  "feil.fordeling.ikkeHovedbonde": "Kun avleren, der ejer droppet, kan ændre medavlerne og fordelingen.",
+  "feil.fordeling.fantIkkeBonden": "Kunne ikke finde en godkendt avler med adressen {bonde}.",
+  "feil.fordeling.segSelv": "Du ejer droppet og kan ikke være medavler i det.",
+  "feil.fordeling.ikkeMedbonde": "{bonde} skal være medavler i droppet for at have plugs i en sort.",
+  "feil.fordeling.ikkeSort": "Kunne ikke finde sorten i droppet. Kun sorter har en fordeling, ikke pakker.",
+  "feil.fordeling.dobbel": "{bonde} står to gange på {sort}.",
+  "feil.fordeling.overLager":
+    "Medavlerne har {antall, plural, one {# plug} other {# plugs}} af {sort}, men droppet har kun {lager}.",
+  "skjema.fordeling.antall": "Antallet plugs skal være et helt tal, 0 eller mere.",
 }

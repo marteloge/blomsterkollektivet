@@ -25,5 +25,8 @@ Samme ord overalt. Norsk er fasit. Svensk, dansk og engelsk er oversatt av KI og
 | forespørsel | förfrågan | forespørgsel | request | Det kunden sender til opptil fem bønder (/foresporsel) |
 | anledning | tillfälle | anledning | occasion | Bryllup, fest, begravelse … i forespørselen |
 | sprøyting, uten sprøyting | besprutning, utan besprutning | sprøjtning, uden sprøjtning | spraying, unsprayed | |
+| medbonde, medbønder | medodlare | medavler, medavlere | co-grower | En bonde som selger plugger i en annens dropp (/admin/dropp/<dropp>/fordeling) |
+| hovedbonde | huvudodlare | hovedavler | lead grower | Bonden som eier droppet og får pengene |
+| fordeling (av salget) | fördelning | fordeling | split | Salget av en sort delt etter pluggene hver bonde har |
 
 Tone: kort og vennlig, som på norsk. Du-form på svensk og dansk. Ikke oversett navn på bønder, sorter (`'Black Knight'`), latinske navn eller stedsnavn.

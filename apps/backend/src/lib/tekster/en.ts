@@ -658,4 +658,13 @@ export const en: Tekster = {
   "epost.planlagtBrett.slett": "Delete the tray",
   "epost.planlagtBrett.plugger": "{antall, plural, one {# plug} other {# plugs}}",
   "epost.planlagtBrett.pakker": "{antall, plural, one {# pack} other {# packs}}",
+  "feil.fordeling.ikkeHovedbonde": "Only the grower who owns the drop can change the co-growers and the split.",
+  "feil.fordeling.fantIkkeBonden": "Couldn't find an approved grower with the address {bonde}.",
+  "feil.fordeling.segSelv": "You own the drop, and can't be a co-grower in it.",
+  "feil.fordeling.ikkeMedbonde": "{bonde} must be a co-grower in the drop to have plugs in a variety.",
+  "feil.fordeling.ikkeSort": "Couldn't find the variety in the drop. Only varieties have a split, not bundles.",
+  "feil.fordeling.dobbel": "{bonde} is listed twice for {sort}.",
+  "feil.fordeling.overLager":
+    "The co-growers have {antall, plural, one {# plug} other {# plugs}} of {sort}, but the drop only has {lager}.",
+  "skjema.fordeling.antall": "The number of plugs must be a whole number, 0 or more.",
 }

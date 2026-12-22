@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "tittel": "Fordeling: {dropp}"
+  },
+  "tilbake": "Alle droppene",
+  "tittel": "Fordeling",
+  "lenke": "Fordeling",
+  "ingressHovedbonde": "Selger du plugger sammen med andre bønder, legger du dem til som medbønder og skriver hvor mange plugger hver har av sortene. Salget av hver sort deles i samme forhold. Pengene kommer til deg, og rapporten under er grunnlaget når dere gjør opp.",
+  "ingressMedbonde": "Du er medbonde i {dropp} fra {merke}. Salget av hver sort deles etter hvor mange plugger hver har. {merke} får pengene og gjør opp med deg etter rapporten.",
+  "medbonder": {
+    "tittel": "Medbønder",
+    "under": "Bønder som selger plugger i droppet sammen med deg. Bare godkjente bønder kan velges.",
+    "ingen": "Ingen medbønder. Hele salget er ditt.",
+    "velg": "Legg til en medbonde",
+    "ingenValgt": "Velg en bonde",
+    "leggTil": "Legg til",
+    "taBort": "Ta bort {merke}",
+    "taBortHjelp": "Tar du bort en medbonde, går pluggene hennes ut av fordelingen når du lagrer."
+  },
+  "nokkel": {
+    "tittel": "Plugger per bonde",
+    "under": "Hvor mange plugger hver medbonde har av sorten. Du har resten. «I droppet» er pluggene på lageret og dem som alt er pakket.",
+    "sort": "Sort",
+    "iDroppet": "I droppet",
+    "deg": "{merke} (deg)",
+    "feltFor": "Plugger av {sort} fra {merke}",
+    "forMange": "For mange",
+    "lagre": "Lagre fordelingen",
+    "lagret": "Fordelingen er lagret.",
+    "gikkIkke": "Det gikk ikke. Prøv en gang til."
+  },
+  "rapport": {
+    "tittel": "Salget delt",
+    "under": "Det kundene betalte for hver sort, med mva og etter rabatt, uten frakt. {ordre, plural, =0 {Ingen bestillinger ennå.} one {# bestilling er med.} other {# bestillinger er med.}}",
+    "refundert": "{antall, plural, one {# refundert bestilling er holdt utenfor.} other {# refunderte bestillinger er holdt utenfor.}}",
+    "sort": "Sort",
+    "iDroppet": "I droppet",
+    "solgt": "Solgt",
+    "omsetning": "Salg",
+    "plugger": "{antall, plural, one {# plugg} other {# plugger}}",
+    "sum": "Sum",
+    "perBonde": "Per bonde",
+    "bonde": "Bonde",
+    "belop": "Andel av salget",
+    "plattform": "Til Blomsterkollektivet ({prosent} %)",
+    "hovedbonde": "Får pengene",
+    "frakt": "Frakten kundene betalte, {belop}, er ikke delt. Den følger den som sender.",
+    "ufordelt": "{belop} kunne ikke knyttes til en sort i droppet, og er ikke delt.",
+    "gebyr": "Betalingsgebyret er ikke med ennå."
+  },
+  "oversikt": {
+    "tittel": "Dropp du er medbonde i",
+    "fra": "Fra {merke}"
+  }
+}

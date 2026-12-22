@@ -19,6 +19,8 @@ import { planlagtBrettSkjema } from "../workflows/brett/planlagt-brett"
 import { behandlingSkjema as droppbehandlingSkjema } from "../workflows/dropp/droppsoknad"
 import { droppstatusSkjema } from "../workflows/dropp/sett-droppstatus"
 import { droppendringSkjema, droppsoknadSkjema, lagreUtkastSkjema } from "../workflows/dropp/skjema"
+// Medbønder og fordelingsnøkkel i et dropp
+import { fordelingSkjema } from "../workflows/dropp/fordeling"
 import { bildeSkjema } from "../lib/bilder"
 import { varselSkjema } from "../workflows/folging/skjema"
 // Nivåene (bolk 3)
@@ -152,6 +154,12 @@ export default defineMiddlewares({
       method: ["POST"],
       matcher: "/store/bonde/dropp/:handle",
       middlewares: [validateAndTransformBody(droppendringSkjema)],
+    },
+    // Medbønder og fordelingsnøkkel i et dropp (src/workflows/dropp/fordeling.ts)
+    {
+      method: ["POST"],
+      matcher: "/store/bonde/dropp/:handle/fordeling",
+      middlewares: [validateAndTransformBody(fordelingSkjema)],
     },
     {
       method: ["POST"],

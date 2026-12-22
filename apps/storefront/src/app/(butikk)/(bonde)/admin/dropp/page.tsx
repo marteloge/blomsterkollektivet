@@ -1,6 +1,7 @@
 import { hentSoknader } from "@lib/bk/api"
 import { hentFolgertall } from "@lib/bk/folging"
 import { settDroppstatus } from "@lib/bk/bonde"
+import { hentMedbondeDropp } from "@lib/bk/fordeling"
 import { krevBonde } from "@modules/bk/bonde/vakt"
 import { utsnitt } from "@modules/bk/felles/bondemerke"
 import { Skjema } from "@modules/bk/konto/skjema"
@@ -19,6 +20,8 @@ export default async function Bondeside() {
   const bonde = await krevBonde("/admin/dropp")
   const [t, format] = await Promise.all([getTranslations("admin"), getFormatter()])
   const tb = await getTranslations("ordre.bonde")
+  // Medbønder og fordeling: droppene til andre der hun er medbonde, og lenken til fordelingen.
+  const [tf, medbondeDropp] = await Promise.all([getTranslations("fordeling"), hentMedbondeDropp()])
   // Tallene om følgerne er en ekstra: går de ikke å hente, vises oversikten uten dem.
   const [soknaderAlle, folgertall] = await Promise.all([hentSoknader(), hentFolgertall().catch(() => null)])
   const soknader = (soknaderAlle ?? []).filter((soknad) => soknad.status !== "lagt_ut")
@@ -94,6 +97,10 @@ export default async function Bondeside() {
                     {tb("bestillinger")}
                   </Link>
                 )}
+                {/* Medbønder og fordeling av salget */}
+                <Link className="bonde-tekstknapp" href={`/admin/dropp/${dropp.handle}/fordeling`}>
+                  {tf("lenke")}
+                </Link>
                 {/* Endre et dropp som er lagt ut (DroppEtterpaa) */}
                 {(dropp.status === "planlagt" || dropp.status === "kommer" || dropp.status === "apent") && (
                   <Link className="bonde-tekstknapp" href={`/admin/dropp/${dropp.handle}`}>
@@ -117,6 +124,31 @@ export default async function Bondeside() {
           ))}
         </ul>
       </section>
+
+      {/* Medbønder og fordeling: droppene til andre der hun er medbonde. Hun ser rapporten, og kan ikke endre. */}
+      {medbondeDropp.length > 0 && (
+        <section>
+          <h2>{tf("oversikt.tittel")}</h2>
+          <ul className="bonde-rader">
+            {medbondeDropp.map((dropp) => (
+              <li key={dropp.handle} className="bonde-rad">
+                <div className="bonde-radtekst">
+                  <h3>{dropp.navn}</h3>
+                  {dropp.hovedbonde && <p>{tf("oversikt.fra", { merke: dropp.hovedbonde.merke })}</p>}
+                </div>
+                <span className="bonde-lapp" data-status={dropp.status}>
+                  {t(`droppstatus.${dropp.status}`)}
+                </span>
+                <div className="bonde-radknapper">
+                  <Link className="bonde-tekstknapp" href={`/admin/dropp/${dropp.handle}/fordeling`}>
+                    {tf("lenke")}
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section>
         <h2>{t("droppene.soknaderOgUtkast")}</h2>

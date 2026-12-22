@@ -1,0 +1,26 @@
+/* FORDELINGEN (/admin/dropp/<dropp>/fordeling). Bygger på bestillingene (ordre.css): tabellene er som plukklisten.
+   Klassene har prefikset fordeling-. */
+
+.fordeling-side section { margin-top: 34px; }
+.fordeling-skjema { display: grid; gap: 18px; justify-items: start; }
+.fordeling-skjema section { width: 100%; }
+.fordeling-hjelp { margin-top: 10px; }
+
+.fordeling-medbonder { display: grid; gap: 8px; margin-bottom: 14px; }
+.fordeling-medbonder li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 12px 18px; border-radius: 16px; background: var(--kort); font-size: 16px; }
+.fordeling-velg { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.fordeling-velg .konto-felt { min-width: 240px; }
+.fordeling-velg select { width: 100%; padding: 13px 20px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font: 400 16px/1.4 var(--sans); color: var(--blekk); }
+
+/* Tabellene kan bli brede med flere medbønder. Da ruller de for seg selv. */
+.fordeling-rull { max-width: 100%; overflow-x: auto; }
+.fordeling-tabell table { max-width: none; width: auto; min-width: min(560px, 100%); }
+.fordeling-tabell tfoot > * > * { border-top: 1.5px solid var(--linje); font-weight: 700; }
+.fordeling-tabell td { white-space: nowrap; }
+.fordeling-del { display: block; font-size: 13.5px; font-weight: 400; color: var(--dus); }
+.fordeling-tall { width: 84px; padding: 8px 12px; border: 1px solid var(--linje); border-radius: 12px; background: var(--bunn); font: 400 16px/1.3 var(--sans); color: var(--blekk); text-align: right; }
+.fordeling-for-mange { color: #B3402E; font-weight: 700; white-space: normal !important; }
+
+@media print {
+  .fordeling-skjema { display: none !important; }
+}
