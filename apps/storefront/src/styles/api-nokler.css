@@ -1,0 +1,64 @@
+/* API-NØKLENE (/admin/api). Bygger på konto.css og bonde.css. Klassene har prefikset apin-. */
+
+.bonde-side.apin { max-width: 860px; }
+.apin .knapp.kontur { background: none; color: var(--knapp); }
+.apin .knapp.kontur:hover { background: var(--knapp); color: var(--bunn); }
+.apin h3 { font: 700 15px/1.3 var(--sans); color: var(--blekk); }
+.apin-liten { font-size: 14px; color: var(--dus); }
+.konto section .apin-liten { margin-top: 6px; }
+.apin-feil, .apin-ok { margin-top: 20px; padding: 12px 18px; border-radius: 16px; font-weight: 600; }
+.apin-feil { background: color-mix(in srgb, #B3402E 12%, var(--bunn)); color: #8C2F20; }
+.apin-ok { background: var(--kort); }
+.apin-rad { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 12px; }
+
+/* LÅSEN uten Premium: et fylt kort øverst, med veien til abonnementet. */
+.konto section.apin-las { margin-top: 32px; padding: 28px 30px; border: 0; border-radius: 26px; background: var(--tittelfarge); color: var(--bunn); }
+.apin-las h2 { margin-top: 12px; font-size: clamp(26px, 3.2vw, 36px); color: var(--bunn); }
+.konto section.apin-las p { margin-top: 10px; max-width: 600px; color: var(--bunn); }
+.apin-las .knapp { margin-top: 18px; border-color: var(--bunn); background: var(--bunn); color: var(--tittelfarge); }
+.apin-las .knapp:hover { background: none; color: var(--bunn); }
+.apin-merke { display: inline-block; padding: 4px 11px; border-radius: 999px; background: var(--bunn); color: var(--tittelfarge); font: 700 12px/1.2 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+
+/* HENDELSER SOM VENTER på at hun bekrefter e-posten til følgerne. */
+.konto section.apin-venter { padding: 24px 26px; border: 2px solid var(--tittelfarge); border-radius: 22px; }
+.apin-venter ul { display: grid; gap: 8px; margin-top: 14px; }
+.apin-venter li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 16px; border-radius: 16px; background: var(--kort); }
+
+/* SKJEMAET for en ny nøkkel. */
+.apin-skjema { display: grid; gap: 22px; margin-top: 16px; }
+.apin-skjema > .knapp { justify-self: start; }
+.apin-navn span { display: block; font-weight: 700; }
+.apin-felt { width: 100%; max-width: 420px; margin-top: 6px; padding: 13px 18px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--kort); color: var(--blekk); font: 16px var(--sans); }
+.apin-felt:focus { outline: none; border-color: var(--blekk); }
+.apin-tilganger, .apin-ordre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; border: 0; }
+.apin-tilganger legend, .apin-ordre legend { grid-column: 1 / -1; margin-bottom: 10px; padding: 0; font-weight: 700; }
+.apin-gruppe { display: grid; gap: 8px; align-content: start; padding: 16px 18px; border-radius: 18px; background: var(--kort); }
+.apin-valg { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; cursor: pointer; }
+.apin-valg input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--tittelfarge); }
+.apin-valg code, .apin-hode code, .apin-lapper li { font: 600 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.apin-ordre { grid-template-columns: 1fr; gap: 8px; padding: 18px 20px; border: 1.5px dashed var(--linje); border-radius: 18px; }
+.konto section .apin-ordre p { margin: 0 0 6px; font-size: 15px; }
+
+/* NØKKELEN, vist én gang. */
+.apin-vis { margin-top: 16px; padding: 22px 24px; border-radius: 22px; background: var(--kort); }
+.apin-kode { display: block; margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: var(--bunn); font: 600 15px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; user-select: all; }
+
+/* NØKLENE */
+.apin-liste { display: grid; gap: 10px; margin-top: 14px; }
+.apin-liste > li { padding: 16px 20px; border-radius: 18px; background: var(--kort); }
+.apin-liste > li[data-tilbakekalt="true"] { background: none; border: 1.5px dashed var(--linje); color: var(--dus); }
+.apin-hode { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.apin-lapper { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.apin-lapper li { padding: 3px 10px; border-radius: 999px; background: var(--bunn); }
+
+/* LOGGEN */
+.apin-logg { display: grid; margin-top: 12px; }
+.apin-logg li { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--linje); font-size: 15px; }
+.apin-logg time { color: var(--dus); font-size: 14px; }
+.apin-flere { margin-top: 14px; }
+
+@media (max-width: 640px) {
+  .apin-tilganger { grid-template-columns: 1fr; }
+  .apin-logg li { grid-template-columns: 1fr; }
+  .konto section.apin-las, .konto section.apin-venter { padding: 22px 20px; }
+}
