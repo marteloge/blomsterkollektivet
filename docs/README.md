@@ -587,3 +587,12 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - Kontovinduet og «Fortsett på brettet ditt» er bevist lokalt. `bk-1` har ingen dropp.
   - **Det som ligger ute, er `main` ved `14825fd`.** Betalingsarbeidet (#6) kom inn i `main` etterpå og er ikke lagt ut, se over.
   - **Blomstermarked er tegnet, ikke bygget** (fra Marte i natt, etter Instagram-kontoen til Fjola): marked med flere bønder, arrangør, søknad og invitasjon, QR-betaling på standen og runden man planlegger. Se [blomstermarked.md](blomstermarked.md) og `design/runde13/blomstermarked/`.
+
+### 2026-12-23
+
+- **Marte:** «"Angrerett" - kan en angre en forhåndsbestilling? hva om en handler spesifikt for det folk bestiller?» Og: «2. riktig. må fikse det» (foretaket for Blomsterkollektivet), «3. ja, stemmer det» (bare næringsdrivende bønder i kassen), «4. se hvordan syverud gård, garden living og andre skriver. De tar også forhåndsbestilling på noen varer som barrot og georginer feks.»
+  - Lest salgsbetingelsene til Syverud Gaard, Garden Living og Spanne Plantesalg, angrerettloven § 22 på Lovdata og et høringsnotat fra Barne- og familiedepartementet. Svaret står i [vilkar.md](vilkar.md#angrerett-og-forhåndsbestilling-slik-gjør-andre-2026-12-23).
+  - **Svar:** angreretten gjelder i utgangspunktet også før varen er sendt, og at bonden handler inn til kunden tar den ikke bort (bare varer laget etter kundens spesifikasjoner, § 22 e). Innkjøpet er grunnen til at forskudd er lov. Pluggene er unntatt fordi de er levende planter (§ 22 b), og alle tre butikkene skriver det samme om planter, løk og knoller.
+  - **Valg:** vilkårene på nettstedet står som de er. De er allerede mildere enn de andres, med gratis avbestilling fram til fristen.
+  - **Anbefaling, ikke bygget:** trekk beløpet når fristen går ut, ikke når kunden bestiller. Syverud og Spanne trekker først når varen sendes.
+  - Punkt 1 og 2 i vilkar.md er merket som bekreftet av Marte.
