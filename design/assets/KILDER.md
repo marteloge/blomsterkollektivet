@@ -159,3 +159,5 @@ Fra 2026-12-18 ligger kopier av noen av bildene i butikkfronten, `apps/storefron
 | `bibliotek/scabiosa-atropurpurea/` | `blaatrykk/hoder` og `scoop/*-stilker.webp` | Danzigers bilder. Rettigheten er ikke klarert, og de står som «uavklart» i plantebiblioteket |
 | `dropp/scoop/topp.webp` | `scoop/topp-rosa.webp` | Laget med KI. Merket «Bildet er laget med KI» på droppsiden |
 | `folk/marte.jpg` | `folk/marte.jpg` | Portrettet av Marte |
+
+`scoop/hoder-13/` (2026-12-23): ett blomsterhode for hver av de 13 sortene i det første droppet, skåret ut av `scoop/<sort>-stilker.webp` med `tools/blomsterhode.py`. Underkanten følger blomsten i stedet for en rundet ellipse. Kildene er Danzigers produktbilder, så rettighetene er de samme som for dem. Mascarpone, Popsicle, Punch og Sweetness er under 200 px, fordi hodene er små i kildebildet.
