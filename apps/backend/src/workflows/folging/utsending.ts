@@ -1,6 +1,7 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
+import { lesMedbonderI } from "../../lib/dropp"
 import { betalteEposter, nyNokkel, osloDato, sisteDato } from "../../lib/folging"
 import { BONDE_MODULE } from "../../modules/bonde"
 import type BondeService from "../../modules/bonde/service"
@@ -16,6 +17,8 @@ import { folgingene, type Grunn } from "./felles"
 // abonnent som lytter. Selve sendingen gjøres av jobben (src/workflows/folging/send.ts).
 // - dropp_apnet: de som følger bonden med «dropp» på, en av sortene i droppet, eller slekten til en av sortene.
 // - frist_snart: de som følger bonden med «frist» på. (Når kassen finnes, skal de som har bestilt, tas bort.)
+// «Bonden» i et dropp er hovedbonden og medbøndene (src/modules/dropp/models/medbonde.ts): følgerne til alle får
+// e-posten (Marte 2026-12-23).
 // - ny_hendelse: de som følger bonden med «hendelser» på.
 // Den som er med flere ganger, får én mottakerrad med alle grunnene. Sperrede, stoppede og de med pause får en rad
 // som «hoppet_over», så det kan ses hvorfor de ikke fikk noe.
@@ -60,13 +63,20 @@ async function finnLyttere(container: MedusaContainer, { type, kilde_id }: Utsen
 
   const { data } = await query.graph({
     entity: "dropp",
-    fields: ["id", "status", "frist_at", "bonde.id", "varer.plantesort.id", "varer.plantesort.art.slekt.id"],
+    fields: [
+      "id", "status", "frist_at", "bonde.id", "medbonder.bonde_id",
+      "varer.plantesort.id", "varer.plantesort.art.slekt.id",
+    ],
     filters: { id: kilde_id },
   })
   const dropp = data[0]
   if (!dropp?.bonde || dropp.status !== "apent") {
     return null
   }
+  // Hovedbonden først: den som følger både hovedbonden og en medbonde, får e-posten fra hovedbonden.
+  const bondene = [dropp.bonde.id, ...(await lesMedbonderI(container, dropp.medbonder)).map((b) => b.id)]
+  const folgereAvBondene = async (valg: string) =>
+    (await Promise.all(bondene.map((bonde_id) => bondefolgere(bonde_id, valg)))).flat()
   if (type === "frist_snart") {
     const frist = dropp.frist_at ? new Date(dropp.frist_at).getTime() : 0
     if (!frist || frist <= Date.now() || frist - Date.now() > DAGER_FOR_FRIST * DOGN) {
@@ -74,7 +84,7 @@ async function finnLyttere(container: MedusaContainer, { type, kilde_id }: Utsen
     }
     return {
       bonde_id: dropp.bonde.id,
-      folginger: (await bondefolgere(dropp.bonde.id, "frist")).map(somGrunn),
+      folginger: (await folgereAvBondene("frist")).map(somGrunn),
       // Den som har betalt for en bestilling i droppet, trenger ikke påminnelsen.
       bestilt: await betalteEposter(container, dropp.id),
     }
@@ -83,7 +93,7 @@ async function finnLyttere(container: MedusaContainer, { type, kilde_id }: Utsen
   const sortIder = [...new Set(sorter.map((s) => s.id))]
   const slektIder = [...new Set(sorter.flatMap((s) => (s.art?.slekt?.id ? [s.art.slekt.id] : [])))]
   const [bonde, sort, slekt] = await Promise.all([
-    bondefolgere(dropp.bonde.id, "dropp"),
+    folgereAvBondene("dropp"),
     sortIder.length
       ? tjeneste.listFolgings({ mal_type: "sort", mal_id: sortIder, avsluttet_at: null }, { take: null })
       : [],
@@ -152,7 +162,9 @@ export async function lagUtsending(container: MedusaContainer, inn: Utsendingsin
           abonnent_id: a.id,
           grunn: { folginger: grunner },
           folging_id: grunner[0].id,
-          bonde_id: treff.bonde_id,
+          // Bonden e-posten er fra: den hun følger (hovedbonden eller en medbonde), ellers bonden som eier kilden.
+          // Grensen på én e-post om dagen per bonde regnes av denne (src/workflows/folging/send.ts).
+          bonde_id: (grunner[0].mal_type === "bonde" && grunner[0].mal_id) || treff.bonde_id,
           status: stopp ? ("hoppet_over" as const) : ("venter" as const),
           merknad: stopp,
           planlagt_at: na,

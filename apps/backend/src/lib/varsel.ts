@@ -323,24 +323,36 @@ const droppfakta = (sprak: string, dropp: Droppdata) => [
   { navn: tekst(sprak, "epost.folg.fakta.frakt"), verdi: tekst(sprak, "epost.folg.kroner", { belop: dropp.frakt }) },
 ]
 
+// Bøndene i droppet med ord, hovedbonden først: «Blom i vase og Blomster i Byen». Uten medbønder er det merket alene.
+const merkene = (sprak: string, bonde: Bondedata, medbonder: Bondedata[]) =>
+  new Intl.ListFormat(locale(sprak), { type: "conjunction" }).format([bonde, ...medbonder].map((b) => b.merke))
+type Bondene = { bonde: Bondedata; medbonder: Bondedata[] }
+
 // Droppet åpnet. Følger hun bonden, er e-posten om bonden. Følger hun bare en plante i droppet, sier den hvilken.
+// Har droppet medbønder, står alle bøndene. Lenken går til droppet under hovedbonden.
 export function droppApnetDel(
   sprak: string,
-  { dropp, bonde, plante }: { dropp: Droppdata; bonde: Bondedata; plante: string | null },
+  { dropp, bonde, medbonder, plante }: Bondene & { dropp: Droppdata; plante: string | null },
   butikk: string
 ): { emne: string; del: Del } {
   const lenke = { href: `${butikk}${droppsti(bonde.handle, dropp.handle)}`, tekst: tekst(sprak, "epost.folg.seDroppet") }
+  const merke = merkene(sprak, bonde, medbonder)
+  // Antallet bønder styrer verbet på engelsk («has» og «have»).
+  const bonder = medbonder.length + 1
   if (plante) {
     return {
-      emne: tekst(sprak, "epost.folg.plante.emne", { plante, dropp: dropp.navn, merke: bonde.merke }),
+      emne: tekst(sprak, "epost.folg.plante.emne", { plante, dropp: dropp.navn, merke }),
       del: {
         overlinje: tekst(sprak, "epost.folg.plante.folger", { plante }),
         tittel: tekst(sprak, "epost.folg.plante.tittel", { plante }),
         avsnitt: [
-          tekst(sprak, "epost.folg.plante.tekst", { merke: bonde.merke, dropp: dropp.navn, antall: dropp.antall_sorter }),
+          tekst(sprak, "epost.folg.plante.tekst", { merke, bonder, dropp: dropp.navn, antall: dropp.antall_sorter }),
         ],
         fakta: [
-          { navn: tekst(sprak, "epost.folg.fakta.bonde"), verdi: [bonde.merke, bonde.sted].filter(Boolean).join(", ") },
+          {
+            navn: tekst(sprak, "epost.folg.fakta.bonde"),
+            verdi: medbonder.length ? merke : [bonde.merke, bonde.sted].filter(Boolean).join(", "),
+          },
           ...droppfakta(sprak, dropp).slice(0, dropp.frist_at ? 2 : 1),
         ],
         lenke,
@@ -349,13 +361,15 @@ export function droppApnetDel(
     }
   }
   return {
-    emne: tekst(sprak, "epost.folg.apnet.emne", { dropp: dropp.navn, merke: bonde.merke }),
+    emne: tekst(sprak, "epost.folg.apnet.emne", { dropp: dropp.navn, merke }),
     del: {
-      overlinje: `${bonde.merke} · ${[bonde.navn, bonde.sted].filter(Boolean).join(", ")}`,
+      // Med medbønder står bare merkene: navnet og stedet hører til én bonde.
+      overlinje: medbonder.length ? merke : `${bonde.merke} · ${[bonde.navn, bonde.sted].filter(Boolean).join(", ")}`,
       tittel: tekst(sprak, "epost.folg.apnet.tittel", { dropp: dropp.navn }),
       avsnitt: [
         tekst(sprak, dropp.frist_at ? "epost.folg.apnet.tekst" : "epost.folg.apnet.tekstUtenFrist", {
-          navn: bonde.merke,
+          navn: merke,
+          bonder,
           dropp: dropp.navn,
         }),
         ...(dropp.ingress ? [dropp.ingress] : []),
@@ -369,16 +383,19 @@ export function droppApnetDel(
 
 export function fristSnartDel(
   sprak: string,
-  { dropp, bonde, dager }: { dropp: Droppdata; bonde: Bondedata; dager: number },
+  { dropp, bonde, medbonder, dager }: Bondene & { dropp: Droppdata; dager: number },
   butikk: string
 ): { emne: string; del: Del } {
   const dato = dropp.frist_at ? datoMedOrd(sprak, dropp.frist_at) : ""
+  const merke = merkene(sprak, bonde, medbonder)
   return {
-    emne: tekst(sprak, "epost.folg.frist.emne", { antall: dager, dropp: dropp.navn, merke: bonde.merke }),
+    emne: tekst(sprak, "epost.folg.frist.emne", { antall: dager, dropp: dropp.navn, merke }),
     del: {
       overlinje: tekst(sprak, "epost.folg.frist.merke", { antall: dager, dato }),
       tittel: tekst(sprak, "epost.folg.frist.tittel", { dropp: dropp.navn }),
-      avsnitt: [tekst(sprak, "epost.folg.frist.tekst", { dato, dropp: dropp.navn, navn: bonde.merke })],
+      avsnitt: [
+        tekst(sprak, "epost.folg.frist.tekst", { dato, dropp: dropp.navn, navn: merke, bonder: medbonder.length + 1 }),
+      ],
       fakta: [],
       lenke: { href: `${butikk}${droppsti(bonde.handle, dropp.handle)}`, tekst: tekst(sprak, "epost.folg.seDroppet") },
       merknad: tekst(sprak, "epost.folg.frist.bestilt"),

@@ -40,9 +40,9 @@ const deler = (sprak: string) => [
   velkommenDel(sprak, { mal_type: "bonde", navn: bonde.merke, personnavn: "Marte", sted: "Stavanger", sti: "/bonde/b" }, ["dropp", "frist"], BUTIKK),
   velkommenDel(sprak, { mal_type: "slekt", navn: "Skabiosa", personnavn: null, sted: null, sti: "/blomst/skabiosa" }, [], BUTIKK),
   velkommenDel(sprak, { mal_type: "nyhetsbrev", navn: "", personnavn: null, sted: null, sti: "/" }, [], BUTIKK),
-  droppApnetDel(sprak, { dropp, bonde, plante: null }, BUTIKK),
-  droppApnetDel(sprak, { dropp, bonde, plante: "Skabiosa" }, BUTIKK),
-  fristSnartDel(sprak, { dropp, bonde, dager: 3 }, BUTIKK),
+  droppApnetDel(sprak, { dropp, bonde, medbonder: [], plante: null }, BUTIKK),
+  droppApnetDel(sprak, { dropp, bonde, medbonder: [], plante: "Skabiosa" }, BUTIKK),
+  fristSnartDel(sprak, { dropp, bonde, medbonder: [], dager: 3 }, BUTIKK),
   nyHendelseDel(sprak, { hendelse, bonde }, BUTIKK),
 ]
 
@@ -78,9 +78,31 @@ describe("e-postene om det hun følger", () => {
   }
 
   it("skriver fristen og antall dager på mottakerens språk", () => {
-    expect(fristSnartDel("nb", { dropp, bonde, dager: 1 }, BUTIKK).emne).toBe("1 dag igjen: Scoop fra Blomster <i> Byen")
-    expect(fristSnartDel("en", { dropp, bonde, dager: 3 }, BUTIKK).del.overlinje).toBe(
+    expect(fristSnartDel("nb", { dropp, bonde, medbonder: [], dager: 1 }, BUTIKK).emne).toBe(
+      "1 dag igjen: Scoop fra Blomster <i> Byen"
+    )
+    expect(fristSnartDel("en", { dropp, bonde, medbonder: [], dager: 3 }, BUTIKK).del.overlinje).toBe(
       "3 days left. The deadline is 31 January."
+    )
+  })
+
+  // Et dropp to bønder har sammen: e-posten nevner begge, hovedbonden først, og lenken går til hovedbondens adresse.
+  it("nevner alle bøndene når droppet har medbønder", () => {
+    const hoved = { merke: "Blom i vase", navn: "Fjola", sted: "Jæren", handle: "blom-i-vase" }
+    const med = [{ merke: "Blomster i Byen", navn: "Marte", sted: "Stavanger", handle: "blomster-i-byen" }]
+    const apnet = droppApnetDel("nb", { dropp, bonde: hoved, medbonder: med, plante: null }, BUTIKK)
+    expect(apnet.emne).toBe("Scoop er åpent hos Blom i vase og Blomster i Byen")
+    expect(apnet.del.overlinje).toBe("Blom i vase og Blomster i Byen")
+    expect(apnet.del.avsnitt[0]).toBe("Blom i vase og Blomster i Byen har åpnet Scoop. Bestill før fristen.")
+    expect(apnet.del.lenke.href).toBe(`${BUTIKK}/bonde/blom-i-vase/dropp/scoop`)
+    expect(droppApnetDel("en", { dropp, bonde: hoved, medbonder: med, plante: null }, BUTIKK).del.avsnitt[0]).toBe(
+      "Blom i vase and Blomster i Byen have opened Scoop. Order before the deadline."
+    )
+    expect(droppApnetDel("en", { dropp, bonde: hoved, medbonder: [], plante: null }, BUTIKK).del.avsnitt[0]).toBe(
+      "Blom i vase has opened Scoop. Order before the deadline."
+    )
+    expect(fristSnartDel("nb", { dropp, bonde: hoved, medbonder: med, dager: 2 }, BUTIKK).emne).toBe(
+      "2 dager igjen: Scoop fra Blom i vase og Blomster i Byen"
     )
   })
 })

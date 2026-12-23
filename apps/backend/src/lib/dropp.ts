@@ -232,6 +232,21 @@ export async function lesDroppliste(container: MedusaContainer, utvalg: Record<s
     }))
 }
 
+// Medbøndene i ett dropp slik e-postene til følgerne trenger dem: id-en, og hvem og hvor. Bare godkjente bønder,
+// etter merket.
+export async function lesMedbonderI(container: MedusaContainer, medbonder: ({ bonde_id: string } | null)[]) {
+  const ider = medbonder.flatMap((m) => (m ? [m.bonde_id] : []))
+  if (!ider.length) {
+    return []
+  }
+  const { data } = await container
+    .resolve(ContainerRegistrationKeys.QUERY)
+    .graph({ entity: "bonde", fields: ["id", "handle", "merke", "navn", "sted"], filters: { id: ider, status: "godkjent" } })
+  return data
+    .map((b) => ({ id: b.id, handle: b.handle, merke: b.merke, navn: b.navn, sted: b.sted }))
+    .sort((a, b) => a.merke.localeCompare(b.merke, "nb"))
+}
+
 // Adressene til droppene en bonde er medbonde i. Bondens side viser dem sammen med bondens egne.
 export async function lesMedbondeDropp(container: MedusaContainer, bonde_id: string) {
   const { data } = await container

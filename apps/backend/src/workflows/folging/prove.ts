@@ -104,12 +104,12 @@ const sendProveStep = createStep("send-prove", async ({ bruker_id, type, sprak }
   const bondemal = { mal_type: "bonde", navn: bonde.merke, personnavn: bonde.navn, sted: bonde.sted, sti: `/bonde/${bonde.handle}` }
   const lagd = {
     velkommen: () => [velkommenDel(sprak, bondemal, ["dropp", "frist", "hendelser"], butikk)],
-    dropp_apnet: () => [droppApnetDel(sprak, { dropp, bonde, plante: null }, butikk)],
-    dropp_apnet_plante: () => [droppApnetDel(sprak, { dropp, bonde, plante: "Skabiosa" }, butikk)],
-    frist_snart: () => [fristSnartDel(sprak, { dropp, bonde, dager: 3 }, butikk)],
+    dropp_apnet: () => [droppApnetDel(sprak, { dropp, bonde, medbonder: [], plante: null }, butikk)],
+    dropp_apnet_plante: () => [droppApnetDel(sprak, { dropp, bonde, medbonder: [], plante: "Skabiosa" }, butikk)],
+    frist_snart: () => [fristSnartDel(sprak, { dropp, bonde, medbonder: [], dager: 3 }, butikk)],
     ny_hendelse: () => [nyHendelseDel(sprak, { hendelse, bonde }, butikk)],
     samlet: () => [
-      droppApnetDel(sprak, { dropp, bonde, plante: null }, butikk),
+      droppApnetDel(sprak, { dropp, bonde, medbonder: [], plante: null }, butikk),
       nyHendelseDel(sprak, { hendelse, bonde }, butikk),
     ],
   }[type]()
