@@ -1,6 +1,7 @@
 import type { Kasse } from "@lib/bk/kasse-typer"
 import { droppadresse } from "@lib/bk/nettsted"
 import type { Dropp } from "@lib/bk/typer"
+import { KasseRabattkode } from "@modules/bk/dropp/rabattkode"
 import { kr, stor } from "@modules/bk/felles/format"
 import { merkene } from "@modules/bk/felles/bondemerke"
 import { useFormatter, useTranslations } from "next-intl"
@@ -21,7 +22,9 @@ export default function Kassebrett({ kasse, dropp }: { kasse: Kasse; dropp: Drop
   // Rutene fylles opp til hele rader, så brettet ser ut som et brett.
   const tomme = (6 - (hoder.length % 6)) % 6
   const varer = klar ? sum.varer : brett.sum
-  const rabatt = klar ? sum.rabatt : brett.rabatt.belop
+  // Mengderabatten og rabattkoden hver for seg. Begge er Medusas beløp på linjene, de samme før og etter adressen.
+  const rabatt = brett.rabatt.belop
+  const kode = brett.rabattkode
   const frakt = klar ? sum.frakt : brett.frakt
   const total = klar ? sum.total : brett.a_betale
   const hva = [
@@ -82,6 +85,16 @@ export default function Kassebrett({ kasse, dropp }: { kasse: Kasse; dropp: Drop
             <dd>−{kr(rabatt)}</dd>
           </div>
         )}
+        {kode && kode.belop > 0 && (
+          <div className="spart">
+            <dt>
+              <em className="pst">{td("antall.minusProsent", { prosent: kode.prosent })}</em>{" "}
+              {td("sluttsalg.kode.linje", { kode: kode.kode })}
+              <small>{td("sluttsalg.kode.under")}</small>
+            </dt>
+            <dd>−{kr(kode.belop)}</dd>
+          </div>
+        )}
         <div>
           <dt>{t("brett.frakt")}</dt>
           <dd>{kr(frakt)}</dd>
@@ -93,7 +106,10 @@ export default function Kassebrett({ kasse, dropp }: { kasse: Kasse; dropp: Drop
           <dd>{kr(total)}</dd>
         </div>
       </dl>
-      {klar && <span className="kasse-mva">{t("brett.mva", { belop: kr(sum.mva) })}</span>}
+      {/* Merverdiavgiften står bare når selgeren er registrert i Merverdiavgiftsregisteret. */}
+      {klar && kasse.selger?.mva_registrert && <span className="kasse-mva">{t("brett.mva", { belop: kr(sum.mva) })}</span>}
+      {/* Rabattkoden, bare i sluttsalget. Samme felt som i brettet på droppsiden. */}
+      <KasseRabattkode dropp={kasse.dropp.handle} brett={brett} />
       <Link className="lenke kasse-endre" href={droppadresse(kasse.selger?.handle, kasse.dropp.handle)}>
         {t("brett.endre")}
       </Link>

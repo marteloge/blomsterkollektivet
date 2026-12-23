@@ -20,6 +20,8 @@ const LENKER = [
   { href: "/admin/sorter", navn: "sorter", under: "/admin/sorter" },
   { href: "/admin/siden", navn: "siden", under: "/admin/siden" },
   { href: "/admin/pameldinger", navn: "pameldinger", under: "/admin/pameldinger" },
+  // Utbetaling: kontoen hos Stripe, saldoen og utbetalingene.
+  { href: "/admin/utbetaling", navn: "utbetaling", under: "/admin/utbetaling" },
   // Innboksen: samtalene med kundene, også forespørslene. Tallet er de uleste.
   { href: "/admin/innboks", navn: "innboks", under: "/admin/innboks" },
   // Vurderingene (bolk 5): omtalene og tilbakemeldingene fra kundene.

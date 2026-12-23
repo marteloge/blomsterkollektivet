@@ -78,6 +78,9 @@ const droppnavn = (t: Oversetter, format: Formaterer, dropp: SelgesI) =>
 // Status for ett dropp som en egen setning, slik den står i listen over dropp på siden.
 const droppstatus = (t: Oversetter, format: Formaterer, dropp: SelgesI) => {
   if (dropp.status === "apent") {
+    if (dropp.fase === "sluttsalg" && dropp.stenger_at) {
+      return t("faq.status.sluttsalg", { dato: dato(format, dropp.stenger_at) })
+    }
     return dropp.frist_at
       ? t("faq.status.apentFrist", { dato: dato(format, dropp.frist_at) })
       : t("faq.status.apent")

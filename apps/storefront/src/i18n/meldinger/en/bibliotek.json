@@ -160,6 +160,7 @@
     "droppFra": "{dropp} from {bonde}",
     "status": {
       "apentFrist": "The drop is open now, and the order deadline is {dato}.",
+      "sluttsalg": "The order deadline has passed, but what is left is on sale until {dato}.",
       "apent": "The drop is open now.",
       "apner": "The drop opens {dato}.",
       "ikkeApnet": "The drop has not opened yet."

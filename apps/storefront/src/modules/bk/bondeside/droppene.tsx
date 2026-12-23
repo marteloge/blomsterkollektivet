@@ -26,6 +26,7 @@ export default function Droppene({
   dropp: Droppkort[]
 }) {
   const t = useTranslations("bonde.dropp")
+  const ts = useTranslations("dropp.sluttsalg")
   const format = useFormatter()
   const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long" })
   const apne = dropp.filter((d) => d.status === "apent")
@@ -64,7 +65,11 @@ export default function Droppene({
                       </button>
                     ))}
                     <span className="merkelapp">
-                      {d.frist_at ? t("igjen", { dager: dagerTil(d.frist_at) }) : t("apent")}
+                      {d.fase === "sluttsalg" && d.stenger_at
+                        ? ts("liste", { dager: dagerTil(d.stenger_at) })
+                        : d.frist_at
+                          ? t("igjen", { dager: dagerTil(d.frist_at) })
+                          : t("apent")}
                     </span>
                   </div>
                   <div className="kortinfo">
@@ -89,11 +94,18 @@ export default function Droppene({
                       ))}
                     </ul>
                     <div className="nar">
-                      {d.frist_at && (
+                      {d.fase === "sluttsalg" && d.stenger_at ? (
                         <span>
-                          <i>{t("bestillInnen")}</i>
-                          <b>{dato(d.frist_at)}</b>
+                          <i>{ts.rich("til", { merke: (del) => del })}</i>
+                          <b>{dato(d.stenger_at)}</b>
                         </span>
+                      ) : (
+                        d.frist_at && (
+                          <span>
+                            <i>{t("bestillInnen")}</i>
+                            <b>{dato(d.frist_at)}</b>
+                          </span>
+                        )
                       )}
                       <span>
                         <i>{t("sendes")}</i>

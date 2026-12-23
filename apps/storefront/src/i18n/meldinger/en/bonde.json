@@ -178,6 +178,8 @@
       "annet": "Event"
     },
     "frist": "Last day to order {navn}",
+    "bestillingsfrist": "Order deadline for {navn}",
+    "sluttsalg": "Last day of the final sale for {navn}",
     "tilKl": "Until {tid}",
     "tilMidnatt": "Until midnight",
     "apner": "{navn} opens",
@@ -196,6 +198,7 @@
     "apent": "Open for orders",
     "gaTil": "Go to the drop",
     "igjen": "{dager, plural, =0 {Last day to order} one {# day left to order} other {# days left to order}}",
+    "sluttsalgTil": "Final sale until {dato}",
     "bestillInnen": "Order by",
     "sendes": "Ships",
     "kommer": "Coming",
@@ -288,7 +291,8 @@
     "sendes": {
       "sp": "When do the plugs from {navn} arrive?",
       "svar": "They ship {sendes}.",
-      "svarFrist": "They ship {sendes}. You can order until {frist}."
+      "svarFrist": "They ship {sendes}. You can order until {frist}.",
+      "svarSluttsalg": "They ship {sendes}. The order deadline has passed, but what is left is on sale until {stenger}."
     },
     "besok": {
       "sp": "When can I visit?",

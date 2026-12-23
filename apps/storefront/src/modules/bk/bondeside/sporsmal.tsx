@@ -25,9 +25,12 @@ export async function lagSporsmal(data: Sidedata, agenda: Agendapunkt[], steder:
     .filter((d) => d.status === "apent")
     .map((d) => ({
       sp: t("sendes.sp", { navn: d.navn }),
-      svar: d.frist_at
-        ? t("sendes.svarFrist", { sendes: d.sendes, frist: dato(d.frist_at) })
-        : t("sendes.svar", { sendes: d.sendes }),
+      svar:
+        d.fase === "sluttsalg" && d.stenger_at
+          ? t("sendes.svarSluttsalg", { sendes: d.sendes, stenger: dato(d.stenger_at) })
+          : d.frist_at
+            ? t("sendes.svarFrist", { sendes: d.sendes, frist: dato(d.frist_at) })
+            : t("sendes.svar", { sendes: d.sendes }),
     }))
   const besok = steder.length
     ? [

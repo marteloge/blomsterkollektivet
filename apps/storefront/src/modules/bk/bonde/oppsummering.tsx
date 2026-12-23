@@ -34,6 +34,12 @@ export default function Oppsummering({ utkast, sorter }: { utkast: Utkast; sorte
             ? format.dateTime(new Date(utkast.frist), { day: "numeric", month: "long" })
             : t("ikkeSatt")}
         </dd>
+        <dt>{t("stenger")}</dt>
+        <dd>
+          {utkast.stenger
+            ? format.dateTime(new Date(utkast.stenger), { day: "numeric", month: "long" })
+            : t("stengerPaFristen")}
+        </dd>
         <dt>{t("selgesI")}</dt>
         <dd>{t("enhet", { antall: utkast.enhet })}</dd>
         <dt>{t("frakt")}</dt>

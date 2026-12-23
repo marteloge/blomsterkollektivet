@@ -36,11 +36,18 @@ export type Selger = {
 
 export type Droppstatus = "planlagt" | "kommer" | "apent" | "pakkes" | "sendt"
 
+// Fasen i et åpent dropp (apps/backend/src/lib/fase.ts). ordinaer: før bestillingsfristen, kan avbestilles gratis.
+// sluttsalg: etter fristen og fram til droppet lukker for pakking (stenger_at). Det som er igjen selges, og
+// bestillingen er bindende. null: droppet tar ikke imot bestillinger.
+export type Fase = "ordinaer" | "sluttsalg"
+
 // GET /store/bonder/:handle: bondens side i butikken, med droppene som forsiden også viser.
 export type Bondeside = Bonde & Selger & { dropp: Droppkort[] }
 
 // GET /store/bonde/meg: bonden den innloggede kontoen hører til. Gateadressen ser bare hun og administrator.
 export type MinBonde = Bonde & Selger & {
+  // Foretaket er registrert i Merverdiavgiftsregisteret: merverdiavgiften står på kvitteringene.
+  mva_registrert: boolean
   adresse: string | null
   postnummer: string | null
   status: "soknad" | "godkjent" | "avvist"
@@ -50,6 +57,8 @@ export type MinBonde = Bonde & Selger & {
     status: Droppstatus
     apner_at: string | null
     frist_at: string | null
+    stenger_at: string | null
+    fase: Fase | null
     sendes: string
   }[]
 }
@@ -60,7 +69,11 @@ type Dropphode = {
   ingress: string
   status: Droppstatus
   apner_at: string | null
+  // Bestillingsfristen. Fram til den kan kunden avbestille gratis.
   frist_at: string | null
+  // «Lukker for pakking»: siste tidspunkt det går an å bestille. Null: droppet stenger på fristen.
+  stenger_at: string | null
+  fase: Fase | null
   sendes: string
   tagger: string[]
   levering: string[]
@@ -104,6 +117,9 @@ export type Dropppakke = {
 export type Dropp = Dropphode & {
   // Åpent, og fristen er ikke ute. Medusa avgjør det, og nekter bestillinger ellers.
   kan_bestilles: boolean
+  // Rabattkoden fra bondens lenke (?kode=), når den hører til droppet og ikke er stoppet. virker_fra er dagen etter
+  // bestillingsfristen. Om den gjelder for brettet, avgjør Medusa når den legges på.
+  rabattkode: { kode: string; prosent: number; hvem: "alle" | "kjopere"; virker_fra: string | null } | null
   enhet: number
   frakt: number
   toppbilde: { url: string; fokus: string | null; speilet: boolean; ki_generert: boolean } | null
@@ -116,9 +132,13 @@ export type Dropp = Dropphode & {
 export type Brett = {
   id: string
   dropp: string
+  fase: Fase | null
+  // I sluttsalget er bestillingen bindende med en gang, og kan ikke avbestilles.
+  bindende: boolean
   linjer: { vare_id: string; type: "sort" | "pakke"; antall: number; plugger: number; sum: number; a_betale: number }[]
   plugger: number
   pakker: number
+  // Mengderabatten. belop er bare rabattrinnets del av rabatten.
   rabatt: {
     // Pluggene som er med i rabatten.
     teller: number
@@ -126,6 +146,8 @@ export type Brett = {
     belop: number
     neste: { fra: number; prosent: number; mangler: number } | null
   }
+  // Bondens rabattkode i sluttsalget, når den gjelder, med beløpet den gir på brettet.
+  rabattkode: { kode: string; prosent: number; belop: number } | null
   sum: number
   // 0 kr når brettet er et tillegg til en bestilling kunden alt har i droppet.
   frakt: number
@@ -186,6 +208,8 @@ export type SelgesI = {
   status: Droppstatus
   sendes: string
   frist_at: string | null
+  stenger_at: string | null
+  fase: Fase | null
   apner_at: string | null
   bonde: { handle: string; merke: string } | null
   // Bøndene som selger sammen med hovedbonden i droppet.
@@ -309,7 +333,10 @@ export type Utkast = {
   navn: string
   ingress: string
   sendes: string
+  // Bestillingsfristen: «2027-02-28».
   frist: string | null
+  // «Lukker for pakking»: siste dag for sluttsalget. Mangler i utkast lagret før feltet fantes.
+  stenger?: string | null
   enhet: number
   frakt: number
   tagger: string[]
@@ -357,6 +384,10 @@ export type Droppendringsgrunnlag = {
   sendes: string
   frist: string | null
   frist_at: string | null
+  // «Lukker for pakking», som dag («2027-03-07») og tidspunkt. Null: droppet stenger på fristen.
+  stenger: string | null
+  stenger_at: string | null
+  fase: Fase | null
   enhet: number
   frakt: number
   tagger: string[]
@@ -386,8 +417,43 @@ export type Droppendring = {
   sendes?: string
   tagger?: string[]
   frist?: string
+  // null tar «Lukker for pakking» bort, så droppet stenger på fristen.
+  stenger?: string | null
   toppbilde?: { url: string; speilet: boolean } | null
   varer?: { art: string; sort: string; antall: number; pris?: number; med_i_rabatt?: boolean }[]
+}
+
+// GET /store/bonde/dropp/:handle/rabattkode: kortet «Sluttsalg og rabattkode». regnestykke er regnet av Medusa-regelen
+// i backend (prosentene ganges), for den billigste og den dyreste sorten i rabatten.
+export type Rabattkort = {
+  handle: string
+  bonde: string
+  status: Droppstatus
+  frist_at: string | null
+  stenger_at: string | null
+  fase: Fase | null
+  har_sluttsalg: boolean
+  virker_fra: string | null
+  rabattrinn: { fra: number; prosent: number }[]
+  har_sorter: boolean
+  regnestykke: {
+    prosent: number
+    priser: { pris: number; med_kode: number; trinn: { fra: number; prosent: number; pris: number }[]; under: number }[]
+  }
+  kode: { kode: string; prosent: number; hvem: "alle" | "kjopere"; laget_at: string; bestillinger: number } | null
+  sist_stoppet: { kode: string; prosent: number; hvem: "alle" | "kjopere"; stoppet_at: string; bestillinger: number } | null
+}
+
+// E-posten med rabattkoden (apps/backend/src/workflows/dropp/send-rabattkode.ts): hvor mange som får den i hver gruppe,
+// og når den ble sendt. folgere er null når koden bare gjelder dem som har bestilt.
+export type Kodeutsending = {
+  kode: string
+  hvem: "alle" | "kjopere"
+  kan_sendes: boolean
+  kjopere: number
+  folgere: number | null
+  sendt_kjopere: { at: string; antall: number } | null
+  sendt_folgere: { at: string; antall: number } | null
 }
 
 // Sorter bonden foreslår til plantebiblioteket. Administrator retter og godkjenner dem i Medusa-admin.

@@ -2,19 +2,21 @@
 
 import { endreDropp, settDroppstatus } from "@lib/bk/bonde"
 import { droppsnarvei } from "@lib/bk/nettsted"
-import { Droppendring, Droppendringsgrunnlag, Sortforslag, Valgbarart } from "@lib/bk/typer"
+import { Droppendring, Droppendringsgrunnlag, Rabattkort, Sortforslag, Valgbarart } from "@lib/bk/typer"
 import { useFormatter, useTranslations } from "next-intl"
 import { FormEvent, useState, useTransition } from "react"
 import Bekreft from "./bekreft"
 import { Kryss, Linje, Portrett, Sortnavn, Tall } from "./felter"
 import { Toppbilde } from "./oppsett"
+import Sluttsalgkort from "./sluttsalg"
 import Sortvelger, { Sortvalg } from "./sortvelger"
 
 // ENDRE ET DROPP SOM ER LAGT UT. Kundene kan ha bestilt, så mindre kan endres enn i oppsettet. Reglene holdes av
 // Medusa (src/workflows/dropp/endre-dropp.ts), og feltene her viser dem før hun prøver: prisen er låst når den står
 // fast, og antallet kan ikke settes under det som er bestilt. Bare det hun har endret, sendes.
 
-type Props = { start: Droppendringsgrunnlag; forslag: Sortforslag[]; arter: Valgbarart[] }
+// rabattkort: kortet «Sluttsalg og rabattkode», med de to fristene. Bestillingsfristen endres der, ikke under «Om droppet».
+type Props = { start: Droppendringsgrunnlag; forslag: Sortforslag[]; arter: Valgbarart[]; rabattkort: Rabattkort | null }
 
 type Ny = Sortvalg & { pris: number; antall: number; med_i_rabatt: boolean }
 
@@ -30,12 +32,11 @@ const skjemaFra = (dropp: Droppendringsgrunnlag) => ({
   ingress: dropp.ingress,
   sendes: dropp.sendes,
   tagger: dropp.tagger.join(", "),
-  frist: dropp.frist ?? "",
   toppbilde: dropp.toppbilde,
   sorter: Object.fromEntries(dropp.sorter.map((sort) => [sort.nokkel, { pris: sort.pris, antall: sort.antall }])),
 })
 
-export default function Droppendringsskjema({ start, forslag, arter }: Props) {
+export default function Droppendringsskjema({ start, forslag, arter, rabattkort }: Props) {
   const [dropp, settDropp] = useState(start)
   const [skjema, settSkjema] = useState(() => skjemaFra(start))
   const [nye, settNye] = useState<Ny[]>([])
@@ -55,7 +56,6 @@ export default function Droppendringsskjema({ start, forslag, arter }: Props) {
   if (skjema.ingress.trim() !== dropp.ingress) endring.ingress = skjema.ingress.trim()
   if (skjema.sendes.trim() !== dropp.sendes) endring.sendes = skjema.sendes.trim()
   if (liste(skjema.tagger).join("\n") !== dropp.tagger.join("\n")) endring.tagger = liste(skjema.tagger)
-  if (skjema.frist && skjema.frist !== (dropp.frist ?? "")) endring.frist = skjema.frist
   if (JSON.stringify(skjema.toppbilde) !== JSON.stringify(dropp.toppbilde)) endring.toppbilde = skjema.toppbilde
   const varer: NonNullable<Droppendring["varer"]> = []
   for (const sort of dropp.sorter) {
@@ -112,9 +112,9 @@ export default function Droppendringsskjema({ start, forslag, arter }: Props) {
     settNye((alle) => alle.map((sort, j) => (j === i ? { ...sort, ...endring } : sort)))
 
   const harRabatt = dropp.rabattrinn.length > 0
-  const idag = new Date().toLocaleDateString("sv-SE")
-  const tidligsteFrist = dropp.frist && dropp.frist > idag ? dropp.frist : idag
   const dato = (dag: string) => format.dateTime(new Date(`${dag}T12:00:00`), { day: "numeric", month: "long" })
+  // Sluttsalg: «Lukker for pakking» er satt og senere enn fristen.
+  const harSluttsalg = !!dropp.frist && !!dropp.stenger && dropp.stenger > dropp.frist
   const kr = (belop: number) => t("dropp.endre.kr", { belop: format.number(belop) })
 
   if (!dropp.kan_endres) {
@@ -136,15 +136,19 @@ export default function Droppendringsskjema({ start, forslag, arter }: Props) {
       <section>
         <h2>{t("dropp.endre.status")}</h2>
         <p>
-          <span className="bonde-lapp" data-status={dropp.status}>
-            {t(`droppstatus.${dropp.status}`)}
+          <span className="bonde-lapp" data-status={dropp.fase === "sluttsalg" ? "sluttsalg" : dropp.status}>
+            {dropp.fase === "sluttsalg" ? t("dropp.endre.lappSlutt") : t(`droppstatus.${dropp.status}`)}
           </span>
         </p>
         <p>
           {dropp.status === "apent"
-            ? dropp.frist
-              ? t("dropp.endre.statusApentTil", { dato: dato(dropp.frist) })
-              : t("dropp.endre.statusApent")
+            ? dropp.fase === "sluttsalg" && dropp.stenger
+              ? t("dropp.endre.statusSlutt", { stenger: dato(dropp.stenger) })
+              : dropp.frist && harSluttsalg
+                ? t("dropp.endre.statusApentSlutt", { frist: dato(dropp.frist), stenger: dato(dropp.stenger!) })
+                : dropp.frist
+                  ? t("dropp.endre.statusApentTil", { dato: dato(dropp.frist) })
+                  : t("dropp.endre.statusApent")
             : t("dropp.endre.statusKommer")}
         </p>
         {(dropp.status === "kommer" || dropp.status === "apent") && (
@@ -168,6 +172,13 @@ export default function Droppendringsskjema({ start, forslag, arter }: Props) {
         )}
       </section>
 
+      {/* De to fristene og rabattkoden. Datoene lagres for seg, og skjemaet under ser det nye droppet. */}
+      <Sluttsalgkort
+        dropp={dropp}
+        start={rabattkort}
+        lagret={settDropp}
+      />
+
       <form className="bonde-oppsett" onSubmit={lagre}>
         <section>
           <h2>{t("oppsett.omDroppet")}</h2>
@@ -184,20 +195,9 @@ export default function Droppendringsskjema({ start, forslag, arter }: Props) {
                 onChange={(e) => endre("ingress", e.target.value)}
               />
             </Linje>
-            <div className="konto-rad">
-              <Linje tittel={t("oppsett.sendes")} hjelp={t("oppsett.sendesHjelp")}>
-                <input value={skjema.sendes} maxLength={60} required onChange={(e) => endre("sendes", e.target.value)} />
-              </Linje>
-              <Linje tittel={t("oppsett.frist")} hjelp={t("dropp.endre.fristHjelp")}>
-                <input
-                  type="date"
-                  value={skjema.frist}
-                  min={tidligsteFrist}
-                  required={!!dropp.frist}
-                  onChange={(e) => endre("frist", e.target.value)}
-                />
-              </Linje>
-            </div>
+            <Linje tittel={t("oppsett.sendes")} hjelp={t("oppsett.sendesHjelp")}>
+              <input value={skjema.sendes} maxLength={60} required onChange={(e) => endre("sendes", e.target.value)} />
+            </Linje>
             <Linje tittel={t("oppsett.merkelapper")} hjelp={t("oppsett.merkelapperHjelp")}>
               <input value={skjema.tagger} onChange={(e) => endre("tagger", e.target.value)} />
             </Linje>

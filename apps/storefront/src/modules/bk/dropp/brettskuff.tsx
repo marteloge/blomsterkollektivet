@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { ReactNode, useEffect, useRef, useState } from "react"
 import { Antall } from "./bruk-brett"
+import Rabattkodefelt from "./rabattkode"
 import { DroppTekst, hoderI, maksAv, useDroppTekst } from "./vare"
 
 export type Nivaa = "lukket" | "vanlig" | "full"
@@ -27,6 +28,10 @@ type Props = {
   sprett: boolean
   // Økes hver gang noe legges til mens skuffen er lukket. Da dulter fliken.
   dult: number
+  // Rabattkoden fra bondens lenke, som legges på når brettet har plugger (rabattkode.tsx).
+  lenke: string | null
+  nytt: (brett: Brett) => void
+  glemLenke: () => void
 }
 
 // «12 plugger og 2 pakker»
@@ -83,7 +88,7 @@ function Linjevelg(props: { tekst: string; hva: string; maks: boolean; endre: (d
 export default function Brettskuff(props: Props) {
   const { dropp, antall, brett, venter, nivaa, plass, smal, settNivaa, endre, sprett } = props
   const tekst = useDroppTekst()
-  const { t, kr } = tekst
+  const { t, kr, format } = tekst
   const skuff = useRef<HTMLElement>(null)
   const flik = useRef<HTMLButtonElement>(null)
   const linje = useRef<HTMLButtonElement>(null)
@@ -299,7 +304,7 @@ export default function Brettskuff(props: Props) {
                 </li>
               ))}
             </ul>
-            {/* Rabatten står samlet, som en egen linje: prosenten, hvor mange plugger den regnes av, og avslaget. */}
+            {/* Mengderabatten og rabattkoden står hver på sin linje, med beløpene Medusa har regnet på linjene. */}
             <dl className="sum" id="sum" aria-busy={venter}>
               {noe && regnet && (
                 <>
@@ -314,6 +319,16 @@ export default function Brettskuff(props: Props) {
                         {t("brett.duHar", { antall: rabatt!.teller })}
                       </dt>
                       <dd>−{kr(rabatt!.belop)}</dd>
+                    </div>
+                  )}
+                  {regnet.rabattkode && regnet.rabattkode.belop > 0 && (
+                    <div className="spart">
+                      <dt>
+                        <em className="pst">{t("antall.minusProsent", { prosent: regnet.rabattkode.prosent })}</em>{" "}
+                        {t("sluttsalg.kode.linje", { kode: regnet.rabattkode.kode })}
+                        <small>{t("sluttsalg.kode.under")}</small>
+                      </dt>
+                      <dd>−{kr(regnet.rabattkode.belop)}</dd>
                     </div>
                   )}
                   <div>
@@ -345,6 +360,14 @@ export default function Brettskuff(props: Props) {
                   {utenfor && ` ${t("brett.utenfor")}`}
                 </p>
               )}
+              {/* Rabattkoden, bare i sluttsalget. */}
+              <Rabattkodefelt
+                dropp={dropp.handle}
+                brett={brett}
+                lenke={props.lenke}
+                ny={props.nytt}
+                glemLenke={props.glemLenke}
+              />
               {/* Til kassen (/bonde/<bonde>/dropp/<dropp>/kasse). Sperret mens brettet er tomt, mens en endring er
                   underveis, og når droppet ikke kan bestilles. Kassen leser brettet fra Medusa, så den må vente på
                   siste endring. */}
@@ -357,7 +380,15 @@ export default function Brettskuff(props: Props) {
                   {t("brett.tilBestilling")}
                 </button>
               )}
-              <p className="smatt">{t("brett.forKassen")}</p>
+              <p className="smatt">
+                {(brett?.bindende ?? dropp.fase === "sluttsalg")
+                  ? t("sluttsalg.forKassenSlutt")
+                  : dropp.frist_at
+                    ? t("sluttsalg.forKassenFrist", {
+                        frist: format.dateTime(new Date(dropp.frist_at), { day: "numeric", month: "long", timeZone: "Europe/Oslo" }),
+                      })
+                    : t("brett.forKassen")}
+              </p>
             </div>
           </div>
         </div>

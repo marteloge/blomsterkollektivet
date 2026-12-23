@@ -1,5 +1,6 @@
 import { hentDroppForEndring, hentSoknad, hentSort, hentSortforslag, sokSorter } from "@lib/bk/api"
 import { trekkSoknad, trekkTilbake } from "@lib/bk/bonde"
+import { hentRabattkort } from "@lib/bk/rabattkode"
 import { Droppsoknad, Sortforslag, Utkast } from "@lib/bk/typer"
 import { bildeMedRolle } from "@modules/bk/bibliotek/tekster"
 import Bekreft from "@modules/bk/bonde/bekreft"
@@ -85,10 +86,11 @@ function Tilbake({ tekst }: { tekst: string }) {
 // Et dropp som er lagt ut, slik bonden endrer det. Adressen er droppets: /admin/dropp/<dropp>. Søknadene har id-er
 // som begynner med «dsok_», og en adresse til et dropp kan ikke ha understrek, så de to kan ikke forveksles.
 async function Droppside({ handle }: { handle: string }) {
-  const [dropp, sortforslag, t] = await Promise.all([
+  const [dropp, sortforslag, t, kort] = await Promise.all([
     hentDroppForEndring(handle),
     hentSortforslag(),
     getTranslations("admin"),
+    hentRabattkort(handle),
   ])
   if (!dropp) {
     notFound()
@@ -97,7 +99,12 @@ async function Droppside({ handle }: { handle: string }) {
     <div className="bonde-side">
       <Tilbake tekst={t("droppene.droppeneDine")} />
       <h1>{dropp.navn}</h1>
-      <Droppendringsskjema start={dropp} forslag={sortforslag?.forslag ?? []} arter={sortforslag?.arter ?? []} />
+      <Droppendringsskjema
+        start={dropp}
+        forslag={sortforslag?.forslag ?? []}
+        arter={sortforslag?.arter ?? []}
+        rabattkort={"rabattkort" in kort ? kort.rabattkort : null}
+      />
     </div>
   )
 }

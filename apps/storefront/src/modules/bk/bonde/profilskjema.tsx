@@ -18,7 +18,13 @@ const TEKSTFELT = [
 ] as const
 type Tekstfelt = (typeof TEKSTFELT)[number]
 
-type Verdier = { tekst: Record<Tekstfelt, string>; bilde: string | null; fokus: [number, number]; zoom: number }
+type Verdier = {
+  tekst: Record<Tekstfelt, string>
+  bilde: string | null
+  fokus: [number, number]
+  zoom: number
+  mva: boolean
+}
 
 const fraBonde = (bonde: MinBonde): Verdier => {
   const [x, y] = (bonde.bilde_fokus ?? "50% 50%").split(" ").map((del) => parseFloat(del))
@@ -30,6 +36,7 @@ const fraBonde = (bonde: MinBonde): Verdier => {
     bilde: bonde.bilde,
     fokus: [x, y],
     zoom: bonde.bilde_zoom ?? 1,
+    mva: bonde.mva_registrert,
   }
 }
 
@@ -62,6 +69,7 @@ export default function Profilskjema({ bonde }: { bonde: MinBonde }) {
       bilde: verdier.bilde,
       bilde_fokus: verdier.bilde ? somFokus(verdier.fokus) : null,
       bilde_zoom: verdier.bilde ? verdier.zoom : null,
+      mva_registrert: verdier.mva,
     }
     startVent(async () => {
       const svar = await lagreProfil(innsending)
@@ -151,6 +159,17 @@ export default function Profilskjema({ bonde }: { bonde: MinBonde }) {
               placeholder={tp("orgnrPlassholder")}
             />
           </Linje>
+          {/* Merverdiavgiften står på kvitteringen bare når foretaket er registrert. Prisene endres ikke. */}
+          <label className="bonde-pille bp-bryter">
+            <input
+              type="checkbox"
+              name="mva_registrert"
+              checked={verdier.mva}
+              onChange={(e) => settVerdier((v) => ({ ...v, mva: e.target.checked }))}
+            />
+            {tp("mva")}
+          </label>
+          <small className="bonde-hjelp">{tp("mvaHjelp")}</small>
           <Linje tittel={tp("adresse")}>
             <input
               {...felt("adresse")}

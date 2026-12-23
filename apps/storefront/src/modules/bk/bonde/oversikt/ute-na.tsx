@@ -25,7 +25,10 @@ export default async function UteNa({ o }: { o: Bondeoversikt }) {
       ) : (
         <ul className="ov-ute">
           {o.ute.map((dropp) => {
-            const dager = dropp.frist_at ? Math.ceil((new Date(dropp.frist_at).getTime() - na) / DAG) : null
+            // I sluttsalget teller kortet ned til dagen droppet lukker for pakking, ikke til bestillingsfristen.
+            const sluttsalg = dropp.fase === "sluttsalg" && dropp.stenger_at ? dropp.stenger_at : null
+            const slutt = sluttsalg ?? dropp.frist_at
+            const dager = slutt ? Math.ceil((new Date(slutt).getTime() - na) / DAG) : null
             const andel = dropp.plugger_totalt > 0 ? Math.min(1, dropp.plugger_solgt / dropp.plugger_totalt) : 0
             return (
               <li key={dropp.handle} className="ov-kort">
@@ -36,10 +39,10 @@ export default async function UteNa({ o }: { o: Bondeoversikt }) {
                   </span>
                 </div>
                 <p className="ov-frist">
-                  {dropp.frist_at && dager !== null
+                  {slutt && dager !== null
                     ? dager < 0
                       ? t("fristUte")
-                      : t("frist", { dato: dato(dropp.frist_at), dager })
+                      : t(sluttsalg ? "sluttsalg" : "frist", { dato: dato(slutt), dager })
                     : t("sendes", { nar: dropp.sendes.toLowerCase() })}
                 </p>
                 <div

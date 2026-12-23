@@ -150,15 +150,24 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
           <Linje tittel={t("oppsett.ingress")} hjelp={t("oppsett.ingressHjelp")}>
             <textarea rows={3} value={utkast.ingress} maxLength={400} onChange={(e) => endre("ingress", e.target.value)} />
           </Linje>
+          <Linje tittel={t("oppsett.sendes")} hjelp={t("oppsett.sendesHjelp")}>
+            <input value={utkast.sendes} maxLength={60} onChange={(e) => endre("sendes", e.target.value)} />
+          </Linje>
+          {/* De to fristene står sammen: «Lukker for pakking» er aldri før bestillingsfristen (Medusa kontrollerer). */}
           <div className="konto-rad">
-            <Linje tittel={t("oppsett.sendes")} hjelp={t("oppsett.sendesHjelp")}>
-              <input value={utkast.sendes} maxLength={60} onChange={(e) => endre("sendes", e.target.value)} />
-            </Linje>
             <Linje tittel={t("oppsett.frist")} hjelp={t("oppsett.fristHjelp")}>
               <input
                 type="date"
                 value={utkast.frist ?? ""}
                 onChange={(e) => endre("frist", e.target.value || null)}
+              />
+            </Linje>
+            <Linje tittel={t("oppsett.stenger")} hjelp={t("oppsett.stengerHjelp")}>
+              <input
+                type="date"
+                value={utkast.stenger ?? ""}
+                min={utkast.frist ?? undefined}
+                onChange={(e) => endre("stenger", e.target.value || null)}
               />
             </Linje>
           </div>

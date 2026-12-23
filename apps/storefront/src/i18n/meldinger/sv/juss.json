@@ -1,6 +1,6 @@
 {
   "felles": {
-    "gjelderFra": "Gäller från 22 december 2026",
+    "gjelderFra": "Gäller från 23 december 2026",
     "innhold": "Innehåll",
     "lesOgsa": "Läs också",
     "oversatt": "Det här är en översättning. Om den skiljer sig från den norska texten gäller den norska."
@@ -40,7 +40,8 @@
           {
             "punkter": [
               "<b>Odlaren</b> säljer och skickar pluggarna, står för priserna och frakten, och ansvarar för varan och för reklamationer.",
-              "<b>Vi</b> driver webbplatsen och kassan, tar emot beställningen åt odlaren, skickar kvittot, visar omdömena, och hjälper till om du och odlaren inte blir överens."
+              "<b>Vi</b> driver webbplatsen och kassan, tar emot beställningen åt odlaren, skickar kvittot, visar omdömena, och hjälper till om du och odlaren inte blir överens.",
+              "<b>Stripe</b> tar emot kortbetalningen, direkt på odlarens konto hos Stripe. Vi har inte pengarna."
             ]
           }
         ]
@@ -60,8 +61,9 @@
         "tittel": "Pris och betalning",
         "innhold": [
           "Priserna står i norska kronor med moms. Frakten står i dropen och i kassan och betalas en gång för hela beställningen. Kassan visar totalen innan du beställer.",
-          "Du betalar med betalningslösningen i kassan när du beställer. Det är för att odlaren köper in eller odlar pluggarna till dropen i förväg, och pluggarna kan inte lagras eller säljas till någon annan om en kund inte betalar.",
-          "Butiken tar inte emot betalning ännu, så du kan inte slutföra en beställning förrän betalningslösningen är på plats. Då står det vid knappen i kassan när beloppet dras.",
+          "Du betalar med kort i kassan. Betalningen går genom Stripe, direkt till odlarens konto hos Stripe. Odlaren är säljaren och får betalningen. Blomsterkollektivet tar emot beställningen åt odlaren, men har inte pengarna.",
+          "Kortet debiteras när du beställer, och pluggarna skickas när dropen skickas. Det är för att odlaren köper in eller odlar pluggarna till dropen i förväg, och pluggarna kan inte lagras eller säljas till någon annan om en kund inte betalar. Odlarens namn står på ditt kontoutdrag.",
+          "Kortnumret går direkt från kassan till Stripe. Varken vi eller odlaren ser det. På beställningen sparar vi korttypen och de fyra sista siffrorna, så att kvittot kan visa vilket kort du betalade med. Vad Stripe får står i <personvern>integritetspolicyn</personvern>.",
           "Kan odlaren inte leverera något du har betalat för, får du tillbaka pengarna för det."
         ]
       },
@@ -80,9 +82,10 @@
         "tittel": "Ångerrätt och avbokning",
         "innhold": [
           "Pluggplantor är levande växter som snabbt försämras. Den norska ångerrättslagen (angrerettloven) § 22 b undantar sådana varor från ångerrätten, så det finns ingen ångerrätt på pluggarna.",
-          "<b>I stället kan du avboka kostnadsfritt fram till sista dag att beställa i dropen.</b> Du får tillbaka alla pengar, på samma sätt som du betalade, inom 14 dagar.",
+          "<b>I stället kan du avboka kostnadsfritt fram till sista dag att beställa i dropen.</b> Du får tillbaka alla pengar till kortet du betalade med, inom 14 dagar efter att du avbokade.",
           "Kassan har ingen knapp för att avboka. Skriv till odlaren med «Kontakta» på hennes sida, eller till <epost>hei@blomsterkollektivet.no</epost>, och säg vilken beställning det gäller.",
           "Före sista dagen kan odlaren sälja dina pluggar till en annan kund. Efter sista dagen är dropen stängd, och då är beställningen bindande.",
+          "Beställningar i slutförsäljningen, efter beställningsfristen och tills dropen stänger för packning, är bindande direkt och kan inte avbokas.",
           "Rätten att reklamera fel gäller oavsett, se nedan."
         ]
       },
@@ -142,7 +145,7 @@
         "id": "endringer",
         "tittel": "Ändringar",
         "innhold": [
-          "Villkoren gäller från 22 december 2026. De villkor som gällde när du beställde gäller för den beställningen. Ordern sparar vilken version du sa ja till.",
+          "Villkoren gäller från 23 december 2026. De villkor som gällde när du beställde gäller för den beställningen. Ordern sparar vilken version du sa ja till.",
           "Hur vi använder dina uppgifter står i <personvern>integritetspolicyn</personvern>."
         ]
       }
@@ -172,6 +175,7 @@
             "punkter": [
               "Vi säljer inte dina uppgifter, och vi använder inga analysverktyg eller reklam.",
               "Odlaren ser inte din e-postadress när du köper eller skriver ett omdöme. Den ser hon bara när du anmäler dig eller skickar en förfrågan till henne.",
+              "Ditt kortnummer går direkt till Stripe. Varken vi eller odlaren ser det.",
               "Du kan avsluta alla e-postutskick med ett klick."
             ]
           }
@@ -198,11 +202,26 @@
         "innhold": [
           {
             "fakta": [
-              ["Vad", "Namn, leveransadress, e-post och telefon om du anger det, vad du köpte, summan, ditt meddelande till odlaren, och när du sa ja till villkoren."],
+              ["Vad", "Namn, leveransadress, e-post och telefon om du anger det, vad du köpte, summan, ditt meddelande till odlaren, korttypen och de fyra sista siffrorna i kortnumret, och när du sa ja till villkoren."],
               ["Varför", "För att leverera, skicka kvittot och säga till när paketet har skickats eller tiden ändras."],
               ["Rättslig grund", "Avtalet med dig (artikel 6.1 b), och skyldigheten att bevara räkenskaperna (artikel 6.1 c)."],
-              ["Vem får det", "Odlaren får namn, adress, telefon, vad du köpte och ditt meddelande, men inte din e-postadress. Har odlaren gett ett eget verktyg rätt att läsa beställningarna, får verktyget samma sak. Varje gång beställningarna läses loggas det. Betalningslösningen får det den behöver för betalningen."],
+              ["Vem får det", "Odlaren får namn, adress, telefon, vad du köpte och ditt meddelande, men inte din e-postadress. Har odlaren gett ett eget verktyg rätt att läsa beställningarna, får verktyget samma sak. Varje gång beställningarna läses loggas det. Stripe får det som behövs för betalningen, se nedan."],
               ["Hur länge", "Odlaren ser beställningen i 13 månader. Ordern raderas inte automatiskt, eftersom räkenskapsuppgifter ska sparas så länge bokföringsreglerna kräver."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "betaling",
+        "tittel": "Betalning med kort",
+        "innhold": [
+          {
+            "fakta": [
+              ["Vad", "Namnet och adressen du anger i kassan, beloppet och kortuppgifterna. Kortuppgifterna skriver du i ett fält från Stripe, och de går direkt till Stripe. Varken vi eller odlaren ser kortnumret. Din e-postadress skickas inte till Stripe."],
+              ["Varför", "För att genomföra betalningen och förhindra kortbedrägerier."],
+              ["Rättslig grund", "Avtalet med dig (artikel 6.1 b). Att förhindra bedrägerier är ett berättigat intresse (artikel 6.1 f)."],
+              ["Vem får det", "Stripe Payments Europe, Ltd. på Irland, som tar emot betalningen på odlarens konto hos Stripe. Stripe kan överföra uppgifter till Stripe, LLC i USA, enligt EU–US Data Privacy Framework. Odlaren ser betalningen på sitt konto hos Stripe. Hur Stripe använder uppgifterna står i <stripe>Stripes integritetspolicy</stripe>."],
+              ["Hur länge", "Korttypen och de fyra sista siffrorna står på ordern så länge den finns, se ovan. Hur länge Stripe har uppgifterna står i Stripes integritetspolicy."]
             ]
           }
         ]
@@ -373,9 +392,9 @@
             }
           },
           "Cloudflare och Resend står som aktiva i listan över certifierade företag på dataprivacyframework.gov (kontrollerat 22 december 2026). Det är grunden för att uppgifter kan gå till dem i USA.",
+          "Kortbetalningen går genom Stripe. Stripe står inte i tabellen, eftersom betalningen går på odlarens konto hos Stripe, enligt odlarens avtal med Stripe. Vad Stripe får står under «Betalning med kort». Stripe, LLC står som aktivt i listan på dataprivacyframework.gov (kontrollerat 23 december 2026). Det är grunden för att uppgifter kan gå till Stripe i USA.",
           "Kartan på <kart>odlarna</kart> hämtar kartbilder från OpenFreeMap (tiles.openfreemap.org). När kartan laddas får OpenFreeMap din IP-adress. Vi skickar inget annat dit.",
-          "Länkar till Instagram och Google Maps öppnar deras sidor. Där gäller deras regler.",
-          "Betalningslösningen i kassan är inte vald. Den står här innan butiken tar emot betalning."
+          "Länkar till Instagram och Google Maps öppnar deras sidor. Där gäller deras regler."
         ]
       },
       {
@@ -392,10 +411,13 @@
                 ["_medusa_cart_id", "Kundvagnen", "7 dagar"],
                 ["_bk_brett_<dropp>", "Ditt brätte i en drop", "60 dagar"],
                 ["_bk_plan_<dropp>", "Ett brätte du har sparat innan dropen öppnar", "60 dagar"],
-                ["sprak", "Språket du har valt längst ned på sidan", "1 år. Sätts bara när du väljer"]
+                ["sprak", "Språket du har valt längst ned på sidan", "1 år. Sätts bara när du väljer"],
+                ["__stripe_mid", "Sätts av Stripe på kassasidan, för att förhindra kortbedrägerier", "1 år"],
+                ["__stripe_sid", "Sätts av Stripe på kassasidan, för att förhindra kortbedrägerier", "30 minuter"]
               ]
             }
           },
+          "De två från Stripe sätts av Stripes skript, som bara laddas på kassasidan. De behövs för betalningen. Medan du betalar kan Stripe också sätta kakor på sina egna domäner. Det står i <stripe>Stripes integritetspolicy</stripe>.",
           "Webbläsaren minns också två saker utan kaka: var brättet står på dropen när du flyttar det (bk-brett-plass), och vilka album du har sett på en odlares sida, tills du stänger fliken (bk-sett)."
         ]
       },
@@ -423,7 +445,7 @@
         "id": "endringer",
         "tittel": "Ändringar",
         "innhold": [
-          "Policyn gäller från 22 december 2026. Ändrar vi den står det nya datumet högst upp.",
+          "Policyn gäller från 23 december 2026. Ändrar vi den står det nya datumet högst upp.",
           "Villkoren för köp står i <vilkar>köpvillkoren</vilkar>."
         ]
       }
@@ -432,7 +454,7 @@
   "bonder": {
     "meta": {
       "tittel": "Villkor för odlare",
-      "beskrivelse": "Villkoren för blomsterodlare som har en sida och säljer via Blomsterkollektivet: vem som kan vara med, nivåerna och priserna, vad odlaren ansvarar för, följarna, omdömena, API och AI."
+      "beskrivelse": "Villkoren för blomsterodlare som har en sida och säljer via Blomsterkollektivet: vem som kan vara med, betalningen och utbetalningen, nivåerna och priserna, vad odlaren ansvarar för, följarna, omdömena, API och AI."
     },
     "tittel": "Villkor för odlare",
     "inn": "Det här gäller dig som har en sida och säljer via Blomsterkollektivet. «Vi» är Blomsterkollektivet, och «du» är odlaren.",
@@ -451,7 +473,25 @@
         "innhold": [
           "<b>För att sälja via kassan måste du vara näringsidkare</b>, med ett företag registrerat i Enhetsregisteret, Bolagsverket eller CVR. Fyll i företaget och organisationsnumret i profilen innan dropen öppnar.",
           "När du säljer i kassan intygar du att du är näringsidkare, och kassan säger det till kunden. Du är säljaren. Kunden köper av dig, och konsumentköplagen och ångerrättslagen gäller för försäljningen.",
-          "Kunden kan avboka kostnadsfritt fram till sista dag att beställa i dropen (<vilkar>köpvillkoren</vilkar>). Då ska hon få tillbaka pengarna."
+          "Kunden kan avboka kostnadsfritt fram till sista dag att beställa i dropen (<vilkar>köpvillkoren</vilkar>). Då ska hon få tillbaka pengarna till kortet inom 14 dagar."
+        ]
+      },
+      {
+        "id": "betaling",
+        "tittel": "Betalning och utbetalning",
+        "innhold": [
+          "För att sälja i kassan kopplar du ditt eget konto hos Stripe under <utbetaling>Utbetalning</utbetaling>, och godkänner <stripevilkar>Stripes villkor</stripevilkar> där. Kunder kan betala i dina drops när Stripe har godkänt kontot.",
+          "Kunden betalar med kort, och betalningen går direkt till ditt konto hos Stripe. Du är säljaren, och ditt namn står på kundens kontoutdrag. Vi tar emot beställningen åt dig, men har inte pengarna.",
+          {
+            "punkter": [
+              "<b>Stripe drar sin avgift från dig:</b> 2,4 % och 2 NOK för norska kort och kort från EU, och 25 % moms på avgiften. Andra kort kostar mer. Priserna är Stripes.",
+              "<b>Vi drar andelen för din nivå</b> från varje betalning: procenten nedan, av växtförsäljningen efter all rabatt, utan frakt. Det är det enda vi drar från betalningen.",
+              "<b>Pengarna betalas ut</b> till ditt bankkonto när du har markerat beställningen som skickad, och senast efter 85 dagar, även om den inte är markerad som skickad. Pengarna från ett kortköp blir tillgängliga hos Stripe först efter några dagar.",
+              "<b>Återbetalningar och tvister</b> dras från ditt saldo hos Stripe, även efter att pengarna har betalats ut. Vid återbetalning går vår andel tillbaka i samma proportion. Stripes avgift kommer inte tillbaka."
+            ]
+          },
+          "Du ansvarar för återbetalning och reklamation som säljare. Återbetalningen gör vi i kassan. Skriv till <epost>hei@blomsterkollektivet.no</epost> när en kund ska ha tillbaka pengarna.",
+          "Har dropen flera odlare går hela betalningen till odlaren som står som säljare, och ni gör upp sinsemellan."
         ]
       },
       {
@@ -461,7 +501,7 @@
           {
             "punkter": [
               "varan, packningen och leveransen, vid den tid som står i dropen;",
-              "reklamationer och kundens rättigheter enligt konsumentköplagen;",
+              "reklamationer, återbetalningar och kundens rättigheter enligt konsumentköplagen;",
               "priserna och frakten du sätter, kvitton och moms för din försäljning;",
               "att du har rätt till bilderna och texterna du lägger ut;",
               "att du använder kundernas uppgifter bara för att leverera: namn, adress och telefon på packlistan, anmälningarna och samtalen. Inte till marknadsföring, och inte till något annat."
@@ -499,7 +539,7 @@
               "Vad varje nivå ger står på <forbonder>sidan för odlare</forbonder>."
             ]
           },
-          "Butiken tar inte emot betalning ännu. Utbetalningen till dig kommer med betalningslösningen, och då uppdaterar vi de här villkoren."
+          "Andelen dras från varje betalning i kassan, se «Betalning och utbetalning»."
         ]
       },
       {
@@ -538,7 +578,7 @@
         "innhold": [
           "Vi säger till via e-post 30 dagar innan vi ändrar de här villkoren.",
           "Du kan sluta när du vill. Skriv till <epost>hei@blomsterkollektivet.no</epost>. En betald nivå gäller perioden ut som du har betalat för. Beställningar du har tagit emot ska levereras.",
-          "Norsk rätt gäller för de här villkoren. Villkoren gäller från 22 december 2026."
+          "Norsk rätt gäller för de här villkoren. Villkoren gäller från 23 december 2026."
         ]
       }
     ]

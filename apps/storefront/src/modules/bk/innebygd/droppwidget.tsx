@@ -13,6 +13,7 @@ const HODER = 6
 export default async function Droppwidget({ bonde }: { bonde: BondesideOffentlig }) {
   const t = await getTranslations("bonde.dropp")
   const ti = await getTranslations("innebygd")
+  const ts = await getTranslations("dropp.sluttsalg")
   const format = await getFormatter()
   const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long" })
   const apne = bonde.dropp.filter((d) => d.status === "apent")
@@ -43,7 +44,11 @@ export default async function Droppwidget({ bonde }: { bonde: BondesideOffentlig
             )}
             <p className="ib-status">
               <span className="ib-prikk" />
-              {d.frist_at ? t("igjen", { dager: dagerTil(d.frist_at) }) : t("apent")}
+              {d.fase === "sluttsalg" && d.stenger_at
+                ? ts("liste", { dager: dagerTil(d.stenger_at) })
+                : d.frist_at
+                  ? t("igjen", { dager: dagerTil(d.frist_at) })
+                  : t("apent")}
             </p>
             <h3>{d.navn}</h3>
             {sammenMed(d) && <p className="ib-ingress">{sammenMed(d)}</p>}
@@ -59,11 +64,18 @@ export default async function Droppwidget({ bonde }: { bonde: BondesideOffentlig
               </ul>
             )}
             <dl className="ib-nar">
-              {d.frist_at && (
+              {d.fase === "sluttsalg" && d.stenger_at ? (
                 <div>
-                  <dt>{t("bestillInnen")}</dt>
-                  <dd>{dato(d.frist_at)}</dd>
+                  <dt>{ts.rich("til", { merke: (del) => del })}</dt>
+                  <dd>{dato(d.stenger_at)}</dd>
                 </div>
+              ) : (
+                d.frist_at && (
+                  <div>
+                    <dt>{t("bestillInnen")}</dt>
+                    <dd>{dato(d.frist_at)}</dd>
+                  </div>
+                )
               )}
               <div>
                 <dt>{t("sendes")}</dt>

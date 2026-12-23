@@ -176,7 +176,8 @@ export async function lagAgenda(
     ]
   })
 
-  // Droppene: siste dag å bestille i et åpent dropp, og dagen et dropp som kommer, åpner.
+  // Droppene: siste dag å bestille i et åpent dropp, og dagen et dropp som kommer, åpner. Har droppet sluttsalg etter
+  // bestillingsfristen, står fristen og dagen droppet lukker for pakking hver for seg. I sluttsalget står bare den siste.
   const fraDropp = dropp.flatMap((d) => {
     const hode = d.hoder.find((h) => h.portrett)?.portrett
     const felles = {
@@ -192,25 +193,35 @@ export async function lagAgenda(
       },
     }
     if (d.status === "apent" && d.frist_at) {
-      const frist = iOslo(new Date(d.frist_at))
-      // Fristen er som regel ut dagen (23.59). Da står det «Til midnatt».
-      const nar =
-        frist.minutter >= 23 * 60 + 59
-          ? t("tilMidnatt")
-          : t("tilKl", { tid: format.dateTime(new Date(d.frist_at), { hour: "2-digit", minute: "2-digit" }) })
-      return frist.dato >= na.dato
-        ? [
-            punkt({
-              ...felles,
-              id: `dropp-${d.handle}-frist`,
-              dato: frist.dato,
-              tittel: t("frist", { navn: d.navn }),
-              nar,
-              meta: nar,
-              fakta: [{ nokkel: t("nar"), verdi: nar }],
-            }),
-          ]
-        : []
+      const fristpunkt = (id: string, tid: string, tittel: string) => {
+        const dag = iOslo(new Date(tid))
+        // Fristen er som regel ut dagen (23.59). Da står det «Til midnatt».
+        const nar =
+          dag.minutter >= 23 * 60 + 59
+            ? t("tilMidnatt")
+            : t("tilKl", { tid: format.dateTime(new Date(tid), { hour: "2-digit", minute: "2-digit" }) })
+        return dag.dato >= na.dato
+          ? [
+              punkt({
+                ...felles,
+                id: `dropp-${d.handle}-${id}`,
+                dato: dag.dato,
+                tittel,
+                nar,
+                meta: nar,
+                fakta: [{ nokkel: t("nar"), verdi: nar }],
+              }),
+            ]
+          : []
+      }
+      const sluttsalg = d.stenger_at && new Date(d.stenger_at) > new Date(d.frist_at) ? d.stenger_at : null
+      if (!sluttsalg) {
+        return fristpunkt("frist", d.frist_at, t("frist", { navn: d.navn }))
+      }
+      return [
+        ...(d.fase === "sluttsalg" ? [] : fristpunkt("frist", d.frist_at, t("bestillingsfrist", { navn: d.navn }))),
+        ...fristpunkt("stenger", sluttsalg, t("sluttsalg", { navn: d.navn })),
+      ]
     }
     if ((d.status === "kommer" || d.status === "planlagt") && d.apner_at) {
       const apner = iOslo(new Date(d.apner_at))

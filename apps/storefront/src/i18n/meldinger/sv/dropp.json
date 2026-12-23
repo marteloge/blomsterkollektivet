@@ -251,5 +251,35 @@
       "plugger": "{antall, plural, one {# plugg} other {# pluggar}}",
       "pakker": "{antall, plural, one {# paket} other {# paket}}"
     }
+  },
+  "sluttsalg": {
+    "merke": "Slutförsäljning",
+    "til": "<merke>Slutförsäljning</merke> till",
+    "bestillInnenMer": "{antall, plural, one {# dag} other {# dagar}} kvar. Gratis avbokning fram till dess",
+    "sluttsalgMer": "{antall, plural, one {# dag} other {# dagar}} kvar. Det du beställer nu är bindande",
+    "tittel": "Beställningsfristen var {frist}. Nu säljs det som finns kvar.",
+    "tekst": "Du kan beställa tills dropen stänger för packning {stenger}. Beställningen är bindande och kan inte avbokas.",
+    "kodeLagt": "<b>Rabattkoden {kode} ligger på ditt brätte.</b> Den ger {prosent} % på pluggarna, utöver mängdrabatten.",
+    "kodeLegges": "<b>Rabattkoden {kode} läggs på när du lägger något på brättet.</b> Den ger {prosent} % på pluggarna, utöver mängdrabatten.",
+    "kodeForTittel": "Koden {kode} gäller från {dato}.",
+    "kodeForTekst": "Den gäller slutförsäljningen, när beställningsfristen har gått ut. Det du beställer före dess kan avbokas gratis fram till {frist}.",
+    "igjenTittel": "Det som finns kvar",
+    "igjen": "{antall} kvar",
+    "bareIgjen": "Bara {antall} kvar",
+    "forKassenFrist": "Du ser frakten och hela summan innan du betalar. Gratis avbokning fram till {frist}.",
+    "forKassenSlutt": "Du ser hela summan innan du betalar. Beställningar i slutförsäljningen är bindande.",
+    "liste": "{dager, plural, =0 {Slutförsäljning, sista dagen} one {Slutförsäljning, # dag kvar} other {Slutförsäljning, # dagar kvar}}",
+    "kart": "Slutförsäljning: {navn} · till {dato}",
+    "kode": {
+      "apne": "Har du en rabattkod?",
+      "felt": "Rabattkod",
+      "bruk": "Använd",
+      "lagt": "{prosent} % på pluggarna",
+      "fraLenke": "Lades på från länken du öppnade.",
+      "taBort": "Ta bort rabattkoden {kode}",
+      "barePakker": "Koden gäller enstaka pluggar, inte färdiga paket. Lägg till en sort för att få rabatten.",
+      "linje": "Rabattkod {kode}",
+      "under": "På pluggarna, utöver mängdrabatten"
+    }
   }
 }

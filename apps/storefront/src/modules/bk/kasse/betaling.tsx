@@ -1,27 +1,79 @@
 "use client"
 
 import { bestill } from "@lib/bk/kasse"
+import { kort } from "@lib/bk/betaling/kort"
 import type { ValgtBetaling } from "@lib/bk/betaling/typer"
+import type { Kasse } from "@lib/bk/kasse-typer"
 import { kr } from "@modules/bk/felles/format"
 import { useTranslations } from "next-intl"
 import { FormEvent, ReactNode, useRef, useState, useTransition } from "react"
+import Kortbetaling from "./kortbetaling"
 
-// Siste trinn: betalingsmåten, punktene kunden sier ja til, avkryssingen og knappen.
-// Uten en betalingsmåte som kan brukes, er knappen sperret, og det står hvorfor. Knappen sender bare én gang mens
-// bestillingen legges inn. Trykker hun likevel to ganger (to faner), gir Medusa tilbake den samme ordren.
+// Betalingstrinnet: kortfeltet når bonden tar imot kort (kortbetaling.tsx), ellers Medusas testbetaling for lokal
+// prøving. Kan bonden ikke ta imot betaling ennå, står det her, og brettet blir liggende.
+// Under: punktene kunden sier ja til, avkryssingen og knappen. Knappen sender bare én gang mens bestillingen legges
+// inn. Trykker hun likevel to ganger (to faner), gir Medusa tilbake den samme ordren.
 export default function Betaling(props: {
   dropp: string
+  kassesti: string
+  // Droppet, der kunden endrer brettet.
+  droppsti: string
+  kasse: Kasse
   mate: ValgtBetaling | null
-  total: number
-  kanBestilles: boolean
+  sprak: string
+  // Teksten under knappen: når gratis avbestilling slutter, eller at sluttsalget er bindende.
+  under: string | null
   vilkar: ReactNode
+  retur: string | null
 }) {
+  const t = useTranslations("kasse.betaling")
+  const { kasse } = props
+  const merke = kasse.selger?.merke ?? ""
+
+  if (!kasse.kan_ta_betalt) {
+    return (
+      <div className="kasse-melding info" role="note">
+        <b>{t("feil.ikkeKlarTittel", { merke })}</b>
+        <p>{t("feil.ikkeKlar")}</p>
+      </div>
+    )
+  }
+  if (props.mate?.id === kort.id && kasse.kort && kasse.kunde.adresse) {
+    const a = kasse.kunde.adresse
+    return (
+      <Kortbetaling
+        dropp={props.dropp}
+        kassesti={props.kassesti}
+        droppsti={props.droppsti}
+        kort={kasse.kort}
+        total={kasse.sum.total}
+        merke={merke}
+        sendes={kasse.dropp.sendes}
+        sprak={props.sprak}
+        kunde={{
+          navn: `${a.fornavn} ${a.etternavn}`.trim(),
+          adresse: a.adresse,
+          postnummer: a.postnummer,
+          poststed: a.poststed,
+        }}
+        kanBestilles={kasse.dropp.kan_bestilles}
+        under={props.under}
+        vilkar={props.vilkar}
+        retur={props.retur}
+      />
+    )
+  }
+  return <Testbetaling {...props} />
+}
+
+// Medusas testbetaling (pp_system_default), bare lokalt med BETALING_MANUELL=1. Ingen penger trekkes.
+function Testbetaling(props: Parameters<typeof Betaling>[0]) {
   const t = useTranslations("kasse.betaling")
   const tv = useTranslations("kasse.vilkar")
   const [feil, settFeil] = useState<string | null>(null)
   const [venter, start] = useTransition()
   const sendt = useRef(false)
-  const kan = !!props.mate && props.kanBestilles
+  const kan = !!props.mate && props.kasse.dropp.kan_bestilles
 
   const send = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -41,17 +93,16 @@ export default function Betaling(props: {
   return (
     <form onSubmit={send}>
       {props.mate ? (
-        <div className={`kasse-valg${props.mate.test ? " test" : ""}`}>
-          {props.mate.test && <span className="kasse-merke">{t(`${props.mate.tekst}.merke`)}</span>}
-          <span>
-            <b>{t(`${props.mate.tekst}.navn`)}</b>
-            {t(`${props.mate.tekst}.om`)}
-          </span>
-        </div>
+        props.mate.test && (
+          <div className="kasse-testband" role="note">
+            <b>{t("testTittel")}</b>
+            <span>{t(`${props.mate.tekst}.om`)}</span>
+          </div>
+        )
       ) : (
-        <div className="kasse-ingen" role="note">
+        <div className="kasse-melding info" role="note">
           <b>{t("ingenTittel")}</b>
-          {t("ingenTekst")}
+          <p>{t("ingenTekst")}</p>
         </div>
       )}
       {props.vilkar}
@@ -68,13 +119,13 @@ export default function Betaling(props: {
         <button className="knapp" disabled={!kan || venter} aria-busy={venter}>
           {venter
             ? t("bestiller")
-            : !kan
-              ? t("knappUten")
-              : props.mate?.test
-                ? t("knappTest", { sum: kr(props.total) })
-                : t("knapp", { sum: kr(props.total) })}
+            : !props.kasse.dropp.kan_bestilles
+              ? t("stengtKnapp")
+              : !kan
+                ? t("knappUten")
+                : t("knapp", { sum: kr(props.kasse.sum.total) })}
         </button>
-        {kan && <p>{t("enGang")}</p>}
+        {kan && props.under && <p>{props.under}</p>}
       </div>
     </form>
   )

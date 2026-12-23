@@ -46,7 +46,12 @@ const medLagretBrett = async (dropp: Droppkort[]) => {
 
 // Bare på serveren: listen leser informasjonskapslene for å finne brettene leseren har lagret.
 export default async function Droppliste({ dropp }: { dropp: Droppkort[] }) {
-  const [t, format, lagret] = await Promise.all([getTranslations("dropp.kort"), getFormatter(), medLagretBrett(dropp)])
+  const [t, ts, format, lagret] = await Promise.all([
+    getTranslations("dropp.kort"),
+    getTranslations("dropp.sluttsalg"),
+    getFormatter(),
+    medLagretBrett(dropp),
+  ])
 
   if (!dropp.length) {
     return (
@@ -71,6 +76,10 @@ export default async function Droppliste({ dropp }: { dropp: Droppkort[] }) {
   // Merkelappen sier hvor mye det haster.
   const merkelapp = (d: Droppkort) => {
     if (d.status === "apent") {
+      // I sluttsalget er det dagene til droppet lukker for pakking som teller (apps/backend/src/lib/fase.ts).
+      if (d.fase === "sluttsalg" && d.stenger_at) {
+        return ts("liste", { dager: dagerTil(d.stenger_at) })
+      }
       return d.frist_at ? t("igjen", { dager: dagerTil(d.frist_at) }) : t("apentNa")
     }
     return d.apner_at ? t("apnerOm", { dager: dagerTil(d.apner_at) }) : t("kommer")

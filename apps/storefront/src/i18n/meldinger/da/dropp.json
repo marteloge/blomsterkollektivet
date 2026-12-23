@@ -251,5 +251,35 @@
       "plugger": "{antall, plural, one {# plug} other {# plugs}}",
       "pakker": "{antall, plural, one {# pakke} other {# pakker}}"
     }
+  },
+  "sluttsalg": {
+    "merke": "Slutsalg",
+    "til": "<merke>Slutsalg</merke> til",
+    "bestillInnenMer": "{antall, plural, one {# dag} other {# dage}} tilbage. Gratis afbestilling indtil da",
+    "sluttsalgMer": "{antall, plural, one {# dag} other {# dage}} tilbage. Det, du bestiller nu, er bindende",
+    "tittel": "Bestillingsfristen var {frist}. Nu sælges det, der er tilbage.",
+    "tekst": "Du kan bestille, indtil droppet lukker for pakning {stenger}. Bestillingen er bindende og kan ikke afbestilles.",
+    "kodeLagt": "<b>Rabatkoden {kode} er lagt på din bakke.</b> Den giver {prosent} % på plugsene, oven i mængderabatten.",
+    "kodeLegges": "<b>Rabatkoden {kode} bliver lagt på, når du lægger noget på bakken.</b> Den giver {prosent} % på plugsene, oven i mængderabatten.",
+    "kodeForTittel": "Koden {kode} virker fra {dato}.",
+    "kodeForTekst": "Den gælder slutsalget, når bestillingsfristen er udløbet. Det, du bestiller før da, kan afbestilles gratis indtil {frist}.",
+    "igjenTittel": "Det, der er tilbage",
+    "igjen": "{antall} tilbage",
+    "bareIgjen": "Kun {antall} tilbage",
+    "forKassenFrist": "Du ser fragten og hele summen, før du betaler. Gratis afbestilling indtil {frist}.",
+    "forKassenSlutt": "Du ser hele summen, før du betaler. Bestillinger i slutsalget er bindende.",
+    "liste": "{dager, plural, =0 {Slutsalg, sidste dag} one {Slutsalg, # dag tilbage} other {Slutsalg, # dage tilbage}}",
+    "kart": "Slutsalg: {navn} · til {dato}",
+    "kode": {
+      "apne": "Har du en rabatkode?",
+      "felt": "Rabatkode",
+      "bruk": "Brug",
+      "lagt": "{prosent} % på plugsene",
+      "fraLenke": "Lagt på fra linket, du åbnede.",
+      "taBort": "Fjern rabatkoden {kode}",
+      "barePakker": "Koden gælder enkelte plugs, ikke færdige pakker. Tilføj en sort for at få rabatten.",
+      "linje": "Rabatkode {kode}",
+      "under": "På plugsene, oven i mængderabatten"
+    }
   }
 }

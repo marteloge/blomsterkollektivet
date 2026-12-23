@@ -91,6 +91,8 @@ export type Kalendertekster = {
   meldPa: (url: string) => string
   merOm: (url: string) => string
   frist: (navn: string) => string
+  bestillingsfrist: (navn: string) => string
+  sluttsalg: (navn: string) => string
   apner: (navn: string) => string
   fristTid: (frist: string) => string
   seDroppet: (url: string) => string
@@ -115,6 +117,8 @@ export async function kalendertekster(merke: string): Promise<Kalendertekster> {
     meldPa: (url) => t("meldPa", { url }),
     merOm: (url) => t("merOm", { url }),
     frist: (navn) => ts("frist", { navn }),
+    bestillingsfrist: (navn) => ts("bestillingsfrist", { navn }),
+    sluttsalg: (navn) => ts("sluttsalg", { navn }),
     apner: (navn) => ts("apner", { navn }),
     // Fristen er som regel ut dagen (23.59), som i det som skjer på siden.
     fristTid: (frist) =>
@@ -211,7 +215,9 @@ export function lagKalender(
     ])
   }
 
-  // Droppene: siste dag å bestille i et åpent dropp, og dagen et dropp som kommer, åpner. Som hele dager.
+  // Droppene: siste dag å bestille i et åpent dropp, og dagen et dropp som kommer, åpner. Som hele dager. Har droppet
+  // sluttsalg etter bestillingsfristen, får både fristen og dagen droppet lukker for pakking en hendelse, som i det
+  // som skjer på siden. I sluttsalget står bare den siste.
   const fraDropp = bonde.dropp.flatMap((d) => {
     const url = absolutt(droppadresse(d.bonde?.handle ?? bonde.handle, d.handle))
     const heldag = (id: string, tid: string, tittel: string, linjer: string[]) => {
@@ -229,7 +235,14 @@ export function lagKalender(
           ])
     }
     if (d.status === "apent" && d.frist_at) {
-      return heldag("frist", d.frist_at, t.frist(d.navn), [t.fristTid(d.frist_at)])
+      const sluttsalg = d.stenger_at && new Date(d.stenger_at) > new Date(d.frist_at) ? d.stenger_at : null
+      if (!sluttsalg) {
+        return heldag("frist", d.frist_at, t.frist(d.navn), [t.fristTid(d.frist_at)])
+      }
+      return [
+        ...(d.fase === "sluttsalg" ? [] : heldag("frist", d.frist_at, t.bestillingsfrist(d.navn), [t.fristTid(d.frist_at)])),
+        ...heldag("stenger", sluttsalg, t.sluttsalg(d.navn), [t.fristTid(sluttsalg)]),
+      ]
     }
     if ((d.status === "kommer" || d.status === "planlagt") && d.apner_at) {
       return heldag("apner", d.apner_at, t.apner(d.navn), d.ingress ? [d.ingress] : [])

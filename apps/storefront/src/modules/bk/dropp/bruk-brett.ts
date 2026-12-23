@@ -72,5 +72,11 @@ export function useBrett(dropp: Dropp, startbrett: Brett | null) {
     [send]
   )
 
-  return { brett, antall, venter, feil, endre, lukkFeil: useCallback(() => setFeil(null), []) }
+  // Et brett Medusa har regnet ut et annet sted, som når rabattkoden legges på eller tas bort (rabattkode.tsx).
+  const nytt = useCallback((svar: Brett) => {
+    gjeldende.current = svar
+    setBrett(svar)
+  }, [])
+
+  return { brett, antall, venter, feil, endre, nytt, lukkFeil: useCallback(() => setFeil(null), []) }
 }
