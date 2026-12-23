@@ -146,7 +146,6 @@
     "ugyldig": "Ugyldig forespørgsel"
   },
   "planlegg": {
-    "inngang": "Droppet er ikke åbnet endnu, men du kan planlægge din bakke nu. Gem den, så får du den på e-mail, når {dropp} åbner, klar til at bestille.",
     "epost": "Din e-mailadresse",
     "lagre": "Gem bakken",
     "lagreEndringer": "Gem ændringerne",
@@ -214,6 +213,43 @@
       "alt": "Grøn plug omgivet af små tegnede blomster",
       "tittel": "Blomstrer tidligere",
       "tekst": "Planten har flere ugers forspring i forhold til frø, der sås ude."
+    }
+  },
+  "planflate": {
+    "apner": "Åbner snart",
+    "apnerTekst": "Planlæg din bakke nu. Du bestiller og betaler, når droppet åbner.",
+    "sorter": "Sorterne i {dropp}",
+    "leggTil": "Læg {antall, plural, one {# plug} other {# plugs}} af {navn} i bakken",
+    "leggTilPakke": "Læg pakken {navn} i bakken, {antall, plural, one {# plug} other {# plugs}}",
+    "brett": "Din bakke i {dropp}",
+    "tomt": "Tryk på en sort, så havner {antall, plural, one {én plug} other {# plugs}} i bakken.",
+    "linje": "{antall, plural, one {# plug} other {# plugs}} i bakken.",
+    "taUt": "Tag {antall, plural, one {# plug} other {# plugs}} af {navn} ud",
+    "taUtPakke": "Tag pakken {navn} ud",
+    "tom": "Tøm bakken",
+    "klart": {
+      "tittel": "Når droppet åbner, er bakken klar",
+      "tekst": "Du får én e-mail, når {dropp} åbner, med den bakke, du gemte. Et tryk henter den frem, og så bestiller og betaler du.",
+      "lagreTittel": "Gem bakken",
+      "lagreTekst": "Du kan ændre den, helt til droppet åbner.",
+      "epostTittel": "Få en e-mail, når det åbner",
+      "epostTekst": "Bakken står i e-mailen.",
+      "bestillTittel": "Hent bakken og bestil",
+      "bestillTekst": "Du betaler, når du bestiller. Avleren sender dine plugs, når det er tid til at plante.",
+      "kort": "E-mailen, du får, når droppet åbner",
+      "emneEtikett": "Emne",
+      "eksempel": "Eksempel"
+    },
+    "epost": {
+      "emne": "{dropp} er åbnet, din bakke venter",
+      "tekst": "Du gemte en bakke i {dropp} fra {merke}. Nu kan du bestille den: tryk på knappen, så ligger bakken klar.",
+      "frist": "Bestil senest {dato}.",
+      "lageret": "Er noget blevet udsolgt, siden du gemte, ser du det, når du åbner bakken.",
+      "lenke": "Hent bakken og bestil",
+      "fordi": "Du får denne e-mail, fordi du gemte en bakke i {dropp} og bad om besked, når det åbner. Det er den eneste e-mail, du får om bakken.",
+      "slett": "Slet bakken",
+      "plugger": "{antall, plural, one {# plug} other {# plugs}}",
+      "pakker": "{antall, plural, one {# pakke} other {# pakker}}"
     }
   }
 }

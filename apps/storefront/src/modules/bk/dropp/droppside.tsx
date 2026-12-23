@@ -2,7 +2,7 @@
 
 import { bondeadresse } from "@lib/bk/nettsted"
 import { Brett, Dropp, Planlagtbrett } from "@lib/bk/typer"
-import Bondemerke, { utsnitt } from "@modules/bk/felles/bondemerke"
+import Bondemerke, { bondeneI, utsnitt } from "@modules/bk/felles/bondemerke"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { CSSProperties, ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
@@ -11,13 +11,17 @@ import Brettskuff, { Nivaa, Plass } from "./brettskuff"
 import { useBrett } from "./bruk-brett"
 import Hyller from "./hyller"
 import Merboks from "./merboks"
-import Planlegg, { usePlanlagtBrett } from "./planlegg"
+import Planflate from "./planflate"
+import Planklart from "./planklart"
+import { usePlanlagtBrett } from "./planlegg"
 import { useDroppTekst } from "./vare"
 
 // banner står over hele siden, for eksempel stripen i bondens forhåndsvisning. Hode og bunn er serverkomponenter,
 // så siden gir dem ferdig tegnet.
 // plan er brettet hun lagret før droppet åpnet. fraEpost: hun kom fra lenken i e-posten, og brettet hentes fram med en
 // gang. innlogget: da trengs ingen e-post for å lagre.
+// forhandsvisning: bondens utkast (/forhandsvis/<id>). Det står som «kommer», men bonden skal se hyllene med priser
+// og pakker, ikke planflaten.
 // bestilling er bestillingen kunden alt har i droppet, når nettleseren husker den og den fortsatt kan legges til på.
 type Props = {
   dropp: Dropp
@@ -30,6 +34,7 @@ type Props = {
   plan?: Planlagtbrett | null
   fraEpost?: boolean
   innlogget?: boolean
+  forhandsvisning?: boolean
 }
 
 // PLASSEN. Skuffen står i høyre kant eller langs bunnen. Kunden bytter med knappen i skuffen, og valget huskes i nettleseren.
@@ -59,15 +64,16 @@ const folgSmal = (meld: () => void) => {
 // DROPPSIDEN: toppen med bildet bonden har valgt, hyllene med pakker og sorter, og brettet som en skuff over siden.
 // Stilarket styrer skuffen med data-brett og data-plass på <html>.
 export default function Droppside(props: Props) {
-  const { dropp, startbrett, bestilling, dagerIgjen, banner, hode, bunn, plan = null, fraEpost = false, innlogget = false } = props
+  const { dropp, startbrett, bestilling, dagerIgjen, banner, hode, bunn, plan = null } = props
+  const { fraEpost = false, innlogget = false, forhandsvisning = false } = props
   const { t, format, kr } = useDroppTekst()
   const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long" })
   const aapent = dropp.kan_bestilles
-  // Før droppet åpner, planlegges brettet i nettleseren og lagres med «Lagre brettet» (planlegg.tsx).
-  const planlegges = !aapent && (dropp.status === "planlagt" || dropp.status === "kommer")
+  // Før droppet åpner, planlegges brettet på planflaten (planflate.tsx) og lagres med «Lagre brettet» (planlegg.tsx).
+  const planlegges = !aapent && !forhandsvisning && (dropp.status === "planlagt" || dropp.status === "kommer")
   const ekte = useBrett(dropp, startbrett)
-  const planlagt = usePlanlagtBrett(dropp, planlegges ? plan : null)
-  const { brett, antall, venter, endre } = planlegges ? { ...planlagt, venter: false } : ekte
+  const planlagt = usePlanlagtBrett(planlegges ? plan : null)
+  const { brett, antall, venter, endre } = ekte
   const { feil, lukkFeil } = ekte
   // Det hun velger, legges til på bestillingen hun alt har: brettet er et tillegg, eller blir det når hun legger noe på.
   const tillegg = brett?.tillegg ?? (brett ? null : bestilling) ?? null
@@ -185,7 +191,6 @@ export default function Droppside(props: Props) {
 
   // Pluggene som er med i rabatten, slik brettet ser ut nå. Stigen i boksen merker trinnet man står på.
   const teller = dropp.sorter.reduce((sum, sort) => sum + (sort.med_i_rabatt ? (antall[sort.id] ?? 0) : 0), 0)
-  const bonde = dropp.bonde
   const topp = dropp.toppbilde
 
   return (
@@ -215,7 +220,12 @@ export default function Droppside(props: Props) {
               </svg>
               <span>{t("side.alleDropp")}</span>
             </Link>
-            {bonde && <Bondemerke bonde={bonde} />}
+            {/* Hovedbonden først, så medbøndene som selger sammen med hovedbonden. */}
+            <div className="droppbondene">
+              {bondeneI(dropp).map((b) => (
+                <Bondemerke bonde={b} key={b.handle} />
+              ))}
+            </div>
             <h1>{dropp.navn}</h1>
             <p className="ingress">{dropp.ingress}</p>
             <ul className="tagger">
@@ -273,7 +283,6 @@ export default function Droppside(props: Props) {
               )}
             </div>
           )}
-          {planlegges && <p className="planlegg-inngang">{t("planlegg.inngang", { dropp: dropp.navn })}</p>}
           {vist && (
             <div className="planlegg-hentet" role="status">
               <p>
@@ -306,7 +315,14 @@ export default function Droppside(props: Props) {
           )}
         </div>
 
-        <Hyller dropp={dropp} antall={antall} aapent={aapent || planlegges} endre={endreOgVis} apne={setApen} />
+        {planlegges ? (
+          <>
+            <Planflate dropp={dropp} plan={planlagt} innlogget={innlogget} smal={smal} />
+            <Planklart dropp={dropp} antall={planlagt.antall} />
+          </>
+        ) : (
+          <Hyller dropp={dropp} antall={antall} aapent={aapent} endre={endreOgVis} apne={setApen} />
+        )}
 
         <section className="bredde praktisk">
           <div>
@@ -328,8 +344,8 @@ export default function Droppside(props: Props) {
           </div>
         </section>
 
-        {bonde && (
-          <section className="bredde ombonden">
+        {bondeneI(dropp).map((bonde) => (
+          <section className="bredde ombonden" key={bonde.handle}>
             {bonde.bilde && (
               <span className="portrett">
                 {/* Den store rammen viser mer av bildet enn det lille merket i toppen. */}
@@ -371,13 +387,13 @@ export default function Droppside(props: Props) {
               </p>
             </div>
           </section>
-        )}
+        ))}
       </main>
       <div inert={dekker}>
         {bunn}
       </div>
 
-      {(aapent || planlegges) && (
+      {aapent && (
         <Brettskuff
           dropp={dropp}
           antall={antall}
@@ -391,13 +407,12 @@ export default function Droppside(props: Props) {
           endre={endreOgVis}
           sprett={sprett}
           dult={dult}
-          lagre={planlegges ? <Planlegg dropp={dropp} plan={planlagt} innlogget={innlogget} /> : undefined}
         />
       )}
       <Merboks
         dropp={dropp}
         antall={antall}
-        aapent={aapent || planlegges}
+        aapent={aapent}
         teller={teller}
         apen={apen}
         lukk={() => setApen(null)}

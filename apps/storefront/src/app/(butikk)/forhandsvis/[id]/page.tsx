@@ -31,6 +31,7 @@ export default async function Forhandsvisning({ params, searchParams }: Props) {
       hode={<Hode />}
       bunn={<Bunn />}
       startbrett={null}
+      forhandsvisning
       dagerIgjen={dropp.frist_at ? dagerTil(dropp.frist_at) : null}
       banner={
         <p className="bonde-stripe" role="status">
