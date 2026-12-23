@@ -33,6 +33,8 @@ deploy/legg-ut.sh
 
 Skriptet bygger de tre bildene (`bk-medusa`, `bk-butikk`, `bk-mcp`) på Mac-en, sender dem bare hvis de er nye, og starter tjenestene. Første gang tok det tre minutter. Medusa migrerer databasen selv ved oppstart. Skriptet forutsetter verten `bk-1` i `~/.ssh/config`, og at Docker kjører på Mac-en.
 
+Sjekk butikken etter hver utlegging: `curl -s -o /dev/null -w '%{http_code}\n' https://blomsterkollektivet.no/`. `butikk` har ingen helsesjekk i `compose.yml`, så `docker compose up --wait` sier «Healthy» selv om Next stopper ved oppstart. Det skjedde 2026-12-23: butikken svarte 502 i omtrent 35 sekunder, fordi `public/landing` var sjekket ut med rettigheter bare for eieren (umask 077 i skallet), og brukeren `node` i bildet ikke fikk lese mappen. Bildet setter nå `node` som eier av filene. Forrige butikkbilde ligger på tjeneren som `bk-butikk:forrige-1019`.
+
 Nå tjenestene utenom Cloudflare:
 
 ```
