@@ -28,6 +28,10 @@ const resend =
     ? { api_key: process.env.RESEND_API_KEY, from: process.env.EPOST_FRA }
     : null
 
+// Kortbetaling med Stripe slås på når nøkkelen finnes (docs/betaling-i-kassen.md, src/modules/stripe-betaling). Uten den er
+// Stripe av, og kassen har bare Medusas manuelle betaling, som backend bare godtar med BETALING_MANUELL=1 lokalt.
+const stripe = !!process.env.STRIPE_API_KEY
+
 // Adressen opplastede bilder får. Samme verdi som FILADRESSE i src/lib/butikk.ts (som sjekker at bildene er våre),
 // lest her fordi konfigurasjonen lastes før miljøet er satt når src importeres. Lokalt viser Medusa filene selv.
 const filadresse = process.env.FILADRESSE || "http://localhost:9000/static/"
@@ -82,6 +86,16 @@ module.exports = defineConfig({
     { resolve: "./src/modules/vurdering" },
     // Innboksen: samtalene mellom bøndene og kundene (src/modules/samtale).
     { resolve: "./src/modules/samtale" },
+    // Leverandøren heter pp_bk-stripe_kort (STRIPE_BETALING i src/lib/stripe.ts). Regionen får den gjennom
+    // src/migration-scripts/stripe-pa-regionen.ts. Medusas manuelle betaling (pp_system_default) er alltid med.
+    ...(stripe
+      ? [
+          {
+            resolve: "@medusajs/medusa/payment",
+            options: { providers: [{ resolve: "./src/modules/stripe-betaling", id: "kort" }] },
+          },
+        ]
+      : []),
     {
       resolve: "@medusajs/medusa/file",
       options: {

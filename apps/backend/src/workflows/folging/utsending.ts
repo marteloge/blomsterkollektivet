@@ -1,8 +1,10 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
+import { fase } from "../../lib/fase"
 import { lesMedbonderI } from "../../lib/medbonde"
 import { betalteEposter, nyNokkel, osloDato, sisteDato } from "../../lib/folging"
+import { folgingDekkerSluttsalg, type Folgerkandidat } from "../../lib/kjopervarsel"
 import { BONDE_MODULE } from "../../modules/bonde"
 import type BondeService from "../../modules/bonde/service"
 import { BONDEAPI_MODULE } from "../../modules/bondeapi"
@@ -20,16 +22,84 @@ import { folgingene, type Grunn } from "./felles"
 // «Bonden» i et dropp er hovedbonden og medbøndene (src/modules/dropp/models/medbonde.ts): følgerne til alle får
 // e-posten (Marte 2026-12-23).
 // - ny_hendelse: de som følger bonden med «hendelser» på.
+// - sluttsalg: rabattkoden bonden sender i sluttsalget (src/workflows/dropp/send-rabattkode.ts). De som følger bonden
+//   eller en medbonde med «dropp» på, og har sagt ja til teksten som nevner det som er igjen. Ikke de som har betalt
+//   for en bestilling i droppet: de får kjøpernes e-post, eller ingen (src/lib/kjopervarsel.ts).
 // Den som er med flere ganger, får én mottakerrad med alle grunnene. Sperrede, stoppede og de med pause får en rad
 // som «hoppet_over», så det kan ses hvorfor de ikke fikk noe.
 
 export type Utsendingsinn = { type: Exclude<Utsendingstype, "velkommen" | "nyhetsbrev">; kilde_id: string }
 
-const KILDETYPE = { dropp_apnet: "dropp", frist_snart: "dropp", ny_hendelse: "hendelse" } as const
+const KILDETYPE = { dropp_apnet: "dropp", frist_snart: "dropp", ny_hendelse: "hendelse", sluttsalg: "rabattkode" } as const
 const DAGER_FOR_FRIST = 3
 const DOGN = 24 * 60 * 60 * 1000
 
 type Treff = { bonde_id: string; folginger: (Grunn & { abonnent_id: string })[]; bestilt?: Set<string> } | null
+
+export type Sluttsalgsfolger = Folgerkandidat & { abonnent_id: string; grunner: (Grunn & { abonnent_id: string })[] }
+
+// FØLGERNE SOM KAN FÅ RABATTKODEN, én per abonnent, med følgingene som dekker sluttsalget (valget og samtykket).
+// Null når koden ikke skal til følgerne: stoppet, eller bare for kjøperne. Om droppet er i sluttsalget nå (frister), og
+// om abonnenten er stoppet eller har bestilt, avgjøres av den som bruker svaret (lagUtsending og velgMottakere).
+export async function lesSluttsalgsfolgere(container: MedusaContainer, rabattkode_id: string) {
+  const tjeneste = folgingene(container)
+  const { data } = await container.resolve(ContainerRegistrationKeys.QUERY).graph({
+    entity: "rabattkode",
+    fields: [
+      "hvem", "stoppet_at", "dropp.id", "dropp.status", "dropp.frist_at", "dropp.stenger_at", "dropp.bonde.id",
+      "dropp.medbonder.bonde_id",
+    ],
+    filters: { id: rabattkode_id },
+  })
+  const kode = data[0]
+  const dropp = kode?.dropp
+  if (!kode || !dropp?.bonde || kode.stoppet_at || kode.hvem !== "alle") {
+    return null
+  }
+  // Hovedbonden først, som for «åpnet».
+  const bondene = [dropp.bonde.id, ...(await lesMedbonderI(container, dropp.medbonder)).map((b) => b.id)]
+  const folginger = (
+    await Promise.all(
+      bondene.map((mal_id) => tjeneste.listFolgings({ mal_type: "bonde", mal_id, avsluttet_at: null }, { take: null }))
+    )
+  ).flat()
+  const samtykker = folginger.length
+    ? await tjeneste.listSamtykkes(
+        { folging_id: folginger.map((f) => f.id) },
+        { select: ["folging_id", "ja", "tekst", "created_at"], order: { created_at: "DESC" }, take: null }
+      )
+    : []
+  const siste = new Map<string, { ja: boolean; tekst: string }>()
+  for (const s of samtykker) {
+    if (s.folging_id && !siste.has(s.folging_id)) {
+      siste.set(s.folging_id, { ja: s.ja, tekst: s.tekst })
+    }
+  }
+  const dekket = folginger
+    .map((f) => ({ f, kandidat: { avsluttet_at: f.avsluttet_at, valg: f.valg as string[], samtykke: siste.get(f.id) ?? null } }))
+    .filter(({ kandidat }) => folgingDekkerSluttsalg(kandidat))
+  const abonnenter = dekket.length
+    ? await tjeneste.listAbonnents({ id: [...new Set(dekket.map(({ f }) => f.abonnent_id))] }, { take: null })
+    : []
+  const folgere: Sluttsalgsfolger[] = abonnenter.map((a) => {
+    const egne = dekket.filter(({ f }) => f.abonnent_id === a.id)
+    return {
+      abonnent_id: a.id,
+      epost: a.epost,
+      sperret_at: a.sperret_at,
+      stoppet_at: a.stoppet_at,
+      pause_til: a.pause_til,
+      folginger: egne.map(({ kandidat }) => kandidat),
+      grunner: egne.map(({ f }) => ({ id: f.id, mal_type: f.mal_type, mal_id: f.mal_id, abonnent_id: f.abonnent_id })),
+    }
+  })
+  return {
+    bonde_id: dropp.bonde.id,
+    dropp_id: dropp.id,
+    frister: { status: dropp.status, frist_at: dropp.frist_at, stenger_at: dropp.stenger_at },
+    folgere,
+  }
+}
 
 async function finnLyttere(container: MedusaContainer, { type, kilde_id }: Utsendingsinn): Promise<Treff> {
   const tjeneste = folgingene(container)
@@ -44,6 +114,17 @@ async function finnLyttere(container: MedusaContainer, { type, kilde_id }: Utsen
     mal_id: f.mal_id,
     abonnent_id: f.abonnent_id,
   })
+
+  if (type === "sluttsalg") {
+    const sluttsalg = await lesSluttsalgsfolgere(container, kilde_id)
+    return sluttsalg && fase(sluttsalg.frister) === "sluttsalg"
+      ? {
+          bonde_id: sluttsalg.bonde_id,
+          folginger: sluttsalg.folgere.flatMap((f) => f.grunner),
+          bestilt: await betalteEposter(container, sluttsalg.dropp_id),
+        }
+      : null
+  }
 
   if (type === "ny_hendelse") {
     const [[hendelse], [venter]] = await Promise.all([

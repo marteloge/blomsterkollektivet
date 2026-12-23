@@ -29,6 +29,8 @@ export const droppSkjema = z
     status: z.enum(DROPPSTATUSER).default("planlagt"),
     apner_at: z.coerce.date().optional(),
     frist_at: z.coerce.date().optional(),
+    // «Lukker for pakking». Krever bestillingsfristen, og er aldri før den (src/lib/fase.ts).
+    stenger_at: z.coerce.date().optional(),
     sendes: z.string().min(1),
     enhet: z.number().int().positive().default(1),
     // Kroner, med merverdiavgift.
@@ -63,6 +65,7 @@ export const droppSkjema = z
       )
       .default([]),
   })
+  .refine((d) => !d.stenger_at || (!!d.frist_at && d.stenger_at >= d.frist_at), norsk("feil.utkast.stengerForFrist"))
   .refine((d) => unike(d.varer.map(sortnokkel)), norsk("skjema.dropp.sammeSort"))
   .refine((d) => unike(d.pakker.map((p) => p.handle)), norsk("skjema.dropp.pakkeadresse"))
   .refine((d) => unike(d.rabattrinn.map((r) => String(r.fra))), norsk("skjema.dropp.rabattrinn"))
@@ -102,8 +105,11 @@ export const utkastSkjema = z.object({
   navn: z.string().trim().max(60),
   ingress: z.string().trim().max(400),
   sendes: z.string().trim().max(60),
-  // Siste dag for bestilling: «2027-01-31».
+  // Bestillingsfristen: «2027-01-31». Fram til den kan kunden avbestille gratis.
   frist: z.iso.date().nullable(),
+  // «Lukker for pakking»: siste dag det går an å bestille. Mellom fristen og denne dagen er det sluttsalg. Tomt: droppet
+  // stenger på fristen. Utkast som ble lagret før feltet fantes, har det ikke.
+  stenger: z.iso.date().nullable().default(null),
   enhet: z.number().int().min(0).max(100),
   frakt: z.number().min(0).max(10000),
   tagger: z.array(z.string().trim().min(1).max(40)).max(8),
@@ -141,6 +147,7 @@ export const tomtUtkast = (soknad: {
   ingress: "",
   sendes: soknad.sendes,
   frist: null,
+  stenger: null,
   enhet: 1,
   frakt: 0,
   tagger: [],
@@ -162,8 +169,10 @@ export const droppendringSkjema = z.object({
   ingress: z.string().trim().max(400).refine((s) => s.length >= 1, norsk("feil.utkast.ingress")).optional(),
   sendes: z.string().trim().max(60).refine((s) => s.length >= 1, norsk("feil.utkast.sendes")).optional(),
   tagger: z.array(z.string().trim().min(1).max(40)).max(8).optional(),
-  // Siste dag for bestilling: «2027-01-31».
+  // Bestillingsfristen: «2027-01-31».
   frist: z.iso.date().optional(),
+  // «Lukker for pakking»: siste dag det går an å bestille. null tar den bort, så droppet stenger på fristen.
+  stenger: z.iso.date().nullable().optional(),
   toppbilde: z.object({ url: z.string().min(1).max(500), speilet: z.boolean() }).nullable().optional(),
   varer: z
     .array(
@@ -202,6 +211,9 @@ export function manglerIUtkast(utkast: Utkast, naa = new Date()): Del[] {
   if (!utkast.sendes) mangler.push({ nokkel: "feil.utkast.sendes" })
   if (!utkast.frist) mangler.push({ nokkel: "feil.utkast.frist" })
   else if (sluttenAvDagen(utkast.frist) <= naa) mangler.push({ nokkel: "feil.utkast.fristPassert" })
+  if (utkast.stenger && !utkast.frist) mangler.push({ nokkel: "feil.utkast.stengerUtenFrist" })
+  else if (utkast.stenger && utkast.frist && utkast.stenger < utkast.frist)
+    mangler.push({ nokkel: "feil.utkast.stengerForFrist" })
   if (utkast.enhet < 1) mangler.push({ nokkel: "feil.utkast.enhet" })
   if (!utkast.varer.length) mangler.push({ nokkel: "feil.utkast.varer" })
   if (utkast.varer.some((vare) => vare.pris <= 0)) mangler.push({ nokkel: "feil.utkast.pris" })
@@ -226,6 +238,7 @@ export function tilDroppInn(utkast: Utkast, bonde: string): DroppInn {
     toppbilde: utkast.toppbilde ?? undefined,
     status: "kommer",
     frist_at: utkast.frist ? sluttenAvDagen(utkast.frist) : undefined,
+    stenger_at: utkast.frist && utkast.stenger ? sluttenAvDagen(utkast.stenger) : undefined,
     sendes: utkast.sendes,
     enhet: utkast.enhet,
     frakt: utkast.frakt,

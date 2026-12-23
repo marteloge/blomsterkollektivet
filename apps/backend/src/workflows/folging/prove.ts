@@ -4,8 +4,7 @@ import { backendadresse, butikkadresse, osloDato } from "../../lib/folging"
 import { tekst } from "../../lib/tekster"
 import {
   droppApnetDel,
-  folgingsepostHtml,
-  folgingsepostTekst,
+  folgingsepost,
   fristSnartDel,
   nyHendelseDel,
   velkommenDel,
@@ -14,6 +13,7 @@ import {
   type Epostdel,
   type Hendelsedata,
 } from "../../lib/varsel"
+import { KOLLEKTIVET, lesBondetema } from "../../lib/epost/tema"
 import { BONDE_MODULE } from "../../modules/bonde"
 import type BondeService from "../../modules/bonde/service"
 import type { Proveinn } from "./skjema"
@@ -38,7 +38,7 @@ const sendProveStep = createStep("send-prove", async ({ bruker_id, type, sprak }
   const { data: dropper } = await query.graph({
     entity: "dropp",
     fields: [
-      "handle", "navn", "ingress", "frist_at", "sendes", "frakt", "created_at", "varer.type",
+      "handle", "navn", "ingress", "frist_at", "stenger_at", "sendes", "frakt", "created_at", "varer.type",
       "bonde.id", "bonde.handle", "bonde.merke", "bonde.navn", "bonde.sted",
     ],
   })
@@ -61,6 +61,7 @@ const sendProveStep = createStep("send-prove", async ({ bruker_id, type, sprak }
         handle: nyeste.handle,
         ingress: nyeste.ingress,
         frist_at: nyeste.frist_at ? new Date(nyeste.frist_at) : new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
+        stenger_at: nyeste.stenger_at ? new Date(nyeste.stenger_at) : null,
         sendes: nyeste.sendes,
         frakt: Number(nyeste.frakt),
         antall_sorter: (nyeste.varer ?? []).filter((v) => v?.type === "sort").length,
@@ -70,6 +71,7 @@ const sendProveStep = createStep("send-prove", async ({ bruker_id, type, sprak }
         handle: "scoop",
         ingress: "Tretten sorter skabiosa som pluggplanter.",
         frist_at: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
+        stenger_at: null,
         sendes: "April",
         frakt: 79,
         antall_sorter: 13,
@@ -118,8 +120,11 @@ const sendProveStep = createStep("send-prove", async ({ bruker_id, type, sprak }
     tekst: tekst(sprak, "epost.folg.avOm", { navn: type === "dropp_apnet_plante" ? "Skabiosa" : bonde.merke }),
   }
   const deler: Epostdel[] = lagd.map(({ del }) => ({ ...del, av }))
+  // Med bondens tema, som e-posten følgerne får. Eksempelbonden finnes ikke, og får vårt.
+  const tema = (await lesBondetema(container, { handle: bonde.handle }))?.tema ?? KOLLEKTIVET
   const epost = {
     sprak,
+    tema,
     emne: `[Prøve] ${
       lagd.length > 1 ? tekst(sprak, "epost.folg.samlet.emne", { merke: bonde.merke }) : lagd[0].emne
     }`,
@@ -138,14 +143,14 @@ const sendProveStep = createStep("send-prove", async ({ bruker_id, type, sprak }
     "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
   }
   const avsendernavn = tekst(sprak, "epost.folg.fra", { merke: bonde.merke })
-  const tekstutgave = folgingsepostTekst(epost)
+  const { html, tekst: tekstutgave } = folgingsepost(epost)
   // Som i send.ts: lokalt er hele tekstutgaven med i data, som er det loggen viser.
   const utvikling = (process.env.NODE_ENV || "development") === "development"
   await container.resolve(Modules.NOTIFICATION).createNotifications({
     to: til,
     channel: "email",
     template: `folging.prove.${type}`,
-    content: { subject: epost.emne, html: folgingsepostHtml(epost), text: tekstutgave },
+    content: { subject: epost.emne, html, text: tekstutgave },
     provider_data: { headers, avsendernavn },
     data: utvikling ? { emne: epost.emne, avsendernavn, headers, tekst: tekstutgave } : { type, sprak },
   })

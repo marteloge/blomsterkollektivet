@@ -2,7 +2,9 @@ import { SubscriberArgs, type SubscriberConfig } from "@medusajs/medusa"
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { tekst } from "../lib/tekster"
-import { butikkLenke, epostHtml, sendEpost } from "../lib/varsel"
+import { beskjed as lagBeskjed } from "../lib/epost/oppsett"
+import { KOLLEKTIVET } from "../lib/epost/tema"
+import { butikkLenke, sendEpost } from "../lib/varsel"
 
 type Kunder = { customers?: ({ email?: string | null } | null)[] | null } | null | undefined
 type Varsel = { til: string[]; sprak: string; emne: string; avsnitt: string[]; sti: string; lenketekst: string }
@@ -151,7 +153,13 @@ export default async function varsleBonde({ event, container }: SubscriberArgs<{
   await sendEpost(container, event.name, {
     til: varsel.til,
     emne: varsel.emne,
-    html: epostHtml(varsel.sprak, varsel.avsnitt, { href: butikkLenke(container, varsel.sti), tekst: varsel.lenketekst }),
+    ...lagBeskjed(KOLLEKTIVET, {
+      sprak: varsel.sprak,
+      emne: varsel.emne,
+      tekster: varsel.avsnitt,
+      knapp: { href: butikkLenke(container, varsel.sti), tekst: varsel.lenketekst },
+      fordi: [tekst(varsel.sprak, "epost.bunn.bonde")],
+    }),
   })
 }
 

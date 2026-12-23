@@ -52,6 +52,7 @@ const sendKontaktvarslerStep = createStep(
       sprak: inn.sprak,
       merke: bonde.merke,
       lenke: kundelenke(container, samtale.nokkel),
+      bonde: bonde.handle,
     })
     return new StepResponse(null)
   }

@@ -2,6 +2,7 @@ import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MathBN, MedusaError, Modules, QueryContext } from "@medusajs/framework/utils"
 import { fristdag, sortnokkel } from "../workflows/dropp/skjema"
 import { VALUTA } from "./butikk"
+import { fase } from "./fase"
 import { feil } from "./tekster"
 
 // ET DROPP SOM ER LAGT UT, slik bonden endrer det: det hun kan endre, og det som setter grensene. Her leses det bare.
@@ -21,9 +22,11 @@ export async function lesDroppForEndring(container: MedusaContainer, handle: str
   const { data } = await query.graph({
     entity: "dropp",
     fields: [
-      "id", "handle", "navn", "ingress", "status", "frist_at", "sendes", "enhet", "frakt", "tagger", "levering",
-      "toppbilde", "toppbilde_speilet",
+      "id", "handle", "navn", "ingress", "status", "frist_at", "stenger_at", "sendes", "enhet", "frakt", "tagger",
+      "levering", "toppbilde", "toppbilde_speilet",
       "rabattrinn.fra", "rabattrinn.prosent", "rabattrinn.kampanjekode",
+      "rabattkoder.id", "rabattkoder.kode", "rabattkoder.prosent", "rabattkoder.hvem", "rabattkoder.stoppet_at",
+      "rabattkoder.created_at",
       "bonde.id", "bonde.stock_location.id",
       "varer.id", "varer.type", "varer.rekkefolge", "varer.med_i_rabatt",
       "varer.innhold.vare_id", "varer.innhold.antall",
@@ -124,6 +127,10 @@ export async function lesDroppForEndring(container: MedusaContainer, handle: str
     sendes: dropp.sendes,
     frist: dropp.frist_at ? fristdag(dropp.frist_at) : null,
     frist_at: dropp.frist_at,
+    // «Lukker for pakking», som dag og som tidspunkt. Null: droppet stenger på fristen.
+    stenger: dropp.stenger_at ? fristdag(dropp.stenger_at) : null,
+    stenger_at: dropp.stenger_at,
+    fase: fase(dropp),
     enhet: dropp.enhet,
     frakt: tall(dropp.frakt),
     tagger: dropp.tagger as string[],
@@ -132,6 +139,8 @@ export async function lesDroppForEndring(container: MedusaContainer, handle: str
     rabattrinn: dropp.rabattrinn
       .flatMap((trinn) => (trinn ? [trinn] : []))
       .sort((a, b) => a.fra - b.fra),
+    // Rabattkoden for sluttsalget som ikke er stoppet. Det er høyst én.
+    rabattkode: dropp.rabattkoder.find((kode) => kode && !kode.stoppet_at) ?? null,
     lagersted_id,
     sorter,
     pakker: varer
@@ -148,8 +157,15 @@ export async function lesDroppForEndring(container: MedusaContainer, handle: str
 
 type DroppForEndring = Awaited<ReturnType<typeof lesDroppForEndring>>
 
-// Det bonden ser i redigeringen. Kampanjekodene og lagerstedet er bare for arbeidsflyten.
-export const tilBonden = ({ lagersted_id: _lagersted, rabattrinn, sorter, ...dropp }: DroppForEndring) => ({
+// Det bonden ser i redigeringen. Kampanjekodene og lagerstedet er bare for arbeidsflyten. Rabattkoden har sitt eget
+// kort og sin egen rute (/store/bonde/dropp/:handle/rabattkode).
+export const tilBonden = ({
+  lagersted_id: _lagersted,
+  rabattkode: _rabattkode,
+  rabattrinn,
+  sorter,
+  ...dropp
+}: DroppForEndring) => ({
   ...dropp,
   rabattrinn: rabattrinn.map((trinn) => ({ fra: trinn.fra, prosent: trinn.prosent })),
   sorter: sorter.map(({ lagervare_id: _lagervare, product_id: _produkt, variant_id: _variant, ...sort }) => ({

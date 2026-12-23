@@ -33,6 +33,8 @@ import { Droppendring, sluttenAvDagen, sortnokkel } from "./skjema"
 //
 //   Tekst, sendetid, merkelapper og bildet i toppen: fritt.
 //   Fristen:   bare senere, og ikke en dag som er passert. Kunder kan ha planlagt etter fristen.
+//   Lukker for pakking (stenger_at): begge veier, men aldri før fristen og ikke en dag som er passert. Tom (null)
+//              betyr at droppet stenger på fristen. Flyttes fristen forbi den, må den flyttes også.
 //   Antall:    kan økes, og senkes ned til det som er bestilt. Settes det lik det bestilte, er sorten utsolgt,
 //              og slik tas en sort ut av salg.
 //   Pris:      bare mens droppet ikke er åpent for bestilling, og bare for en sort ingen har på brettet eller har
@@ -41,7 +43,7 @@ import { Droppendring, sluttenAvDagen, sortnokkel } from "./skjema"
 //   Nye sorter: kan legges til med pris og antall, også når droppet er åpent. De må være godkjent i
 //              plantebiblioteket, med portrett, som når droppet lages.
 //   Fast:      frakt, salgsenhet, levering, rabattrinn, pakker, og om en sort som er der, er med i rabatten.
-//              Det er penger kunden har regnet med.
+//              Det er penger kunden har regnet med. Nye sorter i rabatten kommer med i rabattrinnene og rabattkoden.
 //
 // Alt kontrolleres før noe endres, og alle feilene kommer samlet, skrevet for bonden. Går noe galt underveis,
 // settes alt tilbake. Kontrollen og endringene skjer under den samme låsen som kassen tar når et brett blir en
@@ -66,6 +68,7 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
     sendes?: string
     tagger?: string[]
     frist_at?: Date
+    stenger_at?: Date | null
     toppbilde?: string | null
     toppbilde_fokus?: null
     toppbilde_speilet?: boolean
@@ -90,6 +93,27 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
     } else {
       felter.frist_at = ny
     }
+  }
+
+  // Lukker for pakking: kontrolleres mot fristen slik den blir etter endringen.
+  const frist = felter.frist_at ?? (dropp.frist_at ? new Date(dropp.frist_at) : null)
+  if (inn.stenger !== undefined && inn.stenger !== dropp.stenger) {
+    if (inn.stenger === null) {
+      felter.stenger_at = null
+    } else {
+      const ny = sluttenAvDagen(inn.stenger)
+      if (!frist) {
+        mangler.push({ nokkel: "feil.utkast.stengerUtenFrist" })
+      } else if (ny < frist) {
+        mangler.push({ nokkel: "feil.utkast.stengerForFrist" })
+      } else if (ny <= naa) {
+        mangler.push({ nokkel: "feil.droppendring.stengerPassert" })
+      } else {
+        felter.stenger_at = ny
+      }
+    }
+  } else if (felter.frist_at && dropp.stenger_at && new Date(dropp.stenger_at) < felter.frist_at) {
+    mangler.push({ nokkel: "feil.utkast.stengerForFrist" })
   }
 
   if (inn.toppbilde === null && dropp.toppbilde) {
@@ -182,6 +206,7 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
     oppsett: nyeVarer.length ? await finnButikkoppsett(container) : null,
     fra_rekkefolge: Math.max(-1, ...dropp.sorter.map((sort) => sort.rekkefolge)) + 1,
     rabattrinn: dropp.rabattrinn,
+    rabattkode: dropp.rabattkode?.kode ?? null,
     i_rabatt: dropp.sorter.filter((sort) => sort.med_i_rabatt).map((sort) => sort.product_id),
   }
 }
@@ -221,28 +246,33 @@ const oppdaterDroppStep = createStep(
   }
 )
 
-type Rabattinn = { rabattrinn: Plan["rabattrinn"]; i_rabatt: string[]; nye: string[] }
+type Rabattinn = { rabattrinn: Plan["rabattrinn"]; rabattkode: string | null; i_rabatt: string[]; nye: string[] }
 
-// Nye sorter som er med i rabatten, legges til i kampanjene for rabattrinnene. Har droppet rabattrinn uten
-// kampanjer, fordi ingen sort var med i rabatten da det ble laget, lages kampanjene nå.
+// Nye sorter som er med i rabatten, legges til i kampanjene for rabattrinnene og for rabattkoden som er i bruk. Har
+// droppet rabattrinn uten kampanjer, fordi ingen sort var med i rabatten da det ble laget, lages kampanjene nå.
+// En rabattkode lages bare når droppet har sorter i rabatten (src/workflows/dropp/rabattkode.ts), så den har alltid
+// sin kampanje.
 const leggNyeIRabattenStep = createStep(
   "legg-nye-i-rabatten",
-  async ({ rabattrinn, i_rabatt, nye }: Rabattinn, { container }) => {
-    if (!nye.length || !rabattrinn.length) {
+  async ({ rabattrinn, rabattkode, i_rabatt, nye }: Rabattinn, { container }) => {
+    const koder = [...rabattrinn.map((trinn) => trinn.kampanjekode), ...(rabattkode ? [rabattkode] : [])]
+    if (!nye.length || !koder.length) {
       return new StepResponse(null)
     }
     const kampanjene = container.resolve(Modules.PROMOTION)
     const funnet = await kampanjene.listPromotions(
-      { code: rabattrinn.map((trinn) => trinn.kampanjekode) },
+      { code: koder },
       { relations: ["application_method", "application_method.target_rules", "application_method.target_rules.values"] }
     )
     const regler: { id: string; values: string[] }[] = []
     const forrige: { id: string; values: string[] }[] = []
     const nyeKampanjer: ReturnType<typeof kampanjeFor>[] = []
-    for (const trinn of rabattrinn) {
+    for (const trinn of [...rabattrinn, ...(rabattkode ? [{ kampanjekode: rabattkode, prosent: 0 }] : [])]) {
       const kampanje = funnet.find((k) => k.code?.toUpperCase() === trinn.kampanjekode.toUpperCase())
       if (!kampanje) {
-        nyeKampanjer.push(kampanjeFor(trinn, [...i_rabatt, ...nye]))
+        if (trinn.prosent > 0) {
+          nyeKampanjer.push(kampanjeFor(trinn, [...i_rabatt, ...nye]))
+        }
         continue
       }
       const regel = kampanje.application_method?.target_rules?.find((r) => r.attribute === "items.product.id")
@@ -347,6 +377,7 @@ export const endreDroppWorkflow = createWorkflow("endre-dropp", function (inn: E
     leggNyeIRabattenStep(
       transform({ plan, nye }, ({ plan, nye }) => ({
         rabattrinn: plan.rabattrinn,
+        rabattkode: plan.rabattkode,
         i_rabatt: plan.i_rabatt,
         nye: nye.filter((sort) => sort.med_i_rabatt).map((sort) => sort.product_id),
       }))

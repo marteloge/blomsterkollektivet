@@ -5,6 +5,7 @@ import { ONSKEFUNKSJONER } from "../modules/bonde/models/onske"
 import type BondeService from "../modules/bonde/service"
 import { DELER, FARGEFORSLAG, LAGRINGSDELER, TILBUDSTYPER, type Innhold } from "../workflows/bondeside/skjema"
 import { lesDroppliste, lesMedbondeDropp } from "./dropp"
+import { fase } from "./fase"
 import { harTilgang, lesAbonnement, nivaInfo, sideForNiva } from "./niva"
 import { tellPameldte } from "./pamelding"
 import { feil, tekst } from "./tekster"
@@ -16,9 +17,10 @@ import { lesOmtaler } from "./vurdering"
 
 const BONDEFELT = [
   "id", "handle", "merke", "navn", "sted", "omtale", "bilde", "bilde_fokus", "bilde_zoom", "instagram", "status",
-  "facebook", "nettside", "epost", "telefon", "firmanavn", "orgnr", "adresse", "postnummer", "poststed",
+  "facebook", "nettside", "epost", "telefon", "firmanavn", "orgnr", "mva_registrert", "adresse", "postnummer", "poststed",
   "land", "sprak", "created_at",
-  "dropps.handle", "dropps.navn", "dropps.status", "dropps.apner_at", "dropps.frist_at", "dropps.sendes",
+  "dropps.handle", "dropps.navn", "dropps.status", "dropps.apner_at", "dropps.frist_at", "dropps.stenger_at",
+  "dropps.sendes",
   "customers.id", "customers.email", "customers.first_name", "customers.last_name",
 ]
 
@@ -46,6 +48,7 @@ const felles = (bonde: Bonderad) => ({
   telefon: bonde.telefon,
   firmanavn: bonde.firmanavn,
   orgnr: bonde.orgnr,
+  mva_registrert: bonde.mva_registrert,
   adresse: bonde.adresse,
   postnummer: bonde.postnummer,
   poststed: bonde.poststed,
@@ -61,6 +64,8 @@ const felles = (bonde: Bonderad) => ({
             status: dropp.status,
             apner_at: dropp.apner_at,
             frist_at: dropp.frist_at,
+            stenger_at: dropp.stenger_at,
+            fase: fase(dropp),
             sendes: dropp.sendes,
           },
         ]

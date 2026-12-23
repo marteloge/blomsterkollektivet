@@ -97,7 +97,8 @@ const RUTER: Rute[] = [
     sti: "/dropp",
     tilgang: "dropp:les",
     sammendrag: "List droppene",
-    beskrivelse: "Droppene til bonden, nyeste først, med status, når de åpner, fristen og når de sendes.",
+    beskrivelse:
+      "Droppene til bonden, nyeste først, med status, når de åpner, bestillingsfristen (frist_at), når de lukker for pakking (stenger_at, tomt betyr på fristen), fasen (ordinaer før fristen, sluttsalg mellom fristen og stenger_at) og når de sendes.",
     liste: true,
     svar: "{ dropp, neste }",
   },

@@ -1,8 +1,11 @@
 import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MathBN, MedusaError } from "@medusajs/framework/utils"
-import { kanBestilles, lesBrettgrunnlag, tilBrett } from "./brett"
+import { lesBrettgrunnlag, tilBrett } from "./brett"
+import { fase, kanBestilles } from "./fase"
 import { lesMedbonderI } from "./medbonde"
 import { MANUELL_BETALING, type Selger } from "./kasse"
+import { rabatterIOrdre } from "./rabattkode"
+import { STRIPE_BETALING, stripeErPa, stripeErTest, tilOre } from "./stripe"
 import { type Raordre, statusFor, tilBondeordre, tilleggTil } from "./ordre"
 import { feil } from "./tekster"
 import { finnApenBestilling, lesPakke } from "./tillegg"
@@ -68,7 +71,8 @@ export async function lesKasse(container: MedusaContainer, cart_id: string, kund
       "dropp.navn", "dropp.sendes",
       "dropp.bonde.handle", "dropp.bonde.merke", "dropp.bonde.navn", "dropp.bonde.sted",
       "dropp.bonde.bilde", "dropp.bonde.bilde_fokus", "dropp.bonde.bilde_zoom",
-      "dropp.bonde.firmanavn", "dropp.bonde.orgnr", "dropp.bonde.poststed", "dropp.bonde.epost",
+      "dropp.bonde.firmanavn", "dropp.bonde.orgnr", "dropp.bonde.mva_registrert", "dropp.bonde.poststed",
+      "dropp.bonde.epost", "dropp.bonde.stripe_konto", "dropp.bonde.betaling_klar",
       "dropp.medbonder.bonde_id",
     ],
     filters: { id: cart_id },
@@ -99,6 +103,10 @@ export async function lesKasse(container: MedusaContainer, cart_id: string, kund
       kan_bestilles: kanBestilles(g.dropp),
       // Bøndene som selger sammen med selgeren. De står der droppet nevnes («Scoop fra …»), ikke som selger.
       medbonder: await medbondemerker(container, kurv.dropp?.medbonder ?? []),
+      // Fristene og fasen, så kassen kan si når gratis avbestilling slutter, og at sluttsalget er bindende.
+      frist_at: g.dropp.frist_at,
+      stenger_at: g.dropp.stenger_at,
+      fase: fase(g.dropp),
     },
     selger: bonde
       ? {
@@ -111,6 +119,8 @@ export async function lesKasse(container: MedusaContainer, cart_id: string, kund
           bilde_zoom: bonde.bilde_zoom,
           firmanavn: bonde.firmanavn,
           orgnr: bonde.orgnr,
+          // Bare da sier kassen at prisene er med merverdiavgift, og viser den.
+          mva_registrert: bonde.mva_registrert === true,
           poststed: bonde.poststed,
           epost: bonde.epost,
         }
@@ -128,7 +138,54 @@ export async function lesKasse(container: MedusaContainer, cart_id: string, kund
     region_id: kurv.region_id,
     sum: summer(kurv),
     betaling: (kurv.payment_collection?.payment_sessions ?? [])[0]?.provider_id ?? null,
+    // Bonden kan ta imot betalingen: med kort når Stripe er på (kontoen er koblet til og godkjent hos Stripe), ellers
+    // med Medusas manuelle betaling lokalt.
+    kan_ta_betalt: !stripeErPa() || !!(bonde?.stripe_konto && bonde.betaling_klar),
+    // Det Stripes kortfelt trenger i nettleseren: den publiserbare nøkkelen, bondens konto og beløpet i øre. Selve
+    // betalingen, med konto, beløp og andel, lager serveren (POST /store/brett/:id/betaling).
+    kort:
+      stripeErPa() && process.env.STRIPE_PUBLISHABLE_KEY && bonde?.stripe_konto && bonde.betaling_klar
+        ? {
+            nokkel: process.env.STRIPE_PUBLISHABLE_KEY,
+            konto: bonde.stripe_konto,
+            belop_ore: tilOre(tall(kurv.total)),
+            test: stripeErTest(),
+          }
+        : null,
   }
+}
+
+// Navnet på kortet slik kunden kjenner det. Stripe sier «visa», «mastercard» og så videre.
+const KORTMERKER: Record<string, string> = {
+  visa: "Visa",
+  mastercard: "Mastercard",
+  amex: "American Express",
+  discover: "Discover",
+  diners: "Diners Club",
+  jcb: "JCB",
+  unionpay: "UnionPay",
+  cartes_bancaires: "Cartes Bancaires",
+}
+
+// Hvordan ordren er betalt: med kort (merket og de fire siste sifrene fra Stripe), eller med den manuelle betalingen.
+// avgift_ore er andelen vår som Stripe trekker fra betalingen (application_fee_amount).
+type Betalingsmate =
+  | { mate: "kort"; merke: string | null; siste4: string | null; test: boolean; avgift_ore: number }
+  | { mate: "manuell" }
+
+function betalingsmate(betalinger: { provider_id: string; data: Record<string, unknown> | null }[]): Betalingsmate | null {
+  const kort = betalinger.find((b) => b.provider_id === STRIPE_BETALING)
+  if (kort) {
+    const k = (kort.data?.kort ?? null) as { merke?: string; siste4?: string } | null
+    return {
+      mate: "kort",
+      merke: k?.merke ? (KORTMERKER[k.merke] ?? k.merke) : null,
+      siste4: k?.siste4 || null,
+      test: kort.data?.livemode === false,
+      avgift_ore: typeof kort.data?.avgift_ore === "number" ? kort.data.avgift_ore : 0,
+    }
+  }
+  return betalinger.some((b) => b.provider_id === MANUELL_BETALING) ? { mate: "manuell" } : null
 }
 
 // Én ordre slik kvitteringen og e-postene viser den. Gir null når ordren ikke er et brett. Er ordren et tillegg til
@@ -143,10 +200,10 @@ export async function lesOrdre(container: MedusaContainer, order_id: string) {
       "original_item_total", "item_total", "shipping_total", "tax_total", "total",
       "items.id", "items.product_id", "items.product_title", "items.title", "items.quantity", "items.original_total",
       "shipping_address.*",
-      "payment_collections.payments.provider_id",
-      "dropp.id", "dropp.handle", "dropp.navn", "dropp.sendes", "dropp.status", "dropp.frist_at",
+      "payment_collections.payments.provider_id", "payment_collections.payments.data",
+      "dropp.id", "dropp.handle", "dropp.navn", "dropp.sendes", "dropp.status", "dropp.frist_at", "dropp.stenger_at",
       "dropp.varer.id", "dropp.varer.type", "dropp.varer.innhold.antall", "dropp.varer.product.id",
-      "dropp.bonde.handle", "dropp.bonde.merke", "dropp.bonde.sprak", "dropp.bonde.epost",
+      "dropp.bonde.handle", "dropp.bonde.merke", "dropp.bonde.sprak", "dropp.bonde.epost", "dropp.bonde.mva_registrert",
       "dropp.bonde.bilde", "dropp.bonde.bilde_fokus", "dropp.bonde.bilde_zoom",
       "dropp.bonde.customers.email", "dropp.medbonder.bonde_id",
     ],
@@ -177,9 +234,13 @@ export async function lesOrdre(container: MedusaContainer, order_id: string) {
       },
     ]
   })
-  const leverandorer = (ordre.payment_collections ?? []).flatMap((pc) =>
-    (pc?.payments ?? []).flatMap((p) => (p?.provider_id ? [p.provider_id] : []))
+  const betalinger = (ordre.payment_collections ?? []).flatMap((pc) =>
+    (pc?.payments ?? []).flatMap((p) =>
+      p?.provider_id ? [{ provider_id: p.provider_id, data: (p.data ?? null) as Record<string, unknown> | null }] : []
+    )
   )
+  const betaling = betalingsmate(betalinger)
+  const { rabattkode, mengderabatt } = await rabatterIOrdre(container, order_id)
   return {
     id: ordre.id,
     nummer: String(ordre.display_id ?? ""),
@@ -188,10 +249,17 @@ export async function lesOrdre(container: MedusaContainer, order_id: string) {
     customer_id: ordre.customer_id ?? null,
     // Bestillingen denne ordren er et tillegg til, og tilleggene som er foldet inn (bare fra lesBestilling).
     tillegg_til: tilleggTil(metadata),
-    tillegg: [] as { id: string; nummer: string; lagt_inn: Date | string; plugger: number; total: number }[],
+    tillegg: [] as {
+      id: string
+      nummer: string
+      lagt_inn: Date | string
+      plugger: number
+      total: number
+      betaling: Betalingsmate | null
+    }[],
     // Droppet er åpent og bestillingen er ikke pakket: kunden kan legge til flere plugger uten ny frakt.
     kan_legge_til: false,
-    dropp_apent: kanBestilles({ status: dropp.status ?? "", frist_at: dropp.frist_at ?? null }),
+    dropp_apent: kanBestilles({ status: dropp.status ?? "", frist_at: dropp.frist_at ?? null, stenger_at: dropp.stenger_at ?? null }),
     // Kunden har sagt ja til e-post om at det er kommet mer i droppet, og om at det snart stenger.
     droppvarsel: metadata.droppvarsel === true,
     sprak: typeof metadata.sprak === "string" ? metadata.sprak : "nb",
@@ -200,8 +268,14 @@ export async function lesOrdre(container: MedusaContainer, order_id: string) {
       versjon: typeof metadata.vilkar === "string" ? metadata.vilkar : null,
       godtatt_at: typeof metadata.vilkar_godtatt_at === "string" ? metadata.vilkar_godtatt_at : null,
     },
-    // Medusas testbetaling: ingen penger er trukket.
-    test: leverandorer.includes(MANUELL_BETALING),
+    // Medusas testbetaling, eller kort med Stripes testnøkler: ingen penger er trukket.
+    test: betaling?.mate === "manuell" || (betaling?.mate === "kort" && betaling.test),
+    betaling,
+    // Rabattkodene bonden sendte ut i sluttsalget, med det hver ga i kroner (src/lib/rabattkode.ts). Én ordre har
+    // høyst én, men en bestilling med tillegg kan ha flere: bonden kan stoppe en kode og lage en ny.
+    rabattkoder: rabattkode ? [rabattkode] : [],
+    // Rabattrinnet i droppet. Beløpet er det mengderabatten ga i denne ordren.
+    mengderabatt,
     // Betalt, pakket, sendt eller refundert, og sporingen når bonden har sendt (src/lib/ordre.ts).
     status: statusFor(ordre as Raordre),
     sporingsnummer: tilBondeordre(ordre as Raordre, []).sporingsnummer,
@@ -214,11 +288,31 @@ export async function lesOrdre(container: MedusaContainer, order_id: string) {
       navn: dropp.navn ?? "",
       sendes: dropp.sendes ?? "",
       frist_at: dropp.frist_at ?? null,
+      stenger_at: dropp.stenger_at ?? null,
       // Bøndene som selger sammen med selgeren, slik droppet er nå.
       medbonder: await medbondemerker(container, dropp.medbonder ?? []),
     },
-    // Selgeren slik hun sto i profilen da kunden bestilte.
-    selger: (metadata.selger ?? null) as Selger | null,
+    // Selgeren slik hun sto i profilen da kunden bestilte. Ordre fra før feltet fantes, har ikke mva_registrert, og
+    // får det bonden har nå.
+    selger: metadata.selger
+      ? ({
+          ...(metadata.selger as Selger),
+          mva_registrert:
+            typeof (metadata.selger as Partial<Selger>).mva_registrert === "boolean"
+              ? (metadata.selger as Selger).mva_registrert
+              : dropp.bonde?.mva_registrert === true,
+        } as Selger)
+      : null,
+    // Fasen da kunden betalte, og fristen da (src/lib/kasse.ts). Ordre fra før dette ble lagret, regnes ut av
+    // tidspunktet og fristen.
+    fase: (metadata.fase === "sluttsalg" || metadata.fase === "ordinaer"
+      ? metadata.fase
+      : dropp.frist_at && new Date(ordre.created_at).getTime() > new Date(dropp.frist_at).getTime()
+        ? "sluttsalg"
+        : "ordinaer") as "ordinaer" | "sluttsalg",
+    frist_at: typeof metadata.frist_at === "string" ? metadata.frist_at : dropp.frist_at ? new Date(dropp.frist_at).toISOString() : null,
+    // Det kunden skrev i kassen til bonden.
+    melding: typeof metadata.melding === "string" && metadata.melding.trim() ? metadata.melding.trim() : null,
     bonde: {
       bilde: dropp.bonde?.bilde ?? null,
       bilde_fokus: dropp.bonde?.bilde_fokus ?? null,
@@ -270,10 +364,38 @@ export async function lesBestilling(container: MedusaContainer, order_id: string
     plugger: linjer.reduce((s, l) => s + l.plugger, 0),
     sum: { varer: sum("varer"), rabatt: sum("rabatt"), frakt: sum("frakt"), mva: sum("mva"), total: sum("total") },
     test: alle.some((o) => o.test),
-    tillegg: deler.map((d) => ({ id: d.id, nummer: d.nummer, lagt_inn: d.lagt_inn, plugger: d.plugger, total: d.sum.total })),
+    // Rabattrinnet kan være et annet i et tillegg enn i bestillingen, for et tillegg regnes med pluggene som alt er
+    // kjøpt. Da finnes det ikke én prosent for hele bestillingen, og mengderabatten står uten prosent.
+    mengderabatt:
+      hoved.mengderabatt && alle.every((o) => o.mengderabatt?.prosent === hoved.mengderabatt?.prosent)
+        ? { ...hoved.mengderabatt, belop: avrundet(alle.reduce((s, o) => s + (o.mengderabatt?.belop ?? 0), 0)) }
+        : null,
+    // En rabattkode kan stå på bestillingen og på tilleggene. Samme kode legges sammen, og ulike koder står hver
+    // for seg, så ingen av dem blir regnet som mengderabatt.
+    rabattkoder: alle
+      .flatMap((o) => o.rabattkoder)
+      .reduce<Ordre["rabattkoder"]>((koder, k) => {
+        const samme = koder.find((x) => x.kode === k.kode)
+        if (samme) samme.belop = avrundet(samme.belop + k.belop)
+        else koder.push({ ...k })
+        return koder
+      }, []),
+    // Hvert tillegg med sin egen betaling: det kan være betalt med et annet kort.
+    tillegg: deler.map((d) => ({
+      id: d.id,
+      nummer: d.nummer,
+      lagt_inn: d.lagt_inn,
+      plugger: d.plugger,
+      total: d.sum.total,
+      betaling: d.betaling,
+    })),
     kan_legge_til: hoved.status === "betalt" && hoved.dropp_apent && !hoved.tillegg_til,
   }
 }
+
+// Kunden ser kortet, ikke andelen vår av betalingen.
+const utenAndel = (b: Betalingsmate | null) =>
+  b?.mate === "kort" ? { mate: b.mate, merke: b.merke, siste4: b.siste4, test: b.test } : b
 
 // Kvitteringen i butikken: det kunden selv har skrevet og kjøpt. Ingen e-poster til bonden.
 export const tilKvittering = (o: Ordre) => ({
@@ -282,12 +404,23 @@ export const tilKvittering = (o: Ordre) => ({
   epost: o.epost,
   lagt_inn: o.lagt_inn,
   test: o.test,
+  betaling: utenAndel(o.betaling),
+  rabattkoder: o.rabattkoder,
+  // Fasen og fristen da kunden betalte: om bestillingen kan avbestilles gratis til fristen, eller er bindende.
+  fase: o.fase,
+  frist_at: o.frist_at,
   status: o.status,
   sporingsnummer: o.sporingsnummer,
   linjer: o.linjer,
   plugger: o.plugger,
   sum: o.sum,
-  tillegg: o.tillegg.map((t) => ({ nummer: t.nummer, lagt_inn: t.lagt_inn, plugger: t.plugger, total: t.total })),
+  tillegg: o.tillegg.map((t) => ({
+    nummer: t.nummer,
+    lagt_inn: t.lagt_inn,
+    plugger: t.plugger,
+    total: t.total,
+    betaling: utenAndel(t.betaling),
+  })),
   kan_legge_til: o.kan_legge_til,
   droppvarsel: o.droppvarsel,
   adresse: o.adresse,

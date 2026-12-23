@@ -1,5 +1,5 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
-import { ContainerRegistrationKeys, MedusaError, Modules } from "@medusajs/framework/utils"
+import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 import { createStep, createWorkflow, StepResponse, transform, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
 import { kvittering, tilBonde, type Foresporselinnhold } from "../../lib/epost/foresporsel"
 import { finnSted, stedMedNavn } from "../../lib/foresporsel"
@@ -155,7 +155,6 @@ const sendForesporselEposterStep = createStep(
       epost: f.epost,
       telefon: f.telefon,
     })
-    const varsler = container.resolve(Modules.NOTIFICATION)
     let sendt = 0
     for (const bonde of bonder) {
       // Adressen kundene skriver til. Har hun ikke oppgitt den, går e-posten til kontoene hennes.
@@ -173,20 +172,8 @@ const sendForesporselEposterStep = createStep(
         bonder.length - 1,
         samtaler[bonde.id] ? bondelenke(container, samtaler[bonde.id].id) : butikkLenke(container, "/admin/innboks")
       )
-      for (const to of til) {
-        // En e-post som ikke kommer fram, skal ikke stoppe de andre. Forespørselen ligger i innboksen hennes uansett.
-        try {
-          await varsler.createNotifications({
-            to,
-            channel: "email",
-            ...(process.env.EPOST_INGEN_SVAR?.trim() ? { from: process.env.EPOST_INGEN_SVAR.trim() } : {}),
-            content: { subject: epost.emne, html: epost.html },
-          })
-          sendt++
-        } catch (e) {
-          logger.warn(`Fikk ikke sendt forespørselen til en bonde: ${e instanceof Error ? e.message : String(e)}`)
-        }
-      }
+      // En e-post som ikke kommer fram, stopper ikke de andre. Forespørselen ligger i innboksen hennes uansett.
+      sendt += await sendEpost(container, "foresporsel til bonden", { til, ...epost, ingenSvar: true })
     }
     const navnene = bondeider.flatMap((bid) => {
       const bonde = bonder.find((b) => b.id === bid)
@@ -198,7 +185,7 @@ const sendForesporselEposterStep = createStep(
       navnene,
       butikkLenke(container, "/foresporsel")
     )
-    await sendEpost(container, "foresporsel-kvittering", { til: [f.epost], emne: svar.emne, html: svar.html })
+    await sendEpost(container, "foresporsel-kvittering", { til: [f.epost], ...svar, ingenSvar: true })
     return new StepResponse({ sendt })
   }
 )

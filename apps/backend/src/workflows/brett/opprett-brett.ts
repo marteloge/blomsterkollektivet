@@ -1,7 +1,7 @@
 import { ContainerRegistrationKeys, MedusaError, Modules } from "@medusajs/framework/utils"
 import { createStep, createWorkflow, StepResponse, transform, when, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
 import { createCartWorkflow, createRemoteLinkStep } from "@medusajs/medusa/core-flows"
-import { kanBestilles } from "../../lib/brett"
+import { kanBestilles } from "../../lib/fase"
 import { VALUTA } from "../../lib/butikk"
 import { feil } from "../../lib/tekster"
 import { finnApenBestilling } from "../../lib/tillegg"
@@ -17,7 +17,7 @@ const finnAapentDroppStep = createStep("finn-aapent-dropp", async ({ dropp: hand
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data: droppene } = await query.graph({
     entity: "dropp",
-    fields: ["id", "status", "frist_at"],
+    fields: ["id", "status", "frist_at", "stenger_at"],
     filters: { handle },
   })
   const dropp = droppene[0]

@@ -10,8 +10,11 @@
 //   Øre:        alt regnes i hele øre. Det som ikke går opp, gis til dem med størst rest (største rest), så
 //               bøndenes beløp for en sort alltid blir nøyaktig sortens omsetning.
 //
-// Frakten deles ikke. Andelen til plattformen er hovedbondens prosent av plantesalget (andel_dropp, src/lib/niva.ts),
-// regnet av hver bondes beløp. Betalingsgebyret er ikke kjent ennå, og er ikke med.
+// Frakten deles ikke. Andelen til plattformen er det vi faktisk tok: for en ordre betalt med kort er det andelen som
+// fulgte betalingen hos Stripe (application_fee_amount), minus det som gikk tilbake ved refusjon. For en ordre uten
+// kortbetaling (den manuelle testbetalingen) er det hovedbondens prosent av plantesalget i ordren (andel_dropp,
+// src/lib/niva.ts). Summen deles på bøndene etter beløpet deres, med største rest, så delene går opp. Stripes
+// betalingsgebyr er ikke med.
 
 export type Fordelingssort = {
   vare_id: string
@@ -34,6 +37,9 @@ export type Fordelingsordre = {
   tillegg?: boolean
   // Hver linje: varen i droppet (null når den ikke finnes lenger), antall, og det kunden betalte for linjen i kroner.
   linjer: { vare_id: string | null; antall: number; belop: number }[]
+  // Andelen vi tok for ordren hos Stripe, i kroner, etter det som gikk tilbake ved refusjon (andelEtterRefusjon).
+  // Null eller utelatt: ordren er ikke betalt med kort, og prosenten brukes.
+  andel?: number | null
 }
 
 export type Fordelingsgrunnlag = {
@@ -43,7 +49,7 @@ export type Fordelingsgrunnlag = {
   sorter: Fordelingssort[]
   pakker: Fordelingspakke[]
   ordre: Fordelingsordre[]
-  // Prosenten plattformen tar av plantesalget. Null når den ikke er kjent.
+  // Prosenten plattformen tar av plantesalget i ordre uten kortbetaling. Null når den ikke er kjent.
   plattform_prosent: number | null
 }
 
@@ -64,6 +70,16 @@ export type Fordelingsrapport = {
 
 const tilOre = (kroner: number) => Math.round(kroner * 100)
 const tilKroner = (ore: number) => ore / 100
+
+// Andelen vi beholdt av en kortbetaling, i øre. Ved refusjon gir Stripe andelen tilbake i samme forhold som beløpet
+// (refund_application_fee, modellen punkt 3: 78 av 444 øre for 3700 av 21000), og det samme forholdet brukes her.
+export function andelEtterRefusjon(avgift_ore: number, belop_ore: number, refundert_ore: number) {
+  if (belop_ore <= 0) {
+    return avgift_ore
+  }
+  const tilbake = Math.round((avgift_ore * Math.min(refundert_ore, belop_ore)) / belop_ore)
+  return avgift_ore - tilbake
+}
 
 // Deler et beløp i øre etter vektene med største rest: hver får den hele delen sin, og ørene som er igjen, går til dem
 // med størst rest. Lik rest: den som står først. Summen blir alltid beløpet. Vektene er hele tall, minst én over 0,
@@ -142,14 +158,27 @@ export function fordel(g: Fordelingsgrunnlag): Fordelingsrapport {
     }
   })
 
-  const plattform = (ore: number) =>
-    g.plattform_prosent == null ? null : Math.round((ore * g.plattform_prosent) / 100)
-  const perBonde = bonder.map((bonde) => {
-    const ore = totalt.get(bonde)!
-    const p = plattform(ore)
-    return { bonde, belop: tilKroner(ore), plattform: p == null ? null : tilKroner(p) }
-  })
+  // Det vi tok, ordre for ordre. Mangler prosenten for en ordre uten kortbetaling, er summen ikke kjent.
+  const perOrdre = telle.map((o) =>
+    o.andel != null
+      ? tilOre(o.andel)
+      : g.plattform_prosent == null
+        ? null
+        : Math.round((o.linjer.reduce((s, l) => s + tilOre(l.belop), 0) * g.plattform_prosent) / 100)
+  )
+  const plattformOre = perOrdre.some((p) => p == null) ? null : perOrdre.reduce<number>((s, p) => s + p!, 0)
   const fordelt = [...totalt.values()].reduce((s, o) => s + o, 0)
+  const plattformDeler =
+    plattformOre == null
+      ? null
+      : fordelt > 0
+        ? delEtterVekt(plattformOre, bonder.map((b) => totalt.get(b)!))
+        : bonder.map((_, i) => (i === 0 ? plattformOre : 0))
+  const perBonde = bonder.map((bonde, i) => ({
+    bonde,
+    belop: tilKroner(totalt.get(bonde)!),
+    plattform: plattformDeler == null ? null : tilKroner(plattformDeler[i]),
+  }))
 
   return {
     sorter,
@@ -157,10 +186,7 @@ export function fordel(g: Fordelingsgrunnlag): Fordelingsrapport {
     omsetning: tilKroner(fordelt),
     ufordelt: tilKroner(ufordelt),
     frakt: tilKroner(telle.reduce((s, o) => s + tilOre(o.frakt), 0)),
-    plattform:
-      g.plattform_prosent == null
-        ? null
-        : tilKroner(bonder.reduce((s, b) => s + (plattform(totalt.get(b)!) ?? 0), 0)),
+    plattform: plattformOre == null ? null : tilKroner(plattformOre),
     plattform_prosent: g.plattform_prosent,
     ordre: telle.filter((o) => !o.tillegg).length,
     refundert: g.ordre.length - telle.length,

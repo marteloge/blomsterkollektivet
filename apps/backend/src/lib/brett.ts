@@ -1,7 +1,9 @@
 import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, getVariantAvailability, MathBN, MedusaError } from "@medusajs/framework/utils"
 import DroppvareProdukt from "../links/droppvare-produkt"
+import { fase, kanBestilles } from "./fase"
 import { tilleggTil } from "./ordre"
+import { gyldigKode, type Kodegrunnlag, rabattPerKode, type Rabattkoderad } from "./rabattkode"
 import { feil } from "./tekster"
 import { lesPakke, sammeAdresse, sammeEpost, tilAdresse } from "./tillegg"
 
@@ -13,6 +15,9 @@ import { lesPakke, sammeAdresse, sammeEpost, tilAdresse } from "./tillegg"
 //
 // Et brett kan være et tillegg til en bestilling kunden alt har i droppet (src/lib/tillegg.ts). Da er frakten 0 kr,
 // og pluggene hun alt har kjøpt, teller med når rabattrinnet regnes ut. Rabatten gis bare på det nye.
+//
+// I sluttsalget kan kunden legge på bondens rabattkode (src/lib/rabattkode.ts). Den er en kampanje til, ved siden av
+// rabattrinnets, og gjelder de samme sortene. Handlekurven har altså høyst to kampanjekoder: trinnets og rabattkoden.
 
 const tall = (verdi: unknown) => MathBN.convert((verdi ?? 0) as BigNumberInput).toNumber()
 
@@ -23,9 +28,6 @@ export const trinnFor = <T extends { fra: number }>(rabattrinn: T[], teller: num
   rabattrinn.filter((trinn) => teller >= trinn.fra).sort((a, b) => b.fra - a.fra)[0] ?? null
 export const nesteTrinn = <T extends { fra: number }>(rabattrinn: T[], teller: number): T | null =>
   rabattrinn.filter((trinn) => teller < trinn.fra).sort((a, b) => a.fra - b.fra)[0] ?? null
-
-export const kanBestilles = (dropp: { status: string; frist_at: Date | string | null }) =>
-  dropp.status === "apent" && (!dropp.frist_at || Date.now() <= new Date(dropp.frist_at).getTime())
 
 type Vare = {
   id: string
@@ -40,24 +42,29 @@ type Vare = {
 
 type Linje = { linje_id: string; vare: Vare; antall: number; sum: number; a_betale: number }
 
-export type Brettgrunnlag = {
+export type Brettgrunnlag = Kodegrunnlag & {
   id: string
   ferdig: boolean
   // Bestillingen brettet er et tillegg til, slik det står på handlekurven. Kan være satt av hvem som helst.
   tillegg_til: string | null
-  // Bestillingen når den finnes i dette droppet, med pluggene i den som teller i rabatten. Ellers null.
-  tillegg: { ordre_id: string; nummer: number; tidligere: number } | null
+  // Bestillingen når den finnes i dette droppet, med pluggene i den som teller i rabatten, og når den ble lagt inn
+  // (for rabattkoden som bare gjelder dem som alt har bestilt). Ellers null.
+  tillegg: { ordre_id: string; nummer: number; tidligere: number; lagt_inn: Date | string } | null
   salgskanal_id: string | null
   sum: number
   a_betale: number
   dropp: {
     id: string
     handle: string
+    navn: string
     status: string
     frist_at: Date | string | null
+    stenger_at: Date | string | null
     enhet: number
     frakt: number
     rabattrinn: Trinn[]
+    // Alle rabattkodene bonden har laget i droppet, også de som er stoppet.
+    rabattkoder: Rabattkoderad[]
     varer: Vare[]
   }
   linjer: Linje[]
@@ -67,6 +74,8 @@ export type Brettgrunnlag = {
   teller: number
   trinn: Trinn | null
   koder: string[]
+  // Rabatten i kroner per kampanjekode, fra Medusas justeringer på linjene.
+  rabatter: Record<string, number>
 }
 
 // Gir null hvis handlekurven ikke finnes, eller ikke er et brett i et dropp.
@@ -77,6 +86,7 @@ export async function lesBrettgrunnlag(container: MedusaContainer, cart_id: stri
     fields: [
       "id", "completed_at", "sales_channel_id", "item_total", "original_item_total", "metadata", "email",
       "items.id", "items.product_id", "items.quantity", "items.total", "items.original_total",
+      "items.adjustments.code", "items.adjustments.amount",
       "shipping_address.first_name", "shipping_address.last_name", "shipping_address.address_1",
       "shipping_address.postal_code", "shipping_address.city", "shipping_address.phone",
       "promotions.code", "dropp.id",
@@ -91,8 +101,9 @@ export async function lesBrettgrunnlag(container: MedusaContainer, cart_id: stri
   const { data: droppene } = await query.graph({
     entity: "dropp",
     fields: [
-      "id", "handle", "status", "frist_at", "enhet", "frakt",
+      "id", "handle", "navn", "status", "frist_at", "stenger_at", "enhet", "frakt",
       "rabattrinn.fra", "rabattrinn.prosent", "rabattrinn.kampanjekode",
+      "rabattkoder.kode", "rabattkoder.prosent", "rabattkoder.hvem", "rabattkoder.stoppet_at", "rabattkoder.created_at",
       "varer.id", "varer.type", "varer.med_i_rabatt", "varer.innhold.vare_id", "varer.innhold.antall",
       "varer.product.id", "varer.product.title", "varer.product.variants.id",
     ],
@@ -151,6 +162,7 @@ export async function lesBrettgrunnlag(container: MedusaContainer, cart_id: stri
       ? {
           ordre_id: pakke.hoved.id,
           nummer: pakke.hoved.nummer,
+          lagt_inn: pakke.hoved.lagt_inn,
           tidligere: [pakke.hoved, ...pakke.tillegg]
             .flatMap((o) => o.linjer)
             .reduce((sum, l) => sum + (iRabatt(l.product_id) ? l.antall : 0), 0),
@@ -160,22 +172,28 @@ export async function lesBrettgrunnlag(container: MedusaContainer, cart_id: stri
     (tillegg?.tidligere ?? 0) +
     linjer.filter((linje) => linje.vare.type === "sort" && linje.vare.med_i_rabatt).reduce((sum, linje) => sum + linje.antall, 0)
 
+  const metadata = (kurv.metadata ?? {}) as Record<string, unknown>
+
   return {
     id: kurv.id,
     ferdig: !!kurv.completed_at,
     tillegg_til,
     tillegg,
+    rabattkode: typeof metadata.rabattkode === "string" && metadata.rabattkode ? metadata.rabattkode : null,
     salgskanal_id: kurv.sales_channel_id ?? null,
     sum: tall(kurv.original_item_total),
     a_betale: tall(kurv.item_total),
     dropp: {
       id: dropp.id,
       handle: dropp.handle,
+      navn: dropp.navn,
       status: dropp.status,
       frist_at: dropp.frist_at,
+      stenger_at: dropp.stenger_at,
       enhet: dropp.enhet,
       frakt: tall(dropp.frakt),
       rabattrinn,
+      rabattkoder: dropp.rabattkoder.flatMap((kode) => (kode ? [kode] : [])),
       varer,
     },
     linjer,
@@ -183,18 +201,40 @@ export async function lesBrettgrunnlag(container: MedusaContainer, cart_id: stri
     teller,
     trinn: trinnFor(rabattrinn, teller),
     koder: (kurv.promotions ?? []).flatMap((kampanje) => (kampanje?.code ? [kampanje.code] : [])),
+    rabatter: rabattPerKode(kurv.items ?? []),
   }
+}
+
+// Kampanjekodene handlekurven skal ha: rabattrinnets, og rabattkoden når den gjelder. Medusa hopper over en kode som
+// ikke treffer noen linje, så uten sorter i rabatten på brettet (bare pakker, eller tomt) skal det ingen være.
+export function riktigeKoder(g: Brettgrunnlag, na = Date.now()) {
+  if (!g.linjer.some((linje) => linje.vare.type === "sort" && linje.vare.med_i_rabatt)) {
+    return []
+  }
+  const kode = gyldigKode(g, na)
+  return [...(g.trinn ? [g.trinn.kampanjekode] : []), ...(kode ? [kode.kode] : [])]
+}
+
+// Handlekurven har ikke de kodene den skal ha, og rabatten må regnes på nytt (src/workflows/brett).
+export const feilKoder = (g: Brettgrunnlag, na = Date.now()) => {
+  const riktige = riktigeKoder(g, na)
+  return riktige.length !== g.koder.length || g.koder.some((kode) => !riktige.includes(kode))
 }
 
 // Brettet slik butikken får det. Navn og bilder har butikken fra droppet.
 export function tilBrett(g: Brettgrunnlag) {
   const neste = nesteTrinn(g.dropp.rabattrinn, g.teller)
   const frakt = g.tillegg ? 0 : g.dropp.frakt
+  const naa = fase(g.dropp)
+  const kode = gyldigKode(g)
   const pluggerI = (linje: Linje) =>
     linje.vare.type === "sort" ? linje.antall : linje.antall * linje.vare.innhold.reduce((sum, i) => sum + i.antall, 0)
   return {
     id: g.id,
     dropp: g.dropp.handle,
+    // ordinaer før fristen, sluttsalg etter (src/lib/fase.ts). I sluttsalget er bestillingen bindende med en gang.
+    fase: naa,
+    bindende: naa === "sluttsalg",
     linjer: g.linjer.map((linje) => ({
       vare_id: linje.vare.id,
       type: linje.vare.type,
@@ -208,12 +248,15 @@ export function tilBrett(g: Brettgrunnlag) {
     pakker: g.linjer.filter((l) => l.vare.type === "pakke").reduce((sum, l) => sum + l.antall, 0),
     // Bestillingen brettet legges til på. Da er det ingen ny frakt, og pluggene i den teller i rabatten.
     tillegg: g.tillegg ? { nummer: g.tillegg.nummer, plugger: g.tillegg.tidligere } : null,
+    // Mengderabatten: bare rabattrinnets del av rabatten.
     rabatt: {
       teller: g.teller,
       prosent: g.trinn?.prosent ?? 0,
-      belop: Math.round((g.sum - g.a_betale) * 100) / 100,
+      belop: g.trinn ? g.rabatter[g.trinn.kampanjekode] ?? 0 : 0,
       neste: neste ? { fra: neste.fra, prosent: neste.prosent, mangler: neste.fra - g.teller } : null,
     },
+    // Rabattkoden når den gjelder, med beløpet den gir på brettet. Den kommer på toppen av mengderabatten.
+    rabattkode: kode ? { kode: kode.kode, prosent: kode.prosent, belop: g.rabatter[kode.kode] ?? 0 } : null,
     sum: g.sum,
     frakt,
     // Frakten er ikke lagt på handlekurven ennå. Det skjer i kassen.
@@ -264,8 +307,8 @@ export function kontrollerBrett(g: Brettgrunnlag) {
   if (skjev) {
     throw feil(MedusaError.Types.NOT_ALLOWED, "feil.heleEnheter", { vare: skjev.vare.navn, enhet: g.dropp.enhet })
   }
-  const riktige = g.trinn ? [g.trinn.kampanjekode] : []
-  if (g.koder.length !== riktige.length || g.koder.some((kode) => !riktige.includes(kode))) {
+  // Nøyaktig rabattrinnets kode og en gyldig rabattkode. En kode lagt på med Medusas egen rute stoppes her.
+  if (feilKoder(g)) {
     throw feil(MedusaError.Types.NOT_ALLOWED, "feil.feilRabatt")
   }
 }

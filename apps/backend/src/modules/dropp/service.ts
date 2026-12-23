@@ -6,6 +6,7 @@ import Droppvare from "./models/droppvare"
 import Medbonde from "./models/medbonde"
 import Pakkeinnhold from "./models/pakkeinnhold"
 import PlanlagtBrett from "./models/planlagt-brett"
+import Rabattkode from "./models/rabattkode"
 import Rabattrinn from "./models/rabattrinn"
 import Varsel from "./models/varsel"
 
@@ -16,6 +17,7 @@ class DroppService extends MedusaService({
   Pakkeinnhold,
   PlanlagtBrett,
   Rabattrinn,
+  Rabattkode,
   Varsel,
   Medbonde,
   Droppandel,

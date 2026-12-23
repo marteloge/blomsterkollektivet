@@ -217,6 +217,8 @@ export const profilSkjemaFor = (land: string | null | undefined) => {
     adresse: valgfri(120, norsk("skjema.profil.adresse")),
     postnummer: tolket(10, norsk(regler.postnummerMelding), regler.postnummer),
     poststed: valgfri(60, norsk("skjema.profil.poststed")),
+    // Foretaket er registrert i Merverdiavgiftsregisteret. Uten feltet står det som før.
+    mva_registrert: z.boolean().optional(),
   })
 }
 
@@ -228,7 +230,12 @@ const FELT = Object.keys(profilSkjema.shape) as (keyof typeof profilSkjema.shape
 // Det forespørselen kontrolleres mot før den slippes inn: bare feltene og typene. Resten kontrolleres i steget, så
 // meldingene kommer på norsk og uten feltnavn foran (se under).
 export const profilInnSkjema = z.object(
-  Object.fromEntries(FELT.map((felt) => [felt, felt === "bilde_zoom" ? z.number().nullish() : z.string().nullish()]))
+  Object.fromEntries(
+    FELT.map((felt) => [
+      felt,
+      felt === "bilde_zoom" ? z.number().nullish() : felt === "mva_registrert" ? z.boolean().optional() : z.string().nullish(),
+    ])
+  )
 )
 
 export type ProfilInn = z.input<typeof profilSkjema> & { kunde_id: string }

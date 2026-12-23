@@ -2,6 +2,7 @@ import { createStep, createWorkflow, StepResponse, transform, when, WorkflowResp
 import { emitEventStep } from "@medusajs/medusa/core-flows"
 import { DROPP_MODULE } from "../../modules/dropp"
 import type DroppService from "../../modules/dropp/service"
+import { kanBestilles } from "../../lib/fase"
 import { folgingene } from "./felles"
 
 // HENDELSENE som kommer av tiden, ikke av at noen trykker: et dropp som skal åpne, og en frist som nærmer seg.
@@ -11,7 +12,7 @@ const DOGN = 24 * 60 * 60 * 1000
 const DAGER_FOR_FRIST = 3
 
 // ÅPNE DROPP: et planlagt eller kommende dropp med apner_at passert blir åpent, og sender dropp.apnet, som når bonden
-// åpner det selv. Et dropp med fristen passert åpnes ikke.
+// åpner det selv. Et dropp som er stengt (fristen passert, og Lukker for pakking passert når den er satt), åpnes ikke.
 const apneDroppStep = createStep(
   "apne-dropp",
   async (_: void, { container }) => {
@@ -20,9 +21,9 @@ const apneDroppStep = createStep(
     const klare = (
       await droppene.listDropps(
         { status: ["planlagt", "kommer"], apner_at: { $lte: na } },
-        { select: ["id", "status", "frist_at", "apnet_at"], take: null }
+        { select: ["id", "status", "frist_at", "stenger_at", "apnet_at"], take: null }
       )
-    ).filter((d) => !d.frist_at || new Date(d.frist_at) > na)
+    ).filter((d) => kanBestilles({ ...d, status: "apent" }, na.getTime()))
     if (klare.length) {
       await droppene.updateDropps(klare.map((d) => ({ id: d.id, status: "apent" as const, apnet_at: na })))
     }

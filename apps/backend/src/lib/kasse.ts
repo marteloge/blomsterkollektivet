@@ -3,6 +3,10 @@ import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MathBN, MedusaError, Modules } from "@medusajs/framework/utils"
 import { DROPP_MODULE } from "../modules/dropp"
 import { type Brettgrunnlag, kontrollerBrett, kontrollerForKjop, lesBrettgrunnlag, lesIgjen, pluggerPerSort } from "./brett"
+import { andeler, lesAbonnement } from "./niva"
+import { tilleggTil } from "./ordre"
+import { gyldigKode, rabattPerKode } from "./rabattkode"
+import { STRIPE_BETALING, stripe, tilOre } from "./stripe"
 import { feil } from "./tekster"
 import { type Adresse, kontrollerEnBestilling, tilAdresse } from "./tillegg"
 
@@ -19,6 +23,20 @@ export const MANUELL_BETALING = "pp_system_default"
 // Fraktselskapet bak fraktmåtene. Bonden sender selv, så Medusas manuelle leverandør er riktig: den gjør ingenting
 // annet enn å registrere forsendelsen.
 export const FRAKTLEVERANDOR = "manual_manual"
+
+// Feil som kommer av reglene (utsolgt, stengt, feil sum, feil rabatt, ukjent brett), skrevet for kunden med feil(...).
+// Alt annet er forbigående: låsen kom ikke, Stripe eller databasen svarte ikke. Da står en reservasjon hos Stripe, og
+// hendelsen fra Stripe svares med en feil, så den kommer på nytt (src/workflows/kasse/stripe-hendelse.ts).
+// Feilene fra en arbeidsflyt er kopier av feilen, med type, så typen leses av et vanlig objekt.
+const REGELFEIL: string[] = [
+  MedusaError.Types.NOT_ALLOWED,
+  MedusaError.Types.NOT_FOUND,
+  MedusaError.Types.INVALID_DATA,
+  MedusaError.Types.CONFLICT,
+  MedusaError.Types.DUPLICATE_ERROR,
+]
+export const erRegelbrudd = (e: unknown) =>
+  !!e && typeof e === "object" && "type" in e && typeof e.type === "string" && REGELFEIL.includes(e.type)
 
 // Den manuelle betalingen er bare lov når BETALING_MANUELL=1 er satt for backend. Uten den nekter backend å gjøre en
 // handlekurv betalt med den til en ordre, uansett hva butikken sender.
@@ -68,6 +86,8 @@ type Kurv = {
   ferdig: boolean
   tom: boolean
   leverandorer: string[]
+  // data på kortbetalingen (pp_bk-stripe_kort), når kunden betaler med kort.
+  kort: Record<string, unknown> | null
   metoder: { shipping_option_id: string | null; belop: number }[]
   epost: string | null
   // Kontoen brettet hører til. Null for et brett uten konto.
@@ -81,7 +101,7 @@ async function lesKurv(container: MedusaContainer, cart_id: string): Promise<Kur
     entity: "cart",
     fields: [
       "id", "completed_at", "items.id", "email", "customer_id", "customer.has_account",
-      "payment_collection.payment_sessions.provider_id",
+      "payment_collection.payment_sessions.provider_id", "payment_collection.payment_sessions.data",
       "shipping_methods.shipping_option_id", "shipping_methods.amount",
       "shipping_address.first_name", "shipping_address.last_name", "shipping_address.address_1",
       "shipping_address.postal_code", "shipping_address.city", "shipping_address.phone",
@@ -96,6 +116,10 @@ async function lesKurv(container: MedusaContainer, cart_id: string): Promise<Kur
     ferdig: !!kurv.completed_at,
     tom: !(kurv.items ?? []).length,
     leverandorer: (kurv.payment_collection?.payment_sessions ?? []).flatMap((s) => (s?.provider_id ? [s.provider_id] : [])),
+    kort:
+      ((kurv.payment_collection?.payment_sessions ?? []).find((s) => s?.provider_id === STRIPE_BETALING)?.data as
+        | Record<string, unknown>
+        | undefined) ?? null,
     metoder: (kurv.shipping_methods ?? []).flatMap((m) =>
       m ? [{ shipping_option_id: m.shipping_option_id ?? null, belop: tall(m.amount) }] : []
     ),
@@ -150,12 +174,15 @@ async function kontrollerSelger(container: MedusaContainer, dropp_id: string) {
 // Den siste kontrollen, inne i Medusas fullføring (validate-kroken i completeCartWorkflow).
 // En handlekurv som alt er en ordre, slippes gjennom: da gir Medusa tilbake den samme ordren, og et dobbelt trykk
 // lager aldri to. Lageret ville dessuten sett brettets egne reservasjoner og sagt nei.
-export async function kontrollerKasse(container: MedusaContainer, cart_id: string) {
+// Uten betaling: alt annet, før kortbetalingen startes (src/workflows/betaling/start-betaling.ts).
+export async function kontrollerKasse(container: MedusaContainer, cart_id: string, { betaling = true } = {}) {
   const kurv = await lesKurv(container, cart_id)
   if (!kurv || kurv.ferdig) {
     return
   }
-  kontrollerBetalingsmater(kurv.leverandorer)
+  if (betaling) {
+    kontrollerBetalingsmater(kurv.leverandorer)
+  }
   const g = await lesBrettgrunnlag(container, cart_id)
   if (!g) {
     return kontrollerForKjop(container, cart_id)
@@ -165,6 +192,157 @@ export async function kontrollerKasse(container: MedusaContainer, cart_id: strin
   await kontrollerEnBestilling(container, g, kurv)
   const ider = kurv.metoder.flatMap((m) => (m.shipping_option_id ? [m.shipping_option_id] : []))
   kontrollerFrakt(g, kurv.metoder, await lesFraktmater(container, ider))
+  if (betaling && kurv.kort) {
+    await kontrollerKortokten(container, cart_id, kurv.kort)
+  }
+}
+
+// KORTBETALINGEN (Stripe, src/modules/stripe-betaling, docs/betaling-i-kassen.md). Betalingen lages på bondens egen konto, og
+// andelen vår er application_fee_amount. Kunden bestemmer ingenting av det: kontoen, beløpet og andelen regnes her,
+// når betalingen startes (src/workflows/betaling/start-betaling.ts), og på nytt rett før ordren lages.
+
+// Andelen vår i øre: prosenten av plantesalget (varene etter all rabatt, med merverdiavgift, uten frakt), som i
+// src/lib/fordeling.ts. Avrundet til nærmeste hele øre. Den faste avgiften per dropp trekkes ikke her.
+export const andelOre = (varer: number, prosent: number) => Math.round((tilOre(varer) * prosent) / 100)
+
+// Det betalingen hos Stripe skal være, regnet fra handlekurven og bonden slik de er nå.
+export type Kortkrav = {
+  cart_id: string
+  // Bondens konto hos Stripe, og om den kan ta imot kort.
+  konto: string | null
+  klar: boolean
+  belop_ore: number
+  avgift_ore: number
+  // Det som står på betalingen hos Stripe, så bonden og vi kan finne den igjen.
+  metadata: Record<string, string | null>
+}
+
+export async function lesKortkrav(container: MedusaContainer, cart_id: string): Promise<Kortkrav> {
+  const { data } = await container.resolve(ContainerRegistrationKeys.QUERY).graph({
+    entity: "cart",
+    fields: [
+      "id", "total", "item_total", "metadata", "items.adjustments.code", "items.adjustments.amount",
+      "dropp.id", "dropp.bonde.id", "dropp.bonde.stripe_konto", "dropp.bonde.betaling_klar",
+    ],
+    filters: { id: cart_id },
+  })
+  const kurv = data[0]
+  const bonde = (kurv?.dropp as { bonde?: { id: string; stripe_konto: string | null; betaling_klar: boolean } } | undefined)
+    ?.bonde
+  if (!kurv?.dropp || !bonde) {
+    throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeBrettet")
+  }
+  const { andel_dropp } = andeler(await lesAbonnement(container, bonde.id))
+  const metadata = (kurv.metadata ?? {}) as Record<string, unknown>
+  // Rabattkoden slik kassen har kontrollert den, og bare når den faktisk gir rabatt på brettet. Teksten i
+  // handlekurvens metadata alene sier ingenting.
+  const g = await lesBrettgrunnlag(container, cart_id)
+  const kode = g ? gyldigKode(g) : null
+  const rabatt = kode ? (rabattPerKode(kurv.items ?? [])[kode.kode] ?? 0) : 0
+  const rabattkode = kode && rabatt > 0 ? kode.kode : null
+  return {
+    cart_id,
+    konto: bonde.stripe_konto ?? null,
+    klar: !!bonde.stripe_konto && bonde.betaling_klar === true,
+    belop_ore: tilOre(tall(kurv.total)),
+    avgift_ore: andelOre(tall(kurv.item_total), andel_dropp),
+    metadata: {
+      cart_id,
+      dropp_id: kurv.dropp.id,
+      bonde_id: bonde.id,
+      tillegg_til: tilleggTil(metadata),
+      rabattkode,
+      rabatt_ore: rabattkode ? String(tilOre(rabatt)) : null,
+    },
+  }
+}
+
+// Betalingen slik Stripe har den, hentet med bondens konto.
+export type Stripebetaling = {
+  amount: number
+  currency: string
+  application_fee_amount: number | null
+  status: string
+  metadata: Record<string, string> | null
+}
+
+// Betalingen må være på bondens konto, for handlekurvens sum, med andelen regnet på nytt, og kortet må være
+// reservert. Ellers lages ingen ordre, og kassen kansellerer reservasjonen (src/workflows/kasse/fullfor-brett.ts).
+export function kontrollerKortbetaling(krav: Kortkrav, b: Stripebetaling) {
+  if (!krav.klar || !krav.konto) {
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.betalingIkkeKlar")
+  }
+  if (
+    b.currency !== "nok" ||
+    b.amount !== krav.belop_ore ||
+    (b.application_fee_amount ?? 0) !== krav.avgift_ore ||
+    b.metadata?.cart_id !== krav.cart_id
+  ) {
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.betalingStemmerIkke")
+  }
+  if (b.status !== "requires_capture") {
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.ikkeBetalt")
+  }
+}
+
+// Økten i Medusa må peke på en betaling på bondens konto. Betalingen hentes så med bondens konto, ikke kontoen som står
+// på økten, så en betaling på en annen konto finnes ikke der. Gir id-en til betalingen.
+export function kontrollerOktdata(krav: Kortkrav, data: Record<string, unknown>) {
+  if (!krav.klar || !krav.konto) {
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.betalingIkkeKlar")
+  }
+  if (data.konto !== krav.konto || typeof data.id !== "string" || !data.id.startsWith("pi_")) {
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.betalingStemmerIkke")
+  }
+  return { id: data.id, konto: krav.konto }
+}
+
+// Stripe svarte, og sa nei: betalingen finnes ikke på kontoen, eller kallet er feil. 401 (nøkkelen), 429 (for mange
+// kall), 5xx og feil uten svar (nettet) betyr at vi ikke fikk svar, og sier ingenting om betalingen.
+export const stripeSaNei = (e: unknown) => {
+  const status = e && typeof e === "object" && "statusCode" in e ? Number(e.statusCode) : 0
+  return status >= 400 && status < 500 && status !== 401 && status !== 429
+}
+
+async function kontrollerKortokten(container: MedusaContainer, cart_id: string, data: Record<string, unknown>) {
+  const krav = await lesKortkrav(container, cart_id)
+  const { id, konto } = kontrollerOktdata(krav, data)
+  const pi = await stripe()
+    .paymentIntents.retrieve(id, {}, { stripeAccount: konto })
+    .catch((e: unknown) => {
+      if (stripeSaNei(e)) {
+        throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.betalingStemmerIkke")
+      }
+      // Ikke et regelbrudd: reservasjonen står, og kassen, hendelsen fra Stripe eller jobben prøver igjen.
+      throw new MedusaError(
+        MedusaError.Types.UNEXPECTED_STATE,
+        `Fikk ikke svar fra Stripe om betalingen ${id}: ${e instanceof Error ? e.message : String(e)}`
+      )
+    })
+  kontrollerKortbetaling(krav, pi)
+}
+
+// Medusas POST /store/carts/:id tar metadata fra klienten, og fullføringen kopierer handlekurvens metadata over på
+// ordren. På et brett skriver bare kassen metadata (src/workflows/kasse, src/workflows/brett). Medusas rute kan
+// fortsatt endre annet, som språket. Å lage en handlekurv (POST /store/carts) gir aldri et brett, for et brett lages
+// bare av POST /store/dropp/:handle/brett, og overføring til en konto (POST /store/carts/:id/customer) tar ikke metadata.
+export async function stoppMetadataPaBrett(
+  req: { params: Record<string, string>; body?: unknown; scope: MedusaContainer },
+  _res: unknown,
+  neste: () => void
+) {
+  const body = req.body
+  if (body && typeof body === "object" && "metadata" in body) {
+    const { data } = await req.scope.resolve(ContainerRegistrationKeys.QUERY).graph({
+      entity: "cart",
+      fields: ["id", "dropp.id"],
+      filters: { id: req.params.id },
+    })
+    if (data[0]?.dropp) {
+      throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.brukKassen")
+    }
+  }
+  neste()
 }
 
 // Medusas egen rute for å fullføre en handlekurv (POST /store/carts/:id/complete) avviser brett. Et brett blir en ordre
@@ -209,6 +387,30 @@ export async function bareEgenOrdre(
   neste()
 }
 
+// Medusas egne ruter for betalingsøkter (POST /store/payment-collections/:id/payment-sessions og …/:session_id) tar
+// data fra klienten. Kortbetalingen startes bare gjennom kassen (POST /store/brett/:id/betaling), der serveren
+// bestemmer kontoen, beløpet og andelen. Her avvises økter med kortbetalingen, og endringer i dem.
+export async function stoppKortbetalingUtenomKassen(
+  req: { params: Record<string, string>; body?: unknown; scope: MedusaContainer },
+  _res: unknown,
+  neste: () => void
+) {
+  const leverandor = (req.body as { provider_id?: unknown } | undefined)?.provider_id
+  let kort = leverandor === STRIPE_BETALING
+  if (!kort && req.params.session_id) {
+    const { data } = await req.scope.resolve(ContainerRegistrationKeys.QUERY).graph({
+      entity: "payment_session",
+      fields: ["id", "provider_id"],
+      filters: { id: req.params.session_id },
+    })
+    kort = data[0]?.provider_id === STRIPE_BETALING
+  }
+  if (kort) {
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.brukKassen")
+  }
+  neste()
+}
+
 export function stengtOrdreoverforing() {
   throw feil(MedusaError.Types.NOT_FOUND, "feil.kasse.fantIkkeBestillingen")
 }
@@ -222,6 +424,8 @@ export type Selger = {
   sted: string
   firmanavn: string | null
   orgnr: string | null
+  // Registrert i Merverdiavgiftsregisteret da kunden bestilte. Bare da står merverdiavgiften og «MVA».
+  mva_registrert: boolean
   adresse: string | null
   postnummer: string | null
   poststed: string | null
@@ -230,16 +434,20 @@ export type Selger = {
 }
 
 export const SELGERFELT = [
-  "handle", "merke", "navn", "sted", "firmanavn", "orgnr", "adresse", "postnummer", "poststed", "epost", "telefon",
+  "handle", "merke", "navn", "sted", "firmanavn", "orgnr", "mva_registrert", "adresse", "postnummer", "poststed", "epost",
+  "telefon",
 ] as const
 
-export const tilSelger = (bonde: Record<(typeof SELGERFELT)[number], string | null>): Selger => ({
+export const tilSelger = (
+  bonde: Record<Exclude<(typeof SELGERFELT)[number], "mva_registrert">, string | null> & { mva_registrert: boolean | null }
+): Selger => ({
   handle: bonde.handle ?? "",
   merke: bonde.merke ?? "",
   navn: bonde.navn ?? "",
   sted: bonde.sted ?? "",
   firmanavn: bonde.firmanavn,
   orgnr: bonde.orgnr,
+  mva_registrert: bonde.mva_registrert === true,
   adresse: bonde.adresse,
   postnummer: bonde.postnummer,
   poststed: bonde.poststed,
@@ -258,26 +466,63 @@ export const sammeNokkel = (lagret: unknown, oppgitt: unknown) => {
   return timingSafeEqual(Buffer.from(lagret), Buffer.from(oppgitt))
 }
 
-// ORDREN FRA ET BRETT: lenkes til droppet (src/links/dropp-ordre.ts), og får selgeren og nøkkelen til kvitteringen i
-// metadata. Medusas fullføring har ingen krok etter at ordren er laget som en app kan bruke, så dette kjøres av kassen
-// rett etter fullføringen (src/workflows/kasse/fullfor-brett.ts), og av e-posten når ordren er lagt inn, for ordre som
-// er fullført en annen vei (src/subscribers/ordre-lagt-inn.ts). Det som alt er gjort, gjøres ikke om igjen, så nøkkelen
-// og selgeren står fast. Gir false når ordren ikke kommer fra et brett.
+// Nøklene ordren arver fra handlekurven. Kassen skriver dem, og kontrollerer dem før ordren lages (tillegg_til i
+// src/lib/tillegg.ts). Alt annet Medusa har kopiert fra handlekurven, tas bort: før sperren over kunne klienten skrive
+// hva som helst der, også merkingen av utbetalingen (utbetaling_*), fasen og selgeren. rabattkode arves bare når
+// ordren har rabatt fra den koden.
+const ARVES = ["tillegg_til", "sprak", "melding", "droppvarsel", "droppvarsel_versjon", "vilkar"]
+
+// Tidspunktet kunden godtok vilkårene: det kassen skrev på handlekurven (start-betaling eller fullfor-brett), når det
+// ligger mellom at handlekurven ble laget og at ordren ble laget. Ellers tidspunktet ordren ble laget.
+export function vilkarGodtattAt(verdi: unknown, laget: Date | string, ordre: Date | string) {
+  const tid = typeof verdi === "string" ? Date.parse(verdi) : Number.NaN
+  const fra = new Date(laget).getTime()
+  const til = new Date(ordre).getTime()
+  return new Date(Number.isFinite(tid) && tid >= fra && tid <= til ? tid : til).toISOString()
+}
+
+// Fasen da ordren ble laget, som er da kassen kontrollerte brettet for siste gang (validate-kroken rett før).
+// Ikke når ordren lenkes, for det kan jobben gjøre senere (src/jobs/trekk-kortbetalinger.ts).
+export const faseVed = (frist_at: Date | string | null, tid: Date | string) =>
+  frist_at && new Date(tid).getTime() > new Date(frist_at).getTime() ? "sluttsalg" : "ordinaer"
+
+// Metadata på ordren: det som arves, og det serveren bestemmer. "" tar en nøkkel bort, for Medusa slår sammen metadata
+// (mergeMetadata i @medusajs/utils).
+export function ordremetadata(
+  fra: Record<string, unknown>,
+  { rabattkode, ...server }: { rabattkode: string | null } & Record<string, unknown>
+): Record<string, unknown> {
+  const ut: Record<string, unknown> = Object.fromEntries(Object.keys(fra).map((nokkel) => [nokkel, ""]))
+  for (const nokkel of ARVES) {
+    if (nokkel in fra) {
+      ut[nokkel] = fra[nokkel]
+    }
+  }
+  return { ...ut, rabattkode: rabattkode ?? "", ...server }
+}
+
+// ORDREN FRA ET BRETT: lenkes til droppet (src/links/dropp-ordre.ts), og får selgeren, fasen og nøkkelen til
+// kvitteringen i metadata. Medusas fullføring har ingen krok etter at ordren er laget som en app kan bruke, så dette
+// kjøres av kassen rett etter fullføringen (src/workflows/kasse/fullfor-brett.ts), av reparasjonen når fullføringen
+// stoppet midt i (src/workflows/kasse/reparer-kjop.ts), og av e-posten når ordren er lagt inn, for ordre som er
+// fullført en annen vei (src/subscribers/ordre-lagt-inn.ts). Metadata skrives før lenken lages, så lenken er tegnet på
+// at serveren har skrevet dem. Da gjøres ingenting igjen, og nøkkelen og selgeren står fast. Gir false når ordren ikke
+// kommer fra et brett.
 export async function knyttOrdreTilDropp(container: MedusaContainer, order_id: string) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data: ordrer } = await query.graph({
     entity: "order",
-    fields: ["id", "metadata", "dropp.id"],
+    fields: ["id", "created_at", "metadata", "dropp.id", "items.adjustments.code", "items.adjustments.amount"],
     filters: { id: order_id },
   })
   const ordre = ordrer[0]
   if (!ordre) {
     return false
   }
-  const metadata = (ordre.metadata ?? {}) as Record<string, unknown>
-  if (ordre.dropp && metadata.kvittering_nokkel) {
+  if (ordre.dropp) {
     return true
   }
+  const metadata = (ordre.metadata ?? {}) as Record<string, unknown>
   const { data: koblinger } = await query.graph({
     entity: "order_cart",
     fields: ["cart_id"],
@@ -289,36 +534,45 @@ export async function knyttOrdreTilDropp(container: MedusaContainer, order_id: s
   }
   const { data: kurver } = await query.graph({
     entity: "cart",
-    fields: ["id", "dropp.id", "dropp.handle", "dropp.bonde.id", ...SELGERFELT.map((felt) => `dropp.bonde.${felt}`)],
+    fields: [
+      "id", "created_at", "dropp.id", "dropp.handle", "dropp.frist_at", "dropp.bonde.id",
+      ...SELGERFELT.map((felt) => `dropp.bonde.${felt}`),
+    ],
     filters: { id: cart_id },
   })
-  const dropp = kurver[0]?.dropp
+  const kurv = kurver[0]
+  const dropp = kurv?.dropp
   if (!dropp) {
     return false
   }
-  if (!ordre.dropp) {
-    await container.resolve(ContainerRegistrationKeys.LINK).create({
-      [DROPP_MODULE]: { dropp_id: dropp.id },
-      [Modules.ORDER]: { order_id },
-    })
-  }
+  const kode = typeof metadata.rabattkode === "string" ? metadata.rabattkode : null
   await container.resolve(Modules.ORDER).updateOrders([
     {
       id: order_id,
-      metadata: {
-        ...metadata,
+      metadata: ordremetadata(metadata, {
+        rabattkode: kode && (rabattPerKode(ordre.items ?? [])[kode] ?? 0) > 0 ? kode : null,
         dropp_id: dropp.id,
         dropp_handle: dropp.handle,
         bonde_id: dropp.bonde?.id ?? null,
-        selger: metadata.selger ?? (dropp.bonde ? tilSelger(dropp.bonde) : null),
-        kvittering_nokkel: metadata.kvittering_nokkel ?? lagKvitteringsnokkel(),
-      },
+        selger: dropp.bonde ? tilSelger(dropp.bonde) : null,
+        // Fasen da ordren ble laget, og fristen: kvitteringen sier om bestillingen kan avbestilles gratis til
+        // fristen, eller er bindende fordi den ble gjort i sluttsalget (src/lib/fase.ts). Fristen kan flyttes senere,
+        // men det kunden fikk beskjed om, står.
+        fase: faseVed(dropp.frist_at, ordre.created_at),
+        frist_at: dropp.frist_at ? new Date(dropp.frist_at).toISOString() : null,
+        kvittering_nokkel: lagKvitteringsnokkel(),
+        vilkar_godtatt_at: vilkarGodtattAt(metadata.vilkar_godtatt_at, kurv.created_at, ordre.created_at),
+      }),
     },
   ])
+  await container.resolve(ContainerRegistrationKeys.LINK).create({
+    [DROPP_MODULE]: { dropp_id: dropp.id },
+    [Modules.ORDER]: { order_id },
+  })
   return true
 }
 
 // Versjonen av vilkårene kunden sier ja til i kassen: datoen kjøpsvilkårene på /vilkar gjelder fra. Lagres på ordren
 // sammen med tidspunktet. Byttes når kjøpsvilkårene (apps/storefront/src/i18n/meldinger/*/juss.json, «vilkar») eller
 // punktene i kassen (kasse.json, «vilkar») endres, og datoen på sidene byttes samtidig (juss.json, «felles.gjelderFra»).
-export const VILKARSVERSJON = "2026-12-22"
+export const VILKARSVERSJON = "2026-12-23"

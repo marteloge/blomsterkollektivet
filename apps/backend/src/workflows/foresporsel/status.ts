@@ -1,8 +1,9 @@
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
 import { avslag } from "../../lib/epost/foresporsel"
+import { lesBondetema } from "../../lib/epost/tema"
 import { krevGodkjentBonde } from "../../lib/bonde"
-import { feil } from "../../lib/tekster"
+import { feil, tekst } from "../../lib/tekster"
 import { butikkLenke, sendEpost } from "../../lib/varsel"
 import { FORESPORSEL_MODULE } from "../../modules/foresporsel"
 import type ForesporselService from "../../modules/foresporsel/service"
@@ -69,13 +70,21 @@ const sendAvslagStep = createStep(
       return new StepResponse({ sendt: false })
     }
     const query = container.resolve(ContainerRegistrationKeys.QUERY)
-    const [{ data: foresporsler }, { data: bonder }] = await Promise.all([
+    const [{ data: foresporsler }, bonde] = await Promise.all([
       query.graph({ entity: "foresporsel", fields: ["epost", "sprak"], filters: { id: foresporsel_id } }),
-      query.graph({ entity: "bonde", fields: ["merke"], filters: { id: bonde_id } }),
+      lesBondetema(container, { id: bonde_id }),
     ])
     const f = foresporsler[0]
-    const epost = avslag(f.sprak, bonder[0].merke, butikkLenke(container, "/foresporsel"))
-    await sendEpost(container, "foresporsel-avslag", { til: [f.epost], emne: epost.emne, html: epost.html })
+    if (!bonde) {
+      return new StepResponse({ sendt: false })
+    }
+    const epost = avslag(f.sprak, bonde.tema, bonde.merke, butikkLenke(container, "/foresporsel"))
+    await sendEpost(container, "foresporsel-avslag", {
+      til: [f.epost],
+      ...epost,
+      avsendernavn: tekst(f.sprak, "epost.folg.fra", { merke: bonde.merke }),
+      ingenSvar: true,
+    })
     return new StepResponse({ sendt: true })
   }
 )

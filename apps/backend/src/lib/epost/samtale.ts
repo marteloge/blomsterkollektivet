@@ -1,87 +1,92 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
-import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
 import { tekst } from "../tekster"
-import { adminEposter, adminLenke, butikkLenke, enLinje, epostHtml, sendTilAdminFeed } from "../varsel"
+import { adminEposter, adminLenke, butikkLenke, enLinje, sendEpost, sendTilAdminFeed } from "../varsel"
+import { ADMIN_FORDI, beskjed, type Beskjed } from "./oppsett"
+import { KOLLEKTIVET, lesBondetema, type Eposttema } from "./tema"
 
 // E-POSTENE FRA INNBOKSEN: varsel om nye meldinger (til bonden på bonde.sprak, til kunden på samtalens språk),
 // kvitteringen fra kontaktskjemaet, og beskjed til oss når en samtale er meldt inn (alltid norsk).
-// Svar på e-posten kommer ikke fram i første runde. Derfor har e-posten knappen «Svar her» og sier det tydelig, og den
-// går fra EPOST_INGEN_SVAR (en adresse som ikke tar imot svar) når den er satt, uten svaradresse.
-// Lokalt (uten Resend) skrives bare mottakeren og data i loggen. Emnet, språket og lenken står derfor i data der, så
-// e-posten kan prøves (docs/drift.md).
-
-const utvikling = (process.env.NODE_ENV || "development") === "development"
+// Svar på e-posten kommer ikke fram. Derfor har e-posten knappen «Svar her» og sier det tydelig, og den går fra
+// EPOST_INGEN_SVAR (en adresse som ikke tar imot svar) når den er satt, uten svaradresse. Det kunden får, er i
+// bondens tema med «{merke} via Blomsterkollektivet» som avsender. Det bonden og vi får, er i vårt.
 
 export const bondelenke = (container: MedusaContainer, samtale_id: string) =>
   butikkLenke(container, `/admin/innboks/${samtale_id}`)
 export const kundelenke = (container: MedusaContainer, nokkel: string) =>
   butikkLenke(container, `/samtale/${nokkel}`)
 
-type Epost = { til: string[]; sprak: string; emne: string; avsnitt: string[]; lenke: { href: string; tekst: string } }
+type Fra = { tema: Eposttema; avsendernavn: string | null; merke: string | null }
 
-// Hver mottaker sendes for seg. En e-post som ikke kommer fram, logges uten innhold og stopper ikke resten: meldingen
-// står i innboksen uansett.
-async function send(container: MedusaContainer, hendelse: string, e: Epost) {
-  const varsler = container.resolve(Modules.NOTIFICATION)
-  const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
-  const fra = process.env.EPOST_INGEN_SVAR?.trim()
-  let sendt = 0
-  for (const to of new Set(e.til)) {
-    try {
-      await varsler.createNotifications({
-        to,
-        channel: "email",
-        template: hendelse,
-        ...(fra ? { from: fra } : {}),
-        content: {
-          subject: enLinje(e.emne),
-          html: epostHtml(e.sprak, e.avsnitt, e.lenke),
-          text: [tekst(e.sprak, "epost.hei"), ...e.avsnitt, `${e.lenke.tekst}: ${e.lenke.href}`, "Blomsterkollektivet"].join("\n\n"),
-        },
-        data: utvikling ? { emne: enLinje(e.emne), sprak: e.sprak, lenke: e.lenke.href, avsnitt: e.avsnitt.length } : {},
-      })
-      sendt++
-    } catch (feil) {
-      logger.warn(`Fikk ikke sendt e-post for ${hendelse}: ${feil instanceof Error ? feil.message : String(feil)}`)
-    }
-  }
-  return sendt
+// Til kunden: bondens tema og navn. Til bonden: vårt.
+async function temaFor(container: MedusaContainer, sprak: string, bonde: string | undefined): Promise<Fra> {
+  const lest = bonde ? await lesBondetema(container, { handle: bonde }) : null
+  return lest
+    ? { tema: lest.tema, avsendernavn: tekst(sprak, "epost.folg.fra", { merke: lest.merke }), merke: lest.merke }
+    : { tema: KOLLEKTIVET, avsendernavn: null, merke: null }
+}
+
+async function send(
+  container: MedusaContainer,
+  hendelse: string,
+  til: string[],
+  b: Beskjed,
+  fra: Fra
+) {
+  return await sendEpost(container, hendelse, {
+    til,
+    emne: b.emne,
+    ...beskjed(fra.tema, b),
+    avsendernavn: fra.avsendernavn,
+    ingenSvar: true,
+  })
 }
 
 // NYE MELDINGER: fra er navnet på den som skrev (kunden eller bondens merke), meldingene er de nye, eldste først.
+// bonde er handle til bonden når e-posten går til kunden.
 export async function sendNyeMeldinger(
   container: MedusaContainer,
-  m: { til: string[]; sprak: string; fra: string; emne: string; meldinger: string[]; lenke: string }
+  m: { til: string[]; sprak: string; fra: string; emne: string; meldinger: string[]; lenke: string; bonde?: string }
 ) {
-  return await send(container, "samtale.ny-melding", {
-    til: m.til,
-    sprak: m.sprak,
-    emne: tekst(m.sprak, "epost.samtale.emne", { antall: m.meldinger.length, navn: enLinje(m.fra) }),
-    avsnitt: [
-      tekst(m.sprak, "epost.samtale.tekst", { navn: enLinje(m.fra), emne: enLinje(m.emne) }),
-      ...m.meldinger,
-      tekst(m.sprak, "epost.samtale.ikkeSvar"),
-    ],
-    lenke: { href: m.lenke, tekst: tekst(m.sprak, "epost.samtale.lenke") },
-  })
+  const fra = await temaFor(container, m.sprak, m.bonde)
+  return await send(
+    container,
+    "samtale.ny-melding",
+    m.til,
+    {
+      sprak: m.sprak,
+      emne: tekst(m.sprak, "epost.samtale.emne", { antall: m.meldinger.length, navn: enLinje(m.fra) }),
+      tekster: [tekst(m.sprak, "epost.samtale.tekst", { navn: enLinje(m.fra), emne: enLinje(m.emne) })],
+      sitat: { tekster: m.meldinger, signatur: enLinje(m.fra) },
+      knapp: { href: m.lenke, tekst: tekst(m.sprak, "epost.samtale.lenke") },
+      etter: [tekst(m.sprak, "epost.samtale.ikkeSvar")],
+      fordi: [fra.merke ? tekst(m.sprak, "epost.samtale.fordi", { merke: fra.merke }) : tekst(m.sprak, "epost.bunn.bonde")],
+    },
+    fra
+  )
 }
 
 // KVITTERINGEN fra kontaktskjemaet: bare bondens navn og lenken til samtalen. Ingenting avsenderen skrev selv, verken
 // navnet eller meldingen, så skjemaet ikke kan brukes til å sende egne tekster til en fremmed adresse.
 export async function sendKontaktkvittering(
   container: MedusaContainer,
-  k: { til: string; sprak: string; merke: string; lenke: string }
+  k: { til: string; sprak: string; merke: string; lenke: string; bonde: string }
 ) {
-  return await send(container, "samtale.kvittering", {
-    til: [k.til],
-    sprak: k.sprak,
-    emne: tekst(k.sprak, "epost.samtale.kvittering.emne", { merke: k.merke }),
-    avsnitt: [
-      tekst(k.sprak, "epost.samtale.kvittering.tekst", { merke: k.merke }),
-      tekst(k.sprak, "epost.samtale.kvittering.svar", { merke: k.merke }),
-    ],
-    lenke: { href: k.lenke, tekst: tekst(k.sprak, "epost.samtale.kvittering.lenke") },
-  })
+  return await send(
+    container,
+    "samtale.kvittering",
+    [k.til],
+    {
+      sprak: k.sprak,
+      emne: tekst(k.sprak, "epost.samtale.kvittering.emne", { merke: k.merke }),
+      tekster: [
+        tekst(k.sprak, "epost.samtale.kvittering.tekst", { merke: k.merke }),
+        tekst(k.sprak, "epost.samtale.kvittering.svar", { merke: k.merke }),
+      ],
+      knapp: { href: k.lenke, tekst: tekst(k.sprak, "epost.samtale.kvittering.lenke") },
+      fordi: [tekst(k.sprak, "epost.samtale.fordi", { merke: k.merke })],
+    },
+    await temaFor(container, k.sprak, k.bonde)
+  )
 }
 
 // TIL OSS: en samtale er meldt inn. Varsel under bjella og e-post til administratorene, på norsk.
@@ -98,11 +103,15 @@ export async function sendMeldtSamtaleTilAdmin(
   })
   const grunn = tekst("nb", "epost.samtale.meldt.grunn", { grunn: m.grunn })
   await sendTilAdminFeed(container, "meldt samtale", { tittel, tekst: `${linje} ${grunn}` })
-  await send(container, "samtale.meldt", {
+  await sendEpost(container, "samtale.meldt", {
     til: await adminEposter(container),
-    sprak: "nb",
     emne: tittel,
-    avsnitt: [linje, grunn],
-    lenke: { href: adminLenke(container, "/samtaler"), tekst: tekst("nb", "epost.samtale.meldt.lenke") },
+    ...beskjed(KOLLEKTIVET, {
+      sprak: "nb",
+      emne: tittel,
+      tekster: [linje, grunn],
+      knapp: { href: adminLenke(container, "/samtaler"), tekst: tekst("nb", "epost.samtale.meldt.lenke") },
+      fordi: [ADMIN_FORDI],
+    }),
   })
 }

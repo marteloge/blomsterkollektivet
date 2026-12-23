@@ -4,9 +4,11 @@ import { folgingene } from "../workflows/folging/felles"
 import { lesHendelser } from "./bonde"
 import { VALUTA } from "./butikk"
 import { lesSoknaderForBonde } from "./droppsoknad"
+import { fase, type Fase } from "./fase"
 import { lesInnboks as lesForesporsler } from "./foresporsel"
 import { lesAlleDroppordre, plukkliste } from "./ordre"
 import { ganger, iOslo } from "./pamelding"
+import { stripeErPa } from "./stripe"
 import { lesInnboksTilOversikt } from "./samtale"
 import { lesInnboks as lesVurderinger } from "./vurdering"
 
@@ -28,12 +30,16 @@ export type Bondeoversikt = {
     uleste_samtaler: number
     uleste_vurderinger: number
     soknader_a_rette: number
+    // Utbetaling (Stripe): butikken tar kort, og kontoen hennes kan ikke ta imot betaling ennå.
+    koble_stripe: boolean
   }
   ute: {
     handle: string
     navn: string
     status: string
     frist_at: string | null
+    stenger_at: string | null
+    fase: Fase | null
     sendes: string
     plugger_totalt: number
     plugger_solgt: number
@@ -117,7 +123,7 @@ export async function lesOversikt(container: MedusaContainer, bonde_id: string, 
   const idag = iOslo(naTid).dato
   const omEttAar = `${Number(idag.slice(0, 4)) + 1}${idag.slice(4)}`
 
-  const [droppene, foresporsler, vurderinger, soknader, hendelser, folgere, innboks] = await Promise.all([
+  const [droppene, foresporsler, vurderinger, soknader, hendelser, folgere, innboks, betaling] = await Promise.all([
     lesAlleDroppordre(container, bonde_id),
     lesForesporsler(container, bonde_id, locale),
     lesVurderinger(container, bonde_id, locale),
@@ -125,6 +131,10 @@ export async function lesOversikt(container: MedusaContainer, bonde_id: string, 
     lesHendelser(container, bonde_id),
     folgingene(container).tellFolgere("bonde", bonde_id),
     lesInnboksTilOversikt(container, bonde_id),
+    // Utbetaling (Stripe)
+    container
+      .resolve(ContainerRegistrationKeys.QUERY)
+      .graph({ entity: "bonde", fields: ["betaling_klar"], filters: { id: bonde_id } }),
   ])
   const ute = droppene
     .filter((d) => UTE.includes(d.dropp.status))
@@ -209,6 +219,7 @@ export async function lesOversikt(container: MedusaContainer, bonde_id: string, 
       uleste_samtaler: innboks.uleste_samtaler,
       uleste_vurderinger: vurderinger.nye,
       soknader_a_rette: soknader.filter((s) => s.status === "rettes").length,
+      koble_stripe: stripeErPa() && !betaling.data[0]?.betaling_klar,
     },
     ute: ute.map((d) => {
       const solgte = d.ordre.filter((o) => o.status !== "refundert")
@@ -227,6 +238,8 @@ export async function lesOversikt(container: MedusaContainer, bonde_id: string, 
         navn: d.dropp.navn,
         status: d.dropp.status,
         frist_at: d.dropp.frist_at ? iso(d.dropp.frist_at) : null,
+        stenger_at: d.dropp.stenger_at ? iso(d.dropp.stenger_at) : null,
+        fase: fase(d.dropp),
         sendes: d.dropp.sendes,
         plugger_totalt: sorter.reduce((sum, s) => sum + s.totalt, 0),
         plugger_solgt: solgte.reduce((sum, o) => sum + o.plugger, 0),
