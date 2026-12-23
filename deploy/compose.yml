@@ -62,6 +62,11 @@ services:
       EPOST_INGEN_SVAR: ${EPOST_INGEN_SVAR:-}
       # Webhooken fra Resend for avvisninger og klager. Uten den svarer /hooks/resend 503 (docs/drift.md).
       RESEND_WEBHOOK_SECRET: ${RESEND_WEBHOOK_SECRET:-}
+      # Koble til KI (src/lib/oauth.ts). Backend er autorisasjonsserveren, og utstederen er adressen klientene ser.
+      # Tokenene utstedes bare for MCP_URL, og MCP-tjenesten kjennes på MCP_TJENESTE_NOKKEL.
+      BACKEND_URL: ${MEDUSA_BACKEND_URL:?}
+      MCP_URL: ${MCP_URL:?}
+      MCP_TJENESTE_NOKKEL: ${MCP_TJENESTE_NOKKEL:?}
     volumes:
       # Bildene bøndene laster opp.
       - filer:/app/static
@@ -88,6 +93,26 @@ services:
       BUTIKK_INTERN_NOKKEL: ${BUTIKK_INTERN_NOKKEL:?}
     ports:
       - "127.0.0.1:8000:8000"
+
+  # MCP-tjenesten (apps/mcp) for Claude og ChatGPT. Caddy sender /mcp og metadataene for den på api-adressen hit.
+  mcp:
+    <<: *felles
+    image: bk-mcp
+    depends_on:
+      medusa:
+        condition: service_healthy
+    environment:
+      # Tokenene sjekkes hos Medusa rett over Docker-nettet.
+      BACKEND_URL: http://medusa:9000
+      MCP_URL: ${MCP_URL:?}
+      MCP_TJENESTE_NOKKEL: ${MCP_TJENESTE_NOKKEL:?}
+    ports:
+      - "127.0.0.1:9200:9200"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9200/').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
 
   # Starter bare når COMPOSE_PROFILES=ute står i .env, altså når domenet peker hit. Ellers prøver Caddy å hente
   # sertifikat for adresser som ikke fører hit.

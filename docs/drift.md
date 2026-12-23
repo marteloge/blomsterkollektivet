@@ -12,6 +12,7 @@ Status 2026-12-20. Butikken og Medusa kjører på tjeneren `bk-1` hos Hetzner, i
 | `redis` | Hendelser, arbeidsflyt og admin-økter | 6 MB |
 | `medusa` | Medusa med admin, én prosess | 240 MB |
 | `butikk` | Butikken (Next) | 60 MB |
+| `mcp` | MCP-tjenesten for Claude og ChatGPT (`apps/mcp`), på `https://api.blomsterkollektivet.no/mcp` | 28 MB |
 | `caddy` | Sertifikat fra Let's Encrypt og innkommende trafikk | ikke målt |
 
 Til sammen brukte tjeneren 940 MB av 3 796 MB rett etter oppstart uten Caddy, og 1 191 MB med Caddy etter ni timer, uten besøkende.
@@ -30,17 +31,32 @@ Til sammen brukte tjeneren 940 MB av 3 796 MB rett etter oppstart uten Caddy, og
 deploy/legg-ut.sh
 ```
 
-Skriptet bygger de to bildene på Mac-en, sender dem bare hvis de er nye, og starter tjenestene. Første gang tok det tre minutter. Medusa migrerer databasen selv ved oppstart. Skriptet forutsetter verten `bk-1` i `~/.ssh/config`, og at Docker kjører på Mac-en.
+Skriptet bygger de tre bildene (`bk-medusa`, `bk-butikk`, `bk-mcp`) på Mac-en, sender dem bare hvis de er nye, og starter tjenestene. Første gang tok det tre minutter. Medusa migrerer databasen selv ved oppstart. Skriptet forutsetter verten `bk-1` i `~/.ssh/config`, og at Docker kjører på Mac-en.
 
 Nå tjenestene utenom Cloudflare:
 
 ```
-ssh -N -L 18000:127.0.0.1:8000 -L 19000:127.0.0.1:9000 bk-1
+ssh -N -L 18000:127.0.0.1:8000 -L 19000:127.0.0.1:9000 -L 19200:127.0.0.1:9200 bk-1
 ```
 
-Da er butikken på http://localhost:18000 og Medusa på http://localhost:19000. Innlogging i admin virker ikke rett gjennom tunnelen: Medusa setter bare innloggingskaken når forbindelsen er HTTPS.
+Da er butikken på http://localhost:18000, Medusa på http://localhost:19000 og MCP-tjenesten på http://localhost:19200. Innlogging i admin virker ikke rett gjennom tunnelen: Medusa setter bare innloggingskaken når forbindelsen er HTTPS.
 
 Logger: `ssh bk-1 journalctl CONTAINER_NAME=bk-medusa-1 -n 100`.
+
+## Koble til KI (MCP)
+
+Lagt ut 2026-12-23. MCP-tjenesten har ikke egen adresse. Caddy sender `/mcp` og `/.well-known/oauth-protected-resource/mcp` på `api.blomsterkollektivet.no` til tjenesten `mcp`, og alt annet til Medusa. `/.well-known/oauth-authorization-server` og `/oauth/*` er Medusas, for Medusa er autorisasjonsserveren.
+
+| Variabel i `.env` | Hvem bruker den | Hva |
+|---|---|---|
+| `MCP_URL` | `medusa` og `mcp` | `https://api.blomsterkollektivet.no/mcp`. Tokenene utstedes bare for denne adressen, og den vises for bonden på `/admin/ki` |
+| `MCP_TJENESTE_NOKKEL` | `medusa` og `mcp` | Hemmeligheten MCP-tjenesten viser fram til Medusa. Laget på tjeneren med `openssl rand -hex 32` |
+
+`compose.yml` setter i tillegg `BACKEND_URL` for begge: Medusa får `MEDUSA_BACKEND_URL`, som blir utstederen i OAuth, og `mcp` får `http://medusa:9000`, så tokenene sjekkes rett over Docker-nettet.
+
+For å koble til må bonden være registrert og ha Premium. Nivået settes i admin på bonden.
+
+Logger: `ssh bk-1 journalctl CONTAINER_NAME=bk-mcp-1 -n 100`.
 
 ## Veien til hoveddomenet
 
