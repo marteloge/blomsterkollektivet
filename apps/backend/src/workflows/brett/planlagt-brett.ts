@@ -3,6 +3,7 @@ import { ContainerRegistrationKeys, getVariantAvailability, MedusaError, Modules
 import { z } from "@medusajs/framework/zod"
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
 import { kanBestilles } from "../../lib/brett"
+import { lesMedbondekart, medbonderI } from "../../lib/medbonde"
 import { brettepost } from "../../lib/epost/planlagt-brett"
 import { butikkadresse, maskert, nyNokkel } from "../../lib/folging"
 import { feil, norsk, tekst, type Nokkel } from "../../lib/tekster"
@@ -55,7 +56,7 @@ async function lesDroppet(container: MedusaContainer, filters: Record<string, un
     entity: "dropp",
     fields: [
       "id", "handle", "navn", "status", "frist_at", "enhet",
-      "bonde.handle", "bonde.merke", "bonde.navn", "bonde.sted",
+      "bonde.handle", "bonde.merke", "bonde.navn", "bonde.sted", "medbonder.bonde_id",
       "varer.id", "varer.type", "varer.innhold.vare_id", "varer.innhold.antall",
       "varer.product.title", "varer.product.variants.id",
     ],
@@ -292,6 +293,7 @@ const sendPlanlagteBrettStep = createStep(
     const droppene = (await lesDroppet(container, { id: [...new Set(rader.map((r) => r.dropp_id))] })).filter(
       (d) => kanBestilles(d) && d.bonde
     )
+    const medbonde = await lesMedbondekart(container, droppene.flatMap((d) => d.medbonder))
     const butikk = butikkadresse(container)
     const varsler = container.resolve(Modules.NOTIFICATION)
     const utvikling = (process.env.NODE_ENV || "development") === "development"
@@ -307,6 +309,7 @@ const sendPlanlagteBrettStep = createStep(
         sprak: rad.sprak,
         dropp: { navn: dropp.navn, frist_at: dropp.frist_at ? new Date(dropp.frist_at) : null },
         bonde: { merke: dropp.bonde.merke, navn: dropp.bonde.navn, sted: dropp.bonde.sted },
+        medbonder: medbonderI(medbonde, dropp.medbonder),
         linjer: somLinjer(rad.linjer).map((l) => ({
           navn: l.navn,
           antall: l.antall,

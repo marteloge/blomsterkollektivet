@@ -1,6 +1,7 @@
 import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MathBN, MedusaError } from "@medusajs/framework/utils"
 import { kanBestilles, lesBrettgrunnlag, tilBrett } from "./brett"
+import { lesMedbonderI } from "./medbonde"
 import { MANUELL_BETALING, type Selger } from "./kasse"
 import { type Raordre, statusFor, tilBondeordre, tilleggTil } from "./ordre"
 import { feil } from "./tekster"
@@ -47,6 +48,10 @@ const tilAdresse = (a: Adresse) =>
       }
     : null
 
+// Medbøndene i droppet slik kassen, kvitteringen og e-postene nevner dem: merket, og adressen til siden.
+const medbondemerker = async (container: MedusaContainer, rader: ({ bonde_id: string } | null)[]) =>
+  (await lesMedbonderI(container, rader)).map(({ handle, merke }) => ({ handle, merke }))
+
 // GET /store/brett/:id/kasse. Kassen viser bare det som er offentlig om selgeren. Gateadressen står i kvitteringen.
 export async function lesKasse(container: MedusaContainer, cart_id: string, kunde_id?: string) {
   const g = await lesBrettgrunnlag(container, cart_id)
@@ -64,6 +69,7 @@ export async function lesKasse(container: MedusaContainer, cart_id: string, kund
       "dropp.bonde.handle", "dropp.bonde.merke", "dropp.bonde.navn", "dropp.bonde.sted",
       "dropp.bonde.bilde", "dropp.bonde.bilde_fokus", "dropp.bonde.bilde_zoom",
       "dropp.bonde.firmanavn", "dropp.bonde.orgnr", "dropp.bonde.poststed", "dropp.bonde.epost",
+      "dropp.medbonder.bonde_id",
     ],
     filters: { id: cart_id },
   })
@@ -91,6 +97,8 @@ export async function lesKasse(container: MedusaContainer, cart_id: string, kund
       sendes: kurv.dropp?.sendes ?? "",
       frakt: g.tillegg ? 0 : g.dropp.frakt,
       kan_bestilles: kanBestilles(g.dropp),
+      // Bøndene som selger sammen med selgeren. De står der droppet nevnes («Scoop fra …»), ikke som selger.
+      medbonder: await medbondemerker(container, kurv.dropp?.medbonder ?? []),
     },
     selger: bonde
       ? {
@@ -140,7 +148,7 @@ export async function lesOrdre(container: MedusaContainer, order_id: string) {
       "dropp.varer.id", "dropp.varer.type", "dropp.varer.innhold.antall", "dropp.varer.product.id",
       "dropp.bonde.handle", "dropp.bonde.merke", "dropp.bonde.sprak", "dropp.bonde.epost",
       "dropp.bonde.bilde", "dropp.bonde.bilde_fokus", "dropp.bonde.bilde_zoom",
-      "dropp.bonde.customers.email",
+      "dropp.bonde.customers.email", "dropp.medbonder.bonde_id",
     ],
     filters: { id: order_id },
   })
@@ -201,7 +209,14 @@ export async function lesOrdre(container: MedusaContainer, order_id: string) {
     plugger: linjer.reduce((sum, l) => sum + l.plugger, 0),
     sum: summer(ordre),
     adresse: tilAdresse(ordre.shipping_address),
-    dropp: { handle: dropp.handle ?? "", navn: dropp.navn ?? "", sendes: dropp.sendes ?? "", frist_at: dropp.frist_at ?? null },
+    dropp: {
+      handle: dropp.handle ?? "",
+      navn: dropp.navn ?? "",
+      sendes: dropp.sendes ?? "",
+      frist_at: dropp.frist_at ?? null,
+      // Bøndene som selger sammen med selgeren, slik droppet er nå.
+      medbonder: await medbondemerker(container, dropp.medbonder ?? []),
+    },
     // Selgeren slik hun sto i profilen da kunden bestilte.
     selger: (metadata.selger ?? null) as Selger | null,
     bonde: {

@@ -521,7 +521,7 @@ export const en: Tekster = {
   "epost.ordre.lenke.tekst": "Someone just tried to order in the drop {dropp} with this email address. You already have order no. {nummer} there. If you want more plugs, add them to that order. Everything then ships in one parcel, with no extra shipping.",
   "epost.ordre.lenke.ikkeDeg": "If that wasn't you, there's nothing you need to do.",
   "epost.ordre.fyltPa.emne": "More has been added to {dropp}",
-  "epost.ordre.fyltPa.tekst": "{merke} has added more to the drop {dropp}:",
+  "epost.ordre.fyltPa.tekst": "{merke} {bonder, plural, one {has} other {have}} added more to the drop {dropp}:",
   "epost.ordre.fyltPa.utenFrakt": "You have order no. {nummer} in the drop. What you add ships in the same parcel, with no extra shipping.",
   "epost.ordre.stenger.emne": "{dropp} closes {dato}",
   "epost.ordre.stenger.tekst": "You have order no. {nummer} with {merke}. If you'd like more plugs, you can add them until the drop closes on {dato}. Everything ships in one parcel, with no extra shipping.",

@@ -1,6 +1,7 @@
 import type { Kvittering as Data } from "@lib/bk/kasse-typer"
 import { bondeadresse, droppadresse } from "@lib/bk/nettsted"
 import type { Dropp } from "@lib/bk/typer"
+import { merkene } from "@modules/bk/felles/bondemerke"
 import { kr, stor } from "@modules/bk/felles/format"
 import { useFormatter, useTranslations } from "next-intl"
 import Link from "next/link"
@@ -91,7 +92,13 @@ export default function Kvittering(props: {
       <div className="kasse-deler">
         <div>
           <section className="kasse-kort" aria-labelledby="bestilt">
-            <h2 id="bestilt">{t("brett.fra", { dropp: k.dropp.navn, merke })}</h2>
+            {/* Droppet er fra alle bøndene i det. Selgeren i kvitteringen er hovedbonden alene. */}
+            <h2 id="bestilt">
+              {t("brett.fra", {
+                dropp: k.dropp.navn,
+                merke: merkene(format, [...(k.selger ? [k.selger] : []), ...k.dropp.medbonder]),
+              })}
+            </h2>
             <ul className="linjer">
               {k.linjer.map((l, i) => (
                 <li key={l.vare_id ?? i}>

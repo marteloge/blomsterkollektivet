@@ -2,7 +2,8 @@ import type { Kasse } from "@lib/bk/kasse-typer"
 import { droppadresse } from "@lib/bk/nettsted"
 import type { Dropp } from "@lib/bk/typer"
 import { kr, stor } from "@modules/bk/felles/format"
-import { useTranslations } from "next-intl"
+import { merkene } from "@modules/bk/felles/bondemerke"
+import { useFormatter, useTranslations } from "next-intl"
 import Link from "next/link"
 import { hoderPaBrett, Selger } from "./felles"
 
@@ -12,7 +13,10 @@ import { hoderPaBrett, Selger } from "./felles"
 export default function Kassebrett({ kasse, dropp }: { kasse: Kasse; dropp: Dropp }) {
   const t = useTranslations("kasse")
   const td = useTranslations("dropp")
+  const format = useFormatter()
   const { brett, sum, klar } = kasse
+  // Droppet er fra alle bøndene i det. Selgeren, som står under, er hovedbonden alene.
+  const fra = merkene(format, [...(kasse.selger ? [kasse.selger] : []), ...kasse.dropp.medbonder])
   const hoder = hoderPaBrett(dropp, brett.linjer)
   // Rutene fylles opp til hele rader, så brettet ser ut som et brett.
   const tomme = (6 - (hoder.length % 6)) % 6
@@ -30,7 +34,7 @@ export default function Kassebrett({ kasse, dropp }: { kasse: Kasse; dropp: Drop
   return (
     <aside className="kasse-brett" aria-labelledby="kassebrett">
       <h2 id="kassebrett">{t("brett.tittel")}</h2>
-      <p className="kasse-fra">{t("brett.fra", { dropp: kasse.dropp.navn, merke: kasse.selger?.merke ?? "" })}</p>
+      <p className="kasse-fra">{t("brett.fra", { dropp: kasse.dropp.navn, merke: fra })}</p>
       {hoder.length > 0 && (
         <div className="rute" aria-hidden="true">
           {hoder.map(({ sort, n }) => (

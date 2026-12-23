@@ -1,5 +1,6 @@
 import { hentDroppliste } from "@lib/bk/api"
 import { absolutt, droppadresse, sidedata } from "@lib/bk/nettsted"
+import { bondeneI } from "@modules/bk/felles/bondemerke"
 import Pluggene from "@modules/bk/alledropp/pluggene"
 import StrukturertData from "@modules/bk/bibliotek/strukturert-data"
 import Bunn from "@modules/bk/felles/bunn"
@@ -105,7 +106,7 @@ export default async function AlleDropp() {
             itemListElement: dropp.map((ett, i) => ({
               "@type": "ListItem",
               position: i + 1,
-              name: ett.bonde ? `${ett.navn}, ${ett.bonde.merke}` : ett.navn,
+              name: [ett.navn, ...bondeneI(ett).map((bonde) => bonde.merke)].join(", "),
               url: absolutt(droppadresse(ett.bonde?.handle, ett.handle)),
             })),
           },

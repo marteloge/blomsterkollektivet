@@ -1,4 +1,4 @@
-import { escape, locale } from "../varsel"
+import { escape, locale, merkene } from "../varsel"
 import { tekst } from "../tekster"
 
 // E-POSTEN OM ET PLANLAGT BRETT: «Scoop har åpnet, brettet ditt venter». Hun får den én gang, når droppet åpner, på
@@ -9,6 +9,8 @@ export type Brettepost = {
   sprak: string
   dropp: { navn: string; frist_at: Date | null }
   bonde: { merke: string; navn: string; sted: string | null }
+  // Bøndene som selger sammen med hovedbonden. Med dem står alle merkene, og ikke navnet og stedet til den ene.
+  medbonder: { merke: string }[]
   linjer: { navn: string; type: "sort" | "pakke"; antall: number }[]
   // Lenken som henter brettet fram, og lenken som sletter det.
   hent: string
@@ -27,9 +29,12 @@ const datoMedOrd = (sprak: string, tid: Date) =>
 export function brettepost(e: Brettepost) {
   const { sprak } = e
   const emne = tekst(sprak, "epost.planlagtBrett.emne", { dropp: e.dropp.navn })
-  const overlinje = `${e.bonde.merke} · ${[e.bonde.navn, e.bonde.sted].filter(Boolean).join(", ")}`
+  const merke = merkene(sprak, [e.bonde, ...e.medbonder])
+  const overlinje = e.medbonder.length
+    ? merke
+    : `${e.bonde.merke} · ${[e.bonde.navn, e.bonde.sted].filter(Boolean).join(", ")}`
   const avsnitt = [
-    tekst(sprak, "epost.planlagtBrett.tekst", { dropp: e.dropp.navn, merke: e.bonde.merke }),
+    tekst(sprak, "epost.planlagtBrett.tekst", { dropp: e.dropp.navn, merke }),
     ...(e.dropp.frist_at ? [tekst(sprak, "epost.planlagtBrett.frist", { dato: datoMedOrd(sprak, e.dropp.frist_at) })] : []),
   ]
   const linjer = e.linjer.map((l) => ({

@@ -1,4 +1,5 @@
 import { Bibliotekart, SelgesI, Slekt, SortISlekt } from "@lib/bk/typer"
+import { merkene } from "@modules/bk/felles/bondemerke"
 import { stor } from "@modules/bk/felles/format"
 import { Hoyde, hoydeFor } from "./fakta"
 import { artsnavnHelt, artsnavnMidt, cmISetning, Formaterer, maned, navnPa, Oversetter, somListe } from "./tekster"
@@ -69,8 +70,10 @@ const omArten = (
   ]
 }
 
-const droppnavn = (t: Oversetter, dropp: SelgesI) =>
-  dropp.bonde ? t("faq.droppFra", { dropp: dropp.navn, bonde: dropp.bonde.merke }) : dropp.navn
+const droppnavn = (t: Oversetter, format: Formaterer, dropp: SelgesI) =>
+  dropp.bonde
+    ? t("faq.droppFra", { dropp: dropp.navn, bonde: merkene(format, [dropp.bonde, ...dropp.medbonder]) })
+    : dropp.navn
 
 // Status for ett dropp som en egen setning, slik den står i listen over dropp på siden.
 const droppstatus = (t: Oversetter, format: Formaterer, dropp: SelgesI) => {
@@ -92,12 +95,12 @@ const hvorKjope = (t: Oversetter, format: Formaterer, navn: Navn, selgesI: Selge
   }
   if (selgesI.length === 1) {
     const status = droppstatus(t, format, selgesI[0])
-    const svar = t("faq.kjope.ett", { ...navn, dropp: droppnavn(t, selgesI[0]) })
+    const svar = t("faq.kjope.ett", { ...navn, dropp: droppnavn(t, format, selgesI[0]) })
     return { sporsmal, svar: status ? `${svar} ${status}` : svar }
   }
   return {
     sporsmal,
-    svar: t("faq.kjope.flere", { ...navn, dropp: somListe(format, selgesI.map((dropp) => droppnavn(t, dropp))) }),
+    svar: t("faq.kjope.flere", { ...navn, dropp: somListe(format, selgesI.map((dropp) => droppnavn(t, format, dropp))) }),
   }
 }
 

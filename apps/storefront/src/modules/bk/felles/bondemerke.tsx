@@ -1,5 +1,14 @@
 import { Bonde } from "@lib/bk/typer"
+import type { useFormatter } from "next-intl"
 import { CSSProperties } from "react"
+
+// Merkene med ord, på leserens språk: «Blom i vase og Blomster i Byen». Alle steder som sier hvem et dropp er fra,
+// bruker denne, så begge bøndene står når droppet har to. format er fra useFormatter eller getFormatter.
+export const merkene = (format: Pick<ReturnType<typeof useFormatter>, "list">, bonder: { merke: string }[]) =>
+  format.list(
+    bonder.map((bonde) => bonde.merke),
+    { type: "conjunction" }
+  )
 
 // Bøndene i et dropp, hovedbonden først. Et dropp kan ha medbønder som selger sammen med hovedbonden.
 export const bondeneI = (dropp: { bonde: Bonde | null; medbonder: Bonde[] }) =>

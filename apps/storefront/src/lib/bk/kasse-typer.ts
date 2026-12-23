@@ -30,7 +30,15 @@ export type Kasse = {
   tillegg_stengt: boolean
   // Den innloggede kunden har alt en åpen bestilling i droppet, og brettet er ikke gjort til et tillegg til den ennå.
   apen_bestilling: { id: string } | null
-  dropp: { handle: string; navn: string; sendes: string; frakt: number; kan_bestilles: boolean }
+  // medbonder: bøndene som selger sammen med selgeren. De står der droppet nevnes («Scoop fra …»), ikke som selger.
+  dropp: {
+    handle: string
+    navn: string
+    sendes: string
+    frakt: number
+    kan_bestilles: boolean
+    medbonder: { handle: string; merke: string }[]
+  }
   selger: {
     handle: string
     merke: string
@@ -89,7 +97,7 @@ export type Kvittering = {
   // Nummeret på tillegget lenken gjaldt, når siden er åpnet rett etter at det ble lagt til.
   lagt_til: string | null
   adresse: Leveringsadresse | null
-  dropp: { handle: string; navn: string; sendes: string }
+  dropp: { handle: string; navn: string; sendes: string; medbonder: { handle: string; merke: string }[] }
   selger: Ordreselger | null
   bonde: { bilde: string | null; bilde_fokus: string | null; bilde_zoom: number | null }
   vilkar: { versjon: string | null; godtatt_at: string | null }

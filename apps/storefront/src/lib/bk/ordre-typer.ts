@@ -39,7 +39,9 @@ export type Kundeordre = {
   total: number
   plugger: number
   dropp: { handle: string; navn: string; sendes: string }
+  // Selgeren, og merkene til bøndene som selger sammen med selgeren i droppet.
   merke: string
+  medbonder: string[]
   sporingsnummer: string | null
   sendt_at: string | null
 }

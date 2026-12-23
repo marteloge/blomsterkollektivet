@@ -4,7 +4,8 @@ import { hentPlanlagtBrett, slettPlanlagtBrett } from "@lib/bk/planlagt-brett"
 import Bunn from "@modules/bk/felles/bunn"
 import Hode from "@modules/bk/felles/hode"
 import { Metadata } from "next"
-import { getTranslations } from "next-intl/server"
+import { bondeneI, merkene } from "@modules/bk/felles/bondemerke"
+import { getFormatter, getTranslations } from "next-intl/server"
 import Link from "next/link"
 import { notFound, redirect } from "next/navigation"
 import "styles/varsler.css"
@@ -26,7 +27,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Slettside(props: Props) {
   const [{ dropp: handle, nokkel: kodet }, { ferdig }] = await Promise.all([props.params, props.searchParams])
   const nokkel = decodeURIComponent(kodet)
-  const [dropp, t] = await Promise.all([hentDropp(handle), getTranslations("dropp.planlegg.side")])
+  const [dropp, t, format] = await Promise.all([
+    hentDropp(handle),
+    getTranslations("dropp.planlegg.side"),
+    getFormatter(),
+  ])
   if (!dropp?.bonde) {
     notFound()
   }
@@ -52,7 +57,7 @@ export default async function Slettside(props: Props) {
           ) : plan ? (
             <>
               <h1>{t("tittel")}</h1>
-              <p>{t("tekst", { dropp: dropp.navn, bonde: dropp.bonde.merke })}</p>
+              <p>{t("tekst", { dropp: dropp.navn, bonde: merkene(format, bondeneI(dropp)) })}</p>
               <form action={slett}>
                 <button className="knapp">{t("knapp")}</button>
               </form>

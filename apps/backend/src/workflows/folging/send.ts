@@ -30,7 +30,7 @@ import {
   type Folgingsepost,
   type Hendelsedata,
 } from "../../lib/varsel"
-import { lesMedbonderI } from "../../lib/dropp"
+import { lesMedbonderI } from "../../lib/medbonde"
 import { BONDE_MODULE } from "../../modules/bonde"
 import type BondeService from "../../modules/bonde/service"
 import type { Utsendingstype } from "../../modules/folging/models/felles"
