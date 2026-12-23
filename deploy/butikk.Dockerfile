@@ -22,9 +22,11 @@ RUN cd apps/storefront && pnpm exec next build
 FROM node:22-bookworm-slim
 ENV NODE_ENV=production PORT=8000 HOSTNAME=0.0.0.0 NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
-COPY --from=bygg /repo/apps/storefront/.next/standalone ./
-COPY --from=bygg /repo/apps/storefront/.next/static ./apps/storefront/.next/static
-COPY --from=bygg /repo/apps/storefront/public ./apps/storefront/public
+# Eies av node, som kjører butikken. Filene i public kommer rett fra Mac-en, med rettighetene de har der. Er de
+# sjekket ut med umask 077, kan bare eieren lese dem, og da stopper Next ved oppstart (EACCES, 2026-12-23).
+COPY --from=bygg --chown=node:node /repo/apps/storefront/.next/standalone ./
+COPY --from=bygg --chown=node:node /repo/apps/storefront/.next/static ./apps/storefront/.next/static
+COPY --from=bygg --chown=node:node /repo/apps/storefront/public ./apps/storefront/public
 USER node
 EXPOSE 8000
 CMD ["node", "apps/storefront/server.js"]
