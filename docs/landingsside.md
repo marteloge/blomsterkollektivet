@@ -379,7 +379,9 @@ Skal siden skjules igjen: i `droppside.tsx` avgjør `planlegges` om planflaten e
 - **«Hvem dyrker favoritten din?»:** medbonden står på sortene medbonden har plugger av (fordelingen i `/admin/dropp/<dropp>/fordeling`).
 - **Listen over bønder:** et åpent dropp bonden er medbonde i, teller som bondens eget.
 
-Medbonden legges til av hovedbonden i `/admin/dropp/<dropp>/fordeling`. Kassen, kvitteringen og e-postene nevner bare hovedbonden, som er selgeren.
+Medbonden legges til av hovedbonden i `/admin/dropp/<dropp>/fordeling`. Kassen, kvitteringen og e-postene til kjøperne nevner bare hovedbonden, som er selgeren.
+
+**Følgerne til medbonden får varsel** (Marte 2026-12-23): når droppet åpner og tre dager før fristen går e-posten til følgerne av alle bøndene i droppet. Prøvd lokalt med jobbene som går av seg selv: Scoop ble åpnet kl. 11.25, og den som bare fulgte medbonden Testgården, fikk «Scoop er åpent hos Blomster i Byen og Testgården» fra «Testgården via Blomsterkollektivet», med «Du får denne e-posten fordi du følger Testgården». Den som fulgte begge, fikk én e-post, fra hovedbonden. Reglene står i [folg-og-varsler.md](folg-og-varsler.md), «Hvem lytter».
 
 ### Sjekket 2026-12-23
 
@@ -405,7 +407,7 @@ Ikke sjekket: Safari, Firefox og en ekte telefon. Svensk og dansk er ikke lest p
 
 ## Ikke gjort
 
-- **De som følger medbonden,** får ikke e-post når droppet åpner. Bare hovedbondens følgere får den.
+- **E-posten om et lagret brett** («Scoop har åpnet, brettet ditt venter») nevner bare hovedbonden.
 - **Blomstermarked** er bare skisse, se [blomstermarked.md](blomstermarked.md).
 - **Svensk, dansk og engelsk** er oversatt av agenten og må leses av noen med språket som morsmål.
 - **Skjermbildene av Dropp-skissene** (`design/runde13/assets/skjerm/`) er fra 2026-12-21 og sier fortsatt «Bakrommet».
