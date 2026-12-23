@@ -37,6 +37,7 @@ const DROPPFELT = [
   "rabattrinn.fra", "rabattrinn.prosent",
   "bonde.handle", "bonde.merke", "bonde.navn", "bonde.sted", "bonde.omtale",
   "bonde.bilde", "bonde.bilde_fokus", "bonde.bilde_zoom", "bonde.instagram", "bonde.facebook", "bonde.nettside",
+  "medbonder.bonde_id",
   "varer.id", "varer.type", "varer.rekkefolge", "varer.med_i_rabatt",
   "varer.innhold.vare_id", "varer.innhold.antall",
   "varer.product.id",
@@ -55,7 +56,40 @@ async function lesDroppene(container: MedusaContainer, filters: Record<string, u
 
 type Dropprad = Awaited<ReturnType<typeof lesDroppene>>[number]
 
-const hode = (dropp: Dropprad) => ({
+// Det butikken viser om en bonde ved droppet: hvem, hvor, portrettet og lenkene.
+const BONDEFELT = [
+  "handle", "merke", "navn", "sted", "omtale", "bilde", "bilde_fokus", "bilde_zoom", "instagram", "facebook", "nettside",
+] as const
+type Bondefelt = Pick<NonNullable<Dropprad["bonde"]>, (typeof BONDEFELT)[number]>
+const profil = (bonde: Bondefelt) => ({
+  handle: bonde.handle,
+  merke: bonde.merke,
+  navn: bonde.navn,
+  sted: bonde.sted,
+  omtale: bonde.omtale,
+  bilde: bonde.bilde,
+  bilde_fokus: bonde.bilde_fokus,
+  bilde_zoom: bonde.bilde_zoom,
+  instagram: bonde.instagram,
+  facebook: bonde.facebook,
+  nettside: bonde.nettside,
+})
+type Profil = ReturnType<typeof profil>
+
+// MEDBØNDENE: bøndene som selger sammen med eieren av droppet (modules/dropp/models/medbonde.ts), per bonde-id.
+// bonde_id er ikke en lenke, så de leses for seg, i ett kall for alle droppene. Bare godkjente bønder vises.
+async function lesMedbonder(container: MedusaContainer, droppene: Dropprad[]) {
+  const ider = [...new Set(droppene.flatMap((dropp) => dropp.medbonder.flatMap((m) => (m ? [m.bonde_id] : []))))]
+  if (!ider.length) {
+    return new Map<string, Profil>()
+  }
+  const { data } = await container
+    .resolve(ContainerRegistrationKeys.QUERY)
+    .graph({ entity: "bonde", fields: ["id", ...BONDEFELT], filters: { id: ider, status: "godkjent" } })
+  return new Map(data.map((bonde) => [bonde.id, profil(bonde)]))
+}
+
+const hode = (dropp: Dropprad, medbonde: Map<string, Profil>) => ({
   handle: dropp.handle,
   navn: dropp.navn,
   ingress: dropp.ingress,
@@ -65,21 +99,15 @@ const hode = (dropp: Dropprad) => ({
   sendes: dropp.sendes,
   tagger: dropp.tagger,
   levering: dropp.levering,
-  bonde: dropp.bonde
-    ? {
-        handle: dropp.bonde.handle,
-        merke: dropp.bonde.merke,
-        navn: dropp.bonde.navn,
-        sted: dropp.bonde.sted,
-        omtale: dropp.bonde.omtale,
-        bilde: dropp.bonde.bilde,
-        bilde_fokus: dropp.bonde.bilde_fokus,
-        bilde_zoom: dropp.bonde.bilde_zoom,
-        instagram: dropp.bonde.instagram,
-        facebook: dropp.bonde.facebook,
-        nettside: dropp.bonde.nettside,
-      }
-    : null,
+  // Hovedbonden eier droppet og er selgeren.
+  bonde: dropp.bonde ? profil(dropp.bonde) : null,
+  // Bøndene som selger sammen med hovedbonden, etter merket, så rekkefølgen er den samme hver gang.
+  medbonder: dropp.medbonder
+    .flatMap((m) => {
+      const bonde = m && medbonde.get(m.bonde_id)
+      return bonde ? [bonde] : []
+    })
+    .sort((a, b) => a.merke.localeCompare(b.merke, "nb")),
 })
 
 // Varene i droppet som har produktet sitt. En sort har i tillegg oppslaget i plantebiblioteket.
@@ -99,10 +127,7 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
   const { data: bonder } = bonde_id
     ? await query.graph({
         entity: "bonde",
-        fields: [
-          "handle", "merke", "navn", "sted", "omtale", "bilde", "bilde_fokus", "bilde_zoom", "instagram", "facebook",
-          "nettside",
-        ],
+        fields: [...BONDEFELT],
         filters: { id: bonde_id },
       })
     : { data: [] }
@@ -138,21 +163,9 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
     sendes: utkast.sendes,
     tagger: utkast.tagger,
     levering: utkast.levering,
-    bonde: bonde
-      ? {
-          handle: bonde.handle,
-          merke: bonde.merke,
-          navn: bonde.navn,
-          sted: bonde.sted,
-          omtale: bonde.omtale,
-          bilde: bonde.bilde,
-          bilde_fokus: bonde.bilde_fokus,
-          bilde_zoom: bonde.bilde_zoom,
-          instagram: bonde.instagram,
-          facebook: bonde.facebook,
-          nettside: bonde.nettside,
-        }
-      : null,
+    bonde: bonde ? profil(bonde) : null,
+    // Medbøndene settes på droppet etter at det er laget (/admin/dropp/<dropp>/fordeling), så utkastet har ingen.
+    medbonder: [],
     kan_bestilles: false,
     enhet: utkast.enhet,
     frakt: utkast.frakt,
@@ -205,17 +218,26 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
 // Bondens side viser de samme, avgrenset til hennes egne med utvalg.
 export async function lesDroppliste(container: MedusaContainer, utvalg: Record<string, unknown> = {}) {
   const droppene = await lesDroppene(container, { ...utvalg, status: [...SYNLIGE_DROPP] })
+  const medbonde = await lesMedbonder(container, droppene)
   const rekkefolge = (dropp: Dropprad) => new Date(dropp.frist_at ?? dropp.apner_at ?? 8.64e15).getTime()
   return droppene
     .sort((a, b) => rekkefolge(a) - rekkefolge(b))
     .map((dropp) => ({
-      ...hode(dropp),
+      ...hode(dropp, medbonde),
       hoder: sortvarer(dropp).map((vare) => ({
         navn: vare.plantesort.navn,
         om: [vare.plantesort.serie?.navn, vare.plantesort.farge].filter(Boolean).join(" · "),
         portrett: bildeMedRolle(vare.plantesort.bilder, "portrett"),
       })),
     }))
+}
+
+// Adressene til droppene en bonde er medbonde i. Bondens side viser dem sammen med bondens egne.
+export async function lesMedbondeDropp(container: MedusaContainer, bonde_id: string) {
+  const { data } = await container
+    .resolve(ContainerRegistrationKeys.QUERY)
+    .graph({ entity: "medbonde", fields: ["dropp.handle"], filters: { bonde_id } })
+  return data.flatMap((medbonde) => (medbonde.dropp ? [medbonde.dropp.handle] : []))
 }
 
 // Droppsiden: droppet med sortene og pakkene, prisene og hvor mye som er igjen.
@@ -227,6 +249,7 @@ export async function lesDropp(container: MedusaContainer, handle: string, salgs
   }
 
   const varer = varerI(dropp)
+  const medbonde = await lesMedbonder(container, [dropp])
   const { data: produkter } = await query.graph({
     entity: "product",
     fields: ["id", "title", "description", "variants.id", "variants.calculated_price.calculated_amount"],
@@ -245,7 +268,7 @@ export async function lesDropp(container: MedusaContainer, handle: string, salgs
   const igjen = (vare: (typeof varer)[number]) => lager[variant(vare).id]?.availability ?? 0
 
   return {
-    ...hode(dropp),
+    ...hode(dropp, medbonde),
     kan_bestilles: kanBestilles(dropp),
     enhet: dropp.enhet,
     frakt: tall(dropp.frakt),

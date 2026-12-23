@@ -1,12 +1,14 @@
 import { droppadresse } from "@lib/bk/nettsted"
 import { Droppkort } from "@lib/bk/typer"
+import { bondeneI } from "@modules/bk/felles/bondemerke"
 import { dagerTil } from "@modules/bk/felles/format"
 import { useFormatter, useTranslations } from "next-intl"
 import Link from "next/link"
 import { CSSProperties } from "react"
 import { Pil } from "./ikoner"
 
-// DROPPENE. De åpne står stort, som på forsiden, men uten bondemerket: siden er hennes. De som kommer, står under, mindre.
+// DROPPENE. De åpne står stort, som på forsiden, men uten bondemerket: siden er bondens. De som kommer, står under, mindre.
+// Et dropp bonden har sammen med andre bønder, sier hvem («Sammen med Blom i vase»), og lenken går til hovedbondens adresse.
 // Butikken viser bare dropp som er planlagt, kommer eller er åpne, så tidligere dropp er ikke med.
 
 // Hoder per rad: én mer enn kvadratroten, som i droppkortene på forsiden.
@@ -28,6 +30,12 @@ export default function Droppene({
   const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long" })
   const apne = dropp.filter((d) => d.status === "apent")
   const kommer = dropp.filter((d) => d.status !== "apent")
+  const sammenMed = (d: Droppkort) => {
+    const andre = bondeneI(d).filter((b) => b.handle !== bonde)
+    return andre.length
+      ? t("sammenMed", { bonder: format.list(andre.map((b) => b.merke), { type: "conjunction" }) })
+      : null
+  }
 
   return (
     <section className="bredde droppene" id="dropp" aria-labelledby="dropptittel">
@@ -62,12 +70,13 @@ export default function Droppene({
                   <div className="kortinfo">
                     <div className="kortopp">
                       <span className="status">{t("apent")}</span>
-                      <Link className="tildropp" href={droppadresse(bonde, d.handle)}>
+                      <Link className="tildropp" href={droppadresse(d.bonde?.handle ?? bonde, d.handle)}>
                         <span>{t("gaTil")}</span>
                         <Pil />
                       </Link>
                     </div>
                     <h3>{d.navn}</h3>
+                    {sammenMed(d) && <p className="sammen">{sammenMed(d)}</p>}
                     {d.ingress && <p className="omdropp">{d.ingress}</p>}
                     <ul className="tagger">
                       {d.tagger.map((x) => (
@@ -115,8 +124,11 @@ export default function Droppene({
                     ))}
                 </span>
                 <h4>{d.navn}</h4>
-                <p>{d.apner_at ? t("apner", { dato: dato(d.apner_at) }) : t("apnerSnart")}</p>
-                <Link className="lenke" href={droppadresse(bonde, d.handle)}>
+                <p>
+                  {sammenMed(d) && `${sammenMed(d)}. `}
+                  {d.apner_at ? t("apner", { dato: dato(d.apner_at) }) : t("apnerSnart")}
+                </p>
+                <Link className="lenke" href={droppadresse(d.bonde?.handle ?? bonde, d.handle)}>
                   {t("seDroppet")}
                 </Link>
               </div>

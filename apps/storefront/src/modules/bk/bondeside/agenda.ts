@@ -187,7 +187,7 @@ export async function lagAgenda(
       side: null,
       gjor: {
         tekst: d.status === "apent" ? t("gaTilDroppet") : t("seDroppet"),
-        href: droppadresse(handle, d.handle),
+        href: droppadresse(d.bonde?.handle ?? handle, d.handle),
         ekstern: false,
       },
     }

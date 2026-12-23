@@ -1,9 +1,9 @@
 import { droppadresse } from "@lib/bk/nettsted"
 import { hentPlanlagtBrett } from "@lib/bk/planlagt-brett"
 import { Droppkort } from "@lib/bk/typer"
-import { utsnitt } from "@modules/bk/felles/bondemerke"
+import { bondeneI, utsnitt } from "@modules/bk/felles/bondemerke"
 import { dagerTil } from "@modules/bk/felles/format"
-import { getTranslations } from "next-intl/server"
+import { getFormatter, getTranslations } from "next-intl/server"
 import Link from "next/link"
 import { CSSProperties } from "react"
 import "styles/droppkort.css"
@@ -46,7 +46,7 @@ const medLagretBrett = async (dropp: Droppkort[]) => {
 
 // Bare på serveren: listen leser informasjonskapslene for å finne brettene leseren har lagret.
 export default async function Droppliste({ dropp }: { dropp: Droppkort[] }) {
-  const [t, lagret] = await Promise.all([getTranslations("dropp.kort"), medLagretBrett(dropp)])
+  const [t, format, lagret] = await Promise.all([getTranslations("dropp.kort"), getFormatter(), medLagretBrett(dropp)])
 
   if (!dropp.length) {
     return (
@@ -83,6 +83,7 @@ export default async function Droppliste({ dropp }: { dropp: Droppkort[] }) {
         const vises = d.hoder.filter((h) => h.portrett).slice(0, HOYST)
         const flere = d.hoder.length - vises.length
         const navnId = `dkort-${d.handle}`
+        const bonder = bondeneI(d)
         return (
           <li key={d.handle} data-vis="" style={{ "--i": i % 3 } as CSSProperties}>
             <article className="dkort">
@@ -93,19 +94,24 @@ export default async function Droppliste({ dropp }: { dropp: Droppkort[] }) {
               <p className="droppom">
                 {t("sendes")} <b>{d.sendes}</b>
               </p>
-              {d.bonde && (
+              {bonder.length > 0 && (
                 <p className="dbonde">
-                  <span className="dportrett">
-                    {d.bonde.bilde ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={d.bonde.bilde} alt="" loading="lazy" style={utsnitt(d.bonde)} />
-                    ) : (
-                      <span aria-hidden="true">{d.bonde.merke.charAt(0)}</span>
-                    )}
+                  {/* Portrettene til alle bøndene i droppet, litt over hverandre når de er flere. */}
+                  <span className="dportretter">
+                    {bonder.map((bonde) => (
+                      <span className="dportrett" key={bonde.handle}>
+                        {bonde.bilde ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={bonde.bilde} alt="" loading="lazy" style={utsnitt(bonde)} />
+                        ) : (
+                          <span aria-hidden="true">{bonde.merke.charAt(0)}</span>
+                        )}
+                      </span>
+                    ))}
                   </span>
                   <span>
-                    <b>{d.bonde.merke}</b>
-                    {d.bonde.sted}
+                    <b>{format.list(bonder.map((bonde) => bonde.merke), { type: "conjunction" })}</b>
+                    {[...new Set(bonder.map((bonde) => bonde.sted))].join(" · ")}
                   </span>
                 </p>
               )}

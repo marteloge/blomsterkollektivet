@@ -202,7 +202,8 @@
     "apner": "Öppnar {dato}.",
     "apnerSnart": "Öppnar snart.",
     "seDroppet": "Se dropen",
-    "stripe": "{navn} är öppen"
+    "stripe": "{navn} är öppen",
+    "sammenMed": "Tillsammans med {bonder}"
   },
   "blomstene": {
     "tittel": "Det som växer här",
