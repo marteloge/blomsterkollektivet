@@ -1,6 +1,6 @@
 # Første dropp: betaling, tillegg uten frakt og deling mellom Fjola og Marte
 
-Status 2026-12-22, natt: del 1 til 6 er bygget og prøvd lokalt med testbetalingen. Del 7, Stripe-betalingen, er ikke bygget, fordi det ikke finnes en testnøkkel. Se «Bygget» nederst. Planen under står som den ble skrevet.
+Status 2026-12-23: del 1 til 7 er bygget. Del 1 til 6 ble prøvd lokalt med testbetalingen 2026-12-22. Del 7, kortbetalingen med Stripe Connect, ble bygget 2026-12-23 og virker i Stripes testmodus, se [betaling-i-kassen.md](betaling-i-kassen.md). Det som gjenstår før ekte penger, er ekte nøkler og at foretaket bekreftes hos Stripe. Se «Bygget» nederst. Planen under står som den ble skrevet.
 
 Henger sammen med [stripe-connect.md](stripe-connect.md) (hva Stripe kan), [betalingslosning.md](betalingslosning.md) (oppsettet), [batch-og-fordeling.md](batch-og-fordeling.md) (fordelingsnøkkelen) og [slipp.md](slipp.md) («Fyll på»).
 
@@ -31,7 +31,7 @@ Lest i koden i dropp-arbeidet 2026-12-22, slik den lå der uten å være committ
 | Prisendring i åpent dropp | **Sperret.** Prisen kan bare endres før droppet åpner, og bare for en sort ingen har på brettet eller har bestilt |
 | En bestilling beholder prisen sin | **Ja, alltid** |
 | Medbonde og fordelingsnøkkel | **Ikke bygget.** Et dropp hører til én bonde (`links/bonde-dropp.ts`) |
-| Ekte betaling | **Ikke bygget.** Bare Medusas testbetaling |
+| Ekte betaling | **Ikke bygget** da dette ble skrevet. Bygget 2026-12-23, se [betaling-i-kassen.md](betaling-i-kassen.md) |
 
 ## Prisen endres mellom første kjøp og tillegget
 
@@ -100,7 +100,7 @@ Forslag: behold sperren for det første droppet.
 ## Det som må til før bygging
 
 1. Dropp-arbeidet committes, så kassen kan hentes inn i denne grenen. Gjort.
-2. En Stripe-testnøkkel i nøkkelringen, for del 7: `security add-generic-password -a "$USER" -s stripe-test-secret-key -w 'NØKKELEN' -U`. Mangler.
+2. En Stripe-testnøkkel i nøkkelringen, for del 7: `security add-generic-password -a "$USER" -s stripe-test-secret-key -w 'NØKKELEN' -U`. Gjort: testnøklene ligger i nøkkelringen (`stripe-test-secret-key`, `stripe-test-publishable-key`).
 
 ## Bygget
 
@@ -114,7 +114,7 @@ Marte sa 2026-12-22, før hun la seg: bygg det du klarer, og ta valgene selv. De
 | 4 E-post til dem som har kjøpt | Bygget | `workflows/ordre/kjopervarsel.ts`, `lib/epost/ordre.ts` |
 | 5 Medbonde og antall per sort | Bygget | `modules/dropp/models/medbonde.ts` og `droppandel.ts`, `workflows/dropp/fordeling.ts` |
 | 6 Rapport per dropp | Bygget | `lib/fordeling.ts`, `/admin/dropp/<dropp>/fordeling` |
-| 7 Stripe-betaling | Ikke bygget | Ingen testnøkkel, og Fjola har ikke foretak |
+| 7 Stripe-betaling | Bygget 2026-12-23, i testmodus | [betaling-i-kassen.md](betaling-i-kassen.md). Ekte modus venter på ekte nøkler og at foretaket er bekreftet hos Stripe. Fjola må ha foretak for å koble til |
 
 **Tillegget er en egen ordre (måte A), ikke en ordreendring (måte B).** Ordreendringen i Medusa bekreftes før mellomlegget er betalt, og er laget for at butikken endrer ordren. Vi tar betalt på forskudd, så tillegget går gjennom den vanlige kassen med alle kontrollene, og blir en egen ordre med `metadata.tillegg_til`. Kunden og bonden ser én bestilling, fordi tilleggene foldes inn når bestillingen leses.
 
@@ -156,7 +156,7 @@ Feilmeldingen ved to bestillinger samtidig lovet en e-post som ikke ble sendt. D
 
 ### Ikke gjort, og kjente hull
 
-- **Stripe-betalingen (del 7).** Andelen trekkes ikke, og ingen penger går til Fjola. Alt over er prøvd med testbetalingen. Planen er skrevet, se «Status 2026-12-23» nederst.
+- **Stripe-betalingen (del 7)** er bygget 2026-12-23 og virker i testmodus ([betaling-i-kassen.md](betaling-i-kassen.md)). Andelen trekkes, og pengene går til bondens konto hos Stripe. Ekte penger går ikke før Marte har lagt inn ekte nøkler og bekreftet foretaket hos Stripe.
 - **Refusjon av en bestilling med tillegg** er for hånd, ordre for ordre, i Medusa-admin. Et refundert tillegg forsvinner fra bestillingen. Refunderes den første ordren mens et tillegg står igjen, er tillegget en pakke uten betalt frakt. Regelen i planen (frakten refunderes bare når alt refunderes) håndheves ikke av koden.
 - **Vurderingsinvitasjonen** etter sending nevner bare sortene i det første kjøpet.
 - **Delt PC:** nettleseren husker bestillingen i droppet (en kake, 60 dager). Den neste som bruker samme nettleser uten å være logget inn, får brettet sitt gjort til et tillegg til den forrige kundens bestilling. Kassen stopper det ikke, for brettet har fått e-posten og adressen fra bestillingen. Det som hindrer feilkjøp, er at droppsiden sier «Du har alt bestilling nr. …», at kassen viser navnet og adressen pakken går til, og at begge har «Ikke din bestilling? Tøm brettet og start en ny». Marte bør si om det holder, eller om bare innloggede skal huskes.
@@ -175,9 +175,11 @@ Feilmeldingen ved to bestillinger samtidig lovet en e-post som ikke ble sendt. D
 
 ## Status 2026-12-23: her stoppet arbeidet
 
-Marte lukket dialogen for å ta én ting om gangen. Dette er det som står igjen, i den rekkefølgen det bør tas.
+Marte lukket dialogen for å ta én ting om gangen. Dette er det som sto igjen, i den rekkefølgen det burde tas. Punkt 1 og 2 er bygget senere samme dag, se [betaling-i-kassen.md](betaling-i-kassen.md).
 
-### 1. Betalingen (del 7) er ikke bygget, og uten den kan ingen bestille på `bk-1`
+### 1. Betalingen (del 7)
+
+**Bygget 2026-12-23,** se [betaling-i-kassen.md](betaling-i-kassen.md). Planen under ble erstattet: betalingen lages på bondens konto, ikke hos plattformen. Hovedagenten bygget den. Det som gjenstår, er ekte nøkler og at foretaket (Løge Consulting AS) bekreftes hos Stripe, og det kan bare Marte gjøre («Slå på ekte betaling»). Punktene under er slik det sto før det ble bygget.
 
 - På `bk-1` er `pp_system_default` den eneste betalingsleverandøren, og `BETALING_MANUELL` er ikke satt (sjekket 2026-12-23). Backend nekter da testbetalingen (`manuellBetalingTillatt` i `src/lib/kasse.ts`). Et dropp som åpnes der nå, kan ikke ta imot en eneste bestilling.
 - Planen står i [stripe-del7-plan.md](stripe-del7-plan.md): 11 steg, med bevis for hvert. Den er skrevet av en planleggeragent som bare leste. Ingen har kontrollert påstandene i den, og ingenting er bygget eller prøvd mot Stripe.
@@ -186,7 +188,9 @@ Marte lukket dialogen for å ta én ting om gangen. Dette er det som står igjen
 - Seks spørsmål til Marte står nederst i planen: hvem som tar kortgebyret ved gratis avbestilling, hvilken sats som gjelder, utbetaling ved sending eller i to trinn, gebyret som anslag, om testnøkler skal på tjeneren, og avbestilling uten knapp.
 - Ingen eier del 7 nå. Betaling-worktreen tok den 2026-12-23 kl. 12.20 og ga den fra seg da dialogen ble lukket.
 
-### 2. Rabatt for å bli kvitt rester: tenkt, ikke bestemt, ikke bygget
+### 2. Rabatt for å bli kvitt rester
+
+**Bygget 2026-12-23** som rabattkode i sluttsalget, se «Rabattkoden» i [betaling-i-kassen.md](betaling-i-kassen.md). Teksten under er tanken slik den sto før.
 
 - Martes mål: bønder skal ikke sitte igjen med mange rester. Hun vil ikke ha en komplisert modell.
 - I dag: prisen på en sort som er bestilt, står fast, rabattrinnene står fast, og etter fristen kan ingen bestille eller legge til.

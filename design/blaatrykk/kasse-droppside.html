@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Scoop fra Blom i vase · Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="kasse.css">
+<link rel="stylesheet" href="kassedesign.css">
+<script>
+  // ?fase=for: før fristen. ?fase=slutt (standard): sluttsalget. ?kode=SCOOP20: kunden kom fra bondens lenke med koden.
+  const P = new URLSearchParams(location.search);
+  const slutt = P.get("fase") !== "for";
+  const merker = new Set([slutt ? "slutt" : "for"]);
+  if (P.get("kode")) merker.add(slutt ? "kode" : "kodefor");
+  else if (slutt) merker.add("utenkode");
+  document.documentElement.dataset.merker = [...merker].join(" ");
+</script>
+</head>
+<body>
+
+<!-- DROPPSIDEN FØR FRISTEN OG I SLUTTSALGET, 2026-12-23. Se docs/kassedesign.md, «Sluttsalget». Bare toppen av siden, sortene og brettet.
+     Resten av siden er som dropp.html og den ekte droppsiden (/bonde/<bonde>/dropp/<dropp>).
+     Faktaraden sier hvilken frist som gjelder nå. I sluttsalget står et bånd over sortene, og sortene viser hvor mange som er igjen.
+     Prisene på sortene er listeprisene. Rabattkoden og mengderabatten står bare i brettet, som Medusa regner, så butikken regner ingenting selv.
+     Ekte: sortene, prisen 75 kr per plugg, frakten 79 kr, rabattstigen, Blom i vase og Fjola. Funnet på: fristene, antallet som er igjen, koden. -->
+<details class="skisse" id="velger">
+  <summary>Skisse. Velg tilstand</summary>
+  <span class="varianter">
+    <span class="rad"><a href="?fase=for">før fristen</a> · <a href="?fase=for&amp;kode=SCOOP20">før fristen, med lenke med kode</a> · <a href="?">sluttsalg</a> · <a href="?kode=SCOOP20">sluttsalg, med lenke med kode</a></span>
+    <span class="rad"><a href="kasse-kort.html?fase=slutt&amp;kode=SCOOP20">kassen i sluttsalget</a></span>
+  </span>
+</details>
+
+<header class="hode">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="index.html#dropp">Dropp</a></nav>
+</header>
+
+<main class="bredde droppskisse">
+  <a class="tilbake" href="index.html#dropp"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M32 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Alle dropp</span></a>
+  <h1>Scoop</h1>
+  <p class="ingress">Skabiosa med tette, runde blomster på lange stilker. Fra Blom i vase på Jæren.</p>
+
+  <!-- FAKTARADEN. Første felt er fristen som gjelder nå. -->
+  <dl class="toppfakta-skisse">
+    <div data-hvis="for"><dt>Bestill innen</dt><dd>28. februar</dd><dd class="mer">12 dager igjen. Gratis avbestilling til da</dd></div>
+    <div class="slutt" data-hvis="slutt"><dt><span class="sluttmerke">Sluttsalg</span> til</dt><dd>7. mars</dd><dd class="mer">5 dager igjen. Det du bestiller nå, er bindende</dd></div>
+    <div><dt>Sendes</dt><dd>April 2027</dd><dd class="mer">Alt i droppet i samme forsendelse</dd></div>
+    <div><dt>Frakt</dt><dd>79 kr</dd><dd class="mer">Per bestilling</dd></div>
+  </dl>
+
+  <!-- KODEN FRA LENKEN FØR FRISTEN: den legges ikke på, men kunden får vite når den virker. -->
+  <div class="sluttband" data-hvis="kodefor" role="status">
+    <b>Koden SCOOP20 virker fra 1. mars.</b>
+    <p>Den gjelder sluttsalget, når bestillingsfristen er ute. Det du bestiller før det, kan avbestilles gratis fram til 28. februar.</p>
+  </div>
+
+  <!-- SLUTTSALGET: bånd over sortene. Med koden fra lenken står det at den er lagt på. -->
+  <div class="sluttband" data-hvis="slutt" role="note">
+    <span class="sluttmerke">Sluttsalg</span>
+    <b>Fristen var 28. februar. Nå selges det som er igjen.</b>
+    <p>Du kan bestille fram til droppet lukker for pakking søndag 7. mars. Bestillingen er bindende og kan ikke avbestilles.</p>
+    <p data-hvis="kode"><b>Rabattkoden SCOOP20 er lagt på brettet ditt.</b> Den gir 20 % på pluggene, i tillegg til mengderabatten.</p>
+  </div>
+
+  <div class="droppgrid">
+    <section aria-labelledby="sortene">
+      <h2 id="sortene" data-hvis="for">Sortene</h2>
+      <h2 data-hvis="slutt">Det som er igjen</h2>
+      <p class="under">Selges 3 og 3 av samme sort. 5 % rabatt fra 6 plugger, 10 % fra 12.</p>
+      <div class="sortrad">
+        <div class="sortkort"><img src="../assets/blaatrykk/hoder/marshmallow.webp" alt=""><b>Marshmallow</b><span class="igjen" data-hvis="slutt">12 igjen</span><span class="pris"><span>6 plugger</span><span>450 kr</span></span></div>
+        <div class="sortkort"><img src="../assets/blaatrykk/hoder/banana.webp" alt=""><b>Banana</b><span class="igjen" data-hvis="slutt">9 igjen</span><span class="pris"><span>3 plugger</span><span>225 kr</span></span></div>
+        <div class="sortkort"><img src="../assets/blaatrykk/hoder/red-velvet.webp" alt=""><b>Red Velvet</b><span class="igjen lite" data-hvis="slutt">Bare 3 igjen</span><span class="pris"><span>3 plugger</span><span>225 kr</span></span></div>
+        <div class="sortkort utsolgt" data-hvis="slutt"><img src="../assets/blaatrykk/hoder/raspberry-ripple.webp" alt=""><b>Raspberry Ripple</b><span class="igjen">Utsolgt</span><span class="pris"><span>Utsolgt</span><span></span></span></div>
+        <div class="sortkort" data-hvis="for"><img src="../assets/blaatrykk/hoder/raspberry-ripple.webp" alt=""><b>Raspberry Ripple</b><span class="pris"><span>Legg til 3</span><span>225 kr</span></span></div>
+      </div>
+    </section>
+
+    <!-- BRETTET (skuffen). Summen er Medusas. I sluttsalget: feltet for rabattkoden under summen. -->
+    <aside class="skuff" aria-labelledby="brettet">
+      <h2 id="brettet">Brettet ditt</h2>
+      <div class="rute" aria-hidden="true">
+        <span class="hull fylt"><img src="../assets/blaatrykk/hoder/marshmallow.webp" alt=""><b>6</b></span>
+        <span class="hull fylt"><img src="../assets/blaatrykk/hoder/banana.webp" alt=""><b>3</b></span>
+        <span class="hull fylt"><img src="../assets/blaatrykk/hoder/red-velvet.webp" alt=""><b>3</b></span>
+        <span class="hull"></span><span class="hull"></span><span class="hull"></span>
+      </div>
+      <ul class="linjer">
+        <li><span><b>Marshmallow Scoop</b>6 plugger</span><span class="belop">450 kr</span><span></span></li>
+        <li><span><b>Banana Scoop</b>3 plugger</span><span class="belop">225 kr</span><span></span></li>
+        <li><span><b>Red Velvet Scoop</b>3 plugger</span><span class="belop">225 kr</span><span></span></li>
+      </ul>
+      <dl class="sum" id="sum">
+        <div><dt>12 plugger</dt><dd>900 kr</dd></div>
+        <div class="spart"><dt><em class="pst">−10 %</em> Du har 12 plugger</dt><dd>−90 kr</dd></div>
+        <div class="spart" data-hvis="kode"><dt><em class="pst">−20 %</em> Rabattkode SCOOP20</dt><dd>−162 kr</dd></div>
+        <div><dt>Frakt</dt><dd>79 kr</dd></div>
+      </dl>
+      <dl class="sum" id="betale">
+        <div class="alt"><dt>Å betale</dt><dd data-hvis="kode">727 kr</dd><dd data-hvis="!kode">889 kr</dd></div>
+      </dl>
+      <div class="kode" data-hvis="slutt">
+        <div class="kodelagt" data-hvis="kode"><span><span class="navn">SCOOP20</span> · 20 % på pluggene<small>Lagt på fra lenken du åpnet.</small></span><button type="button" aria-label="Ta bort rabattkoden SCOOP20">×</button></div>
+        <button type="button" class="apne" data-hvis="utenkode">Har du en rabattkode?</button>
+      </div>
+      <a class="knapp" href="kasse-kort.html?fase=slutt&amp;kode=SCOOP20">Til bestilling</a>
+      <p class="smatt" data-hvis="for">Du ser frakten og hele summen før du betaler. Gratis avbestilling fram til 28. februar.</p>
+      <p class="smatt" data-hvis="slutt">Du ser hele summen før du betaler. Bestillinger i sluttsalget er bindende.</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="bunn">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <a href="mailto:hei@blomsterkollektivet.no">hei@blomsterkollektivet.no</a>
+</footer>
+
+<script>
+{
+  const har = new Set(document.documentElement.dataset.merker.split(" "));
+  document.querySelectorAll("[data-hvis]").forEach(e => {
+    if (!e.dataset.hvis.split(" ").every(m => m.startsWith("!") ? !har.has(m.slice(1)) : har.has(m))) e.hidden = true;
+  });
+  const her = location.search || "?";
+  document.querySelectorAll("#velger a").forEach(a => { if (a.getAttribute("href") === her) a.setAttribute("aria-current", "page"); });
+}
+</script>
+</body>
+</html>

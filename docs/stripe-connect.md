@@ -1,5 +1,7 @@
 # Stripe Connect: hva vi kan bygge, funksjon for funksjon
 
+**Bygget 2026-12-23, se [betaling-i-kassen.md](betaling-i-kassen.md).** Valgt er oppsett A i [betalingslosning.md](betalingslosning.md): betalingen lages på bondens konto («direct charges»), med Accounts v2 og manuell utbetaling. Bare kort på nett er bygget. Resten av dokumentet står som gjennomgangen ble skrevet.
+
 Status 2026-12-21: gjennomgang mot Stripes dokumentasjon. Ingenting er bygget, og ingenting er prøvd i en testkonto. «Ja» betyr at Stripe dokumenterer det, ikke at vi har sett det virke.
 
 Bestemt av Marte 2026-12-21: vi bygger på Stripe Connect. Andelen vår trekkes fra bonden. Et dropp har én hovedbonde som får pengene. **Faktura holdes utenfor inntil videre** («la oss ikke ta vann over hodet»): ingen betaling på faktura gjennom oss, ingen Billie og ingen e-faktura for bøndene. Det som står om faktura under, er til senere. **Vi bygger for Norge først.** Sverige, Danmark og Finland venter.

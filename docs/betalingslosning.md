@@ -1,5 +1,7 @@
 # Betaling og utbetaling: løsning for Norge og Norden
 
+**Bygget 2026-12-23, se [betaling-i-kassen.md](betaling-i-kassen.md).** Valgt er oppsett A under «Oppsettet i Stripe»: betalingen lages på bondens konto («direct charges»), ikke forslag B. Det viste seg at A også kan holde pengene til pakken er sendt, med manuell utbetaling. Resten av dokumentet står som undersøkelsen ble skrevet.
+
 Status 2026-12-21: undersøkt, ikke bygget. Ingen leverandør er kontaktet, og ingenting er prøvd i en testkonto. Dette er ikke juridisk eller skattefaglig rådgivning.
 
 Bestemt av Marte 2026-12-21: vi bygger på Stripe Connect. Andelen vår trekkes fra bonden, og legges ikke på hos kunden. Hva som kan bygges med Stripe, funksjon for funksjon, står i [stripe-connect.md](stripe-connect.md). Vi bygger for Norge først, og faktura og e-faktura holdes utenfor inntil videre. Det som står om Norden og om faktura under, er til senere.

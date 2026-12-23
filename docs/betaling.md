@@ -1,5 +1,7 @@
 # Betaling ved forhåndsbestilling
 
+**Stripe Connect er valgt** (Marte 2026-12-21), og kortbetalingen er bygget 2026-12-23, se [betaling-i-kassen.md](betaling-i-kassen.md). Sammenligningen under står som den ble skrevet.
+
 Status 2026-12-16: undersøkt, ikke avgjort. Dere vil bruke Vipps og ta betalt ved bestilling. Vipps' vilkår krever skriftlig tillatelse for det. Dette er ikke juridisk rådgivning.
 
 **Avgjort 2026-12-23 (Marte):** vi tar betalt med en gang kunden bestiller. Vipps snakker vi med når de kan levere noe til oss. Kassen må si tydelig at beløpet trekkes nå, og når plantene sendes.

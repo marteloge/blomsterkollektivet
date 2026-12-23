@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>E-postene. Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="epost.css">
+</head>
+<body class="epostoversikt">
+
+<!-- E-postene, 2026-12-23. Se docs/epost.md.
+     Oversikten over e-postene betalingen trenger, og modellen for bondens merkevare i dem. Hver e-post er en egen fil
+     (epost-*.html), laget som ekte e-post-HTML: tabeller, stilene inline, 600 px, mørk modus i et lite stilark i toppen.
+     De er skrevet så de kan gjøres om til maler: hver byggekloss er merket med en kommentar.
+     Ekte: Blom i Vase, foretaket, organisasjonsnummeret og adressen (Enhetsregisteret, docs/README.md 2026-12-23), sortene i Scoop,
+     Stripes gebyr og andelen på Gratis (local://betaling-modell.md). Funnet på: kunden, beløpene, datoene, sporingsnummeret,
+     bondens e-postadresse, logoen, hilsenene og de egne fargene på Pro. -->
+<span class="skisse">Skisse. Navn og tall er funnet på.</span>
+
+<header class="hode">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="index.html#dropp">Dropp</a></nav>
+</header>
+
+<main class="bredde">
+  <section class="intro" aria-labelledby="tittel">
+    <h1 id="tittel">E-postene</h1>
+    <p class="ingress">Det kunden og bonden får når noen betaler med kort. Alle bygget av de samme klossene, og alle sendt fra oss med bondens navn foran. Svar går til bonden.</p>
+    <ul class="nivaer">
+      <li><b>Gratis</b>Fargeforslaget og logoen fra «Siden din». Står det på standardforslaget, ser e-posten ut som Blomsterkollektivet.</li>
+      <li><b>Pro</b>Egne farger, som på siden. En hilsen til kvitteringen, «Pakken er sendt» og sluttsalget. Egne e-poster til følgerne.</li>
+      <li><b>Premium</b>Som Pro. Senere: sende fra sitt eget domene.</li>
+    </ul>
+    <p class="aldri"><b>Kan aldri endres:</b> ordretabellen, selgerblokken, teksten om avbestilling og angrerett, merverdiavgiften, testmerket, emnene, og bunnen med avmeldingen.</p>
+  </section>
+
+  <div class="valg" role="group" aria-label="Visning">
+    <fieldset><legend>Modus</legend>
+      <label><input type="radio" name="modus" value="lys" checked><span>Lys</span></label>
+      <label><input type="radio" name="modus" value="mork"><span>Mørk modus</span></label>
+    </fieldset>
+    <fieldset><legend>Bilder</legend>
+      <label><input type="radio" name="bilder" value="pa" checked><span>Bilder på</span></label>
+      <label><input type="radio" name="bilder" value="av"><span>Bilder av</span></label>
+    </fieldset>
+    <nav class="hopp" aria-label="E-postene"><a href="#kvittering">Kvitteringen</a> <a href="#sendt">Pakken er sendt</a> <a href="#refusjon">Refusjon</a> <a href="#ny-bestilling">Ny bestilling</a> <a href="#utbetaling">Utbetaling på vei</a> <a href="#sluttsalg">Sluttsalg med rabattkode</a></nav>
+  </div>
+
+<section class="epost" id="kvittering" aria-labelledby="t-kvittering">
+  <div class="om"><h2 id="t-kvittering">Kvitteringen, på Gratis og Pro</h2><p><span class="art">Beskjed om et kjøp</span></p><p>Til kunden rett etter at kortet er trukket. Den holder som kvittering: selgeren med organisasjonsnummer, nummer og dato, linjene, rabatten, frakten, summen, merverdiavgiften, kortet, når det sendes, og om bestillingen kan avbestilles.</p><p>Til venstre Gratis: fargeforslaget bonden har valgt på siden sin (Skog), og testmerket øverst. Til høyre den samme kvitteringen på Pro: bondens egne farger, og en hilsen. Knappen er så lys at hvit tekst blir for svak, så teksten på den blir mørk av seg selv.</p></div>
+  <div class="rammer"><figure class="bred"><figcaption>Gratis, testmodus, 600 px</figcaption><div class="program"><dl><dt>Fra</dt><dd>Blom i Vase via Blomsterkollektivet &lt;hei@blomsterkollektivet.no&gt;</dd><dt>Svar til</dt><dd>post@blomivase.no</dd><dt>Til</dt><dd>kari.nordmann@gmail.com</dd><dt>Emne</dt><dd class="emne">Test: Kvittering for bestilling 1042 fra Blom i Vase</dd><dt>Vises etter</dt><dd class="forhand">Du har betalt 598,50 kr. Scoop sendes i april 2027.</dd></dl><iframe src="epost-kvittering-gratis.html" title="Test: Kvittering for bestilling 1042 fra Blom i Vase"></iframe></div></figure><figure class="bred"><figcaption>Pro, ekte modus, 600 px</figcaption><div class="program"><dl><dt>Fra</dt><dd>Blom i Vase via Blomsterkollektivet &lt;hei@blomsterkollektivet.no&gt;</dd><dt>Svar til</dt><dd>post@blomivase.no</dd><dt>Til</dt><dd>kari.nordmann@gmail.com</dd><dt>Emne</dt><dd class="emne">Kvittering for bestilling 1042 fra Blom i Vase</dd><dt>Vises etter</dt><dd class="forhand">Du har betalt 598,50 kr. Scoop sendes i april 2027.</dd></dl><iframe src="epost-kvittering-pro.html" title="Kvittering for bestilling 1042 fra Blom i Vase"></iframe></div></figure><figure class="smal"><figcaption>Gratis, testmodus, mobil, 375 px</figcaption><div class="program"><dl><dt>Fra</dt><dd>Blom i Vase via Blomsterkollektivet &lt;hei@blomsterkollektivet.no&gt;</dd><dt>Svar til</dt><dd>post@blomivase.no</dd><dt>Til</dt><dd>kari.nordmann@gmail.com</dd><dt>Emne</dt><dd class="emne">Test: Kvittering for bestilling 1042 fra Blom i Vase</dd><dt>Vises etter</dt><dd class="forhand">Du har betalt 598,50 kr. Scoop sendes i april 2027.</dd></dl><iframe src="epost-kvittering-gratis.html" title="Test: Kvittering for bestilling 1042 fra Blom i Vase"></iframe></div></figure><figure class="smal"><figcaption>Pro, ekte modus, mobil, 375 px</figcaption><div class="program"><dl><dt>Fra</dt><dd>Blom i Vase via Blomsterkollektivet &lt;hei@blomsterkollektivet.no&gt;</dd><dt>Svar til</dt><dd>post@blomivase.no</dd><dt>Til</dt><dd>kari.nordmann@gmail.com</dd><dt>Emne</dt><dd class="emne">Kvittering for bestilling 1042 fra Blom i Vase</dd><dt>Vises etter</dt><dd class="forhand">Du har betalt 598,50 kr. Scoop sendes i april 2027.</dd></dl><iframe src="epost-kvittering-pro.html" title="Kvittering for bestilling 1042 fra Blom i Vase"></iframe></div></figure></div>
+</section>
+<section class="epost" id="sendt" aria-labelledby="t-sendt">
+  <div class="om"><h2 id="t-sendt">Pakken er sendt</h2><p><span class="art">Beskjed om et kjøp</span></p><p>Når bonden merker bestillingen sendt. Knappen er sporingen. Under står det som er i pakken, uten priser, og hva hun gjør når pakken kommer.</p></div>
+  <div class="rammer"><figure class="bred"><figcaption>Gratis, 600 px</figcaption><div class="program"><dl><dt>Fra</dt><dd>Blom i Vase via Blomsterkollektivet &lt;hei@blomsterkollektivet.no&gt;</dd><dt>Svar til</dt><dd>post@blomivase.no</dd><dt>Til</dt><dd>kari.nordmann@gmail.com</dd><dt>Emne</dt><dd class="emne">Pakken fra Blom i Vase er sendt</dd><dt>Vises etter</dt><dd class="forhand">Sporingsnummer 370724760011234567. Pakk ut pluggene med en gang de kommer.</dd></dl><iframe src="epost-sendt.html" title="Pakken fra Blom i Vase er sendt"></iframe></div></figure><figure class="smal"><figcaption>Gratis, mobil, 375 px</figcaption><div class="program"><dl><dt>Fra</dt><dd>Blom i Vase via Blomsterkollektivet &lt;hei@blomsterkollektivet.no&gt;</dd><dt>Svar til</dt><dd>post@blomivase.no</dd><dt>Til</dt><dd>kari.nordmann@gmail.com</dd><dt>Emne</dt><dd class="emne">Pakken fra Blom i Vase er sendt</dd><dt>Vises etter</dt><dd class="forhand">Sporingsnummer 370724760011234567. Pakk ut pluggene med en gang de kommer.</dd></dl><iframe src="epost-sendt.html" title="Pakken fra Blom i Vase er sendt"></iframe></div></figure></div>
+</section>
+<section class="epost" id="refusjon" aria-labelledby="t-refusjon">
+  <div class="om"><h2 id="t-refusjon">Refusjon</h2><p><span class="art">Beskjed om et kjøp</span></p><p>Når en hel eller en del av bestillingen er betalt tilbake. Beløpet står først i emnet. Den har selgerblokken og nummeret, for den er dokumentasjonen på at kjøpet er kreditert.</p></div>
+  <div class="rammer"><figure class="bred"><figcaption>Gratis, en del av bestillingen, 600 px</figcaption><div class="program"><dl><dt>Fra</dt><dd>Blom i Vase via Blomsterkollektivet &lt;hei@blomsterkollektivet.no&gt;</dd><dt>Svar til</dt><dd>post@blomivase.no</dd><dt>Til</dt><dd>kari.nordmann@gmail.com</dd><dt>Emne</dt><dd class="emne">Du får 99,90 kr tilbake fra Blom i Vase</dd><dt>Vises etter</dt><dd class="forhand">For Red Velvet Scoop i bestilling 1042. Pengene går tilbake til kortet som slutter på 0007.</dd></dl><iframe src="epost-refusjon.html" title="Du får 99,90 kr tilbake fra Blom i Vase"></iframe></div></figure><figure class="smal"><figcaption>Gratis, en del av bestillingen, mobil, 375 px</figcaption><div class="program"><dl><dt>Fra</dt><dd>Blom i Vase via Blomsterkollektivet &lt;hei@blomsterkollektivet.no&gt;</dd><dt>Svar til</dt><dd>post@blomivase.no</dd><dt>Til</dt><dd>kari.nordmann@gmail.com</dd><dt>Emne</dt><dd class="emne">Du får 99,90 kr tilbake fra Blom i Vase</dd><dt>Vises etter</dt><dd class="forhand">For Red Velvet Scoop i bestilling 1042. Pengene går tilbake til kortet som slutter på 0007.</dd></dl><iframe src="epost-refusjon.html" title="Du får 99,90 kr tilbake fra Blom i Vase"></iframe></div></figure></div>
+</section>
+<section class="epost" id="ny-bestilling" aria-labelledby="t-ny-bestilling">
+  <div class="om"><h2 id="t-ny-bestilling">Ny bestilling, til bonden</h2><p><span class="art">Beskjed til bonden</span></p><p>Til bonden når en bestilling er betalt. Alltid i Blomsterkollektivets utseende, for det er vi som skriver til henne. Hun ser hva hun får etter andelen og Stripes gebyr, og meldingen kunden skrev.</p></div>
+  <div class="rammer"><figure class="bred"><figcaption>Til bonden, testmodus, 600 px</figcaption><div class="program"><dl><dt>Fra</dt><dd>Blomsterkollektivet &lt;hei@blomsterkollektivet.no&gt;</dd><dt>Svar til</dt><dd>Ingen egen. Svar går til oss.</dd><dt>Til</dt><dd>fjola@blomivase.no (kontoene til bonden)</dd><dt>Emne</dt><dd class="emne">Test: Ny bestilling i Scoop: nr. 1042, 15 plugger</dd><dt>Vises etter</dt><dd class="forhand">Kari Nordmann har betalt 598,50 kr. Du får 562,16 kr når pakken er sendt.</dd></dl><iframe src="epost-ny-bestilling.html" title="Test: Ny bestilling i Scoop: nr. 1042, 15 plugger"></iframe></div></figure><figure class="smal"><figcaption>Til bonden, testmodus, mobil, 375 px</figcaption><div class="program"><dl><dt>Fra</dt><dd>Blomsterkollektivet &lt;hei@blomsterkollektivet.no&gt;</dd><dt>Svar til</dt><dd>Ingen egen. Svar går til oss.</dd><dt>Til</dt><dd>fjola@blomivase.no (kontoene til bonden)</dd><dt>Emne</dt><dd class="emne">Test: Ny bestilling i Scoop: nr. 1042, 15 plugger</dd><dt>Vises etter</dt><dd class="forhand">Kari Nordmann har betalt 598,50 kr. Du får 562,16 kr når pakken er sendt.</dd></dl><iframe src="epost-ny-bestilling.html" title="Test: Ny bestilling i Scoop: nr. 1042, 15 plugger"></iframe></div></figure></div>
+</section>
+<section class="epost" id="utbetaling" aria-labelledby="t-utbetaling">
+  <div class="om"><h2 id="t-utbetaling">Utbetaling på vei, til bonden</h2><p><span class="art">Beskjed til bonden</span></p><p>Når utbetalingsjobben har sendt pengene for bestillingene som er merket sendt. Hver bestilling med det hun fikk, og hva som er trukket.</p></div>
+  <div class="rammer"><figure class="bred"><figcaption>Til bonden, 600 px</figcaption><div class="program"><dl><dt>Fra</dt><dd>Blomsterkollektivet &lt;hei@blomsterkollektivet.no&gt;</dd><dt>Svar til</dt><dd>Ingen egen. Svar går til oss.</dd><dt>Til</dt><dd>fjola@blomivase.no</dd><dt>Emne</dt><dd class="emne">Utbetaling på vei: 1 071,09 kr</dd><dt>Vises etter</dt><dd class="forhand">For tre bestillinger i Scoop. Pengene er på kontoen din rundt fredag 16. april.</dd></dl><iframe src="epost-utbetaling.html" title="Utbetaling på vei: 1 071,09 kr"></iframe></div></figure><figure class="smal"><figcaption>Til bonden, mobil, 375 px</figcaption><div class="program"><dl><dt>Fra</dt><dd>Blomsterkollektivet &lt;hei@blomsterkollektivet.no&gt;</dd><dt>Svar til</dt><dd>Ingen egen. Svar går til oss.</dd><dt>Til</dt><dd>fjola@blomivase.no</dd><dt>Emne</dt><dd class="emne">Utbetaling på vei: 1 071,09 kr</dd><dt>Vises etter</dt><dd class="forhand">For tre bestillinger i Scoop. Pengene er på kontoen din rundt fredag 16. april.</dd></dl><iframe src="epost-utbetaling.html" title="Utbetaling på vei: 1 071,09 kr"></iframe></div></figure></div>
+</section>
+<section class="epost" id="sluttsalg" aria-labelledby="t-sluttsalg">
+  <div class="om"><h2 id="t-sluttsalg">Sluttsalg med rabattkode</h2><p><span class="art mf">Markedsføring, med avmelding</span></p><p>Bonden trykker «Send koden» etter fristen. Den går bare til dem som har bestilt i droppet og sa ja til e-post om det i kassen, og (når koden gjelder alle) til følgerne med «Nye dropp» på. Her til en som har bestilt, på Pro med hilsen.</p><p>E-postprogrammet får også List-Unsubscribe, så Gmail og Apple Mail viser sin egen avmeldingsknapp.</p></div>
+  <div class="rammer"><figure class="bred"><figcaption>Pro, til en som har bestilt, 600 px</figcaption><div class="program"><dl><dt>Fra</dt><dd>Blom i Vase via Blomsterkollektivet &lt;hei@blomsterkollektivet.no&gt;</dd><dt>Svar til</dt><dd>post@blomivase.no</dd><dt>Til</dt><dd>kari.nordmann@gmail.com</dd><dt>Emne</dt><dd class="emne">20 % på restene i Scoop, for deg som har bestilt</dd><dt>Vises etter</dt><dd class="forhand">Bruk koden SLUTT20 til søndag 14. februar. Det du legger til, kommer i samme pakke, uten ny frakt.</dd></dl><iframe src="epost-sluttsalg.html" title="20 % på restene i Scoop, for deg som har bestilt"></iframe></div></figure><figure class="smal"><figcaption>Pro, til en som har bestilt, mobil, 375 px</figcaption><div class="program"><dl><dt>Fra</dt><dd>Blom i Vase via Blomsterkollektivet &lt;hei@blomsterkollektivet.no&gt;</dd><dt>Svar til</dt><dd>post@blomivase.no</dd><dt>Til</dt><dd>kari.nordmann@gmail.com</dd><dt>Emne</dt><dd class="emne">20 % på restene i Scoop, for deg som har bestilt</dd><dt>Vises etter</dt><dd class="forhand">Bruk koden SLUTT20 til søndag 14. februar. Det du legger til, kommer i samme pakke, uten ny frakt.</dd></dl><iframe src="epost-sluttsalg.html" title="20 % på restene i Scoop, for deg som har bestilt"></iframe></div></figure></div>
+</section>
+</main>
+
+<script>
+{
+  // Rammene får høyden til e-posten, så det ikke blir rulling inne i dem. Åpnes filen rett fra disken, stopper
+  // nettleseren det, og da står rammene med fast høyde og rulling.
+  const rammer = [...document.querySelectorAll("iframe")];
+  const dok = f => { try { return f.contentDocument; } catch { return null; } };
+  const hoyde = f => { const d = dok(f); if (d?.body) f.style.height = Math.ceil(d.body.getBoundingClientRect().height) + "px"; };
+
+  // Mørk modus: reglene i e-postens @media (prefers-color-scheme: dark) slås på i rammen, slik Apple Mail gjør.
+  const mork = f => {
+    const d = dok(f); if (!d) return;
+    let s = d.getElementById("simulert-mork");
+    if (!document.querySelector('[name=modus][value=mork]').checked) { s?.remove(); return; }
+    if (s) return;
+    const regler = [...d.styleSheets].flatMap(ark => [...ark.cssRules]).filter(r => r.media && /dark/.test(r.media.mediaText));
+    s = d.createElement("style"); s.id = "simulert-mork";
+    s.textContent = regler.flatMap(r => [...r.cssRules].map(x => x.cssText)).join("\n");
+    d.head.append(s);
+  };
+  // Bilder av: som når e-postprogrammet ikke henter bilder. Da vises alt-teksten.
+  const bilder = f => {
+    const d = dok(f); if (!d) return;
+    const av = document.querySelector('[name=bilder][value=av]').checked;
+    d.querySelectorAll("img").forEach(i => {
+      if (av && i.getAttribute("src")) { i.dataset.src = i.getAttribute("src"); i.removeAttribute("src"); }
+      if (!av && i.dataset.src) { i.setAttribute("src", i.dataset.src); delete i.dataset.src; }
+    });
+  };
+  const oppdater = f => { mork(f); bilder(f); hoyde(f); setTimeout(() => hoyde(f), 300); };
+  rammer.forEach(f => { f.addEventListener("load", () => oppdater(f)); if (dok(f)?.readyState === "complete") oppdater(f); });
+  document.querySelectorAll(".valg input").forEach(i => i.addEventListener("change", () => rammer.forEach(oppdater)));
+  addEventListener("resize", () => rammer.forEach(hoyde));
+}
+</script>
+</body>
+</html>

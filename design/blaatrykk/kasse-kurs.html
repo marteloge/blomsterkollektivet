@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Påmelding · Snittblomsterhage fra frø · Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="kasse.css">
+<link rel="stylesheet" href="kassedesign.css">
+</head>
+<body>
+
+<!-- KASSEN FOR ET KURS MED BETALTE PLASSER, 2026-12-23. Retning, ikke noe som bygges nå. Se docs/kassedesign.md, «Kurs og hendelser».
+     Adressen kan bli /bonde/<bonde>/kurs/<kurs>/pamelding. Den samme betalingen som pluggkassen (kortfeltet, selgeren, punktene, knappen),
+     men et annet løp foran den:
+       - Ingen brett, ingen adresse og ingen frakt. I stedet: hvilken gang, hvor mange plasser, og navnet på hver som kommer.
+       - Tiden er en dato og et klokkeslett, ikke en sendeuke.
+       - Avbestillingsregelen er bondens egen (her 14 dager før), og avlysning gir alle pengene tilbake.
+       - Angreretten: unntatt for fritidsaktiviteter med fast dato (angrerettloven § 22 m), ikke § 22 b som for plantene.
+     Ekte: Blomster i Byen, Marte, Stavanger, prisen 650 kr per plass (eksempelet i docs/prismodell.md). Funnet på: kurset, datoene, deltakerne og stedet. -->
+<span class="skisse">Skisse. Navn og tall er funnet på.<span class="varianter">Se også: <a href="kasse-kort.html">pluggkassen</a></span></span>
+
+<header class="hode">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="index.html#dropp">Dropp</a></nav>
+</header>
+
+<main class="bredde kasse">
+  <div>
+    <a class="tilbake" href="#"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M32 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Tilbake til kurset</span></a>
+    <h1>Påmelding</h1>
+    <p class="kasseingress">Du melder deg på hos <b>Blomster i Byen</b>. Plassene betales nå.</p>
+
+    <!-- TRINN 1: gangen. Kurs som gjentas, har flere. Fulle ganger står, men kan ikke velges. -->
+    <section class="trinn" aria-labelledby="k1">
+      <div class="trinnhode"><span class="nr">1</span><h2 id="k1">Når vil du komme?</h2></div>
+      <div class="ganger" role="radiogroup" aria-labelledby="k1">
+        <label class="gang"><input type="radio" name="gang" checked><span><b>Lørdag 13. mars</b>Kl. 11 til 15</span><span>5 plasser igjen</span></label>
+        <label class="gang"><input type="radio" name="gang"><span><b>Lørdag 10. april</b>Kl. 11 til 15</span><span>2 plasser igjen</span></label>
+        <label class="gang fullt"><input type="radio" name="gang" disabled><span><b>Lørdag 8. mai</b>Kl. 11 til 15</span><span>Fullt</span></label>
+      </div>
+    </section>
+
+    <!-- TRINN 2: plassene og hvem som kommer. Ett navn per plass. Den som betaler, får kvitteringen og påminnelsen. -->
+    <section class="trinn" aria-labelledby="k2">
+      <div class="trinnhode"><span class="nr">2</span><h2 id="k2">Hvem kommer?</h2></div>
+      <div class="plasser">
+        <span class="velg"><button type="button" aria-label="Færre plasser">−</button><b aria-live="polite">2</b><button type="button" aria-label="Flere plasser">+</button></span>
+        <p>650 kr per plass. Du kan ta med opptil fire andre.</p>
+      </div>
+      <div class="deltakere">
+        <label class="felt">Navn på deltaker 1<input value="Kari Nordmann" autocomplete="name"></label>
+        <label class="felt">Navn på deltaker 2<input value="Ola Nordmann"><small>Bonden bruker navnene på deltakerlisten.</small></label>
+      </div>
+      <div class="felter">
+        <label class="felt hel">E-post<input type="email" value="kari.nordmann@gmail.com" autocomplete="email"><small>Her får du kvitteringen og en påminnelse dagen før.</small></label>
+        <label class="felt hel">Telefon<input type="tel" value="+47 912 34 567" autocomplete="tel"><small>Valgfritt. Bonden ringer hvis kurset må flyttes.</small></label>
+        <label class="felt hel">Melding til bonden<input placeholder="For eksempel allergier, eller om dere trenger hjelp til å komme fram"><small>Valgfritt.</small></label>
+      </div>
+    </section>
+
+    <!-- TRINN 3: betalingen. Den samme delen som i pluggkassen. Bare punktene og knappen er annerledes. -->
+    <section class="trinn" aria-labelledby="k3">
+      <div class="trinnhode"><span class="nr">3</span><h2 id="k3">Betaling</h2></div>
+      <div class="testband" role="note"><b>Testbetaling. Ingen penger trekkes.</b><span>Bruk testkortet 4242 4242 4242 4242, en dato fram i tid og tre sifre.</span></div>
+      <div class="stripe" aria-label="Kortet (Stripe)">
+        <label class="sf hel">Kortnummer<span class="inn tom">1234 1234 1234 1234<span class="merker"><i>VISA</i><i>MC</i></span></span></label>
+        <label class="sf">Utløpsdato<span class="inn tom">MM / ÅÅ</span></label>
+        <label class="sf">Sikkerhetskode<span class="inn tom">CVC</span></label>
+      </div>
+      <p class="stripe-kilde"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Kortnummeret går rett til Stripe. Verken Blomsterkollektivet eller bonden ser det.</p>
+      <ul class="slik">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg><span>Du betaler <b>Blomster i Byen</b>, som holder kurset. Betalingen går gjennom Stripe.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Kortet trekkes nå. Kurset er lørdag 13. mars kl. 11 til 15.</span></li>
+      </ul>
+      <div class="vilkar">
+        <h3>Dette sier du ja til</h3>
+        <ul>
+          <li>Du kjøper to plasser av Blomster i Byen. Blomsterkollektivet er markedsplassen.</li>
+          <li>Du kan avbestille gratis fram til lørdag 27. februar, 14 dager før kurset. Etter det får du ikke pengene tilbake, men du kan gi plassen til en annen.</li>
+          <li>Avlyser bonden kurset, får du alle pengene tilbake.</li>
+          <li>Det er ikke angrerett på kurs med en fast dato.</li>
+          <li>Dette er en testbestilling. Ingen penger trekkes.</li>
+          <li>Les <a class="lenke" href="#">kjøpsvilkårene</a> og <a class="lenke" href="#">personvernerklæringen</a>.</li>
+        </ul>
+      </div>
+      <label class="godta"><input type="checkbox"><span>Jeg har lest punktene over og godtar dem.</span></label>
+      <div class="betal">
+        <button type="button" class="knapp">Meld på og betal 1 300 kr</button>
+        <p class="under">Du får kvittering på e-post, og en påminnelse dagen før.</p>
+      </div>
+    </section>
+
+    <aside class="selger mobil" aria-label="Selger">
+      <div class="hvem"><span class="portrett"><img src="../assets/folk/marte.jpg" alt="" style="--fokus:47% 32%;--zoom:1.7"></span><span><b>Blomster i Byen</b>Selger</span></div>
+      <dl>
+        <div><dt>Foretak</dt><dd>Løge Consulting</dd></div>
+        <div><dt>Sted</dt><dd>Stavanger</dd></div>
+      </dl>
+      <p class="plattform">Selgeren er næringsdrivende. Blomsterkollektivet er markedsplassen og tar imot påmeldingen for bonden.</p>
+    </aside>
+  </div>
+
+  <!-- KURSET til høyre, der pluggkassen har brettet. -->
+  <aside class="kassebrett kursbrett" aria-labelledby="kt">
+    <h2 id="kt">Kurset ditt</h2>
+    <p class="fra">Fra Blomster i Byen</p>
+    <div class="kursbilde"><img src="../assets/blaatrykk/plugg/03.webp" alt=""></div>
+    <dl class="fakta">
+      <div><dt>Kurs</dt><dd>Snittblomsterhage fra frø</dd></div>
+      <div><dt>Når</dt><dd>Lørdag 13. mars, kl. 11 til 15</dd></div>
+      <div><dt>Hvor</dt><dd>Hagen på Hundvåg, Stavanger</dd></div>
+      <div><dt>Holdes av</dt><dd>Marte</dd></div>
+    </dl>
+    <dl class="sum">
+      <div><dt>2 plasser à 650 kr</dt><dd>1 300 kr</dd></div>
+    </dl>
+    <dl class="sum" id="betale">
+      <div class="alt"><dt>Å betale</dt><dd>1 300 kr</dd></div>
+    </dl>
+    <span class="mva">Ingen frakt. Adressen står i kvitteringen.</span>
+    <div class="selger">
+      <div class="hvem"><span class="portrett"><img src="../assets/folk/marte.jpg" alt="" style="--fokus:47% 32%;--zoom:1.7"></span><span><b>Blomster i Byen</b>Selger</span></div>
+      <dl>
+        <div><dt>Foretak</dt><dd>Løge Consulting</dd></div>
+        <div><dt>Sted</dt><dd>Stavanger</dd></div>
+      </dl>
+      <p class="plattform">Selgeren er næringsdrivende. Blomsterkollektivet er markedsplassen og tar imot påmeldingen for bonden.</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="bunn">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <a href="mailto:hei@blomsterkollektivet.no">hei@blomsterkollektivet.no</a>
+</footer>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # Del 7: Stripe Connect i kassen (bare testmodus) – plan
 
+**Erstattet 2026-12-23 av [betaling-i-kassen.md](betaling-i-kassen.md).** Det som ble bygget, er annerledes enn planen her: betalingen lages på bondens konto («direct charges», med Accounts v2), ikke hos plattformen med `on_behalf_of`. Da trekkes refusjoner og tvister fra bondens saldo og ikke fra vår, Stripe tar det nøyaktige gebyret fra bonden i stedet for at vi anslår det og krever det inn, mva på gebyret faller på bonden og ikke på Løge Consulting, som ikke er mva-registrert, og det koster oss ingenting per konto eller utbetaling. Det passer med regelen om at vi aldri legger ut. Det er én webhook-hemmelighet, ikke to, og butikken har ingen Stripe-nøkler i miljøet: backend gir den publiserbare nøkkelen til kassen. Resten av dokumentet står som historie.
+
 Skrevet 2026-12-23 fra worktreen `Betaling`. Ingenting er bygget eller prøvd mot Stripe. `SB` = `node_modules/.pnpm/@medusajs+payment-stripe@2.25.0_*/node_modules/@medusajs/payment-stripe/dist/core/stripe-base.js`, `CF` = `node_modules/.pnpm/@medusajs+core-flows@2.25.0_*/node_modules/@medusajs/core-flows/dist`.
 
 **Mål:** kunden betaler et brett eller et tillegg med kort i Stripe testmodus, pengene havner på hovedbondens Stripe-saldo med andelen trukket, og de betales ut når bestillingen er merket sendt.

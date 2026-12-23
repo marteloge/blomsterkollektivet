@@ -13,7 +13,7 @@ Tillegg 2026-12-21: kassen, ordren, kvitteringen og bestillingene er bygget, med
 | Repo | Monorepo med pnpm og Turborepo: `apps/backend` og `apps/storefront` |
 | Lokalt | Node 22.24 (`.nvmrc`), Postgres i Docker på port 54330 (`docker-compose.yml`) |
 | Søk | Medusas søkemodul med Postgres. Ingen egen søketjeneste |
-| Betaling | Ikke valgt (Vipps, Stripe Connect eller Dintero, se [betaling.md](betaling.md)). Kassen er laget slik at betalingen kan byttes ut. I dag finnes bare Medusas testbetaling, og den virker bare med `BETALING_MANUELL=1` |
+| Betaling | Kort med Stripe Connect, bygget 2026-12-23: betalingen lages på bondens konto ([betaling-i-kassen.md](betaling-i-kassen.md)). Virker i testmodus. Medusas testbetaling finnes for lokal prøving, og virker bare med `BETALING_MANUELL=1` |
 | Innlogging | E-post med passord er bygget. Google er bygget, men ikke prøvd, og slås på med nøkler. Passkey og Vipps må skrives selv |
 | Drift | Ikke valgt |
 
@@ -222,7 +222,7 @@ Regler som er bygget inn:
 
 Ikke løst, og må løses før noen andre slipper inn:
 
-- **Ingen e-post sendes.** Det er ikke valgt noen tjeneste. Lokalt skrives lenken for nytt passord i loggen til serveren. I drift vil «glemt passord» ikke virke før en tjeneste er koblet på.
+- **E-post sendes med Resend** (`src/modules/epost-resend`, e-postene i `src/lib/epost/`) når `RESEND_API_KEY` og `EPOST_FRA` er satt, også lenken for nytt passord (`src/subscribers/glemt-passord.ts`). Uten dem skrives e-postene i loggen lokalt. Se «E-post» lenger ned.
 - **E-postadresser bekreftes ikke.** Hvem som helst kan lage konto med en adresse de ikke eier. Medusa har bekreftelse innebygd (`authVerificationsPerActor`), men den trenger e-post.
 - **Ingen sperre mot gjentatte innloggingsforsøk.** Medusa har ingen, så den må legges foran (i driftsmiljøet eller som mellomvare).
 - **Ingen e-post til den som søker** når søknaden er behandlet. Hun ser svaret på «Min side».
