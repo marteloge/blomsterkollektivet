@@ -644,3 +644,7 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Ikke sett på domenet:** planflaten og to bønder, for `bk-1` har ingen bønder og ingen dropp. De er bevist lokalt.
   - Mens Medusa startet på nytt, feilet helsesjekken av forsiden tre ganger på rad (kl. 10.55.48 til 10.56.08 UTC i loggen til butikken). Det er kjent: `/` og `/dropp` tåler ikke at `/store/dropp` er nede.
 - **Underveis:** Docker Desktop hang seg på Martes maskin og tok med seg de lokale databasene. Startet på nytt, ingenting tapt.
+- **Marte:** «Kan vi sette opp stripe?» og «kunne du selv koblet deg opp med omp relay og fikset alt?»
+  - **Gjort i Chrome-en hennes, bare i sandboxen:** egen konto «Blomsterkollektivet» (Marte laget den, adskilt fra Pierstop), forretningsmodellen i Connect satt til «You collect payments and pay recipients» (betalingen lages hos oss, bonden får utbetalt, oppsett B i [betalingslosning.md](betalingslosning.md)), og merkefargen #5E1A2B (burgunder) for kassen og påkoblingen av bøndene.
+  - **Testnøklene** ligger i nøkkelringen som `stripe-test-secret-key` og `stripe-test-publishable-key`, kopiert via utklippstavla og aldri vist. Sjekket mot API-et: kontoen `acct_1UnUkbIwzBPzcvt8`, Norge, NOK, og Connect svarer.
+  - **Ikke gjort:** ikon og logo (Blomsterkollektivet har ingen; favicon i butikken er Next sin trekant), bekreftelsen av foretaket og alt i ekte modus. Det er Martes.
