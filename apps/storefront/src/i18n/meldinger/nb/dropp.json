@@ -146,7 +146,6 @@
     "ugyldig": "Ugyldig forespørsel"
   },
   "planlegg": {
-    "inngang": "Droppet er ikke åpnet ennå, men du kan planlegge brettet nå. Lagre det, så får du det på e-post når {dropp} åpner, klart til å bestille.",
     "epost": "E-postadressen din",
     "lagre": "Lagre brettet",
     "lagreEndringer": "Lagre endringene",
@@ -214,6 +213,43 @@
       "alt": "Grønn plugg omgitt av små tegnede blomster",
       "tittel": "Blomstrer tidligere",
       "tekst": "Planten har flere ukers forsprang på frø som sås ute."
+    }
+  },
+  "planflate": {
+    "apner": "Åpner snart",
+    "apnerTekst": "Planlegg brettet ditt nå. Du bestiller og betaler når droppet åpner.",
+    "sorter": "Sortene i {dropp}",
+    "leggTil": "Legg {antall, plural, one {# plugg} other {# plugger}} av {navn} i brettet",
+    "leggTilPakke": "Legg pakken {navn} i brettet, {antall, plural, one {# plugg} other {# plugger}}",
+    "brett": "Brettet ditt i {dropp}",
+    "tomt": "Trykk på en sort, så havner {antall, plural, one {én plugg} other {# plugger}} i brettet.",
+    "linje": "{antall, plural, one {# plugg} other {# plugger}} i brettet.",
+    "taUt": "Ta ut {antall, plural, one {# plugg} other {# plugger}} av {navn}",
+    "taUtPakke": "Ta ut pakken {navn}",
+    "tom": "Tøm brettet",
+    "klart": {
+      "tittel": "Når droppet åpner, er brettet klart",
+      "tekst": "Du får én e-post når {dropp} åpner, med brettet du lagret. Ett trykk henter det fram, og så bestiller og betaler du.",
+      "lagreTittel": "Lagre brettet",
+      "lagreTekst": "Du kan endre det helt til droppet åpner.",
+      "epostTittel": "Få e-post når det åpner",
+      "epostTekst": "Brettet står i e-posten.",
+      "bestillTittel": "Hent brettet og bestill",
+      "bestillTekst": "Du betaler når du bestiller. Bonden sender pluggene når det er tid for å plante.",
+      "kort": "E-posten du får når droppet åpner",
+      "emneEtikett": "Emne",
+      "eksempel": "Eksempel"
+    },
+    "epost": {
+      "emne": "{dropp} har åpnet, brettet ditt venter",
+      "tekst": "Du lagret et brett i {dropp} fra {merke}. Nå kan du bestille det: trykk på knappen, så ligger brettet klart.",
+      "frist": "Bestill innen {dato}.",
+      "lageret": "Er noe blitt utsolgt siden du lagret, ser du det når du åpner brettet.",
+      "lenke": "Hent brettet og bestill",
+      "fordi": "Du får denne e-posten fordi du lagret et brett i {dropp} og ba om beskjed når det åpner. Det er den eneste e-posten du får om brettet.",
+      "slett": "Slett brettet",
+      "plugger": "{antall, plural, one {# plugg} other {# plugger}}",
+      "pakker": "{antall, plural, one {# pakke} other {# pakker}}"
     }
   }
 }

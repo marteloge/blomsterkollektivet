@@ -146,7 +146,6 @@
     "ugyldig": "Ogiltig förfrågan"
   },
   "planlegg": {
-    "inngang": "Dropen har inte öppnat än, men du kan planera ditt brätte nu. Spara det, så får du det på mejl när {dropp} öppnar, klart att beställa.",
     "epost": "Din e-postadress",
     "lagre": "Spara brättet",
     "lagreEndringer": "Spara ändringarna",
@@ -214,6 +213,43 @@
       "alt": "Grön plugg omgiven av små tecknade blommor",
       "tittel": "Blommar tidigare",
       "tekst": "Plantan har flera veckors försprång jämfört med frö som sås ute."
+    }
+  },
+  "planflate": {
+    "apner": "Öppnar snart",
+    "apnerTekst": "Planera ditt brätte nu. Du beställer och betalar när dropen öppnar.",
+    "sorter": "Sorterna i {dropp}",
+    "leggTil": "Lägg {antall, plural, one {# plugg} other {# pluggar}} av {navn} i brättet",
+    "leggTilPakke": "Lägg paketet {navn} i brättet, {antall, plural, one {# plugg} other {# pluggar}}",
+    "brett": "Ditt brätte i {dropp}",
+    "tomt": "Tryck på en sort, så hamnar {antall, plural, one {en plugg} other {# pluggar}} i brättet.",
+    "linje": "{antall, plural, one {# plugg} other {# pluggar}} i brättet.",
+    "taUt": "Ta ut {antall, plural, one {# plugg} other {# pluggar}} av {navn}",
+    "taUtPakke": "Ta ut paketet {navn}",
+    "tom": "Töm brättet",
+    "klart": {
+      "tittel": "När dropen öppnar är brättet klart",
+      "tekst": "Du får ett mejl när {dropp} öppnar, med brättet du sparade. Ett tryck hämtar fram det, och sedan beställer och betalar du.",
+      "lagreTittel": "Spara brättet",
+      "lagreTekst": "Du kan ändra det ända tills dropen öppnar.",
+      "epostTittel": "Få mejl när den öppnar",
+      "epostTekst": "Brättet finns i mejlet.",
+      "bestillTittel": "Hämta brättet och beställ",
+      "bestillTekst": "Du betalar när du beställer. Odlaren skickar pluggarna när det är dags att plantera.",
+      "kort": "Mejlet du får när dropen öppnar",
+      "emneEtikett": "Ämne",
+      "eksempel": "Exempel"
+    },
+    "epost": {
+      "emne": "{dropp} har öppnat, ditt brätte väntar",
+      "tekst": "Du sparade ett brätte i {dropp} från {merke}. Nu kan du beställa det: tryck på knappen, så ligger brättet klart.",
+      "frist": "Beställ senast {dato}.",
+      "lageret": "Har något sålt slut sedan du sparade, ser du det när du öppnar brättet.",
+      "lenke": "Hämta brättet och beställ",
+      "fordi": "Du får det här mejlet eftersom du sparade ett brätte i {dropp} och bad om besked när den öppnar. Det är det enda mejlet du får om brättet.",
+      "slett": "Radera brättet",
+      "plugger": "{antall, plural, one {# plugg} other {# pluggar}}",
+      "pakker": "{antall, plural, one {# paket} other {# paket}}"
     }
   }
 }

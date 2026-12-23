@@ -1,0 +1,114 @@
+/* PLANFLATEN (modules/bk/dropp/planflate.tsx): droppsiden før droppet åpner. Hentet fra skissen
+   design/runde13/anbefalt/stil.css 2026-12-23. Sortene som fliser til venstre og brettet fast til høyre. Et trykk på en
+   flis legger én enhet i brettet, og tallet i hjørnet sier hvor mange plugger av sorten som står der.
+   Alt står under .planflate, .planklart og .planflate-flyr, for stilarkene blir liggende når man går videre i butikken. */
+.planflate { margin-top: 40px; }
+.planflate .pf-apner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 16px; line-height: 1.45; color: var(--dus); }
+.planflate .pf-status { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px 5px 9px; border-radius: 999px; background: var(--kort); color: var(--blekk); font: 700 13px/1.2 var(--sans); white-space: nowrap; }
+/* Ringen er halvt fylt: droppet kommer, men er ikke åpent. */
+.planflate .pf-status::before { content: ""; flex: none; width: 9px; height: 9px; border: 1.5px solid var(--blekk); border-radius: 50%; background: linear-gradient(90deg, var(--blekk) 50%, transparent 50%); }
+.planflate .pf-flate { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 36px; align-items: start; margin-top: 28px; }
+.planflate .pf-om { margin-bottom: 14px; font-size: 15px; color: var(--dus); }
+
+/* Sortene. Flisen løfter seg når man holder over, og hodet vrir seg. */
+.planflate .pf-sorter { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.planflate .pf-sorter li { display: grid; }
+.planflate :is(.pf-sort, .pf-pakke) { position: relative; width: 100%; height: 100%; border: 0; border-radius: 24px; background: var(--kort); color: var(--blekk); font: inherit; cursor: pointer; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 16px 30px -22px color-mix(in srgb, var(--skygge) 50%, transparent); transition: translate .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; }
+.planflate :is(.pf-sort, .pf-pakke):hover { translate: 0 -4px; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 14%, transparent), 0 24px 34px -22px color-mix(in srgb, var(--skygge) 70%, transparent); }
+.planflate :is(.pf-sort, .pf-pakke):focus-visible { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.planflate .pf-sort { display: grid; justify-items: center; align-content: start; padding: 16px 10px; text-align: center; }
+.planflate .pf-sort > img, .planflate .pf-sort > .pf-utenbilde { width: 70%; aspect-ratio: 1; object-fit: contain; transition: scale .3s cubic-bezier(.2, .8, .2, 1.4), rotate .3s; }
+.planflate .pf-sort:hover > img, .planflate .pf-sort:focus-visible > img { scale: 1.14; rotate: -8deg; }
+.planflate .pf-sort:active > img { scale: .94; }
+.planflate .pf-sort b { margin-top: 10px; font-size: 15px; line-height: 1.25; }
+.planflate .pf-sort > span:not(.pf-utenbilde) { margin-top: 2px; font-size: 13px; line-height: 1.3; color: var(--dus); }
+/* Uten bilde: en rund flate i bunnfargen med forbokstaven. */
+.planflate .pf-utenbilde { display: grid; place-items: center; border-radius: 50%; background: var(--flate); color: var(--tittelfarge); font: 400 clamp(22px, 3vw, 36px)/1 var(--serif); }
+.planflate .pf-tall { position: absolute; right: 10px; top: 10px; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 999px; background: var(--bunn); font-size: 16px; font-style: normal; font-weight: 700; line-height: 27px; text-align: center; transition: background .2s, color .2s; }
+.planflate .pf-tall.har { background: var(--knapp); color: var(--bunn); font-size: 14px; }
+
+/* Pakkene: en lav rad under sortene, med en liten klynge hoder, navnet og antall plugger. */
+.planflate .pf-pakketittel { margin-top: 28px; font: 700 16px/1.3 var(--sans); color: var(--blekk); }
+.planflate .pf-pakker { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+.planflate .pf-pakker li { display: grid; }
+.planflate .pf-pakke { display: flex; align-items: center; gap: 14px; padding: 12px 50px 12px 14px; text-align: left; }
+.planflate .pf-klynge { flex: none; display: flex; }
+.planflate .pf-klynge > * { width: 40px; height: 40px; margin-right: -12px; object-fit: contain; font-size: 18px; }
+.planflate .pf-klynge > :nth-child(odd) { rotate: -8deg; }
+.planflate .pf-klynge > :nth-child(even) { rotate: 9deg; translate: 0 -3px; }
+.planflate .pf-pakke > span:not(.pf-klynge) { display: grid; padding-left: 12px; font-size: 13px; line-height: 1.3; color: var(--dus); }
+.planflate .pf-pakke b { font-size: 15px; line-height: 1.25; color: var(--blekk); }
+.planflate .pf-pakke .pf-tall { top: 50%; translate: 0 -50%; }
+
+/* Brettet står fast ved siden av sortene. Seks plasser i bredden, to rader fra start og en ny rad når det trengs.
+   En fylt plass er en knapp som tar ut pluggen. Tomme plasser er stiplede hull. */
+.planflate .pf-panel { position: sticky; top: 20px; padding: 22px 22px 20px; border-radius: 28px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -24px color-mix(in srgb, var(--skygge) 36%, transparent); }
+.planflate .pf-panel h2 { font-size: 30px; line-height: 1.05; color: var(--blekk); }
+.planflate .pf-brett { display: grid; grid-template-columns: repeat(var(--rad, 6), minmax(0, 1fr)); gap: 8px 6px; margin-top: 14px; padding: 12px; border-radius: 20px; background: var(--bunn); }
+.planflate .pf-plass { display: block; aspect-ratio: 1; padding: 0; border: 1.5px dashed color-mix(in srgb, var(--blekk) 24%, transparent); border-radius: 50%; background: none; }
+.planflate button.pf-plass { position: relative; border-color: transparent; cursor: pointer; }
+.planflate button.pf-plass > * { width: 100%; height: 100%; object-fit: contain; scale: 1.24; }
+.planflate button.pf-plass .pf-utenbilde { scale: 1; font-size: 15px; }
+.planflate button.pf-plass::after { content: "−"; position: absolute; right: -5px; top: -7px; width: 20px; height: 20px; border-radius: 50%; background: var(--kort); box-shadow: 0 1px 4px color-mix(in srgb, var(--skygge) 50%, transparent); font-size: 15px; font-weight: 700; line-height: 19px; color: var(--blekk); opacity: 0; transition: opacity .15s; }
+.planflate button.pf-plass:hover::after, .planflate button.pf-plass:focus-visible::after { opacity: 1; }
+.planflate button.pf-plass:focus-visible { outline: 2px solid var(--blekk); outline-offset: 2px; }
+.planflate button.pf-plass.ny > * { animation: pf-sett .5s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+@keyframes pf-sett { from { scale: .3; opacity: 0; } }
+.planflate .pf-linje { min-height: 1.4em; margin-top: 10px; font-size: 14.5px; line-height: 1.4; }
+.planflate .planlegg .smatt { text-align: left; }
+/* Hodet som flyr fra flisen til brettet. Legges rett i <body>. */
+.planflate-flyr { position: fixed; z-index: 40; margin: 0; object-fit: contain; pointer-events: none; }
+
+/* NÅR DROPPET ÅPNER (modules/bk/dropp/planklart.tsx): tre steg til venstre, og e-posten hun får til høyre. */
+.planklart { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 90px); align-items: center; margin-top: clamp(76px, 6.4vw, 92px); }
+.planklart h2 { font-size: clamp(36px, 3.8vw, 54px); text-wrap: balance; }
+.planklart .pk-tekst > p { margin-top: 16px; font-size: 18px; color: var(--dus); }
+.planklart .pk-steg { counter-reset: pk-steg; display: grid; gap: 12px; margin-top: 26px; }
+.planklart .pk-steg li { counter-increment: pk-steg; display: grid; grid-template-columns: 34px 1fr; padding: 14px 0 0; border-top: 1px solid var(--linje); font-size: 16px; color: var(--dus); }
+.planklart .pk-steg li::before { content: counter(pk-steg) "."; grid-row: span 2; font: 400 22px/1.1 var(--serif); color: var(--blekk); }
+.planklart .pk-steg b { display: block; color: var(--blekk); font-size: 17px; }
+/* E-posten, som den ekte (apps/backend/src/lib/epost/planlagt-brett.ts): overlinjen, emnet som overskrift, teksten,
+   linjene, knappen og nederst hvorfor hun får den og lenken som sletter brettet. */
+.planklart .pk-epost { border-radius: 22px; background: var(--kort); overflow: hidden; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -24px color-mix(in srgb, var(--skygge) 36%, transparent); }
+.planklart .pk-hode { padding: 12px 22px; border-bottom: 1px solid var(--linje); font-size: 13.5px; line-height: 1.5; }
+.planklart .pk-hode div { display: flex; gap: 12px; }
+.planklart .pk-hode dt { flex: none; color: var(--dus); }
+.planklart .pk-kropp { padding: 18px 22px 22px; }
+.planklart .pk-logo { font: 600 14px/1 var(--sans); color: var(--tittelfarge); }
+.planklart .pk-overlinje { margin-top: 16px; font-size: 14px; line-height: 1.5; color: var(--dus); }
+.planklart .pk-kropp h3 { margin-top: 6px; font-size: 28px; line-height: 1.2; text-wrap: balance; }
+.planklart .pk-kropp > p:not(.pk-logo, .pk-overlinje, .pk-eksempel) { margin-top: 10px; font-size: 15.5px; line-height: 1.55; }
+.planklart .pk-kropp > p.pk-dus { font-size: 14px; color: var(--dus); }
+.planklart .pk-eksempel { display: inline-block; margin-top: 14px; padding: 3px 10px 4px; border-radius: 999px; background: var(--bunn); font-size: 13px; font-weight: 700; }
+.planklart .pk-linjer { margin-top: 12px; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.planklart .pk-linjer td { padding: 4px 16px 4px 0; vertical-align: top; }
+.planklart .pk-linjer td + td { padding-right: 0; color: var(--dus); white-space: nowrap; }
+.planklart .pk-knapp { display: inline-block; margin-top: 18px; padding: 11px 22px; border-radius: 999px; background: var(--knapp); color: var(--bunn); font-size: 15px; font-weight: 600; }
+.planklart .pk-fot { padding: 12px 22px 15px; border-top: 1px solid var(--linje); font-size: 12.5px; line-height: 1.5; color: var(--dus); }
+.planklart .pk-fot p + p { margin-top: 6px; }
+
+@media (max-width: 1100px) {
+  .planflate .pf-flate { grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; }
+}
+/* Mobil: sortene to i bredden, og brettet står fast nederst på skjermen, lavt, med åtte plasser i bredden.
+   Har brettet mange rader, ruller det inni seg, så det ikke dekker sortene. */
+@media (max-width: 900px) {
+  .planflate { margin-top: 28px; }
+  .planflate .pf-flate { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 20px; }
+  .planflate .pf-sorter { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .planflate .pf-pakker { grid-template-columns: minmax(0, 1fr); }
+  /* Overskriften og linjen med antallet står på samme rad, så brettet tar mindre av skjermen. */
+  .planflate .pf-panel { top: auto; bottom: 8px; z-index: 10; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 12px; margin: 0 -8px; padding: 14px 14px 12px; border-radius: 24px; box-shadow: 0 -1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 -18px 40px -18px color-mix(in srgb, var(--skygge) 70%, transparent); }
+  .planflate .pf-panel > :not(h2, .pf-linje) { grid-column: 1 / -1; }
+  .planflate .pf-panel h2 { font-size: 22px; }
+  .planflate .pf-brett { gap: 4px; max-height: 96px; margin-top: 8px; padding: 8px; border-radius: 16px; overflow-y: auto; }
+  .planflate .pf-linje { grid-area: 1 / 2; margin: 0; font-size: 13.5px; text-align: right; }
+  .planflate .planlegg-knapper { margin-top: 8px; }
+  .planflate .planlegg .smatt { margin-top: 8px; font-size: 12.5px; }
+  .planflate .planlegg-lagret { padding: 9px 12px; font-size: 13.5px; }
+  .planklart { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .planflate button.pf-plass.ny > * { animation: none; }
+  .planflate :is(.pf-sort, .pf-pakke), .planflate .pf-sort > img { transition: none; }
+}

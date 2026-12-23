@@ -146,7 +146,6 @@
     "ugyldig": "Invalid request"
   },
   "planlegg": {
-    "inngang": "The drop is not open yet, but you can plan your tray now. Save it and we will e-mail it to you when {dropp} opens, ready to order.",
     "epost": "Your e-mail address",
     "lagre": "Save the tray",
     "lagreEndringer": "Save changes",
@@ -214,6 +213,43 @@
       "alt": "Green plug surrounded by small drawn flowers",
       "tittel": "Flowers sooner",
       "tekst": "The plant is weeks ahead of seeds sown outdoors."
+    }
+  },
+  "planflate": {
+    "apner": "Opening soon",
+    "apnerTekst": "Plan your tray now. You order and pay when the drop opens.",
+    "sorter": "The varieties in {dropp}",
+    "leggTil": "Add {antall, plural, one {# plug} other {# plugs}} of {navn} to the tray",
+    "leggTilPakke": "Add the pack {navn} to the tray, {antall, plural, one {# plug} other {# plugs}}",
+    "brett": "Your tray in {dropp}",
+    "tomt": "Press a variety and {antall, plural, one {one plug goes} other {# plugs go}} into the tray.",
+    "linje": "{antall, plural, one {# plug} other {# plugs}} in the tray.",
+    "taUt": "Take out {antall, plural, one {# plug} other {# plugs}} of {navn}",
+    "taUtPakke": "Take out the pack {navn}",
+    "tom": "Empty the tray",
+    "klart": {
+      "tittel": "When the drop opens, your tray is ready",
+      "tekst": "You get one e-mail when {dropp} opens, with the tray you saved. One press brings it up, and then you order and pay.",
+      "lagreTittel": "Save the tray",
+      "lagreTekst": "You can change it right up until the drop opens.",
+      "epostTittel": "Get an e-mail when it opens",
+      "epostTekst": "The tray is in the e-mail.",
+      "bestillTittel": "Open the tray and order",
+      "bestillTekst": "You pay when you order. The grower sends the plugs when it is time to plant.",
+      "kort": "The e-mail you get when the drop opens",
+      "emneEtikett": "Subject",
+      "eksempel": "Example"
+    },
+    "epost": {
+      "emne": "{dropp} is open, your tray is waiting",
+      "tekst": "You saved a tray in {dropp} from {merke}. Now you can order it: press the button and the tray is ready.",
+      "frist": "Order by {dato}.",
+      "lageret": "If something has sold out since you saved, you will see it when you open the tray.",
+      "lenke": "Open the tray and order",
+      "fordi": "You are getting this e-mail because you saved a tray in {dropp} and asked to hear when it opens. It is the only e-mail you will get about the tray.",
+      "slett": "Delete the tray",
+      "plugger": "{antall, plural, one {# plug} other {# plugs}}",
+      "pakker": "{antall, plural, one {# pack} other {# packs}}"
     }
   }
 }
