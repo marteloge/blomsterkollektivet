@@ -1,0 +1,176 @@
+# Betaling i kassen: Stripe, frister og rabattkode
+
+Bygget 2026-12-23 mens Marte var borte. Valgene er tatt av meg, og der det gjelder penger, er det valgt det forsiktigste. Dette dokumentet sier hvordan det er bygget. Undersøkelsene som ledet hit, står i [betalingslosning.md](betalingslosning.md), [stripe-connect.md](stripe-connect.md) og [betaling.md](betaling.md). Planen i [stripe-del7-plan.md](stripe-del7-plan.md) er erstattet av dette.
+
+**Status:** virker i Stripes testmodus. Ekte betaling venter på Marte, se «Slå på ekte betaling».
+
+## Kort
+
+- **Bonden er selgeren og får betalingen rett på sin egen konto hos Stripe.** Vi er aldri innom pengene.
+- **Stripe tar gebyret sitt fra bonden, og vi tar andelen vår av plantesalget.** Det koster oss ingenting hos Stripe.
+- **Kortet trekkes når kunden bestiller.** Pengene står hos Stripe til pakken er merket sendt, høyst 85 dager.
+- **Refusjoner og tvister trekkes fra bondens saldo,** ikke fra vår. Andelen vår går tilbake i samme forhold.
+- **Et dropp har to frister:** bestillingsfristen, og «Lukker for pakking». Mellom dem er det sluttsalg.
+- **Bonden kan lage én rabattkode per dropp. Den virker bare i sluttsalget.**
+- **Bare kort nå.** Vipps, Klarna, Apple Pay og Google Pay er ikke med.
+
+## Pengene
+
+Et brett til 111 kr med 99 kr frakt, betalt med norsk kort, bonde på Gratis. Målt i Stripes sandbox 2026-12-23:
+
+| | Kroner |
+|---|---|
+| Kunden betaler | 210,00 |
+| Stripe: 2,4 % og 2 kr | −7,04 |
+| Stripe: 25 % mva på gebyret | −1,76 |
+| Andelen vår: 4 % av plantesalget (111 kr) | −4,44 |
+| Bonden får | 196,76 |
+
+- **Andelen** er `andel_dropp` for bondens nivå (`andeler()` i `apps/backend/src/lib/niva.ts`: 4, 3 eller 2 %), av plantesalget etter all rabatt, med mva, uten frakt. Den faste avgiften på 200 kr per dropp på Gratis trekkes ikke her.
+- **Kort utenfor EØS** koster bonden 3,25 % og 2 kr hos Stripe.
+- **Mva på Stripes gebyr** kan bonden trekke fra hvis hun er registrert for merverdiavgift.
+- **Ved refusjon** får kunden pengene, bonden gir dem fra seg, og andelen vår går tilbake i samme forhold. Stripes gebyr kommer ikke tilbake, og bonden bærer det.
+
+## Hvorfor betalingen lages hos bonden, og ikke hos oss
+
+Stripe har to måter. Den første planen valgte betaling hos plattformen på bondens vegne. Jeg valgte betaling rett på bondens konto («direct charges»), etter Stripes egne sider og en prøve i sandboxen.
+
+| | Hos plattformen | Hos bonden (valgt) |
+|---|---|---|
+| Refusjon og tvist | Trekkes fra oss først. Vi må hente det fra bonden | Trekkes fra bondens saldo |
+| Stripes gebyr | Vi betaler, og må anslå det og kreve det inn | Stripe trekker det nøyaktige gebyret fra bonden |
+| Mva på Stripes gebyr | Faller på Løge Consulting, som ikke er mva-registrert | Faller på bonden |
+| Kostnad for oss | Per aktiv konto i måneden, og per utbetaling | Ingen |
+| Holde pengene til pakken er sendt | Ja | Ja |
+| Hvem som står på kundens kontoutskrift | Bonden | Bonden |
+
+Det passer med regelen Marte satte 2026-12-22: vi legger aldri ut. Kildene: [charges](https://docs.stripe.com/connect/charges), [integration-recommendations](https://docs.stripe.com/connect/integration-recommendations), [connected-account-configuration](https://docs.stripe.com/connect/accounts-v2/connected-account-configuration), [manual-payouts](https://docs.stripe.com/connect/manual-payouts).
+
+## Slik går et kjøp
+
+```mermaid
+sequenceDiagram
+  participant K as Kunden
+  participant B as Butikken og backend
+  participant S as Stripe (bondens konto)
+  K->>B: Trykker «Bestill og betal»
+  B->>B: Kontrollerer brettet, regner andelen
+  B->>S: Lager betalingen (reserveres, trekkes ikke)
+  K->>S: Bekrefter kortet, og bankens kontroll hvis banken krever det
+  S-->>B: Kortet er reservert (også som hendelse, hvis fanen lukkes)
+  B->>B: Lager ordren under låsene (lager, frist, rabatt, én bestilling per dropp)
+  B->>S: Trekker beløpet
+  B-->>K: Kvittering
+```
+
+- **Kortfeltet vises med en gang.** Betalingen hos Stripe lages først når kunden trykker, med summen hun så. Er summen endret, lages ingenting, og kassen viser den nye.
+- **Serveren bestemmer kontoen, beløpet og andelen.** Medusas egne ruter for betalingsøkter er sperret for denne leverandøren, og den siste kontrollen før ordren lages, sjekker betalingen hos Stripe mot en ny utregning.
+- **Stopper bestillingen** (utsolgt i siste sekund, droppet stengte, feil rabatt), kanselleres reservasjonen, og ingenting er trukket.
+- **Lukker kunden fanen etter bankens kontroll,** fullfører hendelsen fra Stripe bestillingen (`POST /hooks/stripe`).
+- **Feiler trekket etter at ordren er laget,** står ordren. En jobb prøver igjen hver time, og varsler Marte etter et døgn. En reservasjon varer i sju dager.
+- **Et tillegg til en bestilling** går gjennom samme løp, som en egen betaling uten ny frakt.
+
+## Bonden kobler til og får utbetalt
+
+- **Koble til** på `/admin/utbetaling`. Vi lager kontoen hos Stripe (Accounts v2, med Stripes enkle oversikt, der Stripe tar gebyret og bærer tapsansvaret), setter utbetalingen til manuell, og sender henne til Stripes skjema. Hun trenger foretaket, kontonummeret og legitimasjon. Navnet hennes settes som tekst på kundens kontoutskrift.
+- **Kassen tar ikke imot betaling** før Stripe har godkjent kontoen (`betaling_klar` på bonden).
+- **Utbetaling:** når en bestilling er merket sendt, betales det bonden sitter igjen med for den, ut til bankkontoen hennes. Tallene hentes fra Stripe. Én utbetaling per bonde per kjøring, aldri mer enn det som er tilgjengelig, og en daglig jobb tar det som ikke gikk. Pengene fra et kortkjøp er ikke tilgjengelige før etter noen dager.
+- **Etter 85 dager** betales pengene ut selv om pakken ikke er sendt, fordi Stripe ikke kan holde dem lenger enn 90 dager. Marte får varsel.
+- **Et krasj midt i en utbetaling** gir aldri to utbetalinger: ordrene merkes med en nøkkel før utbetalingen lages, og samme nøkkel sendes til Stripe.
+- **Refusjon** gjøres av Marte i Medusa-admin. Den går rett til Stripe, også etter at pengene er utbetalt. Har bonden ikke nok på saldoen, venter refusjonen hos Stripe, og feiler den, får Marte varsel. Kunden kan ikke avbestille selv ennå.
+
+## Frister
+
+| Felt | Navn | Betyr |
+|---|---|---|
+| `frist_at` | Bestillingsfrist | Fram til den er avbestilling gratis. Etter den er bestillinger bindende |
+| `stenger_at` | Lukker for pakking | Siste tidspunkt det går an å bestille. Valgfri. Tom betyr at droppet stenger på bestillingsfristen |
+
+- Mellom de to er droppet i **sluttsalg**: det som er igjen selges, og bestillingen er bindende med en gang.
+- Ingen ny status. Regelen står ett sted: `kanBestilles` og `fase` i `apps/backend/src/lib/fase.ts`.
+- Bestillingsfristen kan bare flyttes senere. «Lukker for pakking» kan flyttes begge veier, men aldri før fristen.
+- Bonden kan fortsatt stenge selv med knappen.
+
+## Rabattkoden
+
+Mål: bonden blir kvitt rester, uten at noen kan avbestille og kjøpe det samme billigere.
+
+- **Koden virker bare i sluttsalget.** Da kan ingen avbestille, så hullet er tettet uten særregler.
+- Én aktiv kode per dropp, 5 til 70 %. En kode kan ikke endres, bare stoppes og erstattes.
+- Bonden velger om den gjelder **alle**, eller **bare dem som alt har bestilt** (da som tillegg til bestillingen, uten ny frakt, og bestillingen må være lagt inn før koden ble laget).
+- **Rabatten er på pluggene** som er med i mengderabatten. Ferdige pakker og frakt er ikke med.
+- **Mengderabatten kommer i tillegg.** Medusa ganger prosentene: 300 kr med 10 % mengderabatt og 20 % kode blir 216 kr. Bondens kort viser det kunden ender på.
+- **Rabatten ligger i Medusa,** som en kampanje ved siden av rabattrinnets. Stripe får sluttbeløpet. Stripes egne kuponger gjelder Stripes kasse og abonnementer, og brukes ikke.
+- Koden kontrolleres hver gang brettet regnes ut, og til slutt før ordren lages. Stopper bonden koden, mister brettene den.
+
+## Drift
+
+- **Miljø, bare i backend:** `STRIPE_API_KEY`, `STRIPE_PUBLISHABLE_KEY` og `STRIPE_WEBHOOK_SECRET`. Uten den første er Stripe av. Butikken har ingen Stripe-nøkler: backend gir den publiserbare nøkkelen til kassen.
+- **Webhook hos Stripe:** ett endepunkt for hendelser fra tilkoblede kontoer («Connect»), til `https://api.blomsterkollektivet.no/hooks/stripe`, med hendelsene `payment_intent.amount_capturable_updated`, `payment_intent.payment_failed`, `account.updated`, `payout.failed`, `payout.canceled`, `charge.dispute.created` og `refund.failed`. Feiler behandlingen av en annen grunn enn reglene i droppet, svarer vi 500, og Stripe sender hendelsen på nytt.
+- **Jobber:** `trekk-kortbetalinger` går hver time. Den trekker det som er reservert, reparerer kjøp som stoppet midt i (ordre uten lenke til droppet eller uten betaling), kansellerer reservasjoner som er eldre enn en time og aldri ble en ordre, og varsler Marte om det den ikke klarer. `utbetal-alle` går hver morgen og betaler ut for sendte bestillinger.
+- **Grenser mot misbruk:** `/betaling` tar 30 forsøk i timen per avsender og 15 per brett, `/kasse` 60 og 30, og `/rabattkode` 20 og 10. Etter fem avviste kort på samme betaling kanselleres den. Tellerne ligger i minnet og nullstilles når backend starter på nytt.
+- **Testmodus:** nøkler som begynner med `sk_test_` og `pk_test_`. Kassen, kvitteringen, e-postene og `/admin/utbetaling` sier «Testbetaling. Ingen penger trekkes.» Ekte kort blir avvist.
+- **Lokalt:** `stripe listen --all-snapshot --forward-connect-to localhost:9000/hooks/stripe` gir hemmeligheten og sender hendelsene.
+- **Den manuelle betalingen** (`BETALING_MANUELL=1`) er bare for lokal prøving uten Stripe, aldri i drift.
+
+## Slå på ekte betaling
+
+Dette kan bare Marte gjøre:
+
+1. Bekreft foretaket (Løge Consulting AS) i Stripe-kontoen «Blomsterkollektivet», og slå på Connect i ekte modus.
+2. Lag de ekte nøklene, og et webhook-endepunkt for Connect som over.
+3. Legg de tre verdiene i `.env` på tjeneren, og legg ut på nytt.
+4. Hver bonde kobler til på nytt i ekte modus. Kontoene fra testmodus følger ikke med.
+
+Før det bør en jurist eller regnskapsfører lese kjøpsvilkårene og kvitteringen (se [vilkar.md](vilkar.md) og [epost.md](epost.md)).
+
+## Gjennomgangen før dette ble lagt ut
+
+To agenter som ikke hadde bygget noe, leste hele endringen 2026-12-23: én etter feil med penger, én etter sikkerhetshull. Ingen av dem fant en vei der kunden styrer kontoen, beløpet eller andelen. Dette fant de, og alt er rettet og prøvd på nytt:
+
+| Funn | Rettet slik |
+|---|---|
+| Kunden kunne skrive opplysninger på brettet gjennom en av Medusas egne ruter, og de fulgte med til ordren. En ordre kunne slik merkes som alt utbetalt, eller få feil frist og selger på kvitteringen | Ruten nekter å skrive på et brett, og ordren arver bare en fast liste med felt. Selger, fase, frist og nøkkelen til kvitteringen settes alltid av serveren |
+| Utbetalingen kunne gå ut to ganger hvis én kjøring varte lenger enn låsen | En kjøring tar høyst 100 ordre, merker dem før tallene leses hos Stripe, og fjerner bare sin egen merking |
+| Et kjøp som stoppet etter at ordren var laget, ble aldri reparert | Hendelsen fra Stripe og jobben hver time fullfører det: lenker ordren til droppet, godkjenner og trekker |
+| Hendelsen fra Stripe svarte «ok» også når fullføringen feilet, så Stripe ikke prøvde igjen | Bare brudd på reglene i droppet gir «ok». Alt annet gir 500. En feil mot Stripe blir ikke lenger tolket som «betalingen stemmer ikke» |
+| En ordre med tvist ble aldri betalt ut, heller ikke etter at tvisten var vunnet | Holdes mens tvisten er åpen, betales ut når den er vunnet, og aldri når den er tapt |
+| En stoppet rabattkode ga gammel sum og samme feil om igjen i kassen | Kassen retter kodene når den leses og før betalingen startes. Kunden får «Summen er endret» med ny sum |
+| Rapporten til bøndene regnet andelen med dagens nivå, ikke det Stripe faktisk tok | Rapporten bruker andelen som fulgte hver betaling, minus det som gikk tilbake ved refusjon |
+| Endringer i brettet tok ikke låsen kassen holder | De tar samme lås, og et kjøpt brett kan ikke endres |
+| Kundens e-post ble sendt til bondens konto hos Stripe, mens personvernteksten lover at bonden ikke får den | E-posten sendes ikke lenger. Stripe får navn og adresse, som bonden uansett får på pakkelisten |
+| Vilkårene sa at betalingsløsning ikke var valgt | Kjøpsvilkårene, personvernerklæringen og vilkårene for bønder sier det som er bygget ([vilkar.md](vilkar.md)) |
+| Ingen grense på forsøk i betalingen og på rabattkoden | Grensene under «Drift» |
+| Bondens konto kunne bli klar for betaling før manuell utbetaling var bekreftet | Kontoen er først klar når Stripe bekrefter at utbetalingen er manuell |
+
+Ikke prøvd mot Stripe, bare i enhetstester: tvist, en utbetalingskjøring som varer lenger enn fem minutter, og at en reservasjon blir stående når Stripe ikke svarer.
+
+## Ikke bygget
+
+- Avbestillingsknapp for kunden, og bondens egen refusjonsknapp.
+- Betaling for kurs, selvplukk og hendelser. Retningen står i [kassedesign.md](kassedesign.md).
+- Vipps, Klarna, Apple Pay og Google Pay.
+- Utbetaling i to trinn (en del med en gang til innkjøp).
+- Medbondens del rett fra Stripe. Hovedbonden får alt, og de gjør opp seg imellom ([forste-dropp-betaling.md](forste-dropp-betaling.md)).
+- Den faste avgiften på 200 kr per dropp på Gratis, og abonnementet trukket fra salget.
+- Faktura og e-faktura.
+
+## Prøvd
+
+Lokalt mot Stripes sandbox 2026-12-23. Det som står her, er sett av hovedagenten selv i nettleser eller hos Stripe. Det byggerne har prøvd i tillegg, står i loggen ([README.md](README.md)).
+
+| Prøvd | Sett |
+|---|---|
+| Kjøp med norsk testkort | Kvittering «Betalt med Visa som slutter på 0007». Hos Stripe: 506,50 kr trukket på bondens konto, andel 17,10 kr, bare kort tillatt |
+| Brettet endret etter et første forsøk | Den gamle betalingen ble kansellert hos Stripe, og en ny laget med riktig sum |
+| Avvist kort | «Kortet ble avvist, og ingenting er trukket.» Ingen ordre |
+| Bankens kontroll (3D Secure) | Hele veien til kvitteringen, som et tillegg til bestillingen |
+| Fanen lukket rett etter bankens kontroll | Ordren laget av hendelsen fra Stripe, og beløpet trukket |
+| Kjøp på svensk på 390 px | Kortfeltet og kvitteringen på svensk, ingen vannrett rulling |
+| Kjøp i sluttsalget med rabattkode (etter rettingene) | Bonden laget koden i kortet sitt. Kunden fikk den fra lenken, 9 plugger: 675 kr, 5 % mengderabatt og 15 % kode, 624,06 kr med frakt. Hos Stripe: 624,06 kr trukket, andel 21,80 kr (4 % av 545,06 kr), koden fulgte med, ingen e-postadresse |
+| Kode «bare dem som alt har bestilt» | En gjest ble avvist med forklaring. Kunden med bestilling fikk 10 % på tillegget, 0 kr frakt og mengderabatt for 12 plugger. Andel 7,29 kr av 182,25 kr |
+| Kvittering med to ulike koder (bestilling og tillegg) | Hver kode på sin linje, og mengderabatten for seg. Dette var feil først: den første koden ble vist som mengderabatt. Rettet av hovedagenten |
+| Skrive på brettet utenom kassen | 400 fra Medusas rute. Medusas egen fullføring 403, og egen betalingsøkt 400 |
+| Hendelse uten gyldig signatur | 400 |
+| Bonden kobler til | Blom i Vase gjennom Stripes skjema, godkjent. Manuell utbetaling og eget navn på kontoutskriften (sett av byggeren) |
+| Utbetaling | Én utbetaling per sendt ordre, ingen ny ved neste kjøring, og begge krasjprøvene (sett av byggeren, med konstruerte ordre) |

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Utbetaling · Admin · Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="kasse.css">
+<link rel="stylesheet" href="kassedesign.css">
+<script>
+  // ?status=ny: ikke koblet til. ?status=mangler: Stripe trenger mer. ?status=venter: Stripe sjekker. Uten: klar, med saldo og utbetalinger.
+  // ?ekte: uten merket for testmodus.
+  const P = new URLSearchParams(location.search);
+  const status = ["ny", "mangler", "venter"].includes(P.get("status")) ? P.get("status") : "klar";
+  const merker = new Set(["s-" + status]);
+  if (!P.has("ekte")) merker.add("test");
+  document.documentElement.dataset.merker = [...merker].join(" ");
+</script>
+</head>
+<body class="bakrom">
+
+<!-- /admin/utbetaling, 2026-12-23. Se docs/kassedesign.md, «Bondens side: utbetaling». Ny side i admin, med eget punkt i menyen.
+     Siden heter ikke «koble-til», for /admin/koble-til er alt innloggingen for KI.
+     Bonden kobler til Stripe én gang (Accounts v2, Express-oversikt). Saldoen holdes til bestillingen er merket sendt.
+     Tallene kommer fra Stripe (saldo og utbetalinger på bondens konto) og fra ordrene i Medusa (hva som holdes, per dropp).
+     Ekte: Blom i vase, prisene hos Stripe for norske kort (2,4 % + 2 kr), andelene 4, 3 og 2 %. Funnet på: alle beløp, datoer og kontonummeret. -->
+<details class="skisse" id="velger">
+  <summary>Skisse. Velg tilstand</summary>
+  <span class="varianter">
+    <span class="rad"><a href="?status=ny">ikke koblet til</a> · <a href="?status=mangler">Stripe trenger mer</a> · <a href="?status=venter">Stripe sjekker</a> · <a href="?">klar</a> · <a href="?ekte">klar, ekte nøkler</a></span>
+    <span class="rad"><a href="kasse-bonde-dropp.html">sluttsalg og rabattkode</a></span>
+  </span>
+</details>
+
+<header class="adminhode">
+  <div class="bredde inn">
+    <a class="logo" href="#">Blomsterkollektivet <span class="merke">Admin</span></a>
+    <nav class="ut"><a href="#">Til butikken</a><a href="#">Min side</a></nav>
+    <nav class="sider" aria-label="Admin"><a href="#">Oversikt</a><a href="kasse-bonde-dropp.html">Dropp</a><a href="#">Sorter</a><a href="#">Siden din</a><a href="#">Påmeldinger</a><a href="#" aria-current="page">Utbetaling</a><a href="#">Abonnement</a><a href="#">Profil</a></nav>
+  </div>
+</header>
+
+<main class="bredde adminside">
+  <h1>Utbetaling</h1>
+  <p class="ingress">Kundene betaler deg med kort gjennom Stripe. Du er selgeren, og pengene går til din konto hos Stripe. Vi holder utbetalingen til pakken er sendt.</p>
+  <span class="testlapp" data-hvis="test">Testmodus. Ingen ekte penger.</span>
+
+  <!-- STATUS -->
+  <section aria-labelledby="status">
+    <h2 id="status" data-hvis="s-ny">Koble til Stripe</h2>
+    <h2 data-hvis="!s-ny">Kontoen din hos Stripe</h2>
+
+    <div class="akort" data-hvis="s-ny">
+      <p>Stripe er betalingsselskapet. Før du kan ta imot betaling, må de vite hvem du er og hvor pengene skal. Det krever loven.</p>
+      <h3>Dette trenger du</h3>
+      <ul class="mangler">
+        <li>Organisasjonsnummeret til foretaket ditt</li>
+        <li>Kontonummeret pengene skal til</li>
+        <li>BankID eller pass, for å vise hvem du er</li>
+        <li>Omtrent ti minutter</li>
+      </ul>
+      <div class="knapprad"><a class="knapp" href="?status=mangler">Koble til Stripe</a><span class="forklar" style="margin:0">Du sendes til Stripe og kommer tilbake hit.</span></div>
+      <p class="melding info">Droppene dine kan ikke åpne for bestilling før du er koblet til.</p>
+    </div>
+
+    <div class="akort" data-hvis="s-mangler">
+      <span class="lapp gul">Stripe trenger mer fra deg</span>
+      <ul class="mangler">
+        <li class="ok">Foretaket og organisasjonsnummeret</li>
+        <li>Kontonummeret pengene skal til</li>
+        <li>Bilde av legitimasjon</li>
+      </ul>
+      <div class="knapprad"><a class="knapp" href="?status=venter">Fortsett hos Stripe</a></div>
+      <p class="forklar">Det du har fylt ut, er lagret hos Stripe. Droppene dine kan ikke åpne for bestilling før dette er på plass.</p>
+    </div>
+
+    <div class="akort" data-hvis="s-venter">
+      <span class="lapp gul">Stripe sjekker opplysningene</span>
+      <p style="margin-top:10px">Det tar vanligvis noen minutter, av og til et par dager. Du får e-post når du kan ta imot betaling.</p>
+    </div>
+
+    <div class="akort" data-hvis="s-klar">
+      <span class="lapp gronn">Klar til å ta betalt</span>
+      <p style="margin-top:10px">Utbetalingene går til kontoen som slutter på 1234. Du endrer den hos Stripe.</p>
+      <div class="knapprad"><a class="knapp kontur" href="#">Åpne oversikten hos Stripe</a></div>
+    </div>
+  </section>
+
+  <!-- SALDO OG UTBETALINGER: bare når hun er klar. -->
+  <section aria-labelledby="saldo" data-hvis="s-klar">
+    <h2 id="saldo">Saldo</h2>
+    <dl class="tall">
+      <div><dt>Holdes til pakkene er sendt</dt><dd>6 214,30 kr</dd><small>6 bestillinger i Scoop som ikke er merket sendt</small></div>
+      <div><dt>På vei til banken</dt><dd>3 068,40 kr</dd><small>Kommer vanligvis innen to virkedager</small></div>
+      <div><dt>Utbetalt i år</dt><dd>12 274,10 kr</dd><small>Én utbetaling</small></div>
+    </dl>
+    <p class="forklar">Når du merker en bestilling som sendt, blir pengene for den frigitt, og vi betaler dem ut neste natt. Det som ikke er sendt etter 85 dager, betales ut likevel, fordi Stripe ikke kan holde pengene lenger enn 90 dager.</p>
+
+    <h3>Utbetalinger</h3>
+    <ul class="akort liste">
+      <li><span>17. april 2027<small>3 bestillinger i Scoop</small></span><span class="belop">3 068,40 kr <span class="lapp gul">På vei</span></span></li>
+      <li><span>16. april 2027<small>12 bestillinger i Scoop</small></span><span class="belop">12 274,10 kr <span class="lapp gronn">Utbetalt</span></span></li>
+    </ul>
+  </section>
+
+  <!-- HVA STRIPE TAR, OG HVA VI TAR. Alltid synlig, også før hun kobler til. -->
+  <section aria-labelledby="pris">
+    <h2 id="pris">Hva Stripe tar, og hva vi tar</h2>
+    <p class="forklar">Et eksempel: en bestilling på 15 plugger med mengderabatt, og 79 kr i frakt, med nivået Gratis.</p>
+    <div class="akort">
+      <dl class="regnestykke" style="margin-top:0">
+        <div><dt>Kunden betaler</dt><dd>1 091,50 kr</dd></div>
+        <div><dt>Stripe tar 2,4 % og 2 kr for et norsk kort</dt><dd>−28,20 kr</dd></div>
+        <div><dt>Vi tar 4 % av pluggene etter rabatt (1 012,50 kr)</dt><dd>−40,50 kr</dd></div>
+        <div class="sum"><dt>Du får</dt><dd>1 022,80 kr</dd></div>
+      </dl>
+      <ul class="slik" style="font-size:14.5px;color:var(--dus)">
+        <li><span>•</span><span>Frakten er din. Vi tar ingen andel av den.</span></li>
+        <li><span>•</span><span>Andelen vår er 4 % med Gratis, 3 % med Pro og 2 % med Premium.</span></li>
+        <li><span>•</span><span>Kort fra land utenfor EØS koster mer hos Stripe, 3,25 % og 2 kr.</span></li>
+        <li><span>•</span><span>Refunderer du en bestilling, får du andelen vår tilbake i samme forhold. Stripe gir ikke tilbake det de tok.</span></li>
+        <li><span>•</span><span>Det koster ingenting å koble til Stripe, og ingenting i måneden.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+  const har = new Set(document.documentElement.dataset.merker.split(" "));
+  document.querySelectorAll("[data-hvis]").forEach(e => {
+    if (!e.dataset.hvis.split(" ").every(m => m.startsWith("!") ? !har.has(m.slice(1)) : har.has(m))) e.hidden = true;
+  });
+  const her = location.search || "?";
+  document.querySelectorAll("#velger a").forEach(a => { if (a.getAttribute("href") === her) a.setAttribute("aria-current", "page"); });
+}
+</script>
+</body>
+</html>

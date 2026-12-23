@@ -5,9 +5,9 @@ Bygget 2026-12-21 mens Marte sov, uten spørsmål underveis. Valgene er tatt av 
 ## Kort
 
 - **Et brett blir en bestilling hos én bonde.** Ett dropp, én selger, én frakt. Ingen handlekurv på tvers av dropp.
-- **Tre trinn på én side:** hvem pluggene skal til, frakten (fast, bestemt av bonden), og betalingen med punktene kunden sier ja til.
+- **To trinn på én side:** først opplysningene (hvem pluggene skal til, adressen og e-posten, og frakten, som er fast og bestemt av bonden, legges på), så kortet med punktene kunden sier ja til og knappen «Bestill og betal». I sluttsalget har brettet i kassen et felt for rabattkoden (se «Rabattkoden» i [betaling-i-kassen.md](betaling-i-kassen.md)).
 - **All summen er Medusas.** Kassen viser det Medusa har regnet: varene, rabatten, frakten, merverdiavgiften som er med, og totalen. Butikken regner ingenting.
-- **Betalingen er ikke valgt.** Det eneste som finnes, er Medusas testbetaling, og den virker bare når `BETALING_MANUELL=1` er satt. Uten den er knappen sperret med en forklaring, og backend nekter å fullføre.
+- **Betalingen er kort med Stripe Connect,** bygget 2026-12-23. Kunden betaler rett til bondens konto hos Stripe. Hvordan det virker, står i [betaling-i-kassen.md](betaling-i-kassen.md). Medusas testbetaling finnes fortsatt for lokal prøving, og bare med `BETALING_MANUELL=1`.
 - **Et dobbelt trykk gir én ordre.**
 - **Kvittering på skjerm og e-post**, og beskjed til bonden på hennes språk.
 
@@ -54,7 +54,8 @@ Kontrolleres når adressen lagres, og på nytt inne i Medusas fullføring mens h
 | Nok plugger igjen, med pluggene i pakkene regnet med | «Det er bare N igjen av …» |
 | Bare varer fra droppet | «Brettet inneholder varer som ikke er med i droppet» |
 | Frakten er droppets egen fraktmåte, til droppets pris, og bare én | «Frakten på brettet stemmer ikke med droppet …» |
-| Ikke Medusas manuelle betaling uten `BETALING_MANUELL=1` | «Betaling er ikke koblet på ennå, så bestillingen er ikke lagt inn.» |
+| Ikke Medusas manuelle betaling uten `BETALING_MANUELL=1` (gjelder også i drift, der bare Stripe skal brukes) | «Betaling er ikke koblet på ennå, så bestillingen er ikke lagt inn.» |
+| Kortbetalingen: beløpet og andelen hos Stripe stemmer med en ny utregning, og bonden kan ta imot betaling | Se [betaling-i-kassen.md](betaling-i-kassen.md) |
 | Brettet er tomt | «Brettet er tomt.» |
 
 Medusa reserverer pluggene på bondens lagersted når ordren lages, og sier nei hvis det ikke er nok. Meldingene finnes på norsk, svensk, dansk og engelsk (`src/lib/tekster`).
@@ -66,12 +67,12 @@ Medusa reserverer pluggene på bondens lagersted når ordren lages, og sier nei 
 ## Penger og betaling
 
 - **Prisene er Medusas, med merverdiavgift slik de er lagt inn.** Satsen er 25 % for alle ([medusa.md](medusa.md)). Kassen og kvitteringen viser «Herav merverdiavgift» fra Medusa.
-- **Betalingen er uavhengig av leverandør.** Butikken spør regionen hvilke leverandører den har (`/store/payment-providers`), og bruker den første som har en betalingsmåte i `apps/storefront/src/lib/bk/betaling/` og kan brukes her. Én finnes: `manuell.ts`, Medusas `pp_system_default`.
+- **Betalingsmåtene ligger i `apps/storefront/src/lib/bk/betaling/`.** Butikken spør regionen hvilke leverandører den har (`/store/payment-providers`), og bruker den første som kan brukes her. To finnes: `kort.ts`, kortbetalingen med Stripe (`pp_bk-stripe_kort`), og `manuell.ts`, Medusas `pp_system_default` for lokal prøving. Stripe legges på regionen av `apps/backend/src/migration-scripts/stripe-pa-regionen.ts` ([drift.md](drift.md)).
 - **Testbetalingen er merket overalt:** «TEST» i kassen, «Legg inn testbestilling på …» på knappen, et eget punkt i det kunden sier ja til, «Testbestilling. Ingen penger er trukket.» på kvitteringen og i e-postene.
-- **To lås på testbetalingen.** Butikken viser den bare med `BETALING_MANUELL=1` i sitt miljø. Backend nekter å fullføre med den uten `BETALING_MANUELL=1` i sitt. Begge er satt i `.env` og `.env.local` i denne arbeidskopien, og står kommentert ut i `.env.template`. **Aldri i drift.**
+- **To lås på testbetalingen.** Butikken viser den bare med `BETALING_MANUELL=1` i sitt miljø. Backend nekter å fullføre med den uten `BETALING_MANUELL=1` i sitt. **Aldri i drift.** Stripes testmodus er noe annet: der er kassen merket «Testbetaling. Ingen penger trekkes.» ([betaling-i-kassen.md](betaling-i-kassen.md), «Drift»).
 - **Uten betalingsmåte** står «Betaling er ikke koblet på ennå. Du kan ikke bestille før den er på plass. Brettet ditt blir liggende.», og knappen er sperret.
 - **Ett trykk, én ordre.** Knappen sender bare én gang mens den venter. Kommer to forespørsler likevel (to faner, eller et nytt forsøk), låser kassen handlekurven, og den andre får den samme ordren tilbake. Er brettet alt kjøpt når kunden trykker, sendes hun til kvitteringen.
-- **Ordren er «autorisert», ikke «trukket».** Med testbetalingen trekkes ingenting. Når beløpet skal trekkes med en ekte leverandør, er ikke bestemt ([betaling.md](betaling.md)).
+- **Med kort trekkes beløpet når kunden bestiller.** Pengene står hos Stripe til pakken er merket sendt ([betaling-i-kassen.md](betaling-i-kassen.md)). Med testbetalingen er ordren bare «autorisert», og ingenting trekkes.
 
 ## Frakten
 
@@ -112,13 +113,15 @@ Kassen viser bonden som selger og Blomsterkollektivet som markedsplassen: merket
 
 ## Det en ekte betalingsleverandør trenger
 
+Listen ble skrevet 2026-12-21, før betalingen var valgt. Stripe Connect er bygget etter den, se [betaling-i-kassen.md](betaling-i-kassen.md).
+
 1. **Leverandøren i Medusa**, konfigurert i `medusa-config.ts` og lagt til regionen Norge. For Stripe Connect: Medusas Stripe-leverandør utvidet med bondens konto og gebyret vårt ([betaling.md](betaling.md)). For Vipps eller Dintero: en egen leverandør.
 2. **En fil i `apps/storefront/src/lib/bk/betaling/`** med `id` (leverandøren), `tekst` (navnene i `kasse.json`), `test: false`, `tilgjengelig` og `etterOkt`. `etterOkt` sier om bestillingen fullføres med en gang, eller om kunden sendes til leverandøren (`{ type: "videre", url }`, for eksempel Vipps). Legges først i `BETALINGSMATER`.
 3. **Retur fra leverandøren.** Sendes kunden videre, må hun komme tilbake til en side som kaller `POST /store/brett/:id/fullfor`. Fullfører leverandøren selv med en webhook (Medusas `processPaymentWorkflow`), gjelder reglene i validate-kroken, og lenken til droppet lages når ordren er lagt inn. Men den veien holder ikke droppets lagerlås: webhooken bør kalle `fullforBrettWorkflow`.
 4. **Bondens konto.** Betalingen må gå til bondens eget salgssted eller konto, valgt ut fra droppet (`bonde-dropp`). Nøklene eller konto-id-en lagres på bonden.
 5. **Når beløpet trekkes.** Medusa autoriserer ved bestilling. Om beløpet trekkes da eller ved sending, er ikke bestemt, og Vipps krever skriftlig tillatelse til forskudd.
 6. **Teksten ved knappen** må si når beløpet trekkes ([betaling.md](betaling.md), «Hvis beløpet trekkes ved bestilling»).
-7. **`BETALING_MANUELL` må ikke være satt i drift.**
+7. **`BETALING_MANUELL` må ikke være satt i drift.** Det gjelder fortsatt.
 
 ## Prøvd
 
@@ -202,10 +205,10 @@ Dette er samtykke på forhånd, slik [folg-og-varsler.md](folg-og-varsler.md) kr
 
 ## Ikke gjort
 
-- **Ekte betaling.** Se over.
+- **Ekte betaling.** Kortbetalingen med Stripe er bygget og virker i testmodus. Ekte modus venter på Marte: «Slå på ekte betaling» i [betaling-i-kassen.md](betaling-i-kassen.md).
 - **Avbestilling i kassen.** Vilkårene lover gratis avbestilling fram til fristen, men kunden må skrive til bonden eller `hei@`. Se [vilkar.md](vilkar.md).
 - **Refusjon av en bestilling med tillegg** gjøres ordre for ordre. Se «Ikke gjort, og kjente hull» i [forste-dropp-betaling.md](forste-dropp-betaling.md).
 - **Refusjon og avbestilling** i admin. Statusen «refundert» vises når Medusa har refundert, men bonden kan ikke gjøre det selv ennå.
 - **Fraktetiketter og lenke til sporing.** Sporingsnummeret står som tekst. Fraktselskapet er ikke valgt.
-- **Kassen uten betalingsmåte** er tegnet og bygget, men ikke sett i nettleser: det krever at `BETALING_MANUELL` tas bort fra butikken mens andre bruker den.
+- **Kassen uten betalingsmåte** er tegnet og bygget, men ikke sett i nettleser.
 - **Tekstene på svensk, dansk og engelsk** er oversatt av KI ([ORDLISTE.md](../apps/storefront/src/i18n/ORDLISTE.md)).

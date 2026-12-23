@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kvittering for bestilling 1042 · Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="kasse.css">
+<link rel="stylesheet" href="kassedesign.css">
+<script>
+  // ?fase=slutt: bestilt i sluttsalget, med rabattkoden. ?ekte: betalt med ekte nøkler (uten testmerket).
+  const P = new URLSearchParams(location.search);
+  const merker = new Set([P.get("fase") === "slutt" ? "slutt" : "for"]);
+  if (!P.has("ekte")) merker.add("test");
+  document.documentElement.dataset.merker = [...merker].join(" ");
+</script>
+</head>
+<body>
+
+<!-- KVITTERINGEN ETTER KORTBETALING, 2026-12-23. Se docs/kassedesign.md, «Kvitteringen». Bygger på kvittering.html (2026-12-21).
+     Nytt: hvilket kort som er brukt (merket og de fire siste sifrene, fra Stripe), at kortet er trukket, og fire punkter om hva som skjer videre,
+     med fristen for gratis avbestilling eller at bestillingen er bindende i sluttsalget.
+     Ekte: sortene, prisen, frakten, Blom i vase og Fjola. Funnet på: kunden, nummeret, datoene, koden, kortet og selgerens org.nr. og adresse. -->
+<details class="skisse" id="velger">
+  <summary>Skisse. Velg tilstand</summary>
+  <span class="varianter">
+    <span class="rad"><a href="?">før fristen, testbetaling</a> · <a href="?ekte">før fristen, ekte kort</a> · <a href="?fase=slutt&amp;ekte">sluttsalget, med rabattkode</a></span>
+    <span class="rad"><a href="kasse-kort.html">kassen</a></span>
+  </span>
+</details>
+
+<header class="hode">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="index.html#dropp">Dropp</a></nav>
+</header>
+
+<main class="bredde kvittering">
+  <section class="takk" aria-labelledby="takk">
+    <div class="takkhoder" aria-hidden="true">
+      <img src="../assets/blaatrykk/hoder/marshmallow.webp" alt="">
+      <img src="../assets/blaatrykk/hoder/raspberry-ripple.webp" alt="">
+      <img src="../assets/blaatrykk/hoder/banana.webp" alt="">
+      <img src="../assets/blaatrykk/hoder/red-velvet.webp" alt="">
+    </div>
+    <h1 id="takk">Takk, Kari!</h1>
+    <p data-hvis="!test">Blom i vase har fått bestillingen din, og kortet ditt er trukket. Kvitteringen er sendt til kari.nordmann@gmail.com.</p>
+    <p data-hvis="test">Blom i vase har fått bestillingen din. Kvitteringen er sendt til kari.nordmann@gmail.com.</p>
+    <p class="nummer">
+      <span>Bestilling <b>nr. 1042</b></span>
+      <span data-hvis="for">Lagt inn <b>23. desember 2026</b></span>
+      <span data-hvis="slutt">Lagt inn <b>2. mars 2027</b></span>
+      <span class="betaltmed">Betalt med <i aria-hidden="true">VISA</i><b>Visa som slutter på 4242</b></span>
+    </p>
+    <!-- Bare med testnøkler. -->
+    <span class="testmerke" data-hvis="test">Testbetaling. Ingen penger er trukket.</span>
+  </section>
+
+  <ol class="naa fire" aria-label="Hva skjer nå">
+    <li><b>Nå</b><span data-hvis="for">Pluggene er satt av til deg. Du har betalt 1 091,50 kr.</span><span data-hvis="slutt">Pluggene er satt av til deg. Du har betalt 727 kr.</span></li>
+    <li data-hvis="for"><b>Fram til 28. februar</b>Du kan legge til flere plugger uten ny frakt. Vil du avbestille, skriv til Blom i vase og oppgi nummeret 1042. Da får du alle pengene tilbake på kortet.</li>
+    <li data-hvis="slutt"><b>Fram til 7. mars</b>Du kan legge til flere plugger uten ny frakt. Bestillingen er bindende, fordi den er gjort i sluttsalget.</li>
+    <li><b>April 2027</b>Pluggene pakkes og sendes, alt i samme pakke. Du får e-post med sporingsnummeret når pakken er sendt.</li>
+    <li><b>Spørsmål?</b>Skriv til Blom i vase på post@blomivase.no, og oppgi nummeret 1042.</li>
+  </ol>
+
+  <div class="kvitteringsdeler">
+    <div>
+      <section class="kort" aria-labelledby="k1">
+        <h2 id="k1">Scoop fra Blom i vase</h2>
+        <ul class="linjer" data-hvis="for">
+          <li><span><b>Marshmallow Scoop</b>6 plugger</span><span class="belop">450 kr</span></li>
+          <li><span><b>Raspberry Ripple Scoop</b>3 plugger</span><span class="belop">225 kr</span></li>
+          <li><span><b>Banana Scoop</b>3 plugger</span><span class="belop">225 kr</span></li>
+          <li><span><b>Red Velvet Scoop</b>3 plugger</span><span class="belop">225 kr</span></li>
+        </ul>
+        <ul class="linjer" data-hvis="slutt">
+          <li><span><b>Marshmallow Scoop</b>6 plugger</span><span class="belop">450 kr</span></li>
+          <li><span><b>Banana Scoop</b>3 plugger</span><span class="belop">225 kr</span></li>
+          <li><span><b>Red Velvet Scoop</b>3 plugger</span><span class="belop">225 kr</span></li>
+        </ul>
+        <dl class="sum" data-hvis="for">
+          <div><dt>15 plugger</dt><dd>1 125 kr</dd></div>
+          <div class="spart"><dt><em class="pst">−10 %</em> Mengderabatt</dt><dd>−112,50 kr</dd></div>
+          <div><dt>Frakt</dt><dd>79 kr</dd></div>
+        </dl>
+        <dl class="sum" data-hvis="slutt">
+          <div><dt>12 plugger</dt><dd>900 kr</dd></div>
+          <div class="spart"><dt><em class="pst">−10 %</em> Mengderabatt</dt><dd>−90 kr</dd></div>
+          <div class="spart"><dt><em class="pst">−20 %</em> Rabattkode SCOOP20</dt><dd>−162 kr</dd></div>
+          <div><dt>Frakt</dt><dd>79 kr</dd></div>
+        </dl>
+        <dl class="sum" id="betale"><div class="alt"><dt>Betalt</dt><dd data-hvis="for">1 091,50 kr</dd><dd data-hvis="slutt">727 kr</dd></div></dl>
+        <p class="smaatekst" data-hvis="for">Herav merverdiavgift 218,30 kr. Trukket fra Visa som slutter på 4242, 23. desember 2026.</p>
+        <p class="smaatekst" data-hvis="slutt">Herav merverdiavgift 145,40 kr. Trukket fra Visa som slutter på 4242, 2. mars 2027.</p>
+      </section>
+      <section class="kort" aria-labelledby="k2">
+        <h2 id="k2">Sendes til</h2>
+        <address>Kari Nordmann<br>Storgata 12<br>4013 Stavanger<br>Norge</address>
+        <p class="smaatekst">+47 912 34 567</p>
+      </section>
+    </div>
+    <div>
+      <aside class="selger" aria-label="Selger">
+        <div class="hvem"><span class="portrett"><img src="../assets/folk/fjola.jpg" alt="" style="--fokus:66% 46%;--zoom:3.2"></span><span><b>Blom i vase</b>Selger</span></div>
+        <dl>
+          <div><dt>Foretak</dt><dd>Blom i vase Fjola Ås</dd></div>
+          <div><dt>Org.nr.</dt><dd>912 345 678</dd></div>
+          <div><dt>Adresse</dt><dd>Gardsvegen 4, 4340 Bryne</dd></div>
+          <div><dt>E-post</dt><dd>post@blomivase.no</dd></div>
+        </dl>
+        <p class="plattform">Selgeren er næringsdrivende. Blomsterkollektivet er markedsplassen og tok imot bestillingen for bonden. Betalingen gikk gjennom Stripe, rett til Blom i vase.</p>
+      </aside>
+      <div class="vilkar">
+        <h3>Dette sa du ja til</h3>
+        <ul>
+          <li>Du kjøper av Blom i vase. Blomsterkollektivet er markedsplassen.</li>
+          <li>Sendes i april 2027. Alt i droppet kommer i samme pakke.</li>
+          <li>Prisene er med merverdiavgift. Frakten er 79 kr for hele bestillingen.</li>
+          <li data-hvis="for">Du kan avbestille gratis fram til 28. februar, og får da alle pengene tilbake. Etter fristen er bestillingen bindende. Det er ikke angrerett på levende planter.</li>
+          <li data-hvis="slutt">Dette er sluttsalget etter bestillingsfristen. Bestillingen er bindende og kan ikke avbestilles. Det er ikke angrerett på levende planter.</li>
+          <li data-hvis="test">Dette er en testbestilling. Ingen penger trekkes.</li>
+          <li>Les <a class="lenke" href="#">kjøpsvilkårene</a> og <a class="lenke" href="#">personvernerklæringen</a>.</li>
+        </ul>
+        <p class="godtatt" data-hvis="for">Godtatt 23. desember 2026 kl. 14:32.</p>
+        <p class="godtatt" data-hvis="slutt">Godtatt 2. mars 2027 kl. 09:14.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="kasseingress merfram">Vil du ha flere plugger? Du kan legge til på bestillingen fram til droppet stenger, uten ny frakt.</p>
+  <div class="videre">
+    <a class="knapp" href="kasse-droppside.html">Legg til flere plugger</a>
+    <a class="knapp kontur" href="#">Se alt fra Blom i vase</a>
+  </div>
+</main>
+
+<footer class="bunn">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <a href="mailto:hei@blomsterkollektivet.no">hei@blomsterkollektivet.no</a>
+</footer>
+
+<script>
+{
+  const har = new Set(document.documentElement.dataset.merker.split(" "));
+  document.querySelectorAll("[data-hvis]").forEach(e => {
+    if (!e.dataset.hvis.split(" ").every(m => m.startsWith("!") ? !har.has(m.slice(1)) : har.has(m))) e.hidden = true;
+  });
+  const her = location.search || "?";
+  document.querySelectorAll("#velger a").forEach(a => { if (a.getAttribute("href") === her) a.setAttribute("aria-current", "page"); });
+}
+</script>
+</body>
+</html>

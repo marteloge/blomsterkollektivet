@@ -145,6 +145,18 @@ Følgerne får e-post om dropp, frister og hendelser (docs/folg-og-varsler.md). 
 - **Webhooken.** I Resend, under Webhooks: legg til `https://<adressen til Medusa>/hooks/resend` med hendelsene `email.bounced` og `email.complained`. Resend viser en hemmelighet som begynner med `whsec_`. Den settes som `RESEND_WEBHOOK_SECRET` i `.env`. Uten den svarer ruten 503 og gjør ingenting. Med den sperres en adresse som ikke finnes (hard bounce), og en som merker e-posten som søppel, sperres og får «Stopp all e-post». Signaturen kontrolleres (Svix), meldinger eldre enn fem minutter avvises, og samme melding to ganger gjør ingenting. Byttes hemmeligheten i Resend, må `.env` byttes samtidig.
 - **Grensene** på påmeldinger (ti i timen per besøkende) og sendingen (én runde om gangen) ligger i minnet til prosessen. Med flere prosesser må de over i Redis.
 
+## Stripe
+
+Kortbetalingen er beskrevet i [betaling-i-kassen.md](betaling-i-kassen.md). For å slå på ekte betaling: følg «Slå på ekte betaling» der.
+
+- **Miljøet, bare for Medusa** (`deploy/compose.yml`, fra `.env` på tjeneren): `STRIPE_API_KEY`, `STRIPE_PUBLISHABLE_KEY` og `STRIPE_WEBHOOK_SECRET`. Alle er valgfrie. Uten `STRIPE_API_KEY` er kortbetalingen av, og ingen kan betale. Butikken har ingen Stripe-nøkler: Medusa gir den publiserbare nøkkelen til kassen.
+- **Webhooken:** `POST /hooks/stripe` (`apps/backend/src/api/hooks/stripe/route.ts`). Endepunktet hos Stripe lages for hendelser fra tilkoblede kontoer («Connect»), til `https://api.blomsterkollektivet.no/hooks/stripe`. Hemmeligheten er `STRIPE_WEBHOOK_SECRET`, og uten den avvises alle hendelser. Hendelsene (`apps/backend/src/workflows/kasse/stripe-hendelse.ts`): `payment_intent.amount_capturable_updated` (kortet er reservert, og bestillingen fullføres hvis kunden lukket fanen), `payment_intent.payment_failed`, `account.updated` (bonden er godkjent hos Stripe), `payout.failed` og `payout.canceled` (utbetalingen kom ikke fram), `charge.dispute.created` (tvist) og `refund.failed`. Listen over hendelser som skal velges hos Stripe, står i [betaling-i-kassen.md](betaling-i-kassen.md), «Drift».
+- **Jobbene** (`apps/backend/src/jobs/`):
+  - `trekk-kortbetalinger.ts`, hver time (minutt 23): rydder opp i kjøp som stoppet midt i de siste sju dagene. Trekker betalinger som ikke er trukket, reparerer ordre som ikke ble lenket til droppet, og kansellerer reservasjoner eldre enn en time som aldri ble en ordre, med e-post til kunden. Det den ikke klarer, får Marte varsel om.
+  - `utbetal-alle.ts`, hver morgen kl. 06.23 (tjenerens klokke, UTC, fordi containeren ikke setter `TZ`): betaler ut til hver bonde med konto hos Stripe det som er sendt og tilgjengelig, og det som er 85 dager gammelt. Gjør ingenting når Stripe er av.
+- **Regionen får leverandøren** (`pp_bk-stripe_kort`) av migreringsskriptet `apps/backend/src/migration-scripts/stripe-pa-regionen.ts`, som `medusa db:migrate` kjører én gang. På tjeneren kjører `db:migrate` hver gang Medusa starter (`deploy/medusa.Dockerfile`), men et migreringsskript kjøres bare første gang. Er Stripe av da, gjør skriptet ingenting, og slås Stripe på senere, må det kjøres for hånd med `medusa exec` (se kommentaren øverst i skriptet). Det tåler å kjøres flere ganger. Hvordan det gjøres i containeren på tjeneren, er ikke prøvd.
+- **`BETALING_MANUELL`** skal aldri settes på tjeneren.
+
 ## Stengt før noe er offentlig
 
 Marte har valgt at hele butikken skal ut slik den er. Dette kunne misbrukes av hvem som helst, og er stengt 2026-12-20:

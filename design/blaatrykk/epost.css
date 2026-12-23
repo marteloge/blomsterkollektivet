@@ -1,0 +1,69 @@
+/* E-POSTENE (epost.html), 2026-12-23. Se docs/epost.md.
+   Oversikten viser hver e-post i en ramme med avsender, svaradresse og emne, i full bredde (600 px) og på mobil
+   (375 px). Selve e-postene er egne filer (epost-*.html), laget som ekte e-post, og lastes i rammene.
+   Alt her står under .epostoversikt, så ingenting lekker til andre sider. */
+
+.epostoversikt .skisse { position: fixed; right: 14px; bottom: 14px; z-index: 40; max-width: 300px; padding: 9px 14px; border-radius: 12px; background: var(--blekk); color: var(--bunn); font-size: 12.5px; line-height: 1.35; }
+
+/* Bredere enn de andre sidene, så Gratis og Pro får plass ved siden av hverandre (2 × 600 px). */
+.epostoversikt .bredde, .epostoversikt .hode { max-width: 1360px; margin: 0 auto; }
+.epostoversikt main { padding-bottom: 80px; }
+.epostoversikt .intro { max-width: 860px; padding: 24px 0 8px; }
+.epostoversikt h1 { margin: 0 0 12px; font: var(--tittelvekt) clamp(38px, 6vw, 64px)/1.05 var(--serif); color: var(--tittelfarge); }
+.epostoversikt h2 { margin: 0 0 6px; font: var(--tittelvekt) clamp(28px, 3.4vw, 38px)/1.15 var(--serif); color: var(--tittelfarge); }
+.epostoversikt .intro p { margin: 0 0 14px; }
+.epostoversikt .ingress { font-size: 20px; }
+
+/* NIVÅENE: tre kort og det som aldri kan endres. */
+.epostoversikt .nivaer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 26px 0 14px; padding: 0; list-style: none; }
+.epostoversikt .nivaer li { padding: 18px 20px; border-radius: 16px; background: var(--kort); font-size: 16px; line-height: 1.5; }
+.epostoversikt .nivaer b { display: block; margin-bottom: 4px; font: 400 24px/1.2 var(--serif); color: var(--tittelfarge); }
+.epostoversikt .aldri { margin: 0 0 8px; padding: 14px 20px; border: 1.5px dashed var(--linje); border-radius: 16px; font-size: 16px; }
+
+/* VALGENE: lys eller mørk modus, bilder på eller av. */
+.epostoversikt .valg { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin: 22px 0 10px; padding: 10px 0; background: color-mix(in srgb, var(--bunn) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.epostoversikt .valg fieldset { display: inline-flex; gap: 4px; margin: 0; padding: 4px; border: 0; border-radius: 999px; background: var(--flate); }
+.epostoversikt .valg legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.epostoversikt .valg label { position: relative; }
+.epostoversikt .valg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.epostoversikt .valg span { display: block; padding: 7px 16px; border-radius: 999px; font-size: 15px; font-weight: 700; color: var(--dus); white-space: nowrap; }
+.epostoversikt .valg input:checked + span { background: var(--kort); color: var(--blekk); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+.epostoversikt .valg input:focus-visible + span { outline: 2px solid var(--tittelfarge); outline-offset: 2px; }
+.epostoversikt .valg .hopp { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 15px; font-weight: 600; }
+.epostoversikt .valg .hopp a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* EN E-POST: hva den er, så rammene. */
+.epostoversikt .epost { padding: 46px 0 10px; border-top: 1px solid var(--linje); scroll-margin-top: 60px; }
+.epostoversikt .epost + .epost { margin-top: 20px; }
+.epostoversikt .om { max-width: 860px; margin: 0 0 18px; }
+.epostoversikt .om p { margin: 0 0 8px; font-size: 17px; }
+.epostoversikt .rammer { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.epostoversikt figure { margin: 0; min-width: 0; }
+.epostoversikt figcaption { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--dus); }
+
+/* Rammen som ligner et e-postprogram: avsender, svaradresse og emne over selve e-posten. */
+.epostoversikt .program { border-radius: 14px; background: var(--kort); box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 10px 30px -18px var(--skygge); overflow: hidden; }
+.epostoversikt .program dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 12px; margin: 0; padding: 14px 18px; border-bottom: 1px solid var(--linje); font-size: 14px; line-height: 1.45; }
+.epostoversikt .program dt { color: var(--dus); }
+.epostoversikt .program dd { margin: 0; overflow-wrap: anywhere; }
+.epostoversikt .program dd.emne { font-weight: 700; }
+.epostoversikt .program dd.forhand { color: var(--dus); }
+.epostoversikt iframe { display: block; width: 100%; height: 1400px; border: 0; background: #fff; }
+.epostoversikt .bred { width: 600px; }
+.epostoversikt .smal { width: 375px; }
+.epostoversikt .smal .program dl { display: none; }
+.epostoversikt .art { display: inline-block; margin-left: 6px; padding: 1px 9px; border-radius: 999px; background: var(--flate); font-size: 13px; font-weight: 700; color: var(--blekk); }
+.epostoversikt .art.mf { background: color-mix(in srgb, var(--trykk) 14%, var(--kort)); }
+
+/* På smale skjermer vises bare mobilutgaven, i hele bredden. */
+@media (max-width: 720px) {
+  .epostoversikt .bredde { padding: 0 16px; }
+  .epostoversikt .hode { padding: 18px 16px 0; }
+  .epostoversikt .valg { position: static; }
+  .epostoversikt .nivaer { grid-template-columns: 1fr; }
+  .epostoversikt .bred { display: none; }
+  .epostoversikt .smal { width: 100%; }
+  .epostoversikt .smal .program dl { display: grid; }
+  .epostoversikt .ingress { font-size: 18px; }
+  .epostoversikt .valg .hopp { display: none; }
+}

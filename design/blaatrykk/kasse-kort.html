@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bestilling · Scoop fra Blom i vase · Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="kasse.css">
+<link rel="stylesheet" href="kassedesign.css">
+<script>
+  // TILSTANDENE i skissen, fra adressen. Se velgeren nede til høyre.
+  //   ?fase=slutt        sluttsalget etter bestillingsfristen (uten: før fristen)
+  //   ?kode=SCOOP20      rabattkoden er lagt på, som fra lenken …/dropp/scoop?kode=SCOOP20 (bare i sluttsalget)
+  //   ?kodefeil=ukjent|for|kjopere|stoppet   en kode som ikke virker
+  //   ?tilstand=laster|betaler|avvist|treds|avbrutt|utsolgt|stengt|endret|ikkeklar   (uten: klar til å betale)
+  //   ?ekte              butikken har ekte nøkler, uten merket for testbetaling
+  const P = new URLSearchParams(location.search);
+  const S = {
+    fase: P.get("fase") === "slutt" ? "slutt" : "for",
+    tilstand: P.get("tilstand") || "klar",
+    kode: P.get("kode"),
+    kodefeil: P.get("kodefeil"),
+    test: !P.has("ekte"),
+  };
+  // Koden kan stoppes av bonden mens kunden er i kassen. Da er fasen sluttsalg, og koden er borte.
+  if (S.tilstand === "endret") { S.fase = "slutt"; S.kode = null; }
+  if (S.fase !== "slutt") { S.kode = null; S.kodefeil = null; }
+  const merker = new Set([S.fase, "t-" + S.tilstand]);
+  if (S.test) merker.add("test");
+  if (S.kode) merker.add("kode");
+  if (S.kodefeil) { merker.add("kodefeil"); merker.add("kodefeil-" + S.kodefeil); }
+  if (S.fase === "slutt" && !S.kode && !S.kodefeil) merker.add("utenkode");
+  document.documentElement.dataset.merker = [...merker].join(" ");
+</script>
+</head>
+<body>
+
+<!-- KASSEN MED KORT, 2026-12-23. Se docs/kassedesign.md, «Pluggkassen som bygges nå». Bygger på kasse.html (2026-12-21).
+     Endret fra kasse.html:
+       - To trinn i stedet for tre. Frakten har ikke noe valg, så den står i leveringstrinnet som én linje.
+       - Betalingen er Stripes Payment Element (bare kort) i en iframe. Navn, e-post og land fylles inn fra trinn 1, så kortfeltet har tre felt.
+       - «Slik går betalingen»: hvem pengene går til, at kortet trekkes nå, og når pluggene kommer.
+       - Fristen står i ingressen, i punktene og under knappen. I sluttsalget står det at bestillingen er bindende, øverst og ved knappen.
+       - Rabattkoden og mengderabatten står hver for seg i summen. Feltet for koden finnes bare i sluttsalget.
+       - På mobil er brettet lukket til én linje, og knappen kan brytes, så ingenting går utenfor skjermen.
+     Ekte: sortene, prisen 75 kr per plugg, tre og tre, frakten 79 kr, rabattstigen (5 % fra 6, 10 % fra 12), Blom i vase og Fjola.
+     Funnet på: Kari Nordmann, adressen, fristene (28. februar og 7. mars 2027), koden SCOOP20 og 20 %, org.nr. og e-posten til selgeren.
+     Beløpene med rabattkoden er regnet slik Medusa trolig gjør med to prosentkampanjer på samme linje (koden av det som er igjen etter
+     mengderabatten). Det må sjekkes når koden er bygget. Tekstene i kortfeltet er Stripes egne. -->
+<details class="skisse" id="velger">
+  <summary>Skisse. Velg tilstand</summary>
+  <span class="varianter">
+    <span class="rad">Fase: <a href="?">før fristen</a> · <a href="?fase=slutt&amp;kode=SCOOP20">sluttsalg med kode</a> · <a href="?fase=slutt">sluttsalg uten kode</a></span>
+    <span class="rad">Kode som ikke virker: <a href="?fase=slutt&amp;kodefeil=ukjent">ukjent</a> · <a href="?fase=slutt&amp;kodefeil=for">før fristen</a> · <a href="?fase=slutt&amp;kodefeil=kjopere">bare kjøpere</a> · <a href="?fase=slutt&amp;kodefeil=stoppet">stoppet</a></span>
+    <span class="rad">Betaling: <a href="?tilstand=laster">laster</a> · <a href="?">klar</a> · <a href="?tilstand=betaler">betaler</a> · <a href="?tilstand=avvist">kortet avvist</a> · <a href="?tilstand=treds">3D Secure</a> · <a href="?tilstand=avbrutt">avbrutt i banken</a> · <a href="?tilstand=utsolgt">utsolgt</a> · <a href="?tilstand=stengt">droppet stengte</a> · <a href="?tilstand=endret">koden ble stoppet</a> · <a href="?tilstand=ikkeklar">bonden ikke klar</a></span>
+    <span class="rad"><a href="?ekte">uten testmerke</a></span>
+    <span class="rad">Andre skisser: <a href="kasse-droppside.html">droppsiden i sluttsalget</a> · <a href="kasse-kvittering.html">kvitteringen</a> · <a href="kasse-bonde-dropp.html">bondens sluttsalg og rabattkode</a> · <a href="kasse-bonde-utbetaling.html">bondens utbetaling</a> · <a href="kasse-kurs.html">kurs med betalte plasser</a></span>
+  </span>
+</details>
+
+<header class="hode">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <nav><a href="index.html#dropp">Dropp</a></nav>
+</header>
+
+<main class="bredde kasse">
+  <div>
+    <a class="tilbake" href="kasse-droppside.html"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M32 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Tilbake til Scoop</span></a>
+    <h1>Bestilling</h1>
+    <p class="kasseingress" data-hvis="for">Du bestiller fra <b>Blom i vase</b>. Alt på brettet sendes samlet i april 2027. Du kan avbestille gratis fram til 28. februar.</p>
+    <p class="kasseingress" data-hvis="slutt">Du bestiller fra <b>Blom i vase</b>. Alt på brettet sendes samlet i april 2027.</p>
+
+    <!-- SLUTTSALGET: før kunden skriver noe, så hun vet at dette er bindende. -->
+    <div class="fase slutt" data-hvis="slutt" role="note">
+      <b><span class="sluttmerke">Sluttsalg</span> Dette er det som er igjen i Scoop.</b>
+      Fristen for å bestille var 28. februar. Det du bestiller nå, er bindende og kan ikke avbestilles. Droppet lukker for pakking søndag 7. mars.
+    </div>
+
+    <!-- TRINN 1: hvem og hvor, med frakten. Fylt ut og lukket i denne skissen. Skjemaet er som i kasse.html?steg=levering. -->
+    <section class="trinn ferdig" aria-labelledby="t1">
+      <div class="trinnhode"><span class="nr" aria-hidden="true">✓</span><h2 id="t1">Sendes til</h2><a class="lenke" href="kasse.html?steg=levering">Endre</a></div>
+      <p class="utfylt">Kari Nordmann<br>Storgata 12, 4013 Stavanger<span>kari.nordmann@gmail.com · +47 912 34 567</span></p>
+      <div class="fraktlinje">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg>
+        <span><b>Med posten fra Blom i vase</b>Sendes i april 2027, alt i én pakke.</span>
+        <span class="belop">79 kr</span>
+      </div>
+    </section>
+
+    <!-- TRINN 2: betalingen. -->
+    <section class="trinn" aria-labelledby="t2" id="betaling">
+      <div class="trinnhode"><span class="nr">2</span><h2 id="t2">Betaling</h2></div>
+
+      <!-- Bare med testnøkler (pk_test_). Står øverst, så ingen tror de har betalt. -->
+      <div class="testband" data-hvis="test !t-ikkeklar" role="note"><b>Testbetaling. Ingen penger trekkes.</b><span>Bruk testkortet 4242 4242 4242 4242, en dato fram i tid og tre sifre.</span></div>
+
+      <!-- Bonden har ikke koblet til Stripe, eller Stripe mangler noe fra henne. Kassen kan ikke ta betalt. -->
+      <div class="melding info" data-hvis="t-ikkeklar" role="note">
+        <b>Blom i vase kan ikke ta imot kortbetaling ennå.</b>
+        Ingenting er trukket, og brettet ditt blir liggende. Prøv igjen senere, eller skriv til post@blomivase.no.
+      </div>
+
+      <!-- KORTFELTET: Stripes Payment Element. Tegnet her slik det ser ut med Appearance-innstillingene i docs/kassedesign.md. -->
+      <div class="stripe" data-hvis="!t-laster !t-ikkeklar" aria-label="Kortet (Stripe)">
+        <label class="sf hel">Kortnummer
+          <span class="inn" data-hvis="!t-avvist">4242 4242 4242 4242<span class="merker"><i>VISA</i></span></span>
+          <span class="inn feil" data-hvis="t-avvist">4000 0000 0000 0002<span class="merker"><i>VISA</i></span></span>
+          <span class="sffeil" data-hvis="t-avvist">Kortet ble avvist.</span>
+        </label>
+        <label class="sf">Utløpsdato<span class="inn">08 / 29</span></label>
+        <label class="sf">Sikkerhetskode<span class="inn">123</span></label>
+      </div>
+      <div class="stripe laster" data-hvis="t-laster" aria-busy="true" aria-label="Kortfeltet lastes">
+        <span class="sf hel">Kortnummer<span class="inn">.</span></span>
+        <span class="sf">Utløpsdato<span class="inn">.</span></span>
+        <span class="sf">Sikkerhetskode<span class="inn">.</span></span>
+      </div>
+      <p class="stripe-kilde" data-hvis="!t-ikkeklar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Kortnummeret går rett til Stripe. Verken Blomsterkollektivet eller bonden ser det.</p>
+
+      <!-- SLIK GÅR BETALINGEN. -->
+      <ul class="slik" data-hvis="!t-ikkeklar">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg><span>Du betaler <b>Blom i vase</b>, som er selgeren. Betalingen går gjennom Stripe, og beløpet står med bondens navn på kontoutskriften.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Kortet trekkes nå. Pluggene sendes i april 2027.</span></li>
+      </ul>
+
+      <div class="vilkar" data-hvis="!t-ikkeklar">
+        <h3>Dette sier du ja til</h3>
+        <ul>
+          <li>Du kjøper av Blom i vase. Blomsterkollektivet er markedsplassen.</li>
+          <li>Sendes i april 2027. Alt i droppet kommer i samme pakke.</li>
+          <li>Prisene er med merverdiavgift. Frakten er 79 kr for hele bestillingen.</li>
+          <li data-hvis="for">Du kan avbestille gratis fram til 28. februar, og får da alle pengene tilbake. Etter fristen er bestillingen bindende. Det er ikke angrerett på levende planter.</li>
+          <li data-hvis="slutt">Dette er sluttsalget etter bestillingsfristen. Bestillingen er bindende og kan ikke avbestilles. Det er ikke angrerett på levende planter.</li>
+          <li data-hvis="test">Dette er en testbestilling. Ingen penger trekkes.</li>
+          <li>Les <a class="lenke" href="#">kjøpsvilkårene</a> og <a class="lenke" href="#">personvernerklæringen</a>.</li>
+        </ul>
+      </div>
+      <label class="godta" data-hvis="!t-ikkeklar"><input type="checkbox" checked><span>Jeg har lest punktene over og godtar dem.</span></label>
+
+      <!-- MELDINGENE etter et trykk. Hver sier om noe er trukket. -->
+      <div class="melding feil" data-hvis="t-avvist" role="alert">
+        <b>Kortet ble avvist, og ingenting er trukket.</b>
+        Sjekk tallene, prøv et annet kort, eller spør banken din hvorfor.
+      </div>
+      <div class="melding feil" data-hvis="t-avbrutt" role="alert">
+        <b>Betalingen ble ikke godkjent hos banken, og ingenting er trukket.</b>
+        Lukket du vinduet fra banken, kan du trykke på knappen igjen.
+      </div>
+      <div class="melding feil" data-hvis="t-utsolgt" role="alert">
+        <b>Det er bare 3 igjen av Red Velvet Scoop.</b>
+        <p>Noen bestilte samtidig med deg. Bestillingen er ikke lagt inn, og ingenting er trukket fra kortet. Du kan se et reservert beløp i nettbanken en kort stund. Det forsvinner av seg selv.</p>
+        <p><a class="lenke" href="kasse-droppside.html">Endre brettet</a></p>
+      </div>
+      <div class="melding feil" data-hvis="t-stengt" role="alert">
+        <b>Droppet stengte før bestillingen var ferdig.</b>
+        Bestillingen er ikke lagt inn, og ingenting er trukket fra kortet. Du kan se et reservert beløp i nettbanken en kort stund. Det forsvinner av seg selv.
+      </div>
+      <div class="melding feil" data-hvis="t-endret" role="alert">
+        <b>Rabattkoden SCOOP20 er stoppet av bonden, og summen er endret.</b>
+        Ingenting er trukket. Summen er nå 1 091,50 kr. Se over brettet, og trykk på knappen igjen hvis du vil bestille.
+      </div>
+
+      <div class="betal" data-hvis="!t-ikkeklar">
+        <button type="button" class="knapp" data-hvis="t-klar">Bestill og betal <span data-sum>1 091,50 kr</span></button>
+        <button type="button" class="knapp" data-hvis="t-avvist">Bestill og betal <span data-sum>1 091,50 kr</span></button>
+        <button type="button" class="knapp" data-hvis="t-avbrutt">Bestill og betal <span data-sum>1 091,50 kr</span></button>
+        <button type="button" class="knapp" data-hvis="t-endret">Bestill og betal 1 091,50 kr</button>
+        <button type="button" class="knapp" data-hvis="t-laster" disabled>Bestill og betal <span data-sum>1 091,50 kr</span></button>
+        <button type="button" class="knapp venter" data-hvis="t-betaler" disabled aria-busy="true"><span class="snurr" aria-hidden="true"></span>Betaler …</button>
+        <button type="button" class="knapp venter" data-hvis="t-treds" disabled aria-busy="true"><span class="snurr" aria-hidden="true"></span>Venter på banken …</button>
+        <button type="button" class="knapp" data-hvis="t-utsolgt" disabled>Bestill og betal <span data-sum>1 091,50 kr</span></button>
+        <button type="button" class="knapp" data-hvis="t-stengt" disabled>Droppet er stengt</button>
+        <p class="under" data-hvis="t-betaler">Ikke lukk siden. Det tar noen sekunder.</p>
+        <p class="under" data-hvis="for !t-betaler !t-stengt">Avbestiller du innen 28. februar, får du alle pengene tilbake.</p>
+        <p class="under" data-hvis="slutt !t-betaler !t-stengt">Bestillingen er bindende og kan ikke avbestilles.</p>
+      </div>
+    </section>
+
+    <aside class="selger mobil" aria-label="Selger">
+      <div class="hvem"><span class="portrett"><img src="../assets/folk/fjola.jpg" alt="" style="--fokus:66% 46%;--zoom:3.2"></span><span><b>Blom i vase</b>Selger</span></div>
+      <dl>
+        <div><dt>Foretak</dt><dd>Blom i vase Fjola Ås</dd></div>
+        <div><dt>Org.nr.</dt><dd>912 345 678</dd></div>
+        <div><dt>Sted</dt><dd>Jæren</dd></div>
+        <div><dt>E-post</dt><dd>post@blomivase.no</dd></div>
+      </dl>
+      <p class="plattform">Selgeren er næringsdrivende. Blomsterkollektivet er markedsplassen og tar imot bestillingen for bonden.</p>
+    </aside>
+  </div>
+
+  <!-- BRETTET: summen slik Medusa har regnet den. Rabattene står hver for seg. På mobil lukket til én linje. -->
+  <aside class="kassebrett" aria-labelledby="bt" id="kassebrett">
+    <button type="button" class="vis-brett" aria-expanded="false" aria-controls="brettinnhold">
+      <span class="minihoder" aria-hidden="true"><img src="../assets/blaatrykk/hoder/marshmallow.webp" alt=""><img src="../assets/blaatrykk/hoder/raspberry-ripple.webp" alt=""><img src="../assets/blaatrykk/hoder/banana.webp" alt=""><img src="../assets/blaatrykk/hoder/red-velvet.webp" alt=""></span>
+      <span class="tekst"><b>Brettet ditt</b><span>15 plugger<span data-hvis="kode"> · med rabattkode</span></span></span>
+      <span class="total" data-sum>1 091,50 kr</span>
+      <svg class="pil" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+    </button>
+    <div class="brettinnhold" id="brettinnhold">
+      <h2 id="bt">Brettet ditt</h2>
+      <p class="fra">Scoop fra Blom i vase</p>
+      <div class="rute" aria-hidden="true">
+        <span class="hull fylt"><img src="../assets/blaatrykk/hoder/marshmallow.webp" alt=""><b>6</b></span>
+        <span class="hull fylt"><img src="../assets/blaatrykk/hoder/raspberry-ripple.webp" alt=""><b>3</b></span>
+        <span class="hull fylt"><img src="../assets/blaatrykk/hoder/banana.webp" alt=""><b>3</b></span>
+        <span class="hull fylt"><img src="../assets/blaatrykk/hoder/red-velvet.webp" alt=""><b>3</b></span>
+        <span class="hull"></span><span class="hull"></span>
+      </div>
+      <ul class="linjer">
+        <li><span><b>Marshmallow Scoop</b>6 plugger</span><span class="belop">450 kr</span></li>
+        <li><span><b>Raspberry Ripple Scoop</b>3 plugger</span><span class="belop">225 kr</span></li>
+        <li><span><b>Banana Scoop</b>3 plugger</span><span class="belop">225 kr</span></li>
+        <li><span><b>Red Velvet Scoop</b>3 plugger</span><span class="belop">225 kr</span></li>
+      </ul>
+      <dl class="sum">
+        <div><dt>15 plugger</dt><dd>1 125 kr</dd></div>
+        <div class="spart"><dt><em class="pst">−10 %</em> Du har 15 plugger</dt><dd>−112,50 kr</dd></div>
+        <div class="spart" data-hvis="kode"><dt><em class="pst">−20 %</em> Rabattkode SCOOP20<small>På pluggene, etter mengderabatten</small></dt><dd>−202,50 kr</dd></div>
+        <div><dt>Frakt</dt><dd>79 kr</dd></div>
+      </dl>
+      <dl class="sum" id="betale">
+        <div class="alt"><dt>Å betale</dt><dd data-sum>1 091,50 kr</dd></div>
+      </dl>
+      <span class="mva">Herav merverdiavgift <span data-mva>218,30 kr</span></span>
+
+      <!-- RABATTKODEN: bare i sluttsalget. Lukket til en lenke, så kassen ikke sender folk ut for å lete etter koder. -->
+      <div class="kode" data-hvis="slutt">
+        <div data-hvis="kode">
+          <span class="visuelt-skjult">Rabattkode</span>
+          <div class="kodelagt"><span><span class="navn">SCOOP20</span> · 20 % på pluggene<small>Lagt på fra lenken du åpnet.</small></span><button type="button" aria-label="Ta bort rabattkoden SCOOP20">×</button></div>
+        </div>
+        <div data-hvis="utenkode">
+          <button type="button" class="apne">Har du en rabattkode?</button>
+        </div>
+        <div data-hvis="kodefeil">
+          <label for="kodeinn">Rabattkode</label>
+          <div class="kodefelt"><input id="kodeinn" value="SCOOP20" autocomplete="off" spellcheck="false" aria-describedby="kodefeil"><button type="button">Bruk</button></div>
+          <p class="kodefeil" id="kodefeil" role="alert" data-hvis="kodefeil-ukjent">Vi finner ingen kode som heter SCOOP20 i dette droppet. Sjekk at den er skrevet riktig.</p>
+          <p class="kodefeil" data-hvis="kodefeil-for">Koden virker fra 1. mars, når bestillingsfristen er ute.</p>
+          <p class="kodefeil" data-hvis="kodefeil-kjopere">Koden gjelder bare for dem som alt har bestilt i Scoop, når de legger til på bestillingen sin. Har du bestilt, bruk lenken «Legg til flere plugger» i kvitteringen.</p>
+          <p class="kodefeil" data-hvis="kodefeil-stoppet">Koden er stoppet av bonden og virker ikke lenger.</p>
+        </div>
+      </div>
+
+      <a class="endre lenke" href="kasse-droppside.html">Endre brettet</a>
+
+      <div class="selger">
+        <div class="hvem"><span class="portrett"><img src="../assets/folk/fjola.jpg" alt="" style="--fokus:66% 46%;--zoom:3.2"></span><span><b>Blom i vase</b>Selger</span></div>
+        <dl>
+          <div><dt>Foretak</dt><dd>Blom i vase Fjola Ås</dd></div>
+          <div><dt>Org.nr.</dt><dd>912 345 678</dd></div>
+          <div><dt>Sted</dt><dd>Jæren</dd></div>
+          <div><dt>E-post</dt><dd>post@blomivase.no</dd></div>
+        </dl>
+        <p class="plattform">Selgeren er næringsdrivende. Blomsterkollektivet er markedsplassen og tar imot bestillingen for bonden.</p>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- 3D SECURE: bankens side i Stripes boks over kassen. Kunden blir på siden (redirect: "if_required"). Innholdet er bankens, ikke vårt. -->
+<div class="treds" data-hvis="t-treds" role="dialog" aria-modal="true" aria-labelledby="tredstittel">
+  <div>
+    <p class="banktopp"><span>Banken din</span><span>Sikker betaling</span></p>
+    <h2 id="tredstittel">Bekreft kjøpet</h2>
+    <p>Blom i vase · 1 091,50 kr</p>
+    <p>Åpne appen til banken din og godkjenn betalingen.</p>
+    <button type="button" class="bankknapp">Jeg har godkjent</button>
+    <a class="avbryt" href="?tilstand=avbrutt">Avbryt</a>
+  </div>
+</div>
+
+<footer class="bunn">
+  <a class="logo" href="index.html">Blomsterkollektivet</a>
+  <a href="mailto:hei@blomsterkollektivet.no">hei@blomsterkollektivet.no</a>
+</footer>
+
+<script>
+{
+  // Vis og skjul etter tilstanden. data-hvis="a !b": vises når a er med og b ikke er det.
+  const har = new Set(document.documentElement.dataset.merker.split(" "));
+  document.querySelectorAll("[data-hvis]").forEach(e => {
+    const ok = e.dataset.hvis.split(" ").every(m => m.startsWith("!") ? !har.has(m.slice(1)) : har.has(m));
+    if (!ok) e.hidden = true;
+  });
+  // Summen med rabattkoden: 1 125 − 112,50 − 202,50 + 79 = 889 kr.
+  if (har.has("kode")) {
+    document.querySelectorAll("[data-sum]").forEach(e => e.textContent = "889 kr");
+    document.querySelectorAll("[data-mva]").forEach(e => e.textContent = "177,80 kr");
+  }
+  // Velgeren i skissen er lukket, så den ikke dekker brettet. Den viser hvilken tilstand som er valgt.
+  const her = location.search || "?";
+  document.querySelectorAll("#velger a").forEach(a => { if (a.getAttribute("href") === her) a.setAttribute("aria-current", "page"); });
+  // Brettet på mobil åpnes og lukkes.
+  const brett = document.getElementById("kassebrett"), vis = brett.querySelector(".vis-brett");
+  vis.addEventListener("click", () => { const apen = brett.classList.toggle("apen"); vis.setAttribute("aria-expanded", apen); });
+}
+</script>
+</body>
+</html>

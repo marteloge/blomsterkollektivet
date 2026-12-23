@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Scoop · Admin · Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<link rel="stylesheet" href="kasse.css">
+<link rel="stylesheet" href="kassedesign.css">
+<script>
+  // ?kode=ingen: ingen kode ennå (skjemaet). ?kode=laget (standard): koden er laget, fristen er ikke ute.
+  // ?kode=aktiv: sluttsalget, koden virker. ?kode=stopp: spørsmålet før koden stoppes. ?kode=stoppet: koden er stoppet.
+  const P = new URLSearchParams(location.search);
+  const kode = ["ingen", "laget", "aktiv", "stopp", "stoppet"].includes(P.get("kode")) ? P.get("kode") : "laget";
+  const merker = new Set(["k-" + kode, kode === "aktiv" || kode === "stopp" || kode === "stoppet" ? "slutt" : "for"]);
+  document.documentElement.dataset.merker = [...merker].join(" ");
+</script>
+</head>
+<body class="bakrom">
+
+<!-- KORTET «SLUTTSALG OG RABATTKODE» PÅ /admin/dropp/<dropp>, 2026-12-23. Se docs/kassedesign.md, «Bondens side: sluttsalg og rabattkode».
+     Fargene og toppen er admin sine (apps/storefront/src/styles/bonde.css). Resten av siden er som i dag, og er bare antydet.
+     Begge fristene står her, fordi de henger sammen: lukker for pakking kan ikke være før bestillingsfristen.
+     Feltet «Bestillingsfrist» flyttes hit fra «Om droppet».
+     Ekte: Blom i vase, Scoop, 75 kr per plugg, rabattstigen. Funnet på: datoene, koden, antallet bestillinger. -->
+<details class="skisse" id="velger">
+  <summary>Skisse. Velg tilstand</summary>
+  <span class="varianter">
+    <span class="rad">Rabattkode: <a href="?kode=ingen">ingen ennå</a> · <a href="?">laget, før fristen</a> · <a href="?kode=aktiv">virker nå</a> · <a href="?kode=stopp">stoppe koden</a> · <a href="?kode=stoppet">stoppet</a></span>
+    <span class="rad"><a href="kasse-bonde-utbetaling.html">utbetaling</a></span>
+  </span>
+</details>
+
+<header class="adminhode">
+  <div class="bredde inn">
+    <a class="logo" href="#">Blomsterkollektivet <span class="merke">Admin</span></a>
+    <nav class="ut"><a href="kasse-droppside.html">Til butikken</a><a href="#">Min side</a></nav>
+    <nav class="sider" aria-label="Admin"><a href="#">Oversikt</a><a href="#" aria-current="page">Dropp</a><a href="#">Sorter</a><a href="#">Siden din</a><a href="#">Påmeldinger</a><a href="kasse-bonde-utbetaling.html">Utbetaling</a><a href="#">Abonnement</a><a href="#">Profil</a></nav>
+  </div>
+</header>
+
+<main class="bredde adminside">
+  <a class="tilbake" href="#"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M32 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Droppene dine</span></a>
+  <h1>Scoop</h1>
+  <p class="ingress">Droppet er lagt ut. Du kan endre teksten, bildet og fristene, legge til sorter og endre antallet. Det kundene allerede har bestilt, står fast.</p>
+
+  <section aria-labelledby="bestilling">
+    <h2 id="bestilling">Bestilling</h2>
+    <p style="margin-top:10px"><span class="lapp gronn" data-hvis="for">Åpent</span><span class="lapp gronn" data-hvis="slutt">Sluttsalg</span></p>
+    <p class="forklar" data-hvis="for">Droppet er åpent for bestilling til og med 28. februar. Så er det sluttsalg til og med 7. mars.</p>
+    <p class="forklar" data-hvis="slutt">Fristen er ute. Kundene kan kjøpe det som er igjen til og med 7. mars. Bestillingene er bindende.</p>
+    <div class="knapprad"><button type="button" class="knapp kontur">Avslutt salget nå</button></div>
+  </section>
+
+  <!-- DET NYE KORTET. -->
+  <section aria-labelledby="slutt">
+    <h2 id="slutt">Sluttsalg og rabattkode</h2>
+    <p class="forklar">Etter bestillingsfristen kan du selge det som er igjen, fram til du lukker for pakking. Bestillinger i sluttsalget er bindende. En rabattkode virker bare i sluttsalget, så ingen kan avbestille og kjøpe det samme billigere.</p>
+
+    <ol class="tidslinje" aria-label="Fristene i droppet">
+      <li class="na"><b>Åpent for bestilling</b><span>Til og med 28. februar. Kundene kan avbestille gratis.</span></li>
+      <li class="slutt"><b>Sluttsalg</b><span>1. til 7. mars. Det som er igjen. Bindende. Rabattkoden virker.</span></li>
+      <li><b>Lukket for pakking</b><span>Fra 8. mars. Du pakker og sender i april 2027.</span></li>
+    </ol>
+
+    <div class="akort">
+      <div class="feltrad" style="margin-top:0">
+        <label class="afelt">Bestillingsfrist<input type="date" value="2027-02-28"><small>Fram til denne dagen kan kundene avbestille gratis. Fristen kan bare flyttes senere.</small></label>
+        <label class="afelt">Lukker for pakking<input type="date" value="2027-03-07"><small>Valgfritt. Siste dag for sluttsalget. Står den tom, stenger droppet på fristen. Kan ikke være før fristen.</small></label>
+      </div>
+      <div class="knapprad"><button type="button" class="knapp">Lagre datoene</button></div>
+    </div>
+
+    <h3>Rabattkode</h3>
+
+    <!-- INGEN KODE: skjemaet. -->
+    <div class="akort" data-hvis="k-ingen">
+      <p class="forklar" style="margin-top:0">Lag en kode for å bli kvitt det som er igjen. Den virker fra 1. mars til droppet lukker for pakking. Du kan ha én kode om gangen.</p>
+      <div class="feltrad">
+        <label class="afelt kodeinn">Kode<input value="SCOOP20" maxlength="20" autocomplete="off" spellcheck="false"><small>4 til 20 bokstaver og tall, uten mellomrom. Kundene skal kunne skrive den.</small></label>
+        <label class="afelt">Rabatt<span class="medtegn"><input type="number" min="5" max="70" value="20" inputmode="numeric"> %</span><small>Fra 5 til 70 prosent av prisen på pluggene.</small></label>
+      </div>
+      <fieldset class="afelt" style="margin-top:16px;border:0;padding:0">
+        <legend>Hvem gjelder den for?</legend>
+        <div class="valg">
+          <label><input type="radio" name="hvem" checked><span><b>Alle i sluttsalget</b>Alle som bestiller etter fristen, også nye kunder.</span></label>
+          <label><input type="radio" name="hvem"><span><b>Bare dem som alt har bestilt</b>Bare når de legger til på en bestilling de la inn før koden ble laget. En takk til dem som bestilte tidlig.</span></label>
+        </div>
+      </fieldset>
+      <h3 style="margin-top:20px">Slik blir prisen per plugg</h3>
+      <dl class="regnestykke">
+        <div><dt>Prisen nå</dt><dd>75 kr</dd></div>
+        <div><dt>Med koden, 20 %</dt><dd>60 kr</dd></div>
+        <div><dt>Med koden og 5 % fra 6 plugger</dt><dd>57 kr</dd></div>
+        <div class="sum"><dt>Med koden og 10 % fra 12 plugger</dt><dd>54 kr, 28 % under prisen</dd></div>
+      </dl>
+      <p class="forklar">Mengderabatten kommer på toppen av koden. Koden gjelder enkeltpluggene som er med i mengderabatten. Ferdige pakker og frakt er ikke med. Andelen vår regnes av det kunden betaler etter rabatten.</p>
+      <div class="knapprad"><button type="button" class="knapp">Lag koden</button></div>
+    </div>
+
+    <!-- KODEN FINNES: koden og lenken å kopiere, status, regnestykket, stopp. -->
+    <div class="akort" data-hvis="!k-ingen">
+      <div class="kodekort">
+        <span class="stor">SCOOP20</span>
+        <span data-hvis="k-laget"><span class="lapp gul">Virker fra 1. mars</span></span>
+        <span data-hvis="k-aktiv"><span class="lapp gronn">Virker nå</span></span>
+        <span data-hvis="k-stopp"><span class="lapp gronn">Virker nå</span></span>
+        <span data-hvis="k-stoppet"><span class="lapp rod">Stoppet 3. mars kl. 10.12</span></span>
+        <span style="grid-column:1/-1;color:var(--dus)">20 % på pluggene · Alle i sluttsalget<span data-hvis="k-aktiv"> · Brukt i 4 bestillinger</span><span data-hvis="k-stopp"> · Brukt i 4 bestillinger</span><span data-hvis="k-stoppet"> · Brukt i 6 bestillinger</span></span>
+      </div>
+      <div data-hvis="!k-stoppet">
+        <div class="kopirad"><code>blomsterkollektivet.no/bonde/blom-i-vase/dropp/scoop?kode=SCOOP20</code><button type="button">Kopier lenken</button></div>
+        <div class="kopirad"><code>SCOOP20</code><button type="button">Kopier koden</button></div>
+        <p class="forklar">Del koden eller lenken selv, for eksempel i en melding eller på Instagram. Med lenken er koden lagt på brettet når kunden kommer.</p>
+        <p class="forklar">Vi kan også sende koden på e-post til dem som har sagt ja til e-post om dette, med «Send koden». Hver får den én gang.</p>
+        <dl class="regnestykke">
+          <div><dt>Prisen nå</dt><dd>75 kr</dd></div>
+          <div><dt>Med koden</dt><dd>60 kr</dd></div>
+          <div class="sum"><dt>Med koden og 10 % fra 12 plugger</dt><dd>54 kr</dd></div>
+        </dl>
+      </div>
+      <p class="forklar" data-hvis="k-stoppet">Kunder som hadde koden på brettet, får vite at den er stoppet før de betaler. Bestillinger som alt er betalt, beholder rabatten.</p>
+
+      <!-- Spørsmålet før koden stoppes. -->
+      <div class="melding info" data-hvis="k-stopp" role="alertdialog" aria-labelledby="stoppsp">
+        <b id="stoppsp">Stoppe SCOOP20?</b>
+        Kunder som har koden på brettet, mister rabatten før de betaler. Bestillinger som er betalt, beholder den. Du kan ikke slå den på igjen, men du kan lage en ny kode.
+        <div class="knapprad"><button type="button" class="knapp fare">Ja, stopp koden</button><button type="button" class="knapp kontur">Avbryt</button></div>
+      </div>
+      <div class="knapprad" data-hvis="!k-stopp !k-stoppet"><button type="button" class="knapp kontur fare">Stopp koden</button><span class="forklar" style="margin:0">En kode kan ikke endres. Stopp den og lag en ny.</span></div>
+      <div class="knapprad" data-hvis="k-stoppet"><button type="button" class="knapp">Lag ny kode</button></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="om">
+    <h2 id="om">Om droppet</h2>
+    <p class="forklar">Navn, tekst, når det sendes og merkelapper, som i dag. Bestillingsfristen står i kortet over.</p>
+  </section>
+</main>
+
+<script>
+{
+  const har = new Set(document.documentElement.dataset.merker.split(" "));
+  document.querySelectorAll("[data-hvis]").forEach(e => {
+    if (!e.dataset.hvis.split(" ").every(m => m.startsWith("!") ? !har.has(m.slice(1)) : har.has(m))) e.hidden = true;
+  });
+  // I sluttsalget er det midterste punktet på tidslinjen der droppet er nå.
+  if (har.has("slutt")) { const li = document.querySelectorAll(".tidslinje li"); li[0].classList.remove("na"); li[1].classList.add("na"); }
+  const her = location.search || "?";
+  document.querySelectorAll("#velger a").forEach(a => { if (a.getAttribute("href") === her) a.setAttribute("aria-current", "page"); });
+}
+</script>
+</body>
+</html>
