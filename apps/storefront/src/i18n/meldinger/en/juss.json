@@ -49,7 +49,7 @@
         "id": "bestilling",
         "tittel": "How to order",
         "innhold": [
-          "A drop is a pre-order. The grower offers a selection of varieties with an order deadline. You fill a tray and order before the deadline. After the deadline, the grower orders the plugs from the nursery based on the orders, and ships them when they are ready.",
+          "A drop is a pre-order. The grower offers a selection of varieties with an order deadline. You fill a tray and order before the deadline. The grower has ordered the plugs for the drop from a nursery, or grows them herself, and ships them when they are ready.",
           "When the plugs are shipped is stated in the drop and at checkout. If the grower changes the shipping time, you get an email about it.",
           "A tray is one order with one grower, and everything comes in the same parcel.",
           "The agreement is made when you have ordered at checkout and received the receipt on screen and by email. The receipt shows what you bought, the price, shipping, the seller and the points you agreed to."
@@ -60,7 +60,7 @@
         "tittel": "Price and payment",
         "innhold": [
           "Prices are in Norwegian kroner including VAT. Shipping is stated in the drop and at checkout, and is paid once for the whole order. The checkout shows the total before you order.",
-          "You pay with the payment solution at checkout when you order. This is because the grower orders the plugs from the nursery based on the orders after the deadline, and the plugs cannot be stored or sold to others if a customer does not pay.",
+          "You pay with the payment solution at checkout when you order. This is because the grower buys in or grows the plugs for the drop in advance, and the plugs cannot be stored or sold to others if a customer does not pay.",
           "The shop does not accept payment yet, so you cannot complete an order until the payment solution is in place. When it is, the checkout will say next to the button when the amount is charged.",
           "If the grower cannot deliver something you have paid for, you get the money for it back."
         ]
@@ -82,7 +82,7 @@
           "Plug plants are live plants that deteriorate quickly. Section 22 b of the Norwegian Cancellation Act (angrerettloven) exempts such goods from the right of withdrawal, so there is no right of withdrawal for the plugs.",
           "<b>Instead, you can cancel free of charge up to the order deadline of the drop.</b> You get all your money back, the same way you paid, within 14 days.",
           "The checkout has no cancel button. Write to the grower with «Get in touch» on her page, or to <epost>hei@blomsterkollektivet.no</epost>, and say which order it is.",
-          "After the deadline, the grower has ordered the plugs from the nursery based on the orders, and the order is binding.",
+          "Before the deadline, the grower can sell your plugs to another customer. After the deadline, the drop is closed and the order is binding.",
           "Your right to complain about defects applies regardless, see below."
         ]
       },

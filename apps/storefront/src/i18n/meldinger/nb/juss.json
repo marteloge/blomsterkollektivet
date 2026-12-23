@@ -49,7 +49,7 @@
         "id": "bestilling",
         "tittel": "Slik bestiller du",
         "innhold": [
-          "Et dropp er en forhåndsbestilling. Bonden legger ut et utvalg sorter med en frist. Du fyller et brett og bestiller før fristen. Etter fristen bestiller bonden pluggene fra gartneriet ut fra bestillingene, og sender dem når de er klare.",
+          "Et dropp er en forhåndsbestilling. Bonden legger ut et utvalg sorter med en frist. Du fyller et brett og bestiller før fristen. Bonden har bestilt pluggene til droppet fra et gartneri, eller dyrker dem selv, og sender dem når de er klare.",
           "Når pluggene sendes, står i droppet og i kassen. Endrer bonden sendetiden, får du e-post om det.",
           "Et brett er én bestilling hos én bonde, og alt kommer i samme pakke.",
           "Avtalen er inngått når du har bestilt i kassen og fått kvitteringen på skjermen og på e-post. Kvitteringen viser hva du har kjøpt, prisen, frakten, selgeren og punktene du sa ja til."
@@ -60,7 +60,7 @@
         "tittel": "Pris og betaling",
         "innhold": [
           "Prisene står i kroner med merverdiavgift. Frakten står i droppet og i kassen, og betales én gang for hele bestillingen. Kassen viser totalen før du bestiller.",
-          "Du betaler med betalingsløsningen i kassen når du bestiller. Det er fordi bonden bestiller pluggene fra gartneriet ut fra bestillingene etter fristen, og pluggene kan ikke lagres eller selges til andre hvis en kunde ikke betaler.",
+          "Du betaler med betalingsløsningen i kassen når du bestiller. Det er fordi bonden kjøper inn eller dyrker pluggene til droppet på forhånd, og pluggene kan ikke lagres eller selges til andre hvis en kunde ikke betaler.",
           "Butikken tar ikke imot betaling ennå, så du kan ikke fullføre en bestilling før betalingsløsningen er på plass. Da står det ved knappen i kassen når beløpet trekkes.",
           "Kan bonden ikke levere noe du har betalt for, får du pengene for det tilbake."
         ]
@@ -82,7 +82,7 @@
           "Pluggplanter er levende planter som forringes raskt. Angrerettloven § 22 b unntar slike varer fra angreretten, så det er ikke angrerett på pluggene.",
           "<b>I stedet kan du avbestille gratis fram til fristen i droppet.</b> Du får alle pengene tilbake, på samme måte som du betalte, innen 14 dager.",
           "Kassen har ingen knapp for å avbestille. Skriv til bonden med «Ta kontakt» på siden hennes, eller til <epost>hei@blomsterkollektivet.no</epost>, og si hvilken bestilling det gjelder.",
-          "Etter fristen har bonden bestilt pluggene fra gartneriet ut fra bestillingene, og da er bestillingen bindende.",
+          "Før fristen kan bonden selge pluggene dine til en annen kunde. Etter fristen er droppet stengt, og da er bestillingen bindende.",
           "Retten til å klage på feil og mangler gjelder uansett, se under."
         ]
       },

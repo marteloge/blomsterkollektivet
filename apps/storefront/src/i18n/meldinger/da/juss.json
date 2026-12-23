@@ -49,7 +49,7 @@
         "id": "bestilling",
         "tittel": "Sådan bestiller du",
         "innhold": [
-          "Et drop er en forudbestilling. Avleren lægger et udvalg af sorter ud med en sidste frist. Du fylder en bakke og bestiller før fristen. Efter fristen bestiller avleren plugsene hos gartneriet ud fra bestillingerne og sender dem, når de er klar.",
+          "Et drop er en forudbestilling. Avleren lægger et udvalg af sorter ud med en sidste frist. Du fylder en bakke og bestiller før fristen. Avleren har bestilt plugsene til droppet hos et gartneri, eller dyrker dem selv, og sender dem, når de er klar.",
           "Hvornår plugsene sendes, står i droppet og i kassen. Ændrer avleren tidspunktet, får du en e-mail om det.",
           "En bakke er én bestilling hos én avler, og alt kommer i samme pakke.",
           "Aftalen er indgået, når du har bestilt i kassen og fået kvitteringen på skærmen og på e-mail. Kvitteringen viser, hvad du har købt, prisen, fragten, sælgeren og de punkter, du sagde ja til."
@@ -60,7 +60,7 @@
         "tittel": "Pris og betaling",
         "innhold": [
           "Priserne står i norske kroner med moms. Fragten står i droppet og i kassen og betales én gang for hele bestillingen. Kassen viser totalen, før du bestiller.",
-          "Du betaler med betalingsløsningen i kassen, når du bestiller. Det er fordi avleren bestiller plugsene hos gartneriet ud fra bestillingerne efter fristen, og plugsene kan ikke opbevares eller sælges til andre, hvis en kunde ikke betaler.",
+          "Du betaler med betalingsløsningen i kassen, når du bestiller. Det er fordi avleren køber eller dyrker plugsene til droppet på forhånd, og plugsene kan ikke opbevares eller sælges til andre, hvis en kunde ikke betaler.",
           "Butikken tager ikke imod betaling endnu, så du kan ikke gennemføre en bestilling, før betalingsløsningen er på plads. Så står der ved knappen i kassen, hvornår beløbet trækkes.",
           "Kan avleren ikke levere noget, du har betalt for, får du pengene for det tilbage."
         ]
@@ -82,7 +82,7 @@
           "Plugplanter er levende planter, der hurtigt forringes. Den norske fortrydelseslov (angrerettloven) § 22 b undtager sådanne varer fra fortrydelsesretten, så der er ikke fortrydelsesret på plugsene.",
           "<b>I stedet kan du afbestille gratis frem til sidste frist i droppet.</b> Du får alle pengene tilbage, på samme måde som du betalte, inden 14 dage.",
           "Kassen har ingen knap til at afbestille. Skriv til avleren med «Kontakt» på hendes side, eller til <epost>hei@blomsterkollektivet.no</epost>, og sig, hvilken bestilling det gælder.",
-          "Efter fristen har avleren bestilt plugsene hos gartneriet ud fra bestillingerne, og så er bestillingen bindende.",
+          "Før fristen kan avleren sælge dine plugs til en anden kunde. Efter fristen er droppet lukket, og så er bestillingen bindende.",
           "Retten til at reklamere over fejl og mangler gælder under alle omstændigheder, se nedenfor."
         ]
       },
