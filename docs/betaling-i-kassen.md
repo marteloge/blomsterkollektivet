@@ -109,6 +109,7 @@ Mål: bonden blir kvitt rester, uten at noen kan avbestille og kjøpe det samme 
 - **Webhook hos Stripe:** ett endepunkt for hendelser fra tilkoblede kontoer («Connect»), til `https://api.blomsterkollektivet.no/hooks/stripe`, med hendelsene `payment_intent.amount_capturable_updated`, `payment_intent.payment_failed`, `account.updated`, `payout.failed`, `payout.canceled`, `charge.dispute.created` og `refund.failed`. Feiler behandlingen av en annen grunn enn reglene i droppet, svarer vi 500, og Stripe sender hendelsen på nytt.
 - **Jobber:** `trekk-kortbetalinger` går hver time. Den trekker det som er reservert, reparerer kjøp som stoppet midt i (ordre uten lenke til droppet eller uten betaling), kansellerer reservasjoner som er eldre enn en time og aldri ble en ordre, og varsler Marte om det den ikke klarer. `utbetal-alle` går hver morgen og betaler ut for sendte bestillinger.
 - **Grenser mot misbruk:** `/betaling` tar 30 forsøk i timen per avsender og 15 per brett, `/kasse` 60 og 30, og `/rabattkode` 20 og 10. Etter fem avviste kort på samme betaling kanselleres den. Tellerne ligger i minnet og nullstilles når backend starter på nytt.
+- **På `bk-1` siden 2026-12-23:** Stripes testnøkler, og et endepunkt hos Stripe i testmodus med hendelsene over. Ingen penger kan trekkes der før nøklene byttes.
 - **Testmodus:** nøkler som begynner med `sk_test_` og `pk_test_`. Kassen, kvitteringen, e-postene og `/admin/utbetaling` sier «Testbetaling. Ingen penger trekkes.» Ekte kort blir avvist.
 - **Lokalt:** `stripe listen --all-snapshot --forward-connect-to localhost:9000/hooks/stripe` gir hemmeligheten og sender hendelsene.
 - **Den manuelle betalingen** (`BETALING_MANUELL=1`) er bare for lokal prøving uten Stripe, aldri i drift.
@@ -119,7 +120,7 @@ Dette kan bare Marte gjøre:
 
 1. Bekreft foretaket (Løge Consulting AS) i Stripe-kontoen «Blomsterkollektivet», og slå på Connect i ekte modus.
 2. Lag de ekte nøklene, og et webhook-endepunkt for Connect som over.
-3. Legg de tre verdiene i `.env` på tjeneren, og legg ut på nytt.
+3. Bytt de tre verdiene i `/opt/bk/.env` på tjeneren, og start Medusa på nytt (`docker compose up -d medusa`). Regionen har alt leverandøren.
 4. Hver bonde kobler til på nytt i ekte modus. Kontoene fra testmodus følger ikke med.
 
 Før det bør en jurist eller regnskapsfører lese kjøpsvilkårene og kvitteringen (se [vilkar.md](vilkar.md) og [epost.md](epost.md)).
