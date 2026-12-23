@@ -30,6 +30,7 @@ import {
   type Folgingsepost,
   type Hendelsedata,
 } from "../../lib/varsel"
+import { lesMedbonderI } from "../../lib/dropp"
 import { BONDE_MODULE } from "../../modules/bonde"
 import type BondeService from "../../modules/bonde/service"
 import type { Utsendingstype } from "../../modules/folging/models/felles"
@@ -61,7 +62,14 @@ const KREV: Partial<Record<Utsendingstype, string>> = {
 
 export type Sendeutfall = { sendt: number; samlet: number; hoppet_over: number; feilet: number }
 
-type Droppinfo = { status: string; bonde_id: string; bonde: Bondedata; data: Droppdata }
+type Droppinfo = {
+  status: string
+  bonde_id: string
+  bonde: Bondedata
+  // Bøndene som selger sammen med hovedbonden. Følgerne deres får også e-postene om droppet.
+  medbonder: (Bondedata & { id: string })[]
+  data: Droppdata
+}
 // siste: siste dag hendelsen skjer (datoen, eller gjentas_til).
 type Hendelseinfo = { bonde: Bondedata; data: Hendelsedata; siste: string }
 
@@ -115,7 +123,7 @@ function lagLeser(container: MedusaContainer, grunner: Grunn[]) {
           entity: "dropp",
           fields: [
             "id", "handle", "navn", "ingress", "status", "frist_at", "sendes", "frakt", "varer.type",
-            "bonde.id", "bonde.handle", "bonde.merke", "bonde.navn", "bonde.sted",
+            "bonde.id", "bonde.handle", "bonde.merke", "bonde.navn", "bonde.sted", "medbonder.bonde_id",
           ],
           filters: { id },
         })
@@ -127,6 +135,7 @@ function lagLeser(container: MedusaContainer, grunner: Grunn[]) {
           status: d.status,
           bonde_id: d.bonde.id,
           bonde: bondedata(d.bonde),
+          medbonder: await lesMedbonderI(container, d.medbonder),
           data: {
             navn: d.navn,
             handle: d.handle,
@@ -217,10 +226,14 @@ async function lagDel(
       if (!dropp || dropp.status !== "apent") {
         return { hopp: "Droppet er ikke åpent lenger" }
       }
+      // Følger hun en medbonde, er e-posten fra den bonden: navnet i «fra»-feltet, og grensen på én e-post om dagen.
+      const fulgt = primar.mal_type === "bonde" ? dropp.medbonder.find((b) => b.id === primar.mal_id) : undefined
+      const fra = { merke: fulgt?.merke ?? dropp.bonde.merke, bonde_id: fulgt?.id ?? dropp.bonde_id }
+      const bondene = { bonde: dropp.bonde, medbonder: dropp.medbonder }
       if (m.utsending.type === "dropp_apnet") {
         const plante = primar.mal_type === "bonde" ? null : navn?.navn ?? null
-        const { emne, del } = droppApnetDel(sprak, { dropp: dropp.data, bonde: dropp.bonde, plante }, butikk)
-        return { ...felles, emne, del, merke: dropp.bonde.merke, bonde_id: dropp.bonde_id }
+        const { emne, del } = droppApnetDel(sprak, { dropp: dropp.data, ...bondene, plante }, butikk)
+        return { ...felles, emne, del, ...fra }
       }
       const frist = dropp.data.frist_at
       if (!frist || frist <= na) {
@@ -231,8 +244,8 @@ async function lagDel(
         return { hopp: "Har bestilt i droppet" }
       }
       const dager = Math.max(1, Math.ceil((frist.getTime() - na.getTime()) / DOGN))
-      const { emne, del } = fristSnartDel(sprak, { dropp: dropp.data, bonde: dropp.bonde, dager }, butikk)
-      return { ...felles, emne, del, merke: dropp.bonde.merke, bonde_id: dropp.bonde_id }
+      const { emne, del } = fristSnartDel(sprak, { dropp: dropp.data, ...bondene, dager }, butikk)
+      return { ...felles, emne, del, ...fra }
     }
     case "ny_hendelse": {
       const hendelse = await leser.hendelse(m.utsending.kilde_id)
