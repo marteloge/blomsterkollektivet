@@ -671,3 +671,8 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - Kl. 11.50 flyttet sendejobben påminnelsen til neste morgen (07.00 UTC) for alle tre: de hadde fått en e-post fra samme bonde samme dag, og regelen er én om dagen per bonde. Selve påminnelsen er derfor ikke lest.
   - Backend `test:unit` 25 av 25, med en ny test for e-posten om et dropp med medbonde.
   - **Lagt ut 2026-12-23** fra `main` ved `470bf9d` (PR #25), etter en kopi av databasen (`/opt/bk/backup/for-medbondefolgere-2026-12-23.sql.gz`). Bare Medusa-bildet var nytt. På tjeneren: Medusa er «healthy», koden i bildet har endringen, ingen feil i loggen, og `/`, `/dropp`, `/bonde`, `/for-bonder` og `/priser` gir 200. E-posten er ikke sett på domenet, for `bk-1` har ingen bønder, dropp eller følgere.
+- Fra Marte: «Gå over alle kontaktpunkter der en bonde nevnes med dropp og sjekk at begge er med om det er to bønder.» Gjort. Regelen og tabellen over alle kontaktpunktene står i [landingsside.md](landingsside.md), «Kontaktpunktene».
+  - **Nå med begge:** e-posten om et lagret brett, kassen, kvitteringen, «Min side», overskriften i kvitterings-e-posten, «Mer er lagt til», plantebiblioteket («Scoop fra …»), delingsbildet, listen for søkemotorer, siden som sletter et lagret brett, og widgeten på bondens egen nettside.
+  - **Fortsatt bare hovedbonden, med vilje:** alt som sier hvem kunden handler av (selgeren, «Du bestiller fra …», «Pakken fra … er sendt», «Skriv til …», omtalen).
+  - Medbøndene leses nå ett sted, `apps/backend/src/lib/medbonde.ts`.
+  - Backend `test:unit` 27 av 27, med en ny test for e-posten om et lagret brett.
