@@ -676,3 +676,5 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Fortsatt bare hovedbonden, med vilje:** alt som sier hvem kunden handler av (selgeren, «Du bestiller fra …», «Pakken fra … er sendt», «Skriv til …», omtalen).
   - Medbøndene leses nå ett sted, `apps/backend/src/lib/medbonde.ts`.
   - Backend `test:unit` 27 av 27, med en ny test for e-posten om et lagret brett.
+  - **Lagt ut 2026-12-23** fra `main` ved `dbc2c71` (PR #27), etter en kopi av databasen (`/opt/bk/backup/for-kontaktpunkter-2026-12-23.sql.gz`). De forrige bildene er merket `for-kontaktpunkter`. På tjeneren: Medusa og butikken er «healthy», ingen feil i loggene, og `/`, `/dropp`, `/bonde`, `/blomst`, `/blomst/skabiosa`, `/blomst/skabiosa/banana-scoop`, `/for-bonder`, `/priser`, `/vilkar` og `/llms.txt` gir 200. To bønder i ett dropp er ikke sett på domenet, for `bk-1` har ingen bønder eller dropp.
+- **Landingssiden-løpet er avsluttet.** Arbeidsmappen er lik `main`. Det som står igjen, står under «Ikke gjort» i [landingsside.md](landingsside.md).
