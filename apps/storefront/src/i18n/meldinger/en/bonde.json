@@ -202,7 +202,8 @@
     "apner": "Opens {dato}.",
     "apnerSnart": "Opens soon.",
     "seDroppet": "See the drop",
-    "stripe": "{navn} is open"
+    "stripe": "{navn} is open",
+    "sammenMed": "Together with {bonder}"
   },
   "blomstene": {
     "tittel": "What grows here",

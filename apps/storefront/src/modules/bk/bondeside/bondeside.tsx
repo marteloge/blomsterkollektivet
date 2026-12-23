@@ -308,7 +308,8 @@ export default async function Bondesiden({ bonde }: { bonde: BondesideOffentlig 
                 ? {
                     tittel: t("dropp.stripe", { navn: apentDropp.navn }),
                     tekst: apentDropp.frist_at ? t("dropp.igjen", { dager: dagerTil(apentDropp.frist_at) }) : null,
-                    href: droppadresse(bonde.handle, apentDropp.handle),
+                    // Er bonden medbonde, ligger droppet under hovedbonden.
+                    href: droppadresse(apentDropp.bonde?.handle ?? bonde.handle, apentDropp.handle),
                   }
                 : null
             }

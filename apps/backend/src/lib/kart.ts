@@ -35,6 +35,7 @@ export async function lesKartbonder(container: MedusaContainer) {
     fields: [
       "id", "handle", "merke", "navn", "sted", "omtale", "bilde", "bilde_fokus", "bilde_zoom", "land", "adresse",
       "postnummer", "poststed", "tilbudstyper", "dropps.handle", "dropps.navn", "dropps.status", "dropps.frist_at",
+      "dropps.medbonder.bonde_id",
     ],
     filters: { status: "godkjent" },
   })
@@ -45,6 +46,18 @@ export async function lesKartbonder(container: MedusaContainer) {
   ])
   const sideFor = new Map(sider.map((side) => [side.bonde_id, side]))
   const na = Date.now()
+  type Droppet = NonNullable<NonNullable<(typeof data)[number]["dropps"]>[number]>
+  const apne = (dropp: Droppet | null): Droppet[] =>
+    dropp?.status === "apent" && (!dropp.frist_at || new Date(dropp.frist_at).getTime() > na) ? [dropp] : []
+  // Åpne dropp der bonden er medbonde, teller som bondens egne (src/modules/dropp/models/medbonde.ts).
+  const somMedbonde = new Map<string, Droppet[]>()
+  for (const dropp of data.flatMap((bonde) => (bonde.dropps ?? []).flatMap(apne))) {
+    for (const medbonde of dropp.medbonder ?? []) {
+      if (medbonde) {
+        somMedbonde.set(medbonde.bonde_id, [...(somMedbonde.get(medbonde.bonde_id) ?? []), dropp])
+      }
+    }
+  }
   return data
     .sort((a, b) => a.merke.localeCompare(b.merke, "nb"))
     .map((bonde) => {
@@ -52,11 +65,11 @@ export async function lesKartbonder(container: MedusaContainer) {
       const topp = (side?.topp ?? null) as Toppen
       const hele = ((side?.besok ?? null) as Besoket)?.adresse === "hele"
       const tilbud = (bonde.tilbudstyper ?? []) as string[]
-      const apent = (bonde.dropps ?? [])
-        .flatMap((dropp) =>
-          dropp?.status === "apent" && (!dropp.frist_at || new Date(dropp.frist_at).getTime() > na) ? [dropp] : []
-        )
-        .sort((a, b) => String(a.frist_at ?? "9").localeCompare(String(b.frist_at ?? "9")))[0]
+      // Det med nærmest frist først. Et dropp uten frist står sist.
+      const frist = (dropp: Droppet) => (dropp.frist_at ? new Date(dropp.frist_at).getTime() : Infinity)
+      const apent = [...(bonde.dropps ?? []).flatMap(apne), ...(somMedbonde.get(bonde.id) ?? [])].sort(
+        (a, b) => frist(a) - frist(b)
+      )[0]
       return {
         handle: bonde.handle,
         merke: bonde.merke,

@@ -213,7 +213,7 @@ export function lagKalender(
 
   // Droppene: siste dag å bestille i et åpent dropp, og dagen et dropp som kommer, åpner. Som hele dager.
   const fraDropp = bonde.dropp.flatMap((d) => {
-    const url = absolutt(droppadresse(bonde.handle, d.handle))
+    const url = absolutt(droppadresse(d.bonde?.handle ?? bonde.handle, d.handle))
     const heldag = (id: string, tid: string, tittel: string, linjer: string[]) => {
       const dato = iOslo(new Date(tid)).dato
       return dato < idag

@@ -202,7 +202,8 @@
     "apner": "Åbner {dato}.",
     "apnerSnart": "Åbner snart.",
     "seDroppet": "Se droppet",
-    "stripe": "{navn} er åbent"
+    "stripe": "{navn} er åbent",
+    "sammenMed": "Sammen med {bonder}"
   },
   "blomstene": {
     "tittel": "Det, der vokser her",

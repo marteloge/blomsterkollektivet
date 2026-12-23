@@ -1,5 +1,6 @@
 import { hentBonder, hentDroppliste, hentSlekter } from "@lib/bk/api"
 import { absolutt, bondeadresse, droppadresse, NETTSTED, slektsadresse } from "@lib/bk/nettsted"
+import { bondeneI } from "@modules/bk/felles/bondemerke"
 import { flere } from "@modules/bk/felles/format"
 import { EPOST } from "@modules/bk/felles/bunn"
 
@@ -41,7 +42,7 @@ ${bonder.length ? bonder.map((bonde) => `- [${bonde.merke}](${absolutt(bondeadre
 
 ## Dropp
 
-${dropp.length ? dropp.map((ett) => `- [${ett.bonde ? `${ett.navn} fra ${ett.bonde.merke}` : ett.navn}](${absolutt(droppadresse(ett.bonde?.handle, ett.handle))})${ett.ingress ? `: ${ett.ingress.replace(/\s+/g, " ").trim()}` : ""}`).join("\n") : "Ingen dropp er åpne eller kommer akkurat nå."}
+${dropp.length ? dropp.map((ett) => `- [${ett.bonde ? `${ett.navn} fra ${bondeneI(ett).map((bonde) => bonde.merke).join(" og ")}` : ett.navn}](${absolutt(droppadresse(ett.bonde?.handle, ett.handle))})${ett.ingress ? `: ${ett.ingress.replace(/\s+/g, " ").trim()}` : ""}`).join("\n") : "Ingen dropp er åpne eller kommer akkurat nå."}
 
 ## Mer
 

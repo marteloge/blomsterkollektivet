@@ -7,7 +7,8 @@ import { SYNLIGE_DROPP } from "../modules/dropp/models/felles"
 // HVEM DYRKER FAVORITTEN DIN? Kapitlet «Blomstene» på forsiden (GET /store/plantebibliotek/dyrkere). Her leses det bare.
 // Sortene i plantebiblioteket, hver med de godkjente bøndene som dyrker den. En bonde dyrker en sort når sorten står
 // under «Det som vokser her» på siden hennes (bondeside.blomstene, og delen er ikke skjult), eller når hun selger den i
-// et dropp som er planlagt, kommer eller er åpent.
+// et dropp som er planlagt, kommer eller er åpent. En medbonde dyrker sortene bonden har plugger av i droppet
+// (droppandel, src/modules/dropp/models/droppandel.ts).
 
 // Høyst så mange sorter. Klyngen på forsiden er tegnet for rundt 26 blomsterhoder.
 const MAKS_SORTER = 40
@@ -52,6 +53,7 @@ export async function lesDyrkere(container: MedusaContainer, locale?: string) {
       fields: [
         "id", "handle", "merke", "navn", "sted", "bilde", "bilde_fokus", "bilde_zoom",
         "dropps.handle", "dropps.navn", "dropps.status", "dropps.varer.plantesort.id",
+        "dropps.varer.andeler.bonde_id", "dropps.varer.andeler.antall",
       ],
       filters: { status: "godkjent" },
     }),
@@ -88,7 +90,14 @@ export async function lesDyrkere(container: MedusaContainer, locale?: string) {
       }
       for (const vare of dropp.varer ?? []) {
         if (vare?.plantesort) {
-          merk(vare.plantesort.id, bonde.id, { handle: dropp.handle, navn: dropp.navn, status: dropp.status })
+          const droppet = { handle: dropp.handle, navn: dropp.navn, status: dropp.status }
+          merk(vare.plantesort.id, bonde.id, droppet)
+          // Medbøndene som har plugger av sorten. En som ikke er godkjent, faller bort når bøndene slås opp under.
+          for (const andel of vare.andeler ?? []) {
+            if (andel && andel.antall > 0) {
+              merk(vare.plantesort.id, andel.bonde_id, droppet)
+            }
+          }
         }
       }
     }

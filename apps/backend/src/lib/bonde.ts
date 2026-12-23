@@ -4,7 +4,7 @@ import { BONDE_MODULE } from "../modules/bonde"
 import { ONSKEFUNKSJONER } from "../modules/bonde/models/onske"
 import type BondeService from "../modules/bonde/service"
 import { DELER, FARGEFORSLAG, LAGRINGSDELER, TILBUDSTYPER, type Innhold } from "../workflows/bondeside/skjema"
-import { lesDroppliste } from "./dropp"
+import { lesDroppliste, lesMedbondeDropp } from "./dropp"
 import { harTilgang, lesAbonnement, nivaInfo, sideForNiva } from "./niva"
 import { tellPameldte } from "./pamelding"
 import { feil, tekst } from "./tekster"
@@ -101,7 +101,11 @@ export async function lesOffentligBonde(container: MedusaContainer, handle: stri
     // Vurderinger (bolk 5): omtalene, snittet og fordelingen («Hva kundene sier», src/lib/vurdering.ts)
     lesOmtaler(container, bonde.id, visning.locale),
   ])
-  const handles = (bonde.dropps ?? []).flatMap((dropp) => (dropp ? [dropp.handle] : []))
+  // Bondens egne dropp, og droppene der bonden er medbonde (src/modules/dropp/models/medbonde.ts).
+  const handles = [
+    ...(bonde.dropps ?? []).flatMap((dropp) => (dropp ? [dropp.handle] : [])),
+    ...(await lesMedbondeDropp(container, bonde.id)),
+  ]
   return {
     handle: bonde.handle,
     merke: bonde.merke,

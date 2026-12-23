@@ -6,11 +6,12 @@ import { hentPlanlagtBrett } from "@lib/bk/planlagt-brett"
 import { Dropp } from "@lib/bk/typer"
 import StrukturertData from "@modules/bk/bibliotek/strukturert-data"
 import Droppside from "@modules/bk/dropp/droppside"
+import { bondeneI } from "@modules/bk/felles/bondemerke"
 import Bunn from "@modules/bk/felles/bunn"
 import { dagerTil } from "@modules/bk/felles/format"
 import Hode from "@modules/bk/felles/hode"
 import { Metadata } from "next"
-import { getTranslations } from "next-intl/server"
+import { getFormatter, getTranslations } from "next-intl/server"
 import { notFound, permanentRedirect } from "next/navigation"
 
 type Props = {
@@ -34,8 +35,10 @@ async function finnDroppet({ params }: Pick<Props, "params">) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const dropp = await finnDroppet({ params })
-  const t = await getTranslations("dropp.meta")
-  const tittel = t("tittelMedBonde", { navn: dropp.navn, bonde: dropp.bonde.merke })
+  const [t, format] = await Promise.all([getTranslations("dropp.meta"), getFormatter()])
+  // «Scoop fra Blom i vase og Blomster i Byen» når droppet har medbønder.
+  const bonder = format.list(bondeneI(dropp).map((bonde) => bonde.merke), { type: "conjunction" })
+  const tittel = t("tittelMedBonde", { navn: dropp.navn, bonde: bonder })
   return sidedata({
     tittel,
     beskrivelse:

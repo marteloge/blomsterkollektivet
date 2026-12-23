@@ -64,7 +64,9 @@ type Dropphode = {
   sendes: string
   tagger: string[]
   levering: string[]
+  // Hovedbonden eier droppet og er selgeren. Medbøndene selger sammen med hovedbonden.
   bonde: Bonde | null
+  medbonder: Bonde[]
 }
 
 // GET /store/dropp: droppene på forsiden.
