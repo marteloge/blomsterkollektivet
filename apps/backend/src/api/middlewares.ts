@@ -49,8 +49,14 @@ import { foresporselSkjema, mottakerstatusSkjema, oppdragSkjema } from "../workf
 // Rette arter, serier og sorter i plantebiblioteket, med oversettelser
 import { artrettingSkjema } from "../workflows/plantebibliotek/art"
 // Kassen (docs/kasse.md)
-import { droppvarselSkjema, fullforSkjema, leveringSkjema, tilleggSkjema } from "../workflows/kasse/skjema"
-import { bareEgenOrdre, stengtOrdreoverforing, stoppFullforingUtenomKassen } from "../lib/kasse"
+import { betalingSkjema, droppvarselSkjema, fullforSkjema, leveringSkjema, tilleggSkjema } from "../workflows/kasse/skjema"
+import {
+  bareEgenOrdre,
+  stengtOrdreoverforing,
+  stoppFullforingUtenomKassen,
+  stoppKortbetalingUtenomKassen,
+  stoppMetadataPaBrett,
+} from "../lib/kasse"
 import { sendtSkjema } from "../workflows/ordre/ordre"
 import { oversettelseSkjema, stoppOversettelseTilGrunnspraket } from "../workflows/plantebibliotek/oversettelse"
 import { serierettingSkjema } from "../workflows/plantebibliotek/serie"
@@ -96,9 +102,10 @@ export default defineMiddlewares({
         }),
       ],
     },
-    // Regionen har bare Medusas manuelle betaling. Uten denne sperren kan hvem som helst gjøre en kurv om til en ordre
-    // gjennom API-et og binde opp plantene uten å betale. Kassen for dropp bruker ikke ruten (workflows/kasse), og
-    // nekter selv manuell betaling uten BETALING_MANUELL=1 (lib/kasse.ts). Fjernes når en ekte betaling er inne.
+    // Uten denne sperren kan hvem som helst gjøre en kurv om til en ordre gjennom API-et med Medusas manuelle betaling
+    // og binde opp plantene uten å betale. Kassen for dropp bruker ikke ruten (workflows/kasse), og nekter selv
+    // manuell betaling uten BETALING_MANUELL=1 (lib/kasse.ts). Kortbetalingen går også bare gjennom kassen, så
+    // sperren blir stående.
     {
       method: ["POST"],
       matcher: "/store/carts/:id/complete",
@@ -371,6 +378,30 @@ export default defineMiddlewares({
     },
     // Et brett blir en ordre bare gjennom kassen, som holder lagerlåsen for droppet (src/lib/kasse.ts).
     { method: ["POST"], matcher: "/store/carts/:id/complete", middlewares: [stoppFullforingUtenomKassen] },
+    // Handlekurvens metadata følger med til ordren. På et brett skriver bare kassen dem (src/lib/kasse.ts).
+    { method: ["POST"], matcher: "/store/carts/:id", middlewares: [stoppMetadataPaBrett] },
+    // KORTBETALING (Stripe, src/workflows/betaling/start-betaling.ts). Startes bare gjennom kassen, der serveren
+    // bestemmer konto, beløp og andel. Medusas ruter for betalingsøkter avviser kortbetalingen (src/lib/kasse.ts).
+    {
+      method: ["POST"],
+      matcher: "/store/brett/:id/betaling",
+      middlewares: [
+        authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }),
+        validateAndTransformBody(betalingSkjema),
+      ],
+    },
+    {
+      method: ["POST"],
+      matcher: "/store/payment-collections/:id/payment-sessions",
+      middlewares: [stoppKortbetalingUtenomKassen],
+    },
+    {
+      method: ["POST"],
+      matcher: "/store/payment-collections/:id/payment-sessions/:session_id",
+      middlewares: [stoppKortbetalingUtenomKassen],
+    },
+    // Hendelsene fra Stripe (src/api/hooks/stripe). Signaturen gjelder den rå bodyen, så den tas vare på.
+    { method: ["POST"], matcher: "/hooks/stripe", bodyParser: { preserveRawBody: true } },
     // Medusas egne ordreruter: en ordre bare til kunden som eier den, og ingen overføring (src/lib/kasse.ts).
     {
       method: ["GET"],

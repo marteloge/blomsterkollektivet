@@ -9,7 +9,8 @@ import {
   removeShippingMethodFromCartStep,
   updateCartWorkflow,
 } from "@medusajs/medusa/core-flows"
-import { kanBestilles, lesBrettgrunnlag } from "../../lib/brett"
+import { lesBrettgrunnlag } from "../../lib/brett"
+import { kanBestilles } from "../../lib/fase"
 import { LAND, VALUTA } from "../../lib/butikk"
 import { sammeNokkel } from "../../lib/kasse"
 import { feil, sprakFra } from "../../lib/tekster"
@@ -54,7 +55,7 @@ const finnBestillingForTilleggStep = createStep("finn-bestilling-for-tillegg", a
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data: droppene } = await query.graph({
     entity: "dropp",
-    fields: ["id", "handle", "status", "frist_at"],
+    fields: ["id", "handle", "status", "frist_at", "stenger_at"],
     filters: { id: hoved.dropp_id! },
   })
   const dropp = droppene[0]

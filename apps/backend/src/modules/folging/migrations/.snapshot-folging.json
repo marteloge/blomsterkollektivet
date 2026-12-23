@@ -963,7 +963,8 @@
             "dropp_apnet",
             "frist_snart",
             "ny_hendelse",
-            "nyhetsbrev"
+            "nyhetsbrev",
+            "sluttsalg"
           ],
           "mappedType": "enum"
         },

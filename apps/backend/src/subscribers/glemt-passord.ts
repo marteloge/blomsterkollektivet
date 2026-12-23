@@ -1,11 +1,15 @@
 import { SubscriberArgs, type SubscriberConfig } from "@medusajs/medusa"
-import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
-import { tekst } from "../lib/tekster"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+import { beskjed } from "../lib/epost/oppsett"
+import { KOLLEKTIVET } from "../lib/epost/tema"
+import { sprakFra, tekst } from "../lib/tekster"
+import { sendEpost } from "../lib/varsel"
 
 // Sender lenken for å sette nytt passord. Kunder får en lenke til butikken, administratorer til Medusa-admin.
 // Lokalt sendes ingenting. Da skrives lenken i loggen til serveren, så den kan prøves. Aldri ellers: lenken er nok
 // til å ta over kontoen.
 // Kunden får e-posten på språket butikken lagret på kontoen da den ble laget (metadata.sprak). Administratorer får norsk.
+// Den er i oppsettet alle e-postene har (src/lib/epost/oppsett.ts), for det er e-posten folk er mest mistenksomme mot.
 export default async function glemtPassord({
   event: { data },
   container,
@@ -31,13 +35,19 @@ export default async function glemtPassord({
       : { data: [] }
   const sprak = kunder[0]?.metadata?.sprak
 
-  await container.resolve(Modules.NOTIFICATION).createNotifications({
-    to: data.entity_id,
-    channel: "email",
-    content: {
-      subject: tekst(sprak, "epost.passord.emne"),
-      html: `<p>${tekst(sprak, "epost.passord.bedtOm")} <a href="${lenke}">${tekst(sprak, "epost.passord.lenke")}</a>.</p><p>${tekst(sprak, "epost.passord.virker")}</p>`,
-    },
+  const emne = tekst(sprak, "epost.passord.emne")
+  await sendEpost(container, "nytt passord", {
+    til: [data.entity_id],
+    emne,
+    ...beskjed(KOLLEKTIVET, {
+      sprak: sprakFra(sprak),
+      emne,
+      tittel: tekst(sprak, "epost.passord.lenke"),
+      tekster: [tekst(sprak, "epost.passord.bedtOm")],
+      knapp: { href: lenke, tekst: tekst(sprak, "epost.passord.lenke") },
+      etter: [tekst(sprak, "epost.passord.virker")],
+      fordi: [tekst(sprak, "epost.passord.fordi", { epost: data.entity_id })],
+    }),
   })
 }
 

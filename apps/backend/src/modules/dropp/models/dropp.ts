@@ -2,6 +2,7 @@ import { model } from "@medusajs/framework/utils"
 import Droppvare from "./droppvare"
 import { DROPPSTATUSER } from "./felles"
 import Medbonde from "./medbonde"
+import Rabattkode from "./rabattkode"
 import Rabattrinn from "./rabattrinn"
 
 // DROPP: et parti planter fra én bonde, med én sendetid. Kunden forhåndsbestiller, og alt i droppet sendes samlet.
@@ -23,8 +24,12 @@ const Dropp = model
     // Når droppet sist gikk fra stengt til åpent (sett-droppstatus og jobben som åpner på apner_at). Nattjobben for
     // varslene ser bare på dropp som er åpnet nylig. Tomt for dropp som var åpne før feltet fantes.
     apnet_at: model.dateTime().nullable(),
-    // Siste frist for å bestille. Brettene låses når bonden starter pakkingen.
+    // Bestillingsfristen. Fram til den kan kunden avbestille gratis. Brettene låses når bonden starter pakkingen.
     frist_at: model.dateTime().nullable(),
+    // «Lukker for pakking»: siste tidspunkt det går an å bestille. Mellom fristen og dette er det sluttsalg, og det
+    // som er igjen selges bindende (src/lib/fase.ts). Tomt betyr at droppet stenger på fristen. Krever frist_at, og
+    // er aldri før den (src/workflows/dropp/skjema.ts).
+    stenger_at: model.dateTime().nullable(),
     // Når de som har bestilt, fikk e-posten om at droppet snart stenger (src/workflows/ordre/kjopervarsel.ts).
     // Den sendes én gang per dropp.
     kjopere_varslet_at: model.dateTime().nullable(),
@@ -38,9 +43,11 @@ const Dropp = model
     levering: model.array().default([]),
     varer: model.hasMany(() => Droppvare, { mappedBy: "dropp" }),
     rabattrinn: model.hasMany(() => Rabattrinn, { mappedBy: "dropp" }),
+    // Rabattkodene bonden har laget for sluttsalget. Høyst én er ikke stoppet (models/rabattkode.ts).
+    rabattkoder: model.hasMany(() => Rabattkode, { mappedBy: "dropp" }),
     // Bønder som selger sammen med eieren av droppet (models/medbonde.ts).
     medbonder: model.hasMany(() => Medbonde, { mappedBy: "dropp" }),
   })
-  .cascades({ delete: ["varer", "rabattrinn", "medbonder"] })
+  .cascades({ delete: ["varer", "rabattrinn", "rabattkoder", "medbonder"] })
 
 export default Dropp

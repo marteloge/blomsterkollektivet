@@ -1,5 +1,8 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
+import { avsnitt, bunn, dokument, fakta, knapp, lenker, skille, tittel, topp, type Kloss, type Lenke } from "./epost/oppsett"
+import type { Eposttema } from "./epost/tema"
+import { harSluttsalg } from "./fase"
 import { tekst } from "./tekster"
 
 // VARSLER: e-post til administrator når noe venter på henne, og til bonden når hun har fått svar.
@@ -13,17 +16,6 @@ export const enLinje = (tekst: string) => tekst.replace(/[\u0000-\u001f\u007f-\u
 
 // Navn og merknader er skrevet av brukere, og må ikke kunne bli HTML i e-posten.
 export const escape = (tekst: string) => tekst.replace(/[&<>"']/g, (t) => tegn[t])
-
-// Alle varslene ser like ut: en hilsen, noen korte avsnitt, én lenke og hilsen fra kollektivet.
-// Avsnittene er vanlig tekst og escapes her. Hilsenen er på mottakerens språk (src/lib/tekster).
-export function epostHtml(sprak: string, avsnitt: string[], lenke: { href: string; tekst: string }) {
-  return [
-    `<p>${tekst(sprak, "epost.hei")}</p>`,
-    ...avsnitt.map((a) => `<p>${escape(a)}</p>`),
-    `<p><a href="${escape(lenke.href)}">${escape(lenke.tekst)}</a></p>`,
-    "<p>Blomsterkollektivet</p>",
-  ].join("")
-}
 
 // Lenke til en side i Medusa-admin, bygget som i src/subscribers/glemt-passord.ts.
 export function adminLenke(container: MedusaContainer, sti: string) {
@@ -44,20 +36,69 @@ export async function adminEposter(container: MedusaContainer) {
   return data.map((bruker) => bruker.email).filter(Boolean)
 }
 
-type Epost = { til: string[]; emne: string; html: string }
+// Det epost-resend tar imot (src/modules/epost-resend/service.ts), og avsenderen etter docs/epost.md del 4.
+// - tekst: tekstutgaven (dokument i src/lib/epost/oppsett.ts lager den sammen med HTML-en)
+// - avsendernavn: navnet foran adressen vår, «{merke} via Blomsterkollektivet». Uten: «Blomsterkollektivet».
+// - svarTil: der svar går, e-posten på bondens profil. Uten: til oss.
+// - ingenSvar: sendes fra EPOST_INGEN_SVAR, en adresse som ikke tar imot svar (samtalene og forespørslene).
+// - headers: egne felt i toppen, som List-Unsubscribe.
+// - nokkel: varselet sendes bare én gang med den nøkkelen (per mottaker), også når det samme skjer to ganger, som en
+//   hendelse fra Stripe som kommer på nytt. Medusa husker nøkkelen på varselet, og Resend får den som Idempotency-Key.
+export type Epost = {
+  til: string[]
+  emne: string
+  html: string
+  tekst?: string
+  avsendernavn?: string | null
+  svarTil?: string | null
+  ingenSvar?: boolean
+  headers?: Record<string, string>
+  nokkel?: string
+}
 
 // Et varsel som ikke kommer fram, skal ikke stoppe det brukeren holdt på med. Feilen logges med hendelsen, uten
-// mottakere og innhold. Hver mottaker sendes for seg, så én feil ikke stopper de andre.
-export async function sendEpost(container: MedusaContainer, hendelse: string, { til, emne, html }: Epost) {
+// mottakere og innhold. Hver mottaker sendes for seg, så én feil ikke stopper de andre. Gir hvor mange som ble sendt.
+// Lokalt (uten Resend) skrives e-posten i loggen med data: emnet, avsenderen, svaradressen og tekstutgaven.
+export async function sendEpost(container: MedusaContainer, hendelse: string, e: Epost) {
   const varsler = container.resolve(Modules.NOTIFICATION)
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
-  for (const to of new Set(til)) {
+  const utvikling = (process.env.NODE_ENV || "development") === "development"
+  const fra = e.ingenSvar ? process.env.EPOST_INGEN_SVAR?.trim() || null : null
+  const emne = enLinje(e.emne)
+  const avsendernavn = e.avsendernavn ? enLinje(e.avsendernavn) : null
+  let sendt = 0
+  for (const to of new Set(e.til)) {
+    const nokkel = e.nokkel ? `${e.nokkel}:${to}` : null
     try {
-      await varsler.createNotifications({ to, channel: "email", content: { subject: emne, html } })
-    } catch (e) {
-      logger.warn(`Fikk ikke sendt e-post for ${hendelse}: ${e instanceof Error ? e.message : String(e)}`)
+      await varsler.createNotifications({
+        to,
+        channel: "email",
+        template: hendelse,
+        ...(fra ? { from: fra } : {}),
+        content: { subject: emne, html: e.html, ...(e.tekst ? { text: e.tekst } : {}) },
+        provider_data: {
+          ...(avsendernavn ? { avsendernavn } : {}),
+          ...(e.svarTil ? { reply_to: e.svarTil } : {}),
+          ...(e.headers ? { headers: e.headers } : {}),
+          ...(nokkel ? { idempotency_key: nokkel } : {}),
+        },
+        ...(nokkel ? { idempotency_key: nokkel } : {}),
+        data: utvikling
+          ? {
+              emne,
+              avsendernavn: avsendernavn ?? "Blomsterkollektivet",
+              svarTil: e.svarTil ?? (e.ingenSvar ? "ingen svar" : "oss"),
+              ...(e.headers ? { headers: e.headers } : {}),
+              tekst: e.tekst ?? null,
+            }
+          : {},
+      })
+      sendt++
+    } catch (feil) {
+      logger.warn(`Fikk ikke sendt e-post for ${hendelse}: ${feil instanceof Error ? feil.message : String(feil)}`)
     }
   }
+  return sendt
 }
 
 // Varselet under bjella i Medusa-admin. Uten mottaker vises det for alle administratorer, og title og description
@@ -65,7 +106,7 @@ export async function sendEpost(container: MedusaContainer, hendelse: string, { 
 export async function sendTilAdminFeed(
   container: MedusaContainer,
   hendelse: string,
-  { tittel, tekst }: { tittel: string; tekst: string }
+  { tittel, tekst, nokkel }: { tittel: string; tekst: string; nokkel?: string }
 ) {
   try {
     await container.resolve(Modules.NOTIFICATION).createNotifications({
@@ -73,6 +114,7 @@ export async function sendTilAdminFeed(
       channel: "feed",
       template: "admin-ui",
       data: { title: tittel, description: tekst },
+      ...(nokkel ? { idempotency_key: `${nokkel}:feed` } : {}),
     })
   } catch (e) {
     container
@@ -81,12 +123,10 @@ export async function sendTilAdminFeed(
   }
 }
 
-// E-POSTENE OM DET HUN FØLGER (docs/folg-og-varsler.md, skissene i design/blaatrykk/folg.html). Faste tekster, samme
-// utforming for alle bønder, på abonnentens språk. Hver e-post har en tekstutgave, avmelding øverst og nederst, og
-// «Velg hva du får». HTML-en er bygget med tabeller og systemskrift, for de fleste e-postprogram leser ikke CSS-filer
-// eller nettskrifter. Alt som er skrevet av bønder, escapes.
-
-export type Lenke = { href: string; tekst: string }
+// E-POSTENE OM DET HUN FØLGER (docs/folg-og-varsler.md, skissene i design/blaatrykk/folg.html). Faste tekster på
+// abonnentens språk, i oppsettet alle e-postene har (src/lib/epost/oppsett.ts), med bondens tema når e-posten er om
+// én bonde. Hver e-post har en tekstutgave, avmelding øverst og nederst, og «Velg hva du får». Alt som er skrevet av
+// bønder, escapes i klossene.
 
 // Én bit av en e-post: det som skjedde. En samlet e-post har flere, hver med sin egen avmeldingslenke.
 export type Epostdel = {
@@ -102,6 +142,8 @@ export type Epostdel = {
 export type Folgingsepost = {
   sprak: string
   emne: string
+  // Bondens tema når e-posten er om én bonde, ellers KOLLEKTIVET.
+  tema: Eposttema
   innledning: string | null
   deler: Epostdel[]
   // «Du får denne e-posten fordi …»
@@ -113,103 +155,29 @@ export type Folgingsepost = {
   ikkeDeg: Lenke | null
 }
 
-const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
-const SERIF = "Georgia,'Times New Roman',serif"
-const BLEKK = "#2b2220"
-const DEMPET = "#7a6a63"
-const MERKE = "#5e1a2b"
-
-const a = (lenke: Lenke, stil = `color:${MERKE}`) =>
-  `<a href="${escape(lenke.href)}" style="${stil}">${escape(lenke.tekst)}</a>`
-
-function delHtml(del: Epostdel, flere: boolean) {
-  const fakta = del.fakta.length
-    ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:16px 0;border-collapse:collapse">${del.fakta
-        .map(
-          (f) =>
-            `<tr><td style="padding:4px 16px 4px 0;font:13px/1.5 ${SANS};color:${DEMPET}">${escape(f.navn)}</td>` +
-            `<td style="padding:4px 0;font:15px/1.5 ${SANS};color:${BLEKK}">${escape(f.verdi)}</td></tr>`
-        )
-        .join("")}</table>`
-    : ""
-  const knapp =
-    `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:20px 0"><tr>` +
-    `<td style="background:${MERKE};border-radius:6px"><a href="${escape(del.lenke.href)}" ` +
-    `style="display:inline-block;padding:12px 22px;font:600 15px ${SANS};color:#ffffff;text-decoration:none">` +
-    `${escape(del.lenke.tekst)}</a></td></tr></table>`
-  return [
-    del.overlinje ? `<p style="margin:0 0 6px;font:14px/1.5 ${SANS};color:${DEMPET}">${escape(del.overlinje)}</p>` : "",
-    `<h${flere ? 2 : 1} style="margin:0 0 12px;font:${flere ? 22 : 28}px/1.25 ${SERIF};color:${BLEKK}">` +
-      `${escape(del.tittel)}</h${flere ? 2 : 1}>`,
-    ...del.avsnitt.map((p) => `<p style="margin:0 0 12px;font:16px/1.55 ${SANS};color:${BLEKK}">${escape(p)}</p>`),
-    fakta,
-    knapp,
-    del.merknad ? `<p style="margin:0 0 12px;font:14px/1.5 ${SANS};color:${DEMPET}">${escape(del.merknad)}</p>` : "",
-    flere ? `<p style="margin:0;font:13px/1.5 ${SANS}">${a(del.av, `color:${DEMPET}`)}</p>` : "",
-  ].join("")
-}
-
-export function folgingsepostHtml(e: Folgingsepost) {
+// HTML-en og tekstutgaven. En samlet e-post har en mindre tittel per del, og avmeldingen for hver del under den.
+export function folgingsepost(e: Folgingsepost) {
   const flere = e.deler.length > 1
-  const celle = (innhold: string, stil = "") => `<tr><td style="padding:0 28px;${stil}">${innhold}</td></tr>`
-  const skille = `<tr><td style="padding:20px 28px"><div style="border-top:1px solid #eadfd6"></div></td></tr>`
-  return [
-    `<!doctype html><html lang="${escape(e.sprak)}"><head><meta charset="utf-8">`,
-    `<meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(e.emne)}</title></head>`,
-    `<body style="margin:0;padding:0;background:#f6f1ea">`,
-    // Det som vises etter emnet i innboksen.
-    `<div style="display:none;max-height:0;overflow:hidden">${escape(e.deler[0]?.avsnitt[0] ?? e.emne)}</div>`,
-    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f1ea">`,
-    `<tr><td align="center" style="padding:24px 12px">`,
-    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" `,
-    `style="max-width:560px;background:#ffffff;border-radius:8px">`,
-    celle(
-      `${a({ href: e.velg, tekst: tekst(e.sprak, "epost.folg.velg") }, `color:${DEMPET}`)} · ` +
-        `${a({ href: e.av.href, tekst: tekst(e.sprak, "epost.folg.meldAv") }, `color:${DEMPET}`)}`,
-      `padding-top:14px;text-align:right;font:12px/1.5 ${SANS}`
-    ),
-    celle(`Blomsterkollektivet`, `padding-top:6px;padding-bottom:18px;font:600 14px ${SANS};color:${MERKE}`),
-    e.innledning ? celle(`<p style="margin:0 0 8px;font:16px/1.55 ${SANS};color:${BLEKK}">${escape(e.innledning)}</p>`) : "",
-    e.deler.map((del) => celle(delHtml(del, flere))).join(skille),
-    e.ikkeDeg ? celle(`<p style="margin:4px 0 0;font:14px/1.5 ${SANS}">${a(e.ikkeDeg)}</p>`) : "",
-    skille,
-    celle(
-      `<p style="margin:0 0 8px;font:13px/1.5 ${SANS};color:${DEMPET}">${escape(e.fordi)}</p>` +
-        `<p style="margin:0 0 8px;font:13px/1.5 ${SANS}">${a(e.av, `color:${DEMPET}`)} · ` +
-        `${a({ href: e.velg, tekst: tekst(e.sprak, "epost.folg.velg") }, `color:${DEMPET}`)}</p>` +
-        `<p style="margin:0;font:13px/1.5 ${SANS};color:${DEMPET}">Blomsterkollektivet</p>`,
-      "padding-bottom:24px"
-    ),
-    `</table></td></tr></table></body></html>`,
-  ].join("")
-}
-
-// Tekstutgaven: det samme, med adressene skrevet ut.
-export function folgingsepostTekst(e: Folgingsepost) {
-  const del = (d: Epostdel) =>
+  const velg = { href: e.velg, tekst: tekst(e.sprak, "epost.folg.velg") }
+  const del = (d: Epostdel): Kloss[] => [
+    tittel({ overlinje: d.overlinje, tittel: d.tittel, niva: flere ? 2 : 1 }),
+    avsnitt(d.avsnitt),
+    d.fakta.length ? fakta(d.fakta) : null,
+    knapp(d.lenke),
+    d.merknad ? avsnitt([d.merknad], { dempet: true }) : null,
+    flere ? avsnitt([d.av], { dempet: true }) : null,
+  ].filter((k): k is Kloss => !!k)
+  return dokument(
+    e.tema,
+    { sprak: e.sprak, emne: e.emne, forhandstekst: e.innledning ?? e.deler[0]?.avsnitt[0] ?? e.emne },
     [
-      d.overlinje,
-      d.tittel.toUpperCase(),
-      ...d.avsnitt,
-      d.fakta.map((f) => `${f.navn}: ${f.verdi}`).join("\n") || null,
-      `${d.lenke.tekst}: ${d.lenke.href}`,
-      d.merknad,
-      e.deler.length > 1 ? `${d.av.tekst}: ${d.av.href}` : null,
+      topp([velg, { href: e.av.href, tekst: tekst(e.sprak, "epost.folg.meldAv") }]),
+      e.innledning ? avsnitt([e.innledning]) : null,
+      ...e.deler.flatMap((d, i) => [...(i ? [skille] : []), ...del(d)]),
+      e.ikkeDeg ? lenker([e.ikkeDeg]) : null,
+      bunn({ fordi: [e.fordi], lenker: [e.av, velg], signatur: tekst(e.sprak, "epost.bunn.signatur") }),
     ]
-      .filter(Boolean)
-      .join("\n\n")
-  return [
-    e.innledning,
-    e.deler.map(del).join("\n\n---\n\n"),
-    e.ikkeDeg ? `${e.ikkeDeg.tekst}: ${e.ikkeDeg.href}` : null,
-    "--",
-    e.fordi,
-    `${e.av.tekst}: ${e.av.href}`,
-    `${tekst(e.sprak, "epost.folg.velg")}: ${e.velg}`,
-    "Blomsterkollektivet",
-  ]
-    .filter(Boolean)
-    .join("\n\n")
+  )
 }
 
 // DATAENE e-postene lages av. Lest av src/workflows/folging/send.ts.
@@ -219,6 +187,8 @@ export type Droppdata = {
   handle: string
   ingress: string
   frist_at: Date | null
+  // «Lukker for pakking». Satt og etter fristen: droppet har sluttsalg, og stenger ikke på fristen.
+  stenger_at: Date | null
   sendes: string
   frakt: number
   antall_sorter: number
@@ -389,13 +359,22 @@ export function fristSnartDel(
 ): { emne: string; del: Del } {
   const dato = dropp.frist_at ? datoMedOrd(sprak, dropp.frist_at) : ""
   const merke = merkene(sprak, [bonde, ...medbonder])
+  // Med sluttsalg stenger ikke droppet på fristen: da sier e-posten at bestillingsfristen går ut, og at det som er
+  // igjen, selges til droppet lukker for pakking (src/lib/fase.ts).
+  const slutt = harSluttsalg(dropp) && dropp.stenger_at ? datoMedOrd(sprak, dropp.stenger_at) : null
   return {
-    emne: tekst(sprak, "epost.folg.frist.emne", { antall: dager, dropp: dropp.navn, merke }),
+    emne: tekst(sprak, slutt ? "epost.folg.frist.emneSluttsalg" : "epost.folg.frist.emne", {
+      antall: dager,
+      dropp: dropp.navn,
+      merke,
+    }),
     del: {
       overlinje: tekst(sprak, "epost.folg.frist.merke", { antall: dager, dato }),
-      tittel: tekst(sprak, "epost.folg.frist.tittel", { dropp: dropp.navn }),
+      tittel: tekst(sprak, slutt ? "epost.folg.frist.tittelSluttsalg" : "epost.folg.frist.tittel", { dropp: dropp.navn }),
       avsnitt: [
-        tekst(sprak, "epost.folg.frist.tekst", { dato, dropp: dropp.navn, navn: merke, bonder: medbonder.length + 1 }),
+        slutt
+          ? tekst(sprak, "epost.folg.frist.tekstSluttsalg", { dato, stenger: slutt })
+          : tekst(sprak, "epost.folg.frist.tekst", { dato, dropp: dropp.navn, navn: merke, bonder: medbonder.length + 1 }),
       ],
       fakta: [],
       lenke: { href: `${butikk}${droppsti(bonde.handle, dropp.handle)}`, tekst: tekst(sprak, "epost.folg.seDroppet") },

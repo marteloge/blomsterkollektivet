@@ -1,7 +1,9 @@
 import { SubscriberArgs, type SubscriberConfig } from "@medusajs/medusa"
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { adminEposter, adminLenke, epostHtml, sendEpost, sendTilAdminFeed } from "../lib/varsel"
+import { ADMIN_FORDI, beskjed } from "../lib/epost/oppsett"
+import { KOLLEKTIVET } from "../lib/epost/tema"
+import { adminEposter, adminLenke, sendEpost, sendTilAdminFeed } from "../lib/varsel"
 
 type Varsel = { emne: string; tekst: string; sti: string; lenketekst: string }
 
@@ -87,7 +89,13 @@ export default async function varsleAdmin({ event, container }: SubscriberArgs<{
     til: await adminEposter(container),
     emne: varsel.emne,
     // Administrator leser norsk.
-    html: epostHtml("nb", [varsel.tekst], { href: adminLenke(container, varsel.sti), tekst: varsel.lenketekst }),
+    ...beskjed(KOLLEKTIVET, {
+      sprak: "nb",
+      emne: varsel.emne,
+      tekster: [varsel.tekst],
+      knapp: { href: adminLenke(container, varsel.sti), tekst: varsel.lenketekst },
+      fordi: [ADMIN_FORDI],
+    }),
   })
 }
 

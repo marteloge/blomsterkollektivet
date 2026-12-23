@@ -37,7 +37,15 @@ const sendSamtalevarslerStep = createStep("send-samtalevarsler", async (_: void,
         container,
         hvem === "bonde"
           ? { til: bonde.eposter, sprak: bonde.sprak, fra: s.kunde_navn, emne: s.emne, meldinger: tekster, lenke: bondelenke(container, s.id) }
-          : { til: [s.kunde_epost], sprak: s.kunde_sprak, fra: bonde.merke, emne: s.emne, meldinger: tekster, lenke: kundelenke(container, s.nokkel) }
+          : {
+              til: [s.kunde_epost],
+              sprak: s.kunde_sprak,
+              fra: bonde.merke,
+              emne: s.emne,
+              meldinger: tekster,
+              lenke: kundelenke(container, s.nokkel),
+              bonde: bonde.handle,
+            }
       )
     }
   }

@@ -5,6 +5,7 @@ import type BondeService from "../modules/bonde/service"
 import { KART_MODULE } from "../modules/kart"
 import type KartService from "../modules/kart/service"
 import { TILBUDSTYPER } from "../workflows/bondeside/skjema"
+import { fase, kanBestilles } from "./fase"
 
 // KARTET OVER BØNDENE (/bonde, docs/kart.md). Her leses det bare. Punktene regnes ut i src/workflows/kart.
 
@@ -35,6 +36,7 @@ export async function lesKartbonder(container: MedusaContainer) {
     fields: [
       "id", "handle", "merke", "navn", "sted", "omtale", "bilde", "bilde_fokus", "bilde_zoom", "land", "adresse",
       "postnummer", "poststed", "tilbudstyper", "dropps.handle", "dropps.navn", "dropps.status", "dropps.frist_at",
+      "dropps.stenger_at",
       "dropps.medbonder.bonde_id",
     ],
     filters: { status: "godkjent" },
@@ -47,8 +49,7 @@ export async function lesKartbonder(container: MedusaContainer) {
   const sideFor = new Map(sider.map((side) => [side.bonde_id, side]))
   const na = Date.now()
   type Droppet = NonNullable<NonNullable<(typeof data)[number]["dropps"]>[number]>
-  const apne = (dropp: Droppet | null): Droppet[] =>
-    dropp?.status === "apent" && (!dropp.frist_at || new Date(dropp.frist_at).getTime() > na) ? [dropp] : []
+  const apne = (dropp: Droppet | null): Droppet[] => (dropp && kanBestilles(dropp, na) ? [dropp] : [])
   // Åpne dropp der bonden er medbonde, teller som bondens egne (src/modules/dropp/models/medbonde.ts).
   const somMedbonde = new Map<string, Droppet[]>()
   for (const dropp of data.flatMap((bonde) => (bonde.dropps ?? []).flatMap(apne))) {
@@ -87,7 +88,9 @@ export async function lesKartbonder(container: MedusaContainer) {
             : null,
         punkt: punkter.get(bonde.id) ?? null,
         tilbudstyper: TILBUDSTYPER.filter((type) => tilbud.includes(type)),
-        dropp: apent ? { handle: apent.handle, navn: apent.navn, frist: apent.frist_at } : null,
+        dropp: apent
+          ? { handle: apent.handle, navn: apent.navn, frist: apent.frist_at, stenger: apent.stenger_at, fase: fase(apent, na) }
+          : null,
       }
     })
 }

@@ -17,7 +17,8 @@ export const SPRAKENE = ["nb", "sv", "da", "en"] as const
 // Hvorfor en adresse er sperret: e-posten kom ikke fram, hun merket oss som søppel, eller hun har aldri bedt om det.
 export const SPERREGRUNNER = ["finnes_ikke", "soppel", "aldri_bedt"] as const
 
-export const UTSENDINGSTYPER = ["velkommen", "dropp_apnet", "frist_snart", "ny_hendelse", "nyhetsbrev"] as const
+// sluttsalg: rabattkoden bonden sender i sluttsalget (src/workflows/dropp/send-rabattkode.ts). Kilden er koden.
+export const UTSENDINGSTYPER = ["velkommen", "dropp_apnet", "frist_snart", "ny_hendelse", "nyhetsbrev", "sluttsalg"] as const
 export type Utsendingstype = (typeof UTSENDINGSTYPER)[number]
 
 // venter: skal sendes når planlagt_at er nådd. samlet: utsatt til neste morgen eller mandag, og sendes sammen med

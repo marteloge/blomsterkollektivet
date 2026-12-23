@@ -1,13 +1,13 @@
 /// <reference types="jest" />
 import {
   droppApnetDel,
-  folgingsepostHtml,
-  folgingsepostTekst,
+  folgingsepost,
   fristSnartDel,
   nyHendelseDel,
   velkommenDel,
   type Epostdel,
 } from "../varsel"
+import { KOLLEKTIVET } from "../epost/tema"
 
 // Hver e-post om det hun følger, skal kunne lages på alle språk, med avmelding og «Velg hva du får» i både HTML og
 // tekst, og uten at noe bonden har skrevet blir HTML (regel 7 i docs/folg-og-varsler.md).
@@ -19,6 +19,7 @@ const dropp = {
   handle: "scoop",
   ingress: "Tretten sorter & mer",
   frist_at: new Date("2027-01-31T22:59:59Z"),
+  stenger_at: null,
   sendes: "April 2027",
   frakt: 79,
   antall_sorter: 13,
@@ -54,6 +55,7 @@ describe("e-postene om det hun følger", () => {
       for (const utvalg of [...medAv.map((d) => [d]), medAv]) {
         const epost = {
           sprak,
+          tema: KOLLEKTIVET,
           emne: alle[0].emne,
           innledning: utvalg.length > 1 ? "Samlet" : null,
           deler: utvalg,
@@ -62,8 +64,7 @@ describe("e-postene om det hun følger", () => {
           velg: `${BUTIKK}/varsler/lenke`,
           ikkeDeg: null,
         }
-        const html = folgingsepostHtml(epost)
-        const tekst = folgingsepostTekst(epost)
+        const { html, tekst } = folgingsepost(epost)
         for (const lenke of [epost.av.href, epost.velg]) {
           expect(html).toContain(lenke)
           expect(tekst).toContain(lenke)

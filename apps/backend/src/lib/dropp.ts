@@ -2,8 +2,9 @@ import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, getVariantAvailability, MathBN, QueryContext } from "@medusajs/framework/utils"
 import PlantesortDroppvare from "../links/plantesort-droppvare"
 import { sluttenAvDagen, sortnokkel, Utkast } from "../workflows/dropp/skjema"
-import { kanBestilles } from "./brett"
+import { fase, kanBestilles } from "./fase"
 import { BONDEFELT, lesMedbondekart, medbonderI, profil, type Medbondekart } from "./medbonde"
+import { renKode, virkerFra } from "./rabattkode"
 import { SYNLIGE_DROPP } from "../modules/dropp/models/felles"
 import { VALUTA } from "./butikk"
 
@@ -33,7 +34,8 @@ const bildeMedRolle = (bilder: (Bildefelt | null)[], rolle: string) =>
   )
 
 const DROPPFELT = [
-  "id", "handle", "navn", "ingress", "status", "apner_at", "frist_at", "sendes", "enhet", "frakt", "tagger", "levering",
+  "id", "handle", "navn", "ingress", "status", "apner_at", "frist_at", "stenger_at", "sendes", "enhet", "frakt", "tagger",
+  "levering",
   "toppbilde", "toppbilde_fokus", "toppbilde_speilet", "toppbilde_ki_generert",
   "rabattrinn.fra", "rabattrinn.prosent",
   "bonde.handle", "bonde.merke", "bonde.navn", "bonde.sted", "bonde.omtale",
@@ -68,6 +70,9 @@ const hode = (dropp: Dropprad, medbonde: Medbondekart) => ({
   status: dropp.status,
   apner_at: dropp.apner_at,
   frist_at: dropp.frist_at,
+  // «Lukker for pakking». Mellom fristen og dette er det sluttsalg (src/lib/fase.ts).
+  stenger_at: dropp.stenger_at,
+  fase: fase(dropp),
   sendes: dropp.sendes,
   tagger: dropp.tagger,
   levering: dropp.levering,
@@ -127,6 +132,9 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
     status: "kommer" as const,
     apner_at: null,
     frist_at: utkast.frist ? sluttenAvDagen(utkast.frist) : null,
+    stenger_at: utkast.frist && utkast.stenger ? sluttenAvDagen(utkast.stenger) : null,
+    // Forhåndsvisningen kan ikke bestilles fra, så den har ingen fase.
+    fase: null,
     sendes: utkast.sendes,
     tagger: utkast.tagger,
     levering: utkast.levering,
@@ -134,6 +142,7 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
     // Medbøndene settes på droppet etter at det er laget (/admin/dropp/<dropp>/fordeling), så utkastet har ingen.
     medbonder: [],
     kan_bestilles: false,
+    rabattkode: null,
     enhet: utkast.enhet,
     frakt: utkast.frakt,
     toppbilde: utkast.toppbilde ? { ...utkast.toppbilde, fokus: null, ki_generert: false } : null,
@@ -208,12 +217,22 @@ export async function lesMedbondeDropp(container: MedusaContainer, bonde_id: str
 }
 
 // Droppsiden: droppet med sortene og pakkene, prisene og hvor mye som er igjen.
-export async function lesDropp(container: MedusaContainer, handle: string, salgskanal_id: string) {
+// kode: rabattkoden fra bondens lenke (…/dropp/<dropp>?kode=KODE). Hører den til droppet og ikke er stoppet, er den med
+// i svaret, så siden kan si hva den gir og når den virker. Om den gjelder for brettet, avgjøres når den legges på
+// (src/lib/rabattkode.ts). En kode fra et annet dropp er ikke med, som en kode som ikke finnes.
+export async function lesDropp(container: MedusaContainer, handle: string, salgskanal_id: string, kode?: string) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const [dropp] = await lesDroppene(container, { handle })
   if (!dropp) {
     return null
   }
+  const { data: koder } = kode
+    ? await query.graph({
+        entity: "rabattkode",
+        fields: ["kode", "prosent", "hvem"],
+        filters: { kode: renKode(kode), dropp_id: dropp.id, stoppet_at: null },
+      })
+    : { data: [] }
 
   const varer = varerI(dropp)
   const medbonde = await lesMedbonder(container, [dropp])
@@ -237,6 +256,14 @@ export async function lesDropp(container: MedusaContainer, handle: string, salgs
   return {
     ...hode(dropp, medbonde),
     kan_bestilles: kanBestilles(dropp),
+    rabattkode: koder[0]
+      ? {
+          kode: koder[0].kode,
+          prosent: koder[0].prosent,
+          hvem: koder[0].hvem,
+          virker_fra: dropp.frist_at ? virkerFra(dropp.frist_at) : null,
+        }
+      : null,
     enhet: dropp.enhet,
     frakt: tall(dropp.frakt),
     toppbilde: dropp.toppbilde
@@ -307,7 +334,7 @@ export async function lesSelgesI(container: MedusaContainer, plantesort_id: stri
   const { data: droppene } = await query.graph({
     entity: "dropp",
     fields: [
-      "handle", "navn", "status", "sendes", "frist_at", "apner_at", "bonde.handle", "bonde.merke",
+      "handle", "navn", "status", "sendes", "frist_at", "stenger_at", "apner_at", "bonde.handle", "bonde.merke",
       "medbonder.bonde_id",
     ],
     filters: { id: varer.map((vare) => vare.dropp_id), status: [...SYNLIGE_DROPP] },
@@ -319,6 +346,8 @@ export async function lesSelgesI(container: MedusaContainer, plantesort_id: stri
     status: dropp.status,
     sendes: dropp.sendes,
     frist_at: dropp.frist_at,
+    stenger_at: dropp.stenger_at,
+    fase: fase(dropp),
     apner_at: dropp.apner_at,
     bonde: dropp.bonde ? { handle: dropp.bonde.handle, merke: dropp.bonde.merke } : null,
     medbonder: medbonderI(medbonde, dropp.medbonder).map(({ handle, merke }) => ({ handle, merke })),

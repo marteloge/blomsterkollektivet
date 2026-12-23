@@ -38,6 +38,8 @@ export type Adresse = {
 export type Kundeordre = {
   id: string
   nummer: number
+  // Når bestillingen ble lagt inn.
+  lagt_inn: Date | string
   epost: string | null
   kunde_id: string | null
   har_konto: boolean
@@ -85,6 +87,7 @@ function tilKundeordre(o: Ra): Kundeordre {
   return {
     id: o.id,
     nummer: Number(o.display_id),
+    lagt_inn: o.created_at as Date | string,
     epost: o.email ?? null,
     kunde_id: o.customer_id ?? null,
     har_konto: !!o.customer?.has_account,

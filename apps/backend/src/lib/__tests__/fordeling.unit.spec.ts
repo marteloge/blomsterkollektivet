@@ -1,5 +1,5 @@
 /// <reference types="jest" />
-import { delEtterVekt, fordel, Fordelingsgrunnlag, Fordelingsordre, Fordelingsrapport } from "../fordeling"
+import { andelEtterRefusjon, delEtterVekt, fordel, Fordelingsgrunnlag, Fordelingsordre, Fordelingsrapport } from "../fordeling"
 
 // Fordelingen av salget mellom hovedbonden og medbøndene (regel A, pro rata). Pengene må gå opp til øret: det
 // bøndene får for en sort, er alltid det kundene betalte for den.
@@ -125,6 +125,44 @@ describe("fordel", () => {
       [100, 10],
       [0, 0],
     ])
+  })
+})
+
+describe("andelen vi tok", () => {
+  it("er andelen som fulgte kortbetalingen, ikke prosenten bonden har nå, og delene går opp", () => {
+    // Betalt mens bonden var på Gratis (4 % av 111 kr = 4,44 kr). Nå er hun på Premium (2 %).
+    const rapport = fordel(
+      grunnlag({
+        sorter: [{ vare_id: "scoop", navn: "Scoop", lager: 3, andeler: { marte: 1 } }],
+        ordre: [{ ...ordre([{ vare_id: "scoop", antall: 3, belop: 111 }]), andel: 4.44 }],
+        plattform_prosent: 2,
+      })
+    )
+    expect(rapport.plattform).toBe(4.44)
+    expect(rapport.bonder.map((b) => b.plattform)).toEqual([2.96, 1.48])
+  })
+
+  it("trekker fra det som gikk tilbake ved refusjon, i samme forhold som Stripe", () => {
+    // Modellen punkt 3: delrefusjon på 37 av 210 kr ga 0,78 av andelen på 4,44 kr tilbake.
+    expect(andelEtterRefusjon(444, 21000, 3700)).toBe(366)
+    expect(andelEtterRefusjon(444, 21000, 0)).toBe(444)
+    expect(andelEtterRefusjon(444, 21000, 21000)).toBe(0)
+  })
+
+  it("bruker prosenten for ordre uten kortbetaling, ved siden av kortbetalte", () => {
+    const rapport = fordel(
+      grunnlag({
+        sorter: [{ vare_id: "scoop", navn: "Scoop", lager: 10, andeler: {} }],
+        ordre: [
+          { ...ordre([{ vare_id: "scoop", antall: 3, belop: 111 }]), andel: 3.66 },
+          ordre([{ vare_id: "scoop", antall: 2, belop: 74 }]),
+        ],
+        plattform_prosent: 4,
+      })
+    )
+    // 3,66 kr fra Stripe og 4 % av 74 kr = 2,96 kr.
+    expect(rapport.plattform).toBe(6.62)
+    expect(rapport.bonder.reduce((s, b) => s + Math.round(b.plattform! * 100), 0)).toBe(662)
   })
 })
 

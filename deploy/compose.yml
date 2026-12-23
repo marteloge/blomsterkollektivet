@@ -62,6 +62,12 @@ services:
       EPOST_INGEN_SVAR: ${EPOST_INGEN_SVAR:-}
       # Webhooken fra Resend for avvisninger og klager. Uten den svarer /hooks/resend 503 (docs/drift.md).
       RESEND_WEBHOOK_SECRET: ${RESEND_WEBHOOK_SECRET:-}
+      # Kortbetaling med Stripe (docs/betaling-i-kassen.md). Uten STRIPE_API_KEY er Stripe av, og ingen kan betale.
+      # Testnøkler (sk_test_/pk_test_) flytter ingen penger, og butikken merker alt som testbetaling.
+      # STRIPE_WEBHOOK_SECRET hører til endepunktet /hooks/stripe hos Stripe. Uten den avvises alle hendelser.
+      STRIPE_API_KEY: ${STRIPE_API_KEY:-}
+      STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
       # Koble til KI (src/lib/oauth.ts). Backend er autorisasjonsserveren, og utstederen er adressen klientene ser.
       # Tokenene utstedes bare for MCP_URL, og MCP-tjenesten kjennes på MCP_TJENESTE_NOKKEL.
       BACKEND_URL: ${MEDUSA_BACKEND_URL:?}

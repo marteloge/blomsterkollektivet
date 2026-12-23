@@ -63,3 +63,9 @@ export const fullforSkjema = z.object({
   // Kunden har krysset av for kjøpsvilkårene i kassen.
   vilkar: z.literal(true, melding("skjema.kasse.vilkar")),
 })
+
+// POST /store/brett/:id/betaling: kunden trykker «Bestill og betal» (src/workflows/betaling/start-betaling.ts).
+export const betalingSkjema = fullforSkjema.extend({
+  // Summen kunden så på knappen, i øre. Stemmer den ikke med Medusas sum nå, lages ingen betaling (409).
+  belop_ore: z.number().int().min(0),
+})

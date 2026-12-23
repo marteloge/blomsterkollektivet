@@ -4,7 +4,8 @@ import { z } from "@medusajs/framework/zod"
 import { createStep, createWorkflow, StepResponse, transform, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
 import { acquireLockStep, releaseLockStep } from "@medusajs/medusa/core-flows"
 import { lesDroppForEndring } from "../../lib/droppendring"
-import { fordel, type Fordelingsordre } from "../../lib/fordeling"
+import { andelEtterRefusjon, fordel, type Fordelingsordre } from "../../lib/fordeling"
+import { STRIPE_BETALING, tilOre } from "../../lib/stripe"
 import { andeler as plattformandeler, lesAbonnement } from "../../lib/niva"
 import { type Raordre, statusFor, tilleggTil } from "../../lib/ordre"
 import { type Del, feil, feilAv, norsk } from "../../lib/tekster"
@@ -120,7 +121,32 @@ const ORDREFELT = [
   "items.id", "items.product_id", "items.quantity", "items.total", "items.detail.fulfilled_quantity",
   "fulfillments.id", "fulfillments.canceled_at", "fulfillments.shipped_at",
   "payment_collections.status",
+  // Andelen vi tok for kortbetalingen (data.avgift_ore) og det som er refundert (rapporten, «Til Blomsterkollektivet»).
+  "payment_collections.payments.provider_id", "payment_collections.payments.data",
+  "payment_collections.payments.amount", "payment_collections.payments.canceled_at",
+  "payment_collections.payments.refunds.amount",
 ]
+
+type Betalingsfelt = {
+  provider_id?: string | null
+  data?: Record<string, unknown> | null
+  amount?: unknown
+  canceled_at?: unknown
+  refunds?: ({ amount?: unknown } | null)[] | null
+}
+
+// Andelen vi tok for en ordre betalt med kort, i kroner: andelen som fulgte betalingen (data.avgift_ore, satt av
+// kassen fra application_fee_amount), minus det som gikk tilbake ved refusjon. Null når ordren ikke er betalt med kort.
+function andelForOrdre(o: Ordrefelt) {
+  const betaling = ((o.payment_collections ?? []) as ({ payments?: (Betalingsfelt | null)[] | null } | null)[])
+    .flatMap((pc) => pc?.payments ?? [])
+    .find((p) => p?.provider_id === STRIPE_BETALING && !p.canceled_at && typeof p.data?.avgift_ore === "number")
+  if (!betaling) {
+    return null
+  }
+  const refundert = (betaling.refunds ?? []).reduce((s, r) => s + tilOre(tall(r?.amount)), 0)
+  return andelEtterRefusjon(betaling.data!.avgift_ore as number, tilOre(tall(betaling.amount)), refundert) / 100
+}
 
 // Ordren slik query.graph gir den med ORDREFELT. Den kan gis til statusFor som en Raordre.
 type Ordrefelt = Record<string, unknown> & {
@@ -191,6 +217,7 @@ async function lesGrunnlag(container: MedusaContainer, d: Droppet) {
           ]
         : []
     ),
+    andel: andelForOrdre(o),
   }))
   return { sorter, pakker, ordre: fordelingsordre }
 }
@@ -257,7 +284,8 @@ const lesFordelingsrapportStep = createStep(
       })),
       pakker: grunnlag.pakker,
       ordre: grunnlag.ordre,
-      // Plattformen tar hovedbondens prosent av plantesalget i droppet: hun er selgeren.
+      // Ordre betalt med kort har andelen som fulgte betalingen. For de andre tar plattformen hovedbondens prosent av
+      // plantesalget: hun er selgeren.
       plattform_prosent: plattformandeler(abonnement).andel_dropp,
     })
     return new StepResponse({

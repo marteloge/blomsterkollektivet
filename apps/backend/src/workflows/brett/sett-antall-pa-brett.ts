@@ -8,13 +8,17 @@ import {
   when,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
+import type { MedusaContainer } from "@medusajs/framework/types"
 import {
+  acquireLockStep,
   addToCartWorkflow,
   deleteLineItemsWorkflow,
+  releaseLockStep,
   updateCartPromotionsWorkflow,
   updateLineItemInCartWorkflow,
 } from "@medusajs/medusa/core-flows"
-import { kanBestilles, lesBrettgrunnlag, lesIgjen, pluggerPerSort } from "../../lib/brett"
+import { feilKoder, lesBrettgrunnlag, lesIgjen, pluggerPerSort, riktigeKoder } from "../../lib/brett"
+import { kanBestilles } from "../../lib/fase"
 import { feil } from "../../lib/tekster"
 import { valider } from "../../lib/valider"
 
@@ -25,6 +29,14 @@ export const antallSkjema = z.object({
 })
 
 type AntallInn = z.input<typeof antallSkjema> & { cart_id: string }
+
+// LÅSEN PÅ HANDLEKURVEN: endringene i brettet tar den samme låsen som kassen holder mens brettet blir en ordre
+// (src/workflows/kasse/fullfor-brett.ts), med handlekurvens id som nøkkel. Ellers kunne en endring komme midt i
+// fullføringen, etter at beløpet er kontrollert, og Medusa ville slettet betalingen som alt var godkjent. Låsen tas før
+// brettet leses, så et brett som er kjøpt imens, finnes ikke lenger (feil.fantIkkeBrettet).
+// rettRabattPaBrettWorkflow tar ikke låsen selv, for den kjøres inne i arbeidsflyter som alt holder den, og låsen kan
+// ikke tas to ganger.
+export const brettlas = (cart_id: string) => ({ key: cart_id, timeout: 30, ttl: 120, executeOnSubWorkflow: true })
 
 // Bestemmer hva som skal gjøres med handlekurven, og stopper det som bryter reglene i droppet:
 // droppet må være åpent, en sort selges i hele enheter, og det må være nok plugger igjen.
@@ -68,19 +80,21 @@ const planleggBrettendringStep = createStep("planlegg-brettendring", async (inn:
   return new StepResponse({ handling, variant_id: vare.variant_id, linje_id: linje?.linje_id ?? "", antall })
 })
 
-// Leser brettet slik det er etter endringen, og finner koden til rabattrinnet det skal ha.
+// Leser brettet slik det er etter endringen, og finner kodene det skal ha: rabattrinnets, og rabattkoden kunden har
+// lagt på (metadata.rabattkode) når den gjelder nå. Koden kontrolleres på nytt hver gang (src/lib/rabattkode.ts).
 const finnRabattkodeStep = createStep("finn-rabattkode", async ({ cart_id }: { cart_id: string }, { container }) => {
   const g = await lesBrettgrunnlag(container, cart_id)
-  if (!g) {
+  if (!g || g.ferdig) {
     throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeBrettet")
   }
-  const koder = g.trinn ? [g.trinn.kampanjekode] : []
-  const endres = koder.length !== g.koder.length || koder.some((kode) => !g.koder.includes(kode))
-  return new StepResponse({ koder, endres })
+  const na = Date.now()
+  return new StepResponse({ koder: riktigeKoder(g, na), endres: feilKoder(g, na) })
 })
 
-// Retter rabatten på et brett etter antallet plugger det gir. Brukt når brettet blir et tillegg til en bestilling,
-// for da teller pluggene i bestillingen med (src/workflows/kasse/tillegg.ts).
+// Retter rabatten på et brett: rabattrinnet etter antallet plugger, og rabattkoden etter reglene. Brukt når brettet
+// blir et tillegg til en bestilling, for da teller pluggene i bestillingen med (src/workflows/kasse/tillegg.ts), når
+// kunden legger på eller tar bort en rabattkode (rabattkode.ts), og når brettet leses og kodene ikke stemmer lenger
+// (koden er stoppet, eller droppet er gått over i sluttsalget).
 export const rettRabattPaBrettWorkflow = createWorkflow("rett-rabatt-pa-brett", function (inn: { cart_id: string }) {
   const rabatt = finnRabattkodeStep(inn)
   when({ rabatt }, ({ rabatt }) => rabatt.endres).then(() => {
@@ -95,8 +109,29 @@ export const rettRabattPaBrettWorkflow = createWorkflow("rett-rabatt-pa-brett", 
   return new WorkflowResponse(transform({ inn }, ({ inn }) => ({ id: inn.cart_id })))
 })
 
+// Retter kodene når brettet leses (GET /store/brett/:id og /kasse) og før kortbetalingen startes, under låsen.
+export const rettBrettetWorkflow = createWorkflow("rett-brettet", function (inn: { cart_id: string }) {
+  acquireLockStep(transform({ inn }, ({ inn }) => brettlas(inn.cart_id)))
+  rettRabattPaBrettWorkflow.runAsStep({ input: inn })
+  releaseLockStep({ key: inn.cart_id, executeOnSubWorkflow: true })
+  return new WorkflowResponse(transform({ inn }, ({ inn }) => ({ id: inn.cart_id })))
+})
+
+// Kodene på brettet stemmer ikke lenger (rabattkoden er stoppet, eller droppet er gått over i sluttsalget, så koden
+// kunden la på, gjelder nå). Da rettes de, så summen kunden ser, er den hun skal betale. Et brett som ikke kan
+// bestilles eller er kjøpt, får stå.
+export async function rettKodeneVedBehov(container: MedusaContainer, cart_id: string) {
+  const g = await lesBrettgrunnlag(container, cart_id)
+  if (!g || g.ferdig || !kanBestilles(g.dropp) || !feilKoder(g)) {
+    return false
+  }
+  await rettBrettetWorkflow(container).run({ input: { cart_id } })
+  return true
+}
+
 // Setter hvor mye kunden har av én vare på brettet, og retter rabatten etter det nye antallet plugger.
 export const settAntallPaBrettWorkflow = createWorkflow("sett-antall-pa-brett", function (inn: AntallInn) {
+  acquireLockStep(transform({ inn }, ({ inn }) => brettlas(inn.cart_id)))
   const plan = planleggBrettendringStep(inn)
 
   when({ plan }, ({ plan }) => plan.handling === "legg-til").then(() => {
@@ -133,5 +168,6 @@ export const settAntallPaBrettWorkflow = createWorkflow("sett-antall-pa-brett", 
     })
   })
 
+  releaseLockStep({ key: inn.cart_id, executeOnSubWorkflow: true })
   return new WorkflowResponse(transform({ inn }, ({ inn }) => ({ id: inn.cart_id })))
 })

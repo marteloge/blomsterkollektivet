@@ -2,9 +2,10 @@ import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, getVariantAvailability, MedusaError, Modules } from "@medusajs/framework/utils"
 import { z } from "@medusajs/framework/zod"
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
-import { kanBestilles } from "../../lib/brett"
+import { kanBestilles } from "../../lib/fase"
 import { lesMedbondekart, medbonderI } from "../../lib/medbonde"
 import { brettepost } from "../../lib/epost/planlagt-brett"
+import { fraBonden, KOLLEKTIVET, lesBondetema, type Bondetema } from "../../lib/epost/tema"
 import { butikkadresse, maskert, nyNokkel } from "../../lib/folging"
 import { feil, norsk, tekst, type Nokkel } from "../../lib/tekster"
 import { valider } from "../../lib/valider"
@@ -55,7 +56,7 @@ async function lesDroppet(container: MedusaContainer, filters: Record<string, un
   const { data } = await query.graph({
     entity: "dropp",
     fields: [
-      "id", "handle", "navn", "status", "frist_at", "enhet",
+      "id", "handle", "navn", "status", "frist_at", "stenger_at", "enhet",
       "bonde.handle", "bonde.merke", "bonde.navn", "bonde.sted", "medbonder.bonde_id",
       "varer.id", "varer.type", "varer.innhold.vare_id", "varer.innhold.antall",
       "varer.product.title", "varer.product.variants.id",
@@ -298,15 +299,23 @@ const sendPlanlagteBrettStep = createStep(
     const varsler = container.resolve(Modules.NOTIFICATION)
     const utvikling = (process.env.NODE_ENV || "development") === "development"
     let sendt = 0
+    // Temaet og avsenderen leses én gang per bonde.
+    const temaer = new Map<string, Promise<Bondetema | null>>()
     for (const rad of rader) {
       const dropp = droppene.find((d) => d.id === rad.dropp_id)
       if (!dropp?.bonde) {
         continue
       }
+      const handle = dropp.bonde.handle
+      if (!temaer.has(handle)) {
+        temaer.set(handle, lesBondetema(container, { handle }))
+      }
+      const bonde = await temaer.get(handle)
       const varer = varerI(dropp)
       const sti = droppsti(dropp.bonde.handle, dropp.handle)
       const epost = brettepost({
         sprak: rad.sprak,
+        tema: bonde?.tema ?? KOLLEKTIVET,
         dropp: { navn: dropp.navn, frist_at: dropp.frist_at ? new Date(dropp.frist_at) : null },
         bonde: { merke: dropp.bonde.merke, navn: dropp.bonde.navn, sted: dropp.bonde.sted },
         medbonder: medbonderI(medbonde, dropp.medbonder),
@@ -318,19 +327,20 @@ const sendPlanlagteBrettStep = createStep(
         hent: `${butikk}${sti}?brett=${encodeURIComponent(rad.nokkel)}`,
         slett: `${butikk}${sti}/brett/${encodeURIComponent(rad.nokkel)}/slett`,
       })
-      const avsendernavn = tekst(rad.sprak, "epost.folg.fra", { merke: dropp.bonde.merke })
+      const { avsendernavn } = fraBonden(rad.sprak, { merke: dropp.bonde.merke, epost: null })
+      const svarTil = bonde?.epost ?? null
       try {
         await varsler.createNotifications({
           to: rad.epost,
           channel: "email",
           template: "planlagt_brett.apnet",
           content: { subject: epost.emne, html: epost.html, text: epost.tekst },
-          provider_data: { idempotency_key: rad.id, avsendernavn },
+          provider_data: { idempotency_key: rad.id, avsendernavn, ...(svarTil ? { reply_to: svarTil } : {}) },
           idempotency_key: rad.id,
           resource_type: "planlagt_brett",
           resource_id: rad.id,
           // Lokalt skrives e-posten i loggen, med tekstutgaven (som i src/workflows/folging/send.ts).
-          data: utvikling ? { emne: epost.emne, avsendernavn, tekst: epost.tekst } : { planlagt_brett: rad.id },
+          data: utvikling ? { emne: epost.emne, avsendernavn, svarTil, tekst: epost.tekst } : { planlagt_brett: rad.id },
         })
         await tjeneste.updatePlanlagtBretts([{ id: rad.id, sendt_at: new Date() }])
         sendt++

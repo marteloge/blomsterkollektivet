@@ -1,200 +1,396 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { Modules } from "@medusajs/framework/utils"
+import { harSluttsalg } from "../fase"
 import { lesBestilling, type Ordre } from "../kassevisning"
+import { avmeldingForKjoper } from "../kjopervarsel"
 import { tekst } from "../tekster"
-import { butikkLenke, escape, locale, merkene, sendEpost } from "../varsel"
+import { butikkLenke, droppsti, locale, merkene, sendEpost } from "../varsel"
+import {
+  avsnitt,
+  beskjed,
+  boks,
+  bunn,
+  dokument,
+  fakta,
+  hilsen,
+  knapp,
+  kroner,
+  lenker,
+  ordretabell,
+  selger,
+  testmerke,
+  tittel,
+  topp,
+  type Faktum,
+  type Inline,
+  type Kloss,
+  type Lenke,
+  type Ordrelinje,
+  type Sumlinje,
+} from "./oppsett"
+import { fraBonden, KOLLEKTIVET, lesBondetema, type Avsender, type Eposttema } from "./tema"
 
-// E-POSTENE OM EN BESTILLING: kvitteringen til kunden på språket hun bestilte på (ordre.metadata.sprak), og beskjed
-// til bonden på hennes språk (bonde.sprak). Bygget med tabeller og systemskrift som e-postene om det man følger
-// (src/lib/varsel.ts), for de fleste e-postprogram leser ikke stilark. Alt som er skrevet av kunder og bønder, escapes.
+// E-POSTENE OM EN BESTILLING (docs/epost.md del 3, skissene design/blaatrykk/epost-kvittering-*.html, epost-sendt.html,
+// epost-refusjon.html og epost-ny-bestilling.html). Det kunden får, er på språket hun bestilte på (ordre.metadata.sprak),
+// i bondens tema, fra «{merke} via Blomsterkollektivet» med svar til bonden. Det bonden får, er på hennes språk og i
+// vårt utseende. Alle bygges av klossene i src/lib/epost/oppsett.ts, som escaper alt kunder og bønder har skrevet.
 // En e-post som ikke kommer fram, stopper ingenting: ordren er lagt inn, og kvitteringen står i butikken.
+//
+// Merverdiavgiften og «MVA» står bare når selgeren var registrert i Merverdiavgiftsregisteret da kunden bestilte
+// (selger.mva_registrert). Testmerket står øverst og først i emnet når betalingen er en test.
 
-const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
-const SERIF = "Georgia,'Times New Roman',serif"
-const BLEKK = "#2b2220"
-const DEMPET = "#7a6a63"
-const MERKE = "#5e1a2b"
-const LINJE = "#eadfd6"
+type Kunden = { tema: Eposttema; avsender: Avsender; merke: string }
 
-// Kroner skrives «526,50 kr» på alle språk, som i butikken.
-const kr = (sprak: string, belop: number) =>
-  `${new Intl.NumberFormat(locale(sprak), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(belop)} kr`
-
-// Adressen som én blokk, med linjeskift.
-const adresseblokk = (linjer: string[]) =>
-  `<p style="margin:0 0 12px;font:16px/1.55 ${SANS};color:${BLEKK}">${linjer.map(escape).join("<br>")}</p>`
-
-const dato = (sprak: string, tid: Date | string) =>
-  new Intl.DateTimeFormat(locale(sprak), { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Oslo" }).format(
-    new Date(tid)
-  )
-
-const avsnitt = (t: string, farge = BLEKK, storrelse = 16) =>
-  `<p style="margin:0 0 12px;font:${storrelse}px/1.55 ${SANS};color:${farge}">${escape(t)}</p>`
-
-// En rad med navn til venstre og beløp eller verdi til høyre.
-const rad = (venstre: string, hoyre: string, { fet = false, under = "" } = {}) =>
-  `<tr><td style="padding:8px 12px 8px 0;border-top:1px solid ${LINJE};font:${fet ? 700 : 400} 15px/1.4 ${SANS};color:${BLEKK}">` +
-  `${escape(venstre)}${under ? `<br><span style="font-size:13px;color:${DEMPET}">${escape(under)}</span>` : ""}</td>` +
-  `<td align="right" style="padding:8px 0;border-top:1px solid ${LINJE};font:${fet ? 700 : 600} 15px/1.4 ${SANS};` +
-  `color:${BLEKK};white-space:nowrap">${escape(hoyre)}</td></tr>`
-
-const tabell = (rader: string[]) =>
-  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 18px;border-collapse:collapse">${rader.join("")}</table>`
-
-const overskrift = (t: string) => `<h2 style="margin:22px 0 6px;font:20px/1.3 ${SERIF};color:${MERKE}">${escape(t)}</h2>`
-
-const knapp = (href: string, t: string) =>
-  `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:20px 0"><tr>` +
-  `<td style="background:${MERKE};border-radius:999px"><a href="${escape(href)}" ` +
-  `style="display:inline-block;padding:12px 24px;font:600 15px ${SANS};color:#ffffff;text-decoration:none">` +
-  `${escape(t)}</a></td></tr></table>`
-
-// «Skriv til <bonde>»: lenken går til kvitteringen, der kunden starter samtalen om bestillingen (innboksen).
-const skrivTil = (sprak: string, merke: string, kvittering: string) =>
-  `<p style="margin:0 0 12px;font:15px/1.55 ${SANS};color:${BLEKK}">${escape(tekst(sprak, "epost.ordre.sporsmal", { merke }))} ` +
-  `<a href="${escape(kvittering)}" style="color:${MERKE}">${escape(tekst(sprak, "epost.samtale.skrivTil", { merke }))}</a></p>`
-
-const antallTekst = (sprak: string, l: Ordre["linjer"][number]) =>
-  l.type === "pakke"
-    ? tekst(sprak, "epost.ordre.pakker", { antall: l.antall, plugger: l.plugger })
-    : tekst(sprak, "epost.ordre.plugger", { antall: l.antall })
-
-// Linjene og summen, slik Medusa regnet dem.
-function varer(sprak: string, o: Ordre) {
-  return tabell([
-    ...o.linjer.map((l) => rad(l.navn, kr(sprak, l.sum), { under: antallTekst(sprak, l) })),
-    rad(tekst(sprak, "epost.ordre.varer", { antall: o.plugger }), kr(sprak, o.sum.varer)),
-    ...(o.sum.rabatt > 0 ? [rad(tekst(sprak, "epost.ordre.rabatt"), `−${kr(sprak, o.sum.rabatt)}`)] : []),
-    rad(tekst(sprak, "epost.ordre.frakt"), kr(sprak, o.sum.frakt)),
-    rad(tekst(sprak, "epost.ordre.total"), kr(sprak, o.sum.total), { fet: true }),
-    rad(tekst(sprak, "epost.ordre.mva"), kr(sprak, o.sum.mva)),
-  ])
-}
-
-const adresselinjer = (o: Ordre) =>
-  o.adresse
-    ? [
-        `${o.adresse.fornavn} ${o.adresse.etternavn}`.trim(),
-        o.adresse.adresse,
-        `${o.adresse.postnummer} ${o.adresse.poststed}`.trim(),
-        ...(o.adresse.telefon ? [o.adresse.telefon] : []),
-      ]
-    : []
-
-function selger(sprak: string, o: Ordre) {
-  const s = o.selger
-  if (!s) {
-    return ""
+// Temaet og avsenderen for det kunden får om bestillingen. Svar går til e-posten i selgeropplysningene.
+async function kunden(container: MedusaContainer, o: Ordre): Promise<Kunden> {
+  const merke = o.selger?.merke ?? ""
+  const lest = o.selger?.handle ? await lesBondetema(container, { handle: o.selger.handle }) : null
+  return {
+    tema: lest?.tema ?? KOLLEKTIVET,
+    avsender: fraBonden(o.sprak, { merke, epost: o.selger?.epost ?? lest?.epost ?? null }),
+    merke,
   }
-  const adresse = [s.adresse, [s.postnummer, s.poststed].filter(Boolean).join(" ")].filter(Boolean).join(", ")
-  const felt: [string, string | null][] = [
-    [tekst(sprak, "epost.ordre.selger.navn"), s.merke],
-    [tekst(sprak, "epost.ordre.selger.foretak"), s.firmanavn],
-    [tekst(sprak, "epost.ordre.selger.orgnr"), s.orgnr],
-    [tekst(sprak, "epost.ordre.selger.adresse"), adresse || null],
-    [tekst(sprak, "epost.ordre.selger.epost"), s.epost],
-  ]
-  return (
-    overskrift(tekst(sprak, "epost.ordre.selger.tittel")) +
-    tabell(felt.flatMap(([navn, verdi]) => (verdi ? [rad(navn, verdi)] : []))) +
-    avsnitt(tekst(sprak, "epost.ordre.selger.plattform", { merke: s.merke }), DEMPET, 14)
-  )
 }
 
-function ramme(sprak: string, emne: string, innhold: string) {
-  return [
-    `<!doctype html><html lang="${escape(sprak)}"><head><meta charset="utf-8">`,
-    `<meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(emne)}</title></head>`,
-    `<body style="margin:0;padding:0;background:#f6f1ea">`,
-    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f1ea">`,
-    `<tr><td align="center" style="padding:24px 12px">`,
-    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:8px">`,
-    `<tr><td style="padding:22px 28px 6px;font:600 14px ${SANS};color:${MERKE}">Blomsterkollektivet</td></tr>`,
-    `<tr><td style="padding:8px 28px 24px">${innhold}</td></tr>`,
-    `</table></td></tr></table></body></html>`,
-  ].join("")
-}
+const testEmne = (o: Ordre, emne: string) => (o.test ? `Test: ${emne}` : emne)
+const test = (sprak: string, o: Ordre) => (o.test ? testmerke(tekst(sprak, "epost.ordre.test")) : null)
+
+const kvitteringslenke = (container: MedusaContainer, o: Ordre) =>
+  butikkLenke(container, `/bestilling/${o.id}?nokkel=${encodeURIComponent(o.nokkel ?? "")}`)
 
 // Lenken som gjør brettet kunden har i droppet, til et tillegg til bestillingen, eller lager et nytt brett til det
 // (apps/storefront/src/app/(butikk)/bestilling/[id]/legg-til/route.ts). Uten ny frakt, se src/lib/tillegg.ts.
 const leggTilLenke = (container: MedusaContainer, o: Ordre) =>
   butikkLenke(container, `/bestilling/${o.id}/legg-til?nokkel=${encodeURIComponent(o.nokkel ?? "")}`)
 
-// «Vil du ha flere plugger?» med lenken, så lenge droppet er åpent og bestillingen ikke er pakket.
-const leggTil = (container: MedusaContainer, sprak: string, o: Ordre) =>
-  o.status === "betalt" && o.dropp_apent
-    ? `<p style="margin:0 0 12px;font:15px/1.55 ${SANS};color:${BLEKK}">${escape(tekst(sprak, "epost.ordre.leggTilTekst"))} ` +
-      `<a href="${escape(leggTilLenke(container, o))}" style="color:${MERKE}">${escape(tekst(sprak, "epost.ordre.leggTil"))}</a></p>`
-    : ""
+// «lørdag 13. februar 2027», i norsk tid. klokke: med «kl. 23.59».
+const dato = (sprak: string, tid: Date | string, klokke = false) =>
+  new Intl.DateTimeFormat(locale(sprak), {
+    weekday: klokke ? "long" : undefined,
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    ...(klokke ? { hour: "2-digit", minute: "2-digit" } : {}),
+    timeZone: "Europe/Oslo",
+  }).format(new Date(tid))
 
-// Bøndene droppet er fra, hovedbonden (selgeren) først: «Blom i vase og Blomster i Byen».
+// Bøndene droppet er fra, hovedbonden (selgeren) først: «Blom i vase og Blomster i Byen». Det som sier hvem kunden
+// handler av, nevner bare hovedbonden, som er selgeren.
 const fraBondene = (sprak: string, o: Ordre) =>
   merkene(sprak, [...(o.selger ? [o.selger] : []), ...o.dropp.medbonder])
 
-// Til kunden: kvitteringen.
+const kundenavn = (o: Ordre) => (o.adresse ? `${o.adresse.fornavn} ${o.adresse.etternavn}`.trim() : "")
+
+const antallTekst = (sprak: string, l: Ordre["linjer"][number]) =>
+  l.type === "pakke"
+    ? tekst(sprak, "epost.ordre.pakker", { antall: l.antall, plugger: l.plugger })
+    : tekst(sprak, "epost.ordre.plugger", { antall: l.antall })
+
+// Pris per plugg eller pakke når alle kostet det samme: «6 plugger × 37,00 kr».
+const detalj = (sprak: string, l: Ordre["linjer"][number]) =>
+  l.antall > 1 ? `${antallTekst(sprak, l)} × ${kroner(sprak, l.sum / l.antall)}` : antallTekst(sprak, l)
+
+// «598,50 kr med Visa som slutter på 0007». Uten kort (den manuelle testbetalingen): bare beløpet.
+function betalt(sprak: string, o: Pick<Ordre, "betaling">, belop: number) {
+  const sum = kroner(sprak, belop)
+  const b = o.betaling
+  if (b?.mate !== "kort") {
+    return sum
+  }
+  return b.merke && b.siste4
+    ? tekst(sprak, "epost.kvittering.medKort", { belop: sum, merke: b.merke, siste4: b.siste4 })
+    : tekst(sprak, "epost.kvittering.medKortUtenMerke", { belop: sum })
+}
+
+// ORDRETABELLEN: hver sort, summen av pluggene, mengderabatten og rabattkoden hver for seg, frakten, totalen og
+// merverdiavgiften når selgeren er registrert. Beløpene er Medusas. tillegg: frakten står som «sendes i samme pakke».
+function tabell(sprak: string, o: Ordre, { tittel: overskrift, tillegg = false }: { tittel: string; tillegg?: boolean }) {
+  const mengde = o.sum.rabatt - o.rabattkoder.reduce((s, k) => s + k.belop, 0)
+  const summer: Sumlinje[] = [
+    { navn: tekst(sprak, "epost.ordre.varer", { antall: o.plugger }), belop: kroner(sprak, o.sum.varer) },
+    ...(mengde > 0.004
+      ? [
+          {
+            navn: o.mengderabatt
+              ? tekst(sprak, "epost.kvittering.mengderabatt", { prosent: o.mengderabatt.prosent })
+              : tekst(sprak, "epost.ordre.rabatt"),
+            belop: kroner(sprak, -mengde),
+          },
+        ]
+      : []),
+    ...o.rabattkoder.map((k) => ({
+      navn: tekst(sprak, "epost.kvittering.rabattkode", { kode: k.kode, prosent: k.prosent }),
+      belop: kroner(sprak, -k.belop),
+    })),
+    {
+      navn: tekst(sprak, tillegg ? "epost.kvittering.fraktTillegg" : "epost.ordre.frakt"),
+      belop: kroner(sprak, o.sum.frakt),
+    },
+  ]
+  return ordretabell({
+    tittel: overskrift,
+    linjer: o.linjer.map((l): Ordrelinje => ({ navn: l.navn, detalj: detalj(sprak, l), belop: kroner(sprak, l.sum) })),
+    summer,
+    total: { navn: tekst(sprak, "epost.kvittering.totalt"), belop: kroner(sprak, o.sum.total) },
+    mva: o.selger?.mva_registrert ? { navn: tekst(sprak, "epost.kvittering.mva"), belop: kroner(sprak, o.sum.mva) } : null,
+  })
+}
+
+// Det som er i pakken, uten priser («Pakken er sendt»).
+const innhold = (sprak: string, o: Ordre) =>
+  ordretabell({
+    tittel: tekst(sprak, "epost.sendt.iPakken"),
+    linjer: o.linjer.map((l) => ({ navn: l.navn, belop: antallTekst(sprak, l) })),
+  })
+
+const adresse = (sprak: string, o: Ordre): Kloss | null =>
+  o.adresse
+    ? boks({
+        tittel: tekst(sprak, "epost.ordre.sendesTil"),
+        tekster: [
+          [
+            kundenavn(o),
+            o.adresse.adresse,
+            `${o.adresse.postnummer} ${o.adresse.poststed}`.trim(),
+            ...(o.adresse.telefon ? [o.adresse.telefon] : []),
+          ].join("\n"),
+        ],
+      })
+    : null
+
+// AVBESTILLINGEN etter fasen da kunden betalte (lagret på ordren, src/lib/kasse.ts). Før fristen: gratis til fristen.
+// I sluttsalget: bindende. Et tillegg i sluttsalget er bindende selv om bestillingen før fristen kan avbestilles.
+function avbestilling(sprak: string, o: Ordre, merke: string, tillegg = false): Kloss {
+  const forklaring =
+    o.fase === "sluttsalg"
+      ? tekst(sprak, tillegg ? "epost.kvittering.avbestillTilleggSluttsalg" : "epost.kvittering.avbestillSluttsalg")
+      : o.frist_at
+        ? tekst(sprak, "epost.kvittering.avbestillFrist", { frist: dato(sprak, o.frist_at, true), merke })
+        : tekst(sprak, "epost.kvittering.avbestillUtenFrist", { merke })
+  return boks({
+    tittel: tekst(sprak, "epost.kvittering.avbestilling"),
+    tekster: [forklaring, tekst(sprak, "epost.kvittering.angrerett")],
+  })
+}
+
+// SELGEREN slik hun sto i profilen da kunden bestilte. «MVA» etter organisasjonsnummeret når hun er registrert.
+function selgeren(sprak: string, o: Ordre, merknad?: string): Kloss | null {
+  const s = o.selger
+  if (!s) {
+    return null
+  }
+  const sted = [s.adresse, [s.postnummer, s.poststed].filter(Boolean).join(" ")].filter(Boolean).join(", ")
+  const rader: [string, Inline | null][] = [
+    [tekst(sprak, "epost.ordre.selger.navn"), s.merke],
+    [tekst(sprak, "epost.ordre.selger.foretak"), s.firmanavn],
+    [tekst(sprak, "epost.ordre.selger.orgnr"), s.orgnr ? `${s.orgnr}${s.mva_registrert ? " MVA" : ""}` : null],
+    [tekst(sprak, "epost.ordre.selger.adresse"), sted || null],
+    [tekst(sprak, "epost.ordre.selger.epost"), s.epost ? { href: `mailto:${s.epost}`, tekst: s.epost } : null],
+  ]
+  return selger({
+    tittel: tekst(sprak, "epost.ordre.selger.tittel"),
+    rader: rader.flatMap(([navn, verdi]): Faktum[] => (verdi ? [{ navn, verdi }] : [])),
+    merknad: merknad ?? tekst(sprak, "epost.kvittering.selgerTekst", { merke: s.merke }),
+  })
+}
+
+// Bunnen i det kunden får om bestillingen. kvittering: den kommer alltid, og vilkårene og personvernet står.
+const bunnen = (container: MedusaContainer, sprak: string, fordi: Inline[], ekstra: Lenke[] = []) =>
+  bunn({
+    fordi,
+    lenker: [
+      ...ekstra,
+      { href: butikkLenke(container, "/vilkar"), tekst: tekst(sprak, "epost.kvittering.kjopsvilkar") },
+      { href: butikkLenke(container, "/personvern"), tekst: tekst(sprak, "epost.kvittering.personvern") },
+    ],
+    signatur: tekst(sprak, "epost.bunn.signatur"),
+  })
+
+const skrivTil = (container: MedusaContainer, o: Ordre, merke: string): Lenke => ({
+  href: `${kvitteringslenke(container, o)}#skriv`,
+  tekst: tekst(o.sprak, "epost.samtale.skrivTil", { merke }),
+})
+
+async function tilKunden(
+  container: MedusaContainer,
+  hendelse: string,
+  o: Ordre,
+  k: Kunden,
+  e: { emne: string; html: string; tekst: string },
+  ekstra: { nokkel?: string; headers?: Record<string, string> } = {}
+) {
+  if (!o.epost) {
+    return
+  }
+  await sendEpost(container, hendelse, { til: [o.epost], ...e, ...k.avsender, ...ekstra })
+}
+
+// KVITTERINGEN til kunden (docs/epost.md, «Kvitteringen»).
 export async function sendKvittering(container: MedusaContainer, o: Ordre) {
   if (!o.epost) {
     return
   }
   const sprak = o.sprak
-  const merke = o.selger?.merke ?? ""
-  const kvittering = butikkLenke(container, `/bestilling/${o.id}?nokkel=${encodeURIComponent(o.nokkel ?? "")}`)
-  const emne = tekst(sprak, "epost.ordre.kunde.emne", { nummer: o.nummer, merke })
-  const adresse = adresselinjer(o)
-  const innhold = [
-    `<h1 style="margin:8px 0 12px;font:28px/1.25 ${SERIF};color:${BLEKK}">${escape(tekst(sprak, "epost.ordre.kunde.tittel"))}</h1>`,
-    avsnitt(tekst(sprak, "epost.ordre.kunde.tekst", { merke, dropp: o.dropp.navn })),
-    avsnitt(tekst(sprak, "epost.ordre.kunde.sendes", { sendes: o.dropp.sendes })),
-    o.test ? avsnitt(tekst(sprak, "epost.ordre.test"), MERKE, 15) : "",
-    avsnitt(tekst(sprak, "epost.ordre.nummer", { nummer: o.nummer, dato: dato(sprak, o.lagt_inn) }), DEMPET, 14),
-    // Droppet er fra alle bøndene i det. Selgeren, som står ellers i kvitteringen, er hovedbonden alene.
-    overskrift(tekst(sprak, "epost.ordre.bestilt", { dropp: o.dropp.navn, merke: fraBondene(sprak, o) })),
-    varer(sprak, o),
-    adresse.length ? overskrift(tekst(sprak, "epost.ordre.sendesTil")) + adresseblokk(adresse) : "",
-    selger(sprak, o),
-    leggTil(container, sprak, o),
-    skrivTil(sprak, merke, kvittering),
-    knapp(kvittering, tekst(sprak, "epost.ordre.kunde.lenke")),
-    `<p style="margin:0 0 12px;font:14px/1.5 ${SANS};color:${DEMPET}">${escape(tekst(sprak, "epost.ordre.vilkar"))} ` +
-      `<a href="${escape(`${kvittering}#vilkar`)}" style="color:${MERKE}">${escape(tekst(sprak, "epost.ordre.vilkarLenke"))}</a></p>`,
-  ].join("")
-  await sendEpost(container, "kvittering for bestilling", { til: [o.epost], emne, html: ramme(sprak, emne, innhold) })
+  const k = await kunden(container, o)
+  const emne = testEmne(o, tekst(sprak, "epost.kvittering.emne", { nummer: o.nummer, merke: k.merke }))
+  const navn = o.adresse?.fornavn?.trim()
+  const epost = dokument(
+    k.tema,
+    {
+      sprak,
+      emne,
+      forhandstekst: tekst(sprak, "epost.kvittering.forhand", {
+        belop: kroner(sprak, o.sum.total),
+        dropp: o.dropp.navn,
+        sendes: o.dropp.sendes,
+      }),
+    },
+    [
+      test(sprak, o),
+      topp(),
+      tittel({
+        overlinje: tekst(sprak, "epost.kvittering.overlinje"),
+        tittel: navn ? tekst(sprak, "epost.kvittering.tittel", { navn }) : tekst(sprak, "epost.ordre.kunde.tittel"),
+      }),
+      avsnitt([tekst(sprak, "epost.kvittering.tekst", { merke: k.merke, dropp: o.dropp.navn })]),
+      fakta([
+        { navn: tekst(sprak, "epost.kvittering.bestilling"), verdi: tekst(sprak, "epost.kvittering.nummer", { nummer: o.nummer }) },
+        { navn: tekst(sprak, "epost.kvittering.dato"), verdi: dato(sprak, o.lagt_inn) },
+        { navn: tekst(sprak, "epost.kvittering.betalt"), verdi: betalt(sprak, o, o.sum.total) },
+        { navn: tekst(sprak, "epost.kvittering.sendes"), verdi: o.dropp.sendes },
+      ]),
+      // Har droppet flere bønder, sier overskriften hvem det er fra. Selgeren, som står ellers, er hovedbonden alene.
+      tabell(sprak, o, {
+        tittel: o.dropp.medbonder.length
+          ? tekst(sprak, "epost.ordre.bestilt", { dropp: o.dropp.navn, merke: fraBondene(sprak, o) })
+          : tekst(sprak, "epost.kvittering.kjopt"),
+      }),
+      avbestilling(sprak, o, k.merke),
+      adresse(sprak, o),
+      knapp({ href: kvitteringslenke(container, o), tekst: tekst(sprak, "epost.kvittering.knapp") }),
+      lenker([
+        ...(o.status === "betalt" && o.dropp_apent
+          ? [{ href: leggTilLenke(container, o), tekst: tekst(sprak, "epost.ordre.leggTil") }]
+          : []),
+        skrivTil(container, o, k.merke),
+        { href: `${kvitteringslenke(container, o)}#vilkar`, tekst: tekst(sprak, "epost.kvittering.vilkar") },
+      ]),
+      selgeren(sprak, o),
+      bunnen(container, sprak, [tekst(sprak, "epost.kvittering.fordi")]),
+    ]
+  )
+  await tilKunden(container, "kvittering for bestilling", o, k, { emne, ...epost })
 }
 
-// Til kunden: kvitteringen for et tillegg til bestillingen hun alt har i droppet (src/lib/tillegg.ts). Først det hun
-// la til og betalte nå, så hele bestillingen slik den er etterpå. Lenken går til bestillingen, med tilleggets nøkkel.
+// Til kunden: kvitteringen for et tillegg til bestillingen hun alt har i droppet (src/lib/tillegg.ts). Det hun la
+// til og betalte nå, med sitt eget kort, og en kort oversikt over hele bestillingen.
 export async function sendTilleggKvittering(container: MedusaContainer, tillegg: Ordre, hele: Ordre) {
   if (!tillegg.epost) {
     return
   }
   const sprak = tillegg.sprak
-  const merke = hele.selger?.merke ?? tillegg.selger?.merke ?? ""
-  const kvittering = butikkLenke(container, `/bestilling/${tillegg.id}?nokkel=${encodeURIComponent(tillegg.nokkel ?? "")}`)
-  const emne = tekst(sprak, "epost.ordre.tillegg.emne", { nummer: hele.nummer, merke })
-  const adresse = adresselinjer(hele)
-  const innhold = [
-    `<h1 style="margin:8px 0 12px;font:28px/1.25 ${SERIF};color:${BLEKK}">${escape(tekst(sprak, "epost.ordre.tillegg.tittel"))}</h1>`,
-    avsnitt(tekst(sprak, "epost.ordre.tillegg.tekst", { merke, dropp: hele.dropp.navn })),
-    avsnitt(tekst(sprak, "epost.ordre.kunde.sendes", { sendes: hele.dropp.sendes })),
-    tillegg.test ? avsnitt(tekst(sprak, "epost.ordre.test"), MERKE, 15) : "",
-    avsnitt(
-      tekst(sprak, "epost.ordre.tillegg.nummer", { tillegg: tillegg.nummer, nummer: hele.nummer, dato: dato(sprak, tillegg.lagt_inn) }),
-      DEMPET,
-      14
-    ),
-    overskrift(tekst(sprak, "epost.ordre.tillegg.lagtTil")),
-    varer(sprak, tillegg),
-    overskrift(tekst(sprak, "epost.ordre.tillegg.hele")),
-    varer(sprak, hele),
-    adresse.length ? overskrift(tekst(sprak, "epost.ordre.sendesTil")) + adresseblokk(adresse) : "",
-    selger(sprak, tillegg),
-    skrivTil(sprak, merke, kvittering),
-    knapp(kvittering, tekst(sprak, "epost.ordre.kunde.lenke")),
-    `<p style="margin:0 0 12px;font:14px/1.5 ${SANS};color:${DEMPET}">${escape(tekst(sprak, "epost.ordre.vilkar"))} ` +
-      `<a href="${escape(`${kvittering}#vilkar`)}" style="color:${MERKE}">${escape(tekst(sprak, "epost.ordre.vilkarLenke"))}</a></p>`,
-  ].join("")
-  await sendEpost(container, "kvittering for tillegg", { til: [tillegg.epost], emne, html: ramme(sprak, emne, innhold) })
+  const k = await kunden(container, hele)
+  const emne = testEmne(tillegg, tekst(sprak, "epost.kvittering.tilleggEmne", { nummer: hele.nummer, merke: k.merke }))
+  const forste = tekst(sprak, "epost.ordre.tillegg.tekst", { merke: k.merke, dropp: hele.dropp.navn })
+  const epost = dokument(k.tema, { sprak, emne, forhandstekst: forste }, [
+    test(sprak, tillegg),
+    topp(),
+    tittel({ overlinje: tekst(sprak, "epost.kvittering.overlinje"), tittel: tekst(sprak, "epost.ordre.tillegg.tittel") }),
+    avsnitt([forste]),
+    fakta([
+      {
+        navn: tekst(sprak, "epost.kvittering.bestilling"),
+        verdi: tekst(sprak, "epost.kvittering.tilleggNummer", { tillegg: tillegg.nummer, nummer: hele.nummer }),
+      },
+      { navn: tekst(sprak, "epost.kvittering.dato"), verdi: dato(sprak, tillegg.lagt_inn) },
+      { navn: tekst(sprak, "epost.kvittering.betaltNa"), verdi: betalt(sprak, tillegg, tillegg.sum.total) },
+    ]),
+    tabell(sprak, tillegg, { tittel: tekst(sprak, "epost.ordre.tillegg.lagtTil"), tillegg: true }),
+    tittel({ tittel: tekst(sprak, "epost.kvittering.hele"), niva: 2 }),
+    fakta([
+      { navn: tekst(sprak, "epost.kvittering.plugger"), verdi: String(hele.plugger) },
+      { navn: tekst(sprak, "epost.kvittering.heleBetalt"), verdi: kroner(sprak, hele.sum.total) },
+      { navn: tekst(sprak, "epost.kvittering.sendes"), verdi: hele.dropp.sendes },
+    ]),
+    avbestilling(sprak, tillegg, k.merke, hele.fase !== "sluttsalg"),
+    adresse(sprak, hele),
+    knapp({ href: kvitteringslenke(container, tillegg), tekst: tekst(sprak, "epost.kvittering.knapp") }),
+    lenker([
+      skrivTil(container, tillegg, k.merke),
+      { href: `${kvitteringslenke(container, tillegg)}#vilkar`, tekst: tekst(sprak, "epost.kvittering.vilkar") },
+    ]),
+    selgeren(sprak, tillegg),
+    bunnen(container, sprak, [tekst(sprak, "epost.kvittering.fordi")]),
+  ])
+  await tilKunden(container, "kvittering for tillegg", tillegg, k, { emne, ...epost })
+}
+
+// Til kunden: bonden har betalt tilbake hele eller en del av bestillingen fra Medusa-admin (src/subscribers/refusjon.ts).
+// o er ordren pengene kom fra: bestillingen eller et tillegg. Selgerblokken står, for refusjonen er dokumentasjonen på
+// at salget er kreditert.
+export async function sendRefusjon(
+  container: MedusaContainer,
+  o: Ordre,
+  { belop, hel, nokkel }: { belop: number; hel: boolean; nokkel: string }
+) {
+  if (!o.epost) {
+    return
+  }
+  const sprak = o.sprak
+  const k = await kunden(container, o)
+  const sum = kroner(sprak, belop)
+  const emne = testEmne(o, tekst(sprak, "epost.refusjon.emne", { belop: sum, merke: k.merke }))
+  const forste = tekst(sprak, hel ? "epost.refusjon.hel" : "epost.refusjon.del", { merke: k.merke, nummer: o.nummer, belop: sum })
+  const kort = o.betaling?.mate === "kort" ? o.betaling : null
+  const epost = dokument(k.tema, { sprak, emne, forhandstekst: forste }, [
+    test(sprak, o),
+    topp(),
+    tittel({ tittel: tekst(sprak, "epost.refusjon.tittel") }),
+    avsnitt([forste]),
+    fakta([
+      { navn: tekst(sprak, "epost.refusjon.belop"), verdi: sum },
+      ...(kort?.siste4
+        ? [{ navn: tekst(sprak, "epost.refusjon.kortet"), verdi: tekst(sprak, "epost.refusjon.kortSlutter", { siste4: kort.siste4 }) }]
+        : []),
+      { navn: tekst(sprak, "epost.kvittering.dato"), verdi: dato(sprak, new Date()) },
+      ...(kort ? [{ navn: tekst(sprak, "epost.refusjon.nar"), verdi: tekst(sprak, "epost.refusjon.virkedager") }] : []),
+    ]),
+    knapp({ href: kvitteringslenke(container, o), tekst: tekst(sprak, "epost.kvittering.knapp") }),
+    lenker([skrivTil(container, o, k.merke)]),
+    selgeren(sprak, o, tekst(sprak, "epost.refusjon.gjelder", { nummer: o.nummer })),
+    bunnen(container, sprak, [tekst(sprak, "epost.kvittering.fordiBestilling", { dropp: o.dropp.navn, merke: k.merke })]),
+  ])
+  await tilKunden(container, "refusjon", o, k, { emne, ...epost }, { nokkel })
+}
+
+// Til bonden: hun har betalt tilbake. Pengene trekkes fra saldoen hennes hos Stripe.
+export async function sendRefusjonTilBonden(container: MedusaContainer, o: Ordre, { belop, nokkel }: { belop: number; nokkel: string }) {
+  const til = bondensAdresser(o)
+  if (!til.length) {
+    return
+  }
+  const sprak = o.bonde.sprak
+  const sum = kroner(sprak, belop)
+  const navn = kundenavn(o)
+  const tittelen = tekst(sprak, "epost.refusjon.bonde.emne", { dropp: o.dropp.navn, belop: sum, navn })
+  const emne = testEmne(o, tittelen)
+  await sendEpost(container, "refusjon til bonden", {
+    til,
+    emne,
+    nokkel: `${nokkel}-bonde`,
+    ...beskjed(KOLLEKTIVET, {
+      sprak,
+      emne,
+      tittel: tittelen,
+      test: o.test ? tekst(sprak, "epost.ordre.bonde.test") : null,
+      tekster: [
+        tekst(sprak, "epost.refusjon.bonde.tekst", { belop: sum, nummer: o.nummer, navn }),
+        ...(o.betaling?.mate === "kort" ? [tekst(sprak, "epost.refusjon.bonde.andel")] : []),
+      ],
+      knapp: bondeknapp(container, sprak, o),
+      fordi: [tekst(sprak, "epost.bunn.bonde")],
+    }),
+  })
 }
 
 // Til kunden: hun prøvde å bestille i et dropp der e-posten alt har en åpen bestilling (src/workflows/kasse/
@@ -221,23 +417,37 @@ export async function sendTilleggslenke(container: MedusaContainer, order_id: st
     return
   }
   const sprak = o.sprak
+  const k = await kunden(container, o)
   const emne = tekst(sprak, "epost.ordre.lenke.emne", { dropp: o.dropp.navn })
-  const innhold = [
-    `<h1 style="margin:8px 0 12px;font:28px/1.25 ${SERIF};color:${BLEKK}">${escape(tekst(sprak, "epost.ordre.lenke.tittel", { dropp: o.dropp.navn }))}</h1>`,
-    avsnitt(tekst(sprak, "epost.ordre.lenke.tekst", { dropp: o.dropp.navn, nummer: o.nummer })),
-    knapp(leggTilLenke(container, o), tekst(sprak, "epost.ordre.leggTil")),
-    avsnitt(tekst(sprak, "epost.ordre.lenke.ikkeDeg"), DEMPET, 14),
-  ].join("")
-  await sendEpost(container, "lenke til å legge til på bestillingen", { til: [o.epost], emne, html: ramme(sprak, emne, innhold) })
+  const epost = beskjed(k.tema, {
+    sprak,
+    emne,
+    tittel: tekst(sprak, "epost.ordre.lenke.tittel", { dropp: o.dropp.navn }),
+    tekster: [tekst(sprak, "epost.ordre.lenke.tekst", { dropp: o.dropp.navn, nummer: o.nummer })],
+    knapp: { href: leggTilLenke(container, o), tekst: tekst(sprak, "epost.ordre.leggTil") },
+    etter: [tekst(sprak, "epost.ordre.lenke.ikkeDeg")],
+    fordi: [tekst(sprak, "epost.kvittering.fordiBestilling", { dropp: o.dropp.navn, merke: k.merke })],
+  })
+  await tilKunden(container, "lenke til å legge til på bestillingen", o, k, { emne, ...epost })
 }
 
-// E-POSTENE OM AT KUNDEN KAN LEGGE TIL (src/workflows/ordre/kjopervarsel.ts). Nederst står hvorfor hun får dem, og
-// lenken til kvitteringen, der hun slår dem av med en knapp. Ikke en lenke som slår av når den åpnes, for
-// e-postprogrammer åpner lenker på forhånd.
-const varselAv = (container: MedusaContainer, sprak: string, o: Ordre) =>
-  `<p style="margin:18px 0 0;font:13px/1.5 ${SANS};color:${DEMPET}">${escape(tekst(sprak, "epost.ordre.varsel.hvorfor", { dropp: o.dropp.navn }))} ` +
-  `<a href="${escape(butikkLenke(container, `/bestilling/${o.id}?nokkel=${encodeURIComponent(o.nokkel ?? "")}#varsel`))}" style="color:${DEMPET}">` +
-  `${escape(tekst(sprak, "epost.ordre.varsel.av"))}</a></p>`
+// E-POSTENE OM AT KUNDEN KAN LEGGE TIL (src/lib/kjopervarsel.ts). Nederst står hvorfor hun får dem, og lenken som slår
+// dem av (avmeldingForKjoper). Åpnet i nettleseren går lenken til kvitteringen, der hun slår av med en knapp, for
+// e-postprogrammer åpner lenker på forhånd. E-postprogrammets egen knapp (List-Unsubscribe, RFC 8058) slår av med ett
+// trykk. Ordre uten nøkkel får bare lenken til kvitteringen.
+function varselAv(container: MedusaContainer, sprak: string, o: Ordre) {
+  const avmelding = avmeldingForKjoper(container, { id: o.id, nokkel: o.nokkel })
+  return {
+    bunn: bunn({
+      fordi: [tekst(sprak, "epost.ordre.varsel.hvorfor", { dropp: o.dropp.navn })],
+      lenker: [
+        { href: avmelding?.lenke ?? `${kvitteringslenke(container, o)}#varsel`, tekst: tekst(sprak, "epost.ordre.varsel.av") },
+      ],
+      signatur: tekst(sprak, "epost.bunn.signatur"),
+    }),
+    headers: avmelding?.headers,
+  }
+}
 
 // Til kunden: bonden har lagt til sorter i droppet, eller fylt på noen som var utsolgt. Høyst én i døgnet per
 // bestilling, så en bonde som lagrer flere ganger, ikke fyller innboksen.
@@ -248,43 +458,65 @@ export async function sendMerLagtTil(container: MedusaContainer, o: Ordre, sorte
     return
   }
   const sprak = o.sprak
+  const k = await kunden(container, o)
   const emne = tekst(sprak, "epost.ordre.fyltPa.emne", { dropp: o.dropp.navn })
-  const innhold = [
-    `<h1 style="margin:8px 0 12px;font:28px/1.25 ${SERIF};color:${BLEKK}">${escape(emne)}</h1>`,
-    avsnitt(
-      tekst(sprak, "epost.ordre.fyltPa.tekst", {
-        merke: fraBondene(sprak, o),
-        bonder: o.dropp.medbonder.length + 1,
-        dropp: o.dropp.navn,
-      })
-    ),
-    `<ul style="margin:0 0 12px;padding:0 0 0 20px;font:600 16px/1.6 ${SANS};color:${BLEKK}">${sorter.map((sort) => `<li>${escape(sort)}</li>`).join("")}</ul>`,
-    avsnitt(tekst(sprak, "epost.ordre.fyltPa.utenFrakt", { nummer: o.nummer })),
-    knapp(leggTilLenke(container, o), tekst(sprak, "epost.ordre.leggTil")),
-    varselAv(container, sprak, o),
-  ].join("")
-  await sendEpost(container, "mer er lagt til i droppet", { til: [o.epost], emne, html: ramme(sprak, emne, innhold) })
+  // Antallet bønder styrer verbet på engelsk («has» og «have»).
+  const forste = tekst(sprak, "epost.ordre.fyltPa.tekst", {
+    merke: fraBondene(sprak, o),
+    bonder: o.dropp.medbonder.length + 1,
+    dropp: o.dropp.navn,
+  })
+  const av = varselAv(container, sprak, o)
+  const epost = dokument(k.tema, { sprak, emne, forhandstekst: `${forste} ${sorter.join(", ")}` }, [
+    topp(),
+    tittel({ tittel: emne }),
+    avsnitt([forste]),
+    ordretabell({ linjer: sorter.map((navn) => ({ navn, belop: "" })) }),
+    avsnitt([tekst(sprak, "epost.ordre.fyltPa.utenFrakt", { nummer: o.nummer })]),
+    knapp({ href: leggTilLenke(container, o), tekst: tekst(sprak, "epost.ordre.leggTil") }),
+    av.bunn,
+  ])
+  await tilKunden(container, "mer er lagt til i droppet", o, k, { emne, ...epost }, { headers: av.headers })
 }
 
-// Til kunden: droppet stenger om tre dager. Fram til da kan hun legge til på bestillingen uten ny frakt.
+// Til kunden: fristen er om tre dager. Fram til da kan hun legge til på bestillingen uten ny frakt, og avbestille
+// gratis. Med sluttsalg stenger ikke droppet på fristen: bestillingsfristen går ut, og det som er igjen, selges til
+// droppet lukker for pakking (src/lib/fase.ts).
 export async function sendStengerSnart(container: MedusaContainer, o: Ordre) {
   if (!o.epost || !o.dropp.frist_at) {
     return
   }
   const sprak = o.sprak
-  const merke = o.selger?.merke ?? ""
-  const frist = new Intl.DateTimeFormat(locale(sprak), { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Oslo" }).format(
-    new Date(o.dropp.frist_at)
+  const k = await kunden(container, o)
+  const datoen = (tid: Date | string) =>
+    new Intl.DateTimeFormat(locale(sprak), { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Oslo" }).format(
+      new Date(tid)
+    )
+  const frist = datoen(o.dropp.frist_at)
+  const stenger = harSluttsalg(o.dropp) && o.dropp.stenger_at ? datoen(o.dropp.stenger_at) : null
+  const emne = tekst(sprak, stenger ? "epost.ordre.stenger.emneSluttsalg" : "epost.ordre.stenger.emne", {
+    dropp: o.dropp.navn,
+    dato: frist,
+  })
+  const av = varselAv(container, sprak, o)
+  const epost = dokument(
+    k.tema,
+    { sprak, emne, forhandstekst: tekst(sprak, "epost.ordre.stenger.ellers") },
+    [
+      topp(),
+      tittel({ tittel: emne }),
+      avsnitt([
+        stenger
+          ? tekst(sprak, "epost.ordre.stenger.tekstSluttsalg", { merke: k.merke, nummer: o.nummer, dato: frist, stenger })
+          : tekst(sprak, "epost.ordre.stenger.tekst", { merke: k.merke, nummer: o.nummer, dato: frist }),
+        tekst(sprak, "epost.ordre.stenger.avbestill"),
+        tekst(sprak, "epost.ordre.stenger.ellers"),
+      ]),
+      knapp({ href: leggTilLenke(container, o), tekst: tekst(sprak, "epost.ordre.leggTil") }),
+      av.bunn,
+    ]
   )
-  const emne = tekst(sprak, "epost.ordre.stenger.emne", { dropp: o.dropp.navn, dato: frist })
-  const innhold = [
-    `<h1 style="margin:8px 0 12px;font:28px/1.25 ${SERIF};color:${BLEKK}">${escape(emne)}</h1>`,
-    avsnitt(tekst(sprak, "epost.ordre.stenger.tekst", { merke, nummer: o.nummer, dato: frist })),
-    avsnitt(tekst(sprak, "epost.ordre.stenger.ellers")),
-    knapp(leggTilLenke(container, o), tekst(sprak, "epost.ordre.leggTil")),
-    varselAv(container, sprak, o),
-  ].join("")
-  await sendEpost(container, "droppet stenger snart, til kjøperne", { til: [o.epost], emne, html: ramme(sprak, emne, innhold) })
+  await tilKunden(container, "droppet stenger snart, til kjøperne", o, k, { emne, ...epost }, { headers: av.headers })
 }
 
 // Til kunden: pakken er sendt, med sporingsnummeret når bonden har lagt det inn (src/workflows/ordre/ordre.ts).
@@ -293,23 +525,26 @@ export async function sendPakkenErSendt(container: MedusaContainer, o: Ordre, sp
     return
   }
   const sprak = o.sprak
-  const merke = o.selger?.merke ?? ""
-  const emne = tekst(sprak, "epost.ordre.sendt.emne", { merke })
-  const kvittering = butikkLenke(container, `/bestilling/${o.id}?nokkel=${encodeURIComponent(o.nokkel ?? "")}`)
-  const innhold = [
-    `<h1 style="margin:8px 0 12px;font:28px/1.25 ${SERIF};color:${BLEKK}">${escape(tekst(sprak, "epost.ordre.sendt.tittel"))}</h1>`,
-    avsnitt(tekst(sprak, "epost.ordre.sendt.tekst", { merke, dropp: o.dropp.navn })),
-    sporingsnummer
-      ? `<p style="margin:0 0 12px;font:600 17px/1.5 ${SANS};color:${BLEKK}">${escape(tekst(sprak, "epost.ordre.sendt.sporing", { sporingsnummer }))}</p>`
-      : avsnitt(tekst(sprak, "epost.ordre.sendt.utenSporing"), DEMPET, 15),
-    avsnitt(tekst(sprak, "epost.ordre.nummer", { nummer: o.nummer, dato: dato(sprak, o.lagt_inn) }), DEMPET, 14),
-    varer(sprak, o),
-    adresselinjer(o).length ? overskrift(tekst(sprak, "epost.ordre.sendesTil")) + adresseblokk(adresselinjer(o)) : "",
-    avsnitt(tekst(sprak, "epost.ordre.sendt.pakkUt")),
-    skrivTil(sprak, merke, kvittering),
-    knapp(kvittering, tekst(sprak, "epost.ordre.kunde.lenke")),
-  ].join("")
-  await sendEpost(container, "pakken er sendt", { til: [o.epost], emne, html: ramme(sprak, emne, innhold) })
+  const k = await kunden(container, o)
+  const emne = tekst(sprak, "epost.ordre.sendt.emne", { merke: k.merke })
+  const forste = tekst(sprak, "epost.ordre.sendt.tekst", { merke: k.merke, dropp: o.dropp.navn })
+  const epost = dokument(k.tema, { sprak, emne, forhandstekst: forste }, [
+    topp(),
+    tittel({ tittel: tekst(sprak, "epost.sendt.tittel") }),
+    avsnitt([forste]),
+    fakta([
+      { navn: tekst(sprak, "epost.kvittering.bestilling"), verdi: tekst(sprak, "epost.kvittering.nummer", { nummer: o.nummer }) },
+      ...(sporingsnummer ? [{ navn: tekst(sprak, "epost.sendt.sporing"), verdi: sporingsnummer }] : []),
+    ]),
+    knapp({ href: kvitteringslenke(container, o), tekst: tekst(sprak, "epost.kvittering.knapp") }),
+    innhold(sprak, o),
+    adresse(sprak, o),
+    boks({ tittel: tekst(sprak, "epost.sendt.narKommer"), tekster: [tekst(sprak, "epost.ordre.sendt.pakkUt")] }),
+    avsnitt([tekst(sprak, "epost.sendt.galt", { merke: k.merke })], { liten: true }),
+    lenker([skrivTil(container, o, k.merke)]),
+    bunnen(container, sprak, [tekst(sprak, "epost.kvittering.fordiBestilling", { dropp: o.dropp.navn, merke: k.merke })]),
+  ])
+  await tilKunden(container, "pakken er sendt", o, k, { emne, ...epost })
 }
 
 // Til kunden: bonden har endret når droppet sendes (src/subscribers/sendetid-endret.ts).
@@ -318,74 +553,170 @@ export async function sendNySendetid(container: MedusaContainer, o: Ordre, sende
     return
   }
   const sprak = o.sprak
-  const merke = o.selger?.merke ?? ""
+  const k = await kunden(container, o)
   const emne = tekst(sprak, "epost.ordre.sendetid.emne", { dropp: o.dropp.navn })
-  const kvittering = butikkLenke(container, `/bestilling/${o.id}?nokkel=${encodeURIComponent(o.nokkel ?? "")}`)
-  const innhold = [
-    `<h1 style="margin:8px 0 12px;font:28px/1.25 ${SERIF};color:${BLEKK}">${escape(emne)}</h1>`,
-    avsnitt(tekst(sprak, "epost.ordre.sendetid.tekst", { merke, dropp: o.dropp.navn })),
-    `<p style="margin:0 0 12px;font:600 17px/1.5 ${SANS};color:${BLEKK}">${escape(tekst(sprak, "epost.ordre.sendetid.ny", { sendes }))}</p>`,
-    avsnitt(tekst(sprak, "epost.ordre.sendetid.uendret", { nummer: o.nummer })),
-    skrivTil(sprak, merke, kvittering),
-    knapp(kvittering, tekst(sprak, "epost.ordre.kunde.lenke")),
-  ].join("")
-  await sendEpost(container, "ny sendetid", { til: [o.epost], emne, html: ramme(sprak, emne, innhold) })
+  const epost = beskjed(k.tema, {
+    sprak,
+    emne,
+    tekster: [
+      tekst(sprak, "epost.ordre.sendetid.tekst", { merke: k.merke, dropp: o.dropp.navn }),
+      tekst(sprak, "epost.ordre.sendetid.uendret", { nummer: o.nummer }),
+    ],
+    fakta: [{ navn: tekst(sprak, "epost.kvittering.sendes"), verdi: sendes }],
+    knapp: { href: kvitteringslenke(container, o), tekst: tekst(sprak, "epost.kvittering.knapp") },
+    lenker: [skrivTil(container, o, k.merke)],
+    fordi: [tekst(sprak, "epost.kvittering.fordiBestilling", { dropp: o.dropp.navn, merke: k.merke })],
+  })
+  await tilKunden(container, "ny sendetid", o, k, { emne, ...epost })
+}
+
+// Til kunden: kortet ble godkjent hos banken, men bestillingen kunne ikke fullføres (utsolgt eller stengt) da
+// Stripe meldte fra (src/workflows/kasse/stripe-hendelse.ts). Ingenting er trukket.
+export async function sendBestillingFeilet(
+  container: MedusaContainer,
+  b: { epost: string; sprak: string; bonde: string; dropp: { navn: string; handle: string }; nokkel: string }
+) {
+  const lest = await lesBondetema(container, { handle: b.bonde })
+  const merke = lest?.merke ?? ""
+  const sprak = b.sprak
+  const emne = tekst(sprak, "epost.ordre.feilet.emne", { dropp: b.dropp.navn })
+  await sendEpost(container, "bestillingen gikk ikke gjennom", {
+    til: [b.epost],
+    emne,
+    nokkel: b.nokkel,
+    ...beskjed(lest?.tema ?? KOLLEKTIVET, {
+      sprak,
+      emne,
+      tekster: [tekst(sprak, "epost.ordre.feilet.tekst", { merke }), tekst(sprak, "epost.ordre.feilet.trukket")],
+      knapp: { href: butikkLenke(container, droppsti(b.bonde, b.dropp.handle)), tekst: tekst(sprak, "epost.ordre.feilet.knapp") },
+      etter: [tekst(sprak, "epost.ordre.feilet.gjor")],
+      fordi: [tekst(sprak, "epost.ordre.feilet.fordi", { dropp: b.dropp.navn, merke })],
+    }),
+    ...fraBonden(sprak, { merke, epost: lest?.epost ?? null }),
+  })
+}
+
+// TIL BONDEN, i vårt utseende og på hennes språk.
+
+const bondensAdresser = (o: Ordre) => (o.bonde.eposter.length ? o.bonde.eposter : o.bonde.epost ? [o.bonde.epost] : [])
+
+const bondeknapp = (container: MedusaContainer, sprak: string, o: Ordre): Lenke => ({
+  href: butikkLenke(container, o.dropp.handle ? `/admin/dropp/${encodeURIComponent(o.dropp.handle)}/ordre` : "/admin/dropp"),
+  tekst: tekst(sprak, "epost.ordre.bonde.knapp", { dropp: o.dropp.navn }),
+})
+
+// Kan avbestilles fram til fristen, eller er bindende fordi den er gjort i sluttsalget.
+const bindende = (sprak: string, o: Ordre) =>
+  o.fase === "sluttsalg"
+    ? tekst(sprak, "epost.ordre.bonde.bindende")
+    : o.frist_at
+      ? tekst(sprak, "epost.ordre.bonde.kanAvbestilles", { frist: dato(sprak, o.frist_at, true) })
+      : null
+
+// PENGENE: det kunden betalte, andelen vår (application_fee_amount på betalingen) og det bonden får før Stripes
+// gebyr. Stripe trekker gebyret selv, og det står som satsen, ikke som et anslag.
+function pengene(sprak: string, o: Ordre): Kloss[] {
+  if (o.betaling?.mate !== "kort") {
+    return []
+  }
+  const andel = o.betaling.avgift_ore / 100
+  return [
+    ordretabell({
+      tittel: tekst(sprak, "epost.ordre.bonde.pengene"),
+      linjer: [],
+      summer: [
+        { navn: tekst(sprak, "epost.ordre.bonde.kundenBetalte"), belop: kroner(sprak, o.sum.total) },
+        { navn: tekst(sprak, "epost.ordre.bonde.andel"), belop: kroner(sprak, -andel) },
+      ],
+      total: { navn: tekst(sprak, "epost.ordre.bonde.duFar"), belop: kroner(sprak, o.sum.total - andel) },
+      merknad: tekst(sprak, "epost.ordre.bonde.gebyr"),
+    }),
+    avsnitt([tekst(sprak, "epost.ordre.bonde.utbetales")], { liten: true }),
+  ]
+}
+
+function tilBonden(
+  container: MedusaContainer,
+  o: Ordre,
+  { emne, forste, tabeller, tillegg }: { emne: string; forste: string[]; tabeller: Kloss[]; tillegg?: Ordre }
+) {
+  const sprak = o.bonde.sprak
+  const betalt = tillegg ?? o
+  return dokument(KOLLEKTIVET, { sprak, emne, forhandstekst: forste.join(" ") }, [
+    betalt.test ? testmerke(tekst(sprak, "epost.ordre.bonde.test")) : null,
+    topp(),
+    tittel({
+      overlinje: o.dropp.navn,
+      tittel: tekst(sprak, "epost.ordre.bonde.tittel", { navn: kundenavn(o) }),
+    }),
+    avsnitt(forste),
+    o.melding ? hilsen({ tekster: [o.melding], signatur: kundenavn(o), sitat: true }) : null,
+    ...tabeller,
+    ...pengene(sprak, betalt),
+    adresse(sprak, o),
+    knapp(bondeknapp(container, sprak, o)),
+    bunn({ fordi: [tekst(sprak, "epost.bunn.bonde")], signatur: tekst(sprak, "epost.bunn.signatur") }),
+  ])
 }
 
 // Til bonden: en ny bestilling i droppet hennes. Navn, adresse og telefon trenger hun for å sende. Kundens e-post
 // får hun ikke (docs/api-og-mcp.md, «Personvern»).
 export async function sendNyOrdreTilBonden(container: MedusaContainer, o: Ordre) {
-  const til = o.bonde.eposter.length ? o.bonde.eposter : o.bonde.epost ? [o.bonde.epost] : []
+  const til = bondensAdresser(o)
   if (!til.length) {
     return
   }
   const sprak = o.bonde.sprak
-  const navn = o.adresse ? `${o.adresse.fornavn} ${o.adresse.etternavn}`.trim() : ""
-  const emne = tekst(sprak, "epost.ordre.bonde.emne", { dropp: o.dropp.navn, nummer: o.nummer })
-  const innhold = [
-    `<h1 style="margin:8px 0 12px;font:28px/1.25 ${SERIF};color:${BLEKK}">${escape(emne)}</h1>`,
-    avsnitt(tekst(sprak, "epost.ordre.bonde.tekst", { navn, dropp: o.dropp.navn, plugger: o.plugger })),
-    o.test ? avsnitt(tekst(sprak, "epost.ordre.test"), MERKE, 15) : "",
-    avsnitt(tekst(sprak, "epost.ordre.nummer", { nummer: o.nummer, dato: dato(sprak, o.lagt_inn) }), DEMPET, 14),
-    varer(sprak, o),
-    overskrift(tekst(sprak, "epost.ordre.sendesTil")),
-    adresseblokk(adresselinjer(o)),
-    knapp(
-      butikkLenke(container, o.dropp.handle ? `/admin/dropp/${encodeURIComponent(o.dropp.handle)}/ordre` : "/admin/dropp"),
-      tekst(sprak, "epost.ordre.bonde.lenke")
-    ),
-  ].join("")
-  await sendEpost(container, "ny bestilling til bonden", { til, emne, html: ramme(sprak, emne, innhold) })
+  const emne = testEmne(o, tekst(sprak, "epost.ordre.bonde.emneNy", { dropp: o.dropp.navn, nummer: o.nummer, plugger: o.plugger }))
+  const navn = kundenavn(o)
+  const forste = [
+    o.betaling?.mate === "kort"
+      ? tekst(sprak, "epost.ordre.bonde.kort", { navn, plugger: o.plugger, dropp: o.dropp.navn })
+      : tekst(sprak, "epost.ordre.bonde.tekst", { navn, plugger: o.plugger, dropp: o.dropp.navn }),
+    ...[bindende(sprak, o)].filter((t): t is string => !!t),
+  ]
+  await sendEpost(container, "ny bestilling til bonden", {
+    til,
+    emne,
+    ...tilBonden(container, o, {
+      emne,
+      forste,
+      tabeller: [tabell(sprak, o, { tittel: tekst(sprak, "epost.ordre.bonde.bestillingen") })],
+    }),
+  })
 }
 
-// Til bonden: kunden har lagt til på en bestilling. Først det som er nytt, så hele pakken slik den skal sendes.
+// Til bonden: kunden har lagt til på en bestilling. Det som er nytt, pengene for tillegget, og hele pakken.
 export async function sendTilleggTilBonden(container: MedusaContainer, tillegg: Ordre, hele: Ordre) {
-  const til = hele.bonde.eposter.length ? hele.bonde.eposter : hele.bonde.epost ? [hele.bonde.epost] : []
+  const til = bondensAdresser(hele)
   if (!til.length) {
     return
   }
   const sprak = hele.bonde.sprak
-  const navn = hele.adresse ? `${hele.adresse.fornavn} ${hele.adresse.etternavn}`.trim() : ""
-  const emne = tekst(sprak, "epost.ordre.bonde.tilleggEmne", { dropp: hele.dropp.navn, nummer: hele.nummer })
-  const innhold = [
-    `<h1 style="margin:8px 0 12px;font:28px/1.25 ${SERIF};color:${BLEKK}">${escape(emne)}</h1>`,
-    avsnitt(tekst(sprak, "epost.ordre.bonde.tilleggTekst", { navn, dropp: hele.dropp.navn, plugger: tillegg.plugger, nummer: hele.nummer })),
-    tillegg.test ? avsnitt(tekst(sprak, "epost.ordre.test"), MERKE, 15) : "",
-    avsnitt(
-      tekst(sprak, "epost.ordre.tillegg.nummer", { tillegg: tillegg.nummer, nummer: hele.nummer, dato: dato(sprak, tillegg.lagt_inn) }),
-      DEMPET,
-      14
-    ),
-    overskrift(tekst(sprak, "epost.ordre.tillegg.lagtTil")),
-    varer(sprak, tillegg),
-    overskrift(tekst(sprak, "epost.ordre.bonde.helePakken")),
-    varer(sprak, hele),
-    overskrift(tekst(sprak, "epost.ordre.sendesTil")),
-    adresseblokk(adresselinjer(hele)),
-    knapp(
-      butikkLenke(container, hele.dropp.handle ? `/admin/dropp/${encodeURIComponent(hele.dropp.handle)}/ordre` : "/admin/dropp"),
-      tekst(sprak, "epost.ordre.bonde.lenke")
-    ),
-  ].join("")
-  await sendEpost(container, "tillegg til bestilling, til bonden", { til, emne, html: ramme(sprak, emne, innhold) })
+  const emne = testEmne(tillegg, tekst(sprak, "epost.ordre.bonde.tilleggEmne", { dropp: hele.dropp.navn, nummer: hele.nummer }))
+  const forste = [
+    tekst(sprak, "epost.ordre.bonde.tilleggTekst", {
+      navn: kundenavn(hele),
+      dropp: hele.dropp.navn,
+      plugger: tillegg.plugger,
+      nummer: hele.nummer,
+    }),
+    ...[bindende(sprak, tillegg)].filter((t): t is string => !!t),
+  ]
+  await sendEpost(container, "tillegg til bestilling, til bonden", {
+    til,
+    emne,
+    ...tilBonden(container, { ...hele, melding: tillegg.melding }, {
+      emne,
+      forste,
+      tillegg,
+      tabeller: [
+        tabell(sprak, tillegg, { tittel: tekst(sprak, "epost.ordre.tillegg.lagtTil"), tillegg: true }),
+        ordretabell({
+          tittel: tekst(sprak, "epost.ordre.bonde.helePakken"),
+          linjer: hele.linjer.map((l) => ({ navn: l.navn, belop: antallTekst(sprak, l) })),
+        }),
+      ],
+    }),
+  })
 }

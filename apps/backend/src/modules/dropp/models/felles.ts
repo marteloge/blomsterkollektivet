@@ -1,10 +1,19 @@
 // Livsløpet til et dropp (docs/slipp.md):
 //   planlagt: annonsert med navn og sendetid
 //   kommer:   sortene vises, men kan ikke bestilles
-//   apent:    kan bestilles, fram til fristen
+//   apent:    kan bestilles, fram til fristen, eller til droppet lukker for pakking (stenger_at) når det har sluttsalg
 //   pakkes:   brettene er låst
 //   sendt:    ferdig
 export const DROPPSTATUSER = ["planlagt", "kommer", "apent", "pakkes", "sendt"] as const
+
+// Fasene i et åpent dropp (src/lib/fase.ts). Ikke en status: fasen følger av fristene og klokka.
+//   ordinaer:  ingen frist, eller før bestillingsfristen. Bestillingen kan avbestilles gratis fram til fristen.
+//   sluttsalg: etter bestillingsfristen, fram til droppet lukker for pakking. Det som er igjen selges, og
+//              bestillingen er bindende med en gang.
+export const FASER = ["ordinaer", "sluttsalg"] as const
+
+// Hvem en rabattkode gjelder (models/rabattkode.ts).
+export const RABATTKODE_HVEM = ["alle", "kjopere"] as const
 
 // Det som vises for kunder som ikke har en lenke til droppet: forsiden og «selges i».
 export const SYNLIGE_DROPP = ["planlagt", "kommer", "apent"] as const

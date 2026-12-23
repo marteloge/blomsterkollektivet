@@ -232,7 +232,7 @@ export async function lesAlleDroppordre(container: MedusaContainer, bonde_id: st
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data } = await query.graph({
     entity: "bonde",
-    fields: [...DROPPFELT.filter((f) => f !== "bonde.id"), "frist_at", "orders.id"].map((f) => `dropps.${f}`),
+    fields: [...DROPPFELT.filter((f) => f !== "bonde.id"), "frist_at", "stenger_at", "orders.id"].map((f) => `dropps.${f}`),
     filters: { id: bonde_id },
   })
   const droppene = ((data[0]?.dropps ?? []) as (Record<string, unknown> & { id: string; orders?: ({ id: string } | null)[] } | null)[])
@@ -256,6 +256,7 @@ export async function lesAlleDroppordre(container: MedusaContainer, bonde_id: st
         sendes: d.sendes as string,
         status: d.status as string,
         frist_at: (d.frist_at as Date | string | null) ?? null,
+        stenger_at: (d.stenger_at as Date | string | null) ?? null,
       },
       varer,
       ordre: foldTillegg(

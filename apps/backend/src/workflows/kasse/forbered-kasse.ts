@@ -10,10 +10,12 @@ import { lesBrettgrunnlag } from "../../lib/brett"
 import { LAND } from "../../lib/butikk"
 import { sendTilleggslenke } from "../../lib/epost/ordre"
 import { kontrollerBrettForKasse } from "../../lib/kasse"
+import { DROPPVARSEL_VERSJON } from "../../lib/kjopervarsel"
 import { feil, sprakFra } from "../../lib/tekster"
 import { finnApenBestilling } from "../../lib/tillegg"
 import { valider } from "../../lib/valider"
 import { type Levering, leveringSkjema } from "./skjema"
+import { rettRabattPaBrettWorkflow } from "../brett/sett-antall-pa-brett"
 import { sikreFraktmateWorkflow } from "./sikre-fraktmate"
 
 // FØRSTE TRINN I KASSEN: kunden har skrevet navn, adresse og e-post. Brettet kontrolleres mot reglene i droppet,
@@ -90,6 +92,9 @@ const kontrollerKasseinnStep = createStep("kontroller-kasseinn", async (inn: Inn
         melding: levering.melding,
         // true: kunden har sagt ja til e-post om droppet. Følger med til ordren (src/lib/kassevisning.ts).
         droppvarsel: levering.varsel === true,
+        // Versjonen av teksten ved avkrysningen (src/lib/kjopervarsel.ts). Bare et ja med teksten om rabatt på det som
+        // er igjen, gir e-posten med rabattkoden i sluttsalget.
+        droppvarsel_versjon: levering.varsel === true ? DROPPVARSEL_VERSJON : null,
       },
     },
   })
@@ -105,6 +110,9 @@ export const forberedKasseWorkflow = createWorkflow("forbered-kasse", (inn: Inn)
     input: transform({ dropp_id }, ({ dropp_id }) => ({ dropp_id })),
   })
   updateCartWorkflow.runAsStep({ input: endring })
+  // tillegg_til er tatt bort over. Var brettet et tillegg, teller ikke bestillingens plugger lenger i rabattrinnet,
+  // og en rabattkode bare for kjøpere gjelder ikke. Kampanjene regnes på nytt.
+  rettRabattPaBrettWorkflow.runAsStep({ input: transform({ inn }, ({ inn }) => ({ cart_id: inn.cart_id })) })
   addShippingMethodToCartWorkflow.runAsStep({
     input: transform({ inn, shipping_option_id }, ({ inn, shipping_option_id }) => ({
       cart_id: inn.cart_id,

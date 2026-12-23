@@ -6,7 +6,6 @@ export const BONDESTATUSER = ["soknad", "godkjent", "avvist"] as const
 
 // BONDE: den som selger. Et dropp står under bondens eget navn, og kunden handler av bonden, ikke av kollektivet.
 // Lageret bonden sender fra, er et lagersted i Medusa som er lenket hit (src/links/bonde-lagersted.ts).
-// Vipps-nøkler er ikke lagt inn ennå.
 const Bonde = model.define("bonde", {
   id: model.id({ prefix: "bonde" }).primaryKey(),
   // Adressen til bondens side: «blomster-i-byen». Endres aldri.
@@ -31,6 +30,9 @@ const Bonde = model.define("bonde", {
   // Kunden handler av bonden, så butikken må kunne vise hvem selgeren er: navnet på foretaket og organisasjonsnummeret.
   firmanavn: model.text().nullable(),
   orgnr: model.text().nullable(),
+  // Foretaket er registrert i Merverdiavgiftsregisteret. Bare da står merverdiavgiften og «MVA» etter
+  // organisasjonsnummeret på kvitteringen (docs/epost.md). Prisene endres ikke.
+  mva_registrert: model.boolean().default(false),
   adresse: model.text().nullable(),
   postnummer: model.text().nullable(),
   poststed: model.text().nullable(),
@@ -56,6 +58,13 @@ const Bonde = model.define("bonde", {
   sender_med_posten: model.enum([...POSTVALG]).default("plugger"),
   // Om hun sprøyter. Tom til hun har svart.
   sproyter: model.enum([...SPROYTING]).nullable(),
+  // BETALING: bondens egen konto hos Stripe (Connect, «acct_…»). Kunden betaler rett til den, og vi trekker andelen
+  // vår. Tom til hun har trykket «Koble til» (src/workflows/betaling). De tre neste er Stripes svar, lagret her så
+  // kassen slipper å spørre Stripe: om kontoen kan ta imot kort, om den kan få utbetalt, og hva Stripe mangler.
+  stripe_konto: model.text().nullable(),
+  betaling_klar: model.boolean().default(false),
+  utbetaling_klar: model.boolean().default(false),
+  stripe_krav: model.json().nullable(),
 })
 
 export default Bonde

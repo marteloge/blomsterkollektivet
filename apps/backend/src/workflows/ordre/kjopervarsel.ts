@@ -3,6 +3,7 @@ import { createStep, createWorkflow, StepResponse, transform, when, WorkflowResp
 import { emitEventStep } from "@medusajs/medusa/core-flows"
 import { sammeNokkel } from "../../lib/kasse"
 import { lesBestilling, lesOrdre } from "../../lib/kassevisning"
+import { avnokkelStemmer, DROPPVARSEL_VERSJON } from "../../lib/kjopervarsel"
 import { feil } from "../../lib/tekster"
 import { DROPP_MODULE } from "../../modules/dropp"
 import type DroppService from "../../modules/dropp/service"
@@ -57,21 +58,34 @@ export const meldFristTilKjopereWorkflow = createWorkflow("meld-frist-til-kjoper
 })
 
 // KUNDEN SLÅR E-POSTEN AV ELLER PÅ. Kontoen som eier bestillingen, eller den som har nøkkelen fra e-posten, som for
-// kvitteringen. order_id kan være bestillingen eller et tillegg til den. Valget står på bestillingen.
-type VarselInn = { order_id: string; kunde_id?: string; nokkel?: string; pa: boolean }
+// kvitteringen. order_id kan være bestillingen eller et tillegg til den. Valget står på bestillingen, og et ja med
+// versjonen av teksten hun så (src/lib/kjopervarsel.ts). avnokkel er lenken nederst i e-postene til kjøperne
+// (src/api/varsler/bestilling): den kan bare slå av.
+type VarselInn = { order_id: string; kunde_id?: string; nokkel?: string; avnokkel?: string; pa: boolean }
 
 const settDroppvarselStep = createStep(
   "sett-droppvarsel",
   async (inn: VarselInn, { container }) => {
     const ordre = await lesOrdre(container, inn.order_id)
     const sin = !!ordre && !!inn.kunde_id && ordre.customer_id === inn.kunde_id
-    const bestilling = ordre && (sin || sammeNokkel(ordre.nokkel, inn.nokkel)) ? await lesBestilling(container, ordre.id) : null
+    const av = !inn.pa && !!ordre && avnokkelStemmer(inn.avnokkel, ordre)
+    const bestilling =
+      ordre && (sin || sammeNokkel(ordre.nokkel, inn.nokkel) || av) ? await lesBestilling(container, ordre.id) : null
     if (!bestilling) {
       throw feil(MedusaError.Types.NOT_FOUND, "feil.kasse.fantIkkeBestillingen")
     }
     const ordrene = container.resolve(Modules.ORDER)
     const { metadata } = await ordrene.retrieveOrder(bestilling.id, { select: ["id", "metadata"] })
-    await ordrene.updateOrders([{ id: bestilling.id, metadata: { ...(metadata ?? {}), droppvarsel: inn.pa } }])
+    await ordrene.updateOrders([
+      {
+        id: bestilling.id,
+        metadata: {
+          ...(metadata ?? {}),
+          droppvarsel: inn.pa,
+          ...(inn.pa ? { droppvarsel_versjon: DROPPVARSEL_VERSJON } : {}),
+        },
+      },
+    ])
     return new StepResponse({ id: bestilling.id, pa: inn.pa }, { id: bestilling.id, metadata: metadata ?? null })
   },
   async (forrige, { container }) => {

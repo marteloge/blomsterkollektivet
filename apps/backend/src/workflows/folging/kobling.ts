@@ -2,7 +2,8 @@ import { MedusaError, Modules } from "@medusajs/framework/utils"
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
 import { butikkadresse, KOBLING_VARER, koblingslenke, koblingStemmer } from "../../lib/folging"
 import { feil, tekst, type Sprak } from "../../lib/tekster"
-import { epostHtml } from "../../lib/varsel"
+import { beskjed } from "../../lib/epost/oppsett"
+import { KOLLEKTIVET } from "../../lib/epost/tema"
 import {
   fjernKundelenke,
   finnAbonnent,
@@ -42,20 +43,22 @@ const sendKoblingStep = createStep(
       ? await tjeneste.updateKontokoblings({ id: finnes.id, epost, sendt_at, bekreftet_at: null })
       : await tjeneste.createKontokoblings({ kunde_id, epost, sendt_at })
     const href = `${butikkadresse(container)}/varsler/koble/${koblingslenke(container, kobling)}`
-    const avsnitt = [tekst(sprak, "epost.koble.tekst"), tekst(sprak, "epost.koble.ikkeDeg")]
+    const emne = tekst(sprak, "epost.koble.emne")
+    const innhold = beskjed(KOLLEKTIVET, {
+      sprak,
+      emne,
+      tekster: [tekst(sprak, "epost.koble.tekst")],
+      knapp: { href, tekst: tekst(sprak, "epost.koble.lenke") },
+      fordi: [tekst(sprak, "epost.koble.ikkeDeg")],
+    })
+    // Går den ikke, rulles koblingen tilbake (under), så hun kan prøve igjen.
     await container.resolve(Modules.NOTIFICATION).createNotifications({
       to: epost,
       channel: "email",
       template: "folging.kobling",
-      content: {
-        subject: tekst(sprak, "epost.koble.emne"),
-        html: epostHtml(sprak, avsnitt, { href, tekst: tekst(sprak, "epost.koble.lenke") }),
-        text: [tekst(sprak, "epost.hei"), ...avsnitt, `${tekst(sprak, "epost.koble.lenke")}: ${href}`, "Blomsterkollektivet"].join(
-          "\n\n"
-        ),
-      },
+      content: { subject: emne, html: innhold.html, text: innhold.tekst },
       // Lokalt skrives e-posten i loggen. Lenken står i data, så den kan prøves der.
-      data: (process.env.NODE_ENV || "development") === "development" ? { lenke: href } : {},
+      data: (process.env.NODE_ENV || "development") === "development" ? { emne, lenke: href, tekst: innhold.tekst } : {},
     })
     return new StepResponse(
       { epost, sendt_at, sendt: true },

@@ -18,8 +18,7 @@ import {
 import { tekst } from "../../lib/tekster"
 import {
   droppApnetDel,
-  folgingsepostHtml,
-  folgingsepostTekst,
+  folgingsepost,
   fristSnartDel,
   locale,
   nyHendelseDel,
@@ -30,6 +29,8 @@ import {
   type Folgingsepost,
   type Hendelsedata,
 } from "../../lib/varsel"
+import { lesSluttsalg, sluttsalgDel, sluttsalgTilFolger, type Sluttsalg } from "../../lib/epost/sluttsalg"
+import { KOLLEKTIVET, lesBondetema } from "../../lib/epost/tema"
 import { lesMedbonderI } from "../../lib/medbonde"
 import { BONDE_MODULE } from "../../modules/bonde"
 import type BondeService from "../../modules/bonde/service"
@@ -58,6 +59,7 @@ const KREV: Partial<Record<Utsendingstype, string>> = {
   dropp_apnet: "dropp",
   frist_snart: "frist",
   ny_hendelse: "hendelser",
+  sluttsalg: "dropp",
 }
 
 export type Sendeutfall = { sendt: number; samlet: number; hoppet_over: number; feilet: number }
@@ -82,6 +84,8 @@ type Ferdig = {
   // Det som står i «fra»-feltet foran adressen vår: «Blomster i Byen via Blomsterkollektivet».
   merke: string | null
   bonde_id: string | null
+  // Rabattkoden i sluttsalget. Alene får den hele e-posten med kodeboksen og sortene (src/lib/epost/sluttsalg.ts).
+  sluttsalg?: Sluttsalg
 }
 
 type Mottakerrad = Awaited<ReturnType<typeof lesMottakere>>[number]
@@ -110,6 +114,7 @@ function lagLeser(container: MedusaContainer, grunner: Grunn[]) {
     handle: b.handle,
   })
   const bestilt = new Map<string, Promise<Set<string>>>()
+  const sluttsalg = new Map<string, Promise<Sluttsalg | null>>()
   const hent = <T>(lager: Map<string, Promise<T>>, nokkel: string, les: () => Promise<T>) => {
     if (!lager.has(nokkel)) {
       lager.set(nokkel, les())
@@ -122,7 +127,7 @@ function lagLeser(container: MedusaContainer, grunner: Grunn[]) {
         const { data } = await query.graph({
           entity: "dropp",
           fields: [
-            "id", "handle", "navn", "ingress", "status", "frist_at", "sendes", "frakt", "varer.type",
+            "id", "handle", "navn", "ingress", "status", "frist_at", "stenger_at", "sendes", "frakt", "varer.type",
             "bonde.id", "bonde.handle", "bonde.merke", "bonde.navn", "bonde.sted", "medbonder.bonde_id",
           ],
           filters: { id },
@@ -141,6 +146,7 @@ function lagLeser(container: MedusaContainer, grunner: Grunn[]) {
             handle: d.handle,
             ingress: d.ingress,
             frist_at: d.frist_at ? new Date(d.frist_at) : null,
+            stenger_at: d.stenger_at ? new Date(d.stenger_at) : null,
             sendes: d.sendes,
             frakt: Number(d.frakt),
             antall_sorter: (d.varer ?? []).filter((v) => v?.type === "sort").length,
@@ -179,6 +185,7 @@ function lagLeser(container: MedusaContainer, grunner: Grunn[]) {
       }),
     mal: (sprak: string) => hent(mal, sprak, () => lesMal(container, grunner, locale(sprak))),
     bestilt: (dropp_id: string) => hent(bestilt, dropp_id, () => betalteEposter(container, dropp_id)),
+    sluttsalg: (rabattkode_id: string) => hent(sluttsalg, rabattkode_id, () => lesSluttsalg(container, rabattkode_id)),
   }
 }
 
@@ -247,6 +254,28 @@ async function lagDel(
       const { emne, del } = fristSnartDel(sprak, { dropp: dropp.data, ...bondene, dager }, butikk)
       return { ...felles, emne, del, ...fra }
     }
+    case "sluttsalg": {
+      // Koden er stoppet, eller sluttsalget er over, siden bonden sendte den: da virker den ikke lenger.
+      const s = await leser.sluttsalg(m.utsending.kilde_id)
+      const dropp = s ? await leser.dropp(s.dropp.id) : null
+      if (!s || !dropp) {
+        return { hopp: "Koden virker ikke lenger" }
+      }
+      // Har hun betalt for en bestilling siden, er hun kjøper. Kjøpernes e-post ble sendt da bonden trykket.
+      if ((await leser.bestilt(s.dropp.id)).has(m.abonnent.epost)) {
+        return { hopp: "Har bestilt i droppet" }
+      }
+      const fulgt = primar.mal_type === "bonde" ? dropp.medbonder.find((b) => b.id === primar.mal_id) : undefined
+      const { emne, del } = sluttsalgDel(s, sprak, butikk)
+      return {
+        ...felles,
+        emne,
+        del,
+        merke: fulgt?.merke ?? dropp.bonde.merke,
+        bonde_id: fulgt?.id ?? dropp.bonde_id,
+        sluttsalg: s,
+      }
+    }
     case "ny_hendelse": {
       const hendelse = await leser.hendelse(m.utsending.kilde_id)
       if (!hendelse) {
@@ -296,8 +325,13 @@ async function sendEn(container: MedusaContainer, ferdige: Ferdig[], uke: boolea
       : forste.primar.mal_type === "nyhetsbrev"
         ? tekst(sprak, "epost.folg.fordiNyhetsbrev")
         : tekst(sprak, "epost.folg.fordi", { navn: forste.avNavn })
+  // Er e-posten om én bonde, har den hennes tema, og svar går til e-posten på profilen hennes. Velkomsten til en bonde
+  // har id-en hennes som målet hun følger.
+  const bonde_id = merke ? forste.bonde_id ?? (forste.primar.mal_type === "bonde" ? forste.primar.mal_id : null) : null
+  const bonde = bonde_id ? await lesBondetema(container, { id: bonde_id }) : null
   const epost: Folgingsepost = {
     sprak,
+    tema: bonde?.tema ?? KOLLEKTIVET,
     emne:
       ferdige.length === 1
         ? forste.emne
@@ -316,8 +350,13 @@ async function sendEn(container: MedusaContainer, ferdige: Ferdig[], uke: boolea
     "List-Unsubscribe": `<${backendadresse(container)}/varsler/av/${forste.m.nokkel}${alt ? "?alt=1" : ""}>`,
     "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
   }
-  const tekstutgave = folgingsepostTekst(epost)
+  // Rabattkoden alene: hele e-posten etter skissen. Samlet med noe annet: som en del, med koden i teksten.
+  const { html, tekst: tekstutgave } =
+    ferdige.length === 1 && forste.sluttsalg
+      ? sluttsalgTilFolger(forste.sluttsalg, { sprak, tema: epost.tema, av, velg: { href: epost.velg, tekst: tekst(sprak, "epost.folg.velg") }, fordi, butikk })
+      : folgingsepost(epost)
   const avsendernavn = merke ? tekst(sprak, "epost.folg.fra", { merke }) : null
+  const svarTil = bonde?.epost ?? null
   // Lokalt finnes ingen Resend, og e-posten skrives i loggen (medusa-config.ts). Da er hele tekstutgaven med i data,
   // som er det loggen viser. I drift lagres bare det som trengs for å finne igjen utsendingen.
   const utvikling = (process.env.NODE_ENV || "development") === "development"
@@ -325,13 +364,13 @@ async function sendEn(container: MedusaContainer, ferdige: Ferdig[], uke: boolea
     to: abonnent.epost,
     channel: "email",
     template: `folging.${forste.m.utsending.type}`,
-    content: { subject: epost.emne, html: folgingsepostHtml(epost), text: tekstutgave },
-    provider_data: { headers, idempotency_key: forste.m.id, avsendernavn },
+    content: { subject: epost.emne, html, text: tekstutgave },
+    provider_data: { headers, idempotency_key: forste.m.id, avsendernavn, ...(svarTil ? { reply_to: svarTil } : {}) },
     idempotency_key: forste.m.id,
     resource_type: "mottaker",
     resource_id: forste.m.id,
     data: utvikling
-      ? { emne: epost.emne, avsendernavn, headers, tekst: tekstutgave }
+      ? { emne: epost.emne, avsendernavn, svarTil, headers, tekst: tekstutgave }
       : { mottakere: ferdige.map((f) => f.m.id) },
   })
   // Var e-posten sendt fra før (samme nøkkel), gir Medusa ingenting tilbake.
