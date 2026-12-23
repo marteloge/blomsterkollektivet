@@ -45,6 +45,8 @@ docker build --platform linux/arm64 -f deploy/butikk.Dockerfile \
   --build-arg NEXT_PUBLIC_BASE_URL="$BUTIKK" \
   -t bk-butikk .
 send bk-butikk
+docker build --platform linux/arm64 -f deploy/mcp.Dockerfile -t bk-mcp .
+send bk-mcp
 ssh "$TJENER" "cd $MAPPE && docker compose up -d --wait --remove-orphans && docker image prune -f >/dev/null"
 if [ "$NY_CADDYFILE" -gt 0 ]; then
   ssh "$TJENER" "cd $MAPPE && docker compose restart caddy"

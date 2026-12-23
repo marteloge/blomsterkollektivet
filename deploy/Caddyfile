@@ -2,7 +2,15 @@
 # «Always Use HTTPS» må være av i Cloudflare, ellers når ikke fornyelsen fram på port 80.
 
 api.blomsterkollektivet.no {
-	reverse_proxy medusa:9000
+	# MCP-tjenesten (apps/mcp) bor på samme adresse som Medusa. /.well-known/oauth-authorization-server er Medusas
+	# (autorisasjonsserveren) og går dit sammen med resten.
+	@mcp path /mcp /.well-known/oauth-protected-resource /.well-known/oauth-protected-resource/*
+	handle @mcp {
+		reverse_proxy mcp:9200
+	}
+	handle {
+		reverse_proxy medusa:9000
+	}
 }
 
 blomsterkollektivet.no {
