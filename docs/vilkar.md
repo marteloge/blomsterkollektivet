@@ -20,15 +20,45 @@ Alle tre har «Gjelder fra 22. desember 2026», innholdsliste med ankre, metadat
 
 Valgene lederen tok:
 
-1. **Hvem vi er.** «Blomsterkollektivet» og hei@blomsterkollektivet.no. Sidene sier at Blomsterkollektivet er under etablering, og at foretaksnavn, organisasjonsnummer og adresse står der før første bestilling. E-handelsloven § 8 krever dem. Blomsterkollektivet finnes ikke i Enhetsregisteret.
-2. **Markedsplassen.** Bonden er selgeren. For å selge i kassen må hun være næringsdrivende, med foretak i Enhetsregisteret, Bolagsverket eller CVR. Derfor gjelder forbrukerkjøpsloven og angrerettloven for alle kjøp i kassen.
+1. **Hvem vi er.** «Blomsterkollektivet» og hei@blomsterkollektivet.no. Sidene sier at Blomsterkollektivet er under etablering, og at foretaksnavn, organisasjonsnummer og adresse står der før første bestilling. E-handelsloven § 8 krever dem. Blomsterkollektivet finnes ikke i Enhetsregisteret. *Marte 2026-12-23: riktig, hun fikser foretaket.*
+2. **Markedsplassen.** Bonden er selgeren. For å selge i kassen må hun være næringsdrivende, med foretak i Enhetsregisteret, Bolagsverket eller CVR. Derfor gjelder forbrukerkjøpsloven og angrerettloven for alle kjøp i kassen. *Marte 2026-12-23: stemmer.*
 3. **Rangeringen** (`/vilkar#rangering`): ingen betaler for plassering, og nivået påvirker ingenting.
-4. **Ingen angrerett på pluggene** etter angrerettloven § 22 b. Ingen myndighet har sagt at levende pluggplanter er dekket, og danske myndigheter mener planter ikke generelt kan unntas ([betaling.md](betaling.md)). **Spør Forbrukertilsynet.** I stedet: gratis avbestilling fram til fristen, pengene tilbake innen 14 dager.
+4. **Ingen angrerett på pluggene** etter angrerettloven § 22 b. I stedet: gratis avbestilling fram til fristen, pengene tilbake innen 14 dager. Norske plantebutikker gjør det samme, og flere av dem unntar også løk og knoller (se under). Ingen norsk myndighet har sagt det om pluggplanter, og danske myndigheter mener planter ikke generelt kan unntas ([betaling.md](betaling.md)). Spør gjerne Forbrukertilsynet, men det haster mindre enn antatt.
 5. **Kurs:** påmeldingen er gratis. For betalte plasser (kommer) gjelder § 22 m.
-6. **Betaling ved bestilling**, med det særskilte behovet: bonden bestiller fra gartneriet etter fristen. Om forskudd holder, må regnskapsfører eller jurist si ([betaling.md](betaling.md)).
+6. **Betaling ved bestilling**, med det særskilte behovet: bonden bestiller fra gartneriet etter fristen. Om forskudd holder, må regnskapsfører eller jurist si ([betaling.md](betaling.md)). Plantebutikkene under trekker først når varen sendes. Anbefalingen er å trekke når fristen går ut (se under).
 7. **Levering:** risikoen går over når kunden har fått pakken. Skade og forsinkelse meldes innen rimelig tid.
 8. **Omtaler**, personvernet med bonden som selvstendig behandlingsansvarlig, og databehandlerne.
 9. **Vilkår for bønder:** nivåene og prisene fra [prismodell.md](prismodell.md), varsel 30 dager før endringer, oppsigelse når hun vil, norsk rett.
+
+## Angrerett og forhåndsbestilling: slik gjør andre (2026-12-23)
+
+Marte spurte: kan en kunde angre en forhåndsbestilling, og hva om bonden handler inn spesielt for det folk bestiller?
+
+**Svaret:**
+
+- **I utgangspunktet, ja.** Angreretten gjelder fra kunden bestiller til 14 dager etter at hun har fått varen (angrerettloven §§ 20–21), også før varen er sendt.
+- **At bonden handler inn til kunden, tar ikke bort angreretten.** Det eneste unntaket for bestilte varer er § 22 e: varer «fremstilt etter forbrukerens spesifikasjoner, eller som har fått et tydelig personlig preg». En sort valgt fra en liste er ikke det. Innkjøpet er derimot det «særskilte behovet» som gjør at bonden kan kreve betaling på forskudd (Forbrukertilsynets standard salgsbetingelser punkt 6).
+- **Pluggene har likevel ikke angrerett, fordi de er levende planter** (§ 22 b, «varer som forringes eller raskt går ut på dato»). EU-kommisjonens veiledning til forbrukerrettighetsdirektivet (2021/C 525/01, punkt 5.11.3) bruker «friske blomster» som eksempel, og svenske forarbeider til samme ordlyd i prismerkingsdirektivet nevner «växter» ([høringsnotat fra Barne- og familiedepartementet, 2024](https://www.regjeringen.no/contentassets/56ee9665a642445a844c27e203ae4cca/horingsnotat-om-unntak-for-varer-med-kort-holdbarhet.pdf), punkt 2.3 og 4.2).
+- **Derfor er bestillingen bindende etter fristen.** Det er § 22 b som gjør det, ikke innkjøpet. Fristen er bare det punktet der bonden binder seg overfor gartneriet, og der den frivillige gratis avbestillingen slutter.
+
+**Slik skriver de andre** (lest 2026-12-23):
+
+| Butikk | Angrerett på planter | Forhåndsbestilling | Når kortet trekkes |
+| --- | --- | --- | --- |
+| [Syverud Gaard](https://www.syverudgaard.no/pages/conditions) | Nei: «Varer som spesifikt ikke omfattes av angreretten er planter, løker og knoller» | Georginer, barrotstauder, løk: sendes fra oppgitt uke | Når varen sendes; forskudd bare ved «særskilt behov, for eksempel ved tilvirkningskjøp» |
+| [Garden Living](https://www.gardenliving.no/pages/salgsbetingelser) | Nei: levende planter, blomsterløk og knoller er «ferskvarer med rask forringelse» | Georginer, løk, knoller, setteløk, barrotstauder ([frakt](https://www.gardenliving.no/pages/shipping)) | Betaling i kassen via Klarna; fakturaen kommer når pakken sendes. Når kortet belastes, står ikke |
+| [Spanne Plantesalg](https://spanne-nett.no/pages/salgsbetingelser) | Nei: «Levende planter forringes raskt og har derfor ikke angrerett (angrerettloven § 22 b)» | Egen kategori, høstbestilling sendt om våren | Når varen sendes, også for forhåndsbestillinger |
+| Blomsterkollektivet | Nei, § 22 b, med **gratis avbestilling fram til fristen** | Droppet | Når kunden bestiller (betalingen er ikke på plass ennå) |
+
+**Det betyr:**
+
+- Vilkårene våre er mildere for kunden enn de andres. Ingen av dem gir gratis avbestilling av planter.
+- Pluggplanter er en sterkere sak for § 22 b enn løk og knoller, som tåler måneder på lager og som de andre likevel unntar. Selger bønder knoller eller barrot i et dropp senere, må teksten si det, og den saken er svakere.
+- Det som skiller oss fra de andre, er **når pengene trekkes**, ikke angreretten. Syverud og Spanne trekker når varen sendes. Vi trekker når kunden bestiller, måneder før.
+
+**Anbefaling når betalingsløsningen velges:** lagre kortet når kunden bestiller, og trekk beløpet når fristen går ut. Da trekkes ingenting mens kunden kan avbestille gratis. Bonden bestiller fra gartneriet etter fristen ut fra bestillingene som ble betalt. Forskuddet blir da noen uker, ikke måneder, og har det særskilte behovet rett bak seg. Stripe kan det (lagret kort, trekk senere). Om Vipps kan det, må sjekkes når Vipps kommer. Ikke bygget.
+
+**Kommer senere:** angrerettloven § 20 a (lov 19. juni 2026 nr. 34, ikke i kraft) krever en elektronisk angrefunksjon for kjøp på nett med angrerett. Den gjelder ikke pluggene (§ 22 b) eller kurs med fast dato (§ 22 m). Selger vi noe med angrerett, trengs en knapp. En knapp for gratis avbestilling før fristen er uansett lurt.
 
 ## Mine egne valg
 
