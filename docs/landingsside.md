@@ -295,6 +295,7 @@ Ikke sjekket: Safari, Firefox og en ekte telefon.
 | Alle dropp | `/dropp` | Martes animerte plugger (flyttet fra forsiden), «Slik virker et dropp», og droppene | `app/(butikk)/dropp/page.tsx`, `modules/bk/alledropp/`, `styles/alle-dropp.css` |
 | Droppkortene | på `/` og `/dropp` | Bare blomstene: klyngen (høyst åtte hoder, resten som «+5»), merkelappen, bonden og én knapp. Hele kortet går til droppet | `modules/bk/forside/droppliste.tsx`, `styles/droppkort.css` |
 | Kontovinduet | på droppet, før det åpner | «Lagre brettet» uten innlogging åpner vinduet for ny konto, med bølgekant og slør | `modules/bk/dropp/kontovindu.tsx`, `styles/kontovindu.css` |
+| Droppet før det åpner | `/bonde/<bonde>/dropp/<dropp>` | Planflaten fra skissen: fliser med sortene, «Brettet ditt» uten grense, og e-posten man får når droppet åpner. Bygget 2026-12-23, se under | `modules/bk/dropp/planflate.tsx`, `planklart.tsx`, `styles/planflate.css` |
 
 Det som er felles for forsiden og siden for bønder, ligger i `modules/bk/landing/` og `styles/landing.css`: toppen, velgeren, kapittellinjen og skriptet som lar blomstene falle ut.
 
@@ -322,7 +323,7 @@ Alt som ser ut som data, kommer fra Medusa. `bk-1` har i dag 13 sorter, ingen b�
 - **Det blå feltet heter «Mer enn planter»,** ikke «Dette kommer i 2027». Kurs med påmelding, følg, forespørsel og omtaler er bygget, så feltet lenker dit: kartet med filter (`/bonde?tilbud=kurs`), `/bonde` og `/foresporsel`. E-posten er et eksempel uten navn. Det står ingen oppdiktet omtale.
 - **Merkene i pitchen sier det som er sant i dag:** dropp virker, betalingen kommer. Påmelding til kurs virker, betaling for kurs kommer. Assistenten er «Bygget, ikke åpnet ennå». Salg til butikker er «Kommer».
 - **Tallene i pitchen** («214 plugger fra 38 kunder») står under «Eksempel».
-- **Brettet før droppet åpner** er Dropp-løpets (PR #2): brettet i skuffen, som på et åpent dropp, og én e-post når droppet åpner. Skissens side med fliser og et brett uten grense er ikke bygget. Kontovinduet er lagt oppå, og «Lagre med bare e-post» virker fortsatt.
+- **Lagringen av brettet før droppet åpner** er Dropp-løpets (PR #2): én e-post når droppet åpner, og «Lagre med bare e-post» virker fortsatt ved siden av kontovinduet. Siden selv er skissens fra 2026-12-23, se «Droppet før det åpner».
 - **«Fortsett på brettet ditt»** på kortet har ikke antallet i parentes. Kortet vet at et brett er lagret, ikke hvor mange plugger pakkene i det inneholder.
 - **Om bonden står det «bonden»,** aldri «hun» eller «henne» (Marte 2026-12-22).
 
@@ -345,9 +346,66 @@ Lokalt (testdata) og på `blomsterkollektivet.no` (tom butikk), i Chromium på 1
 
 Ikke sjekket: Safari, Firefox og en ekte telefon. Svensk og dansk er ikke lest på skjerm. Kontovinduet er ikke prøvd på domenet, for det finnes ingen dropp der.
 
+### Droppet før det åpner
+
+2026-12-23. Marte: «Kan sikkert bygge det, så kan vi evt. bare skjule det senere.» Når droppet er planlagt eller kommer, viser droppsiden skissens side (`design/runde13/anbefalt/dropp.html`) i stedet for hyllene og skuffen. Toppen med bildet, bøndene og «Åpner 1. januar» er den samme som før.
+
+![Planflaten](bilder/bygget-planflate.png)
+
+- **Flisene:** én per sort, med blomsterhodet, navnet og fargen. Et trykk legger én enhet i brettet, og hodet flyr dit. Merket i hjørnet viser hvor mange plugger av sorten som står i brettet. Ferdige pakker står i en rad under.
+- **Brettet ditt** står fast til høyre, og nederst på skjermen på mobil. Én plass per plugg, seks i bredden (åtte på mobil), to rader fra start og en rad til når det trengs. Et trykk på en plugg tar ut en enhet av sorten, eller pakken.
+- **Lagringen** er den samme som før: kontovinduet uten innlogging, «Lagre med bare e-post», «Lagre endringene» og «Slett brettet». «Tøm brettet» er ny.
+- **«Når droppet åpner, er brettet klart»:** tre steg og e-posten man får. Den følger brettet mens man fyller det. Med tomt brett står de første sortene som «Eksempel».
+
+Det som er annerledes enn skissen:
+
+- **Én enhet per trykk, ikke én plugg.** Medusa lagrer bare hele enheter av en sort (tre i Scoop), fordi det er det som kan bestilles når droppet åpner. Over flisene står «Selges 3 og 3 av samme sort».
+- **E-posten på siden er den ekte.** Tekstene er de samme som i `apps/backend/src/lib/epost/planlagt-brett.ts`: emnet «Scoop har åpnet, brettet ditt venter», linjene uten bilder og knappen «Hent brettet og bestill». Endres e-posten, må `planflate.epost.*` i `dropp.json` endres likt.
+- **Endringer lagres ikke av seg selv.** Knappen blir «Lagre endringene».
+- **Ingen priser** før droppet åpner, som i skissen. Prisene finnes i Medusa og kan vises hvis Marte vil.
+- **Bondens forhåndsvisning av et utkast** (`/forhandsvis/<id>`) viser fortsatt hyllene med priser, ikke planflaten.
+
+Skal siden skjules igjen: i `droppside.tsx` avgjør `planlegges` om planflaten eller hyllene vises. Skuffen med «Lagre brettet» nederst ble tatt ut, og ligger i historikken (før 2026-12-23).
+
+### To bønder i ett dropp
+
+2026-12-23. Marte: Scoop selges av Blom i vase og Blomster i Byen, «så dropp må kunne vise 2 bønder». Betalingsløpet hadde bygget medbonde (hovedbonden eier droppet og er selgeren, medbonden har plugger av noen sorter), men bare for bonden selv i admin. Nå vises medbøndene for kunden:
+
+![Kortet med to bønder](bilder/bygget-to-bonder-kort.png)
+
+- **Droppkortene** på `/` og `/dropp`: begge portrettene og «Blom i vase og Blomster i Byen».
+- **Droppsiden:** begge bøndene i toppen, «Fra …» for hver nederst, og tittelen «Scoop fra Blom i vase og Blomster i Byen».
+- **Medbondens egen side:** droppet står blant droppene, med «Sammen med Blom i vase», og lenken går til adressen under hovedbonden.
+- **«Hvem dyrker favoritten din?»:** medbonden står på sortene medbonden har plugger av (fordelingen i `/admin/dropp/<dropp>/fordeling`).
+- **Listen over bønder:** et åpent dropp bonden er medbonde i, teller som bondens eget.
+
+Medbonden legges til av hovedbonden i `/admin/dropp/<dropp>/fordeling`. Kassen, kvitteringen og e-postene nevner bare hovedbonden, som er selgeren.
+
+### Sjekket 2026-12-23
+
+Lokalt, i Chromium på 1440 × 900 og 390 × 844, med Scoop satt til «kommer» og Testgården som medbonde.
+
+| Sjekk | Resultat |
+|---|---|
+| Flisene | To trykk på Banana Scoop gir 6 plugger, merket «6» og «6 plugger i brettet.». En pakke legger til pluggene sine. 15 plugger gir tre rader |
+| Ta ut og tøm | Et trykk på en plugg tar ut tre av sorten, og fokus blir i brettet. «Tøm brettet» tømmer |
+| E-posten | Linjene følger brettet. Tomt brett gir «Eksempel» |
+| Uten innlogging | «Lagre brettet» åpner kontovinduet med markøren i Fornavn. Ny konto gir «Brettet er lagret. Vi sender det til l•••@test.local …». «Lagre med bare e-post» virker, også «Lagre endringene» og «Slett brettet» |
+| «Jeg har konto fra før» | Ni plugger følger med til innloggingen og tilbake, og lagres uten vindu |
+| Kortene | «Fortsett på brettet ditt» på `/dropp` for begge droppene med lagret brett |
+| To bønder | Kortet: to portretter og «Blomster i Byen og Testgården». Droppsiden: to bønder i toppen, «Fra Blomster i Byen» og «Fra Testgården», tittelen «Scoop fra Blomster i Byen og Testgården». Testgårdens side: «Sammen med Blomster i Byen», med lenke til `/bonde/blomster-i-byen/dropp/scoop` |
+| Åpent dropp | Hyllene og skuffen som før. Tre Banana Scoop legges på brettet, 213 kr med frakt |
+| Bondens forhåndsvisning | Hyllene uten knapper, ingen planflate |
+| Mindre bevegelse | Ingen hoder som flyr |
+| Engelsk | «Opening soon», «3 plugs in the tray.», «Scoop is open, your tray is waiting» |
+| Feil i konsollen, rulling sidelengs | Ingen |
+| Uavhengig gjennomgang | Fem funn rettet: klassen `.bondene` fantes fra før og ga luft over tittelen etter et trykk fra forsiden, nye plugger havnet i en rad som ikke syntes på mobil, to områder med samme navn for skjermlesere, lenker til medbondens adresse, og sorteringen på frist i listen over bønder |
+
+Ikke sjekket: Safari, Firefox og en ekte telefon. Svensk og dansk er ikke lest på skjerm.
+
 ## Ikke gjort
 
-- **Skissens side for et dropp før det åpner** (fliser man trykker på, brett uten grense, e-posten vist på siden) er ikke bygget. Se «Det som er annerledes enn skissen».
+- **De som følger medbonden,** får ikke e-post når droppet åpner. Bare hovedbondens følgere får den.
 - **Blomstermarked** er bare skisse, se [blomstermarked.md](blomstermarked.md).
 - **Svensk, dansk og engelsk** er oversatt av agenten og må leses av noen med språket som morsmål.
 - **Skjermbildene av Dropp-skissene** (`design/runde13/assets/skjerm/`) er fra 2026-12-21 og sier fortsatt «Bakrommet».

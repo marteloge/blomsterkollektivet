@@ -164,7 +164,7 @@ Feilmeldingen ved to bestillinger samtidig lovet en e-post som ikke ble sendt. D
 - **«Stenger snart»** sendes én gang per dropp. Flytter bonden fristen, sendes den ikke på nytt. Droppet merkes før e-postene går, så stopper utsendingen midt i, får resten ingen.
 - **Kunden som logger inn på en annen konto etter å ha bestilt uten,** får brettet flyttet til kontoen. Da er e-posten en annen, og tillegget blir en ny bestilling med frakt.
 - **E-postene har ikke `List-Unsubscribe`-hode.** Avmeldingen er en lenke til kvitteringen, der kunden trykker «Slå av».
-- **Medbonden vises ikke på droppsiden** for kunden. Selgeren er hovedbonden.
+- **Medbonden vises for kunden** fra 2026-12-23: på droppkortene, i toppen av droppsiden, i «Fra …» nederst, på medbondens egen side («Sammen med …») og i «Hvem dyrker favoritten din?» for sortene medbonden har plugger av. Selgeren er fortsatt hovedbonden, og kassen, kvitteringen og e-postene nevner bare hovedbonden. De som følger medbonden, får ikke e-post når droppet åpner.
 
 ### Valgene, og hva Marte svarte 2026-12-23
 

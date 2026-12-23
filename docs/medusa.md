@@ -188,8 +188,8 @@ Ikke bygget: en ekte betaling. Brettet følger kunden når hun logger inn (se «
 
 | Kall | Svar |
 |---|---|
-| `GET /store/dropp` | Droppene som er annonsert eller åpne, med bonden og blomsterhodene |
-| `GET /store/dropp/:handle` | Droppet med sorter, pakker, priser, rabattrinn og hvor mye som er igjen |
+| `GET /store/dropp` | Droppene som er annonsert eller åpne, med bonden, medbøndene (`medbonder`, bare godkjente bønder) og blomsterhodene |
+| `GET /store/dropp/:handle` | Droppet med bonden og medbøndene, sorter, pakker, priser, rabattrinn og hvor mye som er igjen |
 | `POST /store/dropp/:handle/brett` | Lager et tomt brett i droppet |
 | `GET /store/brett/:id` | Brettet med linjer, rabatt og sum |
 | `POST /store/brett/:id/varer` | Setter antall av én vare: `{ vare_id, antall }`. Svarer med hele brettet |
