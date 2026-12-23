@@ -621,3 +621,4 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Sortene i listen mot biblioteket på bk-1:** Mascarpone Scoop mangler. «White» og «Marshmallow» heter «White Improved» og «Marshmallow Improved» i listen. Raspberry Ripple er i biblioteket, men ikke i droppet.
   - **MCP på bk-1:** lagt ut av McpDrift (#13) på `https://api.blomsterkollektivet.no/mcp`. Krever en bonde med Premium.
   - **Blomster i Byen** finnes ikke i Enhetsregisteret. Kassen krever organisasjonsnummer for selgeren.
+- **Helsesjekk på butikken** i `deploy/compose.yml`: forsiden må svare 200. Kl. 11.45 var butikken nede i 35 sekunder (502) fordi bildet ikke fikk lese `public/landing`, mens compose meldte «Healthy» fordi `butikk` ikke hadde helsesjekk. Nå stopper `legg-ut.sh` på det. Lagt på bk-1 med `docker compose up -d --wait butikk`, og butikken er «healthy». Rettighetene i bildet rettes i en egen PR fra Betaling-worktreen.
