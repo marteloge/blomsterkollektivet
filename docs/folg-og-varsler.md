@@ -87,6 +87,8 @@ flowchart LR
 - de som følger en av sortene i droppet (droppvare, så `plantesort-droppvare`),
 - og de som følger slekten til en av sortene (sort, så art, så slekt).
 
+**Bonden er alle bøndene i droppet** (Marte 2026-12-23: «Følgere av medbonden, de må også få varsel»). Har droppet medbønder, får følgerne til hovedbonden og til hver godkjent medbonde e-posten, både når droppet åpner og tre dager før fristen. E-posten nevner alle bøndene («Scoop er åpent hos Blom i vase og Blomster i Byen») og lenker til droppet under hovedbonden. Avsenderen, «Du får denne e-posten fordi du følger …» og avmeldingen gjelder bonden mottakeren følger. Følger hun begge, får hun én e-post, fra hovedbonden. Grensen på én e-post om dagen regnes per bonde hun følger.
+
 Det blir én liste. Den som er med flere ganger, får én mottakerrad med alle grunnene. Ute blir de som har `stoppet_at` eller `sperret_at`, og de som allerede har fått en e-post om samme utsending. For `dropp.frist_snart` er det bare de som følger bonden med `frist` på. Når kassen finnes, tas de som har bestilt i droppet bort. For `hendelse.lagt_ut` er det de som følger bonden med `hendelser` på.
 
 **Sendingen** gjøres av en jobb hvert femte minutt, ikke i lytteren. Da stopper ikke et dropp med 2 000 følgere noe annet, og grensene kan holdes:
