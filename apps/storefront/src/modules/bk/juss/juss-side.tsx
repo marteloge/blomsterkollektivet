@@ -45,12 +45,15 @@ const LENKER: Record<string, string> = {
   innstillinger: "/konto/varsler",
   soknad: "/konto/bli-bonde",
   forbonder: "/for-bonder",
+  utbetaling: "/admin/utbetaling",
 }
 
 const UTE: Record<string, string> = {
   forbrukerradet: "https://www.forbrukerradet.no",
   fku: "https://www.forbrukerklageutvalget.no",
   datatilsynet: "https://www.datatilsynet.no",
+  stripe: "https://stripe.com/privacy",
+  stripevilkar: "https://stripe.com/legal/connect-account",
 }
 
 const merker = {

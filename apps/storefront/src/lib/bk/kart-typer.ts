@@ -1,4 +1,5 @@
 import { TILBUDSTYPER, Tilbudstype } from "./bondeside-typer"
+import type { Fase } from "./typer"
 
 // KARTET OVER BØNDENE (/bonde, docs/kart.md): formen på listen fra Medusa, filteret i adressen og postnumrene.
 // Brukes både på serveren (siden lages med filteret fra adressen) og i nettleseren.
@@ -27,7 +28,8 @@ export type Kartbonde = {
   adresse: string | null
   punkt: (Punkt & { presisjon: Presisjon }) | null
   tilbudstyper: Tilbudstype[]
-  dropp: { handle: string; navn: string; frist: string | null } | null
+  // frist er bestillingsfristen, stenger når droppet lukker for pakking. fase: ordinaer eller sluttsalg.
+  dropp: { handle: string; navn: string; frist: string | null; stenger: string | null; fase: Fase | null } | null
 }
 
 // FILTERET slik det står i adressen: /bonde?tilbud=selvplukk,kurs&land=SE&apent=1&post=4014.

@@ -1,6 +1,6 @@
 {
   "felles": {
-    "gjelderFra": "In force from 22 December 2026",
+    "gjelderFra": "In force from 23 December 2026",
     "innhold": "Contents",
     "lesOgsa": "Read also",
     "oversatt": "This is a translation. If it differs from the Norwegian text, the Norwegian text applies."
@@ -40,7 +40,8 @@
           {
             "punkter": [
               "<b>The grower</b> sells and ships the plugs, sets the prices and shipping, and is responsible for the goods and for complaints.",
-              "<b>We</b> run the website and the checkout, take the order on behalf of the grower, send the receipt, show the reviews, and help if you and the grower cannot agree."
+              "<b>We</b> run the website and the checkout, take the order on behalf of the grower, send the receipt, show the reviews, and help if you and the grower cannot agree.",
+              "<b>Stripe</b> receives the card payment, directly into the grower’s account with Stripe. We never hold the money."
             ]
           }
         ]
@@ -60,8 +61,9 @@
         "tittel": "Price and payment",
         "innhold": [
           "Prices are in Norwegian kroner including VAT. Shipping is stated in the drop and at checkout, and is paid once for the whole order. The checkout shows the total before you order.",
-          "You pay with the payment solution at checkout when you order. This is because the grower buys in or grows the plugs for the drop in advance, and the plugs cannot be stored or sold to others if a customer does not pay.",
-          "The shop does not accept payment yet, so you cannot complete an order until the payment solution is in place. When it is, the checkout will say next to the button when the amount is charged.",
+          "You pay by card at checkout. The payment goes through Stripe, directly to the grower’s account with Stripe. The grower is the seller and receives the payment. Blomsterkollektivet takes the order on behalf of the grower, but never holds the money.",
+          "Your card is charged when you order, and the plugs are shipped when the drop ships. This is because the grower buys in or grows the plugs for the drop in advance, and the plugs cannot be stored or sold to others if a customer does not pay. The grower’s name appears on your card statement.",
+          "The card number goes straight from the checkout to Stripe. Neither we nor the grower see it. On the order we store the card brand and the last four digits, so the receipt can show which card you paid with. What Stripe receives is described in the <personvern>privacy notice</personvern>.",
           "If the grower cannot deliver something you have paid for, you get the money for it back."
         ]
       },
@@ -80,9 +82,10 @@
         "tittel": "Right of withdrawal and cancellation",
         "innhold": [
           "Plug plants are live plants that deteriorate quickly. Section 22 b of the Norwegian Cancellation Act (angrerettloven) exempts such goods from the right of withdrawal, so there is no right of withdrawal for the plugs.",
-          "<b>Instead, you can cancel free of charge up to the order deadline of the drop.</b> You get all your money back, the same way you paid, within 14 days.",
+          "<b>Instead, you can cancel free of charge up to the order deadline of the drop.</b> You get all your money back to the card you paid with, within 14 days of cancelling.",
           "The checkout has no cancel button. Write to the grower with «Get in touch» on her page, or to <epost>hei@blomsterkollektivet.no</epost>, and say which order it is.",
           "Before the deadline, the grower can sell your plugs to another customer. After the deadline, the drop is closed and the order is binding.",
+          "Orders in the final sale, after the order deadline and until the drop closes for packing, are binding at once and can't be cancelled.",
           "Your right to complain about defects applies regardless, see below."
         ]
       },
@@ -142,7 +145,7 @@
         "id": "endringer",
         "tittel": "Changes",
         "innhold": [
-          "These terms apply from 22 December 2026. The terms in force when you ordered apply to that order. The order records which version you agreed to.",
+          "These terms apply from 23 December 2026. The terms in force when you ordered apply to that order. The order records which version you agreed to.",
           "How we use your details is described in the <personvern>privacy notice</personvern>."
         ]
       }
@@ -172,6 +175,7 @@
             "punkter": [
               "We do not sell your details, and we use no analytics or advertising tools.",
               "The grower does not see your email address when you buy or write a review. She only sees it when you sign up or send her a request.",
+              "Your card number goes straight to Stripe. Neither we nor the grower see it.",
               "You can unsubscribe from every email with one click."
             ]
           }
@@ -198,11 +202,26 @@
         "innhold": [
           {
             "fakta": [
-              ["What", "Name, delivery address, email and phone if you give it, what you bought, the total, your message to the grower, and when you agreed to the terms."],
+              ["What", "Name, delivery address, email and phone if you give it, what you bought, the total, your message to the grower, the card brand and the last four digits of the card number, and when you agreed to the terms."],
               ["Why", "To deliver, send the receipt and tell you when the parcel is shipped or the shipping time changes."],
               ["Legal basis", "The agreement with you (Article 6(1)(b)), and the duty to keep accounting records (Article 6(1)(c))."],
-              ["Who gets it", "The grower gets your name, address, phone, what you bought and your message, but not your email address. If the grower has allowed a tool of her own to read orders, the tool gets the same. Every time orders are read, it is logged. The payment solution gets what it needs for the payment."],
+              ["Who gets it", "The grower gets your name, address, phone, what you bought and your message, but not your email address. If the grower has allowed a tool of her own to read orders, the tool gets the same. Every time orders are read, it is logged. Stripe gets what is needed for the payment, see below."],
               ["How long", "The grower sees the order for 13 months. The order is not deleted automatically, because accounting records must be kept as long as the bookkeeping rules require."]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "betaling",
+        "tittel": "Card payment",
+        "innhold": [
+          {
+            "fakta": [
+              ["What", "The name and address you give at checkout, the amount and the card details. You enter the card details in a field provided by Stripe, and they go straight to Stripe. Neither we nor the grower see the card number. Your email address is not sent to Stripe."],
+              ["Why", "To carry out the payment and prevent card fraud."],
+              ["Legal basis", "The agreement with you (Article 6(1)(b)). Preventing fraud is a legitimate interest (Article 6(1)(f))."],
+              ["Who gets it", "Stripe Payments Europe, Ltd. in Ireland, which receives the payment into the grower’s account with Stripe. Stripe may transfer details to Stripe, LLC in the USA, under the EU–US Data Privacy Framework. The grower sees the payment in her account with Stripe. How Stripe uses the details is described in <stripe>Stripe’s privacy policy</stripe>."],
+              ["How long", "The card brand and the last four digits stay on the order for as long as it exists, see above. How long Stripe keeps the details is described in Stripe’s privacy policy."]
             ]
           }
         ]
@@ -373,9 +392,9 @@
             }
           },
           "Cloudflare and Resend are listed as active in the list of certified companies on dataprivacyframework.gov (checked 22 December 2026). That is the basis for details going to them in the USA.",
+          "Card payments go through Stripe. Stripe is not in the table, because the payment goes into the grower’s account with Stripe, under the grower’s agreement with Stripe. What Stripe receives is described under «Card payment». Stripe, LLC is listed as active on dataprivacyframework.gov (checked 23 December 2026). That is the basis for details going to Stripe in the USA.",
           "The map on <kart>the growers</kart> loads map images from OpenFreeMap (tiles.openfreemap.org). When the map loads, OpenFreeMap gets your IP address. We send nothing else there.",
-          "Links to Instagram and Google Maps open their pages. Their rules apply there.",
-          "The payment solution at checkout has not been chosen. It will be listed here before the shop accepts payment."
+          "Links to Instagram and Google Maps open their pages. Their rules apply there."
         ]
       },
       {
@@ -392,10 +411,13 @@
                 ["_medusa_cart_id", "The shopping cart", "7 days"],
                 ["_bk_brett_<dropp>", "Your tray in a drop", "60 days"],
                 ["_bk_plan_<dropp>", "A tray you saved before the drop opens", "60 days"],
-                ["sprak", "The language you chose at the bottom of the page", "1 year. Only set when you choose"]
+                ["sprak", "The language you chose at the bottom of the page", "1 year. Only set when you choose"],
+                ["__stripe_mid", "Set by Stripe on the checkout page, to prevent card fraud", "1 year"],
+                ["__stripe_sid", "Set by Stripe on the checkout page, to prevent card fraud", "30 minutes"]
               ]
             }
           },
+          "The two from Stripe are set by Stripe’s script, which only loads on the checkout page. They are needed for the payment. While you pay, Stripe may also set cookies on its own domains. This is described in <stripe>Stripe’s privacy policy</stripe>.",
           "Your browser also remembers two things without a cookie: where the tray sits on the drop when you move it (bk-brett-plass), and which albums you have seen on a grower’s page, until you close the tab (bk-sett)."
         ]
       },
@@ -423,7 +445,7 @@
         "id": "endringer",
         "tittel": "Changes",
         "innhold": [
-          "This notice applies from 22 December 2026. If we change it, the new date is shown at the top.",
+          "This notice applies from 23 December 2026. If we change it, the new date is shown at the top.",
           "The terms for purchases are in the <vilkar>terms of purchase</vilkar>."
         ]
       }
@@ -432,7 +454,7 @@
   "bonder": {
     "meta": {
       "tittel": "Terms for growers",
-      "beskrivelse": "The terms for flower farmers who have a page and sell through Blomsterkollektivet: who can join, the plans and prices, what the grower is responsible for, followers, reviews, API and AI."
+      "beskrivelse": "The terms for flower farmers who have a page and sell through Blomsterkollektivet: who can join, payments and payouts, the plans and prices, what the grower is responsible for, followers, reviews, API and AI."
     },
     "tittel": "Terms for growers",
     "inn": "These terms apply to you who have a page and sell through Blomsterkollektivet. «We» means Blomsterkollektivet, and «you» means the grower.",
@@ -451,7 +473,25 @@
         "innhold": [
           "<b>To sell through the checkout you must be a trader</b>, with a company registered in Enhetsregisteret, Bolagsverket or CVR. Fill in your company and organisation number in your profile before the drop opens.",
           "When you sell at checkout, you declare that you are a trader, and the checkout tells the customer. You are the seller. The customer buys from you, and the Consumer Purchases Act and the Cancellation Act apply to the sale.",
-          "The customer can cancel free of charge up to the order deadline of the drop (<vilkar>terms of purchase</vilkar>). She must then get her money back."
+          "The customer can cancel free of charge up to the order deadline of the drop (<vilkar>terms of purchase</vilkar>). She must then get her money back to her card within 14 days."
+        ]
+      },
+      {
+        "id": "betaling",
+        "tittel": "Payments and payouts",
+        "innhold": [
+          "To sell at checkout, you connect your own Stripe account under <utbetaling>Payouts</utbetaling> and accept <stripevilkar>Stripe’s terms</stripevilkar> there. Customers can pay in your drops once Stripe has approved the account.",
+          "The customer pays by card, and the payment goes directly to your account with Stripe. You are the seller, and your name appears on the customer’s card statement. We take the order on your behalf, but never hold the money.",
+          {
+            "punkter": [
+              "<b>Stripe deducts its fee from you:</b> 2.4% plus NOK 2 for Norwegian and EU cards, and 25% VAT on the fee. Other cards cost more. The prices are Stripe’s.",
+              "<b>We deduct the share for your plan</b> from each payment: the percentage below, of plant sales after all discounts, excluding shipping. That is the only thing we deduct from the payment.",
+              "<b>The money is paid out</b> to your bank account once you have marked the order as shipped, and after 85 days at the latest, even if it has not been marked as shipped. Money from a card purchase only becomes available at Stripe after a few days.",
+              "<b>Refunds and disputes</b> are deducted from your Stripe balance, also after the money has been paid out. For a refund, our share is returned in the same proportion. Stripe’s fee is not returned."
+            ]
+          },
+          "As the seller, you are responsible for refunds and complaints. We make the refund from the checkout. Write to <epost>hei@blomsterkollektivet.no</epost> when a customer should get money back.",
+          "If a drop has several growers, the whole payment goes to the grower named as the seller, and you settle between yourselves."
         ]
       },
       {
@@ -461,7 +501,7 @@
           {
             "punkter": [
               "the goods, packing and delivery, on the date stated in the drop;",
-              "complaints and the customer’s rights under the Consumer Purchases Act;",
+              "complaints, refunds and the customer’s rights under the Consumer Purchases Act;",
               "the prices and shipping you set, receipts and VAT for your sales;",
               "that you have the rights to the photos and texts you post;",
               "that you only use customers’ details to deliver: name, address and phone on the packing list, sign-ups and conversations. Not for marketing, and not for anything else."
@@ -499,7 +539,7 @@
               "What each plan includes is on <forbonder>the page for growers</forbonder>."
             ]
           },
-          "The shop does not accept payment yet. Payouts to you will come with the payment solution, and we will update these terms then."
+          "The share is deducted from each payment at checkout, see «Payments and payouts»."
         ]
       },
       {
@@ -538,7 +578,7 @@
         "innhold": [
           "We will tell you by email 30 days before we change these terms.",
           "You can leave whenever you like. Write to <epost>hei@blomsterkollektivet.no</epost>. A paid plan runs to the end of the period you have paid for. Orders you have accepted must be delivered.",
-          "Norwegian law applies to these terms. These terms apply from 22 December 2026."
+          "Norwegian law applies to these terms. These terms apply from 23 December 2026."
         ]
       }
     ]

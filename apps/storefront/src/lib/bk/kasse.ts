@@ -11,22 +11,28 @@ import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 import { tilValgt, velgBetalingsmate, type ValgtBetaling } from "./betaling"
 import { brettkake, lesBestillingskake, settBestillingskake } from "./brettkake"
+import { klientIpHode } from "./klient-ip"
 import { droppadresse, kasseadresse } from "./nettsted"
-import type { Kasse, Kassesvar, Kvittering } from "./kasse-typer"
+import type { Kasse, Kassesvar, Kortsvar, Kvittering } from "./kasse-typer"
 
 // KASSEN: brettet i ett dropp blir en bestilling hos bonden (docs/kasse.md). Medusa holder reglene og regner summen.
 // Her sendes bare det kunden skrev, og svaret vises. Trinnene:
 //   1. lagreLevering: navn, adresse og e-post lagres på brettet, og droppets frakt legges på.
 //   2. bestill: kunden har sett summen og krysset av for vilkårene. Betalingen startes hos leverandøren regionen har,
 //      og brettet blir en ordre. Kunden sendes til kvitteringen (/bestilling/<id>?nokkel=).
+//      Med kort: startKortbetaling når kunden trykker, så bekrefter Stripe kortet i nettleseren, og så
+//      fullforKortbetaling (eller /kasse/betalt etter banken). Se modules/bk/kasse/kortbetaling.tsx.
 // Et brett som er et tillegg til en bestilling kunden alt har i droppet, hopper over trinn 1: adressen er bestillingens,
 // og det er ingen ny frakt (apps/backend/src/lib/tillegg.ts).
 
 const HANDLE = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const ID = /^[A-Za-z0-9_]+$/
 
+// Kundens adresse sendes med (klient-ip.ts): Medusa har en grense per avsender på adressen i kassen og på
+// kortbetalingen, og uten den ville alle kundene telt som butikken.
 const hoder = async () => ({
   ...(await getAuthHeaders()),
+  ...(await klientIpHode()),
   "x-medusa-locale": MEDUSA_LOCALE[(await getLocale()) as Sprak],
 })
 
@@ -114,8 +120,8 @@ export async function lagreLevering(dropp: string, skjema: FormData): Promise<Ka
   redirect(selger ? kasseadresse(selger, dropp) : droppadresse(null, dropp))
 }
 
-// Fullfører brettet og sender kunden til kvitteringen. Medusa gir den samme ordren tilbake om det skjer to ganger.
-async function fullfor(dropp: string, id: string): Promise<never> {
+// Fullfører brettet og gir stien til kvitteringen. Medusa gir den samme ordren tilbake om det skjer to ganger.
+async function fullforTil(dropp: string, id: string): Promise<string> {
   const { ordre } = await sdk.client.fetch<{ ordre: { id: string; nokkel: string | null } }>(
     `/store/brett/${encodeURIComponent(id)}/fullfor`,
     { method: "POST", headers: await hoder(), body: { vilkar: true }, cache: "no-store" }
@@ -126,7 +132,100 @@ async function fullfor(dropp: string, id: string): Promise<never> {
   if (ordre.nokkel) {
     settBestillingskake(kaker, dropp, ordre.id, ordre.nokkel)
   }
-  redirect(`/bestilling/${ordre.id}${ordre.nokkel ? `?nokkel=${encodeURIComponent(ordre.nokkel)}` : ""}`)
+  return `/bestilling/${ordre.id}${ordre.nokkel ? `?nokkel=${encodeURIComponent(ordre.nokkel)}` : ""}`
+}
+
+// Fullfører brettet og sender kunden til kvitteringen.
+async function fullfor(dropp: string, id: string): Promise<never> {
+  redirect(await fullforTil(dropp, id))
+}
+
+// Hva som stoppet bestillingen med kort, lest av kassen slik den er nå. Ingen kasse: brettet er alt kjøpt.
+async function kortstopp(dropp: string, melding: string, reservert: boolean): Promise<Kortsvar> {
+  const kasse = await hentKasse(dropp)
+  const kode = !kasse?.kan_ta_betalt ? "ikke_klar" : !kasse.dropp.kan_bestilles ? "stengt" : "stoppet"
+  return { feil: melding, kode: kasse ? kode : "stoppet", reservert, sum: kasse?.sum.total }
+}
+
+// Kunden har trykket «Bestill og betal» med kort. belop_ore er summen hun så på knappen. Backend kontrollerer brettet
+// og lager betalingen hos Stripe på bondens konto. Svaret er client_secret, som Stripe trenger for å bekrefte kortet
+// i nettleseren. Er summen endret, lages ingen betaling (409), og kassen viser den nye summen.
+export async function startKortbetaling(dropp: string, belop_ore: number, vilkar: boolean): Promise<Kortsvar> {
+  const t = await getTranslations("kasse")
+  const id = await brettId(dropp)
+  if (!id) {
+    return { feil: t("feil.ingenBrett"), kode: "stoppet", reservert: false }
+  }
+  if (!vilkar) {
+    return { feil: t("feil.vilkar"), kode: "stoppet", reservert: false }
+  }
+  try {
+    const kasse = await hentKasse(dropp)
+    // Brettet er alt kjøpt, for eksempel i en annen fane. Da gir Medusa tilbake den samme ordren.
+    if (!kasse) {
+      return await fullfor(dropp, id)
+    }
+    if (kasse.tillegg) {
+      await sdk.client.fetch(`/store/brett/${encodeURIComponent(id)}/tillegg`, {
+        method: "POST",
+        headers: await hoder(),
+        cache: "no-store",
+      })
+    }
+    const { betaling } = await sdk.client.fetch<{ betaling: { client_secret: string } }>(
+      `/store/brett/${encodeURIComponent(id)}/betaling`,
+      { method: "POST", headers: await hoder(), body: { vilkar: true, belop_ore }, cache: "no-store" }
+    )
+    return { client_secret: betaling.client_secret }
+  } catch (feil) {
+    if (feil instanceof FetchError && feil.status === 409) {
+      const kasse = await hentKasse(dropp)
+      return { feil: t("betaling.feil.endret"), kode: "endret", reservert: false, sum: kasse?.sum.total }
+    }
+    const melding = kundefeil(feil)
+    if (melding) {
+      return kortstopp(dropp, melding, false)
+    }
+    throw feil
+  }
+}
+
+// Kortet er reservert hos Stripe (requires_capture). Brettet blir en ordre, betalingen trekkes, og kunden sendes til
+// kvitteringen. Stopper bestillingen (utsolgt, stengt), har backend kansellert reservasjonen, og ingenting er trukket.
+export async function fullforKortbetaling(dropp: string): Promise<Kortsvar> {
+  const t = await getTranslations("kasse")
+  const id = await brettId(dropp)
+  if (!id) {
+    return { feil: t("feil.ingenBrett"), kode: "stoppet", reservert: false }
+  }
+  let sti: string
+  try {
+    sti = await fullforTil(dropp, id)
+  } catch (feil) {
+    const melding = kundefeil(feil)
+    if (melding) {
+      return kortstopp(dropp, melding, true)
+    }
+    throw feil
+  }
+  redirect(sti)
+}
+
+// Etter banken (3D Secure med retur til /kasse/betalt): fullfører og gir stien til kvitteringen. Null når
+// bestillingen stoppet. Da er reservasjonen kansellert, og kassen sier det.
+export async function fullforEtterBanken(dropp: string): Promise<string | null> {
+  const id = await brettId(dropp)
+  if (!id) {
+    return null
+  }
+  try {
+    return await fullforTil(dropp, id)
+  } catch (feil) {
+    if (kundefeil(feil)) {
+      return null
+    }
+    throw feil
+  }
 }
 
 // Trinn 2. Kunden har krysset av for vilkårene og trykket «Bestill».
@@ -176,8 +275,8 @@ export async function bestill(dropp: string, skjema: FormData): Promise<Kassesva
     if (!okt) {
       return { feil: t("feil.betaling") }
     }
-    const neste = mate.etterOkt(okt)
-    if (neste.type === "videre") {
+    const neste = mate.etterOkt?.(okt)
+    if (neste?.type === "videre") {
       redirect(neste.url)
     }
     return await fullfor(dropp, id)

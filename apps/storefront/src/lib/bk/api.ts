@@ -52,8 +52,13 @@ const hentEllerNull = async <T>(sti: string) => {
 
 export const hentDroppliste = async () => (await hent<{ dropp: Droppkort[] }>("/store/dropp")).dropp
 
-export const hentDropp = async (handle: string) =>
-  (await hentEllerNull<{ dropp: Dropp }>(`/store/dropp/${encodeURIComponent(handle)}`))?.dropp ?? null
+// kode: rabattkoden fra bondens lenke (?kode=). Hører den til droppet, står den i dropp.rabattkode.
+export const hentDropp = async (handle: string, kode?: string) =>
+  (
+    await hentEllerNull<{ dropp: Dropp }>(
+      `/store/dropp/${encodeURIComponent(handle)}${kode ? `?kode=${encodeURIComponent(kode.slice(0, 40))}` : ""}`
+    )
+  )?.dropp ?? null
 
 // Bondens side i butikken. Null når bonden ikke finnes eller ikke er godkjent.
 export const hentBondeside = async (handle: string) =>

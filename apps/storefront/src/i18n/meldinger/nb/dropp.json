@@ -251,5 +251,35 @@
       "plugger": "{antall, plural, one {# plugg} other {# plugger}}",
       "pakker": "{antall, plural, one {# pakke} other {# pakker}}"
     }
+  },
+  "sluttsalg": {
+    "merke": "Sluttsalg",
+    "til": "<merke>Sluttsalg</merke> til",
+    "bestillInnenMer": "{antall, plural, one {# dag} other {# dager}} igjen. Gratis avbestilling til da",
+    "sluttsalgMer": "{antall, plural, one {# dag} other {# dager}} igjen. Det du bestiller nå, er bindende",
+    "tittel": "Fristen var {frist}. Nå selges det som er igjen.",
+    "tekst": "Du kan bestille fram til droppet lukker for pakking {stenger}. Bestillingen er bindende og kan ikke avbestilles.",
+    "kodeLagt": "<b>Rabattkoden {kode} er lagt på brettet ditt.</b> Den gir {prosent} % på pluggene, i tillegg til mengderabatten.",
+    "kodeLegges": "<b>Rabattkoden {kode} blir lagt på når du legger noe på brettet.</b> Den gir {prosent} % på pluggene, i tillegg til mengderabatten.",
+    "kodeForTittel": "Koden {kode} virker fra {dato}.",
+    "kodeForTekst": "Den gjelder sluttsalget, når bestillingsfristen er ute. Det du bestiller før det, kan avbestilles gratis fram til {frist}.",
+    "igjenTittel": "Det som er igjen",
+    "igjen": "{antall} igjen",
+    "bareIgjen": "Bare {antall} igjen",
+    "forKassenFrist": "Du ser frakten og hele summen før du betaler. Gratis avbestilling fram til {frist}.",
+    "forKassenSlutt": "Du ser hele summen før du betaler. Bestillinger i sluttsalget er bindende.",
+    "liste": "{dager, plural, =0 {Sluttsalg, siste dag} one {Sluttsalg, # dag igjen} other {Sluttsalg, # dager igjen}}",
+    "kart": "Sluttsalg: {navn} · til {dato}",
+    "kode": {
+      "apne": "Har du en rabattkode?",
+      "felt": "Rabattkode",
+      "bruk": "Bruk",
+      "lagt": "{prosent} % på pluggene",
+      "fraLenke": "Lagt på fra lenken du åpnet.",
+      "taBort": "Ta bort rabattkoden {kode}",
+      "barePakker": "Koden gjelder enkeltplugger, ikke ferdige pakker. Legg til en sort for å få rabatten.",
+      "linje": "Rabattkode {kode}",
+      "under": "På pluggene, i tillegg til mengderabatten"
+    }
   }
 }

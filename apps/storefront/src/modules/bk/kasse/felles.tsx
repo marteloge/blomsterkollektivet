@@ -1,7 +1,7 @@
 import type { Dropp } from "@lib/bk/typer"
 import { utsnitt } from "@modules/bk/felles/bondemerke"
 import { kr } from "@modules/bk/felles/format"
-import { useTranslations } from "next-intl"
+import { useFormatter, useTranslations } from "next-intl"
 import Link from "next/link"
 
 // Delene kassen og kvitteringen har felles: selgeren, punktene kunden sier ja til, og blomsterhodene på brettet.
@@ -13,6 +13,8 @@ type Selgerdata = {
   bilde_zoom?: number | null
   firmanavn: string | null
   orgnr: string | null
+  // «MVA» etter organisasjonsnummeret når foretaket er registrert i Merverdiavgiftsregisteret.
+  mva_registrert?: boolean
   epost: string | null
   // Kassen viser stedet. Kvitteringen viser gateadressen, slik den sto i profilen da kunden bestilte.
   sted?: string | null
@@ -23,7 +25,7 @@ export function Selger({ selger, kvittering = false, mobil = false }: { selger: 
   const t = useTranslations("kasse.selger")
   const felt: [string, string | null | undefined][] = [
     [t("foretak"), selger.firmanavn],
-    [t("orgnr"), selger.orgnr],
+    [t("orgnr"), selger.orgnr && `${selger.orgnr}${selger.mva_registrert ? " MVA" : ""}`],
     [kvittering ? t("adresse") : t("sted"), kvittering ? selger.adresse : selger.sted],
     [t("epost"), selger.epost],
   ]
@@ -66,20 +68,47 @@ export function Vilkar(props: {
   sendes: string
   frakt: number
   test: boolean
+  // Selgeren er registrert i Merverdiavgiftsregisteret. Uten: punktet sier ikke at prisene er med merverdiavgift.
+  mva: boolean
   kvittering?: { tid: string | null }
   // Nummeret på bestillingen dette er et tillegg til. Da er det ingen ny frakt.
   tillegg?: number
+  // Punktet om avbestilling følger fasen (apps/backend/src/lib/fase.ts): før fristen gratis avbestilling fram til
+  // datoen, i sluttsalget bindende med en gang. Uten frist: til bonden stenger droppet.
+  avbestilling?: { fase: "ordinaer" | "sluttsalg" | null; frist_at: string | null }
 }) {
   const t = useTranslations("kasse.vilkar")
   const tt = useTranslations("kasse.tillegg")
+  const format = useFormatter()
+  const avbestilling = props.avbestilling
   return (
     <div className="kasse-vilkar" id="vilkar">
       <h3>{props.kvittering ? t("tittelKvittering") : t("tittel")}</h3>
       <ul>
         <li>{t("selger", { merke: props.merke })}</li>
         <li>{t("sendes", { sendes: props.sendes })}</li>
-        <li>{props.tillegg ? tt("vilkar", { nummer: props.tillegg }) : t("pris", { frakt: kr(props.frakt) })}</li>
+        <li>
+          {props.tillegg
+            ? tt(props.mva ? "vilkar" : "vilkarUtenMva", { nummer: props.tillegg })
+            : t(props.mva ? "pris" : "prisUtenMva", { frakt: kr(props.frakt) })}
+        </li>
         {props.test && <li>{t("test")}</li>}
+        {avbestilling && (
+          <li>
+            {avbestilling.fase === "sluttsalg"
+              ? t("sluttsalg")
+              : avbestilling.frist_at
+                ? t("frist", {
+                    frist: format.dateTime(new Date(avbestilling.frist_at), {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                      timeZone: "Europe/Oslo",
+                    }),
+                  })
+                : t("utenFrist")}
+          </li>
+        )}
         <li>
           {t.rich("lenker", {
             vilkar: (x) => (

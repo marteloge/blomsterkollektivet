@@ -10,6 +10,8 @@ type Props = {
   dropp: Dropp
   antall: Antall
   aapent: boolean
+  // Sluttsalget: overskriften blir «Det som er igjen», og hver sort viser hvor mange som er igjen.
+  slutt?: boolean
   endre: (vare_id: string, antall: number) => void
   // Åpner boksen med mer informasjon: «s:<id>» for en sort, «p:<id>» for en pakke.
   apne: (hva: string) => void
@@ -17,7 +19,7 @@ type Props = {
 
 // HYLLENE: de ferdige pakkene øverst, enkeltsortene under. Navnet på kortet er en knapp som åpner mer informasjon,
 // og hele kortet over «Legg til» kan trykkes.
-export default function Hyller({ dropp, antall, aapent, endre, apne }: Props) {
+export default function Hyller({ dropp, antall, aapent, slutt = false, endre, apne }: Props) {
   const tekst = useDroppTekst()
   const { t } = tekst
   const omSalg = [
@@ -60,7 +62,7 @@ export default function Hyller({ dropp, antall, aapent, endre, apne }: Props) {
           </section>
         )}
         <section id="sorter">
-          <h2>{dropp.pakker.length ? t("hyller.velgSelv") : t("hyller.sortene")}</h2>
+          <h2>{slutt ? t("sluttsalg.igjenTittel") : dropp.pakker.length ? t("hyller.velgSelv") : t("hyller.sortene")}</h2>
           {omSalg && (
             <p className="under" id="omsalg">
               {omSalg}
@@ -80,8 +82,20 @@ export default function Hyller({ dropp, antall, aapent, endre, apne }: Props) {
                         loading="lazy"
                       />
                     )}
-                    {aapent && sort.igjen <= FAA && (
-                      <span className="faa">{sort.igjen >= dropp.enhet ? t("hyller.faaIgjen", { antall: sort.igjen }) : t("hyller.utsolgt")}</span>
+                    {slutt ? (
+                      // «Bare 3 igjen» når det er to salgsenheter eller færre igjen av sorten.
+                      <span className={`faa slutt${sort.igjen <= dropp.enhet * 2 ? " lite" : ""}`}>
+                        {sort.igjen < dropp.enhet
+                          ? t("hyller.utsolgt")
+                          : sort.igjen <= dropp.enhet * 2
+                            ? t("sluttsalg.bareIgjen", { antall: sort.igjen })
+                            : t("sluttsalg.igjen", { antall: sort.igjen })}
+                      </span>
+                    ) : (
+                      aapent &&
+                      sort.igjen <= FAA && (
+                        <span className="faa">{sort.igjen >= dropp.enhet ? t("hyller.faaIgjen", { antall: sort.igjen }) : t("hyller.utsolgt")}</span>
+                      )
                     )}
                   </div>
                   <p className="serie">{sort.serie}</p>

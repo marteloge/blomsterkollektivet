@@ -7,6 +7,7 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { CSSProperties, ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 import "styles/bondeprofil.css"
+import "styles/sluttsalg.css"
 import Brettskuff, { Nivaa, Plass } from "./brettskuff"
 import { useBrett } from "./bruk-brett"
 import Hyller from "./hyller"
@@ -67,13 +68,17 @@ export default function Droppside(props: Props) {
   const { dropp, startbrett, bestilling, dagerIgjen, banner, hode, bunn, plan = null } = props
   const { fraEpost = false, innlogget = false, forhandsvisning = false } = props
   const { t, format, kr } = useDroppTekst()
-  const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long" })
+  const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long", timeZone: "Europe/Oslo" })
+  const dag = (tid: string) =>
+    format.dateTime(new Date(tid), { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Oslo" })
   const aapent = dropp.kan_bestilles
+  // Sluttsalget: etter bestillingsfristen, fram til droppet lukker for pakking. Det som er igjen selges, bindende.
+  const slutt = aapent && dropp.fase === "sluttsalg"
   // Før droppet åpner, planlegges brettet på planflaten (planflate.tsx) og lagres med «Lagre brettet» (planlegg.tsx).
   const planlegges = !aapent && !forhandsvisning && (dropp.status === "planlagt" || dropp.status === "kommer")
   const ekte = useBrett(dropp, startbrett)
   const planlagt = usePlanlagtBrett(planlegges ? plan : null)
-  const { brett, antall, venter, endre } = ekte
+  const { brett, antall, venter, endre, nytt } = ekte
   const { feil, lukkFeil } = ekte
   // Det hun velger, legges til på bestillingen hun alt har: brettet er et tillegg, eller blir det når hun legger noe på.
   const tillegg = brett?.tillegg ?? (brett ? null : bestilling) ?? null
@@ -181,6 +186,31 @@ export default function Droppside(props: Props) {
   const tilbyr = kanHentes && !hentet && !fraEpost && !Object.keys(antall).length
   const vist = hentet ?? (tilbyr ? plan : null)
 
+  // RABATTKODEN FRA BONDENS LENKE (…/dropp/<dropp>?kode=KODE). Serveren har sjekket at den hører til droppet
+  // (dropp.rabattkode). Nettleseren husker den for denne økten, og ?kode tas bort fra adressen. I sluttsalget legges
+  // den på brettet når det har plugger (rabattkode.tsx). Før fristen sier båndet når den begynner å virke.
+  const [lenke, setLenke] = useState(dropp.rabattkode)
+  const huskKode = `bk-kode-${dropp.handle}`
+  useEffect(() => {
+    if (dropp.rabattkode) {
+      sessionStorage.setItem(huskKode, JSON.stringify(dropp.rabattkode))
+      const adresse = new URL(location.href)
+      adresse.searchParams.delete("kode")
+      router.replace(`${adresse.pathname}${adresse.search}`, { scroll: false })
+      return
+    }
+    const husket = sessionStorage.getItem(huskKode)
+    if (husket) {
+      setLenke(JSON.parse(husket) as NonNullable<Dropp["rabattkode"]>)
+    }
+    // Bare når siden åpnes. Etterpå er det brettet som gjelder.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const glemLenke = useCallback(() => {
+    sessionStorage.removeItem(huskKode)
+    setLenke(null)
+  }, [huskKode])
+
   // Meldingen fra Medusa når en endring ikke gikk, blir borte av seg selv.
   useEffect(() => {
     if (feil) {
@@ -243,12 +273,23 @@ export default function Droppside(props: Props) {
         </section>
         <div className="bredde toppfakta">
           <dl className="nokkel">
-            {aapent && dropp.frist_at && dagerIgjen !== null && (
-              <div>
-                <dt>{t("side.bestillInnen")}</dt>
-                <dd>{dato(dropp.frist_at)}</dd>
-                <dd className="mer">{t("side.dagerIgjen", { antall: dagerIgjen })}</dd>
+            {/* Den fristen som gjelder nå: bestillingsfristen, eller i sluttsalget dagen droppet lukker for pakking. */}
+            {slutt && dropp.stenger_at && dagerIgjen !== null ? (
+              <div className="slutt">
+                <dt>{t.rich("sluttsalg.til", { merke: (del) => <span className="sluttmerke">{del}</span> })}</dt>
+                <dd>{dato(dropp.stenger_at)}</dd>
+                <dd className="mer">{t("sluttsalg.sluttsalgMer", { antall: dagerIgjen })}</dd>
               </div>
+            ) : (
+              aapent &&
+              dropp.frist_at &&
+              dagerIgjen !== null && (
+                <div>
+                  <dt>{t("side.bestillInnen")}</dt>
+                  <dd>{dato(dropp.frist_at)}</dd>
+                  <dd className="mer">{t("sluttsalg.bestillInnenMer", { antall: dagerIgjen })}</dd>
+                </div>
+              )
             )}
             {!aapent && (
               <div>
@@ -271,6 +312,28 @@ export default function Droppside(props: Props) {
               <dd className="mer">{tillegg ? t("tillegg.ingenNyFrakt") : t("side.perBestilling")}</dd>
             </div>
           </dl>
+          {/* SLUTTSALGET: det som er igjen selges, og bestillingen er bindende. Med koden fra lenken står det om den er
+              lagt på brettet, eller blir det når hun legger noe på. */}
+          {slutt && dropp.frist_at && dropp.stenger_at && (
+            <div className="sluttband" role="note">
+              <span className="sluttmerke">{t("sluttsalg.merke")}</span>
+              <b>{t("sluttsalg.tittel", { frist: dato(dropp.frist_at) })}</b>
+              <p>{t("sluttsalg.tekst", { stenger: dag(dropp.stenger_at) })}</p>
+              {lenke && brett?.rabattkode?.kode === lenke.kode && (
+                <p>{t.rich("sluttsalg.kodeLagt", { kode: lenke.kode, prosent: lenke.prosent, b: (del) => <b>{del}</b> })}</p>
+              )}
+              {lenke && !brett?.plugger && (
+                <p>{t.rich("sluttsalg.kodeLegges", { kode: lenke.kode, prosent: lenke.prosent, b: (del) => <b>{del}</b> })}</p>
+              )}
+            </div>
+          )}
+          {/* Koden fra lenken før fristen: den legges ikke på, men kunden får vite når den virker. */}
+          {aapent && dropp.fase === "ordinaer" && lenke?.virker_fra && dropp.frist_at && (
+            <div className="sluttband uten-merke" role="status">
+              <b>{t("sluttsalg.kodeForTittel", { kode: lenke.kode, dato: dato(lenke.virker_fra) })}</b>
+              <p>{t("sluttsalg.kodeForTekst", { frist: dato(dropp.frist_at) })}</p>
+            </div>
+          )}
           {/* Det hun velger, er et tillegg til bestillingen hun alt har i droppet (apps/backend/src/lib/tillegg.ts). */}
           {tillegg && (
             <div className="tilleggsnotis" role="note">
@@ -321,7 +384,7 @@ export default function Droppside(props: Props) {
             <Planklart dropp={dropp} antall={planlagt.antall} />
           </>
         ) : (
-          <Hyller dropp={dropp} antall={antall} aapent={aapent} endre={endreOgVis} apne={setApen} />
+          <Hyller dropp={dropp} antall={antall} aapent={aapent} slutt={slutt} endre={endreOgVis} apne={setApen} />
         )}
 
         <section className="bredde praktisk">
@@ -407,6 +470,9 @@ export default function Droppside(props: Props) {
           endre={endreOgVis}
           sprett={sprett}
           dult={dult}
+          lenke={lenke?.kode ?? null}
+          nytt={nytt}
+          glemLenke={glemLenke}
         />
       )}
       <Merboks

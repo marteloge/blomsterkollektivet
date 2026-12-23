@@ -188,7 +188,7 @@ export async function endreDropp(
 export type Profilinnsending = Pick<
   MinBonde,
   | "navn" | "sted" | "omtale" | "bilde" | "bilde_fokus" | "bilde_zoom" | "instagram" | "facebook" | "nettside"
-  | "epost" | "telefon" | "firmanavn" | "orgnr" | "adresse" | "postnummer" | "poststed"
+  | "epost" | "telefon" | "firmanavn" | "orgnr" | "mva_registrert" | "adresse" | "postnummer" | "poststed"
 >
 
 // Medusa rydder i det hun har skrevet («@navn» blir «navn», «eksempel.no» blir «https://eksempel.no»). Svaret har

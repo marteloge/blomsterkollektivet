@@ -178,6 +178,8 @@
       "annet": "Begivenhed"
     },
     "frist": "Sidste dag at bestille {navn}",
+    "bestillingsfrist": "Bestillingsfrist for {navn}",
+    "sluttsalg": "Sidste dag i slutsalget af {navn}",
     "tilKl": "Til kl. {tid}",
     "tilMidnatt": "Til midnat",
     "apner": "{navn} åbner",
@@ -196,6 +198,7 @@
     "apent": "Åbent for bestilling",
     "gaTil": "Gå til droppet",
     "igjen": "{dager, plural, =0 {Sidste dag at bestille} one {# dag tilbage at bestille} other {# dage tilbage at bestille}}",
+    "sluttsalgTil": "Slutsalg til {dato}",
     "bestillInnen": "Bestil senest",
     "sendes": "Sendes",
     "kommer": "Kommer",
@@ -288,7 +291,8 @@
     "sendes": {
       "sp": "Hvornår kommer plugplanterne fra {navn}?",
       "svar": "De sendes {sendes}.",
-      "svarFrist": "De sendes {sendes}. Du kan bestille til og med {frist}."
+      "svarFrist": "De sendes {sendes}. Du kan bestille til og med {frist}.",
+      "svarSluttsalg": "De sendes {sendes}. Bestillingsfristen er udløbet, men det, der er tilbage, sælges til og med {stenger}."
     },
     "besok": {
       "sp": "Hvornår kan jeg komme på besøg?",

@@ -2,6 +2,7 @@
 
 import { sdk } from "@lib/config"
 import { getAuthHeaders } from "@lib/data/cookies"
+import type { Fase } from "./typer"
 
 // OVERSIKTEN i bondens admin (/admin): salget, det som venter på henne, droppene som er ute, hendelsene og
 // henvendelsene. Medusa regner alt (apps/backend/src/api/store/bonde/oversikt). Svaret har ingen navn eller
@@ -27,12 +28,17 @@ export type Bondeoversikt = {
     uleste_samtaler: number
     uleste_vurderinger: number
     soknader_a_rette: number
+    // Utbetaling: butikken tar kort, og kontoen hennes hos Stripe kan ikke ta imot betaling ennå.
+    koble_stripe: boolean
   }
   ute: {
     handle: string
     navn: string
     status: string
     frist_at: string | null
+    // «Lukker for pakking». fase er null når droppet ikke tar imot bestillinger (apps/backend/src/lib/fase.ts).
+    stenger_at: string | null
+    fase: Fase | null
     sendes: string
     plugger_totalt: number
     plugger_solgt: number

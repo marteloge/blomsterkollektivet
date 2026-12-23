@@ -17,18 +17,19 @@ import { notFound, permanentRedirect } from "next/navigation"
 type Props = {
   params: Promise<{ handle: string; dropp: string }>
   // brett: nøkkelen fra e-posten «<dropp> har åpnet, brettet ditt venter». Da hentes brettet hun lagret fram.
-  searchParams: Promise<{ brett?: string }>
+  // kode: rabattkoden fra bondens lenke. Den legges på brettet i sluttsalget (modules/bk/dropp/rabattkode.tsx).
+  searchParams: Promise<{ brett?: string; kode?: string }>
 }
 
 // Droppet ligger under bonden sin. Står en annen bonde i adressen (hun har byttet navn), sendes kunden til riktig.
-async function finnDroppet({ params }: Pick<Props, "params">) {
+async function finnDroppet({ params }: Pick<Props, "params">, kode?: string) {
   const { handle, dropp: droppHandle } = await params
-  const dropp = await hentDropp(droppHandle)
+  const dropp = await hentDropp(droppHandle, kode)
   if (!dropp?.bonde) {
     notFound()
   }
   if (dropp.bonde.handle !== handle) {
-    permanentRedirect(droppadresse(dropp.bonde.handle, dropp.handle))
+    permanentRedirect(`${droppadresse(dropp.bonde.handle, dropp.handle)}${kode ? `?kode=${encodeURIComponent(kode)}` : ""}`)
   }
   return { ...dropp, bonde: dropp.bonde }
 }
@@ -97,7 +98,8 @@ function strukturert(dropp: Dropp & { bonde: NonNullable<Dropp["bonde"]> }) {
 // Droppsiden: hit kommer man fra «Gå til droppet» på forsiden og bondens side. Man legger ferdige pakker og
 // enkeltsorter på brettet. Før droppet åpner, kan brettet planlegges og lagres.
 export default async function Side({ params, searchParams }: Props) {
-  const [dropp, { brett: nokkel }] = await Promise.all([finnDroppet({ params }), searchParams])
+  const { brett: nokkel, kode } = await searchParams
+  const dropp = await finnDroppet({ params }, typeof kode === "string" ? kode : undefined)
   const planlegges = dropp.status === "planlagt" || dropp.status === "kommer"
   const [brett, plan, kunde, bestilling] = await Promise.all([
     hentBrett(dropp.handle),
@@ -116,8 +118,14 @@ export default async function Side({ params, searchParams }: Props) {
         plan={plan}
         fraEpost={!!nokkel && !!plan}
         innlogget={!!kunde}
-        // Regnes ut her, så serveren og nettleseren viser samme tall.
-        dagerIgjen={dropp.frist_at ? dagerTil(dropp.frist_at) : null}
+        // Regnes ut her, så serveren og nettleseren viser samme tall. I sluttsalget er det dagene til droppet lukker.
+        dagerIgjen={
+          dropp.fase === "sluttsalg" && dropp.stenger_at
+            ? dagerTil(dropp.stenger_at)
+            : dropp.frist_at
+              ? dagerTil(dropp.frist_at)
+              : null
+        }
       />
       <StrukturertData data={strukturert(dropp)} />
     </>

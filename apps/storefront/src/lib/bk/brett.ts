@@ -111,6 +111,32 @@ export async function settAntall(
   }
 }
 
+// Legger bondens rabattkode på brettet, eller tar den bort (kode null). Koden virker bare i sluttsalget, og Medusa
+// sier hvorfor når den ikke gjelder: meldingen er skrevet for kunden og vises ved feltet. Svaret er hele brettet.
+export async function settRabattkode(dropp: string, kode: string | null): Promise<{ brett: Brett } | { feil: string }> {
+  const id = HANDLE.test(dropp) ? (await cookies()).get(kake(dropp))?.value : undefined
+  if (!id || (kode !== null && (typeof kode !== "string" || kode.length > 40))) {
+    return { feil: (await getTranslations("dropp"))("server.ugyldig") }
+  }
+  try {
+    const brett = (
+      await sdk.client.fetch<{ brett: Brett }>(`/store/brett/${encodeURIComponent(id)}/rabattkode`, {
+        method: kode === null ? "DELETE" : "POST",
+        // Medusa teller forsøk per avsender, så kundens adresse sendes med (klient-ip.ts).
+        headers: { ...(await klientIpHode()), "x-medusa-locale": MEDUSA_LOCALE[(await getLocale()) as Sprak] },
+        ...(kode === null ? {} : { body: { kode } }),
+        cache: "no-store",
+      })
+    ).brett
+    return { brett }
+  } catch (feil) {
+    if (feil instanceof FetchError && feil.status && feil.status < 500) {
+      return { feil: feil.message }
+    }
+    throw feil
+  }
+}
+
 export type Pamelding = { epost: string; hvem: "jobb" | "hobby"; onske?: string; felle?: string }
 
 // Nyhetsbrevet på forsiden. Andre trinn sender adressen og valget på nytt sammen med ønsket, så tjeneren trenger ingen økt.

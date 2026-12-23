@@ -28,5 +28,10 @@ Samme ord overalt. Norsk er fasit. Svensk, dansk og engelsk er oversatt av KI og
 | medbonde, medbønder | medodlare | medavler, medavlere | co-grower | En bonde som selger plugger i en annens dropp (/admin/dropp/<dropp>/fordeling) |
 | hovedbonde | huvudodlare | hovedavler | lead grower | Bonden som eier droppet og får pengene |
 | fordeling (av salget) | fördelning | fordeling | split | Salget av en sort delt etter pluggene hver bonde har |
+| bestillingsfrist | beställningsfrist | bestillingsfrist | order deadline | Fram til den kan kunden avbestille gratis. Der droppet har sluttsalg, er det ikke siste dag å bestille |
+| lukker for pakking | stänger för packning | lukker for pakning | closes for packing | Siste dag det går an å bestille (`stenger_at`). Tomt: droppet stenger på bestillingsfristen |
+| sluttsalg | slutförsäljning | slutsalg | final sale | Mellom bestillingsfristen og «Lukker for pakking». Det som er igjen selges, og bestillingen er bindende |
+| rabattkode | rabattkod | rabatkode | discount code | Bondens kode i sluttsalget. Kommer i tillegg til mengderabatten |
+| mengderabatt | mängdrabatt | mængderabat | volume discount | Rabattrinnene: prosent fra et antall plugger |
 
 Tone: kort og vennlig, som på norsk. Du-form på svensk og dansk. Ikke oversett navn på bønder, sorter (`'Black Knight'`), latinske navn eller stedsnavn.

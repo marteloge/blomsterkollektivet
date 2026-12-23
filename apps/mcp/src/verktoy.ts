@@ -351,7 +351,7 @@ export async function registrerVerktoy(server: McpServer, auth: AuthInfo) {
       {
         title: "List droppene og søknadene",
         description:
-          "Droppene hennes (status, når de åpner, fristen og når de sendes) og søknadene om dropp med sortene i dem, nyeste først. Eksempel: «Hvilke sorter hadde jeg i fjor?»",
+          "Droppene hennes (status, når de åpner, bestillingsfristen, når de lukker for pakking, om de er i sluttsalget og når de sendes) og søknadene om dropp med sortene i dem, nyeste først. Mellom bestillingsfristen og «Lukker for pakking» selges det som er igjen, og bestillingene er bindende. Eksempel: «Hvilke sorter hadde jeg i fjor?»",
         annotations: { readOnlyHint: true, openWorldHint: false },
       },
       async () => {

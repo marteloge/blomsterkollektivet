@@ -13,7 +13,8 @@ export type Betalingsmate = {
   // Om den kan brukes her. Leses på serveren, så det kunden ser og det som skjer, er det samme.
   tilgjengelig: () => boolean
   // Når betalingsøkten er laget i Medusa: fullfør bestillingen med en gang, eller send kunden til leverandøren.
-  etterOkt: (okt: HttpTypes.StorePaymentSession) => { type: "fullfor" } | { type: "videre"; url: string }
+  // Kortet har ikke dette: økten lages av backend når kunden trykker, og kortfeltet tar resten (kort.ts).
+  etterOkt?: (okt: HttpTypes.StorePaymentSession) => { type: "fullfor" } | { type: "videre"; url: string }
 }
 
 // Det kassen får vite om betalingsmåten. Funksjonene blir på serveren.

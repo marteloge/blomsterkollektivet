@@ -9,12 +9,15 @@ import Bunn from "@modules/bk/felles/bunn"
 import { kr } from "@modules/bk/felles/format"
 import Hode from "@modules/bk/felles/hode"
 import { Metadata } from "next"
-import { getTranslations } from "next-intl/server"
+import { getFormatter, getLocale, getTranslations } from "next-intl/server"
 import Link from "next/link"
 import { notFound, permanentRedirect, redirect } from "next/navigation"
 import "styles/kasse.css"
 
-type Props = { params: Promise<{ handle: string; dropp: string }>; searchParams: Promise<{ endre?: string }> }
+type Props = {
+  params: Promise<{ handle: string; dropp: string }>
+  searchParams: Promise<{ endre?: string; betaling?: string }>
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const dropp = await hentDropp((await params).dropp)
@@ -22,15 +25,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: dropp ? t("tittel", { dropp: dropp.navn }) : undefined, robots: { index: false, follow: false } }
 }
 
-// KASSEN for brettet kunden har i droppet. Skissen er design/blaatrykk/kasse.html, se docs/kasse.md.
-// Trinn 1 er navn og adresse. Når de er lagret og frakten er lagt på, viser trinn 3 summen slik Medusa har regnet den,
-// og betalingen. ?endre åpner trinn 1 igjen. Uten brett sendes kunden tilbake til droppet.
+// Frakten har ikke noe valg, så den står som én linje i trinn 1, under adressen.
+function Fraktlinje({ navn, under, belop }: { navn: string; under: string; belop: string }) {
+  return (
+    <div className="kasse-fraktlinje">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
+        <path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z" />
+        <path d="m3 7.5 9 4.5 9-4.5M12 12v9" />
+      </svg>
+      <span>
+        <b>{navn}</b>
+        {under}
+      </span>
+      <span className="belop">{belop}</span>
+    </div>
+  )
+}
+
+// KASSEN for brettet kunden har i droppet. Skissen er design/blaatrykk/kasse-kort.html, se docs/kassedesign.md.
+// To trinn: «Sendes til» (navn, adresse og frakten som én linje) og «Betaling». Når adressen er lagret og frakten er
+// lagt på, viser betalingen summen slik Medusa har regnet den. ?endre åpner trinn 1 igjen. Uten brett sendes kunden
+// tilbake til droppet. ?betaling=avbrutt|stoppet: kunden kom tilbake fra banken (kasse/betalt/route.ts).
 // Er brettet et tillegg til en bestilling kunden alt har i droppet, er adressen bestillingens, og det er ingen ny
 // frakt (apps/backend/src/lib/tillegg.ts). Den innloggede kunden med en åpen bestilling sendes innom
 // /bestilling/<id>/legg-til, som gjør brettet til et tillegg og kommer tilbake hit.
 export default async function Side({ params, searchParams }: Props) {
   const { handle: bondeHandle, dropp: handle } = await params
-  const { endre } = await searchParams
+  const { endre, betaling: retur } = await searchParams
   const [dropp, kasse] = await Promise.all([hentDropp(handle), hentKasse(handle)])
   if (!dropp?.bonde) {
     notFound()
@@ -45,15 +66,29 @@ export default async function Side({ params, searchParams }: Props) {
   if (kasse.apen_bestilling) {
     redirect(`/bestilling/${kasse.apen_bestilling.id}/legg-til?til=kasse`)
   }
-  const [mate, kunde, t] = await Promise.all([
+  const [mate, kunde, t, format, sprak] = await Promise.all([
     kasse.klar ? hentBetalingsmate(kasse.region_id) : null,
     kasse.kunde.innlogget && !kasse.kunde.adresse ? hentKunde() : null,
     getTranslations("kasse"),
+    getFormatter(),
+    getLocale(),
   ])
   const merke = kasse.selger?.merke ?? ""
   const tillegg = kasse.tillegg
   const skjema = !tillegg && (!kasse.klar || endre !== undefined)
   const a = kasse.kunde.adresse
+  const dato = (tid: string, ukedag = false) =>
+    format.dateTime(new Date(tid), {
+      ...(ukedag ? { weekday: "long" as const } : {}),
+      day: "numeric",
+      month: "long",
+      timeZone: "Europe/Oslo",
+    })
+  // Fristen for gratis avbestilling står i ingressen og under knappen. I sluttsalget er bestillingen bindende.
+  const sluttsalg = kasse.dropp.fase === "sluttsalg"
+  const frist = kasse.dropp.frist_at && !sluttsalg ? dato(kasse.dropp.frist_at) : null
+  const under = sluttsalg ? t("betaling.underSlutt") : frist ? t("betaling.underFrist", { frist }) : null
+  const test = !!(mate?.test || kasse.kort?.test)
 
   return (
     <div className="kasse-side">
@@ -70,8 +105,19 @@ export default async function Side({ params, searchParams }: Props) {
           <p className="kasse-ingress">
             {tillegg
               ? t.rich("tillegg.ingress", { merke, nummer: tillegg.nummer, sendes: kasse.dropp.sendes, b: (del) => <b>{del}</b> })
-              : t.rich("ingress", { merke, sendes: kasse.dropp.sendes, b: (del) => <b>{del}</b> })}
+              : frist
+                ? t.rich("ingressFrist", { merke, sendes: kasse.dropp.sendes, frist, b: (del) => <b>{del}</b> })
+                : t.rich("ingress", { merke, sendes: kasse.dropp.sendes, b: (del) => <b>{del}</b> })}
           </p>
+          {sluttsalg && kasse.dropp.kan_bestilles && (
+            <div className="kasse-sluttsalg" role="note">
+              <b>
+                <span className="kasse-sluttmerke">{t("sluttsalg.merke")}</span> {t("sluttsalg.tittel", { dropp: kasse.dropp.navn })}
+              </b>
+              {kasse.dropp.frist_at && t("sluttsalg.tekst", { frist: dato(kasse.dropp.frist_at) })}
+              {kasse.dropp.stenger_at && ` ${t("sluttsalg.stenger", { stenger: dato(kasse.dropp.stenger_at, true) })}`}
+            </div>
+          )}
           {!kasse.dropp.kan_bestilles && (
             <p className="kasse-stengt" role="note">
               {t("stengt")}
@@ -118,6 +164,11 @@ export default async function Side({ params, searchParams }: Props) {
                   <span>{[kasse.kunde.epost, a.telefon].filter(Boolean).join(" · ")}</span>
                 </p>
               )}
+              <Fraktlinje
+                navn={tillegg ? t("tillegg.frakt", { nummer: tillegg.nummer }) : t("frakt.navn", { merke })}
+                under={tillegg ? t("tillegg.fraktUnder", { sendes: kasse.dropp.sendes }) : t("frakt.under", { sendes: kasse.dropp.sendes })}
+                belop={kr(kasse.dropp.frakt)}
+              />
               {/* Uten konto kommer bestillingen fra det nettleseren husker, og på en delt maskin kan den være en annens. */}
               {tillegg && !kasse.kunde.innlogget && (
                 <form method="post" action={`/dropp/${handle}/ny-bestilling`} className="kasse-varsel">
@@ -128,44 +179,32 @@ export default async function Side({ params, searchParams }: Props) {
             </section>
           )}
 
-          <section className="kasse-trinn" aria-labelledby="trinn2">
+          <section className="kasse-trinn" aria-labelledby="trinn2" id="betaling">
             <div className="kasse-trinnhode">
               <span className="kasse-nr">2</span>
-              <h2 id="trinn2">{t("frakt.tittel")}</h2>
-            </div>
-            <div className="kasse-valg">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
-                <path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z" />
-                <path d="m3 7.5 9 4.5 9-4.5M12 12v9" />
-              </svg>
-              <span>
-                <b>{tillegg ? t("tillegg.frakt", { nummer: tillegg.nummer }) : t("frakt.navn", { merke })}</b>
-                {tillegg ? t("tillegg.fraktUnder", { sendes: kasse.dropp.sendes }) : t("frakt.under", { sendes: kasse.dropp.sendes })}
-              </span>
-              <span className="belop">{kr(kasse.dropp.frakt)}</span>
-            </div>
-          </section>
-
-          <section className="kasse-trinn" aria-labelledby="trinn3">
-            <div className="kasse-trinnhode">
-              <span className="kasse-nr">3</span>
-              <h2 id="trinn3">{t("betaling.tittel")}</h2>
+              <h2 id="trinn2">{t("betaling.tittel")}</h2>
             </div>
             {skjema ? (
               <p className="kasse-under">{t("betaling.forst")}</p>
             ) : (
               <Betaling
                 dropp={handle}
+                kassesti={kasseadresse(bondeHandle, handle)}
+                droppsti={droppadresse(bondeHandle, handle)}
+                kasse={kasse}
                 mate={mate}
-                total={kasse.sum.total}
-                kanBestilles={kasse.dropp.kan_bestilles}
+                sprak={sprak}
+                under={under}
+                retur={retur === "avbrutt" || retur === "stoppet" ? retur : null}
                 vilkar={
                   <Vilkar
                     merke={merke}
                     sendes={kasse.dropp.sendes}
                     frakt={kasse.sum.frakt}
-                    test={!!mate?.test}
+                    test={test}
+                    mva={!!kasse.selger?.mva_registrert}
                     tillegg={tillegg?.nummer}
+                    avbestilling={{ fase: kasse.dropp.fase, frist_at: kasse.dropp.frist_at }}
                   />
                 }
               />

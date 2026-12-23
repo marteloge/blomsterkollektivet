@@ -41,6 +41,9 @@ export default function Kvittering(props: {
     ? [k.selger.adresse, [k.selger.postnummer, k.selger.poststed].filter(Boolean).join(" ")].filter(Boolean).join(", ")
     : ""
   const b = (del: React.ReactNode) => <b>{del}</b>
+  const kort = k.betaling?.mate === "kort" ? k.betaling : null
+  // Mengderabatten og rabattkodene står hver for seg. sum.rabatt er alle til sammen.
+  const mengderabatt = Math.round((k.sum.rabatt - k.rabattkoder.reduce((s, r) => s + r.belop, 0)) * 100) / 100
   const kortDato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long", timeZone: "Europe/Oslo" })
 
   return (
@@ -62,12 +65,24 @@ export default function Kvittering(props: {
         )}
         <h1 id="takk">{k.adresse?.fornavn ? t("kvittering.takk", { navn: k.adresse.fornavn }) : t("kvittering.takkUtenNavn")}</h1>
         <p>
-          {k.epost ? t("kvittering.mottatt", { merke, epost: k.epost }) : t("kvittering.mottattUtenEpost", { merke })}
+          {!k.epost
+            ? t("kvittering.mottattUtenEpost", { merke })
+            : kort && !k.test
+              ? t("kvittering.mottattKort", { merke, epost: k.epost })
+              : t("kvittering.mottatt", { merke, epost: k.epost })}
         </p>
         <p className="kasse-nummer">
           <span>{t.rich("kvittering.nummer", { nummer: k.nummer, b })}</span>
           <span>{t.rich("kvittering.lagtInn", { dato, b })}</span>
-          {k.test && <span>{t.rich("kvittering.betaltMed", { b })}</span>}
+          {kort ? (
+            <span>
+              {kort.merke && kort.siste4
+                ? t.rich("kvittering.betaltMedKort", { kort: kort.merke, siste: kort.siste4, b })
+                : t.rich("kvittering.betaltMedKortUten", { b })}
+            </span>
+          ) : (
+            k.test && <span>{t.rich("kvittering.betaltMed", { b })}</span>
+          )}
         </p>
         {k.test && <span className="kasse-test">{t("kvittering.test")}</span>}
       </section>
@@ -117,12 +132,20 @@ export default function Kvittering(props: {
                 <dt>{stor(td("antall.plugger", { antall: k.plugger }))}</dt>
                 <dd>{kr(k.sum.varer)}</dd>
               </div>
-              {k.sum.rabatt > 0 && (
+              {mengderabatt > 0 && (
                 <div className="spart">
-                  <dt>{t("brett.rabatt")}</dt>
-                  <dd>−{kr(k.sum.rabatt)}</dd>
+                  <dt>{k.rabattkoder.length ? t("kvittering.mengderabatt") : t("brett.rabatt")}</dt>
+                  <dd>−{kr(mengderabatt)}</dd>
                 </div>
               )}
+              {k.rabattkoder.map((r) => (
+                <div className="spart" key={r.kode}>
+                  <dt>
+                    <em className="pst">−{r.prosent} %</em> {t("kvittering.rabattkode", { kode: r.kode })}
+                  </dt>
+                  <dd>−{kr(r.belop)}</dd>
+                </div>
+              ))}
               <div>
                 <dt>{t("brett.frakt")}</dt>
                 <dd>{kr(k.sum.frakt)}</dd>
@@ -134,14 +157,23 @@ export default function Kvittering(props: {
                 <dd>{kr(k.sum.total)}</dd>
               </div>
             </dl>
-            <p className="kasse-smaa">{t("brett.mva", { belop: kr(k.sum.mva) })}</p>
+            {k.selger?.mva_registrert && <p className="kasse-smaa">{t("brett.mva", { belop: kr(k.sum.mva) })}</p>}
             {k.tillegg.length > 0 && (
-              <p className="kasse-smaa">
-                {t("tillegg.senere")}{" "}
-                {k.tillegg
-                  .map((tillegg) => t("tillegg.linje", { dato: kortDato(tillegg.lagt_inn), plugger: tillegg.plugger, belop: kr(tillegg.total) }))
-                  .join(" · ")}
-              </p>
+              <div className="kasse-smaa">
+                {t("tillegg.senere")}
+                {/* Hvert tillegg med kortet det ble betalt med. Det kan være et annet enn bestillingens. */}
+                <ul className="kasse-tillegg">
+                  {k.tillegg.map((tillegg) => (
+                    <li key={tillegg.nummer}>
+                      {t("tillegg.linje", { dato: kortDato(tillegg.lagt_inn), plugger: tillegg.plugger, belop: kr(tillegg.total) })}
+                      {tillegg.betaling?.mate === "kort" &&
+                        tillegg.betaling.merke &&
+                        tillegg.betaling.siste4 &&
+                        `, ${t("tillegg.kort", { kort: tillegg.betaling.merke, siste: tillegg.betaling.siste4 })}`}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </section>
           {k.adresse && (
@@ -167,7 +199,18 @@ export default function Kvittering(props: {
               selger={{ ...k.selger, ...k.bonde, adresse: adresse || null }}
             />
           )}
-          <Vilkar merke={merke} sendes={k.dropp.sendes} frakt={k.sum.frakt} test={k.test} kvittering={{ tid: godtatt }} />
+          {kort && <p className="kasse-smaa">{t("kvittering.stripe", { merke })}</p>}
+          <Vilkar
+            merke={merke}
+            sendes={k.dropp.sendes}
+            frakt={k.sum.frakt}
+            test={k.test}
+            mva={!!k.selger?.mva_registrert}
+            kvittering={{ tid: godtatt }}
+            // Fasen og fristen da hun betalte, lagret på ordren: etter fristen var det sluttsalg, og bestillingen er
+            // bindende.
+            avbestilling={{ fase: k.fase, frist_at: k.frist_at }}
+          />
         </div>
       </div>
 

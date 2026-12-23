@@ -26,6 +26,8 @@ export default async function GjorNa({ gjor, mangel }: { gjor: Bondeoversikt["gj
     punkter.push({ href: "/admin/dropp", tekst: t("soknader", { antall: gjor.soknader_a_rette }) })
   }
   if (mangel) punkter.push({ href: "/admin/profil", tekst: t("profil", { deler: mangel }) })
+  // Utbetaling: butikken tar kort, og kontoen hennes hos Stripe kan ikke ta imot betaling ennå.
+  if (gjor.koble_stripe) punkter.push({ href: "/admin/utbetaling", tekst: t("stripe") })
 
   return (
     <section className="ov-del" aria-labelledby="ov-gjor">

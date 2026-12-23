@@ -106,16 +106,19 @@ export function Tilbudlapper({ bonde, valgte }: { bonde: Kartbonde; valgte: Tilb
 // Droppene er per land (docs/norden.md). En svensk bondes dropp sendes bare i Sverige, og det står på kortet.
 export function Droppmerke({ bonde }: { bonde: Kartbonde }) {
   const t = useTranslations("bonde.kart")
+  const ts = useTranslations("dropp.sluttsalg")
   const format = useFormatter()
   if (!bonde.dropp) {
     return null
   }
-  const tekst = bonde.dropp.frist
-    ? t("kort.dropp", {
-        navn: bonde.dropp.navn,
-        frist: format.dateTime(new Date(bonde.dropp.frist), { day: "numeric", month: "long" }),
-      })
-    : t("kort.droppUtenFrist", { navn: bonde.dropp.navn })
+  const dag = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long" })
+  // I sluttsalget står dagen droppet lukker for pakking, ikke bestillingsfristen som er passert.
+  const tekst =
+    bonde.dropp.fase === "sluttsalg" && bonde.dropp.stenger
+      ? ts("kart", { navn: bonde.dropp.navn, dato: dag(bonde.dropp.stenger) })
+      : bonde.dropp.frist
+        ? t("kort.dropp", { navn: bonde.dropp.navn, frist: dag(bonde.dropp.frist) })
+        : t("kort.droppUtenFrist", { navn: bonde.dropp.navn })
   const bareI = bonde.land !== "NO" && erLand(bonde.land) ? ` · ${t("kort.bareI", { land: t(`land.${bonde.land}`) })}` : ""
   return (
     <p className="droppmerke">

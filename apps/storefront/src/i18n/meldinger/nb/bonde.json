@@ -178,6 +178,8 @@
       "annet": "Hendelse"
     },
     "frist": "Siste dag å bestille {navn}",
+    "bestillingsfrist": "Bestillingsfrist for {navn}",
+    "sluttsalg": "Siste dag i sluttsalget for {navn}",
     "tilKl": "Til kl. {tid}",
     "tilMidnatt": "Til midnatt",
     "apner": "{navn} åpner",
@@ -196,6 +198,7 @@
     "apent": "Åpent for bestilling",
     "gaTil": "Gå til droppet",
     "igjen": "{dager, plural, =0 {Siste dag å bestille} one {# dag igjen å bestille} other {# dager igjen å bestille}}",
+    "sluttsalgTil": "Sluttsalg til {dato}",
     "bestillInnen": "Bestill innen",
     "sendes": "Sendes",
     "kommer": "Kommer",
@@ -288,7 +291,8 @@
     "sendes": {
       "sp": "Når kommer pluggene fra {navn}?",
       "svar": "De sendes {sendes}.",
-      "svarFrist": "De sendes {sendes}. Du kan bestille til og med {frist}."
+      "svarFrist": "De sendes {sendes}. Du kan bestille til og med {frist}.",
+      "svarSluttsalg": "De sendes {sendes}. Bestillingsfristen er ute, men det som er igjen, selges til og med {stenger}."
     },
     "besok": {
       "sp": "Når kan jeg komme på besøk?",

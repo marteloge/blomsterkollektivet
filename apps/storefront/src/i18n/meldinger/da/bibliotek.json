@@ -160,6 +160,7 @@
     "droppFra": "{dropp} fra {bonde}",
     "status": {
       "apentFrist": "Droppet er åbent nu, og sidste frist for at bestille er {dato}.",
+      "sluttsalg": "Bestillingsfristen er udløbet, men det, der er tilbage, sælges til og med {dato}.",
       "apent": "Droppet er åbent nu.",
       "apner": "Droppet åbner {dato}.",
       "ikkeApnet": "Droppet er ikke åbnet endnu."

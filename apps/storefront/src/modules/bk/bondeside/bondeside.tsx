@@ -307,7 +307,15 @@ export default async function Bondesiden({ bonde }: { bonde: BondesideOffentlig 
               apentDropp && viste.has("dropp")
                 ? {
                     tittel: t("dropp.stripe", { navn: apentDropp.navn }),
-                    tekst: apentDropp.frist_at ? t("dropp.igjen", { dager: dagerTil(apentDropp.frist_at) }) : null,
+                    // I sluttsalget gjelder dagen droppet lukker for pakking, ikke bestillingsfristen.
+                    tekst:
+                      apentDropp.fase === "sluttsalg" && apentDropp.stenger_at
+                        ? t("dropp.sluttsalgTil", {
+                            dato: format.dateTime(new Date(apentDropp.stenger_at), { day: "numeric", month: "long" }),
+                          })
+                        : apentDropp.frist_at
+                          ? t("dropp.igjen", { dager: dagerTil(apentDropp.frist_at) })
+                          : null,
                     // Er bonden medbonde, ligger droppet under hovedbonden.
                     href: droppadresse(apentDropp.bonde?.handle ?? bonde.handle, apentDropp.handle),
                   }
