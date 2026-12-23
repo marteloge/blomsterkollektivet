@@ -589,7 +589,6 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Blomstermarked er tegnet, ikke bygget** (fra Marte i natt, etter Instagram-kontoen til Fjola): marked med flere bønder, arrangør, søknad og invitasjon, QR-betaling på standen og runden man planlegger. Se [blomstermarked.md](blomstermarked.md) og `design/runde13/blomstermarked/`.
 
 ### 2026-12-23
-
 - **Marte:** «"Angrerett" - kan en angre en forhåndsbestilling? hva om en handler spesifikt for det folk bestiller?» Og: «2. riktig. må fikse det» (foretaket for Blomsterkollektivet), «3. ja, stemmer det» (bare næringsdrivende bønder i kassen), «4. se hvordan syverud gård, garden living og andre skriver. De tar også forhåndsbestilling på noen varer som barrot og georginer feks.»
   - Lest salgsbetingelsene til Syverud Gaard, Garden Living og Spanne Plantesalg, angrerettloven § 22 på Lovdata og et høringsnotat fra Barne- og familiedepartementet. Svaret står i [vilkar.md](vilkar.md#angrerett-og-forhåndsbestilling-slik-gjør-andre-2026-12-23).
   - **Svar:** angreretten gjelder i utgangspunktet også før varen er sendt, og at bonden handler inn til kunden tar den ikke bort (bare varer laget etter kundens spesifikasjoner, § 22 e). Innkjøpet er grunnen til at forskudd er lov. Pluggene er unntatt fordi de er levende planter (§ 22 b), og alle tre butikkene skriver det samme om planter, løk og knoller.
@@ -625,3 +624,19 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **MCP på bk-1:** lagt ut av McpDrift (#13) på `https://api.blomsterkollektivet.no/mcp`. Krever en bonde med Premium.
   - **Blomster i Byen** finnes ikke i Enhetsregisteret. Kassen krever organisasjonsnummer for selgeren.
 - **Helsesjekk på butikken** i `deploy/compose.yml`: forsiden må svare 200. Kl. 11.45 var butikken nede i 35 sekunder (502) fordi bildet ikke fikk lese `public/landing`, mens compose meldte «Healthy» fordi `butikk` ikke hadde helsesjekk. Nå stopper `legg-ut.sh` på det. Lagt på bk-1 med `docker compose up -d --wait butikk`, og butikken er «healthy». Rettighetene i bildet rettes i en egen PR fra Betaling-worktreen.
+
+### 2026-12-23, landingssiden: to bønder i ett dropp, og droppet før det åpner
+
+- Fra Marte, svar på listen etter natten:
+  1. Betalingen kobles til snart, så tekstene om bestilling og Vipps blir stående.
+  2. Prisene (Pro 1 490 kr, Premium 3 490 kr i året) er greie å starte med.
+  3. Scoop selges av Blom i vase og Blomster i Byen sammen, «så dropp må kunne vise 2 bønder».
+  4. Skissens side for droppet før det åpner kan bygges, «så kan vi evt. bare skjule det senere».
+  5. «Har vi implementert betaling?» Svar: kassen er bygget og prøvd med testbetalingen. Stripe er valgt, men ikke koblet til, se [forste-dropp-betaling.md](forste-dropp-betaling.md), «Ikke gjort».
+  6. Oversettelsene er greie til noen har lest dem.
+  7. Blomstermarked blir liggende som skisse.
+- **Bygget** (Landingssiden-løpet), alt beskrevet i [landingsside.md](landingsside.md):
+  - **To bønder i ett dropp:** medbøndene fra betalingsløpet vises for kunden på kortene, droppsiden, medbondens side, «Hvem dyrker favoritten din?» og i listen over bønder. `GET /store/dropp` og `/store/dropp/:handle` har fått `medbonder`.
+  - **Droppet før det åpner:** planflaten fra skissen, med fliser, «Brettet ditt» uten grense og e-posten man får. Ett trykk er én enhet (tre plugger i Scoop), ikke én plugg.
+  - **Gjennomgått av en annen agent:** fem funn, alle rettet. Tabellen står under «Sjekket 2026-12-23».
+- **Underveis:** Docker Desktop hang seg på Martes maskin og tok med seg de lokale databasene. Startet på nytt, ingenting tapt.
