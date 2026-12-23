@@ -639,4 +639,8 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **To bønder i ett dropp:** medbøndene fra betalingsløpet vises for kunden på kortene, droppsiden, medbondens side, «Hvem dyrker favoritten din?» og i listen over bønder. `GET /store/dropp` og `/store/dropp/:handle` har fått `medbonder`.
   - **Droppet før det åpner:** planflaten fra skissen, med fliser, «Brettet ditt» uten grense og e-posten man får. Ett trykk er én enhet (tre plugger i Scoop), ikke én plugg.
   - **Gjennomgått av en annen agent:** fem funn, alle rettet. Tabellen står under «Sjekket 2026-12-23».
+- **Lagt ut 2026-12-23** fra `main` ved `4cca8b0` (PR #18), etter en kopi av databasen (`/opt/bk/backup/for-to-bonder-2026-12-23.sql.gz`). De forrige bildene er merket `for-to-bonder` på tjeneren.
+  - **Sett på domenet:** `/`, `/for-bonder`, `/priser`, `/dropp`, `/bonde`, `/blomst` og `/vilkar` gir 200. Ingen feil i konsollen på 1440 og 390. `GET /store/dropp` svarer `{"dropp":[]}`.
+  - **Ikke sett på domenet:** planflaten og to bønder, for `bk-1` har ingen bønder og ingen dropp. De er bevist lokalt.
+  - Mens Medusa startet på nytt, feilet helsesjekken av forsiden tre ganger på rad (kl. 10.55.48 til 10.56.08 UTC i loggen til butikken). Det er kjent: `/` og `/dropp` tåler ikke at `/store/dropp` er nede.
 - **Underveis:** Docker Desktop hang seg på Martes maskin og tok med seg de lokale databasene. Startet på nytt, ingenting tapt.
