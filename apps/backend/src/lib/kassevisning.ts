@@ -112,7 +112,7 @@ export async function lesKasse(container: MedusaContainer, cart_id: string, kund
       innlogget: !!kurv.customer?.has_account,
       adresse,
       melding: typeof kurv.metadata?.melding === "string" ? kurv.metadata.melding : null,
-      uten_varsel: kurv.metadata?.droppvarsel === false,
+      varsel: kurv.metadata?.droppvarsel === true,
     },
     // Adressen og frakten er lagt inn, så summen under er den som skal betales. Et tillegg har adressen fra
     // bestillingen, og fraktmåten til 0 kr legges på rett før betalingen (POST /store/brett/:id/tillegg).
@@ -184,8 +184,8 @@ export async function lesOrdre(container: MedusaContainer, order_id: string) {
     // Droppet er åpent og bestillingen er ikke pakket: kunden kan legge til flere plugger uten ny frakt.
     kan_legge_til: false,
     dropp_apent: kanBestilles({ status: dropp.status ?? "", frist_at: dropp.frist_at ?? null }),
-    // Kunden har sagt nei til e-post om at det er kommet mer i droppet, og om at det snart stenger.
-    uten_droppvarsel: metadata.droppvarsel === false,
+    // Kunden har sagt ja til e-post om at det er kommet mer i droppet, og om at det snart stenger.
+    droppvarsel: metadata.droppvarsel === true,
     sprak: typeof metadata.sprak === "string" ? metadata.sprak : "nb",
     nokkel: typeof metadata.kvittering_nokkel === "string" ? metadata.kvittering_nokkel : null,
     vilkar: {
@@ -274,7 +274,7 @@ export const tilKvittering = (o: Ordre) => ({
   sum: o.sum,
   tillegg: o.tillegg.map((t) => ({ nummer: t.nummer, lagt_inn: t.lagt_inn, plugger: t.plugger, total: t.total })),
   kan_legge_til: o.kan_legge_til,
-  uten_droppvarsel: o.uten_droppvarsel,
+  droppvarsel: o.droppvarsel,
   adresse: o.adresse,
   dropp: o.dropp,
   selger: o.selger,

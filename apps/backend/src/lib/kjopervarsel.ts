@@ -4,7 +4,7 @@ import { lesBestilling, type Ordre } from "./kassevisning"
 import { lesDroppordre } from "./ordre"
 
 // De som kan få e-post om at de kan legge til på bestillingen sin i droppet (src/workflows/ordre/kjopervarsel.ts):
-// bestillingen er betalt og ikke pakket, droppet er åpent, og kunden har ikke sagt nei. Én per e-postadresse.
+// bestillingen er betalt og ikke pakket, droppet er åpent, og kunden har sagt ja. Én per e-postadresse.
 export async function lesKjopereSomKanLeggeTil(container: MedusaContainer, dropp_id: string): Promise<Ordre[]> {
   const { data: droppene } = await container.resolve(ContainerRegistrationKeys.QUERY).graph({
     entity: "dropp",
@@ -21,7 +21,7 @@ export async function lesKjopereSomKanLeggeTil(container: MedusaContainer, dropp
   for (const o of ordre.filter((o) => o.status === "betalt")) {
     const full = await lesBestilling(container, o.id)
     const epost = full?.epost?.trim().toLowerCase()
-    if (full && epost && full.kan_legge_til && !full.uten_droppvarsel && !sett.has(epost)) {
+    if (full && epost && full.kan_legge_til && full.droppvarsel && !sett.has(epost)) {
       sett.add(epost)
       ut.push(full)
     }

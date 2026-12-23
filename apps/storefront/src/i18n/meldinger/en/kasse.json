@@ -17,7 +17,7 @@
   },
   "varsel": {
     "pa": "You'll get an email if more is added to the drop, and before it closes.",
-    "av": "You won't get emails about this drop.",
+    "av": "You won't get emails about this drop. Want to hear if more is added, and before it closes?",
     "slaAv": "Turn off",
     "slaPa": "Turn on"
   },
@@ -43,8 +43,8 @@
     "telefonHjelp": "Optional. The grower and the carrier may use it about the parcel.",
     "melding": "Message to the grower",
     "meldingHjelp": "Optional. The grower sees it on the order and the packing list.",
-    "varsel": "You'll get an email if the grower adds more to the drop, and before it closes. You can then add to your order with no extra shipping.",
-    "utenVarsel": "No thanks, I don't want emails about this drop.",
+    "varsel": "Would you like an email if the grower adds more to this drop, and before it closes? You can then add to your order with no extra shipping.",
+    "jaVarsel": "Yes please, email me about this drop.",
     "land": "Country",
     "norge": "Norway",
     "landHjelp": "The drop only ships within Norway.",

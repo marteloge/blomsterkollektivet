@@ -98,7 +98,7 @@ export async function lagreLevering(dropp: string, skjema: FormData): Promise<Ka
         poststed: tekst(skjema, "poststed"),
         telefon: tekst(skjema, "telefon") || undefined,
         melding: tekst(skjema, "melding") || undefined,
-        uten_varsel: skjema.get("uten_varsel") === "on",
+        varsel: skjema.get("varsel") === "on",
       },
       cache: "no-store",
     })

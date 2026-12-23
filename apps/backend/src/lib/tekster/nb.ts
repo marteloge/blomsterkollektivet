@@ -531,7 +531,7 @@ export const nb = {
   "epost.ordre.stenger.emne": "{dropp} stenger {dato}",
   "epost.ordre.stenger.tekst": "Du har bestilling nr. {nummer} hos {merke}. Vil du ha flere plugger, kan du legge dem til fram til droppet stenger {dato}. Alt sendes i samme pakke, uten ny frakt.",
   "epost.ordre.stenger.ellers": "Vil du ikke ha mer, trenger du ikke gjøre noe. Bestillingen står som den er.",
-  "epost.ordre.varsel.hvorfor": "Du får denne e-posten fordi du har bestilt i {dropp}.",
+  "epost.ordre.varsel.hvorfor": "Du får denne e-posten fordi du har sagt ja til e-post om {dropp}.",
   "epost.ordre.varsel.av": "Slå av e-post om droppet",
   "epost.ordre.leggTil": "Legg til flere plugger",
   "epost.ordre.leggTilTekst": "Vil du ha flere plugger? Du kan legge til på bestillingen fram til droppet stenger, uten ny frakt.",

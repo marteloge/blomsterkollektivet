@@ -17,7 +17,7 @@
   },
   "varsel": {
     "pa": "Du får mejl om det kommer mer i dropen, och innan den stänger.",
-    "av": "Du får inga mejl om dropen.",
+    "av": "Du får inga mejl om dropen. Vill du få besked om det kommer mer, och innan den stänger?",
     "slaAv": "Stäng av",
     "slaPa": "Slå på"
   },
@@ -43,8 +43,8 @@
     "telefonHjelp": "Valfritt. Odlaren och fraktbolaget kan använda det för paketet.",
     "melding": "Meddelande till odlaren",
     "meldingHjelp": "Valfritt. Odlaren ser det på beställningen och packlistan.",
-    "varsel": "Du får mejl om odlaren lägger till mer i dropen, och innan den stänger. Då kan du lägga till på beställningen utan ny frakt.",
-    "utenVarsel": "Nej tack, jag vill inte ha mejl om den här dropen.",
+    "varsel": "Vill du ha mejl om odlaren lägger till mer i den här dropen, och innan den stänger? Då kan du lägga till på beställningen utan ny frakt.",
+    "jaVarsel": "Ja tack, skicka mejl om den här dropen.",
     "land": "Land",
     "norge": "Norge",
     "landHjelp": "Dropen skickas bara inom Norge.",

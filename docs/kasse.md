@@ -196,9 +196,9 @@ To e-poster, begge om at kunden kan legge til uten ny frakt (`src/workflows/ordr
 | «Mer er lagt til i …» | Bonden legger til en sort i et åpent dropp, eller fyller på en som var utsolgt (`dropp.fylt_pa`) | Høyst én i døgnet per bestilling |
 | «… stenger søndag 28. februar» | Tre dager før fristen (`src/jobs/frist-kjopere.ts`, hvert kvarter) | Én gang per dropp |
 
-De går til den som har en betalt bestilling som ikke er pakket. Kunden sier nei med avkryssingen i kassen («Nei takk, jeg vil ikke ha e-post om dette droppet»), eller med «Slå av» på kvitteringen, som hver e-post lenker til. Valget står på bestillingen (`metadata.droppvarsel`) og gjelder bare dette droppet. Lenken i e-posten slår ikke av når den åpnes, for e-postprogrammer åpner lenker på forhånd.
+De går bare til den som har sagt ja, og som har en betalt bestilling som ikke er pakket. Kassen spør: «Vil du ha e-post hvis bonden legger til mer i dette droppet, og før det stenger?» Ruten «Ja takk, send meg e-post om dette droppet» står tom til kunden selv krysser av. På kvitteringen kan hun slå e-posten av eller på, og hver e-post lenker dit. Valget står på bestillingen (`metadata.droppvarsel`, `true` bare når hun har sagt ja) og gjelder bare dette droppet. Lenken i e-posten slår ikke av når den åpnes, for e-postprogrammer åpner lenker på forhånd.
 
-Dette er markedsføring etter unntaket for eksisterende kunder, og et avvik fra [folg-og-varsler.md](folg-og-varsler.md). Marte har ikke sagt ja til det ennå.
+Dette er samtykke på forhånd, slik [folg-og-varsler.md](folg-og-varsler.md) krever. Marte bestemte det 2026-12-23. Den første utgaven, fra natten før, sendte til alle som ikke krysset av for nei, etter unntaket for eksisterende kunder. Den rakk ikke å sende noe: det fantes ingen bestillinger.
 
 ## Ikke gjort
 

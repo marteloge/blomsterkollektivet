@@ -526,7 +526,7 @@ export const en: Tekster = {
   "epost.ordre.stenger.emne": "{dropp} closes {dato}",
   "epost.ordre.stenger.tekst": "You have order no. {nummer} with {merke}. If you'd like more plugs, you can add them until the drop closes on {dato}. Everything ships in one parcel, with no extra shipping.",
   "epost.ordre.stenger.ellers": "If you don't want more, there's nothing you need to do. Your order stays as it is.",
-  "epost.ordre.varsel.hvorfor": "You're getting this email because you ordered from {dropp}.",
+  "epost.ordre.varsel.hvorfor": "You're getting this email because you said yes to emails about {dropp}.",
   "epost.ordre.varsel.av": "Turn off emails about this drop",
   "epost.ordre.leggTil": "Add more plugs",
   "epost.ordre.leggTilTekst": "Want more plugs? You can add to your order until the drop closes, with no extra shipping.",

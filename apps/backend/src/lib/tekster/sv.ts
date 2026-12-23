@@ -525,7 +525,7 @@ export const sv: Tekster = {
   "epost.ordre.stenger.emne": "{dropp} stänger {dato}",
   "epost.ordre.stenger.tekst": "Du har beställning nr {nummer} hos {merke}. Vill du ha fler pluggar kan du lägga till dem fram till att dropen stänger {dato}. Allt skickas i samma paket, utan ny frakt.",
   "epost.ordre.stenger.ellers": "Vill du inte ha mer behöver du inte göra något. Beställningen ligger kvar som den är.",
-  "epost.ordre.varsel.hvorfor": "Du får det här mejlet eftersom du har beställt i {dropp}.",
+  "epost.ordre.varsel.hvorfor": "Du får det här mejlet eftersom du har sagt ja till mejl om {dropp}.",
   "epost.ordre.varsel.av": "Stäng av mejl om dropen",
   "epost.ordre.leggTil": "Lägg till fler pluggar",
   "epost.ordre.leggTilTekst": "Vill du ha fler pluggar? Du kan lägga till på beställningen fram till att dropen stänger, utan ny frakt.",

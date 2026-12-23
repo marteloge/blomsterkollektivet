@@ -50,7 +50,7 @@ export default async function Bestilling({ params }: Props) {
             k={k}
             dropp={dropp}
             leggTil={`/bestilling/${encodeURIComponent(id)}/legg-til`}
-            varsel={settDroppvarsel.bind(null, id, undefined, k.uten_droppvarsel)}
+            varsel={settDroppvarsel.bind(null, id, undefined, !k.droppvarsel)}
             status={
               <p className="ordre-status ordre-kunde">
                 <span className="ordre-lapp" data-status={k.status}>

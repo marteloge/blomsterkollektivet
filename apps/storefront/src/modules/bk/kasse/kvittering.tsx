@@ -167,8 +167,8 @@ export default function Kvittering(props: {
       {k.kan_legge_til && props.leggTil && <p className="kasse-ingress">{t("tillegg.leggTilTekst")}</p>}
       {k.kan_legge_til && props.varsel && (
         <form action={props.varsel} className="kasse-varsel" id="varsel">
-          <span>{k.uten_droppvarsel ? t("varsel.av") : t("varsel.pa")}</span>
-          <button>{k.uten_droppvarsel ? t("varsel.slaPa") : t("varsel.slaAv")}</button>
+          <span>{k.droppvarsel ? t("varsel.pa") : t("varsel.av")}</span>
+          <button>{k.droppvarsel ? t("varsel.slaAv") : t("varsel.slaPa")}</button>
         </form>
       )}
       <div className="kasse-videre">
