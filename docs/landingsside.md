@@ -381,6 +381,37 @@ Skal siden skjules igjen: i `droppside.tsx` avgjør `planlegges` om planflaten e
 
 Medbonden legges til av hovedbonden i `/admin/dropp/<dropp>/fordeling`. Kassen, kvitteringen og e-postene til kjøperne nevner bare hovedbonden, som er selgeren.
 
+#### Kontaktpunktene
+
+Marte 2026-12-23: «Gå over alle kontaktpunkter der en bonde nevnes med dropp og sjekk at begge er med om det er to bønder.» Regelen som er fulgt: der teksten sier **hvem droppet er fra**, står alle bøndene, hovedbonden først. Der teksten sier **hvem kunden handler av**, står hovedbonden alene, for hovedbonden er selgeren: den som får bestillingen, sender pakken, svarer på spørsmål og står med foretak og organisasjonsnummer. Medbøndene leses ett sted (`apps/backend/src/lib/medbonde.ts`), og merkene settes sammen ett sted i butikken (`merkene` i `modules/bk/felles/bondemerke.tsx`) og ett i e-postene (`merkene` i `lib/varsel.ts`).
+
+| Kontaktpunkt | Med to bønder |
+|---|---|
+| Droppkortene på `/` og `/dropp` | Begge portrettene, «Blom i vase og Blomster i Byen» |
+| Droppsiden: toppen, «Fra …» nederst, tittelen i fanen | Begge |
+| Delingsbildet til droppet | «Scoop», og begge merkene under |
+| Listen i `/dropp` for søkemotorer, og `llms.txt` | Begge |
+| Plantebiblioteket: «Dropp med …» på sorten og slekten, og svaret på «Hvor kan jeg kjøpe …?» | «Scoop fra Blom i vase og Blomster i Byen» |
+| «Hvem dyrker favoritten din?» på forsiden | Medbonden står på sortene medbonden har plugger av |
+| Medbondens side, og widgeten på medbondens egen nettside | Droppet står der, med «Sammen med Blom i vase» |
+| Listen over bønder (`/bonde`) | Åpent dropp teller for begge |
+| Planflaten: e-posten som vises, og siden som sletter et lagret brett | Begge |
+| E-post: «Scoop har åpnet, brettet ditt venter» | Begge øverst og i teksten. Avsenderen er hovedbonden |
+| E-post til følgere: droppet er åpent, og tre dager før fristen | Begge. Avsenderen er bonden mottakeren følger |
+| Kassen: «Scoop fra …» over brettet | Begge |
+| Kvitteringen og «Min side»: «Scoop fra …» over linjene | Begge |
+| E-post: kvitteringen, overskriften over linjene | Begge |
+| E-post: «Mer er lagt til i Scoop» | «Blom i vase og Blomster i Byen har lagt til mer» |
+| Kassen: «Du bestiller fra …», kortet «Selger», «Med posten fra …», «Du kjøper av …» | Bare hovedbonden, som er selgeren |
+| Kvitteringen: «Bestillingen er tatt imot av …», «Skriv til …», selgeropplysningene | Bare hovedbonden |
+| E-post: emnet «Kvittering: bestilling 11 fra …», «… har fått bestillingen din», «Pakken fra … er sendt», «… har endret når droppet sendes», «Du har bestilling hos …» | Bare hovedbonden |
+| E-post etter sending: «Kom pluggene fra … fint fram?», og omtalen | Bare hovedbonden. Omtalen gjelder selgeren |
+| Søkemotorene: selgeren i tilbudet på droppsiden, og brødsmulene | Bare hovedbonden. Droppet ligger under hovedbondens adresse |
+
+Ikke rørt: kalenderen og «Det skjer» på bondens side nevner droppet uten bonde. Bondens egne sider i admin, API-et og MCP er ikke gått gjennom. Varsel til bonden om en ny bestilling går bare til hovedbonden.
+
+Sett lokalt 2026-12-23, med Testgården og Blomster i Byen i samme dropp: alle radene over med begge bøndene er lest på siden eller i e-posten, bortsett fra påminnelsen før fristen, som ble flyttet til neste morgen. Kassen, kvitteringen og «Min side» med en ekte bestilling (nr. 11, testbetaling). Brett-e-posten gikk av seg selv da droppet åpnet kl. 12.45 UTC. Kvitteringen og «Mer er lagt til» er laget fra den ekte bestillingen og lest, uten å sendes på nytt.
+
 **Følgerne til medbonden får varsel** (Marte 2026-12-23): når droppet åpner og tre dager før fristen går e-posten til følgerne av alle bøndene i droppet. Prøvd lokalt med jobbene som går av seg selv: Scoop ble åpnet kl. 11.25, og den som bare fulgte medbonden Testgården, fikk «Scoop er åpent hos Blomster i Byen og Testgården» fra «Testgården via Blomsterkollektivet», med «Du får denne e-posten fordi du følger Testgården». Den som fulgte begge, fikk én e-post, fra hovedbonden. Reglene står i [folg-og-varsler.md](folg-og-varsler.md), «Hvem lytter».
 
 ### Sjekket 2026-12-23
@@ -407,7 +438,7 @@ Ikke sjekket: Safari, Firefox og en ekte telefon. Svensk og dansk er ikke lest p
 
 ## Ikke gjort
 
-- **E-posten om et lagret brett** («Scoop har åpnet, brettet ditt venter») nevner bare hovedbonden.
+- **Varsel til bonden om en ny bestilling** går bare til hovedbonden. Medbonden ser salget i rapporten (`/admin/dropp/<dropp>/fordeling`).
 - **Blomstermarked** er bare skisse, se [blomstermarked.md](blomstermarked.md).
 - **Svensk, dansk og engelsk** er oversatt av agenten og må leses av noen med språket som morsmål.
 - **Skjermbildene av Dropp-skissene** (`design/runde13/assets/skjerm/`) er fra 2026-12-21 og sier fortsatt «Bakrommet».
