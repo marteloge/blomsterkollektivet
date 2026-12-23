@@ -598,3 +598,6 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Anbefaling, ikke bygget:** trekk beløpet når fristen går ut, ikke når kunden bestiller. Syverud og Spanne trekker først når varen sendes.
   - Punkt 1 og 2 i vilkar.md er merket som bekreftet av Marte.
   - **Lagt ut 2026-12-23** fra `main` ved `3f4896f`, etter en kopi av databasen (`/opt/bk/backup/for-2026-12-23.sql.gz`). Den nye teksten vises på `/vilkar` på fire språk. Utleggingen tok også med betalingsarbeidet (#6) og de to migreringene for dropp-modulen, som lå i `main` uten å være lagt ut. `bk-1` har ingen bønder, dropp eller kunder, så ingen e-poster går ut.
+- **Marte:** «Vi tar betalt med en gang så må vi evt snakke med vipps når de klarer å levere noe til oss. de er så treige så uansett.» Også: «Tenker vi ikke har angrerett på levende planter. Vi dyrker etter etterspørsel.»
+  - **Avgjort:** betaling når kunden bestiller. Ført i [betaling.md](betaling.md). Anbefalingen om å trekke ved fristen er merket som avvist i [vilkar.md](vilkar.md). Vilkårene og kassen sier allerede dette, så ingen kode er endret.
+  - Tillatelse til forskudd fra Vipps tas når Vipps kommer.
