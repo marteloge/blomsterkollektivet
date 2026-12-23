@@ -93,6 +93,14 @@ services:
       BUTIKK_INTERN_NOKKEL: ${BUTIKK_INTERN_NOKKEL:?}
     ports:
       - "127.0.0.1:8000:8000"
+    # Forsiden må svare 200, så `docker compose up --wait` i legg-ut.sh stopper når butikken ikke virker
+    # (2026-12-23: filer bildet ikke kunne lese ga 502 mens compose meldte «Healthy»).
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8000/').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 10s
+      retries: 6
+      start_period: 60s
 
   # MCP-tjenesten (apps/mcp) for Claude og ChatGPT. Caddy sender /mcp og metadataene for den på api-adressen hit.
   mcp:
