@@ -44,8 +44,8 @@ export type Kasse = {
     poststed: string | null
     epost: string | null
   } | null
-  // uten_varsel: kunden har sagt nei til e-post om at det er kommet mer i droppet, og om at det snart stenger.
-  kunde: { epost: string | null; innlogget: boolean; adresse: Leveringsadresse | null; melding: string | null; uten_varsel: boolean }
+  // varsel: kunden har sagt ja til e-post om at det er kommet mer i droppet, og om at det snart stenger.
+  kunde: { epost: string | null; innlogget: boolean; adresse: Leveringsadresse | null; melding: string | null; varsel: boolean }
   // Adressen, e-posten og frakten er lagt inn. Da er sum det som skal betales.
   klar: boolean
   region_id: string
@@ -85,7 +85,7 @@ export type Kvittering = {
   tillegg: { nummer: string; lagt_inn: string; plugger: number; total: number }[]
   // Droppet er åpent og bestillingen er ikke pakket: hun kan legge til flere plugger uten ny frakt.
   kan_legge_til: boolean
-  uten_droppvarsel: boolean
+  droppvarsel: boolean
   // Nummeret på tillegget lenken gjaldt, når siden er åpnet rett etter at det ble lagt til.
   lagt_til: string | null
   adresse: Leveringsadresse | null

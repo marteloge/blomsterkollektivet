@@ -88,8 +88,8 @@ const kontrollerKasseinnStep = createStep("kontroller-kasseinn", async (inn: Inn
         tillegg_til: null,
         sprak: sprakFra(inn.locale),
         melding: levering.melding,
-        // false: kunden har sagt nei til e-post om droppet. Følger med til ordren (src/lib/kassevisning.ts).
-        droppvarsel: !levering.uten_varsel,
+        // true: kunden har sagt ja til e-post om droppet. Følger med til ordren (src/lib/kassevisning.ts).
+        droppvarsel: levering.varsel === true,
       },
     },
   })

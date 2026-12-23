@@ -14,9 +14,10 @@ import type DroppService from "../../modules/dropp/service"
 //                       src/workflows/dropp/endre-dropp.ts). Høyst én per bestilling i døgnet.
 //   «Stenger snart»:    tre dager før fristen, én gang per dropp (dropp.frist_kjopere herfra).
 //
-// De går til den som har en betalt bestilling som ikke er pakket, og som ikke har sagt nei. Kunden sier nei med
-// avkryssingen i kassen eller knappen på kvitteringen, som hver e-post lenker til. Valget står på bestillingen
-// (ordre.metadata.droppvarsel) og gjelder bare dette droppet. E-postene sendes fra abonnentene i src/subscribers.
+// De går bare til den som har sagt ja, og som har en betalt bestilling som ikke er pakket. Kunden sier ja med
+// avkryssingen i kassen, og slår av eller på med knappen på kvitteringen, som hver e-post lenker til. Valget står
+// på bestillingen (ordre.metadata.droppvarsel) og gjelder bare dette droppet. E-postene sendes fra abonnentene i
+// src/subscribers.
 
 const DOGN = 24 * 60 * 60 * 1000
 const DAGER_FOR_FRIST = 3

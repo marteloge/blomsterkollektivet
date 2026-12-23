@@ -39,8 +39,9 @@ export const leveringSkjema = z.object({
     .refine((t) => t.length <= 500, melding("skjema.kasse.melding"))
     .nullish()
     .transform((t) => t || null),
-  // Kunden vil ikke ha e-post om at det er kommet mer i droppet, og om at det snart stenger (docs/kasse.md).
-  uten_varsel: z.boolean().optional(),
+  // Kunden har sagt ja til e-post om at det er kommet mer i droppet, og om at det snart stenger (docs/kasse.md).
+  // Uten et ja sendes ingen av dem.
+  varsel: z.boolean().optional(),
 })
 export type Levering = z.output<typeof leveringSkjema>
 

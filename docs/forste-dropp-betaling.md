@@ -92,7 +92,7 @@ Forslag: behold sperren for det første droppet.
 ## Valg jeg tar hvis Marte ikke sier noe annet
 
 1. **Rabattrinn ved tillegg:** pluggene hun alt har kjøpt, teller med når trinnet regnes ut. Rabatten gis bare på det nye. Det hun alt har betalt, endres ikke.
-2. **E-postene til kjøpere:** kassen får en linje om at hun får beskjed når det kommer mer i droppet og før det stenger, med en avkryssing for å si nei. Hver e-post har avmelding. Det er unntaket for eksisterende kunder i markedsføringsloven § 15: samme selger, samme slags varer, og kunden fikk si nei da adressen ble gitt. `folg-og-varsler.md` sier at vi ikke bruker det unntaket, så dette er et avvik fra regelen der, og Marte bør si ja til det.
+2. **E-postene til kjøpere:** kassen spør om hun vil ha e-post når det kommer mer i droppet og før det stenger. Ruten står tom, og bare den som krysser av for ja, får e-postene. Hver e-post har avmelding. Det er samtykke på forhånd, som `folg-og-varsler.md` krever. Marte bestemte det 2026-12-23. Den første utgaven brukte unntaket for eksisterende kunder, med en avkryssing for å si nei.
 3. **Hva som deles:** plantesalget. Betalingsgebyret og andelen til plattformen deles i samme forhold. Frakten holdes utenfor, og følger den som sender.
 4. **«Mer er lagt til»** sendes både når en ny sort kommer, og når en utsolgt sort fylles på. Høyst én e-post per dag per dropp.
 5. **Minste tillegg** er én enhet, altså tre plugger for Scoop.
@@ -166,9 +166,9 @@ Feilmeldingen ved to bestillinger samtidig lovet en e-post som ikke ble sendt. D
 - **E-postene har ikke `List-Unsubscribe`-hode.** Avmeldingen er en lenke til kvitteringen, der kunden trykker «Slå av».
 - **Medbonden vises ikke på droppsiden** for kunden. Selgeren er hovedbonden.
 
-### Valg som trenger et ja fra Marte
+### Valgene, og hva Marte svarte 2026-12-23
 
-1. **E-postene til kjøpere er markedsføring uten samtykke på forhånd.** De bygger på unntaket for eksisterende kunder: samme selger, samme slags varer, en avkryssing for å si nei i kassen, og «Slå av» i hver e-post. [folg-og-varsler.md](folg-og-varsler.md) sa at vi ikke bruker det unntaket. Sier hun nei, skrus de av ved å ta bort de to abonnentene (`src/subscribers/dropp-fylt-pa.ts` og `frist-kjopere.ts`).
-2. **Rabatten ved tillegg:** pluggene hun alt har kjøpt, teller når trinnet regnes ut, og rabatten gis bare på det nye.
-3. **Plattformens andel i rapporten** er dagens 4 % på Gratis. [verdi-og-pris.md](verdi-og-pris.md) foreslår andre satser, og de er ikke bestemt.
+1. **E-postene til kjøpere.** Marte: «vi må spesifikt spørre når noen kjøper om de vil ha varsel om noe mer kommer ut i det spesifikke droppet». Gjort samme dag: kassen spør, ruten står tom, og bare den som sier ja, får e-postene. Prøvd i nettleseren: uten kryss sier kvitteringen «Du får ikke e-post om droppet», med kryss «Du får e-post hvis det kommer mer i droppet, og før det stenger».
+2. **Rabatten ved tillegg:** pluggene hun alt har kjøpt, teller når trinnet regnes ut, og rabatten gis bare på det nye. Marte: bra. Hun forsto det også slik at bonden kan legge inn en rabatt underveis for å bli kvitt plugger. Det går ikke i dag: rabattrinnene og prisene står fast når droppet er lagt ut (`src/workflows/dropp/endre-dropp.ts`), fordi det er penger kunden har regnet med. Å sette ned prisen på en sort i et åpent dropp er ikke bygget.
+3. **Plattformens andel i rapporten** er dagens 4 % på Gratis. Marte spurte om kunden ser den. Nei: rapporten ligger i admin og krever en godkjent bonde (`krevGodkjentBonde` i ruten). Kunden ser prisen, frakten og summen. [verdi-og-pris.md](verdi-og-pris.md) foreslår andre satser, og de er ikke bestemt.
 4. **Kunden som har en åpen bestilling, kan ikke lage en ny i samme dropp,** heller ikke til en annen adresse. Det er regelen hun ga. Når pakken er pakket eller sendt, er et nytt kjøp en ny bestilling med frakt.

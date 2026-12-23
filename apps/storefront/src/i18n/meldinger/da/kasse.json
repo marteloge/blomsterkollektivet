@@ -17,7 +17,7 @@
   },
   "varsel": {
     "pa": "Du får e-mail, hvis der kommer mere i droppet, og før det lukker.",
-    "av": "Du får ikke e-mail om droppet.",
+    "av": "Du får ikke e-mail om droppet. Vil du have besked, hvis der kommer mere, og før det lukker?",
     "slaAv": "Slå fra",
     "slaPa": "Slå til"
   },
@@ -43,8 +43,8 @@
     "telefonHjelp": "Valgfrit. Avleren og fragtfirmaet kan bruge det om pakken.",
     "melding": "Besked til avleren",
     "meldingHjelp": "Valgfrit. Avleren ser den på bestillingen og paklisten.",
-    "varsel": "Du får e-mail, hvis avleren lægger mere til i droppet, og før det lukker. Så kan du lægge til på bestillingen uden ny fragt.",
-    "utenVarsel": "Nej tak, jeg vil ikke have e-mail om dette drop.",
+    "varsel": "Vil du have e-mail, hvis avleren lægger mere til i dette drop, og før det lukker? Så kan du lægge til på bestillingen uden ny fragt.",
+    "jaVarsel": "Ja tak, send mig e-mail om dette drop.",
     "land": "Land",
     "norge": "Norge",
     "landHjelp": "Droppet sendes kun i Norge.",

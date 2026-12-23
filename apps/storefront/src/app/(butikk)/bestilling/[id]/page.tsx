@@ -48,7 +48,7 @@ export default async function Side({ params, searchParams }: Props) {
           k={k}
           dropp={dropp}
           leggTil={`/bestilling/${encodeURIComponent(id)}/legg-til${nokkel ? `?nokkel=${encodeURIComponent(nokkel)}` : ""}`}
-          varsel={settDroppvarsel.bind(null, id, nokkel, k.uten_droppvarsel)}
+          varsel={settDroppvarsel.bind(null, id, nokkel, !k.droppvarsel)}
         />
       </main>
       <Bunn />

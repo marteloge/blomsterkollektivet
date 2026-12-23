@@ -17,7 +17,7 @@
   },
   "varsel": {
     "pa": "Du får e-post hvis det kommer mer i droppet, og før det stenger.",
-    "av": "Du får ikke e-post om droppet.",
+    "av": "Du får ikke e-post om droppet. Vil du ha beskjed hvis det kommer mer, og før det stenger?",
     "slaAv": "Slå av",
     "slaPa": "Slå på"
   },
@@ -43,8 +43,8 @@
     "telefonHjelp": "Valgfritt. Bonden og fraktselskapet kan bruke det om pakken.",
     "melding": "Melding til bonden",
     "meldingHjelp": "Valgfritt. Bonden ser den på bestillingen og pakkelisten.",
-    "varsel": "Du får e-post hvis bonden legger til mer i droppet, og før det stenger. Da kan du legge til på bestillingen uten ny frakt.",
-    "utenVarsel": "Nei takk, jeg vil ikke ha e-post om dette droppet.",
+    "varsel": "Vil du ha e-post hvis bonden legger til mer i dette droppet, og før det stenger? Da kan du legge til på bestillingen uten ny frakt.",
+    "jaVarsel": "Ja takk, send meg e-post om dette droppet.",
     "land": "Land",
     "norge": "Norge",
     "landHjelp": "Droppet sendes bare i Norge.",
