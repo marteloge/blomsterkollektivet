@@ -1,6 +1,7 @@
 "use client"
 
 import { Dropp } from "@lib/bk/typer"
+import { bondeneI, merkene } from "@modules/bk/felles/bondemerke"
 import "styles/planflate.css"
 import { Antall } from "./bruk-brett"
 import { useDroppTekst } from "./vare"
@@ -32,6 +33,7 @@ export default function Planklart({ dropp, antall }: Props) {
     : linjer
   const bonde = dropp.bonde
   const emne = t("planflate.epost.emne", { dropp: dropp.navn })
+  const fra = merkene(format, bondeneI(dropp))
 
   return (
     <section className="bredde planklart" aria-labelledby="pk-tittel">
@@ -56,13 +58,14 @@ export default function Planklart({ dropp, antall }: Props) {
         </dl>
         <div className="pk-kropp">
           <p className="pk-logo">Blomsterkollektivet</p>
+          {/* Som i e-posten: med medbønder står alle merkene, ellers merket med navnet og stedet. */}
           {bonde && (
             <p className="pk-overlinje">
-              {bonde.merke} · {[bonde.navn, bonde.sted].filter(Boolean).join(", ")}
+              {dropp.medbonder.length ? fra : `${bonde.merke} · ${[bonde.navn, bonde.sted].filter(Boolean).join(", ")}`}
             </p>
           )}
           <h3>{emne}</h3>
-          <p>{t("planflate.epost.tekst", { dropp: dropp.navn, merke: bonde?.merke ?? "" })}</p>
+          <p>{t("planflate.epost.tekst", { dropp: dropp.navn, merke: fra })}</p>
           {dropp.frist_at && (
             <p>
               {t("planflate.epost.frist", {

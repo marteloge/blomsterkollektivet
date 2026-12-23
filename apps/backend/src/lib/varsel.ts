@@ -324,8 +324,9 @@ const droppfakta = (sprak: string, dropp: Droppdata) => [
 ]
 
 // Bøndene i droppet med ord, hovedbonden først: «Blom i vase og Blomster i Byen». Uten medbønder er det merket alene.
-const merkene = (sprak: string, bonde: Bondedata, medbonder: Bondedata[]) =>
-  new Intl.ListFormat(locale(sprak), { type: "conjunction" }).format([bonde, ...medbonder].map((b) => b.merke))
+// Brukes av alle e-postene som sier hvem et dropp er fra.
+export const merkene = (sprak: string, bonder: { merke: string }[]) =>
+  new Intl.ListFormat(locale(sprak), { type: "conjunction" }).format(bonder.map((b) => b.merke))
 type Bondene = { bonde: Bondedata; medbonder: Bondedata[] }
 
 // Droppet åpnet. Følger hun bonden, er e-posten om bonden. Følger hun bare en plante i droppet, sier den hvilken.
@@ -336,7 +337,7 @@ export function droppApnetDel(
   butikk: string
 ): { emne: string; del: Del } {
   const lenke = { href: `${butikk}${droppsti(bonde.handle, dropp.handle)}`, tekst: tekst(sprak, "epost.folg.seDroppet") }
-  const merke = merkene(sprak, bonde, medbonder)
+  const merke = merkene(sprak, [bonde, ...medbonder])
   // Antallet bønder styrer verbet på engelsk («has» og «have»).
   const bonder = medbonder.length + 1
   if (plante) {
@@ -387,7 +388,7 @@ export function fristSnartDel(
   butikk: string
 ): { emne: string; del: Del } {
   const dato = dropp.frist_at ? datoMedOrd(sprak, dropp.frist_at) : ""
-  const merke = merkene(sprak, bonde, medbonder)
+  const merke = merkene(sprak, [bonde, ...medbonder])
   return {
     emne: tekst(sprak, "epost.folg.frist.emne", { antall: dager, dropp: dropp.navn, merke }),
     del: {

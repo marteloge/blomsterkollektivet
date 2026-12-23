@@ -1,5 +1,6 @@
 import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MathBN, MedusaError } from "@medusajs/framework/utils"
+import { lesMedbondekart, medbonderI } from "./medbonde"
 import { feil } from "./tekster"
 
 // BESTILLINGENE I ET DROPP, slik bonden ser dem i Bakrommet og gjennom API-et (docs/api-og-mcp.md, «Ordre og
@@ -292,10 +293,12 @@ export async function lesEnOrdre(container: MedusaContainer, bonde_id: string, o
 export async function lesKundeordre(container: MedusaContainer, kunde_id: string) {
   const { data } = await container.resolve(ContainerRegistrationKeys.QUERY).graph({
     entity: "order",
-    fields: [...ORDREFELT, "dropp.handle", "dropp.navn", "dropp.sendes"],
+    fields: [...ORDREFELT, "dropp.handle", "dropp.navn", "dropp.sendes", "dropp.medbonder.bonde_id"],
     filters: { customer_id: kunde_id },
   })
-  const ra = (data as (Raordre & { dropp?: { handle: string; navn: string; sendes: string } | null })[]).filter((o) => o.dropp)
+  type Droppet = { handle: string; navn: string; sendes: string; medbonder?: ({ bonde_id: string } | null)[] | null }
+  const ra = (data as (Raordre & { dropp?: Droppet | null })[]).filter((o) => o.dropp)
+  const medbonde = await lesMedbondekart(container, ra.flatMap((o) => o.dropp!.medbonder ?? []))
   // Tilleggene er foldet inn i bestillingen de hører til, så listen har én rad per pakke.
   return foldTillegg(ra.map((o) => tilBondeordre(o, [])))
     .map((b) => {
@@ -310,6 +313,8 @@ export async function lesKundeordre(container: MedusaContainer, kunde_id: string
         plugger: b.plugger,
         dropp: { handle: o.dropp!.handle, navn: o.dropp!.navn, sendes: o.dropp!.sendes },
         merke: selger?.merke ?? "",
+        // Bøndene som selger sammen med selgeren i droppet. «Scoop fra Blom i vase og Blomster i Byen».
+        medbonder: medbonderI(medbonde, o.dropp!.medbonder ?? []).map((b) => b.merke),
         sporingsnummer: b.sporingsnummer,
         sendt_at: b.sendt_at,
       }

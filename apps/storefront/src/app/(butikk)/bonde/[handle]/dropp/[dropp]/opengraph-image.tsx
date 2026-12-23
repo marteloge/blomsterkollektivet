@@ -1,6 +1,7 @@
 import { hentDropp } from "@lib/bk/api"
 import { FARGER, hentBilde, lagDelingsbilde, STORRELSE } from "@lib/bk/delingsbilde"
 import { NETTSTED } from "@lib/bk/nettsted"
+import { merkene } from "@modules/bk/felles/bondemerke"
 import { getFormatter, getTranslations } from "next-intl/server"
 import { notFound } from "next/navigation"
 
@@ -42,7 +43,12 @@ export default async function Delingsbilde({ params }: { params: Promise<{ handl
     fokus: toppbilde ? dropp.toppbilde?.fokus : bonde?.bilde_fokus,
     forbokstav: dropp.navn.slice(0, 1),
     overskrift: dropp.navn,
-    linje: bonde ? [bonde.merke, bonde.sted].filter(Boolean).join(" · ") : "",
+    // Har droppet medbønder, står alle merkene, og ikke stedet til den ene.
+    linje: !bonde
+      ? ""
+      : dropp.medbonder.length
+        ? merkene(format, [bonde, ...dropp.medbonder])
+        : [bonde.merke, bonde.sted].filter(Boolean).join(" · "),
     lapp,
   })
 }

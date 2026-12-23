@@ -1,5 +1,6 @@
 import { BondesideOffentlig } from "@lib/bk/api"
 import { bondeadresse, droppadresse } from "@lib/bk/nettsted"
+import { bondeneI, merkene } from "@modules/bk/felles/bondemerke"
 import { dagerTil } from "@modules/bk/felles/format"
 import { getFormatter, getTranslations } from "next-intl/server"
 
@@ -16,6 +17,11 @@ export default async function Droppwidget({ bonde }: { bonde: BondesideOffentlig
   const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long" })
   const apne = bonde.dropp.filter((d) => d.status === "apent")
   const kommer = bonde.dropp.filter((d) => d.status !== "apent")
+  // Et dropp bonden har sammen med andre bønder, sier hvem: «Sammen med Blom i vase».
+  const sammenMed = (d: (typeof bonde.dropp)[number]) => {
+    const andre = bondeneI(d).filter((b) => b.handle !== bonde.handle)
+    return andre.length ? t("sammenMed", { bonder: merkene(format, andre) }) : null
+  }
 
   return (
     <section className="ib-dropp" aria-labelledby="ib-tittel">
@@ -40,6 +46,7 @@ export default async function Droppwidget({ bonde }: { bonde: BondesideOffentlig
               {d.frist_at ? t("igjen", { dager: dagerTil(d.frist_at) }) : t("apent")}
             </p>
             <h3>{d.navn}</h3>
+            {sammenMed(d) && <p className="ib-ingress">{sammenMed(d)}</p>}
             {d.ingress && <p className="ib-ingress">{d.ingress}</p>}
             {(d.tagger.length > 0 || d.levering.length > 0) && (
               <ul className="ib-tagger">
@@ -77,7 +84,10 @@ export default async function Droppwidget({ bonde }: { bonde: BondesideOffentlig
             {kommer.map((d) => (
               <li key={d.handle}>
                 <b>{d.navn}</b>
-                <span>{d.apner_at ? t("apner", { dato: dato(d.apner_at) }) : t("apnerSnart")}</span>
+                <span>
+                  {sammenMed(d) && `${sammenMed(d)}. `}
+                  {d.apner_at ? t("apner", { dato: dato(d.apner_at) }) : t("apnerSnart")}
+                </span>
                 <a className="ib-lenke" href={droppadresse(d.bonde?.handle ?? bonde.handle, d.handle)} target="_blank" rel="noopener">
                   {t("seDroppet")}
                 </a>

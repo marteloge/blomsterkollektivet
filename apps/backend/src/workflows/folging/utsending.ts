@@ -1,7 +1,7 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
-import { lesMedbonderI } from "../../lib/dropp"
+import { lesMedbonderI } from "../../lib/medbonde"
 import { betalteEposter, nyNokkel, osloDato, sisteDato } from "../../lib/folging"
 import { BONDE_MODULE } from "../../modules/bonde"
 import type BondeService from "../../modules/bonde/service"

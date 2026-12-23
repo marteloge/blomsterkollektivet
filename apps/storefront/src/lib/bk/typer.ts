@@ -188,6 +188,8 @@ export type SelgesI = {
   frist_at: string | null
   apner_at: string | null
   bonde: { handle: string; merke: string } | null
+  // Bøndene som selger sammen med hovedbonden i droppet.
+  medbonder: { handle: string; merke: string }[]
 }
 
 // GET /store/plantebibliotek/arter/:art/:sort

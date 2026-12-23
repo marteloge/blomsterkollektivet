@@ -1,5 +1,6 @@
 import { droppadresse } from "@lib/bk/nettsted"
 import { SelgesI } from "@lib/bk/typer"
+import { merkene } from "@modules/bk/felles/bondemerke"
 import { useFormatter, useTranslations } from "next-intl"
 import Link from "next/link"
 import { Formaterer, Oversetter } from "./tekster"
@@ -35,7 +36,9 @@ export default function HvemSelger({ selgesI, navn }: { selgesI: SelgesI[]; navn
             <li key={dropp.dropp}>
               <Link href={droppadresse(dropp.bonde?.handle, dropp.dropp)}>
                 <b className="bib-droppnavn">{dropp.navn}</b>
-                {dropp.bonde && <span> {t("hvem.fra", { bonde: dropp.bonde.merke })}</span>}
+                {dropp.bonde && (
+                  <span> {t("hvem.fra", { bonde: merkene(format, [dropp.bonde, ...dropp.medbonder]) })}</span>
+                )}
                 <span className="bib-status">{status(t, format, dropp)}</span>
               </Link>
             </li>

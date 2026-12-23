@@ -44,7 +44,12 @@ export default async function Bestillinger() {
               {bestillinger.map((b) => (
                 <li key={b.id}>
                   <div>
-                    <h2>{t("fra", { dropp: b.dropp.navn, merke: b.merke })}</h2>
+                    <h2>
+                      {t("fra", {
+                        dropp: b.dropp.navn,
+                        merke: format.list([b.merke, ...b.medbonder], { type: "conjunction" }),
+                      })}
+                    </h2>
                     <p>
                       {t("nummer", { nummer: b.nummer })} · {t("bestilt", { dato: dato(b.dato) })} ·{" "}
                       {t("plugger", { antall: b.plugger })} · {kr(b.total)}

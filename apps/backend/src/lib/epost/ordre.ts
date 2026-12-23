@@ -2,7 +2,7 @@ import type { MedusaContainer } from "@medusajs/framework/types"
 import { Modules } from "@medusajs/framework/utils"
 import { lesBestilling, type Ordre } from "../kassevisning"
 import { tekst } from "../tekster"
-import { butikkLenke, escape, locale, sendEpost } from "../varsel"
+import { butikkLenke, escape, locale, merkene, sendEpost } from "../varsel"
 
 // E-POSTENE OM EN BESTILLING: kvitteringen til kunden på språket hun bestilte på (ordre.metadata.sprak), og beskjed
 // til bonden på hennes språk (bonde.sprak). Bygget med tabeller og systemskrift som e-postene om det man følger
@@ -128,6 +128,10 @@ const leggTil = (container: MedusaContainer, sprak: string, o: Ordre) =>
       `<a href="${escape(leggTilLenke(container, o))}" style="color:${MERKE}">${escape(tekst(sprak, "epost.ordre.leggTil"))}</a></p>`
     : ""
 
+// Bøndene droppet er fra, hovedbonden (selgeren) først: «Blom i vase og Blomster i Byen».
+const fraBondene = (sprak: string, o: Ordre) =>
+  merkene(sprak, [...(o.selger ? [o.selger] : []), ...o.dropp.medbonder])
+
 // Til kunden: kvitteringen.
 export async function sendKvittering(container: MedusaContainer, o: Ordre) {
   if (!o.epost) {
@@ -144,7 +148,8 @@ export async function sendKvittering(container: MedusaContainer, o: Ordre) {
     avsnitt(tekst(sprak, "epost.ordre.kunde.sendes", { sendes: o.dropp.sendes })),
     o.test ? avsnitt(tekst(sprak, "epost.ordre.test"), MERKE, 15) : "",
     avsnitt(tekst(sprak, "epost.ordre.nummer", { nummer: o.nummer, dato: dato(sprak, o.lagt_inn) }), DEMPET, 14),
-    overskrift(tekst(sprak, "epost.ordre.bestilt", { dropp: o.dropp.navn, merke })),
+    // Droppet er fra alle bøndene i det. Selgeren, som står ellers i kvitteringen, er hovedbonden alene.
+    overskrift(tekst(sprak, "epost.ordre.bestilt", { dropp: o.dropp.navn, merke: fraBondene(sprak, o) })),
     varer(sprak, o),
     adresse.length ? overskrift(tekst(sprak, "epost.ordre.sendesTil")) + adresseblokk(adresse) : "",
     selger(sprak, o),
@@ -243,11 +248,16 @@ export async function sendMerLagtTil(container: MedusaContainer, o: Ordre, sorte
     return
   }
   const sprak = o.sprak
-  const merke = o.selger?.merke ?? ""
   const emne = tekst(sprak, "epost.ordre.fyltPa.emne", { dropp: o.dropp.navn })
   const innhold = [
     `<h1 style="margin:8px 0 12px;font:28px/1.25 ${SERIF};color:${BLEKK}">${escape(emne)}</h1>`,
-    avsnitt(tekst(sprak, "epost.ordre.fyltPa.tekst", { merke, dropp: o.dropp.navn })),
+    avsnitt(
+      tekst(sprak, "epost.ordre.fyltPa.tekst", {
+        merke: fraBondene(sprak, o),
+        bonder: o.dropp.medbonder.length + 1,
+        dropp: o.dropp.navn,
+      })
+    ),
     `<ul style="margin:0 0 12px;padding:0 0 0 20px;font:600 16px/1.6 ${SANS};color:${BLEKK}">${sorter.map((sort) => `<li>${escape(sort)}</li>`).join("")}</ul>`,
     avsnitt(tekst(sprak, "epost.ordre.fyltPa.utenFrakt", { nummer: o.nummer })),
     knapp(leggTilLenke(container, o), tekst(sprak, "epost.ordre.leggTil")),
