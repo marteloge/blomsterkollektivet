@@ -49,7 +49,7 @@
         "id": "bestilling",
         "tittel": "Så beställer du",
         "innhold": [
-          "En drop är en förbeställning. Odlaren lägger ut ett urval sorter med en sista dag att beställa. Du fyller ett brätte och beställer före den dagen. Efter det beställer odlaren pluggarna från plantskolan utifrån beställningarna och skickar dem när de är klara.",
+          "En drop är en förbeställning. Odlaren lägger ut ett urval sorter med en sista dag att beställa. Du fyller ett brätte och beställer före den dagen. Odlaren har beställt pluggarna till dropen från en plantskola, eller odlar dem själv, och skickar dem när de är klara.",
           "När pluggarna skickas står i dropen och i kassan. Ändrar odlaren tiden, får du e-post om det.",
           "Ett brätte är en beställning hos en odlare, och allt kommer i samma paket.",
           "Avtalet är ingånget när du har beställt i kassan och fått kvittot på skärmen och via e-post. Kvittot visar vad du har köpt, priset, frakten, säljaren och punkterna du sa ja till."
@@ -60,7 +60,7 @@
         "tittel": "Pris och betalning",
         "innhold": [
           "Priserna står i norska kronor med moms. Frakten står i dropen och i kassan och betalas en gång för hela beställningen. Kassan visar totalen innan du beställer.",
-          "Du betalar med betalningslösningen i kassan när du beställer. Det är för att odlaren beställer pluggarna från plantskolan utifrån beställningarna efter sista dagen, och pluggarna kan inte lagras eller säljas till någon annan om en kund inte betalar.",
+          "Du betalar med betalningslösningen i kassan när du beställer. Det är för att odlaren köper in eller odlar pluggarna till dropen i förväg, och pluggarna kan inte lagras eller säljas till någon annan om en kund inte betalar.",
           "Butiken tar inte emot betalning ännu, så du kan inte slutföra en beställning förrän betalningslösningen är på plats. Då står det vid knappen i kassan när beloppet dras.",
           "Kan odlaren inte leverera något du har betalat för, får du tillbaka pengarna för det."
         ]
@@ -82,7 +82,7 @@
           "Pluggplantor är levande växter som snabbt försämras. Den norska ångerrättslagen (angrerettloven) § 22 b undantar sådana varor från ångerrätten, så det finns ingen ångerrätt på pluggarna.",
           "<b>I stället kan du avboka kostnadsfritt fram till sista dag att beställa i dropen.</b> Du får tillbaka alla pengar, på samma sätt som du betalade, inom 14 dagar.",
           "Kassan har ingen knapp för att avboka. Skriv till odlaren med «Kontakta» på hennes sida, eller till <epost>hei@blomsterkollektivet.no</epost>, och säg vilken beställning det gäller.",
-          "Efter sista dagen har odlaren beställt pluggarna från plantskolan utifrån beställningarna, och då är beställningen bindande.",
+          "Före sista dagen kan odlaren sälja dina pluggar till en annan kund. Efter sista dagen är dropen stängd, och då är beställningen bindande.",
           "Rätten att reklamera fel gäller oavsett, se nedan."
         ]
       },
