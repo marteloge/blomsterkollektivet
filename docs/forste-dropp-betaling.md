@@ -156,7 +156,7 @@ Feilmeldingen ved to bestillinger samtidig lovet en e-post som ikke ble sendt. D
 
 ### Ikke gjort, og kjente hull
 
-- **Stripe-betalingen (del 7).** Andelen trekkes ikke, og ingen penger går til Fjola. Alt over er prøvd med testbetalingen.
+- **Stripe-betalingen (del 7).** Andelen trekkes ikke, og ingen penger går til Fjola. Alt over er prøvd med testbetalingen. Planen er skrevet, se «Status 2026-12-23» nederst.
 - **Refusjon av en bestilling med tillegg** er for hånd, ordre for ordre, i Medusa-admin. Et refundert tillegg forsvinner fra bestillingen. Refunderes den første ordren mens et tillegg står igjen, er tillegget en pakke uten betalt frakt. Regelen i planen (frakten refunderes bare når alt refunderes) håndheves ikke av koden.
 - **Vurderingsinvitasjonen** etter sending nevner bare sortene i det første kjøpet.
 - **Delt PC:** nettleseren husker bestillingen i droppet (en kake, 60 dager). Den neste som bruker samme nettleser uten å være logget inn, får brettet sitt gjort til et tillegg til den forrige kundens bestilling. Kassen stopper det ikke, for brettet har fått e-posten og adressen fra bestillingen. Det som hindrer feilkjøp, er at droppsiden sier «Du har alt bestilling nr. …», at kassen viser navnet og adressen pakken går til, og at begge har «Ikke din bestilling? Tøm brettet og start en ny». Marte bør si om det holder, eller om bare innloggede skal huskes.
@@ -172,3 +172,33 @@ Feilmeldingen ved to bestillinger samtidig lovet en e-post som ikke ble sendt. D
 2. **Rabatten ved tillegg:** pluggene hun alt har kjøpt, teller når trinnet regnes ut, og rabatten gis bare på det nye. Marte: bra. Hun forsto det også slik at bonden kan legge inn en rabatt underveis for å bli kvitt plugger. Det går ikke i dag: rabattrinnene og prisene står fast når droppet er lagt ut (`src/workflows/dropp/endre-dropp.ts`), fordi det er penger kunden har regnet med. Å sette ned prisen på en sort i et åpent dropp er ikke bygget.
 3. **Plattformens andel i rapporten** er dagens 4 % på Gratis. Marte spurte om kunden ser den. Nei: rapporten ligger i admin og krever en godkjent bonde (`krevGodkjentBonde` i ruten). Kunden ser prisen, frakten og summen. [verdi-og-pris.md](verdi-og-pris.md) foreslår andre satser, og de er ikke bestemt.
 4. **Kunden som har en åpen bestilling, kan ikke lage en ny i samme dropp,** heller ikke til en annen adresse. Det er regelen hun ga. Når pakken er pakket eller sendt, er et nytt kjøp en ny bestilling med frakt.
+
+## Status 2026-12-23: her stoppet arbeidet
+
+Marte lukket dialogen for å ta én ting om gangen. Dette er det som står igjen, i den rekkefølgen det bør tas.
+
+### 1. Betalingen (del 7) er ikke bygget, og uten den kan ingen bestille på `bk-1`
+
+- På `bk-1` er `pp_system_default` den eneste betalingsleverandøren, og `BETALING_MANUELL` er ikke satt (sjekket 2026-12-23). Backend nekter da testbetalingen (`manuellBetalingTillatt` i `src/lib/kasse.ts`). Et dropp som åpnes der nå, kan ikke ta imot en eneste bestilling.
+- Planen står i [stripe-del7-plan.md](stripe-del7-plan.md): 11 steg, med bevis for hvert. Den er skrevet av en planleggeragent som bare leste. Ingen har kontrollert påstandene i den, og ingenting er bygget eller prøvd mot Stripe.
+- Testnøklene ligger i nøkkelringen (`stripe-test-secret-key`, `stripe-test-publishable-key`). Sandkassen er satt opp av dropp-arbeidet.
+- Planen sier at loggen 2026-12-23 tar feil ett sted: pengene «holdes» ikke hos oss. De går til bondens saldo hos Stripe og står der til bestillingen er sendt. Det er ikke rettet i loggen.
+- Seks spørsmål til Marte står nederst i planen: hvem som tar kortgebyret ved gratis avbestilling, hvilken sats som gjelder, utbetaling ved sending eller i to trinn, gebyret som anslag, om testnøkler skal på tjeneren, og avbestilling uten knapp.
+- Ingen eier del 7 nå. Betaling-worktreen tok den 2026-12-23 kl. 12.20 og ga den fra seg da dialogen ble lukket.
+
+### 2. Rabatt for å bli kvitt rester: tenkt, ikke bestemt, ikke bygget
+
+- Martes mål: bønder skal ikke sitte igjen med mange rester. Hun vil ikke ha en komplisert modell.
+- I dag: prisen på en sort som er bestilt, står fast, rabattrinnene står fast, og etter fristen kan ingen bestille eller legge til.
+- Vurdert: restepris på droppsiden (synlig for alle), restepakke med egen pris, egen restperiode mellom fristen og pakkingen, og rabattkode.
+- Anbefalt: én rabattkode per dropp, med én prosent, som bonden lager når hun vil. Den virker for alle som har den. Bonden velger selv om den går til dem som har bestilt, til følgerne, eller deles i hennes egne kanaler. Ingen nye priser, pakker eller statuser. Mengderabatten er alt bygget som koder i Medusa (`src/workflows/dropp/opprett-dropp.ts`), men kassen har ikke noe felt for kode.
+- Ikke bestemt: om koden gjelder oppå mengderabatten (anbefalt: nei, den høyeste gjelder), og om bonden skal kunne begrense den til dem som har bestilt.
+- Statusene Marte skisserte, finnes nesten: `planlagt`/`kommer`, `apent`, `pakkes`, `sendt` (`src/modules/dropp/models/felles.ts`). «Stengt for bestilling» er `apent` etter fristen og har ingen egen status. Et restesalg ville ligget mellom fristen og `pakkes`.
+
+### 3. Kjente hull fra del 1 til 6
+
+De står under «Ikke gjort, og kjente hull» over. De to som bør tas før et ekte dropp: kunden kan ikke avbestille selv, selv om vilkårene lover gratis avbestilling fram til fristen, og refusjon av en bestilling med tillegg er for hånd.
+
+### Lokalt
+
+Testparet er satt opp i databasen `blomsterkollektivet_betaling`: «Blom i Vase» (`fjola-test@test.local`, hovedbonde) og «Blomster i Byen» (`marte-test@test.local`, medlem), begge Premium. Tjenestene på 9400 og 8400 er stoppet.
