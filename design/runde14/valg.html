@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runde 14 · Det du har å velge i</title>
+<!-- Oversikten over valgene i runde 14 (2026-12-27): «Er det deg?», «Hvem dyrker favoritten din?» og «Dette vil vi skape».
+     Bare en inngang til skissene og prototypene i denne mappen. Fargene og skriftene er de samme som i favoritt.css. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bunn: #ffece0; --kort: #fffaf6; --blekk: #1c1210; --dus: #6b5a55; --tittel: #5e1828; --trykk: #1546bd; --linje: #e6cfc3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bunn); color: var(--blekk); font: 400 17px/1.55 Manrope, system-ui, sans-serif; }
+  main { max-width: 1160px; margin: 0 auto; padding: 48px 24px 120px; }
+  h1, h2, h3 { margin: 0; font-family: "DM Serif Display", Georgia, serif; font-weight: 400; color: var(--tittel); line-height: 1.1; }
+  h1 { font-size: clamp(36px, 5vw, 56px); }
+  h2 { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--linje); font-size: clamp(28px, 3.4vw, 40px); }
+  h3 { margin-top: 36px; font-size: 24px; color: var(--blekk); }
+  p { margin: 10px 0 0; max-width: 70ch; }
+  .dus { color: var(--dus); }
+  img { display: block; width: 100%; height: auto; margin-top: 16px; border-radius: 18px; border: 1px solid var(--linje); }
+  img.smal { max-width: 390px; }
+  a { color: var(--blekk); font-weight: 700; text-underline-offset: 3px; }
+  ul { margin: 12px 0 0; padding-left: 20px; }
+  li { margin-top: 6px; }
+  .anbefalt { display: inline-block; margin-left: 8px; padding: 2px 10px 3px; border-radius: 999px; background: var(--trykk); color: #fff; font: 700 12.5px/1.4 Manrope, sans-serif; vertical-align: middle; }
+  nav { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px 22px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Det du har å velge i</h1>
+  <p class="dus">Runde 14, 27. desember. Tre valg. Skissene av «Er det deg?» er bilder. «Hvem dyrker favoritten din?» er prototyper du kan trykke på og se bevege seg.</p>
+  <nav>
+    <a href="#er-det-deg">1. «Er det deg?»</a>
+    <a href="#favoritt">2. «Hvem dyrker favoritten din?»</a>
+    <a href="#vil-skape">3. «Dette vil vi skape»</a>
+  </nav>
+
+  <h2 id="er-det-deg">1. «Er det deg?»</h2>
+  <p>Plassen til neste bonde i «Møt bøndene». Hvert bilde viser to bønder øverst og ingen bønder nederst. Skissene er lagt over forsiden i nettleseren, så detaljene pusses når du har valgt.</p>
+
+  <h3>Alternativ 1: Linje</h3>
+  <p class="dus">Ingen ramme, bare tekst og en lenke med pil.</p>
+  <img src="er-det-deg-1-linje.png" alt="Alternativ 1: linje, med to bønder og uten bønder">
+
+  <h3>Alternativ 2: Tom flis</h3>
+  <p class="dus">Omrisset av en flis i den blå streken, med stempelet «Deg?».</p>
+  <img src="er-det-deg-2-tom-flis.png" alt="Alternativ 2: tom flis, med to bønder og uten bønder">
+
+  <h3>Alternativ 3: Kort</h3>
+  <p class="dus">Hvit flis som bøndenes, med fylt knapp.</p>
+  <img src="er-det-deg-3-kort.png" alt="Alternativ 3: kort, med to bønder og uten bønder">
+
+  <h3>På mobil</h3>
+  <p class="dus">Alternativ 1, 2 og 3 fra venstre.</p>
+  <img src="er-det-deg-mobil.png" alt="De tre alternativene på mobil">
+
+  <h2 id="favoritt">2. «Hvem dyrker favoritten din?»</h2>
+  <p>Tre valg: overgangen inn i kapitlet, hvordan det ser ut når ingenting er valgt, og hvordan den valgte sorten vises på mobil. Hver prototype har «Spill av igjen» nederst.</p>
+  <p><a href="favoritt.html">Åpne inngangssiden med alle forslagene</a></p>
+
+  <h3>Overgangen inn</h3>
+  <ul>
+    <li><a href="favoritt-overgang-1.html">Buketten åpner seg</a><span class="anbefalt">Anbefalt</span></li>
+    <li><a href="favoritt-overgang-2.html">Blått trykk blir farge</a></li>
+    <li><a href="favoritt-overgang-3.html">Hodene drysser ned</a></li>
+  </ul>
+
+  <h3>Ingenting valgt fra start</h3>
+  <ul>
+    <li><a href="favoritt-tom-a.html">A. Plassen venter</a></li>
+    <li><a href="favoritt-tom-b.html">B. Tegningen svarer</a><span class="anbefalt">Anbefalt</span></li>
+  </ul>
+  <img src="favoritt-tom-b-1440.png" alt="Tegningen svarer: ingenting valgt, kortet kommer, valgt, byttet, lukket">
+
+  <h3>Valgt sort på mobil</h3>
+  <p class="dus">Gjør vinduet smalt, eller se bildet under.</p>
+  <ul>
+    <li><a href="favoritt-mobil-a.html">A. Arket fra bunnen</a><span class="anbefalt">Anbefalt</span></li>
+    <li><a href="favoritt-mobil-b.html">B. Ved blomsten</a></li>
+  </ul>
+  <img src="favoritt-mobil-a-390.png" alt="Arket på mobil: etter knappen, arket kommer, to sorter, lukket">
+
+  <h2 id="vil-skape">3. «Dette vil vi skape»</h2>
+  <p>Feltet som står der «Mer enn planter» sto. Dette er bygget og ligger på <a href="http://localhost:8100/#mer">den lokale forsiden</a>. Spørsmålet er om det er riktig, så det gamle feltet kan slettes.</p>
+  <img src="vil-skape-1440.png" alt="Feltet Dette vil vi skape på stor skjerm">
+</main>
+</body>
+</html>
