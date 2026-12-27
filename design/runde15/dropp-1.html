@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="nb" data-tilstand="flere">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runde 15 · Alle dropp · 1. Vinduet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dropp.css">
+<script>
+  // Før siden tegnes: JavaScript finnes, og tilstanden fra adressen (?tilstand=flere|ett|ingen|sluttsalg, ?rolig=1).
+  (function () {
+    var rot = document.documentElement
+    var sok = new URLSearchParams(location.search)
+    var st = sok.get("tilstand")
+    rot.classList.add("js")
+    if (["flere", "ett", "ingen", "sluttsalg"].indexOf(st) >= 0) rot.dataset.tilstand = st
+    if (sok.get("rolig")) rot.classList.add("rolig")
+  })()
+</script>
+</head>
+<body class="r1">
+<a class="hopplenke" href="#innhold">Til innholdet</a>
+<header class="hode">
+  <a class="logo" href="dropp.html">Blomsterkollektivet</a>
+  <button class="menyknapp" type="button" aria-expanded="false" aria-controls="meny"><span class="menystrek" aria-hidden="true"></span>Meny</button>
+  <nav id="meny" aria-label="Hovedmeny"><a href="#" aria-current="page">Dropp</a><a href="#">Planter</a><a href="#">Bønder</a><a href="#">Min side</a></nav>
+</header>
+
+<main id="innhold" class="alledropp">
+<div class="tilstand" data-vis="flere">
+<div class="bredde">
+<div class="etikett"><h1>Alle dropp</h1><span class="status s-na">3 åpne nå</span><span class="status s-forst">2 kommer</span><a class="pil" href="#plugg-flere">Hva er et dropp?</a></div>
+<article class="vindu glir" aria-labelledby="v-flere-scoop">
+  <img class="vindubilde" src="assets/topp/scoop.webp" alt="" width="1672" height="941">
+  <div class="vinduinn">
+    <p class="dbonde"><span class="dportretter"><span class="dportrett"><img src="assets/folk/marte.jpg" alt="" loading="lazy"></span></span><span><b>Blomster i Byen</b><span class="sted">Stavanger</span></span></p>
+    <h2 id="v-flere-scoop">Scoop</h2>
+    <p class="ingress">Skabiosa med tette, runde blomster på lange stilker.</p>
+    <p class="fakta"><span class="lapp hast">35 dager igjen</span> <span>Bestill innen <b>31. januar</b></span> <span>Sendes <b>april 2027</b></span></p>
+    
+    <a class="knapp stor kortlenke" href="#" aria-describedby="v-flere-scoop">Gå til droppet</a>
+  </div>
+  <ul class="sorthoder" style="--per: 4" aria-label="Sortene i Scoop"><li><img src="assets/hoder/banana-scoop.webp" alt="Banana" loading="lazy"></li><li><img src="assets/hoder/focal-scoop-white.webp" alt="White" loading="lazy"></li><li><img src="assets/hoder/red-velvet-scoop.webp" alt="Red Velvet" loading="lazy"></li><li><img src="assets/hoder/lavender-scoop.webp" alt="Lavender" loading="lazy"></li><li><img src="assets/hoder/candy-scoop.webp" alt="Candy" loading="lazy"></li><li><img src="assets/hoder/bon-bon-scoop-punch.webp" alt="Punch" loading="lazy"></li><li><img src="assets/hoder/sweet-cherry-scoop.webp" alt="Sweet Cherry" loading="lazy"></li><li><img src="assets/hoder/marshmallow-scoop.webp" alt="Marshmallow" loading="lazy"></li><li class="flere" aria-label="og 5 sorter til">+5</li></ul>
+  <span class="ki">Bildet er laget med KI</span>
+</article>
+<ul class="resten"><li class="glir" style="--i: 1"><article class="dkort">
+  <div class="kortlinje"><h3 id="k-flere-sommer">Sommerblomster til snitt</h3><span class="lapp hast">48 dager igjen</span></div>
+  <p class="droppom">Sendes <b>Mai 2027</b></p>
+  <p class="dbonde"><span class="dportretter"><span class="dportrett"><span aria-hidden="true">B</span></span></span><span><b>Blom i Vase</b><span class="sted">Klepp</span></span></p>
+  <div class="klynge"><ul class="sorthoder" style="--per: 3" aria-label="Sortene i Sommerblomster til snitt"><li><img src="assets/hoder/zinnia-korall.webp" alt="Zinnia" loading="lazy"></li><li><img src="assets/hoder/sensation.webp" alt="Kosmos Sensation" loading="lazy"></li><li><img src="assets/hoder/kornblomst.webp" alt="Kornblomst" loading="lazy"></li><li><img src="assets/hoder/ringblomst.webp" alt="Ringblomst" loading="lazy"></li></ul></div>
+  <div class="droppfot"><a class="knapp kortlenke" href="#" aria-describedby="k-flere-sommer">Gå til droppet</a></div>
+</article></li>
+<li class="glir" style="--i: 2"><article class="dkort">
+  <div class="kortlinje"><h3 id="k-flere-rogaland">Rogalandsbrettet</h3><span class="lapp hast">62 dager igjen</span></div>
+  <p class="droppom">Sendes <b>Mai 2027</b></p>
+  <p class="dbonde"><span class="dportretter"><span class="dportrett"><img src="assets/folk/marte.jpg" alt="" loading="lazy"></span><span class="dportrett"><span aria-hidden="true">B</span></span></span><span><b>Blomster i Byen og Blom i Vase</b><span class="sted">Stavanger · Klepp</span></span></p>
+  <div class="klynge"><ul class="sorthoder" style="--per: 3" aria-label="Sortene i Rogalandsbrettet"><li><img src="assets/hoder/red-velvet-scoop.webp" alt="Red Velvet" loading="lazy"></li><li><img src="assets/hoder/sweet-cherry-scoop.webp" alt="Sweet Cherry" loading="lazy"></li><li><img src="assets/hoder/zinnia-korall.webp" alt="Zinnia" loading="lazy"></li><li><img src="assets/hoder/raspberry-ripple-scoop.webp" alt="Raspberry Ripple" loading="lazy"></li><li><img src="assets/hoder/sensation.webp" alt="Kosmos Sensation" loading="lazy"></li><li><img src="assets/hoder/kornblomst.webp" alt="Kornblomst" loading="lazy"></li></ul></div>
+  <div class="droppfot"><a class="knapp kortlenke" href="#" aria-describedby="k-flere-rogaland">Gå til droppet</a></div>
+</article></li>
+<li class="glir" style="--i: 3"><article class="dkort">
+  <div class="kortlinje"><h3 id="k-flere-sommerskabiosa">Sommerskabiosa</h3><span class="lapp">Åpner om 45 dager</span></div>
+  <p class="droppom">Sendes <b>Juni 2027</b></p>
+  <p class="dbonde"><span class="dportretter"><span class="dportrett"><img src="assets/folk/marte.jpg" alt="" loading="lazy"></span></span><span><b>Blomster i Byen</b><span class="sted">Stavanger</span></span></p>
+  <div class="klynge"><ul class="sorthoder" style="--per: 3" aria-label="Sortene i Sommerskabiosa"><li><img src="assets/hoder/focal-scoop-popsicle.webp" alt="Popsicle" loading="lazy"></li><li><img src="assets/hoder/hoop-scoop-strawberry.webp" alt="Strawberry" loading="lazy"></li><li><img src="assets/hoder/marshmallow-scoop.webp" alt="Marshmallow" loading="lazy"></li></ul></div>
+  <div class="droppfot"><a class="knapp lett kortlenke" href="#" aria-describedby="k-flere-sommerskabiosa">Se hele droppet</a></div>
+</article></li>
+<li class="glir" style="--i: 4"><article class="dkort">
+  <div class="kortlinje"><h3 id="k-flere-kosmos">Kosmos og kornblomst</h3><span class="lapp">Kommer</span></div>
+  <p class="droppom">Sendes <b>Juni 2027</b></p>
+  <p class="dbonde"><span class="dportretter"><span class="dportrett"><span aria-hidden="true">B</span></span></span><span><b>Blom i Vase</b><span class="sted">Klepp</span></span></p>
+  <div class="klynge"><ul class="sorthoder" style="--per: 2" aria-label="Sortene i Kosmos og kornblomst"><li><img src="assets/hoder/sensation.webp" alt="Kosmos Sensation" loading="lazy"></li><li><img src="assets/hoder/kornblomst.webp" alt="Kornblomst" loading="lazy"></li></ul></div>
+  <div class="droppfot"><a class="knapp lett kortlenke" href="#" aria-describedby="k-flere-kosmos">Se hele droppet</a></div>
+</article></li></ul>
+<section class="pluggene" id="plugg-flere" aria-labelledby="plugg-tittel-flere">
+  <div>
+    <h2 id="plugg-tittel-flere">Hva er en plugg?</h2>
+    <p class="forklar">Et dropp er pluggplanter fra én bonde. Du bestiller nå, og alt sendes samlet når det er tid for å plante.</p>
+  </div>
+  <div class="plugg"><figure class="motiv" style="--i: 0"><img class="strek" src="assets/plugg/01.svg" alt=""><img class="foto" src="assets/plugg/01.webp" alt="Liten plugg med synlige røtter under jordklumpen" width="1086" height="1448"><img class="dekor" src="assets/plugg/rotter.svg" alt=""></figure><div><b>En ung plante med egen rotklump</b><span>Bonden har drevet den fram i brett.</span></div></div>
+  <div class="plugg"><figure class="motiv" style="--i: 1"><img class="strek" src="assets/plugg/02.svg" alt=""><img class="foto" src="assets/plugg/02.webp" alt="Plugg med brede blader over en tegnet plantegrop" width="1086" height="1448"><img class="dekor" src="assets/plugg/spade.svg" alt=""></figure><div><b>Rett i jorda</b><span>Plant den ut når frosten er over.</span></div></div>
+  <div class="plugg"><figure class="motiv" style="--i: 2"><img class="strek" src="assets/plugg/03.svg" alt=""><img class="foto" src="assets/plugg/03.webp" alt="Grønn plugg omgitt av små tegnede blomster" width="1086" height="1448"><img class="blom blom-1" src="assets/plugg/blomst-1.svg" alt=""><img class="blom blom-2" src="assets/plugg/blomst-2.svg" alt=""><img class="blom blom-3" src="assets/plugg/blomst-3.svg" alt=""></figure><div><b>Blomstrer tidligere</b><span>Flere ukers forsprang på frø du sår ute.</span></div></div>
+</section>
+</div>
+</div>
+
+<div class="tilstand" data-vis="ett">
+<div class="bredde">
+<div class="etikett"><h1>Alle dropp</h1><span class="status s-na">1 åpent nå</span><a class="pil" href="#plugg-ett">Hva er et dropp?</a></div>
+<article class="vindu glir" aria-labelledby="v-ett-scoop">
+  <img class="vindubilde" src="assets/topp/scoop.webp" alt="" width="1672" height="941">
+  <div class="vinduinn">
+    <p class="dbonde"><span class="dportretter"><span class="dportrett"><img src="assets/folk/marte.jpg" alt="" loading="lazy"></span></span><span><b>Blomster i Byen</b><span class="sted">Stavanger</span></span></p>
+    <h2 id="v-ett-scoop">Scoop</h2>
+    <p class="ingress">Skabiosa med tette, runde blomster på lange stilker.</p>
+    <p class="fakta"><span class="lapp hast">35 dager igjen</span> <span>Bestill innen <b>31. januar</b></span> <span>Sendes <b>april 2027</b></span></p>
+    
+    <a class="knapp stor kortlenke" href="#" aria-describedby="v-ett-scoop">Gå til droppet</a>
+  </div>
+  <ul class="sorthoder" style="--per: 4" aria-label="Sortene i Scoop"><li><img src="assets/hoder/banana-scoop.webp" alt="Banana" loading="lazy"></li><li><img src="assets/hoder/focal-scoop-white.webp" alt="White" loading="lazy"></li><li><img src="assets/hoder/red-velvet-scoop.webp" alt="Red Velvet" loading="lazy"></li><li><img src="assets/hoder/lavender-scoop.webp" alt="Lavender" loading="lazy"></li><li><img src="assets/hoder/candy-scoop.webp" alt="Candy" loading="lazy"></li><li><img src="assets/hoder/bon-bon-scoop-punch.webp" alt="Punch" loading="lazy"></li><li><img src="assets/hoder/sweet-cherry-scoop.webp" alt="Sweet Cherry" loading="lazy"></li><li><img src="assets/hoder/marshmallow-scoop.webp" alt="Marshmallow" loading="lazy"></li><li class="flere" aria-label="og 5 sorter til">+5</li></ul>
+  <span class="ki">Bildet er laget med KI</span>
+</article>
+<div class="neste glir" style="--i: 1"><p><b>Flere dropp kommer.</b> Få e-post når neste åpner.</p><form class="epost" action="#" onsubmit="return false"><label class="skjult" for="epost-ett">E-postadresse</label><input id="epost-ett" type="email" placeholder="E-postadressen din" autocomplete="email"><button class="knapp" type="submit">Si fra til meg</button></form></div>
+<section class="pluggene" id="plugg-ett" aria-labelledby="plugg-tittel-ett">
+  <div>
+    <h2 id="plugg-tittel-ett">Hva er en plugg?</h2>
+    <p class="forklar">Et dropp er pluggplanter fra én bonde. Du bestiller nå, og alt sendes samlet når det er tid for å plante.</p>
+  </div>
+  <div class="plugg"><figure class="motiv" style="--i: 0"><img class="strek" src="assets/plugg/01.svg" alt=""><img class="foto" src="assets/plugg/01.webp" alt="Liten plugg med synlige røtter under jordklumpen" width="1086" height="1448"><img class="dekor" src="assets/plugg/rotter.svg" alt=""></figure><div><b>En ung plante med egen rotklump</b><span>Bonden har drevet den fram i brett.</span></div></div>
+  <div class="plugg"><figure class="motiv" style="--i: 1"><img class="strek" src="assets/plugg/02.svg" alt=""><img class="foto" src="assets/plugg/02.webp" alt="Plugg med brede blader over en tegnet plantegrop" width="1086" height="1448"><img class="dekor" src="assets/plugg/spade.svg" alt=""></figure><div><b>Rett i jorda</b><span>Plant den ut når frosten er over.</span></div></div>
+  <div class="plugg"><figure class="motiv" style="--i: 2"><img class="strek" src="assets/plugg/03.svg" alt=""><img class="foto" src="assets/plugg/03.webp" alt="Grønn plugg omgitt av små tegnede blomster" width="1086" height="1448"><img class="blom blom-1" src="assets/plugg/blomst-1.svg" alt=""><img class="blom blom-2" src="assets/plugg/blomst-2.svg" alt=""><img class="blom blom-3" src="assets/plugg/blomst-3.svg" alt=""></figure><div><b>Blomstrer tidligere</b><span>Flere ukers forsprang på frø du sår ute.</span></div></div>
+</section>
+</div>
+</div>
+
+<div class="tilstand" data-vis="ingen">
+<div class="bredde">
+<div class="etikett"><h1>Alle dropp</h1><span class="status">Ingen åpne nå</span><a class="pil" href="#plugg-ingen">Hva er et dropp?</a></div>
+<article class="vindu tomt glir" aria-labelledby="tom-ingen">
+  <div class="tegninger" aria-hidden="true">
+    <img src="assets/tegninger/kosmos.svg" alt="" style="right: 34%; top: 6%; width: 40%">
+    <img src="assets/tegninger/skabiosa.svg" alt="" style="right: 6%; top: 34%; width: 34%">
+    <img src="assets/tegninger/knopp.svg" alt="" style="right: 44%; top: 56%; width: 22%">
+  </div>
+  <div class="vinduinn">
+    <h2 id="tom-ingen">Ingen åpne dropp nå</h2>
+    <p class="ingress">Bøndene legger ut dropp før sesongen. Skriv e-postadressen din, så sier vi fra når det første åpner.</p>
+    <form class="epost" action="#" onsubmit="return false"><label class="skjult" for="epost-ingen">E-postadresse</label><input id="epost-ingen" type="email" placeholder="E-postadressen din" autocomplete="email"><button class="knapp" type="submit">Si fra til meg</button></form>
+    <p class="folgtittel">Eller følg en bonde, og få e-post når hun åpner et dropp:</p>
+    <ul class="folgliste"><li><span class="dportrett"><img src="assets/folk/marte.jpg" alt=""></span><span><b>Blomster i Byen</b>Stavanger</span><a class="knapp lett" href="#">Følg</a></li><li><span class="dportrett"><span aria-hidden="true">B</span></span><span><b>Blom i Vase</b>Klepp</span><a class="knapp lett" href="#">Følg</a></li></ul>
+  </div>
+</article>
+<section class="pluggene" id="plugg-ingen" aria-labelledby="plugg-tittel-ingen">
+  <div>
+    <h2 id="plugg-tittel-ingen">Hva er en plugg?</h2>
+    <p class="forklar">Et dropp er pluggplanter fra én bonde. Du bestiller nå, og alt sendes samlet når det er tid for å plante.</p>
+  </div>
+  <div class="plugg"><figure class="motiv" style="--i: 0"><img class="strek" src="assets/plugg/01.svg" alt=""><img class="foto" src="assets/plugg/01.webp" alt="Liten plugg med synlige røtter under jordklumpen" width="1086" height="1448"><img class="dekor" src="assets/plugg/rotter.svg" alt=""></figure><div><b>En ung plante med egen rotklump</b><span>Bonden har drevet den fram i brett.</span></div></div>
+  <div class="plugg"><figure class="motiv" style="--i: 1"><img class="strek" src="assets/plugg/02.svg" alt=""><img class="foto" src="assets/plugg/02.webp" alt="Plugg med brede blader over en tegnet plantegrop" width="1086" height="1448"><img class="dekor" src="assets/plugg/spade.svg" alt=""></figure><div><b>Rett i jorda</b><span>Plant den ut når frosten er over.</span></div></div>
+  <div class="plugg"><figure class="motiv" style="--i: 2"><img class="strek" src="assets/plugg/03.svg" alt=""><img class="foto" src="assets/plugg/03.webp" alt="Grønn plugg omgitt av små tegnede blomster" width="1086" height="1448"><img class="blom blom-1" src="assets/plugg/blomst-1.svg" alt=""><img class="blom blom-2" src="assets/plugg/blomst-2.svg" alt=""><img class="blom blom-3" src="assets/plugg/blomst-3.svg" alt=""></figure><div><b>Blomstrer tidligere</b><span>Flere ukers forsprang på frø du sår ute.</span></div></div>
+</section>
+</div>
+</div>
+
+<div class="tilstand" data-vis="sluttsalg">
+<div class="bredde">
+<div class="etikett"><h1>Alle dropp</h1><span class="status s-na">2 åpne nå</span><span class="status s-forst">1 kommer</span><a class="pil" href="#plugg-sluttsalg">Hva er et dropp?</a></div>
+<article class="vindu glir" aria-labelledby="v-sluttsalg-scoop">
+  <img class="vindubilde" src="assets/topp/scoop.webp" alt="" width="1672" height="941">
+  <div class="vinduinn">
+    <p class="dbonde"><span class="dportretter"><span class="dportrett"><img src="assets/folk/marte.jpg" alt="" loading="lazy"></span></span><span><b>Blomster i Byen</b><span class="sted">Stavanger</span></span></p>
+    <h2 id="v-sluttsalg-scoop">Scoop</h2>
+    <p class="ingress">Skabiosa med tette, runde blomster på lange stilker.</p>
+    <p class="fakta"><span class="lapp slutt">Sluttsalg, 3 dager igjen</span> <span>Sendes <b>april 2027</b></span></p>
+    <p class="sluttekst">Fristen var 31. januar. Det som er igjen, selges fram til 3. februar. Bestillingen er bindende.</p>
+    <a class="knapp stor kortlenke" href="#" aria-describedby="v-sluttsalg-scoop">Gå til droppet</a>
+  </div>
+  <ul class="sorthoder" style="--per: 4" aria-label="Sortene i Scoop"><li><img src="assets/hoder/banana-scoop.webp" alt="Banana" loading="lazy"></li><li><img src="assets/hoder/focal-scoop-white.webp" alt="White" loading="lazy"></li><li><img src="assets/hoder/red-velvet-scoop.webp" alt="Red Velvet" loading="lazy"></li><li><img src="assets/hoder/lavender-scoop.webp" alt="Lavender" loading="lazy"></li><li><img src="assets/hoder/candy-scoop.webp" alt="Candy" loading="lazy"></li><li><img src="assets/hoder/bon-bon-scoop-punch.webp" alt="Punch" loading="lazy"></li><li><img src="assets/hoder/sweet-cherry-scoop.webp" alt="Sweet Cherry" loading="lazy"></li><li><img src="assets/hoder/marshmallow-scoop.webp" alt="Marshmallow" loading="lazy"></li><li class="flere" aria-label="og 5 sorter til">+5</li></ul>
+  <span class="ki">Bildet er laget med KI</span>
+</article>
+<ul class="resten"><li class="glir" style="--i: 1"><article class="dkort">
+  <div class="kortlinje"><h3 id="k-sluttsalg-sommer">Sommerblomster til snitt</h3><span class="lapp hast">48 dager igjen</span></div>
+  <p class="droppom">Sendes <b>Mai 2027</b></p>
+  <p class="dbonde"><span class="dportretter"><span class="dportrett"><span aria-hidden="true">B</span></span></span><span><b>Blom i Vase</b><span class="sted">Klepp</span></span></p>
+  <div class="klynge"><ul class="sorthoder" style="--per: 3" aria-label="Sortene i Sommerblomster til snitt"><li><img src="assets/hoder/zinnia-korall.webp" alt="Zinnia" loading="lazy"></li><li><img src="assets/hoder/sensation.webp" alt="Kosmos Sensation" loading="lazy"></li><li><img src="assets/hoder/kornblomst.webp" alt="Kornblomst" loading="lazy"></li><li><img src="assets/hoder/ringblomst.webp" alt="Ringblomst" loading="lazy"></li></ul></div>
+  <div class="droppfot"><a class="knapp kortlenke" href="#" aria-describedby="k-sluttsalg-sommer">Gå til droppet</a></div>
+</article></li>
+<li class="glir" style="--i: 2"><article class="dkort">
+  <div class="kortlinje"><h3 id="k-sluttsalg-sommerskabiosa">Sommerskabiosa</h3><span class="lapp">Åpner om 45 dager</span></div>
+  <p class="droppom">Sendes <b>Juni 2027</b></p>
+  <p class="dbonde"><span class="dportretter"><span class="dportrett"><img src="assets/folk/marte.jpg" alt="" loading="lazy"></span></span><span><b>Blomster i Byen</b><span class="sted">Stavanger</span></span></p>
+  <div class="klynge"><ul class="sorthoder" style="--per: 3" aria-label="Sortene i Sommerskabiosa"><li><img src="assets/hoder/focal-scoop-popsicle.webp" alt="Popsicle" loading="lazy"></li><li><img src="assets/hoder/hoop-scoop-strawberry.webp" alt="Strawberry" loading="lazy"></li><li><img src="assets/hoder/marshmallow-scoop.webp" alt="Marshmallow" loading="lazy"></li></ul></div>
+  <div class="droppfot"><a class="knapp lett kortlenke" href="#" aria-describedby="k-sluttsalg-sommerskabiosa">Se hele droppet</a></div>
+</article></li>
+<li class="glir" style="--i: 3"><article class="dkort stengt">
+  <div class="kortlinje"><h3 id="k-sluttsalg-vaarskabiosa">Vårskabiosa</h3><span class="lapp stengt">Stengt</span></div>
+  <p class="droppom">Bonden pakker nå. Sendes <b>april 2027</b></p>
+  <p class="dbonde"><span class="dportretter"><span class="dportrett"><span aria-hidden="true">B</span></span></span><span><b>Blom i Vase</b><span class="sted">Klepp</span></span></p>
+  <div class="klynge"><ul class="sorthoder" style="--per: 3" aria-label="Sortene i Vårskabiosa"><li><img src="assets/hoder/banana-scoop.webp" alt="Banana" loading="lazy"></li><li><img src="assets/hoder/focal-scoop-white.webp" alt="White" loading="lazy"></li><li><img src="assets/hoder/candy-scoop.webp" alt="Candy" loading="lazy"></li></ul></div>
+  <div class="droppfot"><a class="knapp lett kortlenke" href="#" aria-describedby="k-sluttsalg-vaarskabiosa">Følg Blom i Vase</a></div>
+</article></li></ul>
+<section class="pluggene" id="plugg-sluttsalg" aria-labelledby="plugg-tittel-sluttsalg">
+  <div>
+    <h2 id="plugg-tittel-sluttsalg">Hva er en plugg?</h2>
+    <p class="forklar">Et dropp er pluggplanter fra én bonde. Du bestiller nå, og alt sendes samlet når det er tid for å plante.</p>
+  </div>
+  <div class="plugg"><figure class="motiv" style="--i: 0"><img class="strek" src="assets/plugg/01.svg" alt=""><img class="foto" src="assets/plugg/01.webp" alt="Liten plugg med synlige røtter under jordklumpen" width="1086" height="1448"><img class="dekor" src="assets/plugg/rotter.svg" alt=""></figure><div><b>En ung plante med egen rotklump</b><span>Bonden har drevet den fram i brett.</span></div></div>
+  <div class="plugg"><figure class="motiv" style="--i: 1"><img class="strek" src="assets/plugg/02.svg" alt=""><img class="foto" src="assets/plugg/02.webp" alt="Plugg med brede blader over en tegnet plantegrop" width="1086" height="1448"><img class="dekor" src="assets/plugg/spade.svg" alt=""></figure><div><b>Rett i jorda</b><span>Plant den ut når frosten er over.</span></div></div>
+  <div class="plugg"><figure class="motiv" style="--i: 2"><img class="strek" src="assets/plugg/03.svg" alt=""><img class="foto" src="assets/plugg/03.webp" alt="Grønn plugg omgitt av små tegnede blomster" width="1086" height="1448"><img class="blom blom-1" src="assets/plugg/blomst-1.svg" alt=""><img class="blom blom-2" src="assets/plugg/blomst-2.svg" alt=""><img class="blom blom-3" src="assets/plugg/blomst-3.svg" alt=""></figure><div><b>Blomstrer tidligere</b><span>Flere ukers forsprang på frø du sår ute.</span></div></div>
+</section>
+</div>
+</div>
+</main>
+
+<footer class="bunn">
+  <span class="logo">Blomsterkollektivet</span>
+  <a href="#">hei@blomsterkollektivet.no</a>
+  <a href="#">Om oss</a>
+  <a href="#">For bønder</a>
+</footer>
+
+<nav class="provevelger" aria-label="Skissen">
+  <div class="rad"><span>Retning</span><a href="dropp-1.html" data-retning aria-current="page">1. Vinduet</a><a href="dropp-2.html" data-retning>2. Lista</a><a href="dropp-3.html" data-retning>3. Bedet</a><a href="dropp.html">Oversikten</a></div>
+  <div class="rad"><span>Tilstand</span><a href="?tilstand=flere" data-tilstand-lenke="flere">Flere åpne</a><a href="?tilstand=ett" data-tilstand-lenke="ett">Ett åpent</a><a href="?tilstand=ingen" data-tilstand-lenke="ingen">Ingen dropp</a><a href="?tilstand=sluttsalg" data-tilstand-lenke="sluttsalg">Sluttsalg og stengt</a></div>
+</nav>
+<script src="dropp.js"></script>
+</body>
+</html>

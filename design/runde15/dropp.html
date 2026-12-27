@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runde 15 · Alle dropp (/dropp)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dropp.css">
+<style>
+  .oversikt { max-width: 1160px; margin: 0 auto; padding: 56px 40px 100px; }
+  .oversikt h1 { font-size: clamp(40px, 5vw, 64px); }
+  .oversikt h2 { margin-top: 64px; font-size: clamp(30px, 3.2vw, 42px); }
+  .oversikt h3 { font-size: 26px; color: var(--tittelfarge); }
+  .oversikt > p { max-width: 760px; margin-top: 12px; font-size: 17px; line-height: 1.55; }
+  .oversikt .sitat { max-width: 760px; padding-left: 18px; border-left: 3px solid var(--trykk); font-family: var(--serif); font-size: 21px; line-height: 1.35; }
+  .funn { display: grid; gap: 8px; max-width: 800px; margin-top: 14px; padding-left: 20px; list-style: disc; font-size: 16.5px; line-height: 1.5; }
+  .funn b { font-weight: 700; }
+  .idag { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; margin-top: 22px; }
+  .idag a { display: block; height: 520px; overflow: hidden; border-radius: 18px; background: var(--kort); box-shadow: 0 0 0 1px var(--linje); }
+  .idag img { width: 100%; }
+  .idag figcaption { margin-top: 8px; font-size: 14px; color: var(--dus); }
+  table { width: 100%; max-width: 900px; margin-top: 18px; border-collapse: collapse; font-size: 15.5px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--linje); text-align: left; vertical-align: top; }
+  th { font-weight: 700; }
+  td.tall { font-variant-numeric: tabular-nums; }
+  .retninger { display: grid; gap: 28px; margin-top: 22px; }
+  .retning { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px; padding: 24px; border-radius: 28px; background: var(--kort); box-shadow: 0 24px 50px -28px color-mix(in srgb, var(--skygge) 45%, transparent); }
+  .retning.anbefalt { outline: 2.5px solid var(--tittelfarge); outline-offset: -2.5px; }
+  .retning .bilder { display: grid; grid-template-columns: 3fr 1fr; gap: 10px; align-items: start; }
+  .retning .bilder a { display: block; height: 400px; overflow: hidden; border-radius: 14px; box-shadow: 0 0 0 1px var(--linje); }
+  .retning .merke { display: inline-block; margin-bottom: 8px; padding: 3px 12px 4px; border-radius: 999px; background: var(--tittelfarge); color: var(--kort); font-size: 13px; font-weight: 700; }
+  .retning dl { display: grid; gap: 10px; margin-top: 14px; font-size: 15.5px; line-height: 1.5; }
+  .retning dt { font-weight: 700; }
+  .retning dd { color: color-mix(in srgb, var(--blekk) 85%, var(--bunn)); }
+  .retning .valg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .retning .valg a { padding: 7px 14px 8px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--knapp); color: var(--knapp); font-size: 14.5px; font-weight: 700; }
+  .retning .valg a:first-child { background: var(--knapp); color: var(--bunn); }
+  .retning .valg a:hover { background: var(--knapp); color: var(--bunn); }
+  .bilderad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; font-size: 13px; }
+  .bilderad a { color: var(--dus); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 900px) {
+    .oversikt { padding: 36px 20px 80px; }
+    .idag, .retning { grid-template-columns: minmax(0, 1fr); }
+    .idag a { height: 360px; }
+    .retning { padding: 18px; }
+    .retning .bilder a { height: 300px; }
+    .bilderad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    table { font-size: 14px; }
+    th, td { padding: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+<main class="oversikt">
+  <h1>Runde 15: Alle dropp</h1>
+  <p>Tre retninger for <b>/dropp</b>. Hver retning har fire tilstander: flere åpne dropp, ett åpent, ingen dropp, og sluttsalg med et dropp som nettopp har stengt. Bytt tilstand med velgeren nederst på hver side.</p>
+  <p class="sitat">«Her er det mye tekst og lite som fenger. Vi bør ha noe mer visuelt som tar opp skjermen med en gang. Logo og tekst blir veldig likt. Alt går litt i ett. Liker jo litt illustrasjonene med plugger, men skulle gjerne hatt mindre tekst og mer synlighet for droppene, men samtidig liker jeg de 3 pluggene.»</p>
+
+  <h2>Slik er siden i dag</h2>
+  <ul class="funn">
+    <li><b>Øverst:</b> «Alle dropp» i Gloock, burgunder, 104 px (logoen er Gloock, burgunder, 30 px, rett over). To linjer forklaring og knappen «Se åpne dropp».</li>
+    <li><b>Så pluggene:</b> en scene som står fast mens man ruller, 2610 px høy på 1440 x 900. Først blå strektegninger, så fotografier. På første skjerm ser man bare de blå tegningene helt nederst, og på 1045 x 940 et tomt felt over dem.</li>
+    <li><b>Så «Slik virker et dropp»:</b> tre steg i tekst, som sier mye av det samme som toppen.</li>
+    <li><b>Først da droppene:</b> overskriften «Åpne og kommende dropp», en linje til, og kortene. Det første kortet står <b>3698 px</b> ned på 1440 x 900, <b>3636 px</b> på 1045 x 940 og <b>2634 px</b> på 390 x 844. Det er fire til fem skjermer ned.</li>
+    <li><b>Uten dropp</b> (slik det ekte nettstedet er nå): samme topp og plugger, og nederst «Ingen dropp akkurat nå» med knappen til nyhetsbrevet på forsiden og «Se bøndene».</li>
+    <li><b>Sluttsalg</b> vises i dag bare som lappen «Sluttsalg, n dager igjen» på kortet. Dropp som har stengt (status <code>pakkes</code>), er borte fra listen.</li>
+  </ul>
+  <div class="idag">
+    <figure><a href="dropp-idag-1440.png"><img src="dropp-idag-1440.png" alt="Dagens /dropp på 1440 px, hele siden"></a><figcaption>I dag, 1440 px. Hele siden, tatt med «mindre bevegelse», så pluggene står ferdige (da er scenen lavere, og det første kortet står 1958 px ned).</figcaption></figure>
+    <figure><a href="dropp-idag-390.png"><img src="dropp-idag-390.png" alt="Dagens /dropp på 390 px, hele siden"></a><figcaption>I dag, 390 px.</figcaption></figure>
+  </div>
+
+  <h2>Hvor langt ned står det første droppet?</h2>
+  <p>Tilstanden «flere åpne». Målt i nettleseren fra toppen av siden til toppen av det første droppet.</p>
+  <table>
+    <thead><tr><th></th><th>1440 x 900</th><th>1045 x 940</th><th>390 x 844</th><th>Dropp på første skjerm</th></tr></thead>
+    <tbody>
+      <tr><td>I dag</td><td class="tall">3698 px</td><td class="tall">3636 px</td><td class="tall">2634 px</td><td>Ingen</td></tr>
+      <tr><td>1. Vinduet</td><td class="tall">125 px</td><td class="tall">125 px</td><td class="tall">116 px</td><td>Hele det første droppet, og toppen av fire til på stor skjerm. Bare det første på mobil.</td></tr>
+      <tr><td>2. Lista</td><td class="tall">260 px</td><td class="tall">261 px</td><td class="tall">269 px</td><td>Tre hele rader på stor skjerm og på mobil.</td></tr>
+      <tr><td>3. Bedet</td><td class="tall">458 px</td><td class="tall">441 px</td><td class="tall">273 px</td><td>Tre kort på stor skjerm (navn, bonde og hodene, knappen under kanten). Ett helt kort på mobil.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Tre retninger</h2>
+  <div class="retninger">
+
+    <article class="retning">
+      <div>
+        <h3>1. Vinduet</h3>
+        <dl>
+          <dt>Først ser man</dt><dd>Droppet som haster mest, stort: toppbildet, navnet i stor skrift, bonden, frist og sending, og blomsterhodene oppå bildet. Under står de andre droppene i én rad.</dd>
+          <dt>Pluggene</dt><dd>En smal rad etter droppene, «Hva er en plugg?», med de tre pluggene i 230 px og én linje hver. Lenken «Hva er et dropp?» øverst går dit.</dd>
+          <dt>Overskrift og logo</dt><dd>Droppets navn er den store teksten, oppå bildet. «Alle dropp» er en liten etikett med tallene (3 åpne nå, 2 kommer).</dd>
+          <dt>Ingen dropp</dt><dd>Vinduet blir en lys flate med blå tegninger: «Ingen åpne dropp nå», e-postfeltet og bøndene man kan følge.</dd>
+          <dt>Mobil</dt><dd>Vinduet blir et høyt kort med bildet øverst og hodene i hjørnet av bildet. De andre droppene er dagens kort under. Pluggene står som rader med bildet til venstre.</dd>
+          <dt>Koster</dt><dd>Mest. Medusa må gi toppbildet i listen (<code>lesDroppliste</code> i <code>apps/backend/src/lib/dropp.ts</code> og typen <code>Droppkort</code>). Ny komponent for vinduet. <code>Droppliste</code> kan brukes for resten. Pluggene i en ny, lav form uten skriptet som følger rullingen.</dd>
+          <dt>Risiko</dt><dd>Siden er bare så god som toppbildet, og ikke alle dropp har ett (da står hodene alene). Ett dropp får mye plass, så regelen for hvilket må være klar (nærmeste frist). Lange navn trenger mindre skrift (prøvd med «Sommerblomster til snitt»).</dd>
+        </dl>
+        <div class="valg"><a href="dropp-1.html">Åpne</a><a href="dropp-1.html?tilstand=ett">Ett åpent</a><a href="dropp-1.html?tilstand=ingen">Ingen dropp</a><a href="dropp-1.html?tilstand=sluttsalg">Sluttsalg og stengt</a></div>
+      </div>
+      <div>
+        <div class="bilder"><a href="dropp-1-flere-1440.png"><img src="dropp-1-flere-1440.png" alt="Retning 1 på 1440 px"></a><a href="dropp-1-flere-390.png"><img src="dropp-1-flere-390.png" alt="Retning 1 på 390 px"></a></div>
+        <div class="bilderad"><a href="dropp-1-ett-1440.png">Ett, 1440</a><a href="dropp-1-ingen-1440.png">Ingen, 1440</a><a href="dropp-1-sluttsalg-1440.png">Sluttsalg, 1440</a><a href="dropp-1-ett-390.png">Ett, 390</a><a href="dropp-1-ingen-390.png">Ingen, 390</a><a href="dropp-1-sluttsalg-390.png">Sluttsalg, 390</a></div>
+      </div>
+    </article>
+
+    <article class="retning">
+      <div>
+        <h3>2. Lista</h3>
+        <dl>
+          <dt>Først ser man</dt><dd>«3 dropp er åpne», med en blå ring rundt tallet, og droppene som lave, hvite rader: hodene, navnet og bonden, frist og sending, og knappen. De som kommer, står under «Kommer».</dd>
+          <dt>Pluggene</dt><dd>Små i toppen, til høyre for overskriften, med to-tre ord under hver: «Egen rotklump», «Rett i jorda», «Blomstrer tidligere». På mobil på én linje under overskriften.</dd>
+          <dt>Overskrift og logo</dt><dd>Overskriften er et tall og en setning, ikke et navn, og den blå ringen er en strektegning. Den er halvparten så stor som i dag.</dd>
+          <dt>Ingen dropp</dt><dd>«Ingen åpne dropp nå», en rad med e-postfeltet, og bøndene som rader med «Følg».</dd>
+          <dt>Mobil</dt><dd>Radene er lave kort med fire hoder til venstre og navn, bonde, frist og sending til høyre. Hele raden er lenken. Knappen er borte.</dd>
+          <dt>Koster</dt><dd>Middels. Ingen nye data. Ny komponent for radene ved siden av <code>Droppliste</code>, med samme merkelapp og hoder. Overskriften med tallet trenger nye tekster med flertall på fire språk.</dd>
+          <dt>Risiko</dt><dd>Fenger minst av de tre: det er en oversikt. Med ett dropp ser siden tynn ut. Forsiden har kort og /dropp rader, så det blir to former for det samme å holde ved like.</dd>
+        </dl>
+        <div class="valg"><a href="dropp-2.html">Åpne</a><a href="dropp-2.html?tilstand=ett">Ett åpent</a><a href="dropp-2.html?tilstand=ingen">Ingen dropp</a><a href="dropp-2.html?tilstand=sluttsalg">Sluttsalg og stengt</a></div>
+      </div>
+      <div>
+        <div class="bilder"><a href="dropp-2-flere-1440.png"><img src="dropp-2-flere-1440.png" alt="Retning 2 på 1440 px"></a><a href="dropp-2-flere-390.png"><img src="dropp-2-flere-390.png" alt="Retning 2 på 390 px"></a></div>
+        <div class="bilderad"><a href="dropp-2-ett-1440.png">Ett, 1440</a><a href="dropp-2-ingen-1440.png">Ingen, 1440</a><a href="dropp-2-sluttsalg-1440.png">Sluttsalg, 1440</a><a href="dropp-2-ett-390.png">Ett, 390</a><a href="dropp-2-ingen-390.png">Ingen, 390</a><a href="dropp-2-sluttsalg-390.png">Sluttsalg, 390</a></div>
+      </div>
+    </article>
+
+    <article class="retning anbefalt">
+      <div>
+        <span class="merke">Anbefalt</span>
+        <h3>3. Bedet</h3>
+        <dl>
+          <dt>Først ser man</dt><dd>De tre pluggene på rad øverst, som går fra blå strek til foto når siden åpnes. Rett under står droppkortene fra i dag.</dd>
+          <dt>Pluggene</dt><dd>Er toppen. Overskrift og én linje under hver. Ingen scene som står fast mens man ruller.</dd>
+          <dt>Overskrift og logo</dt><dd>Ingen stor overskrift. «Alle dropp» er en liten etikett midt over pluggene, med tallene ved siden av.</dd>
+          <dt>Ingen dropp</dt><dd>Pluggene står som før, og under dem et hvitt kort: «Ingen åpne dropp nå», e-postfeltet og bøndene man kan følge. Siden ser like levende ut uten dropp.</dd>
+          <dt>Mobil</dt><dd>Pluggene står små på én linje, med bare overskriften («Egen rotklump», «Rett i jorda», «Blomstrer tidligere»). Kortene under hverandre, som i dag.</dd>
+          <dt>Koster</dt><dd>Minst. Ingen nye data. <code>Droppliste</code> og <code>droppkort.css</code> brukes som de er for åpne og kommende dropp. Toppen og «Slik virker et dropp» tas bort fra <code>page.tsx</code>. <code>Pluggene</code> blir en lav rad, og bevegelsen blir ren CSS én gang når siden åpnes, så <code>pluggskript.tsx</code> og reglene for scenen i <code>blaatrykk.css</code> (<code>.scene</code>, <code>.fester .plugg</code>) kan gå. Bare /dropp bruker dem. Den tomme flaten (<code>.dtom</code>) får e-postfeltet og bøndene, og «ett åpent» får et kort til ved siden av.</dd>
+          <dt>Risiko</dt><dd>Pluggene og etiketten tar om lag 390 px på 1440 x 900. På en lav bærbar (1366 x 768) står kortene 434 px ned, så knappen og den nederste delen av hodene er under kanten. Uten en stor overskrift må pluggene og etiketten fortelle hva siden er.</dd>
+        </dl>
+        <div class="valg"><a href="dropp-3.html">Åpne</a><a href="dropp-3.html?tilstand=ett">Ett åpent</a><a href="dropp-3.html?tilstand=ingen">Ingen dropp</a><a href="dropp-3.html?tilstand=sluttsalg">Sluttsalg og stengt</a></div>
+      </div>
+      <div>
+        <div class="bilder"><a href="dropp-3-flere-1440.png"><img src="dropp-3-flere-1440.png" alt="Retning 3 på 1440 px"></a><a href="dropp-3-flere-390.png"><img src="dropp-3-flere-390.png" alt="Retning 3 på 390 px"></a></div>
+        <div class="bilderad"><a href="dropp-3-ett-1440.png">Ett, 1440</a><a href="dropp-3-ingen-1440.png">Ingen, 1440</a><a href="dropp-3-sluttsalg-1440.png">Sluttsalg, 1440</a><a href="dropp-3-ett-390.png">Ett, 390</a><a href="dropp-3-ingen-390.png">Ingen, 390</a><a href="dropp-3-sluttsalg-390.png">Sluttsalg, 390</a></div>
+      </div>
+    </article>
+  </div>
+
+  <h2>Felles for alle tre</h2>
+  <ul class="funn">
+    <li><b>Mindre tekst.</b> Forklaringen er én linje eller ingen. «Slik virker et dropp» er borte. Pluggene sier resten.</li>
+    <li><b>Sluttsalg:</b> lappen står i burgunder, som merket på droppsiden, og kortet sier «Bindende bestilling». Ingen nye data (fasen finnes i listen).</li>
+    <li><b>Nettopp stengt:</b> et stiplet kort, «Stengt», «Bonden pakker nå», og knappen «Følg bonden», så man får beskjed neste gang. <b>Krever nye data:</b> Medusa viser bare <code>planlagt</code>, <code>kommer</code> og <code>apent</code> i listen (<code>SYNLIGE_DROPP</code>).</li>
+    <li><b>Ingen dropp:</b> e-postfeltet står på siden, i stedet for en lenke til forsiden. I butikken er det nyhetsbrevet fra forsiden (<code>nyhetsbrev.tsx</code>), som også spør om jobb eller hobby. «Følg» går til bondens side, der følgeknappen er i dag.</li>
+    <li><b>Tekstene</b> som er nye eller kortere, må inn i alle fire språk (<code>src/i18n/meldinger/nb|en|sv|da</code>).</li>
+    <li><b>Bevegelse</b> bare med <code>transform</code> og <code>opacity</code>, bare med JavaScript, og ingen ved «mindre bevegelse». Uten JavaScript står alt ferdig.</li>
+    <li><b>Droppene er eksempler.</b> Bildene er de ekte (plugger, tegninger, hoder, toppbildet til Scoop, Martes portrett). Scoop har de ekte tallene fra den lokale butikken. De andre droppene og datoene er laget for skissen. Bøndene er Blomster i Byen og Blom i Vase.</li>
+  </ul>
+</main>
+</body>
+</html>
