@@ -63,3 +63,7 @@ Thumbs.db
 .turbo
 **/.medusa/
 *.tsbuildinfo
+
+# E-postoversikten tegnes av apps/backend/src/scripts/epostoversikt.ts fra testdata, og lages på nytt ved behov.
+design/epostoversikt/eposter/
+design/epostoversikt/data/

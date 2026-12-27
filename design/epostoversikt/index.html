@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-postene — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<!--
+  E-POSTOVERSIKTEN. Hver e-post butikken kan sende, tegnet av den ekte koden med testdata.
+  E-postene og data/ lages av apps/backend/src/scripts/epostoversikt.ts (se toppen av filen for kommandoen).
+  Notatene om designet står i notater.json og skrives for hånd.
+  Åpnes på design-preview: http://localhost:4173/epostoversikt/
+-->
+<style>
+  :root { --bunn: #FFEDE0; --blekk: #000; --kort: #fff; --tittel: #5E1A2B; --dus: #5b4a44; --linje: #e6d3c5; --gul: #fff3c4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bunn); color: var(--blekk); font: 400 16px/1.55 Manrope, system-ui, sans-serif; }
+  h1, h2, h3 { margin: 0; font-family: Gloock, Georgia, serif; font-weight: 400; color: var(--tittel); line-height: 1.1; }
+  h1 { font-size: 44px; }
+  h2 { font-size: 30px; margin: 56px 0 6px; scroll-margin-top: 84px; }
+  h3 { font-size: 22px; }
+  p { margin: 0; }
+  a { color: inherit; }
+  .bredde { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 44px 0 20px; }
+  header p { max-width: 62ch; margin-top: 12px; color: var(--dus); }
+  .linje { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bunn) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--linje); }
+  .linje .bredde { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding-top: 10px; padding-bottom: 10px; }
+  .valg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .valg button { padding: 7px 14px; border: 1.5px solid var(--tittel); border-radius: 999px; background: none; color: var(--tittel); font: 600 14px Manrope, system-ui, sans-serif; cursor: pointer; }
+  .valg button[aria-pressed="true"] { background: var(--tittel); color: var(--bunn); }
+  .gruppeinfo { color: var(--dus); font-size: 15px; }
+  .funn { margin-top: 26px; padding: 24px 28px; border-radius: 22px; background: var(--kort); }
+  .funn ul, .notat ul { margin: 10px 0 0; padding-left: 20px; }
+  .funn li, .notat li { margin-top: 6px; }
+  .epost { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 28px; margin-top: 22px; padding: 26px 28px 28px; border-radius: 22px; background: var(--kort); scroll-margin-top: 84px; }
+  .epost .nar { margin-top: 8px; color: var(--dus); }
+  dl { margin: 18px 0 0; font-size: 14px; }
+  dl div { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid var(--linje); }
+  dt { color: var(--dus); }
+  dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .merker { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .merke { padding: 3px 10px; border-radius: 999px; background: var(--bunn); font-size: 13px; font-weight: 600; }
+  .merke.mangler { background: var(--gul); }
+  .notat { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: var(--gul); font-size: 14px; }
+  .notat b { display: block; }
+  .kilde { margin-top: 14px; font-size: 12px; color: var(--dus); overflow-wrap: anywhere; }
+  .kilde a { margin-right: 10px; }
+  .visning { min-width: 0; }
+  .ramme { margin: 0 auto; border: 1px solid var(--linje); border-radius: 14px; overflow: hidden; background: #fff; transition: width .2s ease; }
+  .ramme + .ramme { margin-top: 16px; }
+  iframe { display: block; width: 100%; height: 420px; border: 0; }
+  body[data-bredde="mobil"] .ramme { width: 375px; max-width: 100%; }
+  .feil { padding: 16px; border-radius: 14px; background: var(--gul); font-weight: 600; }
+  .tom { margin-top: 30px; color: var(--dus); }
+  footer { padding: 60px 0 40px; color: var(--dus); font-size: 14px; }
+  @media (max-width: 860px) { .epost { grid-template-columns: 1fr; } h1 { font-size: 34px; } }
+</style>
+</head>
+<body data-bredde="bred">
+<header class="bredde">
+  <h1>E-postene</h1>
+  <p id="ingress">Henter …</p>
+</header>
+<div class="linje">
+  <div class="bredde">
+    <div class="valg" id="grupper" role="group" aria-label="Hvem e-posten går til"></div>
+    <div class="valg" role="group" aria-label="Bredde">
+      <button type="button" data-bredde="bred" aria-pressed="true">Bred</button>
+      <button type="button" data-bredde="mobil" aria-pressed="false">Mobil</button>
+    </div>
+    <div class="valg" role="group" aria-label="Lys eller mørk">
+      <button type="button" data-modus="light" aria-pressed="true">Lys</button>
+      <button type="button" data-modus="dark" aria-pressed="false">Mørk</button>
+    </div>
+  </div>
+</div>
+<main class="bredde" id="innhold"></main>
+<footer class="bredde">Tegnet med testdata av <code>apps/backend/src/scripts/epostoversikt.ts</code>. Ingen av e-postene er sendt.</footer>
+
+<script>
+const BOLKER = ["bestilling", "pamelding", "konto", "folgere", "bonde"]
+const GRUPPER = [
+  ["kunden", "Til kunden", "Det en kunde får når hun handler, melder seg på eller skriver til en bonde."],
+  ["folgerne", "Til følgerne", "Det de som følger en bonde, en plante eller nyhetsbrevet får. Alle kan meldes av med ett trykk."],
+  ["bonden", "Til bonden", "Det bonden får om bestillinger, påmeldinger, penger og søknader."],
+  ["marte", "Til Marte", "Det administratoren får når noe venter eller er meldt inn."],
+]
+const SVAR = { bonden: "Bonden", oss: "hei@blomsterkollektivet.no", ingen: "Ingen. Svar kommer ikke fram" }
+
+const hent = (sti) => fetch(sti, { cache: "no-store" }).then((svar) => (svar.ok ? svar.json() : null)).catch(() => null)
+const lag = (navn, egenskaper = {}, barn = []) => {
+  const e = Object.assign(document.createElement(navn), egenskaper)
+  for (const b of [].concat(barn)) if (b) e.append(b)
+  return e
+}
+const liste = (punkter) => lag("ul", {}, punkter.map((p) => lag("li", { textContent: p })))
+
+// Høyden følger innholdet, så hele e-posten vises uten egen rullefelt. Måles på nytt når bredden eller modusen byttes.
+const tilpass = (ramme) => {
+  const d = ramme.contentDocument
+  if (d && d.body) ramme.style.height = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight) + "px"
+}
+const tilpassAlle = () => document.querySelectorAll("iframe").forEach(tilpass)
+
+// E-postene har egne farger for mørk modus, og velger selv etter maskinens innstilling. Her skal knappen bestemme,
+// så regelen i e-posten byttes til «alltid» eller «aldri» før den vises. «Åpne alene» viser den urørt.
+let modus = "light"
+const kilder = new Map()
+const tegn = async (ramme) => {
+  const sti = ramme.dataset.side
+  if (!kilder.has(sti)) kilder.set(sti, await fetch(sti, { cache: "no-store" }).then((svar) => svar.text()))
+  ramme.srcdoc = kilder
+    .get(sti)
+    .replaceAll("(prefers-color-scheme:dark)", modus === "dark" ? "all" : "not all")
+    .replaceAll('content="light dark"', `content="${modus}"`)
+}
+
+function kort(scene, notater) {
+  const venstre = lag("div", {}, [lag("h3", { textContent: scene.navn }), lag("p", { className: "nar", textContent: scene.nar })])
+  const hoyre = lag("div", { className: "visning" })
+  if (scene.feil) hoyre.append(lag("p", { className: "feil", textContent: "Ikke tegnet: " + scene.feil }))
+  scene.eposter.forEach((e, i) => {
+    if (i === 0) {
+      const rad = (navn, verdi) => lag("div", {}, [lag("dt", { textContent: navn }), lag("dd", { textContent: verdi })])
+      venstre.append(lag("dl", {}, [rad("Fra", e.avsendernavn), rad("Svar går til", SVAR[e.svar]), rad("Emne", e.emne), rad("I innboksen", e.forhandstekst || "Ingen forhåndstekst")]))
+      venstre.append(lag("div", { className: "merker" }, [
+        lag("span", { className: "merke" + (e.tekstfil ? "" : " mangler"), textContent: e.tekstfil ? "Har tekstutgave" : "Mangler tekstutgave" }),
+        e.avmelding && lag("span", { className: "merke", textContent: "Avmelding med ett trykk" }),
+        scene.eposter.length > 1 && lag("span", { className: "merke", textContent: scene.eposter.length + " utgaver" }),
+      ]))
+    }
+    const ramme = lag("iframe", { title: scene.navn })
+    ramme.dataset.side = e.side
+    ramme.addEventListener("load", () => tilpass(ramme))
+    tegn(ramme)
+    hoyre.append(lag("div", { className: "ramme" }, ramme))
+  })
+  const mine = notater.eposter?.[scene.id]
+  if (mine?.length) venstre.append(lag("div", { className: "notat" }, [lag("b", { textContent: "Bør ses på" }), liste(mine)]))
+  const forste = scene.eposter[0]
+  venstre.append(lag("p", { className: "kilde" }, [
+    forste && lag("a", { href: forste.side, target: "_blank", textContent: "Åpne alene" }),
+    forste?.tekstfil && lag("a", { href: forste.tekstfil, target: "_blank", textContent: "Tekstutgaven" }),
+    lag("span", { textContent: scene.fil }),
+  ]))
+  return lag("article", { className: "epost", id: scene.id }, [venstre, hoyre])
+}
+
+async function start() {
+  const [notater, ...bolker] = await Promise.all([hent("notater.json"), ...BOLKER.map((b) => hent(`data/${b}.json`))])
+  const scener = bolker.flatMap((b) => b ?? [])
+  const innhold = document.getElementById("innhold")
+  const antall = scener.reduce((n, s) => n + Math.max(s.eposter.length, 1), 0)
+  document.getElementById("ingress").textContent = scener.length
+    ? `${antall} e-poster, tegnet av den ekte koden med testdata fra den lokale kopien. Ingen av dem er sendt. Det gule under en e-post er det som bør ses på.`
+    : "Ingen e-poster er tegnet ennå. Kjør apps/backend/src/scripts/epostoversikt.ts."
+  if (notater?.felles?.length) innhold.append(lag("section", { className: "funn" }, [lag("h3", { textContent: "Det som gjelder alle" }), liste(notater.felles)]))
+
+  const knapper = document.getElementById("grupper")
+  const velg = (gruppe) => {
+    knapper.querySelectorAll("button").forEach((k) => k.setAttribute("aria-pressed", String(k.dataset.gruppe === gruppe)))
+    document.querySelectorAll("section[data-gruppe]").forEach((s) => (s.hidden = gruppe !== "alle" && s.dataset.gruppe !== gruppe))
+    tilpassAlle()
+  }
+  knapper.append(lag("button", { type: "button", textContent: `Alle (${scener.length})`, onclick: () => velg("alle") }))
+  knapper.lastChild.dataset.gruppe = "alle"
+  for (const [gruppe, navn, om] of GRUPPER) {
+    const mine = scener.filter((s) => s.gruppe === gruppe)
+    if (!mine.length) continue
+    const knapp = lag("button", { type: "button", textContent: `${navn} (${mine.length})`, onclick: () => velg(gruppe) })
+    knapp.dataset.gruppe = gruppe
+    knapper.append(knapp)
+    const del = lag("section", {}, [lag("h2", { textContent: navn, id: gruppe }), lag("p", { className: "gruppeinfo", textContent: om }), ...mine.map((s) => kort(s, notater ?? {}))])
+    del.dataset.gruppe = gruppe
+    innhold.append(del)
+  }
+  velg("alle")
+  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
+}
+
+document.querySelectorAll("[data-bredde]").forEach((knapp) => knapp.addEventListener("click", () => {
+  document.body.dataset.bredde = knapp.dataset.bredde
+  document.querySelectorAll("button[data-bredde]").forEach((k) => k.setAttribute("aria-pressed", String(k === knapp)))
+  setTimeout(tilpassAlle, 260)
+}))
+document.querySelectorAll("[data-modus]").forEach((knapp) => knapp.addEventListener("click", () => {
+  modus = knapp.dataset.modus
+  document.querySelectorAll("button[data-modus]").forEach((k) => k.setAttribute("aria-pressed", String(k === knapp)))
+  document.querySelectorAll("iframe").forEach(tegn)
+}))
+window.addEventListener("resize", tilpassAlle)
+start()
+</script>
+</body>
+</html>

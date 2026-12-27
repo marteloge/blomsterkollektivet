@@ -4,6 +4,17 @@ Status 2026-12-23, kveld: punkt 1 til 11 og 13 i byggelisten (del 7) er bygget. 
 
 Kartleggingen er skrevet av designagenten mens Marte er borte, med modellen for betaling, frister og rabattkode som grunnlag (betalingsmodellen fra hovedagenten, «Betaling, frister og rabattkode», 2026-12-23). Skissene er [`../design/blaatrykk/epost.html`](../design/blaatrykk/epost.html), med hver e-post som egen fil (`epost-*.html`).
 
+## Oversikten: alle e-postene tegnet (2026-12-28)
+
+`design/epostoversikt/index.html` viser hver e-post slik koden lager den, 79 i alt, med hvem den er fra, hvor svar går, emnet, det innboksen viser, og bryter for mobil og mørk modus. Den åpnes på `http://localhost:4173/epostoversikt/` (tjenesten som viser `design/`).
+
+- **E-postene tegnes av** `apps/backend/src/scripts/epostoversikt.ts`. Scenene ligger i `apps/backend/src/scripts/epostoversikt/`, én fil per bolk, og kaller den ekte koden med testdata. Ingenting sendes: e-postene fanges idet de gis til varslene.
+- **Kjøres mot en kopi** av en testdatabase, aldri mot drift. Skriptet nekter når navnet på databasen ikke inneholder `epost`. Kommandoen står øverst i skriptet. Kopien som ble brukt, er `blomsterkollektivet_epost` i den lokale Postgres, laget av `blomsterkollektivet_dropp`.
+- **De tegnede e-postene er ikke i git** (`design/epostoversikt/eposter/` og `data/`), for testdataene har ekte adresser. De lages på nytt med skriptet.
+- **Notatene om designet** står i `design/epostoversikt/notater.json` og vises i gult under hver e-post. De skrives for hånd.
+- **Følgernes e-poster** går ikke gjennom den ekte utsendingen, som skriver status tilbake i køen. `folgere.ts` har en kopi av `lagDel` og `sendEn` fra `workflows/folging/send.ts`, og må rettes for hånd når utsendingen endres.
+- **Ikke med:** prøve-e-posten en administrator sender til seg selv, og dropp med to bønder (bare navnene er annerledes).
+
 ## Kort sagt
 
 - **Systemet sender 45 ulike e-poster** fra fem ulike oppsett. De nyeste (følgerne, planlagt brett) er gode. Kvitteringen er nesten god. Resten er avsnitt uten oppsett.

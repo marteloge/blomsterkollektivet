@@ -1,0 +1,35 @@
+{
+  "felles": [
+    "Ingen av de 79 e-postene har bilder. Skissen for «Et dropp åpner» har blomsterhodene, bildet av bonden og navnet i butikkens skrift. E-postene til følgerne har ingen plass til bilder i koden.",
+    "Kvitteringen har plass til et bilde av sorten på hver linje, men ingen sender bildet inn. Linjene er derfor bare tekst.",
+    "Logoen til bonden vises bare når den er lastet opp som PNG. Et JPEG gjøres om til WebP ved opplasting, og WebP hoppes over i e-post fordi Outlook ikke leser det. Da står bare navnet.",
+    "Blomsterkollektivets egne e-poster har en gråbeige bunn (#f6f1ea). Butikken har den varme (#FFEDE0). Navnet øverst står i Georgia, ikke i logoskriften.",
+    "Brødteksten er mørk brun (#2b2220). Designregelen sier svart.",
+    "Klokkeslett skrives på tre måter: «kl. 10–14», «kl. 10:00–14:00» og «kl. 23:59» ved siden av «kl. 23.59».",
+    "Samtalene og forespørslene sier at svar på e-posten ikke kommer fram. På tjeneren er adressen uten svar (EPOST_INGEN_SVAR) ikke satt, så de sendes fra hei@, og svar havner der.",
+    "Alle har tekstutgave og forhåndstekst, og alle holder seg på mobil og i mørk modus i denne oversikten. Ingen er sett i Gmail, Outlook eller Apple Mail.",
+    "Testgården har rosa farger på siden sin, så e-postene fra henne er rosa. Det er bondens eget utseende. Lenkene går til localhost fordi e-postene er tegnet lokalt."
+  ],
+  "eposter": {
+    "bestilling-kvittering": ["Linjene har ikke bilde av sorten.", "Fristen står som «kl. 23:59». Andre e-poster skriver «kl. 23.59»."],
+    "bestilling-kvittering-tillegg": ["«Hele bestillingen» nevner ikke rabattkodene som er brukt."],
+    "bestilling-tillegg-til-bonden": ["Emnet sier tillegg, men overskriften sier «Ny bestilling»."],
+    "bestilling-refusjon-hel": ["«Til kortet: Som slutter på 0007» har stor S midt i linjen."],
+    "bestilling-refusjon-del": ["«Til kortet: Som slutter på 0007» har stor S midt i linjen."],
+    "pamelding-bekreftelse": ["«Skriv til Testgården» går til samme side som knappen, og e-posten ber også kunden svare på e-posten."],
+    "pamelding-avmelding-til-bonden": ["«2 plasser er ledige igjen» er plassene denne kunden ga fra seg, ikke hvor mange som er ledige."],
+    "pamelding-vurdering-pakke": ["«På siden til Test Bonde» bruker navnet på personen. Resten av e-posten bruker navnet på gården."],
+    "pamelding-svar-pa-tilbakemelding": ["Setningen «det du skrev bare til bonden om Testgården» leser rart."],
+    "konto-nye-meldinger-kunde": ["Sier at svar ikke kommer fram. På tjeneren kommer de fram til hei@."],
+    "konto-nye-meldinger-bonde": ["Sier at svar ikke kommer fram. På tjeneren kommer de fram til hei@."],
+    "konto-kontaktkvittering": ["Sier at svar ikke kommer fram. På tjeneren kommer de fram til hei@."],
+    "konto-foresporsel-bonde": ["Sier at svar ikke kommer fram. På tjeneren kommer de fram til hei@."],
+    "konto-meldt-samtale": ["Knappen går til listen over samtaler, ikke til samtalen som er meldt."],
+    "folgere-dropp-apnet": ["Skissen har blomsterhodene og bildet av bonden. Denne har bare tekst."],
+    "folgere-velkommen-nyhetsbrev": ["Bunnen sier «for å følge Blomsterkollektivet på Blomsterkollektivet»."],
+    "folgere-ny-hendelse": ["«Plasser: 8 plasser» sier ordet to ganger.", "Tiden står som «kl. 10:00–14:00». Påmeldingen skriver «kl. 10–14»."],
+    "folgere-planlagt-brett": ["Har ikke avmelding med ett trykk, bare «Slett brettet» nederst."],
+    "bonde-utbetaling-feilet": ["Forklaringen fra Stripe står på engelsk."],
+    "bonde-admin-utbetalt-uten-sending": ["Knappen går til listen over bønder, ikke til bonden.", "Ordrenummer skrives «#34» her og «nr. 7» i e-postene til bonden."]
+  }
+}
