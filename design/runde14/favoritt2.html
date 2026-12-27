@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runde 14, andre omgang · Den valgte blomsten på stor skjerm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="favoritt.css">
+<style>
+  .oversikt { max-width: 1080px; margin: 0 auto; padding: 56px 40px 100px; }
+  .oversikt h1 { font-size: clamp(40px, 5vw, 60px); }
+  .oversikt h2 { margin-top: 60px; font-size: clamp(28px, 3vw, 40px); }
+  .oversikt h3 { font-size: 26px; }
+  .oversikt > p, .oversikt li { max-width: 740px; }
+  .oversikt p { margin-top: 12px; font-size: 17px; line-height: 1.55; }
+  .oversikt .sitat { padding-left: 18px; border-left: 3px solid var(--trykk); font-family: var(--serif); font-size: 21px; line-height: 1.35; }
+  .oversikt ul.punkt { display: grid; gap: 8px; margin-top: 14px; padding-left: 20px; list-style: disc; font-size: 16.5px; line-height: 1.5; }
+  .forslag { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+  .forslag article { display: flex; flex-direction: column; padding: 22px 24px; border-radius: 24px; background: var(--kort); box-shadow: 0 18px 36px -24px color-mix(in srgb, var(--skygge) 50%, transparent); }
+  .forslag article.anbefalt { outline: 2px solid var(--trykk); }
+  .forslag .merke { align-self: flex-start; margin-bottom: 10px; padding: 3px 10px 4px; border-radius: 999px; background: var(--trykk); color: var(--kort); font-size: 12.5px; font-weight: 700; }
+  .forslag p { font-size: 15.5px; color: var(--dus); }
+  .forslag .lenker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: auto; padding-top: 16px; font-size: 14.5px; }
+  .forslag .lenker a:not(.knapp) { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .forslag .lenker a.knapp { padding: 10px 18px; }
+  .oversikt p a, .oversikt li a { text-decoration: underline; text-underline-offset: 3px; }
+  .oversikt code { font-size: .88em; overflow-wrap: anywhere; }
+  .bilde { display: block; margin-top: 16px; border-radius: 12px; overflow: hidden; }
+  @media (max-width: 900px) { .oversikt { padding: 36px 20px 80px; } }
+</style>
+</head>
+<body>
+<main class="oversikt">
+  <h1>Den valgte blomsten på stor skjerm</h1>
+  <p>Runde 14, andre omgang, 27. desember 2026. Første omgang står på <a href="favoritt.html">favoritt.html</a>.</p>
+  <p class="sitat">«Ønsker litt mer app-følelse når en ser på en blomst. Kanskje en kan folde noe inn fra høyre side? Viser blomstene
+    full bredde, men når en klikker på en blomst, transition sånn at visningen som kommer ut fra høyre side får plass.»</p>
+  <ul class="punkt">
+    <li><b>Beholdt i alle tre:</b> «Buketten åpner seg» og arket fra bunnen på mobil, som i første omgang.</li>
+    <li><b>Tatt bort:</b> tegningen med «Trykk på en blomst» og pilen, og den stiplede plassen. Uten valg står blomstene i full bredde, og ingenting venter til høyre. Det gjelder også linjen under klyngen på mobil.</li>
+    <li><b>At hodene kan trykkes på,</b> sier ingressen («Trykk på en blomst du liker …»). I tillegg: pekeren blir en hånd, hodet løfter seg og retter seg opp, og navnet kommer fram. Med tastaturet får hodet en ring og samme navnelapp. Etter buketten nikker hodene én gang, ett og ett. Uten skript er hodene lenker til sortsiden.</li>
+    <li><b>Ingen hopp under kapitlet:</b> plassen under søket har en fast minstehøyde (430 piksler, mer hvis klyngen er høyere). Visningen ligger oppå med <code>position: absolute</code> og kan stikke inntil 130 piksler ned i luften over neste kapittel. Klyngen endrer aldri sin egen høyde, bare utseendet med transform. Jeg målte toppen av «Møt bøndene» før, under og etter hvert valg, bytte, søk og lukking: den sto stille i alle tre.</li>
+    <li><b>Lukke:</b> krysset, Esc, eller nytt trykk på samme blomst. Blomstene går tilbake til full bredde. Pilene og piltastene blar mellom blomstene uten å lukke.</li>
+  </ul>
+
+  <h2>Tre forslag</h2>
+  <div class="forslag">
+    <article class="anbefalt">
+      <span class="merke">Anbefalt</span>
+      <h3>1. Klyngen gir plass</h3>
+      <p>Martes idé. Klyngen trekker seg mot venstre og blir mindre, hodene ett og ett i en bølge, mens panelet glir inn fra høyre.
+        Hodet man trykket på, flyr inn i panelet og blir bildet der. Den valgte står på en hvit skive i klyngen. Alle blomstene er
+        synlige hele tiden, så man kan sammenligne.</p>
+      <div class="lenker"><a class="knapp" href="favoritt2-1.html">Åpne</a><a href="favoritt2-1-1440.png">1440</a><a href="favoritt2-1-1000.png">1000</a><a href="favoritt2-1.html?mange=1">60 sorter</a><a href="favoritt2-1.html?rolig=1">Rolig</a></div>
+    </article>
+    <article>
+      <h3>2. Detaljvisningen skyves inn</h3>
+      <p>Som å trykke på noe i en app: klyngen glir ut til venstre, og sorten skyves inn fra høyre over hele bredden. Stort bilde,
+        hvem som dyrker den, droppet som knapp. «Alle blomstene» går tilbake. Nederst en stripe med alle hodene for å bla.
+        Søker man, går man tilbake til blomstene.</p>
+      <div class="lenker"><a class="knapp" href="favoritt2-2.html">Åpne</a><a href="favoritt2-2-1440.png">1440</a><a href="favoritt2-2-1000.png">1000</a><a href="favoritt2-2.html?mange=1">60 sorter</a><a href="favoritt2-2.html?rolig=1">Rolig</a></div>
+    </article>
+    <article>
+      <h3>3. Blomsten løftes fram</h3>
+      <p>Ingen boks. Hodet flyr fram og blir stort midt i kapitlet, og de andre trekker seg tilbake, blasse og litt mindre. Navn og
+        bønder står rett på siden ved siden av. Trykker man på et av de blasse hodene, bytter blomsten på scenen.</p>
+      <div class="lenker"><a class="knapp" href="favoritt2-3.html">Åpne</a><a href="favoritt2-3-1440.png">1440</a><a href="favoritt2-3-1000.png">1000</a><a href="favoritt2-3.html?mange=1">60 sorter</a><a href="favoritt2-3.html?rolig=1">Rolig</a></div>
+    </article>
+  </div>
+  <p>Det er en helhet å prøve: rull ned fra toppen eller trykk «Finn favoritten din», se buketten åpne seg, velg en blomst, bla med
+    pilene, søk og lukk. «Spill av igjen» står nederst på hver side. På telefonen, eller i et vindu smalere enn 900 piksler, er alle
+    tre som første omgang.</p>
+  <a class="bilde" href="favoritt2-390.png"><img src="favoritt2-390.png" alt="På 390 piksler: toppen, etter knappen, arket med Candy Scoop, Raspberry Ripple og lukket" loading="lazy"></a>
+  <a class="bilde" href="favoritt2-1-60-1440.png"><img src="favoritt2-1-60-1440.png" alt="Forslag 1 med 60 sorter, før og etter valg" loading="lazy"></a>
+</main>
+</body>
+</html>
