@@ -53,72 +53,6 @@
     "tomTekst": "Growers put out drops before the season. Sign up for the newsletter, and we will tell you when the first one opens.",
     "tomLenke": "Hear when a drop opens"
   },
-  "mer": {
-    "tittel": "More than plants",
-    "tekst": "Growers run courses, open their gardens and sell at markets. Follow the ones you like, and ask them for flowers for whatever you are celebrating.",
-    "stempel": "COURSES · PICK YOUR OWN · MARKETS · OPEN GARDEN · ",
-    "stempelMidt": "More",
-    "skjer": {
-      "tittel": "Happening at the growers",
-      "tekst": "See which growers have what you are looking for.",
-      "finn": "Find growers with",
-      "alt": {
-        "kurs": "People around a work table in a greenhouse",
-        "selvplukk": "Dahlias in many colours in a bed",
-        "aapen_hage": "Stone path through a garden full of flowers",
-        "marked": "Buckets of flowers on a table by a gate",
-        "buketter": "Cosmos and calendula in a vase against a dark wooden wall"
-      }
-    },
-    "folg": {
-      "tittel": "Follow a grower",
-      "tekst": "You get an email when the grower opens a drop or posts a course. Email only, no account, and off with one tap.",
-      "etikett": "Example of an email",
-      "eksempel": "Example",
-      "fra": "From",
-      "emne": "Subject",
-      "avsender": "<b>The grower you follow</b> via Blomsterkollektivet",
-      "emnetekst": "The drop is open",
-      "overskrift": "The drop is open",
-      "brodtekst": "The grower has opened a drop of plug plants. Order before the order deadline, and the plants are sent when they can go in the ground.",
-      "frist": "Order deadline",
-      "fristVerdi": "In two weeks",
-      "sendes": "Sent",
-      "sendesVerdi": "In April",
-      "knapp": "See the drop",
-      "fot": "You get this email because you follow the grower. <u>Unsubscribe</u>",
-      "lenke": "Find a grower to follow"
-    },
-    "foresporsel": {
-      "tittel": "Flowers for a wedding or a party?",
-      "tekst": "Send one request, and choose which growers get it.",
-      "alt": "Hands tying a bouquet of pale flowers",
-      "steg1": "Tell us what you would like, and for which occasion.",
-      "steg2": "Choose up to five growers to ask.",
-      "steg3": "The growers reply by email, and you choose.",
-      "knapp": "Send a request"
-    },
-    "omtaler": {
-      "tittel": "Reviews from people who have bought",
-      "tekst": "The reviews are on the grower's page.",
-      "handlet": {
-        "tittel": "Only after a purchase",
-        "tekst": "Only someone who has bought from the grower can write a review."
-      },
-      "merket": {
-        "tittel": "Marked with what it is about",
-        "tekst": "You can see whether the review is about a variety, a course or the grower."
-      },
-      "svar": {
-        "tittel": "The grower can reply",
-        "tekst": "But cannot hide or delete the review."
-      }
-    },
-    "slutt": {
-      "tekst": "Find flower farmers near you",
-      "knapp": "See the map of growers"
-    }
-  },
   "vilSkape": {
     "merke": "What we want to create",
     "tittel": "More than plants",
@@ -126,6 +60,7 @@
     "stempel": "COURSES · PICK YOUR OWN · MARKETS · OPEN GARDEN · ",
     "stempelMidt": "More",
     "liste": "What we want to create",
+    "kommer": "Coming",
     "ting": {
       "kurs": "Courses",
       "selvplukk": "Pick your own",
@@ -133,6 +68,13 @@
       "marked": "Markets",
       "bryllup": "Flowers for weddings and parties",
       "omtaler": "Reviews from people who have bought"
+    },
+    "alt": {
+      "kurs": "People around a work table in a greenhouse",
+      "selvplukk": "Dahlias in many colours in a bed",
+      "aapenHage": "Stone path through a garden full of flowers",
+      "marked": "Buckets of flowers on a table by a gate",
+      "bryllup": "Hands tying a bouquet of pale flowers"
     },
     "brev": "Hear about it in the newsletter",
     "bonder": "See the flower farmers"

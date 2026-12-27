@@ -8,8 +8,8 @@ import Stempel from "./stempel"
 // FLISENE i «Møt bøndene», fra design/runde13/anbefalt/index.html: myk bølgekant (bolge-*.svg som maske), bildet,
 // stempelet med navnet, stedet, én setning og tilbudene som merker. Hele flisen går til siden til bonden: knappens
 // ::after dekker flisen. Holder man over, legger det seg et slør over bildet med «Se hva … tilbyr».
-// Siste flis er plassen til neste bonde: en tom plass med stiplet kant, uten bølgekanten. Uten bilde står en tegnet
-// blomst der bildet skulle stått.
+// Sist står plassen til neste bonde («Er det deg?»): ikke en flis, bare en tegning, teksten og en lenke med pil.
+// Uten bilde står en tegnet blomst der bildet til en bonde skulle stått.
 // data-antall sier hvor mange bønder det er, så stilarket kan legge plassen ved siden av eller under dem.
 export default function Bondefliser({ bonder }: { bonder: Kartbonde[] }) {
   const t = useTranslations("forside.bonder")
@@ -69,7 +69,7 @@ export default function Bondefliser({ bonder }: { bonder: Kartbonde[] }) {
           <p className="sted">{t("neste.sted")}</p>
           <p className="omhenne">{t("neste.tekst")}</p>
           <div className="kortfot">
-            <Link className="knapp lett kortlenke" href="/for-bonder">
+            <Link className="pil" href="/for-bonder">
               {t("neste.knapp")}
             </Link>
           </div>

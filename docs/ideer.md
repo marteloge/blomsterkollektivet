@@ -6,7 +6,8 @@ Ideer fra Marte som ikke er bestemt eller bygget. Nye ideer legges her, med dato
 |---|---|---|---|
 | Oppdrag: åpen markedsplass, også for butikkers KI-agenter | 2026-12-22 | Skrevet ned, med noen valg tatt | [oppdrag.md](oppdrag.md) |
 | Blomstermarked: marked med flere bønder, arrangør, QR-betaling og runden man planlegger | 2026-12-22 | Tegnet, ikke bygget | [blomstermarked.md](blomstermarked.md) |
-| Blomsterabonnement | 2026-12-22 | Bare idé | Under |
+| Blomsterabonnement (CSA) som bøndene selger | 2026-12-22, mer 2026-12-27 | Bare idé | Under |
+| Bondens profil samler alt for kjøperen: kontakt, plukkliste, kalender | 2026-12-27 | Bare idé | Under |
 | Stempelkort for kunder | 2026-12-22 | Bare idé | Under |
 | Bukettdager: bestill bukett og hent på gården | 2026-12-22 | Bare idé, for senere | Under |
 | Bondens egen kalender: bestillinger og hendelser i Google, Apple og Outlook | 2026-12-22 | **Feature, planlagt.** Nivå 1 først. Marte ser på det senere | Under |
@@ -35,6 +36,31 @@ Kunden betaler for faste leveringer fra én bonde gjennom sesongen, for eksempel
 - **Hva bonden lover:** «sesongens blomster» eller noe bestemt? Hva skjer når det er dårlig vær og lite å plukke?
 - **Henting eller levering:** henting hos bonden, lokal levering, eller ikke i posten fordi snittblomster ikke tåler posten?
 - **Hva plattformen tar:** samme prosent som for dropp?
+
+**Marte 2026-12-27:** «Kan du også notere ned forslag om CSA (blomsterabonnement), at bøndene kan selge det?»
+- CSA står for community supported agriculture, på norsk andelslandbruk: kunden kjøper en andel av sesongen på forhånd og henter eller får buketter gjennom den.
+- Det gjør abonnementet til noe bonden legger ut og selger selv, på linje med dropp, kurs og selvplukk, og ikke noe plattformen driver.
+- Det henger sammen med idéen under om at profilen samler alt for kjøperen: en abonnent trenger å vite når og hvor hun henter, hva hun får, og hvordan hun gir beskjed.
+
+## Profilen samler alt for kjøperen
+
+**Marte 2026-12-27:** «Og at vi på profilen har organisering av alt. F.eks. tydelig hvordan kjøper kan kommunisere lett, legge til i plukkliste, kalender, osv. You know. Bare noter ned ideen sånn at den kommer med videre.»
+
+Idéen: bondens side er stedet der en kjøper holder orden på alt hun har med bonden å gjøre, ikke bare en presentasjon.
+- **Kontakt:** det skal være tydelig hvordan kjøperen når bonden, og lett å gjøre det.
+- **Plukkliste:** kjøperen kan legge noe til i en plukkliste.
+- **Kalender:** det som skjer, og det kjøperen selv har bestilt eller meldt seg på, kan legges i kalenderen.
+- **Og så videre:** samme tanke for abonnement, kurs, selvplukk og dropp.
+
+**Det som finnes fra før og kan bygges videre på:**
+- Samtaler mellom kjøper og bonde («Skriv til …», innboksen til bonden, og «Meldinger» på Min side).
+- En offentlig kalender per bonde, `/bonde/<handle>/kalender.ics`, med hendelsene og fristene. Se «Bondens egen kalender» under.
+- Følging med e-post, påmelding til kurs og selvplukk, og bestillingene under Min side.
+
+**Ikke avklart:**
+- Hva plukklisten er: en ønskeliste over sorter, det kjøperen skal hente i et abonnement, eller en liste til selvplukk? Marte har bare nevnt ordet.
+- Om dette er en del av bondens side, av Min side, eller begge.
+- Hva som er Gratis, Pro og Premium for bonden.
 
 ## Stempelkort for kunder
 

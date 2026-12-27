@@ -4,11 +4,20 @@ import Stempel from "./stempel"
 
 // DETTE VIL VI SKAPE: det blå feltet fra design/runde13/anbefalt/index.html (.tegnebrett), skrevet om 2026-12-27 etter
 // Marte. Det er ennå for få bønder til at kurs, selvplukk og resten kan vises med lenker til kartet, så feltet sier hva vi
-// vil skape, ikke hva som skjer nå. Merket har en tom ring (.status uten .s-na), som et dropp som ikke er åpent.
-// Ingen bilder, eksempler eller lenker til sider som er tomme: bare veien til nyhetsbrevet og til bøndene. Feltet er så
-// lavt at de store snittblomstene i bunnen (.brettpynt) ville lagt seg under ordene, så de er ikke med.
+// vil skape, ikke hva som skjer nå. Merket øverst og merket på hvert bilde har en tom ring (.status uten .s-na), som et
+// dropp som ikke er åpent. Bildene er ikke lenker, og ingen side det ville vist til, har noe å vise ennå. Bare veien til
+// nyhetsbrevet og til bøndene er lenker.
 
-const TING = ["kurs", "selvplukk", "aapenHage", "marked", "bryllup", "omtaler"] as const
+// [hva, bildet]. Bildene er fra Unsplash (design/runde13/assets/KILDER.md, «gard/», og forespørselen), ikke fra noen av
+// bøndene i butikken. Omtalene har ikke noe bilde som passer, så der står fem tegnede stjerner.
+const TING = [
+  ["kurs", "/landing/gard/kurs-drivhus.jpg"],
+  ["selvplukk", "/landing/gard/georginer.jpg"],
+  ["aapenHage", "/landing/gard/hage-sti.jpg"],
+  ["marked", "/landing/gard/marked.jpg"],
+  ["bryllup", "/foresporsel/brud.webp"],
+  ["omtaler", null],
+] as const
 
 export default function VilSkape() {
   const t = useTranslations("forside.vilSkape")
@@ -32,8 +41,25 @@ export default function VilSkape() {
           </div>
 
           <ul className="skapeliste" aria-label={t("liste")} data-vis="">
-            {TING.map((ting) => (
-              <li key={ting}>{t(`ting.${ting}`)}</li>
+            {TING.map(([ting, bilde]) => (
+              <li key={ting}>
+                <span className="skapebilde">
+                  {bilde ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={bilde} alt={t(`alt.${ting}`)} loading="lazy" />
+                  ) : (
+                    <span className="stjerner" aria-hidden="true">
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                    </span>
+                  )}
+                  <span className="status">{t("kommer")}</span>
+                </span>
+                <span className="skapenavn">{t(`ting.${ting}`)}</span>
+              </li>
             ))}
           </ul>
 

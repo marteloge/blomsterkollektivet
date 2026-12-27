@@ -53,72 +53,6 @@
     "tomTekst": "Avlerne lægger drops ud før sæsonen. Tilmeld dig nyhedsbrevet, så får du besked, når det første åbner.",
     "tomLenke": "Få besked, når et drop åbner"
   },
-  "mer": {
-    "tittel": "Mere end planter",
-    "tekst": "Avlerne holder kurser, åbner haven og står på marked. Følg dem, du kan lide, og spørg dem om blomster til det, du skal fejre.",
-    "stempel": "KURSER · SELVPLUK · MARKED · ÅBEN HAVE · ",
-    "stempelMidt": "Mere",
-    "skjer": {
-      "tittel": "Det sker hos avlerne",
-      "tekst": "Se, hvilke avlere der har det, du leder efter.",
-      "finn": "Find avlere med",
-      "alt": {
-        "kurs": "Folk omkring et arbejdsbord i et drivhus",
-        "selvplukk": "Georginer i mange farver i et bed",
-        "aapen_hage": "Stensti gennem en have fuld af blomster",
-        "marked": "Spande med blomster på et bord ved en låge",
-        "buketter": "Kosmos og morgenfrue i en vase mod en mørk trævæg"
-      }
-    },
-    "folg": {
-      "tittel": "Følg en avler",
-      "tekst": "Du får en e-mail, når avleren åbner et drop eller lægger et kursus ud. Kun e-mail, ingen konto, og fra med ét tryk.",
-      "etikett": "Eksempel på en e-mail",
-      "eksempel": "Eksempel",
-      "fra": "Fra",
-      "emne": "Emne",
-      "avsender": "<b>Avleren, du følger</b> via Blomsterkollektivet",
-      "emnetekst": "Droppet er åbent",
-      "overskrift": "Droppet er åbent",
-      "brodtekst": "Avleren har åbnet et drop med plugplanter. Bestil før sidste frist, så sendes planterne, når de kan plantes ud.",
-      "frist": "Sidste frist",
-      "fristVerdi": "Om to uger",
-      "sendes": "Sendes",
-      "sendesVerdi": "I april",
-      "knapp": "Se droppet",
-      "fot": "Du får denne e-mail, fordi du følger avleren. <u>Afmeld</u>",
-      "lenke": "Find en avler at følge"
-    },
-    "foresporsel": {
-      "tittel": "Blomster til bryllup eller fest?",
-      "tekst": "Send én forespørgsel, og vælg selv, hvilke avlere der får den.",
-      "alt": "Hænder, der binder en buket med lyse blomster",
-      "steg1": "Fortæl, hvad du ønsker dig, og til hvilken anledning.",
-      "steg2": "Vælg op til fem avlere, der får spørgsmålet.",
-      "steg3": "Avlerne svarer dig på e-mail, og du vælger selv.",
-      "knapp": "Send en forespørgsel"
-    },
-    "omtaler": {
-      "tittel": "Anmeldelser fra dem, der har handlet",
-      "tekst": "Anmeldelserne står på avlerens side.",
-      "handlet": {
-        "tittel": "Kun efter et køb",
-        "tekst": "Kun den, der har købt noget hos avleren, kan skrive en anmeldelse."
-      },
-      "merket": {
-        "tittel": "Mærket med, hvad den gælder",
-        "tekst": "Du kan se, om anmeldelsen gælder en sort, et kursus eller avleren."
-      },
-      "svar": {
-        "tittel": "Avleren kan svare",
-        "tekst": "Men ikke skjule eller slette anmeldelsen."
-      }
-    },
-    "slutt": {
-      "tekst": "Find blomsteravlere nær dig",
-      "knapp": "Se kortet over avlerne"
-    }
-  },
   "vilSkape": {
     "merke": "Det her vil vi skabe",
     "tittel": "Mere end planter",
@@ -126,6 +60,7 @@
     "stempel": "KURSER · SELVPLUK · MARKED · ÅBEN HAVE · ",
     "stempelMidt": "Mere",
     "liste": "Det, vi vil skabe",
+    "kommer": "Kommer",
     "ting": {
       "kurs": "Kurser",
       "selvplukk": "Selvpluk",
@@ -133,6 +68,13 @@
       "marked": "Marked",
       "bryllup": "Blomster til bryllup og fest",
       "omtaler": "Anmeldelser fra dem, der har handlet"
+    },
+    "alt": {
+      "kurs": "Folk omkring et arbejdsbord i et drivhus",
+      "selvplukk": "Georginer i mange farver i et bed",
+      "aapenHage": "Stensti gennem en have fuld af blomster",
+      "marked": "Spande med blomster på et bord ved en låge",
+      "bryllup": "Hænder, der binder en buket med lyse blomster"
     },
     "brev": "Få besked i nyhedsbrevet",
     "bonder": "Se blomsteravlerne"

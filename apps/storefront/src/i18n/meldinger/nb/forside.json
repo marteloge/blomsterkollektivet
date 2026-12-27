@@ -53,72 +53,6 @@
     "tomTekst": "Bøndene legger ut dropp før sesongen. Meld deg på nyhetsbrevet, så får du beskjed når det første åpner.",
     "tomLenke": "Få beskjed når et dropp åpner"
   },
-  "mer": {
-    "tittel": "Mer enn planter",
-    "tekst": "Bøndene holder kurs, åpner hagen og står på marked. Følg dem du liker, og spør dem om blomster til det du skal feire.",
-    "stempel": "KURS · SELVPLUKK · MARKED · ÅPEN HAGE · ",
-    "stempelMidt": "Mer",
-    "skjer": {
-      "tittel": "Det skjer hos bøndene",
-      "tekst": "Se hvilke bønder som har det du er ute etter.",
-      "finn": "Finn bønder med",
-      "alt": {
-        "kurs": "Folk rundt et arbeidsbord i et drivhus",
-        "selvplukk": "Georginer i mange farger i et bed",
-        "aapen_hage": "Steinsti gjennom en hage full av blomster",
-        "marked": "Bøtter med blomster på et bord ved en port",
-        "buketter": "Kosmos og ringblomst i en vase mot en mørk trevegg"
-      }
-    },
-    "folg": {
-      "tittel": "Følg en bonde",
-      "tekst": "Du får e-post når bonden åpner et dropp eller legger ut et kurs. Bare e-post, ingen konto, og av med ett trykk.",
-      "etikett": "Eksempel på en e-post",
-      "eksempel": "Eksempel",
-      "fra": "Fra",
-      "emne": "Emne",
-      "avsender": "<b>Bonden du følger</b> via Blomsterkollektivet",
-      "emnetekst": "Droppet er åpent",
-      "overskrift": "Droppet er åpent",
-      "brodtekst": "Bonden har åpnet et dropp med pluggplanter. Bestill før fristen, så sendes plantene når de kan settes ut.",
-      "frist": "Frist",
-      "fristVerdi": "Om to uker",
-      "sendes": "Sendes",
-      "sendesVerdi": "I april",
-      "knapp": "Se droppet",
-      "fot": "Du får denne e-posten fordi du følger bonden. <u>Meld meg av</u>",
-      "lenke": "Finn en bonde å følge"
-    },
-    "foresporsel": {
-      "tittel": "Blomster til bryllup eller fest?",
-      "tekst": "Send én forespørsel, og velg selv hvilke bønder som får den.",
-      "alt": "Hender som binder en bukett med lyse blomster",
-      "steg1": "Fortell hva du ønsker deg, og til hvilken anledning.",
-      "steg2": "Velg opptil fem bønder som får spørsmålet.",
-      "steg3": "Bøndene svarer deg på e-post, og du velger selv.",
-      "knapp": "Send en forespørsel"
-    },
-    "omtaler": {
-      "tittel": "Omtaler fra dem som har handlet",
-      "tekst": "Omtalene står på siden til bonden.",
-      "handlet": {
-        "tittel": "Bare etter et kjøp",
-        "tekst": "Bare den som har kjøpt noe av bonden, kan skrive en omtale."
-      },
-      "merket": {
-        "tittel": "Merket med hva den gjelder",
-        "tekst": "Du ser om omtalen gjelder en sort, et kurs eller bonden."
-      },
-      "svar": {
-        "tittel": "Bonden kan svare",
-        "tekst": "Men ikke skjule eller slette omtalen."
-      }
-    },
-    "slutt": {
-      "tekst": "Finn blomsterbønder nær deg",
-      "knapp": "Se kartet over bøndene"
-    }
-  },
   "vilSkape": {
     "merke": "Dette vil vi skape",
     "tittel": "Mer enn planter",
@@ -126,6 +60,7 @@
     "stempel": "KURS · SELVPLUKK · MARKED · ÅPEN HAGE · ",
     "stempelMidt": "Mer",
     "liste": "Det vi vil skape",
+    "kommer": "Kommer",
     "ting": {
       "kurs": "Kurs",
       "selvplukk": "Selvplukk",
@@ -133,6 +68,13 @@
       "marked": "Marked",
       "bryllup": "Blomster til bryllup og fest",
       "omtaler": "Omtaler fra dem som har handlet"
+    },
+    "alt": {
+      "kurs": "Folk rundt et arbeidsbord i et drivhus",
+      "selvplukk": "Georginer i mange farger i et bed",
+      "aapenHage": "Steinsti gjennom en hage full av blomster",
+      "marked": "Bøtter med blomster på et bord ved en port",
+      "bryllup": "Hender som binder en bukett med lyse blomster"
     },
     "brev": "Få beskjed i nyhetsbrevet",
     "bonder": "Se blomsterbøndene"

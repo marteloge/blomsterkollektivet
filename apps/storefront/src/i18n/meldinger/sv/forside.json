@@ -53,72 +53,6 @@
     "tomTekst": "Odlarna lägger ut drops före säsongen. Anmäl dig till nyhetsbrevet, så får du besked när den första öppnar.",
     "tomLenke": "Få besked när en drop öppnar"
   },
-  "mer": {
-    "tittel": "Mer än plantor",
-    "tekst": "Odlarna håller kurser, öppnar trädgården och står på marknader. Följ dem du gillar, och fråga dem om blommor till det du ska fira.",
-    "stempel": "KURS · SJÄLVPLOCK · MARKNAD · ÖPPEN TRÄDGÅRD · ",
-    "stempelMidt": "Mer",
-    "skjer": {
-      "tittel": "Det händer hos odlarna",
-      "tekst": "Se vilka odlare som har det du letar efter.",
-      "finn": "Hitta odlare med",
-      "alt": {
-        "kurs": "Människor runt ett arbetsbord i ett växthus",
-        "selvplukk": "Dahlior i många färger i en rabatt",
-        "aapen_hage": "Stenstig genom en trädgård full av blommor",
-        "marked": "Hinkar med blommor på ett bord vid en grind",
-        "buketter": "Rosenskära och ringblomma i en vas mot en mörk trävägg"
-      }
-    },
-    "folg": {
-      "tittel": "Följ en odlare",
-      "tekst": "Du får mejl när odlaren öppnar en drop eller lägger ut en kurs. Bara mejl, inget konto, och av med ett tryck.",
-      "etikett": "Exempel på ett mejl",
-      "eksempel": "Exempel",
-      "fra": "Från",
-      "emne": "Ämne",
-      "avsender": "<b>Odlaren du följer</b> via Blomsterkollektivet",
-      "emnetekst": "Dropen är öppen",
-      "overskrift": "Dropen är öppen",
-      "brodtekst": "Odlaren har öppnat en drop med pluggplantor. Beställ före sista dag att beställa, så skickas plantorna när de kan planteras ut.",
-      "frist": "Sista dag",
-      "fristVerdi": "Om två veckor",
-      "sendes": "Skickas",
-      "sendesVerdi": "I april",
-      "knapp": "Se dropen",
-      "fot": "Du får det här mejlet för att du följer odlaren. <u>Avsluta prenumerationen</u>",
-      "lenke": "Hitta en odlare att följa"
-    },
-    "foresporsel": {
-      "tittel": "Blommor till bröllop eller fest?",
-      "tekst": "Skicka en förfrågan, och välj själv vilka odlare som får den.",
-      "alt": "Händer som binder en bukett med ljusa blommor",
-      "steg1": "Berätta vad du önskar dig, och till vilket tillfälle.",
-      "steg2": "Välj upp till fem odlare som får frågan.",
-      "steg3": "Odlarna svarar dig på mejl, och du väljer själv.",
-      "knapp": "Skicka en förfrågan"
-    },
-    "omtaler": {
-      "tittel": "Omdömen från dem som har handlat",
-      "tekst": "Omdömena står på odlarens sida.",
-      "handlet": {
-        "tittel": "Bara efter ett köp",
-        "tekst": "Bara den som har köpt något av odlaren kan skriva ett omdöme."
-      },
-      "merket": {
-        "tittel": "Märkt med vad det gäller",
-        "tekst": "Du ser om omdömet gäller en sort, en kurs eller odlaren."
-      },
-      "svar": {
-        "tittel": "Odlaren kan svara",
-        "tekst": "Men inte dölja eller radera omdömet."
-      }
-    },
-    "slutt": {
-      "tekst": "Hitta blomsterodlare nära dig",
-      "knapp": "Se kartan över odlarna"
-    }
-  },
   "vilSkape": {
     "merke": "Det här vill vi skapa",
     "tittel": "Mer än plantor",
@@ -126,6 +60,7 @@
     "stempel": "KURS · SJÄLVPLOCK · MARKNAD · ÖPPEN TRÄDGÅRD · ",
     "stempelMidt": "Mer",
     "liste": "Det vi vill skapa",
+    "kommer": "Kommer",
     "ting": {
       "kurs": "Kurser",
       "selvplukk": "Självplock",
@@ -133,6 +68,13 @@
       "marked": "Marknad",
       "bryllup": "Blommor till bröllop och fest",
       "omtaler": "Omdömen från dem som har handlat"
+    },
+    "alt": {
+      "kurs": "Människor runt ett arbetsbord i ett växthus",
+      "selvplukk": "Dahlior i många färger i en rabatt",
+      "aapenHage": "Stenstig genom en trädgård full av blommor",
+      "marked": "Hinkar med blommor på ett bord vid en grind",
+      "bryllup": "Händer som binder en bukett med ljusa blommor"
     },
     "brev": "Få besked i nyhetsbrevet",
     "bonder": "Se blomsterodlarna"
