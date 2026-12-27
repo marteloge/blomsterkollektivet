@@ -738,3 +738,17 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Rettet samtidig:** på 901 til 1100 px, med én eller tre bønder, hadde plassen ingen tegning (den ble ikke strukket og fikk bredden 0).
   - **Sett i nettleseren:** 1440, 1000 og 390 px med de tre testbøndene, og 1440 px med to, én og ingen bønder (fliser skjult i prøvefanen, for testdataene har tre).
 - Fra Marte: «Mer enn planter», finnes alt her nå? Skal vi heller skrive generelt hva vi ønsker å bygge? Svar: alt i feltet er bygget (kartet med filter på kurs, selvplukk, åpen hage, marked og buketter, hendelser med påmelding, følging med e-post, forespørsel og omtaler). Sjekket nå: sidene svarer i den lokale kopien, og testdataene har hendelser, påmeldinger, omtaler, forespørsler og følgere. Hver funksjon er ikke klikket gjennom på nytt. Kurs har påmelding, men ikke betaling. På domenet er det ingen bønder ennå, så lenkene går til et tomt kart. Teksten er ikke endret. Forslaget står i svaret til Marte.
+
+### 2026-12-27, status og måling
+
+- Fra Marte: hva er status, er alt ok? Svar: ja, butikken er oppe. Sjekket nå, uten å endre noe:
+  - **Utenfra:** forsiden, Om oss, plantebiblioteket, `/dropp`, Medusa og admin svarer 200, og `www` sender videre. Sertifikatene gjelder til 2027-03-23 og fornyes av Caddy.
+  - **Tjeneren:** seks tjenester kjører og er friske, 1 314 av 3 796 MB minne i bruk, 34 % av disken. Brannmuren ligger på.
+  - **Kopier:** nattkopien av databasen er tatt hver natt til og med 2026-12-27, og Hetzner har sju daglige kopier. Kopi utenfor Hetzner finnes fortsatt ikke.
+  - **Venter:** tjeneren ber om omstart etter en oppdatering av `libc6`. Ikke gjort.
+  - **Tre feil i butikkens logg siste to døgn:** «The Server Reference ID did not match the expected format». Det er forespørsler med et ugyldig handlingsnummer, og de ble avvist. Hvem som sendte dem, er ikke undersøkt.
+  - **Innholdet på domenet:** ingen bønder, ingen dropp, ingen påmeldinger, ingen ordre, én kunde og én administrator. Stripe står i testmodus.
+  - **Funnet:** [for-lansering.md](for-lansering.md) sier fortsatt at ingen adresse peker til tjeneren og at e-post mangler nøkkel. Begge deler er gjort. Ikke rettet.
+  - **På Mac-en:** hovedmappen lå 71 commits bak `origin/main` og er hentet opp. Den lokale Medusa der kjører fortsatt gammel kode, og den lokale butikken står stoppet. 4,3 GB ledig disk, og Docker har 20,6 GB byggelager.
+  - **Ikke sjekket:** hvor `hei@` sendes videre i dag.
+- Fra Marte: skal vi sette opp Search Console og PostHog? Svar: ja til begge. Search Console først, med DNS-bekreftelse for hele domenet og nettstedskartet (25 adresser). PostHog uten informasjonskapsler, så butikken slipper samtykkebanner, og med et avsnitt i personvernerklæringen. Planen står i svaret til Marte og venter på hennes ja. Ingenting er satt opp.
