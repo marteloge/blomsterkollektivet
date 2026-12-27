@@ -901,6 +901,12 @@ Presentasjonen er `design/runde14/index.html` (`http://localhost:4173/runde14/`)
 
 ![Side om side](bilder/runde14-side-om-side.png)
 
+Anbefalingen alene står i `design/runde14/anbefalingen.html`: de fem e-postene i full størrelse, på bred skjerm og mobil ved siden av hverandre, hva som er hentet fra hvert forslag, og hvilke av de 79 e-postene som får blomsterflaten, blomsten ved linjene eller ingen blomster.
+
+![Droppet er åpent i anbefalingen](bilder/runde14-d-apent.png)
+
+![Samme e-post fra en bonde med egne farger](bilder/runde14-d-apent-bonde.png)
+
 **Valgene som venter på Marte:**
 
 1. Retningen: A, B, C eller anbefalingen.

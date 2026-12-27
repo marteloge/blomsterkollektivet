@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Anbefalingen: e-postene — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<!--
+  RUNDE 14, anbefalingen alene (2026-12-28): de fem e-postene i design/runde14/d/ i full størrelse, på bred skjerm og
+  mobil ved siden av hverandre, med hva som er hentet fra hvert forslag og hvilke e-poster som får blomsterflaten.
+  Sammenligningen med A, B og C står i index.html. Åpnes på http://localhost:4173/runde14/anbefalingen.html
+-->
+<style>
+  :root { --bunn: #FFEDE0; --blekk: #000; --kort: #fff; --tittel: #5E1A2B; --dus: #5b4a44; --linje: #e6d3c5; --gul: #fff3c4; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bunn); color: var(--blekk); font: 400 17px/1.55 Manrope, system-ui, sans-serif; }
+  h1, h2, h3 { margin: 0; font-family: Gloock, Georgia, serif; font-weight: 400; color: var(--tittel); line-height: 1.1; }
+  h1 { font-size: 52px; }
+  h2 { font-size: 34px; }
+  h3 { font-size: 22px; }
+  p { margin: 0; }
+  a { color: inherit; }
+  .bredde { max-width: 1360px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 56px 0 8px; }
+  header p { max-width: 60ch; margin-top: 14px; font-size: 19px; }
+  .skisse { position: fixed; right: 14px; bottom: 14px; z-index: 9; padding: 8px 14px; border-radius: 12px; background: #000; color: var(--bunn); font-size: 13px; }
+  .tre { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 30px; }
+  .tre article { padding: 22px 24px 24px; border-radius: 22px; background: var(--kort); }
+  .tre small { display: block; margin-bottom: 6px; font-weight: 700; font-size: 13px; color: var(--dus); }
+  .tre p { margin-top: 8px; font-size: 16px; }
+  .linje { position: sticky; top: 0; z-index: 5; margin-top: 40px; background: color-mix(in srgb, var(--bunn) 92%, transparent); backdrop-filter: blur(6px); border-block: 1px solid var(--linje); }
+  .linje .bredde { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding-top: 10px; padding-bottom: 10px; }
+  .valg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .valg button { padding: 7px 14px; border: 1.5px solid var(--tittel); border-radius: 999px; background: none; color: var(--tittel); font: 600 14px Manrope, system-ui, sans-serif; cursor: pointer; }
+  .valg button[aria-pressed="true"] { background: var(--tittel); color: var(--bunn); }
+  .hopp { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; font-weight: 600; }
+  .epost { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 600px) minmax(0, 375px); gap: 28px; align-items: start; padding: 56px 0 0; scroll-margin-top: 60px; }
+  .epost .om p { margin-top: 10px; }
+  .epost .om ul { margin: 14px 0 0; padding-left: 18px; font-size: 15px; }
+  .epost .om li { margin-top: 6px; }
+  .epost .om .hva { margin-top: 16px; font-size: 14px; color: var(--dus); }
+  .rute > b { display: flex; justify-content: space-between; padding: 0 2px 8px; font-size: 14px; }
+  .rute > b a { font-weight: 400; color: var(--dus); }
+  .ramme { border: 1px solid var(--linje); border-radius: 14px; overflow: hidden; background: #fff; }
+  .ramme iframe { display: block; border: 0; transform-origin: 0 0; }
+  .regler { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 22px; }
+  .regler article, .videre { padding: 24px 28px 26px; border-radius: 22px; background: var(--kort); }
+  .regler ul, .videre ul { margin: 10px 0 0; padding-left: 20px; }
+  .regler li, .videre li { margin-top: 6px; }
+  .del { margin-top: 72px; }
+  .del > p { max-width: 70ch; margin-top: 10px; color: var(--dus); }
+  .videre { margin-top: 22px; max-width: 900px; }
+  footer { padding: 70px 0 60px; color: var(--dus); font-size: 14px; }
+  @media (max-width: 1180px) { .epost { grid-template-columns: minmax(0, 1fr) minmax(0, 375px); } .epost .om { grid-column: 1 / -1; } }
+  @media (max-width: 760px) { .epost { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 38px; } }
+</style>
+</head>
+<body>
+<span class="skisse">Skisse. Navn og tall er funnet på.</span>
+
+<header class="bredde">
+  <h1>Anbefalingen</h1>
+  <p>Én e-post skal kjennes som butikken, leses fort, og vise blomstene når den selger blomster. Derfor er dette tre forslag satt sammen til ett.</p>
+  <div class="tre">
+    <article><small>Fra A</small><h3>Grunnmuren</h3><p>Krem rundt et hvitt kort, navnet i butikkens skrift, burgunder titler og svart tekst. Blomsten står ved hver linje i en bestilling, og bonden ved navnet sitt.</p></article>
+    <article><small>Fra B</small><h3>Blomsterflaten</h3><p>E-postene som selger et dropp, åpner med blomstene i droppet. Ingen andre e-poster har den, så den betyr alltid «her er det noe å bestille».</p></article>
+    <article><small>Fra C</small><h3>Tegningen</h3><p>En liten blå erteblomst lukker hver e-post. Den er vår signatur, og står der også når bonden har egne farger.</p></article>
+  </div>
+</header>
+
+<div class="linje">
+  <div class="bredde">
+    <div class="valg" role="group" aria-label="Lys eller mørk">
+      <button type="button" data-modus="light" aria-pressed="true">Lys</button>
+      <button type="button" data-modus="dark" aria-pressed="false">Mørk</button>
+    </div>
+    <div class="valg" role="group" aria-label="Bilder">
+      <button type="button" data-bilder="pa" aria-pressed="true">Bilder på</button>
+      <button type="button" data-bilder="av" aria-pressed="false">Bilder av</button>
+    </div>
+    <nav class="hopp" id="hopp" aria-label="E-postene"></nav>
+  </div>
+</div>
+
+<main>
+  <div class="bredde" id="eposter"></div>
+
+  <section class="del bredde">
+    <h2>Hvem får hva</h2>
+    <p>De fem over er tegnet. Resten av de 79 følger de samme reglene.</p>
+    <div class="regler">
+      <article>
+        <h3>Med blomsterflate</h3>
+        <ul>
+          <li>Droppet er åpent</li>
+          <li>Siste dager før fristen</li>
+          <li>En plante du følger, er i et nytt dropp</li>
+          <li>Rabattkoden i sluttsalget</li>
+          <li>Brettet ditt venter</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Blomsten bare ved linjene</h3>
+        <ul>
+          <li>Kvitteringen og tillegget</li>
+          <li>Pakken er sendt, ny sendetid og refusjon</li>
+          <li>Ny bestilling, til bonden</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Ingen blomster</h3>
+        <ul>
+          <li>Påmelding til kurs, og påminnelsen</li>
+          <li>Samtaler og forespørsler</li>
+          <li>Nytt passord og konto</li>
+          <li>Utbetalinger og beskjeder til bonden</li>
+          <li>Alt til deg som administrator</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="del bredde">
+    <h2>Det som ikke er på plass</h2>
+    <div class="videre">
+      <ul>
+        <li><b>Blomsterflaten er satt sammen for hånd.</b> Koden må lage ett bilde per dropp av hodene til sortene i droppet. Det er ikke prøvd.</li>
+        <li><b>Hodene finnes bare for Scoop.</b> Andre sorter har ikke et frilagt hode ennå. Uten hoder ser e-posten ut som forslag A.</li>
+        <li><b>I mørk modus er flaten lys.</b> Den står som et bilde i det mørke kortet. Trykk «Mørk» over og se.</li>
+        <li><b>Med bildene av</b> står navnene på sortene der flaten skulle vært. Trykk «Bilder av» over og se.</li>
+        <li><b>Ikke sett i Gmail, Outlook eller Apple Mail.</b> Det gjøres med ekte e-poster når det er bygget.</li>
+        <li><b>Bildene er Danzigers,</b> og rettigheten er ikke avklart.</li>
+      </ul>
+    </div>
+    <p style="margin-top: 22px"><a href="index.html">Se de tre forslagene side om side, og valgene</a></p>
+  </section>
+</main>
+<footer class="bredde">E-postene ligger i <code>design/runde14/d</code>. Teksten i dem står i <code>innhold.md</code>.</footer>
+
+<script>
+const EPOSTER = [
+  { fil: "apent", navn: "Droppet er åpent", om: "Til dem som følger bonden, når et dropp åpner. Den viktigste e-posten vi sender for å selge.",
+    punkter: ["Blomstene i droppet først, så bonden med bilde og navn.", "Bondens egen tekst står i kursiv, så den skiller seg fra vår.", "Frist, sending og frakt på én rad, og én knapp."] },
+  { fil: "kvittering", navn: "Kvittering", om: "Til kunden rett etter betalingen. Den skal leses fort, og alt som loven krever, skal stå der.",
+    punkter: ["Ingen blomsterflate. Det hun betalte, står øverst.", "Blomsten ved hver linje, så hun ser hva hun har kjøpt.", "Avbestilling, adressen og selgeren som i dag, med bildet av bonden ved selgeren."] },
+  { fil: "pamelding", navn: "Du er påmeldt", om: "En kort beskjed. De fleste e-postene vi sender, ser ut som denne.",
+    punkter: ["Bonden, tittelen, det som er avtalt, og én knapp.", "Ingen blomster, for den handler ikke om en sort."] },
+  { fil: "ny-bestilling", navn: "Ny bestilling, til bonden", om: "Til bonden når noen har bestilt. Alltid i våre farger, for det er vi som skriver til henne.",
+    punkter: ["Samme linjer som i kvitteringen, med blomsten ved hver.", "Pengene for seg, med «Du får» som den sterke linjen."] },
+  { fil: "apent-bonde", navn: "Droppet er åpent, fra en bonde med egne farger", om: "Samme e-post fra Blom i Vase, som har rosa og egen logo på siden sin.",
+    punkter: ["Følger bonden: fargen rundt kortet og bak blomstene, titlene, knappen og logoen.", "Alltid vårt: navnet øverst, det hvite kortet, teksten, erteblomsten og bunnen."] },
+]
+
+const valg = { modus: "light", bilder: "pa" }
+const kilder = new Map()
+const lag = (navn, egenskaper = {}, barn = []) => {
+  const e = Object.assign(document.createElement(navn), egenskaper)
+  for (const b of [].concat(barn)) if (b) e.append(b)
+  return e
+}
+const hent = async (sti) => {
+  if (!kilder.has(sti)) kilder.set(sti, await fetch(sti, { cache: "no-store" }).then((svar) => svar.text()))
+  return kilder.get(sti)
+}
+// Rammen har e-postens ekte bredde, og krympes bare når ruten er smalere. Høyden følger innholdet.
+const tilpass = (ramme) => {
+  const d = ramme.contentDocument
+  const rute = ramme.parentElement
+  const bredde = Number(ramme.dataset.bredde)
+  if (!d?.body || !rute?.clientWidth) return
+  const skala = Math.min(1, rute.clientWidth / bredde)
+  ramme.style.width = bredde + "px"
+  ramme.style.transform = `scale(${skala})`
+  const hoyde = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight)
+  ramme.style.height = hoyde + "px"
+  rute.style.height = Math.ceil(hoyde * skala) + "px"
+}
+// E-postene velger selv lys eller mørk etter maskinen. Her bestemmer knappen, så regelen byttes før visning.
+const tegn = async (ramme) => {
+  const sti = ramme.dataset.side
+  ramme.srcdoc = (await hent(sti))
+    .replace(/<head>/i, `<head><base href="${new URL(sti, location.href).href}">`)
+    .replaceAll("(prefers-color-scheme:dark)", valg.modus === "dark" ? "all" : "not all")
+    .replaceAll('content="light dark"', `content="${valg.modus}"`)
+    .replace(/<img\b([^>]*?)\ssrc=/gi, valg.bilder === "av" ? "<img$1 data-uten-src=" : "<img$1 src=")
+}
+const rute = (navn, side, bredde) => {
+  const ramme = lag("iframe", { title: navn })
+  ramme.dataset.side = side
+  ramme.dataset.bredde = bredde
+  ramme.addEventListener("load", () => { tilpass(ramme); setTimeout(() => tilpass(ramme), 500) })
+  tegn(ramme)
+  return lag("div", { className: "rute" }, [lag("b", {}, [lag("span", { textContent: navn }), lag("a", { href: side, target: "_blank", textContent: "Åpne" })]), lag("div", { className: "ramme" }, ramme)])
+}
+
+const eposter = document.getElementById("eposter")
+const hopp = document.getElementById("hopp")
+for (const e of EPOSTER) {
+  hopp.append(lag("a", { href: "#" + e.fil, textContent: e.fil === "apent-bonde" ? "Med bondens farger" : e.navn.split(",")[0] }))
+  eposter.append(lag("section", { className: "epost", id: e.fil }, [
+    lag("div", { className: "om" }, [lag("h2", { textContent: e.navn }), lag("p", { textContent: e.om }), lag("ul", {}, e.punkter.map((p) => lag("li", { textContent: p })))]),
+    rute("På bred skjerm", `d/${e.fil}.html`, 600),
+    rute("På mobil", `d/${e.fil}.html`, 375),
+  ]))
+}
+for (const navn of ["modus", "bilder"]) {
+  document.querySelectorAll(`[data-${navn}]`).forEach((knapp) => knapp.addEventListener("click", () => {
+    valg[navn] = knapp.dataset[navn]
+    document.querySelectorAll(`button[data-${navn}]`).forEach((k) => k.setAttribute("aria-pressed", String(k === knapp)))
+    document.querySelectorAll("iframe").forEach(tegn)
+  }))
+}
+window.addEventListener("resize", () => document.querySelectorAll("iframe").forEach(tilpass))
+</script>
+</body>
+</html>
