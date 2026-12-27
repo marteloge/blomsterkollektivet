@@ -105,10 +105,12 @@ html.fester:not(.forbi) .kapitler { opacity: 0; visibility: hidden; }
 @media (max-width: 900px) {
   html:has(.landing) { scroll-padding-top: 60px; }
   /* Toppen på mobil er som før: teksten øverst, tegningene nederst. Velgeren tar plass, så teksten står høyere,
-     og tegningene får det som er igjen av høyden under teksten, aldri mer enn bredden tillater. */
+     og tegningene får det som er igjen av høyden under teksten, aldri mer enn bredden tillater.
+     Velgeren er like liten som i kapittellinjen og bare så bred som ordene, så overskriften og knappen er det tyngste
+     i toppen (Marte 2026-12-27: i full bredde var den det første og største man så). */
   .landing .midt { padding-top: 20px; }
-  .landing .midt .velger { display: flex; width: 100%; }
-  .landing .midt .velger a { flex: 1; padding: 9px 8px 10px; font-size: 14.5px; }
+  .landing .midt .velger { padding: 3px; }
+  .landing .midt .velger a { padding: 6px 12px 7px; font-size: 13.5px; }
   .landing .midt h1 { font-size: clamp(34px, 10vw, 50px); }
   .landing .midt p { font-size: 17px; }
   .landing .toppen .venstre { height: clamp(104px, 100% - 500px, 65.4vw); }
@@ -123,6 +125,11 @@ html.fester:not(.forbi) .kapitler { opacity: 0; visibility: hidden; }
   .landing .kapittel { padding-top: 64px; }
   .landing .kapittelhode h2 { font-size: clamp(34px, 9vw, 44px); }
   .landing .kapittelhode > p:not(.kmerke) { font-size: 17px; }
+}
+
+/* De lengste navnene (svensk) får ikke plass ved siden av hverandre på de smaleste telefonene. */
+@media (max-width: 380px) {
+  .landing .midt .velger .lang { display: none; }
 }
 
 /* Mindre bevegelse: ingenting nikker eller glir. */

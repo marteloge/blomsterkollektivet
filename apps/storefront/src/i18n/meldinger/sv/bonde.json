@@ -5,7 +5,9 @@
     "ingress": "Odlarna i {nettsted}, i Norge, Sverige och Danmark. Se vem som har självplock, kurser, gårdsbutik och öppna drops, och vem som är närmast dig.",
     "blimed": "Odlar du blommor? <lenke>Var med</lenke>",
     "foresporsel": "Vill du ha något gjort?",
-    "mangler": "Odlarna lägger in sig själva. Odlar du blommor? <lenke>Ansök om att vara med</lenke>, så står du här när du är godkänd.",
+    "tips": "Känner du någon som borde vara med? <lenke>Tipsa oss</lenke>",
+    "tipsEmne": "Tips om en blomsterodlare",
+    "mangler": "Odlarna lägger in sig själva. Odlar du blommor? <lenke>Ansök om att vara med</lenke>, så står du här när du är godkänd. Känner du någon som borde stå här? <tips>Tipsa oss</tips>.",
     "bonder": "{antall, plural, one {# odlare} other {# odlare}}",
     "iLand": " i {land}",
     "land": {

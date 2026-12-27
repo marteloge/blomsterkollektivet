@@ -5,7 +5,9 @@
     "ingress": "The growers in {nettsted}, in Norway, Sweden and Denmark. See who offers pick-your-own, workshops, a farm shop and open drops, and who is closest to you.",
     "blimed": "Do you grow flowers? <lenke>Join us</lenke>",
     "foresporsel": "Want something made?",
-    "mangler": "The growers add themselves. Do you grow flowers? <lenke>Apply to join</lenke>, and you’ll be listed here once you’re approved.",
+    "tips": "Know someone who should join? <lenke>Tell us</lenke>",
+    "tipsEmne": "Tip about a flower farmer",
+    "mangler": "The growers add themselves. Do you grow flowers? <lenke>Apply to join</lenke>, and you’ll be listed here once you’re approved. Know someone who should be listed here? <tips>Tell us</tips>.",
     "bonder": "{antall, plural, one {# grower} other {# growers}}",
     "iLand": " in {land}",
     "land": {

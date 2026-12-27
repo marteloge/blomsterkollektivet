@@ -119,6 +119,24 @@
       "knapp": "Se kartan över odlarna"
     }
   },
+  "vilSkape": {
+    "merke": "Det här vill vi skapa",
+    "tittel": "Mer än plantor",
+    "tekst": "Plantorna är där vi börjar. Vi vill att du också ska kunna träffa blomsterodlarna nära dig: lära av dem, plocka själv och gå en sväng i deras trädgård. Det kommer efter hand som fler odlare är med.",
+    "stempel": "KURS · SJÄLVPLOCK · MARKNAD · ÖPPEN TRÄDGÅRD · ",
+    "stempelMidt": "Mer",
+    "liste": "Det vi vill skapa",
+    "ting": {
+      "kurs": "Kurser",
+      "selvplukk": "Självplock",
+      "aapenHage": "Öppen trädgård",
+      "marked": "Marknad",
+      "bryllup": "Blommor till bröllop och fest",
+      "omtaler": "Omdömen från dem som har handlat"
+    },
+    "brev": "Få besked i nyhetsbrevet",
+    "bonder": "Se blomsterodlarna"
+  },
   "brev": {
     "tittel": "Få besked när något öppnar",
     "tekst": "Nya odlare, säsongen och det som öppnar, direkt i inkorgen."

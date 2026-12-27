@@ -3,8 +3,6 @@
    andre sider når stilarket blir liggende etter at man har gått videre.
    Kapitlene: blomstene (.k-planter), bøndene (.k-bonder), droppene (.k-dropp), det blå feltet (.k-snart) og bunnen. */
 
-.forside { --bolge: url("/landing/bolge.svg"); }
-
 /* TEGNINGENE utenfor toppen: Martes blomster og snittblomster brukt som maske og fylt med trykkfargen.
    --ar er forholdet i originalen. */
 .forside :is([class^="m-"], [class*=" m-"]) { display: block; flex: none; aspect-ratio: var(--ar); background: var(--trykk); -webkit-mask: var(--motiv) no-repeat center bottom / contain; mask: var(--motiv) no-repeat center bottom / contain; transform-origin: 50% 100%; }
@@ -103,17 +101,15 @@
 .forside .sortneste .pil { font-size: 15px; }
 .forside :is(.tilbiblioteket, .tomlenke) { margin-top: 18px; }
 
-/* 2. BØNDENE: flisene med myke bølgekanter. Omrisset er en maske (bolge.svg) som strekkes til flisens størrelse,
-   og hver flis får den speilet sin vei. Skyggen ligger på flisen som filter, siden en maske ville klippet bort en vanlig skygge.
-   Bølgen går inntil 3,6 % av bredden og 2,4 % av høyden inn i flisen. Luften rundt innholdet regnes derfor fra
-   bølgens innerste punkt: 3,6 % pluss 20 px på sidene, og fast oppe og nede. */
+/* 2. BØNDENE: flisene med myk bølgekant. Omrisset er en maske som strekkes til flisen. Derfor finnes det ett omriss
+   for hver form flisen har: høy (ved siden av hverandre), bred (mobil) og lang (nettbrett). Hvert er tegnet i flisens
+   egne mål, så bølgen svinger om lag 4 px ut og inn og er 200 px lang på alle bredder. Alle flisene har samme omriss:
+   da de var speilet hver sin vei, ble raden urolig. Bølgen går inntil 8 px inn i flisen, og luften rundt innholdet kommer
+   utenpå det. Skyggen ligger på flisen som filter, siden en maske ville klippet bort en vanlig skygge. */
 .forside .finn { margin-top: 30px; }
 .forside .bondeliste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.forside .bkort { position: relative; container-type: inline-size; display: flex; flex-direction: column; padding: 34px calc(20px + 3.6%) 36px; filter: drop-shadow(0 16px 18px color-mix(in srgb, var(--skygge) 20%, transparent)); transition: translate .35s cubic-bezier(.2, .8, .2, 1), filter .35s; }
-.forside .bkort::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--kort); -webkit-mask: var(--bolge) center / 100% 100% no-repeat; mask: var(--bolge) center / 100% 100% no-repeat; }
-.forside .bkort:nth-child(2)::before { scale: -1 1; }
-.forside .bkort:nth-child(3)::before { scale: 1 -1; }
-.forside .bkort:nth-child(4)::before { scale: -1 -1; }
+.forside .bkort { --topp: 40px; position: relative; container-type: inline-size; display: flex; flex-direction: column; padding: var(--topp) 38px 44px; filter: drop-shadow(0 16px 18px color-mix(in srgb, var(--skygge) 20%, transparent)); transition: translate .35s cubic-bezier(.2, .8, .2, 1), filter .35s; }
+.forside .bkort::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--kort); -webkit-mask: url("/landing/bolge-hoy.svg") center / 100% 100% no-repeat; mask: url("/landing/bolge-hoy.svg") center / 100% 100% no-repeat; }
 /* Hele flisen er lenken til bondens side: knappens ::after dekker flisen. Holder man over, løfter flisen seg, bildet kommer
    nærmere, stempelet vipper, og et slør legger seg over bildet med «Se hva … tilbyr» og en pil. Knappen beholder fargen. */
 .forside .kortlenke { white-space: normal; }
@@ -130,7 +126,7 @@
 .forside .bkort:hover .se-mer b::after { animation: forside-dytt .7s ease-in-out infinite alternate; }
 @keyframes forside-dytt { to { translate: 7px 0; } }
 /* Stempelet står på nedre høyre hjørne av bildet. Bildet er to tredeler så høyt som flisen er bred innvendig (100cqw). */
-.forside .stempel.pa-kort { position: absolute; right: 12px; top: calc(34px + 66.667cqw - 62px); width: 100px; height: 100px; rotate: 8deg; pointer-events: none; transition: rotate .45s cubic-bezier(.2, .8, .2, 1.3), scale .45s cubic-bezier(.2, .8, .2, 1.3); }
+.forside .stempel.pa-kort { position: absolute; right: 18px; top: calc(var(--topp) + 66.667cqw - 62px); width: 100px; height: 100px; rotate: 8deg; pointer-events: none; transition: rotate .45s cubic-bezier(.2, .8, .2, 1.3), scale .45s cubic-bezier(.2, .8, .2, 1.3); }
 .forside .bkort:hover .stempel.pa-kort { rotate: -7deg; scale: 1.08; }
 .forside .kortbilde { position: relative; display: block; margin: 0; overflow: hidden; aspect-ratio: 3 / 2; border-radius: 12px; }
 .forside .kortbilde img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 30%); transition: scale .7s cubic-bezier(.2, .8, .2, 1); }
@@ -213,6 +209,15 @@
 /* Nederst i feltet: én lys stripe med spørsmålet og knappen. */
 .forside .snartslutt { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 64px; padding: 22px 24px 22px 34px; border-radius: 999px; background: var(--bunn); }
 .forside .snartslutt p { font: 400 clamp(22px, 2.1vw, 30px)/1.15 var(--serif); }
+
+/* DETTE VIL VI SKAPE (vil-skape.tsx): feltet slik det står til det finnes nok bønder til kurs, selvplukk og resten. Merket øverst
+   og ringene foran hvert ord er tomme, som et dropp som ikke er åpent ennå. Ordene står som en rekke, ikke som kort. */
+.forside .vilskape .kmerke + h2 { margin-top: 18px; }
+.forside .skapeliste { display: flex; flex-wrap: wrap; gap: 14px 34px; max-width: 1040px; margin-top: 40px; }
+.forside .skapeliste li { display: flex; align-items: center; gap: 12px; font: 400 clamp(24px, 2.3vw, 32px)/1.15 var(--serif); color: var(--bunn); }
+.forside .skapeliste li::before { content: ""; flex: none; width: 11px; height: 11px; border: 1.5px solid var(--lys); border-radius: 50%; }
+.forside .skapevalg { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 44px; }
+.forside .tegnebrett .skapevalg .pil { color: var(--bunn); }
 
 /* DET SKJER HOS BØNDENE: bildene som fotografier med hvit kant, lagt litt på skrå. De retter seg når man holder over,
    og hver går til kartet over bøndene med det tilbudet. */
@@ -311,15 +316,24 @@
   .forside .kapitteltopp { flex-direction: column; align-items: flex-start; gap: 14px; }
   .forside .finn { margin-top: 22px; }
   .forside :is(.stempel.pa-kort, .se-mer) { display: none; }
-  /* Flisene på mobil: bildet til venstre, navnet og stedet til høyre, resten under. */
+  /* Flisene på mobil: navnet, stedet, teksten og merkene til venstre, og bildet til høyre, like høyt som teksten, så
+     det ikke står tom plass ved siden av teksten. Knappen står under, til venstre. */
   .forside .bondeliste { grid-template-columns: 1fr; gap: 12px; }
   /* [data-antall] gjør reglene sterkere enn plasseringen av plassen til neste bonde på bredere skjermer. */
-  .forside .bondeliste[data-antall] .bkort { grid-column: auto; display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 14px; align-items: start; max-width: none; padding: 26px calc(16px + 3.6%) 28px; }
-  .forside .bondeliste[data-antall] .bkort .kortbilde { grid-row: 1 / span 2; width: 92px; aspect-ratio: 1; }
+  .forside .bondeliste[data-antall] .bkort { grid-column: auto; display: grid; grid-template-columns: minmax(0, 1fr) clamp(104px, 34%, 200px); column-gap: 16px; align-items: start; max-width: none; padding: 28px 28px 30px; }
+  /* Flisen er lang og lav her. På telefon er den så smal at det brede omrisset passer bedre (under). */
+  .forside .bkort::before { -webkit-mask-image: url("/landing/bolge-lang.svg"); mask-image: url("/landing/bolge-lang.svg"); }
+  /* Bildet dekker radene med tekst (inntil fire: navn, sted, tekst og merker) og er aldri lavere enn det er bredt.
+     Selve bildet ligger fritt i rammen, så det er teksten og ikke bildefilen som bestemmer høyden. */
+  .forside .bondeliste[data-antall] .bkort .kortbilde { grid-column: 2; grid-row: 1 / span 4; align-self: stretch; aspect-ratio: auto; min-height: clamp(104px, 34cqw, 200px); }
+  .forside .bondeliste[data-antall] .bkort .kortbilde img { position: absolute; inset: 0; }
+  .forside .bondeliste[data-antall] .bkort .kortbilde.tegnet { align-items: center; }
+  .forside .bondeliste[data-antall] .bkort .kortbilde.tegnet i { width: 62%; height: auto; }
   .forside .bondeliste[data-antall] .bkort .kortkropp { display: contents; }
-  .forside .bkort .kortkropp > * { grid-column: 1 / -1; }
-  .forside .bkort .kortkropp > h3 { grid-column: 2; grid-row: 1; align-self: end; font-size: 25px; }
-  .forside .bkort .kortkropp > .sted { grid-column: 2; grid-row: 2; align-self: start; margin-top: 6px; font-size: 13.5px; }
+  .forside .bkort .kortkropp > * { grid-column: 1; }
+  .forside .bkort .kortkropp > h3 { font-size: 25px; }
+  .forside .bkort .kortkropp > .sted { margin-top: 6px; font-size: 13.5px; }
+  .forside .bkort .kortkropp > .kortfot { grid-column: 1 / -1; }
   .forside .omhenne { margin-top: 12px; font-size: 15px; }
   .forside .bkort-neste .omhenne { display: none; }
   .forside .kortfot { padding-top: 14px; }
@@ -340,6 +354,9 @@
   .forside .snartslutt { margin-top: 44px; padding: 22px; border-radius: 28px; }
   .forside .snartslutt .knapp { width: 100%; text-align: center; white-space: normal; }
   .forside .snartrad { grid-template-columns: 1fr; gap: 46px; margin-top: 44px; }
+  .forside .skapeliste { flex-direction: column; gap: 12px; margin-top: 30px; }
+  .forside .skapeliste li { font-size: 23px; }
+  .forside .skapevalg { flex-direction: column; gap: 16px; margin-top: 34px; }
   /* Bildene ruller sidelengs. Feltet rundt har luft over og under, så skyggen og skråstillingen ikke kuttes. */
   .forside .hendelser { display: flex; gap: 16px; margin: 6px -16px 0; padding: 16px 20px 30px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
   .forside .hendelser::-webkit-scrollbar { display: none; }
@@ -347,6 +364,10 @@
   .forside .fs-kort .knapp { display: block; text-align: center; white-space: normal; }
   .forside .k-forbonder { padding-left: 8px; padding-right: 8px; }
   .forside .forbonderflate { padding: 44px 20px 48px; border-radius: 32px; }
+}
+/* TELEFON: flisene til bøndene er bredere enn de er høye, men ikke lange. */
+@media (max-width: 560px) {
+  .forside .bkort::before { -webkit-mask-image: url("/landing/bolge-bred.svg"); mask-image: url("/landing/bolge-bred.svg"); }
 }
 
 /* Mindre bevegelse: ingenting vaier, svever eller glir. */

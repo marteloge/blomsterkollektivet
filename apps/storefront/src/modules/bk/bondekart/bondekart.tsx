@@ -13,6 +13,7 @@ import {
   visPostnummer,
 } from "@lib/bk/kart-typer"
 import { bondeadresse, NETTSTED } from "@lib/bk/nettsted"
+import { EPOST } from "@modules/bk/felles/bunn"
 import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
 import { CSSProperties, ReactNode, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
@@ -220,6 +221,12 @@ export default function Bondekart({ bonder, start, startpost }: Props) {
       {tekst}
     </Link>
   )
+  // Et tips om en bonde som burde være med, går som e-post til oss, med emnet ferdig utfylt. Ikke noe skjema ennå.
+  const tips = (tekst: ReactNode) => (
+    <a className="lenke" href={`mailto:${EPOST}?subject=${encodeURIComponent(t("tipsEmne"))}`}>
+      {tekst}
+    </a>
+  )
 
   // FILTERET PÅ MOBIL: arket nedenfra.
   const apneArk = () => {
@@ -261,6 +268,7 @@ export default function Bondekart({ bonder, start, startpost }: Props) {
             </Link>
           </p>
           <p className="blimed">{t.rich("blimed", { lenke })}</p>
+          <p className="blimed">{t.rich("tips", { lenke: tips })}</p>
         </div>
       </header>
 
@@ -329,7 +337,7 @@ export default function Bondekart({ bonder, start, startpost }: Props) {
               </div>
             </div>
           )}
-          <p className="mangler">{t.rich("mangler", { lenke })}</p>
+          <p className="mangler">{t.rich("mangler", { lenke, tips })}</p>
         </section>
 
         <section className="kart" aria-label={t("kartet.navn")}>

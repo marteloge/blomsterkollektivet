@@ -6,8 +6,8 @@ import { EPOST } from "@modules/bk/felles/bunn"
 import Bondefliser from "@modules/bk/forside/bondefliser"
 import Droppliste from "@modules/bk/forside/droppliste"
 import HvemDyrker from "@modules/bk/forside/hvem-dyrker"
-import Mer from "@modules/bk/forside/mer"
 import Nyhetsbrev from "@modules/bk/forside/nyhetsbrev"
+import VilSkape from "@modules/bk/forside/vil-skape"
 import Landingsbunn from "@modules/bk/landing/bunn"
 import Kapittellinje from "@modules/bk/landing/kapittellinje"
 import Landingskript from "@modules/bk/landing/landingskript"
@@ -52,7 +52,7 @@ export default async function Forside() {
 
   return (
     <div className="landing forside">
-      <Landingstopp les="hage" apent={apent} />
+      <Landingstopp les="hage" knapp="#planter" />
       <main>
         <Kapittellinje
           les="hage"
@@ -134,7 +134,7 @@ export default async function Forside() {
           </div>
         </section>
 
-        <Mer hoder={sorter.slice(0, 5).map((sort) => sort.portrett!)} />
+        <VilSkape />
       </main>
       <Landingsbunn>
         {/* Skjemaet har selv id="nyhetsbrev", så lenkene hit treffer det. */}

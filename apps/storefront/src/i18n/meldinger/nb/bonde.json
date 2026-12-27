@@ -5,7 +5,9 @@
     "ingress": "Bøndene i {nettsted}, i Norge, Sverige og Danmark. Se hvem som har selvplukk, kurs, gårdsbutikk og åpne dropp, og hvem som er nærmest deg.",
     "blimed": "Dyrker du blomster? <lenke>Bli med</lenke>",
     "foresporsel": "Vil du ha noe laget?",
-    "mangler": "Bøndene legger seg inn selv. Dyrker du blomster? <lenke>Søk om å bli med</lenke>, så står du her når du er godkjent.",
+    "tips": "Kjenner du noen som burde bli med? <lenke>Tips oss</lenke>",
+    "tipsEmne": "Tips om en blomsterbonde",
+    "mangler": "Bøndene legger seg inn selv. Dyrker du blomster? <lenke>Søk om å bli med</lenke>, så står du her når du er godkjent. Kjenner du noen som burde stå her? <tips>Tips oss</tips>.",
     "bonder": "{antall, plural, one {# bonde} other {# bønder}}",
     "iLand": " i {land}",
     "land": {

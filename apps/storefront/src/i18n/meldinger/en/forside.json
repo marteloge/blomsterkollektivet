@@ -119,6 +119,24 @@
       "knapp": "See the map of growers"
     }
   },
+  "vilSkape": {
+    "merke": "What we want to create",
+    "tittel": "More than plants",
+    "tekst": "Plants are where we start. We want you to be able to meet the flower farmers near you too: learn from them, pick your own and walk through their gardens. It will come as more growers join.",
+    "stempel": "COURSES · PICK YOUR OWN · MARKETS · OPEN GARDEN · ",
+    "stempelMidt": "More",
+    "liste": "What we want to create",
+    "ting": {
+      "kurs": "Courses",
+      "selvplukk": "Pick your own",
+      "aapenHage": "Open gardens",
+      "marked": "Markets",
+      "bryllup": "Flowers for weddings and parties",
+      "omtaler": "Reviews from people who have bought"
+    },
+    "brev": "Hear about it in the newsletter",
+    "bonder": "See the flower farmers"
+  },
   "brev": {
     "tittel": "Hear when something opens",
     "tekst": "New growers, the season and what opens, straight to your inbox."

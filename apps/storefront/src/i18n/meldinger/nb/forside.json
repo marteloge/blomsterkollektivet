@@ -119,6 +119,24 @@
       "knapp": "Se kartet over bøndene"
     }
   },
+  "vilSkape": {
+    "merke": "Dette vil vi skape",
+    "tittel": "Mer enn planter",
+    "tekst": "Plantene er der vi begynner. Vi vil at du også skal kunne møte blomsterbøndene nær deg: lære av dem, plukke selv og gå en tur i hagen deres. Det kommer etter hvert som flere bønder blir med.",
+    "stempel": "KURS · SELVPLUKK · MARKED · ÅPEN HAGE · ",
+    "stempelMidt": "Mer",
+    "liste": "Det vi vil skape",
+    "ting": {
+      "kurs": "Kurs",
+      "selvplukk": "Selvplukk",
+      "aapenHage": "Åpen hage",
+      "marked": "Marked",
+      "bryllup": "Blomster til bryllup og fest",
+      "omtaler": "Omtaler fra dem som har handlet"
+    },
+    "brev": "Få beskjed i nyhetsbrevet",
+    "bonder": "Se blomsterbøndene"
+  },
   "brev": {
     "tittel": "Få beskjed når noe åpner",
     "tekst": "Nye bønder, sesongen og det som åpner, rett i innboksen."

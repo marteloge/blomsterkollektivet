@@ -5,7 +5,9 @@
     "ingress": "Avlerne i {nettsted}, i Norge, Sverige og Danmark. Se hvem der har selvpluk, kurser, gårdbutik og åbne drops, og hvem der er nærmest dig.",
     "blimed": "Dyrker du blomster? <lenke>Vær med</lenke>",
     "foresporsel": "Vil du have noget lavet?",
-    "mangler": "Avlerne lægger sig selv ind. Dyrker du blomster? <lenke>Ansøg om at være med</lenke>, så står du her, når du er godkendt.",
+    "tips": "Kender du nogen, der burde være med? <lenke>Tip os</lenke>",
+    "tipsEmne": "Tip om en blomsteravler",
+    "mangler": "Avlerne lægger sig selv ind. Dyrker du blomster? <lenke>Ansøg om at være med</lenke>, så står du her, når du er godkendt. Kender du nogen, der burde stå her? <tips>Tip os</tips>.",
     "bonder": "{antall, plural, one {# avler} other {# avlere}}",
     "iLand": " i {land}",
     "land": {

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl"
 import Link from "next/link"
 import Stempel from "./stempel"
 
-// FLISENE i «Møt bøndene», fra design/runde13/anbefalt/index.html: myk bølgekant (bolge.svg som maske), bildet,
+// FLISENE i «Møt bøndene», fra design/runde13/anbefalt/index.html: myk bølgekant (bolge-*.svg som maske), bildet,
 // stempelet med navnet, stedet, én setning og tilbudene som merker. Hele flisen går til siden til bonden: knappens
 // ::after dekker flisen. Holder man over, legger det seg et slør over bildet med «Se hva … tilbyr».
 // Siste flis er plassen til neste bonde: en tom plass med stiplet kant, uten bølgekanten. Uten bilde står en tegnet

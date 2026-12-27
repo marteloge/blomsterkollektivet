@@ -119,6 +119,24 @@
       "knapp": "Se kortet over avlerne"
     }
   },
+  "vilSkape": {
+    "merke": "Det her vil vi skabe",
+    "tittel": "Mere end planter",
+    "tekst": "Planterne er der, vi begynder. Vi vil gerne have, at du også kan møde blomsteravlerne nær dig: lære af dem, plukke selv og gå en tur i deres have. Det kommer, efterhånden som flere avlere er med.",
+    "stempel": "KURSER · SELVPLUK · MARKED · ÅBEN HAVE · ",
+    "stempelMidt": "Mere",
+    "liste": "Det, vi vil skabe",
+    "ting": {
+      "kurs": "Kurser",
+      "selvplukk": "Selvpluk",
+      "aapenHage": "Åben have",
+      "marked": "Marked",
+      "bryllup": "Blomster til bryllup og fest",
+      "omtaler": "Anmeldelser fra dem, der har handlet"
+    },
+    "brev": "Få besked i nyhedsbrevet",
+    "bonder": "Se blomsteravlerne"
+  },
   "brev": {
     "tittel": "Få besked, når noget åbner",
     "tekst": "Nye avlere, sæsonen og det, der åbner, direkte i indbakken."

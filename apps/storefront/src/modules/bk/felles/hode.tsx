@@ -6,13 +6,13 @@ import Menyknapp from "./menyknapp"
 // kapittellinjen på forsiden og på siden for bønder (modules/bk/landing/kapittellinje.tsx).
 // På smale skjermer ligger lenkene bak knappen «Meny» (menyknapp.tsx, og .hode i blaatrykk.css).
 // aktiv: siden man står på, så lenken dit er understreket.
-export type Hodelenke = "dropp" | "planter" | "bonder" | "forBonder"
+// «For bønder» står ikke her (Marte 2026-12-27): bøndene når /for-bonder fra velgeren på forsiden og fra bunnen.
+export type Hodelenke = "dropp" | "planter" | "bonder"
 
 const LENKER: [Hodelenke, string][] = [
   ["dropp", "/dropp"],
   ["planter", "/blomst"],
   ["bonder", "/bonde"],
-  ["forBonder", "/for-bonder"],
 ]
 
 export default function Hode({ aktiv }: { aktiv?: Hodelenke }) {
