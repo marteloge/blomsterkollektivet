@@ -26,7 +26,14 @@
     "ingenDyrker": "Ingen odlare säljer den här än",
     "folgTekst": "Följ sorten, så får du mejl när en drop med den öppnar.",
     "folgLenke": "Se {navn} och följ den",
-    "seBiblioteket": "Se hela växtbiblioteket"
+    "seBiblioteket": "Se hela växtbiblioteket",
+    "teller": "{nr} av {antall}",
+    "forrige": "Föregående blomma",
+    "neste": "Nästa blomma",
+    "lukk": "Stäng",
+    "valgt": "{navn} är vald.",
+    "dyrkesAvNavn": "Odlas av {bonder}.",
+    "lukket": "Visningen är stängd."
   },
   "bonder": {
     "tittel": "Möt odlarna",
@@ -67,14 +74,15 @@
       "aapenHage": "Öppen trädgård",
       "marked": "Marknad",
       "bryllup": "Blommor till bröllop och fest",
-      "omtaler": "Omdömen från dem som har handlat"
+      "abonnement": "Blomster\u00adabonnemang"
     },
     "alt": {
       "kurs": "Människor runt ett arbetsbord i ett växthus",
       "selvplukk": "Dahlior i många färger i en rabatt",
       "aapenHage": "Stenstig genom en trädgård full av blommor",
       "marked": "Hinkar med blommor på ett bord vid en grind",
-      "bryllup": "Händer som binder en bukett med ljusa blommor"
+      "bryllup": "Händer som binder en bukett med ljusa blommor",
+      "abonnement": "Rosenskära och ringblomma i en vas mot en mörk trävägg"
     },
     "brev": "Få besked i nyhetsbrevet",
     "bonder": "Se blomsterodlarna"

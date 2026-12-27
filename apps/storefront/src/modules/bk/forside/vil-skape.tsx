@@ -9,14 +9,14 @@ import Stempel from "./stempel"
 // nyhetsbrevet og til bøndene er lenker.
 
 // [hva, bildet]. Bildene er fra Unsplash (design/runde13/assets/KILDER.md, «gard/», og forespørselen), ikke fra noen av
-// bøndene i butikken. Omtalene har ikke noe bilde som passer, så der står fem tegnede stjerner.
+// bøndene i butikken. Blomsterabonnementet (CSA) står her i stedet for omtalene (Marte 2026-12-28), se docs/ideer.md.
 const TING = [
   ["kurs", "/landing/gard/kurs-drivhus.jpg"],
   ["selvplukk", "/landing/gard/georginer.jpg"],
   ["aapenHage", "/landing/gard/hage-sti.jpg"],
   ["marked", "/landing/gard/marked.jpg"],
   ["bryllup", "/foresporsel/brud.webp"],
-  ["omtaler", null],
+  ["abonnement", "/landing/gard/bukett-kosmos.jpg"],
 ] as const
 
 export default function VilSkape() {
@@ -44,18 +44,8 @@ export default function VilSkape() {
             {TING.map(([ting, bilde]) => (
               <li key={ting}>
                 <span className="skapebilde">
-                  {bilde ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={bilde} alt={t(`alt.${ting}`)} loading="lazy" />
-                  ) : (
-                    <span className="stjerner" aria-hidden="true">
-                      <i></i>
-                      <i></i>
-                      <i></i>
-                      <i></i>
-                      <i></i>
-                    </span>
-                  )}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={bilde} alt={t(`alt.${ting}`)} loading="lazy" />
                   <span className="status">{t("kommer")}</span>
                 </span>
                 <span className="skapenavn">{t(`ting.${ting}`)}</span>

@@ -1,16 +1,17 @@
 import Hode from "@modules/bk/felles/hode"
 import { useTranslations } from "next-intl"
+import Link from "next/link"
+import { KNAPPEHODER } from "./knappehoder"
 import Velger, { Leser } from "./velger"
 
 // TOPPEN på forsiden (/) og på siden for bønder (/for-bonder), fra design/runde13/anbefalt/index.html: tegningene,
 // teksten i spalten mellom dem, velgeren over overskriften og én stor knapp. Blomstene faller ut når man ruller
 // (landingskript.tsx). Klassene er de samme som i skissen og i blaatrykk.css.
 //
-// knapp: første kapittel på siden. Knappen ruller dit i stedet for å sende leseren til en annen side (Marte 2026-12-27):
-// en vanlig ankerlenke, så rullingen er scroll-behavior fra blaatrykk.css, og rolig ved prefers-reduced-motion.
-
-// Tre blomsterhoder som nikker i knappen for hagen. Frilagte hoder fra Scoop-serien (public/blaatrykk/hoder).
-const HODER = ["lavender", "candy", "banana"]
+// knapp: første kapittel på siden. Knappen ruller dit i stedet for å sende leseren til en annen side (Marte 2026-12-27).
+// Den går gjennom next/link, så punktet i historikken er Nexts eget og tilbakeknappen virker når man har gått videre
+// til en bonde (se felles/historievakt.tsx). Rullingen er scroll-behavior fra blaatrykk.css, rolig ved
+// prefers-reduced-motion.
 
 export default function Landingstopp({ les, knapp }: { les: Leser; knapp: string }) {
   const t = useTranslations("landing")
@@ -56,17 +57,18 @@ export default function Landingstopp({ les, knapp }: { les: Leser; knapp: string
               <h1 id="tittel">{t(`topp.${les}.tittel`)}</h1>
               <p>{t(`topp.${les}.tekst`)}</p>
               <div className="valg">
-                <a className="knapp stor" href={knapp}>
+                <Link className="knapp stor" href={knapp}>
                   {les === "hage" && (
                     <span className="knapphoder" aria-hidden="true">
-                      {HODER.map((hode) => (
+                      {/* Tre blomsterhoder som nikker. Klyngen under åpner seg fra de samme tre (knappehoder.ts). */}
+                      {KNAPPEHODER.map((hode) => (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img key={hode} src={`/blaatrykk/hoder/${hode}.webp`} alt="" width={40} height={40} />
+                        <img key={hode.sort} src={hode.bilde} alt="" width={40} height={40} />
                       ))}
                     </span>
                   )}
                   {t(`topp.${les}.knapp`)}
-                </a>
+                </Link>
               </div>
             </div>
           </section>

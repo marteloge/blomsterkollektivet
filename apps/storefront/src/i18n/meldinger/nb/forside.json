@@ -26,7 +26,14 @@
     "ingenDyrker": "Ingen bonde selger den her ennå",
     "folgTekst": "Følg sorten, så får du e-post når et dropp med den åpner.",
     "folgLenke": "Se {navn} og følg den",
-    "seBiblioteket": "Se hele plantebiblioteket"
+    "seBiblioteket": "Se hele plantebiblioteket",
+    "teller": "{nr} av {antall}",
+    "forrige": "Forrige blomst",
+    "neste": "Neste blomst",
+    "lukk": "Lukk",
+    "valgt": "{navn} er valgt.",
+    "dyrkesAvNavn": "Dyrkes av {bonder}.",
+    "lukket": "Visningen er lukket."
   },
   "bonder": {
     "tittel": "Møt bøndene",
@@ -67,14 +74,15 @@
       "aapenHage": "Åpen hage",
       "marked": "Marked",
       "bryllup": "Blomster til bryllup og fest",
-      "omtaler": "Omtaler fra dem som har handlet"
+      "abonnement": "Blomster\u00adabonnement"
     },
     "alt": {
       "kurs": "Folk rundt et arbeidsbord i et drivhus",
       "selvplukk": "Georginer i mange farger i et bed",
       "aapenHage": "Steinsti gjennom en hage full av blomster",
       "marked": "Bøtter med blomster på et bord ved en port",
-      "bryllup": "Hender som binder en bukett med lyse blomster"
+      "bryllup": "Hender som binder en bukett med lyse blomster",
+      "abonnement": "Kosmos og ringblomst i en vase mot en mørk trevegg"
     },
     "brev": "Få beskjed i nyhetsbrevet",
     "bonder": "Se blomsterbøndene"

@@ -26,7 +26,14 @@
     "ingenDyrker": "No grower sells it here yet",
     "folgTekst": "Follow the variety, and you will get an email when a drop with it opens.",
     "folgLenke": "See {navn} and follow it",
-    "seBiblioteket": "See the whole plant library"
+    "seBiblioteket": "See the whole plant library",
+    "teller": "{nr} of {antall}",
+    "forrige": "Previous flower",
+    "neste": "Next flower",
+    "lukk": "Close",
+    "valgt": "{navn} is selected.",
+    "dyrkesAvNavn": "Grown by {bonder}.",
+    "lukket": "The view is closed."
   },
   "bonder": {
     "tittel": "Meet the growers",
@@ -67,14 +74,15 @@
       "aapenHage": "Open gardens",
       "marked": "Markets",
       "bryllup": "Flowers for weddings and parties",
-      "omtaler": "Reviews from people who have bought"
+      "abonnement": "Flower subscriptions"
     },
     "alt": {
       "kurs": "People around a work table in a greenhouse",
       "selvplukk": "Dahlias in many colours in a bed",
       "aapenHage": "Stone path through a garden full of flowers",
       "marked": "Buckets of flowers on a table by a gate",
-      "bryllup": "Hands tying a bouquet of pale flowers"
+      "bryllup": "Hands tying a bouquet of pale flowers",
+      "abonnement": "Cosmos and calendula in a vase against a dark wooden wall"
     },
     "brev": "Hear about it in the newsletter",
     "bonder": "See the flower farmers"

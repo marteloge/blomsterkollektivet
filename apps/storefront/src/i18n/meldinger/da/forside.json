@@ -26,7 +26,14 @@
     "ingenDyrker": "Ingen avler sælger den her endnu",
     "folgTekst": "Følg sorten, så får du en e-mail, når et drop med den åbner.",
     "folgLenke": "Se {navn} og følg den",
-    "seBiblioteket": "Se hele plantebiblioteket"
+    "seBiblioteket": "Se hele plantebiblioteket",
+    "teller": "{nr} af {antall}",
+    "forrige": "Forrige blomst",
+    "neste": "Næste blomst",
+    "lukk": "Luk",
+    "valgt": "{navn} er valgt.",
+    "dyrkesAvNavn": "Dyrkes af {bonder}.",
+    "lukket": "Visningen er lukket."
   },
   "bonder": {
     "tittel": "Mød avlerne",
@@ -67,14 +74,15 @@
       "aapenHage": "Åben have",
       "marked": "Marked",
       "bryllup": "Blomster til bryllup og fest",
-      "omtaler": "Anmeldelser fra dem, der har handlet"
+      "abonnement": "Blomster\u00adabonnement"
     },
     "alt": {
       "kurs": "Folk omkring et arbejdsbord i et drivhus",
       "selvplukk": "Georginer i mange farver i et bed",
       "aapenHage": "Stensti gennem en have fuld af blomster",
       "marked": "Spande med blomster på et bord ved en låge",
-      "bryllup": "Hænder, der binder en buket med lyse blomster"
+      "bryllup": "Hænder, der binder en buket med lyse blomster",
+      "abonnement": "Kosmos og morgenfrue i en vase mod en mørk trævæg"
     },
     "brev": "Få besked i nyhedsbrevet",
     "bonder": "Se blomsteravlerne"

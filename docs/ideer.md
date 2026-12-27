@@ -41,6 +41,7 @@ Kunden betaler for faste leveringer fra én bonde gjennom sesongen, for eksempel
 - CSA står for community supported agriculture, på norsk andelslandbruk: kunden kjøper en andel av sesongen på forhånd og henter eller får buketter gjennom den.
 - Det gjør abonnementet til noe bonden legger ut og selger selv, på linje med dropp, kurs og selvplukk, og ikke noe plattformen driver.
 - Det henger sammen med idéen under om at profilen samler alt for kjøperen: en abonnent trenger å vite når og hvor hun henter, hva hun får, og hvordan hun gir beskjed.
+- **2026-12-28:** «Blomsterabonnement» står som et av de seks kortene merket «Kommer» i feltet «Mer enn planter» på forsiden. Ingenting annet er bygget.
 
 ## Profilen samler alt for kjøperen
 
