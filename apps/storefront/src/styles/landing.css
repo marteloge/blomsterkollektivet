@@ -57,6 +57,16 @@ html:has(.landing) { scroll-padding-top: 70px; }
 /* TOPPEN er .toppen fra blaatrykk.css, urørt. Her står bare det som er lagt til: velgeren over overskriften og den store knappen. */
 .landing .midt .velger { margin-bottom: clamp(14px, 2.6vh, 24px); }
 .landing .midt p { margin: clamp(12px, 2.2vh, 22px) 0 clamp(16px, 3vh, 30px); }
+/* Teksten begynner en femdel ned på skjermen, og aldri høyere enn rett under erteblomsten i toppen (--erte: .topp i
+   blaatrykk.css). Midt i feltet under menyen ble den stående for langt nede, mest på høye skjermer (Marte 2026-12-27).
+   På lave skjermer er midten høyere opp enn en femdel pluss blomsten, og da står teksten på midten som før.
+   --hode er høyden på menyen over, og teksten er om lag 490 px høy. De to blomstene midt i bunnen på høye skjermer
+   (.hoyt i blaatrykk.css) får plassen som er fri under teksten. */
+@media (min-width: 901px) {
+  .landing .toppen { --hode: 56px; --erte: min(19.6svh, 11.06vw); --tekst-fra: max(var(--erte) + 8px, min((100svh + var(--hode) - 490px) / 2, max(19svh, var(--erte) + 24px))); }
+  .landing .toppen .midt { place-items: start center; padding-top: calc(var(--tekst-fra) - var(--hode)); padding-bottom: 3vh; }
+  .landing .toppen .hoyt { --rom: calc(100svh - var(--tekst-fra) - 490px - 34px); }
+}
 /* Spalten mellom tegningene er 28 % av bredden. Under 1400 piksler har den ikke plass til de lange navnene. */
 @media (min-width: 901px) and (max-width: 1399px) { .midt .velger .lang { display: none; } }
 /* Knappen krymper med spalten: mindre hoder under 1400 piksler, og ingen hoder under 1140. */
