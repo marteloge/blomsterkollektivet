@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runde 14 · Hvem dyrker favoritten din?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="favoritt.css">
+<style>
+  .oversikt { max-width: 1080px; margin: 0 auto; padding: 56px 40px 100px; }
+  .oversikt h1 { font-size: clamp(40px, 5vw, 64px); }
+  .oversikt h2 { margin-top: 64px; font-size: clamp(30px, 3.2vw, 42px); }
+  .oversikt h3 { font-size: 26px; }
+  .oversikt > p, .oversikt li { max-width: 720px; }
+  .oversikt p { margin-top: 12px; font-size: 17px; line-height: 1.55; }
+  .oversikt .sitat { padding-left: 18px; border-left: 3px solid var(--trykk); font-family: var(--serif); font-size: 21px; line-height: 1.35; }
+  .oversikt .funn { display: grid; gap: 8px; margin-top: 14px; padding-left: 20px; list-style: disc; font-size: 16.5px; line-height: 1.5; }
+  .forslag { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+  .forslag article { display: flex; flex-direction: column; padding: 22px 24px 22px; border-radius: 24px; background: var(--kort); box-shadow: 0 18px 36px -24px color-mix(in srgb, var(--skygge) 50%, transparent); }
+  .forslag article.anbefalt { outline: 2px solid var(--trykk); }
+  .forslag .merke { align-self: flex-start; margin-bottom: 10px; padding: 3px 10px 4px; border-radius: 999px; background: var(--trykk); color: var(--kort); font-size: 12.5px; font-weight: 700; }
+  .forslag p { font-size: 15.5px; color: var(--dus); }
+  .forslag .lenker { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: auto; padding-top: 16px; font-size: 14.5px; }
+  .forslag .lenker a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .forslag .lenker a.knapp { padding: 10px 18px; color: var(--bunn); text-decoration: none; }
+  .bilde { display: block; margin-top: 16px; border-radius: 12px; overflow: hidden; }
+  .liten { font-size: 14.5px !important; color: var(--dus); }
+  .oversikt p a, .oversikt li a { text-decoration: underline; text-underline-offset: 3px; }
+  .oversikt code { font-size: .88em; overflow-wrap: anywhere; }
+  @media (max-width: 900px) { .oversikt { padding: 36px 20px 80px; } }
+</style>
+</head>
+<body>
+<main class="oversikt">
+  <h1>Hvem dyrker favoritten din?</h1>
+  <p>Runde 14, 27. desember 2026. Designforslag til det første kapitlet under toppen på forsiden: overgangen inn i kapitlet,
+    hvordan det ser ut når ingenting er valgt, og hvordan den valgte sorten vises på mobil.</p>
+  <p class="sitat">«Når jeg først kommer ned hit så vil jeg ha en kul overgang for det er det første som folk ser. Også vil jeg ikke ha
+    forhåndsvalgt noe sånn at boksen til høyre vises.»</p>
+  <p class="sitat">«På mobil så funker visningen av valgt sort dårlig så må løses på en bedre måte.»</p>
+
+  <h2>Anbefalt helhet</h2>
+  <p><b>Buketten åpner seg</b> som overgang, <b>Tegningen svarer</b> når ingenting er valgt, og <b>Arket</b> på mobil.
+    Åpne den, rull ned fra toppen eller trykk «Finn favoritten din», og trykk på en blomst.</p>
+  <div class="forslag">
+    <article class="anbefalt">
+      <span class="merke">Anbefalt</span>
+      <h3>Overgang 1 + Tom B + Mobil A</h3>
+      <p>Samme side som overgang 1. Gjør vinduet smalere enn 900 piksler, eller åpne på telefonen, for å se arket.</p>
+      <div class="lenker"><a class="knapp" href="favoritt-overgang-1.html">Åpne</a><a href="favoritt-overgang-1.html?rolig=1">Med rolig bevegelse</a></div>
+    </article>
+  </div>
+
+  <h2>Slik er det i dag</h2>
+  <ul class="funn">
+    <li>Den første sorten i listen fra Medusa er valgt fra start (<code>useState(sorter[0]?.handle)</code> i hvem-dyrker.tsx).
+      Listen er sortert slik: sorter med bilde og med bonde først, så alfabetisk. I dag er det <b>Banana Scoop</b>, og kortet viser
+      Blomster i Byen og Testgården og «Bestill i droppet Scoop».</li>
+    <li>Overgangen i dag: kapitlet toner inn mens blomstene i toppen faller ut, og overskriften og klyngen glir 30 piksler opp (data-vis).
+      Klyngen selv har ingen egen overgang.</li>
+    <li><b>Mobil, 390 piksler:</b> etter «Finn favoritten din» står bare de øverste 64 pikslene av Banana-kortet i bunnen av skjermen.</li>
+    <li>Trykker man på en blomst, ruller siden opp rundt 300 piksler så kortet kommer fram. Blomsten man trykket på, forsvinner opp
+      under fingeren, og man må rulle tilbake for å prøve en annen.</li>
+    <li>Kortet er 300 til 380 piksler høyt etter hvor mange bønder sorten har. Alt under (Møt bøndene) hopper opp og ned med
+      inntil 78 piksler når man bytter sort.</li>
+    <li>Navnelappen på blomsten man valgte, blir klippet i kanten av skjermen («Hoop Scoop Strawbe…», «Lavender Scoop» ut til høyre).</li>
+    <li>Står kortet allerede i bildet, bytter bare innholdet. Man ser lite av at noe skjedde. Skjermleseren leser hele kortet på nytt
+      ved hvert valg (aria-live på hele kortet). Det finnes ingen måte å lukke eller nullstille valget på.</li>
+  </ul>
+  <a class="bilde" href="favoritt-idag-1440.png"><img src="favoritt-idag-1440.png" alt="Forsiden i dag på 1440 piksler: toppen, midt i rullingen, og kapitlet med Banana Scoop valgt" loading="lazy"></a>
+  <a class="bilde" href="favoritt-idag-390.png"><img src="favoritt-idag-390.png" alt="Forsiden i dag på 390 piksler: toppen, etter knappen, og tre valg" loading="lazy"></a>
+
+  <h2>Del 1: Overgangen inn i kapitlet</h2>
+  <p>Spilles én gang, første gang klyngen er minst 30 prosent i bildet, enten man ruller selv eller trykker på knappen. Står klyngen
+    allerede i bildet når siden lastes (lenke til #planter), spilles ingenting. Trykker eller skriver man mens den går, står alt på
+    plass med en gang. Søkefeltet beveger seg aldri. Bare transform og opasitet.</p>
+  <div class="forslag">
+    <article class="anbefalt">
+      <span class="merke">Anbefalt</span>
+      <h3>1. Buketten åpner seg</h3>
+      <p>De tre hodene fra knappen (Lavender, Candy, Banana) står samlet midt i klyngen og nikker, som i knappen. Så springer alle hodene
+        ut til plassen sin, de nærmeste midten først. Knappen lovet tre blomster, og her åpner de seg til hele buketten.</p>
+      <div class="lenker"><a class="knapp" href="favoritt-overgang-1.html">Åpne</a><a href="favoritt-overgang-1-1440.png">1440</a><a href="favoritt-overgang-1-390.png">390</a><a href="favoritt-overgang-1.html?rolig=1">Rolig</a></div>
+    </article>
+    <article>
+      <h3>2. Blått trykk blir farge</h3>
+      <p>Hodene står først som trykk i samme blåfarge som tegningene i toppen. Så kommer fargen, i en bølge fra venstre. Nesten ingen
+        bevegelse: det er fargen som er overgangen, og den virker også med rolig bevegelse.</p>
+      <div class="lenker"><a class="knapp" href="favoritt-overgang-2.html">Åpne</a><a href="favoritt-overgang-2-1440.png">1440</a><a href="favoritt-overgang-2-390.png">390</a><a href="favoritt-overgang-2.html?rolig=1">Rolig</a></div>
+    </article>
+    <article>
+      <h3>3. Hodene drysser ned</h3>
+      <p>Blomstene i toppen faller ut. Her faller hodene inn ovenfra, vridd hver sin vei, og lander med en liten sprett, i en rekkefølge
+        som ser tilfeldig ut. Billigst å bygge: ren CSS.</p>
+      <div class="lenker"><a class="knapp" href="favoritt-overgang-3.html">Åpne</a><a href="favoritt-overgang-3-1440.png">1440</a><a href="favoritt-overgang-3-390.png">390</a><a href="favoritt-overgang-3.html?rolig=1">Rolig</a></div>
+    </article>
+  </div>
+
+  <h2>Del 2: Ingenting er valgt fra start</h2>
+  <p>Plassen til høyre er der hele tiden, så klyngen flytter seg aldri når kortet kommer eller går. Kortet og det som står der før,
+    ligger oppå hverandre i samme rute. Etter overgangen nikker hodene én gang, ett og ett, så man ser at de kan trykkes på.
+    Kortet lukkes med krysset, med Esc, eller ved å trykke på blomsten som er valgt. Da er man tilbake der man startet.
+    På mobil står en smal linje under klyngen i stedet, og kortet kommer som i del 3.</p>
+  <div class="forslag">
+    <article>
+      <h3>A. Plassen venter</h3>
+      <p>En stiplet plass med en skabiosa som vaier og «Hvem dyrker den?», som plassen til neste bonde og det tomme droppet lenger ned.
+        Kortet legger seg oppå. Tydelig, men det er fortsatt en boks.</p>
+      <div class="lenker"><a class="knapp" href="favoritt-tom-a.html">Åpne</a><a href="favoritt-tom-a-1440.png">1440</a><a href="favoritt-tom-a-390.png">390</a></div>
+    </article>
+    <article class="anbefalt">
+      <span class="merke">Anbefalt</span>
+      <h3>B. Tegningen svarer</h3>
+      <p>Ingen boks. En stor blå kosmos fra toppen, «Trykk på en blomst» og en pil mot klyngen. Velger man en blomst, faller tegningen
+        ut slik blomstene i toppen gjør, og kortet reiser seg der den sto. Lukker man, spirer tegningen opp igjen.</p>
+      <div class="lenker"><a class="knapp" href="favoritt-tom-b.html">Åpne</a><a href="favoritt-tom-b-1440.png">1440</a><a href="favoritt-tom-b-390.png">390</a></div>
+    </article>
+  </div>
+
+  <h2>Del 3: Den valgte sorten på mobil</h2>
+  <p>Åpne på telefonen, eller gjør vinduet smalere enn 900 piksler. Navnelappene på blomstene er tatt bort på mobil: de ble klippet
+    i kanten, og navnet står i kortet.</p>
+  <div class="forslag">
+    <article class="anbefalt">
+      <span class="merke">Anbefalt</span>
+      <h3>A. Arket</h3>
+      <p>Kortet kommer opp fra bunnen og står over siden. Siden rulles bare så mye at hele klyngen står over arket. Trykker man på en
+        annen blomst, bytter arket innhold uten å gli ut og inn. Lukkes med krysset, ved å dra det ned, med Esc, eller når man ruller
+        forbi klyngen.</p>
+      <div class="lenker"><a class="knapp" href="favoritt-mobil-a.html">Åpne</a><a href="favoritt-mobil-a-390.png">390</a></div>
+    </article>
+    <article>
+      <h3>B. Ved blomsten</h3>
+      <p>Kortet åpner seg rett under hodet man trykket på, med en nebb som peker på det, og glir til neste hode man trykker på.
+        Nært og tydelig, men det dekker radene under: de må man lukke kortet for å nå.</p>
+      <div class="lenker"><a class="knapp" href="favoritt-mobil-b.html">Åpne</a><a href="favoritt-mobil-b-390.png">390</a></div>
+    </article>
+  </div>
+
+  <h2>Prøv selv</h2>
+  <p>Hver side har «Spill av igjen» nederst. Den lukker kortet og går til toppen, så hele forløpet kan spilles på nytt.
+    Forslagene kan blandes i adressen: <code>?overgang=bukett|blaatrykk|drysset</code>, <code>&amp;tom=plass|tegning</code>,
+    <code>&amp;mobil=ark|ved</code>, og <code>&amp;rolig=1</code> viser hvordan det blir med rolig bevegelse.
+    For eksempel <a href="favoritt-overgang-2.html?tom=plass&amp;mobil=ved">blått trykk med plassen og kortet ved blomsten</a>.</p>
+  <p class="liten">Skissene er forenklet: toppen har ikke de høye tegningene og menyen, og bøndene under er tomme flater.
+    Sortene, fargene, bøndene og tekstene i kortet er det butikken viste på localhost:8100 i dag. Tekstene for «ingenting valgt»
+    («Trykk på en blomst», «Hvem dyrker den?») er nye forslag.</p>
+</main>
+</body>
+</html>

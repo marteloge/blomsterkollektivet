@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="nb" data-overgang="blaatrykk" data-tom="tegning" data-mobil="ark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Overgang 2: Blått trykk blir farge · Hvem dyrker favoritten din? · runde 14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="favoritt.css">
+<!-- Forslaget står på <html>. Adressen kan bytte det: ?overgang=bukett|blaatrykk|drysset, ?tom=plass|tegning, ?mobil=ark|ved, ?rolig=1.
+     Settes før siden tegnes, så ingenting blinker. Uten skript står klyngen ferdig og ingenting er valgt. -->
+<script>
+{
+  const r = document.documentElement
+  const s = new URLSearchParams(location.search)
+  r.classList.add("js")
+  for (const n of ["overgang", "tom", "mobil"]) {
+    if (s.get(n)) {
+      r.dataset[n] = s.get(n)
+    }
+  }
+  if (s.get("rolig") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    r.classList.add("rolig")
+  }
+}
+</script>
+<script src="favoritt.js" defer></script>
+</head>
+<body>
+<!-- Overgang 2: Blått trykk blir farge. Skisse fra runde 14, se favoritt.html. Toppen er forenklet fra butikken (topp.tsx), kapitlet er hvem-dyrker.tsx. -->
+<a class="hopplenke" href="#kapitler">Hopp til kapitlene</a>
+
+<div class="toppen" id="toppen">
+  <div class="fast" id="fast">
+    <div class="lag" aria-hidden="true">
+      <div class="stykke venstre"><span class="blomst b-blad-1"></span><span class="blomst b-kosmos"></span><span class="blomst b-blad-2"></span><span class="blomst b-knopp"></span><span class="blomst b-skabiosa"></span></div>
+      <div class="stykke topp"><span class="blomst b-erteblomst"></span></div>
+      <div class="stykke hoyre"><span class="blomst b-revebjelle"></span><span class="blomst b-valmue"></span><span class="blomst b-kosmos-2"></span><span class="blomst b-saks"></span></div>
+    </div>
+    <header class="hode">
+      <a class="logo" href="favoritt.html">Blomsterkollektivet</a>
+      <nav aria-label="Hovedmeny"><a href="#dropp">Dropp</a><a href="#planter">Planter</a><a href="#bonder">Bønder</a><a href="#">Min side</a></nav>
+    </header>
+    <section class="midt" aria-labelledby="tittel">
+      <div>
+        <div class="velger" role="group" aria-label="Hvem er siden for?"><a aria-current="page" href="#"><span class="lang">For deg med </span>hage</a><a href="#"><span class="lang">For </span>blomsterbønder</a></div>
+        <h1 id="tittel">Planter og blomster fra lokale blomsterbønder</h1>
+        <p>En felles nettbutikk der blomsterbønder selger pluggplanter og blomster til hager i hele Norge, store som små.</p>
+        <div class="valg">
+          <a class="knapp stor" href="#planter"><span class="knapphoder" aria-hidden="true"><img src="assets/sorter/lavender-scoop.webp" alt="" width="40" height="40"><img src="assets/sorter/candy-scoop.webp" alt="" width="40" height="40"><img src="assets/sorter/banana-scoop.webp" alt="" width="40" height="40"></span>Finn favoritten din</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<main>
+  <nav class="kapitler" id="kapitler" aria-label="Kapitler">
+    <div class="kapittelrull"><a href="#planter" aria-current="true">Blomstene</a><a href="#bonder">Bøndene</a><a href="#bonder">Dropp</a><a href="#bonder">Mer enn planter</a></div>
+    <a class="naa" href="#planter">Blomstene</a>
+    <div class="velger liten-velger" role="group" aria-label="Hvem er siden for?"><a aria-current="page" href="#"><span class="lang">For deg med </span>hage</a><a href="#"><span class="lang">For </span>bønder</a></div>
+  </nav>
+
+  <section class="kapittel forst k-planter" id="planter" aria-labelledby="h-planter">
+    <div class="bredde">
+      <header class="kapittelhode">
+        <h2 id="h-planter">Hvem dyrker favoritten din?</h2>
+        <p>Trykk på en blomst du liker, så ser du hvilken bonde som dyrker den.</p>
+      </header>
+      <div class="bibliotek">
+        <form class="sokefelt" role="search" action="#">
+          <label for="sokeord">Søk etter en blomst</label>
+          <div class="sokrad">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="sokeord" name="q" type="search" placeholder="For eksempel rosa eller scabiosa" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="farger" role="group" aria-label="Farge">
+            <button type="button" data-farge="" aria-pressed="true">Alle</button><button type="button" data-farge="hvit" aria-pressed="false">Hvit</button><button type="button" data-farge="gul" aria-pressed="false">Gul</button><button type="button" data-farge="rosa" aria-pressed="false">Rosa</button><button type="button" data-farge="rod" aria-pressed="false">Rød</button><button type="button" data-farge="lilla" aria-pressed="false">Lilla</button>
+          </div>
+        </form>
+
+        <div class="bibliotekinn">
+          <div class="treffdel">
+            <p class="antall" aria-live="polite">13 sorter</p>
+            <ul class="treffliste">
+            <li class="knappehode" style="--i:0"><button type="button" class="treff" data-sort="banana-scoop" data-grupper="gul" aria-pressed="false" aria-controls="sortkort" style="--bilde:url(assets/sorter/banana-scoop.webp)"><img src="assets/sorter/banana-scoop.webp" alt="" width="300" height="300"><b>Banana Scoop</b><span>lys gul</span></button></li>
+            <li style="--i:1"><button type="button" class="treff" data-sort="bon-bon-scoop-punch" data-grupper="rosa hvit" aria-pressed="false" aria-controls="sortkort" style="--bilde:url(assets/sorter/bon-bon-scoop-punch.webp)"><img src="assets/sorter/bon-bon-scoop-punch.webp" alt="" width="300" height="300"><b>Bon Bon Scoop Punch</b><span>rosa og hvit</span></button></li>
+            <li class="knappehode" style="--i:2"><button type="button" class="treff" data-sort="candy-scoop" data-grupper="rosa" aria-pressed="false" aria-controls="sortkort" style="--bilde:url(assets/sorter/candy-scoop.webp)"><img src="assets/sorter/candy-scoop.webp" alt="" width="300" height="300"><b>Candy Scoop</b><span>rosa</span></button></li>
+            <li style="--i:3"><button type="button" class="treff" data-sort="focal-scoop-white" data-grupper="hvit" aria-pressed="false" aria-controls="sortkort" style="--bilde:url(assets/sorter/focal-scoop-white.webp)"><img src="assets/sorter/focal-scoop-white.webp" alt="" width="300" height="300"><b>Focal Scoop White</b><span>hvit</span></button></li>
+            <li class="knappehode" style="--i:4"><button type="button" class="treff" data-sort="lavender-scoop" data-grupper="lilla" aria-pressed="false" aria-controls="sortkort" style="--bilde:url(assets/sorter/lavender-scoop.webp)"><img src="assets/sorter/lavender-scoop.webp" alt="" width="300" height="300"><b>Lavender Scoop</b><span>pastell lavendel</span></button></li>
+            <li style="--i:5"><button type="button" class="treff" data-sort="red-velvet-scoop" data-grupper="lilla" aria-pressed="false" aria-controls="sortkort" style="--bilde:url(assets/sorter/red-velvet-scoop.webp)"><img src="assets/sorter/red-velvet-scoop.webp" alt="" width="300" height="300"><b>Red Velvet Scoop</b><span>mørk lilla</span></button></li>
+            <li style="--i:6"><button type="button" class="treff" data-sort="bon-bon-scoop-french-vanilla" data-grupper="hvit rosa" aria-pressed="false" aria-controls="sortkort" style="--bilde:url(assets/sorter/bon-bon-scoop-french-vanilla.webp)"><img src="assets/sorter/bon-bon-scoop-french-vanilla.webp" alt="" width="300" height="300"><b>Bon Bon Scoop French Vanilla</b><span>hvit med rosa skjær</span></button></li>
+            <li style="--i:7"><button type="button" class="treff" data-sort="bon-bon-scoop-sweetness" data-grupper="lilla" aria-pressed="false" aria-controls="sortkort" style="--bilde:url(assets/sorter/bon-bon-scoop-sweetness.webp)"><img src="assets/sorter/bon-bon-scoop-sweetness.webp" alt="" width="300" height="300"><b>Bon Bon Scoop Sweetness</b><span>lys lavendel</span></button></li>
+            <li style="--i:8"><button type="button" class="treff" data-sort="focal-scoop-popsicle" data-grupper="rosa" aria-pressed="false" aria-controls="sortkort" style="--bilde:url(assets/sorter/focal-scoop-popsicle.webp)"><img src="assets/sorter/focal-scoop-popsicle.webp" alt="" width="300" height="300"><b>Focal Scoop Popsicle</b><span>sterk rosa</span></button></li>
+            <li style="--i:9"><button type="button" class="treff" data-sort="hoop-scoop-strawberry" data-grupper="rosa hvit" aria-pressed="false" aria-controls="sortkort" style="--bilde:url(assets/sorter/hoop-scoop-strawberry.webp)"><img src="assets/sorter/hoop-scoop-strawberry.webp" alt="" width="300" height="300"><b>Hoop Scoop Strawberry</b><span>rosa og hvit</span></button></li>
+            <li style="--i:10"><button type="button" class="treff" data-sort="marshmallow-scoop" data-grupper="rosa hvit" aria-pressed="false" aria-controls="sortkort" style="--bilde:url(assets/sorter/marshmallow-scoop.webp)"><img src="assets/sorter/marshmallow-scoop.webp" alt="" width="300" height="300"><b>Marshmallow Scoop</b><span>rosa og hvit</span></button></li>
+            <li style="--i:11"><button type="button" class="treff" data-sort="raspberry-ripple-scoop" data-grupper="rod" aria-pressed="false" aria-controls="sortkort" style="--bilde:url(assets/sorter/raspberry-ripple-scoop.webp)"><img src="assets/sorter/raspberry-ripple-scoop.webp" alt="" width="300" height="300"><b>Raspberry Ripple Scoop</b><span>klar rød</span></button></li>
+            <li style="--i:12"><button type="button" class="treff" data-sort="sweet-cherry-scoop" data-grupper="lilla" aria-pressed="false" aria-controls="sortkort" style="--bilde:url(assets/sorter/sweet-cherry-scoop.webp)"><img src="assets/sorter/sweet-cherry-scoop.webp" alt="" width="300" height="300"><b>Sweet Cherry Scoop</b><span>mørk lilla</span></button></li>
+            </ul>
+            <div class="ingentreff" hidden><p><b>Ingen sorter passer.</b> Prøv en farge eller et navn.</p></div>
+          </div>
+          <div class="sortplass">
+            <!-- Ingenting valgt, A: plassen venter (stiplet, som plassen til neste bonde). -->
+            <div class="venter plass">
+              <i aria-hidden="true"></i>
+              <h3>Hvem dyrker den?</h3>
+              <p>Trykk på en blomst, så ser du <span class="bred">her </span>hvem som dyrker den.</p>
+            </div>
+            <!-- Ingenting valgt, B: tegningen svarer (ingen boks). -->
+            <div class="venter tegning">
+              <div class="lapp">
+                <h3>Trykk på en blomst</h3>
+                <p>Så ser du hvem som dyrker den.</p>
+                <svg class="strek" viewBox="0 0 86 70" aria-hidden="true"><path d="M78 6C52 2 24 18 14 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 46l10 14 12-10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <i aria-hidden="true"></i>
+            </div>
+            <aside class="sortkort" id="sortkort" aria-labelledby="kortnavn"></aside>
+          </div>
+        </div>
+        <p class="tilbiblioteket"><a class="pil" href="#">Se hele plantebiblioteket</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="kapittel k-bonder" id="bonder" aria-labelledby="h-bonder">
+    <div class="bredde">
+      <header class="kapittelhode">
+        <h2 id="h-bonder">Møt bøndene</h2>
+        <p>Du handler rett av bonden, og bonden får pengene.</p>
+      </header>
+      <div class="flis" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </section>
+</main>
+
+<p class="skjult" id="melding" aria-live="polite"></p>
+
+<!-- Blått trykk (overgang 2): mørkt blir trykkfargen, lyst blir bunnfargen. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="blaatrykk" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".3 .59 .11 0 0  .3 .59 .11 0 0  .3 .59 .11 0 0  0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues=".082 .2 .75 1"/>
+      <feFuncG type="table" tableValues=".275 .36 .8 .93"/>
+      <feFuncB type="table" tableValues=".741 .78 .86 .878"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<div class="styring">
+  <b class="navn">Overgang 2: Blått trykk blir farge</b>
+  <button type="button" id="igjen">Spill av igjen</button>
+  <a href="favoritt.html">Alle forslag</a>
+</div>
+</body>
+</html>
