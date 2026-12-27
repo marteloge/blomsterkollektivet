@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Runde 14: e-postene — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<!--
+  RUNDE 14, 2026-12-28: presentasjonen av designrunden på e-postene, og valgene Marte må ta. Se docs/design.md, «Runde 14».
+  Tre forslag (a, b, c) og anbefalingen (d) ligger i hver sin mappe som ekte e-post-HTML, og tegner de samme fem
+  e-postene med teksten i innhold.md. «I dag» er e-posten koden sender nå, hentet fra ../epostoversikt/ (lages lokalt,
+  er ikke i git). Åpnes på design-preview: http://localhost:4173/runde14/
+-->
+<style>
+  :root { --bunn: #FFEDE0; --blekk: #000; --kort: #fff; --tittel: #5E1A2B; --dus: #5b4a44; --linje: #e6d3c5; --gul: #fff3c4; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bunn); color: var(--blekk); font: 400 17px/1.55 Manrope, system-ui, sans-serif; }
+  h1, h2, h3 { margin: 0; font-family: Gloock, Georgia, serif; font-weight: 400; color: var(--tittel); line-height: 1.1; }
+  h1 { font-size: 52px; }
+  h2 { font-size: 34px; scroll-margin-top: 76px; }
+  h3 { font-size: 23px; }
+  p { margin: 0; }
+  a { color: inherit; }
+  .bredde { max-width: 1500px; margin: 0 auto; padding: 0 24px; }
+  .smal { max-width: 900px; }
+  header { padding: 56px 0 8px; }
+  header p { max-width: 62ch; margin-top: 14px; font-size: 19px; }
+  .innhold { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 20px; font-weight: 600; font-size: 15px; }
+  .skisse { position: fixed; right: 14px; bottom: 14px; z-index: 9; padding: 8px 14px; border-radius: 12px; background: #000; color: var(--bunn); font-size: 13px; }
+  .del { margin-top: 64px; }
+  .del > p { max-width: 70ch; margin-top: 10px; color: var(--dus); }
+  #anbefalingen { scroll-margin-top: 20px; }
+
+  /* VALGENE: ett kort per valg, med det jeg anbefaler merket. */
+  .valgene { display: grid; gap: 16px; margin-top: 22px; }
+  .valgkort { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 4px 20px; padding: 26px 30px 28px; border-radius: 22px; background: var(--kort); }
+  .valgkort .nr { grid-row: 1 / span 6; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--tittel); color: var(--bunn); font: 400 26px Gloock, Georgia, serif; }
+  .valgkort > :not(.nr) { grid-column: 2; }
+  .valgkort p { max-width: 72ch; margin-top: 8px; }
+  .valgkort ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; max-width: 80ch; }
+  .valgkort li { padding: 12px 16px; border: 1.5px solid var(--linje); border-radius: 14px; }
+  .valgkort li b { display: block; }
+  .valgkort li.anbefalt { border-color: var(--tittel); background: color-mix(in srgb, var(--bunn) 45%, #fff); }
+  .merke { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: var(--tittel); color: var(--bunn); font: 700 12px Manrope, system-ui, sans-serif; vertical-align: 2px; }
+  .valgkort figure { margin: 16px 0 0; max-width: 620px; }
+  .valgkort img { display: block; width: 100%; border-radius: 14px; border: 1px solid var(--linje); }
+  .svar { margin-top: 18px; padding: 18px 22px; border-radius: 16px; background: var(--gul); max-width: 900px; }
+  .venter { margin-top: 16px; padding: 22px 26px; border-radius: 22px; background: var(--kort); max-width: 900px; }
+  .venter ul { margin: 10px 0 0; padding-left: 20px; }
+  .venter li { margin-top: 6px; }
+
+  /* E-POSTENE: rader med rammer som krympes så de får plass. */
+  .linje { position: sticky; top: 0; z-index: 5; margin-top: 18px; background: color-mix(in srgb, var(--bunn) 92%, transparent); backdrop-filter: blur(6px); border-block: 1px solid var(--linje); }
+  .linje .bredde { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding-top: 10px; padding-bottom: 10px; }
+  .valg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .valg button { padding: 7px 14px; border: 1.5px solid var(--tittel); border-radius: 999px; background: none; color: var(--tittel); font: 600 14px Manrope, system-ui, sans-serif; cursor: pointer; }
+  .valg button[aria-pressed="true"] { background: var(--tittel); color: var(--bunn); }
+  .forslag { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 20px; }
+  .forslag article { padding: 22px 24px 24px; border-radius: 22px; background: var(--kort); font-size: 16px; }
+  .forslag article p { margin-top: 8px; }
+  .forslag details { margin-top: 12px; font-size: 14px; }
+  .forslag summary { cursor: pointer; font-weight: 600; color: var(--tittel); }
+  .forslag pre { margin: 10px 0 0; white-space: pre-wrap; font: 400 13px/1.5 Manrope, system-ui, sans-serif; }
+  section.epost { margin-top: 48px; scroll-margin-top: 70px; }
+  section.epost > p { margin-top: 6px; color: var(--dus); max-width: 72ch; }
+  .rad { display: grid; grid-template-columns: repeat(var(--kolonner, 4), minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 18px; }
+  .rute b { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 2px 8px; font-size: 14px; }
+  .rute b a { font-weight: 400; color: var(--dus); }
+  .ramme { border: 1px solid var(--linje); border-radius: 14px; overflow: hidden; background: #fff; }
+  .ramme iframe { display: block; border: 0; transform-origin: 0 0; }
+  .mangler { padding: 18px; border-radius: 14px; background: var(--gul); font-size: 14px; }
+  footer { padding: 70px 0 60px; color: var(--dus); font-size: 14px; }
+  @media (max-width: 1100px) { .rad { --kolonner: 2 !important; } h1 { font-size: 38px; } .valgkort { grid-template-columns: 1fr; } .valgkort .nr { grid-row: auto; } .valgkort > :not(.nr) { grid-column: 1; } }
+</style>
+</head>
+<body>
+<span class="skisse">Skisse. Navn og tall er funnet på.</span>
+
+<header class="bredde">
+  <h1>E-postene: designrunden</h1>
+  <p>God morgen. I natt ble e-postene tegnet på nytt i tre forslag, og jeg har satt sammen en anbefaling av dem. Ingenting er bygget, og ingen e-post er endret. Nederst står det som ellers ble laget i natt.</p>
+  <nav class="innhold" aria-label="Innhold">
+    <a href="#valgene">Valgene du må ta</a>
+    <a href="#anbefalingen">Anbefalingen</a>
+    <a href="#forslagene">De tre forslagene</a>
+    <a href="#sammenlign">Side om side</a>
+    <a href="#ellers">Ellers i natt</a>
+  </nav>
+</header>
+
+<main>
+<section class="del bredde" id="valgene">
+  <h2>Valgene du må ta</h2>
+  <p>Fem valg. Det jeg anbefaler, er merket. Se gjerne på e-postene under først.</p>
+
+  <div class="valgene">
+    <article class="valgkort">
+      <span class="nr">1</span>
+      <h3>Hvilken retning skal e-postene ha?</h3>
+      <p>Alle tre bruker butikkens kremfarge, hvitt kort, navnet i butikkens skrift og svart tekst. Det som skiller dem, er hva som bærer e-posten.</p>
+      <ul>
+        <li><b>A. Butikken i innboksen</b>Stille og rask å lese. Bilder bare der de sier noe: blomsten ved hver linje, og bonden ved navnet.</li>
+        <li><b>B. Blomsterhodene</b>Hver e-post åpner med blomstene den handler om. Selger best, men gjør kvitteringen lengre.</li>
+        <li><b>C. Blåtrykk</b>En blå tegning øverst i hver e-post, og en liten nederst. Kjennes igjen også når e-posten ikke handler om en blomst.</li>
+        <li class="anbefalt"><b>Anbefalingen: A som grunnmur, med det beste fra B og C <span class="merke">Anbefalt</span></b>Kvitteringer og beskjeder er som A, fordi de skal leses fort. E-postene som selger et dropp, åpner med blomsterflaten fra B, som skissen fra 20. desember. Den lille tegningen fra C lukker alle e-postene, så de har samme signatur.</li>
+      </ul>
+    </article>
+
+    <article class="valgkort">
+      <span class="nr">2</span>
+      <h3>Skal e-poster fra en bonde ha bondens farger?</h3>
+      <p>I alle forslagene følger bunnfargen, titlene, knappen og logoen bonden, slik siden hennes ser ut. Navnet Blomsterkollektivet, det hvite kortet, teksten og bunnen er alltid våre. Slik virker koden i dag også. Se den siste raden under «Side om side».</p>
+      <ul>
+        <li class="anbefalt"><b>Ja, bondens farger <span class="merke">Anbefalt</span></b>Kunden kjenner igjen siden hun handlet på, og bonden får noe igjen for å ha satt opp utseendet sitt.</li>
+        <li><b>Nei, alltid våre farger</b>Alle e-poster ser like ut. Bonden er der med navn og bilde, men ikke med farger.</li>
+      </ul>
+    </article>
+
+    <article class="valgkort">
+      <span class="nr">3</span>
+      <h3>Kan blomsterhodene brukes i e-post nå?</h3>
+      <p>Hodene er laget av sortsbildene til Danziger, og rettigheten er ikke avklart. Det er det samme spørsmålet som for bildene i butikken. I e-post sendes de ut til folk, og kan ikke tas tilbake etterpå.</p>
+      <ul>
+        <li class="anbefalt"><b>Bygg plassen nå, og slå på bildene når Danziger har svart <span class="merke">Anbefalt</span></b>E-postene får plass til hoder og blomsterflate, men viser dem først når du sier fra. Uten bilder ser de ut som forslag A.</li>
+        <li><b>Bruk dem nå, som i butikken</b>E-postene får bildene med en gang. Sier Danziger nei, tas de ut av nye e-poster, men de som er sendt, ligger i innboksene.</li>
+      </ul>
+    </article>
+
+    <article class="valgkort">
+      <span class="nr">4</span>
+      <h3>E-postene som sier at svar ikke kommer fram</h3>
+      <p>E-postene om samtaler og forespørsler ber kunden trykke på knappen i stedet for å svare. På tjeneren er adressen uten svar ikke satt opp, så de sendes fra hei@, og et svar havner hos deg, ikke i samtalen.</p>
+      <ul>
+        <li class="anbefalt"><b>Egen adresse som ikke leses <span class="merke">Anbefalt</span></b>For eksempel ikke-svar@blomsterkollektivet.no. Da stemmer teksten. Jeg setter den på tjeneren og lager en regel i Cloudflare, så svar dit ikke havner i innboksen din.</li>
+        <li><b>La svar gå til hei@</b>Jeg tar bort setningen. Da må du sende svarene videre til bonden for hånd.</li>
+      </ul>
+    </article>
+
+    <article class="valgkort">
+      <span class="nr">5</span>
+      <h3>Spørsmålet om informasjonskapsler</h3>
+      <p>Dette ligger ute nå, med teksten jeg foreslo. Den som sier nei, telles likevel, uten at noe lagres hos henne. Det var valget ditt i skjemaet i går. Den strengeste lesningen av loven er at nei betyr ingen måling, og jeg er ikke jurist.</p>
+      <figure><img src="bilder/kapselvalg.png" alt="Spørsmålet om informasjonskapsler nede til venstre på forsiden" width="1200" height="750"></figure>
+      <ul>
+        <li><b>Behold det slik</b>Vi ser alle besøk, og teksten sier ærlig hva som skjer.</li>
+        <li class="anbefalt"><b>Nei betyr ingen måling <span class="merke">Anbefalt</span></b>Tryggest mot loven, og enklest å forklare. Vi mister tallene for dem som sier nei. Jeg bytter én linje og setningen i spørsmålet.</li>
+      </ul>
+    </article>
+  </div>
+
+  <p class="svar"><b>Slik svarer du:</b> skriv tallene med valget ditt, for eksempel «1 anbefalt, 2 ja, 3 vent, 4 egen adresse, 5 nei betyr nei». Vil du ha noe annerledes i en e-post, så si hvilken, og hva.</p>
+
+  <div class="venter">
+    <h3>Når du har valgt</h3>
+    <ul>
+      <li>Jeg bygger utseendet inn i den ene koden alle de 79 e-postene lages av, så alle bytter samtidig.</li>
+      <li>Jeg retter småfeilene som står i gult i <a href="../epostoversikt/">oversikten over e-postene</a>.</li>
+      <li>Du får se alle 79 i oversikten før noe legges ut.</li>
+      <li>Ingen av forslagene er sett i Gmail, Outlook eller Apple Mail. Det bør gjøres med ekte e-poster før første dropp.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="del bredde" id="anbefalingen">
+  <h2>Anbefalingen</h2>
+  <p class="om">De fem e-postene slik de blir hvis du følger anbefalingen i valg 1. Knappene under følger med nedover og gjelder alle e-postene på siden.</p>
+</div>
+<!-- Står rett under main, så den følger med gjennom resten av siden. -->
+<div class="linje">
+    <div class="bredde">
+      <div class="valg" role="group" aria-label="Bredde">
+        <button type="button" data-bredde="600" aria-pressed="true">Bred</button>
+        <button type="button" data-bredde="375" aria-pressed="false">Mobil</button>
+      </div>
+      <div class="valg" role="group" aria-label="Lys eller mørk">
+        <button type="button" data-modus="light" aria-pressed="true">Lys</button>
+        <button type="button" data-modus="dark" aria-pressed="false">Mørk</button>
+      </div>
+      <div class="valg" role="group" aria-label="Bilder">
+        <button type="button" data-bilder="pa" aria-pressed="true">Bilder på</button>
+        <button type="button" data-bilder="av" aria-pressed="false">Bilder av</button>
+      </div>
+    </div>
+  </div>
+<div class="bredde"><div class="rad" id="anbefalt" style="--kolonner: 5"></div></div>
+
+<section class="del bredde" id="forslagene">
+  <h2>De tre forslagene</h2>
+  <p>Tre tegnere fikk hver sin idé og de samme fem e-postene. Notatet sier hva de selv ikke er fornøyd med.</p>
+  <div class="forslag" id="forslag"></div>
+</section>
+
+<section class="del bredde" id="sammenlign">
+  <h2>Side om side</h2>
+  <p>Til venstre står e-posten slik koden sender den i dag, med testdata. Trykk «Åpne» for å se én e-post alene i full størrelse.</p>
+  <div id="eposter"></div>
+</section>
+
+<section class="del bredde" id="ellers">
+  <h2>Ellers i natt</h2>
+  <div class="venter">
+    <h3>Laget</h3>
+    <ul>
+      <li><b>Search Console:</b> nettstedskartet er sendt inn og lest med 25 adresser.</li>
+      <li><b>PostHog:</b> egen organisasjon for Blomsterkollektivet. Butikken måler sidevisninger og påmelding til nyhetsbrevet. Ligger ute.</li>
+      <li><b>Personvernerklæringen:</b> ny del om måling, på fire språk. Tekstene er mine forslag.</li>
+      <li><b><a href="../epostoversikt/">Oversikten over e-postene</a>:</b> alle 79 slik koden sender dem i dag, med det som bør ses på i gult.</li>
+    </ul>
+  </div>
+  <div class="venter">
+    <h3>Venter også på deg</h3>
+    <ul>
+      <li>Databehandleravtalen med PostHog må signeres av deg, på posthog.com/dpa.</li>
+      <li>Tjeneren ber om omstart etter en oppdatering. Det gir rundt ett minutt nedetid.</li>
+      <li>Innboksen for hei@ venter på Gmail-kontoen.</li>
+      <li>Danziger: lov til å bruke bildene, i butikken og i e-post.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="bredde">Forslagene ligger i <code>design/runde14/a</code>, <code>b</code>, <code>c</code> og <code>d</code> (anbefalingen). Teksten i dem står i <code>innhold.md</code>.</footer>
+
+<script>
+const FORSLAG = [
+  { id: "a", navn: "A. Butikken i innboksen", om: "Det stille forslaget. Butikkens utseende, oversatt rolig. Bilder bare der de sier noe: blomsten ved hver linje, og bonden ved navnet." },
+  { id: "b", navn: "B. Blomsterhodene", om: "Blomstene bærer e-posten, som i butikken. Hver e-post åpner med blomstene den handler om, og bonden er en person." },
+  { id: "c", navn: "C. Blåtrykk", om: "De blå tegningene er signaturen, som på forsiden. Hver type e-post har sin tegning, også de som ikke handler om en blomst." },
+]
+const ANBEFALT = { id: "d", navn: "Anbefalt" }
+// E-postene, med filen i hvert forslag og e-posten koden sender i dag.
+const EPOSTER = [
+  { fil: "apent", navn: "Droppet er åpent", om: "Til dem som følger bonden, når et dropp åpner. Den viktigste e-posten vi sender for å selge.", idag: "folgere-dropp-apnet" },
+  { fil: "kvittering", navn: "Kvittering", om: "Til kunden rett etter betalingen. Mye må stå der: linjene, summen, avbestilling og selgeren.", idag: "bestilling-kvittering" },
+  { fil: "pamelding", navn: "Du er påmeldt", om: "En kort beskjed til kunden. De fleste e-postene vi sender, er slike.", idag: "pamelding-bekreftelse" },
+  { fil: "ny-bestilling", navn: "Ny bestilling, til bonden", om: "Til bonden når noen har bestilt. Alltid i Blomsterkollektivets utseende.", idag: "bestilling-ny-til-bonden" },
+  { fil: "apent-bonde", navn: "Droppet er åpent, med bondens egne farger", om: "Samme e-post fra en bonde som har egne farger og logo på siden sin. «I dag» viser testbonden, som har rosa.", idag: "folgere-dropp-apnet" },
+]
+
+const valg = { bredde: 600, modus: "light", bilder: "pa" }
+const kilder = new Map()
+const lag = (navn, egenskaper = {}, barn = []) => {
+  const e = Object.assign(document.createElement(navn), egenskaper)
+  for (const b of [].concat(barn)) if (b) e.append(b)
+  return e
+}
+const hent = async (sti) => {
+  if (!kilder.has(sti)) kilder.set(sti, await fetch(sti, { cache: "no-store" }).then((svar) => (svar.ok ? svar.text() : null)).catch(() => null))
+  return kilder.get(sti)
+}
+
+// Rammen har e-postens ekte bredde, og krympes så den får plass i ruten. Høyden følger innholdet.
+const tilpass = (ramme) => {
+  const d = ramme.contentDocument
+  const rute = ramme.parentElement
+  if (!d?.body || !rute?.clientWidth) return
+  const skala = Math.min(1, rute.clientWidth / valg.bredde)
+  ramme.style.width = valg.bredde + "px"
+  ramme.style.transform = `scale(${skala})`
+  const hoyde = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight)
+  ramme.style.height = hoyde + "px"
+  rute.style.height = Math.ceil(hoyde * skala) + "px"
+}
+const tilpassAlle = () => document.querySelectorAll("iframe").forEach(tilpass)
+
+// E-postene velger selv lys eller mørk etter maskinen. Her bestemmer knappen, så regelen byttes før visning.
+// Bilder av: som et e-postprogram som ikke henter bilder. Da står alt-teksten igjen.
+const tegn = async (ramme) => {
+  const sti = ramme.dataset.side
+  const html = await hent(sti)
+  if (html === null) {
+    ramme.parentElement.replaceWith(lag("p", { className: "mangler", textContent: "Ikke tegnet ennå." }))
+    return
+  }
+  // Adressene til bildene er skrevet fra e-postens egen mappe.
+  const rot = new URL(sti, location.href).href
+  ramme.srcdoc = html
+    .replace(/<head>/i, `<head><base href="${rot}">`)
+    .replaceAll("(prefers-color-scheme:dark)", valg.modus === "dark" ? "all" : "not all")
+    .replaceAll('content="light dark"', `content="${valg.modus}"`)
+    .replace(/<img\b([^>]*?)\ssrc=/gi, valg.bilder === "av" ? "<img$1 data-uten-src=" : "<img$1 src=")
+}
+
+function rute(navn, side) {
+  const ramme = lag("iframe", { title: navn })
+  ramme.dataset.side = side
+  ramme.addEventListener("load", () => { tilpass(ramme); setTimeout(() => tilpass(ramme), 500) })
+  const del = lag("div", { className: "rute" }, [
+    lag("b", {}, [lag("span", { textContent: navn }), lag("a", { href: side, target: "_blank", textContent: "Åpne" })]),
+    lag("div", { className: "ramme" }, ramme),
+  ])
+  tegn(ramme)
+  return del
+}
+
+async function start() {
+  const anbefalt = document.getElementById("anbefalt")
+  for (const e of EPOSTER) anbefalt.append(rute(e.navn, `${ANBEFALT.id}/${e.fil}.html`))
+
+  const forslag = document.getElementById("forslag")
+  for (const f of FORSLAG) {
+    const notat = await hent(`${f.id}/notat.md`)
+    forslag.append(lag("article", {}, [
+      lag("h3", { textContent: f.navn }),
+      lag("p", { textContent: f.om }),
+      notat && lag("details", {}, [lag("summary", { textContent: "Notatet fra den som tegnet det" }), lag("pre", { textContent: notat })]),
+    ]))
+  }
+
+  const eposter = document.getElementById("eposter")
+  for (const e of EPOSTER) {
+    const rad = lag("div", { className: "rad" })
+    rad.append(rute("I dag", `../epostoversikt/eposter/${e.idag}.html`))
+    for (const f of FORSLAG) rad.append(rute(f.navn.slice(0, 1), `${f.id}/${e.fil}.html`))
+    eposter.append(lag("section", { className: "epost", id: e.fil }, [lag("h3", { textContent: e.navn }), lag("p", { textContent: e.om }), rad]))
+  }
+}
+
+for (const navn of ["bredde", "modus", "bilder"]) {
+  document.querySelectorAll(`[data-${navn}]`).forEach((knapp) => knapp.addEventListener("click", () => {
+    valg[navn] = navn === "bredde" ? Number(knapp.dataset[navn]) : knapp.dataset[navn]
+    document.querySelectorAll(`button[data-${navn}]`).forEach((k) => k.setAttribute("aria-pressed", String(k === knapp)))
+    if (navn === "bredde") tilpassAlle()
+    else document.querySelectorAll("iframe").forEach(tegn)
+  }))
+}
+window.addEventListener("resize", tilpassAlle)
+start()
+</script>
+</body>
+</html>

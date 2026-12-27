@@ -882,6 +882,37 @@ Skissene ligger i `design/runde13/`, med oversikten i `design/runde13/index.html
 
 Ikke bygget i butikken.
 
+## Runde 14: e-postene
+
+2026-12-28. Marte ba om en designrunde på e-postene, etter at oversikten viste at ingen av de 79 har bilder og at våre egne ikke ser ut som butikken ([epost.md](epost.md), «Oversikten»). Tre underagenter tegnet hver sin retning på de samme fem e-postene, med den samme teksten (`design/runde14/innhold.md`): droppet er åpent, kvitteringen, du er påmeldt, ny bestilling til bonden, og droppet er åpent med bondens egne farger. Alt er ekte e-post-HTML, så forslaget som velges, kan bli malen.
+
+![Anbefalingen](bilder/runde14-anbefalingen.png)
+
+| Forslag | Ideen | Bærer e-posten |
+|---|---|---|
+| A, «Butikken i innboksen» | Butikkens utseende, oversatt rolig | Typografi og luft. Blomsten ved hver ordrelinje, bonden ved navnet |
+| B, «Blomsterhodene» | Hver e-post åpner med blomstene den handler om | En flate med hodene øverst i kortet |
+| C, «Blåtrykk» | De blå tegningene er signaturen | En tegning øverst per type e-post, og en liten nederst |
+| D, anbefalingen | A som grunnmur, blomsterflaten fra B i e-postene som selger et dropp, og den lille tegningen fra C nederst i alle | |
+
+Felles for alle: bunn `#FFEDE0` i stedet for `#f6f1ea`, hvitt kort, navnet som bilde i butikkens skrift, svart brødtekst, burgunder bare i titler og knapp, og pilleknapp.
+
+Presentasjonen er `design/runde14/index.html` (`http://localhost:4173/runde14/`): valgene Marte må ta, anbefalingen, de tre forslagene med notatene fra tegnerne, og alle fem e-postene side om side med e-posten slik koden sender den i dag. Bryterne viser mobil, mørk modus og bilder av.
+
+![Side om side](bilder/runde14-side-om-side.png)
+
+**Valgene som venter på Marte:**
+
+1. Retningen: A, B, C eller anbefalingen.
+2. Om e-poster fra en bonde skal ha bondens farger, som i dag.
+3. Om blomsterhodene kan brukes i e-post før Danziger har svart. Anbefalt: bygg plassen, og slå på bildene når rettigheten er avklart.
+4. E-postene som sier at svar ikke kommer fram: egen adresse som ikke leses, eller la svar gå til hei@.
+5. Spørsmålet om informasjonskapsler: om nei skal bety ingen måling.
+
+**Funnet på i skissene:** kunden, beløpene, prisene, datoene, bestillingsnummeret, kurset, org.nr. og e-postadressene. Ekte: Blomster i Byen, droppet Scoop og navnene på sortene.
+
+**Ikke gjort:** ingenting er bygget. Ingen av forslagene er sett i Gmail, Outlook eller Apple Mail. Blomsterflaten er satt sammen for hånd, og må lages av kode for hvert dropp. Tegnerne av A, B og C har skrevet hva de ikke er fornøyd med, i `notat.md` i hver mappe.
+
 ## Må bestemmes
 
 - Font. Marte er ikke fornøyd med Allo, se runde 6. Fargene fra runde 5 står

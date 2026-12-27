@@ -767,3 +767,10 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Det viktigste funnet:** ingen av e-postene har bilder. Skissen for «Et dropp åpner» har blomsterhodene og bildet av bonden. Logoen til bonden vises bare når den er lastet opp som PNG.
   - **Andre funn** står i gult i oversikten (`design/epostoversikt/notater.json`): fargene og skriften i Blomsterkollektivets egne e-poster, klokkeslett på tre måter, og feil i enkelt-e-poster. På tjeneren er `EPOST_INGEN_SVAR` ikke satt, så e-postene som sier at svar ikke kommer fram, sendes fra hei@.
   - **Ikke gjort:** ingenting i e-postene er endret. Ingen er sett i Gmail, Outlook eller Apple Mail.
+- Fra Marte: ta en designrunde på e-postene. Før hun la seg: lag en presentasjon av alt som er designet, og gjør det tydelig hvilke valg hun må ta når hun våkner. Gjort, se [design.md](design.md), «Runde 14»:
+  - **Tre forslag** tegnet av hver sin underagent på de samme fem e-postene: A «Butikken i innboksen», B «Blomsterhodene» og C «Blåtrykk». Alt er ekte e-post-HTML i `design/runde14/`.
+  - **Anbefalingen (D)** er A som grunnmur, blomsterflaten fra B i e-postene som selger et dropp, og den lille tegningen fra C nederst i alle. Den er tegnet for de samme fem.
+  - **Presentasjonen** er `design/runde14/index.html`, åpnet i en fane i Orca på `http://localhost:4173/runde14/`. Øverst står de fem valgene, med det jeg anbefaler merket. Under står anbefalingen, de tre forslagene, og alle e-postene side om side med e-posten slik den sendes i dag.
+  - **Valgene:** retningen, bondens farger, blomsterhodene før Danziger har svart, adressen uten svar, og om nei til informasjonskapsler skal bety ingen måling.
+  - **Sett i nettleser:** alle 25 rammene tegnes, i bred, mobil, lys og mørk, uten bilder som mangler. Underagentene så på hvert forslag i 660 og 375 px, lyst og mørkt, og med bilder av.
+  - **Ikke gjort:** ingenting er bygget, og ingen e-post er endret. Ingen av forslagene er sett i Gmail, Outlook eller Apple Mail.
