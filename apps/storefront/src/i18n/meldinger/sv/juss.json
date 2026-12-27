@@ -157,6 +157,7 @@
       "beskrivelse": "Vilka uppgifter Blomsterkollektivet har om dig, varför, vem som får dem, hur länge vi har dem, och kakorna i butiken."
     },
     "tittel": "Integritetspolicy",
+    "gjelderFra": "Gäller från 28 december 2026",
     "inn": "Här står vilka uppgifter vi har om dig, varför, vem som får dem och hur länge vi har dem.",
     "deler": [
       {
@@ -173,7 +174,7 @@
         "innhold": [
           {
             "punkter": [
-              "Vi säljer inte dina uppgifter, och vi använder inga analysverktyg eller reklam.",
+              "Vi säljer inte dina uppgifter, och vi har ingen reklam. Vi mäter besöken i butiken, och du väljer själv om din webbläsare ska kännas igen.",
               "Odlaren ser inte din e-postadress när du köper eller skriver ett omdöme. Den ser hon bara när du anmäler dig eller skickar en förfrågan till henne.",
               "Ditt kortnummer går direkt till Stripe. Varken vi eller odlaren ser det.",
               "Du kan avsluta alla e-postutskick med ett klick."
@@ -362,6 +363,22 @@
         ]
       },
       {
+        "id": "maling",
+        "tittel": "Mätning av besök",
+        "innhold": [
+          {
+            "fakta": [
+              ["Vad", "Vilka sidor som visas, vilken sida du kom från, och vilken sorts webbläsare, skärm och språk du har. Säger du ja till kakor får din webbläsare ett slumpmässigt nummer, så att vi ser att det är samma webbläsare nästa gång, och ungefär var du är (land och ort). Säger du nej sparas ingenting i webbläsaren, och besöket räknas med ett nummer som byts varje dag."],
+              ["Varför", "För att se vilka sidor som används, och var folk ger upp, så att vi kan göra butiken bättre."],
+              ["Rättslig grund", "Ditt samtycke för kakan (artikel 6.1 a och den norska ekomloven § 3-15). Mätningen utan kaka bygger på vårt berättigade intresse av att veta hur mycket butiken används (artikel 6.1 f)."],
+              ["Vem får det", "PostHog, som lagrar det åt oss i Tyskland. Odlaren ser det inte."],
+              ["Hur länge", "Ett år. Du kan ändra ditt svar när du vill, med «Kakor» längst ner på sidan."]
+            ]
+          },
+          "Mätningen kopplas inte till ditt konto, din e-postadress eller dina beställningar. Admin och sidor som du bara når med en länk från ett e-postmeddelande mäts inte, och adressen till en beställning eller ett sparat brätte skickas aldrig. Din IP-adress sparas inte."
+        ]
+      },
+      {
         "id": "kopier",
         "tittel": "Kopior av databasen",
         "innhold": [
@@ -387,11 +404,12 @@
               "rader": [
                 ["Hetzner Online GmbH", "Servern som butiken och databasen körs på", "Finland (EES)"],
                 ["Cloudflare, Inc.", "All trafik till webbplatsen går genom Cloudflare, som skyddar den mot attacker. Cloudflare ser din IP-adress", "USA, EU–US Data Privacy Framework"],
-                ["Resend (Plus Five Five, Inc.)", "Skickar våra e-postmeddelanden", "USA, EU–US Data Privacy Framework"]
+                ["Resend (Plus Five Five, Inc.)", "Skickar våra e-postmeddelanden", "USA, EU–US Data Privacy Framework"],
+                ["PostHog, Inc.", "Mäter besöken i butiken", "Tyskland (EES). Företaget är amerikanskt, EU–US Data Privacy Framework"]
               ]
             }
           },
-          "Cloudflare och Resend står som aktiva i listan över certifierade företag på dataprivacyframework.gov (kontrollerat 22 december 2026). Det är grunden för att uppgifter kan gå till dem i USA.",
+          "Cloudflare och Resend står som aktiva i listan över certifierade företag på dataprivacyframework.gov (kontrollerat 22 december 2026). Det är grunden för att uppgifter kan gå till dem i USA. PostHog Inc står som aktivt i samma lista (kontrollerat 27 december 2026).",
           "Kortbetalningen går genom Stripe. Stripe står inte i tabellen, eftersom betalningen går på odlarens konto hos Stripe, enligt odlarens avtal med Stripe. Vad Stripe får står under «Betalning med kort». Stripe, LLC står som aktivt i listan på dataprivacyframework.gov (kontrollerat 23 december 2026). Det är grunden för att uppgifter kan gå till Stripe i USA.",
           "Kartan på <kart>odlarna</kart> hämtar kartbilder från OpenFreeMap (tiles.openfreemap.org). När kartan laddas får OpenFreeMap din IP-adress. Vi skickar inget annat dit.",
           "Länkar till Instagram och Google Maps öppnar deras sidor. Där gäller deras regler."
@@ -401,7 +419,7 @@
         "id": "informasjonskapsler",
         "tittel": "Kakor",
         "innhold": [
-          "Vi använder bara kakor som behövs för det du ber om, eller som minns något du har valt. Ingen är till för analys eller reklam. Därför ber vi inte om samtycke (den norska ekomloven § 3-15).",
+          "Vi använder kakor som behövs för det du ber om, eller som minns något du har valt. Dem ber vi inte om samtycke till (den norska ekomloven § 3-15). Kakorna för mätningen sätts bara om du säger ja.",
           {
             "tabell": {
               "hode": ["Namn", "Vad", "Livslängd"],
@@ -413,12 +431,14 @@
                 ["_bk_plan_<dropp>", "Ett brätte du har sparat innan dropen öppnar", "60 dagar"],
                 ["sprak", "Språket du har valt längst ned på sidan", "1 år. Sätts bara när du väljer"],
                 ["__stripe_mid", "Sätts av Stripe på kassasidan, för att förhindra kortbedrägerier", "1 år"],
-                ["__stripe_sid", "Sätts av Stripe på kassasidan, för att förhindra kortbedrägerier", "30 minuter"]
+                ["__stripe_sid", "Sätts av Stripe på kassasidan, för att förhindra kortbedrägerier", "30 minuter"],
+                ["ph_<nyckel>_posthog", "Mätning av besök: numret som känner igen din webbläsare. Sätts bara om du har sagt ja", "1 år"],
+                ["ph_<nyckel>_posthog_cpm", "Hör till kakan ovan och håller ordning på innehållet i den", "1 år"]
               ]
             }
           },
           "De två från Stripe sätts av Stripes skript, som bara laddas på kassasidan. De behövs för betalningen. Medan du betalar kan Stripe också sätta kakor på sina egna domäner. Det står i <stripe>Stripes integritetspolicy</stripe>.",
-          "Webbläsaren minns också två saker utan kaka: var brättet står på dropen när du flyttar det (bk-brett-plass), och vilka album du har sett på en odlares sida, tills du stänger fliken (bk-sett)."
+          "Webbläsaren minns också några saker utan kaka: var brättet står på dropen när du flyttar det (bk-brett-plass), vilka album du har sett på en odlares sida, tills du stänger fliken (bk-sett), och ditt svar på frågan om kakor. Har du sagt ja sparar mätningen samma nummer där också."
         ]
       },
       {
@@ -445,7 +465,7 @@
         "id": "endringer",
         "tittel": "Ändringar",
         "innhold": [
-          "Policyn gäller från 23 december 2026. Ändrar vi den står det nya datumet högst upp.",
+          "Policyn gäller från 28 december 2026. Ändrar vi den står det nya datumet högst upp.",
           "Villkoren för köp står i <vilkar>köpvillkoren</vilkar>."
         ]
       }

@@ -1,5 +1,6 @@
 import { deling } from "@lib/bk/nettsted"
 import { getBaseURL } from "@lib/util/env"
+import Kapselvalg from "@modules/bk/felles/kapselvalg"
 import { Metadata } from "next"
 import { NextIntlClientProvider } from "next-intl"
 import { getLocale, getTranslations } from "next-intl/server"
@@ -40,7 +41,10 @@ export default async function Butikklayout(props: { children: React.ReactNode })
         <script dangerouslySetInnerHTML={{ __html: FORSTE_TEGNING }} />
       </head>
       <body>
-        <NextIntlClientProvider>{props.children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          {props.children}
+          <Kapselvalg />
+        </NextIntlClientProvider>
       </body>
     </html>
   )

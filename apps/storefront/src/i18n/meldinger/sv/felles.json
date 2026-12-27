@@ -1,6 +1,14 @@
 {
   "omOss": "Om oss",
   "sprakvelger": "Språk",
+  "kapsler": {
+    "tittel": "Kakor",
+    "tekst": "Vi vill se hur butiken används, så att vi kan göra den bättre. Säger du ja sparar vi en kaka som känner igen din webbläsare. Säger du nej mäter vi besöket utan att spara något hos dig.",
+    "lesMer": "Läs mer",
+    "ja": "Ja, det går bra",
+    "nei": "Nej tack",
+    "endre": "Kakor"
+  },
   "meta": {
     "tittel": "Blomsterkollektivet — plantor och blommor från blomsterodlare",
     "beskrivelse": "En gemensam webbutik där blomsterodlare säljer pluggplantor och blommor till trädgårdar i hela Norden."

@@ -512,6 +512,15 @@ html[data-brett="full"] .pakkenavn { margin-top: 24px; font-size: 16px; }
 .eng .blomst:nth-child(3n + 2) { --vai: 1.2deg; --tid: 7s; }
 .bunn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 90px 20px 30px; font-size: 15px; color: var(--dus); text-align: center; }
 .bunn .logo { font-size: calc(24px * var(--logoskala)); }
+.bunn .kapsellenke { padding: 0; border: 0; background: none; cursor: pointer; }
+/* Spørsmålet om informasjonskapsler (modules/bk/felles/kapselvalg.tsx): et hvitt kort nede til venstre, over alt
+   annet som står fast nederst. De to knappene er like, så ja ikke er lettere å velge enn nei. */
+.kapselvalg { position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 70; width: min(430px, calc(100vw - 32px)); padding: 26px 28px 28px; border-radius: 28px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 12%, transparent), 0 30px 60px -24px color-mix(in srgb, var(--skygge) 80%, transparent); }
+.kapselvalg:focus { outline: none; }
+.kapselvalg h2 { font-size: 26px; }
+.kapselvalg p { margin: 10px 0 20px; font-size: 15px; line-height: 1.5; }
+.kapselvalg div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kapselvalg .knapp { padding: 13px 10px; font-size: 15px; text-align: center; }
 
 /* Innholdet toner inn første gang det kommer til syne. Klassen .js settes av skriptet, så siden virker uten. */
 .js [data-vis] { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 120ms); }
@@ -573,7 +582,7 @@ html[data-brett="full"] .pakkenavn { margin-top: 24px; font-size: 16px; }
   .eng .blomst.h { left: auto; right: var(--xm); }
   .eng .bred { display: none; }
   .bunn { padding: 56px 20px 0; }
-  .bunn a { padding: 8px 0; } /* lenkene er lave, og trenger luft for å treffes med tommelen */
+  .bunn a, .bunn .kapsellenke { padding: 8px 0; } /* lenkene er lave, og trenger luft for å treffes med tommelen */
   /* Droppsiden: én spalte. Brettet er lukket, og en linje nederst på skjermen viser antall og sum og åpner det. */
   .dropptopp { --hode: 43px; padding: calc(var(--hode) + 22px) 0 36px; }
   .tilbake { margin-bottom: 26px; }

@@ -157,6 +157,7 @@
       "beskrivelse": "Hvilke opplysninger Blomsterkollektivet har om deg, hvorfor, hvem som får dem, hvor lenge vi har dem, og informasjonskapslene i butikken."
     },
     "tittel": "Personvernerklæring",
+    "gjelderFra": "Gjelder fra 28. desember 2026",
     "inn": "Her står hvilke opplysninger vi har om deg, hvorfor, hvem som får dem og hvor lenge vi har dem.",
     "deler": [
       {
@@ -173,7 +174,7 @@
         "innhold": [
           {
             "punkter": [
-              "Vi selger ikke opplysningene dine, og vi bruker ingen analyseverktøy eller reklame.",
+              "Vi selger ikke opplysningene dine, og vi har ingen reklame. Vi måler besøkene i butikken, og du velger selv om nettleseren din skal kjennes igjen.",
               "Bonden ser ikke e-postadressen din når du kjøper eller skriver en omtale. Den ser hun bare når du melder deg på eller sender en forespørsel til henne.",
               "Kortnummeret ditt går rett til Stripe. Verken vi eller bonden ser det.",
               "Du kan melde deg av alle e-poster med ett trykk."
@@ -362,6 +363,22 @@
         ]
       },
       {
+        "id": "maling",
+        "tittel": "Måling av besøk",
+        "innhold": [
+          {
+            "fakta": [
+              ["Hva", "Hvilke sider som blir vist, hvilken side du kom fra, og hva slags nettleser, skjerm og språk du har. Sier du ja til informasjonskapsler, får nettleseren din et tilfeldig nummer, så vi ser at det er samme nettleser neste gang, og omtrent hvor du er (land og by). Sier du nei, lagres ingenting i nettleseren, og besøket telles med et nummer som byttes hver dag."],
+              ["Hvorfor", "For å se hvilke sider som blir brukt, og hvor folk gir opp, så vi kan gjøre butikken bedre."],
+              ["Grunnlag", "Samtykket ditt for informasjonskapselen (artikkel 6 nr. 1 a og ekomloven § 3-15). Målingen uten informasjonskapsel bygger på vår berettigede interesse i å vite hvor mye butikken brukes (artikkel 6 nr. 1 f)."],
+              ["Hvem får det", "PostHog, som lagrer det for oss i Tyskland. Bonden ser det ikke."],
+              ["Hvor lenge", "Ett år. Du kan endre svaret når du vil, med «Informasjonskapsler» nederst på siden."]
+            ]
+          },
+          "Målingen kobles ikke til kontoen, e-postadressen eller bestillingene dine. Admin og sider du bare når med en lenke fra en e-post, måles ikke, og adressen til en bestilling eller et lagret brett sendes aldri. IP-adressen din lagres ikke."
+        ]
+      },
+      {
         "id": "kopier",
         "tittel": "Kopier av databasen",
         "innhold": [
@@ -387,11 +404,12 @@
               "rader": [
                 ["Hetzner Online GmbH", "Tjeneren butikken og databasen kjører på", "Finland (EØS)"],
                 ["Cloudflare, Inc.", "All trafikk til nettstedet går gjennom Cloudflare, som beskytter det mot angrep. Cloudflare ser IP-adressen din", "USA, EU–US Data Privacy Framework"],
-                ["Resend (Plus Five Five, Inc.)", "Sender e-postene fra oss", "USA, EU–US Data Privacy Framework"]
+                ["Resend (Plus Five Five, Inc.)", "Sender e-postene fra oss", "USA, EU–US Data Privacy Framework"],
+                ["PostHog, Inc.", "Måler besøkene i butikken", "Tyskland (EØS). Selskapet er amerikansk, EU–US Data Privacy Framework"]
               ]
             }
           },
-          "Cloudflare og Resend står som aktive i listen over sertifiserte selskaper på dataprivacyframework.gov (sjekket 22. desember 2026). Det er grunnlaget for at opplysninger kan gå til dem i USA.",
+          "Cloudflare og Resend står som aktive i listen over sertifiserte selskaper på dataprivacyframework.gov (sjekket 22. desember 2026). Det er grunnlaget for at opplysninger kan gå til dem i USA. PostHog Inc står som aktiv i samme liste (sjekket 27. desember 2026).",
           "Kortbetalingen går gjennom Stripe. Stripe står ikke i tabellen, fordi betalingen går på bondens konto hos Stripe, etter bondens avtale med Stripe. Hva Stripe får, står under «Betaling med kort». Stripe, LLC står som aktiv i listen på dataprivacyframework.gov (sjekket 23. desember 2026). Det er grunnlaget for at opplysninger kan gå til Stripe i USA.",
           "Kartet på <kart>bøndene</kart> henter kartbilder fra OpenFreeMap (tiles.openfreemap.org). Når kartet lastes, får OpenFreeMap IP-adressen din. Vi sender ingenting annet dit.",
           "Lenker til Instagram og Google Maps åpner sidene deres. Da gjelder reglene deres."
@@ -401,7 +419,7 @@
         "id": "informasjonskapsler",
         "tittel": "Informasjonskapsler",
         "innhold": [
-          "Vi bruker bare informasjonskapsler som trengs for det du ber om, eller som husker noe du har valgt. Ingen er til analyse eller reklame. Derfor spør vi ikke om samtykke (ekomloven § 3-15).",
+          "Vi bruker informasjonskapsler som trengs for det du ber om, eller som husker noe du har valgt. Dem spør vi ikke om samtykke til (ekomloven § 3-15). Informasjonskapslene til målingen settes bare hvis du sier ja.",
           {
             "tabell": {
               "hode": ["Navn", "Hva", "Levetid"],
@@ -413,12 +431,14 @@
                 ["_bk_plan_<dropp>", "Et brett du har lagret før droppet åpner", "60 dager"],
                 ["sprak", "Språket du har valgt nederst på siden", "1 år. Settes bare når du velger"],
                 ["__stripe_mid", "Settes av Stripe på kassesiden, for å hindre svindel med kort", "1 år"],
-                ["__stripe_sid", "Settes av Stripe på kassesiden, for å hindre svindel med kort", "30 minutter"]
+                ["__stripe_sid", "Settes av Stripe på kassesiden, for å hindre svindel med kort", "30 minutter"],
+                ["ph_<nøkkel>_posthog", "Måling av besøk: nummeret som kjenner igjen nettleseren din. Settes bare hvis du har sagt ja", "1 år"],
+                ["ph_<nøkkel>_posthog_cpm", "Hører til kapselen over og holder orden på innholdet i den", "1 år"]
               ]
             }
           },
           "De to fra Stripe settes av Stripes skript, som bare lastes på kassesiden. De trengs for betalingen. Mens du betaler, kan Stripe også sette informasjonskapsler på sine egne domener. Det står i <stripe>Stripes personvernerklæring</stripe>.",
-          "Nettleseren husker også to ting uten informasjonskapsel: hvor brettet står på droppet når du flytter det (bk-brett-plass), og hvilke album du har sett på siden til en bonde, til du lukker fanen (bk-sett)."
+          "Nettleseren husker også noen ting uten informasjonskapsel: hvor brettet står på droppet når du flytter det (bk-brett-plass), hvilke album du har sett på siden til en bonde, til du lukker fanen (bk-sett), og svaret ditt på spørsmålet om informasjonskapsler. Har du sagt ja, lagrer målingen det samme nummeret der også."
         ]
       },
       {
@@ -445,7 +465,7 @@
         "id": "endringer",
         "tittel": "Endringer",
         "innhold": [
-          "Erklæringen gjelder fra 23. desember 2026. Endrer vi den, står den nye datoen øverst.",
+          "Erklæringen gjelder fra 28. desember 2026. Endrer vi den, står den nye datoen øverst.",
           "Vilkårene for kjøp står i <vilkar>kjøpsvilkårene</vilkar>."
         ]
       }

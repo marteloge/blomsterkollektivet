@@ -1,6 +1,7 @@
 "use client"
 
 import { meldPaNyhetsbrev, Pamelding } from "@lib/bk/brett"
+import { hendelse } from "@lib/bk/maling"
 import Personvernlenke from "@modules/bk/juss/personvernlenke"
 import { useTranslations } from "next-intl"
 import { FormEvent, useEffect, useRef, useState, useTransition } from "react"
@@ -30,6 +31,10 @@ export default function Nyhetsbrev() {
     start(async () => {
       const svar = await meldPaNyhetsbrev(inn)
       if ("ok" in svar) {
+        // Bare første trinn er en påmelding. Ønsket etterpå hører til samme påmelding.
+        if (neste === "onske") {
+          hendelse("nyhetsbrev_pameldt", { hvem: inn.hvem })
+        }
         settTrinn(neste)
       } else {
         settFeil(svar.feil)

@@ -157,6 +157,7 @@
       "beskrivelse": "Hvilke oplysninger Blomsterkollektivet har om dig, hvorfor, hvem der får dem, hvor længe vi har dem, og cookies i butikken."
     },
     "tittel": "Privatlivspolitik",
+    "gjelderFra": "Gælder fra 28. december 2026",
     "inn": "Her står, hvilke oplysninger vi har om dig, hvorfor, hvem der får dem, og hvor længe vi har dem.",
     "deler": [
       {
@@ -173,7 +174,7 @@
         "innhold": [
           {
             "punkter": [
-              "Vi sælger ikke dine oplysninger, og vi bruger ingen analyseværktøjer eller reklamer.",
+              "Vi sælger ikke dine oplysninger, og vi har ingen reklamer. Vi måler besøgene i butikken, og du vælger selv, om din browser skal genkendes.",
               "Avleren ser ikke din e-mailadresse, når du køber eller skriver en anmeldelse. Den ser hun kun, når du tilmelder dig eller sender hende en forespørgsel.",
               "Dit kortnummer går direkte til Stripe. Hverken vi eller avleren ser det.",
               "Du kan afmelde alle e-mails med ét klik."
@@ -362,6 +363,22 @@
         ]
       },
       {
+        "id": "maling",
+        "tittel": "Måling af besøg",
+        "innhold": [
+          {
+            "fakta": [
+              ["Hvad", "Hvilke sider der bliver vist, hvilken side du kom fra, og hvilken slags browser, skærm og sprog du har. Siger du ja til cookies, får din browser et tilfældigt nummer, så vi kan se, at det er samme browser næste gang, og omtrent hvor du er (land og by). Siger du nej, gemmes der ingenting i browseren, og besøget tælles med et nummer, der skiftes hver dag."],
+              ["Hvorfor", "For at se, hvilke sider der bliver brugt, og hvor folk giver op, så vi kan gøre butikken bedre."],
+              ["Grundlag", "Dit samtykke til cookien (artikel 6, stk. 1, litra a, og den norske ekomloven § 3-15). Målingen uden cookie bygger på vores legitime interesse i at vide, hvor meget butikken bliver brugt (artikel 6, stk. 1, litra f)."],
+              ["Hvem får det", "PostHog, som gemmer det for os i Tyskland. Avleren ser det ikke."],
+              ["Hvor længe", "Et år. Du kan ændre dit svar, når du vil, med «Cookies» nederst på siden."]
+            ]
+          },
+          "Målingen kobles ikke til din konto, din e-mailadresse eller dine bestillinger. Admin og sider, du kun når med et link fra en e-mail, måles ikke, og adressen til en bestilling eller en gemt bakke sendes aldrig. Din IP-adresse gemmes ikke."
+        ]
+      },
+      {
         "id": "kopier",
         "tittel": "Kopier af databasen",
         "innhold": [
@@ -387,11 +404,12 @@
               "rader": [
                 ["Hetzner Online GmbH", "Serveren, som butikken og databasen kører på", "Finland (EØS)"],
                 ["Cloudflare, Inc.", "Al trafik til hjemmesiden går gennem Cloudflare, som beskytter den mod angreb. Cloudflare ser din IP-adresse", "USA, EU–US Data Privacy Framework"],
-                ["Resend (Plus Five Five, Inc.)", "Sender vores e-mails", "USA, EU–US Data Privacy Framework"]
+                ["Resend (Plus Five Five, Inc.)", "Sender vores e-mails", "USA, EU–US Data Privacy Framework"],
+                ["PostHog, Inc.", "Måler besøgene i butikken", "Tyskland (EØS). Virksomheden er amerikansk, EU–US Data Privacy Framework"]
               ]
             }
           },
-          "Cloudflare og Resend står som aktive på listen over certificerede virksomheder på dataprivacyframework.gov (kontrolleret 22. december 2026). Det er grundlaget for, at oplysninger kan gå til dem i USA.",
+          "Cloudflare og Resend står som aktive på listen over certificerede virksomheder på dataprivacyframework.gov (kontrolleret 22. december 2026). Det er grundlaget for, at oplysninger kan gå til dem i USA. PostHog Inc står som aktiv på samme liste (kontrolleret 27. december 2026).",
           "Kortbetalingen går gennem Stripe. Stripe står ikke i tabellen, fordi betalingen går på avlerens konto hos Stripe, efter avlerens aftale med Stripe. Hvad Stripe får, står under «Betaling med kort». Stripe, LLC står som aktiv på listen på dataprivacyframework.gov (kontrolleret 23. december 2026). Det er grundlaget for, at oplysninger kan gå til Stripe i USA.",
           "Kortet på <kart>avlerne</kart> henter kortbilleder fra OpenFreeMap (tiles.openfreemap.org). Når kortet indlæses, får OpenFreeMap din IP-adresse. Vi sender ikke andet derhen.",
           "Links til Instagram og Google Maps åbner deres sider. Der gælder deres regler."
@@ -401,7 +419,7 @@
         "id": "informasjonskapsler",
         "tittel": "Cookies",
         "innhold": [
-          "Vi bruger kun cookies, der er nødvendige for det, du beder om, eller som husker noget, du har valgt. Ingen er til analyse eller reklame. Derfor beder vi ikke om samtykke (den norske ekomloven § 3-15).",
+          "Vi bruger cookies, der er nødvendige for det, du beder om, eller som husker noget, du har valgt. Dem beder vi ikke om samtykke til (den norske ekomloven § 3-15). Cookies til målingen sættes kun, hvis du siger ja.",
           {
             "tabell": {
               "hode": ["Navn", "Hvad", "Levetid"],
@@ -413,12 +431,14 @@
                 ["_bk_plan_<dropp>", "En bakke, du har gemt, før droppet åbner", "60 dage"],
                 ["sprak", "Det sprog, du har valgt nederst på siden", "1 år. Sættes kun, når du vælger"],
                 ["__stripe_mid", "Sættes af Stripe på kassesiden for at forhindre svindel med kort", "1 år"],
-                ["__stripe_sid", "Sættes af Stripe på kassesiden for at forhindre svindel med kort", "30 minutter"]
+                ["__stripe_sid", "Sættes af Stripe på kassesiden for at forhindre svindel med kort", "30 minutter"],
+                ["ph_<nøgle>_posthog", "Måling af besøg: nummeret, der genkender din browser. Sættes kun, hvis du har sagt ja", "1 år"],
+                ["ph_<nøgle>_posthog_cpm", "Hører til cookien ovenfor og holder styr på indholdet i den", "1 år"]
               ]
             }
           },
           "De to fra Stripe sættes af Stripes script, som kun indlæses på kassesiden. De er nødvendige for betalingen. Mens du betaler, kan Stripe også sætte cookies på sine egne domæner. Det står i <stripe>Stripes privatlivspolitik</stripe>.",
-          "Browseren husker også to ting uden cookie: hvor bakken står på droppet, når du flytter den (bk-brett-plass), og hvilke albummer du har set på en avlers side, indtil du lukker fanen (bk-sett)."
+          "Browseren husker også nogle ting uden cookie: hvor bakken står på droppet, når du flytter den (bk-brett-plass), hvilke albummer du har set på en avlers side, indtil du lukker fanen (bk-sett), og dit svar på spørgsmålet om cookies. Har du sagt ja, gemmer målingen det samme nummer der også."
         ]
       },
       {
@@ -445,7 +465,7 @@
         "id": "endringer",
         "tittel": "Ændringer",
         "innhold": [
-          "Politikken gælder fra 23. december 2026. Ændrer vi den, står den nye dato øverst.",
+          "Politikken gælder fra 28. december 2026. Ændrer vi den, står den nye dato øverst.",
           "Betingelserne for køb står i <vilkar>købsbetingelserne</vilkar>."
         ]
       }

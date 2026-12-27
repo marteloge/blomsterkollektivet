@@ -43,6 +43,7 @@ docker build --platform linux/arm64 -f deploy/butikk.Dockerfile \
   --build-arg NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY="$NOKKEL" \
   --build-arg NEXT_PUBLIC_MEDUSA_BACKEND_URL="$MEDUSA" \
   --build-arg NEXT_PUBLIC_BASE_URL="$BUTIKK" \
+  --build-arg NEXT_PUBLIC_POSTHOG_KEY="$(les POSTHOG_KEY || true)" \
   -t bk-butikk .
 send bk-butikk
 docker build --platform linux/arm64 -f deploy/mcp.Dockerfile -t bk-mcp .

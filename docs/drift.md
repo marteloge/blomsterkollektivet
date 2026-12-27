@@ -145,6 +145,25 @@ Følgerne får e-post om dropp, frister og hendelser (docs/folg-og-varsler.md). 
 - **Webhooken.** I Resend, under Webhooks: legg til `https://<adressen til Medusa>/hooks/resend` med hendelsene `email.bounced` og `email.complained`. Resend viser en hemmelighet som begynner med `whsec_`. Den settes som `RESEND_WEBHOOK_SECRET` i `.env`. Uten den svarer ruten 503 og gjør ingenting. Med den sperres en adresse som ikke finnes (hard bounce), og en som merker e-posten som søppel, sperres og får «Stopp all e-post». Signaturen kontrolleres (Svix), meldinger eldre enn fem minutter avvises, og samme melding to ganger gjør ingenting. Byttes hemmeligheten i Resend, må `.env` byttes samtidig.
 - **Grensene** på påmeldinger (ti i timen per besøkende) og sendingen (én runde om gangen) ligger i minnet til prosessen. Med flere prosesser må de over i Redis.
 
+## Måling med PostHog
+
+Satt opp 2026-12-27. Butikken måler besøk med PostHog i EU (`eu.posthog.com`), i organisasjonen «Blomsterkollektivet», prosjektet «Blomsterkollektivet» (421514). Nordic Lithium har sin egen organisasjon på samme innlogging, og de to deler ingenting.
+
+- **Spørsmålet om informasjonskapsler** (`apps/storefront/src/modules/bk/felles/kapselvalg.tsx`) står nederst til kunden har svart. Før svaret sendes og lagres ingenting. Ja: PostHog lagrer en informasjonskapsel i ett år. Nei: besøket telles uten at noe lagres, med et nummer PostHog bytter hver dag. Svaret kan endres med «Informasjonskapsler» i bunnen av siden.
+- **Det som sendes:** sidevisninger, og hendelsen `nyhetsbrev_pameldt` med `hvem` (jobb eller hobby). Nye hendelser sendes med `hendelse()` i `apps/storefront/src/lib/bk/maling.ts`. Aldri e-postadresser, navn eller fritekst.
+- **Det som aldri sendes** (`apps/storefront/src/lib/bk/maling-rens.ts`): admin og sider med en nøkkel i adressen måles ikke, leddet som peker på en bestilling, en samtale eller et brett byttes ut med `skjult`, og spørringen i adressen fjernes. En ny side med en nøkkel i adressen må inn i listen der.
+- **Av i koden:** klikk, opptak, varmekart, undersøkelser, feilfangst og personprofiler. De kan ikke slås på i PostHog alene.
+- **I PostHog:** «Cookieless tracking» er på (Settings, Web analytics). Uten den kaster PostHog besøkene til dem som sier nei. Tidssonen er Oslo, og uken starter mandag. IP-adressen lagres ikke (standardvalget «Discard client IP data»).
+- **Nøkkelen** er `POSTHOG_KEY` i `.env` på tjeneren. Den er offentlig, og `deploy/legg-ut.sh` bygger den inn i butikken. Uten den bygges butikken uten måling og uten spørsmålet. Lokalt er den ikke satt.
+- **Roboter telles ikke.** PostHog sender ingenting fra en nettleser som kaller seg `HeadlessChrome`. En prøve med Puppeteer må derfor sette en vanlig `User-Agent`.
+- **Personvernerklæringen** (`#maling`, `#behandlere`, `#informasjonskapsler`) sier det samme som koden. Endres det ene, må det andre endres.
+- **Kjent tak:** reklameblokkere stopper kall til `eu.i.posthog.com`, så tallene er lavere enn virkeligheten. Oppgraderingsstien er å sende kallene gjennom vårt eget domene (PostHogs «reverse proxy»).
+- **Gratisnivået** har én million hendelser i måneden og lagrer dem i ett år.
+
+## Search Console
+
+`blomsterkollektivet.no` er lagt til som domeneeiendom i Google Search Console av Marte, og bekreftet. Nettstedskartet `https://blomsterkollektivet.no/sitemap.xml` ble sendt inn 2026-12-27 og lest med 25 adresser. Google trenger noen dager før rapportene har tall.
+
 ## Stripe
 
 Kortbetalingen er beskrevet i [betaling-i-kassen.md](betaling-i-kassen.md). For å slå på ekte betaling: følg «Slå på ekte betaling» der.

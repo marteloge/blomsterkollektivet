@@ -108,7 +108,8 @@ export default async function JussSide({ side }: { side: Jussside }) {
           ]}
         />
         <h1>{t(`${side}.tittel`)}</h1>
-        <p className="gjelder">{t("felles.gjelderFra")}</p>
+        {/* Sidene endres ikke samtidig. En side med egen dato viser den, ellers gjelder den felles. */}
+        <p className="gjelder">{t.has(`${side}.gjelderFra`) ? t(`${side}.gjelderFra`) : t("felles.gjelderFra")}</p>
         {sprak !== "nb" && <p className="oversatt">{t("felles.oversatt")}</p>}
         <p className="inn">{t(`${side}.inn`)}</p>
 

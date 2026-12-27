@@ -1,6 +1,14 @@
 {
   "omOss": "About us",
   "sprakvelger": "Language",
+  "kapsler": {
+    "tittel": "Cookies",
+    "tekst": "We would like to see how the shop is used, so we can make it better. If you say yes, we store a cookie that recognises your browser. If you say no, we measure the visit without storing anything on your device.",
+    "lesMer": "Read more",
+    "ja": "Yes, that is fine",
+    "nei": "No thanks",
+    "endre": "Cookies"
+  },
   "meta": {
     "tittel": "Blomsterkollektivet — plants and flowers from flower farmers",
     "beskrivelse": "A shared online shop where flower farmers sell plug plants and flowers for gardens across the Nordics."

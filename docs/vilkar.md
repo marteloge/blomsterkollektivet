@@ -53,6 +53,24 @@ Kortbetalingen med Stripe ble bygget 2026-12-23 ([betaling-i-kassen.md](betaling
 
 **Før ekte betaling slås på** bør en jurist eller regnskapsfører lese delen om betaling i alle tre dokumentene: forskuddet, rollene (bonden som selger og mottaker, vi som formidler uten pengene), grunnlaget for Stripe i personvernerklæringen, og om Stripe skal stå som databehandler for oss eller for bonden.
 
+## Måling av besøk i personvernerklæringen (2026-12-27)
+
+Butikken fikk måling med PostHog og et spørsmål om informasjonskapsler ([drift.md](drift.md), «Måling med PostHog»). Personvernerklæringen gjelder nå fra 28. desember 2026, med egen dato (`personvern.gjelderFra`). Kjøpsvilkårene og vilkårene for bønder er ikke endret og beholder sin.
+
+**Endret:**
+
+- **Ny del «Måling av besøk»** (`#maling`): hva som måles, hvorfor, grunnlaget, mottakeren og hvor lenge.
+- **«Kort fortalt»:** setningen om at vi ikke bruker analyseverktøy, er byttet ut.
+- **«Hvem som hjelper oss»:** PostHog, Inc. i tabellen. PostHog Inc står som aktiv i listen på dataprivacyframework.gov (sjekket 2026-12-27).
+- **«Informasjonskapsler»:** de to fra PostHog i tabellen, og at de bare settes etter et ja.
+
+**Valg jeg tok, som Marte må bekrefte:**
+
+- **Den som sier nei, telles likevel**, uten at noe lagres i nettleseren. Det var Martes valg i skjemaet. Grunnlaget i erklæringen er berettiget interesse. Om ekomloven § 3-15 krever samtykke også for dette, er ikke avklart. Den strengeste lesningen er at nei betyr ingen måling, og det er én linje i `maling.ts`.
+- **Navnene og levetiden på informasjonskapslene** er lest i nettleseren 2026-12-27: `ph_<nøkkel>_posthog` og `ph_<nøkkel>_posthog_cpm`, begge 365 dager.
+- **«Ett år»** er hvor lenge PostHogs gratisnivå lagrer hendelser ([posthog.com/docs/data/events-retention](https://posthog.com/docs/data/events-retention), lest 2026-12-27). Går vi over til betalt nivå, blir det to år, og erklæringen må endres.
+- **Databehandleravtalen med PostHog** er ikke signert. Erklæringen sier at leverandørene behandler opplysninger «etter avtale med oss». Avtalen lages på [posthog.com/dpa](https://posthog.com/dpa) og må signeres av den som er behandlingsansvarlig.
+
 ## Angrerett og forhåndsbestilling: slik gjør andre (2026-12-23)
 
 Marte spurte: kan en kunde angre en forhåndsbestilling, og hva om bonden handler inn spesielt for det folk bestiller?

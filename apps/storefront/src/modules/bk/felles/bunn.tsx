@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { Suspense } from "react"
+import { Kapsellenke } from "./kapselvalg"
 import Sprakvelger from "./sprakvelger"
 
 export const EPOST = "hei@blomsterkollektivet.no"
@@ -27,6 +28,7 @@ export default function Bunn() {
       <Link href="/personvern">{tj("personvern")}</Link>
       <Link href="/vilkar#rangering">{tj("rangering")}</Link>
       <Link href="/vilkar-for-bonder">{tj("bonder")}</Link>
+      <Kapsellenke />
       <Suspense>
         <Sprakvelger />
       </Suspense>

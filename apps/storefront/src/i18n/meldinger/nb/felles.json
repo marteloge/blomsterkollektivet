@@ -1,6 +1,14 @@
 {
   "omOss": "Om oss",
   "sprakvelger": "Språk",
+  "kapsler": {
+    "tittel": "Informasjonskapsler",
+    "tekst": "Vi vil se hvordan butikken brukes, så vi kan gjøre den bedre. Sier du ja, lagrer vi en informasjonskapsel som kjenner igjen nettleseren din. Sier du nei, måler vi besøket uten å lagre noe hos deg.",
+    "lesMer": "Les mer",
+    "ja": "Ja, det er greit",
+    "nei": "Nei takk",
+    "endre": "Informasjonskapsler"
+  },
   "meta": {
     "tittel": "Blomsterkollektivet — planter og blomster fra blomsterbønder",
     "beskrivelse": "En felles nettbutikk der blomsterbønder selger pluggplanter og blomster til hager i hele Norge."

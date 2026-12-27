@@ -157,6 +157,7 @@
       "beskrivelse": "What details Blomsterkollektivet has about you, why, who gets them, how long we keep them, and the cookies in the shop."
     },
     "tittel": "Privacy notice",
+    "gjelderFra": "In force from 28 December 2026",
     "inn": "This explains what details we have about you, why, who gets them and how long we keep them.",
     "deler": [
       {
@@ -173,7 +174,7 @@
         "innhold": [
           {
             "punkter": [
-              "We do not sell your details, and we use no analytics or advertising tools.",
+              "We do not sell your details, and we have no advertising. We measure visits to the shop, and you choose whether your browser is recognised.",
               "The grower does not see your email address when you buy or write a review. She only sees it when you sign up or send her a request.",
               "Your card number goes straight to Stripe. Neither we nor the grower see it.",
               "You can unsubscribe from every email with one click."
@@ -362,6 +363,22 @@
         ]
       },
       {
+        "id": "maling",
+        "tittel": "Measuring visits",
+        "innhold": [
+          {
+            "fakta": [
+              ["What", "Which pages are shown, which page you came from, and what kind of browser, screen and language you have. If you say yes to cookies, your browser gets a random number, so we can see it is the same browser next time, and roughly where you are (country and town). If you say no, nothing is stored in your browser, and the visit is counted with a number that changes every day."],
+              ["Why", "To see which pages are used, and where people give up, so we can make the shop better."],
+              ["Legal basis", "Your consent for the cookie (Article 6(1)(a) and section 3-15 of the Norwegian Electronic Communications Act). Measuring without a cookie is based on our legitimate interest in knowing how much the shop is used (Article 6(1)(f))."],
+              ["Who gets it", "PostHog, which stores it for us in Germany. The grower does not see it."],
+              ["How long", "One year. You can change your answer whenever you like, with «Cookies» at the bottom of the page."]
+            ]
+          },
+          "The measuring is not linked to your account, your email address or your orders. Admin and pages you can only reach with a link from an email are not measured, and the address of an order or a saved tray is never sent. Your IP address is not stored."
+        ]
+      },
+      {
         "id": "kopier",
         "tittel": "Database backups",
         "innhold": [
@@ -387,11 +404,12 @@
               "rader": [
                 ["Hetzner Online GmbH", "The server the shop and database run on", "Finland (EEA)"],
                 ["Cloudflare, Inc.", "All traffic to the website goes through Cloudflare, which protects it from attacks. Cloudflare sees your IP address", "USA, EU–US Data Privacy Framework"],
-                ["Resend (Plus Five Five, Inc.)", "Sends our emails", "USA, EU–US Data Privacy Framework"]
+                ["Resend (Plus Five Five, Inc.)", "Sends our emails", "USA, EU–US Data Privacy Framework"],
+                ["PostHog, Inc.", "Measures visits to the shop", "Germany (EEA). The company is American, EU–US Data Privacy Framework"]
               ]
             }
           },
-          "Cloudflare and Resend are listed as active in the list of certified companies on dataprivacyframework.gov (checked 22 December 2026). That is the basis for details going to them in the USA.",
+          "Cloudflare and Resend are listed as active in the list of certified companies on dataprivacyframework.gov (checked 22 December 2026). That is the basis for details going to them in the USA. PostHog Inc is listed as active in the same list (checked 27 December 2026).",
           "Card payments go through Stripe. Stripe is not in the table, because the payment goes into the grower’s account with Stripe, under the grower’s agreement with Stripe. What Stripe receives is described under «Card payment». Stripe, LLC is listed as active on dataprivacyframework.gov (checked 23 December 2026). That is the basis for details going to Stripe in the USA.",
           "The map on <kart>the growers</kart> loads map images from OpenFreeMap (tiles.openfreemap.org). When the map loads, OpenFreeMap gets your IP address. We send nothing else there.",
           "Links to Instagram and Google Maps open their pages. Their rules apply there."
@@ -401,7 +419,7 @@
         "id": "informasjonskapsler",
         "tittel": "Cookies",
         "innhold": [
-          "We only use cookies that are needed for what you ask for, or that remember something you have chosen. None are for analytics or advertising. That is why we do not ask for consent (section 3-15 of the Norwegian Electronic Communications Act).",
+          "We use cookies that are needed for what you ask for, or that remember something you have chosen. We do not ask for consent for those (section 3-15 of the Norwegian Electronic Communications Act). The cookies for measuring are only set if you say yes.",
           {
             "tabell": {
               "hode": ["Name", "What", "Lifetime"],
@@ -413,12 +431,14 @@
                 ["_bk_plan_<dropp>", "A tray you saved before the drop opens", "60 days"],
                 ["sprak", "The language you chose at the bottom of the page", "1 year. Only set when you choose"],
                 ["__stripe_mid", "Set by Stripe on the checkout page, to prevent card fraud", "1 year"],
-                ["__stripe_sid", "Set by Stripe on the checkout page, to prevent card fraud", "30 minutes"]
+                ["__stripe_sid", "Set by Stripe on the checkout page, to prevent card fraud", "30 minutes"],
+                ["ph_<key>_posthog", "Measuring visits: the number that recognises your browser. Only set if you have said yes", "1 year"],
+                ["ph_<key>_posthog_cpm", "Belongs to the cookie above and keeps track of what is in it", "1 year"]
               ]
             }
           },
           "The two from Stripe are set by Stripe’s script, which only loads on the checkout page. They are needed for the payment. While you pay, Stripe may also set cookies on its own domains. This is described in <stripe>Stripe’s privacy policy</stripe>.",
-          "Your browser also remembers two things without a cookie: where the tray sits on the drop when you move it (bk-brett-plass), and which albums you have seen on a grower’s page, until you close the tab (bk-sett)."
+          "Your browser also remembers a few things without a cookie: where the tray sits on the drop when you move it (bk-brett-plass), which albums you have seen on a grower’s page, until you close the tab (bk-sett), and your answer to the question about cookies. If you have said yes, the measuring stores the same number there too."
         ]
       },
       {
@@ -445,7 +465,7 @@
         "id": "endringer",
         "tittel": "Changes",
         "innhold": [
-          "This notice applies from 23 December 2026. If we change it, the new date is shown at the top.",
+          "This notice applies from 28 December 2026. If we change it, the new date is shown at the top.",
           "The terms for purchases are in the <vilkar>terms of purchase</vilkar>."
         ]
       }
