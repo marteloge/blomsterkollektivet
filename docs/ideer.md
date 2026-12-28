@@ -224,9 +224,25 @@ Det er tre ting:
 
 **Spørsmål:**
 
-- **Hvilket nivå?** I [prismodell.md](prismodell.md) er egne e-poster Pro. Skal alle bønder kunne skrive til følgerne, eller bare Pro?
+- **Hvilket nivå?** Se «Nivået» under.
 - **Hvor ofte?** Planen sier høyst to i måneden. Følgeren har sagt ja til e-post om bonden, ikke til reklame hver uke.
 - **Hvem får den?** Alle følgerne, eller bare dem som har «Nye dropp» på? Skal de som har valgt samlet e-post én gang i uka, få den med en gang?
 - **Skal noen lese den før den sendes?** En e-post med feil eller noe som bryter reglene, kan ikke tas tilbake.
 - **Hva skjer med svarene?** Går de til bonden, som for de andre e-postene fra henne?
 - **Språk:** følgere i Sverige og Danmark får de faste e-postene på sitt språk. En e-post bonden skriver selv, finnes bare på språket hun skrev den på.
+
+**Nivået. Marte, 2026-12-28:** «Tenker kanskje at egen styling kanskje skal være premium? Og at en skal kunne sende eposter til følgerne via blomsterkollektivet med eget design utenom det som går automatisk?» Ikke bestemt.
+
+**Slik er det i dag (`apps/backend/src/lib/niva.ts`):**
+
+- **Egne farger på siden er Pro,** og er bygget. E-postene til kundene følger fargene på siden.
+- **Egne e-poster til følgerne står som Pro,** men er ikke bygget.
+- **Premium er API og MCP.**
+
+**Forslag (ikke bestemt):**
+
+- **Egne e-poster til følgerne blir Premium.** Det er det eneste her som koster oss noe per e-post, og en bonde som sender for mye, skader avsenderadressen til alle. Premium får også noe annet enn API og MCP, som få bønder vil ha.
+- **Egne farger blir på Pro, og e-postene følger siden på alle nivåer.** Flyttes fargene til Premium, mister Pro det folk ser først. Styres e-postene for seg, kan siden og e-posten til samme bonde se forskjellige ut.
+- **«Eget design» i den egne e-posten er hennes farger, logo, bilde og tekst i vårt oppsett,** ikke fri HTML. Fri HTML ser ofte feil ut i Gmail og Outlook, og avsenderen og avmeldingen må alltid være våre.
+
+**Spørsmål:** mente du med «egen styling» fargene på siden, som er Pro i dag, eller utseendet på e-postene?
