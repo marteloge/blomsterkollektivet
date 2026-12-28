@@ -21,6 +21,7 @@ import { droppstatusSkjema } from "../workflows/dropp/sett-droppstatus"
 import { droppendringSkjema, droppsoknadSkjema, lagreUtkastSkjema } from "../workflows/dropp/skjema"
 // Medbønder og fordelingsnøkkel i et dropp
 import { fordelingSkjema } from "../workflows/dropp/fordeling"
+import { hentestedSkjema } from "../workflows/dropp/hentested"
 import { bildeSkjema } from "../lib/bilder"
 import { varselSkjema } from "../workflows/folging/skjema"
 // Nivåene (bolk 3)
@@ -170,6 +171,12 @@ export default defineMiddlewares({
       method: ["POST"],
       matcher: "/store/bonde/dropp/:handle/fordeling",
       middlewares: [validateAndTransformBody(fordelingSkjema)],
+    },
+    // Hentestedet bonden har i droppet, «Hent selv» (src/workflows/dropp/hentested.ts)
+    {
+      method: ["POST"],
+      matcher: "/store/bonde/dropp/:handle/hentested",
+      middlewares: [validateAndTransformBody(hentestedSkjema)],
     },
     {
       method: ["POST"],

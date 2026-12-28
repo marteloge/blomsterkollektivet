@@ -3,6 +3,7 @@ import { acquireLockStep, releaseLockStep } from "@medusajs/medusa/core-flows"
 import { osloDato } from "../../lib/folging"
 import {
   blomstringsdag,
+  HENTING_EKSTRA_DAGER,
   lesOrdreForVurdering,
   lesSorter,
   PAKKE_DAGER,
@@ -47,7 +48,13 @@ const lagVurderingsinvitasjonerStep = createStep(
     const nye = [
       ...(finnes.has("pakke")
         ? []
-        : [{ ...felles, runde: "pakke" as const, sendes_at: sendesKlokka(plussDager(sendt, PAKKE_DAGER)) }]),
+        : [
+            {
+              ...felles,
+              runde: "pakke" as const,
+              sendes_at: sendesKlokka(plussDager(sendt, PAKKE_DAGER + (ordre.henting ? HENTING_EKSTRA_DAGER : 0))),
+            },
+          ]),
       ...(finnes.has("blomstring") || !sorter.length
         ? []
         : [

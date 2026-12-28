@@ -139,6 +139,8 @@
     "sammeForsendelse": "Alt i droppet i samme forsendelse",
     "frakt": "Frakt",
     "perBestilling": "Per bestilling",
+    "hentes": "Kan hentes hos {steder}.",
+    "hentesSted": "{navn} i {poststed}",
     "betalerTittel": "Du betaler når du bestiller",
     "betalerTekst": "Alt du bestiller i droppet, sendes i samme forsendelse.",
     "sendesTittel": "Sendes {sendes}",

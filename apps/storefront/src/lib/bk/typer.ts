@@ -148,6 +148,8 @@ export type Dropp = Dropphode & {
   // Rabattkoden fra bondens lenke (?kode=), når den hører til droppet og ikke er stoppet. virker_fra er dagen etter
   // bestillingsfristen. Om den gjelder for brettet, avgjør Medusa når den legges på.
   rabattkode: { kode: string; prosent: number; hvem: "alle" | "kjopere"; virker_fra: string | null } | null
+  // Stedene kunden kan hente hos i stedet for å få det sendt. Adressen står i kassen, ikke her.
+  hentesteder: { navn: string; poststed: string }[]
   enhet: number
   frakt: number
   toppbilde: Droppbilde | null

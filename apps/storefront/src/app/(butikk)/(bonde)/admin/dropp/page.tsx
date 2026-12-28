@@ -21,7 +21,7 @@ export default async function Bondeside() {
   const [t, format] = await Promise.all([getTranslations("admin"), getFormatter()])
   const tb = await getTranslations("ordre.bonde")
   // Medbønder og fordeling: droppene til andre der hun er medbonde, og lenken til fordelingen.
-  const [tf, medbondeDropp] = await Promise.all([getTranslations("fordeling"), hentMedbondeDropp()])
+  const [tf, th, medbondeDropp] = await Promise.all([getTranslations("fordeling"), getTranslations("henting"), hentMedbondeDropp()])
   // Tallene om følgerne er en ekstra: går de ikke å hente, vises oversikten uten dem.
   const [soknaderAlle, folgertall] = await Promise.all([hentSoknader(), hentFolgertall().catch(() => null)])
   const soknader = (soknaderAlle ?? []).filter((soknad) => soknad.status !== "lagt_ut")
@@ -101,6 +101,10 @@ export default async function Bondeside() {
                 <Link className="bonde-tekstknapp" href={`/admin/dropp/${dropp.handle}/fordeling`}>
                   {tf("lenke")}
                 </Link>
+                {/* Hent selv: hentestedet hennes i droppet, og det som skal hentes der */}
+                <Link className="bonde-tekstknapp" href={`/admin/dropp/${dropp.handle}/henting`}>
+                  {th("lenke")}
+                </Link>
                 {/* Endre et dropp som er lagt ut (DroppEtterpaa) */}
                 {(dropp.status === "planlagt" || dropp.status === "kommer" || dropp.status === "apent") && (
                   <Link className="bonde-tekstknapp" href={`/admin/dropp/${dropp.handle}`}>
@@ -142,6 +146,9 @@ export default async function Bondeside() {
                 <div className="bonde-radknapper">
                   <Link className="bonde-tekstknapp" href={`/admin/dropp/${dropp.handle}/fordeling`}>
                     {tf("lenke")}
+                  </Link>
+                  <Link className="bonde-tekstknapp" href={`/admin/dropp/${dropp.handle}/henting`}>
+                    {th("lenke")}
                   </Link>
                 </div>
               </li>

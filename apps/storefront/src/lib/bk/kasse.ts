@@ -84,6 +84,7 @@ const tekst = (skjema: FormData, navn: string) => {
 }
 
 // Trinn 1. Lagrer adressen og legger på frakten. Etterpå tegnes kassen på nytt med summen fra Medusa.
+// Henter kunden selv, sendes hentestedet i stedet for adressen. Medusa setter stedets adresse på brettet.
 export async function lagreLevering(dropp: string, skjema: FormData): Promise<Kassesvar> {
   const t = await getTranslations("kasse")
   const id = await brettId(dropp)
@@ -91,6 +92,7 @@ export async function lagreLevering(dropp: string, skjema: FormData): Promise<Ka
     return { feil: t("feil.ingenBrett") }
   }
   let selger: string | undefined
+  const henting = tekst(skjema, "levering") === "henting"
   try {
     const { kasse } = await sdk.client.fetch<{ kasse: Kasse }>(`/store/brett/${encodeURIComponent(id)}/kasse`, {
       method: "POST",
@@ -99,9 +101,13 @@ export async function lagreLevering(dropp: string, skjema: FormData): Promise<Ka
         epost: tekst(skjema, "epost") || undefined,
         fornavn: tekst(skjema, "fornavn"),
         etternavn: tekst(skjema, "etternavn"),
-        adresse: tekst(skjema, "adresse"),
-        postnummer: tekst(skjema, "postnummer"),
-        poststed: tekst(skjema, "poststed"),
+        ...(henting
+          ? { levering: "henting", hentested_id: tekst(skjema, "hentested") || undefined }
+          : {
+              adresse: tekst(skjema, "adresse"),
+              postnummer: tekst(skjema, "postnummer"),
+              poststed: tekst(skjema, "poststed"),
+            }),
         telefon: tekst(skjema, "telefon") || undefined,
         melding: tekst(skjema, "melding") || undefined,
         varsel: skjema.get("varsel") === "on",

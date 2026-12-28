@@ -2,6 +2,7 @@ import { hentKunde } from "@lib/bk/api"
 import { hentMineBestillinger } from "@lib/bk/ordre"
 import { kr } from "@modules/bk/felles/format"
 import Kontonav from "@modules/bk/ordre/kontonav"
+import { statusnokkel } from "@modules/bk/ordre/status"
 import { Metadata } from "next"
 import { getFormatter, getTranslations } from "next-intl/server"
 import Link from "next/link"
@@ -55,14 +56,16 @@ export default async function Bestillinger() {
                       {t("plugger", { antall: b.plugger })} · {kr(b.total)}
                     </p>
                     <p>
-                      {b.status === "sendt" && b.sendt_at
-                        ? t("sendt", { dato: dato(b.sendt_at) })
-                        : t("sendes", { sendes: b.dropp.sendes })}
+                      {b.henting
+                        ? t("hentes", { navn: b.henting.navn, poststed: b.henting.poststed })
+                        : b.status === "sendt" && b.sendt_at
+                          ? t("sendt", { dato: dato(b.sendt_at) })
+                          : t("sendes", { sendes: b.dropp.sendes })}
                       {b.sporingsnummer && ` · ${t("sporing", { nummer: b.sporingsnummer })}`}
                     </p>
                   </div>
                   <span className="ordre-lapp" data-status={b.status}>
-                    {ts(b.status)}
+                    {ts(statusnokkel(b))}
                   </span>
                   <Link className="lenke" href={`/konto/bestillinger/${b.id}`}>
                     {t("se")}

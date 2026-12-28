@@ -2,13 +2,14 @@ import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MathBN, MedusaError } from "@medusajs/framework/utils"
 import { lesBrettgrunnlag, tilBrett } from "./brett"
 import { fase, kanBestilles } from "./fase"
+import { type Henting, hentestedIdFra, hentestedIdForOrdre, lesAktiveHentesteder, lesHentestederMedId, tilHenting } from "./hentested"
 import { lesMedbonderI } from "./medbonde"
 import { MANUELL_BETALING, type Selger } from "./kasse"
 import { rabatterIOrdre } from "./rabattkode"
 import { lommeboknavn, STRIPE_BETALING, stripeErPa, stripeErTest, tilOre } from "./stripe"
 import { type Raordre, statusFor, tilBondeordre, tilleggTil } from "./ordre"
 import { feil } from "./tekster"
-import { finnApenBestilling, lesPakke } from "./tillegg"
+import { finnApenBestilling, lesKundeordreMedId, lesPakke } from "./tillegg"
 
 // Det kassen og kvitteringen i butikken viser. Alle beløp er Medusas, i kroner med merverdiavgift.
 // Butikken regner ingenting selv (docs/kasse.md).
@@ -55,6 +56,16 @@ const tilAdresse = (a: Adresse) =>
 const medbondemerker = async (container: MedusaContainer, rader: ({ bonde_id: string } | null)[]) =>
   (await lesMedbonderI(container, rader)).map(({ handle, merke }) => ({ handle, merke }))
 
+// Hentestedet slik kunden ser det i kassen og på kvitteringen: stedet, ikke hvilken bonde som har det.
+const stedet = (h: Henting) => ({
+  id: h.id,
+  navn: h.navn,
+  adresse: h.adresse,
+  postnummer: h.postnummer,
+  poststed: h.poststed,
+  merknad: h.merknad,
+})
+
 // GET /store/brett/:id/kasse. Kassen viser bare det som er offentlig om selgeren. Gateadressen står i kvitteringen.
 export async function lesKasse(container: MedusaContainer, cart_id: string, kunde_id?: string) {
   const g = await lesBrettgrunnlag(container, cart_id)
@@ -66,7 +77,7 @@ export async function lesKasse(container: MedusaContainer, cart_id: string, kund
     fields: [
       "id", "email", "region_id", "customer_id", "customer.has_account", "metadata",
       "original_item_total", "item_total", "shipping_total", "tax_total", "total",
-      "shipping_address.*", "shipping_methods.id", "shipping_methods.shipping_option_id",
+      "shipping_address.*", "shipping_methods.id", "shipping_methods.shipping_option_id", "shipping_methods.data",
       "payment_collection.payment_sessions.provider_id",
       "dropp.navn", "dropp.sendes",
       "dropp.bonde.handle", "dropp.bonde.merke", "dropp.bonde.navn", "dropp.bonde.sted",
@@ -89,10 +100,25 @@ export async function lesKasse(container: MedusaContainer, cart_id: string, kund
   // Brettet var et tillegg, men bestillingen kan ikke legges til på lenger. Det er et vanlig brett igjen, og
   // adressen må lagres på nytt, så frakten kommer på (src/workflows/kasse/forbered-kasse.ts).
   const stengt = !!g.tillegg_til && !g.tillegg
+  // HENT SELV (src/lib/hentested.ts). Stedene kunden kan velge, og stedet som er valgt på brettet. For et tillegg er
+  // stedet bestillingens, og det står på tillegget. Uten aktive hentesteder er lista tom, og kassen er som før.
+  const hentesteder = g.tillegg ? [] : await lesAktiveHentesteder(container, g.dropp.id)
+  const valgt = (kurv.shipping_methods ?? []).map((m) => hentestedIdFra(m?.data)).find(Boolean) ?? null
+  const bestillingens = g.tillegg_til && g.tillegg ? await lesKundeordreMedId(container, g.tillegg_til) : null
+  const [tilleggssted] = bestillingens?.hentested_id ? await lesHentestederMedId(container, [bestillingens.hentested_id]) : []
+  // Stedet kunden valgte, er slått av siden. Da må hun velge på nytt, og summen er ikke klar.
+  const stedFins = !!valgt && hentesteder.some((h) => h.id === valgt)
   return {
     brett: tilBrett(g),
-    // Bestillingen brettet legges til på. Da er adressen bestillingens, og det er ingen ny frakt.
-    tillegg: g.tillegg ? { nummer: g.tillegg.nummer } : null,
+    // Bestillingen brettet legges til på. Da er adressen bestillingens, og det er ingen ny frakt. Hentes
+    // bestillingen, står stedet her, og tillegget hentes der.
+    tillegg: g.tillegg ? { nummer: g.tillegg.nummer, henting: tilleggssted ? stedet(tilleggssted) : null } : null,
+    hentesteder: hentesteder.map(stedet),
+    // Hentestedet kunden har valgt, når det fortsatt er et av dem over. Ellers sendes pakken.
+    henting: stedFins ? valgt : null,
+    // Kunden valgte et hentested som er slått av eller tatt ut av droppet. Adressen på brettet er da stedets, og den
+    // skal ikke fylles inn i skjemaet som kundens egen.
+    henting_borte: !!valgt && !stedFins,
     tillegg_stengt: stengt,
     apen_bestilling: apen ? { id: apen.id } : null,
     dropp: {
@@ -134,7 +160,11 @@ export async function lesKasse(container: MedusaContainer, cart_id: string, kund
     },
     // Adressen og frakten er lagt inn, så summen under er den som skal betales. Et tillegg har adressen fra
     // bestillingen, og fraktmåten til 0 kr legges på rett før betalingen (POST /store/brett/:id/tillegg).
-    klar: !!(adresse && kurv.email && (g.tillegg || (!stengt && (kurv.shipping_methods ?? []).length))),
+    klar: !!(
+      adresse &&
+      kurv.email &&
+      (g.tillegg || (!stengt && (kurv.shipping_methods ?? []).length && (!valgt || stedFins)))
+    ),
     region_id: kurv.region_id,
     sum: summer(kurv),
     betaling: (kurv.payment_collection?.payment_sessions ?? [])[0]?.provider_id ?? null,
@@ -198,6 +228,7 @@ export async function lesOrdre(container: MedusaContainer, order_id: string) {
     fields: [
       "id", "display_id", "email", "created_at", "customer_id", "metadata", "status",
       "fulfillments.id", "fulfillments.shipped_at", "fulfillments.canceled_at", "fulfillments.labels.tracking_number",
+      "fulfillments.delivered_at", "shipping_methods.data",
       "payment_collections.status",
       "original_item_total", "item_total", "shipping_total", "tax_total", "total",
       "items.id", "items.product_id", "items.product_title", "items.title", "items.quantity", "items.original_total",
@@ -243,6 +274,9 @@ export async function lesOrdre(container: MedusaContainer, order_id: string) {
   )
   const betaling = betalingsmate(betalinger)
   const { rabattkode, mengderabatt } = await rabatterIOrdre(container, order_id)
+  const hentested_id = hentestedIdForOrdre(ordre)
+  const [hentested] = hentested_id ? await lesHentestederMedId(container, [hentested_id]) : []
+  const bondeordre = tilBondeordre(ordre as Raordre, [])
   return {
     id: ordre.id,
     nummer: String(ordre.display_id ?? ""),
@@ -278,9 +312,13 @@ export async function lesOrdre(container: MedusaContainer, order_id: string) {
     rabattkoder: rabattkode ? [rabattkode] : [],
     // Rabattrinnet i droppet. Beløpet er det mengderabatten ga i denne ordren.
     mengderabatt,
-    // Betalt, pakket, sendt eller refundert, og sporingen når bonden har sendt (src/lib/ordre.ts).
+    // Betalt, pakket, sendt eller refundert, og sporingen når bonden har sendt (src/lib/ordre.ts). En bestilling som
+    // hentes, er «sendt» når den er klar til henting, og hentet_at er satt når bonden har merket den hentet.
     status: statusFor(ordre as Raordre),
-    sporingsnummer: tilBondeordre(ordre as Raordre, []).sporingsnummer,
+    sporingsnummer: bondeordre.sporingsnummer,
+    // Hentestedet når kunden henter selv. Adressen over er da stedets.
+    henting: hentested ? tilHenting(hentested) : null,
+    hentet_at: bondeordre.hentet_at,
     linjer,
     plugger: linjer.reduce((sum, l) => sum + l.plugger, 0),
     sum: summer(ordre),
@@ -413,6 +451,8 @@ export const tilKvittering = (o: Ordre) => ({
   frist_at: o.frist_at,
   status: o.status,
   sporingsnummer: o.sporingsnummer,
+  henting: o.henting ? stedet(o.henting) : null,
+  hentet_at: o.hentet_at,
   linjer: o.linjer,
   plugger: o.plugger,
   sum: o.sum,

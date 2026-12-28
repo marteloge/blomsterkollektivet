@@ -139,6 +139,8 @@
     "sammeForsendelse": "Everything in the drop in one shipment",
     "frakt": "Shipping",
     "perBestilling": "Per order",
+    "hentes": "Can be picked up at {steder}.",
+    "hentesSted": "{navn} in {poststed}",
     "betalerTittel": "You pay when you order",
     "betalerTekst": "Everything you order in the drop ships in one shipment.",
     "sendesTittel": "Ships {sendes}",

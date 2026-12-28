@@ -1,6 +1,6 @@
 {
   "felles": {
-    "gjelderFra": "In force from 23 December 2026",
+    "gjelderFra": "In force from 29 December 2026",
     "innhold": "Contents",
     "lesOgsa": "Read also",
     "oversatt": "This is a translation. If it differs from the Norwegian text, the Norwegian text applies."
@@ -75,6 +75,15 @@
           "The risk for the parcel passes to you when you have received it.",
           "The plugs are live plants. Unpack them as soon as they arrive, and plant or care for them as the drop and the grower describe.",
           "If the parcel is late, or the plants arrive damaged, let us know within a reasonable time, preferably with a photo. Write to the grower with «Get in touch» on her page, or to <epost>hei@blomsterkollektivet.no</epost>."
+        ]
+      },
+      {
+        "id": "henting",
+        "tittel": "Pick up yourself",
+        "innhold": [
+          "If the drop has pickup points, you can choose to pick up yourself instead of having the parcel shipped. You then pay no shipping. The pickup point is at the grower you buy from or at another grower in the drop, and is shown at checkout and on the receipt.",
+          "You get an e-mail when the plugs are ready for pickup. Pick them up Monday to Friday after you have received that e-mail.",
+          "The plugs can't be watered once they are packed. If you pick up later, it is at your own risk. Neither the grower nor Blomsterkollektivet is responsible for plants that aren't picked up in time."
         ]
       },
       {
@@ -157,7 +166,7 @@
       "beskrivelse": "What details Blomsterkollektivet has about you, why, who gets them, how long we keep them, and the cookies in the shop."
     },
     "tittel": "Privacy notice",
-    "gjelderFra": "In force from 28 December 2026",
+    "gjelderFra": "In force from 29 December 2026",
     "inn": "This explains what details we have about you, why, who gets them and how long we keep them.",
     "deler": [
       {
@@ -206,7 +215,7 @@
               ["What", "Name, delivery address, email and phone if you give it, what you bought, the total, your message to the grower, the card brand and the last four digits of the card number, and when you agreed to the terms."],
               ["Why", "To deliver, send the receipt and tell you when the parcel is shipped or the shipping time changes."],
               ["Legal basis", "The agreement with you (Article 6(1)(b)), and the duty to keep accounting records (Article 6(1)(c))."],
-              ["Who gets it", "The grower gets your name, address, phone, what you bought and your message, but not your email address. If the grower has allowed a tool of her own to read orders, the tool gets the same. Every time orders are read, it is logged. Stripe gets what is needed for the payment, see below."],
+              ["Who gets it", "The grower gets your name, address, phone, what you bought and your message, but not your email address. If you pick up yourself, the grower at the pickup point gets your name, phone number and what is in the package, also when she is not the one you buy from. If the grower has allowed a tool of her own to read orders, the tool gets the same. Every time orders are read, it is logged. Stripe gets what is needed for the payment, see below."],
               ["How long", "The grower sees the order for 13 months. The order is not deleted automatically, because accounting records must be kept as long as the bookkeeping rules require."]
             ]
           }
@@ -525,6 +534,7 @@
           {
             "punkter": [
               "the goods, packing and delivery, on the date stated in the drop;",
+              "when you have turned on «Customers can pick up at my place»: receiving what is to be picked up at your place, letting customers pick it up Monday to Friday after you have marked it ready, and using their name and phone number only for the pickup;",
               "complaints, refunds and the customer’s rights under the Consumer Purchases Act;",
               "the prices and shipping you set, receipts and VAT for your sales;",
               "that you have the rights to the photos and texts you post;",

@@ -1,5 +1,6 @@
 import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MathBN, MedusaError } from "@medusajs/framework/utils"
+import { type Henting, hentestedIdForOrdre, lesHentestederMedId, tilHenting } from "./hentested"
 import { lesMedbondekart, medbonderI } from "./medbonde"
 import { feil } from "./tekster"
 
@@ -13,6 +14,10 @@ import { feil } from "./tekster"
 // En kunde har én bestilling per dropp. Legger hun til plugger senere, er tillegget en egen ordre i Medusa som peker
 // på bestillingen (metadata.tillegg_til, se src/lib/tillegg.ts). Her foldes tilleggene inn i bestillingen, så bonden
 // og kunden ser én bestilling og én pakke: linjene og summen er lagt sammen, og tilleggene står i feltet tillegg.
+//
+// HENT SELV (src/lib/hentested.ts). En bestilling som hentes, har hentestedet i feltet henting, og adressen er
+// stedets. Statusene er de samme: «sendt» er da «klar til henting» (en forsendelse uten sporingsnummer), og hentet_at
+// er satt når bonden har merket den hentet (Medusas delivered_at). Utbetalingen og vurderingene følger «sendt» som før.
 
 export const ORDRESTATUSER = ["betalt", "pakket", "sendt", "refundert"] as const
 export type Ordrestatus = (typeof ORDRESTATUSER)[number]
@@ -32,8 +37,9 @@ const ORDREFELT = [
   "shipping_address.first_name", "shipping_address.last_name", "shipping_address.address_1",
   "shipping_address.postal_code", "shipping_address.city", "shipping_address.phone",
   "fulfillments.id", "fulfillments.shipped_at", "fulfillments.canceled_at", "fulfillments.created_at",
-  "fulfillments.labels.tracking_number",
+  "fulfillments.delivered_at", "fulfillments.labels.tracking_number",
   "payment_collections.status",
+  "shipping_methods.data",
 ]
 
 type Vare = { id: string; type: string; navn: string; product_id: string | null; innhold: { vare_id: string; antall: number }[] }
@@ -54,6 +60,11 @@ export type Bondeordre = {
   melding: string | null
   sporingsnummer: string | null
   sendt_at: string | null
+  // Hentestedet når kunden henter selv, ellers null. hentested_id står alltid, henting fylles av medHenting.
+  hentested_id: string | null
+  henting: Henting | null
+  // Når bonden merket bestillingen som hentet. Bare for bestillinger som hentes.
+  hentet_at: string | null
   // Bestillingen denne er et tillegg til. Null for en vanlig bestilling. Foldede lister har ingen slike.
   tillegg_til: string | null
   // Tilleggene som er foldet inn i bestillingen, eldste først. Linjene og summen over har dem med.
@@ -70,7 +81,13 @@ export const tilleggTil = (metadata: unknown) => {
 export type Raordre = Record<string, unknown> & {
   id: string
   items?: ({ id: string; product_id?: string | null; product_title?: string | null; title?: string | null; quantity?: unknown } | null)[] | null
-  fulfillments?: ({ id: string; shipped_at?: unknown; canceled_at?: unknown; labels?: ({ tracking_number?: string | null } | null)[] | null } | null)[] | null
+  fulfillments?: ({
+    id: string
+    shipped_at?: unknown
+    canceled_at?: unknown
+    delivered_at?: unknown
+    labels?: ({ tracking_number?: string | null } | null)[] | null
+  } | null)[] | null
 }
 
 const aktive = (o: Raordre) => (o.fulfillments ?? []).flatMap((f) => (f && !f.canceled_at ? [f] : []))
@@ -109,6 +126,7 @@ export function tilBondeordre(o: Raordre, varer: Vare[]): Bondeordre {
     ]
   })
   const sendt = aktive(o).find((f) => f.shipped_at)
+  const hentet = aktive(o).find((f) => f.delivered_at)
   const sporing = aktive(o)
     .flatMap((f) => f.labels ?? [])
     .find((l) => l?.tracking_number)?.tracking_number
@@ -128,9 +146,22 @@ export function tilBondeordre(o: Raordre, varer: Vare[]): Bondeordre {
     melding: typeof metadata.melding === "string" && metadata.melding ? metadata.melding : null,
     sporingsnummer: sporing || null,
     sendt_at: sendt ? new Date(sendt.shipped_at as string).toISOString() : null,
+    hentested_id: hentestedIdForOrdre(o),
+    henting: null,
+    hentet_at: hentet ? new Date(hentet.delivered_at as string).toISOString() : null,
     tillegg_til: tilleggTil(metadata),
     tillegg: [],
   }
+}
+
+// Fyller inn hentestedet på bestillingene som hentes, med ett oppslag for hele listen.
+export async function medHenting<T extends Pick<Bondeordre, "hentested_id" | "henting">>(
+  container: MedusaContainer,
+  ordre: T[]
+): Promise<T[]> {
+  const steder = await lesHentestederMedId(container, ordre.flatMap((o) => (o.hentested_id ? [o.hentested_id] : [])))
+  const kart = new Map(steder.map((h) => [h.id, tilHenting(h)]))
+  return ordre.map((o) => ({ ...o, henting: (o.hentested_id && kart.get(o.hentested_id)) || null }))
 }
 
 // Folder tilleggene inn i bestillingene de hører til. Et refundert tillegg er ikke med i pakken og tas bort.
@@ -222,7 +253,9 @@ export async function lesDroppordre(container: MedusaContainer, bonde_id: string
       sendes: dropp.sendes as string,
       status: dropp.status as string,
     },
-    ordre: foldTillegg((ordrer as Raordre[]).map((o) => tilBondeordre(o, varer))).sort((a, b) => b.dato.localeCompare(a.dato)),
+    ordre: (await medHenting(container, foldTillegg((ordrer as Raordre[]).map((o) => tilBondeordre(o, varer))))).sort((a, b) =>
+      b.dato.localeCompare(a.dato)
+    ),
   }
 }
 
@@ -283,7 +316,7 @@ export async function lesEnOrdre(container: MedusaContainer, bonde_id: string, o
   }
   return {
     dropp: { id: o.dropp.id, handle: o.dropp.handle as string, navn: o.dropp.navn as string },
-    ordre: tilBondeordre(o, varerI(o.dropp)),
+    ordre: (await medHenting(container, [tilBondeordre(o, varerI(o.dropp))]))[0],
     // Det Medusa trenger for å lage forsendelsen.
     varer: (o.items ?? []).flatMap((i) => (i ? [{ id: i.id, quantity: tall(i.quantity) }] : [])),
     forsendelse: aktive(o)[0]?.id ?? null,
@@ -301,7 +334,7 @@ export async function lesKundeordre(container: MedusaContainer, kunde_id: string
   const ra = (data as (Raordre & { dropp?: Droppet | null })[]).filter((o) => o.dropp)
   const medbonde = await lesMedbondekart(container, ra.flatMap((o) => o.dropp!.medbonder ?? []))
   // Tilleggene er foldet inn i bestillingen de hører til, så listen har én rad per pakke.
-  return foldTillegg(ra.map((o) => tilBondeordre(o, [])))
+  return (await medHenting(container, foldTillegg(ra.map((o) => tilBondeordre(o, [])))))
     .map((b) => {
       const o = ra.find((o) => o.id === b.id)!
       const selger = ((o.metadata ?? {}) as { selger?: { merke?: string } }).selger
@@ -318,10 +351,76 @@ export async function lesKundeordre(container: MedusaContainer, kunde_id: string
         medbonder: medbonderI(medbonde, o.dropp!.medbonder ?? []).map((b) => b.merke),
         sporingsnummer: b.sporingsnummer,
         sendt_at: b.sendt_at,
+        // Hentes den, er «sendt» klar til henting. Stedets navn og poststed, hentet når bonden har merket den.
+        henting: b.henting ? { navn: b.henting.navn, poststed: b.henting.poststed } : null,
+        hentet_at: b.hentet_at,
       }
     })
     .sort((a, b) => b.dato.localeCompare(a.dato))
 }
+
+// Telefonen til den som har hentet, står på hentelisten i to uker til, i tilfelle noe var galt. Så skjules den.
+const TELEFON_ETTER_HENTET_DAGER = 14
+
+// LISTEN FOR HENTESTEDET: det som skal hentes hos bonden, i ett dropp, også når droppet er en annen bondes. Tilgangen
+// går gjennom hentestedet: bonden fra innloggingen må ha et sted i droppet, og være hovedbonden eller fortsatt
+// medbonde. Hun ser nummeret, kundens navn og telefon, det som er i pakken og statusen. Ikke e-post, ikke betalingen
+// og ikke beløp. Bare bestillinger fra de siste 13 månedene, som ellers.
+export async function lesHenteliste(container: MedusaContainer, bonde_id: string, handle: string, na = new Date()) {
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const { data } = await query.graph({
+    entity: "dropp",
+    fields: [...DROPPFELT, "bonde.merke", "medbonder.bonde_id", "hentesteder.id", "hentesteder.bonde_id", "orders.id"],
+    filters: { handle },
+  })
+  const dropp = data[0] as
+    | (Record<string, unknown> & {
+        id: string
+        bonde?: { id: string; merke?: string } | null
+        medbonder?: ({ bonde_id: string } | null)[]
+        hentesteder?: ({ id: string; bonde_id: string } | null)[]
+        orders?: ({ id: string } | null)[]
+      })
+    | undefined
+  const mitt = (dropp?.hentesteder ?? []).find((h) => h?.bonde_id === bonde_id)
+  const med = dropp?.bonde?.id === bonde_id || (dropp?.medbonder ?? []).some((m) => m?.bonde_id === bonde_id)
+  if (!dropp || !mitt || !med) {
+    throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeDroppet")
+  }
+  const ider = (dropp.orders ?? []).flatMap((o) => (o ? [o.id] : []))
+  const { data: ordrer } = ider.length
+    ? await query.graph({ entity: "order", fields: ORDREFELT, filters: { id: ider, created_at: { $gte: eldsteOrdre() } } })
+    : { data: [] }
+  // Et tillegg har samme hentested som bestillingen (kontrollerFrakt), så begge er med og foldes sammen.
+  const varer = varerI(dropp)
+  const her = foldTillegg((ordrer as Raordre[]).map((o) => tilBondeordre(o, varer)).filter((o) => o.hentested_id === mitt.id))
+  const [sted] = await medHenting(container, [{ hentested_id: mitt.id, henting: null }])
+  return {
+    dropp: { id: dropp.id, handle: dropp.handle as string, navn: dropp.navn as string, sendes: dropp.sendes as string },
+    hovedbonde: { merke: dropp.bonde?.merke ?? "", er_du: dropp.bonde?.id === bonde_id },
+    hentested: sted.henting!,
+    ordre: her
+      .filter((o) => o.status !== "refundert")
+      .sort((a, b) => a.nummer - b.nummer)
+      .map((o) => ({
+        id: o.id,
+        nummer: o.nummer,
+        status: o.status,
+        navn: o.navn,
+        telefon:
+          o.hentet_at && na.getTime() - new Date(o.hentet_at).getTime() > TELEFON_ETTER_HENTET_DAGER * 86_400_000
+            ? null
+            : o.telefon,
+        linjer: o.linjer.map((l) => ({ navn: l.navn, type: l.type, antall: l.antall, plugger: l.plugger })),
+        plugger: o.plugger,
+        sendt_at: o.sendt_at,
+        hentet_at: o.hentet_at,
+        tillegg: o.tillegg.map((t) => ({ nummer: t.nummer })),
+      })),
+  }
+}
+
+export type Henteliste = Awaited<ReturnType<typeof lesHenteliste>>
 
 // PLUKKLISTEN: hver sort med antall plugger, pakkenes innhold regnet med. Totalt for bestillingene som ikke er
 // refundert, og det som er igjen å pakke (status betalt).
@@ -383,18 +482,29 @@ const varetekst = (o: Bondeordre) => o.linjer.map((l) => `${l.antall} × ${l.nav
 
 export const ordreCsv = (ordre: Bondeordre[]) =>
   csv([
-    ["nummer", "dato", "status", "varer", "plugger", "sum", "navn", "adresse", "postnummer", "poststed", "telefon", "melding", "sporingsnummer"],
+    [
+      "nummer", "dato", "status", "varer", "plugger", "sum", "navn", "adresse", "postnummer", "poststed", "telefon", "melding",
+      "sporingsnummer", "hentes_hos",
+    ],
     ...ordre.map((o) => [
       o.nummer, o.dato.slice(0, 10), o.status, varetekst(o), o.plugger, o.sum.toFixed(2).replace(".", ","),
-      o.navn, o.adresse, o.postnummer, o.poststed, o.telefon, o.melding, o.sporingsnummer,
+      o.navn, o.adresse, o.postnummer, o.poststed, o.telefon, o.melding, o.sporingsnummer, hentesHos(o),
     ]),
   ])
 
+// «Blomster i Byen, Storgata 1, 4006 Stavanger» når kunden henter selv. Adressen i radene er da stedets.
+const hentesHos = (o: Bondeordre) =>
+  o.henting ? `${o.henting.navn}, ${o.henting.adresse}, ${o.henting.postnummer} ${o.henting.poststed}` : ""
+
 export const pakkelisteCsv = (p: Pakkeliste) =>
   csv([
-    ["liste", "postnummer", "nummer", "navn", "adresse", "poststed", "telefon", "varer", "plugger", "melding", "status", "sort", "totalt", "igjen"],
-    ...p.plukkliste.map((r) => ["plukk", "", "", "", "", "", "", "", "", "", "", r.navn, r.totalt, r.igjen]),
+    [
+      "liste", "postnummer", "nummer", "navn", "adresse", "poststed", "telefon", "varer", "plugger", "melding", "status", "sort",
+      "totalt", "igjen", "hentes_hos",
+    ],
+    ...p.plukkliste.map((r) => ["plukk", "", "", "", "", "", "", "", "", "", "", r.navn, r.totalt, r.igjen, ""]),
     ...p.pakkeliste.map((o) => [
       "pakk", o.postnummer, o.nummer, o.navn, o.adresse, o.poststed, o.telefon, varetekst(o), o.plugger, o.melding, o.status, "", "", "",
+      hentesHos(o),
     ]),
   ])

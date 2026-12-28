@@ -11,7 +11,17 @@ const tekst = (maks: number, nokkel: Nokkel) =>
     .trim()
     .refine((t) => t.length > 0 && t.length <= maks, melding(nokkel))
 
-export const leveringSkjema = z.object({
+// Adressen er bare med når pakken sendes. Ved henting er adressen på bestillingen hentestedets, og feltene kan stå
+// tomme (src/workflows/kasse/forbered-kasse.ts). Tom tekst blir null.
+const valgfri = (maks: number, nokkel: Nokkel) =>
+  z
+    .string()
+    .trim()
+    .refine((t) => t.length <= maks, melding(nokkel))
+    .nullish()
+    .transform((t) => t || null)
+
+const leveringFelt = z.object({
   // Innlogget brukes e-posten på kontoen, og feltet kan stå tomt.
   epost: z
     .string()
@@ -21,9 +31,13 @@ export const leveringSkjema = z.object({
     .optional(),
   fornavn: tekst(100, "skjema.kasse.fornavn"),
   etternavn: tekst(100, "skjema.kasse.etternavn"),
-  adresse: tekst(200, "skjema.kasse.adresse"),
-  postnummer: z.string().trim().regex(/^\d{4}$/, norsk("skjema.kasse.postnummer")),
-  poststed: tekst(100, "skjema.kasse.poststed"),
+  // «sending» (som før, standard) eller «henting» med hentestedet kunden valgte (src/lib/hentested.ts). Om stedet
+  // finnes og er slått på i droppet, kontrollerer arbeidsflyten, og kassen igjen før kjøpet.
+  levering: z.enum(["sending", "henting"]).optional(),
+  hentested_id: z.string().trim().max(200).nullish().transform((t) => t || null),
+  adresse: valgfri(200, "skjema.kasse.adresse"),
+  postnummer: valgfri(4, "skjema.kasse.postnummer"),
+  poststed: valgfri(100, "skjema.kasse.poststed"),
   // Valgfritt. Sifre, mellomrom og plusstegn foran, som «+47 912 34 567». Tomt blir null. Arbeidsflyten leser
   // skjemaet på nytt etter mellomvaren, så null må også godtas.
   telefon: z
@@ -42,6 +56,26 @@ export const leveringSkjema = z.object({
   // Kunden har sagt ja til e-post om at det er kommet mer i droppet, og om at det snart stenger (docs/kasse.md).
   // Uten et ja sendes ingen av dem.
   varsel: z.boolean().optional(),
+})
+
+export const leveringSkjema = leveringFelt.superRefine((l, ctx) => {
+  const krev = (sti: "adresse" | "postnummer" | "poststed" | "hentested_id", nokkel: Nokkel) =>
+    ctx.addIssue({ code: "custom", path: [sti], message: norsk(nokkel) })
+  if (l.levering === "henting") {
+    if (!l.hentested_id) {
+      krev("hentested_id", "skjema.kasse.hentested")
+    }
+    return
+  }
+  if (!l.adresse) {
+    krev("adresse", "skjema.kasse.adresse")
+  }
+  if (!l.postnummer || !/^\d{4}$/.test(l.postnummer)) {
+    krev("postnummer", "skjema.kasse.postnummer")
+  }
+  if (!l.poststed) {
+    krev("poststed", "skjema.kasse.poststed")
+  }
 })
 export type Levering = z.output<typeof leveringSkjema>
 

@@ -24,11 +24,11 @@ Henger sammen med [betaling-i-kassen.md](betaling-i-kassen.md) (slik kassen er b
 - **Stripe kan dele én betaling på flere bønder.** Da er det vi som tar betalingen, og vi som står for gebyrer, refusjoner og tvister. Det bryter med det kassen er bygget på.
 - **Det finnes en bedre vei: ett kort, ett trykk, én betaling per bonde.** Kunden skriver kortet én gang og godkjenner én gang. Hver bonde får sin egen betaling, som i dag. Prøvd i sandboxen, og det virker.
 - **Bestemt av Marte:** én betaling per bonde, og frakten går alltid til hovedbonden. Flere betalinger etter hverandre er greit.
-- **Apple Pay og Google Pay er bygget inn i kassen 2026-12-28,** se [betaling-i-kassen.md](betaling-i-kassen.md). Prøvd lokalt mot Stripes sandbox med kort. Ikke sett på en telefon, og ikke lagt ut.
+- **Apple Pay og Google Pay er bygget inn i kassen 2026-12-28,** se [betaling-i-kassen.md](betaling-i-kassen.md). Prøvd lokalt mot Stripes sandbox med kort, og lagt ut 2026-12-29. Apple Pay vises på Martes iPhone, men ingen betaling med den er gjennomført ennå.
 - **Med flere bønder i kurven betaler kunden én gang per bonde, etter hverandre.** Med Apple Pay er det ett dobbelttrykk per bonde. Det trenger ikke noe svar fra Stripe.
 - **Ett trykk for alle bøndene** er en forbedring for senere. Den må Stripe svare på først.
 - **Bøndene arver betalingsmåtene fra Marte.** Hun slår dem på ett sted hos Stripe, og bonden gjør ingenting.
-- **«Hent selv» finnes ikke i dag.** Det kan bygges på droppet slik det er, uten å vente på sendingen. Marte har svart på de tre spørsmålene. Hvordan det bygges i Medusa, står i [frakt-i-medusa.md](frakt-i-medusa.md).
+- **«Hent selv» er bygget 2026-12-29** på droppet slik det er, uten sendingen. Slik det virker, står i [kasse.md](kasse.md), «Hent selv». Ikke lagt ut.
 
 ## Modellen
 
@@ -229,7 +229,7 @@ Dette er en stor endring. Den rører modellen, kurven, kassen, kvitteringen, bon
 | Del | Hva |
 |---|---|
 | 0 | Apple Pay og Google Pay i kassen vi har, for ett dropp. **Bygget 2026-12-28.** Må ses på en telefon |
-| H | «Hent selv» på droppet vi har, med hentesteder hos hovedbonden og medbøndene. Henger heller ikke sammen med sendingen |
+| H | «Hent selv» på droppet vi har, med hentesteder hos hovedbonden og medbøndene. Henger heller ikke sammen med sendingen. **Bygget 2026-12-29**, ikke lagt ut |
 | 1 | Sendingen som modell. Dropp flyttes inn i hver sin sending. Ingenting endres for kunden |
 | 2 | Frakt og tillegg følger sendingen. To dropp i samme sending gir én frakt, men fortsatt to turer gjennom kassen |
 | 3 | Felles kurv og én tur gjennom kassen, med én betaling per bonde etter hverandre. Kort, Apple Pay og Google Pay |
@@ -260,4 +260,4 @@ Til den første sendingen i april finnes en vei uten bygging: egne sorter legges
 5. Besvart 2026-12-28: henting mandag til fredag etter hentemeldingen.
 6. Besvart 2026-12-28: Marte tar med seg det som skal hentes hos henne.
 7. Besvart 2026-12-28: kundens risiko, og det må stå i vilkårene.
-8. Skal «Hent selv» bygges nå, slik [frakt-i-medusa.md](frakt-i-medusa.md) foreslår?
+8. Besvart 2026-12-28: ja, «Hent selv» er bygget etter alternativ B i [frakt-i-medusa.md](frakt-i-medusa.md).

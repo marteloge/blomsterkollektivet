@@ -3,6 +3,7 @@ import Dropp from "./models/dropp"
 import Droppandel from "./models/droppandel"
 import Droppsoknad from "./models/droppsoknad"
 import Droppvare from "./models/droppvare"
+import Hentested from "./models/hentested"
 import Medbonde from "./models/medbonde"
 import Pakkeinnhold from "./models/pakkeinnhold"
 import PlanlagtBrett from "./models/planlagt-brett"
@@ -21,6 +22,7 @@ class DroppService extends MedusaService({
   Varsel,
   Medbonde,
   Droppandel,
+  Hentested,
 }) {}
 
 export default DroppService

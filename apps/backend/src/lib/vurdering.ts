@@ -5,6 +5,7 @@ import { VURDERING_MODULE } from "../modules/vurdering"
 import type VurderingService from "../modules/vurdering/service"
 import type { Invitasjonsrad, Vurderingsrad } from "../modules/vurdering/service"
 import { osloTid } from "./folging"
+import { hentestedIdForOrdre } from "./hentested"
 
 // VURDERINGENE slik kunden, bonden, siden og administrator ser dem, og lenkene i e-postene (docs/vurderinger.md).
 // Her leses det bare. Endringer gjøres i src/workflows/vurdering.
@@ -17,6 +18,9 @@ export const vurderingService = (container: MedusaContainer) => container.resolv
 // pluggene i noen dager når e-posten kommer. Skissen sier tre dager etter at pakken kom: det er det samme, regnet
 // fra sendingen. Når sporingen finnes, kan dagen regnes fra leveringen i stedet.
 export const PAKKE_DAGER = 5
+// En bestilling som hentes, er «sendt» når den er klar til henting, og kunden har mandag til fredag på seg. Spørsmålet
+// om pakken går da en uke senere.
+export const HENTING_EKSTRA_DAGER = 7
 // Klokka e-postene går, norsk tid.
 export const SENDES_KLOKKA = 10
 // Lenken kan brukes til å skrive en vurdering i 60 dager etter at e-posten gikk. Etter det er kjøpet for gammelt.
@@ -166,7 +170,7 @@ export async function lesOrdreForVurdering(container: MedusaContainer, order_id:
       "shipping_address.first_name", "shipping_address.city",
       "items.product_id",
       "payment_collections.status",
-      "fulfillments.shipped_at",
+      "fulfillments.shipped_at", "shipping_methods.data",
       "dropp.id", "dropp.navn", "dropp.bonde.id",
       "dropp.varer.id", "dropp.varer.type", "dropp.varer.product.id", "dropp.varer.plantesort.id",
       "dropp.varer.innhold.vare.id",
@@ -210,6 +214,8 @@ export async function lesOrdreForVurdering(container: MedusaContainer, order_id:
     fornavn: o.shipping_address?.first_name?.trim().split(/\s+/)[0] || null,
     sted: o.shipping_address?.city?.trim() || null,
     sendt: sendt ?? null,
+    // Kunden henter selv (src/lib/hentested.ts). Da spørres det om pakken senere, og uten «sendt».
+    henting: !!hentestedIdForOrdre(o),
     sorter: [...sorter],
   }
 }

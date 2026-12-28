@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "tittel": "Hämta själv: {dropp}"
+  },
+  "lenke": "Hämta själv",
+  "tilbake": "Alla drops",
+  "tittel": "Hämta själv",
+  "ingressHoved": "Kunderna kan hämta i stället för att få pluggarna skickade, hos dig och hos de medodlare som slår på det. Allt packas hos dig. Det som ska hämtas hos en medodlare tar hon med sig dit.",
+  "ingressMed": "Allt i dropen packas hos {merke}. Det som ska hämtas hos dig tar du med från {merke} till ditt upphämtningsställe.",
+  "alleBestillinger": "Alla beställningar",
+  "hentesHos": "Hämtas hos {navn}",
+  "sted": {
+    "tittel": "Ditt upphämtningsställe",
+    "bryter": "Kunder kan hämta hos mig",
+    "hjelp": "Kunderna ser ditt namn och din ort på dropen, och adressen och anteckningen i kassan. De betalar ingen frakt när de hämtar.",
+    "last": "{antall, plural, one {# beställning} other {# beställningar}} ska hämtas här. Stället kan inte stängas av eller flyttas, men du kan ändra anteckningen.",
+    "adresse": "Adress",
+    "postnummer": "Postnummer",
+    "poststed": "Ort",
+    "merknad": "Anteckning",
+    "merknadHjelp": "Valfritt och kort, som «Ring på i det gula huset». Kunden får den i kassan och när det kan hämtas.",
+    "forplikter": "När stället är på tar du emot det som ska hämtas hos dig, och kunderna kan hämta det måndag till fredag efter att du har markerat det som redo. Du får namn och telefon till dem som hämtar hos dig, och använder dem bara till upphämtningen.",
+    "lagre": "Spara"
+  },
+  "liste": {
+    "tittel": "Ska hämtas hos {navn}",
+    "under": "Beställningarna som hämtas hos dig, med namn, telefon och det som finns i paketet. Telefonnumret använder du bara till upphämtningen, och det döljs 14 dagar efter att beställningen har hämtats. Varje gång listan öppnas står det i loggen.",
+    "ingen": "Ingen har valt att hämta hos dig än.",
+    "nummer": "Nr {nummer}",
+    "tillegg": "{antall, plural, one {med tillägg nr {numre}} other {med tilläggen nr {numre}}}",
+    "plugger": "{antall, plural, one {# plugg} other {# pluggar}}",
+    "klar": "Redo att hämtas",
+    "klarHjelp": "Kunden får e-post om att pluggarna kan hämtas måndag till fredag.",
+    "klarDato": "Redo att hämtas {dato}",
+    "hentet": "Markera som hämtad (kan inte ångras)",
+    "hentetDato": "Hämtad {dato}"
+  },
+  "handling": {
+    "gikkIkke": "Det gick inte. Försök en gång till.",
+    "lagret": "Upphämtningsstället är sparat. Kunderna kan välja det i kassan.",
+    "slattAv": "Upphämtningsstället är avstängt.",
+    "klar": "Nr {nummer} är redo att hämtas, och kunden har fått e-post.",
+    "hentet": "Nr {nummer} är markerad som hämtad."
+  }
+}

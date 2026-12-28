@@ -73,6 +73,8 @@ export function Vilkar(props: {
   kvittering?: { tid: string | null }
   // Nummeret på bestillingen dette er et tillegg til. Da er det ingen ny frakt.
   tillegg?: number
+  // Hentestedet når kunden henter selv. Da er det ingen frakt, og punktet om når det må hentes og risikoen står.
+  henting?: { navn: string }
   // Punktet om avbestilling følger fasen (apps/backend/src/lib/fase.ts): før fristen gratis avbestilling fram til
   // datoen, i sluttsalget bindende med en gang. Uten frist: til bonden stenger droppet.
   avbestilling?: { fase: "ordinaer" | "sluttsalg" | null; frist_at: string | null }
@@ -86,11 +88,22 @@ export function Vilkar(props: {
       <h3>{props.kvittering ? t("tittelKvittering") : t("tittel")}</h3>
       <ul>
         <li>{t("selger", { merke: props.merke })}</li>
-        <li>{t("sendes", { sendes: props.sendes })}</li>
+        {props.henting ? (
+          <>
+            <li>{t("henting", { navn: props.henting.navn, sendes: props.sendes })}</li>
+            <li>{t("hentingRisiko")}</li>
+          </>
+        ) : (
+          <li>{t("sendes", { sendes: props.sendes })}</li>
+        )}
         <li>
           {props.tillegg
-            ? tt(props.mva ? "vilkar" : "vilkarUtenMva", { nummer: props.tillegg })
-            : t(props.mva ? "pris" : "prisUtenMva", { frakt: kr(props.frakt) })}
+            ? props.henting
+              ? tt(props.mva ? "vilkarHenting" : "vilkarHentingUtenMva", { nummer: props.tillegg })
+              : tt(props.mva ? "vilkar" : "vilkarUtenMva", { nummer: props.tillegg })
+            : props.henting
+              ? t(props.mva ? "prisHenting" : "prisHentingUtenMva")
+              : t(props.mva ? "pris" : "prisUtenMva", { frakt: kr(props.frakt) })}
         </li>
         {props.test && <li>{t("test")}</li>}
         {avbestilling && (

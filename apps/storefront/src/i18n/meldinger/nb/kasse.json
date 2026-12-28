@@ -1,4 +1,20 @@
 {
+  "henting": {
+    "hvordan": "Hvordan vil du få pluggene?",
+    "sendt": "Få det sendt",
+    "sendtUnder": "Med posten. Sendes: {sendes}.",
+    "selv": "Hent selv",
+    "selvUnderEtt": "Hos {navn} i {poststed}.",
+    "selvUnder": "Velg mellom {antall} hentesteder.",
+    "hvor": "Hvor vil du hente?",
+    "regel": "Du får e-post når pluggene kan hentes. Hent dem mandag til fredag etter det. Pluggene kan ikke vannes etter at de er pakket, så henter du senere, er det på egen risiko. Verken bonden eller Blomsterkollektivet tar ansvar for planter som ikke hentes i tide.",
+    "telefonHjelp": "Valgfritt. Bonden på hentestedet kan bruke det om hentingen.",
+    "under": "Bonden bruker navnet og telefonen når du henter. E-posten får kvitteringen og beskjeden om at det kan hentes.",
+    "ferdigTittel": "Hentes hos",
+    "navn": "Hent selv hos {navn}",
+    "fraktUnder": "Ingen frakt. Du får e-post når det kan hentes.",
+    "borte": "Hentestedet du valgte, finnes ikke lenger. Velg et annet sted, eller skriv adressen pluggene skal sendes til."
+  },
   "tillegg": {
     "tittel": "Legg til på bestillingen",
     "ingress": "Du legger til på bestilling nr. {nummer} fra <b>{merke}</b>. Alt sendes i samme pakke: {sendes}.",
@@ -16,6 +32,10 @@
     "leggTilTekst": "Vil du ha flere plugger? Du kan legge til på bestillingen fram til droppet stenger, uten ny frakt.",
     "ikkeDeg": "Er dette ikke deg?",
     "nyBestilling": "Tøm brettet og start en ny bestilling",
+    "adresseHenting": "Tillegget hentes sammen med bestilling nr. {nummer}, hos {navn}.",
+    "fraktUnderHenting": "Ingen frakt. Hentes sammen med bestillingen hos {navn}.",
+    "vilkarHenting": "Prisene er med merverdiavgift. Det er ingen frakt: tillegget hentes sammen med bestilling nr. {nummer}.",
+    "vilkarHentingUtenMva": "Det er ingen frakt: tillegget hentes sammen med bestilling nr. {nummer}.",
     "stengt": "Bestillingen du la til på, kan ikke legges til på lenger. Dette blir en ny bestilling, med frakt. Se over adressen og gå videre."
   },
   "varsel": {
@@ -32,6 +52,8 @@
   "tittel": "Bestilling",
   "ingress": "Du bestiller fra <b>{merke}</b>. Alt på brettet sendes samlet: {sendes}.",
   "ingressFrist": "Du bestiller fra <b>{merke}</b>. Alt på brettet sendes samlet: {sendes}. Du kan avbestille gratis fram til {frist}.",
+  "ingressHenting": "Du bestiller fra <b>{merke}</b> og henter selv. Du får e-post når pluggene kan hentes: {sendes}.",
+  "ingressHentingFrist": "Du bestiller fra <b>{merke}</b> og henter selv. Du får e-post når pluggene kan hentes: {sendes}. Du kan avbestille gratis fram til {frist}.",
   "sluttsalg": {
     "merke": "Sluttsalg",
     "tittel": "Dette er det som er igjen i {dropp}.",
@@ -88,6 +110,7 @@
     "sikker": "Kortnummeret går rett til Stripe. Verken Blomsterkollektivet eller bonden ser det.",
     "hvem": "Du betaler <b>{merke}</b>, som er selgeren. Betalingen går gjennom Stripe, og beløpet står med bondens navn på kontoutskriften.",
     "naar": "Kortet trekkes nå. Pluggene sendes: {sendes}.",
+    "naarHenting": "Kortet trekkes nå. Pluggene er klare til henting: {sendes}.",
     "betaler": "Betaler …",
     "venterBank": "Venter på banken …",
     "ikkeLukk": "Ikke lukk siden. Det tar noen sekunder.",
@@ -127,7 +150,11 @@
     "frist": "Du kan avbestille gratis fram til {frist}, og får da alle pengene tilbake. Etter fristen er bestillingen bindende. Det er ikke angrerett på levende planter.",
     "utenFrist": "Du kan avbestille gratis til bonden stenger droppet for bestilling. Det er ikke angrerett på levende planter.",
     "sluttsalg": "Dette er sluttsalget etter bestillingsfristen. Bestillingen er bindende og kan ikke avbestilles. Det er ikke angrerett på levende planter.",
-    "lenker": "Les <vilkar>kjøpsvilkårene</vilkar> og <personvern>personvernerklæringen</personvern>."
+    "lenker": "Les <vilkar>kjøpsvilkårene</vilkar> og <personvern>personvernerklæringen</personvern>.",
+    "henting": "Du henter selv hos {navn}. Klar til henting: {sendes}. Du får e-post når pluggene kan hentes.",
+    "hentingRisiko": "Hent pluggene mandag til fredag etter e-posten. De kan ikke vannes etter at de er pakket. Henter du senere, er det på egen risiko, og verken bonden eller Blomsterkollektivet tar ansvar for planter som ikke hentes i tide.",
+    "prisHenting": "Prisene er med merverdiavgift. Det er ingen frakt når du henter selv.",
+    "prisHentingUtenMva": "Det er ingen frakt når du henter selv."
   },
   "brett": {
     "tittel": "Brettet ditt",
@@ -139,7 +166,8 @@
     "sum": "Sum",
     "mva": "Herav merverdiavgift {belop}",
     "rabatt": "Rabatt",
-    "pakke": "{antall, plural, one {# pakke} other {# pakker}} · {plugger, plural, one {# plugg} other {# plugger}}"
+    "pakke": "{antall, plural, one {# pakke} other {# pakker}} · {plugger, plural, one {# plugg} other {# plugger}}",
+    "henting": "Hent selv"
   },
   "selger": {
     "tittel": "Selger",
@@ -175,7 +203,10 @@
     "sporsmalTekst": "Skriv til {merke} på {epost}, og oppgi nummeret {nummer}.",
     "sporsmalUtenEpost": "Ta kontakt med {merke} på gårdens side, og oppgi nummeret {nummer}.",
     "sendesTil": "Sendes til",
-    "seAlt": "Se alt fra {merke}"
+    "seAlt": "Se alt fra {merke}",
+    "hentesTekst": "Pluggene pakkes, og du får e-post når de kan hentes hos {navn}.",
+    "hentesHos": "Hentes hos {navn}",
+    "henter": "Henter: {navn}"
   },
   "feil": {
     "ingenBrett": "Fant ikke brettet ditt. Gå tilbake til droppet og legg pluggene på igjen.",

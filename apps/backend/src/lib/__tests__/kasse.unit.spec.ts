@@ -307,6 +307,95 @@ describe("kontrollerFrakt", () => {
   })
 })
 
+// Hent selv: 0 kr bare med et aktivt hentested i droppet og hentestedets adresse på brettet. Ellers ville en kunde
+// kunnet få pakken sendt hjem uten frakt, eller velge et sted bonden har slått av.
+describe("kontrollerFrakt med henting", () => {
+  const g = brett([{ vare: sort("a"), antall: 3 }])
+  const vanlig = { id: "so_1", dropp_id: "dropp_1", tillegg: false }
+  const henting = { id: "so_h", dropp_id: "dropp_1", tillegg: false, henting: true }
+  const forTillegg = { id: "so_t", dropp_id: "dropp_1", tillegg: true }
+  const sted = {
+    id: "hsted_1",
+    dropp_id: "dropp_1",
+    bonde_id: "bonde_1",
+    navn: "Blomster i Byen",
+    adresse: "Storgata 1",
+    postnummer: "4006",
+    poststed: "Stavanger",
+    merknad: null,
+    aktiv: true,
+  }
+  const annetDropp = { ...sted, id: "hsted_2", dropp_id: "dropp_2" }
+  const avslatt = { ...sted, id: "hsted_3", aktiv: false }
+  const paStedet = { address_1: "Storgata 1", postal_code: "4006", city: "Stavanger" }
+  const hjemme = { address_1: "Hjemmeveien 9", postal_code: "0150", city: "Oslo" }
+  const grunnlag = (adresse: typeof paStedet, bestillingens: string | null = null) => ({
+    adresse,
+    hentesteder: [sted, annetDropp, avslatt],
+    bestillingens,
+  })
+
+  it("godtar henting til 0 kr på et aktivt hentested i droppet, med stedets adresse", () => {
+    expect(() =>
+      kontrollerFrakt(g, [{ shipping_option_id: "so_h", belop: 0, hentested_id: "hsted_1" }], [henting], grunnlag(paStedet))
+    ).not.toThrow()
+  })
+
+  it("nekter henting med kundens egen adresse, så 0 kr frakt aldri gir pakken hjem", () => {
+    expect(() =>
+      kontrollerFrakt(g, [{ shipping_option_id: "so_h", belop: 0, hentested_id: "hsted_1" }], [henting], grunnlag(hjemme))
+    ).toThrow(/Hentestedet på brettet/)
+  })
+
+  it("nekter et hentested fra et annet dropp, og et som er slått av", () => {
+    expect(() =>
+      kontrollerFrakt(g, [{ shipping_option_id: "so_h", belop: 0, hentested_id: "hsted_2" }], [henting], grunnlag(paStedet))
+    ).toThrow(/Hentestedet på brettet/)
+    expect(() =>
+      kontrollerFrakt(g, [{ shipping_option_id: "so_h", belop: 0, hentested_id: "hsted_3" }], [henting], grunnlag(paStedet))
+    ).toThrow(/Hentestedet på brettet/)
+    expect(() =>
+      kontrollerFrakt(g, [{ shipping_option_id: "so_h", belop: 0, hentested_id: null }], [henting], grunnlag(paStedet))
+    ).toThrow(/Hentestedet på brettet/)
+  })
+
+  it("nekter hentemåten med en pris", () => {
+    expect(() =>
+      kontrollerFrakt(g, [{ shipping_option_id: "so_h", belop: 79, hentested_id: "hsted_1" }], [henting], grunnlag(paStedet))
+    ).toThrow(/Hentestedet på brettet/)
+  })
+
+  it("nekter 0 kr frakt uten henting, også med et hentested i data", () => {
+    expect(() =>
+      kontrollerFrakt(g, [{ shipping_option_id: "so_1", belop: 0, hentested_id: "hsted_1" }], [vanlig], grunnlag(paStedet))
+    ).toThrow(/Frakten på brettet/)
+    expect(() =>
+      kontrollerFrakt(g, [{ shipping_option_id: "so_1", belop: 0 }], [vanlig], grunnlag(hjemme))
+    ).toThrow(/Frakten på brettet/)
+  })
+
+  it("nekter et hentested på en vanlig sending, så bonden på stedet ikke får se andres navn og telefon", () => {
+    expect(() =>
+      kontrollerFrakt(g, [{ shipping_option_id: "so_1", belop: 79, hentested_id: "hsted_1" }], [vanlig], grunnlag(hjemme))
+    ).toThrow(/Frakten på brettet/)
+    expect(() => kontrollerFrakt(g, [{ shipping_option_id: "so_1", belop: 79 }], [vanlig], grunnlag(hjemme))).not.toThrow()
+  })
+
+  it("et tillegg arver hentestedet til bestillingen, og kan ikke bytte det eller gå fra sending til henting", () => {
+    const tillegg = { ...g, tillegg_til: "order_1" }
+    const metode = (hentested_id: string | null) => [{ shipping_option_id: "so_t", belop: 0, hentested_id }]
+    expect(() => kontrollerFrakt(tillegg, metode("hsted_1"), [forTillegg], grunnlag(paStedet, "hsted_1"))).not.toThrow()
+    expect(() => kontrollerFrakt(tillegg, metode(null), [forTillegg], grunnlag(paStedet, "hsted_1"))).toThrow(/Tillegget/)
+    expect(() => kontrollerFrakt(tillegg, metode("hsted_2"), [forTillegg], grunnlag(paStedet, "hsted_1"))).toThrow(/Tillegget/)
+    expect(() => kontrollerFrakt(tillegg, metode("hsted_1"), [forTillegg], grunnlag(hjemme, null))).toThrow(/Tillegget/)
+    expect(() => kontrollerFrakt(tillegg, metode(null), [forTillegg], grunnlag(hjemme, null))).not.toThrow()
+    // Hentemåten selv er aldri en vei for et tillegg.
+    expect(() =>
+      kontrollerFrakt(tillegg, [{ shipping_option_id: "so_h", belop: 0, hentested_id: "hsted_1" }], [henting], grunnlag(paStedet, "hsted_1"))
+    ).toThrow(/Tillegget/)
+  })
+})
+
 describe("kontrollerLager", () => {
   it("regner pluggene i pakkene med i sortens lager", () => {
     const g = brett([

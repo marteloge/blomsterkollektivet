@@ -40,6 +40,8 @@ export const NAVNEROM = [
   "brettplan",
   // Medbønder og fordelingen av salget i et dropp (/admin/dropp/<dropp>/fordeling)
   "fordeling",
+  // Hent selv: hentestedet og det som skal hentes hos bonden (/admin/dropp/<dropp>/henting)
+  "henting",
 ] as const
 export type Navnerom = (typeof NAVNEROM)[number]
 

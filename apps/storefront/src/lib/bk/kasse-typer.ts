@@ -21,11 +21,29 @@ export type Leveringsadresse = {
   telefon: string | null
 }
 
+// Et sted kunden kan hente hos i stedet for å få pluggene sendt (apps/backend/src/lib/hentested.ts).
+export type Hentested = {
+  id: string
+  navn: string
+  adresse: string
+  postnummer: string
+  poststed: string
+  // «Slik finner du fram». Valgfri.
+  merknad: string | null
+}
+
 // GET /store/brett/:id/kasse. Selgeren uten gateadresse: den står bare i kvitteringen.
 export type Kasse = {
   brett: Brett
-  // Bestillingen brettet legges til på. Da er adressen bestillingens, og det er ingen ny frakt.
-  tillegg: { nummer: number } | null
+  // Bestillingen brettet legges til på. Da er adressen bestillingens, og det er ingen ny frakt. Hentes bestillingen,
+  // står stedet her, og tillegget hentes der.
+  tillegg: { nummer: number; henting: Hentested | null } | null
+  // Stedene kunden kan hente hos. Tom når droppet ikke har noen: da er kassen som før, med bare sending.
+  hentesteder: Hentested[]
+  // Id-en til hentestedet kunden har valgt. Null når pakken sendes.
+  henting: string | null
+  // Kunden valgte et hentested som er slått av eller tatt ut. Adressen på brettet er stedets, ikke hennes.
+  henting_borte: boolean
   // Brettet var et tillegg, men bestillingen kan ikke legges til på lenger. Det er en ny bestilling, med frakt.
   tillegg_stengt: boolean
   // Den innloggede kunden har alt en åpen bestilling i droppet, og brettet er ikke gjort til et tillegg til den ennå.
@@ -113,6 +131,9 @@ export type Kvittering = {
   frist_at: string | null
   status: "betalt" | "pakket" | "sendt" | "refundert"
   sporingsnummer: string | null
+  // Hentestedet når kunden henter selv. Adressen er da stedets, og «sendt» betyr klar til henting.
+  henting: Hentested | null
+  hentet_at: string | null
   linjer: { vare_id: string | null; navn: string; type: "sort" | "pakke"; antall: number; plugger: number; sum: number }[]
   plugger: number
   sum: Kassesum

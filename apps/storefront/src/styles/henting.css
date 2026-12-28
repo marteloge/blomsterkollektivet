@@ -1,0 +1,10 @@
+/* HENT SELV for bonden (/admin/dropp/<dropp>/henting). Bygger på bestillingene (ordre.css) og bondens sider
+   (bonde.css): skjemaet står i et hvitt kort, listen er som pakkelisten. Klassene har prefikset henting-. */
+
+.henting-side section { margin-top: 34px; }
+.henting-sted .konto-skjema { max-width: 560px; padding: 22px 24px; border-radius: 22px; background: var(--kort); }
+.henting-sted .konto-felt input { background: var(--bunn); }
+.henting-sted .konto-felt input[readonly] { color: var(--dus); }
+.henting-bryter { justify-self: start; }
+.henting-sted .konto-ok, .henting-sted .konto-feil { background: var(--bunn); }
+.henting-side .ordre-handlinger .konto-skjema { align-items: center; }

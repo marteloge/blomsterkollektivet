@@ -167,24 +167,27 @@ const kontrollerTilleggsbrettStep = createStep("kontroller-tilleggsbrett", async
   if (!g.linjer.length) {
     throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.tomt")
   }
-  return new StepResponse({ dropp_id: g.dropp.id })
+  // Hentes bestillingen, hentes tillegget på samme sted. Kunden velger ikke på nytt.
+  const bestilling = await lesKundeordreMedId(container, g.tillegg_til!)
+  return new StepResponse({ dropp_id: g.dropp.id, hentested_id: bestilling?.hentested_id ?? null })
 })
 
 // Fraktmåten for tillegg, til 0 kr, legges på brettet. Butikken gjør det rett før betalingen startes, så summen
 // betalingen lages med, er den brettet har når det blir en ordre. Det er ikke her tilgangen kontrolleres: fraktmåten
 // er bare gyldig for et brett som består kontrollen av e-post og adresse når det fullføres (src/lib/tillegg.ts).
+// Hentes bestillingen, får fraktlinjen bestillingens hentested_id, som kontrollen før kjøp krever.
 export const leggTilFraktPaTilleggWorkflow = createWorkflow("legg-til-frakt-pa-tillegg", (inn: { cart_id: string }) => {
   acquireLockStep({ key: inn.cart_id, timeout: 30, ttl: 120, executeOnSubWorkflow: true })
-  const { dropp_id } = kontrollerTilleggsbrettStep(inn)
+  const { dropp_id, hentested_id } = kontrollerTilleggsbrettStep(inn)
   // Har hun lagt til på bestillingen fra et annet brett i mellomtiden, kan rabattrinnet ha endret seg.
   rettRabattPaBrettWorkflow.runAsStep({ input: inn })
   const { shipping_option_id } = sikreFraktmateWorkflow.runAsStep({
     input: transform({ dropp_id }, ({ dropp_id }) => ({ dropp_id, tillegg: true })),
   })
   addShippingMethodToCartWorkflow.runAsStep({
-    input: transform({ inn, shipping_option_id }, ({ inn, shipping_option_id }) => ({
+    input: transform({ inn, shipping_option_id, hentested_id }, ({ inn, shipping_option_id, hentested_id }) => ({
       cart_id: inn.cart_id,
-      options: [{ id: shipping_option_id }],
+      options: [{ id: shipping_option_id, ...(hentested_id ? { data: { hentested_id } } : {}) }],
     })),
   })
   releaseLockStep({ key: inn.cart_id, executeOnSubWorkflow: true })

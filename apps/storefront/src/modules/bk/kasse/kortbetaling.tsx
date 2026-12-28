@@ -50,7 +50,8 @@ const STRIPESPRAK: Record<string, StripeElementLocale> = { nb: "nb", sv: "sv", d
 
 // Navnet og adressen sendes med kortet til bondens konto hos Stripe. Dem får bonden uansett på pakkelisten. E-posten
 // sendes ikke: vilkårene lover at bonden ikke får den.
-type Kunde = { navn: string; adresse: string; postnummer: string; poststed: string }
+// Adressen er null når kunden henter selv: adressen på brettet er da hentestedets, og den er ikke kortadressen hennes.
+type Kunde = { navn: string; adresse: string | null; postnummer: string | null; poststed: string | null }
 
 // Det som står i meldingen over knappen. Hver sier om noe er trukket.
 type Melding =
@@ -70,6 +71,8 @@ type Props = {
   total: number
   merke: string
   sendes: string
+  // Kunden henter selv. Da står det når pluggene er klare til henting, ikke når de sendes.
+  henting?: boolean
   sprak: string
   kunde: Kunde
   kanBestilles: boolean
@@ -186,6 +189,8 @@ function Skjema(props: Props) {
         confirmParams: {
           return_url: `${window.location.origin}${props.kassesti}/betalt`,
           payment_method_data: {
+            // Adressefeltene er slått av i kortfeltet, så Stripe krever alle feltene her. Ved henting er bare landet
+            // kjent, og resten er null.
             billing_details: {
               name: props.kunde.navn,
               address: {
@@ -193,8 +198,8 @@ function Skjema(props: Props) {
                 postal_code: props.kunde.postnummer,
                 line1: props.kunde.adresse,
                 city: props.kunde.poststed,
-                line2: "",
-                state: "",
+                line2: props.kunde.adresse === null ? null : "",
+                state: props.kunde.adresse === null ? null : "",
               },
             },
           },
@@ -298,7 +303,7 @@ function Skjema(props: Props) {
             <rect x="3" y="6" width="18" height="13" rx="2" />
             <path d="M3 10h18M7 15h4" />
           </svg>
-          <span>{t("naar", { sendes: props.sendes })}</span>
+          <span>{t(props.henting ? "naarHenting" : "naar", { sendes: props.sendes })}</span>
         </li>
       </ul>
       {props.vilkar}

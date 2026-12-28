@@ -3,6 +3,7 @@ import { hentKvittering, settDroppvarsel } from "@lib/bk/kasse"
 import { skrivOmBestilling } from "@lib/bk/samtale"
 import Kvittering from "@modules/bk/kasse/kvittering"
 import Kontonav from "@modules/bk/ordre/kontonav"
+import { statusnokkel } from "@modules/bk/ordre/status"
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import Link from "next/link"
@@ -54,7 +55,7 @@ export default async function Bestilling({ params }: Props) {
             status={
               <p className="ordre-status ordre-kunde">
                 <span className="ordre-lapp" data-status={k.status}>
-                  {ts(k.status)}
+                  {ts(statusnokkel(k))}
                 </span>
                 {k.sporingsnummer && <span>{t("sporing", { nummer: k.sporingsnummer })}</span>}
                 {k.selger && (

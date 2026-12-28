@@ -82,7 +82,35 @@ Frakten står på droppet (`dropp.frakt`, kroner med merverdiavgift). Første ga
 2. Et leveringssett med en sone for Norge på lagerstedet.
 3. En fraktmåte per dropp, «Frakt: <droppnavn>», med fast pris lik frakten, som peker på droppet (`data.dropp_id`).
 
-Er frakten på droppet endret, rettes prisen neste gang. Valgt framfor en egen leverandør som regner prisen: det er Medusas vanlige byggeklosser, prisen står synlig i Medusa-admin, og ingen egen modul. Henting og andre fraktmåter finnes ikke. Kassen viser én frakt, «Med posten fra <bonde>».
+Er frakten på droppet endret, rettes prisen neste gang. Valgt framfor en egen leverandør som regner prisen: det er Medusas vanlige byggeklosser, prisen står synlig i Medusa-admin, og ingen egen modul. Uten hentesteder viser kassen én frakt, «Med posten fra <bonde>». Henting står under.
+
+## Hent selv
+
+Bygget 2026-12-29, alternativ B i [frakt-i-medusa.md](frakt-i-medusa.md). Ikke lagt ut.
+
+- **Hentestedene** er vår egen modell i droppmodulen (`hentested`): dropp, bonde, navn (bondens merke), adresse, postnummer, poststed, merknad og aktiv. Høyst ett per bonde per dropp. Hovedbonden og hver medbonde slår på «Kunder kan hente hos meg» på `/admin/dropp/<dropp>/henting`, med adressen fra profilen. Når noen har en bestilling som hentes der, kan stedet ikke slås av eller flyttes, bare merknaden endres (`src/workflows/dropp/hentested.ts`, under droppets lagerlås, i endringsloggen).
+- **I Medusa** er henting én fraktmåte per dropp, «Hent selv: <dropp>», 0 kr, `data: { dropp_id, henting: true }`, i leveringssettet `henting-<lagersted>` av typen `pickup` på hovedbondens lagersted. Den lages av `sikre-fraktmate` som frakten. Valgt sted står i `shipping_method.data.hentested_id`.
+- **Kassen** viser valget «Få det sendt» med prisen og «Hent selv, 0 kr» bare når droppet har aktive hentesteder. Ved henting velger kunden sted, adressefeltene skjules, og adressen på bestillingen blir kundens navn og telefon med stedets adresse. Teksten om mandag til fredag og egen risiko står ved valget og i «Dette sier du ja til». Uten hentesteder er kassen som før.
+- **Kontrollen før kjøp** (`kontrollerFrakt`): hentemåten godtas bare til 0 kr, med et aktivt sted i dette droppet, og med stedets adresse på brettet. En vanlig sending må ha droppets frakt og kan ikke ha et hentested i `data`. Et tillegg har bestillingens hentested, eller ingen når den sendes. Alt i `data` kan klienten skrive gjennom Medusas ruter, så ingenting derfra godtas alene.
+- **Tillegg** til en bestilling som hentes, får samme sted uten nytt valg (`src/workflows/kasse/tillegg.ts`).
+- **Statusene** er de samme i Medusa. «Klar til henting» er «sendt» uten sporingsnummer, og kunden får «Pluggene dine kan hentes». Utbetalingen og vurderingene følger den som de følger «sendt». «Hentet» er Medusas delivered og kan ikke angres. Hovedbonden pakker alt. Klar og hentet kan merkes av hovedbonden og av bonden på hentestedet, hun først når det er pakket. «Send alle pakkede» tar ikke med det som hentes.
+- **Bonden på hentestedet** ser på `/admin/dropp/<dropp>/henting` nummer, navn, telefon og det som er i pakken for det som hentes hos henne, også i en annen bondes dropp. Ikke e-post og ikke beløp. Tilgangen går gjennom stedet, med hennes egen id fra innloggingen. Lesingen logges.
+- **Kvitteringen, e-postene, bondens liste og CSV** sier «Hentes hos <sted>» i stedet for «Sendes til». CSV-filene har kolonnen `hentes_hos`.
+- **Vilkårene** (`VILKARSVERSJON` 2026-12-29) har avsnittet «Hent selv», personvernet sier at bonden på hentestedet får navn og telefon, og vilkårene for bønder sier hva et hentested forplikter. Setningen om kundens risiko må leses av en jurist.
+- **Medbonde som tas ut:** hun kan ikke tas ut av droppet mens bestillinger som ikke er hentet eller avbestilt, skal hentes hos henne. Når hun tas ut, slås stedet av, og hun mister hentelisten. Bare godkjente bønder som fortsatt er med i droppet, har et sted kunden kan velge.
+- **Blir stedet borte mens kunden står i kassen,** tømmes valget, adressefeltene står tomme, og kunden får beskjed. Skjemaet fylles aldri med et hentesteds adresse.
+- **Stripe** får kundens navn og land ved henting, ikke hentestedets adresse.
+- **Vurderingen** går ut sju dager senere for det som hentes, med egen tekst. Samtalen sier «Pluggene kan hentes.» i stedet for «Pakken er sendt.».
+- **Fritekst:** bondens adresse og merknad er én linje uten lenker. Navn og telefon på brettet sjekkes mot skjemaets grenser før betaling, også når de er skrevet gjennom Medusas egne ruter.
+- **Telefonen** på hentelisten skjules 14 dager etter «Hentet». Når medbonden merker klar eller hentet, står det også i hovedbondens logg.
+
+**Gjennomgått 2026-12-29** av to uavhengige agenter (kode og sikkerhet). Ingen fant en vei til 0 kr frakt til egen adresse eller tilgang for andre enn bøndene i droppet. De fant 14 andre ting, og alle er rettet. Det groveste: skjemaet ble fylt med bondens adresse når hentestedet ble slått av, så en pakke kunne bli sendt dit.
+
+**Prøvd lokalt:** bryteren på bondens side, linjen på droppsiden, valget i kassen på 390 og 1440 px, to hele kjøp med Stripes testkort (ordre 3 og 4, 225 kr uten frakt), kvitteringen, «Klar til henting» satt av medbonden med e-posten i loggen, og avvisningene med curl (0 kr med egen adresse, sted fra et annet dropp, avslått sted, feil telefon, lenke i merknaden, medbonde som tas ut med en bestilling som venter). 49 enhetstester i `kasse.unit.spec.ts` og `hentested.unit.spec.ts`.
+
+**Ikke prøvd:** en ekte telefon. Svensk, dansk og engelsk i nettleser. Ekte e-post. Utbetalingen etter «Klar til henting». Et tillegg til en henteordre hele veien. At «Hentet» kan prøves på nytt etter en feil halvveis (lest i koden). Teksten i vurderingsposten og linjen i samtalen (ingen ble sendt).
+
+**Kjent hull:** et kjøp kan gå gjennom i øyeblikket mellom at hovedbonden tar ut en medbonde og at stedet hennes slås av. Da peker bestillingen på et sted som er av. Hovedbonden ser den fortsatt og kan merke den. Trinn 2 sier «når adressen er lagt inn» også når kunden henter.
 
 ## Ordren
 

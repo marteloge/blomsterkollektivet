@@ -1,6 +1,6 @@
 {
   "felles": {
-    "gjelderFra": "Gælder fra 23. december 2026",
+    "gjelderFra": "Gælder fra 29. december 2026",
     "innhold": "Indhold",
     "lesOgsa": "Læs også",
     "oversatt": "Dette er en oversættelse. Hvis den afviger fra den norske tekst, gælder den norske."
@@ -73,8 +73,17 @@
         "innhold": [
           "Avleren sender pakken med posten. Fragten er fast for droppet.",
           "Risikoen for pakken går over til dig, når du har modtaget den.",
-          "Plugsene er levende planter. Pak dem ud, så snart du får dem, og plant eller pas dem, som droppet og avleren beskriver.",
+          "Pluggerne er levende planter. Pak dem ud, så snart du får dem, og plant eller pas dem, som droppet og avleren beskriver.",
           "Kommer pakken for sent, eller kommer planterne beskadigede frem, så sig til inden rimelig tid, gerne med et billede. Skriv til avleren med «Kontakt» på hendes side, eller til <epost>hei@blomsterkollektivet.no</epost>."
+        ]
+      },
+      {
+        "id": "henting",
+        "tittel": "Hent selv",
+        "innhold": [
+          "Har droppet afhentningssteder, kan du vælge at hente selv i stedet for at få pakken sendt. Så betaler du ingen fragt. Afhentningsstedet er hos den avler, du køber af, eller hos en anden avler i droppet, og står i kassen og på kvitteringen.",
+          "Du får en e-mail, når pluggerne kan hentes. Hent dem mandag til fredag, efter at du har fået den e-mail.",
+          "Pluggerne kan ikke vandes, efter at de er pakket. Henter du senere, er det på egen risiko. Hverken avleren eller Blomsterkollektivet tager ansvar for planter, der ikke hentes i tide."
         ]
       },
       {
@@ -157,7 +166,7 @@
       "beskrivelse": "Hvilke oplysninger Blomsterkollektivet har om dig, hvorfor, hvem der får dem, hvor længe vi har dem, og cookies i butikken."
     },
     "tittel": "Privatlivspolitik",
-    "gjelderFra": "Gælder fra 28. december 2026",
+    "gjelderFra": "Gælder fra 29. december 2026",
     "inn": "Her står, hvilke oplysninger vi har om dig, hvorfor, hvem der får dem, og hvor længe vi har dem.",
     "deler": [
       {
@@ -206,7 +215,7 @@
               ["Hvad", "Navn, leveringsadresse, e-mail og telefon, hvis du oplyser den, hvad du købte, beløbet, din besked til avleren, korttypen og de fire sidste cifre i kortnummeret, og hvornår du sagde ja til betingelserne."],
               ["Hvorfor", "For at levere, sende kvitteringen og sige til, når pakken er sendt, eller tidspunktet ændres."],
               ["Grundlag", "Aftalen med dig (artikel 6, stk. 1, litra b), og pligten til at opbevare regnskabet (artikel 6, stk. 1, litra c)."],
-              ["Hvem får det", "Avleren får navn, adresse, telefon, hvad du købte og din besked, men ikke din e-mailadresse. Har avleren givet et eget værktøj lov til at læse bestillingerne, får værktøjet det samme. Hver gang bestillingerne læses, logges det. Stripe får det, der skal til for betalingen, se nedenfor."],
+              ["Hvem får det", "Avleren får navn, adresse, telefon, hvad du købte og din besked, men ikke din e-mailadresse. Henter du selv, får avleren på afhentningsstedet dit navn og telefonnummer og det, der er i pakken, også når hun ikke er den, du køber af. Har avleren givet et eget værktøj lov til at læse bestillingerne, får værktøjet det samme. Hver gang bestillingerne læses, logges det. Stripe får det, der skal til for betalingen, se nedenfor."],
               ["Hvor længe", "Avleren ser bestillingen i 13 måneder. Ordren slettes ikke automatisk, fordi regnskabsoplysninger skal opbevares så længe, som bogføringsreglerne kræver."]
             ]
           }
@@ -525,6 +534,7 @@
           {
             "punkter": [
               "varen, pakningen og leveringen, til den tid, der står i droppet;",
+              "når du har slået «Kunder kan hente hos mig» til: at tage imod det, der skal hentes hos dig, lade kunderne hente det mandag til fredag, efter at du har markeret det klar, og kun bruge deres navn og telefonnummer til afhentningen;",
               "reklamationer, refusioner og kundens rettigheder efter forbrugerkøbsloven;",
               "de priser og den fragt, du sætter, kvitteringer og moms for dit salg;",
               "at du har ret til de billeder og tekster, du lægger ud;",

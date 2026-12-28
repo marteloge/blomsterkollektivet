@@ -1,21 +1,54 @@
 "use client"
 
 import { lagreLevering } from "@lib/bk/kasse"
-import type { Kasse } from "@lib/bk/kasse-typer"
+import type { Hentested, Kasse } from "@lib/bk/kasse-typer"
+import { kr } from "@modules/bk/felles/format"
 import { useTranslations } from "next-intl"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { FormEvent, useState, useTransition } from "react"
 
 // Første trinn: hvem pluggene skal til. Lagres på brettet i Medusa, og frakten legges på. Går det bra, tegnes
 // kassen på nytt med summen. Feilene er Medusas, på kundens språk, og det hun skrev, blir stående.
+//
+// Har droppet hentesteder, velger kunden mellom å få det sendt og å hente selv, og da hvor. Ved henting skjules
+// adressefeltene: adressen på bestillingen er stedets, satt av Medusa. Valget står også i adressen (?levering=henting),
+// så brettet ved siden av viser frakten for valget før det er lagret. Uten hentesteder er skjemaet som før.
 export default function Leveringsskjema(props: {
   dropp: string
   kunde: Kasse["kunde"]
   forslag: { fornavn: string; etternavn: string }
+  frakt: number
+  sendes: string
+  hentesteder: Hentested[]
+  // Hentestedet som er lagret på brettet, eller null.
+  hentested: string | null
+  // Hentestedet som var lagret, finnes ikke lenger. Adressen på brettet er stedets.
+  hentingBorte: boolean
+  henting: boolean
 }) {
   const t = useTranslations("kasse.levering")
+  const th = useTranslations("kasse.henting")
   const [feil, settFeil] = useState<string | null>(null)
   const [venter, start] = useTransition()
-  const a = props.kunde.adresse
+  const [henting, settHenting] = useState(props.henting && props.hentesteder.length > 0)
+  const ruter = useRouter()
+  const sti = usePathname()
+  const sok = useSearchParams()
+  // Adressen kunden skrev sist. Hentet hun forrige gang, er adressen på brettet stedets, og den foreslås ikke. Det
+  // gjelder også når stedet er slått av eller tatt ut siden: ellers ville pakken bli sendt til bonden.
+  const a = props.hentested || props.hentingBorte ? null : props.kunde.adresse
+  const navn = props.kunde.adresse
+  // Ett sted er valgt på forhånd. Med flere velger kunden.
+  const valgt = props.hentested ?? (props.hentesteder.length === 1 ? props.hentesteder[0].id : null)
+
+  const velg = (ny: boolean) => {
+    settHenting(ny)
+    const neste = new URLSearchParams(sok.toString())
+    // Begge valgene står i adressen, så et lagret valg ikke tar over når kunden bytter i «Endre».
+    neste.set("levering", ny ? "henting" : "sending")
+    const tekst = neste.toString().replace(/=(&|$)/g, "$1")
+    ruter.replace(tekst ? `${sti}?${tekst}` : sti, { scroll: false })
+  }
 
   const send = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -45,38 +78,89 @@ export default function Leveringsskjema(props: {
       </label>
       <label className="kasse-felt">
         {t("fornavn")}
-        <input name="fornavn" autoComplete="given-name" required maxLength={100} defaultValue={a?.fornavn ?? props.forslag.fornavn} />
+        <input name="fornavn" autoComplete="given-name" required maxLength={100} defaultValue={navn?.fornavn ?? props.forslag.fornavn} />
       </label>
       <label className="kasse-felt">
         {t("etternavn")}
-        <input name="etternavn" autoComplete="family-name" required maxLength={100} defaultValue={a?.etternavn ?? props.forslag.etternavn} />
+        <input name="etternavn" autoComplete="family-name" required maxLength={100} defaultValue={navn?.etternavn ?? props.forslag.etternavn} />
       </label>
-      <label className="kasse-felt hel">
-        {t("adresse")}
-        <input name="adresse" autoComplete="street-address" required maxLength={200} defaultValue={a?.adresse ?? ""} />
-      </label>
-      <div className="kasse-felt hel kasse-postrad">
-        <label className="kasse-felt">
-          {t("postnummer")}
-          <input
-            name="postnummer"
-            inputMode="numeric"
-            autoComplete="postal-code"
-            pattern="[0-9]{4}"
-            maxLength={4}
-            required
-            defaultValue={a?.postnummer ?? ""}
-          />
-        </label>
-        <label className="kasse-felt">
-          {t("poststed")}
-          <input name="poststed" autoComplete="address-level2" required maxLength={100} defaultValue={a?.poststed ?? ""} />
-        </label>
-      </div>
+      {props.hentingBorte && (
+        <p className="kasse-feil hel" role="status">
+          {th("borte")}
+        </p>
+      )}
+      {props.hentesteder.length > 0 && (
+        <fieldset className="kasse-felt hel kasse-levering">
+          <legend>{th("hvordan")}</legend>
+          <label className="kasse-valg">
+            <input type="radio" name="levering" value="sending" checked={!henting} onChange={() => velg(false)} />
+            <span>
+              <b>{th("sendt")}</b>
+              <small>{th("sendtUnder", { sendes: props.sendes })}</small>
+            </span>
+            <span className="belop">{kr(props.frakt)}</span>
+          </label>
+          <label className="kasse-valg">
+            <input type="radio" name="levering" value="henting" checked={henting} onChange={() => velg(true)} />
+            <span>
+              <b>{th("selv")}</b>
+              <small>
+                {props.hentesteder.length === 1
+                  ? th("selvUnderEtt", { navn: props.hentesteder[0].navn, poststed: props.hentesteder[0].poststed })
+                  : th("selvUnder", { antall: props.hentesteder.length })}
+              </small>
+            </span>
+            <span className="belop">{kr(0)}</span>
+          </label>
+        </fieldset>
+      )}
+      {henting ? (
+        <fieldset className="kasse-felt hel kasse-levering">
+          <legend>{th("hvor")}</legend>
+          {props.hentesteder.map((h) => (
+            <label className="kasse-valg" key={h.id}>
+              <input type="radio" name="hentested" value={h.id} required defaultChecked={h.id === valgt} />
+              <span>
+                <b>{h.navn}</b>
+                <small>
+                  {h.adresse}, {h.postnummer} {h.poststed}
+                </small>
+                {h.merknad && <small>{h.merknad}</small>}
+              </span>
+            </label>
+          ))}
+          <p className="kasse-henteregel">{th("regel")}</p>
+        </fieldset>
+      ) : (
+        <>
+          <label className="kasse-felt hel">
+            {t("adresse")}
+            <input name="adresse" autoComplete="street-address" required maxLength={200} defaultValue={a?.adresse ?? ""} />
+          </label>
+          <div className="kasse-felt hel kasse-postrad">
+            <label className="kasse-felt">
+              {t("postnummer")}
+              <input
+                name="postnummer"
+                inputMode="numeric"
+                autoComplete="postal-code"
+                pattern="[0-9]{4}"
+                maxLength={4}
+                required
+                defaultValue={a?.postnummer ?? ""}
+              />
+            </label>
+            <label className="kasse-felt">
+              {t("poststed")}
+              <input name="poststed" autoComplete="address-level2" required maxLength={100} defaultValue={a?.poststed ?? ""} />
+            </label>
+          </div>
+        </>
+      )}
       <label className="kasse-felt hel">
         {t("telefon")}
-        <input type="tel" name="telefon" autoComplete="tel" maxLength={30} defaultValue={a?.telefon ?? ""} />
-        <small>{t("telefonHjelp")}</small>
+        <input type="tel" name="telefon" autoComplete="tel" maxLength={30} defaultValue={navn?.telefon ?? ""} />
+        <small>{henting ? th("telefonHjelp") : t("telefonHjelp")}</small>
       </label>
       <label className="kasse-felt hel">
         {t("melding")}
@@ -92,11 +176,13 @@ export default function Leveringsskjema(props: {
           <span>{t("jaVarsel")}</span>
         </label>
       </div>
-      <label className="kasse-felt hel">
-        {t("land")}
-        <input value={t("norge")} readOnly />
-        <small>{t("landHjelp")}</small>
-      </label>
+      {!henting && (
+        <label className="kasse-felt hel">
+          {t("land")}
+          <input value={t("norge")} readOnly />
+          <small>{t("landHjelp")}</small>
+        </label>
+      )}
       {feil && (
         <p className="kasse-feil hel" role="alert">
           {feil}

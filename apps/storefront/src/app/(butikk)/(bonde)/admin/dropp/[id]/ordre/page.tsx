@@ -1,9 +1,11 @@
+import { markerHentet, markerKlar } from "@lib/bk/henting"
 import { hentDroppordre, hentPakkeliste, markerPakket, markerSendt } from "@lib/bk/ordre"
 import { skrivTilKunden } from "@lib/bk/samtale"
 import { krevBonde } from "@modules/bk/bonde/vakt"
 import { kr } from "@modules/bk/felles/format"
 import { Skjema } from "@modules/bk/konto/skjema"
 import { SendAlle, SkrivUt } from "@modules/bk/ordre/handlinger"
+import { statusnokkel } from "@modules/bk/ordre/status"
 import { Metadata } from "next"
 import { getFormatter, getTranslations } from "next-intl/server"
 import Link from "next/link"
@@ -20,16 +22,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // BESTILLINGENE I ET DROPP for bonden: plukklisten, og pakkelisten med hver bestilling sortert på postnummer, med
 // «Merk som pakket» og «Merk som sendt». Medusa sjekker at droppet er hennes og logger hver lesing
 // (apps/backend/src/workflows/ordre). Kundens e-post står ikke her. Siden kan skrives ut.
+// En bestilling som hentes, står med «Hentes hos <sted>» i stedet for adressen, og har «Klar til henting» og «Hentet»
+// i stedet for «Merk som sendt». «Send alle pakkede» tar bare med det som skal sendes.
 export default async function Bestillinger({ params }: Props) {
   const { id: handle } = await params
   await krevBonde(`/admin/dropp/${handle}/ordre`)
-  const [alle, liste, t, ts, format, tsa] = await Promise.all([
+  const [alle, liste, t, ts, format, tsa, th] = await Promise.all([
     hentDroppordre(handle),
     hentPakkeliste(handle),
     getTranslations("ordre.bonde"),
     getTranslations("ordre.status"),
     getFormatter(),
     getTranslations("samtale.knapp"),
+    getTranslations("henting"),
   ])
   if (!alle || !liste) {
     notFound()
@@ -61,7 +66,7 @@ export default async function Bestillinger({ params }: Props) {
           <a className="knapp konto-kontur bonde-liten" href={`/admin/dropp/${handle}/ordre/csv?liste=pakkeliste`}>
             {t("csvPakkeliste")}
           </a>
-          <SendAlle dropp={handle} antall={tell("pakket")} />
+          <SendAlle dropp={handle} antall={alle.ordre.filter((o) => o.status === "pakket" && !o.henting).length} />
         </div>
       </header>
 
@@ -101,7 +106,7 @@ export default async function Bestillinger({ params }: Props) {
                   <div className="ordre-hode">
                     <h3>{t("nummer", { nummer: o.nummer })}</h3>
                     <span className="bonde-lapp" data-status={o.status}>
-                      {ts(o.status)}
+                      {ts(statusnokkel(o))}
                     </span>
                     <span className="ordre-dato">
                       {t("bestilt", { dato: dato(o.dato) })}
@@ -112,6 +117,12 @@ export default async function Bestillinger({ params }: Props) {
                   </div>
                   <div className="ordre-innhold">
                     <address>
+                      {o.henting && (
+                        <>
+                          <b>{th("hentesHos", { navn: o.henting.navn })}</b>
+                          <br />
+                        </>
+                      )}
                       <b>{o.navn}</b>
                       <br />
                       {o.adresse}
@@ -143,7 +154,11 @@ export default async function Bestillinger({ params }: Props) {
                   )}
                   {o.status === "sendt" && (
                     <p className="ordre-sendt">
-                      {o.sendt_at && t("sendtDato", { dato: dato(o.sendt_at) })}
+                      {o.henting
+                        ? o.hentet_at
+                          ? th("liste.hentetDato", { dato: dato(o.hentet_at) })
+                          : o.sendt_at && th("liste.klarDato", { dato: dato(o.sendt_at) })
+                        : o.sendt_at && t("sendtDato", { dato: dato(o.sendt_at) })}
                       {o.sporingsnummer && ` · ${t("sporing", { nummer: o.sporingsnummer })}`}
                     </p>
                   )}
@@ -161,15 +176,33 @@ export default async function Bestillinger({ params }: Props) {
                           <input type="hidden" name="nummer" value={o.nummer} />
                         </Skjema>
                       )}
-                      <Skjema handling={markerSendt} knapp={t("sendt")}>
+                      {o.henting ? (
+                        <Skjema handling={markerKlar} knapp={th("liste.klar")}>
+                          <input type="hidden" name="dropp" value={handle} />
+                          <input type="hidden" name="ordre" value={o.id} />
+                          <input type="hidden" name="nummer" value={o.nummer} />
+                          <small className="bonde-hjelp">{th("liste.klarHjelp")}</small>
+                        </Skjema>
+                      ) : (
+                        <Skjema handling={markerSendt} knapp={t("sendt")}>
+                          <input type="hidden" name="dropp" value={handle} />
+                          <input type="hidden" name="ordre" value={o.id} />
+                          <input type="hidden" name="nummer" value={o.nummer} />
+                          <label className="konto-felt">
+                            <span>{t("sporingsnummer")}</span>
+                            <input name="sporingsnummer" maxLength={60} autoComplete="off" />
+                            <small>{t("sporingHjelp")}</small>
+                          </label>
+                        </Skjema>
+                      )}
+                    </div>
+                  )}
+                  {o.henting && o.status === "sendt" && !o.hentet_at && (
+                    <div className="ordre-handlinger">
+                      <Skjema handling={markerHentet} knapp={th("liste.hentet")} kontur>
                         <input type="hidden" name="dropp" value={handle} />
                         <input type="hidden" name="ordre" value={o.id} />
                         <input type="hidden" name="nummer" value={o.nummer} />
-                        <label className="konto-felt">
-                          <span>{t("sporingsnummer")}</span>
-                          <input name="sporingsnummer" maxLength={60} autoComplete="off" />
-                          <small>{t("sporingHjelp")}</small>
-                        </label>
                       </Skjema>
                     </div>
                   )}

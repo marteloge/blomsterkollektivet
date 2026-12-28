@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hent selv: slik ser det ut</title>
+<style>
+  @font-face { font-family: "Gloock"; src: url("../runde19/fonter/gloock.woff2") format("woff2"); }
+  @font-face { font-family: "Manrope"; src: url("../runde19/fonter/manrope.woff2") format("woff2"); font-weight: 200 800; }
+  body { margin: 0; padding: 48px 6vw 96px; background: #FFEDE0; color: #000; font: 17px/1.55 "Manrope", system-ui, sans-serif; }
+  h1, h2 { font-family: "Gloock", serif; font-weight: 400; color: #5E1A2B; line-height: 1.1; margin: 0 0 12px; }
+  h1 { font-size: 52px; max-width: 18ch; }
+  h2 { font-size: 30px; margin-top: 72px; }
+  p { max-width: 62ch; margin: 0 0 12px; }
+  .rad { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; margin-top: 20px; }
+  figure { margin: 0; background: #fff; border-radius: 20px; padding: 14px; }
+  figure img { display: block; max-width: 100%; border-radius: 10px; }
+  figcaption { font-size: 14px; padding: 10px 4px 2px; max-width: 46ch; }
+  .smal img { width: 320px; } .bred img { width: 620px; }
+  ul { max-width: 62ch; padding-left: 20px; }
+</style>
+</head>
+<body>
+<h1>Hent selv: slik ser det ut</h1>
+<p>Bygget lokalt 29. desember, ikke lagt ut. Bildene er fra den lokale butikken med testdata: droppet Scoop, med Blomster i Byen som hovedbonde og «Blomster i byen 2» som medbonde. Kunden og adressene er funnet på.</p>
+
+<h2>1. Bonden slår på hentestedet</h2>
+<p>Hver bonde i droppet har en side «Hent selv» og slår på sitt eget sted. Adressen hentes fra profilen. Merknaden er valgfri.</p>
+<div class="rad">
+  <figure class="smal"><img src="bonde-bryter.png" alt="Bondens side Hent selv"><figcaption>Bondens side på mobil, etter lagring.</figcaption></figure>
+  <figure class="bred"><img src="droppside.png" alt="Linjen på droppsiden"><figcaption>Droppsiden viser bare navn og poststed.</figcaption></figure>
+</div>
+
+<h2>2. Kunden velger i kassen</h2>
+<p>Valget står i trinn 1. Ved henting forsvinner adressefeltene, frakten blir 0 kr, og summen følger valget. Runde 19 gjør dette trinnet kortere. Dette er dagens utseende med valget lagt inn.</p>
+<div class="rad">
+  <figure class="smal"><img src="kasse-mobil.png" alt="Kassen på mobil med Hent selv valgt"><figcaption>Mobil, 390 px. «Hent selv» er valgt, og stedene kommer fram.</figcaption></figure>
+  <figure class="bred"><img src="kasse-stor.png" alt="Kassen på stor skjerm"><figcaption>Stor skjerm, med sted valgt.</figcaption></figure>
+</div>
+
+<h2>3. Betalingen og kvitteringen</h2>
+<div class="rad">
+  <figure class="bred"><img src="betaling.png" alt="Betalingstrinnet ved henting"><figcaption>Betalingen sier hvor det hentes, og at det ikke er frakt. Ingressen øverst er rettet etter at bildet ble tatt. Den sier nå «og henter selv», som på mobilbildet over.</figcaption></figure>
+  <figure class="bred"><img src="kvittering.png" alt="Kvitteringen ved henting"><figcaption>Kvitteringen etter en testbetaling.</figcaption></figure>
+</div>
+
+<h2>4. Bonden pakker og merker klar</h2>
+<p>Hovedbonden pakker alt. «Klar til henting» kan settes av hovedbonden og av bonden på hentestedet, men først når det er pakket. Da får kunden e-posten «Pluggene dine kan hentes». Bonden på hentestedet ser bare navn, telefon og innhold for det som hentes hos henne.</p>
+<div class="rad">
+  <figure class="bred"><img src="bonde-ordreliste.png" alt="Hovedbondens ordreliste"><figcaption>Hovedbondens liste, med «Hentes hos».</figcaption></figure>
+  <figure class="bred"><img src="medbonde-henteliste.png" alt="Medbondens henteliste"><figcaption>Medbondens side: stedet hennes og det som skal hentes der.</figcaption></figure>
+</div>
+
+<h2>5. Hvis stedet blir borte</h2>
+<p>Et sted kan ikke slås av eller flyttes når noen har bestilt dit. Blir det borte mens kunden står i kassen, tømmes valget, og kunden får beskjed.</p>
+<div class="rad">
+  <figure class="smal"><img src="sted-borte.png" alt="Kassen når hentestedet er borte"><figcaption>Kassen etter at stedet ble slått av.</figcaption></figure>
+</div>
+
+<h2>Ikke prøvd</h2>
+<ul>
+  <li>På en ekte telefon.</li>
+  <li>Svensk, dansk og engelsk i nettleser.</li>
+  <li>Ekte e-post. Lokalt skrives den bare til loggen.</li>
+  <li>Utbetalingen etter «Klar til henting».</li>
+  <li>Et tillegg til en henteordre hele veien.</li>
+</ul>
+</body>
+</html>

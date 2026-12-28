@@ -33,5 +33,6 @@ Samme ord overalt. Norsk er fasit. Svensk, dansk og engelsk er oversatt av KI og
 | sluttsalg | slutförsäljning | slutsalg | final sale | Mellom bestillingsfristen og «Lukker for pakking». Det som er igjen selges, og bestillingen er bindende |
 | rabattkode | rabattkod | rabatkode | discount code | Bondens kode i sluttsalget. Kommer i tillegg til mengderabatten |
 | mengderabatt | mängdrabatt | mængderabat | volume discount | Rabattrinnene: prosent fra et antall plugger |
+| hent selv, hentested, klar til henting | hämta själv, upphämtningsställe, redo att hämtas | hent selv, afhentningssted, klar til afhentning | pick up yourself, pickup point, ready for pickup | Kunden henter i stedet for å få det sendt (/admin/dropp/<dropp>/henting) |
 
 Tone: kort og vennlig, som på norsk. Du-form på svensk og dansk. Ikke oversett navn på bønder, sorter (`'Black Knight'`), latinske navn eller stedsnavn.

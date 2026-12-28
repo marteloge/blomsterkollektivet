@@ -8,7 +8,9 @@
     "betalt": "Betald",
     "pakket": "Packad",
     "sendt": "Skickad",
-    "refundert": "Återbetald"
+    "refundert": "Återbetald",
+    "klar": "Redo att hämtas",
+    "hentet": "Hämtad"
   },
   "bonde": {
     "tilbake": "Alla drops",
@@ -60,6 +62,7 @@
     "nummer": "Nr {nummer}",
     "bestilt": "Beställd {dato}",
     "sendes": "Skickas: {sendes}",
+    "hentes": "Hämtas hos {navn} i {poststed}",
     "sendt": "Skickad {dato}",
     "sporing": "Spårningsnummer: {nummer}",
     "se": "Se beställningen",

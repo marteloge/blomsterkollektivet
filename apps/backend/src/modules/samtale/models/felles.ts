@@ -22,11 +22,13 @@ export const LUKKERE = ["bonde", "kunde", "admin"] as const
 export type Lukker = (typeof LUKKERE)[number]
 
 // Nøklene på systemlinjene. Butikken oversetter dem (navnerommet samtale).
-// ordre.pakket { nummer }, ordre.sendt { nummer, sporingsnummer? }, foresporsel.godtatt, foresporsel.avslatt,
+// ordre.pakket { nummer }, ordre.sendt { nummer, sporingsnummer? }, ordre.klar { nummer } (klar til henting),
+// foresporsel.godtatt, foresporsel.avslatt,
 // samtale.lukket { av: bonde | admin }, samtale.apnet { av: bonde }.
 export const SYSTEMNOKLER = [
   "ordre.pakket",
   "ordre.sendt",
+  "ordre.klar",
   "foresporsel.godtatt",
   "foresporsel.avslatt",
   "samtale.lukket",

@@ -1,6 +1,6 @@
 {
   "felles": {
-    "gjelderFra": "Gäller från 23 december 2026",
+    "gjelderFra": "Gäller från 29 december 2026",
     "innhold": "Innehåll",
     "lesOgsa": "Läs också",
     "oversatt": "Det här är en översättning. Om den skiljer sig från den norska texten gäller den norska."
@@ -75,6 +75,15 @@
           "Risken för paketet går över till dig när du har fått det.",
           "Pluggarna är levande växter. Packa upp dem så fort du får dem, och plantera eller sköt dem så som dropen och odlaren beskriver.",
           "Kommer paketet för sent, eller kommer växterna fram skadade, säg till inom rimlig tid, gärna med en bild. Skriv till odlaren med «Kontakta» på hennes sida, eller till <epost>hei@blomsterkollektivet.no</epost>."
+        ]
+      },
+      {
+        "id": "henting",
+        "tittel": "Hämta själv",
+        "innhold": [
+          "Har dropen upphämtningsställen kan du välja att hämta själv i stället för att få paketet skickat. Då betalar du ingen frakt. Upphämtningsstället finns hos odlaren du köper av eller hos en annan odlare i dropen, och står i kassan och på kvittot.",
+          "Du får e-post när pluggarna kan hämtas. Hämta dem måndag till fredag efter att du har fått det e-postmeddelandet.",
+          "Pluggarna kan inte vattnas efter att de har packats. Hämtar du senare sker det på egen risk. Varken odlaren eller Blomsterkollektivet tar ansvar för växter som inte hämtas i tid."
         ]
       },
       {
@@ -157,7 +166,7 @@
       "beskrivelse": "Vilka uppgifter Blomsterkollektivet har om dig, varför, vem som får dem, hur länge vi har dem, och kakorna i butiken."
     },
     "tittel": "Integritetspolicy",
-    "gjelderFra": "Gäller från 28 december 2026",
+    "gjelderFra": "Gäller från 29 december 2026",
     "inn": "Här står vilka uppgifter vi har om dig, varför, vem som får dem och hur länge vi har dem.",
     "deler": [
       {
@@ -206,7 +215,7 @@
               ["Vad", "Namn, leveransadress, e-post och telefon om du anger det, vad du köpte, summan, ditt meddelande till odlaren, korttypen och de fyra sista siffrorna i kortnumret, och när du sa ja till villkoren."],
               ["Varför", "För att leverera, skicka kvittot och säga till när paketet har skickats eller tiden ändras."],
               ["Rättslig grund", "Avtalet med dig (artikel 6.1 b), och skyldigheten att bevara räkenskaperna (artikel 6.1 c)."],
-              ["Vem får det", "Odlaren får namn, adress, telefon, vad du köpte och ditt meddelande, men inte din e-postadress. Har odlaren gett ett eget verktyg rätt att läsa beställningarna, får verktyget samma sak. Varje gång beställningarna läses loggas det. Stripe får det som behövs för betalningen, se nedan."],
+              ["Vem får det", "Odlaren får namn, adress, telefon, vad du köpte och ditt meddelande, men inte din e-postadress. Hämtar du själv får odlaren på upphämtningsstället ditt namn och telefonnummer och det som finns i paketet, även när hon inte är den du köper av. Har odlaren gett ett eget verktyg rätt att läsa beställningarna, får verktyget samma sak. Varje gång beställningarna läses loggas det. Stripe får det som behövs för betalningen, se nedan."],
               ["Hur länge", "Odlaren ser beställningen i 13 månader. Ordern raderas inte automatiskt, eftersom räkenskapsuppgifter ska sparas så länge bokföringsreglerna kräver."]
             ]
           }
@@ -525,6 +534,7 @@
           {
             "punkter": [
               "varan, packningen och leveransen, vid den tid som står i dropen;",
+              "när du har slagit på «Kunder kan hämta hos mig»: att ta emot det som ska hämtas hos dig, låta kunderna hämta det måndag till fredag efter att du har markerat det som redo, och använda deras namn och telefonnummer bara till upphämtningen;",
               "reklamationer, återbetalningar och kundens rättigheter enligt konsumentköplagen;",
               "priserna och frakten du sätter, kvitton och moms för din försäljning;",
               "att du har rätt till bilderna och texterna du lägger ut;",

@@ -18,6 +18,9 @@ export type Bondeordre = {
   melding: string | null
   sporingsnummer: string | null
   sendt_at: string | null
+  // Hentestedet når kunden henter selv. Adressen over er da stedets, og «sendt» betyr klar til henting.
+  henting: { id: string; navn: string; adresse: string; postnummer: string; poststed: string; merknad: string | null } | null
+  hentet_at: string | null
   // Det kunden har lagt til på bestillingen senere. Linjene og summen over har det med, og alt går i én pakke.
   tillegg: { id: string; nummer: number; dato: string; plugger: number; sum: number }[]
 }
@@ -44,4 +47,7 @@ export type Kundeordre = {
   medbonder: string[]
   sporingsnummer: string | null
   sendt_at: string | null
+  // Hentes den, er «sendt» klar til henting.
+  henting: { navn: string; poststed: string } | null
+  hentet_at: string | null
 }

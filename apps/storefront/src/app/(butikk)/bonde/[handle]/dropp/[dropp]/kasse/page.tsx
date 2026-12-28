@@ -16,7 +16,7 @@ import "styles/kasse.css"
 
 type Props = {
   params: Promise<{ handle: string; dropp: string }>
-  searchParams: Promise<{ endre?: string; betaling?: string }>
+  searchParams: Promise<{ endre?: string; betaling?: string; levering?: string }>
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -49,9 +49,11 @@ function Fraktlinje({ navn, under, belop }: { navn: string; under: string; belop
 // Er brettet et tillegg til en bestilling kunden alt har i droppet, er adressen bestillingens, og det er ingen ny
 // frakt (apps/backend/src/lib/tillegg.ts). Den innloggede kunden med en åpen bestilling sendes innom
 // /bestilling/<id>/legg-til, som gjør brettet til et tillegg og kommer tilbake hit.
+// Hent selv (docs/kasse.md): har droppet hentesteder, velger kunden i trinn 1 mellom sending og henting.
+// ?levering=henting er valget før det er lagret, så brettet viser frakten for det. Uten hentesteder er kassen som før.
 export default async function Side({ params, searchParams }: Props) {
   const { handle: bondeHandle, dropp: handle } = await params
-  const { endre, betaling: retur } = await searchParams
+  const { endre, betaling: retur, levering } = await searchParams
   const [dropp, kasse] = await Promise.all([hentDropp(handle), hentKasse(handle)])
   if (!dropp?.bonde) {
     notFound()
@@ -77,6 +79,13 @@ export default async function Side({ params, searchParams }: Props) {
   const tillegg = kasse.tillegg
   const skjema = !tillegg && (!kasse.klar || endre !== undefined)
   const a = kasse.kunde.adresse
+  // Stedet som er lagret på brettet (eller på bestillingen et tillegg hører til).
+  const sted = tillegg?.henting ?? kasse.hentesteder.find((h) => h.id === kasse.henting) ?? null
+  // Det kunden har valgt i skjemaet og ikke lagret ennå, eller det som er lagret.
+  // «sending» i adressen betyr at hun har valgt bort et lagret hentested.
+  const henterNa = skjema
+    ? kasse.hentesteder.length > 0 && (levering === "henting" || (levering !== "sending" && !!kasse.henting))
+    : !!sted
   const dato = (tid: string, ukedag = false) =>
     format.dateTime(new Date(tid), {
       ...(ukedag ? { weekday: "long" as const } : {}),
@@ -105,9 +114,10 @@ export default async function Side({ params, searchParams }: Props) {
           <p className="kasse-ingress">
             {tillegg
               ? t.rich("tillegg.ingress", { merke, nummer: tillegg.nummer, sendes: kasse.dropp.sendes, b: (del) => <b>{del}</b> })
-              : frist
-                ? t.rich("ingressFrist", { merke, sendes: kasse.dropp.sendes, frist, b: (del) => <b>{del}</b> })
-                : t.rich("ingress", { merke, sendes: kasse.dropp.sendes, b: (del) => <b>{del}</b> })}
+              : t.rich(
+                  henterNa ? (frist ? "ingressHentingFrist" : "ingressHenting") : frist ? "ingressFrist" : "ingress",
+                  { merke, sendes: kasse.dropp.sendes, frist: frist ?? "", b: (del) => <b>{del}</b> }
+                )}
           </p>
           {sluttsalg && kasse.dropp.kan_bestilles && (
             <div className="kasse-sluttsalg" role="note">
@@ -135,11 +145,17 @@ export default async function Side({ params, searchParams }: Props) {
                 <span className="kasse-nr">1</span>
                 <h2 id="trinn1">{t("levering.tittel")}</h2>
               </div>
-              <p className="kasse-under">{t("levering.under")}</p>
+              <p className="kasse-under">{henterNa ? t("henting.under") : t("levering.under")}</p>
               <Leveringsskjema
                 dropp={handle}
                 kunde={kasse.kunde}
                 forslag={{ fornavn: kunde?.first_name ?? "", etternavn: kunde?.last_name ?? "" }}
+                frakt={kasse.dropp.frakt}
+                sendes={kasse.dropp.sendes}
+                hentesteder={kasse.hentesteder}
+                hentested={kasse.henting}
+                hentingBorte={kasse.henting_borte}
+                henting={henterNa}
               />
             </section>
           ) : (
@@ -148,27 +164,53 @@ export default async function Side({ params, searchParams }: Props) {
                 <span className="kasse-nr" aria-hidden="true">
                   ✓
                 </span>
-                <h2 id="trinn1">{t("levering.ferdigTittel")}</h2>
+                <h2 id="trinn1">{sted ? t("henting.ferdigTittel") : t("levering.ferdigTittel")}</h2>
                 {!tillegg && (
                   <Link className="lenke" href="?endre">
                     {t("levering.endre")}
                   </Link>
                 )}
               </div>
-              {tillegg && <p className="kasse-under">{t("tillegg.adresse", { nummer: tillegg.nummer })}</p>}
+              {tillegg && (
+                <p className="kasse-under">
+                  {sted
+                    ? t("tillegg.adresseHenting", { nummer: tillegg.nummer, navn: sted.navn })
+                    : t("tillegg.adresse", { nummer: tillegg.nummer })}
+                </p>
+              )}
               {a && (
                 <p className="kasse-utfylt">
                   {a.fornavn} {a.etternavn}
-                  <br />
-                  {a.adresse}, {a.postnummer} {a.poststed}
+                  {sted ? (
+                    <>
+                      <br />
+                      <b>{sted.navn}</b>, {sted.adresse}, {sted.postnummer} {sted.poststed}
+                      {sted.merknad && <span>{sted.merknad}</span>}
+                    </>
+                  ) : (
+                    <>
+                      <br />
+                      {a.adresse}, {a.postnummer} {a.poststed}
+                    </>
+                  )}
                   <span>{[kasse.kunde.epost, a.telefon].filter(Boolean).join(" · ")}</span>
                 </p>
               )}
-              <Fraktlinje
-                navn={tillegg ? t("tillegg.frakt", { nummer: tillegg.nummer }) : t("frakt.navn", { merke })}
-                under={tillegg ? t("tillegg.fraktUnder", { sendes: kasse.dropp.sendes }) : t("frakt.under", { sendes: kasse.dropp.sendes })}
-                belop={kr(kasse.dropp.frakt)}
-              />
+              {sted && !tillegg ? (
+                <Fraktlinje navn={t("henting.navn", { navn: sted.navn })} under={t("henting.fraktUnder")} belop={kr(0)} />
+              ) : (
+                <Fraktlinje
+                  navn={tillegg ? t("tillegg.frakt", { nummer: tillegg.nummer }) : t("frakt.navn", { merke })}
+                  under={
+                    tillegg
+                      ? sted
+                        ? t("tillegg.fraktUnderHenting", { navn: sted.navn })
+                        : t("tillegg.fraktUnder", { sendes: kasse.dropp.sendes })
+                      : t("frakt.under", { sendes: kasse.dropp.sendes })
+                  }
+                  belop={kr(kasse.dropp.frakt)}
+                />
+              )}
               {/* Uten konto kommer bestillingen fra det nettleseren husker, og på en delt maskin kan den være en annens. */}
               {tillegg && !kasse.kunde.innlogget && (
                 <form method="post" action={`/dropp/${handle}/ny-bestilling`} className="kasse-varsel">
@@ -204,6 +246,7 @@ export default async function Side({ params, searchParams }: Props) {
                     test={test}
                     mva={!!kasse.selger?.mva_registrert}
                     tillegg={tillegg?.nummer}
+                    henting={sted ? { navn: sted.navn } : undefined}
                     avbestilling={{ fase: kasse.dropp.fase, frist_at: kasse.dropp.frist_at }}
                   />
                 }
@@ -213,7 +256,7 @@ export default async function Side({ params, searchParams }: Props) {
 
           {kasse.selger && <Selger mobil selger={{ ...kasse.selger, sted: kasse.selger.poststed || kasse.selger.sted }} />}
         </div>
-        <Kassebrett kasse={kasse} dropp={dropp} />
+        <Kassebrett kasse={kasse} dropp={dropp} henting={henterNa} redigerer={skjema} />
       </main>
       <Bunn />
     </div>

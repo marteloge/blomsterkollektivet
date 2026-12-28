@@ -7,6 +7,7 @@ import { lesDroppForEndring } from "../../lib/droppendring"
 import { andelEtterRefusjon, fordel, type Fordelingsordre } from "../../lib/fordeling"
 import { STRIPE_BETALING, tilOre } from "../../lib/stripe"
 import { andeler as plattformandeler, lesAbonnement } from "../../lib/niva"
+import { hentestedIdForOrdre } from "../../lib/hentested"
 import { type Raordre, statusFor, tilleggTil } from "../../lib/ordre"
 import { type Del, feil, feilAv, norsk } from "../../lib/tekster"
 import type { Kilde } from "../../modules/bondeapi/models/felles"
@@ -319,7 +320,56 @@ export const lesFordelingsrapportWorkflow = createWorkflow(
 
 type Rader = { medbonder: { id: string; bonde_id: string }[]; andeler: { id: string; vare_id: string; bonde_id: string; antall: number }[] }
 
-type Plan = { dropp_id: string; for: Rader; nye: { medbonder: string[]; andeler: Omit<Rader["andeler"][number], "id">[] }; logg: { for: unknown; etter: unknown } }
+type Plan = {
+  dropp_id: string
+  for: Rader
+  nye: { medbonder: string[]; andeler: Omit<Rader["andeler"][number], "id">[] }
+  // Hentestedene til medbønder som tas ut. De slås av, så kunden ikke kan velge dem lenger.
+  hentesteder_av: string[]
+  logg: { for: unknown; etter: unknown }
+}
+
+// HENT SELV (src/lib/hentested.ts). En medbonde kan ikke tas ut mens noen skal hente hos henne: bestillinger som verken
+// er hentet eller refundert. Tas hun ut, slås stedet hennes av. Gir stedene som skal slås av, og meldingene for dem
+// som ikke kan tas ut.
+async function hentestederForUttatte(container: MedusaContainer, d: Droppet, uttatte: { id: string; merke: string }[]) {
+  if (!uttatte.length) {
+    return { av: [] as string[], mangler: [] as Del[] }
+  }
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const { data: steder } = await query.graph({
+    entity: "hentested",
+    fields: ["id", "bonde_id", "aktiv"],
+    filters: { dropp_id: d.id, bonde_id: uttatte.map((b) => b.id) },
+  })
+  if (!steder.length) {
+    return { av: [], mangler: [] }
+  }
+  const { data: lenker } = await query.graph({ entity: "dropp", fields: ["orders.id"], filters: { id: d.id } })
+  const ider = ((lenker[0]?.orders ?? []) as ({ id: string } | null)[]).flatMap((o) => (o ? [o.id] : []))
+  const { data: ordrer } = ider.length
+    ? await query.graph({
+        entity: "order",
+        fields: [
+          "id", "status", "shipping_methods.data", "payment_collections.status",
+          "fulfillments.id", "fulfillments.shipped_at", "fulfillments.canceled_at", "fulfillments.delivered_at",
+        ],
+        filters: { id: ider },
+      })
+    : { data: [] }
+  const venter = (ordrer as Raordre[]).filter(
+    (o) => statusFor(o) !== "refundert" && !(o.fulfillments ?? []).some((f) => f && !f.canceled_at && f.delivered_at)
+  )
+  const mangler: Del[] = []
+  for (const b of uttatte) {
+    const mine = new Set(steder.filter((s) => s.bonde_id === b.id).map((s) => s.id))
+    const antall = venter.filter((o) => mine.has(hentestedIdForOrdre(o) ?? "")).length
+    if (antall) {
+      mangler.push({ nokkel: "feil.fordeling.henterHos", verdier: { bonde: b.merke, antall } })
+    }
+  }
+  return { av: steder.filter((s) => s.aktiv).map((s) => s.id), mangler }
+}
 
 const planleggFordelingStep = createStep(
   "planlegg-fordeling",
@@ -350,6 +400,11 @@ const planleggFordelingStep = createStep(
         medbonder.push({ id: bonde.id, handle: bonde.handle, merke: bonde.merke })
       }
     }
+
+    const nyeIder = new Set(medbonder.map((b) => b.id))
+    const uttatte = await lesBonder(container, d.medbonder.map((m) => m.bonde_id).filter((id) => !nyeIder.has(id)))
+    const henting = await hentestederForUttatte(container, d, uttatte)
+    mangler.push(...henting.mangler)
 
     const { sorter } = await lesGrunnlag(container, d)
     const sortFor = new Map(sorter.map((s) => [s.vare_id, s]))
@@ -399,6 +454,7 @@ const planleggFordelingStep = createStep(
       dropp_id: d.id,
       for: { medbonder: d.medbonder, andeler: d.andeler.map(({ id, vare_id, bonde_id, antall }) => ({ id, vare_id, bonde_id, antall })) },
       nye: { medbonder: medbonder.map((b) => b.id), andeler },
+      hentesteder_av: henting.av,
       logg: {
         for: somLogg(d.medbonder.map((m) => m.bonde_id), d.andeler),
         etter: somLogg(medbonder.map((b) => b.id), andeler),
@@ -410,15 +466,23 @@ const planleggFordelingStep = createStep(
 // Bytter ut medbøndene og andelene i droppet. Går noe galt senere i arbeidsflyten, settes de gamle tilbake.
 const erstattFordelingStep = createStep(
   "erstatt-fordeling",
-  async (plan: Pick<Plan, "dropp_id" | "for" | "nye">, { container }) => {
+  async (plan: Pick<Plan, "dropp_id" | "for" | "nye" | "hentesteder_av">, { container }) => {
     const droppene: DroppService = container.resolve(DROPP_MODULE)
     await droppene.deleteDroppandels(plan.for.andeler.map((a) => a.id))
     await droppene.deleteMedbondes(plan.for.medbonder.map((m) => m.id))
+    if (plan.hentesteder_av.length) {
+      await droppene.updateHentesteds(plan.hentesteder_av.map((id) => ({ id, aktiv: false })))
+    }
     const medbonder = await droppene.createMedbondes(plan.nye.medbonder.map((bonde_id) => ({ dropp_id: plan.dropp_id, bonde_id })))
     const andeler = await droppene.createDroppandels(plan.nye.andeler)
     return new StepResponse(
       { medbonder: medbonder.length, andeler: andeler.length },
-      { for: plan.for, dropp_id: plan.dropp_id, nye: { medbonder: medbonder.map((m) => m.id), andeler: andeler.map((a) => a.id) } }
+      {
+        for: plan.for,
+        dropp_id: plan.dropp_id,
+        hentesteder_av: plan.hentesteder_av,
+        nye: { medbonder: medbonder.map((m) => m.id), andeler: andeler.map((a) => a.id) },
+      }
     )
   },
   async (angre, { container }) => {
@@ -430,6 +494,9 @@ const erstattFordelingStep = createStep(
     await droppene.deleteMedbondes(angre.nye.medbonder)
     await droppene.createMedbondes(angre.for.medbonder.map((m) => ({ id: m.id, dropp_id: angre.dropp_id, bonde_id: m.bonde_id })))
     await droppene.createDroppandels(angre.for.andeler)
+    if (angre.hentesteder_av.length) {
+      await droppene.updateHentesteds(angre.hentesteder_av.map((id) => ({ id, aktiv: true })))
+    }
   }
 )
 

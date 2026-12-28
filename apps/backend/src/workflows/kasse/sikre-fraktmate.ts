@@ -29,12 +29,21 @@ import { feil } from "../../lib/tekster"
 // Et tillegg til en bestilling kunden alt har i droppet, sendes i samme pakke og har ingen ny frakt
 // (src/lib/tillegg.ts). Det har sin egen fraktmåte per dropp, til 0 kr og merket data.tillegg. Kontrollen før kjøp
 // krever at et tillegg har den, og at et vanlig brett ikke har den.
+//
+// HENT SELV (src/lib/hentested.ts). Har droppet hentesteder, kan kunden hente i stedet for å få det sendt. Det er én
+// fraktmåte til per dropp, «Hent selv: <dropp>», til 0 kr og merket data.henting, i et eget leveringssett av typen
+// pickup på hovedbondens lagersted, der varene ligger og pakkes. Hvilket hentested kunden valgte, står på fraktlinjen
+// (shipping_method.data.hentested_id), og kontrollen før kjøp godtar 0 kr bare med et aktivt sted i droppet.
 
-type Inn = { dropp_id: string; tillegg?: boolean }
+type Inn = { dropp_id: string; tillegg?: boolean; henting?: boolean }
+
+// Leveringssettet for sending og for henting. Admin i Medusa kjenner bare igjen henting når typen er nøyaktig pickup.
+type Setttype = "shipping" | "pickup"
 
 type Grunnlag = {
   dropp_id: string
   tillegg: boolean
+  henting: boolean
   navn: string
   sendes: string
   frakt: number
@@ -42,7 +51,7 @@ type Grunnlag = {
   fraktprofil_id: string
 }
 
-const lesFraktgrunnlagStep = createStep("les-fraktgrunnlag", async ({ dropp_id, tillegg }: Inn, { container }) => {
+const lesFraktgrunnlagStep = createStep("les-fraktgrunnlag", async ({ dropp_id, tillegg, henting }: Inn, { container }) => {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data: droppene } = await query.graph({
     entity: "dropp",
@@ -62,9 +71,11 @@ const lesFraktgrunnlagStep = createStep("les-fraktgrunnlag", async ({ dropp_id, 
   const grunnlag: Grunnlag = {
     dropp_id: dropp.id,
     tillegg: !!tillegg,
+    // Et tillegg er alltid i pakken fra før, også når bestillingen hentes.
+    henting: !tillegg && !!henting,
     navn: dropp.navn,
     sendes: dropp.sendes,
-    frakt: tillegg ? 0 : MathBN.convert(dropp.frakt as BigNumberInput).toNumber(),
+    frakt: tillegg || henting ? 0 : MathBN.convert(dropp.frakt as BigNumberInput).toNumber(),
     lagersted_id: dropp.bonde.stock_location.id,
     fraktprofil_id: profil.id,
   }
@@ -73,11 +84,12 @@ const lesFraktgrunnlagStep = createStep("les-fraktgrunnlag", async ({ dropp_id, 
 
 type Laget = { lagersted_id: string; leverandor: boolean; sett_id: string | null }
 
-// Lagerstedet må kunne sende med den manuelle leverandøren, og ha et leveringssett med en sone for Norge.
-// Lages bare det som mangler. Feiler noe senere i arbeidsflyten, tas det som ble laget her, bort igjen.
+// Lagerstedet må kunne sende med den manuelle leverandøren, og ha et leveringssett med en sone for Norge, ett for
+// sending og ett for henting. Lages bare det som mangler. Feiler noe senere i arbeidsflyten, tas det som ble laget her,
+// bort igjen. Navnene på leveringssett og soner er unike i Medusa, så settet for henting heter henting-<lagersted>.
 const sikreFraktsoneStep = createStep(
   "sikre-fraktsone",
-  async ({ lagersted_id }: { lagersted_id: string }, { container }) => {
+  async ({ lagersted_id, type }: { lagersted_id: string; type: Setttype }, { container }) => {
     const query = container.resolve(ContainerRegistrationKeys.QUERY)
     const link = container.resolve(ContainerRegistrationKeys.LINK)
     const { data: steder } = await query.graph({
@@ -101,17 +113,18 @@ const sikreFraktsoneStep = createStep(
     }
 
     const sone = (sted.fulfillment_sets ?? [])
-      .filter((sett) => sett?.type === "shipping")
+      .filter((sett) => sett?.type === type)
       .flatMap((sett) => sett?.service_zones ?? [])
       .find((s) => (s?.geo_zones ?? []).some((g) => g?.country_code === LAND))
     if (sone) {
       return new StepResponse({ service_zone_id: sone.id }, laget)
     }
 
+    const navn = `${type === "pickup" ? "henting" : "frakt"}-${lagersted_id}`
     const sett = await container.resolve(Modules.FULFILLMENT).createFulfillmentSets({
-      name: `frakt-${lagersted_id}`,
-      type: "shipping",
-      service_zones: [{ name: `frakt-${lagersted_id}-${LAND}`, geo_zones: [{ type: "country", country_code: LAND }] }],
+      name: navn,
+      type,
+      service_zones: [{ name: `${navn}-${LAND}`, geo_zones: [{ type: "country", country_code: LAND }] }],
     })
     laget.sett_id = sett.id
     await link.create({
@@ -141,11 +154,16 @@ const sikreFraktsoneStep = createStep(
   }
 )
 
-// Droppets fraktmåte i sonen, og prisen den har nå. Fraktmåten for tillegg er en egen.
+// Droppets fraktmåte i sonen, og prisen den har nå. Fraktmåtene for tillegg og for henting er egne.
 const finnFraktmateStep = createStep(
   "finn-fraktmate",
   async (
-    { dropp_id, tillegg, service_zone_id }: { dropp_id: string; tillegg: boolean; service_zone_id: string },
+    {
+      dropp_id,
+      tillegg,
+      henting,
+      service_zone_id,
+    }: { dropp_id: string; tillegg: boolean; henting: boolean; service_zone_id: string },
     { container }
   ) => {
     const { data } = await container.resolve(ContainerRegistrationKeys.QUERY).graph({
@@ -154,7 +172,9 @@ const finnFraktmateStep = createStep(
       filters: { service_zone_id },
     })
     // prices er et felt Medusa lager gjennom lenken til prissettet (shipping_option_price_set). Typene kjenner det ikke.
-    const fraktmate = data.find((f) => f.data?.dropp_id === dropp_id && (f.data?.tillegg === true) === tillegg) as
+    const fraktmate = data.find(
+      (f) => f.data?.dropp_id === dropp_id && (f.data?.tillegg === true) === tillegg && (f.data?.henting === true) === henting
+    ) as
       | { id: string; prices?: ({ amount: unknown; currency_code: string } | null)[] }
       | undefined
     const priser = fraktmate?.prices ?? []
@@ -173,11 +193,14 @@ export const sikreFraktmateWorkflow = createWorkflow("sikre-fraktmate", (inn: In
   // Arbeidsflyten kjører alltid inne i kassen (forberedKasseWorkflow og leggTilFraktPaTilleggWorkflow). Uten
   // executeOnSubWorkflow hopper Medusa over låsen, og to kunder i samme dropp kunne laget hver sin fraktmåte.
   acquireLockStep({ key: lasenokkel, timeout: 10, ttl: 60, executeOnSubWorkflow: true })
-  const { service_zone_id } = sikreFraktsoneStep(transform({ g }, ({ g }) => ({ lagersted_id: g.lagersted_id })))
+  const { service_zone_id } = sikreFraktsoneStep(
+    transform({ g }, ({ g }) => ({ lagersted_id: g.lagersted_id, type: (g.henting ? "pickup" : "shipping") as Setttype }))
+  )
   const funnet = finnFraktmateStep(
     transform({ g, service_zone_id }, ({ g, service_zone_id }) => ({
       dropp_id: g.dropp_id,
       tillegg: g.tillegg,
+      henting: g.henting,
       service_zone_id,
     }))
   )
@@ -186,7 +209,7 @@ export const sikreFraktmateWorkflow = createWorkflow("sikre-fraktmate", (inn: In
     createShippingOptionsWorkflow.runAsStep({
       input: transform({ g, service_zone_id }, ({ g, service_zone_id }) => [
         {
-          name: g.tillegg ? `I pakken fra før: ${g.navn}` : `Frakt: ${g.navn}`,
+          name: g.tillegg ? `I pakken fra før: ${g.navn}` : g.henting ? `Hent selv: ${g.navn}` : `Frakt: ${g.navn}`,
           service_zone_id,
           shipping_profile_id: g.fraktprofil_id,
           provider_id: FRAKTLEVERANDOR,
@@ -194,8 +217,14 @@ export const sikreFraktmateWorkflow = createWorkflow("sikre-fraktmate", (inn: In
           prices: [{ currency_code: VALUTA, amount: g.frakt }],
           type: g.tillegg
             ? { label: "Tillegg", description: g.sendes, code: "tillegg" }
-            : { label: "Frakt", description: g.sendes, code: "frakt" },
-          data: g.tillegg ? { dropp_id: g.dropp_id, tillegg: true } : { dropp_id: g.dropp_id },
+            : g.henting
+              ? { label: "Hent selv", description: g.sendes, code: "henting" }
+              : { label: "Frakt", description: g.sendes, code: "frakt" },
+          data: g.tillegg
+            ? { dropp_id: g.dropp_id, tillegg: true }
+            : g.henting
+              ? { dropp_id: g.dropp_id, henting: true }
+              : { dropp_id: g.dropp_id },
           rules: [
             { attribute: "enabled_in_store", operator: "eq" as const, value: "true" },
             { attribute: "is_return", operator: "eq" as const, value: "false" },

@@ -3,12 +3,13 @@ import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MathBN, MedusaError, Modules } from "@medusajs/framework/utils"
 import { DROPP_MODULE } from "../modules/dropp"
 import { type Brettgrunnlag, kontrollerBrett, kontrollerForKjop, lesBrettgrunnlag, lesIgjen, pluggerPerSort } from "./brett"
+import { erHentestedetsAdresse, gyldigHentested, type Hentested, hentestedIdFra, lesAktiveHentesteder } from "./hentested"
 import { andeler, lesAbonnement } from "./niva"
 import { tilleggTil } from "./ordre"
 import { gyldigKode, rabattPerKode } from "./rabattkode"
 import { STRIPE_BETALING, stripe, tilOre } from "./stripe"
-import { feil } from "./tekster"
-import { type Adresse, kontrollerEnBestilling, tilAdresse } from "./tillegg"
+import { type Del, feil, feilAv } from "./tekster"
+import { type Adresse, kontrollerEnBestilling, lesKundeordreMedId, tilAdresse } from "./tillegg"
 
 // KASSEN: reglene som gjelder når et brett skal bli en ordre. Se docs/kasse.md.
 // Kontrollene kjøres to ganger: når kunden lagrer navn og adresse (src/workflows/kasse/forbered-kasse.ts), og helt til
@@ -60,25 +61,78 @@ export function kontrollerLager(g: Brettgrunnlag, igjen: Map<string, number>) {
   }
 }
 
+export type Fraktmetode = { shipping_option_id: string | null; belop: number; hentested_id?: string | null }
+export type Fraktmate = { id: string; dropp_id: string | null; tillegg: boolean; henting?: boolean }
+
+// Det kontrollen av henting trenger: adressen på brettet, de aktive hentestedene i droppet, og for et tillegg
+// hentestedet bestillingen det legges til på har (null når den sendes).
+export type Hentegrunnlag = {
+  adresse: Pick<Adresse, "address_1" | "postal_code" | "city"> | null
+  hentesteder: Hentested[]
+  bestillingens: string | null
+}
+
+const UTEN_HENTING: Hentegrunnlag = { adresse: null, hentesteder: [], bestillingens: null }
+
 // Fraktmåten på brettet må være droppets egen, til droppets pris. Ellers kunne en kunde lagt på en billigere
 // fraktmåte fra et annet dropp gjennom Medusas vanlige ruter. Et tillegg til en bestilling har droppets fraktmåte for
 // tillegg, til 0 kr. Et vanlig brett kan ikke ha den.
+//
+// Henting koster 0 kr, og godtas bare med et aktivt hentested i dette droppet, og med hentestedets adresse på
+// brettet. Da kommer pakken bare til stedet, aldri hjem til kunden. Et brett som sendes, kan ikke ha et hentested på
+// fraktlinjen, for da ville bonden på stedet sett navnet og telefonen. Et tillegg har samme hentested som
+// bestillingen, eller ingen når den sendes. Alt i data kan klienten skrive gjennom Medusas ruter, så ingenting der
+// godtas uten at det stemmer med det vi har.
 export function kontrollerFrakt(
   g: Pick<Brettgrunnlag, "dropp" | "tillegg_til">,
-  metoder: { shipping_option_id: string | null; belop: number }[],
-  fraktmater: { id: string; dropp_id: string | null; tillegg: boolean }[]
+  metoder: Fraktmetode[],
+  fraktmater: Fraktmate[],
+  henting: Hentegrunnlag = UTEN_HENTING
 ) {
   const metode = metoder[0]
   const fraktmate = metode && fraktmater.find((f) => f.id === metode.shipping_option_id)
   const tillegg = !!g.tillegg_til
+  const sted = metode?.hentested_id ?? null
   if (
     metoder.length !== 1 ||
     !fraktmate ||
     fraktmate.dropp_id !== g.dropp.id ||
     fraktmate.tillegg !== tillegg ||
-    metode.belop !== (tillegg ? 0 : g.dropp.frakt)
+    (tillegg && (!!fraktmate.henting || metode.belop !== 0 || sted !== henting.bestillingens))
   ) {
     throw feil(MedusaError.Types.NOT_ALLOWED, tillegg ? "feil.kasse.tilleggFrakt" : "feil.kasse.frakt")
+  }
+  if (tillegg) {
+    return
+  }
+  if (!fraktmate.henting) {
+    if (metode.belop !== g.dropp.frakt || sted) {
+      throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.frakt")
+    }
+    return
+  }
+  const hentested = gyldigHentested(henting.hentesteder, g.dropp.id, sted)
+  if (metode.belop !== 0 || !hentested || !erHentestedetsAdresse(henting.adresse, hentested)) {
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.henting")
+  }
+}
+
+// Navnet, adressen og telefonen på brettet må holde de samme grensene som skjemaet i kassen (leveringSkjema i
+// src/workflows/kasse/skjema.ts). Medusas egne ruter kan skrive adressen på en handlekurv, og det som står der, går
+// til bonden, til bonden på hentestedet, til Stripe og på kvitteringen.
+export function kontrollerAdresse(a: Adresse) {
+  const lengde = (t: string, maks: number) => t.length > 0 && t.length <= maks
+  const regler: [boolean, Del][] = [
+    [lengde(a.first_name, 100), { nokkel: "skjema.kasse.fornavn" }],
+    [lengde(a.last_name, 100), { nokkel: "skjema.kasse.etternavn" }],
+    [lengde(a.address_1, 200), { nokkel: "skjema.kasse.adresse" }],
+    [/^\d{4}$/.test(a.postal_code), { nokkel: "skjema.kasse.postnummer" }],
+    [lengde(a.city, 100), { nokkel: "skjema.kasse.poststed" }],
+    [!a.phone || /^\+?[0-9 ]{8,20}$/.test(a.phone), { nokkel: "skjema.kasse.telefon" }],
+  ]
+  const mangler = regler.flatMap(([ok, del]) => (ok ? [] : [del]))
+  if (mangler.length) {
+    throw feilAv(MedusaError.Types.INVALID_DATA, mangler)
   }
 }
 
@@ -88,7 +142,7 @@ type Kurv = {
   leverandorer: string[]
   // data på kortbetalingen (pp_bk-stripe_kort), når kunden betaler med kort.
   kort: Record<string, unknown> | null
-  metoder: { shipping_option_id: string | null; belop: number }[]
+  metoder: Fraktmetode[]
   epost: string | null
   // Kontoen brettet hører til. Null for et brett uten konto.
   kunde_id: string | null
@@ -102,7 +156,7 @@ async function lesKurv(container: MedusaContainer, cart_id: string): Promise<Kur
     fields: [
       "id", "completed_at", "items.id", "email", "customer_id", "customer.has_account",
       "payment_collection.payment_sessions.provider_id", "payment_collection.payment_sessions.data",
-      "shipping_methods.shipping_option_id", "shipping_methods.amount",
+      "shipping_methods.shipping_option_id", "shipping_methods.amount", "shipping_methods.data",
       "shipping_address.first_name", "shipping_address.last_name", "shipping_address.address_1",
       "shipping_address.postal_code", "shipping_address.city", "shipping_address.phone",
     ],
@@ -121,7 +175,7 @@ async function lesKurv(container: MedusaContainer, cart_id: string): Promise<Kur
         | Record<string, unknown>
         | undefined) ?? null,
     metoder: (kurv.shipping_methods ?? []).flatMap((m) =>
-      m ? [{ shipping_option_id: m.shipping_option_id ?? null, belop: tall(m.amount) }] : []
+      m ? [{ shipping_option_id: m.shipping_option_id ?? null, belop: tall(m.amount), hentested_id: hentestedIdFra(m.data) }] : []
     ),
     epost: kurv.email ?? null,
     kunde_id: kurv.customer?.has_account ? (kurv.customer_id ?? null) : null,
@@ -129,7 +183,7 @@ async function lesKurv(container: MedusaContainer, cart_id: string): Promise<Kur
   }
 }
 
-async function lesFraktmater(container: MedusaContainer, ider: string[]) {
+async function lesFraktmater(container: MedusaContainer, ider: string[]): Promise<Fraktmate[]> {
   if (!ider.length) {
     return []
   }
@@ -142,6 +196,7 @@ async function lesFraktmater(container: MedusaContainer, ider: string[]) {
     id: f.id,
     dropp_id: (f.data?.dropp_id as string | undefined) ?? null,
     tillegg: f.data?.tillegg === true,
+    henting: f.data?.henting === true,
   }))
 }
 
@@ -188,10 +243,18 @@ export async function kontrollerKasse(container: MedusaContainer, cart_id: strin
     return kontrollerForKjop(container, cart_id)
   }
   await kontrollerBrettForKasse(container, g)
+  kontrollerAdresse(kurv.adresse)
   // Én bestilling per kunde per dropp: et vanlig brett når hun ikke har en åpen bestilling, ellers et tillegg til den.
   await kontrollerEnBestilling(container, g, kurv)
   const ider = kurv.metoder.flatMap((m) => (m.shipping_option_id ? [m.shipping_option_id] : []))
-  kontrollerFrakt(g, kurv.metoder, await lesFraktmater(container, ider))
+  // Tillegget er kontrollert mot bestillingen over (samme dropp, e-post og adresse), så hentestedet på den er det
+  // tillegget skal ha.
+  const bestilling = g.tillegg_til ? await lesKundeordreMedId(container, g.tillegg_til) : null
+  kontrollerFrakt(g, kurv.metoder, await lesFraktmater(container, ider), {
+    adresse: kurv.adresse,
+    hentesteder: await lesAktiveHentesteder(container, g.dropp.id),
+    bestillingens: bestilling?.hentested_id ?? null,
+  })
   if (betaling && kurv.kort) {
     await kontrollerKortokten(container, cart_id, kurv.kort)
   }
@@ -575,4 +638,4 @@ export async function knyttOrdreTilDropp(container: MedusaContainer, order_id: s
 // Versjonen av vilkårene kunden sier ja til i kassen: datoen kjøpsvilkårene på /vilkar gjelder fra. Lagres på ordren
 // sammen med tidspunktet. Byttes når kjøpsvilkårene (apps/storefront/src/i18n/meldinger/*/juss.json, «vilkar») eller
 // punktene i kassen (kasse.json, «vilkar») endres, og datoen på sidene byttes samtidig (juss.json, «felles.gjelderFra»).
-export const VILKARSVERSJON = "2026-12-23"
+export const VILKARSVERSJON = "2026-12-29"

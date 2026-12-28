@@ -310,6 +310,17 @@ export default function Droppside(props: Props) {
               <dt>{t("side.frakt")}</dt>
               <dd>{kr(tillegg ? 0 : dropp.frakt)}</dd>
               <dd className="mer">{tillegg ? t("tillegg.ingenNyFrakt") : t("side.perBestilling")}</dd>
+              {/* Hent selv: kunden velger i kassen, og henter uten frakt. */}
+              {dropp.hentesteder.length > 0 && (
+                <dd className="mer">
+                  {t("side.hentes", {
+                    steder: format.list(
+                      dropp.hentesteder.map((h) => t("side.hentesSted", { navn: h.navn, poststed: h.poststed })),
+                      { type: "disjunction" }
+                    ),
+                  })}
+                </dd>
+              )}
             </div>
           </dl>
           {/* SLUTTSALGET: det som er igjen selges, og bestillingen er bindende. Med koden fra lenken står det om den er

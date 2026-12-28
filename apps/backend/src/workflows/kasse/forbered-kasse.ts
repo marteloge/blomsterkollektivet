@@ -9,6 +9,7 @@ import {
 import { lesBrettgrunnlag } from "../../lib/brett"
 import { LAND } from "../../lib/butikk"
 import { sendTilleggslenke } from "../../lib/epost/ordre"
+import { gyldigHentested, lesAktiveHentesteder } from "../../lib/hentested"
 import { kontrollerBrettForKasse } from "../../lib/kasse"
 import { DROPPVARSEL_VERSJON } from "../../lib/kjopervarsel"
 import { feil, sprakFra } from "../../lib/tekster"
@@ -25,6 +26,10 @@ import { sikreFraktmateWorkflow } from "./sikre-fraktmate"
 // En kunde har én bestilling per dropp. Har e-posten eller kontoen alt en åpen bestilling her, stopper kassen, og
 // kunden får lenken til å legge til på den i stedet, uten ny frakt (src/lib/tillegg.ts). Et brett som alt er et
 // tillegg, har adressen fra bestillingen og går ikke gjennom dette trinnet.
+//
+// Hent selv (src/lib/hentested.ts): velger kunden et hentested, er adressen på brettet hentestedets, med kundens navn
+// og telefon, og fraktmåten er droppets hentemåte til 0 kr med hentested_id på fraktlinjen. Uten hentesteder i droppet
+// er alt som før.
 
 type Inn = Levering & { cart_id: string; kunde_id?: string; locale?: string | null }
 
@@ -68,22 +73,35 @@ const kontrollerKasseinnStep = createStep("kontroller-kasseinn", async (inn: Inn
     }
     throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.harBestilling")
   }
+  const henting = levering.levering === "henting"
+  const hentested = henting
+    ? gyldigHentested(await lesAktiveHentesteder(container, g.dropp.id), g.dropp.id, levering.hentested_id)
+    : null
+  if (henting && !hentested) {
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.kasse.ukjentHentested")
+  }
+  // Skjemaet krever adressen når pakken sendes (leveringSkjema).
+  const sted = hentested
+    ? { address_1: hentested.adresse, postal_code: hentested.postnummer, city: hentested.poststed }
+    : { address_1: levering.adresse!, postal_code: levering.postnummer!, city: levering.poststed! }
   const adresse = {
     first_name: levering.fornavn,
     last_name: levering.etternavn,
-    address_1: levering.adresse,
-    postal_code: levering.postnummer,
-    city: levering.poststed,
+    ...sted,
     country_code: LAND,
     phone: levering.telefon ?? undefined,
   }
   return new StepResponse({
     dropp_id: g.dropp.id,
+    hentested_id: hentested?.id ?? null,
     endring: {
       id: kurv.id,
       ...(innlogget ? {} : { email: levering.epost }),
       shipping_address: adresse,
-      billing_address: adresse,
+      // Ved henting er gaten hentestedets, og den er ikke kundens. Da har betalingsadressen bare navn, telefon og land.
+      billing_address: hentested
+        ? { first_name: adresse.first_name, last_name: adresse.last_name, phone: adresse.phone, country_code: LAND }
+        : adresse,
       // Språket kvitteringen skal skrives på (src/lib/tekster).
       metadata: {
         ...(kurv.metadata ?? {}),
@@ -105,18 +123,18 @@ const kontrollerKasseinnStep = createStep("kontroller-kasseinn", async (inn: Inn
 // blir en ordre.
 export const forberedKasseWorkflow = createWorkflow("forbered-kasse", (inn: Inn) => {
   acquireLockStep({ key: inn.cart_id, timeout: 30, ttl: 120, executeOnSubWorkflow: true })
-  const { dropp_id, endring } = kontrollerKasseinnStep(inn)
+  const { dropp_id, hentested_id, endring } = kontrollerKasseinnStep(inn)
   const { shipping_option_id } = sikreFraktmateWorkflow.runAsStep({
-    input: transform({ dropp_id }, ({ dropp_id }) => ({ dropp_id })),
+    input: transform({ dropp_id, hentested_id }, ({ dropp_id, hentested_id }) => ({ dropp_id, henting: !!hentested_id })),
   })
   updateCartWorkflow.runAsStep({ input: endring })
   // tillegg_til er tatt bort over. Var brettet et tillegg, teller ikke bestillingens plugger lenger i rabattrinnet,
   // og en rabattkode bare for kjøpere gjelder ikke. Kampanjene regnes på nytt.
   rettRabattPaBrettWorkflow.runAsStep({ input: transform({ inn }, ({ inn }) => ({ cart_id: inn.cart_id })) })
   addShippingMethodToCartWorkflow.runAsStep({
-    input: transform({ inn, shipping_option_id }, ({ inn, shipping_option_id }) => ({
+    input: transform({ inn, shipping_option_id, hentested_id }, ({ inn, shipping_option_id, hentested_id }) => ({
       cart_id: inn.cart_id,
-      options: [{ id: shipping_option_id }],
+      options: [{ id: shipping_option_id, ...(hentested_id ? { data: { hentested_id } } : {}) }],
     })),
   })
   releaseLockStep({ key: inn.cart_id, executeOnSubWorkflow: true })

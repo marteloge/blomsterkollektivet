@@ -55,7 +55,8 @@
     "ordre": {
       "pakket": "The order has been packed.",
       "sendt": "The parcel has been sent, tracking number {sporingsnummer}.",
-      "sendtUtenSporing": "The parcel has been sent."
+      "sendtUtenSporing": "The parcel has been sent.",
+      "klar": "The plugs are ready for pickup."
     },
     "foresporsel": {
       "godtatt": "The request has been accepted.",

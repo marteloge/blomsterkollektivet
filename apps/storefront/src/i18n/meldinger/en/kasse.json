@@ -1,4 +1,20 @@
 {
+  "henting": {
+    "hvordan": "How do you want your plugs?",
+    "sendt": "Have them shipped",
+    "sendtUnder": "By post. Ships: {sendes}.",
+    "selv": "Pick up yourself",
+    "selvUnderEtt": "At {navn} in {poststed}.",
+    "selvUnder": "Choose between {antall} pickup points.",
+    "hvor": "Where do you want to pick up?",
+    "regel": "You get an e-mail when the plugs are ready for pickup. Pick them up Monday to Friday after that. The plugs can't be watered once they are packed, so if you pick up later, it is at your own risk. Neither the grower nor Blomsterkollektivet is responsible for plants that aren't picked up in time.",
+    "telefonHjelp": "Optional. The grower at the pickup point can use it about the pickup.",
+    "under": "The grower uses your name and phone number when you pick up. The receipt and the pickup notice go to your e-mail.",
+    "ferdigTittel": "Pick up at",
+    "navn": "Pick up at {navn}",
+    "fraktUnder": "No shipping. You get an e-mail when it is ready.",
+    "borte": "The pickup point you chose no longer exists. Choose another one, or enter the address the plugs should ship to."
+  },
   "tillegg": {
     "tittel": "Add to your order",
     "ingress": "You're adding to order no. {nummer} from <b>{merke}</b>. Everything ships in the same parcel: {sendes}.",
@@ -16,6 +32,10 @@
     "leggTilTekst": "Want more plugs? You can add to your order until the drop closes, with no extra shipping.",
     "ikkeDeg": "Not you?",
     "nyBestilling": "Empty the tray and start a new order",
+    "adresseHenting": "The addition is picked up together with order no. {nummer}, at {navn}.",
+    "fraktUnderHenting": "No shipping. Picked up together with the order at {navn}.",
+    "vilkarHenting": "Prices include VAT. There is no shipping: the addition is picked up together with order no. {nummer}.",
+    "vilkarHentingUtenMva": "There is no shipping: the addition is picked up together with order no. {nummer}.",
     "stengt": "The order you were adding to can no longer be added to. This will be a new order, with shipping. Check the address and continue."
   },
   "varsel": {
@@ -32,6 +52,8 @@
   "tittel": "Order",
   "ingress": "You're ordering from <b>{merke}</b>. Everything on your tray ships together: {sendes}.",
   "ingressFrist": "You're ordering from <b>{merke}</b>. Everything on your tray ships together: {sendes}. You can cancel for free until {frist}.",
+  "ingressHenting": "You're ordering from <b>{merke}</b> and picking up yourself. You get an e-mail when the plugs are ready: {sendes}.",
+  "ingressHentingFrist": "You're ordering from <b>{merke}</b> and picking up yourself. You get an e-mail when the plugs are ready: {sendes}. You can cancel for free until {frist}.",
   "sluttsalg": {
     "merke": "Last call",
     "tittel": "This is what's left in {dropp}.",
@@ -88,6 +110,7 @@
     "sikker": "The card number goes straight to Stripe. Neither Blomsterkollektivet nor the grower sees it.",
     "hvem": "You pay <b>{merke}</b>, who is the seller. The payment goes through Stripe, and your statement shows the grower's name.",
     "naar": "Your card is charged now. The plugs ship: {sendes}.",
+    "naarHenting": "Your card is charged now. The plugs are ready for pickup: {sendes}.",
     "betaler": "Paying …",
     "venterBank": "Waiting for your bank …",
     "ikkeLukk": "Don't close the page. It takes a few seconds.",
@@ -127,7 +150,11 @@
     "frist": "You can cancel for free until {frist} and get all your money back. After the deadline the order is final. There is no right of withdrawal for live plants.",
     "utenFrist": "You can cancel for free until the grower closes the drop for orders. There is no right of withdrawal for live plants.",
     "sluttsalg": "This is the final sale after the order deadline. The order is final and can't be cancelled. There is no right of withdrawal for live plants.",
-    "lenker": "Read the <vilkar>terms of purchase</vilkar> and the <personvern>privacy notice</personvern>."
+    "lenker": "Read the <vilkar>terms of purchase</vilkar> and the <personvern>privacy notice</personvern>.",
+    "henting": "You pick up yourself at {navn}. Ready for pickup: {sendes}. You get an e-mail when the plugs are ready.",
+    "hentingRisiko": "Pick up the plugs Monday to Friday after the e-mail. They can't be watered once they are packed. If you pick up later, it is at your own risk, and neither the grower nor Blomsterkollektivet is responsible for plants that aren't picked up in time.",
+    "prisHenting": "Prices include VAT. There is no shipping when you pick up yourself.",
+    "prisHentingUtenMva": "There is no shipping when you pick up yourself."
   },
   "brett": {
     "tittel": "Your tray",
@@ -139,7 +166,8 @@
     "sum": "Total",
     "mva": "Of which VAT {belop}",
     "rabatt": "Discount",
-    "pakke": "{antall, plural, one {# pack} other {# packs}} · {plugger, plural, one {# plug} other {# plugs}}"
+    "pakke": "{antall, plural, one {# pack} other {# packs}} · {plugger, plural, one {# plug} other {# plugs}}",
+    "henting": "Pickup"
   },
   "selger": {
     "tittel": "Seller",
@@ -175,7 +203,10 @@
     "sporsmalTekst": "Write to {merke} at {epost} and give the number {nummer}.",
     "sporsmalUtenEpost": "Contact {merke} through the farm's page and give the number {nummer}.",
     "sendesTil": "Ships to",
-    "seAlt": "See everything from {merke}"
+    "seAlt": "See everything from {merke}",
+    "hentesTekst": "The plugs are packed, and you get an e-mail when they are ready for pickup at {navn}.",
+    "hentesHos": "Pick up at {navn}",
+    "henter": "Picking up: {navn}"
   },
   "feil": {
     "ingenBrett": "Couldn't find your tray. Go back to the drop and add the plugs again.",

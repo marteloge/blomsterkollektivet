@@ -49,13 +49,14 @@ export default function Betaling(props: {
         total={kasse.sum.total}
         merke={merke}
         sendes={kasse.dropp.sendes}
+        henting={!!(kasse.henting || kasse.tillegg?.henting)}
         sprak={props.sprak}
-        kunde={{
-          navn: `${a.fornavn} ${a.etternavn}`.trim(),
-          adresse: a.adresse,
-          postnummer: a.postnummer,
-          poststed: a.poststed,
-        }}
+        kunde={
+          // Ved henting er adressen på brettet hentestedets. Den sendes ikke til Stripe som kundens kortadresse.
+          kasse.henting || kasse.tillegg?.henting
+            ? { navn: `${a.fornavn} ${a.etternavn}`.trim(), adresse: null, postnummer: null, poststed: null }
+            : { navn: `${a.fornavn} ${a.etternavn}`.trim(), adresse: a.adresse, postnummer: a.postnummer, poststed: a.poststed }
+        }
         kanBestilles={kasse.dropp.kan_bestilles}
         under={props.under}
         vilkar={props.vilkar}

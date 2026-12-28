@@ -96,7 +96,7 @@ export default function Kvittering(props: {
         </li>
         <li>
           <b>{stor(k.dropp.sendes)}</b>
-          {t("kvittering.sendesTekst")}
+          {k.henting ? t("kvittering.hentesTekst", { navn: k.henting.navn }) : t("kvittering.sendesTekst")}
         </li>
         <li>
           <b>{t("kvittering.sporsmalTittel")}</b>
@@ -149,7 +149,7 @@ export default function Kvittering(props: {
                 </div>
               ))}
               <div>
-                <dt>{t("brett.frakt")}</dt>
+                <dt>{k.henting ? t("brett.henting") : t("brett.frakt")}</dt>
                 <dd>{kr(k.sum.frakt)}</dd>
               </div>
             </dl>
@@ -180,7 +180,26 @@ export default function Kvittering(props: {
               </div>
             )}
           </section>
-          {k.adresse && (
+          {/* Hent selv: stedet, merknaden og når det må hentes. Adressen på bestillingen er stedets. */}
+          {k.henting && (
+            <section className="kasse-kort" aria-labelledby="hentesHos">
+              <h2 id="hentesHos">{t("kvittering.hentesHos", { navn: k.henting.navn })}</h2>
+              <address>
+                {k.henting.adresse}
+                <br />
+                {k.henting.postnummer} {k.henting.poststed}
+              </address>
+              {k.henting.merknad && <p className="kasse-smaa">{k.henting.merknad}</p>}
+              <p className="kasse-henteregel">{t("henting.regel")}</p>
+              {k.adresse && (
+                <p className="kasse-smaa">
+                  {t("kvittering.henter", { navn: `${k.adresse.fornavn} ${k.adresse.etternavn}`.trim() })}
+                  {k.adresse.telefon && `, ${k.adresse.telefon}`}
+                </p>
+              )}
+            </section>
+          )}
+          {k.adresse && !k.henting && (
             <section className="kasse-kort" aria-labelledby="sendesTil">
               <h2 id="sendesTil">{t("kvittering.sendesTil")}</h2>
               <address>
@@ -210,6 +229,7 @@ export default function Kvittering(props: {
             frakt={k.sum.frakt}
             test={k.test}
             mva={!!k.selger?.mva_registrert}
+            henting={k.henting ? { navn: k.henting.navn } : undefined}
             kvittering={{ tid: godtatt }}
             // Fasen og fristen da hun betalte, lagret på ordren: etter fristen var det sluttsalg, og bestillingen er
             // bindende.

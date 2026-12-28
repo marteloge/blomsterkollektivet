@@ -2,7 +2,7 @@ import type { MedusaContainer } from "@medusajs/framework/types"
 import type { Invitasjonsrad, Vurderingsrad } from "../../modules/vurdering/service"
 import { tekst } from "../tekster"
 import { adminEposter, adminLenke, butikkLenke, locale, sendEpost, sendTilAdminFeed } from "../varsel"
-import { lagLenke, type Sortinfo, type Vurderingsbonde } from "../vurdering"
+import { lagLenke, lesOrdreForVurdering, type Sortinfo, type Vurderingsbonde } from "../vurdering"
 import { ADMIN_FORDI, avsnitt, beskjed, bunn, dokument, ikkeSvar, knapp, ruter, tittel, topp } from "./oppsett"
 import { fraBonden, KOLLEKTIVET, lesBondetema } from "./tema"
 
@@ -33,8 +33,12 @@ export async function sendInvitasjon(
   const side = butikkLenke(container, `/vurdering/${lenke}`)
   const verdier = { merke: bonde.merke, navn: bonde.navn, dropp: inv.kildenavn }
   const pakke = inv.runde === "pakke"
+  // Hentet kunden selv, sier spørsmålet ikke at pakken ble sendt.
+  const hentet = pakke && inv.kilde_type === "ordre" && !!(await lesOrdreForVurdering(container, inv.kilde_id))?.henting
   const emne = pakke ? t("epost.vurdering.pakke.emne", verdier) : t("epost.vurdering.blomstring.emne", verdier)
-  const innledning = pakke ? t("epost.vurdering.pakke.tekst", verdier) : t("epost.vurdering.blomstring.tekst", verdier)
+  const innledning = pakke
+    ? t(hentet ? "epost.vurdering.pakke.tekstHenting" : "epost.vurdering.pakke.tekst", verdier)
+    : t("epost.vurdering.blomstring.tekst", verdier)
   const lest = await lesBondetema(container, { id: bonde.id })
   const epost = dokument(lest?.tema ?? KOLLEKTIVET, { sprak, emne, forhandstekst: innledning }, [
     topp(),

@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "tittel": "Hent selv: {dropp}"
+  },
+  "lenke": "Hent selv",
+  "tilbake": "Alle drops",
+  "tittel": "Hent selv",
+  "ingressHoved": "Kunderne kan hente i stedet for at få pluggerne sendt, hos dig og hos de medavlere, der slår det til. Alt pakkes hos dig. Det, der skal hentes hos en medavler, tager hun med derhen.",
+  "ingressMed": "Alt i droppet pakkes hos {merke}. Det, der skal hentes hos dig, tager du med fra {merke} til dit afhentningssted.",
+  "alleBestillinger": "Alle bestillinger",
+  "hentesHos": "Hentes hos {navn}",
+  "sted": {
+    "tittel": "Dit afhentningssted",
+    "bryter": "Kunder kan hente hos mig",
+    "hjelp": "Kunderne ser dit navn og din by på droppet, og adressen og bemærkningen i kassen. De betaler ingen fragt, når de henter.",
+    "last": "{antall, plural, one {# bestilling} other {# bestillinger}} skal hentes her. Stedet kan ikke slås fra eller flyttes, men du kan ændre bemærkningen.",
+    "adresse": "Adresse",
+    "postnummer": "Postnummer",
+    "poststed": "By",
+    "merknad": "Bemærkning",
+    "merknadHjelp": "Valgfrit og kort, som «Ring på i det gule hus». Kunden får den i kassen, og når det kan hentes.",
+    "forplikter": "Når stedet er slået til, tager du imod det, der skal hentes hos dig, og kunderne kan hente det mandag til fredag, efter at du har markeret det klar. Du får navn og telefon på dem, der henter hos dig, og bruger dem kun til afhentningen.",
+    "lagre": "Gem"
+  },
+  "liste": {
+    "tittel": "Skal hentes hos {navn}",
+    "under": "Bestillingerne, der hentes hos dig, med navn, telefon og det, der er i pakken. Telefonnummeret bruger du kun til afhentningen, og det skjules 14 dage efter, at bestillingen er hentet. Hver gang listen åbnes, står det i loggen.",
+    "ingen": "Ingen har valgt at hente hos dig endnu.",
+    "nummer": "Nr. {nummer}",
+    "tillegg": "{antall, plural, one {med tilføjelse nr. {numre}} other {med tilføjelserne nr. {numre}}}",
+    "plugger": "{antall, plural, one {# plug} other {# plugs}}",
+    "klar": "Klar til afhentning",
+    "klarHjelp": "Kunden får en e-mail om, at pluggerne kan hentes mandag til fredag.",
+    "klarDato": "Klar til afhentning {dato}",
+    "hentet": "Marker som hentet (kan ikke fortrydes)",
+    "hentetDato": "Hentet {dato}"
+  },
+  "handling": {
+    "gikkIkke": "Det gik ikke. Prøv en gang til.",
+    "lagret": "Afhentningsstedet er gemt. Kunderne kan vælge det i kassen.",
+    "slattAv": "Afhentningsstedet er slået fra.",
+    "klar": "Nr. {nummer} er klar til afhentning, og kunden har fået en e-mail.",
+    "hentet": "Nr. {nummer} er markeret som hentet."
+  }
+}

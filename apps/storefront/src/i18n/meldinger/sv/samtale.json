@@ -55,7 +55,8 @@
     "ordre": {
       "pakket": "Beställningen är packad.",
       "sendt": "Paketet är skickat, spårningsnummer {sporingsnummer}.",
-      "sendtUtenSporing": "Paketet är skickat."
+      "sendtUtenSporing": "Paketet är skickat.",
+      "klar": "Pluggarna kan hämtas."
     },
     "foresporsel": {
       "godtatt": "Förfrågan är godkänd.",

@@ -143,7 +143,9 @@ function tabell(
       belop: kroner(sprak, -k.belop),
     })),
     {
-      navn: tekst(sprak, tillegg ? "epost.kvittering.fraktTillegg" : "epost.ordre.frakt"),
+      navn: o.henting
+        ? tekst(sprak, "epost.ordre.hentesHos", { navn: o.henting.navn })
+        : tekst(sprak, tillegg ? "epost.kvittering.fraktTillegg" : "epost.ordre.frakt"),
       belop: kroner(sprak, o.sum.frakt),
     },
   ]
@@ -165,20 +167,26 @@ const innhold = (o: Ordre, overskrift: string, sprak: string, hoder: Hoder) =>
     linjer: o.linjer.map((l) => ({ navn: l.navn, belop: antallTekst(sprak, l), bilde: hodet(hoder, l) })),
   })
 
-const adresse = (sprak: string, o: Ordre): Kloss | null =>
-  o.adresse
-    ? boks({
-        tittel: tekst(sprak, "epost.ordre.sendesTil"),
-        tekster: [
-          [
-            kundenavn(o),
-            o.adresse.adresse,
-            `${o.adresse.postnummer} ${o.adresse.poststed}`.trim(),
-            ...(o.adresse.telefon ? [o.adresse.telefon] : []),
-          ].join("\n"),
-        ],
-      })
-    : null
+// «Sendes til» med kundens adresse, eller «Hentes hos» med hentestedet når kunden henter selv (src/lib/hentested.ts).
+// Adressen på bestillingen er da stedets. Kunden får merknaden og regelen om når det må hentes. Bonden får navnet og
+// telefonen til den som henter.
+function adresse(sprak: string, o: Ordre, { kunden = true } = {}): Kloss | null {
+  if (!o.adresse) {
+    return null
+  }
+  const h = o.henting
+  const sted = h ? [h.adresse, `${h.postnummer} ${h.poststed}`.trim()] : [o.adresse.adresse, `${o.adresse.postnummer} ${o.adresse.poststed}`.trim()]
+  const navnOgSted = [kundenavn(o), ...sted, ...(o.adresse.telefon ? [o.adresse.telefon] : [])].join("\n")
+  if (!h) {
+    return boks({ tittel: tekst(sprak, "epost.ordre.sendesTil"), tekster: [navnOgSted] })
+  }
+  return boks({
+    tittel: tekst(sprak, "epost.ordre.hentesHos", { navn: h.navn }),
+    tekster: kunden
+      ? [sted.join("\n"), ...(h.merknad ? [h.merknad] : []), tekst(sprak, "epost.ordre.hentes.regel")]
+      : [navnOgSted],
+  })
+}
 
 // AVBESTILLINGEN etter fasen da kunden betalte (lagret på ordren, src/lib/kasse.ts). Før fristen: gratis til fristen.
 // I sluttsalget: bindende. Et tillegg i sluttsalget er bindende selv om bestillingen før fristen kan avbestilles.
@@ -283,7 +291,7 @@ export async function sendKvittering(container: MedusaContainer, o: Ordre) {
         { navn: tekst(sprak, "epost.kvittering.bestilling"), verdi: tekst(sprak, "epost.kvittering.nummer", { nummer: o.nummer }) },
         { navn: tekst(sprak, "epost.kvittering.dato"), verdi: dato(sprak, o.lagt_inn) },
         { navn: tekst(sprak, "epost.kvittering.betalt"), verdi: betalt(sprak, o, o.sum.total) },
-        { navn: tekst(sprak, "epost.kvittering.sendes"), verdi: o.dropp.sendes },
+        { navn: tekst(sprak, o.henting ? "epost.kvittering.hentes" : "epost.kvittering.sendes"), verdi: o.dropp.sendes },
       ]),
       // Har droppet flere bønder, sier overskriften hvem det er fra. Selgeren, som står ellers, er hovedbonden alene.
       tabell(sprak, o, {
@@ -336,7 +344,7 @@ export async function sendTilleggKvittering(container: MedusaContainer, tillegg:
     fakta([
       { navn: tekst(sprak, "epost.kvittering.plugger"), verdi: String(hele.plugger) },
       { navn: tekst(sprak, "epost.kvittering.heleBetalt"), verdi: kroner(sprak, hele.sum.total) },
-      { navn: tekst(sprak, "epost.kvittering.sendes"), verdi: hele.dropp.sendes },
+      { navn: tekst(sprak, hele.henting ? "epost.kvittering.hentes" : "epost.kvittering.sendes"), verdi: hele.dropp.sendes },
     ]),
     avbestilling(sprak, tillegg, k.merke, hele.fase !== "sluttsalg"),
     adresse(sprak, hele),
@@ -576,6 +584,39 @@ export async function sendPakkenErSendt(container: MedusaContainer, o: Ordre, sp
   await tilKunden(container, "pakken er sendt", o, k, { emne, ...epost })
 }
 
+// Til kunden: bestillingen er klar til henting (src/workflows/ordre/ordre.ts). Stedet, adressen, merknaden,
+// nummeret og regelen: hentes mandag til fredag etter denne e-posten, og den som venter lenger, bærer risikoen selv.
+export async function sendKanHentes(container: MedusaContainer, o: Ordre) {
+  const h = o.henting
+  if (!o.epost || !h) {
+    return
+  }
+  const sprak = o.sprak
+  const [k, hoder] = await Promise.all([kunden(container, o), lesHoder(container, o)])
+  const emne = tekst(sprak, "epost.ordre.hentes.emne")
+  const forste = tekst(sprak, "epost.ordre.hentes.tekst", { merke: k.merke, dropp: o.dropp.navn, navn: h.navn })
+  const epost = dokument(k.tema, { sprak, emne, forhandstekst: forste }, [
+    topp(),
+    tittel({ tittel: emne }),
+    avsnitt([forste]),
+    fakta([
+      { navn: tekst(sprak, "epost.kvittering.bestilling"), verdi: tekst(sprak, "epost.kvittering.nummer", { nummer: o.nummer }) },
+      { navn: tekst(sprak, "epost.ordre.hentes.sted"), verdi: h.navn },
+      { navn: tekst(sprak, "epost.ordre.hentes.adresse"), verdi: `${h.adresse}, ${h.postnummer} ${h.poststed}` },
+    ]),
+    boks({
+      tittel: tekst(sprak, "epost.ordre.hentes.nar"),
+      tekster: [tekst(sprak, "epost.ordre.hentes.regel"), ...(h.merknad ? [h.merknad] : [])],
+    }),
+    knapp({ href: kvitteringslenke(container, o), tekst: tekst(sprak, "epost.kvittering.knapp") }),
+    innhold(o, tekst(sprak, "epost.sendt.iPakken"), sprak, hoder),
+    avsnitt([tekst(sprak, "epost.ordre.hentes.ta")], { liten: true }),
+    lenker([skrivTil(container, o, k.merke)]),
+    bunnen(container, o, k.merke, [tekst(sprak, "epost.kvittering.fordiBestilling", { dropp: o.dropp.navn, merke: k.merke })]),
+  ])
+  await tilKunden(container, "pluggene kan hentes", o, k, { emne, ...epost })
+}
+
 // Til kunden: bonden har endret når droppet sendes (src/subscribers/sendetid-endret.ts).
 export async function sendNySendetid(container: MedusaContainer, o: Ordre, sendes: string) {
   if (!o.epost) {
@@ -591,7 +632,7 @@ export async function sendNySendetid(container: MedusaContainer, o: Ordre, sende
       tekst(sprak, "epost.ordre.sendetid.tekst", { merke: k.merke, dropp: o.dropp.navn }),
       tekst(sprak, "epost.ordre.sendetid.uendret", { nummer: o.nummer }),
     ],
-    fakta: [{ navn: tekst(sprak, "epost.kvittering.sendes"), verdi: sendes }],
+    fakta: [{ navn: tekst(sprak, o.henting ? "epost.kvittering.hentes" : "epost.kvittering.sendes"), verdi: sendes }],
     knapp: { href: kvitteringslenke(container, o), tekst: tekst(sprak, "epost.kvittering.knapp") },
     lenker: [skrivTil(container, o, k.merke)],
     fordi: [tekst(sprak, "epost.kvittering.fordiBestilling", { dropp: o.dropp.navn, merke: k.merke })],
@@ -683,7 +724,7 @@ function tilBonden(
     o.melding ? hilsen({ tekster: [o.melding], signatur: kundenavn(o), sitat: true }) : null,
     ...tabeller,
     ...pengene(sprak, betalt),
-    adresse(sprak, o),
+    adresse(sprak, o, { kunden: false }),
     knapp(bondeknapp(container, sprak, o)),
     bunn({ fordi: [tekst(sprak, "epost.bunn.bonde")], signatur: tekst(sprak, "epost.bunn.signatur") }),
   ])

@@ -11,7 +11,19 @@ import { hoderPaBrett, Selger } from "./felles"
 // BRETTET i kassen: rundene med blomsterhodene, linjene og summen, som skuffen på droppsiden.
 // Før adressen er lagt inn, står frakten fra droppet og summen brettet har. Etterpå er alt Medusas sum for
 // handlekurven, med frakten lagt på og merverdiavgiften som er med. Ingenting regnes ut her.
-export default function Kassebrett({ kasse, dropp }: { kasse: Kasse; dropp: Dropp }) {
+// henting: kunden har valgt å hente selv i skjemaet. redigerer: skjemaet står åpent (første gang, eller «Endre»).
+// Da følger frakten og summen valget i skjemaet før det er lagret: 0 kr ved henting, droppets frakt ved sending.
+export default function Kassebrett({
+  kasse,
+  dropp,
+  henting = false,
+  redigerer = false,
+}: {
+  kasse: Kasse
+  dropp: Dropp
+  henting?: boolean
+  redigerer?: boolean
+}) {
   const t = useTranslations("kasse")
   const td = useTranslations("dropp")
   const format = useFormatter()
@@ -25,8 +37,13 @@ export default function Kassebrett({ kasse, dropp }: { kasse: Kasse; dropp: Drop
   // Mengderabatten og rabattkoden hver for seg. Begge er Medusas beløp på linjene, de samme før og etter adressen.
   const rabatt = brett.rabatt.belop
   const kode = brett.rabattkode
-  const frakt = klar ? sum.frakt : brett.frakt
-  const total = klar ? sum.total : brett.a_betale
+  // Valget i skjemaet gjelder til det er lagret. Ellers er det Medusas sum for det som er lagret.
+  const fraSkjema = redigerer && !kasse.tillegg
+  const hentes = fraSkjema ? henting : !!(kasse.henting || kasse.tillegg?.henting)
+  const frakt = fraSkjema ? (henting ? 0 : kasse.dropp.frakt) : klar ? sum.frakt : brett.frakt
+  // Varene etter rabatt, uten frakt, så frakten for valget kan legges til.
+  const utenFrakt = klar ? sum.total - sum.frakt : brett.a_betale - (brett.linjer.length ? brett.frakt : 0)
+  const total = fraSkjema ? Math.round((utenFrakt + (brett.linjer.length ? frakt : 0)) * 100) / 100 : klar ? sum.total : brett.a_betale
   const hva = [
     brett.plugger && td("antall.plugger", { antall: brett.plugger }),
     brett.pakker && td("antall.pakker", { antall: brett.pakker }),
@@ -96,7 +113,7 @@ export default function Kassebrett({ kasse, dropp }: { kasse: Kasse; dropp: Drop
           </div>
         )}
         <div>
-          <dt>{t("brett.frakt")}</dt>
+          <dt>{hentes ? t("brett.henting") : t("brett.frakt")}</dt>
           <dd>{kr(frakt)}</dd>
         </div>
       </dl>

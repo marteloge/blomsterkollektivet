@@ -173,7 +173,7 @@ const RUTER: Rute[] = [
     tilgang: "ordre:oppdater",
     sammendrag: "Merk som sendt",
     beskrivelse:
-      "Status «sendt», med sporingsnummeret fra fraktselskapet. En betalt bestilling pakkes først. Kunden får e-posten «Pakken er sendt» med sporingen. Spør bonden før du gjør det. Bruk Idempotency-Key.",
+      "Status «sendt», med sporingsnummeret fra fraktselskapet. En betalt bestilling pakkes først. Kunden får e-posten «Pakken er sendt» med sporingen. En bestilling kunden henter selv, blir klar til henting: sporingsnummeret tas bort, og kunden får e-posten «Pluggene dine kan hentes». Bonden på hentestedet kan også gjøre det for det som hentes hos henne. Spør bonden før du gjør det. Bruk Idempotency-Key.",
     kropp: sendtSkjema,
     svar: "{ nummer, status }",
   },
@@ -183,7 +183,7 @@ const RUTER: Rute[] = [
     tilgang: "ordre:oppdater",
     sammendrag: "Send alle pakkede",
     beskrivelse:
-      "Alle bestillingene i droppet som er pakket, merkes som sendt, uten sporingsnummer. Hver kunde får e-post, så spør bonden først og si hvor mange det gjelder (antallet med status pakket). Svarer med hvor mange som ble sendt, og numrene som feilet. Bruk Idempotency-Key.",
+      "Alle bestillingene i droppet som er pakket og skal sendes, merkes som sendt, uten sporingsnummer. Bestillinger kunden henter selv, er ikke med. Hver kunde får e-post, så spør bonden først og si hvor mange det gjelder (antallet med status pakket som ikke hentes). Svarer med hvor mange som ble sendt, og numrene som feilet. Bruk Idempotency-Key.",
     svar: "{ sendt, feilet }",
   },
   // Vurderingene (bolk 5, src/workflows/vurdering)

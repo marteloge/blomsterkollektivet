@@ -1,5 +1,6 @@
 import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MathBN, MedusaError } from "@medusajs/framework/utils"
+import { hentestedIdForOrdre } from "./hentested"
 import { foldTillegg, lesEnOrdre, type Ordrestatus, type Raordre, statusFor, tilleggTil } from "./ordre"
 import { feil } from "./tekster"
 
@@ -13,6 +14,10 @@ import { feil } from "./tekster"
 // aldri et bevis i seg selv: før brettet blir en ordre, kontrolleres det at e-posten og adressen på brettet er de
 // samme som på bestillingen (kontrollerEnBestilling). Den som ikke har fått dem av oss, må kjenne begge fra før,
 // og får da bare sendt og betalt planter til den som alt har bestilt.
+//
+// Hentes bestillingen (src/lib/hentested.ts), er adressen hentestedets, og tillegget hentes på samme sted, uten at
+// kunden velger på nytt: fraktlinjen på tillegget får bestillingens hentested_id (src/workflows/kasse/tillegg.ts), og
+// kontrollerFrakt krever det.
 
 const tall = (verdi: unknown) => MathBN.convert((verdi ?? 0) as BigNumberInput).toNumber()
 
@@ -23,6 +28,7 @@ const FELT = [
   "items.product_id", "items.quantity",
   "shipping_address.first_name", "shipping_address.last_name", "shipping_address.address_1",
   "shipping_address.postal_code", "shipping_address.city", "shipping_address.phone",
+  "shipping_methods.data",
   "dropp.id",
 ]
 
@@ -49,6 +55,8 @@ export type Kundeordre = {
   dropp_id: string | null
   nokkel: string | null
   adresse: Adresse
+  // Hentestedet bestillingen hentes på. Null når den sendes.
+  hentested_id: string | null
   linjer: { product_id: string | null; antall: number }[]
   // Når vi sist sendte lenken til å legge til (sendTilleggslenke), så adressen ikke kan fylles med e-post.
   lenke_sendt_at: string | null
@@ -96,6 +104,7 @@ function tilKundeordre(o: Ra): Kundeordre {
     dropp_id: o.dropp?.id ?? null,
     nokkel: typeof metadata.kvittering_nokkel === "string" ? metadata.kvittering_nokkel : null,
     adresse: tilAdresse(o.shipping_address),
+    hentested_id: hentestedIdForOrdre(o),
     linjer: (o.items ?? []).flatMap((i) => (i ? [{ product_id: i.product_id ?? null, antall: tall(i.quantity) }] : [])),
     lenke_sendt_at: typeof metadata.tilleggslenke_sendt_at === "string" ? metadata.tilleggslenke_sendt_at : null,
   }
@@ -193,7 +202,13 @@ export async function lesEnPakke(container: MedusaContainer, bonde_id: string, o
     ordre: foldTillegg([en.ordre, ...deler.map((d) => d.ordre)])[0],
     varer: en.varer,
     forsendelse: en.forsendelse,
-    deler: deler.map((d) => ({ id: d.ordre.id, status: d.ordre.status, varer: d.varer, forsendelse: d.forsendelse })),
+    deler: deler.map((d) => ({
+      id: d.ordre.id,
+      status: d.ordre.status,
+      varer: d.varer,
+      forsendelse: d.forsendelse,
+      hentet: !!d.ordre.hentet_at,
+    })),
     tillegg_til_nummer: null,
   }
 }

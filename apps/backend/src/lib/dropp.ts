@@ -5,6 +5,7 @@ import type KartService from "../modules/kart/service"
 import { BRUK, FARGEGRUPPER, LEVETIDER } from "../modules/plantebibliotek/models/felles"
 import { sluttenAvDagen, sortnokkel, Utkast } from "../workflows/dropp/skjema"
 import { fase, kanBestilles } from "./fase"
+import { lesAktiveHentesteder } from "./hentested"
 import { BONDEFELT, lesMedbondekart, medbonderI, profil, type Medbondekart } from "./medbonde"
 import { renKode, virkerFra } from "./rabattkode"
 import { SYNLIGE_DROPP } from "../modules/dropp/models/felles"
@@ -196,6 +197,8 @@ export async function lesForhandsvisning(
     bonde: bonde ? profil(bonde) : null,
     // Medbøndene settes på droppet etter at det er laget (/admin/dropp/<dropp>/fordeling), så utkastet har ingen.
     medbonder: [],
+    // Hentestedene slås på i droppet etter at det er laget (/admin/dropp/<dropp>/henting).
+    hentesteder: [],
     kan_bestilles: false,
     rabattkode: null,
     enhet: utkast.enhet,
@@ -344,9 +347,13 @@ export async function lesDropp(
   const pris = (vare: (typeof varer)[number]) => tall(variant(vare).calculated_price?.calculated_amount)
   const igjen = (vare: (typeof varer)[number]) => lager[variant(vare).id]?.availability ?? 0
 
+  const hentesteder = await lesAktiveHentesteder(container, dropp.id)
+
   return {
     ...hode(dropp, medbonde),
     kan_bestilles: kanBestilles(dropp),
+    // «Kan hentes hos <navn> i <poststed>». Bare navnet og poststedet: adressen står i kassen.
+    hentesteder: hentesteder.map((h) => ({ navn: h.navn, poststed: h.poststed })),
     rabattkode: koder[0]
       ? {
           kode: koder[0].kode,

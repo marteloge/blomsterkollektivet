@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "tittel": "Pick up: {dropp}"
+  },
+  "lenke": "Pickup",
+  "tilbake": "All drops",
+  "tittel": "Pickup",
+  "ingressHoved": "Customers can pick up instead of having the plugs shipped, at your place and at co-growers who turn it on. Everything is packed at your place. What is to be picked up at a co-grower's, she takes there.",
+  "ingressMed": "Everything in the drop is packed at {merke}. What is to be picked up at your place, you take from {merke} to your pickup point.",
+  "alleBestillinger": "All orders",
+  "hentesHos": "Pick up at {navn}",
+  "sted": {
+    "tittel": "Your pickup point",
+    "bryter": "Customers can pick up at my place",
+    "hjelp": "Customers see your name and town on the drop, and the address and note at checkout. They pay no shipping when they pick up.",
+    "last": "{antall, plural, one {# order is} other {# orders are}} to be picked up here. The pickup point can't be turned off or moved, but you can change the note.",
+    "adresse": "Address",
+    "postnummer": "Postcode",
+    "poststed": "Town",
+    "merknad": "Note",
+    "merknadHjelp": "Optional and short, like «Ring the bell at the yellow house». The customer sees it at checkout and when the plugs are ready.",
+    "forplikter": "When the pickup point is on, you receive what is to be picked up at your place, and customers can pick it up Monday to Friday after you have marked it ready. You get the name and phone number of those who pick up at your place, and use them only for the pickup.",
+    "lagre": "Save"
+  },
+  "liste": {
+    "tittel": "To be picked up at {navn}",
+    "under": "The orders picked up at your place, with name, phone and what is in the package. You use the phone number only for the pickup, and it is hidden 14 days after the order is picked up. Every time the list is opened, it is logged.",
+    "ingen": "No one has chosen to pick up at your place yet.",
+    "nummer": "No. {nummer}",
+    "tillegg": "{antall, plural, one {with addition no. {numre}} other {with additions no. {numre}}}",
+    "plugger": "{antall, plural, one {# plug} other {# plugs}}",
+    "klar": "Ready for pickup",
+    "klarHjelp": "The customer gets an e-mail saying the plugs can be picked up Monday to Friday.",
+    "klarDato": "Ready for pickup {dato}",
+    "hentet": "Mark as picked up (can't be undone)",
+    "hentetDato": "Picked up {dato}"
+  },
+  "handling": {
+    "gikkIkke": "That didn't work. Try again.",
+    "lagret": "The pickup point is saved. Customers can choose it at checkout.",
+    "slattAv": "The pickup point is turned off.",
+    "klar": "No. {nummer} is ready for pickup, and the customer has been e-mailed.",
+    "hentet": "No. {nummer} is marked as picked up."
+  }
+}
