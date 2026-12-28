@@ -227,15 +227,16 @@ const planleggDroppendringStep = createStep("planlegg-droppendring", async (inn:
   return new StepResponse(await planlegg(container, inn, new Date()))
 })
 
-// Id-en til droppet, til låsen. Om droppet er bondens, kontrolleres når endringen planlegges, under låsen.
+// Id-en til droppet, til låsen, og toppbildet slik det er nå, så kortfargen bare regnes ut når bonden sender et nytt.
+// Om droppet er bondens, kontrolleres når endringen planlegges, under låsen.
 const finnDroppetSomEndresStep = createStep("finn-droppet-som-endres", async ({ handle }: EndreInn, { container }) => {
   const { data } = await container
     .resolve(ContainerRegistrationKeys.QUERY)
-    .graph({ entity: "dropp", fields: ["id"], filters: { handle } })
+    .graph({ entity: "dropp", fields: ["id", "toppbilde"], filters: { handle } })
   if (!data[0]) {
     throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeDroppet")
   }
-  return new StepResponse(data[0].id)
+  return new StepResponse({ id: data[0].id, toppbilde: data[0].toppbilde })
 })
 
 const oppdaterDroppStep = createStep(
@@ -315,17 +316,29 @@ const leggNyeIRabattenStep = createStep(
 )
 
 export const endreDroppWorkflow = createWorkflow("endre-dropp", function (inn: EndreInn) {
-  const las = transform({ dropp_id: finnDroppetSomEndresStep(inn) }, ({ dropp_id }) => lagerlas(dropp_id))
+  const droppet = finnDroppetSomEndresStep(inn)
+  const las = transform({ droppet }, ({ droppet }) => lagerlas(droppet.id))
+  // Kortfargen regnes ut før låsen tas, av bildet bonden sender. Ellers ville kassen ventet mens tjeneren henter og
+  // pakker ut bildet (src/lib/kortfarge.ts).
+  const nyttBilde = transform({ inn, droppet }, ({ inn, droppet }) =>
+    inn.toppbilde && inn.toppbilde.url !== droppet.toppbilde ? { url: inn.toppbilde.url, fokus: null } : null
+  )
+  const kortfarge = regnKortfargeStep(nyttBilde)
   // Medusa hopper over låsen når workflowen kjøres inne i en annen, med mindre executeOnSubWorkflow er satt.
   acquireLockStep({ key: las, timeout: 30, ttl: 120, executeOnSubWorkflow: true }).config({ name: "las-droppets-lager" })
   const plan = planleggDroppendringStep(inn)
-  // Under låsen, så fargen lagres sammen med bildet. Hentingen har tidsgrense (src/lib/kortfarge.ts), så kassen venter
-  // ikke lenge, og bare når bonden bytter bilde.
-  const kortfarge = regnKortfargeStep(transform({ plan }, ({ plan }) => plan.kortfarge))
+  // Fargen lagres bare når den er regnet ut av det samme bildet og fokuset som lagres nå. Ble bildet byttet av noen
+  // andre mellom oppslaget og låsen, er fargen ukjent (null) heller enn feil.
   oppdaterDroppStep(
-    transform({ plan, kortfarge }, ({ plan, kortfarge }) => ({
+    transform({ plan, nyttBilde, kortfarge }, ({ plan, nyttBilde, kortfarge }) => ({
       dropp_id: plan.dropp_id,
-      felter: plan.kortfarge ? { ...plan.felter, toppbilde_farge: kortfarge } : plan.felter,
+      felter: plan.kortfarge
+        ? {
+            ...plan.felter,
+            toppbilde_farge:
+              nyttBilde?.url === plan.kortfarge.url && nyttBilde.fokus === plan.kortfarge.fokus ? kortfarge : null,
+          }
+        : plan.felter,
     }))
   )
 

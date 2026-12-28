@@ -1,7 +1,7 @@
 import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { lagGrenseMedVentetid, avsender } from "../../../lib/grense"
+import { butikkadresse } from "../../../lib/butikk"
 import {
-  butikkadresse,
   CHALLENGE_FORM,
   erTilgang,
   feilside,

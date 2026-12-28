@@ -1,8 +1,6 @@
 import { MedusaError } from "@medusajs/framework/utils"
 import sharp from "sharp"
-import { erOpplastet } from "./bilder"
-import { FILADRESSE } from "./butikk"
-import { butikkadresse } from "./oauth"
+import { bildeadresse, hentBilde, MAKS_PIKSLER } from "./bilder"
 
 // KORTFARGEN: fargen bak teksten på droppkortet i «Alle dropp», regnet ut fra toppbildet. Regelen er
 // design/runde17/kortfarger.py, og den er fasiten. Her er den skrevet om til TypeScript, med de samme tallene og den
@@ -420,12 +418,6 @@ export function kortfarge(bilde: Piksler, fokus: string | null) {
 
 // ---------- bildet
 
-// Samme grense som opplastingen (src/lib/bilder.ts). Større bilder finnes ikke i butikken.
-const MAKS_BYTE = 8 * 1024 * 1024
-// Et lite bilde kan pakkes ut til et enormt et. 50 millioner piksler er mer enn noe kamera i en telefon gir.
-const MAKS_PIKSLER = 50_000_000
-const TIDSGRENSE_MS = 5000
-
 async function regn(fil: Buffer, fokus: string | null) {
   const valg = { failOn: "error", limitInputPixels: MAKS_PIKSLER } as const
   const { autoOrient } = await sharp(fil, valg).metadata()
@@ -446,46 +438,6 @@ export async function kortfargeAvFil(fil: Buffer, fokus: string | null) {
   return regn(fil, fokus).catch(() => null)
 }
 
-// Adressen bildet hentes fra. Bare bilder som er lastet opp hit (erOpplastet): fillageret, eller en sti i butikken.
-// Stien tolkes før den sjekkes igjen, så «/static/../noe» ikke leder ut av fillageret.
-function bildeadresse(url: string) {
-  if (!erOpplastet(url)) {
-    return null
-  }
-  if (url.startsWith("/")) {
-    const butikk = new URL(butikkadresse())
-    const adresse = new URL(url, butikk)
-    return adresse.origin === butikk.origin ? adresse : null
-  }
-  const fillager = new URL(FILADRESSE)
-  const adresse = new URL(url)
-  return adresse.origin === fillager.origin && adresse.pathname.startsWith(fillager.pathname) ? adresse : null
-}
-
-async function hentFil(adresse: URL) {
-  // Omdirigeringer følges ikke: de kunne ført forespørselen et annet sted enn adressen som ble sjekket.
-  const svar = await fetch(adresse, { redirect: "error", signal: AbortSignal.timeout(TIDSGRENSE_MS) })
-  if (!svar.ok || !svar.body) {
-    throw new MedusaError(MedusaError.Types.INVALID_DATA, `svarte ${svar.status}`)
-  }
-  if (Number(svar.headers.get("content-length") ?? 0) > MAKS_BYTE) {
-    await svar.body.cancel()
-    throw new MedusaError(MedusaError.Types.INVALID_DATA, "bildet er for stort")
-  }
-  const leser = svar.body.getReader()
-  const deler: Uint8Array[] = []
-  let storrelse = 0
-  for (let del = await leser.read(); !del.done; del = await leser.read()) {
-    storrelse += del.value.length
-    if (storrelse > MAKS_BYTE) {
-      await leser.cancel()
-      throw new MedusaError(MedusaError.Types.INVALID_DATA, "bildet er for stort")
-    }
-    deler.push(del.value)
-  }
-  return Buffer.concat(deler)
-}
-
 // Kortfargen av toppbildet på adressen. Kaster aldri: går noe galt (adressen, nettverket, bildet), er svaret null,
 // og butikken bruker en farge fra droppets egne farger. Fargen skal aldri stoppe bonden.
 export async function hentKortfarge(url: string, fokus: string | null, varsle?: (melding: string) => void) {
@@ -494,7 +446,7 @@ export async function hentKortfarge(url: string, fokus: string | null, varsle?: 
     if (!adresse) {
       throw new MedusaError(MedusaError.Types.INVALID_DATA, "adressen er ikke et opplastet bilde")
     }
-    return await regn(await hentFil(adresse), fokus)
+    return await regn(await hentBilde(adresse), fokus)
   } catch (feil) {
     // fetch sier bare «fetch failed». Hvorfor (oppslaget, tilkoblingen, tidsgrensen) står i cause.
     const hvorfor =

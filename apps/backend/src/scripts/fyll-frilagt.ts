@@ -14,14 +14,11 @@ export default async function fyllFrilagt({ container }: { container: MedusaCont
   const bibliotek: PlantebibliotekService = container.resolve(PLANTEBIBLIOTEK_MODULE)
 
   const bilder = await bibliotek.listPlantebildes({ frilagt: null }, { select: ["id", "url"] })
-  // Få nok om gangen til at butikken og fillageret ikke får alle forespørslene samtidig.
-  const OM_GANGEN = 8
-  const svar: { id: string; frilagt: boolean | null }[] = []
-  for (let i = 0; i < bilder.length; i += OM_GANGEN) {
-    const del = bilder.slice(i, i + OM_GANGEN)
-    svar.push(...(await Promise.all(del.map(async (bilde) => ({ id: bilde.id, frilagt: await lesFrilagt(container, bilde.url) })))))
-  }
-  const avgjort = svar.filter((bilde): bilde is { id: string; frilagt: boolean } => bilde.frilagt !== null)
+  const frilagt = await lesFrilagt(container, bilder.map((bilde) => bilde.url))
+  const avgjort = bilder.flatMap((bilde) => {
+    const svar = frilagt.get(bilde.url)
+    return typeof svar === "boolean" ? [{ id: bilde.id, frilagt: svar }] : []
+  })
   if (avgjort.length) {
     await bibliotek.updatePlantebildes(avgjort)
   }

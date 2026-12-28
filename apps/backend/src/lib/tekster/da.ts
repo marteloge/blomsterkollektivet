@@ -297,6 +297,7 @@ export const da: Tekster = {
   "skjema.blomstMinMax": "Mindste blomst er større end største",
   "skjema.hoydeMinMax": "Laveste højde er større end højeste",
   "skjema.vaselivMinMax": "Korteste holdbarhed i vase er længere end længste",
+  "skjema.sammeBilde": "Det samme billede er med flere gange",
   "skjema.skrivTillatelse": "Skriv hvem der har givet tilladelsen",
   "skjema.velgArt": "Vælg en art, eller tilføj en ny",
 

@@ -299,6 +299,7 @@ export const en: Tekster = {
   "skjema.blomstMinMax": "The smallest flower is larger than the largest",
   "skjema.hoydeMinMax": "The lowest height is greater than the highest",
   "skjema.vaselivMinMax": "The shortest vase life is longer than the longest",
+  "skjema.sammeBilde": "The same image is included more than once",
   "skjema.skrivTillatelse": "Write who gave permission",
   "skjema.velgArt": "Choose a species, or add a new one",
 

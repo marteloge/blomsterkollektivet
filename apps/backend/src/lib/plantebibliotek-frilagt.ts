@@ -1,7 +1,7 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import sharp from "sharp"
-import { erOpplastet } from "./bilder"
+import { bildeadresse, hentBilde, MAKS_PIKSLER } from "./bilder"
 
 // FRILAGTE BILDER i plantebiblioteket: blomsten er skåret fri fra bakgrunnen, så det er gjennomsiktig rundt den.
 // Oversikten legger et slikt bilde på sortens farge. Et fotografi med bakgrunn dekker i stedet hele flisen.
@@ -13,11 +13,8 @@ const GJENNOMSIKTIG = 32
 // Andelen av kanten som må være gjennomsiktig. Et frilagt hode som går ut over kanten et sted, har likevel det meste
 // av kanten fri. Et fotografi med avrundede hjørner har bare noen få prosent.
 const ANDEL = 0.2
-// Kanten leses fra en nedskalert kopi. Den svarer like godt, og et bilde på mange megapiksler pakkes ikke ut i minnet.
+// Kanten leses fra en nedskalert kopi. Den svarer like godt.
 const SIDE = 256
-// Bildene i biblioteket er under 8 MB (lib/bilder.ts). Det som er større, er ikke et av dem.
-const MAKS = 8 * 1024 * 1024
-const VENT_MS = 10_000
 
 // Om en merkbar del av kanten er gjennomsiktig. Pikslene er rå, rad for rad, og alfaen er den siste kanalen.
 export function kantenErGjennomsiktig(piksler: Uint8Array, bredde: number, hoyde: number, kanaler: number) {
@@ -43,7 +40,7 @@ export function kantenErGjennomsiktig(piksler: Uint8Array, bredde: number, hoyde
 
 // Sant når bildet har alfakanal og en merkbar del av kanten er gjennomsiktig. Kaster når filen ikke er et bilde.
 export async function erFrilagt(fil: Buffer) {
-  const bilde = sharp(fil, { failOn: "error" })
+  const bilde = sharp(fil, { failOn: "error", limitInputPixels: MAKS_PIKSLER })
   const { hasAlpha } = await bilde.metadata()
   if (!hasAlpha) {
     return false
@@ -56,37 +53,23 @@ export async function erFrilagt(fil: Buffer) {
   return kantenErGjennomsiktig(data, info.width, info.height, info.channels)
 }
 
-// Adressen bildet hentes fra, eller null når det ikke skal hentes. Bare bilder i fillageret og i butikken selv
-// hentes (samme regel som for bildene som vises, erOpplastet). Ellers kunne den som legger inn et bilde, fått
-// serveren til å hente hva som helst, også adresser på det interne nettet. Bildene som kom med biblioteket, ligger
-// i butikken (/bibliotek/…).
-export function adresseTilBilde(url: string, butikk: string) {
-  if (!erOpplastet(url)) {
-    return null
-  }
-  return url.startsWith("/") ? new URL(url, butikk).toString() : url
-}
-
-// Om bildet på adressen er frilagt. Null når det ikke kan avgjøres (adressen er ikke vår, bildet finnes ikke, kan
-// ikke leses eller nettet svarer ikke). Feiler aldri, så lagringen av bildet går gjennom uansett.
-export async function lesFrilagt(container: MedusaContainer, url: string): Promise<boolean | null> {
+// Om bildene på adressene er frilagt, per adresse. Hver adresse leses én gang, og bare ett bilde om gangen, så
+// samme bilde ikke pakkes ut flere ganger og mange bilder ikke ligger utpakket i minnet samtidig. Null når det ikke
+// kan avgjøres (adressen er ikke et opplastet bilde, bildet finnes ikke, kan ikke leses eller nettet svarer ikke).
+// Feiler aldri, så lagringen av bildet går gjennom uansett.
+export async function lesFrilagt(container: MedusaContainer, urler: string[]) {
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
-  const butikk = container.resolve(ContainerRegistrationKeys.CONFIG_MODULE).admin.storefrontUrl
-  const adresse = butikk ? adresseTilBilde(url, butikk) : null
-  if (!adresse) {
-    return null
-  }
-  try {
-    // Videresendinger følges ikke. De kunne ført hvor som helst.
-    const svar = await fetch(adresse, { redirect: "error", signal: AbortSignal.timeout(VENT_MS) })
-    if (!svar.ok || Number(svar.headers.get("content-length")) > MAKS) {
-      logger.warn(`Kunne ikke avgjøre om bildet er frilagt (${svar.status}): ${adresse}`)
-      return null
+  const svar = new Map<string, boolean | null>()
+  for (const url of new Set(urler)) {
+    try {
+      // Samme vern som for kortfargen: bare bilder lastet opp hit, adressen tolket og sjekket, og grenser på tid og
+      // størrelse (lib/bilder.ts).
+      const adresse = bildeadresse(url)
+      svar.set(url, adresse ? await erFrilagt(await hentBilde(adresse)) : null)
+    } catch (e) {
+      logger.warn(`Kunne ikke avgjøre om bildet er frilagt: ${url} (${e instanceof Error ? e.message : e})`)
+      svar.set(url, null)
     }
-    const fil = Buffer.from(await svar.arrayBuffer())
-    return fil.length > MAKS ? null : await erFrilagt(fil)
-  } catch (e) {
-    logger.warn(`Kunne ikke avgjøre om bildet er frilagt: ${adresse} (${e instanceof Error ? e.message : e})`)
-    return null
   }
+  return svar
 }

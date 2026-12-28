@@ -78,6 +78,12 @@ const forslagsbildeSkjema = z
     ki_generert: z.boolean(),
   })
   .refine((bilde) => bilde.rettighet !== "tillatelse" || !!bilde.kilde, norsk("skjema.skrivTillatelse"))
+// Hver adresse én gang. Samme bilde to ganger ville stått to ganger i galleriet, og blitt lest to ganger.
+const forslagsbilder = z
+  .array(forslagsbildeSkjema)
+  .min(1)
+  .max(10)
+  .refine((bilder) => new Set(bilder.map((bilde) => bilde.url)).size === bilder.length, norsk("skjema.sammeBilde"))
 
 export const sortforslagSkjema = z
   .object({
@@ -85,7 +91,7 @@ export const sortforslagSkjema = z
     art: handle.optional(),
     ny_art: artfaktaSkjema.optional(),
     sort: sortfaktaSkjema,
-    bilder: z.array(forslagsbildeSkjema).min(1).max(10),
+    bilder: forslagsbilder,
   })
   .refine((forslag) => !!forslag.art !== !!forslag.ny_art, norsk("skjema.velgArt"))
 
@@ -235,7 +241,7 @@ const opprettSortforslagStep = createStep(
     if (finnes) {
       throw feil(MedusaError.Types.DUPLICATE_ERROR, FINNES[finnes.status])
     }
-    const frilagt = await Promise.all(forslag.bilder.map((bilde) => lesFrilagt(container, bilde.url)))
+    const frilagt = await lesFrilagt(container, forslag.bilder.map((bilde) => bilde.url))
 
     const laget: Laget = { slekt_id: null, art_id: null, serie_id: null, sort_id: null, bilde_ids: [] }
     // Rydder selv hvis et av kallene under feiler, for da kjøres ikke kompenseringen til dette steget.
@@ -272,7 +278,7 @@ const opprettSortforslagStep = createStep(
       const bilder = await bibliotek.createPlantebildes(
         forslag.bilder.map((bilde, i) => ({
           ...bilde,
-          frilagt: frilagt[i],
+          frilagt: frilagt.get(bilde.url) ?? null,
           rolle: "annet" as const,
           status: "foreslatt" as const,
           rekkefolge: i,
@@ -436,14 +442,7 @@ const godkjennSortforslagStep = createStep(
       }
     }
     const rolle = new Map(godkjenning.bilder.map((bilde) => [bilde.id, bilde.rolle]))
-    // Det som ikke kunne avgjøres da bonden lastet opp bildet, prøves på nytt nå.
-    const bilder = await Promise.all(
-      sort.bilder.map(async (bilde) => ({
-        id: bilde.id,
-        rolle: rolle.get(bilde.id) ?? bilde.rolle,
-        frilagt: bilde.frilagt ?? (await lesFrilagt(container, bilde.url)),
-      }))
-    )
+    const bilder = sort.bilder.map((bilde) => ({ id: bilde.id, rolle: rolle.get(bilde.id) ?? bilde.rolle }))
     if (godkjenning.portrett && !erOpplastet(godkjenning.portrett.url)) {
       throw adminfeil(MedusaError.Types.INVALID_DATA, "Det frilagte blomsterhodet må lastes opp på nytt")
     }
@@ -451,7 +450,11 @@ const godkjennSortforslagStep = createStep(
     if (!godkjenning.portrett && !bilder.some((bilde) => bilde.rolle === "portrett")) {
       throw adminfeil(MedusaError.Types.INVALID_DATA, "En sort kan ikke godkjennes uten det frilagte blomsterhodet")
     }
-    const portrettErFrilagt = godkjenning.portrett ? await lesFrilagt(container, godkjenning.portrett.url) : null
+    // Det som ikke kunne avgjøres da bonden lastet opp bildet, prøves på nytt nå, sammen med et nytt portrett.
+    const frilagt = await lesFrilagt(container, [
+      ...sort.bilder.flatMap((bilde) => (bilde.frilagt === null ? [bilde.url] : [])),
+      ...(godkjenning.portrett ? [godkjenning.portrett.url] : []),
+    ])
 
     const forrige: Forrige = {
       sort: {
@@ -520,7 +523,13 @@ const godkjennSortforslagStep = createStep(
       await bibliotek.updatePlantesorts({ id: sort.id, ...fakta, serie_id: serie.id, status: "godkjent", merknad: null })
 
       if (bilder.length) {
-        await bibliotek.updatePlantebildes(bilder.map((bilde) => ({ ...bilde, status: "godkjent" as const })))
+        await bibliotek.updatePlantebildes(
+          bilder.map((bilde, i) => ({
+            ...bilde,
+            frilagt: sort.bilder[i].frilagt ?? frilagt.get(sort.bilder[i].url) ?? null,
+            status: "godkjent" as const,
+          }))
+        )
       }
       if (godkjenning.portrett) {
         // Hodet er laget av et av bildene bonden lastet opp, så retten og krediteringen følger det første av dem.
@@ -532,7 +541,7 @@ const godkjennSortforslagStep = createStep(
           kilde: kilde?.kilde ?? null,
           kreditering: kilde?.kreditering ?? null,
           ki_generert: kilde?.ki_generert ?? false,
-          frilagt: portrettErFrilagt,
+          frilagt: frilagt.get(godkjenning.portrett.url) ?? null,
           rekkefolge: 0,
           status: "godkjent",
           sort_id: sort.id,
@@ -638,7 +647,7 @@ export const forslagsrettingSkjema = z.object({
   sort: sortfaktaSkjema,
   // Bare når arten er ny og foreslått av henne. Ellers null.
   art: riktigeMaal(z.object(artfaktaUtenNavn)).nullable().optional(),
-  bilder: z.array(forslagsbildeSkjema).min(1).max(10),
+  bilder: forslagsbilder,
 })
 
 type Retting = z.infer<typeof forslagsrettingSkjema>
@@ -824,12 +833,9 @@ const rettSortforslagStep = createStep(
 
     const bilder = [...sort.bilder].sort((a, b) => a.rekkefolge - b.rekkefolge)
     const kjente = new Set(bilder.map((bilde) => bilde.url))
-    const frilagt = new Map(
-      await Promise.all(
-        retting.bilder
-          .filter((bilde) => !kjente.has(bilde.url))
-          .map(async (bilde) => [bilde.url, await lesFrilagt(container, bilde.url)] as const)
-      )
+    const frilagt = await lesFrilagt(
+      container,
+      retting.bilder.flatMap((bilde) => (kjente.has(bilde.url) ? [] : [bilde.url]))
     )
     const forrige: ForRetting = {
       sort: {

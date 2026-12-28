@@ -1,5 +1,6 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+import PlantesortDroppvare from "../links/plantesort-droppvare"
 import { BONDE_MODULE } from "../modules/bonde"
 import type BondeService from "../modules/bonde/service"
 import { DROPPSTATUSER, SYNLIGE_DROPP } from "../modules/dropp/models/felles"
@@ -42,31 +43,80 @@ const portrettI = (bilder: Bildeholder[]) =>
     .flatMap((bilde) => (bilde?.status === "godkjent" && bilde.rolle === "portrett" ? [bilde] : []))
     .sort((a, b) => a.rekkefolge - b.rekkefolge)[0]?.url ?? null
 
-// Alle godkjente bønder leses i ett kall med droppene sine, og sidene deres i ett til, uansett hvor mange sorter det
-// gjelder. Gir for hver sort bøndene som dyrker den, med droppet hos hver av dem som er nærmest å kunne bestilles
-// (null når sorten bare står på siden hennes). Bare dropp med en status i droppstatuser teller.
-// Taket: arbeidet vokser med alle bøndene og alle droppene deres, også dem som ikke teller (de siles bort her).
-// Blir det mange års dropp, bør droppene hentes for seg med status i droppstatuser, slik lib/dropp.ts gjør.
+// Droppvarene sortene er med i, og droppet hver av dem står i. To kall, uansett hvor mange sorter.
+export type Droppvarelenke = { droppvare_id: string; plantesort_id: string; dropp_id: string }
+export async function lesDroppvarer(container: MedusaContainer, plantesort_id: string[]): Promise<Droppvarelenke[]> {
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  if (!plantesort_id.length) {
+    return []
+  }
+  const { data: lenker } = await query.graph({
+    entity: PlantesortDroppvare.entryPoint,
+    fields: ["droppvare_id", "plantesort_id"],
+    filters: { plantesort_id },
+  })
+  if (!lenker.length) {
+    return []
+  }
+  const { data: varer } = await query.graph({
+    entity: "droppvare",
+    fields: ["id", "dropp_id"],
+    filters: { id: lenker.map((lenke) => lenke.droppvare_id) },
+  })
+  const droppFor = new Map(varer.map((vare) => [vare.id, vare.dropp_id]))
+  return lenker.flatMap((lenke) => {
+    const dropp_id = droppFor.get(lenke.droppvare_id)
+    return dropp_id ? [{ droppvare_id: lenke.droppvare_id, plantesort_id: lenke.plantesort_id, dropp_id }] : []
+  })
+}
+
+// Gir for hver sort bøndene som dyrker den, med droppet hos hver av dem som er nærmest å kunne bestilles (null når
+// sorten bare står på siden hennes). Bare godkjente bønder, og bare dropp med en status i droppstatuser.
+// Droppene og sidene siles i spørringene. Med kun leses bare det som gjelder den ene sorten: droppene den er med i
+// (dropp_id, fra lesDroppvarer) og sidene som har den. Uten leses alle droppene med statusene og alle sidene, og
+// taket er at det vokser med alle bøndenes dropp. Fire kall, seks med kun, uansett hvor mange sorter og bønder.
 export async function lesDyrkerkart(
   container: MedusaContainer,
-  droppstatuser: readonly Droppstatus[]
+  droppstatuser: readonly Droppstatus[],
+  kun?: { plantesort_id: string; dropp_id: string[] }
 ): Promise<Dyrkerkart> {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const bondetjeneste: BondeService = container.resolve(BONDE_MODULE)
-  const { data: bonder } = await query.graph({
-    entity: "bonde",
-    fields: [
-      "id", "handle", "merke", "navn", "sted", "bilde", "bilde_fokus", "bilde_zoom",
-      "dropps.handle", "dropps.navn", "dropps.status", "dropps.varer.plantesort.id",
-      "dropps.varer.andeler.bonde_id", "dropps.varer.andeler.antall",
-    ],
-    filters: { status: "godkjent" },
-  })
-  const ider = bonder.map((bonde) => bonde.id)
-  const sider = ider.length
-    ? await bondetjeneste.listBondesides({ bonde_id: ider }, { select: ["bonde_id", "topp", "deler", "blomstene"] })
-    : []
-  const sideFor = new Map(sider.map((side) => [side.bonde_id, side]))
+  const [{ data: droppene }, sider] = await Promise.all([
+    kun && !kun.dropp_id.length
+      ? { data: [] }
+      : query.graph({
+          entity: "dropp",
+          fields: [
+            "handle", "navn", "status", "bonde.id",
+            "varer.plantesort.id", "varer.andeler.bonde_id", "varer.andeler.antall",
+          ],
+          filters: { status: [...droppstatuser], ...(kun ? { id: kun.dropp_id } : {}) },
+        }),
+    // blomstene er en JSON-liste med sort-id-er. $contains blir @> i Postgres.
+    bondetjeneste.listBondesides(kun ? { blomstene: { $contains: [kun.plantesort_id] } } : {}, {
+      select: ["bonde_id", "deler", "blomstene"],
+    }),
+  ])
+  const ider = new Set([
+    ...sider.map((side) => side.bonde_id),
+    ...droppene.flatMap((dropp) => [
+      ...(dropp.bonde ? [dropp.bonde.id] : []),
+      ...(dropp.varer ?? []).flatMap((vare) => (vare?.andeler ?? []).flatMap((andel) => (andel ? [andel.bonde_id] : []))),
+    ]),
+  ])
+  const [{ data: bonder }, topper] = ider.size
+    ? await Promise.all([
+        query.graph({
+          entity: "bonde",
+          fields: ["id", "handle", "merke", "navn", "sted", "bilde", "bilde_fokus", "bilde_zoom"],
+          filters: { id: [...ider], status: "godkjent" },
+        }),
+        bondetjeneste.listBondesides({ bonde_id: [...ider] }, { select: ["bonde_id", "topp"] }),
+      ])
+    : [{ data: [] }, []]
+  const godkjent = new Set(bonder.map((bonde) => bonde.id))
+  const toppFor = new Map(topper.map((side) => [side.bonde_id, side.topp]))
 
   const dyrkere = new Map<string, Map<string, Dropp | null>>()
   const merk = (sort_id: string, bonde_id: string, dropp: Dropp | null) => {
@@ -77,29 +127,28 @@ export async function lesDyrkerkart(
     }
     dyrkere.set(sort_id, hos)
   }
-  const teller = (status: string): status is Droppstatus => (droppstatuser as readonly string[]).includes(status)
-  for (const bonde of bonder) {
-    const side = sideFor.get(bonde.id)
-    const skjult = ((side?.deler ?? null) as Deler)?.skjult ?? []
-    if (side && !skjult.includes("blomstene")) {
+  for (const side of sider) {
+    const skjult = ((side.deler ?? null) as Deler)?.skjult ?? []
+    if (godkjent.has(side.bonde_id) && !skjult.includes("blomstene")) {
       // Lagret som JSON. Formen er blomsteneSkjema i src/workflows/bondeside/skjema.ts: id-ene til sortene.
       for (const sort_id of (side.blomstene ?? []) as unknown as string[]) {
-        merk(sort_id, bonde.id, null)
+        merk(sort_id, side.bonde_id, null)
       }
     }
-    for (const dropp of bonde.dropps ?? []) {
-      if (!dropp || !teller(dropp.status)) {
-        continue
-      }
-      for (const vare of dropp.varer ?? []) {
-        if (vare?.plantesort) {
-          const droppet = { handle: dropp.handle, navn: dropp.navn, status: dropp.status }
-          merk(vare.plantesort.id, bonde.id, droppet)
-          // Medbøndene som har plugger av sorten. En som ikke er godkjent, faller bort når bøndene slås opp under.
-          for (const andel of vare.andeler ?? []) {
-            if (andel && andel.antall > 0) {
-              merk(vare.plantesort.id, andel.bonde_id, droppet)
-            }
+  }
+  for (const dropp of droppene) {
+    // Droppet teller bare når hovedbonden er godkjent.
+    if (!dropp.bonde || !godkjent.has(dropp.bonde.id)) {
+      continue
+    }
+    const droppet: Dropp = { handle: dropp.handle, navn: dropp.navn, status: dropp.status }
+    for (const vare of dropp.varer ?? []) {
+      if (vare?.plantesort) {
+        merk(vare.plantesort.id, dropp.bonde.id, droppet)
+        // Medbøndene som har plugger av sorten. En som ikke er godkjent, faller bort når bøndene slås opp under.
+        for (const andel of vare.andeler ?? []) {
+          if (andel && andel.antall > 0) {
+            merk(vare.plantesort.id, andel.bonde_id, droppet)
           }
         }
       }
@@ -115,7 +164,7 @@ export async function lesDyrkerkart(
           handle: bonde.handle,
           merke: bonde.merke,
           navn: bonde.navn,
-          sted: ((sideFor.get(bonde.id)?.topp ?? null) as Toppen)?.sted || bonde.sted,
+          sted: ((toppFor.get(bonde.id) ?? null) as Toppen)?.sted || bonde.sted,
           bilde: bonde.bilde,
           bilde_fokus: bonde.bilde_fokus,
           bilde_zoom: bonde.bilde_zoom,

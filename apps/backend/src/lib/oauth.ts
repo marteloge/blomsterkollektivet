@@ -8,6 +8,7 @@ import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/util
 import { TILGANGER, type Tilgang } from "../modules/bondeapi/models/felles"
 import { OAUTH_MODULE } from "../modules/oauth"
 import type OauthService from "../modules/oauth/service"
+import { butikkadresse } from "./butikk"
 import { harTilgang, lesAbonnement } from "./niva"
 
 // OAUTH 2.1 FOR MCP-TJENESTEN (docs/api-og-mcp.md, «MCP»). Backend er autorisasjonsserveren for MCP-tjenesten i
@@ -20,7 +21,6 @@ import { harTilgang, lesAbonnement } from "./niva"
 export const utsteder = () => (process.env.BACKEND_URL || `http://localhost:${process.env.PORT || 9000}`).replace(/\/+$/, "")
 // MCP-tjenesten. Tokenene utstedes bare for den (RFC 8707), og den er den eneste ressursen.
 export const mcpAdresse = () => normaliserRessurs(process.env.MCP_URL || "http://localhost:9200/mcp") ?? ""
-export const butikkadresse = () => (process.env.STOREFRONT_URL || "http://localhost:8000").replace(/\/+$/, "")
 
 // Hemmeligheten MCP-tjenesten sender i x-bk-mcp-tjeneste. Uten den i miljøet virker verken /oauth/introspect eller
 // tokenene mot /bondeapi: da stenges alt, i stedet for å åpnes.

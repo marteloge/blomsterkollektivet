@@ -43,13 +43,7 @@ const opprettPlanteartStep = createStep(
         )
       }
     }
-    const frilagt = new Map(
-      await Promise.all(
-        [...bilder, ...sorter.flatMap((sort) => sort.bilder)].map(
-          async (bilde) => [bilde.url, await lesFrilagt(container, bilde.url)] as const
-        )
-      )
-    )
+    const frilagt = await lesFrilagt(container, [...bilder, ...sorter.flatMap((sort) => sort.bilder)].map((b) => b.url))
 
     // Rydder selv hvis et av kallene under feiler, for da kjøres ikke kompenseringen til dette steget.
     try {

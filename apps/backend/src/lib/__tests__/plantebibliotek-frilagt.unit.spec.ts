@@ -1,6 +1,9 @@
 /// <reference types="jest" />
 import sharp from "sharp"
-import { adresseTilBilde, erFrilagt, kantenErGjennomsiktig } from "../plantebibliotek-frilagt"
+import { bildeadresse } from "../bilder"
+import { FILADRESSE } from "../butikk"
+import { butikkadresse } from "../butikk"
+import { erFrilagt, kantenErGjennomsiktig } from "../plantebibliotek-frilagt"
 
 // Om et bilde i biblioteket er frilagt (src/lib/plantebibliotek-frilagt.ts).
 
@@ -57,16 +60,24 @@ describe("kantenErGjennomsiktig", () => {
   })
 })
 
-describe("adresseTilBilde", () => {
-  const butikk = "https://butikk.example"
+// Adressene frilagt (og kortfargen) henter bilder fra (src/lib/bilder.ts).
+describe("bildeadresse", () => {
+  const fillager = FILADRESSE.endsWith("/") ? FILADRESSE : `${FILADRESSE}/`
 
-  it("bilder i butikken hentes fra butikken", () => {
-    expect(adresseTilBilde("/bibliotek/scabiosa/banana.png", butikk)).toBe(`${butikk}/bibliotek/scabiosa/banana.png`)
+  it("bilder i butikken hentes fra butikken, opplastede fra fillageret", () => {
+    expect(bildeadresse("/bibliotek/scabiosa/banana.png")?.href).toBe(`${butikkadresse()}/bibliotek/scabiosa/banana.png`)
+    expect(bildeadresse(`${fillager}bilde.png`)?.href).toBe(`${fillager}bilde.png`)
   })
 
   it("adresser på andre nettsteder hentes ikke", () => {
-    expect(adresseTilBilde("http://169.254.169.254/latest/meta-data", butikk)).toBeNull()
-    expect(adresseTilBilde("//annet.example/bilde.png", butikk)).toBeNull()
-    expect(adresseTilBilde("/\\annet.example/bilde.png", butikk)).toBeNull()
+    expect(bildeadresse("http://169.254.169.254/latest/meta-data")).toBeNull()
+    expect(bildeadresse("//annet.example/bilde.png")).toBeNull()
+    expect(bildeadresse("/\\annet.example/bilde.png")).toBeNull()
+  })
+
+  it("en sti som går ut av fillageret, hentes ikke", () => {
+    expect(bildeadresse(`${fillager}../x`)).toBeNull()
+    expect(bildeadresse(`${fillager}%2e%2e/x`)).toBeNull()
+    expect(bildeadresse(`${fillager}%2E%2E/admin/x`)).toBeNull()
   })
 })

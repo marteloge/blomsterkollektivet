@@ -1,9 +1,8 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
-import PlantesortDroppvare from "../links/plantesort-droppvare"
 import { DROPPSTATUSER, SYNLIGE_DROPP } from "../modules/dropp/models/felles"
 import type PlantebibliotekService from "../modules/plantebibliotek/service"
-import { lesDyrkerkart, type Dyrkerkart } from "./dyrkere"
+import { lesDroppvarer, lesDyrkerkart, type Droppvarelenke, type Dyrkerkart } from "./dyrkere"
 import { fase } from "./fase"
 import { tilHandle } from "./handle"
 import { lesMedbondekart, medbonderI } from "./medbonde"
@@ -82,26 +81,13 @@ const ansikt = (bonde: Ansikt) => ({
   bilde_zoom: bonde.bilde_zoom,
 })
 
-// SELGES I: droppene sortene er med i, som er annonsert eller åpne. Hvert dropp står én gang, med sortene det har av
-// dem og bøndene som selger i det. Fem kall uansett hvor mange sorter og dropp det gjelder.
-async function lesDroppeneMed(container: MedusaContainer, plantesort_id: string[]) {
+// SELGES I: droppene sortene er med i (varene fra lesDroppvarer), som er annonsert eller åpne. Hvert dropp står én
+// gang, med sortene det har av dem og bøndene som selger i det. To kall uansett hvor mange sorter og dropp.
+async function lesDroppeneMed(container: MedusaContainer, varer: Droppvarelenke[]) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
-  if (!plantesort_id.length) {
+  if (!varer.length) {
     return []
   }
-  const { data: lenker } = await query.graph({
-    entity: PlantesortDroppvare.entryPoint,
-    fields: ["droppvare_id", "plantesort_id"],
-    filters: { plantesort_id },
-  })
-  if (!lenker.length) {
-    return []
-  }
-  const { data: varer } = await query.graph({
-    entity: "droppvare",
-    fields: ["id", "dropp_id"],
-    filters: { id: lenker.map((lenke) => lenke.droppvare_id) },
-  })
   const { data: droppene } = await query.graph({
     entity: "dropp",
     fields: [
@@ -111,10 +97,9 @@ async function lesDroppeneMed(container: MedusaContainer, plantesort_id: string[
     ],
     filters: { id: [...new Set(varer.map((vare) => vare.dropp_id))], status: [...SYNLIGE_DROPP] },
   })
-  const sortFor = new Map(lenker.map((lenke) => [lenke.droppvare_id, lenke.plantesort_id]))
   const sorterI = new Map<string, Set<string>>()
   for (const vare of varer) {
-    sorterI.set(vare.dropp_id, (sorterI.get(vare.dropp_id) ?? new Set()).add(sortFor.get(vare.id)!))
+    sorterI.set(vare.dropp_id, (sorterI.get(vare.dropp_id) ?? new Set()).add(vare.plantesort_id))
   }
   const medbonde = await lesMedbondekart(container, droppene.flatMap((dropp) => dropp.medbonder))
   return droppene.map((dropp) => {
@@ -196,20 +181,77 @@ export async function lesSlekter(container: MedusaContainer, locale?: string) {
     .sort((a, b) => a.navn.localeCompare(b.navn, "nb"))
 }
 
+// Det butikken viser om en art på slekts- og sortssiden. Feltene leses ved navn, så det som er internt (status,
+// id-er, tidsstempler) ikke går ut.
+type Artfelt = {
+  handle: string
+  latinsk_navn: string
+  navn: string | null
+  andre_navn: (string | null)[]
+  familie: string | null
+  levetid: string
+  bruk: (string | null)[]
+  lys: (string | null)[]
+  hoyde_cm_min: number | null
+  hoyde_cm_max: number | null
+  planteavstand_cm: number | null
+  blomstring_fra: number | null
+  blomstring_til: number | null
+  herdighet: string | null
+  kulde: string | null
+  vaseliv_dager_min: number | null
+  vaseliv_dager_max: number | null
+  omtale: string | null
+  dyrkerad: string | null
+  updated_at: Date | string
+}
+const artUt = (art: Artfelt) => ({
+  handle: art.handle,
+  latinsk_navn: art.latinsk_navn,
+  navn: art.navn,
+  andre_navn: art.andre_navn,
+  familie: art.familie,
+  levetid: art.levetid,
+  bruk: art.bruk,
+  lys: art.lys,
+  hoyde_cm_min: art.hoyde_cm_min,
+  hoyde_cm_max: art.hoyde_cm_max,
+  planteavstand_cm: art.planteavstand_cm,
+  blomstring_fra: art.blomstring_fra,
+  blomstring_til: art.blomstring_til,
+  herdighet: art.herdighet,
+  kulde: art.kulde,
+  vaseliv_dager_min: art.vaseliv_dager_min,
+  vaseliv_dager_max: art.vaseliv_dager_max,
+  omtale: art.omtale,
+  dyrkerad: art.dyrkerad,
+  updated_at: art.updated_at,
+})
+
+// Et bilde slik slekts- og sortssiden viser det. Ikke kilde (der tillatelsen står) og ikke id-er.
+type Bildeut = Bildefelt & { rolle: string; rekkefolge: number; frilagt: boolean | null }
+const bildeUt = (bilde: Bildeut) => ({ ...visning(bilde), rolle: bilde.rolle, rekkefolge: bilde.rekkefolge, frilagt: bilde.frilagt })
+
 // Siden for en slekt: artene med fakta og dyrkeråd, sortene under hver art, og droppene som selger noe fra slekten.
+// Id-ene leses fordi oversettelsene finnes med dem, men sendes ikke ut.
 export async function lesSlekt(container: MedusaContainer, handle: string, locale?: string) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data } = await query.graph({
     entity: "planteslekt",
     fields: [
       "id", "handle", "navn", "latinsk_navn", "andre_navn", "omtale", "updated_at",
-      "arter.*",
+      "arter.id", "arter.status", "arter.handle", "arter.latinsk_navn", "arter.navn", "arter.andre_navn",
+      "arter.familie", "arter.levetid", "arter.bruk", "arter.lys", "arter.hoyde_cm_min", "arter.hoyde_cm_max",
+      "arter.planteavstand_cm", "arter.blomstring_fra", "arter.blomstring_til", "arter.herdighet", "arter.kulde",
+      "arter.vaseliv_dager_min", "arter.vaseliv_dager_max", "arter.omtale", "arter.dyrkerad", "arter.updated_at",
       "arter.serier.id", "arter.serier.handle", "arter.serier.navn", "arter.serier.omtale", "arter.serier.foredler",
       "arter.sorter.id", "arter.sorter.handle", "arter.sorter.navn", "arter.sorter.fullt_navn", "arter.sorter.farge",
       "arter.sorter.fargegrupper", "arter.sorter.blomst_cm_min", "arter.sorter.blomst_cm_max",
       "arter.sorter.hoyde_cm_min", "arter.sorter.hoyde_cm_max", "arter.sorter.egenskaper", "arter.sorter.status",
       "arter.sorter.updated_at", "arter.sorter.serie.handle", "arter.sorter.serie.navn",
-      "arter.sorter.bilder.*",
+      "arter.sorter.bilder.url", "arter.sorter.bilder.rolle", "arter.sorter.bilder.alt",
+      "arter.sorter.bilder.kreditering", "arter.sorter.bilder.rettighet", "arter.sorter.bilder.ki_generert",
+      "arter.sorter.bilder.rekkefolge", "arter.sorter.bilder.frilagt", "arter.sorter.bilder.status",
     ],
     filters: { handle },
   }, { locale })
@@ -229,8 +271,8 @@ export async function lesSlekt(container: MedusaContainer, handle: string, local
     andre_navn: slekt.andre_navn,
     omtale: slekt.omtale,
     updated_at: sist(slekt.updated_at, ...arter.map((art) => art.updated_at), ...alle.map((sort) => sort.updated_at)),
-    arter: arter.map(({ id: _id, status: _status, slekt_id: _slekt, created_at: _laget, deleted_at: _slettet, sorter, serier, ...art }) => ({
-      ...art,
+    arter: arter.map(({ sorter, serier, ...art }) => ({
+      ...artUt(art),
       // Bare seriene som har en sort å vise.
       serier: serier.flatMap((serie) =>
         serie && sorter.some((sort) => sort.serie?.handle === serie.handle)
@@ -238,10 +280,26 @@ export async function lesSlekt(container: MedusaContainer, handle: string, local
           : []
       ),
       sorter: sorter
-        .map(({ id: _sortId, status: _sortstatus, ...sort }) => ({ ...sort, bilder: bilderI(sort.bilder) }))
+        .map((sort) => ({
+          handle: sort.handle,
+          navn: sort.navn,
+          fullt_navn: sort.fullt_navn,
+          farge: sort.farge,
+          fargegrupper: sort.fargegrupper,
+          blomst_cm_min: sort.blomst_cm_min,
+          blomst_cm_max: sort.blomst_cm_max,
+          hoyde_cm_min: sort.hoyde_cm_min,
+          hoyde_cm_max: sort.hoyde_cm_max,
+          egenskaper: sort.egenskaper,
+          updated_at: sort.updated_at,
+          serie: sort.serie ? { handle: sort.serie.handle, navn: sort.serie.navn } : null,
+          bilder: bilderI(sort.bilder).map(bildeUt),
+        }))
         .sort((a, b) => a.fullt_navn.localeCompare(b.fullt_navn, "nb")),
     })),
-    selges_i: (await lesDroppeneMed(container, alle.map((sort) => sort.id))).map((dropp) => dropp.selges),
+    selges_i: (await lesDroppeneMed(container, await lesDroppvarer(container, alle.map((sort) => sort.id)))).map(
+      (dropp) => dropp.selges
+    ),
   }
 }
 
@@ -267,7 +325,7 @@ export async function lesOversikt(container: MedusaContainer, locale?: string) {
     lesDyrkerkart(container, DROPPSTATUSER),
   ])
   const sorter = data.filter((sort) => sort.art.status === "godkjent")
-  const droppene = await lesDroppeneMed(container, sorter.map((sort) => sort.id))
+  const droppene = await lesDroppeneMed(container, await lesDroppvarer(container, sorter.map((sort) => sort.id)))
   const frist = (dropp: Droppet) => (dropp.selges.frist_at ? new Date(dropp.selges.frist_at).getTime() : Infinity)
 
   return {
@@ -317,7 +375,9 @@ export async function lesOversikt(container: MedusaContainer, locale?: string) {
 const MAKS_ANDRE = 12
 
 // Oppslaget for en sort, funnet med adressen (slekt og sort) eller med nøkkelen søknader og utkast bruker
-// (art og sort). Har arten, serien, bildene, droppene den selges i, og andre sorter i slekten.
+// (art og sort). Har arten, serien, bildene, droppene den selges i, bøndene som dyrker den, og andre sorter i
+// slekten. Feltene leses ved navn: bondens første forslag (forrige), merknaden til henne, kilden til bildene og
+// id-ene skal ikke ut. Id-ene leses fordi oversettelsene og koblingene finnes med dem.
 export async function lesSortoppslag(
   container: MedusaContainer,
   hvor: { slekt: string; sort: string } | { art: string; sort: string },
@@ -327,8 +387,16 @@ export async function lesSortoppslag(
   const { data } = await query.graph({
     entity: "plantesort",
     fields: [
-      "*", "art.*", "art.slekt.id", "art.slekt.handle", "art.slekt.navn", "art.slekt.latinsk_navn", "serie.*",
-      "bilder.*",
+      "id", "handle", "navn", "fullt_navn", "andre_navn", "farge", "fargegrupper", "blomst_cm_min", "blomst_cm_max",
+      "hoyde_cm_min", "hoyde_cm_max", "egenskaper", "omtale", "updated_at", "serie_id",
+      "art.id", "art.status", "art.handle", "art.latinsk_navn", "art.navn", "art.andre_navn", "art.familie",
+      "art.levetid", "art.bruk", "art.lys", "art.hoyde_cm_min", "art.hoyde_cm_max", "art.planteavstand_cm",
+      "art.blomstring_fra", "art.blomstring_til", "art.herdighet", "art.kulde", "art.vaseliv_dager_min",
+      "art.vaseliv_dager_max", "art.omtale", "art.dyrkerad", "art.updated_at",
+      "art.slekt.id", "art.slekt.handle", "art.slekt.navn", "art.slekt.latinsk_navn",
+      "serie.id", "serie.handle", "serie.navn", "serie.omtale", "serie.foredler",
+      "bilder.url", "bilder.rolle", "bilder.alt", "bilder.kreditering", "bilder.rettighet", "bilder.ki_generert",
+      "bilder.rekkefolge", "bilder.frilagt", "bilder.status",
     ],
     filters: { handle: hvor.sort, status: "godkjent" },
   }, { locale })
@@ -356,13 +424,36 @@ export async function lesSortoppslag(
     .filter((annen) => annen.id !== sort.id)
     .sort((a, b) => sammeSerie(a) - sammeSerie(b) || a.fullt_navn.localeCompare(b.fullt_navn, "nb"))
 
+  const varer = await lesDroppvarer(container, [sort.id])
   const [droppene, kart] = await Promise.all([
-    lesDroppeneMed(container, [sort.id]),
-    lesDyrkerkart(container, DROPPSTATUSER),
+    lesDroppeneMed(container, varer),
+    lesDyrkerkart(container, DROPPSTATUSER, {
+      plantesort_id: sort.id,
+      dropp_id: [...new Set(varer.map((vare) => vare.dropp_id))],
+    }),
   ])
   return {
-    ...sort,
-    bilder: bilderI(sort.bilder),
+    handle: sort.handle,
+    navn: sort.navn,
+    fullt_navn: sort.fullt_navn,
+    andre_navn: sort.andre_navn,
+    farge: sort.farge,
+    fargegrupper: sort.fargegrupper,
+    blomst_cm_min: sort.blomst_cm_min,
+    blomst_cm_max: sort.blomst_cm_max,
+    hoyde_cm_min: sort.hoyde_cm_min,
+    hoyde_cm_max: sort.hoyde_cm_max,
+    egenskaper: sort.egenskaper,
+    omtale: sort.omtale,
+    updated_at: sort.updated_at,
+    art: {
+      ...artUt(sort.art),
+      slekt: { handle: sort.art.slekt.handle, navn: sort.art.slekt.navn, latinsk_navn: sort.art.slekt.latinsk_navn },
+    },
+    serie: sort.serie
+      ? { handle: sort.serie.handle, navn: sort.serie.navn, omtale: sort.serie.omtale, foredler: sort.serie.foredler }
+      : null,
+    bilder: bilderI(sort.bilder).map(bildeUt),
     selges_i: droppene.map((dropp) => dropp.selges),
     dyrkes_av: dyrkesAv(kart, sort.id, droppene),
     i_slekten: andre.slice(0, MAKS_ANDRE).map((annen) => ({

@@ -304,6 +304,7 @@ export const nb = {
   "skjema.blomstMinMax": "Minste blomst er større enn største",
   "skjema.hoydeMinMax": "Laveste høyde er større enn høyeste",
   "skjema.vaselivMinMax": "Korteste vaseliv er lengre enn lengste",
+  "skjema.sammeBilde": "Det samme bildet står flere ganger",
   "skjema.skrivTillatelse": "Skriv hvem som har gitt tillatelsen",
   "skjema.velgArt": "Velg en art, eller legg til en ny",
 
