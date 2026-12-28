@@ -378,6 +378,7 @@ Den ferdige Stripe-modulen i Medusa (`@medusajs/payment-stripe`, vi har Medusa 2
 5. Hvor lang tid tar det å godkjenne et norsk enkeltpersonforetak, og kreves ID-dokument fra start?
 6. Kan abonnementet og en engangsavgift trekkes fra bondens saldo, og hva koster det?
 7. Hvilket lands avgifter gjelder for bønder i Sverige, Danmark og Finland når plattformen er norsk?
+8. Felles kurv med varer fra flere bønder, lagret kort kopiert til hver konto og én betaling per konto: se [sending.md](sending.md), «Spørsmål».
 
 **Til Dintero:**
 

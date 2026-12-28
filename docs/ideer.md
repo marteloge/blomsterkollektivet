@@ -16,7 +16,7 @@ Ideer fra Marte som ikke er bestemt eller bygget. Nye ideer legges her, med dato
 | Prisliste for godkjente forhandlere (stilker) | 2026-12-22 | Notert. Bygger på [stilker.md](stilker.md) | Under |
 | Bondens e-poster: skriv til følgerne, se hvordan e-postene ser ut, og egne farger | 2026-12-28 | Idé, ikke bygget. Deler er planlagt i [epost.md](epost.md) | Under |
 | Kundens profil: se kjøpene, lagre blomster, logge inn med Google, og kjøp som følger med e-postadressen | 2026-12-28 | Skrevet ned. Mye finnes, se under | Under |
-| Sending: flere dropp i samme pakke, med én frakt | 2026-12-28 | Vurdert. Ikke tegnet, ikke bygget. Fire spørsmål til Marte | Under |
+| Sending: flere dropp i samme pakke, med én frakt | 2026-12-28 | Stripe er lest og prøvd i sandboxen. Ikke tegnet, ikke bygget | [sending.md](sending.md) |
 
 ## Blomsterabonnement
 
@@ -414,6 +414,8 @@ Det er tre ting:
 - **Hvem skriver teksten:** to–tre setninger per side, ellers blir siden bare en filtrert liste som Google regner som en kopi.
 
 ## Sending: flere dropp i samme pakke
+
+**Videre i [sending.md](sending.md):** Marte svarte på spørsmålene samme dag, og Stripe er lest og prøvd. Det som står under, er den første vurderingen. Forslaget er endret: kunden kan få én kurv og ett trykk, med én betaling per bonde.
 
 **Marte 2026-12-28:** hun og Fjola har Scoop-droppet sammen, men skal selge egenproduserte planter hver for seg. Kan de ha hvert sitt dropp som kobles til samme frakt, så kunden kan handle fra alle og få én pakke? Kanskje slik at flere dropp er koblet til én sending.
 
