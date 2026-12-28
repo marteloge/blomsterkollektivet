@@ -5,8 +5,10 @@ import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 
-// Spørsmålet om informasjonskapsler, nederst på skjermen til kunden har svart. Ja og nei er like store og står
-// side om side, så det ene ikke er lettere å velge enn det andre. Svaret kan endres med lenken i bunnen (Kapsellenke).
+// Spørsmålet om informasjonskapsler: en lav pille nederst i midten til kunden har svart. Ja og nei er like store og
+// står side om side, så det ene ikke er lettere å velge enn det andre. En pille som bare sier «vi bruker
+// informasjonskapsler» med en lukkeknapp holder ikke: kapselen krever et ja, og den lagres ikke før kunden har sagt det.
+// Forklaringen står bak lenken (personvernerklæringen). Svaret kan endres med lenken i bunnen (Kapsellenke).
 // "spurt": vist fordi kunden ikke har svart. "bedt": åpnet fra lenken, og da flyttes fokus hit.
 export default function Kapselvalg() {
   const t = useTranslations("felles.kapsler")
@@ -44,22 +46,14 @@ export default function Kapselvalg() {
   }
 
   return (
-    <section className="kapselvalg" aria-labelledby="kapselvalg-tittel" tabIndex={-1} ref={flate}>
-      <h2 id="kapselvalg-tittel">{t("tittel")}</h2>
-      <p>
-        {t("tekst")}{" "}
-        <Link className="lenke" href="/personvern#maling">
-          {t("lesMer")}
-        </Link>
-      </p>
-      <div>
-        <button type="button" className="knapp" onClick={() => svar(true)}>
-          {t("ja")}
-        </button>
-        <button type="button" className="knapp" onClick={() => svar(false)}>
-          {t("nei")}
-        </button>
-      </div>
+    <section className="kapselvalg" aria-label={t("tittel")} tabIndex={-1} ref={flate}>
+      <p>{t.rich("sporsmal", { lenke: (deler) => <Link href="/personvern#maling">{deler}</Link> })}</p>
+      <button type="button" onClick={() => svar(true)}>
+        {t("ja")}
+      </button>
+      <button type="button" onClick={() => svar(false)}>
+        {t("nei")}
+      </button>
     </section>
   )
 }

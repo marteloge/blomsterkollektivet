@@ -320,6 +320,8 @@
   .forside .sortpanel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 76px 1fr; column-gap: 14px; max-height: 64svh; overflow: auto; overscroll-behavior: contain; padding: 26px 20px calc(18px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; box-shadow: 0 -18px 50px -20px color-mix(in srgb, var(--skygge) 80%, transparent); opacity: 1; transform: translateY(105%); transition: transform .42s cubic-bezier(.2, .8, .2, 1), visibility 0s .42s; }
   .forside .sortpanel[data-apen] { transform: translateY(var(--dra, 0px)); transition: transform .42s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
   .forside .sortpanel.drar { transition: none; }
+  /* Arket dekker bunnen av skjermen, og spørsmålet om informasjonskapsler ville ligget over bestillingsknappen. */
+  html:has(.forside .sortpanel[data-apen]) .kapselvalg { visibility: hidden; }
   .forside .grep { position: absolute; left: 0; right: 0; top: 0; display: block; height: 26px; touch-action: none; cursor: grab; }
   .forside .grep::before { content: ""; position: absolute; left: 50%; top: 9px; width: 40px; height: 4px; translate: -50% 0; border-radius: 4px; background: var(--linje); }
   .forside .paneltopp { display: contents; }

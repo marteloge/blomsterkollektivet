@@ -513,14 +513,24 @@ html[data-brett="full"] .pakkenavn { margin-top: 24px; font-size: 16px; }
 .bunn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 90px 20px 30px; font-size: 15px; color: var(--dus); text-align: center; }
 .bunn .logo { font-size: calc(24px * var(--logoskala)); }
 .bunn .kapsellenke { padding: 0; border: 0; background: none; cursor: pointer; }
-/* Spørsmålet om informasjonskapsler (modules/bk/felles/kapselvalg.tsx): et hvitt kort nede til venstre, over alt
-   annet som står fast nederst. De to knappene er like, så ja ikke er lettere å velge enn nei. */
-.kapselvalg { position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 70; width: min(430px, calc(100vw - 32px)); padding: 26px 28px 28px; border-radius: 28px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 12%, transparent), 0 30px 60px -24px color-mix(in srgb, var(--skygge) 80%, transparent); }
+/* Spørsmålet om informasjonskapsler (modules/bk/felles/kapselvalg.tsx): en lav pille nederst i midten. De to svarene
+   er like, så ja ikke er lettere å velge enn nei. Pillen ligger under brettet (28–30), så den ikke dekker «Til
+   bestilling». Arket med valgt blomst på forsiden ligger inne i <main>, som har sitt eget lag, så der hjelper ikke
+   z-index: pillen skjules mens arket er åpent (forside.css), og står der igjen når det lukkes. */
+.kapselvalg { position: fixed; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 27; display: flex; align-items: stretch; width: fit-content; max-width: calc(100vw - 24px); margin-inline: auto; padding-left: 22px; border-radius: 999px; background: var(--tittelfarge); color: var(--bunn); font-size: 15px; line-height: 1.3; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 12%, transparent), 0 18px 40px -18px color-mix(in srgb, var(--skygge) 80%, transparent); }
 .kapselvalg:focus { outline: none; }
-.kapselvalg h2 { font-size: 26px; }
-.kapselvalg p { margin: 10px 0 20px; font-size: 15px; line-height: 1.5; }
-.kapselvalg div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.kapselvalg .knapp { padding: 13px 10px; font-size: 15px; text-align: center; }
+.kapselvalg p { align-self: center; min-width: 0; margin: 0 16px 0 0; padding: 4px 0; }
+.kapselvalg a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.kapselvalg button { flex: none; min-width: 56px; padding: 13px 16px; border: 0; border-left: 1px solid color-mix(in srgb, var(--bunn) 38%, transparent); background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.kapselvalg button:last-child { padding-right: 20px; border-radius: 0 999px 999px 0; }
+.kapselvalg button:hover { background: color-mix(in srgb, var(--bunn) 14%, transparent); }
+.kapselvalg :focus-visible { outline: 2px solid var(--bunn); outline-offset: -4px; }
+@media (max-width: 480px) {
+  .kapselvalg { padding-left: 18px; font-size: 14px; }
+  .kapselvalg p { margin-right: 12px; }
+  .kapselvalg button { min-width: 48px; padding: 14px 12px; }
+  .kapselvalg button:last-child { padding-right: 16px; }
+}
 
 /* Innholdet toner inn første gang det kommer til syne. Klassen .js settes av skriptet, så siden virker uten. */
 .js [data-vis] { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 120ms); }
@@ -615,8 +625,9 @@ html[data-brett="full"] .pakkenavn { margin-top: 24px; font-size: 16px; }
   .droppside .bunn { padding-bottom: 100px; }
   .bunnlinje:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); border: 0; background: var(--kort); box-shadow: 0 -10px 30px -14px color-mix(in srgb, var(--skygge) 50%, transparent); color: var(--blekk); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
   .bunnlinje .se { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-  /* Lekepanelet flytter seg opp, så det ikke dekker linjen. */
+  /* Lekepanelet flytter seg opp, så det ikke dekker linjen. Spørsmålet om informasjonskapsler gjør det samme. */
   html.harbunnlinje #lek { bottom: 66px; }
+  html.harbunnlinje .kapselvalg { bottom: calc(66px + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

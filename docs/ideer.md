@@ -7,7 +7,8 @@ Ideer fra Marte som ikke er bestemt eller bygget. Nye ideer legges her, med dato
 | Oppdrag: åpen markedsplass, også for butikkers KI-agenter | 2026-12-22 | Skrevet ned, med noen valg tatt | [oppdrag.md](oppdrag.md) |
 | Blomstermarked: marked med flere bønder, arrangør, QR-betaling og runden man planlegger | 2026-12-22 | Tegnet, ikke bygget | [blomstermarked.md](blomstermarked.md) |
 | Blomsterabonnement (CSA) som bøndene selger | 2026-12-22, mer 2026-12-27 | Bare idé | Under |
-| Bondens profil samler alt for kjøperen: kontakt, plukkliste, kalender | 2026-12-27 | Bare idé | Under |
+| Bondens profil samler alt for kjøperen: kontakt, kalender | 2026-12-27 | Bare idé | Under |
+| Plukkliste for bonden: hva som skal plukkes dag for dag, ut fra bestillingene | 2026-12-27, avklart 2026-12-28 | Bare idé | Under |
 | Stempelkort for kunder | 2026-12-22 | Bare idé | Under |
 | Bukettdager: bestill bukett og hent på gården | 2026-12-22 | Bare idé, for senere | Under |
 | Bondens egen kalender: bestillinger og hendelser i Google, Apple og Outlook | 2026-12-22 | **Feature, planlagt.** Nivå 1 først. Marte ser på det senere | Under |
@@ -49,7 +50,7 @@ Kunden betaler for faste leveringer fra én bonde gjennom sesongen, for eksempel
 
 Idéen: bondens side er stedet der en kjøper holder orden på alt hun har med bonden å gjøre, ikke bare en presentasjon.
 - **Kontakt:** det skal være tydelig hvordan kjøperen når bonden, og lett å gjøre det.
-- **Plukkliste:** kjøperen kan legge noe til i en plukkliste.
+- **Plukkliste:** hører ikke hjemme her. Den er for bonden, se «Plukkliste for bonden» under.
 - **Kalender:** det som skjer, og det kjøperen selv har bestilt eller meldt seg på, kan legges i kalenderen.
 - **Og så videre:** samme tanke for abonnement, kurs, selvplukk og dropp.
 
@@ -59,9 +60,24 @@ Idéen: bondens side er stedet der en kjøper holder orden på alt hun har med b
 - Følging med e-post, påmelding til kurs og selvplukk, og bestillingene under Min side.
 
 **Ikke avklart:**
-- Hva plukklisten er: en ønskeliste over sorter, det kjøperen skal hente i et abonnement, eller en liste til selvplukk? Marte har bare nevnt ordet.
 - Om dette er en del av bondens side, av Min side, eller begge.
 - Hva som er Gratis, Pro og Premium for bonden.
+
+## Plukkliste for bonden
+
+**Marte 2026-12-28:** «Hva er plukklisten? Det er for bonden. Når de har fått inn bestillinger og feks har CSA. Så kommer det inn i organiseringen av bestillinger som alt annet sånn at de dag for dag kan se hva de skal plukke - evt se fremover på uken.»
+
+Idéen: bonden ser dag for dag hva hun skal plukke, og kan se framover i uka.
+- Listen settes sammen av alt som er bestilt: blomsterabonnement, buketter, og annet som skal høstes til en bestemt dag.
+- Den er en del av organiseringen av bestillinger hos bonden, sammen med resten, ikke en egen ting for kjøperen.
+
+**Det som finnes fra før og kan bygges videre på:**
+- Bondens oversikt over bestillinger, og pakkelisten for et dropp.
+- Bondens egen kalender, se under.
+
+**Ikke avklart:**
+- Om listen er per sort og antall stilker, eller per bestilling.
+- Om den gjelder plugger også (de pakkes, de plukkes ikke), eller bare snitt.
 
 ## Stempelkort for kunder
 
