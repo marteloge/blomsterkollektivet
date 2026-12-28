@@ -20,7 +20,7 @@
     const a = ARTER[id]
     return `<div class="omen"><h2 id="om-${id}">Om ${a.navn.toLowerCase()}${a.opp ? ` ${OPP}` : ""}</h2><p>${esc(a.omtale)}</p><p class="dus">Også kalt ${a.andre.join(", ")}.</p><dl class="fakta"><div><dt>Latinsk</dt><dd><i lang="la">${a.latinsk}</i></dd></div><div><dt>Livssyklus</dt><dd>${M.LEVETID[a.levetid]}</dd></div><div><dt>Bruk</dt><dd>Snittblomst</dd></div><div><dt>Familie</dt><dd>${SLEKT.familie}</dd></div></dl></div>`
   }
-  const omArtene = (ider, kred = "") => `<section class="bredde omarten" aria-label="Om artene">${ider.map(omArten).join("")}${kred}</section>`
+  const omArtene = (ider) => `<section class="bredde omarten" aria-label="Om artene">${ider.map(omArten).join("")}</section>`
 
   const droppliste = () => `<section class="bredde droppene" aria-labelledby="hvem"><h2 id="hvem" class="smalltittel">Dropp med scabiosa</h2><ul>${SLEKT.dropp.map((d) => `<li><a href="#">${M.ansikt(BONDER[d.bonde])}<span><b>${esc(d.navn)}</b><span>${esc(BONDER[d.bonde].merke)} · ${d.apent ? "Åpent" : "Kommer"}</span><span>${esc(d.tekst)}</span></span></a></li>`).join("")}</ul></section>`
 
@@ -69,9 +69,9 @@ ${droppliste()}
 
   const sort = (s, t, alle) => `${smuler(s)}
 <div class="bredde s1"><div class="s1bilde${s.foto ? " s1foto" : ""}">${s.foto ? `<img class="s1stilk" src="${s.foto.url}" alt="" width="900" height="600" style="--fokus:${s.foto.fokus}">` : s.stilker ? `<img class="s1stilk" src="${s.stilker}" alt="" width="711" height="760">` : s.bilde ? `<img class="s1stilk s1bare" src="${s.bilde}" alt="" width="380" height="380">` : M.plass("s1stilk")}${(s.foto || s.stilker) && s.bilde ? `<img class="s1hode" src="${s.bilde}" alt="" width="380" height="380">` : ""}</div>
-<div class="s1tekst"><p class="serie">${esc(ARTER[s.art].navn)}${s.serie ? ` · ${SERIER[s.serie]}-serien` : ""}</p><h1>${esc(s.fullt)}${s.oppdiktet ? ` ${OPP}` : ""}</h1>${M.merker(s, t, { alt: true })}${M.dyrkere(s)}<div class="handling">${M.folg(s.fullt, true)}</div></div></div>
-<section class="bredde naboer" aria-labelledby="nab"><h2 id="nab" class="smalltittel">Flere scabiosa</h2>${M.klynge(naboer(s, alle), 0, 40)}</section>
-${omArtene([s.art], `<p class="dus kreditt">Foto: ${s.foto ? "Unsplash (plassholder, ikke denne sorten)" : "Danziger"}</p>`)}`
+<div class="s1tekst"><h1>${esc(s.fullt)}${s.oppdiktet ? ` ${OPP}` : ""}</h1><p class="serie">${M.underMedSerie(s, t)}</p>${M.merker(s, t, { alt: true })}${M.dyrkere(s)}<div class="handling">${M.folg(s.fullt, true)}</div></div></div>
+<section class="bredde naboer" aria-labelledby="nab"><h2 id="nab" class="smalltittel">Flere scabiosa</h2>${M.klynge(naboer(s, alle), t, 0, 40)}</section>
+${omArtene([s.art])}`
 
   globalThis.BIBSIDER = { slekt, slektDeler, sort }
 })()

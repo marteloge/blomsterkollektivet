@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nb" data-topp="middels" data-hjelp="flytende" data-hoder="rad" data-ki="skjul" data-kortbilde="pa">
+<html lang="nb" data-topp="middels" data-hjelp="flytende" data-hoder="rad" data-ki="skjul" data-kortbilde="halv" data-toppfarge="lys" data-radfarge="av">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,7 +17,9 @@
     rot.classList.add("js")
     if (["stor", "middels", "lav"].indexOf(sok.get("topp")) >= 0) rot.dataset.topp = sok.get("topp")
     if (sok.get("hjelp") === "lenke") rot.dataset.hjelp = "lenke"
-    if (["navn", "alle", "av"].indexOf(sok.get("kortbilde")) >= 0) rot.dataset.kortbilde = sok.get("kortbilde")
+    if (["hel", "felt", "av"].indexOf(sok.get("kortbilde")) >= 0) rot.dataset.kortbilde = sok.get("kortbilde")
+    if (sok.get("toppfarge") === "bilde") rot.dataset.toppfarge = "bilde"
+    if (sok.get("radfarge") === "pa") rot.dataset.radfarge = "pa"
     if (["av", "rad", "klynge"].indexOf(sok.get("hoder")) >= 0) rot.dataset.hoder = sok.get("hoder")
     if (sok.get("ki") === "vis") rot.dataset.ki = "vis"
     if (sok.get("kapsel") === "1") rot.classList.add("kapsel")
@@ -40,7 +42,7 @@
 <div class="valgte" id="valgte"></div>
   </div>
   <div class="bredde" id="innhold">
-<article class="vindu" aria-labelledby="v-scoop">
+<article class="vindu" aria-labelledby="v-scoop" style="--toppfarge: #FAD9CD">
   <span class="vinduramme" aria-hidden="true"><img class="vindubilde" src="assets/topp/scoop.webp" alt="" width="1672" height="941"></span>
   <div class="vinduinn">
     <p class="vstatus v-apent"><span class="vhoved">Åpent nå · 34 dager igjen</span><span class="vmer">Bestill innen 31. januar</span></p>
@@ -54,7 +56,7 @@
   <ul class="hoderad" aria-hidden="true"><li><img src="assets/hoder/banana-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/focal-scoop-white.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/red-velvet-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/lavender-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/candy-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/bon-bon-scoop-punch.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/sweet-cherry-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/marshmallow-scoop.webp" alt="" loading="lazy"></li><li class="flere">+5</li></ul>
   <span class="ki">Bildet er laget med KI</span>
 </article>
-<section class="del d-apne" aria-labelledby="h-apne"><h2 class="delskille" id="h-apne">Åpne nå <small class="bare-stor">2 dropp</small><small class="bare-mobil">3 dropp</small></h2><ul class="kortliste"><li class="kortpost forst" style="--i: 0"><article class="dkort har-bilde" style="--tone: #F2DB73; --tone2: #9B7FCB"><span class="kortbilde" aria-hidden="true"><img src="assets/topp/scoop.webp" alt="" loading="lazy"></span>
+<section class="del d-apne" aria-labelledby="h-apne"><h2 class="delskille" id="h-apne">Åpne nå <small class="bare-stor">2 dropp</small><small class="bare-mobil">3 dropp</small></h2><ul class="kortliste"><li class="kortpost forst" style="--i: 0"><article class="dkort har-bilde" style="--tone: #F2DB73; --tone2: #9B7FCB; --kortfarge: #FAD9CD"><span class="kortbilde" aria-hidden="true"><img src="assets/topp/scoop.webp" alt="" loading="lazy"></span>
   <div class="kortlinje"><h3 id="k-scoop">Scoop</h3><span class="lapp hast">34 dager igjen</span></div>
   <p class="kortingress">Skabiosa med tette, runde blomster på lange stilker.</p>
   <p class="sending"><svg class="ikon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h14v9H3z M3 6.5l7 5 7-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><b>Sendes i posten</b> · april 2027 <span class="opp" title="Oppdiktet i skissen: finnes ikke på droppet i dag">◇</span></span></p>
@@ -63,7 +65,7 @@
   <div class="klynge"><ul class="sorthoder" style="--per: 4" aria-hidden="true"><li><img src="assets/hoder/banana-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/focal-scoop-white.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/red-velvet-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/lavender-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/candy-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/bon-bon-scoop-punch.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/sweet-cherry-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/marshmallow-scoop.webp" alt="" loading="lazy"></li></ul><div class="mer"><p class="sortene"><b>Sortene:</b> Banana, White, Red Velvet, Lavender og 9 til</p><p class="frist">Bestill innen 31. januar</p></div></div>
   <div class="droppfot"><a class="knapp kortlenke" href="#" aria-describedby="k-scoop"><span class="ktekst">Gå til droppet</span></a></div>
 </article></li>
-<li class="kortpost" style="--i: 1"><article class="dkort har-bilde" style="--tone: #EE9B4E; --tone2: #F3A1BE"><span class="kortbilde" aria-hidden="true"><img src="assets/topp/bukett-kosmos.jpg" alt="" loading="lazy"></span>
+<li class="kortpost" style="--i: 1"><article class="dkort har-bilde" style="--tone: #EE9B4E; --tone2: #F3A1BE; --kortfarge: #E6DFDE"><span class="kortbilde" aria-hidden="true"><img src="assets/topp/bukett-kosmos.jpg" alt="" loading="lazy"></span>
   <div class="kortlinje"><h3 id="k-sommer">Sommerblomster til snitt</h3><span class="lapp hast">48 dager igjen</span></div>
   <p class="kortingress">Zinnia, kosmos, kornblomst og ringblomst. Blomstrer hele sommeren.</p>
   <p class="sending"><span class="likoner"><svg class="ikon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h14v9H3z M3 6.5l7 5 7-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="ikon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s-5.5-5.2-5.5-9.2a5.5 5.5 0 0 1 11 0C15.5 12.8 10 18 10 18z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8.6" r="2" fill="currentColor"/></svg></span><span><b>Sendes eller hentes i Klepp</b> · mai 2027 <span class="opp" title="Oppdiktet i skissen: finnes ikke på droppet i dag">◇</span></span></p>
@@ -167,7 +169,9 @@
 <div class="rad"><span>Antall</span><a href="?" data-styr aria-current="true">5 dropp</a><a href="?antall=20" data-styr>20 dropp</a></div>
 <div class="rad"><span>Åpne under toppen</span><a href="?" data-styr aria-current="true">Som tilstanden</a><a href="?apne=2" data-styr>2</a><a href="?apne=3" data-styr>3</a><a href="?apne=4" data-styr>4</a><a href="?apne=7" data-styr>7</a></div>
 <div class="rad"><span>Overskriften</span><a href="?" data-styr aria-current="true">Av</a><a href="?tittel=over" data-styr>Over filtrene</a></div>
-<div class="rad"><span>Bilde i kortene</span><a href="?" data-styr aria-current="true">Felt øverst</a><a href="?kortbilde=navn" data-styr>Navnet på bildet</a><a href="?kortbilde=alle" data-styr>Felt, og bak raden på mobil</a><a href="?kortbilde=av" data-styr>Av</a></div>
+<div class="rad"><span>Bilde i kortene</span><a href="?" data-styr aria-current="true">Halv, toner i fargen</a><a href="?kortbilde=hel" data-styr>Hel, fargen nedenfra</a><a href="?kortbilde=felt" data-styr>Felt øverst (forrige)</a><a href="?kortbilde=av" data-styr>Av</a></div>
+<div class="rad"><span>Toppen til venstre</span><a href="?" data-styr aria-current="true">Lys flate</a><a href="?toppfarge=bilde" data-styr>Bildets farge</a></div>
+<div class="rad"><span>«Kommer»-radene</span><a href="?" data-styr aria-current="true">Uten farge</a><a href="?radfarge=pa" data-styr>Svak tone</a></div>
 <div class="rad"><span>Toppen</span><a href="?topp=stor" data-styr>Stor (runde 15)</a><a href="?" data-styr aria-current="true">Middels</a><a href="?topp=lav" data-styr>Lav</a></div>
 <div class="rad"><span>Hodene i toppen</span><a href="?hoder=av" data-styr>Av</a><a href="?" data-styr aria-current="true">Rad</a><a href="?hoder=klynge" data-styr>Klynge (som før)</a></div>
 <div class="rad"><span>Toppbildet</span><a href="?" data-styr aria-current="true">Med</a><a href="?bilde=uten" data-styr>Uten</a></div>
@@ -194,6 +198,7 @@
   <div class="kartfot" id="kartfot"></div>
 </dialog>
 
+<script src="dropp-ny-farger.js"></script>
 <script src="dropp-ny-data.js"></script>
 <script src="dropp-ny-mal.js"></script>
 <script src="dropp-ny.js"></script>

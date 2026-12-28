@@ -40,8 +40,8 @@
   <h2 id="dropp"><small>Valg 1 · sist oppdatert</small>«Alle dropp»</h2>
   <p><a href="runde17/dropp-ny.html">Åpne prototypen</a>. Styringen nederst på siden bytter mellom tilstandene, 5 og 20 dropp, og hvert av valgene under.</p>
   <figure>
-    <img src="presentasjon/runde2/dropp-forste.png" alt="Alle dropp: filterlinjen, Scoop med bakgrunnsbilde, overskriften Åpne nå med to kort, og Kommer som to lave rader" loading="lazy">
-    <div class="kant" style="--kant: 57.7"><span>Hit ser du uten å rulle</span></div>
+    <img src="presentasjon/runde2/dropp-forste.png" alt="Alle dropp: filterlinjen, Scoop med bakgrunnsbilde, overskriften Åpne nå med to kort der bildet fyller øvre halvdel og toner over i en farge" loading="lazy">
+    <div class="kant" style="--kant: 72"><span>Hit ser du uten å rulle</span></div>
     <figcaption>Stor skjerm med fem dropp, slik den står nå.</figcaption>
   </figure>
 
@@ -69,7 +69,7 @@
 
   <h3>Tre åpne dropp i bredden, og «Kommer» som rader</h3>
   <figure>
-    <img src="presentasjon/runde2/dropp-20.png" alt="20 dropp: et hoveddropp øverst og åpne dropp tre i bredden, med bilde som toner ut i øvre del av hvert kort" loading="lazy">
+    <img src="presentasjon/runde2/dropp-20.png" alt="20 dropp: et hoveddropp øverst og åpne dropp tre i bredden, der hvert kort har bilde i øvre halvdel og en lys farge hentet fra bildet" loading="lazy">
     <figcaption>20 dropp. Kortene er bredere, så omtalen står fast på kortet. Pekeren over viser sortnavnene og fristen.</figcaption>
   </figure>
   <ul>
@@ -78,15 +78,30 @@
     <li><b>Den flytende knappen</b> «Hva er en plugg?» står nede til høyre på stor skjerm. På mobil er det en lenke øverst, så det ikke blir tre lag nederst.</li>
     <li><b>Hele kortet og hele raden er klikkbar</b>, også på mobil. Blomsterhodene forsvinner ikke lenger ved trykk.</li>
   </ul>
-  <p class="dus">Rettet siden sist: tallet i «Åpne nå» teller nå kortene som står under overskriften. Fortsatt slik: det første lille kortet står 588 px ned på 1440 × 900, så du ser bildet, navnet og omtalen på kortene uten å rulle, men ikke blomsterhodene.</p>
+  <p class="dus">Rettet siden sist: tallet i «Åpne nå» teller nå kortene som står under overskriften. Fortsatt slik: det første lille kortet står 588 px ned på 1440 × 900, så du ser bildet og navnet på kortene uten å rulle, men ikke blomsterhodene.</p>
 
   <h3>Bilde i kortene</h3>
-  <p>Bildet er klart nå, med fargene i behold, og bare nedre kant toner over i hvitt. Navnet og resten av teksten står på hvitt under, og blomsterhodene nederst.</p>
+  <p>Du ville se mer av bildet, og at det toner over i en farge som passer til bildet. Nå fyller bildet øvre del av kortet, og resten av kortet har en lys farge som er regnet ut fra bildet. Kortet er ikke høyere enn før.</p>
   <figure>
-    <img src="presentasjon/runde2/dropp-kortbilde.png" alt="Kortene med et klart bildefelt øverst, og med navnet stående på bildet" loading="lazy">
-    <figcaption>Øverst: et klart felt med bare lappen oppå (anbefalt av designagenten). Nederst: et høyere felt der navnet står på bildet idet det toner ut. <a href="runde17/dropp-ny.html?antall=20&kortbilde=navn">Prøv den andre</a>.</figcaption>
+    <img src="presentasjon/runde2/dropp-kortbilde.png" alt="Tre rader med de samme tre kortene: bildet over halve kortet, bildet over hele kortet, og forrige omgang med lite felt og hvitt kort" loading="lazy">
+    <figcaption>Prøv dem: <a href="runde17/dropp-ny.html?antall=20">halve kortet</a>, <a href="runde17/dropp-ny.html?antall=20&kortbilde=hel">hele kortet</a>, <a href="runde17/dropp-ny.html?antall=20&kortbilde=felt">lite felt som sist</a>.</figcaption>
   </figure>
-  <p class="dus">Et dropp uten bilde får en flate i droppets farger med en blå tegning. «Kommer»-radene og mobilradene har ikke bilde. Det er bare fire bilder i skissen, så de går igjen på flere kort.</p>
+  <ul>
+    <li><b>Halve kortet</b> (anbefalt av designagenten): bildet står klart øverst, og teksten og hodene står på ren farge.</li>
+    <li><b>Hele kortet:</b> bildet anes bak teksten helt ned. Det gir mer stemning, men mer uro bak omtalen, og bildet skjæres høyere, så en ser mindre av blomstene øverst (se «Mørke skabiosa» i midten).</li>
+  </ul>
+  <h3>Fargen hentes fra bildet av seg selv</h3>
+  <p>Det er ikke vanskelig, så lenge det gjøres én gang når bonden laster opp bildet, og fargen lagres på droppet. Fargen tas fra nedre del av bildet, der overgangen skjer, og løftes til en lys tone så svart tekst alltid kan leses.</p>
+  <figure>
+    <img src="presentasjon/runde2/dropp-kortfarger.png" alt="Ti bilder med fargen som er hentet fra hvert, den lyse fargen etter regelen, og kontrasten for svart og grå tekst" loading="lazy">
+    <figcaption>Ti bilder, også mørke, lyse og brokete. Kolonnen «Etter regelen» er fargen kortet får. Ingen av fargene er valgt for hånd.</figcaption>
+  </figure>
+  <ul class="dus">
+    <li>Fargen følger det som fyller mest nederst i bildet, og det er ofte bakgrunnen, ikke blomsten. Et bilde med mørk vegg gir derfor et grått kort, og «Mørke skabiosa» blir beige, ikke vinrødt.</li>
+    <li>Et dropp uten bilde får en flate i droppets farger med en blå tegning, og kortfargen regnes med samme regel.</li>
+    <li>I butikken trengs ett nytt felt på droppet for fargen. Verktøyet som regner den ut, er allerede i bruk.</li>
+    <li>Prøvd og lagt bort: mørke kort med hvit tekst (tar over siden), farge på «Kommer»-radene (forvirrer), og hoveddroppet i bildets farge (pent på Scoop, tungt på andre bilder).</li>
+  </ul>
 
   <h3>Hoveddroppet når pekeren er over</h3>
   <p>Bildet zoomer rolig inn, skyggen blir dypere, hodene i stripen vokser litt, og knappen blir mørkere. Ingenting flytter seg. Det samme skjer ved tastaturfokus. Prøv det i <a href="runde17/dropp-ny.html">prototypen</a>: det synes ikke på et stillbilde.</p>
@@ -118,9 +133,9 @@
   </fieldset>
   <fieldset data-valg="Bilde i kortene">
     <legend>Valg 1c · Bilde i kortene</legend>
-    <label><input type="radio" name="kortbilde" value="klart felt øverst, navnet på hvitt" checked> Klart felt øverst, navnet på hvitt (anbefalt)</label>
-    <label><input type="radio" name="kortbilde" value="høyere felt med navnet på bildet"> Høyere felt med navnet på bildet</label>
-    <label><input type="radio" name="kortbilde" value="hvite kort som før"> Hvite kort som før</label>
+    <label><input type="radio" name="kortbilde" value="bildet over halve kortet, toner over i bildets farge" checked> Bildet over halve kortet, toner over i bildets farge (anbefalt)</label>
+    <label><input type="radio" name="kortbilde" value="bildet dekker hele kortet"> Bildet dekker hele kortet</label>
+    <label><input type="radio" name="kortbilde" value="lite felt og hvitt kort som sist"> Lite felt og hvitt kort som sist</label>
   </fieldset>
   <fieldset data-valg="Blomsterhodene på toppen">
     <legend>Valg 1d · Blomsterhodene på toppen</legend>
@@ -169,14 +184,36 @@
     <figcaption>Blandingen. Pekeren står over Salmon Queen (blå himmel): flisen løfter seg, og linjen under navnet sier hvem som dyrker den. Sorter med blomsterhode viser hodet i hjørnet.</figcaption>
   </figure>
   <figure>
-    <img src="presentasjon/runde2/bibliotek-foto-valgt.png" alt="Salmon Queen valgt: flisene til venstre og panelet til høyre med fotoet øverst" loading="lazy">
-    <figcaption>En sort med foto er valgt. Jeg ser at navnet står helt inntil bildet i panelet. Det bør få luft.</figcaption>
+    <img src="presentasjon/runde2/bibliotek-foto-valgt.png" alt="Sweet Cherry Scoop valgt: flisene til venstre og panelet til høyre med fotoet øverst, navnet under, og boksen Ingen bonde dyrker den ennå uten tegning" loading="lazy">
+    <figcaption>Sweet Cherry Scoop, sorten du så feilen på. Fotoet har fast høyde, og navnet og resten står under.</figcaption>
   </figure>
   <ul class="dus">
     <li>Fotoene er lånte bilder av skabiosa fra Unsplash, med kildene i <code>design/assets/KILDER.md</code>. De viser ikke disse sortene, og står bare for å vise hvordan et bilde med bakgrunn tar seg ut.</li>
     <li>For at flisen skal vite om et bilde er frilagt eller har bakgrunn, trengs ett nytt felt på bildet. Det kan settes av seg selv ut fra om bildet er gjennomsiktig.</li>
     <li>Med over 120 blomster på skjermen samtidig byttes de uten å gli, så 300 sorter ikke hakker.</li>
   </ul>
+
+  <h3>Rettet etter at du prøvde den</h3>
+  <ul>
+    <li><b>Fotoet som dekket hele panelet</b> (Sweet Cherry Scoop) var en feil: et stående foto fikk sin egen høyde og la seg over navnet og teksten. Nå har fotoet samme høyde som de frilagte bildene, beskåret rundt blomsten, og det er luft mellom bildet og navnet.</li>
+    <li><b>«Ingen bonde dyrker den ennå»</b> står uten tegning, med samme blå stiplede strek som «Bilde kommer». Det er ingen blomstertegninger igjen i tomme tilstander.</li>
+    <li><b>«Kan bestilles av»</b> står over bøndene i stedet for «Kan bestilles nå». Bønder som dyrker sorten uten å ha åpnet et dropp, står under «Dyrkes av». Filteret heter fortsatt «Kan bestilles nå».</li>
+    <li><b>Linjen «Foto: Danziger. Unsplash …»</b> er fjernet fra alle tre sidene.</li>
+  </ul>
+
+  <h3>Hva slags blomst det er, under navnet</h3>
+  <p>Du savnet å se at «Fama White» er en skabiosa. Nå står det en linje under sortsnavnet på flisen, i klyngen, i panelet og på sortssiden. Fire måter å si det på:</p>
+  <figure>
+    <img src="presentasjon/runde2/bibliotek-under.png" alt="Den samme raden med fliser fire ganger: med norsk artsnavn, norsk slektsnavn, latinsk artsnavn, og artsnavn med livssyklus" loading="lazy">
+    <figcaption>Fama White i midten er stauden. Prøv dem: <a href="runde18/bibliotek-ny.html?under=art">artsnavn</a>, <a href="runde18/bibliotek-ny.html?under=slekt">slektsnavn</a>, <a href="runde18/bibliotek-ny.html?under=latin">latin</a>, <a href="runde18/bibliotek-ny.html?under=artliv">artsnavn og livssyklus</a>.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Norsk artsnavn</b> (anbefalt av designagenten): «Sørgeskabiosa» og «Kaukasusskabiosa». Ordet «skabiosa» står i navnet, og det skiller den ettårige fra stauden uten latin.</li>
+    <li><b>Norsk slektsnavn:</b> «Skabiosa» på alle. Enklest, men sier ikke hvilken som er staude.</li>
+    <li><b>Latin:</b> det nøyaktige navnet, for den som kan det.</li>
+    <li><b>Artsnavn og livssyklus:</b> sier mest, men blir kuttet på de lengste («Kaukasusskabiosa · stau…»).</li>
+  </ul>
+  <p class="dus">Søket treffer både norsk og latinsk navn uansett hva linjen viser. Flisene er én linje høyere enn før. Lange navn fra andre slekter er bare prøvd ved å bytte tekst i siden, ikke med ekte sorter.</p>
 
   <h3>Filtrene</h3>
   <div class="rad">
@@ -201,6 +238,18 @@
     <legend>Valg 2b · Menyen til venstre</legend>
     <label><input type="radio" name="meny" value="ved siden av, blomstene gir plass" checked> Ved siden av, blomstene gir plass (slik den står nå)</label>
     <label><input type="radio" name="meny" value="flytende over blomstene"> Flytende over blomstene</label>
+  </fieldset>
+  <fieldset data-valg="Linjen under sortsnavnet">
+    <legend>Valg 2d · Linjen under sortsnavnet</legend>
+    <label><input type="radio" name="under" value="norsk artsnavn (Sørgeskabiosa, Kaukasusskabiosa)" checked> Norsk artsnavn: «Sørgeskabiosa», «Kaukasusskabiosa» (anbefalt)</label>
+    <label><input type="radio" name="under" value="norsk slektsnavn (Skabiosa)"> Norsk slektsnavn: «Skabiosa»</label>
+    <label><input type="radio" name="under" value="latinsk artsnavn (Scabiosa caucasica)"> Latinsk artsnavn: «Scabiosa caucasica»</label>
+    <label><input type="radio" name="under" value="artsnavn og livssyklus (Kaukasusskabiosa · staude)"> Artsnavn og livssyklus: «Kaukasusskabiosa · staude»</label>
+  </fieldset>
+  <fieldset data-valg="Bonde uten bilde">
+    <legend>Valg 2e · Bonde uten bilde (Testgården har en blomstertegning i den runde plassen)</legend>
+    <label><input type="radio" name="bondebilde" value="forbokstav, som i Alle dropp" checked> Forbokstav, som i «Alle dropp» (anbefalt, siden du har tatt ut de andre tegningene)</label>
+    <label><input type="radio" name="bondebilde" value="behold tegningen"> Behold tegningen</label>
   </fieldset>
   <fieldset data-valg="Ordene for kulde">
     <legend>Valg 2c · Ordene for hvor mye den tåler</legend>

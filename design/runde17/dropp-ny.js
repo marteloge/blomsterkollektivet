@@ -33,6 +33,8 @@
     rot.dataset.hoder = t.hoder
     rot.dataset.ki = t.ki
     rot.dataset.kortbilde = t.kortbilde
+    rot.dataset.toppfarge = t.toppfarge
+    rot.dataset.radfarge = t.radfarge
     rot.classList.toggle("kapsel", t.kapsel)
     rot.classList.toggle("rolig", roligBevegelse())
     sett($("#linje"), M.linje(alle, liste, t))

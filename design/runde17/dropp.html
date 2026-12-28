@@ -26,6 +26,8 @@
   td.tall { font-variant-numeric: tabular-nums; white-space: nowrap; }
   tr.gruppe td { padding-top: 18px; font-weight: 800; color: var(--tittelfarge); border-bottom-color: var(--tittelfarge); }
   code { font-size: .9em; }
+  .prove { display: inline-block; width: 34px; height: 22px; margin-right: 8px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); vertical-align: middle; }
+  img.liten { width: 96px; height: 64px; object-fit: cover; border-radius: 8px; }
   .bilder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
   .bilder a { display: block; font-size: 13px; color: var(--dus); }
   .bilder img { height: 170px; width: 100%; object-fit: cover; object-position: top; border-radius: 12px; box-shadow: 0 0 0 1px var(--linje); margin-bottom: 4px; }
@@ -51,7 +53,79 @@
     <a href="dropp-ny.html?topp=stor">Toppen stor</a>
     <a href="dropp-ny.html?topp=lav">Toppen lav</a>
   </div>
-  <p>Styringen nederst på siden bytter tilstand (flere, ett, ingen, sluttsalg, ingen åpne, tomt), antall (5 eller 20), hvor mange åpne som står under toppen (2, 3, 4, 7), overskriften (av eller over filtrene), bildet i kortene (felt øverst, navnet på bildet, også bak raden på mobil, av), toppen (stor, middels, lav), hodene i toppen (av, rad, klynge), toppbildet (med eller uten), «Laget med KI» (skjult eller vist), veien til pluggene (flytende eller lenke), spørsmålet om informasjonskapsler, og rolig bevegelse. Alt står i adressen.</p>
+  <p>Styringen nederst på siden bytter tilstand (flere, ett, ingen, sluttsalg, ingen åpne, tomt), antall (5 eller 20), hvor mange åpne som står under toppen (2, 3, 4, 7), overskriften (av eller over filtrene), bildet i kortene (halv, hel, felt, av), flaten til venstre i toppen (lys eller bildets farge), tonen på «Kommer»-radene, toppen (stor, middels, lav), hodene i toppen (av, rad, klynge), toppbildet (med eller uten), «Laget med KI» (skjult eller vist), veien til pluggene (flytende eller lenke), spørsmålet om informasjonskapsler, og rolig bevegelse. Alt står i adressen.</p>
+
+  <h2>Femte omgang: mer bilde, og en farge regnet ut fra bildet</h2>
+  <ul class="sitat">
+    <li>«Synes kanskje bildet på tile på dropp som er åpne at det var litt for lite av bildet? Sikkert fint om bildet viser mer. Hva med om bildet dekker hele og at det fader over i en farge? Kan kanskje fade over i farge som matcher bildet, men er kanskje vanskelig å gjøre det dynamisk.»</li>
+  </ul>
+  <div class="knapper">
+    <a href="dropp-ny.html">Halv (standard)</a>
+    <a href="dropp-ny.html?kortbilde=hel">Hel</a>
+    <a href="dropp-ny.html?kortbilde=felt">Felt (forrige)</a>
+    <a href="dropp-ny.html?antall=20">20 dropp</a>
+    <a href="dropp-ny.html?antall=20&amp;radfarge=pa">«Kommer» med tone</a>
+    <a href="dropp-ny.html?toppfarge=bilde">Toppen i bildets farge</a>
+  </div>
+
+  <h3>Oppbygningen (<code>?kortbilde=halv|hel|felt|av</code>)</h3>
+  <ul class="funn">
+    <li><b>Anbefalt: halv</b> (standard). Bildet fyller de øverste 228 px av kortet med fargene i behold og toner over i fargen, som dekker resten av kortet. Overgangen er bratt til å begynne med, så navnet står der det meste er farge. Omtalen, leveringen, bonden og hodene står på ren farge. Bildet er klart der man ser det, og teksten står rolig.</li>
+    <li><b>Hel:</b> bildet dekker hele kortet, og fargen legger seg over nedenfra (92–95 % farge bak teksten). Bildet synes øverst og anes bak teksten. Det er mer stemning, men det blir mer uro bak omtalen, og bildet blir skåret høyt og smalt, så man ser mindre av motivet øverst enn i halv.</li>
+    <li><b>Felt:</b> forrige omgang til sammenligning, et felt på 136 px som toner til hvitt.</li>
+    <li><b>Høyden:</b> halv og hel er 537 px med 5 dropp og 537–539 med 20 (felt 513–515, før 538). Der navnet går over to linjer («Stemorsblomst og revebjelle»), blir raden 600 px (felt 576). Navnet står på 166 px, hodene er litt mindre (høyst 52 px per hode i bredden), og klyngen er lavere. Det første lille kortet står fortsatt på 588 px på 1440 × 900 og 584 px på 1366 × 768.</li>
+    <li><b>Hodene</b> er frilagte og sto på hvitt. På fargen har de fått en svak skygge, så de ikke flyter ut når hodene og flaten har samme kulør (rosa hoder på den rosa Scoop-flaten). Ingen forsvant. Fordi fargen alltid er lys (lyshet 0,91), står de mørke hodene godt, og de lyse (hvite og kremhvite) skilles fra flaten med skyggen.</li>
+    <li><b>Lappen og knappen:</b> lappen står oppå bildet med sin egen lyse bunn og en skygge, og den fylte knappen i burgunder er det mørkeste på kortet. Begge skiller seg ut på alle fargene.</li>
+    <li><b>Dropp uten bilde:</b> flaten i droppets to første farger med den blå tegningen øverst, og kortfargen regnet ut med samme regel fra droppets første farge (i CSS: <code>oklch(from farge 0.91 min(c, 0.04) h)</code>, med litt lavere metning, siden fargene i sortene er renere enn fargene i fotoene). De har samme lyshet som kortene med foto, så de hører hjemme i rekken.</li>
+    <li><b>Ro på siden:</b> alle fargene har samme lyshet og lav metning, så tre kort ved siden av hverandre blir pastell i ulike kulører, ikke en regnbue. Toppen er fortsatt det tydeligste: størst, med bildet i full bredde. Med 20 dropp blir det mer variasjon, men ingen av fargene er mørke eller sterke.</li>
+    <li><b>Mobil</b> er som før, uten bilde. Forsøket med bildet bak raden (<code>?kortbilde=alle</code>) er tatt bort.</li>
+  </ul>
+
+  <h3>Fargen: regelen, og hvordan den regnes ut</h3>
+  <ul class="funn">
+    <li><b>Skriptet</b> <code>kortfarger.py</code> (Python med PIL) leser hvert bilde i <code>assets/topp/</code> og prøvebildene i <code>assets/prove/</code>. Det skriver fargene til <code>dropp-ny-farger.js</code>, som datafilen og <code>dropp-ny-lag.js</code> bruker, og tabellen under. Ingen farger er plukket for hånd.</li>
+    <li><b>Hvor i bildet:</b> utsnittet kortet viser (4:3, med samme <code>object-position</code> som i CSS), og den nederste tredjedelen av det, der bildet toner over. Der tas den største fargegruppen (fem grupper), ikke gjennomsnittet. Gjennomsnittet blir grumsete brunt i brokete bilder (se Marked).</li>
+    <li><b>Regelen, valgt: lys flate og mørk tekst.</b> Lysheten låses til OKLCH L 0,91, kuløren beholdes, og metningen får et tak på 0,05. Svart tekst får da 15,9–16,3:1 og den grå teksten 6,4–6,6:1 på alle bildene, uansett hvor mørkt bildet er.</li>
+    <li><b>Prøvd og valgt bort: mørk flate og lys tekst</b> (L 0,40). Hvit tekst får 9,1–9,3:1, men tre mørke kort i bredden tar over siden, toppen er ikke lenger det tydeligste, og de mørke hodene (burgunder, mørk lilla) forsvinner på den mørke flaten.</li>
+    <li>Den rå fargen er ofte ulesbar: svart tekst på den rå fargen fra Bukett med kosmos gir 1,5:1, fra Georginer 1,4:1 og fra Hvit kosmos 1,2:1.</li>
+  </ul>
+<!-- KORTFARGER -->
+  <div class="bred" id="kortfarger"><table>
+    <thead><tr><th>Bilde</th><th>Fil</th><th>Rå farge (største gruppe)</th><th>Gjennomsnitt</th><th>Etter regelen</th><th>Svart på rå</th><th>Svart på fargen</th><th>Grå (--dus) på fargen</th><th>Mørk variant</th><th>Hvit på mørk</th></tr></thead>
+    <tbody>
+      <tr><td><img class="liten" src="assets/topp/bukett-kosmos.jpg" alt=""></td><td>bukett-kosmos.jpg<br><small>Mørk vegg</small></td><td><span class="prove" style="background: #312C2B"></span><code>#312C2B</code><br><small>22 % av bunnen</small></td><td><span class="prove" style="background: #36302E"></span><code>#36302E</code></td><td><span class="prove" style="background: #E6DFDE"></span><code>#E6DFDE</code></td><td class="tall">1.5:1</td><td class="tall"><b>16.0:1</b></td><td class="tall"><b>6.4:1</b></td><td><span class="prove" style="background: #4C4645"></span><code>#4C4645</code></td><td class="tall">9.3:1</td></tr>
+      <tr><td><img class="liten" src="assets/topp/georginer.jpg" alt=""></td><td>georginer.jpg<br><small>Brokete, sterke farger</small></td><td><span class="prove" style="background: #182A0C"></span><code>#182A0C</code><br><small>28 % av bunnen</small></td><td><span class="prove" style="background: #5E622D"></span><code>#5E622D</code></td><td><span class="prove" style="background: #D4E9C8"></span><code>#D4E9C8</code></td><td class="tall">1.4:1</td><td class="tall"><b>16.3:1</b></td><td class="tall"><b>6.6:1</b></td><td><span class="prove" style="background: #3B4E2F"></span><code>#3B4E2F</code></td><td class="tall">9.1:1</td></tr>
+      <tr><td><img class="liten" src="assets/topp/hage-sti.jpg" alt=""></td><td>hage-sti.jpg<br><small>Grønt, med himmel</small></td><td><span class="prove" style="background: #757038"></span><code>#757038</code><br><small>27 % av bunnen</small></td><td><span class="prove" style="background: #8B7D3F"></span><code>#8B7D3F</code></td><td><span class="prove" style="background: #E6E4BE"></span><code>#E6E4BE</code></td><td class="tall">4.1:1</td><td class="tall"><b>16.2:1</b></td><td class="tall"><b>6.5:1</b></td><td><span class="prove" style="background: #4F490D"></span><code>#4F490D</code></td><td class="tall">9.2:1</td></tr>
+      <tr><td><img class="liten" src="assets/topp/scoop.webp" alt=""></td><td>scoop.webp<br><small>Lyst</small></td><td><span class="prove" style="background: #D1B2A6"></span><code>#D1B2A6</code><br><small>34 % av bunnen</small></td><td><span class="prove" style="background: #D8C1B5"></span><code>#D8C1B5</code></td><td><span class="prove" style="background: #FAD9CD"></span><code>#FAD9CD</code></td><td class="tall">10.6:1</td><td class="tall"><b>15.9:1</b></td><td class="tall"><b>6.4:1</b></td><td><span class="prove" style="background: #5B4137"></span><code>#5B4137</code></td><td class="tall">9.3:1</td></tr>
+      <tr><td><img class="liten" src="assets/prove/plugg-hender.jpg" alt=""></td><td>plugg-hender.jpg<br><small>Mørkt</small></td><td><span class="prove" style="background: #2E2A27"></span><code>#2E2A27</code><br><small>30 % av bunnen</small></td><td><span class="prove" style="background: #65574B"></span><code>#65574B</code></td><td><span class="prove" style="background: #E5E0DC"></span><code>#E5E0DC</code></td><td class="tall">1.5:1</td><td class="tall"><b>16.0:1</b></td><td class="tall"><b>6.4:1</b></td><td><span class="prove" style="background: #4B4743"></span><code>#4B4743</code></td><td class="tall">9.2:1</td></tr>
+      <tr><td><img class="liten" src="assets/prove/scabiosa-burgunder.jpg" alt=""></td><td>scabiosa-burgunder.jpg<br><small>Mørkt, lys himmel øverst</small></td><td><span class="prove" style="background: #3C352B"></span><code>#3C352B</code><br><small>28 % av bunnen</small></td><td><span class="prove" style="background: #55463A"></span><code>#55463A</code></td><td><span class="prove" style="background: #E9E0D3"></span><code>#E9E0D3</code></td><td class="tall">1.7:1</td><td class="tall"><b>16.1:1</b></td><td class="tall"><b>6.5:1</b></td><td><span class="prove" style="background: #4E463C"></span><code>#4E463C</code></td><td class="tall">9.3:1</td></tr>
+      <tr><td><img class="liten" src="assets/prove/cosmos-hvit.jpg" alt=""></td><td>cosmos-hvit.jpg<br><small>Hvit blomst på mørk bunn</small></td><td><span class="prove" style="background: #161709"></span><code>#161709</code><br><small>31 % av bunnen</small></td><td><span class="prove" style="background: #7D7C75"></span><code>#7D7C75</code></td><td><span class="prove" style="background: #E1E3D0"></span><code>#E1E3D0</code></td><td class="tall">1.2:1</td><td class="tall"><b>16.1:1</b></td><td class="tall"><b>6.5:1</b></td><td><span class="prove" style="background: #484939"></span><code>#484939</code></td><td class="tall">9.2:1</td></tr>
+      <tr><td><img class="liten" src="assets/prove/scabiosa-rosa-hvit.jpg" alt=""></td><td>scabiosa-rosa-hvit.jpg<br><small>Veldig lyst</small></td><td><span class="prove" style="background: #D2CCBB"></span><code>#D2CCBB</code><br><small>43 % av bunnen</small></td><td><span class="prove" style="background: #D0CBBA"></span><code>#D0CBBA</code></td><td><span class="prove" style="background: #E7E1D0"></span><code>#E7E1D0</code></td><td class="tall">13.1:1</td><td class="tall"><b>16.1:1</b></td><td class="tall"><b>6.5:1</b></td><td><span class="prove" style="background: #4C4739"></span><code>#4C4739</code></td><td class="tall">9.3:1</td></tr>
+      <tr><td><img class="liten" src="assets/prove/marked.jpg" alt=""></td><td>marked.jpg<br><small>Brokete</small></td><td><span class="prove" style="background: #614322"></span><code>#614322</code><br><small>28 % av bunnen</small></td><td><span class="prove" style="background: #755B36"></span><code>#755B36</code></td><td><span class="prove" style="background: #F9DCBF"></span><code>#F9DCBF</code></td><td class="tall">2.3:1</td><td class="tall"><b>16.0:1</b></td><td class="tall"><b>6.4:1</b></td><td><span class="prove" style="background: #5E4120"></span><code>#5E4120</code></td><td class="tall">9.3:1</td></tr>
+      <tr><td><img class="liten" src="assets/prove/scabiosa-rosa.jpg" alt=""></td><td>scabiosa-rosa.jpg<br><small>Himmel</small></td><td><span class="prove" style="background: #5778AF"></span><code>#5778AF</code><br><small>34 % av bunnen</small></td><td><span class="prove" style="background: #606C94"></span><code>#606C94</code></td><td><span class="prove" style="background: #D2E2FD"></span><code>#D2E2FD</code></td><td class="tall">4.7:1</td><td class="tall"><b>16.0:1</b></td><td class="tall"><b>6.5:1</b></td><td><span class="prove" style="background: #2A4778"></span><code>#2A4778</code></td><td class="tall">9.2:1</td></tr>
+    </tbody>
+  </table></div>
+  <!-- /KORTFARGER -->
+  <p>Kontrasten i tabellen er regnet mot selve fargen. Målt i nettleseren mot det som faktisk står bak teksten, også der den står på overgangen (teksten skjult, det mørkeste punktet bak bokstavene), med de 9 åpne kortene i 20-settet. Bildene der er de fire i <code>assets/topp/</code> og fire av prøvebildene (Marked, Scabiosa mot himmel, Scabiosa burgunder og Plugg i hender):</p>
+  <ul class="funn">
+    <li><b>Halv:</b> navnet 6,6–8,5:1 på foto, 14–15:1 uten foto. Svart liten tekst 14,0–16,1:1, grå liten tekst 6,0–6,2:1. Lappen 18,4:1.</li>
+    <li><b>Hel:</b> navnet 5,9–11,5:1. Svart liten tekst 10,3–15,5:1, grå liten tekst 4,8–6,0:1. Det laveste er bak omtalen på Bukett med kosmos og Plugg i hender, der bildet anes.</li>
+    <li>Kravet er 3:1 for navnet og 4,5:1 for liten tekst. Begge holder det, men halv har god margin overalt.</li>
+  </ul>
+
+  <h3>Slik bygges det i butikken</h3>
+  <ul class="funn">
+    <li><b>Når:</b> når toppbildet eller fokuspunktet endres på droppet, i arbeidsflyten som lagrer droppet (<code>workflows/dropp/</code>, der <code>toppbilde</code> og <code>toppbilde_fokus</code> settes). Ikke i selve opplastingen (<code>lib/bilder.ts</code>): den vet ikke hvilket dropp bildet hører til, og fokuspunktet bestemmer hvilken del av bildet kortet viser.</li>
+    <li><b>Hvordan:</b> <code>sharp</code> er alt en avhengighet i <code>apps/backend</code> (0.35.6, brukt i <code>lib/bilder.ts</code>). Skjær ut den nederste tredjedelen av utsnittet rundt fokuspunktet, skaler ned, og bruk <code>sharp(...).stats()</code>, som gir den dominerende fargen. Regelen er et par linjer med OKLab, som i skriptet.</li>
+    <li><b>Feltet:</b> <code>dropp.toppbilde_farge</code>, tekst som <code>#FAD9CD</code>, nullable, med migrering. Det tas med i dropplisten sammen med toppbildet (<code>lib/dropp.ts</code>) og settes som <code>--kortfarge</code> på kortet.</li>
+    <li><b>Et gammelt dropp uten lagret farge</b> får fargen regnet ut fra droppets første farge (fargegruppene til sortene) med samme regel i CSS, som et dropp uten bilde. Et lite skript kan regne ut fargen for alle dropp som har toppbilde, én gang.</li>
+  </ul>
+
+  <h3>«Kommer»-radene og toppen</h3>
+  <ul class="funn">
+    <li><b>«Kommer» med en svak tone av droppets farge</b> (<code>?radfarge=pa</code>): det forvirrer. Ti farger i to kolonner tar oppmerksomheten fra de åpne kortene, og radene ligner mer på noe man kan kjøpe nå. Jeg anbefaler uten tone (standard).</li>
+    <li><b>Toppen i bildets farge</b> (<code>?toppfarge=bilde</code>): flaten til venstre får fargen fra bildet i stedet for den lyse bunnen. På Scoop blir den rosa og pen. På hagebildet blir den olivengrønn og tung, og toppen løsner fra siden. Den er ikke klart bedre, så standarden står (lys flate).</li>
+  </ul>
 
   <h2>Fjerde omgang: klare bilder i kortene, hover på toppen</h2>
   <ul class="sitat">
@@ -67,7 +141,7 @@
     <a href="dropp-ny.html?tilstand=tomt">Tomt etter filtre</a>
   </div>
 
-  <h3>Bildet i kortene (<code>?kortbilde=pa|navn|av</code>)</h3>
+  <h3>Bildet i kortene (fjerde omgang, nå <code>?kortbilde=felt</code>; byttet ut i femte)</h3>
   <ul class="funn">
     <li><b>Valgt: et klart felt øverst</b> (<code>pa</code>, standard). Bildet står uten bleking og uskarphet i et felt på 136 px øverst i kortet, og bare de nederste 56 px toner over i hvitt. Oppå bildet står bare lappen («48 dager igjen»), med sin egen bunn. Navnet, omtalen, leveringen og bonden står på hvitt under, og hodene på hvitt nederst. Da trenger ikke bildet å vaskes ut for at teksten skal kunne leses.</li>
     <li><b>Bryter: navnet på bildet</b> (<code>navn</code>). Feltet er 176 px, og navnet står nederst i det, der bildet toner ut. Det gir mer bilde, men navnet står oppå blomster i de fargesterke bildene. Det leses (tallene under), men det blir urolig. Jeg anbefaler feltet.</li>
@@ -399,6 +473,12 @@
   </ul>
 
   <h2>Hva som er sett, målt og ikke sett</h2>
+  <h3>Femte omgang</h3>
+  <ul class="funn">
+    <li><b>Sett som bilde:</b> halv med 5 og 20 dropp, hel med 20, starten på 1440, oversikten over fargene, «Kommer» med tone, og toppen i bildets farge (hage og Scoop).</li>
+    <li><b>Bare målt:</b> kontrasten for navnet og den lille teksten i hvert kort, halv og hel. Høyden på kortene, hvor det første kortet står og hvor mye som synes. Ingen vannrett rulling, ingen manglende bilder og tom konsoll på 1440 × 900, 1366 × 768, 1045 × 940 og 390 × 844, i alle tilstandene og med alle de nye bryterne. De andre bildene er tatt på nytt, men ikke sett på etterpå: halv og felt med 5 dropp, felt med 20, 1366, 1045 og mobil.</li>
+    <li><b>Ikke sett:</b> ekte toppbilder fra bøndene, en skjerm med andre farger enn min, og Safari. Kortene uten bilde bruker relative farger i CSS (<code>oklch(from …)</code>), som er nytt; i butikken kan fargen like gjerne regnes ut på tjeneren.</li>
+  </ul>
   <h3>Fjerde omgang</h3>
   <ul class="funn">
     <li><b>Sett som bilde:</b> kortene med felt (5 og 20 dropp), navnet på bildet (20), hover og fokus på toppen, starten på 1366, tomt resultat på 1440 og 390.</li>
@@ -473,11 +553,23 @@
   </ul>
 
   <h2>Skjermbilder</h2>
+  <h3>Femte omgang</h3>
+  <div class="bilder">
+    <a href="dropp-ny-kortbilde-halv-1440.png"><img src="dropp-ny-kortbilde-halv-1440.png" alt="">Halv, 5 dropp</a>
+    <a href="dropp-ny-kortbilde-halv-20-1440.png"><img src="dropp-ny-kortbilde-halv-20-1440.png" alt="">Halv, 20 dropp</a>
+    <a href="dropp-ny-kortbilde-hel-1440.png"><img src="dropp-ny-kortbilde-hel-1440.png" alt="">Hel, 5 dropp</a>
+    <a href="dropp-ny-kortbilde-hel-20-1440.png"><img src="dropp-ny-kortbilde-hel-20-1440.png" alt="">Hel, 20 dropp</a>
+    <a href="dropp-ny-kortbilde-felt-1440.png"><img src="dropp-ny-kortbilde-felt-1440.png" alt="">Felt, 5 dropp</a>
+    <a href="dropp-ny-kortbilde-felt-20-1440.png"><img src="dropp-ny-kortbilde-felt-20-1440.png" alt="">Felt, 20 dropp</a>
+    <a href="dropp-ny-kortfarger-oversikt-1440.png"><img src="dropp-ny-kortfarger-oversikt-1440.png" alt="">Fargene og kontrasten</a>
+    <a href="dropp-ny-radfarge-1440.png"><img src="dropp-ny-radfarge-1440.png" alt="">«Kommer» med tone</a>
+    <a href="dropp-ny-toppfarge-bilde-1440.png"><img src="dropp-ny-toppfarge-bilde-1440.png" alt="">Toppen i bildets farge</a>
+    <a href="dropp-ny-flere-1440.png"><img src="dropp-ny-flere-1440.png" alt="">Starten, 1440</a>
+    <a href="dropp-ny-flere-1366.png"><img src="dropp-ny-flere-1366.png" alt="">Starten, 1366</a>
+    <a href="dropp-ny-20-1440.png"><img src="dropp-ny-20-1440.png" alt="">20 dropp, 1440</a>
+  </div>
   <h3>Fjerde omgang</h3>
   <div class="bilder">
-    <a href="dropp-ny-kortbilde-pa-1440.png"><img src="dropp-ny-kortbilde-pa-1440.png" alt="">Felt øverst, 5 dropp</a>
-    <a href="dropp-ny-kortbilde-pa-20-1440.png"><img src="dropp-ny-kortbilde-pa-20-1440.png" alt="">Felt øverst, 20 dropp</a>
-    <a href="dropp-ny-kortbilde-navn-20-1440.png"><img src="dropp-ny-kortbilde-navn-20-1440.png" alt="">Navnet på bildet</a>
     <a href="dropp-ny-kortbilde-av-1440.png"><img src="dropp-ny-kortbilde-av-1440.png" alt="">Uten bilde</a>
     <a href="dropp-ny-topp-hover-1440.png"><img src="dropp-ny-topp-hover-1440.png" alt="">Hover på toppen</a>
     <a href="dropp-ny-topp-fokus-1440.png"><img src="dropp-ny-topp-fokus-1440.png" alt="">Tastaturfokus på toppen</a>
@@ -510,11 +602,7 @@
     <a href="dropp-ny-kommer-rader-1440.png"><img src="dropp-ny-kommer-rader-1440.png" alt="">«Kommer», 1440</a>
     <a href="dropp-ny-kommer-rader-390.png"><img src="dropp-ny-kommer-rader-390.png" alt="">«Kommer», 390</a>
     <a href="dropp-ny-skiller-1440.png"><img src="dropp-ny-skiller-1440.png" alt="">Overskriftene</a>
-    <a href="dropp-ny-kortbilde-pa-1440.png"><img src="dropp-ny-kortbilde-pa-1440.png" alt="">Bilde i kortene</a>
     <a href="dropp-ny-kortbilde-av-1440.png"><img src="dropp-ny-kortbilde-av-1440.png" alt="">Kortene uten bilde</a>
-    <a href="dropp-ny-kortbilde-pa-20-1440.png"><img src="dropp-ny-kortbilde-pa-20-1440.png" alt="">Bilde i kortene, 20 dropp</a>
-    <a href="dropp-ny-kortbilde-pa-390.png"><img src="dropp-ny-kortbilde-pa-390.png" alt="">Mobil uten bilde (anbefalt)</a>
-    <a href="dropp-ny-kortbilde-alle-390.png"><img src="dropp-ny-kortbilde-alle-390.png" alt="">Mobil med bilde</a>
     <a href="dropp-ny-flytende-viker-1440.png"><img src="dropp-ny-flytende-viker-1440.png" alt="">Knappen viker for en «Kommer»-knapp</a>
   </div>
   <h3>Første og andre omgang (de som er endret, er tatt på nytt)</h3>

@@ -43,6 +43,7 @@ const styring = (side) => `<div class="styring" role="region" aria-label="Styrin
   <span class="sgruppe">Slekten <a href="?" data-enart="0">to arter ◇</a><a href="?enart=1" data-enart="1">én art</a></span>
   <span class="sgruppe">Menyen <a href="?" data-meny="ved">ved siden av</a><a href="?meny=over" data-meny="over">over</a></span>
   <span class="sgruppe">Raden <a href="?rad=full" data-rad="full">full</a><a href="?rad=farger" data-rad="farger">farger</a><a href="?" data-rad="ingen">ingen</a></span>
+  <span class="sgruppe">Under navnet <a href="?" data-under="art">art</a><a href="?under=slekt" data-under="slekt">slekt</a><a href="?under=latin" data-under="latin">latin</a><a href="?under=artliv" data-under="artliv">art og livssyklus</a></span>
   <span class="sgruppe"><button type="button" data-kapseligjen>Spør om informasjonskapsler igjen</button></span>
   <span class="sgruppe">Side <a href="bibliotek-ny.html"${side === "oversikt" ? " aria-current=\"page\"" : ""}>Oversikt</a><a href="bibliotek-ny-slekt.html"${side === "slekt" ? " aria-current=\"page\"" : ""}>Slekt</a><a href="bibliotek-ny-sort.html?sort=banana-scoop"${side === "sort" ? " aria-current=\"page\"" : ""}>Sort</a></span>
   <a href="bibliotek.html">Inngangen</a>

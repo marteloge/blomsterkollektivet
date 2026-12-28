@@ -142,7 +142,9 @@ html:not(.js) .kartknapp { display: none; }
 /* Bildet står i en ramme som klipper, så det kan zoome på hover uten å gå utenfor hjørnene. */
 .vinduramme { position: absolute; inset: 0; z-index: -2; border-radius: var(--hjorne); overflow: hidden; }
 .vindu .vindubilde { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; transition: scale .8s cubic-bezier(.2, .8, .2, 1); }
-.vindu::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--hjorne); background: linear-gradient(90deg, var(--bunn) 0, var(--bunn) 30%, color-mix(in srgb, var(--bunn) 70%, transparent) 46%, transparent 72%); }
+.vindu::before { --flate: var(--bunn); content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--hjorne); background: linear-gradient(90deg, var(--flate) 0, var(--flate) 30%, color-mix(in srgb, var(--flate) 70%, transparent) 46%, transparent 72%); }
+/* ?toppfarge=bilde: flaten til venstre har fargen regnet ut fra bildet, i stedet for den lyse bunnen. */
+html[data-toppfarge="bilde"] .vindu::before { --flate: var(--toppfarge, var(--bunn)); }
 .vindu.uten-bilde::before, .vindu.tomt::before { display: none; }
 .vindu.tomt { overflow: hidden; }
 /* Vinduinn er ikke plassert, så lenken på knappen strekkes over hele vinduet, også over hodene. */
@@ -251,24 +253,46 @@ html[data-topp="lav"] .vindu .sorthoder li:nth-child(n+5) { display: none; }
 .kortpost { display: flex; min-width: 0; }
 .dkort { --hjorne: 28px; position: relative; isolation: isolate; flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 22px; border-radius: var(--hjorne); background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -24px color-mix(in srgb, var(--skygge) 36%, transparent); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
 .kortingress { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--blekk); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-/* BILDET ØVERST I KORTET (?kortbilde=pa|navn): toppbildet i et klart felt øverst, med fargene i behold. Bare de nederste
-   56 px toner over i hvitt. Lappen står oppå feltet med sin egen bunn. Navnet, omtalen og leveringen står på hvitt under
-   (pa), eller navnet står nederst i feltet der det toner ut (navn). Hodene står alltid på hvitt. Uten toppbilde: feltet i
-   droppets to første farger med den blå tegningen av blomsten, som i butikken. */
+/* BILDET I KORTET (?kortbilde=halv|hel|felt): toppbildet med fargene i behold, som toner over i fargen regnet ut fra bildet
+   (--kortfarge, fra kortfarger.py: den nederste delen av bildet, løftet til en lys tone). Uten toppbilde: flaten i droppets to
+   første farger med den blå tegningen av blomsten, og kortfargen regnet ut med samme regel fra droppets første farge.
+   halv: bildet fyller den øvre delen og toner over i fargen, som dekker resten. Navnet står der det toner ut.
+   hel: bildet dekker hele kortet, og fargen legger seg over nedenfra, så bildet synes klart øverst og anes lenger ned.
+   felt: forrige omgang, et felt øverst som toner til hvitt. Lappen står oppå bildet med sin egen bunn i alle tre. */
 .kortbilde { display: none; }
 @media (min-width: 901px) {
-  html:is([data-kortbilde="pa"], [data-kortbilde="navn"], [data-kortbilde="alle"]) .kortliste:not(.radliste) .dkort { --felt: 136px; padding-top: calc(var(--felt) + 6px); }
-  html[data-kortbilde="navn"] .kortliste:not(.radliste) .dkort { --felt: 176px; padding-top: calc(var(--felt) - 44px); }
-  html:is([data-kortbilde="pa"], [data-kortbilde="navn"], [data-kortbilde="alle"]) .kortliste:not(.radliste) .kortbilde { position: absolute; inset: 0 0 auto; z-index: -1; display: block; height: var(--felt); border-radius: var(--hjorne) var(--hjorne) 0 0; overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
-  html[data-kortbilde="navn"] .kortliste:not(.radliste) .kortbilde { -webkit-mask-image: linear-gradient(#000 45%, rgb(0 0 0 / .25) 82%, transparent); mask-image: linear-gradient(#000 45%, rgb(0 0 0 / .25) 82%, transparent); }
-  html:is([data-kortbilde="pa"], [data-kortbilde="navn"], [data-kortbilde="alle"]) .kortliste:not(.radliste) .kortbilde img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; transition: scale .6s cubic-bezier(.2, .8, .2, 1); }
-  html:is([data-kortbilde="pa"], [data-kortbilde="navn"], [data-kortbilde="alle"]) .kortliste:not(.radliste) .kortbilde.tegnet { background: radial-gradient(90% 120% at 85% 10%, color-mix(in srgb, var(--tone2) 60%, #fff), transparent 70%), linear-gradient(120deg, color-mix(in srgb, var(--tone) 62%, #fff), color-mix(in srgb, var(--tone2) 40%, #fff)); }
-  html:is([data-kortbilde="pa"], [data-kortbilde="navn"], [data-kortbilde="alle"]) .kortliste:not(.radliste) .kortbilde.tegnet img { position: absolute; right: 18px; top: 10px; width: auto; height: calc(var(--felt) - 6px); object-fit: contain; }
-  html:is([data-kortbilde="pa"], [data-kortbilde="navn"], [data-kortbilde="alle"]) .kortliste:not(.radliste) .lapp { position: absolute; left: 18px; top: 18px; box-shadow: 0 6px 16px -8px rgb(42 26 31 / .45); }
-  /* Feltet tar plassen lappen og mellomrommet hadde, og klyngen er lavere, så kortet blir bare litt høyere. */
-  html:is([data-kortbilde="pa"], [data-kortbilde="navn"], [data-kortbilde="alle"]) .kortliste:not(.radliste) .klynge { min-height: 136px; }
-  html:is([data-kortbilde="pa"], [data-kortbilde="navn"], [data-kortbilde="alle"]) .kortliste:not(.radliste) .sorthoder { max-width: calc(var(--per, 4) * 62px); margin: 4px auto; }
+  html:not([data-kortbilde="av"]) .kortliste:not(.radliste) .dkort { --kf: var(--kortfarge, oklch(from var(--tone) 0.91 min(c, 0.04) h)); }
+  html:not([data-kortbilde="av"]) .kortliste:not(.radliste) .kortbilde { position: absolute; inset: 0 0 auto; z-index: -1; display: block; height: var(--felt); border-radius: var(--hjorne) var(--hjorne) 0 0; overflow: hidden; }
+  html:not([data-kortbilde="av"]) .kortliste:not(.radliste) .kortbilde img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; transition: scale .6s cubic-bezier(.2, .8, .2, 1); }
+  html:not([data-kortbilde="av"]) .kortliste:not(.radliste) .kortbilde.tegnet { background: radial-gradient(90% 120% at 85% 10%, color-mix(in srgb, var(--tone2) 60%, #fff), transparent 70%), linear-gradient(120deg, color-mix(in srgb, var(--tone) 62%, #fff), color-mix(in srgb, var(--tone2) 40%, #fff)); }
+  html:not([data-kortbilde="av"]) .kortliste:not(.radliste) .kortbilde.tegnet img { position: absolute; right: 18px; top: 10px; width: auto; height: min(150px, calc(var(--felt) - 30px)); object-fit: contain; }
+  html:not([data-kortbilde="av"]) .kortliste:not(.radliste) .lapp { position: absolute; left: 18px; top: 18px; box-shadow: 0 6px 16px -8px rgb(42 26 31 / .45); }
+  html:not([data-kortbilde="av"]) .kortliste:not(.radliste) .klynge { min-height: 104px; }
+  html:not([data-kortbilde="av"]) .kortliste:not(.radliste) .sorthoder { max-width: calc(var(--per, 4) * 52px); margin: 2px auto; }
+
+  /* felt: som i forrige omgang. */
+  html[data-kortbilde="felt"] .kortliste:not(.radliste) .dkort { --felt: 136px; padding-top: calc(var(--felt) + 6px); }
+  html[data-kortbilde="felt"] .kortliste:not(.radliste) .kortbilde { -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
+
+  /* halv: kortet har fargen, og bildet toner over i den. Overgangen er bratt til å begynne med, så navnet står på en flate
+     som for det meste er farge. */
+  html[data-kortbilde="halv"] .kortliste:not(.radliste) .dkort { --felt: 228px; padding-top: 166px; background: var(--kf); }
+  html[data-kortbilde="halv"] .kortliste:not(.radliste) .kortbilde { -webkit-mask-image: linear-gradient(#000 0, #000 48%, rgb(0 0 0 / .5) 66%, rgb(0 0 0 / .16) 80%, transparent 96%); mask-image: linear-gradient(#000 0, #000 48%, rgb(0 0 0 / .5) 66%, rgb(0 0 0 / .16) 80%, transparent 96%); }
+
+  /* hel: bildet dekker kortet, og fargen ligger over nedenfra, tett bak teksten. */
+  html[data-kortbilde="hel"] .kortliste:not(.radliste) .dkort { --felt: 100%; padding-top: 166px; background: var(--kf); }
+  html[data-kortbilde="hel"] .kortliste:not(.radliste) .kortbilde { border-radius: var(--hjorne); }
+  html[data-kortbilde="hel"] .kortliste:not(.radliste) .kortbilde img { object-position: 60% 30%; }
+  html[data-kortbilde="hel"] .kortliste:not(.radliste) .kortbilde::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0, transparent 16%, color-mix(in srgb, var(--kf) 55%, transparent) 26%, color-mix(in srgb, var(--kf) 86%, transparent) 36%, color-mix(in srgb, var(--kf) 92%, transparent) 60%, color-mix(in srgb, var(--kf) 95%, transparent) 100%); }
+
+  /* Hodene er frilagte og sto på hvitt. På fargen får de en svak skygge, så de ikke flyter ut når hodene har samme farge som
+     flaten (rosa på rosa). */
+  html:is([data-kortbilde="halv"], [data-kortbilde="hel"]) .kortliste:not(.radliste) .sorthoder img { filter: drop-shadow(0 5px 7px rgb(42 26 31 / .2)); }
+  /* «Mer» på hover står på fargen, ikke på den lyse bunnen. */
+  html:is([data-kortbilde="halv"], [data-kortbilde="hel"]) .kortliste:not(.radliste) .mer { background: color-mix(in srgb, var(--kf) 55%, #fff); }
 }
+/* «Kommer»-radene med en svak tone av droppets farge (?radfarge=pa). */
+html[data-radfarge="pa"] .radliste .dkort:not(.stengt) { background: color-mix(in srgb, oklch(from var(--tone) 0.93 min(c, 0.045) h) 85%, transparent); }
 .kortlinje { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 12px; }
 .dkort h3 { font-size: 28px; line-height: 1; overflow-wrap: break-word; }
 .lapp { flex: none; display: inline-block; padding: 6px 14px 7px; border-radius: 999px; background: var(--bunn); font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--blekk); white-space: nowrap; }
@@ -544,11 +568,6 @@ html[data-hjelp="flytende"] .flytende { display: inline-flex; }
   .radliste .dkort h3 { font-size: 22px; }
   .ingenbilde { margin: 0; }
   .ingenbilde img { width: 64px; }
-  /* ?kortbilde=alle: bildet bak teksten i raden, tonet ut mot venstre der hodene står. Bare for å se det. */
-  html[data-kortbilde="alle"] .kortliste:not(.radliste) .har-bilde .kortbilde { position: absolute; inset: 0; z-index: -1; display: block; border-radius: var(--hjorne); overflow: hidden; }
-  html[data-kortbilde="alle"] .kortliste:not(.radliste) .har-bilde .kortbilde img { width: 100%; height: 100%; object-fit: cover; }
-  html[data-kortbilde="alle"] .kortliste:not(.radliste) .har-bilde .kortbilde::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #fff 0, #fff 90px, rgb(255 255 255 / .72) 160px, rgb(255 255 255 / .55)); }
-  html[data-kortbilde="alle"] .kortliste:not(.radliste) .har-bilde :is(.sending, .droppom, .dbonde) { color: var(--blekk); }
   .kortlinje { grid-area: linje; gap: 6px; }
   .dkort h3 { font-size: 24px; }
   .lapp { padding: 3px 10px 4px; font-size: 13px; }

@@ -3,7 +3,7 @@
 // JavaScript), og bibliotek.js bruker de samme i nettleseren.
 
 (() => {
-  const { BONDER, DROPP, SERIER, ARTER, FARGER, FARGE, MANEDER } = globalThis.BIB
+  const { BONDER, DROPP, SERIER, ARTER, SLEKT, FARGER, FARGE, MANEDER } = globalThis.BIB
 
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" })[c])
   const stor = (t) => t.charAt(0).toUpperCase() + t.slice(1)
@@ -18,6 +18,17 @@
   const HARDFOR = { hardfor: "Hardfør", halvhardfor: "Halvhardfør", varmekjaer: "Varmekjær" }
   const HARDFOR_HINT = { hardfor: "tåler frost", halvhardfor: "ut etter siste frost", varmekjaer: "trenger varm jord" }
   const art = (s) => ARTER[s.art]
+  // LINJEN UNDER SORTSNAVNET sier hva slags blomst det er (Marte 2026-12-28). Skissebryter ?under=:
+  // art (standard): det norske artsnavnet, «Sørgeskabiosa». slekt: «Skabiosa». latin: «Scabiosa atropurpurea».
+  // artliv: «Sørgeskabiosa · ettårig». Samme linje på flisen, i klyngen, i panelet og på sortssiden.
+  const UNDER = ["art", "slekt", "latin", "artliv"]
+  const under = (s, t) => {
+    const a = art(s)
+    if (t.under === "slekt") return esc(SLEKT.norsk)
+    if (t.under === "latin") return `<i lang="la">${esc(a.latinsk)}</i>`
+    if (t.under === "artliv") return `${esc(a.navn)} · ${LEVETID[a.levetid].toLowerCase()}`
+    return esc(a.navn)
+  }
   const livsmerke = (s, t) => {
     const a = art(s)
     if (t.filtre !== "alle") return LEVETID[a.levetid]
@@ -76,6 +87,7 @@
       // Skissens brytere for stor skjerm: menyen flyter over innholdet eller står ved siden av, og raden over blomstene.
       meny: p.get("meny") === "over" ? "over" : "ved",
       rad: ["full", "farger"].includes(p.get("rad")) ? p.get("rad") : "ingen",
+      under: UNDER.includes(p.get("under")) ? p.get("under") : "art",
       ekstra: Object.fromEntries(BEHOLD.filter((n) => p.has(n)).map((n) => [n, p.get(n)])),
     }
   }
@@ -96,6 +108,7 @@
     if (n.enart) p.set("enart", "1")
     if (n.meny !== "ved") p.set("meny", n.meny)
     if (n.rad !== "ingen") p.set("rad", n.rad)
+    if (n.under && n.under !== "art") p.set("under", n.under)
     for (const [k, v] of Object.entries(n.ekstra || {})) p.set(k, v)
     const s = p.toString().replace(/%2C/g, ",")
     return s ? `?${s}` : "?"
@@ -122,13 +135,14 @@
 
   const grupperFor = (t) => GRUPPER.filter((g) => t.filtre === "alle" || g.kilde === "idag")
 
-  // ============ SØK: hvert ord må være begynnelsen på et ord i navnet, serien, fargen, arten, livssyklusen eller bøndene.
+  // ============ SØK: hvert ord må være begynnelsen på et ord i navnet, serien, fargen, slekten og arten (norsk og
+  // latinsk, uansett hva linjen under navnet viser), livssyklusen eller bøndene.
   const tekster = new WeakMap()
   const tekstFor = (s) => {
     if (!tekster.has(s)) {
       const a = art(s)
       tekster.set(s, [
-        s.fullt, SERIER[s.serie] || "", s.farge, ...s.grupper.map((g) => FARGE[g].navn), "scabiosa", a.navn, a.latinsk, ...a.andre,
+        s.fullt, SERIER[s.serie] || "", s.farge, ...s.grupper.map((g) => FARGE[g].navn), SLEKT.navn, SLEKT.norsk, a.navn, a.latinsk, ...a.andre,
         LEVETID[a.levetid], a.levetid === "flerarig" ? "flerårig" : "", HARDFOR[a.hardfor], ...s.bonder.map((b) => BONDER[b.bonde].merke),
         "snittblomst", s.bestilles ? "bestilles" : "",
       ].join(" ").toLowerCase().split(/[\s·,]+/).filter(Boolean))
@@ -165,7 +179,7 @@
   // ============ SMÅBITER
   const prikk = (grupper) => `<i class="prikk" style="--f:${FARGE[grupper[0]].hex};--f2:${FARGE[grupper[1] || grupper[0]].hex}" aria-hidden="true"></i>`
   const sortlenke = (s) => `bibliotek-ny-sort.html?sort=${s.handle}`
-  const tegning = (navn = "skabiosa") => `<i class="tegning t-${navn}" aria-hidden="true"></i>`
+  // Bonden uten bilde: anemonetegningen i den runde plassen, som i butikken. Står til Marte har sagt om den skal bort.
   const ansikt = (bonde) =>
     bonde.bilde
       ? `<span class="ansikt"><img src="${bonde.bilde}" alt="" style="--fokus:${bonde.fokus};--zoom:${bonde.zoom}"></span>`
@@ -188,14 +202,20 @@
 
   const dyrkere = (s) => {
     if (!s.bonder.length) {
-      return `<div class="ingenbonde">${tegning("anemone")}<p><b>Ingen bonde dyrker den ennå.</b> Følg sorten, så får du e-post når den kan bestilles.</p></div>`
+      return "<p class=\"ingenbonde\"><b>Ingen bonde dyrker den ennå.</b> Følg sorten, så får du e-post når den kan bestilles.</p>"
     }
-    const rader = s.bonder.map((b) => {
+    const rad = (b) => {
       const bonde = BONDER[b.bonde]
       const d = b.dropp && DROPP[b.dropp]
       return `<li><a class="dyrker" href="#"><span class="ansiktramme">${ansikt(bonde)}</span><span><b>${esc(bonde.merke)}</b><span>${d ? `Bestill innen ${d.frist}. Sendes i ${d.sendes}.` : "Dyrker den, men har ikke åpnet et dropp."}</span></span></a></li>`
-    })
-    return `<p class="smalltittel">${s.bestilles ? "Kan bestilles nå" : "Dyrkes av"}</p><ul class="dyrkere">${rader.join("")}</ul>`
+    }
+    // Overskriften sier hva bøndene under den gjør (Marte 2026-12-28): «Kan bestilles av» står bare over dem som har
+    // åpnet et dropp. De andre står under «Dyrkes også av», eller «Dyrkes av» når ingen har åpnet.
+    const liste = (tittel, bonder) => `<p class="smalltittel">${tittel}</p><ul class="dyrkere">${bonder.map(rad).join("")}</ul>`
+    const apne = s.bonder.filter((b) => b.dropp && DROPP[b.dropp])
+    const andre = s.bonder.filter((b) => !(b.dropp && DROPP[b.dropp]))
+    if (!apne.length) return liste("Dyrkes av", andre)
+    return liste("Kan bestilles av", apne) + (andre.length ? liste("Dyrkes også av", andre) : "")
   }
   const dyrkesKort = (s) => (s.bonder.length ? `Dyrkes av ${s.bonder.map((b) => BONDER[b.bonde].merke).join(" og ")}` : "Ingen bonde ennå")
 
@@ -262,14 +282,6 @@
   const plass = (klasse, tekst = "Bilde kommer") => `<span class="${klasse} utenbilde" aria-hidden="true"><small>${esc(tekst)}</small></span>`
   const UTEN = "<span class=\"skjult\">, uten bilde</span>"
 
-  // Krediteringen står under blomstene, og bare når det vises bilder.
-  const kreditt = (liste, foto) => {
-    const kilder = []
-    if (liste.some((s) => (foto ? !s.foto && (s.stilker || s.bilde) : s.bilde))) kilder.push("Danziger")
-    if (foto && liste.some((s) => s.foto)) kilder.push("Unsplash (bildene med bakgrunn, plassholdere)")
-    return kilder.length ? `<p class="kreditt">Foto: ${kilder.join(". ")}</p>` : ""
-  }
-
   const sok = (t) => `<form class="sok" role="search" action="" method="get">
   <label class="skjult" for="q">Søk i plantebiblioteket</label>
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -294,13 +306,14 @@
   }
 
   // ============ HODENE (klyngen)
-  const hode = (s, i) => `<li style="--i:${i}"><a class="treff" href="${sortlenke(s)}" data-sort="${s.handle}" data-nokkel="sort:${s.handle}">${s.bilde ? `<img src="${s.bilde}" alt="" width="380" height="380"${i > 20 ? " loading=\"lazy\"" : ""}>` : plass("hodeplass", s.fullt)}<b${s.bilde ? "" : " class=\"skjult\""}>${navnMedOpp(s)}</b>${s.bestilles ? "<span class=\"kan\"><span class=\"skjult\">, kan bestilles nå</span></span>" : ""}${s.bilde ? "" : UTEN}</a></li>`
+  // Navnelappen som kommer fram når pekeren er over hodet, har linjen under navnet som en liten andre linje.
+  const hode = (s, i, t) => `<li style="--i:${i}"><a class="treff" href="${sortlenke(s)}" data-sort="${s.handle}" data-nokkel="sort:${s.handle}">${s.bilde ? `<img src="${s.bilde}" alt="" width="380" height="380"${i > 20 ? " loading=\"lazy\"" : ""}>` : plass("hodeplass", s.fullt)}<b${s.bilde ? "" : " class=\"skjult\""}>${navnMedOpp(s)}<span class="skjult">, </span><span class="hart">${under(s, t)}</span></b>${s.bestilles ? "<span class=\"kan\"><span class=\"skjult\">, kan bestilles nå</span></span>" : ""}${s.bilde ? "" : UTEN}</a></li>`
 
   // Hoder per rad på stor og liten skjerm. Med få sorter blir hodene store, så klyngen fyller første skjerm.
   const per = (n) => (n <= 18 ? [6, 3] : [9, 4])
-  const klynge = (liste, start = 0, n = liste.length) => {
+  const klynge = (liste, t, start = 0, n = liste.length) => {
     const [bred, smal] = per(n)
-    return `<ul class="klynge" style="--per-bred:${bred};--per-smal:${smal}">${liste.map((s, i) => hode(s, start + i)).join("")}</ul>`
+    return `<ul class="klynge" style="--per-bred:${bred};--per-smal:${smal}">${liste.map((s, i) => hode(s, start + i, t)).join("")}</ul>`
   }
 
   // ============ FLISENE (foto). Hele planten på en flis tonet i blomstens farge. Pekeren over: flisen løfter seg,
@@ -314,11 +327,11 @@
     if (s.bilde) return `<img class="fstilk fhodestor" src="${s.bilde}" alt="" width="380" height="380"${lat}>`
     return plass("fstilk")
   }
-  const flis = (s, i) => {
+  const flis = (s, i, t) => {
     const hjorne = (s.foto || s.stilker) && s.bilde
-    return `<li class="flis${s.foto ? " flis-foto" : ""}" style="--i:${i};--t:${FARGE[s.grupper[0]].hex};--t2:${FARGE[s.grupper[1] || s.grupper[0]].hex}"><a class="flislenke" href="${sortlenke(s)}" data-sort="${s.handle}" data-nokkel="sort:${s.handle}"><span class="fbilde">${flisbilde(s, i)}${hjorne ? `<img class="fhode" src="${s.bilde}" alt="" width="380" height="380" loading="lazy">` : ""}</span>${s.bestilles ? "<span class=\"fkan\">Kan bestilles</span>" : ""}<span class="ftekst"><b>${navnMedOpp(s)}${s.foto || s.stilker || s.bilde ? "" : UTEN}</b><span class="fom">${prikk(s.grupper)}${esc(stor(s.farge))} · ${cm(s.cm)}</span><span class="fmer" aria-hidden="true">${dyrkesKort(s)}</span></span></a></li>`
+    return `<li class="flis${s.foto ? " flis-foto" : ""}" style="--i:${i};--t:${FARGE[s.grupper[0]].hex};--t2:${FARGE[s.grupper[1] || s.grupper[0]].hex}"><a class="flislenke" href="${sortlenke(s)}" data-sort="${s.handle}" data-nokkel="sort:${s.handle}"><span class="fbilde">${flisbilde(s, i)}${hjorne ? `<img class="fhode" src="${s.bilde}" alt="" width="380" height="380" loading="lazy">` : ""}</span>${s.bestilles ? "<span class=\"fkan\">Kan bestilles</span>" : ""}<span class="ftekst"><b>${navnMedOpp(s)}${s.foto || s.stilker || s.bilde ? "" : UTEN}</b><span class="fart">${under(s, t)}</span><span class="fom">${prikk(s.grupper)}${esc(stor(s.farge))} · ${cm(s.cm)}</span><span class="fmer" aria-hidden="true">${dyrkesKort(s)}</span></span></a></li>`
   }
-  const fliser = (liste, start = 0) => `<ul class="fliser">${liste.map((s, i) => flis(s, start + i)).join("")}</ul>`
+  const fliser = (liste, t, start = 0) => `<ul class="fliser">${liste.map((s, i) => flis(s, start + i, t)).join("")}</ul>`
 
   // Treffene i valgt visning. Over 60 sorter samles de etter hovedfargen, og hver sort står én gang. De første radene
   // vises, resten ligger i en <details> som virker uten skript.
@@ -326,8 +339,7 @@
     const liste = ordne(treff(alle, t))
     if (!liste.length) return tomt(alle, t)
     const foto = visning(t) === "foto"
-    const tegn = (l, start, n) => (foto ? fliser(l, start) : klynge(l, start, n))
-    const kred = kreditt(liste, foto)
+    const tegn = (l, start, n) => (foto ? fliser(l, t, start) : klynge(l, t, start, n))
     if (liste.length > 60) {
       const forst = foto ? 10 : 18
       let i = 0
@@ -337,9 +349,9 @@
         const ut = `<section class="fargebolk" aria-labelledby="fb-${id}"><h2 id="fb-${id}">${prikk([id])}${FARGE[id].navn} <small>${sorter(l.length)}</small></h2>${tegn(vis, i, liste.length)}${rest.length ? `<details class="resten"><summary><span class="pil">Vis ${rest.length} til</span></summary>${tegn(rest, i + forst, liste.length)}</details>` : ""}</section>`
         i += l.length
         return ut
-      }).join("") + kred
+      }).join("")
     }
-    return tegn(liste, 0, liste.length) + kred
+    return tegn(liste, 0, liste.length)
   }
 
   // Knappen som åpner menyen til venstre. aria-expanded settes av skriptet. Tallet er hvor mange filtre som er valgt,
@@ -375,13 +387,16 @@
   // Den valgte sorten: panelet til høyre på stor skjerm, arket fra bunnen på mobil. Likt i begge visningene.
   const detalj = (s, t, teller = "") => `<div class="dtopp">${teller}<button type="button" class="rund forrige" data-bla="-1" aria-label="Forrige sort"></button><button type="button" class="rund neste" data-bla="1" aria-label="Neste sort"></button><button type="button" class="rund lukk" data-lukkvalg aria-label="Lukk"></button></div>
 <div class="dbilde${s.foto ? " dbilde-foto" : ""}">${s.foto ? `<img class="dstilk dfoto" src="${s.foto.url}" alt="" width="900" height="600" style="--fokus:${s.foto.fokus}">` : s.stilker ? `<img class="dstilk" src="${s.stilker}" alt="" width="711" height="760">` : s.bilde ? `<img class="dstilk" src="${s.bilde}" alt="" width="380" height="380">` : plass("dstilk")}${(s.foto || s.stilker) && s.bilde ? `<img class="dhode" src="${s.bilde}" alt="" width="380" height="380">` : ""}</div>
-<div class="dtekst"><p class="serie">${esc(art(s).navn)}${s.serie ? ` · ${SERIER[s.serie]}-serien` : ""}</p><h2 id="dnavn" tabindex="-1">${navnMedOpp(s)}</h2>${merker(s, t)}${dyrkere(s)}
+<div class="dtekst"><h2 id="dnavn" tabindex="-1">${navnMedOpp(s)}</h2><p class="serie">${underMedSerie(s, t)}</p>${merker(s, t)}${dyrkere(s)}
 <div class="handling"><a class="knapp" href="${sortlenke(s)}">Se hele sorten</a>${folg(s.fullt)}</div></div>`
+
+  // Panelet og sortssiden: samme linje som flisen, under navnet, og serien etter.
+  const underMedSerie = (s, t) => `${under(s, t)}${s.serie ? ` · ${SERIER[s.serie]}-serien` : ""}`
 
   globalThis.BIBMAL = {
     GRUPPER, GRUPPE, LEVETID, HARDFOR, esc, stor, kort, cm, sorter, OPP, art, livsmerke, lesAdresse, visning, adresse, medVerdi,
-    utenGruppe, nullstilt, harValg, grupperFor, treff, telling, synligeGrupper, ordne, prikk, sortlenke, tegning, ansikt, merker,
+    utenGruppe, nullstilt, harValg, grupperFor, treff, telling, synligeGrupper, ordne, prikk, sortlenke, ansikt, merker,
     dyrkere, folg, valg, gruppe, alleGrupper, valgte, antallTekst, antallValgt, tomt, sok, bryter, linjetekst, arkInnhold,
-    hode, klynge, flis, fliser, treffliste, plass, filtre, menyknapp, toppknapp, meny, detalj, navnMedOpp,
+    hode, klynge, flis, fliser, treffliste, plass, under, underMedSerie, filtre, menyknapp, toppknapp, meny, detalj, navnMedOpp,
   }
 })()

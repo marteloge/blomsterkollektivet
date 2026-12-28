@@ -44,6 +44,7 @@
   const SLEKT = {
     handle: "scabiosa",
     navn: "Scabiosa",
+    norsk: "Skabiosa",
     familie: "Caprifoliaceae",
     dropp: [
       { navn: "Scoop", bonde: "byen", apent: true, tekst: "Bestill innen 31. januar. Sendes i april." },

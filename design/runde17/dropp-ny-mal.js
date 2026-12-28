@@ -1,7 +1,7 @@
 // RUNDE 17: markeringen i «Alle dropp» (dropp-ny.html). Rene funksjoner fra tilstand til HTML.
 // Brukes av dropp-ny.js i nettleseren og av dropp-ny-lag.js, som skriver standardtilstanden inn i siden så den virker uten skript.
 // Tilstanden står i adressen: ?tilstand=flere|ett|ingen|sluttsalg|kommer|tomt &antall=5|20 &topp=stor|middels|lav &hjelp=lenke|flytende
-// &hoder=av|rad|klynge &ki=skjul|vis &tittel=av|over &kortbilde=pa|navn|alle|av &apne=2|3|4|7 &bilde=uten &kapsel=1 &rolig=1,
+// &hoder=av|rad|klynge &ki=skjul|vis &tittel=av|over &kortbilde=halv|hel|felt|av &toppfarge=lys|bilde &radfarge=av|pa &apne=2|3|4|7 &bilde=uten &kapsel=1 &rolig=1,
 // og filtrene &sending=post,henting &sted=stavanger &livssyklus=flerarig &bruk=snittblomst &blomst=skabiosa &farge=rosa,hvit.
 
 (() => {
@@ -17,7 +17,7 @@
   const TILSTANDER = ["flere", "ett", "ingen", "sluttsalg", "kommer", "tomt"]
   // Filtergruppene i adressen. Livssyklus og bruk står i samme liste («Kategori»), men er to grupper.
   const GRUPPER = ["sending", "sted", "livssyklus", "bruk", "blomst", "farge"]
-  const STANDARD = { tilstand: "flere", antall: 5, topp: "middels", hjelp: "flytende", hoder: "rad", ki: "skjul", tittel: "av", kortbilde: "pa" }
+  const STANDARD = { tilstand: "flere", antall: 5, topp: "middels", hjelp: "flytende", hoder: "rad", ki: "skjul", tittel: "av", kortbilde: "halv", toppfarge: "lys", radfarge: "av" }
 
   const lesAdresse = (sok) => {
     const p = new URLSearchParams(sok)
@@ -30,7 +30,9 @@
       hoder: verdi("hoder", ["av", "rad", "klynge"], STANDARD.hoder),
       ki: verdi("ki", ["skjul", "vis"], STANDARD.ki),
       tittel: verdi("tittel", ["av", "over"], STANDARD.tittel),
-      kortbilde: verdi("kortbilde", ["pa", "navn", "alle", "av"], STANDARD.kortbilde),
+      kortbilde: verdi("kortbilde", ["halv", "hel", "felt", "av"], STANDARD.kortbilde),
+      toppfarge: verdi("toppfarge", ["lys", "bilde"], STANDARD.toppfarge),
+      radfarge: verdi("radfarge", ["av", "pa"], STANDARD.radfarge),
       apne: ["2", "3", "4", "7"].includes(p.get("apne")) ? +p.get("apne") : 0,
       bilde: p.get("bilde") === "uten" ? "uten" : "med",
       kapsel: p.get("kapsel") === "1",
@@ -49,7 +51,7 @@
     const p = new URLSearchParams()
     if (t.tilstand !== STANDARD.tilstand) p.set("tilstand", t.tilstand)
     if (t.antall !== STANDARD.antall) p.set("antall", String(t.antall))
-    for (const k of ["topp", "hjelp", "hoder", "ki", "tittel", "kortbilde"]) if (t[k] !== STANDARD[k]) p.set(k, t[k])
+    for (const k of ["topp", "hjelp", "hoder", "ki", "tittel", "kortbilde", "toppfarge", "radfarge"]) if (t[k] !== STANDARD[k]) p.set(k, t[k])
     if (t.apne) p.set("apne", String(t.apne))
     if (t.bilde === "uten") p.set("bilde", "uten")
     if (t.kapsel) p.set("kapsel", "1")
@@ -252,9 +254,9 @@
   // Kortet. Stor skjerm: kortet fra i dag med sending, antall sorter og «mer» som kommer fram over hodene når pekeren
   // står på kortet eller knappen har fokus. Mobil: samme markering som en lav rad (dropp-ny.css).
   // De åpne kortene står tre i bredden og har plass til omtalen, som derfor står fast. «Mer» på hover er sortene og fristen.
-  // Bildet øverst (?kortbilde=pa|navn): toppbildet til droppet i et klart felt øverst i kortet, som bare toner over i hvitt
-  // i nedre kant. Uten toppbilde: feltet i droppets to første farger med den blå tegningen av blomsten.
-  // Bryteren står på <html> (dropp-ny.css), så markeringen er den samme.
+  // Bildet (?kortbilde=halv|hel|felt): toppbildet til droppet, som toner over i fargen regnet ut fra bildet (--kortfarge,
+  // kortfarger.py). Uten toppbilde: flaten i droppets to første farger med den blå tegningen av blomsten, og kortfargen
+  // regnet ut fra droppets første farge med samme regel i CSS. Bryteren står på <html> (dropp-ny.css).
   const TEGNINGER = { skabiosa: "skabiosa", kosmos: "kosmos", revebjelle: "revebjelle", kornblomst: "knopp" }
   const kort = (d, i, forst = false) => {
     const id = `k-${d.id}`
@@ -265,7 +267,7 @@
     const bilde = d.topp
       ? `<span class="kortbilde" aria-hidden="true"><img src="${d.topp}" alt="" loading="lazy"></span>`
       : `<span class="kortbilde tegnet" aria-hidden="true"><img src="assets/tegninger/${tegning}.svg" alt="" loading="lazy"></span>`
-    return `<li class="kortpost${forst ? " forst" : ""}" style="--i: ${i}"><article class="dkort${d.status === "stengt" ? " stengt" : ""}${d.topp ? " har-bilde" : ""}" style="--tone: ${tone}; --tone2: ${tone2}">${bilde}
+    return `<li class="kortpost${forst ? " forst" : ""}" style="--i: ${i}"><article class="dkort${d.status === "stengt" ? " stengt" : ""}${d.topp ? " har-bilde" : ""}" style="--tone: ${tone}; --tone2: ${tone2}${d.farge ? `; --kortfarge: ${d.farge}` : ""}">${bilde}
   <div class="kortlinje"><h3 id="${id}">${esc(d.navn)}</h3><span class="${lappklasse(d)}">${esc(D.lapp(d))}${d.status === "stengt" ? ` ${OPP}` : ""}</span></div>
   <p class="kortingress">${esc(d.ingress)}</p>
   <p class="sending">${levering(d, ` ${OPP}`)}</p>
@@ -300,7 +302,7 @@
   // Droppet som haster mest, stort med toppbildet. Bare på stor skjerm. På mobil står det som første rad.
   const vindu = (d, t) => {
     const id = `v-${d.id}`
-    return `<article class="vindu${d.topp ? "" : " uten-bilde"}" aria-labelledby="${id}">
+    return `<article class="vindu${d.topp ? "" : " uten-bilde"}" aria-labelledby="${id}"${d.farge ? ` style="--toppfarge: ${d.farge}"` : ""}>
   ${d.topp ? `<span class="vinduramme" aria-hidden="true"><img class="vindubilde" src="${d.topp}" alt="" width="1672" height="941"></span>` : ""}
   <div class="vinduinn">
     ${vstatus(d)}
@@ -421,7 +423,9 @@
 ${rad("Antall", "antall", [[5, "5 dropp"], [20, "20 dropp"]])}
 ${rad("Åpne under toppen", "apne", [[0, "Som tilstanden"], [2, "2"], [3, "3"], [4, "4"], [7, "7"]])}
 ${rad("Overskriften", "tittel", [["av", "Av"], ["over", "Over filtrene"]])}
-${rad("Bilde i kortene", "kortbilde", [["pa", "Felt øverst"], ["navn", "Navnet på bildet"], ["alle", "Felt, og bak raden på mobil"], ["av", "Av"]])}
+${rad("Bilde i kortene", "kortbilde", [["halv", "Halv, toner i fargen"], ["hel", "Hel, fargen nedenfra"], ["felt", "Felt øverst (forrige)"], ["av", "Av"]])}
+${rad("Toppen til venstre", "toppfarge", [["lys", "Lys flate"], ["bilde", "Bildets farge"]])}
+${rad("«Kommer»-radene", "radfarge", [["av", "Uten farge"], ["pa", "Svak tone"]])}
 ${rad("Toppen", "topp", [["stor", "Stor (runde 15)"], ["middels", "Middels"], ["lav", "Lav"]])}
 ${rad("Hodene i toppen", "hoder", [["av", "Av"], ["rad", "Rad"], ["klynge", "Klynge (som før)"]])}
 ${rad("Toppbildet", "bilde", [["med", "Med"], ["uten", "Uten"]])}

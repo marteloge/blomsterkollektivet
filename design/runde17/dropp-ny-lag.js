@@ -7,6 +7,7 @@ import { writeFileSync } from "node:fs"
 import { join } from "node:path"
 
 const MAPPE = import.meta.dir
+await import(join(MAPPE, "dropp-ny-farger.js"))
 await import(join(MAPPE, "dropp-ny-data.js"))
 await import(join(MAPPE, "dropp-ny-mal.js"))
 const D = globalThis.DROPPDATA
@@ -85,7 +86,7 @@ const pluggene = `<section class="plugg" id="plugg" aria-labelledby="plugg-titte
 </section>`
 
 const side = `<!doctype html>
-<html lang="nb" data-topp="${t.topp}" data-hjelp="${t.hjelp}" data-hoder="${t.hoder}" data-ki="${t.ki}" data-kortbilde="${t.kortbilde}">
+<html lang="nb" data-topp="${t.topp}" data-hjelp="${t.hjelp}" data-hoder="${t.hoder}" data-ki="${t.ki}" data-kortbilde="${t.kortbilde}" data-toppfarge="${t.toppfarge}" data-radfarge="${t.radfarge}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -103,7 +104,9 @@ const side = `<!doctype html>
     rot.classList.add("js")
     if (["stor", "middels", "lav"].indexOf(sok.get("topp")) >= 0) rot.dataset.topp = sok.get("topp")
     if (sok.get("hjelp") === "lenke") rot.dataset.hjelp = "lenke"
-    if (["navn", "alle", "av"].indexOf(sok.get("kortbilde")) >= 0) rot.dataset.kortbilde = sok.get("kortbilde")
+    if (["hel", "felt", "av"].indexOf(sok.get("kortbilde")) >= 0) rot.dataset.kortbilde = sok.get("kortbilde")
+    if (sok.get("toppfarge") === "bilde") rot.dataset.toppfarge = "bilde"
+    if (sok.get("radfarge") === "pa") rot.dataset.radfarge = "pa"
     if (["av", "rad", "klynge"].indexOf(sok.get("hoder")) >= 0) rot.dataset.hoder = sok.get("hoder")
     if (sok.get("ki") === "vis") rot.dataset.ki = "vis"
     if (sok.get("kapsel") === "1") rot.classList.add("kapsel")
@@ -157,6 +160,7 @@ ${M.styring(t)}
   <div class="kartfot" id="kartfot"></div>
 </dialog>
 
+<script src="dropp-ny-farger.js"></script>
 <script src="dropp-ny-data.js"></script>
 <script src="dropp-ny-mal.js"></script>
 <script src="dropp-ny.js"></script>

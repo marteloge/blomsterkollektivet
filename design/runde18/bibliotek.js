@@ -54,8 +54,8 @@
   const blomster = () => document.querySelectorAll("#treff [data-sort]")
   const iSyne = (r) => r.width > 0 && r.bottom > -150 && r.top < innerHeight + 150
   // Blokkene som ikke er blomster, men flytter seg med dem: raden med valgte filtre, fanene, overskriftene i
-  // fargegruppene, «Vis flere», krediteringen og det tomme resultatet.
-  const BLOKKER = ".arbeidinn > :not(.scene), #treff .fargebolk > h2, #treff .resten > summary, #treff > .kreditt, #treff > .tomt"
+  // fargegruppene, «Vis flere» og det tomme resultatet.
+  const BLOKKER = ".arbeidinn > :not(.scene), #treff .fargebolk > h2, #treff .resten > summary, #treff > .tomt"
   let foerNa = null
   const maal = () => {
     const kart = new Map()
@@ -130,6 +130,7 @@
   // startet en inntoning på alle blomstene hver gang. Nå beholder hver sort som blir stående, sitt element (og sitt
   // bilde), og bare de nye lages.
   let sisteTreff = null
+  const utenLat = (html) => html.replaceAll(" loading=\"lazy\"", "")
   const oppdaterTreff = (html) => {
     const treff = $("#treff")
     if (!treff || html === sisteTreff) return
@@ -144,6 +145,10 @@
       if (!gammel || gammel.className !== li.className) continue
       gamle.delete(a.dataset.sort)
       gammel.setAttribute("style", li.getAttribute("style") || "")
+      // Har innholdet i flisen endret seg (for eksempel linjen under navnet), byttes innholdet i lenken. Ellers står
+      // bildet urørt. loading="lazy" følger plassen i lista og teller ikke som en endring.
+      const lenke = gammel.querySelector("[data-sort]")
+      if (utenLat(lenke.innerHTML) !== utenLat(a.innerHTML)) lenke.replaceChildren(...a.childNodes)
       li.replaceWith(gammel)
     }
     // Overskriftene i fargegruppene og krediteringen gjenbrukes også, så de glir i stedet for å tone inn på nytt.
@@ -153,10 +158,9 @@
       if (gammel.innerHTML !== h.innerHTML) gammel.innerHTML = h.innerHTML
       h.replaceWith(gammel)
     }
-    for (const sel of [":scope > .kreditt", ":scope > .tomt"]) {
-      const ny = mal.content.querySelector(sel)
-      const gammel = treff.querySelector(sel)
-      if (!ny || !gammel) continue
+    const ny = mal.content.querySelector(":scope > .tomt")
+    const gammel = treff.querySelector(":scope > .tomt")
+    if (ny && gammel) {
       if (gammel.innerHTML !== ny.innerHTML) gammel.innerHTML = ny.innerHTML
       ny.replaceWith(gammel)
     }
@@ -575,6 +579,10 @@
     for (const a of document.querySelectorAll(".styring [data-rad]")) {
       a.href = M.adresse({ ...t, rad: a.dataset.rad })
       a.toggleAttribute("aria-current", t.rad === a.dataset.rad)
+    }
+    for (const a of document.querySelectorAll(".styring [data-under]")) {
+      a.href = M.adresse({ ...t, under: a.dataset.under })
+      a.toggleAttribute("aria-current", t.under === a.dataset.under)
     }
     for (const a of document.querySelectorAll("[data-enart]")) {
       const en = a.dataset.enart === "1"
