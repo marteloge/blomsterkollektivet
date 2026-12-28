@@ -273,3 +273,15 @@ Det er tre ting:
 - **«Følger og varsler»** (`/varsler/<lenke>` og Min side): et fjerde kort ved siden av «Nye dropp», «Siste dager før fristen» og «Kurs og dager i hagen».
 - **Avmeldingen** (`/varsler/av/<nøkkel>`), under «Vil du heller …»: for eksempel «Bare dropp og kurs, ikke det bonden skriver selv».
 - **Avmeldingslenken i den egne e-posten** bør slå av bare «Oppdateringer», ikke alt fra bonden. Ellers mister bonden en følger av droppene fordi én e-post ble for mye.
+
+**Ukesamlingen og bondens egne e-poster** (Marte 2026-12-28: «Hva med når bonden sender ut egne eposter? Er det vi som har en regel?»):
+
+- **Regelen er vår, og den ligger på mottakeren** (`abonnent.takt` i `apps/backend/src/workflows/folging/send.ts`). Har følgeren valgt «Samlet én gang i uka», venter alt hun følger, til mandag kl. 08 norsk tid. Bonden kan ikke overstyre det.
+- **Sendes den egne e-posten gjennom samme sending,** venter den også til mandag, og blir én del av ukens e-post.
+- **Den kan være utdatert når den kommer.** «Åpen hage på lørdag», skrevet onsdag, kommer mandag etter. For dropp, frister og kurs vet vi datoen og hopper over det som er passert. I en tekst bonden skriver selv, vet vi den ikke.
+- **Den mister utseendet sitt.** Har uka noe fra flere bønder, har e-posten vårt utseende og emnet «Uka hos Blomsterkollektivet», ikke bondens farger og bilde.
+
+**Forslag (ikke bestemt):**
+
+- **Bonden ser tallet før hun sender:** «Sendes til 214 følgere. 31 av dem får den mandag, samlet med resten.»
+- **Et valgfritt felt «Gjelder til».** Er datoen passert når e-posten skal sendes, hoppes den over, som for kurs i dag.
