@@ -18,6 +18,8 @@ import {
 export const handle = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, norsk("skjema.handle"))
 export const cm = z.number().int().positive().max(1000)
 export const maaned = z.number().int().min(1).max(12)
+// Dager en snittblomst står i vase.
+export const dager = z.number().int().positive().max(60)
 export const fraTil = (fra: string, til: string) => (v: Record<string, unknown>) =>
   v[fra] == null || v[til] == null || (v[fra] as number) <= (v[til] as number)
 

@@ -20,6 +20,9 @@ const Plantebilde = model
     rettighet: model.enum([...RETTIGHETER]).default("uavklart"),
     // Laget med et KI-verktøy, altså ikke et fotografi av en ekte plante. Må merkes, og vises ved bildet.
     ki_generert: model.boolean().default(false),
+    // Blomsten er skåret fri fra bakgrunnen (gjennomsiktig rundt), så den kan stå på sortens farge. Tom: ukjent,
+    // for eksempel fordi bildet ikke kunne leses. Regnes ut når bildet lagres (lib/plantebibliotek-frilagt.ts).
+    frilagt: model.boolean().nullable(),
     rekkefolge: model.number().default(0),
     status: model.enum([...STATUSER]).default("godkjent"),
     sort: model.belongsTo(() => Plantesort, { mappedBy: "bilder" }).nullable(),

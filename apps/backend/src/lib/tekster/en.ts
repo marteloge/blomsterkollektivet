@@ -298,6 +298,7 @@ export const en: Tekster = {
   "skjema.droppsoknad.sammeSort": "The same variety is listed twice in the application",
   "skjema.blomstMinMax": "The smallest flower is larger than the largest",
   "skjema.hoydeMinMax": "The lowest height is greater than the highest",
+  "skjema.vaselivMinMax": "The shortest vase life is longer than the longest",
   "skjema.skrivTillatelse": "Write who gave permission",
   "skjema.velgArt": "Choose a species, or add a new one",
 

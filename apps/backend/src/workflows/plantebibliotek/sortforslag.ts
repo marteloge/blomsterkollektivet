@@ -13,6 +13,7 @@ import { createRemoteLinkStep, emitEventStep } from "@medusajs/medusa/core-flows
 import { erOpplastet } from "../../lib/bilder"
 import { tilHandle } from "../../lib/handle"
 import { finnEllerLagSlekt, finnSlekt, slektsnavnI, sorterISlekt } from "../../lib/plantebibliotek"
+import { lesFrilagt } from "../../lib/plantebibliotek-frilagt"
 import { feil, norsk, type Nokkel as Tekstnokkel } from "../../lib/tekster"
 import { valider } from "../../lib/valider"
 import { BONDE_MODULE } from "../../modules/bonde"
@@ -234,6 +235,7 @@ const opprettSortforslagStep = createStep(
     if (finnes) {
       throw feil(MedusaError.Types.DUPLICATE_ERROR, FINNES[finnes.status])
     }
+    const frilagt = await Promise.all(forslag.bilder.map((bilde) => lesFrilagt(container, bilde.url)))
 
     const laget: Laget = { slekt_id: null, art_id: null, serie_id: null, sort_id: null, bilde_ids: [] }
     // Rydder selv hvis et av kallene under feiler, for da kjøres ikke kompenseringen til dette steget.
@@ -270,6 +272,7 @@ const opprettSortforslagStep = createStep(
       const bilder = await bibliotek.createPlantebildes(
         forslag.bilder.map((bilde, i) => ({
           ...bilde,
+          frilagt: frilagt[i],
           rolle: "annet" as const,
           status: "foreslatt" as const,
           rekkefolge: i,
@@ -433,7 +436,14 @@ const godkjennSortforslagStep = createStep(
       }
     }
     const rolle = new Map(godkjenning.bilder.map((bilde) => [bilde.id, bilde.rolle]))
-    const bilder = sort.bilder.map((bilde) => ({ id: bilde.id, rolle: rolle.get(bilde.id) ?? bilde.rolle }))
+    // Det som ikke kunne avgjøres da bonden lastet opp bildet, prøves på nytt nå.
+    const bilder = await Promise.all(
+      sort.bilder.map(async (bilde) => ({
+        id: bilde.id,
+        rolle: rolle.get(bilde.id) ?? bilde.rolle,
+        frilagt: bilde.frilagt ?? (await lesFrilagt(container, bilde.url)),
+      }))
+    )
     if (godkjenning.portrett && !erOpplastet(godkjenning.portrett.url)) {
       throw adminfeil(MedusaError.Types.INVALID_DATA, "Det frilagte blomsterhodet må lastes opp på nytt")
     }
@@ -441,6 +451,7 @@ const godkjennSortforslagStep = createStep(
     if (!godkjenning.portrett && !bilder.some((bilde) => bilde.rolle === "portrett")) {
       throw adminfeil(MedusaError.Types.INVALID_DATA, "En sort kan ikke godkjennes uten det frilagte blomsterhodet")
     }
+    const portrettErFrilagt = godkjenning.portrett ? await lesFrilagt(container, godkjenning.portrett.url) : null
 
     const forrige: Forrige = {
       sort: {
@@ -521,6 +532,7 @@ const godkjennSortforslagStep = createStep(
           kilde: kilde?.kilde ?? null,
           kreditering: kilde?.kreditering ?? null,
           ki_generert: kilde?.ki_generert ?? false,
+          frilagt: portrettErFrilagt,
           rekkefolge: 0,
           status: "godkjent",
           sort_id: sort.id,
@@ -811,6 +823,14 @@ const rettSortforslagStep = createStep(
     }
 
     const bilder = [...sort.bilder].sort((a, b) => a.rekkefolge - b.rekkefolge)
+    const kjente = new Set(bilder.map((bilde) => bilde.url))
+    const frilagt = new Map(
+      await Promise.all(
+        retting.bilder
+          .filter((bilde) => !kjente.has(bilde.url))
+          .map(async (bilde) => [bilde.url, await lesFrilagt(container, bilde.url)] as const)
+      )
+    )
     const forrige: ForRetting = {
       sort: {
         id: sort.id,
@@ -883,6 +903,7 @@ const rettSortforslagStep = createStep(
         } else {
           const nytt = await bibliotek.createPlantebildes({
             ...bilde,
+            frilagt: frilagt.get(bilde.url) ?? null,
             rolle: "annet",
             status: "foreslatt",
             rekkefolge: i,

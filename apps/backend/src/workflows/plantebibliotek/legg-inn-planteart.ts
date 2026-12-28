@@ -8,6 +8,7 @@ import {
 import { MedusaError } from "@medusajs/framework/utils"
 import { emitEventStep } from "@medusajs/medusa/core-flows"
 import { slektsnavnI, sorterISlekt } from "../../lib/plantebibliotek"
+import { lesFrilagt } from "../../lib/plantebibliotek-frilagt"
 import { valider } from "../../lib/valider"
 import { PLANTEBIBLIOTEK_MODULE } from "../../modules/plantebibliotek"
 import type PlantebibliotekService from "../../modules/plantebibliotek/service"
@@ -42,6 +43,13 @@ const opprettPlanteartStep = createStep(
         )
       }
     }
+    const frilagt = new Map(
+      await Promise.all(
+        [...bilder, ...sorter.flatMap((sort) => sort.bilder)].map(
+          async (bilde) => [bilde.url, await lesFrilagt(container, bilde.url)] as const
+        )
+      )
+    )
 
     // Rydder selv hvis et av kallene under feiler, for da kjøres ikke kompenseringen til dette steget.
     try {
@@ -69,9 +77,19 @@ const opprettPlanteartStep = createStep(
       const sortId = new Map(lagredeSorter.map((sort) => [sort.handle, sort.id]))
 
       const lagredeBilder = await bibliotek.createPlantebildes([
-        ...bilder.map((bilde, i) => ({ ...bilde, rekkefolge: i, art_id: opprettet.art_id })),
+        ...bilder.map((bilde, i) => ({
+          ...bilde,
+          frilagt: frilagt.get(bilde.url) ?? null,
+          rekkefolge: i,
+          art_id: opprettet.art_id,
+        })),
         ...sorter.flatMap((sort) =>
-          sort.bilder.map((bilde, i) => ({ ...bilde, rekkefolge: i, sort_id: sortId.get(sort.handle) }))
+          sort.bilder.map((bilde, i) => ({
+            ...bilde,
+            frilagt: frilagt.get(bilde.url) ?? null,
+            rekkefolge: i,
+            sort_id: sortId.get(sort.handle),
+          }))
         ),
       ])
       opprettet.bilde_ids = lagredeBilder.map((bilde) => bilde.id)

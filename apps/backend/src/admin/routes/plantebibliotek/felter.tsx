@@ -8,6 +8,7 @@ export type Fargegruppe = "hvit" | "gul" | "oransje" | "rosa" | "rod" | "lilla" 
 export type Levetid = "ettarig" | "toarig" | "flerarig"
 export type Bruk = "snittblomst" | "torkeblomst" | "bed" | "krukke" | "pollinator" | "spiselig"
 export type Lys = "sol" | "halvskygge" | "skygge"
+export type Kulde = "hardfor" | "halvhardfor" | "varmekjaer"
 
 export const FARGEGRUPPER: Record<Fargegruppe, string> = {
   hvit: "Hvit",
@@ -41,6 +42,12 @@ export const LYS: Record<Lys, string> = {
   sol: "Sol",
   halvskygge: "Halvskygge",
   skygge: "Skygge",
+}
+
+export const KULDE: Record<Kulde, string> = {
+  hardfor: "Hardfør, tåler frost",
+  halvhardfor: "Halvhardfør, tåler litt frost",
+  varmekjaer: "Varmekjær, tåler ikke frost",
 }
 
 export const MANEDER = [

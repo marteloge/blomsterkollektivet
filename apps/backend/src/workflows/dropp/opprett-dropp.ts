@@ -23,6 +23,7 @@ import { BONDE_MODULE } from "../../modules/bonde"
 import { DROPP_MODULE } from "../../modules/dropp"
 import type DroppService from "../../modules/dropp/service"
 import { PLANTEBIBLIOTEK_MODULE } from "../../modules/plantebibliotek"
+import { regnKortfargeStep } from "./kortfarge"
 import { DroppInn, droppSkjema, NyttDropp, sortnokkel } from "./skjema"
 
 // Oppretter et dropp for en bonde, med varene, pakkene og rabatten, i ett løp. Går noe galt, tas alt bort igjen.
@@ -208,7 +209,7 @@ export const kampanjeFor = (trinn: { prosent: number; kampanjekode: string }, pr
 
 const opprettDroppStep = createStep(
   "opprett-dropp",
-  async ({ dropp }: Grunnlag, { container }) => {
+  async ({ dropp, toppbilde_farge }: { dropp: NyttDropp; toppbilde_farge: string | null }, { container }) => {
     const droppene: DroppService = container.resolve(DROPP_MODULE)
     const { bonde: _bonde, varer: _varer, pakker: _pakker, rabattrinn, toppbilde, ...felter } = dropp
     const opprettet = await droppene.createDropps({
@@ -217,6 +218,7 @@ const opprettDroppStep = createStep(
       toppbilde_fokus: toppbilde?.fokus,
       toppbilde_speilet: toppbilde?.speilet,
       toppbilde_ki_generert: toppbilde?.ki_generert,
+      toppbilde_farge,
     })
     try {
       // Koden kan ikke gjettes. Den som kjenner den, kunne ellers gitt seg selv rabatt uten å ha nok plugger.
@@ -312,7 +314,17 @@ export const opprettDroppvarerStep = createStep(
 
 export const opprettDroppWorkflow = createWorkflow("opprett-dropp", function (inn: DroppInn) {
   const grunnlag = finnGrunnlagForDroppStep(inn)
-  const dropp = opprettDroppStep(grunnlag)
+  const toppbilde_farge = regnKortfargeStep(
+    transform({ grunnlag }, ({ grunnlag: { dropp } }) =>
+      dropp.toppbilde ? { url: dropp.toppbilde.url, fokus: dropp.toppbilde.fokus ?? null } : null
+    )
+  )
+  const dropp = opprettDroppStep(
+    transform({ grunnlag, toppbilde_farge }, ({ grunnlag, toppbilde_farge }) => ({
+      dropp: grunnlag.dropp,
+      toppbilde_farge,
+    }))
+  )
 
   const sortprodukter = createProductsWorkflow
     .runAsStep({

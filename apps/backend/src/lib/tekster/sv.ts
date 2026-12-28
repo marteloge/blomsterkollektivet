@@ -296,6 +296,7 @@ export const sv: Tekster = {
   "skjema.droppsoknad.sammeSort": "Samma sort står två gånger i ansökan",
   "skjema.blomstMinMax": "Minsta blomman är större än den största",
   "skjema.hoydeMinMax": "Lägsta höjden är större än den högsta",
+  "skjema.vaselivMinMax": "Kortaste vashållbarheten är längre än den längsta",
   "skjema.skrivTillatelse": "Skriv vem som har gett tillståndet",
   "skjema.velgArt": "Välj en art eller lägg till en ny",
 

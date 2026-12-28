@@ -6,6 +6,7 @@ import {
   BRUK,
   ellerNull,
   FARGEGRUPPER,
+  KULDE,
   LEVETID,
   LYS,
   Manedsfelt,
@@ -15,6 +16,7 @@ import {
   Tekstfelt,
   type Bruk,
   type Fargegruppe,
+  type Kulde,
   type Levetid,
   type Lys,
 } from "./felter"
@@ -73,6 +75,9 @@ type AdminArt = {
   blomstring_fra: number | null
   blomstring_til: number | null
   herdighet: string | null
+  kulde: Kulde | null
+  vaseliv_dager_min: number | null
+  vaseliv_dager_max: number | null
   omtale: string | null
   dyrkerad: string | null
   updated_at: string
@@ -155,6 +160,9 @@ function Artsskjema({ art }: { art: AdminArt }) {
     blomstring_fra: somTekst(art.blomstring_fra),
     blomstring_til: somTekst(art.blomstring_til),
     herdighet: art.herdighet ?? "",
+    kulde: art.kulde ?? "",
+    vaseliv_dager_min: somTekst(art.vaseliv_dager_min),
+    vaseliv_dager_max: somTekst(art.vaseliv_dager_max),
     omtale: art.omtale ?? "",
     dyrkerad: art.dyrkerad ?? "",
   }))
@@ -172,11 +180,23 @@ function Artsskjema({ art }: { art: AdminArt }) {
     const hoydeFra = tallEllerFeil("Høyde fra", skjema.hoyde_cm_min)
     const hoydeTil = tallEllerFeil("Høyde til", skjema.hoyde_cm_max)
     const avstand = tallEllerFeil("Planteavstand", skjema.planteavstand_cm)
-    if (hoydeFra === undefined || hoydeTil === undefined || avstand === undefined) {
+    const vaselivFra = tallEllerFeil("Vaseliv fra", skjema.vaseliv_dager_min)
+    const vaselivTil = tallEllerFeil("Vaseliv til", skjema.vaseliv_dager_max)
+    if (
+      hoydeFra === undefined ||
+      hoydeTil === undefined ||
+      avstand === undefined ||
+      vaselivFra === undefined ||
+      vaselivTil === undefined
+    ) {
       return
     }
     if (hoydeFra !== null && hoydeTil !== null && hoydeFra > hoydeTil) {
       toast.error("Høyde fra kan ikke være større enn høyde til.")
+      return
+    }
+    if (vaselivFra !== null && vaselivTil !== null && vaselivFra > vaselivTil) {
+      toast.error("Vaseliv fra kan ikke være lengre enn vaseliv til.")
       return
     }
     lagring.mutate({
@@ -193,6 +213,9 @@ function Artsskjema({ art }: { art: AdminArt }) {
       blomstring_fra: somTall(skjema.blomstring_fra),
       blomstring_til: somTall(skjema.blomstring_til),
       herdighet: ellerNull(skjema.herdighet),
+      kulde: skjema.kulde || null,
+      vaseliv_dager_min: vaselivFra,
+      vaseliv_dager_max: vaselivTil,
       omtale: ellerNull(skjema.omtale),
       dyrkerad: ellerNull(skjema.dyrkerad),
     })
@@ -264,7 +287,43 @@ function Artsskjema({ art }: { art: AdminArt }) {
           verdi={skjema.planteavstand_cm}
           endre={endre("planteavstand_cm")}
         />
-        <div />
+        <div className="flex flex-col gap-y-1">
+          <Label htmlFor={id("kulde")} size="small">
+            Tåler kulde
+          </Label>
+          {/* Nedtrekket godtar ikke tom tekst som verdi, så «ingen» står for «ikke satt». */}
+          <Select
+            value={skjema.kulde || "ingen"}
+            onValueChange={(verdi) => endre("kulde")(verdi === "ingen" ? "" : (verdi as Kulde))}
+          >
+            <Select.Trigger id={id("kulde")}>
+              <Select.Value />
+            </Select.Trigger>
+            <Select.Content>
+              <Select.Item value="ingen">Ikke satt</Select.Item>
+              {(Object.keys(KULDE) as Kulde[]).map((kulde) => (
+                <Select.Item key={kulde} value={kulde}>
+                  {KULDE[kulde]}
+                </Select.Item>
+              ))}
+            </Select.Content>
+          </Select>
+        </div>
+        <Tekstfelt
+          id={id("vaseliv-min")}
+          type="number"
+          navn="Vaseliv fra (dager)"
+          verdi={skjema.vaseliv_dager_min}
+          endre={endre("vaseliv_dager_min")}
+          hjelp="Hvor lenge blomsten står i vase. La stå tomt når det ikke er kjent."
+        />
+        <Tekstfelt
+          id={id("vaseliv-max")}
+          type="number"
+          navn="Vaseliv til (dager)"
+          verdi={skjema.vaseliv_dager_max}
+          endre={endre("vaseliv_dager_max")}
+        />
         <Manedsfelt id={id("fra")} navn="Blomstrer fra" verdi={skjema.blomstring_fra} endre={endre("blomstring_fra")} />
         <Manedsfelt id={id("til")} navn="Blomstrer til" verdi={skjema.blomstring_til} endre={endre("blomstring_til")} />
       </div>

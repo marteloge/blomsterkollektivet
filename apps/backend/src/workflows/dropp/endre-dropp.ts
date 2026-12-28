@@ -19,6 +19,7 @@ import { type Del, feil, feilAv } from "../../lib/tekster"
 import { DROPP_MODULE } from "../../modules/dropp"
 import type DroppService from "../../modules/dropp/service"
 import { lagerlas } from "../kasse/fullfor-brett"
+import { regnKortfargeStep } from "./kortfarge"
 import {
   finnButikkoppsett,
   kampanjeFor,
@@ -73,7 +74,10 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
     toppbilde_fokus?: null
     toppbilde_speilet?: boolean
     toppbilde_ki_generert?: boolean
+    toppbilde_farge?: string | null
   } = {}
+  // Bildet kortfargen skal regnes ut av, når bildet eller fokuset endres (src/workflows/dropp/kortfarge.ts).
+  let kortfarge: { url: string; fokus: string | null } | null = null
   for (const felt of ["navn", "ingress", "sendes"] as const) {
     const verdi = inn[felt]
     if (verdi !== undefined && verdi !== dropp[felt]) {
@@ -117,7 +121,13 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
   }
 
   if (inn.toppbilde === null && dropp.toppbilde) {
-    Object.assign(felter, { toppbilde: null, toppbilde_fokus: null, toppbilde_speilet: false, toppbilde_ki_generert: false })
+    Object.assign(felter, {
+      toppbilde: null,
+      toppbilde_fokus: null,
+      toppbilde_speilet: false,
+      toppbilde_ki_generert: false,
+      toppbilde_farge: null,
+    })
   } else if (inn.toppbilde) {
     if (inn.toppbilde.url !== dropp.toppbilde?.url) {
       // Bare bilder som er lastet opp i butikken. Et bilde et annet sted kunne byttet innhold etterpå.
@@ -125,6 +135,7 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
         mangler.push({ nokkel: "feil.toppbildet" })
       }
       Object.assign(felter, { toppbilde: inn.toppbilde.url, toppbilde_fokus: null, toppbilde_ki_generert: false })
+      kortfarge = { url: inn.toppbilde.url, fokus: null }
     }
     if (inn.toppbilde.speilet !== (dropp.toppbilde?.speilet ?? false)) {
       felter.toppbilde_speilet = inn.toppbilde.speilet
@@ -196,6 +207,7 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
     dropp_id: dropp.id,
     handle: dropp.handle,
     felter,
+    kortfarge,
     lager,
     priser,
     nye: nyeVarer.map((vare) => ({ vare, sort: biblioteket[sortnokkel(vare)] as Sort })),
@@ -307,7 +319,15 @@ export const endreDroppWorkflow = createWorkflow("endre-dropp", function (inn: E
   // Medusa hopper over låsen når workflowen kjøres inne i en annen, med mindre executeOnSubWorkflow er satt.
   acquireLockStep({ key: las, timeout: 30, ttl: 120, executeOnSubWorkflow: true }).config({ name: "las-droppets-lager" })
   const plan = planleggDroppendringStep(inn)
-  oppdaterDroppStep(transform({ plan }, ({ plan }) => ({ dropp_id: plan.dropp_id, felter: plan.felter })))
+  // Under låsen, så fargen lagres sammen med bildet. Hentingen har tidsgrense (src/lib/kortfarge.ts), så kassen venter
+  // ikke lenge, og bare når bonden bytter bilde.
+  const kortfarge = regnKortfargeStep(transform({ plan }, ({ plan }) => plan.kortfarge))
+  oppdaterDroppStep(
+    transform({ plan, kortfarge }, ({ plan, kortfarge }) => ({
+      dropp_id: plan.dropp_id,
+      felter: plan.kortfarge ? { ...plan.felter, toppbilde_farge: kortfarge } : plan.felter,
+    }))
+  )
 
   when({ plan }, ({ plan }) => plan.lager.length > 0).then(() => {
     updateInventoryLevelsWorkflow.runAsStep({ input: transform({ plan }, ({ plan }) => ({ updates: plan.lager })) })

@@ -1,6 +1,8 @@
 import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, getVariantAvailability, MathBN, QueryContext } from "@medusajs/framework/utils"
-import PlantesortDroppvare from "../links/plantesort-droppvare"
+import { KART_MODULE } from "../modules/kart"
+import type KartService from "../modules/kart/service"
+import { BRUK, FARGEGRUPPER, LEVETIDER } from "../modules/plantebibliotek/models/felles"
 import { sluttenAvDagen, sortnokkel, Utkast } from "../workflows/dropp/skjema"
 import { fase, kanBestilles } from "./fase"
 import { BONDEFELT, lesMedbondekart, medbonderI, profil, type Medbondekart } from "./medbonde"
@@ -36,16 +38,18 @@ const bildeMedRolle = (bilder: (Bildefelt | null)[], rolle: string) =>
 const DROPPFELT = [
   "id", "handle", "navn", "ingress", "status", "apner_at", "frist_at", "stenger_at", "sendes", "enhet", "frakt", "tagger",
   "levering",
-  "toppbilde", "toppbilde_fokus", "toppbilde_speilet", "toppbilde_ki_generert",
+  "toppbilde", "toppbilde_fokus", "toppbilde_speilet", "toppbilde_ki_generert", "toppbilde_farge",
   "rabattrinn.fra", "rabattrinn.prosent",
-  "bonde.handle", "bonde.merke", "bonde.navn", "bonde.sted", "bonde.omtale",
+  "bonde.id", "bonde.handle", "bonde.merke", "bonde.navn", "bonde.sted", "bonde.omtale",
   "bonde.bilde", "bonde.bilde_fokus", "bonde.bilde_zoom", "bonde.instagram", "bonde.facebook", "bonde.nettside",
   "medbonder.bonde_id",
   "varer.id", "varer.type", "varer.rekkefolge", "varer.med_i_rabatt",
   "varer.innhold.vare_id", "varer.innhold.antall",
   "varer.product.id",
   "varer.plantesort.handle", "varer.plantesort.navn", "varer.plantesort.fullt_navn", "varer.plantesort.farge",
+  "varer.plantesort.fargegrupper",
   "varer.plantesort.art.handle", "varer.plantesort.art.latinsk_navn", "varer.plantesort.art.navn",
+  "varer.plantesort.art.levetid", "varer.plantesort.art.bruk",
   "varer.plantesort.art.slekt.handle", "varer.plantesort.art.slekt.navn",
   "varer.plantesort.serie.navn", "varer.plantesort.serie.omtale",
   "varer.plantesort.bilder.*",
@@ -91,6 +95,36 @@ const sortvarer = (dropp: Dropprad) =>
   varerI(dropp).flatMap((vare) =>
     vare.type === "sort" && vare.plantesort ? [{ ...vare, plantesort: vare.plantesort }] : []
   )
+
+// Toppbildet slik butikken viser det. farge er kortfargen i «Alle dropp» (src/lib/kortfarge.ts), null når den
+// ikke kunne regnes ut.
+const toppbildet = (dropp: Dropprad) =>
+  dropp.toppbilde
+    ? {
+        url: dropp.toppbilde,
+        fokus: dropp.toppbilde_fokus,
+        speilet: dropp.toppbilde_speilet,
+        ki_generert: dropp.toppbilde_ki_generert,
+        farge: dropp.toppbilde_farge,
+      }
+    : null
+
+// Det filtrene i «Alle dropp» trenger, regnet ut fra sortene i droppet. Verdiene står i samme rekkefølge som i
+// plantebiblioteket (src/modules/plantebibliotek/models/felles.ts), og slektene etter navnet.
+function filterFor(dropp: Dropprad) {
+  const sorter = sortvarer(dropp).map((vare) => vare.plantesort)
+  const slekter = new Map(sorter.map((sort) => [sort.art.slekt.handle, sort.art.slekt.navn]))
+  const fargegrupper = new Set(sorter.flatMap((sort) => sort.fargegrupper as string[]))
+  const bruk = new Set(sorter.flatMap((sort) => sort.art.bruk as string[]))
+  return {
+    slekter: [...slekter]
+      .map(([handle, navn]) => ({ handle, navn }))
+      .sort((a, b) => a.navn.localeCompare(b.navn, "nb")),
+    fargegrupper: FARGEGRUPPER.filter((gruppe) => fargegrupper.has(gruppe)),
+    levetid: LEVETIDER.filter((levetid) => sorter.some((sort) => sort.art.levetid === levetid)),
+    bruk: BRUK.filter((verdi) => bruk.has(verdi)),
+  }
+}
 
 // Forhåndsvisningen: droppsiden slik den blir, bygget av et utkast. Ingenting er laget i Medusa ennå, så prisene og
 // antallene er de bonden har skrevet. Den kan aldri bestilles fra.
@@ -145,7 +179,8 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
     rabattkode: null,
     enhet: utkast.enhet,
     frakt: utkast.frakt,
-    toppbilde: utkast.toppbilde ? { ...utkast.toppbilde, fokus: null, ki_generert: false } : null,
+    // Kortfargen regnes ut når droppet lages. Forhåndsvisningen er droppsiden, som ikke bruker den.
+    toppbilde: utkast.toppbilde ? { ...utkast.toppbilde, fokus: null, ki_generert: false, farge: null } : null,
     rabattrinn: [...utkast.rabattrinn].sort((a, b) => a.fra - b.fra),
     // Varene har ikke fått noen id ennå. Adressen til sorten gjør nytten.
     sorter: utkast.varer.flatMap((vare) => {
@@ -190,21 +225,39 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
   }
 }
 
-// Forsiden: droppene som er annonsert eller åpne, med blomsterhodene til sortene.
-// Bondens side viser de samme, avgrenset til hennes egne med utvalg.
+// Forsiden og «Alle dropp»: droppene som er annonsert eller åpne, med blomsterhodene til sortene, toppbildet med
+// kortfargen, bøndene på kartet og det filtrene trenger. Bondens side viser de samme, avgrenset til hennes egne med
+// utvalg.
 export async function lesDroppliste(container: MedusaContainer, utvalg: Record<string, unknown> = {}) {
+  const kart: KartService = container.resolve(KART_MODULE)
   const droppene = await lesDroppene(container, { ...utvalg, status: [...SYNLIGE_DROPP] })
   const medbonde = await lesMedbonder(container, droppene)
+  // Hovedbonden og medbøndene i hvert dropp. Punktene på kartet leses for alle i ett kall, som på bondekartet
+  // (src/lib/kart.ts).
+  const bonder = new Map(
+    droppene.map((dropp) => [
+      dropp.id,
+      [...(dropp.bonde ? [dropp.bonde] : []), ...medbonderI(medbonde, dropp.medbonder)],
+    ])
+  )
+  const punkt = await kart.lesBondepunkter([...new Set([...bonder.values()].flat().map((bonde) => bonde.id))])
   const rekkefolge = (dropp: Dropprad) => new Date(dropp.frist_at ?? dropp.apner_at ?? 8.64e15).getTime()
   return droppene
     .sort((a, b) => rekkefolge(a) - rekkefolge(b))
     .map((dropp) => ({
       ...hode(dropp, medbonde),
+      toppbilde: toppbildet(dropp),
       hoder: sortvarer(dropp).map((vare) => ({
         navn: vare.plantesort.navn,
         om: [vare.plantesort.serie?.navn, vare.plantesort.farge].filter(Boolean).join(" · "),
         portrett: bildeMedRolle(vare.plantesort.bilder, "portrett"),
       })),
+      // Bøndene i droppet som har et punkt på kartet. Uten postnummer har de ikke noe.
+      punkter: bonder.get(dropp.id)!.flatMap((bonde) => {
+        const p = punkt.get(bonde.id)
+        return p ? [{ bonde: bonde.handle, merke: bonde.merke, sted: bonde.sted, lat: p.lat, lon: p.lon }] : []
+      }),
+      filter: filterFor(dropp),
     }))
 }
 
@@ -266,14 +319,7 @@ export async function lesDropp(container: MedusaContainer, handle: string, salgs
       : null,
     enhet: dropp.enhet,
     frakt: tall(dropp.frakt),
-    toppbilde: dropp.toppbilde
-      ? {
-          url: dropp.toppbilde,
-          fokus: dropp.toppbilde_fokus,
-          speilet: dropp.toppbilde_speilet,
-          ki_generert: dropp.toppbilde_ki_generert,
-        }
-      : null,
+    toppbilde: toppbildet(dropp),
     rabattrinn: dropp.rabattrinn
       .flatMap((trinn) => (trinn ? [{ fra: trinn.fra, prosent: trinn.prosent }] : []))
       .sort((a, b) => a.fra - b.fra),
@@ -313,43 +359,4 @@ export async function lesDropp(container: MedusaContainer, handle: string, salgs
         }
       }),
   }
-}
-
-// Hvem som selger en sort: droppene sorten er med i, som er annonsert eller åpne.
-export async function lesSelgesI(container: MedusaContainer, plantesort_id: string | string[]) {
-  const query = container.resolve(ContainerRegistrationKeys.QUERY)
-  const { data: lenker } = await query.graph({
-    entity: PlantesortDroppvare.entryPoint,
-    fields: ["droppvare_id"],
-    filters: { plantesort_id },
-  })
-  if (!lenker.length) {
-    return []
-  }
-  const { data: varer } = await query.graph({
-    entity: "droppvare",
-    fields: ["dropp_id"],
-    filters: { id: lenker.map((lenke) => lenke.droppvare_id) },
-  })
-  const { data: droppene } = await query.graph({
-    entity: "dropp",
-    fields: [
-      "handle", "navn", "status", "sendes", "frist_at", "stenger_at", "apner_at", "bonde.handle", "bonde.merke",
-      "medbonder.bonde_id",
-    ],
-    filters: { id: varer.map((vare) => vare.dropp_id), status: [...SYNLIGE_DROPP] },
-  })
-  const medbonde = await lesMedbondekart(container, droppene.flatMap((dropp) => dropp.medbonder))
-  return droppene.map((dropp) => ({
-    dropp: dropp.handle,
-    navn: dropp.navn,
-    status: dropp.status,
-    sendes: dropp.sendes,
-    frist_at: dropp.frist_at,
-    stenger_at: dropp.stenger_at,
-    fase: fase(dropp),
-    apner_at: dropp.apner_at,
-    bonde: dropp.bonde ? { handle: dropp.bonde.handle, merke: dropp.bonde.merke } : null,
-    medbonder: medbonderI(medbonde, dropp.medbonder).map(({ handle, merke }) => ({ handle, merke })),
-  }))
 }

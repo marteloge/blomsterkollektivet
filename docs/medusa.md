@@ -46,10 +46,10 @@ erDiagram
 | Modell | Hva | Viktige felt |
 |---|---|---|
 | `planteslekt` | Slekten, nivået folk søker på: skabiosa, zinnia, georgine. Har sin egen side med alle sortene | Adresse (ordet i `/blomst/<slekt>`), navn, latinsk navn, andre navn, omtale |
-| `planteart` | Arten, for eksempel *Scabiosa atropurpurea*. Det som er likt for alle sortene, skrives én gang her | Nøkkel (latinsk navn), latinsk og norsk navn, andre navn, slekt, familie, levetid, bruk, lys, høyde, planteavstand, blomstring, herdighet, omtale, dyrkeråd |
+| `planteart` | Arten, for eksempel *Scabiosa atropurpurea*. Det som er likt for alle sortene, skrives én gang her | Nøkkel (latinsk navn), latinsk og norsk navn, andre navn, slekt, familie, levetid, bruk, lys, høyde, planteavstand, blomstring, herdighet, kulde (hardfør, halvhardfør, varmekjær), vaseliv i dager (fra og til), omtale, dyrkeråd |
 | `planteserie` | En gruppe sorter fra samme foredler: Scoop, Focal Scoop | Navn, omtale, foredler |
 | `plantesort` | Det kunden velger: 'Banana Scoop' | Adresse, navn og fullt navn, andre navn, farge med ord, fargegrupper, blomsterstørrelse, egenskaper, omtale |
-| `plantebilde` | Bilde av en sort eller en art | Rolle, kreditering, kilde, rettighet, merket for KI, rekkefølge |
+| `plantebilde` | Bilde av en sort eller en art | Rolle, kreditering, kilde, rettighet, merket for KI, frilagt, rekkefølge |
 
 Regler som er bygget inn:
 
@@ -59,6 +59,8 @@ Regler som er bygget inn:
 - **Bildene er felles** (Marte 2026-12-18): den som legger inn et bilde, bidrar til biblioteket, og andre bønder kan velge det til sitt dropp. Det gjelder bare visning på Blomsterkollektivet. Hvem som la det inn, kobles til bonden når den modellen finnes.
 - **Adressene er `/blomst/<slekt>` og `/blomst/<slekt>/<sort>`** (Marte 2026-12-19, se «Slekt, adresser og søkemotorer»). Sortens adresse er entydig i hele slekten. Søknader og utkast peker fortsatt på en sort med artens nøkkel og sortens adresse.
 - **Arten legges inn i ett løp** med serier, sorter og bilder. Feiler noe, tas alt bort igjen.
+- **Kulde og vaseliv fylles inn av Marte** i admin (fanen «Arter»). Bonden kan ikke sette dem, og ingen skript legger dem inn. Tomt betyr ikke satt, og da viser ikke butikken filtrene «Tåler kulde» og «Vaseliv» for sorten.
+- **`frilagt` sier om bildet er skåret fri fra bakgrunnen** (2026-12-28): sant når bildet har alfakanal og minst en femdel av kanten er gjennomsiktig, ellers usant. Tomt når bildet ikke kunne leses. Det regnes ut med `sharp` når bildet lagres (bondens forslag og rettinger, `legg-inn-scoop.ts`) og prøves på nytt når Marte godkjenner (`src/lib/plantebibliotek-frilagt.ts`). Bare bilder i fillageret og i butikken hentes, som ellers for bilder (`erOpplastet`). Bildene som fantes fra før, ble fylt inn med `src/scripts/fyll-frilagt.ts`, som bare leser bilder uten svar og kan kjøres flere ganger. Butikken må kjøre, for bildene som kom med biblioteket, ligger der.
 
 API for butikken (krever butikkens publiserbare nøkkel):
 
@@ -66,8 +68,9 @@ API for butikken (krever butikkens publiserbare nøkkel):
 |---|---|
 | `GET /store/plantebibliotek/sorter` | Søk og filter: `q`, `farge`, `levetid`, `bruk`, `serie`, `art`, `limit`, `offset`. Gir sortene, antall treff og hva man kan snevre inn på |
 | `GET /store/plantebibliotek/slekter` | Slektene som har noe å vise, med antall sorter og adressene til sortene. Sidekartet lages av dette |
+| `GET /store/plantebibliotek/oversikt` | Alle sortene som vises, i ett svar, til oversikten `/blomst`. Butikken filtrerer i nettleseren. Hver sort har art (med kulde og vaseliv) og slekt, serie, første stilkbilde (med `frilagt`) og portrett, `selges_i` (bare dropp som kan bestilles nå, nærmeste frist først) og `dyrkes_av` |
 | `GET /store/plantebibliotek/slekter/:slekt` | Slekten med artene, seriene, sortene, bildene og droppene som selger noe fra den |
-| `GET /store/plantebibliotek/slekter/:slekt/:sort` | Sorten med art, slekt, serie, bilder, hvem som selger den, og andre sorter i slekten |
+| `GET /store/plantebibliotek/slekter/:slekt/:sort` | Sorten med art, slekt, serie, bilder, hvem som selger den, hvem som dyrker den (`dyrkes_av`), og andre sorter i slekten |
 | `GET /store/plantebibliotek/arter/:art/:sort` | Den samme sorten, funnet med nøkkelen søknader og utkast bruker |
 | `GET /store/plantebibliotek/dyrkere` | Høyst 40 sorter, de med portrett først, hver med bøndene som dyrker den: sorten står under «Det som vokser her» på bondens side, eller selges i et dropp som er planlagt, kommer eller er åpent. Forsiden bruker den («Hvem dyrker favoritten din?») |
 
@@ -75,9 +78,13 @@ Søket treffer på sortsnavn, serie, slektens navn, latinsk og norsk artsnavn, a
 
 Lagt inn: *Scabiosa atropurpurea* med fire serier, de tretten Scoop-sortene og to bilder per sort (`src/scripts/legg-inn-scoop.ts`). Høyde, lys og dyrkeråd er ikke lagt inn, for de er ikke kontrollert. Bildene er Danzigers og står som uavklart.
 
-Oppslaget for en sort sier også hvem som selger den: `selges_i` er droppene sorten er med i, som er annonsert eller åpne.
+Oppslaget for en sort sier også hvem som selger den: `selges_i` er droppene sorten er med i, som er annonsert eller åpne, med hovedbonden og medbøndene (navn og portrett: `bilde`, `bilde_fokus`, `bilde_zoom`). Oversikten tar bare med dropp som kan bestilles nå.
 
-Rettes i admin (siden Plantebibliotek, fanene «Arter» og «Slekter», 2026-12-21): slekter, godkjente arter, serier og godkjente sorter. Nøkler og adresser står fast, og en arts latinske navn må fortsatt begynne med slekten. Bildene rettes ikke der.
+`dyrkes_av` (oversikten og sortsoppslaget) er bøndene som dyrker sorten, men ikke selger den i et dropp som kan bestilles nå. En bonde dyrker en sort når den står under «Det som vokser her» på siden hennes, eller når hun har den i et dropp, også et som kommer eller er sendt. Medbønder teller for sortene de har plugger av (`src/lib/dyrkere.ts`, samme regel som forsiden, men forsiden teller bare dropp som er planlagt, kommer eller er åpne).
+
+Oversikten leser alt med et fast antall kall, uansett hvor mange sorter det er: sortene, lenkene til droppvarene, varene, droppene, medbøndene, bøndene med droppene sine og sidene deres. Taket er at hele biblioteket går i ett svar, og at alle bøndenes dropp leses for «Dyrkes av». Blir det mange hundre sorter eller mange års dropp, bør filtreringen og utvalget flyttes til databasen.
+
+Rettes i admin (siden Plantebibliotek, fanene «Arter» og «Slekter», 2026-12-21): slekter, godkjente arter (også kulde og vaseliv), serier og godkjente sorter. Nøkler og adresser står fast, og en arts latinske navn må fortsatt begynne med slekten. Bildene rettes ikke der.
 
 **Oversettelser.** Navn og omtale på slekten, navn, omtale og dyrkeråd på arten, og omtalen på serien og sorten rettes på svensk, dansk og engelsk ved siden av den norske teksten, ett språk om gangen. Står et felt tomt, viser butikken den norske. Medusas egen side for oversettelser (Innstillinger > Oversettelser) virker også for våre modeller, men den åpner på norsk, og en «oversettelse» til norsk ville erstattet grunnteksten i butikken uten at det synes i biblioteket. Derfor er rettingen bygget i plantebiblioteket, og Medusa avviser nå oversettelser til `nb-NO` (`api/middlewares.ts`).
 
@@ -132,7 +139,7 @@ Ikke gjort:
 | `GET /admin/plantebibliotek/slekter` | Slektene med artene under, antall godkjente sorter, og om siden er synlig |
 | `POST /admin/plantebibliotek/slekter/:id` | Retter slekten: `{ handle, navn, andre_navn, omtale }` |
 | `GET /admin/plantebibliotek/arter` | De godkjente artene med seriene og de godkjente sortene, og oversettelsene |
-| `POST /admin/plantebibliotek/arter/:id` | Retter arten: navn, latinsk navn, andre navn, familie, levetid, bruk, lys, mål, blomstring, herdighet, omtale, dyrkeråd |
+| `POST /admin/plantebibliotek/arter/:id` | Retter arten: navn, latinsk navn, andre navn, familie, levetid, bruk, lys, mål, blomstring, herdighet, kulde, vaseliv (dager fra og til, 1 til 60), omtale, dyrkeråd |
 | `POST /admin/plantebibliotek/serier/:id` | Retter serien: `{ navn, omtale, foredler }` |
 | `POST /admin/plantebibliotek/sorter/:id` | Retter sorten: navn, fullt navn, andre navn, serie, farge, fargegrupper, mål, egenskaper, omtale |
 | `POST /admin/plantebibliotek/oversettelser` | `{ reference, reference_id, locale_code, tekster }` for `sv-SE`, `da-DK` eller `en-GB`. Tom tekst tar bort oversettelsen av feltet |
@@ -160,7 +167,7 @@ erDiagram
 | Modell | Hva |
 |---|---|
 | `bonde` | Den som selger: merke, navn, sted, omtale, portrett og status (søknad, godkjent, avvist). Har sitt eget lagersted i Medusa |
-| `dropp` | Et parti fra én bonde: navn, ingress, toppbilde, status, åpner, frist, sendetid, enhet og frakt |
+| `dropp` | Et parti fra én bonde: navn, ingress, toppbilde (med fokus, speilet, KI-merke og kortfarge), status, åpner, frist, sendetid, enhet og frakt |
 | `droppvare` | En sort eller en ferdig pakke i droppet. Selve varen er et produkt i Medusa, med pris og lager |
 | `pakkeinnhold` | Én linje i en pakke: sort og antall |
 | `rabattrinn` | «5 % fra 6 plugger». Hvert trinn er en kampanje i Medusa |
@@ -172,6 +179,7 @@ Slik henger det sammen:
 - **En pakke er et produkt med fast pris.** Lageret er satt sammen av sortenes lager, så en solgt pakke trekker fra de samme pluggene som sortene selges av.
 - **Lageret står på bondens lagersted.** Hver bonde sender selv.
 - **Et dropp opprettes i ett løp** (`src/workflows/dropp/opprett-dropp.ts`): dropp, produkter, lager, pakker, lenker og kampanjer. Feiler noe, tas alt bort igjen. Sortene må være godkjent i biblioteket og ha portrett.
+- **Kortfargen** (`toppbilde_farge`, `#RRGGBB`) er fargen bak teksten på kortet i «Alle dropp». Den regnes ut av toppbildet når bildet settes eller byttes, og når fokuset endres (`src/lib/kortfarge.ts`, steget i `src/workflows/dropp/kortfarge.ts`), med regelen i `design/runde17/kortfarger.py`: den største fargegruppen i delen av bildet der fargelaget legger seg over, med lysheten låst til OKLCH L 0,91 og tak på metningen, så svart tekst alltid kan stå på den. Bildet hentes bare fra fillageret eller butikken (`erOpplastet`), med tidsgrense på 5 sekunder og høyst 8 MB. Kan det ikke leses, blir fargen tom, og droppet lagres likevel. Butikken bruker da en farge fra droppets egne farger. Dropp som mangler fargen, fylles inn med `pnpm exec medusa exec ./src/scripts/fyll-kortfarger.ts` (kan kjøres flere ganger).
 
 Søknaden og godkjenningen er bygget (se «Bondens dropp-sider»), og endring etter at droppet er lagt ut også (se «Endre et dropp som er lagt ut»). Et dropp åpner av seg selv når `apner_at` er passert (jobben `apne-dropp`). Ikke bygget: at bonden velger bilder, og status som skifter av seg selv når fristen går ut. Fristen stopper likevel bestillinger.
 
@@ -188,8 +196,8 @@ Ikke bygget: en ekte betaling. Brettet følger kunden når hun logger inn (se «
 
 | Kall | Svar |
 |---|---|
-| `GET /store/dropp` | Droppene som er annonsert eller åpne, med bonden, medbøndene (`medbonder`, bare godkjente bønder) og blomsterhodene |
-| `GET /store/dropp/:handle` | Droppet med bonden og medbøndene, sorter, pakker, priser, rabattrinn og hvor mye som er igjen |
+| `GET /store/dropp` | Droppene som er annonsert eller åpne, med bonden, medbøndene (`medbonder`, bare godkjente bønder), blomsterhodene (`hoder`), toppbildet med kortfargen (`toppbilde.farge`), bøndene som har et punkt på bondekartet (`punkter`: bonde, merke, sted, lat, lon) og det filtrene i «Alle dropp» trenger, regnet ut fra sortene (`filter`: slekter, fargegrupper, levetid, bruk). Bondens side bruker den samme listen, avgrenset til hennes dropp |
+| `GET /store/dropp/:handle` | Droppet med bonden og medbøndene, toppbildet med kortfargen, sorter, pakker, priser, rabattrinn og hvor mye som er igjen |
 | `POST /store/dropp/:handle/brett` | Lager et tomt brett i droppet |
 | `GET /store/brett/:id` | Brettet med linjer, rabatt og sum |
 | `POST /store/brett/:id/varer` | Setter antall av én vare: `{ vare_id, antall }`. Svarer med hele brettet |

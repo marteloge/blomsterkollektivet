@@ -303,6 +303,7 @@ export const nb = {
   "skjema.droppsoknad.sammeSort": "Samme sort står to ganger i søknaden",
   "skjema.blomstMinMax": "Minste blomst er større enn største",
   "skjema.hoydeMinMax": "Laveste høyde er større enn høyeste",
+  "skjema.vaselivMinMax": "Korteste vaseliv er lengre enn lengste",
   "skjema.skrivTillatelse": "Skriv hvem som har gitt tillatelsen",
   "skjema.velgArt": "Velg en art, eller legg til en ny",
 

@@ -1,8 +1,12 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
+import PlantesortDroppvare from "../links/plantesort-droppvare"
+import { DROPPSTATUSER, SYNLIGE_DROPP } from "../modules/dropp/models/felles"
 import type PlantebibliotekService from "../modules/plantebibliotek/service"
-import { lesSelgesI } from "./dropp"
+import { lesDyrkerkart, type Dyrkerkart } from "./dyrkere"
+import { fase } from "./fase"
 import { tilHandle } from "./handle"
+import { lesMedbondekart, medbonderI } from "./medbonde"
 import { feil } from "./tekster"
 
 // PLANTEBIBLIOTEKET slik butikken leser det: slekter, og sortene under dem. Adressene er /blomst/<slekt> og
@@ -57,6 +61,95 @@ const godkjente = <T extends MedStatus>(liste: T[]) =>
 type Bilderad = { url: string; rolle: string; status: string; rekkefolge: number } | null
 const bilderI = <T extends Bilderad>(bilder: T[]) => godkjente(bilder).sort((a, b) => a.rekkefolge - b.rekkefolge)
 const portrettI = (bilder: Bilderad[]) => bilderI(bilder).find((bilde) => bilde.rolle === "portrett")?.url ?? null
+
+// Det butikken trenger for å vise et bilde: adressen, hvem som skal krediteres, og om det er laget med KI.
+type Bildefelt = { url: string; alt: string | null; kreditering: string | null; rettighet: string; ki_generert: boolean }
+const visning = (bilde: Bildefelt) => ({
+  url: bilde.url,
+  alt: bilde.alt,
+  kreditering: bilde.kreditering,
+  rettighet: bilde.rettighet,
+  ki_generert: bilde.ki_generert,
+})
+
+// Ansiktet til en bonde ved sorten: hvem, og portrettet slik hun har lagt det til rette.
+type Ansikt = { handle: string; merke: string; bilde: string | null; bilde_fokus: string | null; bilde_zoom: number | null }
+const ansikt = (bonde: Ansikt) => ({
+  handle: bonde.handle,
+  merke: bonde.merke,
+  bilde: bonde.bilde,
+  bilde_fokus: bonde.bilde_fokus,
+  bilde_zoom: bonde.bilde_zoom,
+})
+
+// SELGES I: droppene sortene er med i, som er annonsert eller åpne. Hvert dropp står én gang, med sortene det har av
+// dem og bøndene som selger i det. Fem kall uansett hvor mange sorter og dropp det gjelder.
+async function lesDroppeneMed(container: MedusaContainer, plantesort_id: string[]) {
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  if (!plantesort_id.length) {
+    return []
+  }
+  const { data: lenker } = await query.graph({
+    entity: PlantesortDroppvare.entryPoint,
+    fields: ["droppvare_id", "plantesort_id"],
+    filters: { plantesort_id },
+  })
+  if (!lenker.length) {
+    return []
+  }
+  const { data: varer } = await query.graph({
+    entity: "droppvare",
+    fields: ["id", "dropp_id"],
+    filters: { id: lenker.map((lenke) => lenke.droppvare_id) },
+  })
+  const { data: droppene } = await query.graph({
+    entity: "dropp",
+    fields: [
+      "id", "handle", "navn", "status", "sendes", "frist_at", "stenger_at", "apner_at",
+      "bonde.id", "bonde.handle", "bonde.merke", "bonde.bilde", "bonde.bilde_fokus", "bonde.bilde_zoom",
+      "medbonder.bonde_id",
+    ],
+    filters: { id: [...new Set(varer.map((vare) => vare.dropp_id))], status: [...SYNLIGE_DROPP] },
+  })
+  const sortFor = new Map(lenker.map((lenke) => [lenke.droppvare_id, lenke.plantesort_id]))
+  const sorterI = new Map<string, Set<string>>()
+  for (const vare of varer) {
+    sorterI.set(vare.dropp_id, (sorterI.get(vare.dropp_id) ?? new Set()).add(sortFor.get(vare.id)!))
+  }
+  const medbonde = await lesMedbondekart(container, droppene.flatMap((dropp) => dropp.medbonder))
+  return droppene.map((dropp) => {
+    const medbonder = medbonderI(medbonde, dropp.medbonder)
+    return {
+      sorter: sorterI.get(dropp.id) ?? new Set<string>(),
+      bonde_ider: [...(dropp.bonde ? [dropp.bonde.id] : []), ...medbonder.map((bonde) => bonde.id)],
+      selges: {
+        dropp: dropp.handle,
+        navn: dropp.navn,
+        status: dropp.status,
+        sendes: dropp.sendes,
+        frist_at: dropp.frist_at,
+        stenger_at: dropp.stenger_at,
+        fase: fase(dropp),
+        apner_at: dropp.apner_at,
+        bonde: dropp.bonde ? ansikt(dropp.bonde) : null,
+        medbonder: medbonder.map(ansikt),
+      },
+    }
+  })
+}
+type Droppet = Awaited<ReturnType<typeof lesDroppeneMed>>[number]
+
+// DYRKES AV: bøndene som dyrker sorten (lib/dyrkere.ts: på siden sin, i et dropp som kommer, eller i et tidligere
+// dropp), men som ikke selger den i et dropp som kan bestilles nå. De står under «Kan bestilles av».
+function dyrkesAv(kart: Dyrkerkart, sort_id: string, droppene: Droppet[]) {
+  const selger = new Set(droppene.flatMap((dropp) => (dropp.selges.fase ? dropp.bonde_ider : [])))
+  return [...(kart.dyrkere.get(sort_id)?.keys() ?? [])]
+    .flatMap((bonde_id) => {
+      const bonde = !selger.has(bonde_id) && kart.bonder.get(bonde_id)
+      return bonde ? [{ ...ansikt(bonde), navn: bonde.navn }] : []
+    })
+    .sort((a, b) => a.merke.localeCompare(b.merke, "nb"))
+}
 
 const sist = (...tider: (Date | string | null | undefined)[]) =>
   new Date(Math.max(...tider.flatMap((tid) => (tid ? [new Date(tid).getTime()] : []))))
@@ -148,7 +241,75 @@ export async function lesSlekt(container: MedusaContainer, handle: string, local
         .map(({ id: _sortId, status: _sortstatus, ...sort }) => ({ ...sort, bilder: bilderI(sort.bilder) }))
         .sort((a, b) => a.fullt_navn.localeCompare(b.fullt_navn, "nb")),
     })),
-    selges_i: await lesSelgesI(container, alle.map((sort) => sort.id)),
+    selges_i: (await lesDroppeneMed(container, alle.map((sort) => sort.id))).map((dropp) => dropp.selges),
+  }
+}
+
+// OVERSIKTEN, /blomst: alle synlige sorter i ett svar, lett nok til at butikken filtrerer i nettleseren. Antall kall
+// er det samme uansett hvor mange sorter det er: sortene, droppene som selger dem og bøndene som dyrker dem.
+// Taket: hele biblioteket går i ett svar. Blir det mange hundre sorter, bør filtreringen flyttes hit.
+export async function lesOversikt(container: MedusaContainer, locale?: string) {
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const [{ data }, kart] = await Promise.all([
+    query.graph({
+      entity: "plantesort",
+      fields: [
+        "id", "handle", "navn", "fullt_navn", "farge", "fargegrupper", "blomst_cm_min", "blomst_cm_max",
+        "art.id", "art.handle", "art.latinsk_navn", "art.navn", "art.levetid", "art.kulde", "art.vaseliv_dager_min",
+        "art.vaseliv_dager_max", "art.hoyde_cm_min", "art.hoyde_cm_max", "art.status",
+        "art.slekt.id", "art.slekt.handle", "art.slekt.navn", "art.slekt.latinsk_navn",
+        "serie.handle", "serie.navn",
+        "bilder.url", "bilder.alt", "bilder.kreditering", "bilder.rettighet", "bilder.ki_generert", "bilder.frilagt",
+        "bilder.rolle", "bilder.status", "bilder.rekkefolge",
+      ],
+      filters: { status: "godkjent" },
+    }, { locale }),
+    lesDyrkerkart(container, DROPPSTATUSER),
+  ])
+  const sorter = data.filter((sort) => sort.art.status === "godkjent")
+  const droppene = await lesDroppeneMed(container, sorter.map((sort) => sort.id))
+  const frist = (dropp: Droppet) => (dropp.selges.frist_at ? new Date(dropp.selges.frist_at).getTime() : Infinity)
+
+  return {
+    sorter: sorter
+      .map((sort) => {
+        const iSorten = droppene.filter((dropp) => dropp.sorter.has(sort.id))
+        const bilder = bilderI(sort.bilder)
+        const stilker = bilder.find((bilde) => bilde.rolle === "stilker")
+        const portrett = bilder.find((bilde) => bilde.rolle === "portrett")
+        const { art } = sort
+        return {
+          handle: sort.handle,
+          navn: sort.navn,
+          fullt_navn: sort.fullt_navn,
+          farge: sort.farge,
+          fargegrupper: sort.fargegrupper,
+          blomst_cm_min: sort.blomst_cm_min,
+          blomst_cm_max: sort.blomst_cm_max,
+          art: {
+            handle: art.handle,
+            latinsk_navn: art.latinsk_navn,
+            navn: art.navn,
+            levetid: art.levetid,
+            kulde: art.kulde,
+            vaseliv_dager_min: art.vaseliv_dager_min,
+            vaseliv_dager_max: art.vaseliv_dager_max,
+            hoyde_cm_min: art.hoyde_cm_min,
+            hoyde_cm_max: art.hoyde_cm_max,
+            slekt: { handle: art.slekt.handle, navn: art.slekt.navn, latinsk_navn: art.slekt.latinsk_navn },
+          },
+          serie: sort.serie ? { handle: sort.serie.handle, navn: sort.serie.navn } : null,
+          stilker: stilker ? { ...visning(stilker), frilagt: stilker.frilagt } : null,
+          portrett: portrett ? visning(portrett) : null,
+          // Bare det som kan bestilles nå, nærmeste frist først. Det som kommer, står under «Dyrkes av».
+          selges_i: iSorten
+            .filter((dropp) => dropp.selges.fase)
+            .sort((a, b) => frist(a) - frist(b))
+            .map((dropp) => dropp.selges),
+          dyrkes_av: dyrkesAv(kart, sort.id, iSorten),
+        }
+      })
+      .sort((a, b) => a.fullt_navn.localeCompare(b.fullt_navn, "nb")),
   }
 }
 
@@ -195,10 +356,15 @@ export async function lesSortoppslag(
     .filter((annen) => annen.id !== sort.id)
     .sort((a, b) => sammeSerie(a) - sammeSerie(b) || a.fullt_navn.localeCompare(b.fullt_navn, "nb"))
 
+  const [droppene, kart] = await Promise.all([
+    lesDroppeneMed(container, [sort.id]),
+    lesDyrkerkart(container, DROPPSTATUSER),
+  ])
   return {
     ...sort,
     bilder: bilderI(sort.bilder),
-    selges_i: await lesSelgesI(container, sort.id),
+    selges_i: droppene.map((dropp) => dropp.selges),
+    dyrkes_av: dyrkesAv(kart, sort.id, droppene),
     i_slekten: andre.slice(0, MAKS_ANDRE).map((annen) => ({
       handle: annen.handle,
       fullt_navn: annen.fullt_navn,

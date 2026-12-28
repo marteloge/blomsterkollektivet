@@ -19,6 +19,9 @@ const Dropp = model
     toppbilde_fokus: model.text().nullable(),
     toppbilde_speilet: model.boolean().default(false),
     toppbilde_ki_generert: model.boolean().default(false),
+    // Fargen bak teksten på kortet i «Alle dropp», #RRGGBB, regnet ut av bildet når det settes (src/lib/kortfarge.ts).
+    // Tom når bildet ikke kunne leses. Da bruker butikken en farge fra droppets egne farger.
+    toppbilde_farge: model.text().nullable(),
     status: model.enum([...DROPPSTATUSER]).default("planlagt"),
     apner_at: model.dateTime().nullable(),
     // Når droppet sist gikk fra stengt til åpent (sett-droppstatus og jobben som åpner på apner_at). Nattjobben for

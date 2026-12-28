@@ -15,6 +15,12 @@ export const BRUK = ["snittblomst", "torkeblomst", "bed", "krukke", "pollinator"
 
 export const LYS = ["sol", "halvskygge", "skygge"] as const
 
+// Hvor mye kulde planten tåler ute. Fylles inn av administrator, ikke av bonden.
+//   hardfor:     tåler frost
+//   halvhardfor: tåler litt frost
+//   varmekjaer:  tåler ikke frost
+export const KULDE = ["hardfor", "halvhardfor", "varmekjaer"] as const
+
 // Grove fargegrupper for filter og søk. Den nøyaktige fargen står som tekst på sorten («lys gul»).
 export const FARGEGRUPPER = [
   "hvit", "gul", "oransje", "rosa", "rod", "lilla", "bla", "gronn", "brun", "svart",

@@ -13,16 +13,17 @@ import { slektsnavnI } from "../../lib/plantebibliotek"
 import { norsk } from "../../lib/tekster"
 import { valider } from "../../lib/valider"
 import { PLANTEBIBLIOTEK_MODULE } from "../../modules/plantebibliotek"
-import { BRUK, LEVETIDER, LYS } from "../../modules/plantebibliotek/models/felles"
+import { BRUK, KULDE, LEVETIDER, LYS } from "../../modules/plantebibliotek/models/felles"
 import type PlantebibliotekService from "../../modules/plantebibliotek/service"
 import { OVERSETTBARE } from "./oversettelse"
-import { cm, fraTil, maaned, valgfri } from "./skjema"
+import { cm, dager, fraTil, maaned, valgfri } from "./skjema"
 
 // ADMINISTRATOR RETTER EN ART som er godkjent: navnene, fakta, omtalen og dyrkerådet. Teksten her er den norske.
 // Oversettelsene rettes for seg (oversettelse.ts).
 // Nøkkelen (handle) står fast: søknader og utkast peker på arten med den. Arten blir i slekten sin, så det
 // latinske navnet må fortsatt begynne med slektens navn. Ellers ville arten stått på feil slektsside.
 // Blomstringen kan gå over nyttår (november til februar), så fra og til kontrolleres ikke mot hverandre.
+// Kulde og vaseliv settes bare her. Bonden foreslår dem ikke (sortforslag.ts), for de skal være kontrollert.
 
 export const artrettingSkjema = z
   .object({
@@ -39,10 +40,14 @@ export const artrettingSkjema = z
     blomstring_fra: maaned.nullable(),
     blomstring_til: maaned.nullable(),
     herdighet: valgfri(10),
+    kulde: z.enum(KULDE).nullable(),
+    vaseliv_dager_min: dager.nullable(),
+    vaseliv_dager_max: dager.nullable(),
     omtale: valgfri(OVERSETTBARE.planteart.omtale),
     dyrkerad: valgfri(OVERSETTBARE.planteart.dyrkerad),
   })
   .refine(fraTil("hoyde_cm_min", "hoyde_cm_max"), norsk("skjema.hoydeMinMax"))
+  .refine(fraTil("vaseliv_dager_min", "vaseliv_dager_max"), norsk("skjema.vaselivMinMax"))
 
 type Retting = z.infer<typeof artrettingSkjema> & { id: string }
 
@@ -80,6 +85,9 @@ const rettArtStep = createStep(
       blomstring_fra: art.blomstring_fra,
       blomstring_til: art.blomstring_til,
       herdighet: art.herdighet,
+      kulde: art.kulde,
+      vaseliv_dager_min: art.vaseliv_dager_min,
+      vaseliv_dager_max: art.vaseliv_dager_max,
       omtale: art.omtale,
       dyrkerad: art.dyrkerad,
     }

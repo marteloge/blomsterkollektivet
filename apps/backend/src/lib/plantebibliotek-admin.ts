@@ -12,7 +12,7 @@ export async function lesArterForAdmin(container: MedusaContainer, id?: string) 
     fields: [
       "id", "handle", "latinsk_navn", "navn", "andre_navn", "familie", "levetid", "bruk", "lys",
       "hoyde_cm_min", "hoyde_cm_max", "planteavstand_cm", "blomstring_fra", "blomstring_til", "herdighet",
-      "omtale", "dyrkerad", "status", "updated_at",
+      "kulde", "vaseliv_dager_min", "vaseliv_dager_max", "omtale", "dyrkerad", "status", "updated_at",
       "slekt.handle", "slekt.navn",
       "serier.id", "serier.handle", "serier.navn", "serier.omtale", "serier.foredler", "serier.updated_at",
       "sorter.id", "sorter.handle", "sorter.navn", "sorter.fullt_navn", "sorter.andre_navn", "sorter.farge",
@@ -55,6 +55,9 @@ export async function lesArterForAdmin(container: MedusaContainer, id?: string) 
         blomstring_fra: art.blomstring_fra,
         blomstring_til: art.blomstring_til,
         herdighet: art.herdighet,
+        kulde: art.kulde,
+        vaseliv_dager_min: art.vaseliv_dager_min,
+        vaseliv_dager_max: art.vaseliv_dager_max,
         omtale: art.omtale,
         dyrkerad: art.dyrkerad,
         updated_at: art.updated_at,

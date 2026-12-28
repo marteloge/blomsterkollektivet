@@ -1,5 +1,5 @@
 import { model } from "@medusajs/framework/utils"
-import { LEVETIDER, STATUSER } from "./felles"
+import { KULDE, LEVETIDER, STATUSER } from "./felles"
 import Plantebilde from "./plantebilde"
 import Planteserie from "./planteserie"
 import Planteslekt from "./planteslekt"
@@ -34,6 +34,11 @@ const Planteart = model.define("planteart", {
   blomstring_til: model.number().nullable(),
   // Herdighetssone for flerårige, slik den skrives i Norge («H5»).
   herdighet: model.text().nullable(),
+  // Tom betyr at det ikke er satt ennå. Filtrene «Tåler kulde» og «Vaseliv» i biblioteket bruker disse.
+  kulde: model.enum([...KULDE]).nullable(),
+  // Hvor mange dager blomsten står i vase, fra og til.
+  vaseliv_dager_min: model.number().nullable(),
+  vaseliv_dager_max: model.number().nullable(),
   omtale: model.text().translatable().nullable(),
   dyrkerad: model.text().translatable().nullable(),
   status: model.enum([...STATUSER]).default("foreslatt"),
