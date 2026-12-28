@@ -30,6 +30,7 @@ import {
   KAPSEL_MENY,
   KAPSEL_VISNING,
   lagFiltrering,
+  lesHusket,
   lesUtvalg,
   nullstilt,
   ordne,
@@ -78,30 +79,45 @@ const useMedia = (sporring: string) =>
     () => false
   )
 
+// Bare sidene under /blomst trenger valget, så kapselen sendes ikke med til resten av butikken.
 const husk = (navn: string, verdi: string) => {
-  document.cookie = `${navn}=${verdi}; path=/; max-age=31536000; samesite=lax`
+  document.cookie = `${navn}=${verdi}; path=/blomst; max-age=31536000; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`
 }
 
 const FOKUSERBAR = "a[href], button:not([disabled]), input:not([disabled]), [tabindex='0']"
 
 export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) {
   const t = useTranslations("bibliotek")
-  const [utvalg, settUtvalgState] = useState(start)
-  const utvalgNa = useRef(start)
+  // Utgangspunktet. Tilbake fra en annen side (sorten, droppene) gjenoppretter Next siden slik den ble hentet første
+  // gang, med det første utvalget i start og kapslene slik de var da. Adressen og kapslene er fasiten, så i nettleseren
+  // leses de herfra. Ved første visning er de det samme som tjeneren leste, så tegningen blir lik (ingen hydreringsfeil).
+  const [forste] = useState(() => {
+    if (typeof window === "undefined") {
+      return { utvalg: start, husket }
+    }
+    const kaker = Object.fromEntries(document.cookie.split("; ").map((kake) => kake.split("=") as [string, string]))
+    return {
+      utvalg: lesUtvalg(Object.fromEntries(new URLSearchParams(location.search))),
+      husket: lesHusket(kaker[KAPSEL_VISNING], kaker[KAPSEL_MENY]),
+    }
+  })
+  const [utvalg, settUtvalgState] = useState(forste.utvalg)
+  const utvalgNa = useRef(forste.utvalg)
   const settUtvalg = (ny: Utvalg) => {
     utvalgNa.current = ny
     settUtvalgState(ny)
   }
-  const [visSort, settVisSort] = useState(start.sort)
+  const [visSort, settVisSort] = useState(forste.utvalg.sort)
   const [panelUt, settPanelUt] = useState<number | null>(null)
-  const [husketVisning, settHusketVisning] = useState(husket.visning)
+  const [husketVisning, settHusketVisning] = useState(forste.husket.visning)
+  const husketMeny = forste.husket.meny
   const [menyvalg, settMenyvalg] = useState<Menyvalg>("standard")
   const [arkApen, settArkApen] = useState(false)
-  const [sok, settSok] = useState(start.q)
+  const [sok, settSok] = useState(forste.utvalg.q)
 
   const bred = useMedia("(min-width: 1200px)")
   const smal = useMedia("(max-width: 900px)")
-  const menyApen = menyvalg === "apen" || (menyvalg === "standard" && bred && husket.meny !== "lukket")
+  const menyApen = menyvalg === "apen" || (menyvalg === "standard" && bred && husketMeny !== "lukket")
 
   const rot = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLElement>(null)
@@ -111,6 +127,10 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
   const menyOpner = useRef<string | null>(null)
   const fokusForArk = useRef<HTMLElement | null>(null)
   const lukkeTid = useRef<ReturnType<typeof setTimeout>>(undefined)
+  // Om panelet står på et punkt i historikken som ble lagt til da det ble åpnet (se ga).
+  const panelPunkt = useRef(false)
+  // Var siste handling et trykk (ikke en tast)? Da skal fokus som settes fra skriptet, ikke se valgt ut.
+  const pekerSist = useRef(false)
 
   const ordbok = useMemo(
     () => ({
@@ -228,8 +248,17 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
         },
         rolig() ? 0 : VARIGHET
       )
-      if (forrige.sort) {
-        rot.current?.querySelector<HTMLElement>(`.treffene [data-sort="${CSS.escape(forrige.sort)}"]`)?.focus({ preventScroll: true })
+      // Fokus går tilbake til flisen, for tastaturet og skjermleseren. Ble panelet lukket med et trykk, merkes flisen
+      // stille, så den ikke ser valgt ut (stilarket), til fokus går videre.
+      const flis = forrige.sort
+        ? rot.current?.querySelector<HTMLElement>(`.treffene [data-sort="${CSS.escape(forrige.sort)}"]`)
+        : null
+      if (flis) {
+        if (pekerSist.current) {
+          flis.dataset.stille = ""
+          flis.addEventListener("blur", () => delete flis.dataset.stille, { once: true })
+        }
+        flis.focus({ preventScroll: true })
       }
       return
     }
@@ -244,10 +273,35 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
     finnFokus(fokus)
   }
 
+  // Er panelet åpnet med et nytt punkt i historikken, lukkes det ved å gå tilbake dit man var. Ellers ville
+  // tilbakeknappen åpne sorten kunden nettopp lukket. Ble det åpnet fra adressen, erstattes punktet.
   const ga = (ny: Utvalg, { erstatt = false, nokkel }: { erstatt?: boolean; nokkel?: string } = {}) => {
-    history[erstatt ? "replaceState" : "pushState"](null, "", adresse(sti, ny))
+    const forrige = utvalgNa.current
+    const lukkerBare = Boolean(forrige.sort) && !ny.sort && adresse(sti, { ...forrige, sort: null }) === adresse(sti, ny)
+    if (lukkerBare && panelPunkt.current) {
+      panelPunkt.current = false
+      // Tilbakeknappens hendelse (popstate) viser utvalget uten panelet.
+      history.back()
+      return
+    }
+    history[erstatt || lukkerBare ? "replaceState" : "pushState"](null, "", adresse(sti, ny))
+    panelPunkt.current = Boolean(ny.sort) && (forrige.sort ? panelPunkt.current && erstatt : !erstatt)
     vis(ny, nokkel)
   }
+  useEffect(() => {
+    const peker = () => {
+      pekerSist.current = true
+    }
+    const tast = () => {
+      pekerSist.current = false
+    }
+    addEventListener("pointerdown", peker, true)
+    addEventListener("keydown", tast, true)
+    return () => {
+      removeEventListener("pointerdown", peker, true)
+      removeEventListener("keydown", tast, true)
+    }
+  }, [])
   // Lyttere som legges på én gang, bruker alltid den nyeste versjonen.
   const siste = useRef({ ga, vis, settMeny })
   useEffect(() => {
@@ -256,13 +310,13 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
 
   // Står ikke visningen i adressen, brukes den kunden valgte sist. Den skrives inn i adressen, så lenken kan deles.
   useEffect(() => {
-    if (!start.visning && husket.visning === "hoder") {
-      const ny = { ...utvalgNa.current, visning: husket.visning }
+    if (!forste.utvalg.visning && forste.husket.visning === "hoder") {
+      const ny = { ...utvalgNa.current, visning: forste.husket.visning }
       utvalgNa.current = ny
       settUtvalgState(ny)
       history.replaceState(history.state, "", adresse(sti, ny))
     }
-    // Bare ved første visning.
+    // Bare når siden monteres.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -273,6 +327,8 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
         return
       }
       const ny = lesUtvalg(Object.fromEntries(new URLSearchParams(location.search)))
+      // Et punkt man går til med tilbake- eller fremknappen, er ikke et panel åpnet her.
+      panelPunkt.current = false
       settSok(ny.q)
       siste.current.vis(ny)
     }
@@ -383,6 +439,23 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
     }
   }
 
+  // Mens et ark er oppe på mobil, står siden bak stille: den låses der den er, og slippes på samme sted når arket
+  // lukkes, uansett hvordan (knappen, Escape, tilbakeknappen). overflow: hidden alene holder ikke siden i Safari.
+  const laast = arkApen || (smal && harvalg)
+  useEffect(() => {
+    if (!laast) {
+      return
+    }
+    const y = scrollY
+    const stil = document.body.style
+    const for_ = { position: stil.position, top: stil.top, width: stil.width }
+    Object.assign(stil, { position: "fixed", top: `-${y}px`, width: "100%" })
+    return () => {
+      Object.assign(stil, for_)
+      scrollTo({ top: y, behavior: "instant" })
+    }
+  }, [laast])
+
   // TASTATUR: Escape lukker det øverste som er åpent. Piltastene blar i den valgte sorten. Tab blir i arkene på mobil.
   const tilstand = useRef({ arkApen, menyApen, smal, harvalg })
   useEffect(() => {
@@ -488,7 +561,7 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
       {n > 0 && (
         <b className="merketall">
           {n}
-          <span className="skjult"> {t("utvalg.valgt")}</span>
+          <span className="skjult"> {t("utvalg.valgt", { antall: n })}</span>
         </b>
       )}
     </button>
@@ -520,7 +593,7 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
         ref={rot}
         className={`utforsker${arkApen ? " arkapent" : ""}${smal && harvalg ? " valgapent" : ""}`}
         data-meny={menyvalg}
-        data-husket={husket.meny ?? undefined}
+        data-husket={husketMeny ?? undefined}
         data-visning={visning}
       >
         {slekt ? (

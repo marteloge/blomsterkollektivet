@@ -34,14 +34,14 @@
         "blomst": "Search flowers"
       },
       "ingenTreff": "No matches",
-      "valgt": "selected",
+      "valgt": "{antall, plural, one {selected} other {selected}}",
       "fjern": "Clear",
       "fjernAlle": "Clear all",
       "fjernValg": "Remove {navn}",
       "droppord": "{antall, plural, one {drop} other {drops}}",
       "antallDropp": "{antall, plural, one {# drop} other {# drops}}",
       "treff": "{antall} of {alle, plural, one {# drop} other {# drops}}",
-      "filtreValgt": "Filters · {antall} selected",
+      "filtreValgt": "Filters · {antall, plural, one {# selected} other {# selected}}",
       "vis": "Show {antall, plural, one {# drop} other {# drops}}",
       "skjulFiltre": "Hide filters",
       "hjelp": "What is a plug?",
@@ -92,7 +92,7 @@
     "ingen": {
       "tittel": "No open drops right now",
       "tekst": "The growers put out drops before the season. Sign up for the newsletter and we’ll tell you when the first one opens.",
-      "brev": "Get told when a drop opens",
+      "brev": "Get notified when a drop opens",
       "folg": "Or follow a grower, and get an email when they open a drop:"
     },
     "neste": {
@@ -277,7 +277,7 @@
     "tom": {
       "tittel": "No drops right now",
       "tekst": "When a grower puts out a drop, it shows up here. Sign up for the newsletter and we’ll let you know when a drop opens. You can also browse the growers and follow the ones you like.",
-      "brev": "Get told when a drop opens",
+      "brev": "Get notified when a drop opens",
       "bonder": "See the growers"
     }
   },

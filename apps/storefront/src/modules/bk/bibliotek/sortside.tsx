@@ -46,7 +46,7 @@ const galleribilder = (t: Oversetter, sort: Sortside): Galleribilde[] =>
       const rolle = rolleFor(bilde.rolle)
       const navn = sort.fullt_navn
       return {
-        bilde,
+        bilde: { url: bilde.url, rolle: bilde.rolle, kreditering: bilde.kreditering, ki_generert: bilde.ki_generert },
         hva: t(`galleri.rolle.${rolle}`),
         alt:
           rolle === "stilker"
@@ -100,9 +100,12 @@ const dyrkere = (t: Oversetter, format: Formaterer, sort: Sortside, sprak: strin
   for (const dropp of sort.selges_i) {
     const lenke = droppadresse(dropp.bonde?.handle, dropp.dropp)
     const bonder = dropp.bonde ? [dropp.bonde, ...dropp.medbonder] : dropp.medbonder
-    if (dropp.status === "apent") {
+    // Et åpent dropp tar imot bestillinger bare i en fase. Etter stengetid, før statusen er byttet, er fasen null.
+    if (dropp.status === "apent" && dropp.fase) {
       const tekst = [
-        dropp.frist_at && t("sort.bestillInnen", { dato: dato(dropp.frist_at) }),
+        dropp.fase === "sluttsalg" && dropp.stenger_at
+          ? t("sort.sluttsalg", { dato: dato(dropp.stenger_at) })
+          : dropp.frist_at && t("sort.bestillInnen", { dato: dato(dropp.frist_at) }),
         // «April 2027» står midt i setningen: liten forbokstav, unntatt på engelsk, der månedene har stor.
         dropp.sendes &&
           t("sort.sendes", {
@@ -119,11 +122,17 @@ const dyrkere = (t: Oversetter, format: Formaterer, sort: Sortside, sprak: strin
     }
   }
   for (const dropp of sort.selges_i) {
-    if (dropp.status !== "kommer" && dropp.status !== "planlagt") {
+    const kommer = dropp.status === "kommer" || dropp.status === "planlagt"
+    const stengt = dropp.status === "apent" && !dropp.fase
+    if (!kommer && !stengt) {
       continue
     }
     const lenke = droppadresse(dropp.bonde?.handle, dropp.dropp)
-    const tekst = dropp.apner_at ? t("sort.apner", { dato: dato(dropp.apner_at) }) : t("sort.kommer")
+    const tekst = stengt
+      ? t("sort.stengt")
+      : dropp.apner_at
+        ? t("sort.apner", { dato: dato(dropp.apner_at) })
+        : t("sort.kommer")
     for (const bonde of dropp.bonde ? [dropp.bonde, ...dropp.medbonder] : dropp.medbonder) {
       if (!apne.has(bonde.handle) && !andre.has(bonde.handle)) {
         andre.set(bonde.handle, { bonde, lenke, tekst })
@@ -252,7 +261,7 @@ export default async function Sortsiden({ sort }: { sort: Sortside }) {
 
           <div className="s1tekst">
             <h1>{sort.fullt_navn}</h1>
-            <p className="serie">
+            <p className="sortserie">
               {[art.navn ?? <i lang="la">{art.latinsk_navn}</i>, sort.serie && t("sort.serie", { serie: sort.serie.navn })]
                 .filter(Boolean)
                 .map((del, i) => (
@@ -297,7 +306,7 @@ export default async function Sortsiden({ sort }: { sort: Sortside }) {
               : t("sort.slekten", { slekt: slekt.navn })}
           </h2>
           {sort.i_slekten.length > 0 && (
-            <ul className="klynge">
+            <ul className="sortklynge">
               {sort.i_slekten.map((nabo) => (
                 <li key={nabo.handle}>
                   <Link className="treff" href={sortadresse(slekt.handle, nabo.handle)}>

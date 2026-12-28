@@ -411,7 +411,7 @@
           },
           "Cloudflare og Resend står som aktive på listen over certificerede virksomheder på dataprivacyframework.gov (kontrolleret 22. december 2026). Det er grundlaget for, at oplysninger kan gå til dem i USA. PostHog Inc står som aktiv på samme liste (kontrolleret 27. december 2026).",
           "Kortbetalingen går gennem Stripe. Stripe står ikke i tabellen, fordi betalingen går på avlerens konto hos Stripe, efter avlerens aftale med Stripe. Hvad Stripe får, står under «Betaling med kort». Stripe, LLC står som aktiv på listen på dataprivacyframework.gov (kontrolleret 23. december 2026). Det er grundlaget for, at oplysninger kan gå til Stripe i USA.",
-          "Kortet på <kart>avlerne</kart> henter kortbilleder fra OpenFreeMap (tiles.openfreemap.org). Når kortet indlæses, får OpenFreeMap din IP-adresse. Vi sender ikke andet derhen.",
+          "Kortene på <kart>avlerne</kart> og på Alle drops henter kortbilleder fra OpenFreeMap (tiles.openfreemap.org). Når et kort indlæses, får OpenFreeMap din IP-adresse. Vi sender ikke andet derhen.",
           "Links til Instagram og Google Maps åbner deres sider. Der gælder deres regler."
         ]
       },
@@ -430,6 +430,8 @@
                 ["_bk_brett_<dropp>", "Din bakke i et drop", "60 dage"],
                 ["_bk_plan_<dropp>", "En bakke, du har gemt, før droppet åbner", "60 dage"],
                 ["sprak", "Det sprog, du har valgt nederst på siden", "1 år. Sættes kun, når du vælger"],
+                ["bib-visning", "Den visning, du valgte i plantebiblioteket (Foto eller Blomsterhoveder)", "1 år. Sættes kun, når du vælger"],
+                ["bib-meny", "Om filtermenuen i plantebiblioteket står åben", "1 år. Sættes kun, når du vælger"],
                 ["__stripe_mid", "Sættes af Stripe på kassesiden for at forhindre svindel med kort", "1 år"],
                 ["__stripe_sid", "Sættes af Stripe på kassesiden for at forhindre svindel med kort", "30 minutter"],
                 ["ph_<nøgle>_posthog", "Måling af besøg: nummeret, der genkender din browser. Sættes kun, hvis du har sagt ja", "1 år"],

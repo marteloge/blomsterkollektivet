@@ -24,9 +24,9 @@
 /* Sortens farge (--t og --t2 i style) på flaten bak frilagte bilder, som på flisen i oversikten. Flaten må stå på samme
    element som fargene, for en egenskap som bruker var() regnes ut der den står. */
 .bibsort .s1 { --gflate: linear-gradient(160deg, color-mix(in srgb, var(--t, #FFFFFF) 26%, var(--kort)) 30%, color-mix(in srgb, var(--t2, var(--t, #FFFFFF)) 26%, var(--kort))); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: center; margin-top: 14px; }
-.bibsort .s1tekst .serie { font-size: 14px; font-weight: 700; color: var(--dus); }
+.bibsort .s1tekst .sortserie { font-size: 14px; font-weight: 700; color: var(--dus); }
 .bibsort .s1tekst h1 { margin: 4px 0 16px; font-size: 48px; text-wrap: balance; overflow-wrap: break-word; }
-.bibsort .s1tekst h1 + .serie { margin: -10px 0 16px; }
+.bibsort .s1tekst h1 + .sortserie { margin: -10px 0 16px; }
 .bibsort .omtale { max-width: 560px; margin-bottom: 16px; font-size: 16px; }
 
 /* GALLERIET: én fast ramme for alle bildene, så ingenting hopper når bildet byttes. Bildene ligger oppå hverandre. Det
@@ -89,16 +89,16 @@ html:not(.js) .bibsort :is(.gpil, .gteller) { display: none; }
 
 /* FLERE SORTER: blomsterhodene i en klynge, som på forsiden. Navnet kommer fram ved peker og fokus. */
 .bibsort .naboer { margin-top: 50px; }
-.bibsort .klynge { --per: 9; display: flex; flex-wrap: wrap; justify-content: center; max-width: 1000px; margin: 0 auto; padding: 1.5% 2% 5%; }
-.bibsort .klynge > li { position: relative; width: calc(100% / var(--per) + 3%); margin: -1.4% -1.6%; transform: translateY(var(--y, 0%)); }
-.bibsort .klynge > li:nth-child(3n+1) { --r: -9deg; }
-.bibsort .klynge > li:nth-child(4n+2) { --r: 7deg; }
-.bibsort .klynge > li:nth-child(5n) { --r: 14deg; }
-.bibsort .klynge > li:nth-child(2n) { --y: 10%; }
-.bibsort .klynge > li:nth-child(3n) { --s: 1.14; }
-.bibsort .klynge > li:nth-child(4n+1) { --s: .86; --y: -7%; }
-.bibsort .klynge > li:nth-child(7n+3) { --s: 1.24; --y: 4%; }
-.bibsort .klynge > li:is(:hover, :focus-within) { z-index: 3; }
+.bibsort .sortklynge { --per: 9; display: flex; flex-wrap: wrap; justify-content: center; max-width: 1000px; margin: 0 auto; padding: 1.5% 2% 5%; }
+.bibsort .sortklynge > li { position: relative; width: calc(100% / var(--per) + 3%); margin: -1.4% -1.6%; transform: translateY(var(--y, 0%)); }
+.bibsort .sortklynge > li:nth-child(3n+1) { --r: -9deg; }
+.bibsort .sortklynge > li:nth-child(4n+2) { --r: 7deg; }
+.bibsort .sortklynge > li:nth-child(5n) { --r: 14deg; }
+.bibsort .sortklynge > li:nth-child(2n) { --y: 10%; }
+.bibsort .sortklynge > li:nth-child(3n) { --s: 1.14; }
+.bibsort .sortklynge > li:nth-child(4n+1) { --s: .86; --y: -7%; }
+.bibsort .sortklynge > li:nth-child(7n+3) { --s: 1.24; --y: 4%; }
+.bibsort .sortklynge > li:is(:hover, :focus-within) { z-index: 3; }
 .bibsort .treff { position: relative; display: block; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
 .bibsort .treff:focus-visible { outline-offset: -4px; }
 .bibsort .treff img, .bibsort .treff .utenbilde { position: relative; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; transform: rotate(var(--r, 0deg)) scale(var(--s, 1)); transition: transform .3s cubic-bezier(.2, .8, .2, 1.4); }
@@ -128,9 +128,29 @@ html:not(.js) .bibsort :is(.gpil, .gteller) { display: none; }
   .bibsort .gsmabilde { width: 56px; height: 56px; border-radius: 12px; }
   .bibsort .gpil { width: 36px; height: 36px; }
   .bibsort .s1tekst h1 { margin-bottom: 12px; font-size: 32px; }
-  .bibsort .klynge { --per: 4; }
+  .bibsort .sortklynge { --per: 4; }
   .bibsort .omarten { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 60px; }
   .bibsort .omarten h2 { font-size: 26px; }
+}
+
+/* Lave skjermer (320×568, iPhone 14 med verktøylinjene, 390×664): rammen blir lavere, så navnet på sorten synes
+   uten å rulle. Med 690 piksler eller mer i høyden er den 360 som over. */
+@media (max-width: 900px) {
+  .bibsort .gramme { height: clamp(220px, calc(100svh - 330px), 360px); }
+}
+
+/* BERØRING: ingen peker som viser navnet, så det står under hvert hode, kort og på rett linje. Hodene står uten
+   loddrett forskyvning, så navnene ikke hopper opp og ned. Trykkflatene er minst 44 piksler, uten at noe ser større ut. */
+@media (hover: none) {
+  .bibsort .sortklynge { padding-bottom: 2%; }
+  .bibsort .sortklynge > li { width: calc(100% / var(--per)); margin: 0 0 10px; transform: none; }
+  .bibsort .treff b:not(.bib-skjult) { position: static; display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; margin-top: -4px; padding: 0 3px; background: none; box-shadow: none; font-size: clamp(10.5px, 3vw, 11.5px); font-weight: 600; line-height: 1.25; text-align: center; white-space: normal; overflow-wrap: break-word; hyphens: auto; opacity: 1; transform: none; }
+  .bibsort .treff:is(:hover, :focus-visible) b { transform: none; }
+}
+@media (pointer: coarse) {
+  .bibsort .gpil::after { content: ""; position: absolute; inset: -6px; }
+  .bibsort :is(.bib-smuler a, .allesorter .lenke) { position: relative; }
+  .bibsort :is(.bib-smuler a, .allesorter .lenke)::after { content: ""; position: absolute; inset: -12px -4px; }
 }
 
 /* Mindre bevegelse: bildene toner fortsatt (det er ikke bevegelse), men hodene i klyngen vrir og vokser ikke. */

@@ -39,9 +39,11 @@ type Props = {
   ord: Droppord
   // Leseren har lagret et brett i droppet før det åpnet («Planlegg brettet»).
   lagret: boolean
+  // Hoveddroppet: står i toppen på stor skjerm, og bare som rad her på mobil (alle-dropp.css).
+  forst: boolean
 }
 
-export default function Droppflis({ d, form, ord, lagret }: Props) {
+export default function Droppflis({ d, form, ord, lagret, forst }: Props) {
   const { tk } = ord
   const apent = d.status === "apent"
   const navnId = `flis-${d.handle}`
@@ -52,7 +54,7 @@ export default function Droppflis({ d, form, ord, lagret }: Props) {
   const knappetekst = apent ? tk("gaTil") : lagret ? tk("fortsett") : tk("se")
 
   return (
-    <li className="flispost">
+    <li className={forst ? "flispost forst" : "flispost"}>
       <article
         className={`droppflis${bilde ? " har-bilde" : ""}`}
         style={

@@ -42,7 +42,8 @@ html:not(.js) .alledropp .kartknapp { display: none; }
 .alledropp .pop { position: absolute; left: 0; top: calc(100% + 8px); z-index: 30; width: 290px; max-height: min(460px, 64vh); overflow-y: auto; overscroll-behavior: contain; padding: 8px; border-radius: 18px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 16%, transparent), 0 24px 44px -20px color-mix(in srgb, var(--skygge) 70%, transparent); }
 /* Farge står sist på linjen, og listen åpner mot venstre, så den ikke går utenfor kanten. Står den alene, mot høyre. */
 .alledropp .g-farge:not(:first-child) .pop { left: auto; right: 0; }
-.alledropp .popsok { position: sticky; top: 0; z-index: 1; width: 100%; margin-bottom: 6px; padding: 9px 14px; border: 1px solid var(--linje); border-radius: 999px; background: var(--bunn); font-size: 15px; }
+/* 16 px, så Safari på iPhone ikke zoomer inn når feltet får fokus. */
+.alledropp .popsok { position: sticky; top: 0; z-index: 1; width: 100%; margin-bottom: 6px; padding: 9px 14px; border: 1px solid var(--linje); border-radius: 999px; background: var(--bunn); font-size: 16px; }
 .alledropp .popsok:focus-visible { outline: 2px solid var(--blekk); outline-offset: 0; }
 .alledropp .poptittel { padding: 10px 10px 4px; font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--dus); }
 .alledropp .popdel + .popdel { margin-top: 6px; padding-top: 4px; border-top: 1px dashed var(--linje); }
@@ -165,15 +166,18 @@ html:not(.js) .alledropp .kartknapp { display: none; }
    LISTENE under toppen: «Åpne nå» som kort, tre i bredden, og «Kommer» som lave rader, to i bredden.
    ========================================================================================== */
 .alledropp .droppdel { margin-top: 26px; }
-.alledropp .vindu + .droppdel { margin-top: 0; }
+.alledropp .vindu + .droppdel, .alledropp .vindu + .bare-forst + .droppdel { margin-top: 0; }
 .alledropp .droppdel + .droppdel { margin-top: 44px; }
+/* Hoveddroppet står i toppen på stor skjerm. Raden for det, og en del med bare det, finnes bare på mobil. */
+.alledropp .flispost.forst, .alledropp .droppdel.bare-forst, .alledropp .delskille .bare-mobil { display: none; }
 .alledropp .delskille { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; font: var(--tittelvekt) 34px/1.05 var(--serif); color: var(--tittelfarge); }
 .alledropp .delskille small { font: 600 15px/1.2 var(--sans); color: var(--dus); white-space: nowrap; }
 .alledropp .flisliste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .alledropp .flispost { display: flex; min-width: 0; }
 .alledropp .droppflis { --hjorne: 28px; --pp: 22px; --pt: var(--pp); position: relative; isolation: isolate; flex: 1; display: flex; flex-direction: column; min-width: 0; padding: var(--pt) var(--pp) var(--pp); border-radius: var(--hjorne); background: var(--flate-kort, var(--kort)); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -24px color-mix(in srgb, var(--skygge) 36%, transparent); transition: box-shadow .35s; }
 .alledropp .flistopp { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 12px; }
-.alledropp .droppflis h3 { font-size: 28px; line-height: 1; color: var(--blekk); overflow-wrap: break-word; }
+/* Lange navn brytes i stedet for å stikke ut av kortet: flexkolonnen gir ellers overskriften bredden til det lengste ordet. */
+.alledropp .droppflis h3 { max-width: 100%; font-size: 28px; line-height: 1; color: var(--blekk); overflow-wrap: anywhere; hyphens: auto; }
 .alledropp .flislenke::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: var(--hjorne); }
 .alledropp .flislenke:focus-visible { outline: none; }
 .alledropp .flislenke:focus-visible::after { outline: 2px solid var(--blekk); outline-offset: 3px; }
@@ -370,11 +374,14 @@ html:not(.js) .alledropp .kartknapp { display: none; }
    ========================================================================================== */
 .alledropp .kartdialog { width: min(1120px, 100vw - 48px); height: min(720px, 100vh - 48px); max-width: none; max-height: none; padding: 0; border: 0; border-radius: 26px; background: var(--bunn); color: var(--blekk); box-shadow: 0 40px 80px -30px rgb(42 26 31 / .55); overflow: hidden; }
 .alledropp .kartdialog::backdrop { background: color-mix(in srgb, #2A1A1F 45%, transparent); }
+/* Siden bak står stille mens arket eller kartet er åpent. Lukkes de (Esc, knappen, tilbake), slippes den. */
+html:has(.alledropp :is(.filterark, .kartdialog)[open]) { overflow: hidden; }
+.alledropp .kartliste { overscroll-behavior: contain; }
 .alledropp .kartdialog[open] { display: grid; grid-template-columns: 320px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
 .alledropp .karthode { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px 12px 26px; }
 .alledropp .karthode h2 { font-size: 32px; }
 .alledropp .karthode p { margin-top: 2px; font-size: 14.5px; color: var(--dus); }
-.alledropp :is(.kartdialog, .filterark) .lukkeknapp { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--linje); border-radius: 50%; background: var(--kort); font-size: 24px; line-height: 1; cursor: pointer; }
+.alledropp :is(.kartdialog, .filterark) .lukkeknapp { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--linje); border-radius: 50%; background: var(--kort); font-size: 24px; line-height: 1; cursor: pointer; }
 .alledropp .kartliste { overflow-y: auto; overscroll-behavior: contain; padding: 4px 14px 14px 18px; }
 .alledropp .kartsted { border-radius: 16px; }
 .alledropp .kartsted + .kartsted { margin-top: 4px; }
@@ -423,25 +430,17 @@ html:not(.js) .alledropp .kartknapp { display: none; }
   .alledropp .valgte { margin-top: 10px; }
   .alledropp .valgtpille { font-size: 13.5px; }
 
-  /* Hoveddroppet og radene: klyngen til venstre, lappen eller statusen, navnet, leveringen og bonden til høyre, og en
-     rund pil. Hele raden er lenken. */
-  .alledropp :is(.vindu:not(.ingenvindu), .droppflis) { --hjorne: 22px; display: grid; grid-template-columns: 84px minmax(0, 1fr) 30px; align-content: center; align-items: center; column-gap: 12px; min-height: 0; margin: 0; padding: 14px 12px 14px 10px; }
-  .alledropp .vindu:not(.ingenvindu) { grid-template-areas: "klynge status fot" "klynge navn fot" "klynge sending fot" "klynge bonde fot"; margin-bottom: 0; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -24px color-mix(in srgb, var(--skygge) 36%, transparent); }
-  .alledropp .vindu:not(.ingenvindu) :is(.vinduramme, .hodestripe, .vingress, .vmer, .ki) { display: none; }
-  .alledropp .vindu:not(.ingenvindu) .vinduinn { display: contents; }
-  .alledropp .vindu:not(.ingenvindu) .vstatus { grid-area: status; justify-self: start; margin-bottom: 6px; box-shadow: none; background: var(--bunn); }
-  .alledropp .vindu:not(.ingenvindu) .vstatus.salgslutt { background: var(--tittelfarge); }
-  .alledropp .vindu:not(.ingenvindu) .vhoved { gap: 7px; padding: 3px 10px 4px 9px; font-size: 13px; font-weight: 700; }
-  .alledropp .vindu:not(.ingenvindu) .vhoved::before { width: 9px; height: 9px; border-width: 1.5px; }
-  .alledropp .vindu:not(.ingenvindu) h2 { grid-area: navn; margin: 0; font-size: 26px; line-height: 1; color: var(--blekk); }
-  .alledropp .vindu:not(.ingenvindu) .sendelinje { grid-area: sending; flex-wrap: nowrap; margin-top: 6px; font-size: 13.5px; }
-  .alledropp .vindu:not(.ingenvindu) .bondelinje { grid-area: bonde; }
-  .alledropp .vindu:not(.ingenvindu) .vhoder { position: static; grid-area: klynge; display: block; width: auto; }
-  .alledropp .vindu:not(.ingenvindu) .vknapp { grid-area: fot; margin: 0; }
-  .alledropp .vindu:not(.ingenvindu)::before { display: none; }
-  .alledropp .vindu:not(.ingenvindu) .vlenke::after { border-radius: var(--hjorne); }
+  /* Toppen er skjult, og hoveddroppet er første rad under overskriften, med i tallet (page.tsx). */
+  .alledropp .vindu:not(.ingenvindu) { display: none; }
+  .alledropp .flispost.forst { display: flex; }
+  .alledropp .droppdel.bare-forst { display: block; }
+  .alledropp .delskille .bare-stor { display: none; }
+  .alledropp .delskille .bare-mobil { display: inline; }
 
-  .alledropp .droppdel, .alledropp .vindu + .droppdel { margin-top: 26px; }
+  /* Radene: klyngen til venstre, lappen, navnet, leveringen og bonden til høyre, og en rund pil. Hele raden er lenken. */
+  .alledropp .droppflis { --hjorne: 22px; display: grid; grid-template-columns: 84px minmax(0, 1fr) 30px; align-content: center; align-items: center; column-gap: 12px; padding: 14px 12px 14px 10px; }
+
+  .alledropp .droppdel { margin-top: 12px; }
   .alledropp .droppdel + .droppdel { margin-top: 26px; }
   .alledropp .delskille { margin-bottom: 10px; font-size: 26px; }
   .alledropp .delskille small { font-size: 14px; }
@@ -452,7 +451,7 @@ html:not(.js) .alledropp .kartknapp { display: none; }
   .alledropp .flisbilde, .alledropp .droppflis .ki { display: none; }
   .alledropp .flistopp { grid-area: linje; gap: 6px; }
   .alledropp .droppflis h3, .alledropp .radliste .droppflis h3 { font-size: 23px; }
-  .alledropp .flislapp { padding: 3px 10px 4px; font-size: 13px; }
+  .alledropp .flislapp { max-width: 100%; padding: 3px 10px 4px; font-size: 13px; white-space: normal; }
   .alledropp .droppflis .sendelinje { grid-area: sending; margin-top: 6px; font-size: 13.5px; }
   .alledropp .sendelinje .ikon { width: 16px; height: 16px; }
   .alledropp .flisom { grid-area: om; margin-top: 2px; font-size: 13.5px; }
@@ -471,9 +470,9 @@ html:not(.js) .alledropp .kartknapp { display: none; }
   .alledropp .ingenhoder img { width: 64px; }
   .alledropp .flisfot { grid-area: fot; margin: 0; }
   /* Den runde pilen: fylt når droppet er åpent, med kant når det kommer. */
-  .alledropp :is(.flisknapp, .vknapp) { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-width: 1.5px; box-shadow: none; }
-  .alledropp :is(.flisknapp, .vknapp)::before { content: ""; width: 14px; height: 10px; background: currentColor; -webkit-mask: var(--pilmaske) no-repeat center / contain; mask: var(--pilmaske) no-repeat center / contain; }
-  .alledropp :is(.flisknapp, .vknapp) .ktekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .alledropp .flisknapp { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-width: 1.5px; box-shadow: none; }
+  .alledropp .flisknapp::before { content: ""; width: 14px; height: 10px; background: currentColor; -webkit-mask: var(--pilmaske) no-repeat center / contain; mask: var(--pilmaske) no-repeat center / contain; }
+  .alledropp .flisknapp .ktekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   .alledropp .nestedropp { margin-top: 12px; padding: 18px; border-radius: 22px; }
   .alledropp .tomtresultat { min-height: calc(100svh - 120px - var(--linjeh)); padding: 20px 8px 40px; }
@@ -502,7 +501,9 @@ html:not(.js) .alledropp .kartknapp { display: none; }
   .alledropp .kartfot { padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px dashed var(--linje); }
 
   /* Linjen nederst: «Filtre · 2 valgt» og antallet. Trykk eller dra opp for arket. */
-  html.js .alledropp:has(.mobillinje) { padding-bottom: calc(var(--linjeh) + env(safe-area-inset-bottom)); }
+  /* Plassen til linjen står etter bunnen av siden, så språkvalget og de siste lenkene ikke ligger under den. Bare når
+     «Alle dropp» med linjen er siden som vises. */
+  html.js .landing:has(.alledropp .mobillinje) ~ .bunn { margin-bottom: calc(62px + 16px + env(safe-area-inset-bottom)); }
   html.js .alledropp .mobillinje { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: calc(var(--linjeh) + env(safe-area-inset-bottom)); padding: 8px 20px calc(8px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: var(--kort); box-shadow: 0 -1px 0 var(--linje), 0 -16px 30px -22px color-mix(in srgb, var(--skygge) 80%, transparent); touch-action: none; }
   .alledropp .filterknapp { display: flex; align-items: center; gap: 10px; height: 100%; padding: 0; border: 0; background: none; font-size: 16px; font-weight: 700; cursor: pointer; }
   .alledropp .filterknapp::before { content: ""; width: 18px; height: 14px; background: linear-gradient(currentColor 0 0) 0 1px / 18px 1.6px no-repeat, linear-gradient(currentColor 0 0) 3px 6px / 12px 1.6px no-repeat, linear-gradient(currentColor 0 0) 6px 11px / 6px 1.6px no-repeat; }
@@ -510,11 +511,11 @@ html:not(.js) .alledropp .kartknapp { display: none; }
   .alledropp .mtall { font-size: 14.5px; color: var(--dus); }
 
   /* Arket: en modal dialog nedenfra. Valgene gjelder med en gang, og listen bak oppdateres. */
-  .alledropp .filterark { position: fixed; inset: auto 0 0; width: 100%; max-width: none; max-height: 86svh; margin: 0; padding: 0; border: 0; border-radius: 24px 24px 0 0; background: var(--bunn); color: var(--blekk); box-shadow: 0 -20px 50px -20px color-mix(in srgb, var(--skygge) 80%, transparent); translate: 0 0; transition: translate .35s cubic-bezier(.2, .8, .2, 1); }
+  .alledropp .filterark { overscroll-behavior: contain; position: fixed; inset: auto 0 0; width: 100%; max-width: none; max-height: 86svh; margin: 0; padding: 0; border: 0; border-radius: 24px 24px 0 0; background: var(--bunn); color: var(--blekk); box-shadow: 0 -20px 50px -20px color-mix(in srgb, var(--skygge) 80%, transparent); translate: 0 0; transition: translate .35s cubic-bezier(.2, .8, .2, 1); }
   .alledropp .filterark[open] { display: flex; flex-direction: column; }
   @starting-style { .alledropp .filterark[open] { translate: 0 105%; } }
   .alledropp .filterark::backdrop { background: color-mix(in srgb, #2A1A1F 40%, transparent); }
-  .alledropp .arkhode { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 22px 20px 10px; touch-action: none; }
+  .alledropp .arkhode { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 22px 20px 10px; touch-action: none; user-select: none; -webkit-user-select: none; }
   .alledropp .arkhode h2 { font-size: 34px; }
   .alledropp .arkinnhold { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px 16px; }
   .alledropp .agruppe + .agruppe { margin-top: 18px; }
@@ -524,6 +525,13 @@ html:not(.js) .alledropp .kartknapp { display: none; }
   .alledropp .agruppe .kartknapp { margin-top: 10px; padding: 8px 14px; font-size: 15px; }
   .alledropp .arkfot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); border-top: 1px dashed var(--linje); }
   .alledropp .arkfot .vis { flex: 1; max-width: 260px; margin-left: auto; text-align: center; }
+}
+
+/* TRYKKFLATER på berøringsskjerm: minst 44 px høye. På stor skjerm med mus står de som før. */
+@media (pointer: coarse) {
+  .alledropp :is(.valgpille, .valgtpille, .listevalg, .stedknapp) { min-height: 44px; }
+  .alledropp :is(.fjernalle, .popfjern) { display: inline-flex; align-items: center; min-height: 44px; }
+  .alledropp .popfjern { display: flex; }
 }
 
 /* Spørsmålet om informasjonskapsler står over linjen nederst på mobil, ikke under den. */

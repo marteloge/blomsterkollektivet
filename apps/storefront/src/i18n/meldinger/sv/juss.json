@@ -411,7 +411,7 @@
           },
           "Cloudflare och Resend står som aktiva i listan över certifierade företag på dataprivacyframework.gov (kontrollerat 22 december 2026). Det är grunden för att uppgifter kan gå till dem i USA. PostHog Inc står som aktivt i samma lista (kontrollerat 27 december 2026).",
           "Kortbetalningen går genom Stripe. Stripe står inte i tabellen, eftersom betalningen går på odlarens konto hos Stripe, enligt odlarens avtal med Stripe. Vad Stripe får står under «Betalning med kort». Stripe, LLC står som aktivt i listan på dataprivacyframework.gov (kontrollerat 23 december 2026). Det är grunden för att uppgifter kan gå till Stripe i USA.",
-          "Kartan på <kart>odlarna</kart> hämtar kartbilder från OpenFreeMap (tiles.openfreemap.org). När kartan laddas får OpenFreeMap din IP-adress. Vi skickar inget annat dit.",
+          "Kartorna på <kart>odlarna</kart> och på Alla drops hämtar kartbilder från OpenFreeMap (tiles.openfreemap.org). När en karta laddas får OpenFreeMap din IP-adress. Vi skickar inget annat dit.",
           "Länkar till Instagram och Google Maps öppnar deras sidor. Där gäller deras regler."
         ]
       },
@@ -430,6 +430,8 @@
                 ["_bk_brett_<dropp>", "Ditt brätte i en drop", "60 dagar"],
                 ["_bk_plan_<dropp>", "Ett brätte du har sparat innan dropen öppnar", "60 dagar"],
                 ["sprak", "Språket du har valt längst ned på sidan", "1 år. Sätts bara när du väljer"],
+                ["bib-visning", "Visningen du valde i växtbiblioteket (Foto eller Blomhuvuden)", "1 år. Sätts bara när du väljer"],
+                ["bib-meny", "Om filtermenyn i växtbiblioteket är öppen", "1 år. Sätts bara när du väljer"],
                 ["__stripe_mid", "Sätts av Stripe på kassasidan, för att förhindra kortbedrägerier", "1 år"],
                 ["__stripe_sid", "Sätts av Stripe på kassasidan, för att förhindra kortbedrägerier", "30 minuter"],
                 ["ph_<nyckel>_posthog", "Mätning av besök: numret som känner igen din webbläsare. Sätts bara om du har sagt ja", "1 år"],

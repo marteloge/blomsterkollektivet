@@ -141,7 +141,7 @@ export default async function Slektsside(props: Props) {
   const husket = lesHusket(kaker.get(KAPSEL_VISNING)?.value, kaker.get(KAPSEL_MENY)?.value)
 
   return (
-    <div className="bibliotek bib-slekt">
+    <div className="bibside bib-slekt">
       <div className="bredde smulerad">
         <Brodsmuler
           ledd={[

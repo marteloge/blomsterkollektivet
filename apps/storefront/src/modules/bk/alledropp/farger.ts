@@ -1,23 +1,16 @@
+import type { Fargegruppe } from "@lib/bk/typer"
+import { FARGEHEX } from "@modules/bk/bibliotek/tekster"
+
 // FARGENE PÅ KORTENE i «Alle dropp» (design/runde17/dropp-ny.css, kortbilde=hel).
 // Et dropp med toppbilde har kortfargen Medusa har regnet ut fra bildet (toppbilde.farge). Uten den regnes fargen ut her
 // fra droppets første farge med samme regel som Medusa bruker på bildet: lysheten låst til OKLCH L 0,91 og metningen
 // med tak, så svart tekst alltid kan leses (design/runde17/kortfarger.py). Taket er lavere enn for bildene (0,04 mot
 // 0,05), fordi fargene i sortene er renere enn fargene i fotoene.
 
-// Prikken og flaten for hver fargegruppe. Rekkefølgen er rekkefølgen i filteret.
-export const FARGEPRIKK: Record<string, string> = {
-  hvit: "#FFFFFF",
-  gul: "#F2DB73",
-  oransje: "#EE9B4E",
-  rosa: "#F3A1BE",
-  rod: "#C72C41",
-  lilla: "#9B7FCB",
-  bla: "#5B7FD1",
-  gronn: "#6FA86B",
-  brun: "#8A5A3C",
-  svart: "#2A2A2A",
-}
-export const FARGEREKKE = Object.keys(FARGEPRIKK)
+// Prikken og flaten for hver fargegruppe er de samme som i plantebiblioteket, så en farge ser lik ut begge steder.
+// Rekkefølgen er rekkefølgen i filteret.
+export const FARGEREKKE = Object.keys(FARGEHEX)
+export const fargehex = (gruppe: string) => (gruppe in FARGEHEX ? FARGEHEX[gruppe as Fargegruppe] : null)
 
 // Flaten når droppet ikke har noen farger å gå etter: den varme bunnen, litt mørkere.
 const NOYTRAL = "#F3E3D3"
@@ -69,7 +62,7 @@ export function lysKortfarge(farge: string) {
 // Fargene på flaten til et dropp uten toppbilde, og kortfargen: de to første fargene i sortene, uten hvit, som
 // ikke synes på den lyse bunnen. Kortfargen er toppbildets farge når Medusa har regnet den ut.
 export function droppfarger(fargegrupper: string[], bildefarge: string | null) {
-  const farger = fargegrupper.filter((gruppe) => gruppe !== "hvit" && FARGEPRIKK[gruppe]).map((gruppe) => FARGEPRIKK[gruppe])
+  const farger = fargegrupper.flatMap((gruppe) => (gruppe === "hvit" ? [] : (fargehex(gruppe) ?? [])))
   const tone = farger[0] ?? NOYTRAL
   return {
     tone,

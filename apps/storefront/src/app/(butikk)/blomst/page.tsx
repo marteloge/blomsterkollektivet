@@ -69,7 +69,7 @@ export default async function Plantebiblioteket(props: Props) {
   const husket = lesHusket(kaker.get(KAPSEL_VISNING)?.value, kaker.get(KAPSEL_MENY)?.value)
 
   return (
-    <div className="bibliotek">
+    <div className="bibside">
       {sorter ? (
         <Utforsker sorter={sorter} start={lesUtvalg(parametre)} husket={husket} sti="/blomst" slekt={null} />
       ) : (

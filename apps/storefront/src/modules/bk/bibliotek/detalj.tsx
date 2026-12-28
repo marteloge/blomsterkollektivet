@@ -182,19 +182,21 @@ export default function Detalj({ sort, nr, antall, forrige, neste, lukk }: Props
         </p>
         <Merker sort={sort} />
         <Dyrkere sort={sort} />
-        <div className="handling">
-          <Link className="knapp" href={sortadresse(sort.art.slekt.handle, sort.handle)}>
-            {t("panel.seHele")}
-          </Link>
-          <Folgknapp
-            variant="liten"
-            info={{
-              mal: { type: "sort", slekt: sort.art.slekt.handle, handle: sort.handle },
-              navn: sort.fullt_navn,
-              bilde: sort.portrett?.url ?? null,
-            }}
-          />
-        </div>
+      </div>
+      {/* Knappene står fast nederst i panelet. De ligger utenfor teksten, så de kan klebe over hele høyden, også over
+          bildet når panelet er lavt (telefonen på tvers). */}
+      <div className="handling">
+        <Link className="knapp" href={sortadresse(sort.art.slekt.handle, sort.handle)}>
+          {t("panel.seHele")}
+        </Link>
+        <Folgknapp
+          variant="liten"
+          info={{
+            mal: { type: "sort", slekt: sort.art.slekt.handle, handle: sort.handle },
+            navn: sort.fullt_navn,
+            bilde: sort.portrett?.url ?? null,
+          }}
+        />
       </div>
     </>
   )

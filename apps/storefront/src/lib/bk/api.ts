@@ -31,7 +31,7 @@ import type { Kartbonde } from "./kart-typer"
 import type { Kommende } from "./kommende"
 
 // Leser fra Blomsterkollektivets egne ruter i Medusa. Bare på serveren.
-// Ingenting mellomlagres: lager og frister skal være ferske.
+// Ingenting mellomlagres (lager og frister skal være ferske), unntatt oversikten i plantebiblioteket (hentOversikt).
 // Språket sendes med hvert kall, så Medusa gir oversettelsene (plantebiblioteket) der de finnes.
 
 const sprakhode = async () => ({ "x-medusa-locale": MEDUSA_LOCALE[(await getLocale()) as Sprak] })
@@ -176,8 +176,16 @@ export type Sok = {
 export const sokSorter = (sok: Sok) => hent<Sokesvar>("/store/plantebibliotek/sorter", sok)
 
 // Alle godkjente sortene i plantebiblioteket i ett svar, med det oversikten og slektssiden filtrerer på i nettleseren.
+// Svaret er stort og likt for alle, så det mellomlagres i ett minutt: «Kan bestilles nå» kan altså henge etter så lenge
+// når et dropp åpner eller stenger. Next skiller lageret på adressen og hodene, og språket står i x-medusa-locale, så
+// hvert språk har sitt eget svar. Ingen innlogging sendes med (sdk-en har ingen token på tjeneren).
 export const hentOversikt = async () =>
-  (await hent<Bibliotekoversikt>("/store/plantebibliotek/oversikt")).sorter
+  (
+    await sdk.client.fetch<Bibliotekoversikt>("/store/plantebibliotek/oversikt", {
+      headers: await sprakhode(),
+      next: { revalidate: 60 },
+    })
+  ).sorter
 
 // Slektene i plantebiblioteket, med sortene sine. Bare slekter med minst én godkjent sort.
 export const hentSlekter = async () => (await hent<{ slekter: Slektkort[] }>("/store/plantebibliotek/slekter")).slekter

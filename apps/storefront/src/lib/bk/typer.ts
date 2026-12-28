@@ -279,7 +279,6 @@ export type Bibliotekoversikt = { sorter: Oversiktssort[] }
 
 // GET /store/plantebibliotek/arter/:art/:sort
 export type Sortoppslag = {
-  id: string
   handle: string
   navn: string
   fullt_navn: string
@@ -380,7 +379,7 @@ export type Slekt = {
 
 // GET /store/plantebibliotek/slekter/:slekt/:sort
 export type SortISlekt = Omit<Sortoppslag, "art"> & {
-  art: Bibliotekart & { slekt: { id: string; handle: string; navn: string; latinsk_navn: string } }
+  art: Bibliotekart & { slekt: { handle: string; navn: string; latinsk_navn: string } }
   // Høyst 12 andre sorter i slekten, samme serie først.
   i_slekten: { handle: string; fullt_navn: string; farge: string | null; portrett: string | null }[]
   // Alle sortene i slekten, denne medregnet.

@@ -3,7 +3,11 @@ import { useTranslations } from "next-intl"
 
 // Eieren krever at hvert bilde som vises, krediteres når vi vet hvem som tok det, og at bilder laget med KI merkes synlig.
 // Har bildene samme kreditering, står den én gang. Ellers står den for hvert bilde, med hva bildet viser foran.
-export default function Kreditering({ bilder }: { bilder: { bilde: Bilde; hva: string }[] }) {
+export default function Kreditering({
+  bilder,
+}: {
+  bilder: { bilde: Pick<Bilde, "kreditering" | "ki_generert">; hva: string }[]
+}) {
   const t = useTranslations("bibliotek")
   const linjer = bilder
     .map(({ bilde, hva }) => ({ hva, foto: bilde.kreditering, ki: bilde.ki_generert }))

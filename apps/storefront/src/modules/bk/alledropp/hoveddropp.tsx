@@ -7,7 +7,7 @@ import { Bondelinje, Droppord, fokuspunkt, Hodeklynge, Hodestripe, Sendelinje, s
 // HOVEDDROPPET øverst (design/runde17/dropp-ny-mal.js, vindu): det åpne droppet som haster mest, eller det som
 // åpner først når ingen er åpne. Toppbildet i middels høyde med en lys flate til venstre bak teksten, statuspillen
 // øverst, og hodene som en stripe over nedre kant. Uten toppbilde står hodene som en klynge til høyre.
-// På mobil er det en lav rad med statuspillen, som radene under (alle-dropp.css).
+// På mobil er toppen skjult, og droppet står som første rad under overskriften (page.tsx og alle-dropp.css).
 // Navnet er lenken og strekkes over hele toppen. Knappen er pynt, og teksten på den er lenkens beskrivelse.
 
 type Props = { d: Droppkort; ord: Droppord; lagret: boolean }

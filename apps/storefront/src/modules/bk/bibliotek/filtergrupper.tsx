@@ -195,7 +195,10 @@ export function Tomt({ utvalg, filtrering }: { utvalg: Utvalg; filtrering: Filtr
   for (const gruppe of MENYGRUPPER) {
     for (const verdi of utvalg.valg[gruppe] ?? []) {
       forslag.push({
-        navn: t("utvalg.uten", { navn: verdinavn(t, filtrering, gruppe, verdi).toLocaleLowerCase() }),
+        // Bondens merke er et egennavn og beholder store bokstaver: «Uten Testgården», men «Uten rosa».
+        navn: t("utvalg.uten", {
+          navn: gruppe === "bonde" ? verdinavn(t, filtrering, gruppe, verdi) : verdinavn(t, filtrering, gruppe, verdi).toLocaleLowerCase(),
+        }),
         til: medVerdi(utvalg, gruppe, verdi),
       })
     }

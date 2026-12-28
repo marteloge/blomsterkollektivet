@@ -1,6 +1,6 @@
 "use client"
 
-import { Sortsidebilde } from "@lib/bk/typer"
+import { Bilde } from "@lib/bk/typer"
 import { useTranslations } from "next-intl"
 import { KeyboardEvent, PointerEvent, useCallback, useEffect, useRef, useState } from "react"
 import Kreditering from "./kreditering"
@@ -11,8 +11,10 @@ import Kreditering from "./kreditering"
 // er dekodet, og toner inn over det gamle, som blir stående under til det nye dekker. Uten skript står det første
 // bildet i rammen, og småbildene under er lenker til hvert bilde.
 
+// Bare det galleriet viser. Alt i props havner i kildekoden til siden, så resten av bilderaden fra Medusa
+// (hvem som ga tillatelsen, id-er) skal ikke hit.
 export type Galleribilde = {
-  bilde: Sortsidebilde
+  bilde: Pick<Bilde, "url" | "kreditering" | "ki_generert"> & { rolle: string }
   alt: string
   // Hva bildet viser: «Stilkene», «Blomsterhodet» …
   hva: string
@@ -29,7 +31,7 @@ export default function Galleri({ navn, bilder }: { navn: string; bilder: Galler
   const [na, settNa] = useState(0)
   const [lastet, settLastet] = useState<ReadonlySet<number>>(() => new Set([0]))
   const bildene = useRef<(HTMLImageElement | null)[]>([])
-  // Trykker man flere ganger fort, er det bare det siste valget som vises.
+  // Bildet galleriet er på vei til. Raske trykk regnes fra det, så tre trykk blar tre bilder, og bare det siste vises.
   const mal = useRef(0)
   const sveip = useRef<{ x: number; y: number } | null>(null)
   const sveipetTid = useRef(0)
@@ -90,7 +92,7 @@ export default function Galleri({ navn, bilder }: { navn: string; bilder: Galler
     if (e.target !== e.currentTarget) {
       return
     }
-    const til = { ArrowLeft: na - 1, ArrowRight: na + 1, Home: 0, End: n - 1 }[e.key]
+    const til = { ArrowLeft: mal.current - 1, ArrowRight: mal.current + 1, Home: 0, End: n - 1 }[e.key]
     if (til === undefined) {
       return
     }
@@ -111,12 +113,12 @@ export default function Galleri({ navn, bilder }: { navn: string; bilder: Galler
       return
     }
     sveipetTid.current = performance.now()
-    vis(na + (dx < 0 ? 1 : -1))
+    vis(mal.current + (dx < 0 ? 1 : -1))
   }
   // Et sveip som startet på en pil, har alt bladd. Klikket som følger, teller ikke.
   const bla = (retning: number) => {
     if (performance.now() - sveipetTid.current > 400) {
-      vis(na + retning)
+      vis(mal.current + retning)
     }
   }
   const vist = bilder[na]

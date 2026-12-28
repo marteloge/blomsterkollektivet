@@ -56,15 +56,15 @@ export const maal = (rot: HTMLElement): Maaling | null => {
 
 // Laget blomster som filtreres bort legges i, der de sto, for å tone og krympe ut.
 const spokelag = () => {
-  const finnes = document.querySelector<HTMLElement>(".bibliotek-spokelag")
+  const finnes = document.querySelector<HTMLElement>(".bibside-spokelag")
   if (finnes) {
     return finnes
   }
   const lag = document.createElement("div")
-  lag.className = "bibliotek-spokelag"
+  lag.className = "bibside-spokelag"
   lag.setAttribute("aria-hidden", "true")
   // Laget ligger utenfor siden React tegner, men stilarket trenger rotklassen for flisene.
-  lag.classList.add("bibliotek")
+  lag.classList.add("bibside")
   document.body.append(lag)
   return lag
 }

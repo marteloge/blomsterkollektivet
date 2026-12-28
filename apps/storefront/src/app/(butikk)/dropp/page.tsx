@@ -4,7 +4,7 @@ import { absolutt, droppadresse, sidedata } from "@lib/bk/nettsted"
 import { Droppkort } from "@lib/bk/typer"
 import { droppord } from "@modules/bk/alledropp/deler"
 import Droppflis from "@modules/bk/alledropp/droppflis"
-import { FARGEPRIKK } from "@modules/bk/alledropp/farger"
+import { fargehex } from "@modules/bk/alledropp/farger"
 import Filterlinje, { Nedtrekksliste } from "@modules/bk/alledropp/filterlinje"
 import Hoveddropp from "@modules/bk/alledropp/hoveddropp"
 import { medLagretBrett } from "@modules/bk/alledropp/lagret"
@@ -55,9 +55,13 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   return antallValgt(valg) ? { ...data, robots: { index: false, follow: true } } : data
 }
 
-// De åpne først, så de som kommer. Innenfor hver gruppe står de som Medusa gir dem, det som haster mest først.
-const apneForst = (dropp: Droppkort[]) =>
-  [...dropp].sort((a, b) => Number(b.status === "apent") - Number(a.status === "apent"))
+// De åpne først, i rekkefølgen Medusa gir dem (nærmeste frist først). Så de som kommer, etter når de åpner: Medusa
+// sorterer på fristen, men for et dropp som ikke er åpnet, er det åpningen som haster. Uten åpningsdato sist.
+const apnesTid = (d: Droppkort) => (d.apner_at ? new Date(d.apner_at).getTime() : Infinity)
+const apneForst = (dropp: Droppkort[]) => [
+  ...dropp.filter((d) => d.status === "apent"),
+  ...dropp.filter((d) => d.status !== "apent").sort((a, b) => apnesTid(a) - apnesTid(b)),
+]
 
 // Listene på linjen: Sted, Kategori (livssyklus og bruk), Blomst og Farge.
 const LISTER: [Nedtrekksliste["id"], Gruppe[]][] = [
@@ -81,10 +85,9 @@ export default async function AlleDropp({ searchParams }: Props) {
   const alle = apneForst(hentet)
   const liste = alle.filter((d) => passer(d, valg))
   // Hoveddroppet er det første i listen: det åpne som haster mest, eller det som åpner først når ingen er åpne.
-  // Tallene i overskriftene teller det som står under dem, uten hoveddroppet.
-  const [hoved, ...resten] = liste
-  const apne = resten.filter((d) => d.status === "apent")
-  const kommer = resten.filter((d) => d.status !== "apent")
+  const hoved = liste[0]
+  const apne = liste.filter((d) => d.status === "apent")
+  const kommer = liste.filter((d) => d.status !== "apent")
   const [lagret, bonder] = await Promise.all([
     medLagretBrett(liste),
     alle.length ? [] : hentBonder().then(utvalgteBonder, () => []),
@@ -100,8 +103,7 @@ export default async function AlleDropp({ searchParams }: Props) {
         : KJENTE[gruppe]?.includes(verdi)
           ? t(`filter.verdi.${gruppe}.${verdi}`)
           : verdi
-  const hex = (verdi: string) => FARGEPRIKK[verdi] ?? null
-  const grupper = alle.length < 2 ? [] : valggrupper(alle, valg, navn, hex)
+  const grupper = alle.length < 2 ? [] : valggrupper(alle, valg, navn, fargehex)
   const lister = LISTER.flatMap(([id, ider]): Nedtrekksliste[] => {
     const deler = grupper.filter((g) => ider.includes(g.gruppe))
     return deler.length
@@ -123,7 +125,7 @@ export default async function AlleDropp({ searchParams }: Props) {
       antall: 0,
       valgt: true,
       href: droppadresseMed(veksle(valg, gruppe, id)),
-      hex: gruppe === "farge" ? hex(id) : null,
+      hex: gruppe === "farge" ? fargehex(id) : null,
     }))
   )
   const fjernAlle = droppadresseMed(TOMT_VALG)
@@ -133,19 +135,46 @@ export default async function AlleDropp({ searchParams }: Props) {
       ? kartsteder(alle, valg, steder, ord.lapp)
       : null
 
-  const del = (id: "apne" | "kommer", dropp: Droppkort[]) =>
-    dropp.length > 0 && (
-      <section className={`droppdel d-${id}`} aria-labelledby={`del-${id}`}>
+  // På stor skjerm står hoveddroppet i toppen over listene, og tallet teller kortene under overskriften. På mobil er
+  // toppen skjult, og hoveddroppet er første rad under overskriften og telles med (alle-dropp.css). Begge tallene
+  // står i overskriften, og bredden viser ett av dem. Er hoveddroppet det eneste i delen, finnes delen bare på mobil.
+  const del = (id: "apne" | "kommer", dropp: Droppkort[]) => {
+    if (!dropp.length) {
+      return null
+    }
+    const medHoved = dropp[0] === hoved
+    const antall = (n: number) => t("filter.antallDropp", { antall: n })
+    return (
+      <section
+        className={`droppdel d-${id}${medHoved && dropp.length === 1 ? " bare-forst" : ""}`}
+        aria-labelledby={`del-${id}`}
+      >
         <h2 className="delskille" id={`del-${id}`}>
-          {t(`del.${id}`)} <small>{t("filter.antallDropp", { antall: dropp.length })}</small>
+          {t(`del.${id}`)}{" "}
+          {medHoved ? (
+            <>
+              <small className="bare-stor">{antall(dropp.length - 1)}</small>
+              <small className="bare-mobil">{antall(dropp.length)}</small>
+            </>
+          ) : (
+            <small>{antall(dropp.length)}</small>
+          )}
         </h2>
         <ul className={id === "apne" ? "flisliste" : "flisliste radliste"}>
           {dropp.map((d) => (
-            <Droppflis key={d.handle} d={d} form={id === "apne" ? "kort" : "rad"} ord={ord} lagret={lagret.has(d.handle)} />
+            <Droppflis
+              key={d.handle}
+              d={d}
+              form={id === "apne" ? "kort" : "rad"}
+              ord={ord}
+              lagret={lagret.has(d.handle)}
+              forst={d === hoved}
+            />
           ))}
         </ul>
       </section>
     )
+  }
 
   const innhold = !alle.length ? (
     <Ingendropp bonder={bonder} />

@@ -160,7 +160,7 @@ function Nedtrekk({ liste, js, kart }: { liste: Nedtrekksliste; js: boolean; kar
             <b className="valgmerke">
               <span className="skjult">, </span>
               {liste.valgt}
-              <span className="skjult"> {t("valgt")}</span>
+              <span className="skjult"> {t("valgt", { antall: liste.valgt })}</span>
             </b>
           )}
           <i className="vinkel" aria-hidden="true" />

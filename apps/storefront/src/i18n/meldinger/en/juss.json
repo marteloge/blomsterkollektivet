@@ -411,7 +411,7 @@
           },
           "Cloudflare and Resend are listed as active in the list of certified companies on dataprivacyframework.gov (checked 22 December 2026). That is the basis for details going to them in the USA. PostHog Inc is listed as active in the same list (checked 27 December 2026).",
           "Card payments go through Stripe. Stripe is not in the table, because the payment goes into the grower’s account with Stripe, under the grower’s agreement with Stripe. What Stripe receives is described under «Card payment». Stripe, LLC is listed as active on dataprivacyframework.gov (checked 23 December 2026). That is the basis for details going to Stripe in the USA.",
-          "The map on <kart>the growers</kart> loads map images from OpenFreeMap (tiles.openfreemap.org). When the map loads, OpenFreeMap gets your IP address. We send nothing else there.",
+          "The maps on <kart>the growers</kart> and on All drops load map images from OpenFreeMap (tiles.openfreemap.org). When a map loads, OpenFreeMap gets your IP address. We send nothing else there.",
           "Links to Instagram and Google Maps open their pages. Their rules apply there."
         ]
       },
@@ -430,6 +430,8 @@
                 ["_bk_brett_<dropp>", "Your tray in a drop", "60 days"],
                 ["_bk_plan_<dropp>", "A tray you saved before the drop opens", "60 days"],
                 ["sprak", "The language you chose at the bottom of the page", "1 year. Only set when you choose"],
+                ["bib-visning", "The view you chose in the plant library (Photos or Blooms)", "1 year. Only set when you choose"],
+                ["bib-meny", "Whether the filter menu in the plant library is open", "1 year. Only set when you choose"],
                 ["__stripe_mid", "Set by Stripe on the checkout page, to prevent card fraud", "1 year"],
                 ["__stripe_sid", "Set by Stripe on the checkout page, to prevent card fraud", "30 minutes"],
                 ["ph_<key>_posthog", "Measuring visits: the number that recognises your browser. Only set if you have said yes", "1 year"],
