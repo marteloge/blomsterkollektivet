@@ -281,7 +281,7 @@ Det er tre ting:
 - **Den kan være utdatert når den kommer.** «Åpen hage på lørdag», skrevet onsdag, kommer mandag etter. For dropp, frister og kurs vet vi datoen og hopper over det som er passert. I en tekst bonden skriver selv, vet vi den ikke.
 - **Den mister utseendet sitt.** Har uka noe fra flere bønder, har e-posten vårt utseende og emnet «Uka hos Blomsterkollektivet», ikke bondens farger og bilde.
 
-**Forslag (ikke bestemt):**
+**Godkjent av Marte 2026-12-28 («gode forslag #1 og #2»), ikke bygget:**
 
 - **Bonden ser tallet før hun sender:** «Sendes til 214 følgere. 31 av dem får den mandag, samlet med resten.»
 - **Et valgfritt felt «Gjelder til».** Er datoen passert når e-posten skal sendes, hoppes den over, som for kurs i dag.
