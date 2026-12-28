@@ -287,6 +287,28 @@ Det er tre ting:
 - **Bonden ser tallet før hun sender:** «Sendes til 214 følgere. 31 av dem får den mandag, samlet med resten.»
 - **Et valgfritt felt «Gjelder til».** Er datoen passert når e-posten skal sendes, hoppes den over, som for kurs i dag.
 
+**Egen adresse og svar. Marte, 2026-12-29:** «Nyhetsbrevet: det er to lag her. Den ene er fra oss og den andre er fra bøndene.» Hun spør om bonden kan sende fra `fjola@blomsterkollektivet.no` og videresende til sin egen e-post, om svar bør komme inn som melding på plattformen, og om bønder med Pro eller Premium kan få `[navn]@blomsterkollektivet.no`. Ikke bestemt.
+
+**Slik er det i dag:**
+
+- **Avsender er bondens navn, adressen er vår.** E-postene om en bonde går fra «Blomster i Byen via Blomsterkollektivet» på `hei@blomsterkollektivet.no` (`apps/backend/src/lib/epost/tema.ts`).
+- **Svar går rett til bonden.** Svaradressen er e-posten på bondens profil (`bonde.epost`). «Videresend til» finnes altså allerede, uten noen regel i Cloudflare. Mangler e-posten, går e-posten fra en adresse som ikke tar imot svar.
+- **Meldinger på plattformen finnes.** Kunden skriver fra kontaktskjemaet, og bonden svarer i innboksen i admin. Varslene om nye meldinger har knappen «Svar her», fordi svar på e-posten ikke kommer fram (`apps/backend/src/lib/epost/samtale.ts`).
+- **Cloudflare videresender bare.** En adresse på domenet kan sendes videre til en adresse eieren har bekreftet, høyst 200 regler. Cloudflare sender ikke e-post.
+
+**Tre måter å løse svarene på:**
+
+- **1. Som i dag:** svar går til e-posten på profilen. Ingenting å bygge. Vi ser ikke svarene.
+- **2. Egen adresse per bonde:** systemet sender fra `fjola@`, og en regel i Cloudflare sender svar videre til hennes egen e-post. Hun må bekrefte adressen én gang. Hun kan ikke skrive nye e-poster fra `fjola@` i sitt eget e-postprogram, og når hun svarer, står hennes egen adresse som avsender.
+- **3. Svar inn på plattformen:** e-postsvar blir en melding i innboksen. Krever mottak av e-post (Resend har det), en egen svaradresse per samtale, og håndtering av sitert tekst, vedlegg, søppelpost og fraværsmeldinger.
+
+**Forslag (ikke bestemt):** behold 1 nå, og legg knappen «Skriv til Fjola» i e-postene bonden skriver selv, så spørsmål kan starte i innboksen. Egen adresse (2) kan være en del av Pro eller Premium senere. Da må det bestemmes at adressen er vår, er unik, aldri brukes om igjen, og at navn som `hei`, `post`, `faktura` og `admin` er holdt av. Vent med 3 til det er så mange svar at noen savner dem.
+
+**Spørsmål:**
+
+- **Ser `fjola@blomsterkollektivet.no` ut som en ansatt hos oss?** Adressen sier at hun er Blomsterkollektivet. Navnet «Fjola via Blomsterkollektivet» sier at hun selger gjennom oss.
+- **Hva skjer med adressen når en bonde slutter?**
+
 ## Kundens profil: se kjøpene, lagre blomster, logge inn med Google
 
 **Marte, 2026-12-28:** «Når noen handler, så skulle vi gjerne hatt en profil til kunden sånn at de kan se sine ordre, og at de skal kunne "lagre" blomster, følge ting osv. med en egen profil. Bør nok ha login med Google osv.» Og: «Om en kjøper noe på en e-post, så kan kanskje kjøpene dukke opp om en lager en profil med den e-posten?» Skrives ned enn så lenge.

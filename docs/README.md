@@ -812,3 +812,7 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Lokalt:** `medusa db:migrate --skip-links` la til kolonnen. Prøvefølgerne (`proving-*@example.com`) er slettet, med følginger, samtykker, mottakere, utsendinger og e-poster.
   - **Vist Marte:** delen «Bygget 28. desember» øverst i `design/blaatrykk/avmelding-oversikt.html`, og e-postene i `design/epostoversikt/`.
   - **Ikke gjort:** lagt ut. Da kjører migrasjonen ved oppstart, butikken må bygges på nytt, og `EPOST_INGEN_SVAR` bør settes samtidig. Nytt på lista i [for-lansering.md](for-lansering.md): se e-postene i tre e-postprogrammer, blomsterbildene, jurist på teksten ved «Følg», og at nyhetsbrevet lover hvor ofte det kommer uten at det kan sendes.
+
+### 2026-12-29, bondens adresse og svar på e-post
+
+- Fra Marte: nyhetsbrevet har to lag, ett fra oss og ett fra bøndene. Kan bonden sende fra `fjola@blomsterkollektivet.no` og videresende til sin egen e-post? Skal svar komme inn som melding på plattformen, eller holder «videresend e-post til»? Kan Pro og Premium få `[navn]@blomsterkollektivet.no`? Svar: svar går allerede til e-posten på bondens profil, så «videresend til» finnes uten noen regel. Egen adresse går an (systemet sender, Cloudflare videresender), men hun kan ikke skrive nye e-poster fra den. Svar inn på plattformen er den dyre varianten. Forslag: behold dagens, legg til knappen «Skriv til Fjola», og ta egen adresse som Pro eller Premium senere. Skrevet i [ideer.md](ideer.md), «Egen adresse og svar». Ikke bygget, ikke bestemt.
