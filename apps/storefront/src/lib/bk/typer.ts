@@ -86,13 +86,18 @@ type Dropphode = {
 // null når den ikke kunne regnes ut.
 export type Droppbilde = { url: string; fokus: string | null; speilet: boolean; ki_generert: boolean; farge: string | null }
 
+// Et arts- eller slektsnavn slik Medusa sender det på kundens språk: oversettelsen, eller det latinske navnet når
+// oversettelsen mangler (apps/backend/src/lib/navnevisning.ts). navn_latinsk: navnet er det latinske, så det settes i
+// kursiv og står ikke to ganger der det latinske navnet alt står ved siden av.
+export type Visningsnavn = { navn: string; navn_latinsk: boolean }
+
 // En bonde i droppet med punkt på kartet, det samme punktet som bondekartet bruker.
 export type Droppunkt = { bonde: string; merke: string; sted: string; lat: number; lon: number }
 
 // Det filtrene på «Alle dropp» trenger, regnet ut fra sortene i droppet. Uten duplikater, slektene sortert på navn.
 // fargegrupper er verdiene i FARGEGRUPPER, levetid «ettarig», «toarig» eller «flerarig», bruk verdiene i BRUK.
 export type Droppfilter = {
-  slekter: { handle: string; navn: string }[]
+  slekter: ({ handle: string } & Visningsnavn)[]
   fargegrupper: string[]
   levetid: string[]
   bruk: string[]
@@ -100,7 +105,8 @@ export type Droppfilter = {
 
 // GET /store/dropp: droppene på forsiden og på «Alle dropp».
 export type Droppkort = Dropphode & {
-  hoder: { navn: string; om: string; portrett: Bilde | null }[]
+  // farge er null når den ikke er oversatt til språket: vis fargegruppene (fargeord i bibliotek/tekster.ts).
+  hoder: { navn: string; serie: string | null; farge: string | null; fargegrupper: string[]; portrett: Bilde | null }[]
   toppbilde: Droppbilde | null
   // Hovedbonden og medbøndene som har et punkt på kartet.
   punkter: Droppunkt[]
@@ -111,10 +117,12 @@ export type Droppsort = {
   id: string
   navn: string
   fullt_navn: string
+  // Fargen med ord. null når den ikke er oversatt til språket: vis fargegruppene.
   farge: string | null
+  fargegrupper: string[]
   serie: string | null
   serieomtale: string | null
-  art: { handle: string; latinsk_navn: string; navn: string | null; slekt: { handle: string; navn: string } }
+  art: { handle: string; latinsk_navn: string; slekt: { handle: string } & Visningsnavn } & Visningsnavn
   sort: string
   portrett: Bilde | null
   stilker: Bilde | null
@@ -204,10 +212,9 @@ export type Sorttreff = {
   art: {
     handle: string
     latinsk_navn: string
-    navn: string | null
     levetid: string
-    slekt: { handle: string; navn: string }
-  }
+    slekt: { handle: string; latinsk_navn: string } & Visningsnavn
+  } & Visningsnavn
   serie: { handle: string; navn: string } | null
   // Søket sender ikke om bildet er frilagt.
   bilder: Omit<Biblioteksbilde, "frilagt">[]
@@ -248,6 +255,7 @@ export type Oversiktssort = {
   handle: string
   navn: string
   fullt_navn: string
+  // Fargen med ord. null når den ikke er oversatt til språket: vis fargegruppene (fargetekst i bibliotek/tekster.ts).
   farge: string | null
   fargegrupper: string[]
   blomst_cm_min: number | null
@@ -255,16 +263,14 @@ export type Oversiktssort = {
   art: {
     handle: string
     latinsk_navn: string
-    // Det norske artsnavnet, oversatt.
-    navn: string | null
     levetid: string
     kulde: Kulde | null
     vaseliv_dager_min: number | null
     vaseliv_dager_max: number | null
     hoyde_cm_min: number | null
     hoyde_cm_max: number | null
-    slekt: { handle: string; navn: string; latinsk_navn: string }
-  }
+    slekt: { handle: string; latinsk_navn: string } & Visningsnavn
+  } & Visningsnavn
   serie: { handle: string; navn: string } | null
   // Det første stilkbildet og det første portrettet (frilagt hode). frilagt er null når det ikke er kjent.
   stilker: (Bilde & { frilagt: boolean | null }) | null
@@ -291,10 +297,9 @@ export type Sortoppslag = {
   hoyde_cm_max: number | null
   egenskaper: string[]
   omtale: string | null
-  art: Record<string, unknown> & {
+  art: Record<string, unknown> & Visningsnavn & {
     handle: string
     latinsk_navn: string
-    navn: string | null
     familie: string | null
     levetid: string
     bruk: string[]
@@ -306,10 +311,9 @@ export type Sortoppslag = {
 }
 
 // Det plantebiblioteket vet om en art. Slektssiden og sortssiden får de samme feltene.
-export type Bibliotekart = {
+export type Bibliotekart = Visningsnavn & {
   handle: string
   latinsk_navn: string
-  navn: string | null
   andre_navn: string[]
   familie: string | null
   levetid: Levetid
@@ -334,9 +338,8 @@ export type Bibliotekart = {
 export type Bibliotekserie = { handle: string; navn: string; omtale: string | null; foredler: string | null }
 
 // GET /store/plantebibliotek/slekter: bare slekter med minst én godkjent sort, etter navn.
-export type Slektkort = {
+export type Slektkort = Visningsnavn & {
   handle: string
-  navn: string
   latinsk_navn: string
   antall_sorter: number
   // Et frilagt blomsterhode fra slekten.
@@ -365,9 +368,8 @@ export type Slektssort = {
 export type Slektsart = Bibliotekart & { serier: Bibliotekserie[]; sorter: Slektssort[] }
 
 // GET /store/plantebibliotek/slekter/:slekt
-export type Slekt = {
+export type Slekt = Visningsnavn & {
   handle: string
-  navn: string
   latinsk_navn: string
   andre_navn: string[]
   omtale: string | null
@@ -379,9 +381,9 @@ export type Slekt = {
 
 // GET /store/plantebibliotek/slekter/:slekt/:sort
 export type SortISlekt = Omit<Sortoppslag, "art"> & {
-  art: Bibliotekart & { slekt: { handle: string; navn: string; latinsk_navn: string } }
+  art: Bibliotekart & { slekt: { handle: string; latinsk_navn: string } & Visningsnavn }
   // Høyst 12 andre sorter i slekten, samme serie først.
-  i_slekten: { handle: string; fullt_navn: string; farge: string | null; portrett: string | null }[]
+  i_slekten: { handle: string; fullt_navn: string; farge: string | null; fargegrupper: string[]; portrett: string | null }[]
   // Alle sortene i slekten, denne medregnet.
   antall_i_slekten: number
   updated_at: string

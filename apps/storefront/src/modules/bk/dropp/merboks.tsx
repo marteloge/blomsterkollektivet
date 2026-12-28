@@ -1,8 +1,8 @@
 "use client"
 
 import { Bilde, Dropp, Droppsort } from "@lib/bk/typer"
-import { stor } from "@modules/bk/felles/format"
-import { useTranslations } from "next-intl"
+import { fargetekst } from "@modules/bk/bibliotek/tekster"
+import { useFormatter, useTranslations } from "next-intl"
 import Link from "next/link"
 import { useEffect, useRef } from "react"
 import { Antall } from "./bruk-brett"
@@ -70,6 +70,8 @@ function Stige({ dropp, sort, teller, tekst }: { dropp: Dropp; sort: Droppsort; 
 // MER INFORMASJON om en pakke eller en sort. Åpnes når man trykker på kortet.
 export default function Merboks({ dropp, antall, aapent, teller, apen, lukk, endre }: Props) {
   const tekst = useDroppTekst()
+  const tb = useTranslations("bibliotek")
+  const format = useFormatter()
   const { t, kr } = tekst
   const boks = useRef<HTMLDialogElement>(null)
   useEffect(() => {
@@ -83,6 +85,7 @@ export default function Merboks({ dropp, antall, aapent, teller, apen, lukk, end
   const [type, id] = apen?.split(":") ?? []
   const sort = type === "s" ? dropp.sorter.find((s) => s.id === id) : undefined
   const pakke = type === "p" ? dropp.pakker.find((p) => p.id === id) : undefined
+  const farge = sort && fargetekst(tb, format, sort)
 
   return (
     // Et trykk utenfor boksen lukker den, og krysset. Escape lukker den av seg selv.
@@ -114,7 +117,7 @@ export default function Merboks({ dropp, antall, aapent, teller, apen, lukk, end
           <div>
             <p className="serie">{sort.serie}</p>
             <h2 id="mertittel">{sort.navn}</h2>
-            <p className="om">{[sort.farge && `${stor(sort.farge)}.`, sort.serieomtale].filter(Boolean).join(" ")}</p>
+            <p className="om">{[farge && `${farge}.`, sort.serieomtale].filter(Boolean).join(" ")}</p>
             <dl className="fakta">
               {dropp.enhet > 1 && (
                 <div>

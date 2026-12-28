@@ -9,6 +9,7 @@ import { BONDEFELT, lesMedbondekart, medbonderI, profil, type Medbondekart } fro
 import { renKode, virkerFra } from "./rabattkode"
 import { SYNLIGE_DROPP } from "../modules/dropp/models/felles"
 import { VALUTA } from "./butikk"
+import { lesNavnevisning, type Navnevisning } from "./navnevisning"
 
 // DROPPENE slik butikken viser dem. Her leses det bare. Endringer gjøres i arbeidsflytene i src/workflows/dropp.
 
@@ -46,18 +47,20 @@ const DROPPFELT = [
   "varer.id", "varer.type", "varer.rekkefolge", "varer.med_i_rabatt",
   "varer.innhold.vare_id", "varer.innhold.antall",
   "varer.product.id",
-  "varer.plantesort.handle", "varer.plantesort.navn", "varer.plantesort.fullt_navn", "varer.plantesort.farge",
-  "varer.plantesort.fargegrupper",
-  "varer.plantesort.art.handle", "varer.plantesort.art.latinsk_navn", "varer.plantesort.art.navn",
-  "varer.plantesort.art.levetid", "varer.plantesort.art.bruk",
-  "varer.plantesort.art.slekt.handle", "varer.plantesort.art.slekt.navn",
+  // Id-ene på sorten, arten og slekten trengs for å finne oversettelsene av navnene og fargen.
+  "varer.plantesort.id", "varer.plantesort.handle", "varer.plantesort.navn", "varer.plantesort.fullt_navn",
+  "varer.plantesort.farge", "varer.plantesort.fargegrupper",
+  "varer.plantesort.art.id", "varer.plantesort.art.handle", "varer.plantesort.art.latinsk_navn",
+  "varer.plantesort.art.navn", "varer.plantesort.art.levetid", "varer.plantesort.art.bruk",
+  "varer.plantesort.art.slekt.id", "varer.plantesort.art.slekt.handle", "varer.plantesort.art.slekt.navn",
+  "varer.plantesort.art.slekt.latinsk_navn",
   "varer.plantesort.serie.navn", "varer.plantesort.serie.omtale",
   "varer.plantesort.bilder.*",
 ]
 
-async function lesDroppene(container: MedusaContainer, filters: Record<string, unknown>) {
+async function lesDroppene(container: MedusaContainer, filters: Record<string, unknown>, locale?: string) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
-  const { data } = await query.graph({ entity: "dropp", fields: DROPPFELT, filters })
+  const { data } = await query.graph({ entity: "dropp", fields: DROPPFELT, filters }, { locale })
   return data
 }
 
@@ -96,6 +99,17 @@ const sortvarer = (dropp: Dropprad) =>
     vare.type === "sort" && vare.plantesort ? [{ ...vare, plantesort: vare.plantesort }] : []
   )
 
+// Arts- og slektsnavnene og fargene i droppene på kundens språk, eller det latinske navnet og null
+// (lib/navnevisning.ts). Ett kall for alle droppene.
+const lesVisning = (container: MedusaContainer, droppene: Dropprad[], locale?: string) =>
+  lesNavnevisning(
+    container,
+    locale,
+    droppene.flatMap((dropp) =>
+      sortvarer(dropp).flatMap(({ plantesort: sort }) => [sort.id, sort.art.id, sort.art.slekt.id])
+    )
+  )
+
 // Toppbildet slik butikken viser det. farge er kortfargen i «Alle dropp» (src/lib/kortfarge.ts), null når den
 // ikke kunne regnes ut.
 const toppbildet = (dropp: Dropprad) =>
@@ -110,16 +124,16 @@ const toppbildet = (dropp: Dropprad) =>
     : null
 
 // Det filtrene i «Alle dropp» trenger, regnet ut fra sortene i droppet. Verdiene står i samme rekkefølge som i
-// plantebiblioteket (src/modules/plantebibliotek/models/felles.ts), og slektene etter navnet.
-function filterFor(dropp: Dropprad) {
+// plantebiblioteket (src/modules/plantebibliotek/models/felles.ts), og slektene etter navnet på kundens språk.
+function filterFor(dropp: Dropprad, vis: Navnevisning) {
   const sorter = sortvarer(dropp).map((vare) => vare.plantesort)
-  const slekter = new Map(sorter.map((sort) => [sort.art.slekt.handle, sort.art.slekt.navn]))
+  const slekter = new Map(sorter.map((sort) => [sort.art.slekt.handle, vis.navn(sort.art.slekt)]))
   const fargegrupper = new Set(sorter.flatMap((sort) => sort.fargegrupper as string[]))
   const bruk = new Set(sorter.flatMap((sort) => sort.art.bruk as string[]))
   return {
     slekter: [...slekter]
-      .map(([handle, navn]) => ({ handle, navn }))
-      .sort((a, b) => a.navn.localeCompare(b.navn, "nb")),
+      .map(([handle, navn]) => ({ handle, ...navn }))
+      .sort((a, b) => a.navn.localeCompare(b.navn, vis.sprak) || a.handle.localeCompare(b.handle)),
     fargegrupper: FARGEGRUPPER.filter((gruppe) => fargegrupper.has(gruppe)),
     levetid: LEVETIDER.filter((levetid) => sorter.some((sort) => sort.art.levetid === levetid)),
     bruk: BRUK.filter((verdi) => bruk.has(verdi)),
@@ -128,7 +142,12 @@ function filterFor(dropp: Dropprad) {
 
 // Forhåndsvisningen: droppsiden slik den blir, bygget av et utkast. Ingenting er laget i Medusa ennå, så prisene og
 // antallene er de bonden har skrevet. Den kan aldri bestilles fra.
-export async function lesForhandsvisning(container: MedusaContainer, utkast: Utkast, bonde_id: string | null) {
+export async function lesForhandsvisning(
+  container: MedusaContainer,
+  utkast: Utkast,
+  bonde_id: string | null,
+  locale?: string
+) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data: bonder } = bonde_id
     ? await query.graph({
@@ -141,14 +160,16 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
     ? await query.graph({
         entity: "plantesort",
         fields: [
-          "handle", "navn", "fullt_navn", "farge", "status",
-          "art.handle", "art.latinsk_navn", "art.navn", "art.slekt.handle", "art.slekt.navn",
-          "serie.navn", "serie.omtale", "bilder.*",
+          "id", "handle", "navn", "fullt_navn", "farge", "fargegrupper", "status",
+          "art.id", "art.handle", "art.latinsk_navn", "art.navn",
+          "art.slekt.id", "art.slekt.handle", "art.slekt.navn", "art.slekt.latinsk_navn",
+          "serie.id", "serie.navn", "serie.omtale", "bilder.*",
         ],
         // Også sortene bonden selv har foreslått, så hun ser hele droppet før de er godkjent.
         filters: { handle: utkast.varer.map((vare) => vare.sort), status: ["godkjent", "foreslatt", "rettes"] },
-      })
+      }, { locale })
     : { data: [] }
+  const vis = await lesNavnevisning(container, locale, funnet.flatMap((s) => [s.id, s.art.id, s.art.slekt.id]))
   const sort = new Map(funnet.map((s) => [sortnokkel({ art: s.art.handle, sort: s.handle }), s]))
   // En foreslått sort har bare bildene bonden lastet opp. De er ikke godkjent, og har ikke fått noen rolle.
   const bildeAv = (s: (typeof funnet)[number], rolle: string) => {
@@ -191,14 +212,15 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
               id: sortnokkel(vare),
               navn: s.navn,
               fullt_navn: s.fullt_navn,
-              farge: s.farge,
+              farge: vis.farge(s),
+              fargegrupper: s.fargegrupper,
               serie: s.serie?.navn ?? null,
               serieomtale: s.serie?.omtale ?? null,
               art: {
                 handle: s.art.handle,
                 latinsk_navn: s.art.latinsk_navn,
-                navn: s.art.navn,
-                slekt: { handle: s.art.slekt.handle, navn: s.art.slekt.navn },
+                ...vis.navn(s.art),
+                slekt: { handle: s.art.slekt.handle, ...vis.navn(s.art.slekt) },
               },
               sort: s.handle,
               portrett: bildeAv(s, "portrett"),
@@ -228,10 +250,13 @@ export async function lesForhandsvisning(container: MedusaContainer, utkast: Utk
 // Forsiden og «Alle dropp»: droppene som er annonsert eller åpne, med blomsterhodene til sortene, toppbildet med
 // kortfargen, bøndene på kartet og det filtrene trenger. Bondens side viser de samme, avgrenset til hennes egne med
 // utvalg.
-export async function lesDroppliste(container: MedusaContainer, utvalg: Record<string, unknown> = {}) {
+export async function lesDroppliste(container: MedusaContainer, utvalg: Record<string, unknown> = {}, locale?: string) {
   const kart: KartService = container.resolve(KART_MODULE)
-  const droppene = await lesDroppene(container, { ...utvalg, status: [...SYNLIGE_DROPP] })
-  const medbonde = await lesMedbonder(container, droppene)
+  const droppene = await lesDroppene(container, { ...utvalg, status: [...SYNLIGE_DROPP] }, locale)
+  const [medbonde, vis] = await Promise.all([
+    lesMedbonder(container, droppene),
+    lesVisning(container, droppene, locale),
+  ])
   // Hovedbonden og medbøndene i hvert dropp. Punktene på kartet leses for alle i ett kall, som på bondekartet
   // (src/lib/kart.ts).
   const bonder = new Map(
@@ -247,9 +272,12 @@ export async function lesDroppliste(container: MedusaContainer, utvalg: Record<s
     .map((dropp) => ({
       ...hode(dropp, medbonde),
       toppbilde: toppbildet(dropp),
+      // farge er null når den ikke er oversatt til språket: butikken viser da fargegruppene.
       hoder: sortvarer(dropp).map((vare) => ({
         navn: vare.plantesort.navn,
-        om: [vare.plantesort.serie?.navn, vare.plantesort.farge].filter(Boolean).join(" · "),
+        serie: vare.plantesort.serie?.navn ?? null,
+        farge: vis.farge(vare.plantesort),
+        fargegrupper: vare.plantesort.fargegrupper as string[],
         portrett: bildeMedRolle(vare.plantesort.bilder, "portrett"),
       })),
       // Bøndene i droppet som har et punkt på kartet. Uten postnummer har de ikke noe.
@@ -257,7 +285,7 @@ export async function lesDroppliste(container: MedusaContainer, utvalg: Record<s
         const p = punkt.get(bonde.id)
         return p ? [{ bonde: bonde.handle, merke: bonde.merke, sted: bonde.sted, lat: p.lat, lon: p.lon }] : []
       }),
-      filter: filterFor(dropp),
+      filter: filterFor(dropp, vis),
     }))
 }
 
@@ -273,12 +301,19 @@ export async function lesMedbondeDropp(container: MedusaContainer, bonde_id: str
 // kode: rabattkoden fra bondens lenke (…/dropp/<dropp>?kode=KODE). Hører den til droppet og ikke er stoppet, er den med
 // i svaret, så siden kan si hva den gir og når den virker. Om den gjelder for brettet, avgjøres når den legges på
 // (src/lib/rabattkode.ts). En kode fra et annet dropp er ikke med, som en kode som ikke finnes.
-export async function lesDropp(container: MedusaContainer, handle: string, salgskanal_id: string, kode?: string) {
+export async function lesDropp(
+  container: MedusaContainer,
+  handle: string,
+  salgskanal_id: string,
+  kode?: string,
+  locale?: string
+) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
-  const [dropp] = await lesDroppene(container, { handle })
+  const [dropp] = await lesDroppene(container, { handle }, locale)
   if (!dropp) {
     return null
   }
+  const vis = await lesVisning(container, [dropp], locale)
   const { data: koder } = kode
     ? await query.graph({
         entity: "rabattkode",
@@ -327,15 +362,16 @@ export async function lesDropp(container: MedusaContainer, handle: string, salgs
       id: vare.id,
       navn: vare.plantesort.navn,
       fullt_navn: vare.plantesort.fullt_navn,
-      farge: vare.plantesort.farge,
+      farge: vis.farge(vare.plantesort),
+      fargegrupper: vare.plantesort.fargegrupper,
       serie: vare.plantesort.serie?.navn ?? null,
       serieomtale: vare.plantesort.serie?.omtale ?? null,
       art: {
         handle: vare.plantesort.art.handle,
         latinsk_navn: vare.plantesort.art.latinsk_navn,
-        navn: vare.plantesort.art.navn,
+        ...vis.navn(vare.plantesort.art),
         // Lenken til oppslaget er /blomst/<slekt>/<sort>.
-        slekt: { handle: vare.plantesort.art.slekt.handle, navn: vare.plantesort.art.slekt.navn },
+        slekt: { handle: vare.plantesort.art.slekt.handle, ...vis.navn(vare.plantesort.art.slekt) },
       },
       sort: vare.plantesort.handle,
       portrett: bildeMedRolle(vare.plantesort.bilder, "portrett"),

@@ -1,4 +1,5 @@
-import { Biblioteksbilde, Fargegruppe } from "@lib/bk/typer"
+import { Biblioteksbilde, Fargegruppe, Visningsnavn } from "@lib/bk/typer"
+import { stor } from "@modules/bk/felles/format"
 import type { CSSProperties } from "react"
 import type { useFormatter, useTranslations } from "next-intl"
 
@@ -80,13 +81,27 @@ export const maneder = (format: Formaterer, fra: number | null, til: number | nu
 // «a, b og c» på språket som vises.
 export const somListe = (format: Formaterer, ord: string[]) => format.list(ord, { type: "conjunction" })
 
-// Artens navn står med liten bokstav midt i en setning, som andre plantenavn. Uten navn brukes det latinske.
-export const artsnavnMidt = (art: { navn: string | null; latinsk_navn: string }) =>
-  art.navn?.toLowerCase() ?? art.latinsk_navn
+// Artens navn står med liten bokstav midt i en setning, som andre plantenavn. Det latinske navnet skrives som det er.
+export const artsnavnMidt = (art: Visningsnavn) => (art.navn_latinsk ? art.navn : art.navn.toLowerCase())
 
-// «sørgeskabiosa (Scabiosa atropurpurea)», eller bare det latinske navnet.
-export const artsnavnHelt = (art: { navn: string | null; latinsk_navn: string }) =>
-  art.navn ? `${art.navn.toLowerCase()} (${art.latinsk_navn})` : art.latinsk_navn
+// «sørgeskabiosa (Scabiosa atropurpurea)», eller bare det latinske navnet når det er navnet som vises.
+export const artsnavnHelt = (art: Visningsnavn & { latinsk_navn: string }) =>
+  art.navn_latinsk ? art.navn : `${art.navn.toLowerCase()} (${art.latinsk_navn})`
+
+// Fargen på en sort slik flisene, sortssiden og spørsmålene viser den, med liten forbokstav som midt i en setning:
+// fargen med ord, «rosa og hvit». Er den ikke oversatt til språket (Medusa sender null), står fargegruppene i stedet:
+// «rosa och vit». null når ingen av delene finnes. Først i en linje: fargetekst.
+export const fargeord = (t: Oversetter, format: Formaterer, sort: { farge: string | null; fargegrupper: string[] }) =>
+  sort.farge ??
+  (sort.fargegrupper.length
+    ? somListe(format, sort.fargegrupper.map((gruppe) => navnPa(t, "farge", gruppe).toLowerCase()))
+    : null)
+
+// Samme farge med stor forbokstav, slik den står alene: «Rosa och vit».
+export const fargetekst = (t: Oversetter, format: Formaterer, sort: { farge: string | null; fargegrupper: string[] }) => {
+  const ord = fargeord(t, format, sort)
+  return ord && stor(ord)
+}
 
 // Det første bildet med rollen, etter rekkefølgen bonden eller redaktøren har satt.
 export const bildeMedRolle = <B extends Pick<Biblioteksbilde, "rolle" | "rekkefolge">>(

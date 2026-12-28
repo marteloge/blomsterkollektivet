@@ -1,13 +1,12 @@
 import { bondeadresse, droppadresse, sortadresse } from "@lib/bk/nettsted"
 import { Droppbonde, Oversiktssort, SelgesI } from "@lib/bk/typer"
 import { merkene, utsnitt } from "@modules/bk/felles/bondemerke"
-import { stor } from "@modules/bk/felles/format"
 import { Folgknapp } from "@modules/bk/folg/folgknapp"
 import { useFormatter, useTranslations } from "next-intl"
 import Link from "next/link"
-import { Artsnavn, Kanikon, Plassholder, Prikk } from "./fliser"
+import { Kanikon, Plantenavn, Plassholder, Prikk } from "./fliser"
 import Kreditering from "./kreditering"
-import { cm, Formaterer, livsmerke, Oversetter, sortfarger } from "./tekster"
+import { cm, fargetekst, Formaterer, livsmerke, Oversetter, sortfarger } from "./tekster"
 import { Utvalgslenke } from "./filtergrupper"
 import { erFoto, Utvalg } from "./utvalg"
 
@@ -31,15 +30,17 @@ function Ansikt({ bonde }: { bonde: Droppbonde }) {
 // Fakta som merker: farge, blomsten, livssyklus med kulden, vaseliv og høyde. Bare det som er kjent.
 export function Merker({ sort }: { sort: Oversiktssort }) {
   const t = useTranslations("bibliotek")
+  const format = useFormatter()
   const blomst = cm(sort.blomst_cm_min, sort.blomst_cm_max)
   const hoyde = cm(sort.art.hoyde_cm_min, sort.art.hoyde_cm_max)
   const { vaseliv_dager_min: fra, vaseliv_dager_max: til } = sort.art
+  const farge = fargetekst(t, format, sort)
   return (
     <ul className="merker">
-      {sort.farge && (
+      {farge && (
         <li>
           {sort.fargegrupper.length > 0 && <Prikk grupper={sort.fargegrupper} />}
-          {stor(sort.farge)}
+          {farge}
         </li>
       )}
       {blomst && <li>{t("panel.blomst", { cm: blomst })}</li>}
@@ -177,7 +178,7 @@ export default function Detalj({ sort, nr, antall, forrige, neste, lukk }: Props
           {sort.fullt_navn}
         </h2>
         <p className="dserie">
-          <Artsnavn sort={sort} />
+          <Plantenavn navn={sort.art} />
           {sort.serie && ` · ${t("panel.serien", { serie: sort.serie.navn })}`}
         </p>
         <Merker sort={sort} />

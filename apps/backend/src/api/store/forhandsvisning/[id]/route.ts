@@ -13,5 +13,5 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   if (!soknad?.utkast) {
     throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeForhandsvisningen")
   }
-  res.json({ dropp: await lesForhandsvisning(req.scope, soknad.utkast, soknad.bonde_id) })
+  res.json({ dropp: await lesForhandsvisning(req.scope, soknad.utkast, soknad.bonde_id, req.locale) })
 }

@@ -1,7 +1,9 @@
 "use client"
 
 import { Dropp } from "@lib/bk/typer"
+import { fargetekst } from "@modules/bk/bibliotek/tekster"
 import { stor } from "@modules/bk/felles/format"
+import { useFormatter, useTranslations } from "next-intl"
 import { Antall } from "./bruk-brett"
 import { FAA, hoderI, rabattekst, useDroppTekst, velgPakke, velgSort } from "./vare"
 import Velg from "./velg"
@@ -21,6 +23,8 @@ type Props = {
 // og hele kortet over «Legg til» kan trykkes.
 export default function Hyller({ dropp, antall, aapent, slutt = false, endre, apne }: Props) {
   const tekst = useDroppTekst()
+  const tb = useTranslations("bibliotek")
+  const format = useFormatter()
   const { t } = tekst
   const omSalg = [
     dropp.enhet > 1 ? t("hyller.selges", { enhet: dropp.enhet }) : "",
@@ -105,7 +109,7 @@ export default function Hyller({ dropp, antall, aapent, slutt = false, endre, ap
                     </button>
                   </h3>
                   <p className="om">
-                    {stor(sort.farge ?? "")}
+                    {fargetekst(tb, format, sort)}
                     {!sort.med_i_rabatt && dropp.rabattrinn.length > 0 && ` · ${t("hyller.utenRabatt")}`}
                   </p>
                   {aapent && <Velg {...velgSort(tekst, dropp, sort, antall[sort.id] ?? 0)} endre={(n) => endre(sort.id, n)} />}

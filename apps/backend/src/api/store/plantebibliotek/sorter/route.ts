@@ -1,6 +1,7 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 import { z } from "@medusajs/framework/zod"
+import { lesNavnevisning } from "../../../../lib/navnevisning"
 import { BRUK, FARGEGRUPPER, LEVETIDER } from "../../../../modules/plantebibliotek/models/felles"
 
 // GET /store/plantebibliotek/sorter
@@ -76,7 +77,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
           "id", "handle", "navn", "fullt_navn", "farge", "fargegrupper", "blomst_cm_min", "blomst_cm_max", "egenskaper",
           // Id-ene på arten og slekten trengs for å finne oversettelsene av navnene.
           "art.id", "art.handle", "art.latinsk_navn", "art.navn", "art.levetid",
-          "art.slekt.id", "art.slekt.handle", "art.slekt.navn",
+          "art.slekt.id", "art.slekt.handle", "art.slekt.navn", "art.slekt.latinsk_navn",
           "serie.handle", "serie.navn",
           "bilder.url", "bilder.rolle", "bilder.alt", "bilder.kreditering", "bilder.rettighet", "bilder.ki_generert",
           "bilder.rekkefolge", "bilder.status",
@@ -85,11 +86,22 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
       }, { locale: req.locale })
     : { data: [] }
   const etterId = new Map(data.map((sort) => [sort.id, sort]))
+  // Arts- og slektsnavnet og fargen på kundens språk, eller det latinske navnet og null (lib/navnevisning.ts).
+  const vis = await lesNavnevisning(req.scope, req.locale, data.flatMap((sort) => [sort.id, sort.art.id, sort.art.slekt.id]))
 
   res.json({
     sorter: ids.flatMap((id) => {
       const sort = etterId.get(id)
-      return sort ? [{ ...sort, bilder: sort.bilder.filter((bilde) => bilde?.status === "godkjent") }] : []
+      return sort
+        ? [
+            {
+              ...sort,
+              farge: vis.farge(sort),
+              art: { ...sort.art, ...vis.navn(sort.art), slekt: { ...sort.art.slekt, ...vis.navn(sort.art.slekt) } },
+              bilder: sort.bilder.filter((bilde) => bilde?.status === "godkjent"),
+            },
+          ]
+        : []
     }),
     count: search_result.metadata.count,
     offset,

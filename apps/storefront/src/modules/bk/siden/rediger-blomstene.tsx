@@ -25,7 +25,7 @@ const somKort = (sort: Sorttreff): Blomsterkort => ({
   handle: sort.handle,
   navn: sort.fullt_navn,
   slekt: sort.art.slekt,
-  art: sort.art.navn ?? sort.art.latinsk_navn,
+  art: { navn: sort.art.navn, navn_latinsk: sort.art.navn_latinsk },
   portrett: bildeMedRolle(sort.bilder, "portrett")?.url ?? null,
   // Søket vet ikke hvilke dropp hun har. Medusa setter det når sorten er lagret på siden.
   i_dropp: false,
@@ -79,7 +79,7 @@ export default function RedigerBlomstene({ verdi, sett, kort, leggTil }: Props) 
       </label>
       <label htmlFor={id}>
         <b>{b.navn}</b>
-        <i>{b.art}</i>
+        <i lang={b.art.navn_latinsk ? "la" : undefined}>{b.art.navn}</i>
       </label>
       {i === undefined ? (
         <span />

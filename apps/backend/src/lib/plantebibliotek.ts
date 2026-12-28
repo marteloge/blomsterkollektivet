@@ -6,6 +6,7 @@ import { lesDroppvarer, lesDyrkerkart, type Droppvarelenke, type Dyrkerkart } fr
 import { fase } from "./fase"
 import { tilHandle } from "./handle"
 import { lesMedbondekart, medbonderI } from "./medbonde"
+import { lesNavnevisning, type Navnevisning } from "./navnevisning"
 import { feil } from "./tekster"
 
 // PLANTEBIBLIOTEKET slik butikken leser det: slekter, og sortene under dem. Adressene er /blomst/<slekt> og
@@ -141,7 +142,9 @@ const sist = (...tider: (Date | string | null | undefined)[]) =>
 
 // SPRÅK: lesingene for butikken tar språket kunden ber om (req.locale, fra ?locale=sv-SE eller headeren
 // x-medusa-locale). Query bytter da ut tekstene som er oversatt i Medusa-admin, og lar resten stå på norsk.
-// Oversettelsen finnes med id-en, så hvert nivå som har tekst som kan oversettes, må ha med id.
+// Oversettelsen finnes med id-en, så hvert nivå som har tekst som kan oversettes, må ha med id. Arts- og
+// slektsnavnene og fargen går gjennom lib/navnevisning.ts: mangler oversettelsen, vises det latinske navnet og
+// fargegruppen i stedet for det norske.
 
 // Slektene som har noe å vise, alfabetisk. Sortene er med, så sidekartet kan lages av ett kall.
 export async function lesSlekter(container: MedusaContainer, locale?: string) {
@@ -156,6 +159,7 @@ export async function lesSlekter(container: MedusaContainer, locale?: string) {
       "arter.sorter.bilder.rekkefolge",
     ],
   }, { locale })
+  const vis = await lesNavnevisning(container, locale, data.map((slekt) => slekt.id))
   return data
     .flatMap((slekt) => {
       const arter = godkjente(slekt.arter)
@@ -168,7 +172,7 @@ export async function lesSlekter(container: MedusaContainer, locale?: string) {
       return [
         {
           handle: slekt.handle,
-          navn: slekt.navn,
+          ...vis.navn(slekt),
           latinsk_navn: slekt.latinsk_navn,
           antall_sorter: sorter.length,
           // Et blomsterhode til lenken på forsiden av biblioteket.
@@ -178,12 +182,13 @@ export async function lesSlekter(container: MedusaContainer, locale?: string) {
         },
       ]
     })
-    .sort((a, b) => a.navn.localeCompare(b.navn, "nb"))
+    .sort((a, b) => a.navn.localeCompare(b.navn, vis.sprak) || a.handle.localeCompare(b.handle))
 }
 
 // Det butikken viser om en art på slekts- og sortssiden. Feltene leses ved navn, så det som er internt (status,
 // id-er, tidsstempler) ikke går ut.
 type Artfelt = {
+  id: string
   handle: string
   latinsk_navn: string
   navn: string | null
@@ -205,10 +210,10 @@ type Artfelt = {
   dyrkerad: string | null
   updated_at: Date | string
 }
-const artUt = (art: Artfelt) => ({
+const artUt = (art: Artfelt, vis: Navnevisning) => ({
   handle: art.handle,
   latinsk_navn: art.latinsk_navn,
-  navn: art.navn,
+  ...vis.navn(art),
   andre_navn: art.andre_navn,
   familie: art.familie,
   levetid: art.levetid,
@@ -264,15 +269,20 @@ export async function lesSlekt(container: MedusaContainer, handle: string, local
     return null
   }
   const alle = arter.flatMap((art) => art.sorter)
+  const vis = await lesNavnevisning(container, locale, [
+    slekt.id,
+    ...arter.map((art) => art.id),
+    ...alle.map((sort) => sort.id),
+  ])
   return {
     handle: slekt.handle,
-    navn: slekt.navn,
+    ...vis.navn(slekt),
     latinsk_navn: slekt.latinsk_navn,
     andre_navn: slekt.andre_navn,
     omtale: slekt.omtale,
     updated_at: sist(slekt.updated_at, ...arter.map((art) => art.updated_at), ...alle.map((sort) => sort.updated_at)),
     arter: arter.map(({ sorter, serier, ...art }) => ({
-      ...artUt(art),
+      ...artUt(art, vis),
       // Bare seriene som har en sort å vise.
       serier: serier.flatMap((serie) =>
         serie && sorter.some((sort) => sort.serie?.handle === serie.handle)
@@ -284,7 +294,7 @@ export async function lesSlekt(container: MedusaContainer, handle: string, local
           handle: sort.handle,
           navn: sort.navn,
           fullt_navn: sort.fullt_navn,
-          farge: sort.farge,
+          farge: vis.farge(sort),
           fargegrupper: sort.fargegrupper,
           blomst_cm_min: sort.blomst_cm_min,
           blomst_cm_max: sort.blomst_cm_max,
@@ -325,7 +335,14 @@ export async function lesOversikt(container: MedusaContainer, locale?: string) {
     lesDyrkerkart(container, DROPPSTATUSER),
   ])
   const sorter = data.filter((sort) => sort.art.status === "godkjent")
-  const droppene = await lesDroppeneMed(container, await lesDroppvarer(container, sorter.map((sort) => sort.id)))
+  const [droppene, vis] = await Promise.all([
+    lesDroppvarer(container, sorter.map((sort) => sort.id)).then((varer) => lesDroppeneMed(container, varer)),
+    lesNavnevisning(
+      container,
+      locale,
+      sorter.flatMap((sort) => [sort.id, sort.art.id, sort.art.slekt.id])
+    ),
+  ])
   const frist = (dropp: Droppet) => (dropp.selges.frist_at ? new Date(dropp.selges.frist_at).getTime() : Infinity)
 
   return {
@@ -340,21 +357,21 @@ export async function lesOversikt(container: MedusaContainer, locale?: string) {
           handle: sort.handle,
           navn: sort.navn,
           fullt_navn: sort.fullt_navn,
-          farge: sort.farge,
+          farge: vis.farge(sort),
           fargegrupper: sort.fargegrupper,
           blomst_cm_min: sort.blomst_cm_min,
           blomst_cm_max: sort.blomst_cm_max,
           art: {
             handle: art.handle,
             latinsk_navn: art.latinsk_navn,
-            navn: art.navn,
+            ...vis.navn(art),
             levetid: art.levetid,
             kulde: art.kulde,
             vaseliv_dager_min: art.vaseliv_dager_min,
             vaseliv_dager_max: art.vaseliv_dager_max,
             hoyde_cm_min: art.hoyde_cm_min,
             hoyde_cm_max: art.hoyde_cm_max,
-            slekt: { handle: art.slekt.handle, navn: art.slekt.navn, latinsk_navn: art.slekt.latinsk_navn },
+            slekt: { handle: art.slekt.handle, ...vis.navn(art.slekt), latinsk_navn: art.slekt.latinsk_navn },
           },
           serie: sort.serie ? { handle: sort.serie.handle, navn: sort.serie.navn } : null,
           stilker: stilker ? { ...visning(stilker), frilagt: stilker.frilagt } : null,
@@ -412,11 +429,12 @@ export async function lesSortoppslag(
   const { data: arter } = await query.graph({
     entity: "planteart",
     fields: [
-      "sorter.id", "sorter.handle", "sorter.fullt_navn", "sorter.farge", "sorter.status", "sorter.serie_id",
+      "sorter.id", "sorter.handle", "sorter.fullt_navn", "sorter.farge", "sorter.fargegrupper", "sorter.status",
+      "sorter.serie_id",
       "sorter.bilder.url", "sorter.bilder.rolle", "sorter.bilder.status", "sorter.bilder.rekkefolge",
     ],
     filters: { slekt_id: sort.art.slekt.id, status: "godkjent" },
-  })
+  }, { locale })
   // Sortene i samme serie står først. Det er dem kunden oftest vil sammenligne med.
   const sammeSerie = (andre: { serie_id: string | null }) => (sort.serie_id && andre.serie_id === sort.serie_id ? 0 : 1)
   const andre = arter
@@ -425,19 +443,20 @@ export async function lesSortoppslag(
     .sort((a, b) => sammeSerie(a) - sammeSerie(b) || a.fullt_navn.localeCompare(b.fullt_navn, "nb"))
 
   const varer = await lesDroppvarer(container, [sort.id])
-  const [droppene, kart] = await Promise.all([
+  const [droppene, kart, vis] = await Promise.all([
     lesDroppeneMed(container, varer),
     lesDyrkerkart(container, DROPPSTATUSER, {
       plantesort_id: sort.id,
       dropp_id: [...new Set(varer.map((vare) => vare.dropp_id))],
     }),
+    lesNavnevisning(container, locale, [sort.id, sort.art.id, sort.art.slekt.id, ...andre.map((annen) => annen.id)]),
   ])
   return {
     handle: sort.handle,
     navn: sort.navn,
     fullt_navn: sort.fullt_navn,
     andre_navn: sort.andre_navn,
-    farge: sort.farge,
+    farge: vis.farge(sort),
     fargegrupper: sort.fargegrupper,
     blomst_cm_min: sort.blomst_cm_min,
     blomst_cm_max: sort.blomst_cm_max,
@@ -447,8 +466,8 @@ export async function lesSortoppslag(
     omtale: sort.omtale,
     updated_at: sort.updated_at,
     art: {
-      ...artUt(sort.art),
-      slekt: { handle: sort.art.slekt.handle, navn: sort.art.slekt.navn, latinsk_navn: sort.art.slekt.latinsk_navn },
+      ...artUt(sort.art, vis),
+      slekt: { handle: sort.art.slekt.handle, ...vis.navn(sort.art.slekt), latinsk_navn: sort.art.slekt.latinsk_navn },
     },
     serie: sort.serie
       ? { handle: sort.serie.handle, navn: sort.serie.navn, omtale: sort.serie.omtale, foredler: sort.serie.foredler }
@@ -459,7 +478,8 @@ export async function lesSortoppslag(
     i_slekten: andre.slice(0, MAKS_ANDRE).map((annen) => ({
       handle: annen.handle,
       fullt_navn: annen.fullt_navn,
-      farge: annen.farge,
+      farge: vis.farge(annen),
+      fargegrupper: annen.fargegrupper,
       portrett: portrettI(annen.bilder),
     })),
     antall_i_slekten: andre.length + 1,

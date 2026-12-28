@@ -1,9 +1,8 @@
 import { sortadresse } from "@lib/bk/nettsted"
-import { Fargegruppe, Oversiktssort } from "@lib/bk/typer"
-import { stor } from "@modules/bk/felles/format"
+import { Fargegruppe, Oversiktssort, Visningsnavn } from "@lib/bk/typer"
 import { useFormatter, useTranslations } from "next-intl"
 import { CSSProperties, memo, MouseEvent } from "react"
-import { cm, FARGER, sortfarger } from "./tekster"
+import { cm, FARGER, fargetekst, sortfarger } from "./tekster"
 import { bondeneTil, erFoto, FREMME, hovedfarge, SAMLES_OVER, Visning } from "./utvalg"
 
 // FLISENE (Foto) og HODENE (Hoder) i plantebiblioteket, med samme lenke til sortens side. Med JavaScript åpner et trykk
@@ -40,9 +39,9 @@ export function Plassholder({ klasse, tekst }: { klasse: string; tekst: string }
   )
 }
 
-// Linjen under sortsnavnet: det norske artsnavnet, eller det latinske når arten ikke har et.
-export function Artsnavn({ sort }: { sort: Oversiktssort }) {
-  return sort.art.navn ? <>{sort.art.navn}</> : <i lang="la">{sort.art.latinsk_navn}</i>
+// Et arts- eller slektsnavn slik Medusa sender det: det latinske står i kursiv (navn_latinsk).
+export function Plantenavn({ navn }: { navn: Visningsnavn }) {
+  return navn.navn_latinsk ? <i lang="la">{navn.navn}</i> : <>{navn.navn}</>
 }
 
 const Flis = memo(function Flis({ sort, i, valgt, velg }: Blomst) {
@@ -94,11 +93,11 @@ const Flis = memo(function Flis({ sort, i, valgt, velg }: Blomst) {
             {!sort.stilker && !sort.portrett && <span className="skjult">{t("flis.utenBilde")}</span>}
           </b>
           <span className="fart">
-            <Artsnavn sort={sort} />
+            <Plantenavn navn={sort.art} />
           </span>
           <span className="fom">
             {sort.fargegrupper.length > 0 && <Prikk grupper={sort.fargegrupper} />}
-            {[sort.farge && stor(sort.farge), storrelse].filter(Boolean).join(" · ")}
+            {[fargetekst(t, format, sort), storrelse].filter(Boolean).join(" · ")}
           </span>
           <span className="fmer" aria-hidden="true">
             {bonder.length
@@ -133,7 +132,7 @@ const Hode = memo(function Hode({ sort, i, valgt, velg }: Blomst) {
           {sort.fullt_navn}
           <span className="skjult">, </span>
           <span className="hart">
-            <Artsnavn sort={sort} />
+            <Plantenavn navn={sort.art} />
           </span>
         </b>
         {sort.selges_i.length > 0 && (

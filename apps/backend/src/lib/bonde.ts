@@ -5,6 +5,7 @@ import { ONSKEFUNKSJONER } from "../modules/bonde/models/onske"
 import type BondeService from "../modules/bonde/service"
 import { DELER, FARGEFORSLAG, LAGRINGSDELER, TILBUDSTYPER, type Innhold } from "../workflows/bondeside/skjema"
 import { lesDroppliste, lesMedbondeDropp } from "./dropp"
+import { lesNavnevisning } from "./navnevisning"
 import { fase } from "./fase"
 import { harTilgang, lesAbonnement, nivaInfo, sideForNiva } from "./niva"
 import { tellPameldte } from "./pamelding"
@@ -130,7 +131,7 @@ export async function lesOffentligBonde(container: MedusaContainer, handle: stri
     firmanavn: bonde.firmanavn,
     orgnr: bonde.orgnr,
     poststed: bonde.poststed,
-    dropp: handles.length ? await lesDroppliste(container, { handle: handles }) : [],
+    dropp: handles.length ? await lesDroppliste(container, { handle: handles }, visning.locale) : [],
     side,
     utkast: visUtkast,
     // Widgetene på hennes egen nettside (/innebygd) viser «Gjennom Blomsterkollektivet» uten denne tilgangen.
@@ -312,7 +313,8 @@ export async function lesBlomsterkort(container: MedusaContainer, bonde_id: stri
         entity: "plantesort",
         fields: [
           "id", "handle", "fullt_navn", "status",
-          "art.navn", "art.latinsk_navn", "art.status", "art.slekt.handle", "art.slekt.navn",
+          "art.id", "art.navn", "art.latinsk_navn", "art.status",
+          "art.slekt.id", "art.slekt.handle", "art.slekt.navn", "art.slekt.latinsk_navn",
           "bilder.url", "bilder.rolle", "bilder.status", "bilder.rekkefolge",
         ],
         filters: { id: ider, status: "godkjent" },
@@ -331,6 +333,8 @@ export async function lesBlomsterkort(container: MedusaContainer, bonde_id: stri
     )
   )
   const etterId = new Map(sorter.filter((sort) => sort.art?.status === "godkjent").map((sort) => [sort.id, sort]))
+  // Arts- og slektsnavnet på kundens språk, eller det latinske navnet (lib/navnevisning.ts).
+  const vis = await lesNavnevisning(container, locale, [...etterId.values()].flatMap((sort) => [sort.art.id, sort.art.slekt.id]))
   return ider.flatMap((id) => {
     const sort = etterId.get(id)
     if (!sort) {
@@ -344,8 +348,8 @@ export async function lesBlomsterkort(container: MedusaContainer, bonde_id: stri
         id: sort.id,
         handle: sort.handle,
         navn: sort.fullt_navn,
-        slekt: { handle: sort.art.slekt.handle, navn: sort.art.slekt.navn },
-        art: sort.art.navn ?? sort.art.latinsk_navn,
+        slekt: { handle: sort.art.slekt.handle, ...vis.navn(sort.art.slekt) },
+        art: vis.navn(sort.art),
         portrett: portrett?.url ?? null,
         i_dropp: iApentDropp.has(sort.id),
       },

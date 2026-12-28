@@ -3,7 +3,8 @@
 import type { Dyrker, Dyrkersort } from "@lib/bk/forside"
 import { bondeadresse, droppadresse, sortadresse } from "@lib/bk/nettsted"
 import { utsnitt } from "@modules/bk/felles/bondemerke"
-import { useTranslations } from "next-intl"
+import { fargeord, fargetekst } from "@modules/bk/bibliotek/tekster"
+import { useFormatter, useTranslations } from "next-intl"
 import Link from "next/link"
 import { PointerEvent, Ref } from "react"
 
@@ -64,6 +65,8 @@ export default function Sortpanel({
   }
 }) {
   const t = useTranslations("forside.planter")
+  const tb = useTranslations("bibliotek")
+  const format = useFormatter()
   const medDropp = sort?.bonder.find((bonde) => bonde.dropp)
   const droppet = medDropp?.dropp
   return (
@@ -99,12 +102,12 @@ export default function Sortpanel({
               ref={bilde}
               className={`panelbilde ${glir}`}
               src={sort.portrett!}
-              alt={sort.farge ? `${sort.fullt_navn}, ${sort.farge}` : sort.fullt_navn}
+              alt={[sort.fullt_navn, fargeord(tb, format, sort)].filter(Boolean).join(", ")}
             />
             <div className="paneltekst" key={`tekst-${sort.handle}`}>
               <h3>{sort.fullt_navn}</h3>
               <p className="sortom">
-                {[sort.farge && sort.farge.charAt(0).toUpperCase() + sort.farge.slice(1), sort.slekt.navn]
+                {[fargetekst(tb, format, sort), sort.slekt.navn]
                   .filter(Boolean)
                   .join(" · ")}
               </p>

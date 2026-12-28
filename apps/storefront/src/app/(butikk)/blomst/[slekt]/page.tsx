@@ -65,7 +65,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 const strukturert = (t: Oversetter, slekt: Slekt) => {
   const adresse = absolutt(slektsadresse(slekt.handle))
   const sorter = alleSorter(slekt)
-  const andreNavn = [slekt.navn !== slekt.latinsk_navn && slekt.navn, ...slekt.andre_navn].filter(Boolean)
+  const andreNavn = [!slekt.navn_latinsk && slekt.navn, ...slekt.andre_navn].filter(Boolean)
   return [
     {
       "@type": "Taxon",
@@ -75,7 +75,7 @@ const strukturert = (t: Oversetter, slekt: Slekt) => {
       url: adresse,
       description: slekt.omtale ?? undefined,
       childTaxon: slekt.arter.map((art) => {
-        const navn = [art.navn, ...art.andre_navn].filter(Boolean)
+        const navn = [!art.navn_latinsk && art.navn, ...art.andre_navn].filter(Boolean)
         return {
           "@type": "Taxon",
           name: art.latinsk_navn,
@@ -109,8 +109,9 @@ export default async function Slektsside(props: Props) {
   const [t, format] = await Promise.all([getTranslations("bibliotek"), getFormatter()])
   const sorter = oversikt?.filter((sort) => sort.art.slekt.handle === slekt.handle) ?? null
   const antall = alleSorter(slekt).length
-  // Er navnet det latinske, står det latinske navnet bare én gang, som overskrift.
-  const latinsk = slekt.navn === slekt.latinsk_navn
+  // Er navnet det latinske (også når navnet ikke er oversatt til språket), står det latinske navnet bare én gang,
+  // som overskrift.
+  const latinsk = slekt.navn_latinsk
   // I en setning skrives det norske navnet med liten forbokstav: «Følg skabiosa».
   const isetning = latinsk ? slekt.navn : slekt.navn.toLocaleLowerCase()
   const hode = alleSorter(slekt)
@@ -127,11 +128,11 @@ export default async function Slektsside(props: Props) {
       ...(en ? [] : [t("slekt.antallArter", { antall: slekt.arter.length })]),
       ...bruk.map((verdi) => navnPa(t, "bruk", verdi)),
     ],
-    artlinje: en ? `${en.navn ?? en.latinsk_navn} · ${livsmerke(t, en)}` : null,
+    artlinje: en ? { art: { navn: en.navn, navn_latinsk: en.navn_latinsk }, under: livsmerke(t, en) } : null,
     faner: slekt.arter.map((art) => ({
       handle: art.handle,
-      navn: art.navn ?? art.latinsk_navn,
-      latinsk: !art.navn,
+      navn: art.navn,
+      latinsk: art.navn_latinsk,
       latinsk_navn: art.latinsk_navn,
       under: livsmerke(t, art),
       antall: sorter?.filter((sort) => sort.art.handle === art.handle).length ?? art.sorter.length,

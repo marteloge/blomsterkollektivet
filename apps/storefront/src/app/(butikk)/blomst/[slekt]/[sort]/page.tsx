@@ -3,10 +3,10 @@ import { sidedata, sortadresse } from "@lib/bk/nettsted"
 import { SortISlekt } from "@lib/bk/typer"
 import { hvaErSorten } from "@modules/bk/bibliotek/sporsmal"
 import Sortsiden from "@modules/bk/bibliotek/sortside"
-import { bildeMedRolle, cm, navnPa, Oversetter, portrettAlt, stilkerAlt } from "@modules/bk/bibliotek/tekster"
+import { bildeMedRolle, cm, fargeord, navnPa, Oversetter, portrettAlt, stilkerAlt } from "@modules/bk/bibliotek/tekster"
 import { stor } from "@modules/bk/felles/format"
 import { Metadata } from "next"
-import { getTranslations } from "next-intl/server"
+import { getFormatter, getTranslations } from "next-intl/server"
 import { notFound } from "next/navigation"
 import { cache } from "react"
 
@@ -33,15 +33,15 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   if (!sort) {
     return {}
   }
-  const t = await getTranslations("bibliotek")
+  const [t, format] = await Promise.all([getTranslations("bibliotek"), getFormatter()])
   const blomst = cm(sort.blomst_cm_min, sort.blomst_cm_max)
   const kort = [
-    sort.farge,
+    fargeord(t, format, sort),
     blomst && t("sort.blomstKort", { blomst }),
     navnPa(t, "levetid", sort.art.levetid).toLowerCase(),
   ].filter(Boolean)
   return sidedata({
-    tittel: `${sort.fullt_navn} (${sort.art.navn ?? sort.art.latinsk_navn})`,
+    tittel: `${sort.fullt_navn} (${sort.art.navn})`,
     beskrivelse: [hvaErSorten(t, sort), `${stor(kort.join(", "))}.`, sort.omtale].filter(Boolean).join(" "),
     sti: sortadresse(sort.art.slekt.handle, sort.handle),
     bilde: delingsbilde(t, sort),

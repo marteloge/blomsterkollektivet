@@ -250,7 +250,7 @@ export const lagFiltrering = (alle: Oversiktssort[], ord: Ordbok): Filtrering =>
 
   // Verdiene i gruppene uten faste verdier, i navnets rekkefølge.
   const bonder = new Map(alle.flatMap((sort) => bondeneTil(sort).map((bonde) => [bonde.handle, bonde.merke] as const)))
-  const arter = new Map(alle.map((sort) => [sort.art.handle, sort.art.navn ?? sort.art.latinsk_navn] as const))
+  const arter = new Map(alle.map((sort) => [sort.art.handle, sort.art.navn] as const))
   const iNavnerekke = (kart: Map<string, string>) =>
     [...kart.entries()].sort((a, b) => SAMMENLIGN.compare(a[1], b[1])).map(([handle]) => handle)
   const mulige: Record<Gruppe, string[]> = {

@@ -1,6 +1,7 @@
 import { droppadresse } from "@lib/bk/nettsted"
 import { Droppkort } from "@lib/bk/typer"
 import { bondeneI } from "@modules/bk/felles/bondemerke"
+import { fargeord } from "@modules/bk/bibliotek/tekster"
 import { dagerTil } from "@modules/bk/felles/format"
 import { useFormatter, useTranslations } from "next-intl"
 import Link from "next/link"
@@ -28,6 +29,8 @@ export default function Droppene({
   const t = useTranslations("bonde.dropp")
   const ts = useTranslations("dropp.sluttsalg")
   const format = useFormatter()
+  const tb = useTranslations("bibliotek")
+  const om = (h: Droppkort["hoder"][number]) => [h.serie, fargeord(tb, format, h)].filter(Boolean).join(" · ")
   const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long" })
   const apne = dropp.filter((d) => d.status === "apent")
   const kommer = dropp.filter((d) => d.status !== "apent")
@@ -55,12 +58,12 @@ export default function Droppene({
                 <article className="droppkort">
                   <div className="hoder" style={{ "--per": perRad(hoder.length) } as CSSProperties}>
                     {hoder.map((h, j) => (
-                      <button key={j} type="button" className="hodeknapp" aria-label={`${h.navn}, ${h.om}`}>
+                      <button key={j} type="button" className="hodeknapp" aria-label={`${h.navn}, ${om(h)}`}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={h.portrett!.url} alt="" loading="lazy" />
                         <span className="navn">
                           <b>{h.navn}</b>
-                          {h.om}
+                          {om(h)}
                         </span>
                       </button>
                     ))}

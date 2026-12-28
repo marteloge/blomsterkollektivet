@@ -16,7 +16,7 @@ function Arten({ art }: { art: Slektsart }) {
   return (
     <section className="omen" id={art.handle} aria-labelledby={`bib-art-${art.handle}`}>
       <h2 id={`bib-art-${art.handle}`}>{t("art.om", { art: artsnavnMidt(art) })}</h2>
-      {art.navn && (
+      {!art.navn_latinsk && (
         <p className="arten">
           <i lang="la">{art.latinsk_navn}</i>
         </p>

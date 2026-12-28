@@ -2,6 +2,7 @@ import { absolutt, bondeadresse, droppadresse, slektsadresse, sortadresse } from
 import { Droppbonde, Sortside } from "@lib/bk/typer"
 import Brodsmuler from "@modules/bk/bibliotek/brodsmuler"
 import { artsfakta, hoydeFor } from "@modules/bk/bibliotek/fakta"
+import { Plantenavn } from "@modules/bk/bibliotek/fliser"
 import Galleri, { Galleribilde } from "@modules/bk/bibliotek/galleri"
 import { sortssporsmal } from "@modules/bk/bibliotek/sporsmal"
 import SporsmalOgSvar from "@modules/bk/bibliotek/sporsmal-og-svar"
@@ -10,6 +11,7 @@ import {
   artsnavnMidt,
   bildeMedRolle,
   cm,
+  fargetekst,
   Formaterer,
   maneder,
   navnPa,
@@ -68,11 +70,12 @@ const merker = (t: Oversetter, format: Formaterer, sort: Sortside): ReactNode[] 
   const vmin = art.vaseliv_dager_min ?? null
   const vmax = art.vaseliv_dager_max ?? null
   const blomstrer = maneder(format, art.blomstring_fra, art.blomstring_til)
+  const farge = fargetekst(t, format, sort)
   return [
-    sort.farge && (
+    farge && (
       <>
         <i className="prikk" aria-hidden="true" />
-        {stor(sort.farge)}
+        {farge}
       </>
     ),
     blomst && t("sort.merke.blomst", { blomst }),
@@ -190,7 +193,7 @@ const fakta = (t: Oversetter, format: Formaterer, sort: Sortside) =>
   (
     [
       [t("sort.latinsk"), <i key="latinsk" lang="la">{sort.art.latinsk_navn}</i>],
-      [t("fakta.farge"), sort.farge && stor(sort.farge)],
+      [t("fakta.farge"), fargetekst(t, format, sort)],
       [t("fakta.blomst"), cm(sort.blomst_cm_min, sort.blomst_cm_max)],
       [t("fakta.egenskaper"), sort.egenskaper.length > 0 && stor(sort.egenskaper.join(", "))],
       ...artsfakta(t, format, sort.art, hoydeFor(sort, sort.art)),
@@ -211,7 +214,8 @@ const fakta = (t: Oversetter, format: Formaterer, sort: Sortside) =>
 const taxon = (sort: Sortside, bilder: string[]) => {
   const { art } = sort
   const { slekt } = art
-  const artsnavn = [art.navn, ...art.andre_navn].filter(Boolean)
+  // Navnet på kundens språk er et annet navn på arten, ikke når Medusa sendte det latinske.
+  const artsnavn = [!art.navn_latinsk && art.navn, ...art.andre_navn].filter(Boolean)
   return {
     "@type": "Taxon",
     name: sort.fullt_navn,
@@ -230,7 +234,7 @@ const taxon = (sort: Sortside, bilder: string[]) => {
         "@type": "Taxon",
         name: slekt.latinsk_navn,
         taxonRank: "genus",
-        alternateName: slekt.navn !== slekt.latinsk_navn ? slekt.navn : undefined,
+        alternateName: slekt.navn_latinsk ? undefined : slekt.navn,
         url: absolutt(slektsadresse(slekt.handle)),
       },
     },
@@ -262,7 +266,7 @@ export default async function Sortsiden({ sort }: { sort: Sortside }) {
           <div className="s1tekst">
             <h1>{sort.fullt_navn}</h1>
             <p className="sortserie">
-              {[art.navn ?? <i lang="la">{art.latinsk_navn}</i>, sort.serie && t("sort.serie", { serie: sort.serie.navn })]
+              {[<Plantenavn key="art" navn={art} />, sort.serie && t("sort.serie", { serie: sort.serie.navn })]
                 .filter(Boolean)
                 .map((del, i) => (
                   <span key={i}>

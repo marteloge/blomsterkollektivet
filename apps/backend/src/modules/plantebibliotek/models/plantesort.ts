@@ -19,7 +19,8 @@ const Plantesort = model
     fullt_navn: model.text().searchable(),
     andre_navn: model.array().default([]),
     // Fargen med ord, «lys gul». Fargegruppene er de grove fargene den hører til, verdier fra FARGEGRUPPER.
-    farge: model.text().nullable(),
+    // Fargen kan oversettes. Uten oversettelse viser butikken fargegruppene på de andre språkene (lib/navnevisning.ts).
+    farge: model.text().translatable().nullable(),
     fargegrupper: model.array().default([]),
     blomst_cm_min: model.number().nullable(),
     blomst_cm_max: model.number().nullable(),

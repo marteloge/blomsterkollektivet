@@ -1,6 +1,6 @@
 "use client"
 
-import { Oversiktssort } from "@lib/bk/typer"
+import { Oversiktssort, Visningsnavn } from "@lib/bk/typer"
 import { Folgeinfo, Folgknapp } from "@modules/bk/folg/folgknapp"
 import { useTranslations } from "next-intl"
 import {
@@ -18,7 +18,7 @@ import {
 import { flushSync } from "react-dom"
 import Detalj from "./detalj"
 import { Fargerad, Grupper, StyringKontekst, Tomt, Utvalgslenke, Valgte } from "./filtergrupper"
-import { Treffliste } from "./fliser"
+import { Plantenavn, Treffliste } from "./fliser"
 import { animer, maal, rolig, stopp, VARIGHET } from "./flyt"
 import { FARGER, KULDE, LEVETIDER } from "./tekster"
 import {
@@ -53,7 +53,7 @@ export type Slekthode = {
   latinsk: string | null
   merker: string[]
   // Med én art: arten og livssyklusen ved navnet, og ingen faner.
-  artlinje: string | null
+  artlinje: { art: Visningsnavn; under: string } | null
   faner: Fane[]
   folg: Folgeinfo
 }
@@ -605,7 +605,11 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
                   <i lang="la">{slekt.latinsk}</i>
                 </p>
               )}
-              {slekt.artlinje && <p className="art">{slekt.artlinje}</p>}
+              {slekt.artlinje && (
+                <p className="art">
+                  <Plantenavn navn={slekt.artlinje.art} /> · {slekt.artlinje.under}
+                </p>
+              )}
             </div>
             <ul className="merker">
               {slekt.merker.map((merke) => (
@@ -710,7 +714,13 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
                 </nav>
                 {fane && (
                   <p className="artlinje">
-                    <i lang="la">{fane.latinsk_navn}</i> · {fane.under}
+                    {/* Står det latinske navnet alt i fanen, står det ikke her igjen. */}
+                    {!fane.latinsk && (
+                      <>
+                        <i lang="la">{fane.latinsk_navn}</i> ·{" "}
+                      </>
+                    )}
+                    {fane.under}
                   </p>
                 )}
               </div>

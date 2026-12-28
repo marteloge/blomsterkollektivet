@@ -1,7 +1,8 @@
 "use client"
 
 import { Bilde, Dropp } from "@lib/bk/typer"
-import { stor } from "@modules/bk/felles/format"
+import { fargetekst } from "@modules/bk/bibliotek/tekster"
+import { useFormatter, useTranslations } from "next-intl"
 import { CSSProperties, useLayoutEffect, useRef, useState } from "react"
 import "styles/planflate.css"
 import Planlegg, { Planlegging } from "./planlegg"
@@ -63,6 +64,8 @@ function fly(fra: Element, til: Element) {
 // sorten eller én pakke. Ingen priser før droppet åpner. Under brettet: «Lagre brettet» (planlegg.tsx).
 export default function Planflate({ dropp, plan, innlogget, smal }: Props) {
   const { t } = useDroppTekst()
+  const tb = useTranslations("bibliotek")
+  const format = useFormatter()
   const { antall, endre } = plan
   const brett = useRef<HTMLDivElement>(null)
   const sorter = useRef<HTMLUListElement>(null)
@@ -171,6 +174,7 @@ export default function Planflate({ dropp, plan, innlogget, smal }: Props) {
           <ul className="pf-sorter" ref={sorter} aria-label={t("planflate.sorter", { dropp: dropp.navn })}>
             {dropp.sorter.map((sort) => {
               const har = iBrettet(sort.id)
+              const farge = fargetekst(tb, format, sort)
               return (
                 <li key={sort.id}>
                   <button
@@ -181,7 +185,7 @@ export default function Planflate({ dropp, plan, innlogget, smal }: Props) {
                   >
                     <Hode bilde={sort.portrett} navn={sort.fullt_navn} />
                     <b>{sort.fullt_navn}</b>
-                    {sort.farge && <span>{stor(sort.farge)}</span>}
+                    {farge && <span>{farge}</span>}
                     <i className={`pf-tall${har ? " har" : ""}`} aria-hidden="true">
                       {har || "+"}
                     </i>

@@ -64,7 +64,8 @@ export default function Blomstene({ navn, blomster }: { navn: string; blomster: 
               </figure>
               <span className="lapp">
                 <b>{b.navn}</b>
-                <i>{b.art}</i>
+                {/* Lappen har artsnavnet i kursiv uansett. Er det det latinske, sier lang det til skjermleseren. */}
+                <i lang={b.art.navn_latinsk ? "la" : undefined}>{b.art.navn}</i>
                 {b.i_dropp && <span className="idropp">{t("iDroppNa")}</span>}
               </span>
             </Link>

@@ -4,7 +4,8 @@ import type { Dyrkersort } from "@lib/bk/forside"
 import { sortadresse } from "@lib/bk/nettsted"
 import type { Fargegruppe } from "@lib/bk/typer"
 import { KNAPPEHODER } from "@modules/bk/landing/knappehoder"
-import { useLocale, useTranslations } from "next-intl"
+import { fargeord } from "@modules/bk/bibliotek/tekster"
+import { useFormatter, useLocale, useTranslations } from "next-intl"
 import Link from "next/link"
 import {
   CSSProperties,
@@ -84,6 +85,8 @@ const passer = (sortord: string[], sokeord: string[], slakk: boolean) =>
 export default function HvemDyrker({ sorter }: { sorter: Dyrkersort[] }) {
   const t = useTranslations("forside.planter")
   const fargenavn = useTranslations("bibliotek.verdi.farge")
+  const tb = useTranslations("bibliotek")
+  const format = useFormatter()
   const sprak = useLocale()
   const [sok, settSok] = useState("")
   const [farge, settFarge] = useState<Fargegruppe | "">("")
@@ -532,7 +535,7 @@ export default function HvemDyrker({ sorter }: { sorter: Dyrkersort[] }) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={sort.portrett!} alt="" fetchPriority="low" />
                   <b>{sort.fullt_navn}</b>
-                  {sort.farge && <span>{sort.farge}</span>}
+                  {fargeord(tb, format, sort) && <span>{fargeord(tb, format, sort)}</span>}
                 </a>
               </li>
             ))}

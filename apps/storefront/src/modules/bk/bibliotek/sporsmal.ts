@@ -2,7 +2,17 @@ import { Bibliotekart, SelgesI, Slekt, SortISlekt } from "@lib/bk/typer"
 import { merkene } from "@modules/bk/felles/bondemerke"
 import { stor } from "@modules/bk/felles/format"
 import { Hoyde, hoydeFor } from "./fakta"
-import { artsnavnHelt, artsnavnMidt, cmISetning, Formaterer, maned, navnPa, Oversetter, somListe } from "./tekster"
+import {
+  artsnavnHelt,
+  artsnavnMidt,
+  cmISetning,
+  fargeord,
+  Formaterer,
+  maned,
+  navnPa,
+  Oversetter,
+  somListe,
+} from "./tekster"
 
 // Spørsmål og svar på slektssiden og sortssiden, for leserne og for svarmotorene (FAQPage).
 // Hvert svar sier en opplysning fra plantebiblioteket med andre ord. Mangler opplysningen, stilles ikke spørsmålet.
@@ -148,9 +158,10 @@ export const hvaErSorten = (t: Oversetter, sort: SortISlekt) => {
 export const sortssporsmal = (t: Oversetter, format: Formaterer, sort: SortISlekt): Sporsmal[] => {
   const navn = { navn: sort.fullt_navn, navnForst: sort.fullt_navn }
   const blomst = cmISetning(t, sort.blomst_cm_min, sort.blomst_cm_max)
+  const farge = fargeord(t, format, sort)
   return utenTomme([
     { sporsmal: t("faq.hvaEr.sporsmal", navn), svar: hvaErSorten(t, sort) },
-    sort.farge ? { sporsmal: t("faq.farge.sporsmal", navn), svar: t("faq.farge.svar", { ...navn, farge: sort.farge }) } : null,
+    farge ? { sporsmal: t("faq.farge.sporsmal", navn), svar: t("faq.farge.svar", { ...navn, farge }) } : null,
     blomst ? { sporsmal: t("faq.blomst.sporsmal", navn), svar: t("faq.blomst.svar", { ...navn, blomst }) } : null,
     ...omArten(t, format, sort.art, navn, hoydeFor(sort, sort.art)),
     hvorKjope(t, format, navn, sort.selges_i),

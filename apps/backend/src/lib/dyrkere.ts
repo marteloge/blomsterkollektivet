@@ -4,6 +4,7 @@ import PlantesortDroppvare from "../links/plantesort-droppvare"
 import { BONDE_MODULE } from "../modules/bonde"
 import type BondeService from "../modules/bonde/service"
 import { DROPPSTATUSER, SYNLIGE_DROPP } from "../modules/dropp/models/felles"
+import { lesNavnevisning } from "./navnevisning"
 
 // HVEM DYRKER EN SORT. Her leses det bare. En bonde dyrker en sort når sorten står under «Det som vokser her» på siden
 // hennes (bondeside.blomstene, og delen er ikke skjult), eller når hun selger den i et dropp. En medbonde dyrker
@@ -187,7 +188,7 @@ export async function lesDyrkere(container: MedusaContainer, locale?: string) {
         fields: [
           // Id-ene på arten og slekten trengs for å finne oversettelsene av navnene.
           "id", "handle", "fullt_navn", "farge", "fargegrupper",
-          "art.id", "art.status", "art.slekt.id", "art.slekt.handle", "art.slekt.navn",
+          "art.id", "art.status", "art.slekt.id", "art.slekt.handle", "art.slekt.navn", "art.slekt.latinsk_navn",
           "bilder.url", "bilder.rolle", "bilder.status", "bilder.rekkefolge",
         ],
         filters: { status: "godkjent" },
@@ -196,15 +197,17 @@ export async function lesDyrkere(container: MedusaContainer, locale?: string) {
     ),
     lesDyrkerkart(container, SYNLIGE_DROPP),
   ])
-  const liste = sorter
-    .filter((sort) => sort.art?.status === "godkjent")
+  const godkjente = sorter.filter((sort) => sort.art?.status === "godkjent")
+  // Slektsnavnet og fargen på kundens språk, eller det latinske navnet og null (lib/navnevisning.ts).
+  const vis = await lesNavnevisning(container, locale, godkjente.flatMap((sort) => [sort.id, sort.art.slekt.id]))
+  const liste = godkjente
     .map((sort) => ({
       handle: sort.handle,
       fullt_navn: sort.fullt_navn,
-      farge: sort.farge,
+      farge: vis.farge(sort),
       fargegrupper: sort.fargegrupper,
       portrett: portrettI(sort.bilder),
-      slekt: { handle: sort.art.slekt.handle, navn: sort.art.slekt.navn },
+      slekt: { handle: sort.art.slekt.handle, ...vis.navn(sort.art.slekt) },
       bonder: [...(dyrkere.get(sort.id) ?? new Map<string, Dropp | null>())]
         .flatMap(([bonde_id, dropp]) => {
           const bonde = bonder.get(bonde_id)

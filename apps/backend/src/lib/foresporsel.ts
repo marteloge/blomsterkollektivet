@@ -7,6 +7,7 @@ import { KART_MODULE } from "../modules/kart"
 import type KartService from "../modules/kart/service"
 import type { Kandidatsok } from "../workflows/foresporsel/skjema"
 import { avstandKm } from "./kart"
+import { lesNavnevisning } from "./navnevisning"
 
 // FORESPØRSLENE (/foresporsel). Her leses det bare: bøndene som passer, rangert som i skissen
 // (design/blaatrykk/foresporsel.html, vurder()), innboksen til bonden, og det hun har sagt at hun tar av oppdrag.
@@ -78,7 +79,8 @@ async function lesKandidater(container: MedusaContainer, locale?: string) {
         {
           entity: "plantesort",
           fields: [
-            "id", "fargegrupper", "art.status", "art.slekt.handle", "art.slekt.navn",
+            "id", "fargegrupper", "art.status", "art.slekt.id", "art.slekt.handle", "art.slekt.navn",
+            "art.slekt.latinsk_navn",
             "bilder.url", "bilder.rolle", "bilder.status", "bilder.rekkefolge",
           ],
           filters: { id: sortider, status: "godkjent" },
@@ -87,6 +89,8 @@ async function lesKandidater(container: MedusaContainer, locale?: string) {
       )
     : { data: [] }
   const sortFor = new Map(sorter.filter((sort) => sort.art?.status === "godkjent").map((sort) => [sort.id, sort]))
+  // Slektsnavnet på kundens språk, eller det latinske navnet (lib/navnevisning.ts).
+  const vis = await lesNavnevisning(container, locale, [...sortFor.values()].map((sort) => sort.art.slekt.id))
   // Slektene bøndene dyrker, med portrettet av den første sorten som har et. De er valgene under «Hvilke blomster?».
   const slekter = new Map<string, Slekt>()
   for (const sort of sortFor.values()) {
@@ -96,7 +100,7 @@ async function lesKandidater(container: MedusaContainer, locale?: string) {
       .sort((a, b) => a!.rekkefolge - b!.rekkefolge)[0]
     const fra = slekter.get(slekt.handle)
     if (!fra || (!fra.bilde && portrett)) {
-      slekter.set(slekt.handle, { handle: slekt.handle, navn: slekt.navn, bilde: portrett?.url ?? null })
+      slekter.set(slekt.handle, { handle: slekt.handle, navn: vis.navn(slekt).navn, bilde: portrett?.url ?? null })
     }
   }
   const kandidater = data.map((bonde) => {
