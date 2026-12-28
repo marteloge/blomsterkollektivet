@@ -266,6 +266,10 @@ Det er tre ting:
 - **Marte ser det som er sendt, etterpå,** under «Utsendinger» i Medusa-admin, og kan stenge egne e-poster for en bonde som misbruker dem. Klager på søppelpost rammer avsenderadressen alle bøndene deler.
 - **Følgeren kan melde en e-post,** med en lenke nederst, så vi får vite det før hun merker den som søppel.
 
-**Spørsmål:**
+**Bestemt av Marte 2026-12-28:** «Så mye som mulig skal stå på når en velger å følge en bonde.» «Oppdateringer» står derfor på fra start, som de tre andre valgene gjør i dag. Teksten ved «Følg» må si at hun også får det bonden skriver selv. Jeg er ikke jurist, og teksten bør leses av en før den tas i bruk.
 
-- **Skal «Oppdateringer» stå på når noen begynner å følge,** som de tre andre, eller må hun slå det på selv? Jeg er ikke jurist. Teksten ved «Følg» må uansett si at hun også får det bonden skriver selv.
+**Der valget må inn for følgeren** (sett i nettleser 2026-12-28, bilder i `docs/bilder/avmelding-*.png`):
+
+- **«Følger og varsler»** (`/varsler/<lenke>` og Min side): et fjerde kort ved siden av «Nye dropp», «Siste dager før fristen» og «Kurs og dager i hagen».
+- **Avmeldingen** (`/varsler/av/<nøkkel>`), under «Vil du heller …»: for eksempel «Bare dropp og kurs, ikke det bonden skriver selv».
+- **Avmeldingslenken i den egne e-posten** bør slå av bare «Oppdateringer», ikke alt fra bonden. Ellers mister bonden en følger av droppene fordi én e-post ble for mye.
