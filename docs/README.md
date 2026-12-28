@@ -891,6 +891,11 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Frakt:** svar i [frakt-og-levering.md](frakt-og-levering.md), «Hentested hos Posten eller PostNord, og hvem som får regningen». Kunden betaler frakten til bonden i samme betaling som plantene, og fraktselskapet fakturerer bonden. For hentested i kassen må vi koble oss på Brings API-er, som alle krever en bruker i Mybring, og bestillingen krever kundenummer. Mer frakt etterpå går ikke uten en ny betaling. Lest hos Bring og Shipmondo selv. En rask søkeagent ga mer, men det er ikke kontrollert og ikke ført.
   - **«Hent selv»** bygges av en egen agent etter en kontrakt jeg skrev. Valgene jeg tok for Marte: henting kan settes klar av hovedbonden og av bonden på hentestedet, utbetalingen følger «Klar til henting», og telefon er valgfri. Ikke ferdig da dette ble skrevet.
 - Fra Marte 2026-12-29, uten tekst: et skjermbilde fra iPhone av betalingstrinnet i prøvedroppet. Sett på bildet: Apple Pay står som eget valg ved siden av «Kort», og er valgt. Sett hos Stripe og i databasen på tjeneren etterpå: ingen betaling med Apple Pay ennå, bare min egen prøve med testkort. Svar: Apple Pay vises, og betalingen gjenstår.
+- Fra Marte: alt ser veldig knotete ut på mobil. Dropp har veldig mye info på toppen, og betalingssiden har mye tekst. Kan vi ta en designreview og se hva vi kan gjøre på mobil? Og selvfølgelig betaling på desktop. Gjort så langt: målt sidene på 390 × 844 og 1440 × 900, på tjeneren og lokalt, og lagt skjermbildene i `design/runde19/i-dag/`. Skissene lages av en egen agent (runde 19) og er ikke ferdige.
+  - **Droppsiden på mobil:** første skjerm har ingen vare. Første «Legg til» ligger 1,2 til 1,5 skjermer ned. Tittelen er 78 px og klippes når navnet er langt («Prøvedropp» er 413 px på en skjerm på 390 px). Det er en feil.
+  - **Kassen trinn 1 på mobil:** 3,7 skjermer, 180 ord og 10 felt.
+  - **Betalingen på mobil:** 3,9 skjermer. Kortfeltet ligger 1,5 skjermer ned, og fra kortfeltet til knappen er det 1,2 skjermer og 152 ord. Selgeren nevnes fem ganger, sendetiden fire, avbestilling tre og frakten tre.
+  - **Betalingen på 1440:** knappen ligger på 1275 px, under kanten på en skjerm som er 900 høy.
 
 ### 2026-12-27, forsiden, runde 2: bølgekanten, «Er det deg?», «Mer enn planter», menyen og toppen på mobil
 
