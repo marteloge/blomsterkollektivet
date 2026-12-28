@@ -1,8 +1,8 @@
 /// <reference types="jest" />
 import { FARGEFORSLAG } from "../../workflows/bondeside/skjema"
 import { lesBlomster } from "../epost/bilder"
-import { avsnitt, blomster, dokument, hilsen, knapp, ordretabell, topp } from "../epost/oppsett"
-import { KOLLEKTIVET, kontrast, lagTema, MORK, type Eposttema } from "../epost/tema"
+import { avsnitt, beskjed, blomster, dokument, hilsen, ikkeSvar, knapp, ordretabell, topp } from "../epost/oppsett"
+import { fraBonden, KOLLEKTIVET, kontaktadresse, kontrast, lagTema, MORK, type Eposttema } from "../epost/tema"
 
 // Kontrastreglene i docs/epost.md del 4: en e-post skal alltid kunne leses, uansett hvilke farger bonden har valgt.
 
@@ -90,6 +90,59 @@ describe("klossene", () => {
     expect(tekst).toContain("Blom <b>i</b> Vase")
     expect(tekst).toContain("<lenke> (https://x.test/?a=1&b=\"2\")")
     expect(tekst).toContain("Gå videre: https://x.test/k")
+  })
+})
+
+// E-post er enveis (Marte 2026-12-29): det som går i en bondes navn, har ingen svaradresse, og sier nederst at svar
+// ikke kommer fram, med lenken dit hun kan skrive.
+describe("e-post i en bondes navn", () => {
+  it("sendes fra adressen uten svar, aldri med svar til bonden", () => {
+    expect(fraBonden("nb", { merke: "Blom i Vase" })).toEqual({
+      avsendernavn: "Blom i Vase via Blomsterkollektivet",
+      ingenSvar: true,
+    })
+  })
+
+  it("sier i bunnen at svar ikke kommer fram, med lenken, i HTML og tekst", () => {
+    const skriv = "https://butikk.test/bonde/blom-i-vase#kontakt"
+    for (const sprak of ["nb", "sv", "da", "en"]) {
+      const { html, tekst } = beskjed(KOLLEKTIVET, {
+        sprak,
+        emne: "Emne",
+        tekster: ["Hei"],
+        knapp: { href: "https://butikk.test/k", tekst: "Gå" },
+        fordi: ["Fordi"],
+        ikkeSvar: ikkeSvar(sprak, "Blom i Vase", skriv),
+        bunnlenker: [{ href: "https://butikk.test/av", tekst: "Meld av" }],
+      })
+      const setning = ikkeSvar(sprak, "Blom i Vase", null) as string
+      expect(html).toContain(`href="${skriv}"`)
+      expect(html).toContain("Blom i Vase</a>")
+      expect(tekst).toContain(`Blom i Vase (${skriv})`)
+      // Etter «fordi», før avmeldingen.
+      const [fordi, sats, av] = ["Fordi", setning, "Meld av"].map((s) => tekst.indexOf(s))
+      expect(fordi).toBeLessThan(sats)
+      expect(sats).toBeLessThan(av)
+    }
+  })
+
+  it("har bare setningen når bonden ikke viser kontaktskjemaet", () => {
+    const deler = { rekkefolge: ["om", "kontakt"], skjult: [] as string[] }
+    expect(kontaktadresse("https://butikk.test", "blom-i-vase", deler)).toBe("https://butikk.test/bonde/blom-i-vase#kontakt")
+    expect(kontaktadresse("https://butikk.test", "blom-i-vase", { ...deler, skjult: ["kontakt"] })).toBeNull()
+    expect(kontaktadresse("https://butikk.test", "blom-i-vase", { rekkefolge: ["om"], skjult: [] })).toBeNull()
+
+    const { html, tekst } = beskjed(KOLLEKTIVET, {
+      sprak: "nb",
+      emne: "Emne",
+      tekster: ["Hei"],
+      knapp: { href: "https://butikk.test/k", tekst: "Gå" },
+      fordi: ["Fordi"],
+      ikkeSvar: ikkeSvar("nb", "Blom i Vase", null),
+    })
+    expect(tekst).toContain("Svarer du på denne e-posten, kommer svaret ikke fram.")
+    expect(tekst).not.toContain("Skriv til")
+    expect(html).not.toContain("Skriv til")
   })
 })
 

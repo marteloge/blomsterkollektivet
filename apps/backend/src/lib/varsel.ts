@@ -13,6 +13,7 @@ import {
   skille,
   tittel,
   topp,
+  type Inline,
   type Kloss,
   type Lenke,
 } from "./epost/oppsett"
@@ -51,11 +52,14 @@ export async function adminEposter(container: MedusaContainer) {
   return data.map((bruker) => bruker.email).filter(Boolean)
 }
 
+// Adressen som ikke tar imot svar (EPOST_INGEN_SVAR), eller null når den ikke er satt. Da går e-posten fra EPOST_FRA.
+// E-post i en bondes navn og fra samtalene og forespørslene sendes herfra: e-post er enveis (Marte 2026-12-29).
+export const ingenSvarAdresse = () => process.env.EPOST_INGEN_SVAR?.trim() || null
+
 // Det epost-resend tar imot (src/modules/epost-resend/service.ts), og avsenderen etter docs/epost.md del 4.
 // - tekst: tekstutgaven (dokument i src/lib/epost/oppsett.ts lager den sammen med HTML-en)
 // - avsendernavn: navnet foran adressen vår, «{merke} via Blomsterkollektivet». Uten: «Blomsterkollektivet».
-// - svarTil: der svar går, e-posten på bondens profil. Uten: til oss.
-// - ingenSvar: sendes fra EPOST_INGEN_SVAR, en adresse som ikke tar imot svar (samtalene og forespørslene).
+// - ingenSvar: sendes fra ingenSvarAdresse. Uten: fra EPOST_FRA, og svar går til oss.
 // - headers: egne felt i toppen, som List-Unsubscribe.
 // - nokkel: varselet sendes bare én gang med den nøkkelen (per mottaker), også når det samme skjer to ganger, som en
 //   hendelse fra Stripe som kommer på nytt. Medusa husker nøkkelen på varselet, og Resend får den som Idempotency-Key.
@@ -65,7 +69,6 @@ export type Epost = {
   html: string
   tekst?: string
   avsendernavn?: string | null
-  svarTil?: string | null
   ingenSvar?: boolean
   headers?: Record<string, string>
   nokkel?: string
@@ -73,12 +76,12 @@ export type Epost = {
 
 // Et varsel som ikke kommer fram, skal ikke stoppe det brukeren holdt på med. Feilen logges med hendelsen, uten
 // mottakere og innhold. Hver mottaker sendes for seg, så én feil ikke stopper de andre. Gir hvor mange som ble sendt.
-// Lokalt (uten Resend) skrives e-posten i loggen med data: emnet, avsenderen, svaradressen og tekstutgaven.
+// Lokalt (uten Resend) skrives e-posten i loggen med data: emnet, avsenderen, hvor svar går, og tekstutgaven.
 export async function sendEpost(container: MedusaContainer, hendelse: string, e: Epost) {
   const varsler = container.resolve(Modules.NOTIFICATION)
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
   const utvikling = (process.env.NODE_ENV || "development") === "development"
-  const fra = e.ingenSvar ? process.env.EPOST_INGEN_SVAR?.trim() || null : null
+  const fra = e.ingenSvar ? ingenSvarAdresse() : null
   const emne = enLinje(e.emne)
   const avsendernavn = e.avsendernavn ? enLinje(e.avsendernavn) : null
   let sendt = 0
@@ -93,7 +96,6 @@ export async function sendEpost(container: MedusaContainer, hendelse: string, e:
         content: { subject: emne, html: e.html, ...(e.tekst ? { text: e.tekst } : {}) },
         provider_data: {
           ...(avsendernavn ? { avsendernavn } : {}),
-          ...(e.svarTil ? { reply_to: e.svarTil } : {}),
           ...(e.headers ? { headers: e.headers } : {}),
           ...(nokkel ? { idempotency_key: nokkel } : {}),
         },
@@ -102,7 +104,7 @@ export async function sendEpost(container: MedusaContainer, hendelse: string, e:
           ? {
               emne,
               avsendernavn: avsendernavn ?? "Blomsterkollektivet",
-              svarTil: e.svarTil ?? (e.ingenSvar ? "ingen svar" : "oss"),
+              svar: e.ingenSvar ? "ingen svar" : "oss",
               ...(e.headers ? { headers: e.headers } : {}),
               tekst: e.tekst ?? null,
             }
@@ -172,6 +174,9 @@ export type Folgingsepost = {
   velg: string
   // Velkomsten: «Var det ikke deg? Meld av med ett trykk».
   ikkeDeg: Lenke | null
+  // E-posten om én bonde går i hennes navn: at svar ikke kommer fram, og lenken til kontaktskjemaet (ikkeSvar i
+  // src/lib/epost/oppsett.ts).
+  ikkeSvar?: Inline | null
 }
 
 // Noen få korte fakta (frist, sending, frakt) står på én rad med store tall. Lengre tekster står som liste.
@@ -207,7 +212,7 @@ export function folgingsepost(e: Folgingsepost) {
       e.innledning ? avsnitt([e.innledning]) : null,
       ...e.deler.flatMap((d, i) => [...(i ? [skille] : []), ...del(d)]),
       e.ikkeDeg ? lenker([e.ikkeDeg]) : null,
-      bunn({ fordi: [e.fordi], lenker: [e.av, velg], signatur: tekst(e.sprak, "epost.bunn.signatur") }),
+      bunn({ fordi: [e.fordi], ikkeSvar: e.ikkeSvar, lenker: [e.av, velg], signatur: tekst(e.sprak, "epost.bunn.signatur") }),
     ]
   )
 }

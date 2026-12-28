@@ -4,13 +4,13 @@ import type { Tekster } from "./nb"
 export const en: Tekster = {
   // The email layout (src/lib/epost/oppsett.ts) and the emails moved onto it (docs/epost.md)
   "epost.bunn.signatur": "Blomsterkollektivet, the marketplace for flower growers",
+  "epost.bunn.ikkeSvar": "If you reply to this email, the reply will not arrive.",
   "epost.bunn.bonde": "You're getting this email because you have a grower account at Blomsterkollektivet.",
   "epost.pamelding.fordi": "You're getting this email because you're signed up for {tittel} with {merke}.",
   "epost.pamelding.fordiVar": "You're getting this email because you were signed up for {tittel} with {merke}.",
   "epost.pamelding.pameldt": "Signed up",
   "epost.pamelding.plasser": "{antall, plural, one {# place} other {# places}}, for {navn}",
   "epost.pamelding.kart": "Directions",
-  "epost.pamelding.svar": "Questions? Just reply to this email, and your answer goes to {merke}.",
   "epost.pamelding.skriv": "Questions? You can write to {merke} from your sign-up.",
   "epost.pamelding.bonde.meldingFra": "Message from {navn}",
   "epost.vurdering.fordiSvar": "You're getting this email because you reviewed a purchase from {merke}.",

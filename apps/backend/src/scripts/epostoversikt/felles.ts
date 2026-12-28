@@ -12,7 +12,6 @@ export type Fanget = {
   til: string
   ingenSvar: boolean
   avsendernavn: string | null
-  svarTil: string | null
   emne: string
   html: string
   tekst: string | null

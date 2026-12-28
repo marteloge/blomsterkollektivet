@@ -1,7 +1,7 @@
 import { tekst } from "../tekster"
 import { datoMedOrd, merkene } from "../varsel"
 import type { Blomst } from "./bilder"
-import { avsnitt, blomster, bunn, dokument, fakta, knapp, tittel, topp } from "./oppsett"
+import { avsnitt, blomster, bunn, dokument, fakta, ikkeSvar, knapp, tittel, topp } from "./oppsett"
 import type { Eposttema } from "./tema"
 
 // E-POSTEN OM ET PLANLAGT BRETT: «Scoop har åpnet, brettet ditt venter». Hun får den én gang, når droppet åpner, på
@@ -18,6 +18,8 @@ export type Brettepost = {
   linjer: { navn: string; type: "sort" | "pakke"; antall: number }[]
   // Sortene på brettet med hode, til blomsterflaten. Tom når bryteren for blomsterbildene er av.
   blomster: Blomst[]
+  // Kontaktskjemaet til hovedbonden (Bondetema.kontakt), eller null når siden hennes ikke viser det.
+  kontakt: string | null
   // Lenken som henter brettet fram, og lenken som sletter det.
   hent: string
   slett: string
@@ -58,6 +60,7 @@ export function brettepost(e: Brettepost) {
     avsnitt([tekst(sprak, "epost.planlagtBrett.lageret")], { dempet: true }),
     bunn({
       fordi: [tekst(sprak, "epost.planlagtBrett.fordi", { dropp: e.dropp.navn })],
+      ikkeSvar: ikkeSvar(sprak, e.bonde.merke, e.kontakt),
       lenker: [{ href: e.slett, tekst: tekst(sprak, "epost.planlagtBrett.slett") }],
       signatur: tekst(sprak, "epost.bunn.signatur"),
     }),

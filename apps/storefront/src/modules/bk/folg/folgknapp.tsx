@@ -240,14 +240,16 @@ function Folgskjema(props: { info: Folgeinfo; tittelId: string; medValg: boolean
   const takk = useRef<HTMLHeadingElement>(null)
   const feltId = useId()
   const feilId = useId()
-  const forste = useRef(true)
+  const forrige = useRef(sendt)
 
-  // Fokus til «Du følger …» etterpå, og tilbake til feltet ved «Skriv den på nytt».
+  // Fokus til «Du følger …» etterpå, og tilbake til feltet ved «Skriv den på nytt». Bare når sendt har endret seg:
+  // React kjører effekten to ganger ved start under utvikling, og fokus ved start ruller siden bort fra ankeret i
+  // adressen (#kontakt i lenkene fra e-postene).
   useEffect(() => {
-    if (forste.current) {
-      forste.current = false
+    if (forrige.current === sendt) {
       return
     }
+    forrige.current = sendt
     if (sendt) {
       takk.current?.focus()
     } else {

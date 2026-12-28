@@ -5,6 +5,7 @@ import { lesSide } from "../bonde"
 import { lesAbonnement, sideForNiva, type Abonnementsrad } from "../niva"
 import { tekst } from "../tekster"
 import { fullAdresse } from "./bilder"
+import { butikkadresse } from "../folging"
 import { portrettadresse } from "./portrett"
 
 // TEMAET for e-postene (docs/epost.md del 4 og 5, utseendet fra design/runde14/d). Flaten rundt kortet, titlene,
@@ -207,18 +208,26 @@ export function epostTema(side: Innhold, rad: Abonnementsrad | null, valg: Omit<
   return lagTema(farger, { ...valg, skrift: utseende.skrift === "moderne" ? "sans" : "serif" })
 }
 
-export type Bondeavsender = { merke: string; epost: string | null }
+// Avsenderen for det kunden får i en bondes navn: «{merke} via Blomsterkollektivet», fra adressen som ikke tar imot
+// svar. E-post er enveis (Marte 2026-12-29): bunnen sier at svar ikke kommer fram, og hvor hun kan skrive (ikkeSvar i
+// src/lib/epost/oppsett.ts).
+export type Avsender = { avsendernavn: string; ingenSvar: true }
 
-// Avsender og svar for det kunden får om én bonde (docs/epost.md del 4): «{merke} via Blomsterkollektivet», og svar
-// til e-posten på profilen. Har hun ingen, går e-posten fra adressen som ikke tar imot svar.
-export type Avsender = { avsendernavn: string; svarTil?: string; ingenSvar?: boolean }
-
-export const fraBonden = (sprak: string, bonde: Bondeavsender): Avsender => ({
+export const fraBonden = (sprak: string, bonde: { merke: string }): Avsender => ({
   avsendernavn: tekst(sprak, "epost.folg.fra", { merke: bonde.merke }),
-  ...(bonde.epost ? { svarTil: bonde.epost } : { ingenSvar: true }),
+  ingenSvar: true,
 })
 
-export type Bondetema = { id: string; handle: string; merke: string; epost: string | null; tema: Eposttema }
+// Kontaktskjemaet på siden hennes, eller null når siden ikke viser det. Delen vises når den står i rekkefølgen og
+// ikke er skjult, og den har alltid innhold (harInnhold i apps/storefront/src/modules/bk/bondeside/bondeside.tsx).
+// deler er de kundene ser (sideForNiva).
+export const kontaktadresse = (butikk: string, handle: string, deler: { rekkefolge: string[]; skjult: string[] }) =>
+  deler.rekkefolge.includes("kontakt") && !deler.skjult.includes("kontakt")
+    ? `${butikk}/bonde/${encodeURIComponent(handle)}#kontakt`
+    : null
+
+// kontakt: kontaktadresse, så e-postene kan lenke dit i stedet for å ta imot svar.
+export type Bondetema = { id: string; handle: string; merke: string; kontakt: string | null; tema: Eposttema }
 
 // Leser temaet og avsenderen til en bonde, med id eller handle. Null når bonden ikke finnes.
 export async function lesBondetema(
@@ -241,7 +250,7 @@ export async function lesBondetema(
     id: bonde.id,
     handle: bonde.handle,
     merke: bonde.merke,
-    epost: bonde.epost ?? null,
+    kontakt: kontaktadresse(butikkadresse(container), bonde.handle, sideForNiva(side, abonnement).deler),
     tema: epostTema(side, abonnement, {
       merke: bonde.merke,
       logo: fullAdresse(side.topp.logo),

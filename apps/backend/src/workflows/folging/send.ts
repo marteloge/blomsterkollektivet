@@ -20,6 +20,7 @@ import {
   droppApnetDel,
   folgingsepost,
   fristSnartDel,
+  ingenSvarAdresse,
   locale,
   nyHendelseDel,
   velkommenDel,
@@ -30,6 +31,7 @@ import {
   type Hendelsedata,
 } from "../../lib/varsel"
 import { lesBlomster } from "../../lib/epost/bilder"
+import { ikkeSvar } from "../../lib/epost/oppsett"
 import { lesSluttsalg, sluttsalgDel, sluttsalgTilFolger, type Sluttsalg } from "../../lib/epost/sluttsalg"
 import { KOLLEKTIVET, lesBondetema } from "../../lib/epost/tema"
 import { lesMedbonderI } from "../../lib/medbonde"
@@ -327,10 +329,11 @@ async function sendEn(container: MedusaContainer, ferdige: Ferdig[], uke: boolea
       : forste.primar.mal_type === "nyhetsbrev"
         ? tekst(sprak, "epost.folg.fordiNyhetsbrev")
         : tekst(sprak, "epost.folg.fordi", { navn: forste.avNavn })
-  // Er e-posten om én bonde, har den hennes tema, og svar går til e-posten på profilen hennes. Velkomsten til en bonde
-  // har id-en hennes som målet hun følger.
+  // Er e-posten om én bonde, har den hennes tema og går i hennes navn: fra adressen som ikke tar imot svar, med lenken
+  // til kontaktskjemaet hennes nederst. Velkomsten til en bonde har id-en hennes som målet hun følger.
   const bonde_id = merke ? forste.bonde_id ?? (forste.primar.mal_type === "bonde" ? forste.primar.mal_id : null) : null
   const bonde = bonde_id ? await lesBondetema(container, { id: bonde_id }) : null
+  const enveis = merke ? ikkeSvar(sprak, merke, bonde?.kontakt ?? null) : null
   const epost: Folgingsepost = {
     sprak,
     tema: bonde?.tema ?? KOLLEKTIVET,
@@ -346,6 +349,7 @@ async function sendEn(container: MedusaContainer, ferdige: Ferdig[], uke: boolea
     av,
     velg: `${butikk}/varsler/${innstillingslenke(container, abonnent)}`,
     ikkeDeg: velkommen ? { href: av.href, tekst: tekst(sprak, "epost.folg.velkommen.ikkeDeg") } : null,
+    ikkeSvar: enveis,
   }
   // E-postprogrammets egen avmeldingsknapp (RFC 8058) går rett til Medusa, som melder av uten side.
   const headers = {
@@ -355,10 +359,18 @@ async function sendEn(container: MedusaContainer, ferdige: Ferdig[], uke: boolea
   // Rabattkoden alene: hele e-posten etter skissen. Samlet med noe annet: som en del, med koden i teksten.
   const { html, tekst: tekstutgave } =
     ferdige.length === 1 && forste.sluttsalg
-      ? sluttsalgTilFolger(forste.sluttsalg, { sprak, tema: epost.tema, av, velg: { href: epost.velg, tekst: tekst(sprak, "epost.folg.velg") }, fordi, butikk })
+      ? sluttsalgTilFolger(forste.sluttsalg, {
+          sprak,
+          tema: epost.tema,
+          av,
+          velg: { href: epost.velg, tekst: tekst(sprak, "epost.folg.velg") },
+          fordi,
+          ikkeSvar: enveis,
+          butikk,
+        })
       : folgingsepost(epost)
   const avsendernavn = merke ? tekst(sprak, "epost.folg.fra", { merke }) : null
-  const svarTil = bonde?.epost ?? null
+  const fra = merke ? ingenSvarAdresse() : null
   // Lokalt finnes ingen Resend, og e-posten skrives i loggen (medusa-config.ts). Da er hele tekstutgaven med i data,
   // som er det loggen viser. I drift lagres bare det som trengs for å finne igjen utsendingen.
   const utvikling = (process.env.NODE_ENV || "development") === "development"
@@ -366,13 +378,14 @@ async function sendEn(container: MedusaContainer, ferdige: Ferdig[], uke: boolea
     to: abonnent.epost,
     channel: "email",
     template: `folging.${forste.m.utsending.type}`,
+    ...(fra ? { from: fra } : {}),
     content: { subject: epost.emne, html, text: tekstutgave },
-    provider_data: { headers, idempotency_key: forste.m.id, avsendernavn, ...(svarTil ? { reply_to: svarTil } : {}) },
+    provider_data: { headers, idempotency_key: forste.m.id, avsendernavn },
     idempotency_key: forste.m.id,
     resource_type: "mottaker",
     resource_id: forste.m.id,
     data: utvikling
-      ? { emne: epost.emne, avsendernavn, svarTil, headers, tekst: tekstutgave }
+      ? { emne: epost.emne, avsendernavn, svar: merke ? "ingen svar" : "oss", headers, tekst: tekstutgave }
       : { mottakere: ferdige.map((f) => f.m.id) },
   })
   // Var e-posten sendt fra før (samme nøkkel), gir Medusa ingenting tilbake.

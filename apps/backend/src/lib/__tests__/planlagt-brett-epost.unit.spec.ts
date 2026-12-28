@@ -11,6 +11,7 @@ const felles = {
   bonde: { merke: "Blom i vase", navn: "Fjola", sted: "Jæren" },
   linjer: [{ navn: "Candy Scoop", type: "sort" as const, antall: 3 }],
   blomster: [],
+  kontakt: "https://butikk.test/bonde/blom-i-vase#kontakt",
   hent: "https://butikk.test/hent",
   slett: "https://butikk.test/slett",
 }

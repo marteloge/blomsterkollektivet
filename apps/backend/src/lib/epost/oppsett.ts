@@ -627,6 +627,8 @@ export type Beskjed = {
   lenker?: Lenke[]
   etter?: Inline[]
   fordi: Inline[]
+  // E-post i en bondes navn: at svar ikke kommer fram, og hvor hun kan skrive (ikkeSvar).
+  ikkeSvar?: Inline | null
   bunnlenker?: Lenke[]
 }
 
@@ -645,26 +647,45 @@ export function beskjed(t: Eposttema, b: Beskjed) {
       knapp(b.knapp),
       b.lenker?.length ? lenker(b.lenker) : null,
       b.etter?.length ? avsnitt(b.etter, { liten: true }) : null,
-      bunn({ fordi: b.fordi, lenker: b.bunnlenker, signatur: oversett(b.sprak, "epost.bunn.signatur") }),
+      bunn({ fordi: b.fordi, ikkeSvar: b.ikkeSvar, lenker: b.bunnlenker, signatur: oversett(b.sprak, "epost.bunn.signatur") }),
     ]
   )
 }
 
-// BUNNEN, på flaten under kortet og erteblomsten: hvorfor hun får e-posten, lenkene (avmeldingen når det er
-// markedsføring, vilkår og personvern), og hvem vi er. signatur er siste linje («Blomsterkollektivet,
-// markedsplassen for blomsterbønder»).
+// E-POST ER ENVEIS (Marte 2026-12-29). Det som går i en bondes navn, sendes fra adressen som ikke tar imot svar, og
+// sier i bunnen at svar ikke kommer fram, med lenken «Skriv til {merke}» dit hun kan skrive på nettsiden. Uten
+// lenke (bonden viser ikke kontaktskjemaet) står bare setningen.
+export const ikkeSvar = (sprak: string, merke: string, href: string | null): Inline =>
+  href
+    ? [`${oversett(sprak, "epost.bunn.ikkeSvar")} `, { href, tekst: oversett(sprak, "epost.samtale.skrivTil", { merke }) }]
+    : oversett(sprak, "epost.bunn.ikkeSvar")
+
+// BUNNEN, på flaten under kortet og erteblomsten: hvorfor hun får e-posten, at svar ikke kommer fram (ikkeSvar, bare
+// i e-post i en bondes navn), lenkene (avmeldingen når det er markedsføring, vilkår og personvern), og hvem vi er.
+// signatur er siste linje («Blomsterkollektivet, markedsplassen for blomsterbønder»).
 export const bunn =
-  ({ fordi = [], lenker: liste = [], signatur }: { fordi?: Inline[]; lenker?: Lenke[]; signatur: string }): Kloss =>
+  ({
+    fordi = [],
+    ikkeSvar: enveis = null,
+    lenker: liste = [],
+    signatur,
+  }: {
+    fordi?: Inline[]
+    ikkeSvar?: Inline | null
+    lenker?: Lenke[]
+    signatur: string
+  }): Kloss =>
   (t) => {
     const stil = `margin:0 0 8px;font:13px/20px ${SANS};color:${t.dempet}`
+    const forklaringer = [...fordi, ...(enveis ? [enveis] : [])]
     return {
       html:
-        fordi.map((a) => p("bk-dempet", stil, html(a, t, "bk-dempet", t.dempet))).join("") +
+        forklaringer.map((a) => p("bk-dempet", stil, html(a, t, "bk-dempet", t.dempet))).join("") +
         (liste.length
           ? p("bk-dempet", stil, liste.map((l) => lenkeHtml(l, t, "bk-dempet", t.dempet)).join(" &nbsp;·&nbsp; "))
           : "") +
         p("bk-dempet", `margin:16px 0 0;font:13px/20px ${SANS};color:${t.dempet}`, escape(signatur)),
-      tekst: ["--", ...fordi.map(ren), ...liste.map((l) => `${l.tekst}: ${l.href}`), signatur].join("\n\n"),
+      tekst: ["--", ...forklaringer.map(ren), ...liste.map((l) => `${l.tekst}: ${l.href}`), signatur].join("\n\n"),
       slag: "bunn",
       luft: 0,
     }

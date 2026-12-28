@@ -133,7 +133,17 @@ const sendRabattkodeTilKjopereStep = createStep("send-rabattkode-til-kjopere", a
     const lenke =
       `${butikk}/bestilling/${encodeURIComponent(k.id)}/legg-til?` +
       new URLSearchParams({ ...(k.nokkel ? { nokkel: k.nokkel } : {}), kode: sluttsalg.kode.kode }).toString()
-    const e = sluttsalgTilKjoper(sluttsalg, { sprak: k.sprak, tema: bonde.tema, nummer: k.nummer, lenke, av: av?.lenke ?? null, butikk })
+    // Samtalen på bestillingen, som «Skriv til» i de andre e-postene om bestillingen (src/lib/epost/ordre.ts).
+    const skriv = `${butikk}/bestilling/${encodeURIComponent(k.id)}?nokkel=${encodeURIComponent(k.nokkel ?? "")}#skriv`
+    const e = sluttsalgTilKjoper(sluttsalg, {
+      sprak: k.sprak,
+      tema: bonde.tema,
+      nummer: k.nummer,
+      lenke,
+      av: av?.lenke ?? null,
+      skriv,
+      butikk,
+    })
     sendt += await sendEpost(container, "rabattkode.sluttsalg", {
       til: [k.epost],
       emne: e.emne,

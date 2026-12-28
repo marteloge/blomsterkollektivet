@@ -9,6 +9,7 @@ import { lesBlomster } from "./bilder"
 import {
   avsnitt,
   beskjed,
+  ikkeSvar,
   boks,
   bunn,
   dokument,
@@ -33,7 +34,8 @@ import { fraBonden, KOLLEKTIVET, lesBondetema, type Avsender, type Eposttema } f
 
 // E-POSTENE OM EN BESTILLING (docs/epost.md del 3, skissene design/blaatrykk/epost-kvittering-*.html, epost-sendt.html,
 // epost-refusjon.html og epost-ny-bestilling.html). Det kunden får, er på språket hun bestilte på (ordre.metadata.sprak),
-// i bondens tema, fra «{merke} via Blomsterkollektivet» med svar til bonden. Det bonden får, er på hennes språk og i
+// i bondens tema, fra «{merke} via Blomsterkollektivet» på adressen som ikke tar imot svar, og bunnen lenker til
+// samtalen på bestillingen («Skriv til {merke}»). Det bonden får, er på hennes språk og i
 // vårt utseende. Alle bygges av klossene i src/lib/epost/oppsett.ts, som escaper alt kunder og bønder har skrevet.
 // En e-post som ikke kommer fram, stopper ingenting: ordren er lagt inn, og kvitteringen står i butikken.
 //
@@ -42,13 +44,13 @@ import { fraBonden, KOLLEKTIVET, lesBondetema, type Avsender, type Eposttema } f
 
 type Kunden = { tema: Eposttema; avsender: Avsender; merke: string }
 
-// Temaet og avsenderen for det kunden får om bestillingen. Svar går til e-posten i selgeropplysningene.
+// Temaet og avsenderen for det kunden får om bestillingen.
 async function kunden(container: MedusaContainer, o: Ordre): Promise<Kunden> {
   const merke = o.selger?.merke ?? ""
   const lest = o.selger?.handle ? await lesBondetema(container, { handle: o.selger.handle }) : null
   return {
     tema: lest?.tema ?? KOLLEKTIVET,
-    avsender: fraBonden(o.sprak, { merke, epost: o.selger?.epost ?? lest?.epost ?? null }),
+    avsender: fraBonden(o.sprak, { merke }),
     merke,
   }
 }
@@ -210,22 +212,26 @@ function selgeren(sprak: string, o: Ordre, merknad?: string): Kloss | null {
   })
 }
 
-// Bunnen i det kunden får om bestillingen. kvittering: den kommer alltid, og vilkårene og personvernet står.
-const bunnen = (container: MedusaContainer, sprak: string, fordi: Inline[], ekstra: Lenke[] = []) =>
-  bunn({
-    fordi,
-    lenker: [
-      ...ekstra,
-      { href: butikkLenke(container, "/vilkar"), tekst: tekst(sprak, "epost.kvittering.kjopsvilkar") },
-      { href: butikkLenke(container, "/personvern"), tekst: tekst(sprak, "epost.kvittering.personvern") },
-    ],
-    signatur: tekst(sprak, "epost.bunn.signatur"),
-  })
-
 const skrivTil = (container: MedusaContainer, o: Ordre, merke: string): Lenke => ({
   href: `${kvitteringslenke(container, o)}#skriv`,
   tekst: tekst(o.sprak, "epost.samtale.skrivTil", { merke }),
 })
+
+// Svar kommer ikke fram. Hun skriver til bonden i samtalen på bestillingen.
+const enveis = (container: MedusaContainer, o: Ordre, merke: string) =>
+  ikkeSvar(o.sprak, merke, skrivTil(container, o, merke).href)
+
+// Bunnen i det kunden får om bestillingen: hvorfor, at svar ikke kommer fram, vilkårene og personvernet.
+const bunnen = (container: MedusaContainer, o: Ordre, merke: string, fordi: Inline[]) =>
+  bunn({
+    fordi,
+    ikkeSvar: enveis(container, o, merke),
+    lenker: [
+      { href: butikkLenke(container, "/vilkar"), tekst: tekst(o.sprak, "epost.kvittering.kjopsvilkar") },
+      { href: butikkLenke(container, "/personvern"), tekst: tekst(o.sprak, "epost.kvittering.personvern") },
+    ],
+    signatur: tekst(o.sprak, "epost.bunn.signatur"),
+  })
 
 async function tilKunden(
   container: MedusaContainer,
@@ -293,7 +299,7 @@ export async function sendKvittering(container: MedusaContainer, o: Ordre) {
         { href: `${kvitteringslenke(container, o)}#vilkar`, tekst: tekst(sprak, "epost.kvittering.vilkar") },
       ]),
       selgeren(sprak, o),
-      bunnen(container, sprak, [tekst(sprak, "epost.kvittering.fordi")]),
+      bunnen(container, o, k.merke, [tekst(sprak, "epost.kvittering.fordi")]),
     ]
   )
   await tilKunden(container, "kvittering for bestilling", o, k, { emne, ...epost })
@@ -336,7 +342,7 @@ export async function sendTilleggKvittering(container: MedusaContainer, tillegg:
       { href: `${kvitteringslenke(container, tillegg)}#vilkar`, tekst: tekst(sprak, "epost.kvittering.vilkar") },
     ]),
     selgeren(sprak, tillegg),
-    bunnen(container, sprak, [tekst(sprak, "epost.kvittering.fordi")]),
+    bunnen(container, tillegg, k.merke, [tekst(sprak, "epost.kvittering.fordi")]),
   ])
   await tilKunden(container, "kvittering for tillegg", tillegg, k, { emne, ...epost })
 }
@@ -373,7 +379,7 @@ export async function sendRefusjon(
     knapp({ href: kvitteringslenke(container, o), tekst: tekst(sprak, "epost.kvittering.knapp") }),
     lenker([skrivTil(container, o, k.merke)]),
     selgeren(sprak, o, tekst(sprak, "epost.refusjon.gjelder", { nummer: o.nummer })),
-    bunnen(container, sprak, [tekst(sprak, "epost.kvittering.fordiBestilling", { dropp: o.dropp.navn, merke: k.merke })]),
+    bunnen(container, o, k.merke, [tekst(sprak, "epost.kvittering.fordiBestilling", { dropp: o.dropp.navn, merke: k.merke })]),
   ])
   await tilKunden(container, "refusjon", o, k, { emne, ...epost }, { nokkel })
 }
@@ -442,6 +448,7 @@ export async function sendTilleggslenke(container: MedusaContainer, order_id: st
     knapp: { href: leggTilLenke(container, o), tekst: tekst(sprak, "epost.ordre.leggTil") },
     etter: [tekst(sprak, "epost.ordre.lenke.ikkeDeg")],
     fordi: [tekst(sprak, "epost.kvittering.fordiBestilling", { dropp: o.dropp.navn, merke: k.merke })],
+    ikkeSvar: enveis(container, o, k.merke),
   })
   await tilKunden(container, "lenke til å legge til på bestillingen", o, k, { emne, ...epost })
 }
@@ -450,11 +457,12 @@ export async function sendTilleggslenke(container: MedusaContainer, order_id: st
 // dem av (avmeldingForKjoper). Åpnet i nettleseren går lenken til kvitteringen, der hun slår av med en knapp, for
 // e-postprogrammer åpner lenker på forhånd. E-postprogrammets egen knapp (List-Unsubscribe, RFC 8058) slår av med ett
 // trykk. Ordre uten nøkkel får bare lenken til kvitteringen.
-function varselAv(container: MedusaContainer, sprak: string, o: Ordre) {
+function varselAv(container: MedusaContainer, sprak: string, o: Ordre, merke: string) {
   const avmelding = avmeldingForKjoper(container, { id: o.id, nokkel: o.nokkel })
   return {
     bunn: bunn({
       fordi: [tekst(sprak, "epost.ordre.varsel.hvorfor", { dropp: o.dropp.navn })],
+      ikkeSvar: enveis(container, o, merke),
       lenker: [
         { href: avmelding?.lenke ?? `${kvitteringslenke(container, o)}#varsel`, tekst: tekst(sprak, "epost.ordre.varsel.av") },
       ],
@@ -481,7 +489,7 @@ export async function sendMerLagtTil(container: MedusaContainer, o: Ordre, sorte
     bonder: o.dropp.medbonder.length + 1,
     dropp: o.dropp.navn,
   })
-  const av = varselAv(container, sprak, o)
+  const av = varselAv(container, sprak, o, k.merke)
   const epost = dokument(k.tema, { sprak, emne, forhandstekst: `${forste} ${sorter.join(", ")}` }, [
     topp(),
     tittel({ tittel: emne }),
@@ -513,7 +521,7 @@ export async function sendStengerSnart(container: MedusaContainer, o: Ordre) {
     dropp: o.dropp.navn,
     dato: frist,
   })
-  const av = varselAv(container, sprak, o)
+  const av = varselAv(container, sprak, o, k.merke)
   const epost = dokument(
     k.tema,
     { sprak, emne, forhandstekst: tekst(sprak, "epost.ordre.stenger.ellers") },
@@ -557,7 +565,7 @@ export async function sendPakkenErSendt(container: MedusaContainer, o: Ordre, sp
     boks({ tittel: tekst(sprak, "epost.sendt.narKommer"), tekster: [tekst(sprak, "epost.ordre.sendt.pakkUt")] }),
     avsnitt([tekst(sprak, "epost.sendt.galt", { merke: k.merke })], { liten: true }),
     lenker([skrivTil(container, o, k.merke)]),
-    bunnen(container, sprak, [tekst(sprak, "epost.kvittering.fordiBestilling", { dropp: o.dropp.navn, merke: k.merke })]),
+    bunnen(container, o, k.merke, [tekst(sprak, "epost.kvittering.fordiBestilling", { dropp: o.dropp.navn, merke: k.merke })]),
   ])
   await tilKunden(container, "pakken er sendt", o, k, { emne, ...epost })
 }
@@ -581,6 +589,7 @@ export async function sendNySendetid(container: MedusaContainer, o: Ordre, sende
     knapp: { href: kvitteringslenke(container, o), tekst: tekst(sprak, "epost.kvittering.knapp") },
     lenker: [skrivTil(container, o, k.merke)],
     fordi: [tekst(sprak, "epost.kvittering.fordiBestilling", { dropp: o.dropp.navn, merke: k.merke })],
+    ikkeSvar: enveis(container, o, k.merke),
   })
   await tilKunden(container, "ny sendetid", o, k, { emne, ...epost })
 }
@@ -606,8 +615,9 @@ export async function sendBestillingFeilet(
       knapp: { href: butikkLenke(container, droppsti(b.bonde, b.dropp.handle)), tekst: tekst(sprak, "epost.ordre.feilet.knapp") },
       etter: [tekst(sprak, "epost.ordre.feilet.gjor")],
       fordi: [tekst(sprak, "epost.ordre.feilet.fordi", { dropp: b.dropp.navn, merke })],
+      ikkeSvar: ikkeSvar(sprak, merke, lest?.kontakt ?? null),
     }),
-    ...fraBonden(sprak, { merke, epost: lest?.epost ?? null }),
+    ...fraBonden(sprak, { merke }),
   })
 }
 

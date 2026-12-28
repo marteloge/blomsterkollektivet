@@ -4,13 +4,13 @@ import type { Tekster } from "./nb"
 export const da: Tekster = {
   // E-postoppsettet (src/lib/epost/oppsett.ts) og e-mailene, der er flyttet over på det (docs/epost.md)
   "epost.bunn.signatur": "Blomsterkollektivet, markedspladsen for blomsteravlere",
+  "epost.bunn.ikkeSvar": "Svarer du på denne e-mail, kommer svaret ikke frem.",
   "epost.bunn.bonde": "Du får denne e-mail, fordi du har en avlerkonto i Blomsterkollektivet.",
   "epost.pamelding.fordi": "Du får denne e-mail, fordi du er tilmeldt {tittel} hos {merke}.",
   "epost.pamelding.fordiVar": "Du får denne e-mail, fordi du var tilmeldt {tittel} hos {merke}.",
   "epost.pamelding.pameldt": "Tilmeldt",
   "epost.pamelding.plasser": "{antall, plural, one {# plads} other {# pladser}}, på {navn}",
   "epost.pamelding.kart": "Rutevejledning",
-  "epost.pamelding.svar": "Har du spørgsmål, kan du svare på denne e-mail. Så går svaret til {merke}.",
   "epost.pamelding.skriv": "Har du spørgsmål, kan du skrive til {merke} fra din tilmelding.",
   "epost.pamelding.bonde.meldingFra": "Besked fra {navn}",
   "epost.vurdering.fordiSvar": "Du får denne e-mail, fordi du har bedømt et køb fra {merke}.",

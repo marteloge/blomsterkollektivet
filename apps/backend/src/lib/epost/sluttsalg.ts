@@ -18,6 +18,8 @@ import {
   tittel,
   topp,
   avsnitt,
+  ikkeSvar,
+  type Inline,
   type Lenke,
 } from "./oppsett"
 import type { Eposttema } from "./tema"
@@ -170,10 +172,19 @@ function felles(s: Sluttsalg, sprak: string) {
 
 export type Ferdigepost = { emne: string; html: string; tekst: string }
 
-// TIL EN KJØPER. lenke legger til på bestillingen med koden, av slår av e-post om droppet med ett trykk.
+// TIL EN KJØPER. lenke legger til på bestillingen med koden, av slår av e-post om droppet med ett trykk, og skriv er
+// samtalen på bestillingen (svar på e-posten kommer ikke fram).
 export function sluttsalgTilKjoper(
   s: Sluttsalg,
-  { sprak, tema, nummer, lenke, av, butikk }: { sprak: string; tema: Eposttema; nummer: string; lenke: string; av: string | null; butikk: string }
+  {
+    sprak,
+    tema,
+    nummer,
+    lenke,
+    av,
+    skriv,
+    butikk,
+  }: { sprak: string; tema: Eposttema; nummer: string; lenke: string; av: string | null; skriv: string; butikk: string }
 ): Ferdigepost {
   const f = felles(s, sprak)
   const emne = hel(tekst(sprak, "epost.sluttsalg.emneKjoper", f.v))
@@ -199,6 +210,7 @@ export function sluttsalgTilKjoper(
       knapp({ href: lenke, tekst: tekst(sprak, "epost.sluttsalg.knappKjoper") }),
       bunn({
         fordi: [tekst(sprak, "epost.sluttsalg.fordiKjoper", f.v)],
+        ikkeSvar: ikkeSvar(sprak, s.bonde.merke, skriv),
         lenker: bunnlenker,
         signatur: tekst(sprak, "epost.bunn.signatur"),
       }),
@@ -211,10 +223,18 @@ export function sluttsalgTilKjoper(
 export const sluttsalgLenke = (s: Sluttsalg, butikk: string) =>
   `${butikk}${droppsti(s.bonde.handle, s.dropp.handle)}?kode=${encodeURIComponent(s.kode.kode)}`
 
-// TIL EN FØLGER, som egen e-post. av, velg og fordi er følgernes, som i de andre e-postene om det hun følger.
+// TIL EN FØLGER, som egen e-post. av, velg, fordi og ikkeSvar er følgernes, som i de andre e-postene om det hun følger.
 export function sluttsalgTilFolger(
   s: Sluttsalg,
-  { sprak, tema, av, velg, fordi, butikk }: { sprak: string; tema: Eposttema; av: Lenke; velg: Lenke; fordi: string; butikk: string }
+  {
+    sprak,
+    tema,
+    av,
+    velg,
+    fordi,
+    ikkeSvar: enveis,
+    butikk,
+  }: { sprak: string; tema: Eposttema; av: Lenke; velg: Lenke; fordi: string; ikkeSvar: Inline | null; butikk: string }
 ): Ferdigepost {
   const f = felles(s, sprak)
   const emne = hel(tekst(sprak, "epost.sluttsalg.emneFolger", f.v))
@@ -238,7 +258,7 @@ export function sluttsalgTilFolger(
         { navn: tekst(sprak, "epost.folg.fakta.frakt"), verdi: tekst(sprak, "epost.folg.kroner", { belop: s.dropp.frakt }) },
       ]),
       knapp({ href: sluttsalgLenke(s, butikk), tekst: tekst(sprak, "epost.sluttsalg.knappFolger") }),
-      bunn({ fordi: [fordi], lenker: [av, velg], signatur: tekst(sprak, "epost.bunn.signatur") }),
+      bunn({ fordi: [fordi], ikkeSvar: enveis, lenker: [av, velg], signatur: tekst(sprak, "epost.bunn.signatur") }),
     ]
   )
   return { emne, html, tekst: tekstutgave }

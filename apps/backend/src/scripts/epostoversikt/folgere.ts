@@ -2,6 +2,7 @@ import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, getVariantAvailability, MathBN, QueryContext } from "@medusajs/framework/utils"
 import { VALUTA } from "../../lib/butikk"
 import { lesBlomster } from "../../lib/epost/bilder"
+import { ikkeSvar } from "../../lib/epost/oppsett"
 import { brettepost } from "../../lib/epost/planlagt-brett"
 import { sluttsalgDel, sluttsalgTilFolger, sluttsalgTilKjoper, type Sluttsalg } from "../../lib/epost/sluttsalg"
 import { fraBonden, KOLLEKTIVET, lesBondetema } from "../../lib/epost/tema"
@@ -35,7 +36,7 @@ import type { Hjelp, Scene } from "./felles"
 //
 // E-postene til følgerne sendes av src/workflows/folging/send.ts, som leser mottakere som venter og skriver tilbake
 // at de er sendt. Det kan oversikten ikke gjøre, så scenene speiler lagDel og sendEn derfra: samme byggeklosser, samme
-// avsender, svaradresse og List-Unsubscribe, med mottakerne som finnes i testdataene. Der det ikke finnes noen
+// avsender, bunn og List-Unsubscribe, med mottakerne som finnes i testdataene. Der det ikke finnes noen
 // mottaker (fristen, samlingene, sluttsalget), bygges den i minnet av ekte abonnenter, følginger, dropp og hendelser.
 
 const DOGN = 24 * 60 * 60 * 1000
@@ -220,7 +221,7 @@ async function sluttsalgBit(container: MedusaContainer, m: Mottaker, s: Sluttsal
   }
 }
 
-// SPEILER sendEn i src/workflows/folging/send.ts: samme emne, tema, avsendernavn, svaradresse og List-Unsubscribe,
+// SPEILER sendEn i src/workflows/folging/send.ts: samme emne, tema, avsender, bunn og List-Unsubscribe,
 // og malen «folging.<type>». Gis til sendEpost, som gir de samme feltene videre til varslene.
 async function sendFolging(container: MedusaContainer, biter: Bit[], uke: boolean) {
   const forste = biter[0]
@@ -254,6 +255,7 @@ async function sendFolging(container: MedusaContainer, biter: Bit[], uke: boolea
         : tekst(sprak, "epost.folg.fordi", { navn: forste.avNavn })
   const bonde_id = merke ? forste.bonde_id ?? (forste.primar.mal_type === "bonde" ? forste.primar.mal_id : null) : null
   const bonde = bonde_id ? await lesBondetema(container, { id: bonde_id }) : null
+  const enveis = merke ? ikkeSvar(sprak, merke, bonde?.kontakt ?? null) : null
   const epost: Folgingsepost = {
     sprak,
     tema: bonde?.tema ?? KOLLEKTIVET,
@@ -269,6 +271,7 @@ async function sendFolging(container: MedusaContainer, biter: Bit[], uke: boolea
     av,
     velg: `${butikk}/varsler/${innstillingslenke(container, abonnent)}`,
     ikkeDeg: velkommen ? { href: av.href, tekst: tekst(sprak, "epost.folg.velkommen.ikkeDeg") } : null,
+    ikkeSvar: enveis,
   }
   const headers = {
     "List-Unsubscribe": `<${backendadresse(container)}/varsler/av/${forste.m.nokkel}${alt ? "?alt=1" : ""}>`,
@@ -282,6 +285,7 @@ async function sendFolging(container: MedusaContainer, biter: Bit[], uke: boolea
           av,
           velg: { href: epost.velg, tekst: tekst(sprak, "epost.folg.velg") },
           fordi,
+          ikkeSvar: enveis,
           butikk,
         })
       : folgingsepost(epost)
@@ -290,8 +294,7 @@ async function sendFolging(container: MedusaContainer, biter: Bit[], uke: boolea
     emne: epost.emne,
     html,
     tekst: tekstutgave,
-    avsendernavn: merke ? tekst(sprak, "epost.folg.fra", { merke }) : undefined,
-    svarTil: bonde?.epost ?? undefined,
+    ...(merke ? fraBonden(sprak, { merke }) : {}),
     headers,
   })
 }
@@ -681,7 +684,16 @@ export const scener: Scene[] = [
       const lenke =
         `${butikk}/bestilling/${encodeURIComponent(k.id)}/legg-til?` +
         new URLSearchParams({ ...(k.nokkel ? { nokkel: k.nokkel } : {}), kode: sluttsalg.kode.kode }).toString()
-      const e = sluttsalgTilKjoper(sluttsalg, { sprak: k.sprak, tema: bonde!.tema, nummer: k.nummer, lenke, av: av?.lenke ?? null, butikk })
+      const skriv = `${butikk}/bestilling/${encodeURIComponent(k.id)}?nokkel=${encodeURIComponent(k.nokkel ?? "")}#skriv`
+      const e = sluttsalgTilKjoper(sluttsalg, {
+        sprak: k.sprak,
+        tema: bonde!.tema,
+        nummer: k.nummer,
+        lenke,
+        av: av?.lenke ?? null,
+        skriv,
+        butikk,
+      })
       await sendEpost(container, "rabattkode.sluttsalg", {
         til: [k.epost!],
         emne: e.emne,
@@ -736,17 +748,16 @@ export const scener: Scene[] = [
         // Pakken én gang, og sortene i hele enheter: to, tre, fire …
         linjer: varer.map((v, i) => ({ navn: v.navn, type: v.type, antall: v.type === "pakke" ? 1 : (dropp.enhet ?? 1) * (i + 1) })),
         blomster: await lesBlomster(container, { varer: varer.map((v) => v.id) }),
+        kontakt: bonde?.kontakt ?? null,
         hent: `${butikk}${sti}?brett=${encodeURIComponent(nokkel)}`,
         slett: `${butikk}${sti}/brett/${encodeURIComponent(nokkel)}/slett`,
       })
-      const { avsendernavn } = fraBonden(sprak, { merke: dropp.bonde.merke, epost: null })
       await sendEpost(container, "planlagt_brett.apnet", {
         til: [kunde.email],
         emne: epost.emne,
         html: epost.html,
         tekst: epost.tekst,
-        avsendernavn,
-        svarTil: bonde?.epost ?? undefined,
+        ...fraBonden(sprak, dropp.bonde),
       })
     },
   },

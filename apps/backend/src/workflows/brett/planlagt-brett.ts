@@ -10,7 +10,7 @@ import { fraBonden, KOLLEKTIVET, lesBondetema, type Bondetema } from "../../lib/
 import { butikkadresse, maskert, nyNokkel } from "../../lib/folging"
 import { feil, norsk, tekst, type Nokkel } from "../../lib/tekster"
 import { valider } from "../../lib/valider"
-import { droppsti } from "../../lib/varsel"
+import { droppsti, ingenSvarAdresse } from "../../lib/varsel"
 import { DROPP_MODULE } from "../../modules/dropp"
 import type DroppService from "../../modules/dropp/service"
 
@@ -316,8 +316,9 @@ const sendPlanlagteBrettStep = createStep(
       const varer = varerI(dropp)
       const sti = droppsti(dropp.bonde.handle, dropp.handle)
       const linjer = somLinjer(rad.linjer)
-      const { avsendernavn } = fraBonden(rad.sprak, { merke: dropp.bonde.merke, epost: null })
-      const svarTil = bonde?.epost ?? null
+      // I bondens navn, fra adressen som ikke tar imot svar.
+      const { avsendernavn } = fraBonden(rad.sprak, dropp.bonde)
+      const fra = ingenSvarAdresse()
       try {
         if (!blomster.has(dropp.id)) {
           blomster.set(dropp.id, lesBlomster(container, { dropp: dropp.id }))
@@ -336,6 +337,7 @@ const sendPlanlagteBrettStep = createStep(
           })),
           // Sortene på brettet, i brettets rekkefølge.
           blomster: linjer.flatMap((l) => iDroppet.filter((b) => b.vare_id === l.vare_id)),
+          kontakt: bonde?.kontakt ?? null,
           hent: `${butikk}${sti}?brett=${encodeURIComponent(rad.nokkel)}`,
           slett: `${butikk}${sti}/brett/${encodeURIComponent(rad.nokkel)}/slett`,
         })
@@ -343,13 +345,14 @@ const sendPlanlagteBrettStep = createStep(
           to: rad.epost,
           channel: "email",
           template: "planlagt_brett.apnet",
+          ...(fra ? { from: fra } : {}),
           content: { subject: epost.emne, html: epost.html, text: epost.tekst },
-          provider_data: { idempotency_key: rad.id, avsendernavn, ...(svarTil ? { reply_to: svarTil } : {}) },
+          provider_data: { idempotency_key: rad.id, avsendernavn },
           idempotency_key: rad.id,
           resource_type: "planlagt_brett",
           resource_id: rad.id,
           // Lokalt skrives e-posten i loggen, med tekstutgaven (som i src/workflows/folging/send.ts).
-          data: utvikling ? { emne: epost.emne, avsendernavn, svarTil, tekst: epost.tekst } : { planlagt_brett: rad.id },
+          data: utvikling ? { emne: epost.emne, avsendernavn, svar: "ingen svar", tekst: epost.tekst } : { planlagt_brett: rad.id },
         })
         await tjeneste.updatePlanlagtBretts([{ id: rad.id, sendt_at: new Date() }])
         sendt++

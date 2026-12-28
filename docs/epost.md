@@ -332,7 +332,7 @@ Martes spørsmål: skal Pro og Premium kunne utforme e-postene noe selv og følg
 | Merket og logoen i toppen | Ja | Ja | Ja |
 | Skriften i titlene | Serif eller sans, etter skriftvalget på siden | Som Gratis | Som Gratis |
 | Avsender | «{merke} via Blomsterkollektivet» &lt;hei@blomsterkollektivet.no&gt; | Som Gratis | Som Gratis. Senere: fra sitt eget domene |
-| Svar går til | Bonden (e-posten på profilen) | Som Gratis | Som Gratis |
+| Svar går til | Ingen. «Skriv til {merke}» på nettsiden | Som Gratis | Som Gratis |
 | Hilsen | Nei | Én hilsen hver til kvitteringen, «Pakken er sendt» og sluttsalget, og en signatur | Som Pro |
 | Sluttsalg med rabattkode | Ja | Ja | Ja |
 | Egne e-poster til følgerne | Nei | Ja: emne, tittel, tekst, ett bilde, én knapp. Høyst to i måneden | Som Pro |
@@ -384,7 +384,11 @@ Alt som betyr noe, er tekst. Logoen og sortsbildene i sluttsalget kan mangle ute
 ### Avsendernavn og svaradresse
 
 - **Avsender:** «{merke} via Blomsterkollektivet» &lt;hei@blomsterkollektivet.no&gt; i alt kunden får om ett kjøp, én påmelding eller én bonde. Det finnes allerede som `epost.folg.fra` på fire språk. Adressen er alltid vår, for SPF, DKIM og DMARC gjelder vårt domene.
-- **Svar til:** e-posten bonden har på profilen (`bonde.epost`, den som står i selgerblokken). Den står på kvitteringen uansett, fordi selgeren skal kunne nås, så ingenting nytt blir kjent. Har hun ingen, går e-posten fra `EPOST_INGEN_SVAR` med «Skriv til {merke}» som lenke. Kunden ser aldri bondens kontoer, og bonden ser bare kundens adresse hvis kunden selv svarer.
+- **E-post er enveis (Marte 2026-12-29).** Ingen e-post har svaradresse til bonden, uansett nivå. Bunnen sier «Svarer du på denne e-posten, kommer svaret ikke fram.», med lenken «Skriv til {merke}».
+  - **Lenken går til** samtalen på bestillingen når e-posten har en bestilling, til påmeldingen når den har en påmelding, og ellers til kontaktskjemaet på bondens side (`/bonde/<handle>#kontakt`). Har bonden skjult kontaktdelen, står bare setningen.
+  - **Bondens e-post står fortsatt i selgerblokken på kvitteringen,** fordi selgeren skal kunne nås.
+  - **Svar som likevel sendes:** e-postene går fra `EPOST_INGEN_SVAR` når den er satt. Er den ikke satt, går de fra `hei@`, og svar havner hos Marte. Slik er det på tjeneren nå, og slik bør det være så lenge det er få svar, så ingen forsvinner.
+  - **Før 2026-12-29** gikk svar til e-posten på bondens profil.
 - **Samtalene** går fortsatt fra `EPOST_INGEN_SVAR`, med «Svar her».
 - **Til bonden og til Marte:** «Blomsterkollektivet», svar til oss.
 - **Premium, senere:** eget avsenderdomene («Blom i Vase &lt;post@blomivase.no&gt;»). Krever at domenet hennes legges inn hos Resend med DKIM, og at vi følger med på at det virker. Ikke nå.
@@ -392,7 +396,7 @@ Alt som betyr noe, er tekst. Logoen og sortsbildene i sluttsalget kan mangle ute
 ### Hvor i admin
 
 - **«Siden din» (`/admin/siden`), Utseende:** fargene, skriften og logoen hun allerede velger, med én linje under: «E-postene til kundene dine bruker de samme fargene.» Ingen ny innstilling.
-- **Ny side «E-poster» (`/admin/eposter`):** e-postene kundene får fra henne, med forhåndsvisning i hennes farger, avsenderen og svaradressen («Svar går til post@blomivase.no. Endre under Profil.»), og «Send en prøve til meg». På Pro: feltene for hilsenene og signaturen. Uten Pro: feltene låst, med Pro-merket, som på siden. Er en farge rettet for kontrast, står det: «Knappen får mørk tekst, fordi hvit tekst blir for svak på denne fargen.»
+- **Ny side «E-poster» (`/admin/eposter`):** e-postene kundene får fra henne, med forhåndsvisning i hennes farger, avsenderen, og «Send en prøve til meg». På Pro: feltene for hilsenene og signaturen. Uten Pro: feltene låst, med Pro-merket, som på siden. Er en farge rettet for kontrast, står det: «Knappen får mørk tekst, fordi hvit tekst blir for svak på denne fargen.»
 - **Droppet (`/admin/dropp/[id]`), Sluttsalg:** koden, og knappene som sender den.
 - **Egne e-poster til følgerne (Pro):** egen fane på `/admin/eposter`, når de bygges.
 

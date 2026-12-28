@@ -3,7 +3,7 @@ import type { Invitasjonsrad, Vurderingsrad } from "../../modules/vurdering/serv
 import { tekst } from "../tekster"
 import { adminEposter, adminLenke, butikkLenke, locale, sendEpost, sendTilAdminFeed } from "../varsel"
 import { lagLenke, type Sortinfo, type Vurderingsbonde } from "../vurdering"
-import { ADMIN_FORDI, avsnitt, beskjed, bunn, dokument, knapp, ruter, tittel, topp } from "./oppsett"
+import { ADMIN_FORDI, avsnitt, beskjed, bunn, dokument, ikkeSvar, knapp, ruter, tittel, topp } from "./oppsett"
 import { fraBonden, KOLLEKTIVET, lesBondetema } from "./tema"
 
 // E-POSTENE OM VURDERINGER (docs/vurderinger.md, skissene nederst i design/blaatrykk/vurdering.html): spørsmålet etter
@@ -69,8 +69,10 @@ export async function sendInvitasjon(
           avsnitt([t("epost.vurdering.blomstring.dempet")], { dempet: true }),
         ]),
     bunn({
+      // Avmeldingen står i et eget avsnitt med tekst foran lenken, så setningen om svar står mellom dem.
       fordi: [
         [t("epost.vurdering.hvorfor", verdier), ...(pakke ? [] : [t("epost.vurdering.siste")])].join(" "),
+        ikkeSvar(sprak, bonde.merke, lest?.kontakt ?? null),
         [
           `${t("epost.vurdering.avmeld")} `,
           { href: butikkLenke(container, `/vurdering/${lenke}/av`), tekst: t("epost.vurdering.avmeldLenke") },
@@ -83,8 +85,7 @@ export async function sendInvitasjon(
     til: [inv.epost],
     emne,
     ...epost,
-    // Svar går til e-posten på profilen hennes, ikke til kontoene.
-    ...fraBonden(sprak, { merke: bonde.merke, epost: lest?.epost ?? null }),
+    ...fraBonden(sprak, bonde),
   })
 }
 
@@ -152,8 +153,9 @@ export async function sendSvarTilKunden(
           },
       etter: offentlig ? [] : [tekst(sprak, "epost.vurdering.epostsvar.gjennom", { merke: bonde.merke })],
       fordi: [tekst(sprak, "epost.vurdering.fordiSvar", { merke: bonde.merke })],
+      ikkeSvar: ikkeSvar(sprak, bonde.merke, lest?.kontakt ?? null),
     }),
-    ...fraBonden(sprak, { merke: bonde.merke, epost: lest?.epost ?? null }),
+    ...fraBonden(sprak, bonde),
   })
 }
 

@@ -87,7 +87,7 @@ const GRUPPER = [
   ["bonden", "Til bonden", "Det bonden får om bestillinger, påmeldinger, penger og søknader."],
   ["marte", "Til Marte", "Det administratoren får når noe venter eller er meldt inn."],
 ]
-const SVAR = { bonden: "Bonden", oss: "hei@blomsterkollektivet.no", ingen: "Ingen. Svar kommer ikke fram" }
+const SVAR = { oss: "hei@blomsterkollektivet.no", ingen: "Ingen. Svar kommer ikke fram" }
 
 const hent = (sti) => fetch(sti, { cache: "no-store" }).then((svar) => (svar.ok ? svar.json() : null)).catch(() => null)
 const lag = (navn, egenskaper = {}, barn = []) => {

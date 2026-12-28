@@ -320,6 +320,8 @@ Det er tre ting:
 
 **Spørsmål:** vil bøndene ha svarene i sin egen e-post? Spør Fjola.
 
+**Bestemt av Marte 2026-12-29:** «Da holder vi e-post som enveis», og henviser til nettsiden der kunden kan ta kontakt med bonden. Likt for alle nivåer. Bygget samme dag, se [epost.md](epost.md), «Avsendernavn og svaradresse». Egen adresse per bonde og svar inn på plattformen er ikke bygget.
+
 ## Kundens profil: se kjøpene, lagre blomster, logge inn med Google
 
 **Marte, 2026-12-28:** «Når noen handler, så skulle vi gjerne hatt en profil til kunden sånn at de kan se sine ordre, og at de skal kunne "lagre" blomster, følge ting osv. med en egen profil. Bør nok ha login med Google osv.» Og: «Om en kjøper noe på en e-post, så kan kanskje kjøpene dukke opp om en lager en profil med den e-posten?» Skrives ned enn så lenge.

@@ -4,13 +4,13 @@
 export const nb = {
   // E-postoppsettet (src/lib/epost/oppsett.ts) og e-postene som er flyttet over på det (docs/epost.md)
   "epost.bunn.signatur": "Blomsterkollektivet, markedsplassen for blomsterbønder",
+  "epost.bunn.ikkeSvar": "Svarer du på denne e-posten, kommer svaret ikke fram.",
   "epost.bunn.bonde": "Du får denne e-posten fordi du har en bondekonto i Blomsterkollektivet.",
   "epost.pamelding.fordi": "Du får denne e-posten fordi du er påmeldt {tittel} hos {merke}.",
   "epost.pamelding.fordiVar": "Du får denne e-posten fordi du var påmeldt {tittel} hos {merke}.",
   "epost.pamelding.pameldt": "Påmeldt",
   "epost.pamelding.plasser": "{antall, plural, one {# plass} other {# plasser}}, på {navn}",
   "epost.pamelding.kart": "Veibeskrivelse",
-  "epost.pamelding.svar": "Har du spørsmål, kan du svare på denne e-posten. Da kommer svaret til {merke}.",
   "epost.pamelding.skriv": "Har du spørsmål, kan du skrive til {merke} fra påmeldingen din.",
   "epost.pamelding.bonde.meldingFra": "Melding fra {navn}",
   "epost.vurdering.fordiSvar": "Du får denne e-posten fordi du har vurdert et kjøp fra {merke}.",

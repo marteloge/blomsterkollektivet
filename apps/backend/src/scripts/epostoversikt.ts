@@ -33,6 +33,10 @@ export default async function epostoversikt({ container }: ExecArgs) {
     throw new Error("Oversikten kjøres bare mot en kopi (databasenavn med «epost»), uten RESEND_API_KEY og ikke i drift.")
   }
 
+  // Adressen uten svar, som i drift. Lokalt er den ikke satt, og da ville e-postene som ikke tar imot svar, sett ut
+  // som om svar går til oss. Bare i denne prosessen.
+  process.env.EPOST_INGEN_SVAR ||= "Blomsterkollektivet <ikke-svar@blomsterkollektivet.no>"
+
   // Varslene er én tjeneste for hele prosessen, så dette fanger også det abonnenter og arbeidsflyter sender.
   const fanget: Fanget[] = []
   const varsler = container.resolve(Modules.NOTIFICATION) as unknown as {
@@ -46,7 +50,6 @@ export default async function epostoversikt({ container }: ExecArgs) {
         til: inn.to,
         ingenSvar: !!inn.from,
         avsendernavn: ekstra.avsendernavn ?? null,
-        svarTil: ekstra.reply_to ?? null,
         emne: inn.content?.subject ?? "",
         html: inn.content?.html ?? "",
         tekst: inn.content?.text ?? null,
@@ -102,7 +105,7 @@ export default async function epostoversikt({ container }: ExecArgs) {
           emne: e.emne,
           forhandstekst: forhandstekst(e.html),
           avsendernavn: e.avsendernavn ?? "Blomsterkollektivet",
-          svar: e.ingenSvar ? "ingen" : e.svarTil ? "bonden" : "oss",
+          svar: e.ingenSvar ? "ingen" : "oss",
           avmelding: !!e.headers?.["List-Unsubscribe"],
         })
       }

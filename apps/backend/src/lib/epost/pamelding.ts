@@ -1,7 +1,7 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { tekst } from "../tekster"
 import { butikkLenke, locale, sendEpost } from "../varsel"
-import { beskjed, type Beskjed, type Faktum, type Lenke } from "./oppsett"
+import { beskjed, ikkeSvar, type Beskjed, type Faktum, type Lenke } from "./oppsett"
 import { fraBonden, KOLLEKTIVET, lesBondetema } from "./tema"
 
 // E-POSTENE OM PÅMELDING: bekreftelsen og påminnelsen til den som melder seg på (på språket hun meldte seg på
@@ -97,8 +97,8 @@ const pameldingslenke = (container: MedusaContainer, sprak: string, nokkel: stri
   tekst: tekst(sprak, "epost.pamelding.seLenke"),
 })
 
-// Det kunden får om påmeldingen: bondens tema, «{merke} via Blomsterkollektivet», og svar til bondens e-post. Har
-// bonden ingen, er «Skriv til {merke}» lenken til påmeldingen, der samtalen havner sammen med påmeldingen.
+// Det kunden får om påmeldingen: bondens tema og «{merke} via Blomsterkollektivet». Svar kommer ikke fram, og «Skriv
+// til {merke}» er lenken til påmeldingen, der samtalen havner sammen med påmeldingen.
 async function sendTilKunden(
   container: MedusaContainer,
   hendelse: string,
@@ -110,18 +110,21 @@ async function sendTilKunden(
   const { pamelding, hendelse: h, bonde } = data
   const sprak = pamelding.sprak
   const lest = await lesBondetema(container, { handle: bonde.handle })
-  const b = innhold({
-    sporsmal: [tekst(sprak, bonde.epost ? "epost.pamelding.svar" : "epost.pamelding.skriv", { merke: bonde.merke })],
-    skriv: {
-      href: butikkLenke(container, `/pamelding/${pamelding.nokkel}`),
-      tekst: tekst(sprak, "epost.samtale.skrivTil", { merke: bonde.merke }),
-    },
-  })
+  const skriv = {
+    href: butikkLenke(container, `/pamelding/${pamelding.nokkel}`),
+    tekst: tekst(sprak, "epost.samtale.skrivTil", { merke: bonde.merke }),
+  }
+  const b = innhold({ sporsmal: [tekst(sprak, "epost.pamelding.skriv", { merke: bonde.merke })], skriv })
   const fordi = tekst(sprak, tidligere ? "epost.pamelding.fordiVar" : "epost.pamelding.fordi", {
     tittel: h.tittel,
     merke: bonde.merke,
   })
-  const epost = beskjed(lest?.tema ?? KOLLEKTIVET, { ...b, sprak, fordi: [fordi] })
+  const epost = beskjed(lest?.tema ?? KOLLEKTIVET, {
+    ...b,
+    sprak,
+    fordi: [fordi],
+    ikkeSvar: ikkeSvar(sprak, bonde.merke, skriv.href),
+  })
   await sendEpost(container, hendelse, { til: [pamelding.epost], emne: b.emne, ...epost, ...fraBonden(sprak, bonde) })
 }
 
