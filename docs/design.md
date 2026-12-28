@@ -919,6 +919,49 @@ Anbefalingen alene står i `design/runde14/anbefalingen.html`: de fem e-postene 
 
 **Ikke gjort:** ingenting er bygget. Ingen av forslagene er sett i Gmail, Outlook eller Apple Mail. Blomsterflaten er satt sammen for hånd, og må lages av kode for hvert dropp. Tegnerne av A, B og C har skrevet hva de ikke er fornøyd med, i `notat.md` i hver mappe.
 
+## Runde 19: droppsiden og kassen på mobil, og betalingen på stor skjerm
+
+2026-12-29. Marte: «Alt ser veldig knot ut på mobil? Dropp har veldig mye info på toppen. Og betalingssiden har myyyye tekst.» Og rett etter: «Og selvfølgelig betaling på desktop!!» Sidene ble målt på 390 × 844 og 1440 × 900, og en underagent tegnet forslag til de fire flatene. Presentasjonen er `design/runde19/index.html` (`http://localhost:4173/runde19/`), med dagens side ved siden av forslaget og tallene før og etter. Skissene er levende HTML, og skjermbildene av dagens sider ligger i `design/runde19/i-dag/`.
+
+![Forslagene på mobil: droppsiden, trinn 1 med sending, trinn 1 med henting, og betalingen](bilder/runde19-mobil.png)
+
+| Flate | I dag | Forslag |
+|---|---|---|
+| Droppsiden: første «Legg til» | 1041 px, 1,2 skjermer ned | 581 px |
+| Droppsiden: faktablokken | 300 til 500 px | 102 px |
+| Droppsiden: langt navn | 413 px bredt, klippes | to linjer, 309 px |
+| Trinn 1: lengde, ord og felt | 3,7 skjermer, 180 ord, 10 felt | 1,7 skjermer, 66 ord, 8 felt |
+| Betalingen på mobil: lengde | 3,9 skjermer | 1,7 skjermer |
+| Betalingen på mobil: kortfeltet | 1,5 skjermer ned | 519 px |
+| Betalingen på mobil: fra kortfeltet til knappen | 1,2 skjermer | 687 px |
+| Betalingen på mobil: ord i trinnet | 152 | 98 |
+| Betalingen på 1440: knappen | 1275 px, under kanten | 746 til 807 px |
+
+«I dag» er målt i butikken. «Forslag» er målt i skissene i Chrome. Ordene er talt på to måter (dagens tall med alt i kassen, skissenes uten topp og bunn), så de kan ikke sammenlignes på ordet.
+
+**Hva som er gjort i forslaget:**
+
+- **Droppsiden:** tittelen er mindre og brytes i stedet for å klippes. Frist, sending og frakt står på én rad. Merkelappene er ute av toppen. «Ferdige pakker» er ett kort i bredden, så en vare og knappen er på første skjerm.
+- **Trinn 1:** brettet er én linje som kan åpnes. Ingressen og feltet «Land» er borte, «Melding til bonden» ligger bak en lenke, fornavn og etternavn står side om side, og forklaringen over avkrysningen er én setning. Valget «Få det sendt» eller «Hent selv» står øverst.
+- **Betalingen:** kortfeltet står rett under overskriften. «Dette sier du ja til» er ordrelinjene, summen og fire korte punkter. Selgeren er én linje med navn og org.nr. i stedet for et kort. Hver ting sies én gang.
+- **Stor skjerm:** det samme innholdet, med avkrysningen og knappen på samme rad, så knappen er over kanten.
+
+![Betalingen på 1440 i forslaget](bilder/runde19-betaling-stor.png)
+
+Det som må stå før kunden betaler, står fortsatt: hvem selgeren er, summen med frakt, når det sendes, fristen for avbestilling og at det ikke er angrerett, lenkene til vilkårene, og en knapp som sier «Bestill og betal».
+
+**Valgene som venter på Marte** (anbefalt ja på alle):
+
+1. Ferdige pakker først på droppsiden, som ett kort i bredden.
+2. Summen rett over betalingsknappen, og brettet som én linje øverst (variant A). Variant B har brettet åpent øverst, som i dag.
+3. Selgeren som én linje med navn og org.nr., med foretak, sted og e-post bak et trykk.
+4. «Land» ut, og «Melding til bonden» bak en lenke.
+5. Avkrysningen beholdes til en jurist har lest varianten uten.
+
+**Funnet på i skissene:** kunden, adressen, org.nr., de to hentestedene, den tredje sorten i Scoop og «Sendes i april».
+
+**Ikke gjort:** ingenting er bygget. Skissene er ikke sett i Safari på en iPhone, der feltene til nettleseren tar noe av høyden. På 320 px er betalingstrinnet 942 px, altså lengre enn én skjerm. Etikettene inni kortfeltene er ikke prøvd i Stripes ekte felt. Senere, ikke tegnet: Apple Pay og Google Pay kan gi navn og adresse, så kunden kan slippe trinn 1.
+
 ## Må bestemmes
 
 - Font. Marte er ikke fornøyd med Allo, se runde 6. Fargene fra runde 5 står

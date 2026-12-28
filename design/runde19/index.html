@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runde 19: dropp og kasse på mobil</title>
+<link rel="preload" href="fonter/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonter/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="presentasjon.css">
+</head>
+<body>
+<main class="side">
+
+<header class="overst">
+  <h1>Runde 19: droppsiden og kassen på mobil, og betalingen på stor skjerm</h1>
+  <p class="ingress">På mobil viser droppsiden ingen vare på første skjerm. Første «Legg til» ligger 1041 px ned, etter 59 ord og en faktablokk på 300 til 500 px. Betalingen er 3,9 skjermer lang, og kortfeltet ligger 1,5 skjermer ned. Det samme sies mange ganger: hvem selgeren er fem ganger, når det sendes fire ganger. På stor skjerm ligger knappen på 1275 px, under kanten av en skjerm som er 900 høy.</p>
+  <p class="slik">«I dag» er målt i butikken 29. desember. «Forslag» er målt i skissene i Chrome, på 390 × 844 og 1440 × 900. Én skjerm er 844 px på mobil. Skissene er levende: du kan trykke, velge og rulle i dem.</p>
+  <ul class="meny">
+    <li><a href="#dropp">Droppsiden på mobil</a></li>
+    <li><a href="#trinn1">Kassen, trinn 1</a></li>
+    <li><a href="#trinn2">Betalingen på mobil</a></li>
+    <li><a href="#stor">Betalingen på stor skjerm</a></li>
+    <li><a href="#valg">Valgene dine</a></li>
+  </ul>
+</header>
+
+<!-- DROPPSIDEN -->
+<section class="flate" id="dropp">
+  <h2>Droppsiden på mobil</h2>
+  <p class="under">Toppen er kortet ned til navnet, bonden, én setning og tre fakta på én rad. Pakken står som ett kort i bredden, så den første varen og knappen er på første skjerm.</p>
+  <div class="rad">
+    <figure>
+      <figcaption>I dag <span>(rull)</span></figcaption>
+      <div class="telefon rull"><img src="i-dag/dropp-mobil-1.png" alt="Droppsiden i dag, første skjerm"><img src="i-dag/dropp-mobil-2.png" alt="Droppsiden i dag, andre skjerm"></div>
+    </figure>
+    <figure>
+      <figcaption>Forslag</figcaption>
+      <div class="telefon"><iframe src="dropp-mobil.html" title="Forslag: droppsiden på mobil" loading="lazy"></iframe></div>
+      <a class="apne" href="dropp-mobil.html">Åpne skissen</a>
+    </figure>
+    <div class="tall">
+      <table>
+        <thead><tr><th></th><th>I dag</th><th>Forslag</th></tr></thead>
+        <tbody>
+          <tr><th>Første «Legg til»</th><td>1041 px, 1,2 skjermer</td><td class="ny">581 px, 0,7 skjerm</td></tr>
+          <tr><th>Ord før første vare</th><td>59</td><td class="ny">40</td></tr>
+          <tr><th>Faktablokken</th><td>300 til 500 px</td><td class="ny">102 px</td></tr>
+          <tr><th>Langt navn på 390 px</th><td>413 px bredt, klippes</td><td class="ny">To linjer, 309 px</td></tr>
+          <tr><th>Langt navn på 320 px</th><td>Ikke målt</td><td class="ny">To linjer, 257 px</td></tr>
+          <tr><th>Ruller sidelengs på 390 og 320 px</th><td>Tittelen klippes</td><td class="ny">Nei</td></tr>
+        </tbody>
+      </table>
+      <div class="endringer">
+        <h3>Fjernet fra toppen</h3>
+        <ul>
+          <li>Merkelappene. De står under «Om droppet» nederst.</li>
+          <li>Forklaringen under hvert faktafelt. Gratis avbestilling står som én linje.</li>
+          <li>Ingressen under «Ferdige pakker».</li>
+        </ul>
+        <h3>Kortet ned</h3>
+        <ul>
+          <li>Tittelen er 55 px i stedet for 78 px, og brytes når navnet er langt.</li>
+          <li>Bonden står på én linje, med et lite bilde.</li>
+          <li>Fristen, sendingen og frakten står på én rad.</li>
+          <li>Pakken er ett kort i bredden, ikke et stort kort.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="rad">
+    <figure>
+      <figcaption>Langt navn i dag</figcaption>
+      <div class="telefon lav rull"><img src="i-dag/dropp-langt-navn-mobil.png" alt="Prøvedropp i dag, navnet klippes"></div>
+    </figure>
+    <figure>
+      <figcaption>Forslag med «Prøvedropp fra hagen»</figcaption>
+      <div class="telefon lav"><iframe src="dropp-mobil.html?navn=lang" title="Forslag: langt navn" loading="lazy"></iframe></div>
+      <a class="apne" href="dropp-mobil.html?navn=lang">Åpne skissen</a>
+    </figure>
+    <figure>
+      <figcaption>Samme på 320 px</figcaption>
+      <img src="forslag-dropp-langt-navn-320.png" alt="Langt navn på 320 px" width="320" style="border-radius: 24px">
+    </figure>
+  </div>
+</section>
+
+<!-- TRINN 1 -->
+<section class="flate" id="trinn1">
+  <h2>Kassen, trinn 1 på mobil</h2>
+  <p class="under">Valget mellom sending og henting står først. Velger kunden «Hent selv», forsvinner adressefeltene, og hentestedet og regelen for henting kommer fram. Trykk på valget i skissen.</p>
+  <div class="rad">
+    <figure>
+      <figcaption>I dag <span>(rull)</span></figcaption>
+      <div class="telefon rull"><img src="i-dag/kasse-trinn1-mobil-1.png" alt=""><img src="i-dag/kasse-trinn1-mobil-2.png" alt=""><img src="i-dag/kasse-trinn1-mobil-3.png" alt=""><img src="i-dag/kasse-trinn1-mobil-4.png" alt=""></div>
+    </figure>
+    <figure>
+      <figcaption>Forslag, få det sendt</figcaption>
+      <div class="telefon"><iframe src="kasse-trinn1-mobil.html" title="Forslag: trinn 1, sending" loading="lazy"></iframe></div>
+      <a class="apne" href="kasse-trinn1-mobil.html">Åpne skissen</a>
+    </figure>
+    <figure>
+      <figcaption>Forslag, hent selv</figcaption>
+      <div class="telefon"><iframe src="kasse-trinn1-mobil.html?levering=hent" title="Forslag: trinn 1, henting" loading="lazy"></iframe></div>
+      <a class="apne" href="kasse-trinn1-mobil.html?levering=hent">Åpne skissen</a>
+    </figure>
+  </div>
+  <div class="rad">
+    <div class="tall">
+      <table>
+        <thead><tr><th></th><th>I dag</th><th>Forslag, sendt</th><th>Hent selv</th></tr></thead>
+        <tbody>
+          <tr><th>Sidens lengde</th><td>3,7 skjermer</td><td class="ny">1,7 skjermer</td><td class="ny">1,8 skjermer</td></tr>
+          <tr><th>«Gå videre»</th><td>Ikke målt</td><td class="ny">1109 px, 1,3 skjermer</td><td class="ny">1242 px, 1,5 skjermer</td></tr>
+          <tr><th>Ord</th><td>180</td><td class="ny">66</td><td class="ny">101</td></tr>
+          <tr><th>Felt</th><td>10</td><td class="ny">8</td><td class="ny">5</td></tr>
+        </tbody>
+      </table>
+      <p class="merk">Ordene er telt i selve kassen, uten toppen og bunnen av siden. Feltene er det kunden kan skrive i eller krysse av, uten valget mellom sending og henting.</p>
+    </div>
+    <div class="tall endringer">
+      <h3>Fjernet</h3>
+      <ul>
+        <li>Ingressen øverst. Selgeren, sendingen og avbestillingen står i betalingen.</li>
+        <li>«Land». Det står alltid Norge.</li>
+        <li>Hjelpeteksten under telefon. «Valgfritt» står i etiketten.</li>
+        <li>Selgerkortet nederst. Selgeren står i betalingen.</li>
+        <li>Teksten i den tomme boksen for trinn 2.</li>
+      </ul>
+      <h3>Flyttet og kortet ned</h3>
+      <ul>
+        <li>«Brettet ditt» er én linje med blomsten, antall og bonden. Et trykk på «Vis» viser linjene.</li>
+        <li>«Melding til bonden» ligger bak en lenke.</li>
+        <li>E-posten om droppet er én linje ved avkrysningen.</li>
+        <li>Fornavn og etternavn står ved siden av hverandre.</li>
+      </ul>
+      <h3>Nytt</h3>
+      <ul>
+        <li>«Få det sendt, 79 kr» eller «Hent selv, 0 kr». Ved henting: hentestedet og regelen for henting.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TRINN 2 MOBIL -->
+<section class="flate" id="trinn2">
+  <h2>Betalingen på mobil</h2>
+  <p class="under">Hver ting står én gang, rett over knappen: hva du kjøper og summen, hvem du kjøper av, når det sendes, avbestillingen og vilkårene. Hovedforslaget A har summen i betalingstrinnet. Variant B har brettet åpent øverst, som i dag.</p>
+  <div class="rad">
+    <figure>
+      <figcaption>I dag <span>(rull)</span></figcaption>
+      <div class="telefon rull"><img src="i-dag/kasse-trinn2-mobil-1.png" alt=""><img src="i-dag/kasse-trinn2-mobil-2.png" alt=""><img src="i-dag/kasse-trinn2-mobil-3.png" alt=""><img src="i-dag/kasse-trinn2-mobil-4.png" alt=""></div>
+    </figure>
+    <figure>
+      <figcaption>Forslag A, anbefalt <span>(fra toppen av betalingen)</span></figcaption>
+      <div class="telefon"><iframe src="kasse-trinn2-mobil.html#betaling" title="Forslag A: betalingen på mobil" loading="lazy"></iframe></div>
+      <a class="apne" href="kasse-trinn2-mobil.html">Åpne skissen</a>
+    </figure>
+    <figure>
+      <figcaption>Variant B <span>(brettet øverst)</span></figcaption>
+      <div class="telefon"><iframe src="kasse-trinn2-mobil.html?variant=b" title="Variant B: betalingen på mobil" loading="lazy"></iframe></div>
+      <a class="apne" href="kasse-trinn2-mobil.html?variant=b">Åpne skissen</a>
+    </figure>
+  </div>
+  <div class="rad">
+    <div class="tall">
+      <table>
+        <thead><tr><th></th><th>I dag</th><th>A</th><th>B</th></tr></thead>
+        <tbody>
+          <tr><th>Sidens lengde</th><td>3,9 skjermer</td><td class="ny">1,7 skjermer</td><td class="ny">1,9 skjermer</td></tr>
+          <tr><th>Kortfeltet</th><td>1,5 skjermer ned</td><td class="ny">519 px, 0,6 skjerm</td><td class="ny">736 px, 0,9 skjerm</td></tr>
+          <tr><th>Fra kortfeltet til knappen</th><td>1,2 skjermer</td><td class="ny">687 px, 0,8 skjerm</td><td class="ny">591 px, 0,7 skjerm</td></tr>
+          <tr><th>Fra toppen av betalingen til knappen</th><td>Ikke målt</td><td class="ny">818 px</td><td class="ny">722 px</td></tr>
+          <tr><th>Knappen</th><td>Ikke målt</td><td class="ny">1205 px, 1,4 skjermer</td><td class="ny">1327 px, 1,6 skjermer</td></tr>
+          <tr><th>Ord i betalingstrinnet</th><td>152</td><td class="ny">98</td><td class="ny">83</td></tr>
+          <tr><th>Ord på siden</th><td>259</td><td class="ny">123</td><td class="ny">121</td></tr>
+          <tr><th>Hvem selgeren er</th><td>5 ganger</td><td class="ny">2</td><td class="ny">2</td></tr>
+          <tr><th>Når det sendes</th><td>4 ganger</td><td class="ny">1</td><td class="ny">1</td></tr>
+          <tr><th>Avbestillingen</th><td>3 ganger</td><td class="ny">1</td><td class="ny">1</td></tr>
+          <tr><th>Frakten</th><td>3 ganger</td><td class="ny">2</td><td class="ny">1</td></tr>
+        </tbody>
+      </table>
+      <p class="merk">Ord på siden er telt uten toppen og bunnen av siden. På 320 px er det 942 px fra toppen av betalingen til knappen i A. På iPhone tar Safari en del av høyden, så det kunden ser av gangen, er mindre enn 844 px.</p>
+    </div>
+    <div class="tall endringer">
+      <h3>Fjernet</h3>
+      <ul>
+        <li>Ingressen, og «Med posten fra Testgården» i trinn 1.</li>
+        <li>«Du betaler Testgården …» og «Kortet trekkes nå …».</li>
+        <li>Linjen under knappen om avbestilling.</li>
+        <li>Selgerkortet nederst.</li>
+        <li>Testbestillingen som eget punkt. Den står i testbåndet.</li>
+      </ul>
+      <h3>Flyttet og kortet ned</h3>
+      <ul>
+        <li>Summen og linjene står øverst i «Dette sier du ja til».</li>
+        <li>Selgeren er ett punkt med navn og org.nr. Et trykk på navnet viser foretak, sted og e-post.</li>
+        <li>«Sendes til» er to linjer.</li>
+        <li>Testbåndet er to linjer.</li>
+        <li>Etikettene står inni kortfeltene. Stripe kan vise dem slik.</li>
+      </ul>
+      <h3>Endret</h3>
+      <ul>
+        <li>Valgt fane i Stripes felt får svart kant. I dag er den fylt med burgunder og ligner betalknappen, se Martes skjermbilde.</li>
+      </ul>
+    </div>
+    <figure>
+      <figcaption>Martes iPhone i dag</figcaption>
+      <img src="i-dag/marte-iphone-betaling.png" alt="Betalingen på Martes iPhone" width="300" style="border-radius: 24px">
+    </figure>
+    <figure>
+      <figcaption>Forslag med Apple Pay valgt</figcaption>
+      <div class="telefon lav"><iframe src="kasse-trinn2-mobil.html?fane=apple#betaling" title="Forslag med Apple Pay" loading="lazy"></iframe></div>
+      <a class="apne" href="kasse-trinn2-mobil.html?fane=apple">Åpne skissen</a>
+    </figure>
+  </div>
+</section>
+
+<!-- TRINN 2 STOR -->
+<section class="flate" id="stor">
+  <h2>Betalingen på stor skjerm</h2>
+  <p class="under">Samme tekst som på mobil. Summen står i brettet til høyre, og selgerkortet under det er borte. Knappen står ved avkrysningen, over kanten.</p>
+  <div class="rad">
+    <figure class="stor">
+      <figcaption>I dag <span>(1440 × 900, rull)</span></figcaption>
+      <div class="storramme rull"><img src="i-dag/kasse-trinn2-1440-1.png" alt=""><img src="i-dag/kasse-trinn2-1440-2.png" alt=""></div>
+    </figure>
+    <figure class="stor">
+      <figcaption>Forslag <span>(1440 × 900)</span></figcaption>
+      <div class="storramme"><iframe src="kasse-trinn2-stor.html" title="Forslag: betalingen på stor skjerm" loading="lazy"></iframe></div>
+      <a class="apne" href="kasse-trinn2-stor.html">Åpne skissen</a>
+    </figure>
+  </div>
+  <div class="rad">
+    <div class="tall">
+      <table>
+        <thead><tr><th></th><th>I dag</th><th>Forslag</th></tr></thead>
+        <tbody>
+          <tr><th>Knappen</th><td>1275 px, under kanten</td><td class="ny">746 til 807 px, over kanten</td></tr>
+          <tr><th>Sidens lengde</th><td>2 skjermer</td><td class="ny">1,2 skjermer</td></tr>
+          <tr><th>Ord i betalingstrinnet</th><td>152</td><td class="ny">86</td></tr>
+        </tbody>
+      </table>
+      <div class="endringer">
+        <h3>Fjernet og kortet ned</h3>
+        <ul>
+          <li>Selgerkortet i høyre kolonne, ingressen, «Du betaler …» og «Kortet trekkes nå …».</li>
+          <li>Frakten står bare i brettet til høyre.</li>
+          <li>«Sendes til», testbåndet og kortfeltene står på én linje hver.</li>
+          <li>Avkrysningen og knappen står på samme rad.</li>
+        </ul>
+        <p class="merk">Skissen viser Google Pay, slik Stripe viser det i Chrome. I Safari står Apple Pay der.</p>
+      </div>
+    </div>
+    <figure class="stor">
+      <figcaption>Variant uten avkrysning <span>(må leses av jurist)</span></figcaption>
+      <div class="storramme"><iframe src="kasse-trinn2-stor.html?avkrysning=nei" title="Variant uten avkrysning" loading="lazy"></iframe></div>
+      <a class="apne" href="kasse-trinn2-stor.html?avkrysning=nei">Åpne skissen</a>
+    </figure>
+  </div>
+</section>
+
+<!-- VALGENE -->
+<section class="flate" id="valg">
+  <h2>Valgene dine</h2>
+  <ol class="valg">
+    <li><b>Ferdige pakker først på droppsiden, som ett kort i bredden?</b><p><strong>Anbefalt: ja.</strong> Da er pakken og knappen på første skjerm. Sier du nei, står sortene først.</p></li>
+    <li><b>Summen over knappen i betalingen, og brettet som én linje øverst (A)?</b><p><strong>Anbefalt: ja.</strong> Kunden ser summen der hun trykker. Nei betyr variant B: brettet åpent øverst, og knappen 122 px lenger ned.</p></li>
+    <li><b>Selgeren som én linje med navn og org.nr., og resten bak et trykk?</b><p><strong>Anbefalt: ja.</strong> Det erstatter selgerkortet, som i dag står både i høyre kolonne og nederst på mobil.</p></li>
+    <li><b>Ta bort «Land», og legge «Melding til bonden» bak en lenke?</b><p><strong>Anbefalt: ja.</strong> Butikken sender bare i Norge, og meldingen er valgfri.</p></li>
+    <li><b>Beholde avkrysningen «Jeg har lest punktene over og godtar dem»?</b><p><strong>Anbefalt: ja</strong>, til en jurist har lest varianten uten.</p></li>
+  </ol>
+  <div class="slutt">
+    <p><b>Senere:</b> Apple Pay og Google Pay kan gi oss navn og adresse, så kunden kan hoppe over trinn 1.</p>
+    <p><b>Funnet på i skissene:</b> kunden og adressen, org.nr., foretaket, de to hentestedene og Red Velvet som tredje sort i Scoop. Ekte: Scoop, Blomster i Byen, Banana og Focal Scoop White, og prisene fra skjermbildene i dag.</p>
+  </div>
+</section>
+
+</main>
+<script>
+  // De store skissene skaleres ned til bredden av ruten.
+  const skaler = () => document.querySelectorAll(".storramme").forEach((r) => r.style.setProperty("--skala", r.clientWidth / 1440))
+  skaler()
+  addEventListener("resize", skaler)
+</script>
+</body>
+</html>

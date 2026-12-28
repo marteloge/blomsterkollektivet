@@ -1,0 +1,277 @@
+/* Runde 19: skissene av droppsiden og kassen. Bygget på de ekte stilene (apps/storefront/src/styles/blaatrykk.css og
+   kasse.css), med de samme fargene, fontene og formene. Ingen nye farger: burgunder bare på overskrifter og knapper,
+   svart tekst, hvite kort på lys fersken. Skriftene ligger i fonter/, så skissene virker uten nett. */
+@font-face { font-family: "Gloock"; src: url("fonter/gloock.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonter/manrope.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+
+:root {
+  --bunn: #FFEDE0;
+  --blekk: #000000;
+  --kort: #FFFFFF;
+  --tittelfarge: #5E1A2B;
+  --knapp: var(--tittelfarge);
+  --skygge: color-mix(in srgb, var(--bunn) 35%, #8A5A3C);
+  --dus: color-mix(in srgb, var(--blekk) 68%, var(--bunn));
+  --linje: color-mix(in srgb, var(--blekk) 15%, var(--bunn));
+  --flate: color-mix(in srgb, var(--bunn) 88%, var(--tittelfarge));
+  --kant: color-mix(in srgb, var(--blekk) 22%, var(--kort));
+  --serif: "Gloock", Georgia, serif;
+  --sans: "Manrope", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bunn); color: var(--blekk); font: 400 18px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3 { font: 400 1em/1.04 var(--serif); letter-spacing: -.005em; color: var(--tittelfarge); }
+ul, ol { list-style: none; }
+button, input, textarea { font: inherit; color: inherit; }
+summary { list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+:focus-visible { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.bredde { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+.lenke { border-bottom: 1px solid currentColor; padding-bottom: 1px; font-weight: 600; }
+.knapp { display: inline-block; padding: 15px 28px; border: 1.5px solid var(--knapp); border-radius: 999px; background: var(--knapp); color: var(--bunn); font-weight: 600; font-size: 16px; text-align: center; cursor: pointer; }
+.knapp:hover { background: none; color: var(--knapp); }
+
+/* TOPPEN: logoen og menyen, som i butikken. */
+.hode { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 40px 0; }
+.logo { font: 400 25px/1 var(--serif); color: var(--tittelfarge); white-space: nowrap; }
+.hode nav { display: flex; gap: 32px; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.menyknapp { display: none; }
+.tilbake { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; }
+.tilbake svg { width: 26px; height: 14px; overflow: visible; }
+
+/* BUNNEN, kort. */
+.bunn { margin-top: 70px; padding: 40px 20px 50px; text-align: center; font-size: 15px; color: var(--dus); }
+.bunn .logo { display: block; margin-bottom: 10px; font-size: 24px; }
+.bunn ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+
+/* DROPPSIDEN ------------------------------------------------------------------------------------------------------ */
+.droppside .hode { position: absolute; top: 0; left: 0; right: 0; }
+.topp { position: relative; padding: 96px 0 30px; }
+.toppbilde { position: absolute; inset: 0; overflow: hidden; }
+.toppbilde img { width: 100%; height: 100%; object-fit: cover; }
+.toppbilde::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--bunn) 58%, transparent); }
+.topptekst { position: relative; }
+/* Navnet kan være langt. Det brytes og deles heller enn å gå ut av skjermen. */
+.topp h1 { margin-top: 16px; font-size: clamp(64px, 9vw, 120px); line-height: 1; overflow-wrap: break-word; hyphens: auto; text-wrap: balance; }
+.bondelinje { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 15px; line-height: 1.3; color: var(--dus); }
+.bondelinje .portrett { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; background: var(--kort); font: 400 18px/1 var(--serif); color: var(--blekk); }
+.bondelinje .portrett img { width: 100%; height: 100%; object-fit: cover; scale: 2.2; transform-origin: 40% 30%; }
+.bondelinje b { color: var(--blekk); font-weight: 700; }
+.topp .ingress { max-width: 560px; margin-top: 10px; font-size: 17px; line-height: 1.45; }
+.bildemerke { position: absolute; right: 14px; bottom: 6px; font-size: 11.5px; color: var(--dus); }
+/* Fakta: tre verdier på én rad. Forklaringene står i «Om droppet» nederst og i kassen. */
+.fakta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-top: 14px; padding-bottom: 12px; }
+.fakta dt { font-size: 13px; line-height: 1.3; color: var(--dus); }
+.fakta dd { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.faktaunder { padding-bottom: 14px; border-bottom: 1px solid var(--linje); font-size: 14px; color: var(--dus); }
+.hylle { margin-top: 26px; }
+.hylle h2 { font-size: 30px; }
+.hylle .under { margin-top: 4px; font-size: 14.5px; line-height: 1.45; color: var(--dus); }
+.kortskygge { box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 18px 36px -22px color-mix(in srgb, var(--skygge) 34%, transparent); }
+/* Pakken som én rad: hodene, navnet og knappen. */
+.pakke { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 14px; align-items: center; margin-top: 12px; padding: 12px 14px 14px; border-radius: 20px; background: var(--kort); }
+.vifte { display: flex; }
+.vifte img { width: 40px; height: 40px; margin-right: -14px; object-fit: contain; scale: 1.15; }
+.serie { font-size: 13px; line-height: 1.3; color: var(--dus); }
+.droppside h3 { color: var(--blekk); }
+.pakke h3 { font-size: 23px; }
+.pakke .velg { grid-column: 1 / -1; }
+.sortliste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.sort { display: flex; flex-direction: column; min-width: 0; padding: 12px 12px 14px; border-radius: 20px; background: var(--kort); }
+.sort .bilde { aspect-ratio: 1; margin-bottom: 8px; }
+.sort .bilde img { width: 100%; height: 100%; object-fit: contain; }
+.sort h3 { font-size: 21px; overflow-wrap: break-word; }
+.sort .om { margin-top: 2px; font-size: 14px; line-height: 1.4; }
+.velg { margin-top: auto; padding-top: 10px; }
+/* Knappen kan brytes på to linjer, så kortet ikke blir bredere enn skjermen på 320 px. */
+.leggtil { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; width: 100%; padding: 10px 14px; border: 1.5px solid var(--knapp); border-radius: 999px; background: var(--kort); color: var(--knapp); font-size: 14.5px; font-weight: 700; line-height: 1.35; cursor: pointer; }
+.leggtil span { font-weight: 600; }
+.leggtil:hover { background: var(--knapp); color: var(--kort); }
+.leggtil.lagt { background: var(--knapp); color: var(--kort); }
+.omdroppet { margin-top: 50px; }
+.omdroppet h2 { font-size: 30px; }
+.tagger { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tagger li { padding: 5px 12px; border: 1px solid var(--linje); border-radius: 999px; font-size: 14px; font-weight: 600; }
+.omdroppet dl { display: grid; gap: 14px; margin-top: 18px; font-size: 15.5px; }
+.omdroppet dt { font-weight: 700; }
+.omdroppet dd { color: var(--dus); }
+/* Linjen nederst som åpner brettet. Den kommer når noe er lagt til. */
+.bunnlinje { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border: 0; background: var(--kort); box-shadow: 0 -10px 30px -14px color-mix(in srgb, var(--skygge) 50%, transparent); font-size: 15px; text-align: left; }
+.bunnlinje[hidden] { display: none; }
+.bunnlinje .se { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+/* KASSEN ---------------------------------------------------------------------------------------------------------- */
+.kasse { padding-top: 26px; padding-bottom: 20px; }
+.kasse h1 { margin-top: 12px; font-size: 44px; }
+.kassekolonne > * { min-width: 0; }
+/* Brettet som én linje: hodene, antall og sum. Et trykk viser linjene. */
+.brettlinje { margin-top: 16px; border-radius: 22px; background: var(--kort); }
+.brettlinje summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 18px; }
+.hoder { display: flex; padding-left: 2px; }
+.hoder img { width: 34px; height: 34px; margin-right: -10px; object-fit: contain; scale: 1.15; }
+.hoder img:last-child { margin-right: 0; }
+.brettlinje summary b { display: block; font-size: 15.5px; line-height: 1.3; }
+.brettlinje summary small { display: block; font-size: 13.5px; line-height: 1.3; color: var(--dus); }
+.brettlinje .vis { font-size: 14px; font-weight: 600; border-bottom: 1px solid currentColor; }
+.brettlinje .vis::after { content: "Vis"; }
+.brettlinje[open] .vis::after { content: "Skjul"; }
+.brettlinje .linjer { padding: 0 18px 14px; }
+.linjer li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--linje); font-size: 15px; line-height: 1.35; }
+.linjer li span:last-child { white-space: nowrap; }
+.linjer .sum { font-size: 17px; font-weight: 700; }
+.linjer .endre { justify-content: center; border: 0; padding-top: 10px; }
+/* Trinnene er hvite kort, som i dag. */
+.trinn { margin-top: 14px; padding: 22px 20px 24px; border-radius: 24px; background: var(--kort); }
+.trinnhode { display: flex; align-items: baseline; gap: 12px; }
+.trinnhode h2 { flex: 1; font-size: 24px; }
+.trinnhode .lenke { font-size: 14.5px; }
+.nr { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--bunn); font-size: 13.5px; font-weight: 800; translate: 0 -3px; }
+.trinn.ferdig .nr { background: var(--tittelfarge); color: var(--kort); }
+.trinn.ferdig { padding: 16px 20px 18px; }
+.trinn.ferdig h2 { font-size: 21px; }
+.utfylt { margin-top: 6px; font-size: 15px; line-height: 1.45; }
+.utfylt span { color: var(--dus); }
+.trinn.senere { padding: 16px 20px; }
+.trinn.senere h2 { font-size: 21px; color: var(--dus); }
+/* Valget mellom sending og henting, og hentestedene. Samme kort som kasse.css bruker i dag. */
+.valggruppe { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; border: 0; min-width: 0; }
+.valggruppe legend { margin-bottom: 8px; padding: 0; font-size: 14.5px; font-weight: 600; }
+.valg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--kant); border-radius: 20px; background: var(--kort); font-size: 15px; line-height: 1.4; cursor: pointer; }
+.valg:has(input:checked) { border-color: var(--blekk); box-shadow: inset 0 0 0 1px var(--blekk); }
+.valg input { width: 20px; height: 20px; margin: 0; accent-color: var(--blekk); cursor: pointer; }
+.valg b { display: block; font-weight: 700; }
+.valg small { display: block; font-size: 13.5px; color: var(--dus); }
+.valg .belop { font-weight: 600; white-space: nowrap; }
+.henteregel { padding: 12px 16px; border-radius: 16px; background: var(--bunn); font-size: 14.5px; line-height: 1.5; }
+/* Feltene: runde og hvite, med tynn kant. Fornavn og etternavn står ved siden av hverandre. */
+.felter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; margin-top: 18px; }
+.felt { display: grid; gap: 5px; min-width: 0; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.felt.hel { grid-column: 1 / -1; }
+.felt input, .felt textarea { width: 100%; min-width: 0; padding: 12px 18px; border: 1px solid var(--kant); border-radius: 999px; background: var(--kort); font: 400 16px/1.4 var(--sans); color: var(--blekk); }
+.felt textarea { border-radius: 20px; resize: vertical; }
+.felt .valgfritt { font-weight: 400; color: var(--dus); }
+.postrad { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; grid-column: 1 / -1; }
+.ekstra { grid-column: 1 / -1; font-size: 15px; }
+.ekstra summary { display: inline-block; font-weight: 600; border-bottom: 1px solid currentColor; }
+.ekstra[open] summary { margin-bottom: 8px; }
+.godta { display: flex; align-items: flex-start; gap: 12px; font-size: 15.5px; line-height: 1.45; cursor: pointer; }
+.godta input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--tittelfarge); cursor: pointer; }
+.felter .godta { grid-column: 1 / -1; font-size: 15px; }
+.felter .knapp { grid-column: 1 / -1; margin-top: 4px; }
+/* Henting: adressen trengs ikke. */
+.kasse:has(#hent:checked) .adresse { display: none; }
+.kasse:not(:has(#hent:checked)) .henting { display: none; }
+
+/* BETALINGEN */
+.testband { margin-top: 12px; padding: 7px 14px; border: 1.5px dashed var(--dus); border-radius: 16px; font-size: 14px; line-height: 1.45; }
+.testband span { color: var(--dus); }
+/* Stripes felt (Payment Element). Valgt fane får svart kant, ikke burgunder flate, så den ikke ligner betalknappen. */
+.stripe { margin-top: 14px; }
+.faner { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 10px; }
+.fane { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 7px 14px 6px; border: 1px solid var(--kant); border-radius: 14px; background: var(--kort); font-size: 14.5px; font-weight: 600; text-align: left; cursor: pointer; }
+.fane svg { width: 26px; height: 18px; }
+.fane[aria-selected="true"] { border-color: var(--blekk); box-shadow: inset 0 0 0 1px var(--blekk); }
+.kortfelter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 10px; margin-top: 12px; }
+.kortfelter .felt:first-child { grid-column: 1 / -1; }
+.kortfelter .felt input { padding: 11px 16px; }
+/* Etikettene står inni feltene (Stripe: labels: "floating"). Det sparer en linje per rad. */
+.flyt { position: relative; display: block; }
+.flyt span { position: absolute; left: 17px; top: 6px; font-size: 12px; font-weight: 600; color: var(--dus); pointer-events: none; }
+.kortfelter .flyt input { padding: 23px 16px 7px; }
+.lommebok { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--kant); border-radius: 18px; font-size: 14.5px; line-height: 1.45; color: var(--dus); }
+.stripe[data-fane="kort"] .lommebok, .stripe[data-fane="lommebok"] .kortfelter { display: none; }
+.kortkilde { margin-top: 8px; font-size: 13px; color: var(--dus); }
+.kortkilde svg { width: 12px; height: 12px; margin-right: 4px; vertical-align: -1px; }
+/* Det kunden sier ja til: summen, så fire korte punkter. Rett over avkrysningen og knappen. */
+.vilkar { margin-top: 16px; padding: 14px 18px 16px; border-radius: 18px; background: var(--bunn); font-size: 14.5px; line-height: 1.45; }
+.vilkar h3 { margin-bottom: 4px; font: 700 15px/1.4 var(--sans); color: var(--blekk); }
+.vilkar .linjer { margin-bottom: 10px; }
+.vilkar .linjer li { padding: 5px 0; font-size: 14.5px; }
+.vilkar .linjer li:first-child { border-top: 0; }
+.vilkar .linjer .sum { font-size: 15.5px; }
+.punkter li { position: relative; padding-left: 16px; }
+.punkter li + li { margin-top: 5px; }
+.punkter li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--blekk); }
+.punkter a { border-bottom: 1px solid currentColor; font-weight: 600; }
+/* Selgeren er én linje. Et trykk på navnet viser foretaket, stedet og e-posten. */
+.selger summary u { text-decoration: none; border-bottom: 1px solid currentColor; font-weight: 600; }
+.selger dl { margin: 8px 0 2px; padding: 8px 12px; border-radius: 12px; background: var(--kort); font-size: 13.5px; }
+.selger dl div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.selger dl div + div { border-top: 1px solid var(--linje); }
+.selger dt { color: var(--dus); }
+.selger dd { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.selger p { margin-top: 6px; font-size: 13.5px; color: var(--dus); }
+.betaling .godta { margin-top: 14px; font-size: 15px; }
+.betal { margin-top: 14px; }
+.betal .knapp { width: 100%; padding: 16px 20px; font-size: 17px; }
+/* Variant B: summen står i brettet øverst, ikke over knappen. */
+.brettkort { margin-top: 16px; padding: 18px 20px 14px; border-radius: 24px; background: var(--kort); }
+.brettkort h2 { font-size: 24px; }
+.brettkort .fra { font-size: 14px; color: var(--dus); }
+.brettkort .hoder { margin: 10px 0 8px; }
+[data-variant="b"] .brettlinje, [data-variant="b"] .vilkar .linjer { display: none; }
+html:not([data-variant="b"]) .brettkort { display: none; }
+[data-avkrysning="nei"] .godta { display: none; }
+.jurist { display: none; margin-top: 10px; font-size: 13.5px; color: var(--dus); }
+[data-avkrysning="nei"] .jurist { display: block; }
+
+@media (max-width: 900px) {
+  body { font-size: 17px; }
+  .bredde { padding: 0 20px; }
+  .hode { padding: 18px 20px 0; gap: 12px; }
+  /* Logoen og «Meny» på én linje ned til 320 px, som i butikken. */
+  .logo { font-size: min(25px, (100vw - 150px) / 9); }
+  .hode nav { display: none; }
+  .menyknapp { display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px 9px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 15px; font-weight: 700; }
+  .menystrek, .menystrek::before { display: block; width: 14px; height: 1.5px; background: currentColor; }
+  .menystrek { position: relative; margin-top: -4px; }
+  .menystrek::before { content: ""; position: absolute; top: 5px; }
+  .topp { padding: 76px 0 24px; }
+  .topp h1 { margin-top: 12px; font-size: clamp(44px, 14vw, 64px); }
+  .bunn .logo { font-size: 24px; }
+}
+
+/* STOR SKJERM: skjemaet til venstre, brettet til høyre, som i dag. Alt er tettere, så knappen står over kanten. */
+@media (min-width: 901px) {
+  .kasse { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start; max-width: 1240px; padding-top: 22px; }
+  .kasse h1 { margin-top: 6px; font-size: 48px; }
+  .kasse .trinn { padding: 20px 30px 24px; border-radius: 28px; }
+  .kasse .trinn.ferdig { padding: 16px 30px 18px; }
+  .kasse .trinnhode h2 { font-size: 26px; }
+  .kasse .trinn.ferdig h2 { font-size: 22px; }
+  .kasse .utfylt { display: flex; flex-wrap: wrap; gap: 0 6px; }
+  .kasse .testband { display: flex; gap: 10px; }
+  .kasse .faner { max-width: 420px; }
+  .kasse .kortfelter { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .kasse .kortfelter .felt:first-child { grid-column: auto; }
+  .kasse .betalrad { display: flex; align-items: center; gap: 22px; margin-top: 14px; }
+  .kasse .betalrad .godta { flex: 1; margin: 0; }
+  .kasse .betalrad .betal { flex: none; margin: 0; }
+  .kasse .betalrad .knapp { width: auto; padding: 16px 34px; }
+  .kasse .sidebrett { position: sticky; top: 24px; margin-top: 8px; padding: 24px 26px 22px; border-radius: 28px; }
+  .stor .kasse .vilkar { margin-top: 14px; }
+}
+/* Brettet til høyre på stor skjerm. På smal skjerm står det under trinnene. */
+.sidebrett { margin-top: 14px; padding: 20px; border-radius: 24px; background: var(--kort); }
+.sidebrett h2 { font-size: 28px; }
+.sidebrett .fra { margin-top: 2px; font-size: 15px; color: var(--dus); }
+.rute { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 14px; padding: 12px; border-radius: 18px; background: var(--bunn); }
+.hull { position: relative; aspect-ratio: 1; border: 1.5px dashed color-mix(in srgb, var(--blekk) 26%, transparent); border-radius: 50%; }
+.hull.fylt { border-color: transparent; }
+.hull img { width: 100%; height: 100%; object-fit: contain; scale: 1.18; }
+.hull b { position: absolute; right: -5px; top: -5px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: var(--kort); font-size: 11.5px; font-weight: 700; line-height: 19px; text-align: center; }
+.sidebrett .linjer { margin-top: 14px; }
+.sidebrett .linjer li:first-child { border-top: 1px solid var(--linje); }
+
+/* Betalingstrinnet på mobil: tettere, så det fra toppen av trinnet til knappen er under én skjerm (844 px). */
+@media (max-width: 900px) {
+  main.kasse { padding-top: 24px; }
+  .trinn.betaling { padding-top: 18px; }
+  .vilkar { margin-top: 12px; padding: 12px 16px 14px; }
+  .vilkar .linjer li { padding: 4px 0; }
+  .betaling .godta, .betal { margin-top: 12px; }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runde 19: kassen, trinn 1 på mobil</title>
+<link rel="preload" href="fonter/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonter/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="skisse.css">
+</head>
+<body>
+<header class="hode">
+  <a class="logo" href="#">Blomsterkollektivet</a>
+  <button class="menyknapp" type="button"><span class="menystrek"></span>Meny</button>
+</header>
+
+<main class="bredde kasse">
+  <div class="kassekolonne">
+    <a class="tilbake" href="dropp-mobil.html"><svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 7H2M8 1L2 7l6 6"/></svg>Tilbake til Scoop</a>
+    <h1>Bestilling</h1>
+
+    <details class="brettlinje kortskygge">
+      <summary>
+        <span class="hoder"><img src="bilder/banana.webp" alt=""></span>
+        <span><b>3 plugger fra Blomster i Byen</b><small>Scoop, sendes i april</small></span>
+        <span class="vis"></span>
+      </summary>
+      <ul class="linjer">
+        <li><span>Banana Scoop, 3 plugger</span><span>225 kr</span></li>
+        <li class="endre"><a class="lenke" href="dropp-mobil.html">Endre brettet</a></li>
+      </ul>
+    </details>
+
+    <form class="trinn" action="kasse-trinn2-mobil.html">
+      <div class="trinnhode"><span class="nr">1</span><h2>Hvem skal ha pluggene?</h2></div>
+
+      <fieldset class="valggruppe">
+        <legend>Hvordan vil du få pluggene?</legend>
+        <label class="valg"><input type="radio" name="levering" id="send" value="send" checked><span><b>Få det sendt</b><small>Med posten i april.</small></span><span class="belop">79 kr</span></label>
+        <label class="valg"><input type="radio" name="levering" id="hent" value="hent"><span><b>Hent selv</b><small>Velg mellom 2 hentesteder.</small></span><span class="belop">0 kr</span></label>
+      </fieldset>
+
+      <fieldset class="valggruppe henting">
+        <legend>Hvor vil du hente?</legend>
+        <label class="valg"><input type="radio" name="sted" checked><span><b>Blomster i Byen</b><small>Storgata 12, 4013 Stavanger</small></span><span></span></label>
+        <label class="valg"><input type="radio" name="sted"><span><b>Testgården</b><small>Gårdsvegen 3, 4330 Ålgård</small></span><span></span></label>
+        <p class="henteregel">Du får e-post når pluggene kan hentes. Hent dem mandag til fredag etter hentemeldingen. Venter du lenger, er det på egen risiko.</p>
+      </fieldset>
+
+      <div class="felter">
+        <label class="felt hel">E-post<input type="email" autocomplete="email"></label>
+        <label class="felt">Fornavn<input autocomplete="given-name"></label>
+        <label class="felt">Etternavn<input autocomplete="family-name"></label>
+        <label class="felt hel adresse">Adresse<input autocomplete="street-address"></label>
+        <div class="postrad adresse">
+          <label class="felt">Postnummer<input inputmode="numeric" autocomplete="postal-code"></label>
+          <label class="felt">Poststed<input autocomplete="address-level2"></label>
+        </div>
+        <label class="felt hel"><span>Telefon <span class="valgfritt">(valgfritt)</span></span><input type="tel" autocomplete="tel"></label>
+        <details class="ekstra">
+          <summary>Skriv en melding til bonden</summary>
+          <label class="felt"><span>Melding til bonden <span class="valgfritt">(valgfritt)</span></span><textarea rows="3"></textarea></label>
+        </details>
+        <label class="godta"><input type="checkbox">Send meg e-post om nytt i dette droppet.</label>
+        <button class="knapp" type="submit">Gå videre</button>
+      </div>
+    </form>
+
+    <section class="trinn senere"><div class="trinnhode"><span class="nr">2</span><h2>Betaling</h2></div></section>
+  </div>
+</main>
+
+<footer class="bunn">
+  <span class="logo">Blomsterkollektivet</span>
+  <ul><li>Om oss</li><li>For bønder</li><li>Kjøpsvilkår</li><li>Personvern</li></ul>
+</footer>
+<script>
+  // ?levering=hent viser skissen med «Hent selv» valgt. Valget kan også byttes i skissen.
+  if (new URLSearchParams(location.search).get("levering") === "hent") document.getElementById("hent").checked = true
+</script>
+</body>
+</html>

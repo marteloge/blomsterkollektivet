@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runde 19: droppsiden på mobil</title>
+<link rel="preload" href="fonter/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonter/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="skisse.css">
+<script>
+  // ?navn=lang viser et dropp med langt navn («Prøvedropp fra hagen»), så vi ser at tittelen brytes.
+  document.documentElement.dataset.navn = new URLSearchParams(location.search).get("navn") === "lang" ? "lang" : "kort"
+</script>
+</head>
+<body>
+<div class="droppside">
+  <header class="hode">
+    <a class="logo" href="#">Blomsterkollektivet</a>
+    <button class="menyknapp" type="button"><span class="menystrek"></span>Meny</button>
+  </header>
+
+  <section class="topp">
+    <figure class="toppbilde"><img src="bilder/topp-rosa.webp" alt=""></figure>
+    <div class="bredde topptekst">
+      <a class="tilbake" href="#"><svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 7H2M8 1L2 7l6 6"/></svg>Alle dropp</a>
+      <h1 id="navn">Scoop</h1>
+      <p class="bondelinje" id="bonde"><span class="portrett"><img src="bilder/marte.jpg" alt=""></span><span><b>Blomster i Byen</b>, Marte i Stavanger</span></p>
+      <p class="ingress" id="ingress">Skabiosa med tette, runde blomster på lange stilker.</p>
+    </div>
+    <p class="bildemerke">Bildet er laget med KI</p>
+  </section>
+
+  <div class="bredde">
+    <dl class="fakta">
+      <div><dt>Bestill innen</dt><dd>31. januar</dd></div>
+      <div><dt>Sendes</dt><dd>April</dd></div>
+      <div><dt>Frakt</dt><dd>79 kr</dd></div>
+    </dl>
+    <p class="faktaunder">Gratis avbestilling fram til fristen.</p>
+
+    <section class="hylle">
+      <h2>Ferdige pakker</h2>
+      <article class="pakke kortskygge">
+        <div class="vifte"><img src="bilder/banana.webp" alt=""><img src="bilder/focal-white.webp" alt=""><img src="bilder/red-velvet.webp" alt=""></div>
+        <div><p class="serie">3 plugger</p><h3>En av hver</h3></div>
+        <div class="velg"><button class="leggtil" type="button" data-plugger="3" data-sum="225">Legg til <span>225 kr</span></button></div>
+      </article>
+    </section>
+
+    <section class="hylle">
+      <h2>Velg sortene selv</h2>
+      <p class="under">Selges 3 og 3 av samme sort. 5 % rabatt fra 6 plugger, 10 % fra 12.</p>
+      <div class="sortliste">
+        <article class="sort kortskygge">
+          <div class="bilde"><img src="bilder/banana-stilker.webp" alt=""></div>
+          <p class="serie">Scoop</p><h3>Banana</h3><p class="om">Lys gul</p>
+          <div class="velg"><button class="leggtil" type="button" data-plugger="3" data-sum="225">Legg til 3 <span>225 kr</span></button></div>
+        </article>
+        <article class="sort kortskygge">
+          <div class="bilde"><img src="bilder/focal-white-stilker.webp" alt=""></div>
+          <p class="serie">Focal Scoop</p><h3>White</h3><p class="om">Hvit</p>
+          <div class="velg"><button class="leggtil" type="button" data-plugger="3" data-sum="225">Legg til 3 <span>225 kr</span></button></div>
+        </article>
+        <article class="sort kortskygge">
+          <div class="bilde"><img src="bilder/red-velvet-stilker.webp" alt=""></div>
+          <p class="serie">Scoop</p><h3>Red Velvet</h3><p class="om">Mørk vinrød</p>
+          <div class="velg"><button class="leggtil" type="button" data-plugger="3" data-sum="225">Legg til 3 <span>225 kr</span></button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="omdroppet">
+      <h2>Om droppet</h2>
+      <ul class="tagger"><li>Ettårige</li><li>Snittblomster</li><li>Sendes i Norge</li></ul>
+      <dl>
+        <div><dt>Bestill innen 31. januar</dt><dd>Fram til da kan du avbestille gratis.</dd></div>
+        <div><dt>Sendes i april</dt><dd>Alt i droppet kommer i samme pakke, klart til å plantes ut når frosten er over.</dd></div>
+        <div><dt>Frakt 79 kr</dt><dd>Per bestilling, uansett hvor mye du legger til.</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <footer class="bunn">
+    <span class="logo">Blomsterkollektivet</span>
+    <ul><li>Om oss</li><li>For bønder</li><li>Kjøpsvilkår</li><li>Personvern</li></ul>
+  </footer>
+
+  <button class="bunnlinje" type="button" hidden><span><b>Brettet ditt</b> <span id="brettsum"></span></span><span class="se">Se brettet</span></button>
+</div>
+<script>
+  if (document.documentElement.dataset.navn === "lang") {
+    document.getElementById("navn").textContent = "Prøvedropp fra hagen"
+    document.getElementById("bonde").innerHTML = '<span class="portrett">T</span><span><b>Testgården</b>, Test i Stavanger</span>'
+    document.getElementById("ingress").textContent = "Dette er en prøve av kassen. Ingen penger trekkes, og ingenting sendes."
+    document.title = "Runde 19: droppsiden på mobil, langt navn"
+  }
+  // Skissen er litt levende: «Legg til» fyller brettet, og linjen nederst kommer fram.
+  let plugger = 0, sum = 0
+  const linje = document.querySelector(".bunnlinje")
+  document.querySelectorAll(".leggtil").forEach((knapp) => knapp.addEventListener("click", () => {
+    plugger += +knapp.dataset.plugger
+    sum += +knapp.dataset.sum
+    knapp.classList.add("lagt")
+    document.getElementById("brettsum").textContent = `${plugger} plugger, ${sum} kr`
+    linje.hidden = false
+  }))
+</script>
+</body>
+</html>

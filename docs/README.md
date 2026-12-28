@@ -896,6 +896,8 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Kassen trinn 1 på mobil:** 3,7 skjermer, 180 ord og 10 felt.
   - **Betalingen på mobil:** 3,9 skjermer. Kortfeltet ligger 1,5 skjermer ned, og fra kortfeltet til knappen er det 1,2 skjermer og 152 ord. Selgeren nevnes fem ganger, sendetiden fire, avbestilling tre og frakten tre.
   - **Betalingen på 1440:** knappen ligger på 1275 px, under kanten på en skjerm som er 900 høy.
+  - **Skissene er ferdige** og åpnet i en fane: `http://localhost:4173/runde19/`. Forslaget flytter første «Legg til» på droppsiden fra 1041 til 581 px, kutter trinn 1 fra 3,7 til 1,7 skjermer, betalingen på mobil fra 3,9 til 1,7 skjermer, og løfter knappen på stor skjerm fra 1275 til under 810 px. Fem valg venter på Marte, se [design.md](design.md), «Runde 19». Ikke bygget, og ikke sett på en ekte iPhone.
+- Fra Marte: var det her vi jobbet med frakt og handling på tvers av dropp? Svar: ja. Sendingen er undersøkt og bestemt, men ikke bygget ([sending.md](sending.md)). «Hent selv» er bygget lokalt og leses gjennom. Spørsmålet om kundenummer hos Bring står åpent.
 
 ### 2026-12-27, forsiden, runde 2: bølgekanten, «Er det deg?», «Mer enn planter», menyen og toppen på mobil
 
