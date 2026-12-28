@@ -118,6 +118,19 @@ Det som må bygges i Medusa:
 - **Etiketter for hele droppet på en gang,** sporingsnummer på ordren, og e-post til kunden når pakken er sendt.
 - **Nordic Lithium har begynnelsen:** fraktmodulen deres (`apps/medusa/apps/backend/src/modules/frakt`) regner pris etter vekt i dag, og er lagt opp til at Bring og booking kommer inn i samme modul.
 
+### Hentested hos Posten eller PostNord, og hvem som får regningen
+
+Marte 2026-12-28: Posten og PostNord lar kunden velge sted. Må vi ha tilgang til systemene deres og koble oss på direkte? Setter hun en frakt, og så fakturerer de bare bonden? Og hva om det trengs mer frakt etterpå?
+
+- **Pengene går to veier som ikke møtes.** Kunden betaler frakten til bonden, som en linje i samme betaling som plantene. Slik er det alt i dag. Fraktselskapet fakturerer bonden, på kundenummeret hennes. Vi er aldri innom fraktpengene, og Stripe trenger ikke gjøre noe nytt.
+- **Ja, vi må koble oss på direkte for at kunden skal velge hentested i kassen.** Hos Bring er det tre API-er: hentesteder (Pickup Point), pris (Shipping Guide) og bestilling med etikett (Booking). Alle krever en bruker i Mybring med API-nøkkel, også oppslaget av hentesteder. Bestillingen krever i tillegg et kundenummer hos Bring, og det er det som får fakturaen. Lest på [developer.bring.com](https://developer.bring.com/api/pickup-point/) 2026-12-28.
+- **Én bruker kan ha flere kundenumre.** Bring skriver at bestillingen følger «the customer numbers attached to your user». Det passer vei A over: hver bonde har sitt kundenummer og gir vår bruker tilgang. At det virker slik for oss, er ikke prøvd.
+- **PostNord** har tilsvarende API-er bak en nøkkel. Om levende planter er lov hos PostNord i Norge, og hva det koster uten avtale, er ikke avklart.
+- **Uten egen avtale:** Shipmondo har en gratis plan der avsenderen kjøper frakt på Shipmondos avtaler, og betalte planer til 129 og 309 kr i måneden ([shipmondo.com/no/priser](https://shipmondo.com/no/priser/), lest 2026-12-28). Hvilke fraktselskap og priser det gir i Norge, og om vi kan styre mange avsendere, er ikke undersøkt.
+- **Mer frakt etterpå går ikke uten en ny betaling.** Kortet er trukket for det kunden så. Veier pakken mer enn bonden regnet med, tar bonden forskjellen. Tre måter å leve med det: en fast pris med litt å gå på, som i dag. Pris etter vekt, regnet i kassen før kunden betaler. Eller at et tillegg til en bestilling betaler mellomlegget når pakken går opp en vektklasse. I dag er tillegg uten ny frakt.
+
+**Forslag til rekkefølge:** fast frakt og «Hent selv» nå. Bring med hentested i kassen og etikett som eget arbeid etterpå, slik [frakt-i-medusa.md](frakt-i-medusa.md) beskriver. Det første vi trenger svar på, er om Fjola og Marte har kundenummer hos Bring.
+
 ### Sverige, Danmark og Finland
 
 | Land | De vanlige | Eksempel på pris | Fraktsystem |

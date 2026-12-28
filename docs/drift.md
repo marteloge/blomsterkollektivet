@@ -222,6 +222,15 @@ Kortbetalingen er beskrevet i [betaling-i-kassen.md](betaling-i-kassen.md). For 
 - **Regionen får leverandøren** (`pp_bk-stripe_kort`) av migreringsskriptet `apps/backend/src/migration-scripts/stripe-pa-regionen.ts`, som `medusa db:migrate` kjører én gang. På tjeneren kjører `db:migrate` hver gang Medusa starter (`deploy/medusa.Dockerfile`), men et migreringsskript kjøres bare første gang. Er Stripe av da, gjør skriptet ingenting, og slås Stripe på senere, må det kjøres for hånd med `medusa exec` (se kommentaren øverst i skriptet). Det tåler å kjøres flere ganger. Hvordan det gjøres i containeren på tjeneren, er ikke prøvd.
 - **`BETALING_MANUELL`** skal aldri settes på tjeneren.
 
+## Prøvedroppet på tjeneren
+
+Lagt inn 2026-12-28, for å prøve Apple Pay og Google Pay på en ekte telefon mens Stripe står i testmodus: bonden «Testgården» og droppet `https://blomsterkollektivet.no/d/provedropp`, med én sort. Alle kan se dem så lenge de står der. Ingen penger trekkes, og ingenting sendes.
+
+- **Lagt inn med** `apps/backend/src/scripts/legg-inn-provedropp.ts`, kjørt i containeren: `docker compose exec -T -e PROVE_KONTO=acct_… medusa npx medusa exec ./src/scripts/legg-inn-provedropp.js`. Kontoen er en testbonde i Stripes sandbox. Skriptet nekter å kjøre med ekte nøkler.
+- **Tas bort med** `docker compose exec -T -e PROVE_FJERN=1 medusa npx medusa exec ./src/scripts/legg-inn-provedropp.js`. Prøvd lokalt: droppsiden svarer 404 etterpå. Medusa logger en feil fra sin egen lytter når produktet slettes, og fjerningen går gjennom likevel.
+- **Bestillingene blir stående.** Bestilling nr. 1 på tjeneren er min prøve med testkort (`delivered@resend.dev`), og e-posten til bonden gikk til `hei@`.
+- **Må tas bort før ekte nøkler,** og helst så snart telefonprøven er gjort.
+
 ## Stengt før noe er offentlig
 
 Marte har valgt at hele butikken skal ut slik den er. Dette kunne misbrukes av hvem som helst, og er stengt 2026-12-20:

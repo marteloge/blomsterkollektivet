@@ -95,6 +95,7 @@ Slik prøves det: på et registrert domene med https, i testmodus, med et ekte k
 | Avvist kort, og så et kort som virker, på samme side | «Kortet ble avvist, og ingenting er trukket.» Knappen kom tilbake, og det andre forsøket ga kvittering |
 | Kvitteringen når betalingen er merket som Apple Pay (merket satt for hånd i databasen, så satt tilbake) | «Betalt med Apple Pay» på norsk, svensk, dansk og engelsk. Kvitteringen på e-post sier «med Apple Pay» og ingen sifre, og refusjonen «Til kortet: Apple Pay» |
 | Google Pay slått på for bøndenes kontoer i Stripes kontrollpanel (sandbox) | En testbonde som ikke var rørt, fikk Google Pay tilgjengelig |
+| Lagt ut, og kjøp med testkort på `blomsterkollektivet.no` i prøvedroppet ([drift.md](drift.md), «Prøvedroppet på tjeneren») | Kvittering «Betalt med Visa som slutter på 4242». Hos Stripe: 304 kr, andel 9 kr. Hendelsen fra Stripe svarte 200, og kvitteringen og bondens e-post ble sendt |
 
 En agent som ikke hadde bygget noe, leste endringen etter feil med penger og tillit, og fant ingen. Den fant at et domene som alt sto der, aldri ble sjekket igjen, at «Venter på banken» kunne stå på knappen mens arket til Apple Pay var åpent, og at «Sjekk tallene» ikke passer når kunden ikke har tastet noe. Alle tre er rettet. Kortflyten og den nye teksten er prøvd på nytt i nettleseren. Arket til Apple Pay, og et domene Apple ikke godtar, kan ikke prøves her.
 
