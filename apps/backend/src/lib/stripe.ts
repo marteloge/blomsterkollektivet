@@ -31,6 +31,23 @@ export function stripe(): Stripe {
   return klient
 }
 
+// Apple Pay og Google Pay vises bare i kassen på et domene som er registrert hos Stripe, og det må være https.
+// Gir domenet butikken ligger på, eller null når den ikke kan registreres (http://localhost lokalt).
+export function betalingsdomene(butikk: string) {
+  try {
+    const adresse = new URL(butikk)
+    return adresse.protocol === "https:" ? adresse.hostname : null
+  } catch {
+    return null
+  }
+}
+
+// Apple Pay og Google Pay er kort hos Stripe, med lommeboken i wallet.type. Kvitteringen sier navnet på lommeboken
+// i stedet for kortet. Andre lommebøker (Link, Samsung Pay) vises som kortet de er.
+const LOMMEBOKER: Record<string, string> = { apple_pay: "Apple Pay", google_pay: "Google Pay" }
+
+export const lommeboknavn = (type: unknown) => (typeof type === "string" ? (LOMMEBOKER[type] ?? null) : null)
+
 // Beløp i Medusa er kroner med desimaler. Stripe regner i øre.
 export const tilOre = (kroner: number) => Math.round(kroner * 100)
 export const fraOre = (ore: number) => ore / 100

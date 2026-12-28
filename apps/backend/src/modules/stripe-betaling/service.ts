@@ -42,7 +42,9 @@ import { stripe, tilOre } from "../../lib/stripe"
 // handlekurven, regnet på nytt, før ordren lages (kontrollerKasse i src/lib/kasse.ts).
 //
 // data på økten og betalingen er avtalen med resten av koden:
-//   { id: "pi_…", konto: "acct_…", client_secret, status, livemode, avgift_ore, kort: { merke, siste4 } | null }
+//   { id: "pi_…", konto: "acct_…", client_secret, status, livemode, avgift_ore,
+//     kort: { merke, siste4, lommebok } | null }
+// lommebok er Stripes wallet.type («apple_pay», «google_pay»), eller null for et kort som er tastet inn.
 //
 // Endres beløpet på handlekurven, sletter Medusa økten, og betalingen hos Stripe kanselleres (deletePayment). En
 // betaling kan aldri få nytt beløp eller ny andel: updatePayment nekter. Medusas webhook (/hooks/payment) brukes ikke.
@@ -55,7 +57,7 @@ export type Kortdata = {
   status: Stripe.PaymentIntent.Status
   livemode: boolean
   avgift_ore: number
-  kort: { merke: string; siste4: string } | null
+  kort: { merke: string; siste4: string; lommebok: string | null } | null
 }
 
 // Det start-betaling sender med når økten lages.
@@ -78,7 +80,7 @@ export function tilKortdata(pi: Stripe.PaymentIntent, konto: string): Kortdata {
     status: pi.status,
     livemode: pi.livemode,
     avgift_ore: pi.application_fee_amount ?? 0,
-    kort: kort ? { merke: kort.brand ?? "", siste4: kort.last4 ?? "" } : null,
+    kort: kort ? { merke: kort.brand ?? "", siste4: kort.last4 ?? "", lommebok: kort.wallet?.type ?? null } : null,
   }
 }
 
@@ -147,8 +149,8 @@ class StripeBetaling extends AbstractPaymentProvider {
         amount: belop,
         currency: "nok",
         capture_method: "manual",
-        // Bare kort nå. Kortfeltet i butikken sier det samme (allowedPaymentMethodTypes i kortbetaling.tsx): stemmer
-        // ikke de to, nekter Stripe å bekrefte betalingen.
+        // Bare kort. Apple Pay og Google Pay er kort hos Stripe, og er med. Kortfeltet i butikken sier det samme
+        // (allowedPaymentMethodTypes i kortbetaling.tsx): stemmer ikke de to, nekter Stripe å bekrefte betalingen.
         allowed_payment_method_types: ["card"],
         application_fee_amount: avgift,
         metadata: { ...metadata, session_id: String(data?.session_id ?? "") },

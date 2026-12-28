@@ -78,6 +78,7 @@ export const da: Tekster = {
   "epost.kvittering.betaltNa": "Betalt nu",
   "epost.kvittering.medKort": "{belop} med {merke}, der slutter på {siste4}",
   "epost.kvittering.medKortUtenMerke": "{belop} med kort",
+  "epost.kvittering.medLommebok": "{belop} med {lommebok}",
   "epost.kvittering.sendes": "Sendes",
   "epost.kvittering.kjopt": "Det, du har købt",
   "epost.kvittering.mengderabatt": "Mængderabat {prosent} %",

@@ -78,6 +78,7 @@ export const nb = {
   "epost.kvittering.betaltNa": "Betalt nå",
   "epost.kvittering.medKort": "{belop} med {merke} som slutter på {siste4}",
   "epost.kvittering.medKortUtenMerke": "{belop} med kort",
+  "epost.kvittering.medLommebok": "{belop} med {lommebok}",
   "epost.kvittering.sendes": "Sendes",
   "epost.kvittering.kjopt": "Det du har kjøpt",
   "epost.kvittering.mengderabatt": "Mengderabatt {prosent} %",

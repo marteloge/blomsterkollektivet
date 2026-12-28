@@ -12,7 +12,7 @@ Bygget 2026-12-23 mens Marte var borte. Valgene er tatt av meg, og der det gjeld
 - **Refusjoner og tvister trekkes fra bondens saldo,** ikke fra vår. Andelen vår går tilbake i samme forhold.
 - **Et dropp har to frister:** bestillingsfristen, og «Lukker for pakking». Mellom dem er det sluttsalg.
 - **Bonden kan lage én rabattkode per dropp. Den virker bare i sluttsalget.**
-- **Bare kort nå.** Vipps, Klarna, Apple Pay og Google Pay er ikke med.
+- **Kort, Apple Pay og Google Pay.** Vipps og Klarna er ikke med. Apple Pay og Google Pay er bygget 2026-12-28 og ikke sett på en telefon ennå, se «Apple Pay og Google Pay».
 
 ## Pengene
 
@@ -70,6 +70,41 @@ sequenceDiagram
 - **Feiler trekket etter at ordren er laget,** står ordren. En jobb prøver igjen hver time, og varsler Marte etter et døgn. En reservasjon varer i sju dager.
 - **Et tillegg til en bestilling** går gjennom samme løp, som en egen betaling uten ny frakt.
 
+## Apple Pay og Google Pay
+
+Bygget 2026-12-28, etter at Vipps ble lagt bort. Bakgrunnen står i [sending.md](sending.md).
+
+- **De er kort hos Stripe.** Kunden velger dem i kortfeltet, og resten er som for et kort som tastes inn: reservasjon, ordre, trekk, andel, refusjon og utbetaling.
+- **De vises bare når telefonen eller nettleseren har dem.** Apple Pay i Safari på en Apple-enhet med kort i Wallet. Google Pay når kunden har et kort i Google-kontoen sin.
+- **Domenet registreres på bondens konto av seg selv.** Betalingen lages på bondens konto, og Stripe viser bare Apple Pay og Google Pay på et domene som er registrert der. Når kontoen kan ta imot kort, registrerer `oppdaterKontostatusWorkflow` butikkens domene (`STOREFRONT_URL`) på den. Kontoer som var klare fra før, får det neste gang bonden åpner `/admin/utbetaling`, eller neste gang Stripe sender `account.updated`. Stripe ordner godkjenningen hos Apple.
+- **Feiler registreringen, virker kortfeltet likevel.** Feilen står i loggen, og den prøves igjen neste gang statusen leses. Står domenet der uten at Apple eller Google har godtatt det, ber vi Stripe prøve på nytt, og loggen sier hva som mangler. Et domene noen har slått av i Stripes kontrollpanel, blir stående av.
+- **Lokalt registreres ingenting,** for butikken er `http://localhost`, og Stripe krever https.
+- **Hvilke betalingsmåter bøndene tar imot, bestemmer Marte ett sted:** i Stripes kontrollpanel under Settings, Connect, Payment methods, og oppsettet for tilkoblede kontoer. Bøndene arver det og kan ikke endre det. Apple Pay sto på. Google Pay ble slått på i sandboxen 2026-12-28. Det må gjøres én gang til med ekte nøkler.
+- **Link er av i kortfeltet,** for den lagrer kortet hos Stripe.
+- **Kvitteringen sier «Betalt med Apple Pay»** eller Google Pay, på skjermen og i e-posten, og e-posten om refusjon sier det samme. Sifrene vises ikke: Stripe oppgir både kortets og telefonens, og jeg har ikke sett hvilke som kommer.
+
+Slik prøves det: på et registrert domene med https, i testmodus, med et ekte kort i Wallet eller i Google-kontoen. Stripe trekker ikke kortet i testmodus.
+
+**Prøvd 2026-12-28,** lokalt mot Stripes sandbox, sett av hovedagenten:
+
+| Prøvd | Sett |
+|---|---|
+| Statusen lest for en testbonde uten domene, med butikken satt til `https://blomsterkollektivet.no` | Domenet registrert på kontoen hennes. Hos Stripe: på, Apple Pay og Google Pay «active». Loggen sier det |
+| Det samme én gang til | Ingenting nytt registrert, fortsatt ett domene |
+| Kjøp med testkort etter at Apple Pay og Google Pay ble sluppet fram | Kvittering «Betalt med Visa som slutter på 4242». Hos Stripe: 304 kr trukket på bondens konto, andel 9 kr, bare kort, ingen e-postadresse |
+| Avvist kort, og så et kort som virker, på samme side | «Kortet ble avvist, og ingenting er trukket.» Knappen kom tilbake, og det andre forsøket ga kvittering |
+| Kvitteringen når betalingen er merket som Apple Pay (merket satt for hånd i databasen, så satt tilbake) | «Betalt med Apple Pay» på norsk, svensk, dansk og engelsk. Kvitteringen på e-post sier «med Apple Pay» og ingen sifre, og refusjonen «Til kortet: Apple Pay» |
+| Google Pay slått på for bøndenes kontoer i Stripes kontrollpanel (sandbox) | En testbonde som ikke var rørt, fikk Google Pay tilgjengelig |
+
+En agent som ikke hadde bygget noe, leste endringen etter feil med penger og tillit, og fant ingen. Den fant at et domene som alt sto der, aldri ble sjekket igjen, at «Venter på banken» kunne stå på knappen mens arket til Apple Pay var åpent, og at «Sjekk tallene» ikke passer når kunden ikke har tastet noe. Alle tre er rettet. Kortflyten og den nye teksten er prøvd på nytt i nettleseren. Arket til Apple Pay, og et domene Apple ikke godtar, kan ikke prøves her.
+
+**Ikke prøvd:**
+
+- **Apple Pay og Google Pay på en ekte telefon.** Nettleseren jeg prøver i, har ingen av dem, og da viser kortfeltet bare kort. Dette er den viktigste prøven som gjenstår.
+- **Om lommeboken sender kundens e-post til bondens konto hos Stripe.** Personvernteksten lover at bonden ikke får den. Sjekkes på den første betalingen med Apple Pay og Google Pay (`billing_details.email` hos Stripe).
+- **Registreringen med ekte nøkler.** Sandboxen godtok også et domene som ikke finnes, så den sier lite om hva Apple krever i ekte modus.
+- **Bønder som var klare før dette.** Det finnes ingen i drift. De får domenet neste gang statusen leses.
+
 ## Bonden kobler til og får utbetalt
 
 - **Koble til** på `/admin/utbetaling`. Vi lager kontoen hos Stripe (Accounts v2, med Stripes enkle oversikt, der Stripe tar gebyret og bærer tapsansvaret), setter utbetalingen til manuell, og sender henne til Stripes skjema. Hun trenger foretaket, kontonummeret og legitimasjon. Navnet hennes settes som tekst på kundens kontoutskrift.
@@ -112,6 +147,7 @@ Mål: bonden blir kvitt rester, uten at noen kan avbestille og kjøpe det samme 
 - **På `bk-1` siden 2026-12-23:** Stripes testnøkler, og et endepunkt hos Stripe i testmodus med hendelsene over. Ingen penger kan trekkes der før nøklene byttes.
 - **Testmodus:** nøkler som begynner med `sk_test_` og `pk_test_`. Kassen, kvitteringen, e-postene og `/admin/utbetaling` sier «Testbetaling. Ingen penger trekkes.» Ekte kort blir avvist.
 - **Lokalt:** `stripe listen --all-snapshot --forward-connect-to localhost:9000/hooks/stripe` gir hemmeligheten og sender hendelsene.
+- **Lokalt med testnøklene:** nøklene ligger i Keychain (`stripe-test-secret-key` og `stripe-test-publishable-key`), ikke i `.env`. Backend startes med `STRIPE_API_KEY="$(security find-generic-password -a "$USER" -s stripe-test-secret-key -w)"` og den publiserbare på samme måte. Første gang må regionen få leverandøren: `pnpm exec medusa exec ./src/migration-scripts/stripe-pa-regionen.ts`.
 - **Den manuelle betalingen** (`BETALING_MANUELL=1`) er bare for lokal prøving uten Stripe, aldri i drift.
 
 ## Slå på ekte betaling
@@ -122,6 +158,7 @@ Dette kan bare Marte gjøre:
 2. Lag de ekte nøklene, og et webhook-endepunkt for Connect som over.
 3. Bytt de tre verdiene i `/opt/bk/.env` på tjeneren, og start Medusa på nytt (`docker compose up -d medusa`). Regionen har alt leverandøren.
 4. Hver bonde kobler til på nytt i ekte modus. Kontoene fra testmodus følger ikke med.
+5. Slå på Google Pay for tilkoblede kontoer i ekte modus: Settings, Connect, Payment methods, oppsettet for tilkoblede kontoer, Google Pay «On by default», og «Review changes». Apple Pay står på fra før, men se etter.
 
 Før det bør en jurist eller regnskapsfører lese kjøpsvilkårene og kvitteringen (se [vilkar.md](vilkar.md) og [epost.md](epost.md)).
 
@@ -150,7 +187,8 @@ Ikke prøvd mot Stripe, bare i enhetstester: tvist, en utbetalingskjøring som v
 
 - Avbestillingsknapp for kunden, og bondens egen refusjonsknapp.
 - Betaling for kurs, selvplukk og hendelser. Retningen står i [kassedesign.md](kassedesign.md).
-- Vipps, Klarna, Apple Pay og Google Pay.
+- Vipps og Klarna.
+- Én betaling per bonde når kurven har varer fra flere, og «Hent selv» ([sending.md](sending.md)).
 - Utbetaling i to trinn (en del med en gang til innkjøp).
 - Medbondens del rett fra Stripe. Hovedbonden får alt, og de gjør opp seg imellom ([forste-dropp-betaling.md](forste-dropp-betaling.md)).
 - Den faste avgiften på 200 kr per dropp på Gratis, og abonnementet trukket fra salget.

@@ -6,8 +6,8 @@ import { acquireLockStep, emitEventStep, releaseLockStep } from "@medusajs/medus
 import Stripe from "stripe"
 import { BONDE_MODULE } from "../../modules/bonde"
 import type BondeService from "../../modules/bonde/service"
-import { VALUTA } from "../../lib/butikk"
-import { STRIPE_VERSJON_V2, stripe, stripeErPa } from "../../lib/stripe"
+import { butikkadresse, VALUTA } from "../../lib/butikk"
+import { betalingsdomene, STRIPE_VERSJON_V2, stripe, stripeErPa } from "../../lib/stripe"
 import { feil } from "../../lib/tekster"
 import {
   kontolas,
@@ -25,8 +25,9 @@ import { butikkLenke } from "../../lib/varsel"
 // kobleTilStripeWorkflow: lager kontoen første gang og gir en lenke til skjemaet. Har hun alt en konto, får hun bare
 // en ny lenke. Låsen per bonde og Idempotency-Key gjør at to trykk aldri lager to kontoer.
 // oppdaterKontostatusWorkflow: leser kontoen hos Stripe og skriver betaling_klar, utbetaling_klar og stripe_krav på
-// bonden, og setter utbetalingen tilbake til manuell hvis noen har endret den. Kalles fra webhooken når
-// account.updated kommer (src/api/hooks/stripe), og når bonden åpner /admin/utbetaling.
+// bonden, og setter utbetalingen tilbake til manuell hvis noen har endret den. Registrerer også butikkens domene på
+// kontoen, så Apple Pay og Google Pay vises i kassen. Kalles fra webhooken når account.updated kommer
+// (src/api/hooks/stripe), og når bonden åpner /admin/utbetaling.
 
 const V2 = { apiVersion: STRIPE_VERSJON_V2 }
 
@@ -129,6 +130,33 @@ async function sikreManuellUtbetaling(konto: string) {
     { stripeAccount: konto }
   )
   return { manuell: ny.payments.payouts?.schedule?.interval === "manual", satt: true }
+}
+
+// APPLE PAY OG GOOGLE PAY vises bare i kassen når butikkens domene er registrert hos Stripe. Betalingen lages på
+// bondens konto, så domenet må stå på hver konto (docs/betaling-i-kassen.md, «Apple Pay og Google Pay»). Stripe
+// ordner godkjenningen hos Apple. Et domene kan være registrert uten at Apple eller Google godtok det, og da ber
+// vi Stripe prøve på nytt. Et domene noen har slått av i Stripes kontrollpanel, lar vi være av.
+// Gir null lokalt, der butikken ikke har https og ikke kan registreres.
+async function sikreBetalingsdomene(konto: string) {
+  const domene = betalingsdomene(butikkadresse())
+  if (!domene) {
+    return null
+  }
+  const s = stripe()
+  const valg = { stripeAccount: konto }
+  const [funnet] = (await s.paymentMethodDomains.list({ domain_name: domene, limit: 1 }, valg)).data
+  let d = funnet ?? (await s.paymentMethodDomains.create({ domain_name: domene }, valg))
+  if (d.enabled && (d.apple_pay.status !== "active" || d.google_pay.status !== "active")) {
+    d = await s.paymentMethodDomains.validate(d.id, {}, valg)
+  }
+  return {
+    domene,
+    ny: !funnet,
+    pa: d.enabled,
+    apple_pay: d.apple_pay.status,
+    google_pay: d.google_pay.status,
+    feil: d.apple_pay.status_details?.error_message ?? d.google_pay.status_details?.error_message ?? null,
+  }
 }
 
 const krevStripe = () => {
@@ -237,6 +265,24 @@ const oppdaterKontostatusStep = createStep(
     }
     const status = kontoStatus(konto, manuell.manuell)
     await bonder.updateBondes({ id: bonde.id, ...status })
+    // Uten domenet virker kortfeltet likevel, bare uten Apple Pay og Google Pay. Det prøves igjen neste gang
+    // statusen leses.
+    if (status.betaling_klar) {
+      await sikreBetalingsdomene(stripe_konto)
+        .then((d) => {
+          if (d && (!d.pa || d.apple_pay !== "active" || d.google_pay !== "active")) {
+            logger.warn(
+              `Stripe: ${d.domene} på ${stripe_konto} er ikke klart. På: ${d.pa}, Apple Pay: ${d.apple_pay}, ` +
+                `Google Pay: ${d.google_pay}. ${d.feil ?? ""}`
+            )
+          } else if (d?.ny) {
+            logger.info(`Stripe: ${d.domene} er registrert på ${stripe_konto}`)
+          }
+        })
+        .catch((e: Error) => {
+          logger.error(`Stripe: domenet for Apple Pay og Google Pay ble ikke registrert på ${stripe_konto}: ${e.message}`)
+        })
+    }
     return new StepResponse({
       bonde_id: bonde.id,
       ...status,

@@ -74,8 +74,11 @@ export type Kasse = {
 
 export type Kortfelt = { nokkel: string; konto: string; belop_ore: number; test: boolean }
 
-// Hvordan ordren er betalt. Kortmerket og de fire siste sifrene kommer fra Stripe.
-export type Betalingsmate = { mate: "kort"; merke: string | null; siste4: string | null; test: boolean } | { mate: "manuell" }
+// Hvordan ordren er betalt. Kortmerket og de fire siste sifrene kommer fra Stripe. lommebok er «Apple Pay» eller
+// «Google Pay» når kortet lå der, og da vises navnet på lommeboken i stedet for sifrene.
+export type Betalingsmate =
+  | { mate: "kort"; merke: string | null; siste4: string | null; lommebok: string | null; test: boolean }
+  | { mate: "manuell" }
 
 // Selgeren slik hun sto i profilen da kunden bestilte.
 export type Ordreselger = {

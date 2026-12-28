@@ -78,6 +78,7 @@ export const en: Tekster = {
   "epost.kvittering.betaltNa": "Paid now",
   "epost.kvittering.medKort": "{belop} with {merke} ending in {siste4}",
   "epost.kvittering.medKortUtenMerke": "{belop} by card",
+  "epost.kvittering.medLommebok": "{belop} with {lommebok}",
   "epost.kvittering.sendes": "Ships",
   "epost.kvittering.kjopt": "What you bought",
   "epost.kvittering.mengderabatt": "Volume discount {prosent} %",

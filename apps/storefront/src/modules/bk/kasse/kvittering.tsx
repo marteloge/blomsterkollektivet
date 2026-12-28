@@ -76,9 +76,11 @@ export default function Kvittering(props: {
           <span>{t.rich("kvittering.lagtInn", { dato, b })}</span>
           {kort ? (
             <span>
-              {kort.merke && kort.siste4
-                ? t.rich("kvittering.betaltMedKort", { kort: kort.merke, siste: kort.siste4, b })
-                : t.rich("kvittering.betaltMedKortUten", { b })}
+              {kort.lommebok
+                ? t.rich("kvittering.betaltMedLommebok", { lommebok: kort.lommebok, b })
+                : kort.merke && kort.siste4
+                  ? t.rich("kvittering.betaltMedKort", { kort: kort.merke, siste: kort.siste4, b })
+                  : t.rich("kvittering.betaltMedKortUten", { b })}
             </span>
           ) : (
             k.test && <span>{t.rich("kvittering.betaltMed", { b })}</span>
@@ -167,9 +169,11 @@ export default function Kvittering(props: {
                     <li key={tillegg.nummer}>
                       {t("tillegg.linje", { dato: kortDato(tillegg.lagt_inn), plugger: tillegg.plugger, belop: kr(tillegg.total) })}
                       {tillegg.betaling?.mate === "kort" &&
-                        tillegg.betaling.merke &&
-                        tillegg.betaling.siste4 &&
-                        `, ${t("tillegg.kort", { kort: tillegg.betaling.merke, siste: tillegg.betaling.siste4 })}`}
+                        (tillegg.betaling.lommebok
+                          ? `, ${t("tillegg.lommebok", { lommebok: tillegg.betaling.lommebok })}`
+                          : tillegg.betaling.merke &&
+                            tillegg.betaling.siste4 &&
+                            `, ${t("tillegg.kort", { kort: tillegg.betaling.merke, siste: tillegg.betaling.siste4 })}`)}
                     </li>
                   ))}
                 </ul>

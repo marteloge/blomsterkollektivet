@@ -17,7 +17,8 @@ Listen bygger på koden og databasen slik de er lokalt, og på sidene sett i net
 |---|---|
 | **Kasse** | Tegnet og bygget 2026-12-21: `/dropp/<dropp>/kasse`, med adresse, frakt, summen fra Medusa, punktene kunden sier ja til, og betalingen. Se [kasse.md](kasse.md). Mangler en ekte betaling |
 | **Vipps per bonde** | Ikke bygget. Hver bonde skal ha sitt eget salgssted, så nøklene må lagres trygt per bonde, og betalingen må velge nøkler etter droppet. Se «Trenger svar» |
-| **Apple Pay og Google Pay** | Ikke bygget. Marte 2026-12-28: må løses, for Vipps er lagt bort. Kassen har Stripes felt som har dem, men de er slått av. Det som må til, står i [sending.md](sending.md), «Apple Pay og Google Pay». Må prøves på en ekte telefon |
+| **Apple Pay og Google Pay** | Bygget 2026-12-28, etter at Vipps ble lagt bort ([betaling-i-kassen.md](betaling-i-kassen.md), «Apple Pay og Google Pay»). Prøvd lokalt mot Stripes sandbox med kort. **Ikke sett på en telefon,** og ikke lagt ut. Google Pay må slås på én gang til hos Stripe når de ekte nøklene kommer |
+| **Hent selv** | Ikke bygget. Marte 2026-12-28: kunden skal kunne hente selv, og velge sted når flere bønder har henting. Forslag i [sending.md](sending.md) og [frakt-i-medusa.md](frakt-i-medusa.md). Vilkårene må si at planter som ikke hentes i tide, er kundens risiko |
 | **Ordren knyttet til droppet og bonden** | Bygget 2026-12-21: lenken `dropp-ordre`, og selgeren slik hun sto i profilen lagret på ordren |
 | **Frakt som fraktmåte** | Bygget 2026-12-21: én fraktmåte per dropp med droppets pris, laget første gang noen går til kassen. Hvem som frakter, og til hvilken pris, er fortsatt ikke avklart |
 | **Kvittering på skjerm og e-post** | Bygget 2026-12-21: `/bestilling/<ordre>`, e-post til kunden på hennes språk, beskjed til bonden, «Pakken er sendt» og «Ny sendetid». Ikke sendt på ordentlig før Resend er satt opp |

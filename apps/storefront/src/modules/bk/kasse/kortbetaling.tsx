@@ -12,8 +12,11 @@ import { FormEvent, ReactNode, useEffect, useMemo, useRef, useState } from "reac
 // KORTBETALINGEN i kassen (docs/kassedesign.md, «Betalingstrinnet»; skissen design/blaatrykk/kasse-kort.html).
 //
 // Kortfeltet er Stripes Payment Element, laget uten betaling («deferred intent»), så det vises med en gang og ingen
-// betaling lages for den som bare ser på. Når kunden trykker:
-//   1. elements.submit() kontrollerer kortfeltet.
+// betaling lages for den som bare ser på. Apple Pay og Google Pay står som egne valg i feltet når telefonen eller
+// nettleseren har dem, og butikkens domene er registrert på bondens konto (docs/betaling-i-kassen.md). Når kunden
+// trykker:
+//   1. elements.submit() kontrollerer kortfeltet, eller åpner arket til Apple Pay eller Google Pay. Apple krever at
+//      arket åpnes rett etter trykket, så ingenting som venter på nettet, må komme foran.
 //   2. startKortbetaling: backend kontrollerer brettet og lager betalingen på bondens konto, med summen kunden så.
 //      Er summen endret, lages ingenting, og kassen viser den nye summen.
 //   3. stripe.confirmPayment reserverer beløpet på kortet. Banken kan vise sin egen kontroll (3D Secure) i en boks
@@ -161,15 +164,16 @@ function Skjema(props: Props) {
     }
     sendt.current = true
     settMelding(null)
-    settTilstand("betaler")
     try {
+      // Arket til Apple Pay eller Google Pay står åpent her til kunden har godkjent. Knappen sier «Betaler» først
+      // etterpå, så den ikke sier «Venter på banken» mens kunden ser på arket.
       const kontroll = await elements.submit()
       if (kontroll.error) {
-        // Stripe viser feilen under feltet. Ingenting er sendt.
-        settTilstand("klar")
+        // Stripe viser feilen under feltet, eller kunden lukket arket. Ingenting er sendt.
         sendt.current = false
         return
       }
+      settTilstand("betaler")
       const start = await startKortbetaling(props.dropp, props.kort.belop_ore, true)
       if ("feil" in start) {
         stopp(start)
@@ -266,8 +270,8 @@ function Skjema(props: Props) {
             // Navnet og adressen er fylt ut i trinn 1, og sendes med når kortet bekreftes. E-posten står på «auto»:
             // med «never» krever Stripe at vi sender den, og et kort trenger den ikke, så feltet vises ikke.
             fields: { billingDetails: { name: "never", address: "never" } },
-            // Bare kort nå (docs/betaling-i-kassen.md): ingen Link, Apple Pay eller Google Pay.
-            wallets: { applePay: "never", googlePay: "never", link: "never" },
+            // Kort, Apple Pay og Google Pay (docs/betaling-i-kassen.md). Ikke Link: den lagrer kortet hos Stripe.
+            wallets: { applePay: "auto", googlePay: "auto", link: "never" },
             terms: { card: "never" },
           }}
           onReady={() => settLastet(true)}

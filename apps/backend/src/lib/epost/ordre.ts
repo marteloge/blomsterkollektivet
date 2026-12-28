@@ -93,12 +93,16 @@ const antallTekst = (sprak: string, l: Ordre["linjer"][number]) =>
 const detalj = (sprak: string, l: Ordre["linjer"][number]) =>
   l.antall > 1 ? `${antallTekst(sprak, l)} × ${kroner(sprak, l.sum / l.antall)}` : antallTekst(sprak, l)
 
-// «598,50 kr med Visa som slutter på 0007». Uten kort (den manuelle testbetalingen): bare beløpet.
+// «598,50 kr med Visa som slutter på 0007», eller «598,50 kr med Apple Pay». Uten kort (den manuelle
+// testbetalingen): bare beløpet.
 function betalt(sprak: string, o: Pick<Ordre, "betaling">, belop: number) {
   const sum = kroner(sprak, belop)
   const b = o.betaling
   if (b?.mate !== "kort") {
     return sum
+  }
+  if (b.lommebok) {
+    return tekst(sprak, "epost.kvittering.medLommebok", { belop: sum, lommebok: b.lommebok })
   }
   return b.merke && b.siste4
     ? tekst(sprak, "epost.kvittering.medKort", { belop: sum, merke: b.merke, siste4: b.siste4 })
@@ -370,9 +374,11 @@ export async function sendRefusjon(
     avsnitt([forste]),
     fakta([
       { navn: tekst(sprak, "epost.refusjon.belop"), verdi: sum },
-      ...(kort?.siste4
-        ? [{ navn: tekst(sprak, "epost.refusjon.kortet"), verdi: tekst(sprak, "epost.refusjon.kortSlutter", { siste4: kort.siste4 }) }]
-        : []),
+      ...(kort?.lommebok
+        ? [{ navn: tekst(sprak, "epost.refusjon.kortet"), verdi: kort.lommebok }]
+        : kort?.siste4
+          ? [{ navn: tekst(sprak, "epost.refusjon.kortet"), verdi: tekst(sprak, "epost.refusjon.kortSlutter", { siste4: kort.siste4 }) }]
+          : []),
       { navn: tekst(sprak, "epost.kvittering.dato"), verdi: dato(sprak, new Date()) },
       ...(kort ? [{ navn: tekst(sprak, "epost.refusjon.nar"), verdi: tekst(sprak, "epost.refusjon.virkedager") }] : []),
     ]),

@@ -5,7 +5,7 @@ import { fase, kanBestilles } from "./fase"
 import { lesMedbonderI } from "./medbonde"
 import { MANUELL_BETALING, type Selger } from "./kasse"
 import { rabatterIOrdre } from "./rabattkode"
-import { STRIPE_BETALING, stripeErPa, stripeErTest, tilOre } from "./stripe"
+import { lommeboknavn, STRIPE_BETALING, stripeErPa, stripeErTest, tilOre } from "./stripe"
 import { type Raordre, statusFor, tilBondeordre, tilleggTil } from "./ordre"
 import { feil } from "./tekster"
 import { finnApenBestilling, lesPakke } from "./tillegg"
@@ -168,19 +168,21 @@ const KORTMERKER: Record<string, string> = {
 }
 
 // Hvordan ordren er betalt: med kort (merket og de fire siste sifrene fra Stripe), eller med den manuelle betalingen.
+// lommebok er «Apple Pay» eller «Google Pay» når kortet lå der. Da vises navnet på lommeboken, ikke sifrene.
 // avgift_ore er andelen vår som Stripe trekker fra betalingen (application_fee_amount).
 type Betalingsmate =
-  | { mate: "kort"; merke: string | null; siste4: string | null; test: boolean; avgift_ore: number }
+  | { mate: "kort"; merke: string | null; siste4: string | null; lommebok: string | null; test: boolean; avgift_ore: number }
   | { mate: "manuell" }
 
 function betalingsmate(betalinger: { provider_id: string; data: Record<string, unknown> | null }[]): Betalingsmate | null {
   const kort = betalinger.find((b) => b.provider_id === STRIPE_BETALING)
   if (kort) {
-    const k = (kort.data?.kort ?? null) as { merke?: string; siste4?: string } | null
+    const k = (kort.data?.kort ?? null) as { merke?: string; siste4?: string; lommebok?: string | null } | null
     return {
       mate: "kort",
       merke: k?.merke ? (KORTMERKER[k.merke] ?? k.merke) : null,
       siste4: k?.siste4 || null,
+      lommebok: lommeboknavn(k?.lommebok),
       test: kort.data?.livemode === false,
       avgift_ore: typeof kort.data?.avgift_ore === "number" ? kort.data.avgift_ore : 0,
     }
@@ -395,7 +397,7 @@ export async function lesBestilling(container: MedusaContainer, order_id: string
 
 // Kunden ser kortet, ikke andelen vår av betalingen.
 const utenAndel = (b: Betalingsmate | null) =>
-  b?.mate === "kort" ? { mate: b.mate, merke: b.merke, siste4: b.siste4, test: b.test } : b
+  b?.mate === "kort" ? { mate: b.mate, merke: b.merke, siste4: b.siste4, lommebok: b.lommebok, test: b.test } : b
 
 // Kvitteringen i butikken: det kunden selv har skrevet og kjøpt. Ingen e-poster til bonden.
 export const tilKvittering = (o: Ordre) => ({
