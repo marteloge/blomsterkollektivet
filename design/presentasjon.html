@@ -102,6 +102,7 @@
     <a href="#sett">Hva som er sett, og hva som ikke er det</a>
     <a href="#ikke-rettet">Funnet, ikke rettet</a>
   </nav>
+  <p class="dus">E-postene har sin egen presentasjon, laget i en annen økt samme natt: <a href="runde14/index.html">designrunden for e-postene</a>. Valgene der er ikke gjentatt her.</p>
 
   <!-- ───────────── Valg 1 ───────────── -->
   <h2 id="valg-dropp"><small>Valg 1</small>Hvordan skal «Alle dropp» se ut?</h2>
@@ -284,14 +285,22 @@
 
   <!-- ───────────── Valg 4 ───────────── -->
   <h2 id="valg-ut"><small>Valg 4</small>Skal forsiden legges ut?</h2>
-  <p id="pr-status">Alt som er bygget på forsiden siden 27. desember, ligger i én gren (<a href="https://github.com/marteloge/blomsterkollektivet/pull/32">PR 32</a>). Den er ikke flettet inn og ikke lagt ut.</p>
+  <p id="pr-status">Alt som er bygget på forsiden siden 27. desember, ligger i én gren (<a href="https://github.com/marteloge/blomsterkollektivet/pull/32">PR 32</a>). Den er ikke flettet inn og ikke lagt ut. På domenet står forsiden slik den var 27. desember om ettermiddagen, sammen med målingen og spørsmålet om informasjonskapsler, som etter loggen fra den andre økten ble lagt ut klokka 23.42.</p>
+  <p>I natt kolliderte grenen med målingen. Jeg la den oppå det som ligger ute, og prøvde forsiden på nytt etterpå: knappen i toppen, valg av blomst, tilbakeknappen og arket på mobil virker som før.</p>
   <p>Se hva som er med under <a href="#bygget">Det som er bygget siden sist</a>. Sier du ja, fletter jeg og legger ut, og ser på den ekte siden etterpå.</p>
+  <h3>Én ting du bør vite før du svarer</h3>
+  <p>Spørsmålet om informasjonskapsler og arket fra bunnen er aldri sett sammen før i natt. På mobil dekker spørsmålet bonden og bestillingsknappen i arket til kunden har svart ja eller nei. Ingenting er ødelagt, men det er det første en ny besøkende ser når hun trykker på en blomst.</p>
+  <figure class="smal">
+    <img src="presentasjon/bilder/kapsel-over-arket-390.png" alt="Mobil: spørsmålet om informasjonskapsler ligger over arket med Candy Scoop" loading="lazy">
+    <figcaption>Lokalt finnes ingen målenøkkel, så jeg åpnet spørsmålet med lenken i bunnen. På domenet kommer det av seg selv.</figcaption>
+  </figure>
 
   <fieldset data-valg="Legge ut forsiden">
     <legend>Valg 4 · Legge ut</legend>
     <label><input type="radio" name="ut" value="ja, flett og legg ut"> Ja, flett og legg ut</label>
     <label><input type="radio" name="ut" value="vent, jeg vil se på den lokalt først"> Vent, jeg vil se på den lokalt først</label>
     <label><input type="radio" name="ut" value="vent til Safari og iPhone er prøvd"> Vent til Safari og iPhone er prøvd</label>
+    <label><input type="radio" name="ut" value="vent, gjør noe med spørsmålet om informasjonskapsler over arket først"> Vent, gjør noe med spørsmålet om informasjonskapsler over arket først</label>
   </fieldset>
 
   <!-- ───────────── Valg 5 ───────────── -->
@@ -437,6 +446,8 @@
   <!-- ───────────── Ikke rettet ───────────── -->
   <h2 id="ikke-rettet">Funnet, ikke rettet</h2>
   <ul>
+    <li>På mobil dekker spørsmålet om informasjonskapsler arket med valgt blomst til kunden har svart. Se valg 4.</li>
+    <li>Mappen <code>design/runde14</code> inneholder nå to runder: forsiden (denne økten) og e-postene (den andre økten). Ingen filer kolliderer, men navnet er brukt to ganger.</li>
     <li>Et langt droppnavn («Vårskabiosa») klippes i overskriften på droppsiden på mobil.</li>
     <li>Bølgekanten på siden for bønder og i innloggingsvinduet er ikke justert slik flisene på forsiden er.</li>
     <li>Skjemaet for vurdering bruker samme mønster som ga feilen der bondens side åpnet nederst. Ikke sett at det feiler, ikke rettet.</li>
