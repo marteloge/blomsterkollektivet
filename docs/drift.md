@@ -85,7 +85,8 @@ Marte ba om at ingenting skulle være overkill. Dette er kuttet nå, med når de
 | Egen arbeiderprosess for Medusa | Én prosess gjør alt. En tung jobb kan gjøre butikken treg | Når det finnes tunge jobber, for eksempel utsending av e-post til mange |
 | Turnstile på nyhetsbrevet og grense for antall forsøk | Bare et skjult felt mot roboter | Når det kommer søppel, eller før kassen |
 | Cloudflare Access foran admin | Innloggingen til admin er åpen for alle som finner adressen | Når det finnes ordre og kundedata |
-| Innboks for `hei@` | Cloudflare sender adressen videre til én innboks utenfor domenet. Svar fra kunder havner der | Når Marte har sagt hvem som skal lese den |
+| Felles innboks for `hei@` | `hei@` går til Martes egen Gmail (se «Innboksen for `hei@`»). Fjola kan ikke lese den | Når Fjola skal svare kunder. Google godtok ikke Martes telefonnummer for en ny konto |
+| Alt annet til domenet (`*@`) | Går fortsatt til Håkons adresse, som før 2026-12-28 | Når Marte har sagt hvor det skal |
 | Egen side for «fant ikke» | Next sin egen, på engelsk | Sammen med kassen |
 
 Jokerposten `*` i Cloudflare peker fortsatt til Vercel. Adresser som ikke finnes, svarer derfor med en feilside fra Cloudflare (526). Den kan slettes når Vercel-prosjektet ikke skal brukes mer.
@@ -135,6 +136,16 @@ Den kjører Medusa på en tjener av samme type som vår minste (2 kjerner, 4 GB)
 - **Butikken må kjøre på tjeneren**, ved siden av Medusa. Det er én tjeneste mer enn han har.
 - **Flere selgere.** Hver bonde har sine egne Vipps-nøkler, og de må lagres kryptert i databasen, ikke i `.env`.
 - **Bøndene laster opp bilder.** Filene vokser med bruken og må være med i backupen.
+
+## Innboksen for `hei@`
+
+Satt opp 2026-12-28. Adressene står ikke her, for repoet er offentlig.
+
+- **Inn:** Cloudflare Email Routing sender `hei@blomsterkollektivet.no` til Martes egen Gmail. Fram til 2026-12-28 gikk den til Håkons adresse, fra en regel laget i mars. Regelen for alt annet til domenet (`*@`) er ikke rørt og går fortsatt til Håkon.
+- **Ut:** i Gmail står «Send e-post som» med `Blomsterkollektivet <hei@blomsterkollektivet.no>`. Gmail sender gjennom Resend: `smtp.resend.com`, port 587 med TLS, brukernavn `resend`, og en egen nøkkel som passord. Nøkkelen heter «Gmail hei@blomsterkollektivet.no» i Resend, kan bare sende, og bare fra dette domenet. Den finnes bare i Gmail-innstillingene. Mistes den, lages en ny i Resend og legges inn under «endre info».
+- **Svar:** Gmail svarer fra den adressen kunden skrev til. Det var slått på fra før.
+- **Samlet:** etiketten «Blomsterkollektivet» i Gmail får alt som er sendt til eller fra domenet. Filteret sender aldri slik e-post til søppelpost.
+- **Senere:** en egen postkasse på domenet (for eksempel Google Workspace) kan erstatte dette. Da flyttes mottaket fra Cloudflare til den, og kundene merker ingenting.
 
 ## E-post med Resend
 
