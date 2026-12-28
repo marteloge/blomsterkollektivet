@@ -25,7 +25,7 @@ export default async function LoggInn(props: { searchParams: Promise<{ neste?: s
   const videre = neste ? `?neste=${encodeURIComponent(neste)}` : ""
 
   return (
-    <div className="konto-smal">
+    <div className="konto-dor">
       <h1>{t("loggInn.tittel")}</h1>
       {erMelding(melding) && (
         <p className="konto-ok" role="status">

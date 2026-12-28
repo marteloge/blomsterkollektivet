@@ -166,8 +166,9 @@ main, .slutt { position: relative; z-index: 1; }
 .hode nav [aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
 /* «Meny» vises bare på smale skjermer (under). Står under .hode: admin har en annen .menyknapp (siden.css). */
 .hode .menyknapp { display: none; }
-/* Åpningen mellom tegningene ligger litt til venstre for midten (32–62 % av bredden), så teksten gjør det også. */
-.midt { position: relative; z-index: 1; flex: 1; display: grid; place-items: center; padding: 5vh 6% 3vh 0; text-align: center; }
+/* Teksten står midt i bredden, på linje med pillen nederst. Åpningen mellom tegningene (32–64 % av bredden) ligger
+   litt til venstre for midten, men teksten går klar av dem. */
+.midt { position: relative; z-index: 1; flex: 1; display: grid; place-items: center; padding: 5vh 0 3vh; text-align: center; }
 .midt > div { width: min(28%, 440px); }
 .midt h1 { font-size: clamp(34px, min(4.2vw, 8vh), 68px); text-wrap: balance; }
 .midt p { margin: 22px 0 30px; font-size: clamp(16px, 1.3vw, 19px); color: var(--dus); }

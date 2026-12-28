@@ -7,6 +7,14 @@
 .konto section { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--linje); }
 .konto section p + p { margin-top: 10px; }
 .konto-smal { max-width: 520px; }
+/* DØRENE (/logg-inn, /ny-konto, /glemt-passord og /nytt-passord): én smal spalte midt på siden. Overskriften og
+   lenkene står midtstilt, feltene har ledeteksten til venstre, og knappene går i full bredde. */
+.konto .konto-dor { max-width: 420px; margin-inline: auto; padding-top: clamp(0px, 6vh, 64px); }
+.konto .konto-dor h1 { font-size: clamp(36px, 5vw, 56px); text-align: center; }
+.konto .konto-dor .konto-ingress { font-size: 17px; text-align: center; }
+.konto .konto-dor .konto-skjema .knapp { justify-self: stretch; text-align: center; }
+.konto .konto-dor .konto-skjema + .konto-skjema { margin-top: 12px; }
+.konto .konto-dor .konto-lenker { justify-content: center; }
 .konto-ingress { margin-top: 14px; font-size: clamp(18px, 1.5vw, 21px); }
 .konto-ingress p + p { margin-top: 10px; }
 

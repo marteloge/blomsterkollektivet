@@ -1,6 +1,6 @@
-import { hentKunde } from "@lib/bk/api"
+import { harGoogle, hentKunde } from "@lib/bk/api"
 import { trygg } from "@lib/bk/innlogging"
-import { lagKonto } from "@lib/bk/konto"
+import { lagKonto, loggInnMedGoogle } from "@lib/bk/konto"
 import { Felt, Skjema } from "@modules/bk/konto/skjema"
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
@@ -14,13 +14,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function NyKonto(props: { searchParams: Promise<{ neste?: string }> }) {
   const { neste } = await props.searchParams
-  if (await hentKunde()) {
+  const [kunde, google] = await Promise.all([hentKunde(), harGoogle()])
+  if (kunde) {
     redirect(trygg(neste))
   }
   const t = await getTranslations("konto")
 
   return (
-    <div className="konto-smal">
+    <div className="konto-dor">
       <h1>{t("nyKonto.tittel")}</h1>
       <Skjema handling={lagKonto} knapp={t("nyKonto.knapp")}>
         <input type="hidden" name="neste" value={neste ?? ""} />
@@ -39,6 +40,12 @@ export default async function NyKonto(props: { searchParams: Promise<{ neste?: s
           hjelp={t("felt.minst8")}
         />
       </Skjema>
+      {/* Første gang lager Google-innloggingen kontoen, så den hører hjemme her også. */}
+      {google && (
+        <Skjema handling={loggInnMedGoogle} knapp={t("loggInn.google")} kontur>
+          <input type="hidden" name="neste" value={neste ?? ""} />
+        </Skjema>
+      )}
       <p className="konto-lenker">
         <Link className="lenke" href={`/logg-inn${neste ? `?neste=${encodeURIComponent(neste)}` : ""}`}>
           {t("nyKonto.harKonto")}

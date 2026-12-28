@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function GlemtPassord() {
   const t = await getTranslations("konto")
   return (
-    <div className="konto-smal">
+    <div className="konto-dor">
       <h1>{t("glemtPassord.tittel")}</h1>
       <p className="konto-ingress">{t("glemtPassord.ingress")}</p>
       <Skjema handling={glemtPassord} knapp={t("glemtPassord.knapp")}>

@@ -1148,3 +1148,11 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
 - **Tjeneren har ingen dropp, ingen bønder og ingen ordre.** `/dropp` viser derfor «Ingen åpne dropp nå», og kortene, filtrene og kartet er ikke sett på domenet. Slekten heter `skabiosa` i adressen der, ikke `scabiosa` som lokalt.
 - **Oversettelser er slått på på tjeneren** (lokalt er de av), men artsnavnet og fargeteksten har ingen oversettelser, så «Sørgeskabiosa» og «Rosa og hvit» står på norsk på svensk, dansk og engelsk. Forslag til Marte: vis det latinske navnet der oversettelsen mangler, og fargegruppen i stedet for fritekstfargen. Ikke bygget.
 - **Ikke sett:** en ekte iPhone, og droppkortene på domenet.
+
+### 2026-12-28, sent: toppen på forsiden og innloggingen står midt på siden
+
+- Fra Marte, med skjermbilde av forsiden på domenet: «ser ikke ut som om ting er sentrert?» Og om `/logg-inn`: «Denne var litt kjip? sentrere på midten? Kan vi legge til social login?» Og om `/ny-konto`: «ta denne i samme slengen».
+- **Forsiden:** teksten i toppen sto 3 % til venstre for midten med vilje, fordi åpningen mellom tegningene ligger litt til venstre. Etter at informasjonskapsel-pillen kom nederst i midten, så det skjevt ut: knappen sto 48 px til venstre for pillen på Martes skjerm. Teksten står nå midt i bredden. Den går klar av tegningene på 1024, 1280, 1440, 1568 og 1920 px.
+- **Innloggingen:** `/logg-inn`, `/ny-konto`, `/glemt-passord` og `/nytt-passord` er én spalte på 420 px midt på siden, med midtstilt overskrift og lenker, og knapper i full bredde (`.konto-dor` i `styles/konto.css`). «Min side» er som før.
+- **Innlogging med Google var bygget fra før, men er slått av** til serveren har nøkler fra Google, og er aldri prøvd. Knappen «Fortsett med Google» vises nå også på `/ny-konto` når nøklene finnes. Det som mangler, er at Marte lager nøklene (oppskrift i `README.md` i roten).
+- **Ikke sett:** knappen for Google, for den vises ikke uten nøkler.

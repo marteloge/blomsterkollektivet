@@ -15,7 +15,7 @@ export default async function NyttPassord(props: { searchParams: Promise<{ token
   const t = await getTranslations("konto")
 
   return (
-    <div className="konto-smal">
+    <div className="konto-dor">
       <h1>{t("nyttPassord.tittel")}</h1>
       {token && email ? (
         <Skjema handling={settNyttPassord} knapp={t("nyttPassord.knapp")}>
