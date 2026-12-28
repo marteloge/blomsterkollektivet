@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Avmeldingen: i dag og forslaget — Blomsterkollektivet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blaatrykk.css">
+<style>
+/* OVERSIKTEN over avmeldingen, 2026-12-28. Til Marte, som ikke ser bilder i samtalen. «I dag» er skjermbilder fra den
+   lokale butikken. «Forslaget» er skissen varsler-av-valg.html i en ramme, og den kan trykkes på. */
+body { padding-bottom: 120px; }
+.ov { max-width: 1280px; margin: 0 auto; padding: 48px 40px 0; }
+.ov h1 { font-size: clamp(40px, 4.4vw, 60px); line-height: 1.04; }
+.ov .ingress { max-width: 720px; margin-top: 14px; font-size: 18px; line-height: 1.55; color: var(--dus); }
+.ov nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-weight: 700; }
+.ov nav a { text-decoration: underline; text-underline-offset: 4px; }
+.ov section { margin-top: 84px; }
+.ov h2 { font-size: clamp(30px, 3vw, 40px); }
+.ov h3 { margin-top: 40px; font: 800 13px/1.2 "Manrope", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--dus); }
+.ov section > p { max-width: 720px; margin-top: 10px; font-size: 17px; line-height: 1.55; }
+.ov ul.punkter { max-width: 720px; margin-top: 12px; padding-left: 20px; list-style: disc; font-size: 16.5px; line-height: 1.55; }
+.ov ul.punkter li + li { margin-top: 6px; }
+/* I DAG: skjermbildene under hverandre, store nok til å lese, hvert med en linje om hva det viser. */
+.idag { display: grid; grid-template-columns: minmax(0, 1000px); gap: 28px; margin-top: 16px; }
+.idag figure { margin: 0; }
+.idag figcaption { margin-bottom: 8px; font-size: 15px; font-weight: 700; }
+.idag img { display: block; width: 100%; height: auto; border: 1px solid var(--linje); border-radius: 16px; }
+/* FORSLAGET: skissen i en ramme som er bred nok til at den viser utgaven for bred skjerm. */
+.ramme { margin-top: 16px; border: 1px solid var(--linje); border-radius: 16px; overflow: hidden; background: var(--bunn); }
+.ramme iframe { display: block; width: 100%; height: 940px; border: 0; }
+.rammelinje { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; margin-top: 8px; font-size: 14.5px; color: var(--dus); }
+.rammelinje a { font-weight: 700; color: var(--blekk); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) {
+  .ov { padding: 28px 20px 0; }
+}
+</style>
+</head>
+<body>
+
+<main class="ov">
+  <h1>Avmeldingen: i dag og forslaget</h1>
+  <p class="ingress">Siden kunden kommer til når hun trykker «Få ikke flere e-poster om …» nederst i en e-post. Under «I dag» er skjermbilder fra butikken slik den er bygget. Under «Forslaget» er skissen, og den kan du trykke på.</p>
+  <nav aria-label="På siden"><a href="#bonde">Fra en e-post om en bonde</a><a href="#plante">Fra en e-post om en plante</a><a href="#velg">Velg hva du får</a></nav>
+
+  <section id="bonde">
+    <h2>Fra en e-post om en bonde</h2>
+
+    <h3>I dag</h3>
+    <div class="idag">
+      <figure><figcaption>1. Lenken åpner et spørsmål. Ingenting er endret ennå.</figcaption><img src="avmelding-i-dag/1-sporsmal.png" alt="Spørsmålet «Få ikke flere e-poster om Blomster i Byen?» med knappen «Meld av»" width="1440" height="900"></figure>
+      <figure><figcaption>2. Etter «Meld av». Nå kommer de milde valgene.</figcaption><img src="avmelding-i-dag/2-avmeldt.png" alt="Siden etter avmelding, med «Vil du heller …», «Meld av alt» og «Hvorfor meldte du deg av?»" width="1440" height="1932"></figure>
+    </div>
+
+    <h3>Forslaget</h3>
+    <ul class="punkter">
+      <li>De milde valgene står først, og ingenting skjer før hun velger.</li>
+      <li>Full avmelding er det fjerde kortet, like stort som de andre.</li>
+      <li>«Hvorfor meldte du deg av?» vises bare når hun er meldt av.</li>
+    </ul>
+    <div class="ramme"><iframe src="varsler-av-valg.html?type=bonde" title="Skissen for en bonde"></iframe></div>
+    <p class="rammelinje"><span>Prøv et valg, og så «Angre».</span><a href="varsler-av-valg.html?type=bonde">Åpne skissen alene</a></p>
+  </section>
+
+  <section id="plante">
+    <h2>Fra en e-post om en plante</h2>
+    <p>Siden er den samme, med blomsten i stedet for bildet av bonden. Bildene sier «Scabiosa» fordi den lokale databasen er eldre. I butikken som er ute, heter slekten «Skabiosa».</p>
+
+    <h3>I dag</h3>
+    <div class="idag">
+      <figure><figcaption>1. Spørsmålet.</figcaption><img src="avmelding-i-dag/plante-1-sporsmal.png" alt="Spørsmålet «Få ikke flere e-poster om Scabiosa?» med knappen «Meld av»" width="1440" height="900"></figure>
+      <figure><figcaption>2. Etter «Meld av». Bare to milde valg.</figcaption><img src="avmelding-i-dag/plante-2-avmeldt.png" alt="Siden etter avmelding fra en plante, med «Samlet én gang i uka» og «Pause all e-post i 30 dager»" width="1440" height="1791"></figure>
+    </div>
+    <ul class="punkter">
+      <li>«Bare én sort» kommer i tillegg når e-posten gjaldt en sort og hun følger hele slekten. Det er lest i koden, ikke sett.</li>
+      <li>I tittelen deles «e-poster» over to linjer ved bindestreken. Ikke rettet.</li>
+    </ul>
+
+    <h3>Forslaget</h3>
+    <div class="ramme"><iframe src="varsler-av-valg.html?type=plante" title="Skissen for en plante"></iframe></div>
+    <p class="rammelinje"><span>Her følger hun hele slekten, og e-posten gjaldt Banana Scoop.</span><a href="varsler-av-valg.html?type=plante">Åpne skissen alene</a></p>
+  </section>
+
+  <section id="velg">
+    <h2>Velg hva du får</h2>
+    <p>Den andre lenken i e-postene går hit, uten innlogging. De tre kortene under bonden er valgene hun har i dag. «Oppdateringer fra bonden» blir et fjerde kort i samme rad, hvis det bygges.</p>
+
+    <h3>I dag</h3>
+    <div class="idag">
+      <figure><img src="avmelding-i-dag/3-velg.png" alt="Siden «Følger og varsler» med valgene for Blomster i Byen, nyhetsbrevet og hvor ofte" width="1440" height="2745"></figure>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
