@@ -5,6 +5,90 @@
   "ogsaKalt": "Også kalt {navn}.",
   "dyrkerad": "Dyrkeråd",
   "smuler": "Brødsmulesti",
+  "kanBestilles": "Kan bestilles nå",
+  "livsmerke": "{kulde} {levetid}",
+  "om": {
+    "tittel": "Om plantebiblioteket"
+  },
+  "utvalg": {
+    "filtre": "Filtre",
+    "lukkFiltre": "Lukk filtrene",
+    "antallAv": "{antall} av {total, plural, one {# sort} other {# sorter}}",
+    "valgt": "valgt",
+    "antallValgt": "{antall} valgt",
+    "ingentingValgt": "Ingenting valgt",
+    "fjernAlle": "Fjern alle",
+    "fjernAlleValg": "Fjern alle valg",
+    "valgtNa": "Valgt:",
+    "fjern": "Fjern {navn}",
+    "fjernSok": "Fjern søket {q}",
+    "visning": "Visning",
+    "foto": "Foto",
+    "hoder": "Hoder",
+    "alle": "Alle",
+    "vis": "Vis {antall, plural, one {# sort} other {# sorter}}",
+    "ingenPasser": "Ingen sorter passer",
+    "taBort": "Ta bort ett av valgene:",
+    "uten": "Uten {navn}",
+    "utenSok": "Uten «{q}»",
+    "sorterSkjult": "{antall, plural, one {sort} other {sorter}}",
+    "visFlere": "Vis {antall} til",
+    "andreFarger": "Andre farger",
+    "gruppe": {
+      "farge": "Farge",
+      "bestill": "Vis bare",
+      "levetid": "Livssyklus",
+      "kulde": "Tåler kulde",
+      "blomst": "Blomsten",
+      "vaseliv": "Vaseliv",
+      "bonde": "Dyrkes av"
+    },
+    "kuldehint": {
+      "hardfor": "tåler frost",
+      "halvhardfor": "ut etter siste frost",
+      "varmekjaer": "trenger varm jord"
+    },
+    "blomst": {
+      "liten": "Under 5 cm",
+      "middels": "5–7 cm",
+      "stor": "8 cm eller mer"
+    },
+    "vaseliv": {
+      "7": "Minst en uke",
+      "10": "Minst ti dager"
+    }
+  },
+  "flis": {
+    "bildeKommer": "Bilde kommer",
+    "utenBilde": ", uten bilde",
+    "dyrkesAv": "Dyrkes av {bonder}",
+    "ingenBonde": "Ingen bonde ennå"
+  },
+  "panel": {
+    "teller": "{nr} av {antall}",
+    "forrige": "Forrige sort",
+    "neste": "Neste sort",
+    "lukk": "Lukk",
+    "serien": "{serie}-serien",
+    "blomst": "{cm} blomst",
+    "vaseliv": "{dager} dager i vase",
+    "hoyde": "{cm} høy",
+    "kanBestillesAv": "Kan bestilles av",
+    "dyrkesAv": "Dyrkes av",
+    "dyrkesOgsaAv": "Dyrkes også av",
+    "bestillInnen": "Bestill innen {dato}.",
+    "sluttsalg": "Det som er igjen, selges til og med {dato}.",
+    "sendes": "Sendes {nar}.",
+    "harIkkeApnet": "Dyrker den, men har ikke åpnet et dropp.",
+    "ingenBonde": "Ingen bonde dyrker den ennå.",
+    "ingenBondeFolg": "Følg sorten, så får du e-post når den kan bestilles.",
+    "seHele": "Se hele sorten"
+  },
+  "feil": {
+    "tittel": "Plantebiblioteket kan ikke vises akkurat nå.",
+    "tekst": "Prøv igjen om litt.",
+    "igjen": "Prøv igjen"
+  },
   "meta": {
     "beskrivelse": "Et oppslagsverk over {antall, plural, one {# sort} other {# sorter}} som blomsterbøndene dyrker, {hvilke}.",
     "enSlekt": "i slekten {navn}",
@@ -14,23 +98,16 @@
   },
   "sok": {
     "etikett": "Søk i plantebiblioteket",
-    "plassholder": "Sort, art eller farge",
+    "plassholder": "Søk: navn, farge eller bonde",
     "knapp": "Søk",
-    "ingen": "Ingen sorter passer til søket.",
-    "nullstillSoket": "Nullstill søket",
-    "nullstill": "Nullstill",
-    "sider": "Sider",
-    "forrige": "Forrige",
-    "neste": "Neste",
-    "side": "Side {side} av {sider}",
     "slekter": "Slektene i plantebiblioteket"
   },
-  "filter": {
-    "farge": "Farge",
-    "serie": "Serie",
-    "levetid": "Levetid"
-  },
   "verdi": {
+    "kulde": {
+      "hardfor": "Hardfør",
+      "halvhardfor": "Halvhardfør",
+      "varmekjaer": "Varmekjær"
+    },
     "farge": {
       "hvit": "Hvit",
       "gul": "Gul",
@@ -66,6 +143,9 @@
     "spenn": "fra {min} til {max} cm"
   },
   "fakta": {
+    "kulde": "Tåler kulde",
+    "vaseliv": "Vaseliv",
+    "dager": "{dager} dager",
     "levetid": "Levetid",
     "bruk": "Bruk",
     "lys": "Lys",
@@ -94,16 +174,16 @@
     "ki": "Laget med KI"
   },
   "art": {
-    "foredletAv": "Foredlet av {navn}.",
-    "andreSorter": "Andre sorter",
-    "sorterAv": "Sorter av {art}"
+    "om": "Om {art}",
+    "serier": "Seriene",
+    "foredletAv": "Foredlet av {navn}."
   },
   "slekt": {
+    "antallArter": "{antall, plural, one {# art} other {# arter}}",
+    "om": "Om {navn}",
     "metaTittel": "{navn}: {antall, plural, one {# sort} other {# sorter}} i plantebiblioteket",
     "serier": "Seriene er {serier}.",
     "serien": "Serien er {serie}.",
-    "topp": "Slekt · {antall, plural, one {# sort} other {# sorter}}",
-    "toppArter": "Slekt · {antall, plural, one {# sort} other {# sorter}} i {arter, plural, one {# art} other {# arter}}",
     "artene": "Artene i slekten",
     "sorterAv": "Sorter av {navn}"
   },
@@ -113,11 +193,59 @@
     "flereSorter": "Flere sorter av {slekt}",
     "slekten": "Slekten {slekt}",
     "seAlle": "Se alle {antall, plural, one {# sort} other {# sorter}} av {slekt}",
-    "omSlekten": "Om slekten {slekt}"
+    "omSlekten": "Om slekten {slekt}",
+    "serie": "{serie}-serien",
+    "latinsk": "Latinsk",
+    "merke": {
+      "blomst": "{blomst} blomst",
+      "liv": "{kulde} {levetid}",
+      "vaseliv": "{antall, plural, one {# dag} other {# dager}} i vase",
+      "vaselivSpenn": "{min}–{max} dager i vase",
+      "hoyde": "{hoyde} høy",
+      "blomstrer": "Blomstrer {nar}"
+    },
+    "kulde": {
+      "hardfor": "Hardfør",
+      "halvhardfor": "Halvhardfør",
+      "varmekjaer": "Varmekjær"
+    },
+    "kanBestillesAv": "Kan bestilles av",
+    "dyrkesAv": "Dyrkes av",
+    "dyrkesOgsaAv": "Dyrkes også av",
+    "bestillInnen": "Bestill innen {dato}.",
+    "sendes": "Sendes {nar}.",
+    "apner": "Dropp åpner {dato}.",
+    "kommer": "Et dropp kommer snart.",
+    "harIkkeApnet": "Dyrker den, men har ikke åpnet et dropp.",
+    "ingenBonde": "Ingen bonde dyrker den ennå.",
+    "ingenBondeFolg": "Følg sorten, så får du e-post når den kan bestilles."
+  },
+  "galleri": {
+    "navn": "Bilder av {navn}",
+    "ramme": "Bildene. Bla med piltastene.",
+    "rollebeskrivelse": "bildegalleri",
+    "forrige": "Forrige bilde",
+    "neste": "Neste bilde",
+    "teller": "{nr} av {antall}",
+    "velg": "Bilde {nr} av {antall}: {hva}",
+    "bildeKommer": "Bilde kommer",
+    "rolle": {
+      "stilker": "Stilkene",
+      "portrett": "Blomsterhodet",
+      "plante": "I åkeren",
+      "bukett": "I bukett",
+      "plugg": "Pluggen",
+      "annet": "Bilde"
+    },
+    "alt": {
+      "plante": "{navn} i åkeren",
+      "bukett": "{navn} i en bukett",
+      "plugg": "Pluggen til {navn}",
+      "annet": "{navn}"
+    }
   },
   "hvem": {
     "tittel": "Dropp med {navn}",
-    "fra": "fra {bonde}",
     "apent": "Åpent nå",
     "bestillInnen": "Bestill innen {dato}",
     "apner": "Åpner {dato}",

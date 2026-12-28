@@ -5,6 +5,90 @@
   "ogsaKalt": "Also known as {navn}.",
   "dyrkerad": "Growing tips",
   "smuler": "Breadcrumb",
+  "kanBestilles": "Available to order now",
+  "livsmerke": "{kulde} {levetid}",
+  "om": {
+    "tittel": "About the plant library"
+  },
+  "utvalg": {
+    "filtre": "Filters",
+    "lukkFiltre": "Close filters",
+    "antallAv": "{antall} of {total, plural, one {# variety} other {# varieties}}",
+    "valgt": "selected",
+    "antallValgt": "{antall} selected",
+    "ingentingValgt": "Nothing selected",
+    "fjernAlle": "Clear all",
+    "fjernAlleValg": "Clear all filters",
+    "valgtNa": "Selected:",
+    "fjern": "Remove {navn}",
+    "fjernSok": "Remove the search {q}",
+    "visning": "View",
+    "foto": "Photos",
+    "hoder": "Blooms",
+    "alle": "All",
+    "vis": "Show {antall, plural, one {# variety} other {# varieties}}",
+    "ingenPasser": "No varieties match",
+    "taBort": "Remove one of your filters:",
+    "uten": "Without {navn}",
+    "utenSok": "Without “{q}”",
+    "sorterSkjult": "{antall, plural, one {variety} other {varieties}}",
+    "visFlere": "Show {antall} more",
+    "andreFarger": "Other colours",
+    "gruppe": {
+      "farge": "Colour",
+      "bestill": "Show only",
+      "levetid": "Life cycle",
+      "kulde": "Cold tolerance",
+      "blomst": "Flower size",
+      "vaseliv": "Vase life",
+      "bonde": "Grown by"
+    },
+    "kuldehint": {
+      "hardfor": "survives frost",
+      "halvhardfor": "plant out after the last frost",
+      "varmekjaer": "needs warm soil"
+    },
+    "blomst": {
+      "liten": "Under 5 cm",
+      "middels": "5–7 cm",
+      "stor": "8 cm or more"
+    },
+    "vaseliv": {
+      "7": "At least a week",
+      "10": "At least ten days"
+    }
+  },
+  "flis": {
+    "bildeKommer": "Photo coming",
+    "utenBilde": ", no photo yet",
+    "dyrkesAv": "Grown by {bonder}",
+    "ingenBonde": "No grower yet"
+  },
+  "panel": {
+    "teller": "{nr} of {antall}",
+    "forrige": "Previous variety",
+    "neste": "Next variety",
+    "lukk": "Close",
+    "serien": "{serie} series",
+    "blomst": "{cm} flowers",
+    "vaseliv": "{dager} days in a vase",
+    "hoyde": "{cm} tall",
+    "kanBestillesAv": "Order from",
+    "dyrkesAv": "Grown by",
+    "dyrkesOgsaAv": "Also grown by",
+    "bestillInnen": "Order by {dato}.",
+    "sluttsalg": "What is left is sold until {dato}.",
+    "sendes": "Ships {nar}.",
+    "harIkkeApnet": "Grows it, but has not opened a drop.",
+    "ingenBonde": "No grower has it yet.",
+    "ingenBondeFolg": "Follow the variety and we will email you when it can be ordered.",
+    "seHele": "See the full variety"
+  },
+  "feil": {
+    "tittel": "The plant library cannot be shown right now.",
+    "tekst": "Please try again in a moment.",
+    "igjen": "Try again"
+  },
   "meta": {
     "beskrivelse": "A reference guide to {antall, plural, one {# variety} other {# varieties}} grown by our flower farmers, {hvilke}.",
     "enSlekt": "in the genus {navn}",
@@ -14,23 +98,16 @@
   },
   "sok": {
     "etikett": "Search the plant library",
-    "plassholder": "Variety, species or colour",
+    "plassholder": "Search: name, colour or grower",
     "knapp": "Search",
-    "ingen": "No varieties match your search.",
-    "nullstillSoket": "Clear search",
-    "nullstill": "Clear",
-    "sider": "Pages",
-    "forrige": "Previous",
-    "neste": "Next",
-    "side": "Page {side} of {sider}",
     "slekter": "Genera in the plant library"
   },
-  "filter": {
-    "farge": "Colour",
-    "serie": "Series",
-    "levetid": "Life cycle"
-  },
   "verdi": {
+    "kulde": {
+      "hardfor": "Hardy",
+      "halvhardfor": "Half-hardy",
+      "varmekjaer": "Tender"
+    },
     "farge": {
       "hvit": "White",
       "gul": "Yellow",
@@ -66,6 +143,9 @@
     "spenn": "{min} to {max} cm"
   },
   "fakta": {
+    "kulde": "Cold tolerance",
+    "vaseliv": "Vase life",
+    "dager": "{dager} days",
     "levetid": "Life cycle",
     "bruk": "Use",
     "lys": "Light",
@@ -94,16 +174,16 @@
     "ki": "Made with AI"
   },
   "art": {
-    "foredletAv": "Bred by {navn}.",
-    "andreSorter": "Other varieties",
-    "sorterAv": "Varieties of {art}"
+    "om": "About {art}",
+    "serier": "Series",
+    "foredletAv": "Bred by {navn}."
   },
   "slekt": {
+    "antallArter": "{antall, plural, one {# species} other {# species}}",
+    "om": "About {navn}",
     "metaTittel": "{navn}: {antall, plural, one {# variety} other {# varieties}} in the plant library",
     "serier": "The series are {serier}.",
     "serien": "The series is {serie}.",
-    "topp": "Genus · {antall, plural, one {# variety} other {# varieties}}",
-    "toppArter": "Genus · {antall, plural, one {# variety} other {# varieties}} in {arter, plural, one {# species} other {# species}}",
     "artene": "Species in the genus",
     "sorterAv": "Varieties of {navn}"
   },
@@ -113,11 +193,59 @@
     "flereSorter": "More varieties of {slekt}",
     "slekten": "The genus {slekt}",
     "seAlle": "See all {antall, plural, one {# variety} other {# varieties}} of {slekt}",
-    "omSlekten": "About the genus {slekt}"
+    "omSlekten": "About the genus {slekt}",
+    "serie": "{serie} series",
+    "latinsk": "Latin name",
+    "merke": {
+      "blomst": "{blomst} flower",
+      "liv": "{kulde} {levetid}",
+      "vaseliv": "{antall, plural, one {# day} other {# days}} in a vase",
+      "vaselivSpenn": "{min}–{max} days in a vase",
+      "hoyde": "{hoyde} tall",
+      "blomstrer": "Flowers {nar}"
+    },
+    "kulde": {
+      "hardfor": "Hardy",
+      "halvhardfor": "Half-hardy",
+      "varmekjaer": "Tender"
+    },
+    "kanBestillesAv": "Can be ordered from",
+    "dyrkesAv": "Grown by",
+    "dyrkesOgsaAv": "Also grown by",
+    "bestillInnen": "Order by {dato}.",
+    "sendes": "Ships {nar}.",
+    "apner": "Drop opens {dato}.",
+    "kommer": "A drop is coming soon.",
+    "harIkkeApnet": "Grows it, but hasn’t opened a drop.",
+    "ingenBonde": "No grower has it yet.",
+    "ingenBondeFolg": "Follow the variety and we’ll email you when it can be ordered."
+  },
+  "galleri": {
+    "navn": "Pictures of {navn}",
+    "ramme": "The pictures. Browse with the arrow keys.",
+    "rollebeskrivelse": "image gallery",
+    "forrige": "Previous picture",
+    "neste": "Next picture",
+    "teller": "{nr} of {antall}",
+    "velg": "Picture {nr} of {antall}: {hva}",
+    "bildeKommer": "Picture coming",
+    "rolle": {
+      "stilker": "Stems",
+      "portrett": "Flower head",
+      "plante": "In the field",
+      "bukett": "In a bouquet",
+      "plugg": "The plug",
+      "annet": "Picture"
+    },
+    "alt": {
+      "plante": "{navn} in the field",
+      "bukett": "{navn} in a bouquet",
+      "plugg": "The plug of {navn}",
+      "annet": "{navn}"
+    }
   },
   "hvem": {
     "tittel": "Drops with {navn}",
-    "fra": "from {bonde}",
     "apent": "Open now",
     "bestillInnen": "Order by {dato}",
     "apner": "Opens {dato}",

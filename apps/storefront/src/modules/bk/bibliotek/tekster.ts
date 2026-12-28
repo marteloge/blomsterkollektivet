@@ -1,4 +1,5 @@
-import { Biblioteksbilde } from "@lib/bk/typer"
+import { Biblioteksbilde, Fargegruppe } from "@lib/bk/typer"
+import type { CSSProperties } from "react"
 import type { useFormatter, useTranslations } from "next-intl"
 
 // Oversetteren for navnerommet bibliotek og formatereren, fra useTranslations/getTranslations og useFormatter/getFormatter.
@@ -12,7 +13,33 @@ export const LEVETIDER = ["ettarig", "toarig", "flerarig"]
 export const BRUK = ["snittblomst", "torkeblomst", "bed", "krukke", "pollinator", "spiselig"]
 export const LYS = ["sol", "halvskygge", "skygge"]
 
-const VERDIER = { farge: FARGER, levetid: LEVETIDER, bruk: BRUK, lys: LYS }
+export const KULDE = ["hardfor", "halvhardfor", "varmekjaer"]
+
+// Butikkens farge for hver fargegruppe: prikken i fargevalgene og fargen flisene og rammene i plantebiblioteket
+// tones i. Samme tabell i skjemaet der bonden foreslår en sort.
+export const FARGEHEX: Record<Fargegruppe, string> = {
+  hvit: "#FFFFFF",
+  gul: "#F2C94C",
+  oransje: "#F2994A",
+  rosa: "#F4A6C0",
+  rod: "#C0392B",
+  lilla: "#8E6BBF",
+  bla: "#4A78C2",
+  gronn: "#5C9A5C",
+  brun: "#8A5A3C",
+  svart: "#222222",
+}
+
+const hex = (gruppe: string | undefined) => (gruppe && gruppe in FARGEHEX ? FARGEHEX[gruppe as Fargegruppe] : null)
+
+// Sortens farger som stilen til en flis eller ramme: --t er hovedfargen, --t2 den andre (eller hovedfargen igjen).
+// En sort uten kjent fargegruppe står på hvitt.
+export const sortfarger = (fargegrupper: string[]) => {
+  const forste = hex(fargegrupper[0]) ?? FARGEHEX.hvit
+  return { "--t": forste, "--t2": hex(fargegrupper[1]) ?? forste } as CSSProperties & { "--t": string; "--t2": string }
+}
+
+const VERDIER = { farge: FARGER, levetid: LEVETIDER, bruk: BRUK, lys: LYS, kulde: KULDE }
 export type Verdigruppe = keyof typeof VERDIER
 
 export const kjent = (liste: string[], verdi: string) => liste.includes(verdi)
@@ -62,8 +89,18 @@ export const artsnavnHelt = (art: { navn: string | null; latinsk_navn: string })
   art.navn ? `${art.navn.toLowerCase()} (${art.latinsk_navn})` : art.latinsk_navn
 
 // Det første bildet med rollen, etter rekkefølgen bonden eller redaktøren har satt.
-export const bildeMedRolle = (bilder: Biblioteksbilde[], rolle: "stilker" | "portrett") =>
-  bilder.filter((bilde) => bilde.rolle === rolle).sort((a, b) => a.rekkefolge - b.rekkefolge)[0] ?? null
+export const bildeMedRolle = <B extends Pick<Biblioteksbilde, "rolle" | "rekkefolge">>(
+  bilder: B[],
+  rolle: "stilker" | "portrett"
+) => bilder.filter((bilde) => bilde.rolle === rolle).sort((a, b) => a.rekkefolge - b.rekkefolge)[0] ?? null
+
+// Livssyklusen med kulden når den er kjent: «Halvhardfør ettårig», ellers bare «Ettårig».
+export const livsmerke = (t: Oversetter, art: { levetid: string; kulde: string | null }) => {
+  const levetid = navnPa(t, "levetid", art.levetid)
+  return art.kulde
+    ? t("livsmerke", { kulde: navnPa(t, "kulde", art.kulde), levetid: levetid.toLocaleLowerCase() })
+    : levetid
+}
 
 export const stilkerAlt = (t: Oversetter, navn: string) => t("alt.stilker", { navn })
 export const portrettAlt = (t: Oversetter, navn: string) => t("alt.portrett", { navn })

@@ -6,18 +6,99 @@
   "liste": {
     "tittel": "Åpne dropp — pluggplanter på forhåndsbestilling",
     "beskrivelse": "Et dropp er et parti pluggplanter fra én bonde. Se hva en plugg er, hvordan et dropp virker, og hvilke dropp som er åpne og kommer.",
-    "droppene": {
-      "apent": "Åpent nå",
-      "kommer": "Kommer",
-      "tittelApne": "Åpne og kommende dropp",
-      "tittelKommer": "Dropp som kommer",
-      "tekst": "Hver bonde har sine dropp. Gå inn på et dropp for å se alle sortene, og planlegg brettet ditt før det åpner."
-    },
     "topp": {
-      "tittel": "Alle dropp",
-      "tekst": "Et dropp er et parti pluggplanter fra én bonde. Du bestiller mens droppet er åpent, og får alt sendt samlet når det er tid for å plante.",
-      "seApne": "Se åpne dropp",
-      "seKommende": "Se droppene som kommer"
+      "tittel": "Alle dropp"
+    },
+    "del": {
+      "apne": "Åpne nå",
+      "kommer": "Kommer"
+    },
+    "status": {
+      "apentIgjen": "Åpent nå · {dager, plural, =0 {siste dag} one {# dag igjen} other {# dager igjen}}",
+      "bestillInnen": "Bestill innen {dato}",
+      "sluttsalg": "Selges til {dato} · bindende bestilling",
+      "apner": "{dato} · Planlegg brettet før det åpner"
+    },
+    "filter": {
+      "omrade": "Filtre",
+      "sted": "Sted",
+      "kategori": "Kategori",
+      "livssyklus": "Livssyklus",
+      "bruk": "Bruk",
+      "blomst": "Blomst",
+      "farge": "Farge",
+      "kart": "Kart",
+      "visPaKart": "Vis på kart",
+      "sok": {
+        "sted": "Søk etter sted",
+        "blomst": "Søk etter blomst"
+      },
+      "ingenTreff": "Ingen treff",
+      "valgt": "valgt",
+      "fjern": "Fjern",
+      "fjernAlle": "Fjern alle",
+      "fjernValg": "Fjern {navn}",
+      "droppord": "{antall, plural, one {dropp} other {dropp}}",
+      "antallDropp": "{antall, plural, one {# dropp} other {# dropp}}",
+      "treff": "{antall} av {alle, plural, one {# dropp} other {# dropp}}",
+      "filtreValgt": "Filtre · {antall} valgt",
+      "vis": "Vis {antall, plural, one {# dropp} other {# dropp}}",
+      "skjulFiltre": "Skjul filtrene",
+      "hjelp": "Hva er en plugg?",
+      "verdi": {
+        "livssyklus": {
+          "ettarig": "Ettårig",
+          "toarig": "Toårig",
+          "flerarig": "Staude"
+        },
+        "bruk": {
+          "snittblomst": "Snittblomst",
+          "torkeblomst": "Tørkeblomst",
+          "bed": "Til bed",
+          "krukke": "Til krukke",
+          "pollinator": "Bievennlig",
+          "spiselig": "Spiselig"
+        },
+        "farge": {
+          "hvit": "Hvit",
+          "gul": "Gul",
+          "oransje": "Oransje",
+          "rosa": "Rosa",
+          "rod": "Rød",
+          "lilla": "Lilla",
+          "bla": "Blå",
+          "gronn": "Grønn",
+          "brun": "Brun",
+          "svart": "Svart"
+        }
+      }
+    },
+    "kart": {
+      "tittel": "Droppene på kartet",
+      "tall": "{antall, plural, one {# sted} other {# steder}}. Velg et sted for å se droppene der.",
+      "lukk": "Lukk kartet",
+      "steder": "Stedene",
+      "velg": "Velg {sted}",
+      "valgt": "Valgt: {sted}",
+      "fjern": "Fjern stedene",
+      "klynge": "steder",
+      "feil": "Kartet kunne ikke lastes. Listen gjør det samme: velg et sted for å se droppene der."
+    },
+    "tom": {
+      "tittel": "Ingen dropp passer.",
+      "taBort": "Ta bort ett av valgene:",
+      "uten": "Uten {navn}"
+    },
+    "ingen": {
+      "tittel": "Ingen åpne dropp nå",
+      "tekst": "Bøndene legger ut dropp før sesongen. Meld deg på nyhetsbrevet, så sier vi fra når det første åpner.",
+      "brev": "Få beskjed når et dropp åpner",
+      "folg": "Eller følg en bonde, og få e-post når hun åpner et dropp:"
+    },
+    "neste": {
+      "tittel": "Flere dropp kommer.",
+      "tekst": "Få beskjed på e-post når neste åpner.",
+      "knapp": "Få beskjed"
     },
     "slik": {
       "tittel": "Slik virker et dropp",
@@ -190,6 +271,9 @@
     "sortene": "Sortene i {navn}",
     "flere": "{antall, plural, one {og # sort til} other {og # sorter til}}",
     "sorter": "{antall, plural, one {# sort} other {# sorter}}",
+    "sendesIPosten": "Sendes i posten",
+    "seDroppet": "Se droppet",
+    "bindende": "Bindende bestilling",
     "tom": {
       "tittel": "Ingen dropp akkurat nå",
       "tekst": "Når en bonde legger ut et dropp, står det her. Meld deg på nyhetsbrevet, så får du beskjed når et dropp åpner. Du kan også se bøndene og følge dem du liker.",
@@ -199,6 +283,7 @@
   },
   "plugg": {
     "omrade": "Hva er en plugg?",
+    "ingress": "Et dropp er et parti pluggplanter fra én bonde. Du bestiller mens droppet er åpent, og får alt sendt samlet når det er tid for å plante.",
     "en": {
       "alt": "Liten plugg med synlige røtter under jordklumpen",
       "tittel": "En ung plante med egen rotklump",

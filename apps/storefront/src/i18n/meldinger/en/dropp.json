@@ -6,18 +6,99 @@
   "liste": {
     "tittel": "Open drops — plug plants to pre-order",
     "beskrivelse": "A drop is a batch of plug plants from one grower. See what a plug is, how a drop works, and which drops are open and coming up.",
-    "droppene": {
-      "apent": "Open now",
-      "kommer": "Coming",
-      "tittelApne": "Open and upcoming drops",
-      "tittelKommer": "Upcoming drops",
-      "tekst": "Each grower has their own drops. Open a drop to see all the varieties, and plan your tray before it opens."
-    },
     "topp": {
-      "tittel": "All drops",
-      "tekst": "A drop is a batch of plug plants from one grower. You order while the drop is open, and everything ships together when it’s time to plant.",
-      "seApne": "See open drops",
-      "seKommende": "See upcoming drops"
+      "tittel": "All drops"
+    },
+    "del": {
+      "apne": "Open now",
+      "kommer": "Coming"
+    },
+    "status": {
+      "apentIgjen": "Open now · {dager, plural, =0 {last day} one {# day left} other {# days left}}",
+      "bestillInnen": "Order by {dato}",
+      "sluttsalg": "On sale until {dato} · orders are binding",
+      "apner": "{dato} · Plan your tray before it opens"
+    },
+    "filter": {
+      "omrade": "Filters",
+      "sted": "Place",
+      "kategori": "Category",
+      "livssyklus": "Life cycle",
+      "bruk": "Use",
+      "blomst": "Flower",
+      "farge": "Colour",
+      "kart": "Map",
+      "visPaKart": "Show on map",
+      "sok": {
+        "sted": "Search places",
+        "blomst": "Search flowers"
+      },
+      "ingenTreff": "No matches",
+      "valgt": "selected",
+      "fjern": "Clear",
+      "fjernAlle": "Clear all",
+      "fjernValg": "Remove {navn}",
+      "droppord": "{antall, plural, one {drop} other {drops}}",
+      "antallDropp": "{antall, plural, one {# drop} other {# drops}}",
+      "treff": "{antall} of {alle, plural, one {# drop} other {# drops}}",
+      "filtreValgt": "Filters · {antall} selected",
+      "vis": "Show {antall, plural, one {# drop} other {# drops}}",
+      "skjulFiltre": "Hide filters",
+      "hjelp": "What is a plug?",
+      "verdi": {
+        "livssyklus": {
+          "ettarig": "Annual",
+          "toarig": "Biennial",
+          "flerarig": "Perennial"
+        },
+        "bruk": {
+          "snittblomst": "Cut flower",
+          "torkeblomst": "Dried flower",
+          "bed": "For beds",
+          "krukke": "For pots",
+          "pollinator": "Bee friendly",
+          "spiselig": "Edible"
+        },
+        "farge": {
+          "hvit": "White",
+          "gul": "Yellow",
+          "oransje": "Orange",
+          "rosa": "Pink",
+          "rod": "Red",
+          "lilla": "Purple",
+          "bla": "Blue",
+          "gronn": "Green",
+          "brun": "Brown",
+          "svart": "Black"
+        }
+      }
+    },
+    "kart": {
+      "tittel": "The drops on the map",
+      "tall": "{antall, plural, one {# place} other {# places}}. Choose a place to see the drops there.",
+      "lukk": "Close the map",
+      "steder": "The places",
+      "velg": "Choose {sted}",
+      "valgt": "Selected: {sted}",
+      "fjern": "Clear the places",
+      "klynge": "places",
+      "feil": "The map couldn’t load. The list does the same: choose a place to see the drops there."
+    },
+    "tom": {
+      "tittel": "No drops match.",
+      "taBort": "Remove one of your choices:",
+      "uten": "Without {navn}"
+    },
+    "ingen": {
+      "tittel": "No open drops right now",
+      "tekst": "The growers put out drops before the season. Sign up for the newsletter and we’ll tell you when the first one opens.",
+      "brev": "Get told when a drop opens",
+      "folg": "Or follow a grower, and get an email when they open a drop:"
+    },
+    "neste": {
+      "tittel": "More drops are coming.",
+      "tekst": "Get an email when the next one opens.",
+      "knapp": "Tell me"
     },
     "slik": {
       "tittel": "How a drop works",
@@ -190,6 +271,9 @@
     "sortene": "The varieties in {navn}",
     "flere": "{antall, plural, one {and # more variety} other {and # more varieties}}",
     "sorter": "{antall, plural, one {# variety} other {# varieties}}",
+    "sendesIPosten": "Sent by post",
+    "seDroppet": "See the drop",
+    "bindende": "Orders are binding",
     "tom": {
       "tittel": "No drops right now",
       "tekst": "When a grower puts out a drop, it shows up here. Sign up for the newsletter and we’ll let you know when a drop opens. You can also browse the growers and follow the ones you like.",
@@ -199,6 +283,7 @@
   },
   "plugg": {
     "omrade": "What is a plug?",
+    "ingress": "A drop is a batch of plug plants from one grower. You order while the drop is open, and everything ships together when it’s time to plant.",
     "en": {
       "alt": "Small plug with visible roots below the soil",
       "tittel": "A young plant with its own root ball",

@@ -82,9 +82,29 @@ type Dropphode = {
   medbonder: Bonde[]
 }
 
-// GET /store/dropp: droppene på forsiden.
+// Toppbildet til droppet. fokus er object-position («70% 45%»). farge er kortfargen regnet ut fra bildet (#RRGGBB),
+// null når den ikke kunne regnes ut.
+export type Droppbilde = { url: string; fokus: string | null; speilet: boolean; ki_generert: boolean; farge: string | null }
+
+// En bonde i droppet med punkt på kartet, det samme punktet som bondekartet bruker.
+export type Droppunkt = { bonde: string; merke: string; sted: string; lat: number; lon: number }
+
+// Det filtrene på «Alle dropp» trenger, regnet ut fra sortene i droppet. Uten duplikater, slektene sortert på navn.
+// fargegrupper er verdiene i FARGEGRUPPER, levetid «ettarig», «toarig» eller «flerarig», bruk verdiene i BRUK.
+export type Droppfilter = {
+  slekter: { handle: string; navn: string }[]
+  fargegrupper: string[]
+  levetid: string[]
+  bruk: string[]
+}
+
+// GET /store/dropp: droppene på forsiden og på «Alle dropp».
 export type Droppkort = Dropphode & {
   hoder: { navn: string; om: string; portrett: Bilde | null }[]
+  toppbilde: Droppbilde | null
+  // Hovedbonden og medbøndene som har et punkt på kartet.
+  punkter: Droppunkt[]
+  filter: Droppfilter
 }
 
 export type Droppsort = {
@@ -122,7 +142,7 @@ export type Dropp = Dropphode & {
   rabattkode: { kode: string; prosent: number; hvem: "alle" | "kjopere"; virker_fra: string | null } | null
   enhet: number
   frakt: number
-  toppbilde: { url: string; fokus: string | null; speilet: boolean; ki_generert: boolean } | null
+  toppbilde: Droppbilde | null
   rabattrinn: { fra: number; prosent: number }[]
   sorter: Droppsort[]
   pakker: Dropppakke[]
@@ -168,7 +188,8 @@ export type Planlagtbrett = {
 }
 
 // Plantebiblioteket.
-export type Biblioteksbilde = Bilde & { rolle: string; rekkefolge: number }
+// frilagt: bildet har gjennomsiktig bakgrunn (et frilagt hode eller stilker). null når det ikke er kjent.
+export type Biblioteksbilde = Bilde & { rolle: string; rekkefolge: number; frilagt: boolean | null }
 
 export type Sorttreff = {
   id: string
@@ -188,7 +209,8 @@ export type Sorttreff = {
     slekt: { handle: string; navn: string }
   }
   serie: { handle: string; navn: string } | null
-  bilder: Biblioteksbilde[]
+  // Søket sender ikke om bildet er frilagt.
+  bilder: Omit<Biblioteksbilde, "frilagt">[]
 }
 
 export type Fasett = { type: string; values: { value: string; count: number }[] }
@@ -211,10 +233,49 @@ export type SelgesI = {
   stenger_at: string | null
   fase: Fase | null
   apner_at: string | null
-  bonde: { handle: string; merke: string } | null
+  bonde: Droppbonde | null
   // Bøndene som selger sammen med hovedbonden i droppet.
-  medbonder: { handle: string; merke: string }[]
+  medbonder: Droppbonde[]
 }
+
+// En bonde i et dropp i plantebiblioteket, med portrettet og utsnittet hun har valgt.
+export type Droppbonde = Pick<Bonde, "handle" | "merke" | "bilde" | "bilde_fokus" | "bilde_zoom">
+
+export type Kulde = "hardfor" | "halvhardfor" | "varmekjaer"
+
+// GET /store/plantebibliotek/oversikt: alle godkjente sortene i ett svar, så oversikten kan filtrere i nettleseren.
+export type Oversiktssort = {
+  handle: string
+  navn: string
+  fullt_navn: string
+  farge: string | null
+  fargegrupper: string[]
+  blomst_cm_min: number | null
+  blomst_cm_max: number | null
+  art: {
+    handle: string
+    latinsk_navn: string
+    // Det norske artsnavnet, oversatt.
+    navn: string | null
+    levetid: string
+    kulde: Kulde | null
+    vaseliv_dager_min: number | null
+    vaseliv_dager_max: number | null
+    hoyde_cm_min: number | null
+    hoyde_cm_max: number | null
+    slekt: { handle: string; navn: string; latinsk_navn: string }
+  }
+  serie: { handle: string; navn: string } | null
+  // Det første stilkbildet og det første portrettet (frilagt hode). frilagt er null når det ikke er kjent.
+  stilker: (Bilde & { frilagt: boolean | null }) | null
+  portrett: Bilde | null
+  // Dropp som kan bestilles nå og selger sorten, nærmeste frist først.
+  selges_i: SelgesI[]
+  // Bønder som dyrker sorten uten å ha et dropp med den som kan bestilles nå.
+  dyrkes_av: (Droppbonde & { navn: string })[]
+}
+
+export type Bibliotekoversikt = { sorter: Oversiktssort[] }
 
 // GET /store/plantebibliotek/arter/:art/:sort
 export type Sortoppslag = {
@@ -263,6 +324,9 @@ export type Bibliotekart = {
   blomstring_fra: number | null
   blomstring_til: number | null
   herdighet: string | null
+  kulde: Kulde | null
+  vaseliv_dager_min: number | null
+  vaseliv_dager_max: number | null
   omtale: string | null
   dyrkerad: string | null
   updated_at: string
@@ -548,4 +612,17 @@ export type Valgbarart = {
   navn: string | null
   status: "godkjent" | "foreslatt"
   serier: string[]
+}
+
+// Sortssiden (/blomst/<slekt>/<sort>): feltene sortoppslaget har fått for galleriet, merkene og bøndene. Alle er
+// valgfrie, så siden tåler et svar fra før de kom. frilagt er ukjent (null) til bildet er sjekket.
+export type Sortsidebilde = Biblioteksbilde & { frilagt?: boolean | null }
+export type Sortside = Omit<SortISlekt, "art" | "bilder"> & {
+  art: SortISlekt["art"] & {
+    kulde?: Kulde | null
+    vaseliv_dager_min?: number | null
+    vaseliv_dager_max?: number | null
+  }
+  bilder: Sortsidebilde[]
+  dyrkes_av?: Droppbonde[] | null
 }

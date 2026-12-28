@@ -1,0 +1,324 @@
+import { Droppbonde, Oversiktssort } from "@lib/bk/typer"
+import { FARGER, KULDE, LEVETIDER } from "./tekster"
+
+// UTVALGET på oversikten (/blomst) og slektssiden (/blomst/<slekt>): søket, filtrene, visningen og den valgte sorten.
+// Alt står i adressen, så et utvalg kan deles og virker uten JavaScript. Rene funksjoner, brukt både på tjeneren (første
+// visning) og i nettleseren (filtreringen etterpå), så de to alltid gir samme resultat.
+
+export type Visning = "foto" | "hoder"
+export const VISNINGER: Visning[] = ["foto", "hoder"]
+
+// Filtrene i den rekkefølgen de står i menyen. art er fanene på slektssiden og står ikke i menyen.
+export const GRUPPER = ["farge", "bestill", "levetid", "kulde", "blomst", "vaseliv", "bonde", "art"] as const
+export type Gruppe = (typeof GRUPPER)[number]
+export type Valg = Partial<Record<Gruppe, string[]>>
+
+export type Utvalg = {
+  q: string
+  valg: Valg
+  // Visningen som står i adressen. Uten den gjelder den kunden valgte sist (informasjonskapselen), ellers Foto.
+  visning: Visning | null
+  sort: string | null
+}
+
+export type Parametre = Record<string, string | string[] | undefined>
+
+// Hvordan kunden liker å se biblioteket, husket i nettleseren: visningen hun valgte sist, og om menyen med filtrene står
+// åpen. Informasjonskapsler, ikke localStorage, så tjeneren tegner det samme som nettleseren ved første visning.
+// Menyen står ikke i adressen: en delt lenke skal ikke åpne menyen hos den som får den.
+export const KAPSEL_VISNING = "bib-visning"
+export const KAPSEL_MENY = "bib-meny"
+export type Husket = { visning: Visning | null; meny: "apen" | "lukket" | null }
+
+export const lesHusket = (visning: string | undefined, meny: string | undefined): Husket => ({
+  visning: VISNINGER.includes(visning as Visning) ? (visning as Visning) : null,
+  meny: meny === "apen" || meny === "lukket" ? meny : null,
+})
+
+// Parametrene som gir et annet utvalg av de samme sortene. Med noen av dem er adressen «noindex, follow».
+// serie og side er fra den gamle søkesiden: de leses ikke lenger, men en gammel lenke skal ikke bli et eget treff.
+export const UTVALGSPARAMETRE = ["q", ...GRUPPER, "visning", "sort", "serie", "side"]
+
+// Blomsterstørrelsen i tre trinn, etter den største blomsten sorten kan få.
+const BLOMST = ["liten", "middels", "stor"]
+// Vaseliv: minst så mange dager.
+const VASELIV = ["7", "10"]
+// En adresse til en bonde eller art: små bokstaver, tall og bindestrek, som i Medusa.
+const ADRESSE = /^[a-z0-9-]{1,80}$/
+
+// Bøndene som har sorten: de som selger den i et dropp som kan bestilles nå, og de som dyrker den uten.
+export const bondeneTil = (sort: Oversiktssort): Droppbonde[] => {
+  const alle = [
+    ...sort.selges_i.flatMap((dropp) => (dropp.bonde ? [dropp.bonde, ...dropp.medbonder] : dropp.medbonder)),
+    ...sort.dyrkes_av,
+  ]
+  return alle.filter((bonde, i) => alle.findIndex((annen) => annen.handle === bonde.handle) === i)
+}
+
+const storsteBlomst = (sort: Oversiktssort) => sort.blomst_cm_max ?? sort.blomst_cm_min
+
+type Definisjon = {
+  // Ett valg som slås av og på (Kan bestilles nå).
+  bryter?: boolean
+  // De faste verdiene i rekkefølge. Uten faste verdier (bønder, arter) kommer de fra sortene.
+  verdier?: string[]
+  test: (sort: Oversiktssort, verdi: string) => boolean
+}
+
+export const DEFINISJONER: Record<Gruppe, Definisjon> = {
+  farge: { verdier: FARGER, test: (sort, verdi) => sort.fargegrupper.includes(verdi) },
+  bestill: { bryter: true, verdier: ["1"], test: (sort) => sort.selges_i.length > 0 },
+  levetid: { verdier: LEVETIDER, test: (sort, verdi) => sort.art.levetid === verdi },
+  kulde: { verdier: KULDE, test: (sort, verdi) => sort.art.kulde === verdi },
+  blomst: {
+    verdier: BLOMST,
+    test: (sort, verdi) => {
+      const cm = storsteBlomst(sort)
+      if (cm === null) {
+        return false
+      }
+      return verdi === "stor" ? cm >= 8 : verdi === "middels" ? cm >= 5 && cm < 8 : cm < 5
+    },
+  },
+  vaseliv: {
+    verdier: VASELIV,
+    test: (sort, verdi) => (sort.art.vaseliv_dager_min ?? sort.art.vaseliv_dager_max ?? 0) >= Number(verdi),
+  },
+  bonde: { test: (sort, verdi) => bondeneTil(sort).some((bonde) => bonde.handle === verdi) },
+  art: { test: (sort, verdi) => sort.art.handle === verdi },
+}
+
+const forste = (verdi: string | string[] | undefined) => (Array.isArray(verdi) ? verdi[0] : verdi)?.trim() ?? ""
+
+// Adressen kommer fra hvem som helst: ukjente verdier lukes bort. Bønder og arter kan ikke sjekkes mot en fast liste,
+// så de må bare se ut som en adresse. En som ikke finnes, gir ingen treff, og kan tas bort igjen.
+export const lesUtvalg = (parametre: Parametre): Utvalg => {
+  const valg: Valg = {}
+  for (const gruppe of GRUPPER) {
+    const definisjon = DEFINISJONER[gruppe]
+    const verdier = forste(parametre[gruppe])
+      .split(",")
+      .map((verdi) => verdi.trim())
+      .filter((verdi) => (definisjon.verdier ? definisjon.verdier.includes(verdi) : ADRESSE.test(verdi)))
+    if (verdier.length) {
+      valg[gruppe] = definisjon.bryter ? ["1"] : Array.from(new Set(verdier))
+    }
+  }
+  const visning = forste(parametre.visning)
+  const sort = forste(parametre.sort)
+  return {
+    q: forste(parametre.q).slice(0, 60),
+    valg,
+    visning: VISNINGER.includes(visning as Visning) ? (visning as Visning) : null,
+    sort: ADRESSE.test(sort) ? sort : null,
+  }
+}
+
+// Adressen til et utvalg: «/blomst?farge=rosa,hvit&visning=hoder». Kommaene står som de er, så adressen er lesbar.
+export const adresse = (sti: string, utvalg: Utvalg) => {
+  const parametre = new URLSearchParams()
+  if (utvalg.q) {
+    parametre.set("q", utvalg.q)
+  }
+  for (const gruppe of GRUPPER) {
+    const verdier = utvalg.valg[gruppe]
+    if (verdier?.length) {
+      parametre.set(gruppe, verdier.join(","))
+    }
+  }
+  if (utvalg.visning) {
+    parametre.set("visning", utvalg.visning)
+  }
+  if (utvalg.sort) {
+    parametre.set("sort", utvalg.sort)
+  }
+  const tekst = parametre.toString().replace(/%2C/g, ",")
+  return tekst ? `${sti}?${tekst}` : sti
+}
+
+// Et nytt filter gir nye treff, så den valgte sorten lukkes.
+export const medVerdi = (utvalg: Utvalg, gruppe: Gruppe, verdi: string): Utvalg => {
+  const har = utvalg.valg[gruppe] ?? []
+  const nye = har.includes(verdi)
+    ? har.filter((annen) => annen !== verdi)
+    : DEFINISJONER[gruppe].bryter || gruppe === "art"
+      ? [verdi]
+      : [...har, verdi]
+  const valg = { ...utvalg.valg, [gruppe]: nye }
+  if (!nye.length) {
+    delete valg[gruppe]
+  }
+  return { ...utvalg, valg, sort: null }
+}
+
+export const utenGruppe = (utvalg: Utvalg, gruppe: Gruppe): Utvalg => {
+  const valg = { ...utvalg.valg }
+  delete valg[gruppe]
+  return { ...utvalg, valg, sort: null }
+}
+
+// «Fjern alle» tar søket og filtrene, men ikke fanen for arten på slektssiden og ikke visningen.
+export const nullstilt = (utvalg: Utvalg): Utvalg => ({
+  ...utvalg,
+  q: "",
+  valg: utvalg.valg.art ? { art: utvalg.valg.art } : {},
+  sort: null,
+})
+
+// Filtrene som telles og vises som valgt: alle unntatt fanen for arten.
+export const MENYGRUPPER = GRUPPER.filter((gruppe) => gruppe !== "art")
+
+export const antallValgt = (utvalg: Utvalg) =>
+  MENYGRUPPER.reduce((sum, gruppe) => sum + (utvalg.valg[gruppe]?.length ?? 0), 0)
+
+export const harValg = (utvalg: Utvalg) => Boolean(utvalg.q) || antallValgt(utvalg) > 0
+
+// Ordene søket kjenner i tillegg til navnene i dataene: fargene, livssyklusen og kulden på språket som vises.
+export type Ordbok = { farge: Record<string, string>; levetid: Record<string, string>; kulde: Record<string, string> }
+
+// Små bokstaver uten aksenter, så «rose» finner «Rosé». Søket og ordene gjøres enkle på samme måte (å blir a).
+const enkel = (tekst: string) =>
+  tekst
+    .toLocaleLowerCase("nb")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .normalize("NFC")
+
+const ORDSKILLE = /[^\p{L}\p{N}]+/u
+
+// Sortert som på papiret: etter hovedfargen, med bilde først, de ensfargede før de tofargede, så navnet.
+const SAMMENLIGN = new Intl.Collator("nb")
+
+export type Telling = { finnes: Partial<Record<Gruppe, string[]>>; antall: Partial<Record<Gruppe, Record<string, number>>> }
+
+export type Filtrering = {
+  treff: (utvalg: Utvalg, unntak?: Gruppe | null) => Oversiktssort[]
+  telling: (utvalg: Utvalg) => Telling
+  synligeGrupper: (utvalg: Utvalg, tall: Telling) => Gruppe[]
+  navnPaBonde: (handle: string) => string
+}
+
+// Filtreringen for sortene på én side. Søkeordene for hver sort lages én gang.
+export const lagFiltrering = (alle: Oversiktssort[], ord: Ordbok): Filtrering => {
+  const sokeord = new Map(
+    alle.map((sort) => [
+      sort.handle,
+      enkel(
+        [
+          sort.fullt_navn,
+          sort.serie?.navn,
+          sort.farge,
+          ...sort.fargegrupper.map((gruppe) => ord.farge[gruppe]),
+          sort.art.slekt.navn,
+          sort.art.slekt.latinsk_navn,
+          sort.art.navn,
+          sort.art.latinsk_navn,
+          ord.levetid[sort.art.levetid],
+          sort.art.kulde && ord.kulde[sort.art.kulde],
+          ...bondeneTil(sort).map((bonde) => bonde.merke),
+        ]
+          .filter(Boolean)
+          .join(" ")
+      )
+        .split(ORDSKILLE)
+        .filter(Boolean),
+    ])
+  )
+
+  // Hvert ord i søket må være begynnelsen på et ord om sorten: «sco ros» finner rosa Scoop-sorter.
+  const sokPasser = (sort: Oversiktssort, q: string) => {
+    if (!q) {
+      return true
+    }
+    const ordene = sokeord.get(sort.handle) ?? []
+    return enkel(q)
+      .split(ORDSKILLE)
+      .filter(Boolean)
+      .every((del) => ordene.some((ordet) => ordet.startsWith(del)))
+  }
+
+  // Sortene som passer, uten å regne med gruppen unntak (for tellingen i den gruppen).
+  const treff = (utvalg: Utvalg, unntak: Gruppe | null = null) =>
+    alle.filter(
+      (sort) =>
+        sokPasser(sort, utvalg.q) &&
+        GRUPPER.every((gruppe) => {
+          const valgte = utvalg.valg[gruppe]
+          return gruppe === unntak || !valgte?.length || valgte.some((verdi) => DEFINISJONER[gruppe].test(sort, verdi))
+        })
+    )
+
+  // Verdiene i gruppene uten faste verdier, i navnets rekkefølge.
+  const bonder = new Map(alle.flatMap((sort) => bondeneTil(sort).map((bonde) => [bonde.handle, bonde.merke] as const)))
+  const arter = new Map(alle.map((sort) => [sort.art.handle, sort.art.navn ?? sort.art.latinsk_navn] as const))
+  const iNavnerekke = (kart: Map<string, string>) =>
+    [...kart.entries()].sort((a, b) => SAMMENLIGN.compare(a[1], b[1])).map(([handle]) => handle)
+  const mulige: Record<Gruppe, string[]> = {
+    ...(Object.fromEntries(GRUPPER.map((gruppe) => [gruppe, DEFINISJONER[gruppe].verdier ?? []])) as Record<Gruppe, string[]>),
+    bonde: iNavnerekke(bonder),
+    art: iNavnerekke(arter),
+  }
+  const navnPaBonde = (handle: string) => bonder.get(handle) ?? handle
+
+  // Antallet med hver verdi gitt alt annet som er valgt, og verdiene som finnes blant sortene i det hele tatt
+  // (et valg står alltid, så det kan tas bort).
+  const telling = (utvalg: Utvalg): Telling => {
+    const ut: Telling = { finnes: {}, antall: {} }
+    for (const gruppe of MENYGRUPPER) {
+      const { test } = DEFINISJONER[gruppe]
+      const grunn = treff(utvalg, gruppe)
+      const valgte = utvalg.valg[gruppe] ?? []
+      ut.finnes[gruppe] = [
+        ...mulige[gruppe].filter((verdi) => valgte.includes(verdi) || alle.some((sort) => test(sort, verdi))),
+        ...valgte.filter((verdi) => !mulige[gruppe].includes(verdi)),
+      ]
+      ut.antall[gruppe] = Object.fromEntries(
+        ut.finnes[gruppe].map((verdi) => [verdi, grunn.filter((sort) => test(sort, verdi)).length])
+      )
+    }
+    return ut
+  }
+
+  // En gruppe som ikke kan snevre inn noe, vises ikke: bare én verdi blant sortene, eller en bryter som gjelder alle
+  // eller ingen. Tåler kulde og Vaseliv kommer altså først når en sort har verdien. Har gruppen et valg, står den.
+  const synligeGrupper = (utvalg: Utvalg, tall: Telling) =>
+    MENYGRUPPER.filter((gruppe) => {
+      if (utvalg.valg[gruppe]?.length) {
+        return true
+      }
+      const finnes = tall.finnes[gruppe] ?? []
+      if (DEFINISJONER[gruppe].bryter) {
+        const med = alle.filter((sort) => DEFINISJONER[gruppe].test(sort, "1")).length
+        return med > 0 && med < alle.length
+      }
+      return finnes.length > 1
+    })
+
+  return { treff, telling, synligeGrupper, navnPaBonde }
+}
+
+const fargeplass = (sort: Oversiktssort) => {
+  const plass = FARGER.indexOf(sort.fargegrupper[0])
+  return plass < 0 ? FARGER.length : plass
+}
+
+export const ordne = (liste: Oversiktssort[]) =>
+  [...liste].sort(
+    (a, b) =>
+      fargeplass(a) - fargeplass(b) ||
+      Number(!(a.stilker || a.portrett)) - Number(!(b.stilker || b.portrett)) ||
+      Number(a.fargegrupper.length > 1) - Number(b.fargegrupper.length > 1) ||
+      SAMMENLIGN.compare(a.fullt_navn, b.fullt_navn)
+  )
+
+// Over så mange treff samles sortene etter hovedfargen, og bare de første i hver farge står fremme.
+export const SAMLES_OVER = 60
+export const FREMME = { foto: 10, hoder: 18 }
+
+// Hovedfargen til en sort, eller «uten» når den ikke har en kjent fargegruppe.
+export const hovedfarge = (sort: Oversiktssort) => (FARGER.includes(sort.fargegrupper[0]) ? sort.fargegrupper[0] : "uten")
+
+// Et stilkbilde er et foto med bakgrunn når det er merket slik. Er det ukjent, regnes PNG og WebP som frilagt
+// (de kan ha gjennomsiktig bakgrunn) og alt annet som foto.
+export const erFoto = (bilde: { url: string; frilagt: boolean | null }) =>
+  bilde.frilagt === null ? !/\.(png|webp)(\?|#|$)/i.test(bilde.url) : !bilde.frilagt

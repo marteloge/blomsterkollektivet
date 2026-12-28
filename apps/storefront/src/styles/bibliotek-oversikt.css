@@ -1,0 +1,467 @@
+/* PLANTEBIBLIOTEKET: oversikten (/blomst) og slektssiden (/blomst/<slekt>), etter design/runde18/bibliotek.css.
+   Alt står under .bibliotek, for stilarket blir liggende lastet når kunden går videre i butikken. Klassene som finnes
+   uscopet i andre stilark (.knapp, .lenke, .fakta, .tomt), settes helt her, så det andre ikke lekker inn.
+   Bevegelse er bare transform og opasitet. prefers-reduced-motion skrur den ned til toning (nederst). */
+
+.bibliotek {
+  --skygge-kort: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 18px 36px -22px color-mix(in srgb, var(--skygge) 40%, transparent);
+  --skygge-hoy: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 30px 60px -28px color-mix(in srgb, var(--skygge) 60%, transparent);
+  --pilmaske: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 12'%3E%3Cpath d='M0 6h24M19 1l5 5-5 5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+  /* Handleposen for «Kan bestilles nå». */
+  --posemaske: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.2 8.5h13.6l-1 11a1.6 1.6 0 0 1-1.6 1.5H7.8a1.6 1.6 0 0 1-1.6-1.5zM9 10.5V7a3 3 0 0 1 6 0v3.5' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  /* Samme kurve og varighet som klyngen på forsiden når den gir plass til panelet (flyt.ts). */
+  --flyt: cubic-bezier(.2, .8, .2, 1);
+  --linjeh: 60px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+/* Rullefeltet tar alltid plass, så toppen ikke flytter seg når siden blir kortere eller lengre av et filter. */
+html:has(.utforsker) { scrollbar-gutter: stable; }
+/* Én venstrekant for alt: toppen, overskriften, menyen og blomstene står innenfor samme ramme som logoen. */
+.bibliotek .bredde { max-width: 1440px; margin: 0 auto; padding: 0 40px; }
+.bibliotek .skjult { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bibliotek .dus { color: var(--dus); }
+/* Overskrifter som får fokus fra skriptet (tabindex="-1"), tegner ingen ramme. Det man tabber til selv, gjør det. */
+.bibliotek [tabindex="-1"]:focus, .bibliotek [tabindex="-1"]:focus-visible { outline: none; }
+
+.bibliotek .knapp { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 22px; border: 1.5px solid var(--knapp); border-radius: 999px; background: var(--knapp); color: var(--bunn); font-weight: 700; font-size: 15.5px; line-height: 1.2; cursor: pointer; white-space: nowrap; }
+.bibliotek .knapp:hover { background: none; color: var(--knapp); }
+.bibliotek .lenke { padding: 0; border: 0; background: none; font-weight: 700; font-size: 15px; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer; }
+.bibliotek .lenke.av { opacity: .4; cursor: default; }
+.bibliotek .pil { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15.5px; white-space: nowrap; }
+.bibliotek .pil::after { content: ""; flex: none; width: 24px; height: 11px; background: currentColor; -webkit-mask: var(--pilmaske) no-repeat center / contain; mask: var(--pilmaske) no-repeat center / contain; transition: transform .25s ease; }
+.bibliotek .pil:hover::after { transform: translateX(5px); }
+.bibliotek .rund { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--linje); border-radius: 50%; background: var(--kort); color: var(--blekk); cursor: pointer; }
+.bibliotek .rund:hover { border-color: var(--blekk); }
+/* .lukk er plassert absolutt i blaatrykk.css. Her står den i raden med de andre knappene. */
+.bibliotek .rund.lukk { position: static; z-index: auto; font-size: inherit; line-height: inherit; }
+.bibliotek .rund.lukk::before, .bibliotek .rund.lukk::after { content: ""; grid-area: 1 / 1; width: 15px; height: 1.5px; background: currentColor; transform: rotate(45deg); }
+.bibliotek .rund.lukk::after { transform: rotate(-45deg); }
+.bibliotek .rund.forrige::before, .bibliotek .rund.neste::before { content: ""; width: 18px; height: 9px; background: currentColor; -webkit-mask: var(--pilmaske) no-repeat center / contain; mask: var(--pilmaske) no-repeat center / contain; }
+.bibliotek .rund.forrige::before { transform: scaleX(-1); }
+
+/* ================= SMÅBITER */
+.bibliotek .sok { position: relative; }
+.bibliotek .sok svg { position: absolute; left: 17px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--dus); pointer-events: none; }
+.bibliotek .sok input { width: 100%; padding: 12px 18px 12px 46px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 16px; box-shadow: 0 14px 30px -24px color-mix(in srgb, var(--skygge) 60%, transparent); }
+.bibliotek .sok input::placeholder { color: var(--dus); }
+.bibliotek .sok input:focus-visible { outline-offset: 1px; }
+
+.bibliotek .prikk { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, var(--f) 50%, var(--f2) 50%); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .14); }
+.bibliotek .antall { font-size: 14.5px; font-weight: 700; color: var(--dus); font-variant-numeric: tabular-nums; }
+.bibliotek .smalltittel { font: 700 13px/1.3 var(--sans); letter-spacing: .02em; color: var(--dus); }
+
+/* Et valg: en pille med antallet. Den valgte er fylt. En som gir null treff er grå og kan ikke trykkes. */
+.bibliotek .valg { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border: 1px solid var(--linje); border-radius: 999px; background: none; color: var(--blekk); font-size: 14.5px; font-weight: 600; line-height: 1.3; white-space: nowrap; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.bibliotek .valg small { font-size: 12.5px; font-weight: 500; color: var(--dus); font-variant-numeric: tabular-nums; }
+.bibliotek .valg:hover { border-color: var(--blekk); }
+.bibliotek .valg[aria-current="true"] { border-color: var(--blekk); background: var(--blekk); color: var(--bunn); }
+.bibliotek .valg[aria-current="true"] small, .bibliotek .valg[aria-current="true"] .hint { color: color-mix(in srgb, var(--bunn) 70%, transparent); }
+.bibliotek .valg[aria-current="true"] .kanikon { background: var(--bunn); }
+.bibliotek .valg.av { border-style: dashed; color: color-mix(in srgb, var(--blekk) 38%, var(--bunn)); cursor: not-allowed; }
+.bibliotek .valg.av .prikk { opacity: .35; }
+.bibliotek .valg.av small { color: inherit; }
+.bibliotek .merketall { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--tittelfarge); color: var(--bunn); font-size: 12px; font-weight: 700; line-height: 1; }
+.bibliotek .hint { font-weight: 500; color: var(--dus); }
+
+/* Valgt nå: hvite piller med kryss, og «Fjern alle». */
+.bibliotek .valgte { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.bibliotek .valgt { display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; border-radius: 999px; background: var(--kort); font-size: 14px; font-weight: 700; box-shadow: var(--skygge-kort); }
+.bibliotek .valgt > i:not(.prikk) { position: relative; width: 20px; height: 20px; border-radius: 50%; background: var(--flate); }
+.bibliotek .valgt > i:not(.prikk)::before, .bibliotek .valgt > i:not(.prikk)::after { content: ""; position: absolute; left: 5px; top: 9.25px; width: 10px; height: 1.5px; background: var(--blekk); transform: rotate(45deg); }
+.bibliotek .valgt > i:not(.prikk)::after { transform: rotate(-45deg); }
+.bibliotek .valgt:hover > i:not(.prikk) { background: var(--blekk); }
+.bibliotek .valgt:hover > i:not(.prikk)::before, .bibliotek .valgt:hover > i:not(.prikk)::after { background: var(--kort); }
+.bibliotek .fjernalle { margin-left: 4px; font-size: 14px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+
+/* Gruppene med valg: i menyen og i arket. */
+.bibliotek .grupper { display: grid; gap: 20px; }
+.bibliotek .gruppe { display: grid; gap: 9px; }
+.bibliotek .gtittel { font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--dus); }
+.bibliotek .gvalg { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 7px; }
+
+/* Fakta om sorten som merker. */
+.bibliotek .merker { display: flex; flex-wrap: wrap; gap: 6px; }
+.bibliotek .merker li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; background: var(--kort); font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+.bibliotek .panel .merker li { background: var(--bunn); }
+.bibliotek .merker + :is(.smalltittel, .ingenbonde) { margin-top: 20px; }
+
+.bibliotek .dyrkere { display: grid; gap: 2px; margin-top: 6px; }
+.bibliotek .dyrker { display: flex; align-items: center; gap: 12px; margin: 0 -10px; padding: 8px 10px; border-radius: 18px; font-size: 14px; line-height: 1.35; color: var(--dus); }
+.bibliotek .dyrker:hover { background: var(--bunn); }
+.bibliotek .dyrker b { display: block; font: 400 20px/1.1 var(--serif); color: var(--blekk); }
+.bibliotek .ansikter { flex: none; display: flex; }
+.bibliotek .ansikter .ansikt + .ansikt { margin-left: -14px; box-shadow: 0 0 0 2px var(--kort); }
+/* Bonden: portrettet i en rund ramme, eller forbokstaven i bunnfargen. */
+.bibliotek .ansikt { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; background: var(--bunn); font: 400 22px/1 var(--serif); color: var(--blekk); }
+.bibliotek .ansikt img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--fokus, 50% 50%); }
+.bibliotek .smalltittel + .dyrkere, .bibliotek .dtekst .smalltittel, .bibliotek .dyrkere + .smalltittel { margin-top: 18px; }
+/* Ingen bonde ennå: samme stiplede blå strek og blå, fete første linje som plassholderen «Bilde kommer». */
+.bibliotek .ingenbonde { margin: 18px 0 0; padding: 14px 18px 15px; border: 1.5px dashed color-mix(in srgb, var(--trykk) 45%, transparent); border-radius: 18px; font-size: 14.5px; line-height: 1.45; text-wrap: pretty; }
+.bibliotek .ingenbonde b { display: block; margin-bottom: 2px; color: var(--trykk); }
+.bibliotek .handling { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+
+/* PLASSHOLDEREN: den blå stiplede sirkelen og én linje tekst, uten tegning. Teksten følger størrelsen på sirkelen. */
+.bibliotek .utenbilde { container-type: inline-size; padding: 14%; text-align: center; display: grid; place-items: center; align-content: center; gap: 4px; aspect-ratio: 1; border: 1.5px dashed color-mix(in srgb, var(--trykk) 45%, transparent); border-radius: 50%; }
+.bibliotek .utenbilde small { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 3; -webkit-box-orient: vertical; font-size: clamp(10px, 12cqi, 16px); font-weight: 700; line-height: 1.15; color: var(--trykk); overflow-wrap: anywhere; hyphens: auto; }
+
+/* TOMT RESULTAT: midt i området der blomstene står. Ingen tegning. */
+.bibliotek .tomt { display: grid; justify-items: center; align-content: center; min-height: max(300px, calc(100svh - 260px)); margin: 0; padding: 0 0 24px; text-align: center; font-size: 15.5px; line-height: 1.55; color: var(--blekk); }
+.bibliotek .tomt .tomttittel { margin: 0; font: 400 32px/1.1 var(--serif); color: var(--tittelfarge); }
+.bibliotek .tomt p { margin-top: 8px; }
+.bibliotek .tomt ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 14px; }
+.bibliotek .feilmelding { padding-top: 14px; }
+.bibliotek .feilmelding h1 { font-size: 30px; }
+
+/* ================= TOPPEN på oversikten: tittelen, antallet, visningsbryteren, «Filtre» og søket på én linje. */
+.bibliotek .topp1 { display: flex; align-items: center; gap: 16px; padding-top: 14px; }
+.bibliotek .topp1 h1 { font-size: 30px; }
+.bibliotek .topp1 .visbryter { margin-left: 6px; }
+.bibliotek .topp1 .sok { width: min(420px, 100%); margin-left: auto; }
+/* VISNINGSBRYTEREN, i samme form som velgeren på forsiden. */
+.bibliotek .visbryter { display: inline-flex; flex: none; gap: 2px; padding: 4px; border-radius: 999px; background: var(--flate); }
+.bibliotek .visbryter a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px 8px 10px; border-radius: 999px; color: var(--dus); font-size: 14.5px; font-weight: 700; line-height: 1.2; }
+.bibliotek .visbryter a:hover { color: var(--blekk); }
+.bibliotek .visbryter a[aria-current] { background: var(--kort); color: var(--blekk); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 25%, transparent), 0 6px 14px -8px color-mix(in srgb, var(--skygge) 60%, transparent); }
+.bibliotek .visbryter i { flex: none; width: 18px; height: 18px; }
+.bibliotek .vis-hoder { background: radial-gradient(circle at 28% 32%, currentColor 0 3.4px, transparent 4px), radial-gradient(circle at 72% 36%, currentColor 0 3.4px, transparent 4px), radial-gradient(circle at 50% 74%, currentColor 0 3.4px, transparent 4px); }
+.bibliotek .vis-foto { border: 1.6px solid currentColor; border-radius: 4px; background: radial-gradient(circle at 50% 36%, currentColor 0 2.6px, transparent 3.2px), linear-gradient(currentColor, currentColor) 50% 100% / 1.6px 46% no-repeat; }
+.bibliotek .menyknapp { gap: 8px; padding: 8px 15px 8px 11px; border-color: var(--blekk); background: var(--kort); transition: border-color .15s, background-color .15s, color .15s; }
+.bibliotek .menyknapp svg { width: 19px; height: 19px; }
+.bibliotek .menyknapp[aria-expanded="true"] { background: var(--blekk); color: var(--bunn); }
+.bibliotek .menyknapp[aria-expanded="true"] .merketall { background: var(--bunn); color: var(--blekk); }
+
+/* Fargene som store prikker: bare på mobil, over blomstene. */
+.bibliotek .mobilfarger { display: none; }
+.bibliotek .fargerad { display: flex; gap: 4px; }
+.bibliotek .fargevalg { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 58px; padding: 2px 4px 0; border-radius: 14px; font-size: 13px; font-weight: 700; line-height: 1.2; }
+.bibliotek .fargevalg .prikk { width: 36px; height: 36px; transition: transform .25s cubic-bezier(.2, .8, .2, 1.4); }
+.bibliotek .fargevalg:hover .prikk { transform: scale(1.1); }
+.bibliotek .fargevalg[aria-current="true"] .prikk { box-shadow: 0 0 0 3px var(--bunn), 0 0 0 5px var(--blekk); }
+.bibliotek .fargevalg small { font-size: 11.5px; font-weight: 500; color: var(--dus); }
+.bibliotek .fargevalg.av { color: color-mix(in srgb, var(--blekk) 35%, var(--bunn)); cursor: not-allowed; }
+.bibliotek .fargevalg.av .prikk { opacity: .3; }
+
+/* ================= MENYEN TIL VENSTRE (fra 901 piksler). «Arbeidet» er et rutenett med menyen i første spalte.
+   Lukket: spalten er 0 bred. Fra 1200 piksler står den åpen ved siden av, og bare blomstene gir plass (de glir dit).
+   Under 1200 piksler flyter den over blomstene, som da står stille. Toppen står stille i begge.
+   data-meny: standard (første visning: åpen fra 1200, med mindre kunden har lukket den før), apen eller lukket. */
+.bibliotek .filtermeny { display: none; }
+.bibliotek .valgtrad:empty { display: none; }
+@media (min-width: 901px) {
+  .bibliotek .arbeid { display: grid; grid-template-columns: 0 minmax(0, 1fr); }
+  .bibliotek .arbeidinn { grid-column: 2; grid-row: 1; min-width: 0; }
+  .bibliotek .filtermeny { grid-column: 1; grid-row: 1; position: sticky; top: 12px; z-index: 30; align-self: start; display: flex; flex-direction: column; width: 284px; max-height: calc(100vh - 24px); border-radius: 24px; background: var(--kort); box-shadow: var(--skygge-hoy); visibility: hidden; opacity: 0; transform: translateX(-28px); transition: transform .62s var(--flyt), opacity .3s ease, visibility 0s .62s; }
+  .bibliotek .utforsker[data-meny="apen"] .filtermeny { visibility: visible; opacity: 1; transform: none; transition: transform .62s var(--flyt), opacity .3s ease .08s, visibility 0s; }
+  .bibliotek .menytopp { display: flex; align-items: center; gap: 10px; padding: 16px 14px 6px 20px; }
+  .bibliotek .menytopp h2 { font-size: 26px; }
+  .bibliotek .menytopp .antall { margin-right: auto; font-size: 13.5px; }
+  .bibliotek .menyrull { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 6px 20px 16px; scrollbar-width: thin; }
+  .bibliotek .menyrull .grupper { gap: 16px; }
+  .bibliotek .menyrull .gvalg { gap: 6px; }
+  .bibliotek .menyrull .valg { padding: 5px 11px; font-size: 13.5px; }
+  .bibliotek .menyfot { padding: 10px 20px 14px; border-top: 1px solid var(--linje); font-size: 14px; }
+  .bibliotek .menyfot .fjernalle { margin: 0; }
+}
+@media (min-width: 1200px) {
+  .bibliotek .utforsker:is([data-meny="apen"], [data-meny="standard"]:not([data-husket="lukket"])) .arbeid { grid-template-columns: 284px minmax(0, 1fr); column-gap: 28px; }
+  .bibliotek .utforsker[data-meny="standard"]:not([data-husket="lukket"]) .filtermeny { visibility: visible; opacity: 1; transform: none; transition: transform .62s var(--flyt), opacity .3s ease .08s, visibility 0s; }
+}
+/* Uten skript står menyen åpen ved siden av, så alle filtrene kan nås som lenker. Krysset og knappen trengs ikke da. */
+@media (min-width: 901px) {
+  html:not(.js) .bibliotek .arbeid { grid-template-columns: 284px minmax(0, 1fr); column-gap: 28px; }
+  html:not(.js) .bibliotek .filtermeny { visibility: visible; opacity: 1; transform: none; }
+}
+html:not(.js) .bibliotek :is(.filtermeny .lukk, .menyknapp, .filterark, .arkbak) { display: none; }
+
+/* SCENEN: blomstene og panelet i to spalter. Uten valgt sort er panelspalten 0 bred. Blomstene glir på plass i stedet
+   for å krympe som et bilde, så flisene får færre spalter og teksten holder størrelsen. */
+.bibliotek .treffscene { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 0; margin: 14px 0 56px; }
+.bibliotek .treffene { grid-column: 1; grid-row: 1; min-width: 0; }
+
+/* ================= FOTO: hele planten på en flis tonet i blomstens farge. Pekeren over eller tastaturfokus: flisen
+   løfter seg, stilkene blir litt større, blomsterhodet kommer fram i hjørnet, og linjen under navnet sier hvem som
+   dyrker den. Trykk: panelet (eller arket). */
+.bibliotek .fliser { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 16px; padding-bottom: 20px; }
+.bibliotek .flis { --flate: color-mix(in srgb, var(--t) 26%, var(--kort)); }
+.bibliotek .flislenke { position: relative; display: flex; flex-direction: column; height: 100%; border-radius: 22px; background: linear-gradient(160deg, color-mix(in srgb, var(--t) 26%, var(--kort)) 30%, color-mix(in srgb, var(--t2) 26%, var(--kort))); box-shadow: var(--skygge-kort); transform-origin: 0 0; transition: transform .3s var(--ease), box-shadow .3s; -webkit-tap-highlight-color: transparent; }
+.bibliotek .flislenke:focus-visible { outline: 2.5px solid var(--blekk); outline-offset: 3px; }
+.bibliotek .flislenke:is(:hover, :focus-visible) { transform: translateY(-4px); box-shadow: var(--skygge-hoy); }
+.bibliotek .harvalg .flislenke[aria-current="true"], .bibliotek .flislenke[aria-current="true"] { box-shadow: 0 0 0 2.5px var(--blekk), var(--skygge-hoy); }
+.bibliotek .fbilde { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 236px; padding: 20px 14px 0; border-radius: 22px 22px 0 0; }
+/* HEL: et foto med bakgrunn dekker hele flisen, og flisens farge legger seg over nedenfra, tett bak teksten, som på
+   droppkortene. Bildefeltet øverst står tomt i flyten, så flisen er like høy som de andre. */
+.bibliotek .flis-hel .flislenke { overflow: hidden; isolation: isolate; }
+.bibliotek .fbak { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transition: transform .45s var(--ease); }
+.bibliotek .flis-hel .flislenke:is(:hover, :focus-visible, [aria-current="true"]) .fbak { transform: scale(1.04); }
+.bibliotek .flis-hel .ftekst { position: relative; flex: 1; align-content: start; }
+.bibliotek .flis-hel .ftekst::before { content: ""; position: absolute; inset: -84px 0 0; z-index: -1; background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--flate) 55%, transparent) 28%, color-mix(in srgb, var(--flate) 88%, transparent) 52%, color-mix(in srgb, var(--flate) 94%, transparent) 70%, color-mix(in srgb, var(--flate) 96%, transparent) 100%); }
+.bibliotek .flis-hel .fhode { bottom: 10px; }
+.bibliotek .fstilk { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; transition: transform .45s var(--ease); }
+.bibliotek .fstilk.fhodestor { padding: 8% 8% 4%; object-position: 50% 50%; filter: drop-shadow(0 10px 12px color-mix(in srgb, var(--skygge) 40%, transparent)); }
+.bibliotek .fstilk.utenbilde { flex: none; align-self: center; width: 140px; height: 140px; padding: 16px; background: color-mix(in srgb, var(--kort) 50%, transparent); }
+.bibliotek .flislenke:is(:hover, :focus-visible, [aria-current="true"]) .fstilk { transform: scale(1.04); }
+.bibliotek .fhode { position: absolute; right: 8px; bottom: 4px; width: 38%; aspect-ratio: 1; object-fit: contain; padding: 4px; border-radius: 50%; background: var(--kort); box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--skygge) 80%, transparent); opacity: 0; transform: scale(.6) rotate(-14deg); transition: opacity .25s, transform .35s cubic-bezier(.2, .8, .2, 1.3); }
+.bibliotek .flislenke:is(:hover, :focus-visible, [aria-current="true"]) .fhode { opacity: 1; transform: none; }
+.bibliotek .ftekst { display: grid; gap: 2px; padding: 10px 16px 14px; }
+.bibliotek .ftekst b { font: 400 20px/1.08 var(--serif); color: var(--blekk); }
+/* Linjen under navnet: hva slags blomst det er. Én linje, så ingen flis blir høyere. */
+.bibliotek .fart { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; font-weight: 600; color: color-mix(in srgb, var(--blekk) 78%, transparent); }
+.bibliotek :is(.fom, .fmer) { grid-row: 3; grid-column: 1; display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 13px; line-height: 1.45; color: color-mix(in srgb, var(--blekk) 65%, transparent); transition: opacity .2s, transform .25s; }
+.bibliotek .fmer { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--blekk); font-weight: 600; opacity: 0; transform: translateY(4px); }
+.bibliotek .flislenke:is(:hover, :focus-visible) .fom { opacity: 0; }
+.bibliotek .flislenke:is(:hover, :focus-visible) .fmer { opacity: 1; transform: none; }
+
+/* KAN BESTILLES NÅ: handleposen. Som ikon i tekst i burgunder. På flisen og ved hodet hvit i en burgunder skive. */
+.bibliotek .kanikon { display: inline-block; flex: none; width: 1.05em; height: 1.05em; vertical-align: -.16em; background: var(--tittelfarge); -webkit-mask: var(--posemaske) no-repeat center / contain; mask: var(--posemaske) no-repeat center / contain; }
+.bibliotek .smalltittel .kanikon { margin-right: 6px; font-size: 15px; vertical-align: -.2em; }
+.bibliotek :is(.kanmerke, .kan) { position: absolute; z-index: 3; display: grid; place-items: center; border: 2px solid var(--kort); border-radius: 50%; background: var(--tittelfarge); box-shadow: 0 3px 8px -2px rgb(0 0 0 / .35); }
+.bibliotek :is(.kanmerke, .kan) .kanikon { background: var(--kort); }
+.bibliotek .kanmerke { left: 12px; top: 12px; width: 34px; height: 34px; }
+.bibliotek .kanmerke .kanikon { width: 17px; height: 17px; }
+.bibliotek .kan { right: 19%; top: 17%; width: 26px; height: 26px; transition: opacity .2s; }
+.bibliotek .kan .kanikon { width: 13px; height: 13px; }
+
+/* ================= HODER: frilagte hoder som overlapper, er vridd og har ulik størrelse. --per er hoder per rad. */
+.bibliotek .hodeklynge { --per: var(--per-bred, 7); display: flex; flex-wrap: wrap; justify-content: center; padding: 1.5% 2% 5%; }
+.bibliotek .hodeklynge > li { position: relative; width: calc(100% / var(--per) + 3%); margin: -1.4% -1.6%; transform: translateY(var(--y, 0%)); }
+.bibliotek .hodeklynge > li:nth-child(3n+1) { --r: -9deg; }
+.bibliotek .hodeklynge > li:nth-child(4n+2) { --r: 7deg; }
+.bibliotek .hodeklynge > li:nth-child(5n) { --r: 14deg; }
+.bibliotek .hodeklynge > li:nth-child(2n) { --y: 10%; }
+.bibliotek .hodeklynge > li:nth-child(3n) { --s: 1.14; }
+.bibliotek .hodeklynge > li:nth-child(4n+1) { --s: .86; --y: -7%; }
+.bibliotek .hodeklynge > li:nth-child(7n+3) { --s: 1.24; --y: 4%; }
+.bibliotek .hodeklynge > li:is(:hover, :focus-within) { z-index: 3; }
+.bibliotek .treff { position: relative; display: block; border-radius: 50%; transform-origin: 0 0; -webkit-tap-highlight-color: transparent; }
+.bibliotek .treff:focus-visible { outline-offset: -4px; }
+.bibliotek .treff::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; background: var(--kort); box-shadow: 0 14px 28px -16px color-mix(in srgb, var(--skygge) 70%, transparent); opacity: 0; transform: scale(.7); transition: opacity .3s ease, transform .4s cubic-bezier(.2, .8, .2, 1.3); }
+.bibliotek .treff[aria-current="true"]::before { opacity: 1; transform: scale(1); }
+.bibliotek .treff :is(img, .utenbilde) { position: relative; width: 100%; aspect-ratio: 1; object-fit: contain; transform: rotate(var(--r, 0deg)) scale(var(--s, 1)); transition: transform .3s cubic-bezier(.2, .8, .2, 1.4); }
+.bibliotek .treff .utenbilde { transform: scale(.78); background: color-mix(in srgb, var(--kort) 40%, transparent); }
+.bibliotek .treff .utenbilde small { font-size: clamp(9.5px, 12cqi, 14px); }
+.bibliotek .treff:is(:hover, :focus-visible) img { transform: rotate(0deg) scale(calc(var(--s, 1) * 1.14)); }
+.bibliotek .treff[aria-current="true"] img { transform: rotate(0deg) scale(calc(var(--s, 1) * 1.1)); }
+.bibliotek .treff b { position: absolute; left: 50%; top: calc(100% - 14px); z-index: 2; padding: 5px 11px 6px; border-radius: 10px; background: var(--kort); box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--skygge) 80%, transparent); font-size: 13px; line-height: 1.2; white-space: nowrap; opacity: 0; transform: translate(-50%, -6px); pointer-events: none; transition: opacity .15s, transform .2s; }
+.bibliotek .treff:is(:hover, :focus-visible) b { opacity: 1; transform: translate(-50%, 0); }
+.bibliotek .treff b .hart { display: block; margin-top: 1px; font: 600 11.5px/1.2 var(--sans); color: var(--dus); text-align: center; }
+.bibliotek .treff:is(:hover, :focus-visible) .kan { opacity: 0; }
+.bibliotek .harvalg .treff[aria-current="true"]:not(:hover, :focus-visible) b { opacity: 0; }
+
+/* OVER 60 SORTER: samlet etter hovedfargen, hver sort én gang. De første står fremme, resten i en <details>. */
+.bibliotek .fargebolk { margin-top: 18px; }
+.bibliotek .fargebolk:first-child { margin-top: 0; }
+.bibliotek .fargebolk h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font: 700 15px/1.3 var(--sans); color: var(--blekk); }
+.bibliotek .fargebolk h2 .prikk { width: 20px; height: 20px; }
+.bibliotek .fargebolk h2 small { font-weight: 500; color: var(--dus); }
+.bibliotek .fargebolk .hodeklynge { padding-bottom: 6%; }
+.bibliotek .resten { position: relative; z-index: 5; margin: 0 0 18px; }
+.bibliotek .resten > summary { display: flex; justify-content: center; padding: 8px 0; list-style: none; cursor: pointer; }
+.bibliotek .resten > summary::-webkit-details-marker { display: none; }
+.bibliotek .resten > summary .pil { padding: 8px 18px; border-radius: 999px; background: var(--bunn); }
+.bibliotek .resten[open] > summary { display: none; }
+
+/* ================= PANELET for den valgte sorten. Blomstene gir plass, panelet glir inn fra høyre. */
+.bibliotek .panel { position: sticky; top: 16px; z-index: 6; grid-column: 2; grid-row: 1; justify-self: stretch; align-self: start; max-height: calc(100vh - 32px); overflow: auto; padding: 16px 24px 22px; border-radius: 28px; background: var(--kort); box-shadow: var(--skygge-hoy); opacity: 0; transform: translateX(48px); transition: transform .62s var(--flyt), opacity .4s ease; }
+.bibliotek .panel[hidden] { display: none; }
+.bibliotek .harvalg .panel { opacity: 1; transform: none; }
+.bibliotek .treffscene.harvalg { grid-template-columns: minmax(0, 1fr) 400px; column-gap: 24px; }
+/* Mens panelet lukkes, ligger det oppå høyre kant og glir ut, så blomstene kan ta plassen med en gang. */
+.bibliotek .treffscene > .panel.ut { position: absolute; right: 0; width: 400px; }
+.bibliotek .dinn { animation: bib-inn .35s var(--ease); }
+@keyframes bib-inn { from { opacity: 0; } }
+.bibliotek .dtopp { display: flex; align-items: center; gap: 6px; }
+.bibliotek .dteller { margin-right: auto; font-size: 13.5px; font-weight: 700; color: var(--dus); font-variant-numeric: tabular-nums; }
+/* Bildet har fast høyde, så navnet står på samme sted for alle sortene. Frilagte bilder står på sortens farge. */
+.bibliotek .dbilde { position: relative; display: grid; place-items: center; height: 200px; margin: 4px 0 18px; }
+.bibliotek .dbilde .dstilk { max-height: 200px; width: auto; max-width: 78%; object-fit: contain; }
+.bibliotek .dbilde .dstilk.utenbilde { height: 180px; width: 180px; max-width: none; }
+/* FOTO MED BAKGRUNN i panelet: samme høyde, beskåret med cover, med runde hjørner. */
+.bibliotek .dbilde-foto { display: block; margin-top: 6px; overflow: hidden; border-radius: 18px; }
+.bibliotek .dbilde-foto .dstilk { display: block; width: 100%; max-width: none; height: 100%; max-height: none; object-fit: cover; object-position: 50% 40%; }
+.bibliotek .dhode { position: absolute; right: 0; bottom: 4px; width: 104px; aspect-ratio: 1; object-fit: contain; padding: 6px; border-radius: 50%; background: var(--kort); box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--skygge) 80%, transparent); }
+.bibliotek .dbilde-foto .dhode { right: 10px; bottom: 10px; width: 76px; padding: 5px; }
+.bibliotek .panel .bib-kreditt { margin: -10px 0 12px; font-size: 12.5px; }
+.bibliotek .dtekst h2 { margin: 2px 0 12px; font-size: 32px; text-wrap: balance; }
+.bibliotek .dserie { margin: -8px 0 12px; font-size: 13.5px; font-weight: 700; color: var(--dus); }
+/* Knappene står fast nederst når panelet er høyere enn vinduet og innholdet ruller. */
+.bibliotek .panel .handling { position: sticky; bottom: -22px; z-index: 2; margin: 20px -24px -22px; padding: 12px 24px 22px; background: var(--kort); }
+.bibliotek .panel .handling::before { content: ""; position: absolute; inset: -18px 0 auto; height: 18px; background: linear-gradient(to top, var(--kort), color-mix(in srgb, var(--kort) 0%, transparent)); pointer-events: none; }
+.bibliotek .bakteppe { display: none; }
+
+/* ================= SLEKTEN: navnet på én linje, merkene ved siden av, Følg, Filtre og visningen. Artene som faner. */
+.bibliotek .smulerad .bib-smuler { margin-bottom: 0; padding-top: 14px; }
+.bibliotek .sl1 { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 14px; }
+.bibliotek .slnavn { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.bibliotek .slnavn h1 { font-size: 40px; }
+.bibliotek .slnavn .art { font-size: 15px; color: var(--dus); }
+.bibliotek .slfolg { margin-left: auto; }
+.bibliotek .fanerad { margin-bottom: 4px; }
+.bibliotek .faner { display: flex; gap: 4px; padding: 4px; border-radius: 22px; background: var(--flate); width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.bibliotek .fane { flex: none; display: grid; padding: 7px 16px 8px; border-radius: 18px; color: var(--dus); font-size: 14.5px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.bibliotek .fane small { font-weight: 500; }
+.bibliotek .fane .fliv { font-size: 12px; font-weight: 600; color: var(--dus); }
+.bibliotek .fane[aria-current="true"] { background: var(--kort); color: var(--blekk); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 25%, transparent), 0 6px 14px -8px color-mix(in srgb, var(--skygge) 60%, transparent); }
+.bibliotek .artlinje { margin-top: 10px; font-size: 14.5px; color: var(--dus); }
+
+/* DROPPENE med slekten: ett kort per dropp. */
+.bibliotek .droppene { margin-top: 30px; }
+.bibliotek .droppene ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+.bibliotek .droppene a { display: flex; gap: 14px; height: 100%; padding: 14px 18px; border-radius: 20px; background: var(--kort); box-shadow: var(--skygge-kort); font-size: 14px; line-height: 1.4; color: var(--dus); }
+.bibliotek .droppene a:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.bibliotek .droppene a > span:last-child { display: grid; align-content: start; }
+.bibliotek .droppene b { font: 400 21px/1.15 var(--serif); color: var(--blekk); }
+.bibliotek .droppene .ingen { margin-top: 10px; font-size: 16px; }
+
+/* OM ARTENE og om plantebiblioteket, under blomstene. Teksten søkemotorene og skjermleserne trenger. */
+/* Streken over står innenfor rammen, ikke over hele bredden. */
+.bibliotek :is(.omarten, .ombib)::before { content: ""; grid-column: 1 / -1; display: block; height: 0; margin-bottom: 36px; border-top: 1px solid var(--linje); }
+.bibliotek .omarten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); column-gap: 56px; row-gap: 40px; margin-top: 80px; }
+.bibliotek .omarten::before { margin-bottom: -4px; }
+.bibliotek .omen { scroll-margin-top: 24px; }
+.bibliotek .omen h2 { font-size: 30px; }
+.bibliotek .omen > p { max-width: 560px; margin-top: 12px; font-size: 16px; }
+.bibliotek .omen .arten { margin-top: 6px; color: var(--dus); }
+.bibliotek .omen h3 { margin-top: 24px; font: 400 22px/1.1 var(--serif); color: var(--blekk); }
+.bibliotek .omen .dyrkerad p { max-width: 560px; margin-top: 6px; font-size: 16px; white-space: pre-line; }
+.bibliotek .omen .fakta { margin-top: 14px; border-top: 0; }
+.bibliotek .omen :is(.fakta, .serier dl) div { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--linje); font-size: 15px; }
+.bibliotek .omen :is(.fakta, .serier dl) dt { color: var(--dus); }
+.bibliotek .omen .fakta dd { font-weight: 700; text-align: left; overflow-wrap: break-word; }
+.bibliotek .omen .serier dl { margin-top: 8px; }
+.bibliotek .omen .serier dt { font-weight: 700; color: var(--blekk); }
+.bibliotek .bib-faq { margin-top: 80px; }
+.bibliotek .ombib { margin-top: 40px; padding-bottom: 20px; }
+.bibliotek .ombib h2 { font-size: 30px; }
+.bibliotek .ombib > p { max-width: 560px; margin-top: 10px; font-size: 16px; }
+.bibliotek .bib-slekter ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.bibliotek .bib-slekter a { display: flex; align-items: center; gap: 12px; padding: 6px 20px 6px 8px; border-radius: 999px; background: var(--kort); line-height: 1.25; box-shadow: var(--skygge-kort); }
+.bibliotek .bib-slekter :is(img, .bib-utenbilde) { flex: none; width: 46px; height: 46px; object-fit: contain; }
+.bibliotek .bib-slekter b { display: block; font-size: 17px; }
+.bibliotek .bib-slekter .bib-tall { font-size: 13px; color: var(--dus); }
+.bibliotek .bib-slekter a:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+
+/* Blomster som filtreres bort, ligger et øyeblikk i et eget lag over siden og toner ut der de sto (flyt.ts). */
+.bibliotek-spokelag { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+.bibliotek-spokelag > li { position: fixed; margin: 0; list-style: none; }
+.bibliotek-spokelag .flislenke { height: 100%; }
+
+/* ================= LINJEN NEDERST PÅ MOBIL og arket med filtrene. Lagene nederst, fra øverst: arket for valgt sort
+   (70) > bakteppet (65) > filterarket (50) og bakteppet (45) > spørsmålet om informasjonskapsler (27). */
+.bibliotek .filterark, .bibliotek .arkbak { display: none; }
+.bibliotek .ark-rull { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 6px 20px 20px; }
+.bibliotek .ark-fot { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 12px 20px; border-top: 1px solid var(--linje); }
+.bibliotek .ark-fot .knapp { flex: 1; max-width: 260px; padding: 14px 20px; }
+
+/* ================= MELLOMSTORE SKJERMER */
+@media (min-width: 901px) and (max-width: 1160px) {
+  .bibliotek .panel { padding: 14px 20px 20px; }
+  .bibliotek .panel .handling { bottom: -20px; margin: 20px -20px -20px; padding: 12px 20px 20px; }
+  .bibliotek .treffscene.harvalg { grid-template-columns: minmax(0, 1fr) 340px; }
+  .bibliotek .treffscene > .panel.ut { width: 340px; }
+  .bibliotek .dbilde { height: 180px; }
+  .bibliotek .dbilde .dstilk { max-height: 180px; }
+  .bibliotek .topp1 h1 { font-size: 26px; }
+  .bibliotek .topp1 .antall { display: none; }
+}
+
+/* ================= MOBIL */
+@media (max-width: 900px) {
+  .bibliotek { font-size: 16px; }
+  .bibliotek .bredde { padding: 0 20px; }
+  .bibliotek .tomt { min-height: max(260px, calc(100svh - 330px)); }
+  .bibliotek .tomt .tomttittel { font-size: 26px; }
+  .bibliotek .omarten { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 60px; }
+  .bibliotek .omen h2, .bibliotek .ombib h2 { font-size: 26px; }
+
+  /* Toppen: tittelen og visningsbryteren på én linje, søket under. Antallet står i linjen nederst. */
+  .bibliotek .topp1 { flex-wrap: wrap; gap: 8px 10px; padding-top: 8px; }
+  .bibliotek .topp1 h1 { font-size: 23px; }
+  .bibliotek .topp1 .antall { display: none; }
+  .bibliotek .topp1 .visbryter { margin-left: auto; }
+  .bibliotek .visbryter a { padding: 6px 11px 7px 8px; font-size: 13.5px; gap: 6px; }
+  .bibliotek .visbryter i { width: 16px; height: 16px; }
+  .bibliotek .topp1 .sok { width: 100%; margin: 0; }
+  .bibliotek .menyknapp { display: none; }
+  .bibliotek .mobilfarger { display: block; margin-top: 10px; }
+  .bibliotek .fargerad { min-width: 0; overflow-x: auto; scrollbar-width: none; gap: 0; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .bibliotek .fargerad::-webkit-scrollbar { display: none; }
+  .bibliotek .fargevalg { flex: none; min-width: 50px; font-size: 11.5px; }
+  .bibliotek .fargevalg .prikk { width: 28px; height: 28px; }
+  .bibliotek .fargevalg small { display: none; }
+  .bibliotek .hodeklynge { --per: var(--per-smal, 3); padding: 3% 4% 8%; }
+  .bibliotek .fliser { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .bibliotek .fbilde { height: 180px; padding: 16px 10px 0; }
+  .bibliotek .ftekst { padding: 8px 12px 12px; }
+  .bibliotek .ftekst b { font-size: 17px; }
+  .bibliotek :is(.fom, .fart) { font-size: 12px; }
+  .bibliotek .fmer { display: none; }
+  .bibliotek .kanmerke { left: 8px; top: 8px; width: 30px; height: 30px; }
+  .bibliotek .kanmerke .kanikon { width: 15px; height: 15px; }
+  .bibliotek .flis-hel .ftekst::before { top: -64px; }
+  .bibliotek .flislenke:hover { transform: none; }
+  .bibliotek .treff b { display: none; }
+  .bibliotek .kan { width: 20px; height: 20px; border-width: 1.5px; }
+  .bibliotek .kan .kanikon { width: 10px; height: 10px; }
+
+  /* Uten skript står filtrene som lenker over blomstene. */
+  html:not(.js) .bibliotek .filtermeny { display: block; margin-top: 16px; padding: 16px 18px; border-radius: 22px; background: var(--kort); }
+  html:not(.js) .bibliotek .menytopp { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+  html:not(.js) .bibliotek .menytopp h2 { font-size: 24px; }
+  html:not(.js) .bibliotek .menyfot { margin-top: 14px; font-size: 14px; }
+
+  /* LINJEN NEDERST og arket med filtrene. */
+  .js .bibliotek .utforsker { padding-bottom: calc(var(--linjeh) + env(safe-area-inset-bottom)); }
+  .js .bibliotek .filterark { --apen: min(86svh, 720px); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; flex-direction: column; height: calc(var(--apen) + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: var(--kort); box-shadow: 0 -8px 26px -12px rgb(60 20 30 / .32); transform: translateY(calc(100% - var(--linjeh) - env(safe-area-inset-bottom))); transition: transform .42s var(--ease); }
+  .js .bibliotek .filterark.apen { transform: none; box-shadow: 0 -20px 50px -20px rgb(0 0 0 / .3); }
+  .js .bibliotek .filterark.drar { transition: none; }
+  .bibliotek .valgapent .filterark { transform: translateY(100%) !important; }
+  .bibliotek .arklinje { flex: none; position: relative; display: flex; align-items: center; gap: 10px; width: 100%; height: var(--linjeh); padding: 12px 22px 0; border: 0; border-radius: 22px 22px 0 0; background: none; color: var(--blekk); font-size: 15px; text-align: left; cursor: grab; touch-action: none; }
+  .bibliotek .arklinje:focus-visible { outline-offset: -4px; }
+  .bibliotek .grep { position: absolute; left: 50%; top: 7px; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: var(--linje); }
+  .bibliotek .lt { flex: 1; min-width: 0; color: var(--dus); }
+  .bibliotek .lt b { color: var(--blekk); font-weight: 800; }
+  .bibliotek .pilopp { width: 10px; height: 10px; margin-top: 4px; border-left: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); transition: transform .3s; }
+  .bibliotek .apen .pilopp { transform: translateY(-4px) rotate(225deg); }
+  .bibliotek .arkinnhold { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom); }
+  .js .bibliotek .arkbak:not([hidden]) { position: fixed; inset: 0; z-index: 45; display: block; background: rgb(40 8 18 / .38); opacity: 0; transition: opacity .3s; }
+  .bibliotek .arkapent .arkbak { opacity: 1; }
+  /* Spørsmålet om informasjonskapsler står over linjen, og forsvinner når et ark er oppe. */
+  /* Spørsmålet ligger etter siden (søsken av .bib-side, rammen rundt biblioteket i blomst/layout.tsx). */
+  .bib-side:has(.utforsker) ~ .kapselvalg { bottom: calc(60px + 10px + env(safe-area-inset-bottom)); }
+  .bib-side:has(.arkapent, .valgapent) ~ .kapselvalg { opacity: 0; pointer-events: none; }
+
+  /* Den valgte sorten: et ark fra bunnen. */
+  .bibliotek .treffscene.harvalg { grid-template-columns: minmax(0, 1fr) 0; column-gap: 0; }
+  .bibliotek .panel { position: fixed; inset: auto 0 0; z-index: 70; width: auto; max-height: 86svh; padding: 10px 20px calc(20px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; opacity: 1; transform: translateY(105%); transition: transform .42s var(--ease); }
+  .bibliotek .panel::before { content: ""; display: block; width: 40px; height: 4px; margin: 0 auto 8px; border-radius: 4px; background: var(--linje); }
+  .bibliotek .panel .handling { bottom: calc(-20px - env(safe-area-inset-bottom)); margin: 20px -20px calc(-20px - env(safe-area-inset-bottom)); padding: 12px 20px calc(20px + env(safe-area-inset-bottom)); }
+  .bibliotek .harvalg .panel { transform: none; }
+  .bibliotek .dbilde { height: 190px; }
+  .bibliotek .dbilde .dstilk { max-height: 190px; }
+  .bibliotek .dhode { width: 84px; }
+  .bibliotek .dtekst h2 { font-size: 28px; }
+  .bibliotek .bakteppe:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 65; background: rgb(40 8 18 / .38); }
+
+  .bibliotek .sl1 { gap: 8px 12px; }
+  .bibliotek .slnavn h1 { font-size: 30px; }
+  .bibliotek .sl1 .merker { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .bibliotek .sl1 .merker li { flex: none; }
+  .bibliotek .sl1 .visbryter { order: 4; }
+  .bibliotek .fanerad { margin-top: 12px; }
+  .bibliotek .faner { flex-wrap: wrap; width: auto; }
+  .bibliotek .fane { padding: 7px 12px 8px; font-size: 13.5px; }
+}
+
+/* ================= MINDRE BEVEGELSE: ingenting glir eller spretter. Panelet, arkene og treffene toner bare. */
+@media (prefers-reduced-motion: reduce) {
+  .bibliotek *, .bibliotek *::before, .bibliotek *::after { animation: none !important; }
+  .bibliotek :is(.panel, .treff img, .treff::before, .flislenke, .fstilk, .fbak, .fhode, .fom, .fmer, .fargevalg .prikk, .filterark, .filtermeny) { transition: opacity .2s ease, visibility 0s !important; }
+  .bibliotek .filtermeny, .bibliotek .panel, .bibliotek .harvalg .panel, .bibliotek .fhode, .bibliotek .fmer { transform: none; }
+  .bibliotek .flislenke:is(:hover, :focus-visible), .bibliotek .flislenke:is(:hover, :focus-visible) :is(.fstilk, .fbak) { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 900px) {
+  .bibliotek .panel { transform: none; opacity: 0; visibility: hidden; }
+  .bibliotek .harvalg .panel { opacity: 1; visibility: visible; }
+}

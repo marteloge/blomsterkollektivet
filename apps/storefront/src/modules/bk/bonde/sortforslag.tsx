@@ -3,7 +3,6 @@
 import { foreslaSort, rettSortforslag } from "@lib/bk/bonde"
 import {
   Artfakta,
-  Fargegruppe,
   Forslagsbilde,
   Sortfakta,
   Sortforslag,
@@ -11,6 +10,7 @@ import {
   Sortretting,
   Valgbarart,
 } from "@lib/bk/typer"
+import { FARGEHEX } from "@modules/bk/bibliotek/tekster"
 import { stor } from "@modules/bk/felles/format"
 import { useFormatter, useTranslations } from "next-intl"
 import {
@@ -38,20 +38,6 @@ import { BRUK, FARGEGRUPPER, LEVETID, LYS } from "./tekster"
 // Adressene er små bokstaver, tall og bindestrek, så dette kan ikke være en art.
 const NY_ART = "*ny"
 const MAKS_BILDER = 10
-
-// Fargen på prikken i hvert fargevalg, så hun kjenner igjen gruppen uten å lese.
-const FARGEPRIKK: Record<Fargegruppe, string> = {
-  hvit: "#FFFFFF",
-  gul: "#F2C94C",
-  oransje: "#F2994A",
-  rosa: "#F4A6C0",
-  rod: "#C0392B",
-  lilla: "#8E6BBF",
-  bla: "#4A78C2",
-  gronn: "#5C9A5C",
-  brun: "#8A5A3C",
-  svart: "#222222",
-}
 
 // Det minste tallet må stå i fra-feltet. Medusa sjekker det også, men da må hun lete etter feltet selv.
 const fraTil = (fakta: { hoyde_cm_min: number | null; hoyde_cm_max: number | null }) =>
@@ -487,7 +473,7 @@ export default function Sortforslagsskjema({ arter, navn = "", rett, ferdig, avb
             name="fargegrupper"
             valg={FARGEGRUPPER}
             ord={(verdi) => t(`fargegrupper.${verdi}`)}
-            prikker={FARGEPRIKK}
+            prikker={FARGEHEX}
             hjelp={tf("fargegrupperHjelp")}
           />
           <details className="bonde-detaljer">

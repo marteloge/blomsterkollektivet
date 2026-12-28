@@ -1,33 +1,36 @@
-import { hentSlekter, sokSorter } from "@lib/bk/api"
-import { sidedata } from "@lib/bk/nettsted"
-import Filtre from "@modules/bk/bibliotek/filtre"
+import { hentOversikt, hentSlekter } from "@lib/bk/api"
+import { absolutt, sidedata, slektsadresse, sortadresse } from "@lib/bk/nettsted"
+import Feilmelding from "@modules/bk/bibliotek/feilmelding"
 import Slektrad from "@modules/bk/bibliotek/slektrad"
-import { adresse, lesSok, PER_SIDE, Sokeparametre } from "@modules/bk/bibliotek/sok"
-import Sokefelt from "@modules/bk/bibliotek/sokefelt"
-import Sortkort from "@modules/bk/bibliotek/sortkort"
+import StrukturertData from "@modules/bk/bibliotek/strukturert-data"
 import { somListe } from "@modules/bk/bibliotek/tekster"
+import Utforsker from "@modules/bk/bibliotek/utforsker"
+import { KAPSEL_MENY, KAPSEL_VISNING, lesHusket, lesUtvalg, Parametre, UTVALGSPARAMETRE } from "@modules/bk/bibliotek/utvalg"
 import { Metadata } from "next"
-import { getFormatter, getTranslations } from "next-intl/server"
-import Link from "next/link"
-import { redirect } from "next/navigation"
+import { getFormatter, getLocale, getTranslations } from "next-intl/server"
+import { cookies } from "next/headers"
 import { cache } from "react"
+import "styles/bibliotek-oversikt.css"
 
-type Props = { searchParams: Promise<Sokeparametre> }
+// PLANTEBIBLIOTEKET: /blomst, alle sortene som fliser (Foto) eller blomsterhoder (Hoder), med søk, filtre og panelet
+// for den valgte sorten (design/runde18/bibliotek-ny.html). Utvalget står i adressen og tegnes her første gang, så
+// siden kan leses uten JavaScript og av søkemotorene. Etterpå filtreres det i nettleseren (Utforsker).
+
+type Props = { searchParams: Promise<Parametre> }
 
 // Metadataene og siden trenger begge slektene. Slik hentes de bare én gang per visning.
 const slekterNa = cache(hentSlekter)
-
-// Et søk eller et filter gir en side med de samme sortene i et annet utvalg. Søkemotorene skal bare ha /blomst,
-// men følge lenkene videre til sortene.
-const SOKEPARAMETRE = ["q", "farge", "serie", "levetid", "side"]
+const oversiktNa = cache(hentOversikt)
 
 // Med mange slekter blir listen for lang til en beskrivelse, så bare de første nevnes.
 const FLEST_I_BESKRIVELSEN = 6
 
+// Et søk eller et filter gir en side med de samme sortene i et annet utvalg. Søkemotorene skal bare ha /blomst, men
+// følge lenkene videre til sortene. En gammel lenke med ?serie= eller ?side= får siden uten utvalg, men samme regel.
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const [parametre, slekter, t, format] = await Promise.all([
     props.searchParams,
-    slekterNa(),
+    slekterNa().catch(() => []),
     getTranslations("bibliotek"),
     getFormatter(),
   ])
@@ -50,83 +53,56 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       sti: "/blomst",
       bilde: medBilde?.portrett ? { url: medBilde.portrett, alt: t("meta.bildeAlt", { navn: medBilde.navn }) } : null,
     })),
-    robots: SOKEPARAMETRE.some((navn) => navn in parametre) ? { index: false, follow: true } : undefined,
+    robots: UTVALGSPARAMETRE.some((navn) => navn in parametre) ? { index: false, follow: true } : undefined,
   }
 }
 
 export default async function Plantebiblioteket(props: Props) {
-  const tilstand = lesSok(await props.searchParams)
-  const t = await getTranslations("bibliotek")
-  const grunn = {
-    q: tilstand.q || undefined,
-    farge: tilstand.farge.join(",") || undefined,
-    serie: tilstand.serie ?? undefined,
-    levetid: tilstand.levetid ?? undefined,
-  }
-  // Fasettene fra API-et teller bare blant treffene. For en gruppe med noe valgt spør vi også uten den gruppen,
-  // ellers kunne man ikke legge til en farge til eller bytte serie.
-  const [slekter, svar, utenFarge, utenSerie, utenLevetid] = await Promise.all([
-    slekterNa(),
-    sokSorter({ ...grunn, limit: PER_SIDE, offset: (tilstand.side - 1) * PER_SIDE }),
-    grunn.farge ? sokSorter({ ...grunn, farge: undefined, limit: 1 }) : null,
-    grunn.serie ? sokSorter({ ...grunn, serie: undefined, limit: 1 }) : null,
-    grunn.levetid ? sokSorter({ ...grunn, levetid: undefined, limit: 1 }) : null,
+  const [parametre, kaker, t, sprak] = await Promise.all([
+    props.searchParams,
+    cookies(),
+    getTranslations("bibliotek"),
+    getLocale(),
   ])
-  const fasetter = {
-    farge: (utenFarge ?? svar).facets.fargegrupper?.values ?? [],
-    serie: (utenSerie ?? svar).facets.serie?.values ?? [],
-    levetid: (utenLevetid ?? svar).facets.levetid?.values ?? [],
-  }
-  const sider = Math.ceil(svar.count / PER_SIDE)
-  // En gammel lenke kan peke forbi siste side når det er færre sorter nå. Da går vi til den siste.
-  if (svar.count > 0 && tilstand.side > sider) {
-    redirect(adresse({ ...tilstand, side: sider }))
-  }
+  // Svarer ikke Medusa, står siden med en feilmelding i stedet for å feile helt.
+  const [sorter, slekter] = await Promise.all([oversiktNa().catch(() => null), slekterNa().catch(() => [])])
+  const husket = lesHusket(kaker.get(KAPSEL_VISNING)?.value, kaker.get(KAPSEL_MENY)?.value)
 
   return (
-    <div className="bredde bib-sokeside">
-      <h1>{t("tittel")}</h1>
-      <p className="bib-ingress">{t("ingress")}</p>
-      <Slektrad slekter={slekter} />
-      <Sokefelt tilstand={tilstand} />
-      <Filtre tilstand={tilstand} fasetter={fasetter} />
-
-      <p className="bib-antall" role="status">
-        {svar.count ? t("antallSorter", { antall: svar.count }) : t("sok.ingen")}
-      </p>
-      {svar.count === 0 && (
-        <p className="bib-tomt">
-          <Link className="lenke" href="/blomst">
-            {t("sok.nullstillSoket")}
-          </Link>
-        </p>
-      )}
-      {svar.sorter.length > 0 && (
-        <ul className="sortliste bib-liste">
-          {svar.sorter.map((sort) => (
-            <Sortkort key={sort.id} sort={sort} slekt={sort.art.slekt.handle} />
-          ))}
-        </ul>
+    <div className="bibliotek">
+      {sorter ? (
+        <Utforsker sorter={sorter} start={lesUtvalg(parametre)} husket={husket} sti="/blomst" slekt={null} />
+      ) : (
+        <Feilmelding tittel={t("tittel")} />
       )}
 
-      {sider > 1 && (
-        <nav className="bib-sider" aria-label={t("sok.sider")}>
-          {tilstand.side > 1 ? (
-            <Link className="lenke" href={adresse({ ...tilstand, side: tilstand.side - 1 })} rel="prev">
-              {t("sok.forrige")}
-            </Link>
-          ) : (
-            <span />
-          )}
-          <span>{t("sok.side", { side: tilstand.side, sider })}</span>
-          {tilstand.side < sider ? (
-            <Link className="lenke" href={adresse({ ...tilstand, side: tilstand.side + 1 })} rel="next">
-              {t("sok.neste")}
-            </Link>
-          ) : (
-            <span />
-          )}
-        </nav>
+      <section className="bredde ombib" aria-labelledby="bib-om">
+        <h2 id="bib-om">{t("om.tittel")}</h2>
+        <p>{t("ingress")}</p>
+        <Slektrad slekter={slekter} />
+      </section>
+
+      {sorter && (
+        <StrukturertData
+          data={{
+            "@type": "CollectionPage",
+            name: t("tittel"),
+            description: t("ingress"),
+            url: absolutt("/blomst"),
+            inLanguage: sprak,
+            hasPart: slekter.map((slekt) => ({ "@type": "Taxon", name: slekt.latinsk_navn, url: absolutt(slektsadresse(slekt.handle)) })),
+            mainEntity: {
+              "@type": "ItemList",
+              numberOfItems: sorter.length,
+              itemListElement: sorter.map((sort, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: sort.fullt_navn,
+                url: absolutt(sortadresse(sort.art.slekt.handle, sort.handle)),
+              })),
+            },
+          }}
+        />
       )}
     </div>
   )

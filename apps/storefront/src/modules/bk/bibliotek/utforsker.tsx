@@ -1,0 +1,735 @@
+"use client"
+
+import { Oversiktssort } from "@lib/bk/typer"
+import { Folgeinfo, Folgknapp } from "@modules/bk/folg/folgknapp"
+import { useTranslations } from "next-intl"
+import {
+  CSSProperties,
+  FormEvent,
+  MouseEvent,
+  PointerEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
+import { flushSync } from "react-dom"
+import Detalj from "./detalj"
+import { Fargerad, Grupper, StyringKontekst, Tomt, Utvalgslenke, Valgte } from "./filtergrupper"
+import { Treffliste } from "./fliser"
+import { animer, maal, rolig, stopp, VARIGHET } from "./flyt"
+import { FARGER, KULDE, LEVETIDER } from "./tekster"
+import {
+  adresse,
+  antallValgt,
+  GRUPPER,
+  harValg,
+  Husket,
+  KAPSEL_MENY,
+  KAPSEL_VISNING,
+  lagFiltrering,
+  lesUtvalg,
+  nullstilt,
+  ordne,
+  utenGruppe,
+  Utvalg,
+  Visning,
+  VISNINGER,
+} from "./utvalg"
+
+// UTFORSKEREN: oversikten over sortene på /blomst og på slektssiden. Toppen med visningen, søket og knappen for
+// filtrene, menyen til venstre (stor skjerm), blomstene, panelet for den valgte sorten til høyre, og på mobil linjen
+// nederst som trekkes opp til arket med filtrene. Tjeneren tegner første visning ut fra adressen. Etterpå filtreres det
+// her, adressen følger med (history), og blomstene glir til sin nye plass (flyt.ts).
+
+export type Fane = { handle: string; navn: string; latinsk: boolean; under: string; latinsk_navn: string; antall: number }
+
+export type Slekthode = {
+  navn: string
+  // Det latinske navnet når overskriften er et norsk navn.
+  latinsk: string | null
+  merker: string[]
+  // Med én art: arten og livssyklusen ved navnet, og ingen faner.
+  artlinje: string | null
+  faner: Fane[]
+  folg: Folgeinfo
+}
+
+type Props = {
+  sorter: Oversiktssort[]
+  start: Utvalg
+  husket: Husket
+  sti: string
+  slekt: Slekthode | null
+}
+
+type Menyvalg = "standard" | "apen" | "lukket"
+
+const useMedia = (sporring: string) =>
+  useSyncExternalStore(
+    (endret) => {
+      const liste = matchMedia(sporring)
+      liste.addEventListener("change", endret)
+      return () => liste.removeEventListener("change", endret)
+    },
+    () => matchMedia(sporring).matches,
+    () => false
+  )
+
+const husk = (navn: string, verdi: string) => {
+  document.cookie = `${navn}=${verdi}; path=/; max-age=31536000; samesite=lax`
+}
+
+const FOKUSERBAR = "a[href], button:not([disabled]), input:not([disabled]), [tabindex='0']"
+
+export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) {
+  const t = useTranslations("bibliotek")
+  const [utvalg, settUtvalgState] = useState(start)
+  const utvalgNa = useRef(start)
+  const settUtvalg = (ny: Utvalg) => {
+    utvalgNa.current = ny
+    settUtvalgState(ny)
+  }
+  const [visSort, settVisSort] = useState(start.sort)
+  const [panelUt, settPanelUt] = useState<number | null>(null)
+  const [husketVisning, settHusketVisning] = useState(husket.visning)
+  const [menyvalg, settMenyvalg] = useState<Menyvalg>("standard")
+  const [arkApen, settArkApen] = useState(false)
+  const [sok, settSok] = useState(start.q)
+
+  const bred = useMedia("(min-width: 1200px)")
+  const smal = useMedia("(max-width: 900px)")
+  const menyApen = menyvalg === "apen" || (menyvalg === "standard" && bred && husket.meny !== "lukket")
+
+  const rot = useRef<HTMLDivElement>(null)
+  const panel = useRef<HTMLElement>(null)
+  const scene = useRef<HTMLDivElement>(null)
+  const ark = useRef<HTMLElement>(null)
+  const linje = useRef<HTMLButtonElement>(null)
+  const menyOpner = useRef<string | null>(null)
+  const fokusForArk = useRef<HTMLElement | null>(null)
+  const lukkeTid = useRef<ReturnType<typeof setTimeout>>(undefined)
+
+  const ordbok = useMemo(
+    () => ({
+      farge: Object.fromEntries(FARGER.map((farge) => [farge, t(`verdi.farge.${farge as "hvit"}`)])),
+      levetid: Object.fromEntries(LEVETIDER.map((levetid) => [levetid, t(`verdi.levetid.${levetid as "ettarig"}`)])),
+      kulde: Object.fromEntries(KULDE.map((kulde) => [kulde, t(`verdi.kulde.${kulde as "hardfor"}`)])),
+    }),
+    [t]
+  )
+  const filtrering = useMemo(() => lagFiltrering(sorter, ordbok), [sorter, ordbok])
+  const liste = useMemo(() => ordne(filtrering.treff(utvalg)), [filtrering, utvalg])
+  const tall = useMemo(() => filtrering.telling(utvalg), [filtrering, utvalg])
+  const visning: Visning = utvalg.visning ?? husketVisning ?? "foto"
+  const valgt = visSort ? sorter.find((sort) => sort.handle === visSort) ?? null : null
+  const harvalg = Boolean(utvalg.sort && valgt && utvalg.sort === valgt.handle)
+  const antallTekst =
+    liste.length === sorter.length
+      ? t("antallSorter", { antall: sorter.length })
+      : t("utvalg.antallAv", { antall: liste.length, total: sorter.length })
+
+  // Endringen skjer med en gang i DOM-en (flushSync), mellom målingen før og animasjonen etter.
+  const flyt = (endre: () => void) => {
+    const foer = rot.current ? maal(rot.current) : null
+    flushSync(endre)
+    if (foer && rot.current) {
+      animer(rot.current, foer)
+    } else {
+      stopp()
+    }
+  }
+
+  // Fokus står der det sto. Var elementet borte (et valg som ble fjernet), går det til samme valg et annet sted, til
+  // det neste valgte eller til overskriften.
+  const finnFokus = (nokkel: string | undefined) => {
+    if (!nokkel || (document.activeElement && document.activeElement !== document.body)) {
+      return
+    }
+    const igjen =
+      rot.current?.querySelector<HTMLElement>(`[data-nokkel="${CSS.escape(nokkel)}"]`) ??
+      (nokkel.startsWith("fjern") ? rot.current?.querySelector<HTMLElement>(".valgt, .fjernalle") : null) ??
+      rot.current?.querySelector<HTMLElement>("h1")
+    if (igjen?.matches("h1")) {
+      igjen.tabIndex = -1
+    }
+    igjen?.focus({ preventScroll: true })
+  }
+
+  const overModus = () => innerWidth < 1200
+
+  const settMeny = (apen: boolean, { fokus = true, lagre = true } = {}) => {
+    flyt(() => settMenyvalg(apen ? "apen" : "lukket"))
+    if (lagre) {
+      husk(KAPSEL_MENY, apen ? "apen" : "lukket")
+    }
+    if (!fokus) {
+      return
+    }
+    if (apen) {
+      document.getElementById("bib-menytittel")?.focus({ preventScroll: true })
+    } else {
+      const knapp =
+        (menyOpner.current && rot.current?.querySelector<HTMLElement>(`[data-nokkel="${menyOpner.current}"]`)) ||
+        rot.current?.querySelector<HTMLElement>("[data-menyknapp]")
+      knapp?.focus({ preventScroll: true })
+    }
+  }
+
+  // Bytter til et nytt utvalg: panelet åpnes, byttes eller lukkes, og blomstene glir.
+  const vis = (ny: Utvalg, nokkel?: string) => {
+    const forrige = utvalgNa.current
+    const fokus = nokkel ?? (document.activeElement as HTMLElement | null)?.dataset?.nokkel
+    const finnes = ny.sort !== null && sorter.some((sort) => sort.handle === ny.sort)
+    const apner = finnes && !forrige.sort
+    const bytter = finnes && Boolean(forrige.sort) && forrige.sort !== ny.sort
+    const lukker = !finnes && Boolean(forrige.sort)
+    const erSmal = matchMedia("(max-width: 900px)").matches
+    if (ny.visning && ny.visning !== forrige.visning) {
+      husk(KAPSEL_VISNING, ny.visning)
+      settHusketVisning(ny.visning)
+    }
+    clearTimeout(lukkeTid.current)
+    // Panelet tegnes først lukket, så det har noe å gli fra. Så får scenen panelspalten, og blomstene glir i samme bevegelse.
+    if (apner) {
+      flushSync(() => {
+        settVisSort(ny.sort)
+        settPanelUt(null)
+      })
+      void panel.current?.offsetWidth
+    }
+    // Panelet legger seg oppå høyre kant der det sto, og glir ut, mens blomstene glir inn på plassen det hadde.
+    const topp =
+      lukker && !erSmal && panel.current && scene.current
+        ? panel.current.getBoundingClientRect().top - scene.current.getBoundingClientRect().top
+        : null
+    flyt(() => {
+      settUtvalg(finnes ? ny : { ...ny, sort: null })
+      if (bytter) {
+        settVisSort(ny.sort)
+      }
+      if (lukker) {
+        settPanelUt(topp)
+      }
+      // Flyter menyen over blomstene, lukkes den når en sort velges, så menyen og panelet ikke dekker hver sin halvdel.
+      if (apner && !erSmal && overModus() && menyApen) {
+        settMenyvalg("lukket")
+      }
+    })
+    if (lukker) {
+      lukkeTid.current = setTimeout(
+        () => {
+          if (!utvalgNa.current.sort) {
+            settVisSort(null)
+            settPanelUt(null)
+          }
+        },
+        rolig() ? 0 : VARIGHET
+      )
+      if (forrige.sort) {
+        rot.current?.querySelector<HTMLElement>(`.treffene [data-sort="${CSS.escape(forrige.sort)}"]`)?.focus({ preventScroll: true })
+      }
+      return
+    }
+    if (apner || bytter) {
+      document.getElementById("dnavn")?.focus({ preventScroll: true })
+      const s = scene.current
+      if (apner && s && !erSmal && s.getBoundingClientRect().top > innerHeight * 0.6) {
+        s.scrollIntoView({ behavior: rolig() ? "instant" : "smooth", block: "start" })
+      }
+      return
+    }
+    finnFokus(fokus)
+  }
+
+  const ga = (ny: Utvalg, { erstatt = false, nokkel }: { erstatt?: boolean; nokkel?: string } = {}) => {
+    history[erstatt ? "replaceState" : "pushState"](null, "", adresse(sti, ny))
+    vis(ny, nokkel)
+  }
+  // Lyttere som legges på én gang, bruker alltid den nyeste versjonen.
+  const siste = useRef({ ga, vis, settMeny })
+  useEffect(() => {
+    siste.current = { ga, vis, settMeny }
+  })
+
+  // Står ikke visningen i adressen, brukes den kunden valgte sist. Den skrives inn i adressen, så lenken kan deles.
+  useEffect(() => {
+    if (!start.visning && husket.visning === "hoder") {
+      const ny = { ...utvalgNa.current, visning: husket.visning }
+      utvalgNa.current = ny
+      settUtvalgState(ny)
+      history.replaceState(history.state, "", adresse(sti, ny))
+    }
+    // Bare ved første visning.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Tilbake- og fremknappen.
+  useEffect(() => {
+    const tilbake = () => {
+      if (location.pathname !== sti) {
+        return
+      }
+      const ny = lesUtvalg(Object.fromEntries(new URLSearchParams(location.search)))
+      settSok(ny.q)
+      siste.current.vis(ny)
+    }
+    addEventListener("popstate", tilbake)
+    return () => removeEventListener("popstate", tilbake)
+  }, [sti])
+
+  // SØKET: den første bokstaven gir et nytt punkt i historikken, resten erstatter det.
+  useEffect(() => {
+    const q = sok.trim()
+    if (q === utvalgNa.current.q) {
+      return
+    }
+    const tid = setTimeout(() => siste.current.ga({ ...utvalgNa.current, q, sort: null }, { erstatt: Boolean(utvalgNa.current.q) }), 200)
+    return () => clearTimeout(tid)
+  }, [sok])
+  const sendSok = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const q = sok.trim()
+    if (q !== utvalg.q) {
+      ga({ ...utvalg, q, sort: null }, { erstatt: Boolean(utvalg.q) })
+    }
+  }
+
+  // Samme funksjon hele tiden, så flisene som ikke endres, ikke tegnes på nytt.
+  const velgSort = useCallback((handle: string, e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return
+    }
+    e.preventDefault()
+    const na = utvalgNa.current
+    if (na.sort === handle) {
+      siste.current.ga({ ...na, sort: null })
+    } else {
+      siste.current.ga({ ...na, sort: handle }, { erstatt: Boolean(na.sort) })
+    }
+  }, [])
+
+  // Sorten før eller etter den valgte i listen som vises, rundt i ring.
+  const nabo = (retning: 1 | -1): Utvalg => {
+    const i = liste.findIndex((sort) => sort.handle === utvalg.sort)
+    return liste.length ? { ...utvalg, sort: liste[(i + retning + liste.length) % liste.length].handle } : utvalg
+  }
+  const bla = (retning: 1 | -1) => ga(nabo(retning), { erstatt: true })
+  const lukkValg = useCallback(() => siste.current.ga({ ...utvalgNa.current, sort: null }), [])
+
+  // ARKET på mobil. Valgene gjelder med en gang. «Vis …» lukker arket.
+  const apneArk = () => {
+    fokusForArk.current = document.activeElement as HTMLElement | null
+    settArkApen(true)
+  }
+  const lukkArk = () => {
+    settArkApen(false)
+    const tilbake = fokusForArk.current
+    fokusForArk.current = null
+    ;(tilbake && tilbake !== document.body && tilbake.isConnected ? tilbake : linje.current)?.focus({ preventScroll: true })
+  }
+  // Dra i linjen: arket følger fingeren, og slippes det mer enn 40 piksler opp (eller 60 ned), åpnes eller lukkes det.
+  const dra = useRef<{ y: number; dy: number; apen: boolean; lukket: number } | null>(null)
+  const draFlyttet = useRef(false)
+  const draStart = (e: PointerEvent<HTMLButtonElement>) => {
+    if (e.button !== 0 || !ark.current) {
+      return
+    }
+    dra.current = { y: e.clientY, dy: 0, apen: arkApen, lukket: ark.current.offsetHeight - e.currentTarget.offsetHeight }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  const draFlytt = (e: PointerEvent<HTMLButtonElement>) => {
+    const d = dra.current
+    if (!d || !ark.current) {
+      return
+    }
+    d.dy = e.clientY - d.y
+    if (Math.abs(d.dy) < 6) {
+      return
+    }
+    ark.current.classList.add("drar")
+    const y = d.apen ? Math.max(0, d.dy) : Math.max(0, d.lukket + Math.min(0, d.dy))
+    ark.current.style.transform = `translateY(${y}px)`
+  }
+  const slipp = () => {
+    const d = dra.current
+    dra.current = null
+    if (!d || !ark.current) {
+      return
+    }
+    ark.current.classList.remove("drar")
+    ark.current.style.transform = ""
+    if (Math.abs(d.dy) < 6) {
+      return
+    }
+    draFlyttet.current = true
+    if (!d.apen && d.dy < -40) {
+      apneArk()
+    } else if (d.apen && d.dy > 60) {
+      lukkArk()
+    }
+  }
+  const trykkLinje = () => {
+    if (draFlyttet.current) {
+      draFlyttet.current = false
+      return
+    }
+    if (arkApen) {
+      lukkArk()
+    } else {
+      apneArk()
+    }
+  }
+
+  // TASTATUR: Escape lukker det øverste som er åpent. Piltastene blar i den valgte sorten. Tab blir i arkene på mobil.
+  const tilstand = useRef({ arkApen, menyApen, smal, harvalg })
+  useEffect(() => {
+    tilstand.current = { arkApen, menyApen, smal, harvalg }
+  })
+  const lukkArkRef = useRef(lukkArk)
+  const blaRef = useRef(bla)
+  useEffect(() => {
+    lukkArkRef.current = lukkArk
+    blaRef.current = bla
+  })
+  useEffect(() => {
+    const tast = (e: KeyboardEvent) => {
+      const na = tilstand.current
+      // En dialog over siden (Følg) tar Escape selv.
+      if (document.querySelector("dialog[open]")) {
+        return
+      }
+      const aktiv = document.activeElement
+      if (e.key === "Escape") {
+        if (na.arkApen) {
+          lukkArkRef.current()
+        } else if (na.menyApen && !na.smal && (aktiv?.closest("#bib-meny") || !na.harvalg)) {
+          siste.current.settMeny(false)
+        } else if (na.harvalg) {
+          lukkValg()
+        }
+        return
+      }
+      if (
+        (e.key === "ArrowLeft" || e.key === "ArrowRight") &&
+        aktiv?.closest(".panel") &&
+        !aktiv.matches("input, textarea, select")
+      ) {
+        e.preventDefault()
+        blaRef.current(e.key === "ArrowLeft" ? -1 : 1)
+        return
+      }
+      if (e.key !== "Tab") {
+        return
+      }
+      const felle = na.arkApen ? ark.current : na.smal && na.harvalg ? panel.current : null
+      if (!felle) {
+        return
+      }
+      const mulige = [...felle.querySelectorAll<HTMLElement>(FOKUSERBAR)].filter((el) => el.offsetParent)
+      if (!mulige.length) {
+        return
+      }
+      const forste = mulige[0]
+      const sist = mulige[mulige.length - 1]
+      if (!felle.contains(aktiv)) {
+        e.preventDefault()
+        forste.focus()
+      } else if (e.shiftKey && aktiv === forste) {
+        e.preventDefault()
+        sist.focus()
+      } else if (!e.shiftKey && aktiv === sist) {
+        e.preventDefault()
+        forste.focus()
+      }
+    }
+    document.addEventListener("keydown", tast)
+    return () => document.removeEventListener("keydown", tast)
+  }, [lukkValg])
+
+  // Flyter menyen over blomstene, lukker et trykk utenfor den. Trykket gjør det det ellers skulle.
+  useEffect(() => {
+    if (!menyApen) {
+      return
+    }
+    const utenfor = (e: globalThis.MouseEvent) => {
+      const mal = e.target as Element | null
+      if (!overModus() || matchMedia("(max-width: 900px)").matches || mal?.closest("#bib-meny, [data-menyknapp]")) {
+        return
+      }
+      siste.current.settMeny(false, { fokus: false, lagre: false })
+    }
+    document.addEventListener("click", utenfor)
+    return () => document.removeEventListener("click", utenfor)
+  }, [menyApen])
+
+  const n = antallValgt(utvalg)
+  const menyknapp = (nokkel: string) => (
+    <button
+      type="button"
+      className="valg menyknapp"
+      aria-expanded={menyApen}
+      aria-controls="bib-meny"
+      data-menyknapp
+      data-nokkel={nokkel}
+      onClick={() => {
+        menyOpner.current = nokkel
+        settMeny(!menyApen)
+      }}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      </svg>
+      {t("utvalg.filtre")}
+      {n > 0 && (
+        <b className="merketall">
+          {n}
+          <span className="skjult"> {t("utvalg.valgt")}</span>
+        </b>
+      )}
+    </button>
+  )
+
+  const visbryter = (
+    <div className="visbryter" role="group" aria-label={t("utvalg.visning")}>
+      {VISNINGER.slice()
+        .reverse()
+        .map((v) => (
+          <Utvalgslenke
+            key={v}
+            til={{ ...utvalg, visning: v, sort: null }}
+            nokkel={`vis:${v}`}
+            aria-current={visning === v ? "true" : undefined}
+          >
+            <i className={`vis-${v}`} aria-hidden="true" />
+            {t(`utvalg.${v}`)}
+          </Utvalgslenke>
+        ))}
+    </div>
+  )
+
+  const fane = slekt && slekt.faner.length > 1 ? slekt.faner.find((del) => del.handle === utvalg.valg.art?.[0]) : null
+
+  return (
+    <StyringKontekst.Provider value={{ sti, ga }}>
+      <div
+        ref={rot}
+        className={`utforsker${arkApen ? " arkapent" : ""}${smal && harvalg ? " valgapent" : ""}`}
+        data-meny={menyvalg}
+        data-husket={husket.meny ?? undefined}
+        data-visning={visning}
+      >
+        {slekt ? (
+          <header className="bredde sl1">
+            <div className="slnavn">
+              <h1 lang={slekt.latinsk ? undefined : "la"}>{slekt.navn}</h1>
+              {slekt.latinsk && (
+                <p className="art">
+                  <i lang="la">{slekt.latinsk}</i>
+                </p>
+              )}
+              {slekt.artlinje && <p className="art">{slekt.artlinje}</p>}
+            </div>
+            <ul className="merker">
+              {slekt.merker.map((merke) => (
+                <li key={merke}>{merke}</li>
+              ))}
+            </ul>
+            <span className="slfolg">
+              <Folgknapp variant="liten" info={slekt.folg} />
+            </span>
+            {menyknapp("menyknapp-topp")}
+            {visbryter}
+          </header>
+        ) : (
+          <div className="bredde topp1">
+            <h1>{t("tittel")}</h1>
+            <p className="antall" role="status">
+              {antallTekst}
+            </p>
+            {visbryter}
+            {menyknapp("menyknapp-topp")}
+            <form className="sok" role="search" method="get" action={sti} onSubmit={sendSok}>
+              <label className="skjult" htmlFor="bib-q">
+                {t("sok.etikett")}
+              </label>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                <path d="m15.5 15.5 5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+              <input
+                id="bib-q"
+                name="q"
+                type="search"
+                value={sok}
+                onChange={(e) => settSok(e.target.value)}
+                placeholder={t("sok.plassholder")}
+                autoComplete="off"
+                spellCheck={false}
+                enterKeyHint="search"
+              />
+              {GRUPPER.filter((gruppe) => utvalg.valg[gruppe]?.length).map((gruppe) => (
+                <input key={gruppe} type="hidden" name={gruppe} value={utvalg.valg[gruppe]?.join(",")} />
+              ))}
+              {utvalg.visning && <input type="hidden" name="visning" value={utvalg.visning} />}
+              <button type="submit" className="skjult">
+                {t("sok.knapp")}
+              </button>
+            </form>
+          </div>
+        )}
+
+        <div className="bredde arbeid">
+          <aside className="filtermeny" id="bib-meny" aria-labelledby="bib-menytittel">
+            <div className="menytopp">
+              <h2 id="bib-menytittel" tabIndex={-1}>
+                {t("utvalg.filtre")}
+              </h2>
+              <p className="antall">{antallTekst}</p>
+              <button type="button" className="rund lukk" onClick={() => settMeny(false)} aria-label={t("utvalg.lukkFiltre")} />
+            </div>
+            <div className="menyrull">
+              <Grupper utvalg={utvalg} tall={tall} filtrering={filtrering} pre="m" />
+            </div>
+            <div className="menyfot">
+              {harValg(utvalg) ? (
+                <Utvalgslenke className="fjernalle" til={nullstilt(utvalg)} nokkel="m-fjernalle">
+                  {t("utvalg.fjernAlle")}
+                </Utvalgslenke>
+              ) : (
+                <span className="dus">{t("utvalg.ingentingValgt")}</span>
+              )}
+            </div>
+          </aside>
+
+          <div className="arbeidinn">
+            {slekt && slekt.faner.length > 1 && (
+              <div className="fanerad">
+                <nav className="faner artfaner" aria-label={t("slekt.artene")}>
+                  <Utvalgslenke
+                    className="fane"
+                    til={utenGruppe(utvalg, "art")}
+                    nokkel="fane:alle"
+                    aria-current={!fane ? "true" : undefined}
+                  >
+                    <span>
+                      {t("utvalg.alle")} <small>{sorter.length}</small>
+                    </span>
+                  </Utvalgslenke>
+                  {slekt.faner.map((del) => (
+                    <Utvalgslenke
+                      key={del.handle}
+                      className="fane"
+                      til={{ ...utvalg, valg: { ...utvalg.valg, art: [del.handle] }, sort: null }}
+                      nokkel={`fane:${del.handle}`}
+                      aria-current={fane?.handle === del.handle ? "true" : undefined}
+                    >
+                      <span>
+                        {del.latinsk ? <i lang="la">{del.navn}</i> : del.navn} <small>{del.antall}</small>
+                      </span>
+                      <small className="fliv">{del.under}</small>
+                    </Utvalgslenke>
+                  ))}
+                </nav>
+                {fane && (
+                  <p className="artlinje">
+                    <i lang="la">{fane.latinsk_navn}</i> · {fane.under}
+                  </p>
+                )}
+              </div>
+            )}
+            <div className="mobilfarger">
+              <Fargerad utvalg={utvalg} tall={tall} />
+            </div>
+            <div className="valgtrad">
+              <Valgte utvalg={utvalg} filtrering={filtrering} />
+            </div>
+            <div ref={scene} className={harvalg ? "treffscene harvalg" : "treffscene"}>
+              <div className="treffene">
+                {liste.length ? (
+                  <Treffliste liste={liste} visning={visning} velg={{ velg: velgSort, valgt: harvalg ? utvalg.sort : null }} />
+                ) : (
+                  <Tomt utvalg={utvalg} filtrering={filtrering} />
+                )}
+              </div>
+              <aside
+                ref={panel}
+                className={panelUt !== null ? "panel ut" : "panel"}
+                style={panelUt !== null ? ({ top: `${panelUt}px` } as CSSProperties) : undefined}
+                aria-labelledby="dnavn"
+                role={smal ? "dialog" : undefined}
+                aria-modal={smal && harvalg ? true : undefined}
+                hidden={!valgt}
+              >
+                {valgt && (
+                  <div className="dinn" key={valgt.handle}>
+                    <Detalj
+                      sort={valgt}
+                      nr={liste.findIndex((sort) => sort.handle === valgt.handle) + 1}
+                      antall={liste.length}
+                      forrige={nabo(-1)}
+                      neste={nabo(1)}
+                      lukk={{ ...utvalg, sort: null }}
+                    />
+                  </div>
+                )}
+              </aside>
+            </div>
+          </div>
+        </div>
+
+        <div className="arkbak" hidden={!arkApen} onClick={lukkArk} />
+        <section
+          ref={ark}
+          className={arkApen ? "filterark apen" : "filterark"}
+          aria-labelledby="bib-linjetekst"
+          role={arkApen ? "dialog" : undefined}
+          aria-modal={arkApen || undefined}
+        >
+          <button
+            ref={linje}
+            type="button"
+            className="arklinje"
+            aria-expanded={arkApen}
+            aria-controls="bib-arkinnhold"
+            onClick={trykkLinje}
+            onPointerDown={draStart}
+            onPointerMove={draFlytt}
+            onPointerUp={slipp}
+            onPointerCancel={slipp}
+          >
+            <span className="grep" aria-hidden="true" />
+            <span className="lt" id="bib-linjetekst">
+              <b>{t("utvalg.filtre")}</b>
+              {n > 0 && ` · ${t("utvalg.antallValgt", { antall: n })}`} · {t("antallSorter", { antall: liste.length })}
+            </span>
+            <span className="pilopp" aria-hidden="true" />
+          </button>
+          <div className="arkinnhold" id="bib-arkinnhold" inert={!arkApen}>
+            {/* Arket finnes bare på mobil (og bare med JavaScript), så valgene tegnes ikke to ganger på stor skjerm. */}
+            <div className="ark-rull">{smal && <Grupper utvalg={utvalg} tall={tall} filtrering={filtrering} pre="a" />}</div>
+            <div className="ark-fot">
+              {harValg(utvalg) ? (
+                <Utvalgslenke className="lenke" til={nullstilt(utvalg)} nokkel="a-fjernalle">
+                  {t("utvalg.fjernAlle")}
+                </Utvalgslenke>
+              ) : (
+                <span className="lenke av" aria-disabled="true">
+                  {t("utvalg.fjernAlle")}
+                </span>
+              )}
+              <button type="button" className="knapp" onClick={lukkArk}>
+                {liste.length ? t("utvalg.vis", { antall: liste.length }) : t("utvalg.ingenPasser")}
+              </button>
+            </div>
+          </div>
+        </section>
+        <div className="bakteppe" hidden={!(smal && harvalg)} onClick={lukkValg} />
+      </div>
+    </StyringKontekst.Provider>
+  )
+}

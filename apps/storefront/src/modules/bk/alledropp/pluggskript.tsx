@@ -144,7 +144,7 @@ export default function Pluggskript() {
       }
     }
 
-    // Spilt før i dette besøket, eller siden åpnes med en adresse til noe nedenfor pluggene (#droppene):
+    // Spilt før i dette besøket, eller siden åpnes med en adresse til noe nedenfor pluggene (#slik):
     // forløpet regnes som spilt før nettleseren ruller. Ellers ruller den gjennom den festede strekningen,
     // og rullingen blir avbrutt når seksjonen krymper underveis.
     const fullfor = () => {

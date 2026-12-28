@@ -2,6 +2,8 @@ import Pluggskript from "@modules/bk/alledropp/pluggskript"
 import { useTranslations } from "next-intl"
 
 // PLUGGENE: Martes animerte plugger, flyttet fra forsiden (design/blaatrykk/index.html) hit uten endringer.
+// Overskriften «Hva er en plugg?» og hva et dropp er, står over dem (design/runde17/dropp-ny.html). Den flytende
+// knappen og lenken i filterlinjen på «Alle dropp» går hit (#plugg).
 // Tre plugger som går fra blå strektegning til foto mens man ruller. Røttene tegnes, spaden graver, og tre blomster åpner seg.
 // Stilen står i blaatrykk.css (.plugg, .scene, .pluggrad, .motiv …), bevegelsen i pluggskript.tsx.
 // Tegningene er Martes. Pluggbildene er laget i ChatGPT.
@@ -23,8 +25,12 @@ const ROTTER = [
 export default function Pluggene() {
   const t = useTranslations("dropp.plugg")
   return (
-    <section className="plugg" id="plugg" aria-label={t("omrade")}>
+    <section className="plugg" id="plugg" aria-labelledby="plugg-tittel">
       <div className="scene">
+        <header className="pluggtopp">
+          <h2 id="plugg-tittel">{t("omrade")}</h2>
+          <p>{t("ingress")}</p>
+        </header>
         <ol className="pluggrad" id="pluggrad">
           <li>
             <figure className="motiv">

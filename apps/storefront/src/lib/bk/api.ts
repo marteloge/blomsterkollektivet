@@ -6,6 +6,7 @@ import { FetchError } from "@medusajs/js-sdk"
 import { getLocale } from "next-intl/server"
 import { HttpTypes } from "@medusajs/types"
 import {
+  Bibliotekoversikt,
   Bonde,
   Bondeside,
   Dropp,
@@ -173,6 +174,10 @@ export type Sok = {
 }
 
 export const sokSorter = (sok: Sok) => hent<Sokesvar>("/store/plantebibliotek/sorter", sok)
+
+// Alle godkjente sortene i plantebiblioteket i ett svar, med det oversikten og slektssiden filtrerer på i nettleseren.
+export const hentOversikt = async () =>
+  (await hent<Bibliotekoversikt>("/store/plantebibliotek/oversikt")).sorter
 
 // Slektene i plantebiblioteket, med sortene sine. Bare slekter med minst én godkjent sort.
 export const hentSlekter = async () => (await hent<{ slekter: Slektkort[] }>("/store/plantebibliotek/slekter")).slekter
