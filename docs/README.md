@@ -867,6 +867,11 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Kan ikke prøves av meg:** Apple Pay krever Safari, en Apple-enhet med ekte kort og et registrert domene med https. Butikken på nett har 0 bønder, 0 dropp og 0 ordre, så det finnes ingen kasse å prøve i der ennå.
   - **Flere bønder:** én betaling per bonde etter hverandre, ett dobbelttrykk hver med Apple Pay. Det trenger ikke svar fra Stripe.
   - Ført i [for-lansering.md](for-lansering.md) som noe som må på plass.
+- Fra Marte: vi må også ha valget «hente selv» hvis det er mulig for droppet. Har begge bøndene henting, må kunden kunne velge adresse. Og: hun forsto ikke det med å koble opp betalingsløsningene per bonde. Må bonden bestemme selv, eller arver alle det hun setter opp? Svar, lest hos Stripe og i koden, ikke bygget, ført i [sending.md](sending.md):
+  - **Alle arver.** Marte slår betalingsmåtene på ett sted i Stripes kontrollpanel (Settings, Connect, Payment methods, Connected accounts), én gang i sandboxen og én gang med ekte nøkler. Bøndene har Stripes enkle kontrollpanel og kan ikke endre det. Domenet registrerer koden vår på hver bondes konto av seg selv. Bonden fyller bare ut Stripes skjema én gang.
+  - **«Hent selv» finnes ikke i dag.** Forslag: hovedbonden og hver medbonde kan slå på et hentested for droppet, kunden velger sending eller henting og hvilket sted, uten frakt og uten adresse, og bestillingen blir «Klar til henting» i stedet for «Sendt». Det kan bygges på droppet slik det er.
+  - **Det som følger med:** alt pakkes hos Fjola, så det som hentes hos Marte, må fraktes dit. Bonden på hentestedet ser kunder som har handlet av en annen. Planter som ikke hentes, trenger en regel i vilkårene.
+  - Tre spørsmål til Marte: hentetider, frakten mellom Fjola og henne, og hva som skjer med det som ikke hentes.
 
 ### 2026-12-27, forsiden, runde 2: bølgekanten, «Er det deg?», «Mer enn planter», menyen og toppen på mobil
 

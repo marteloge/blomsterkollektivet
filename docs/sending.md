@@ -14,6 +14,8 @@ Henger sammen med [betaling-i-kassen.md](betaling-i-kassen.md) (slik kassen er b
 - Handlekurven viser handelen fra hvert dropp, med frakten nederst. Handler kunden i flere sendinger, står frakten som flere linjer («frakt til X», «frakt til Y»).
 - Samme dag, etter å ha lest dette: ja til ett kort og én betaling per bonde. Frakten går alltid til hovedbonden når flere er med, «hvis ikke blir det helt kaos». Er det vanskelig å få alt gjennom i én omgang, deles det opp i flere betalinger, og det er ikke noe problem.
 - **Apple Pay og Google Pay må løses.** Det må vi ha når vi ikke har Vipps.
+- **«Hent selv» må være et valg,** hvis det er mulig for droppet. Har begge bøndene henting, velger kunden hvilken adresse hun henter på.
+- Spørsmål: må bonden selv bestemme betalingsmåtene, eller arver alle automatisk det Marte setter opp?
 
 ## Kort
 
@@ -23,6 +25,8 @@ Henger sammen med [betaling-i-kassen.md](betaling-i-kassen.md) (slik kassen er b
 - **Apple Pay og Google Pay kan slås på i kassen vi har.** Kassen bruker allerede Stripes felt, som har dem. Det som mangler, er å registrere domenet på hver bondes konto, slå på Google Pay, og fjerne sperren i kassen. Prøvd hos Stripe i sandboxen, ikke sett på en telefon.
 - **Med flere bønder i kurven betaler kunden én gang per bonde, etter hverandre.** Med Apple Pay er det ett dobbelttrykk per bonde. Det trenger ikke noe svar fra Stripe.
 - **Ett trykk for alle bøndene** er en forbedring for senere. Den må Stripe svare på først.
+- **Bøndene arver betalingsmåtene fra Marte.** Hun slår dem på ett sted hos Stripe, og bonden gjør ingenting.
+- **«Hent selv» finnes ikke i dag.** Det kan bygges på droppet slik det er, uten å vente på sendingen. Tre ting må Marte svare på først.
 
 ## Modellen
 
@@ -127,7 +131,7 @@ Marte 2026-12-28: dette må løses, for vi har ikke Vipps.
 | | Hva | Sett 2026-12-28 |
 |---|---|---|
 | Domenet | `blomsterkollektivet.no` må registreres på **hver bondes konto** hos Stripe, fordi betalingen lages der ([register domains](https://docs.stripe.com/payments/payment-methods/pmd-registration)). Stripe ordner godkjenningen hos Apple | Ingen domener er registrert, verken hos oss eller hos testbøndene. Registrert på én testbonde i sandboxen: Apple Pay og Google Pay ble «active» med en gang |
-| Google Pay | Er slått av i oppsettet for betalingsmåter, og bøndenes kontoer arver det. Apple Pay er på | Slått på for én testbonde i sandboxen, og ble tilgjengelig |
+| Google Pay | Er slått av i Martes oppsett for bøndenes kontoer, og kontoene arver det. Apple Pay er på. Slås på ett sted i Stripes kontrollpanel, se «Hvem setter opp hva» | Slått på for én testbonde i sandboxen, og ble tilgjengelig |
 | Kassen | Sperren tas bort, så knappene vises når telefonen og nettleseren har dem | Ikke gjort |
 | Kvitteringen | Sier i dag «Visa som slutter på 0007». Med Apple Pay er de fire sifrene telefonens, ikke kortets. Den bør si «Apple Pay» | Ikke gjort |
 | `www` | Sender videre til `blomsterkollektivet.no`, så bare det ene domenet trenger registrering | Sett i svaret fra tjeneren |
@@ -139,6 +143,45 @@ Marte 2026-12-28: dette må løses, for vi har ikke Vipps.
 - **Registreringen er bare prøvd i sandboxen.** Om Apple krever noe mer med ekte nøkler, vet jeg ikke før de er på plass.
 
 **Flere bønder i kurven:** Apple krever ett trykk fra kunden hver gang betalingsarket åpnes. Da blir det én betaling per bonde, etter hverandre: «Betal 379 kr til Fjolas gård», så «Betal 225 kr til Blomster i Byen». Det er det Marte sa er greit. Om en betaling med Apple Pay kan lagres og kopieres til flere bønder, er ikke prøvd, og står som spørsmål til Stripe.
+
+### Hvem setter opp hva
+
+Marte spurte 2026-12-28 om bonden må bestemme selv. Svaret er nei: alle arver.
+
+| | Hvem | Hvor ofte |
+|---|---|---|
+| Hvilke betalingsmåter bøndene tar imot (kort, Apple Pay, Google Pay) | Marte, i Stripes kontrollpanel: Settings, Connect, Payment methods, Connected accounts | Én gang i sandboxen, og én gang med ekte nøkler |
+| Domenet på bondens konto | Koden vår, når kontoen lages | Av seg selv, for hver bonde |
+| Foretak, kontonummer og legitimasjon | Bonden, i Stripes skjema | Én gang, når hun kobler til |
+
+- **Bonden kan ikke endre betalingsmåtene.** Det kan bare kontoer med Stripes fulle kontrollpanel, og bøndene våre har det enkle («Express», satt i `apps/backend/src/workflows/betaling/konto.ts`). Stripe skriver at kontoene arver oppsettet fra plattformen ([manage payment methods](https://docs.stripe.com/connect/manage-payment-methods)).
+- **Oppsettet for bøndenes kontoer kan bare endres i kontrollpanelet,** ikke fra koden. Fra koden kan vi bare overstyre for én bonde om gangen, og det var det jeg gjorde for testbonden.
+- **Sett i sandboxen:** testbonden har et oppsett som peker på Martes, med Apple Pay på og Google Pay av.
+
+## Hent selv
+
+Marte 2026-12-28: kunden skal kunne velge «hent selv» hvis droppet har det. Har begge bøndene henting, velger hun adressen.
+
+**Slik det er i dag:** et dropp har bare sending, med én fraktpris. Kassen krever adresse, og en kunde har én bestilling til én adresse per dropp. Bonden har en adresse på profilen, og et kryss for henting som bare gjelder oppdrag (`henting` i `apps/backend/src/modules/bonde/models/bonde.ts`).
+
+**Forslag:**
+
+- **Et dropp kan ha hentesteder.** Hovedbonden og hver medbonde kan slå på henting for droppet, med adresse og når det kan hentes. Adressen er bondens egen hvis hun ikke skriver en annen.
+- **Kunden velger i kassen:** «Få det sendt, 79 kr» eller «Hent selv, 0 kr», og da hvilket sted. Uten hentesteder vises ikke valget.
+- **Ett valg per bestilling.** Alt kunden har bestilt i sendingen, havner på samme sted. Et tillegg følger valget hun alt har gjort.
+- **Ingen frakt, og ingen fraktbetaling.** Kassen trenger navn, e-post og telefon, ikke adresse.
+- **«Klar til henting» i stedet for «Sendt».** Kunden får e-post med stedet, tiden og bestillingsnummeret. Bonden på stedet merker «Hentet».
+- **Listen per hentested.** Hun som har hentestedet, ser alle bestillingene som skal hentes hos henne, også dem som er kjøpt av en annen bonde.
+
+**Det som følger med:**
+
+- **Alt pakkes hos Fjola.** Det som skal hentes hos Marte, må fraktes fra Fjola til Marte før hentedagen. Systemet kan vise hva som skal dit, men ikke flytte det.
+- **Bonden på hentestedet ser navn og telefon på kunder som har handlet av en annen.** Det må stå i personvernteksten.
+- **Planter som ikke blir hentet.** Vi trenger en regel, og den må stå i vilkårene. Levende planter kan ikke ligge lenge.
+- **Utbetalingen** følger i dag «Sendt». For henting må den følge «Klar til henting» eller «Hentet».
+- **Bytte mellom sending og henting etter bestilling** betyr refusjon eller ny betaling av frakt. Forslag: ikke i første versjon.
+
+Medusa har henting som egen type levering, knyttet til et lagersted (sett i koden til Medusas admin, ikke prøvd). Hver bonde har alt et lagersted hos oss. Om det passer når varene ligger på hovedbondens lager og hentes hos en annen, er ikke undersøkt.
 
 ## Frakten
 
@@ -178,6 +221,7 @@ Dette er en stor endring. Den rører modellen, kurven, kassen, kvitteringen, bon
 | Del | Hva |
 |---|---|
 | 0 | Apple Pay og Google Pay i kassen vi har, for ett dropp. Henger ikke sammen med sendingen, og trengs uansett |
+| H | «Hent selv» på droppet vi har, med hentesteder hos hovedbonden og medbøndene. Henger heller ikke sammen med sendingen |
 | 1 | Sendingen som modell. Dropp flyttes inn i hver sin sending. Ingenting endres for kunden |
 | 2 | Frakt og tillegg følger sendingen. To dropp i samme sending gir én frakt, men fortsatt to turer gjennom kassen |
 | 3 | Felles kurv og én tur gjennom kassen, med én betaling per bonde etter hverandre. Kort, Apple Pay og Google Pay |
@@ -205,3 +249,6 @@ Til den første sendingen i april finnes en vei uten bygging: egne sorter legges
 2. Besvart 2026-12-28: frakten går alltid til hovedbonden.
 3. Skal Apple Pay og Google Pay bygges inn i kassen nå (del 0)?
 4. Hvordan vil du prøve Apple Pay på telefonen: et testdropp på blomsterkollektivet.no, eller venter vi til Fjolas dropp er satt opp der?
+5. Hent selv: er det faste hentetider per sted, for eksempel en lørdag kl. 10 til 14, som hver bonde setter selv?
+6. Hent selv: frakter dere selv det som skal hentes hos deg, fra Fjola til deg?
+7. Hent selv: hva skjer med planter som ikke blir hentet?
