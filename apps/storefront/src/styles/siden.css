@@ -508,7 +508,7 @@ body.laast-rulling { overflow: hidden; }
   .siden .bryter .tekst { display: none; }
   .siden .alltid { padding: 0 4px; font-size: 12.5px; }
 
-  .siden .redigerer { position: fixed; inset: 0; z-index: 50; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 0; background: var(--bunn); }
+  .siden .redigerer { position: fixed; inset: 0; z-index: 50; overflow-y: auto; overscroll-behavior: contain; padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); background: var(--bunn); }
   .siden .redtopp { top: 0; margin: 0 -16px; padding: 10px 16px; }
   .siden .redtittel { margin-top: 10px; }
   .siden .redtittel h2 { font-size: 34px; }
@@ -516,7 +516,7 @@ body.laast-rulling { overflow: hidden; }
   .siden .redbunn .knapp { flex: 1; }
   .siden .redbunn p { display: none; }
 
-  .siden .hoyre { position: fixed; inset: 0; z-index: 55; padding: 12px 12px 12px; visibility: hidden; opacity: 0; translate: 0 24px; transition: opacity .2s ease, translate .25s ease, visibility 0s .25s; }
+  .siden .hoyre { position: fixed; inset: 0; z-index: 55; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left)); visibility: hidden; opacity: 0; translate: 0 24px; transition: opacity .2s ease, translate .25s ease, visibility 0s .25s; }
   .siden .hoyre.apen { visibility: visible; opacity: 1; translate: 0 0; transition: opacity .2s ease, translate .25s ease; }
   .siden .forhandtopp .vippe { display: none; }
   .siden .forhandtopp h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -528,7 +528,7 @@ body.laast-rulling { overflow: hidden; }
   .siden .skjerm.mobil { background: #FFEDE0; }
   .siden .skjerm.mobil iframe { border-radius: 0; box-shadow: none; }
 
-  .siden .forhandsvis { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 52; display: inline-flex; align-items: center; gap: 8px; padding: 14px 20px; border: 0; border-radius: 999px; background: var(--tittelfarge); color: var(--bunn); font-size: 16px; font-weight: 700; box-shadow: 0 16px 34px -12px rgb(20 33 26 / .6); cursor: pointer; }
+  .siden .forhandsvis { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 52; display: inline-flex; align-items: center; gap: 8px; padding: 14px 20px; border: 0; border-radius: 999px; background: var(--tittelfarge); color: var(--bunn); font-size: 16px; font-weight: 700; box-shadow: 0 16px 34px -12px rgb(20 33 26 / .6); cursor: pointer; }
   .siden .forhandsvis svg { width: 20px; height: 20px; }
   /* I redigeringen står Lagre nederst, så knappen flyttes opp over den. */
   .siden:has(.redigerer:not([hidden])) .forhandsvis { bottom: calc(92px + env(safe-area-inset-bottom)); padding: 11px 16px; font-size: 14.5px; }

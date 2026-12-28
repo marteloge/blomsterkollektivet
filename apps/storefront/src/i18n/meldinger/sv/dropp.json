@@ -267,19 +267,10 @@
     "gaTil": "Gå till dropen",
     "se": "Se hela dropen",
     "fortsett": "Fortsätt med ditt brätte",
-    "sendes": "Skickas",
-    "sortene": "Sorterna i {navn}",
-    "flere": "{antall, plural, one {och # sort till} other {och # sorter till}}",
     "sorter": "{antall, plural, one {# sort} other {# sorter}}",
     "sendesIPosten": "Skickas med posten",
     "seDroppet": "Se dropen",
-    "bindende": "Bindande beställning",
-    "tom": {
-      "tittel": "Inga drops just nu",
-      "tekst": "När en odlare lägger ut en drop syns den här. Prenumerera på nyhetsbrevet, så får du veta när en drop öppnar. Du kan också se odlarna och följa dem du gillar.",
-      "brev": "Få veta när en drop öppnar",
-      "bonder": "Se odlarna"
-    }
+    "bindende": "Bindande beställning"
   },
   "plugg": {
     "omrade": "Vad är en plugg?",

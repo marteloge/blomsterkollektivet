@@ -4,7 +4,7 @@
    liggende når man navigerer videre. Bondekortet heter .gardkort her, fordi .gard er rotelementet til bondens side
    (bondeside.css). Arket med filteret på mobil ligger inne i .bondekart. */
 
-.bondekart { max-width: 1480px; margin: 0 auto; padding: 0 40px 80px; }
+.bondekart { max-width: 1480px; margin: 0 auto; padding: 0 max(40px, env(safe-area-inset-right)) 80px max(40px, env(safe-area-inset-left)); }
 .bondekart .visuelt-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .bondekart button.lenke { padding: 0 0 1px; border: 0; border-bottom: 1px solid currentColor; background: none; font-size: inherit; color: inherit; cursor: pointer; }
 
@@ -159,7 +159,7 @@
 
 /* MOBIL: listen eller kartet, med en knapp som bytter, og filteret i et ark. */
 @media (max-width: 900px) {
-  .bondekart { padding: 0 20px 110px; }
+  .bondekart { padding: 0 max(20px, env(safe-area-inset-right)) 110px max(20px, env(safe-area-inset-left)); }
   .bondekart .sidetopp { padding-top: 26px; }
   .bondekart .sidetopp h1 { font-size: 40px; }
   .bondekart .sidetopp h1 + p { font-size: 16px; }

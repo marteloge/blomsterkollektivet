@@ -267,19 +267,10 @@
     "gaTil": "Go to the drop",
     "se": "See the whole drop",
     "fortsett": "Continue your tray",
-    "sendes": "Ships",
-    "sortene": "The varieties in {navn}",
-    "flere": "{antall, plural, one {and # more variety} other {and # more varieties}}",
     "sorter": "{antall, plural, one {# variety} other {# varieties}}",
     "sendesIPosten": "Sent by post",
     "seDroppet": "See the drop",
-    "bindende": "Orders are binding",
-    "tom": {
-      "tittel": "No drops right now",
-      "tekst": "When a grower puts out a drop, it shows up here. Sign up for the newsletter and we’ll let you know when a drop opens. You can also browse the growers and follow the ones you like.",
-      "brev": "Get notified when a drop opens",
-      "bonder": "See the growers"
-    }
+    "bindende": "Orders are binding"
   },
   "plugg": {
     "omrade": "What is a plug?",

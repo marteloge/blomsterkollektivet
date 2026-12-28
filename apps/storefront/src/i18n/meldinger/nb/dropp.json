@@ -267,19 +267,10 @@
     "gaTil": "Gå til droppet",
     "se": "Se hele droppet",
     "fortsett": "Fortsett på brettet ditt",
-    "sendes": "Sendes",
-    "sortene": "Sortene i {navn}",
-    "flere": "{antall, plural, one {og # sort til} other {og # sorter til}}",
     "sorter": "{antall, plural, one {# sort} other {# sorter}}",
     "sendesIPosten": "Sendes i posten",
     "seDroppet": "Se droppet",
-    "bindende": "Bindende bestilling",
-    "tom": {
-      "tittel": "Ingen dropp akkurat nå",
-      "tekst": "Når en bonde legger ut et dropp, står det her. Meld deg på nyhetsbrevet, så får du beskjed når et dropp åpner. Du kan også se bøndene og følge dem du liker.",
-      "brev": "Få beskjed når et dropp åpner",
-      "bonder": "Se bøndene"
-    }
+    "bindende": "Bindende bestilling"
   },
   "plugg": {
     "omrade": "Hva er en plugg?",

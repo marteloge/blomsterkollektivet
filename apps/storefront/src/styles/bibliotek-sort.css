@@ -13,7 +13,7 @@
   line-height: 1.55;
 }
 /* Samme ramme og kant som oversikten og slektssiden. */
-.bibsort .bredde { max-width: 1440px; padding: 0 40px; }
+.bibsort .bredde { max-width: 1440px; }
 .bibsort .bib-smuler { margin-bottom: 0; padding-top: 16px; }
 .bibsort .bib-smuler ol { font-size: 14px; }
 .bibsort .bib-skjult { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -122,7 +122,6 @@ html:not(.js) .bibsort :is(.gpil, .gteller) { display: none; }
 
 @media (max-width: 900px) {
   .bibsort { padding-bottom: 80px; font-size: 16px; }
-  .bibsort .bredde { padding: 0 20px; }
   .bibsort .s1 { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 6px; }
   .bibsort .gramme { height: 360px; border-radius: 24px; }
   .bibsort .gsmabilde { width: 56px; height: 56px; border-radius: 12px; }

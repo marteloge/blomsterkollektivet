@@ -2,7 +2,7 @@ import { deling } from "@lib/bk/nettsted"
 import { getBaseURL } from "@lib/util/env"
 import Historievakt from "@modules/bk/felles/historievakt"
 import Kapselvalg from "@modules/bk/felles/kapselvalg"
-import { Metadata } from "next"
+import { Metadata, Viewport } from "next"
 import { NextIntlClientProvider } from "next-intl"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Gloock, Manrope } from "next/font/google"
@@ -12,6 +12,15 @@ import "styles/blaatrykk.css"
 // og sin egen rot, atskilt fra sidene som fulgte med Medusas startmal (stengt, i _startmal).
 const gloock = Gloock({ weight: "400", subsets: ["latin"], variable: "--font-gloock", display: "swap" })
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" })
+
+// viewport-fit=cover: uten den er env(safe-area-inset-*) alltid 0 på iPhone, og linjene og arkene nederst havner bak
+// hjemlinjen. Siden tegnes da også under hakket når telefonen ligger, så ytterrammene og det som står fast har
+// innrykk etter de sikre sonene (se SIKRE SONER i blaatrykk.css). Zoom er ikke slått av.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("felles.meta")

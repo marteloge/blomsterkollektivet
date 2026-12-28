@@ -54,7 +54,7 @@
 .gard .pspor p { margin-bottom: 12px; font-weight: 600; }
 
 @media (max-width: 640px) {
-  .gard dialog.pameldingsboks { width: 100%; max-width: 100%; max-height: 100dvh; height: 100dvh; margin: 0; border-radius: 0; }
+  .gard dialog.pameldingsboks { width: 100%; max-width: 100%; max-height: 100dvh; height: 100dvh; margin: 0; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); border-radius: 0; }
   .gard dialog.pameldingsboks .inni { padding: 20px 18px 28px; }
   .gard .pfelter { grid-template-columns: 1fr; }
   .gard .pside-inn { width: calc(100% - 24px); padding-top: 20px; }

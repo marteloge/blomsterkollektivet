@@ -1,9 +1,9 @@
 "use client"
 
 import { lagreUtkast, sendTilGodkjenning } from "@lib/bk/bonde"
-import { Sortforslag, Utkast, Valgbarart } from "@lib/bk/typer"
+import { Bondetoppbilde, Sortforslag, Utkast, Valgbarart } from "@lib/bk/typer"
 import { useTranslations } from "next-intl"
-import { ChangeEvent, FormEvent, useState, useTransition } from "react"
+import { ChangeEvent, CSSProperties, FormEvent, PointerEvent, useState, useTransition } from "react"
 import { Kryss, Linje, Portrett, Sortnavn, Tall } from "./felter"
 import { BILDETYPER, lastOppBilde, useBildefeil } from "./last-opp-bilde"
 import Sortvelger, { Sortvalg } from "./sortvelger"
@@ -435,7 +435,7 @@ export function Toppbilde(props: { toppbilde: Utkast["toppbilde"]; endre: (bilde
       if ("feil" in svar) {
         settFeil(svar.feil)
       } else {
-        props.endre({ url: svar.url, speilet: props.toppbilde?.speilet ?? false })
+        props.endre({ url: svar.url, speilet: props.toppbilde?.speilet ?? false, fokus: null })
       }
     })
   }
@@ -443,14 +443,7 @@ export function Toppbilde(props: { toppbilde: Utkast["toppbilde"]; endre: (bilde
   return (
     <div className="bonde-felter">
       {props.toppbilde && (
-        <figure className="bonde-toppbilde">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={props.toppbilde.url}
-            alt={t("oppsett.toppbildeAlt")}
-            style={props.toppbilde.speilet ? { transform: "scaleX(-1)" } : undefined}
-          />
-        </figure>
+        <Utsnitt bilde={props.toppbilde} endre={(fokus) => props.toppbilde && props.endre({ ...props.toppbilde, fokus })} />
       )}
       <Linje tittel={props.toppbilde ? t("bilde.bytt") : t("bilde.velg")} hjelp={t("bilde.hjelp")}>
         <input type="file" accept={BILDETYPER.join(",")} disabled={laster} onChange={velg} />
@@ -477,5 +470,104 @@ export function Toppbilde(props: { toppbilde: Utkast["toppbilde"]; endre: (bilde
         </div>
       )}
     </div>
+  )
+}
+
+// UTSNITTET av toppbildet. Bonden ser hele bildet og trykker eller drar merket til det som skal være med. Ved siden av
+// ser hun med en gang hvordan det blir på kortet i «Alle dropp» (stående) og i toppen av droppsiden (liggende), tegnet
+// med de samme reglene som der (.flisfoto i droppflis.css og .toppbilde i blaatrykk.css). Skyverne gjør det samme fra
+// tastaturet og for skjermleser. Fokuset er et punkt i bildet selv (object-position), og speilingen kommer etterpå,
+// som på de ekte flatene. Merket og skyveren for sidelengs følger bildet slik hun ser det, også når det er speilet.
+// Verdien lagres med resten av skjemaet. «Midtstill» tar fokuset bort, så det lagres tomt.
+function Utsnitt({ bilde, endre }: { bilde: Bondetoppbilde; endre: (fokus: string | null) => void }) {
+  const t = useTranslations("admin")
+  const [fx, fy] = (bilde.fokus ?? "50% 50%").split(" ").map((del) => Number.parseFloat(del))
+  const vistX = bilde.speilet ? 100 - fx : fx
+  // Fra punktet slik hun ser det, til hele prosenter i bildet, som Medusa tar imot.
+  const sett = (x: number, y: number) => {
+    const prosent = (tall: number) => Math.round(Math.min(100, Math.max(0, tall)))
+    endre(`${prosent(bilde.speilet ? 100 - x : x)}% ${prosent(y)}%`)
+  }
+  const pek = (e: PointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    sett(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100)
+  }
+
+  return (
+    <fieldset
+      className="bonde-utsnitt"
+      style={{ "--fx": `${fx}%`, "--fy": `${fy}%`, "--speil": bilde.speilet ? -1 : 1 } as CSSProperties}
+    >
+      <legend>{t("oppsett.utsnitt")}</legend>
+      <p className="bonde-utsnitt-hjelp">{t("oppsett.utsnittHjelp")}</p>
+      <div className="bonde-utsnitt-flater">
+        {/* Pekeren fanges mens hun drar, så merket følger fingeren også utenfor bildet. Siden ruller ikke (touch-action). */}
+        <div
+          className="bonde-utsnitt-hele"
+          onPointerDown={(e) => {
+            e.preventDefault()
+            e.currentTarget.setPointerCapture(e.pointerId)
+            pek(e)
+          }}
+          onPointerMove={(e) => {
+            if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+              pek(e)
+            }
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={bilde.url} alt={t("oppsett.toppbildeAlt")} draggable={false} />
+          <span className="bonde-utsnitt-merke" style={{ left: `${vistX}%`, top: `${fy}%` }} aria-hidden="true" />
+        </div>
+        <div className="bonde-utsnitt-vis" aria-hidden="true">
+          <figure className="bonde-utsnitt-kort">
+            <span className="bonde-utsnitt-ramme">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={bilde.url} alt="" draggable={false} />
+            </span>
+            <figcaption>{t("oppsett.utsnittKort")}</figcaption>
+          </figure>
+          <figure className="bonde-utsnitt-topp">
+            <span className="bonde-utsnitt-ramme">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={bilde.url} alt="" draggable={false} />
+            </span>
+            <figcaption>{t("oppsett.utsnittTopp")}</figcaption>
+          </figure>
+        </div>
+      </div>
+      <label className="bonde-utsnitt-skyver">
+        <span>{t("oppsett.utsnittSidelengs")}</span>
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={Math.round(vistX)}
+          aria-valuetext={`${Math.round(vistX)} %`}
+          onChange={(e) => sett(Number(e.target.value), fy)}
+        />
+      </label>
+      <label className="bonde-utsnitt-skyver">
+        <span>{t("oppsett.utsnittOppOgNed")}</span>
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={Math.round(fy)}
+          aria-valuetext={`${Math.round(fy)} %`}
+          onChange={(e) => sett(vistX, Number(e.target.value))}
+          // Pil opp flytter merket opp. En skyver øker ellers med pil opp, og her er mer lenger ned.
+          onKeyDown={(e) => {
+            if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+              e.preventDefault()
+              sett(vistX, fy + (e.key === "ArrowUp" ? -1 : 1))
+            }
+          }}
+        />
+      </label>
+      <button type="button" className="bonde-tekstknapp" disabled={!bilde.fokus} onClick={() => endre(null)}>
+        {t("oppsett.midtstill")}
+      </button>
+    </fieldset>
   )
 }

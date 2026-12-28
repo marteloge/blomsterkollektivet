@@ -3,6 +3,7 @@ import { Droppkort } from "@lib/bk/typer"
 import { CSSProperties } from "react"
 import {
   Bondelinje,
+  droppord,
   Droppord,
   fokuspunkt,
   Hodeklynge,
@@ -12,12 +13,15 @@ import {
   StortBilde,
 } from "./deler"
 import { droppfarger } from "./farger"
+import { medLagretBrett } from "./lagret"
+import "styles/droppflis.css"
 
-// ET DROPP I LISTEN under toppen (design/runde17/dropp-ny-mal.js, kort). To former:
+// ET DROPP I EN LISTE (design/runde17/dropp-ny-mal.js, kort), på «Alle dropp», forsiden og bondens side. Kortet står
+// i <ul className="flisliste"> for de åpne og <ul className="flisliste radliste"> for dem som kommer. To former:
 //   kort: de åpne på stor skjerm, tre i bredden. Toppbildet dekker hele kortet, og kortfargen legger seg over
 //         nedenfra. Navnet, omtalen, leveringen, antall sorter, bonden, hodene i én rad og «Se droppet» med pil.
 //   rad:  «Kommer», lave rader to i bredden på en lysere flate, med klyngen av hoder til venstre og en lett knapp.
-// På mobil er begge lave rader med en rund pil (alle-dropp.css).
+// På mobil er begge lave rader med en rund pil (droppflis.css).
 // Navnet er lenken, og den strekkes over hele kortet. Det som ser ut som en knapp, er pynt: hele kortet er trykkflaten,
 // og lenken har droppets navn som navn. Teksten på «knappen» er lenkens beskrivelse.
 
@@ -39,11 +43,14 @@ type Props = {
   ord: Droppord
   // Leseren har lagret et brett i droppet før det åpnet («Planlegg brettet»).
   lagret: boolean
-  // Hoveddroppet: står i toppen på stor skjerm, og bare som rad her på mobil (alle-dropp.css).
-  forst: boolean
+  // Hoveddroppet på «Alle dropp»: står i toppen på stor skjerm, og bare som rad her på mobil (alle-dropp.css).
+  forst?: boolean
+  // Kortet står på siden til denne bonden (handle). Da står ikke hennes eget merke på kortet, bare de andre bøndene
+  // i droppet, som «Sammen med …».
+  bonde?: string
 }
 
-export default function Droppflis({ d, form, ord, lagret, forst }: Props) {
+export default function Droppflis({ d, form, ord, lagret, forst = false, bonde }: Props) {
   const { tk } = ord
   const apent = d.status === "apent"
   const navnId = `flis-${d.handle}`
@@ -95,7 +102,7 @@ export default function Droppflis({ d, form, ord, lagret, forst }: Props) {
             </>
           )}
         </p>
-        <Bondelinje d={d} ord={ord} />
+        <Bondelinje d={d} ord={ord} uten={bonde} />
         <div className="flishoder">
           <Hodeklynge d={d} />
           {form === "kort" && <Hoderekke d={d} />}
@@ -110,4 +117,23 @@ export default function Droppflis({ d, form, ord, lagret, forst }: Props) {
       </article>
     </li>
   )
+}
+
+// DROPPENE PÅ FORSIDEN OG BONDENS SIDE, uten toppen, overskriftene og filtrene fra «Alle dropp»: de åpne som kort, og
+// de som kommer som rader under, i rekkefølgen siden gir dem. Bare på serveren: oppslaget etter brett leseren har
+// lagret, leser informasjonskapslene. bonde er bonden siden er til (Props over).
+export async function Droppflisene({ dropp, bonde }: { dropp: Droppkort[]; bonde?: string }) {
+  const [ord, lagret] = await Promise.all([droppord(), medLagretBrett(dropp)])
+  return (["kort", "rad"] as const).map((form) => {
+    const utvalg = dropp.filter((d) => (d.status === "apent") === (form === "kort"))
+    return (
+      utvalg.length > 0 && (
+        <ul key={form} className={form === "kort" ? "flisliste" : "flisliste radliste"} data-vis="">
+          {utvalg.map((d) => (
+            <Droppflis key={d.handle} d={d} form={form} ord={ord} lagret={lagret.has(d.handle)} bonde={bonde} />
+          ))}
+        </ul>
+      )
+    )
+  })
 }

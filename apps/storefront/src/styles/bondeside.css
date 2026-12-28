@@ -186,29 +186,11 @@
 .gard .snarvei ul a[aria-current] { background: var(--kort); color: var(--blekk); }
 .gard .snarvei .knapp { padding: 9px 18px; font-size: 15px; }
 
-/* DROPPENE. Det åpne står først og stort, som på forsiden. Kommende og tidligere står under, mindre. */
+/* DROPPENE. Kortene er de samme som på «Alle dropp» og forsiden, med sin egen stil (droppflis.css): de åpne som kort,
+   og de som kommer som rader under. Her står bare plassen rundt listene. */
 .gard .droppene { padding-top: var(--luft); }
-.gard .droppliste { margin-top: 44px; }
-.gard .status { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 700; }
-.gard .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #2F8F4E; box-shadow: 0 0 0 4px color-mix(in srgb, #2F8F4E 18%, transparent); animation: gard-puls 2.4s ease-in-out infinite; }
-@keyframes gard-puls { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, #2F8F4E 6%, transparent); } }
-.gard .flere { display: grid; grid-template-columns: 1.2fr 1fr; gap: 34px; margin-top: 34px; }
-.gard .flere h3 { font: 700 15px/1.3 var(--sans); color: var(--dus); letter-spacing: .02em; }
-.gard .kommende { display: grid; grid-template-columns: auto 1fr; gap: 6px 26px; align-items: center; margin-top: 14px; padding: 24px 28px; border-radius: 24px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -24px color-mix(in srgb, var(--skygge) 36%, transparent); }
-.gard .smahoder { display: flex; }
-.gard .kommende .smahoder { grid-row: span 3; }
-.gard .smahoder img { width: 64px; margin-left: -20px; }
-.gard .smahoder img:first-child { margin-left: 0; }
-.gard .kommende h4 { margin: 0; font: 400 34px/1 var(--serif); }
-.gard .kommende p { font-size: 15px; color: var(--dus); }
-.gard .kommende .lenke { justify-self: start; font-size: 15px; }
-.gard .tidligere { margin-top: 14px; border-top: 1px solid var(--linje); }
-.gard .tidligere li { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--linje); font-size: 15px; }
-.gard .tidligere .smahoder img { width: 40px; margin-left: -14px; filter: saturate(.55); opacity: .85; }
-.gard .tidligere .smahoder img:first-child { margin-left: 0; }
-.gard .tidligere b { display: block; font: 400 21px/1.15 var(--serif); }
-.gard .tidligere span { color: var(--dus); }
-.gard .tidligere em { font-style: normal; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--flate); }
+.gard .droppene .flisliste { margin-top: 44px; }
+.gard .droppene .flisliste + .flisliste { margin-top: 20px; }
 
 /* BLOMSTENE. Bondens del av plantebiblioteket: hodene på et bord, hver med en lapp som på et herbarieark.
    Hvert hode går til sorten i biblioteket (/blomst/<slekt>/<sort>), så bondesiden og biblioteket lenker begge veier. */
@@ -350,6 +332,7 @@
 .gard .apentna { display: flex; align-items: center; gap: 14px; font: 400 44px/1 var(--serif); color: var(--tittelfarge); }
 .gard .apentna::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: color-mix(in srgb, var(--dus) 60%, transparent); }
 .gard .apentna.apen::before { background: #2F8F4E; box-shadow: 0 0 0 5px color-mix(in srgb, #2F8F4E 18%, transparent); animation: gard-puls 2.4s ease-in-out infinite; }
+@keyframes gard-puls { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, #2F8F4E 6%, transparent); } }
 .gard .nesteapning { font-size: 16px; color: var(--dus); }
 /* Et bilde fra boden fyller resten av feltet, så statusen står over noe man kjenner igjen. */
 .gard .besokbilde { flex: 1; align-self: stretch; min-height: 140px; margin: 14px 0 0; border-radius: 18px; overflow: hidden; }
@@ -480,7 +463,6 @@
 /* SKISSEMERKET, som på kommer-siden. Tas bort når siden er bygget. */
 
 @media (max-width: 1100px) {
-  .gard .flere { grid-template-columns: 1fr; }
   .gard .tilbudliste { column-gap: 32px; }
   .gard .skjergrid { gap: 32px; }
   .gard .besokkort { grid-template-columns: 1fr; }
@@ -582,13 +564,9 @@
   .gard .folg { grid-template-columns: 1fr; }
   .gard .folg > div { padding: 30px 24px; }
   .gard .folg .del { grid-template-columns: 1fr; gap: 18px; }
-  .gard .kommende { grid-template-columns: 1fr; padding: 22px; }
-  .gard .kommende .smahoder { grid-row: auto; }
-  .gard .tidligere li { grid-template-columns: auto 1fr; }
-  .gard .tidligere em { grid-column: 2; justify-self: start; }
   .gard .delvalg { grid-template-columns: 1fr; }
   .gard .delvalg .qr { display: none; }
-  .gard .droppstripe { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 25; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 18px; border-radius: 999px; background: var(--blekk); color: var(--bunn); font-size: 15px; box-shadow: 0 18px 40px -16px rgb(0 0 0 / .5); translate: 0 140%; transition: translate .35s cubic-bezier(.2, .7, .2, 1); }
+  .gard .droppstripe { position: fixed; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 25; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 18px; border-radius: 999px; background: var(--blekk); color: var(--bunn); font-size: 15px; box-shadow: 0 18px 40px -16px rgb(0 0 0 / .5); translate: 0 140%; transition: translate .35s cubic-bezier(.2, .7, .2, 1); }
   .gard .droppstripe.vis { translate: 0 0; }
   .gard .droppstripe b { display: block; }
   .gard .droppstripe span { font-size: 13px; opacity: .8; }
@@ -596,7 +574,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gard .lappbilde, .gard .stempel svg, .gard .status::before, .gard .apentna.apen::before, .gard .ring-apent, .gard .hoydepunkter li, .gard .hbilde, .gard .historie[open] { animation: none; }
+  .gard .lappbilde, .gard .stempel svg, .gard .apentna.apen::before, .gard .ring-apent, .gard .hoydepunkter li, .gard .hbilde, .gard .historie[open] { animation: none; }
   .gard .hstreker .na i { width: 100%; }
   .js .gard .kalender .strek { scale: 1 1; transition: none; }
 }
@@ -613,8 +591,6 @@
 .gard .kalender .rad { height: 58px; display: grid; grid-template-columns: repeat(12, 1fr); }
 .gard .kalender .rad > span:not(.strek) { border-left: 1px solid var(--linje); }
 .gard .kalender .rad > span.na { background: color-mix(in srgb, var(--kort) 55%, transparent); }
-/* Flere dropp som kommer, under hverandre. */
-.gard .kommende + .kommende { margin-top: 14px; }
 /* Om gården uten bilder: teksten alene. */
 .gard .omgrid.utenbilder { grid-template-columns: minmax(0, 1fr); }
 /* Kontaktskjemaet: feilmeldingen, knappen mens den sender, og takken som får fokus. */
@@ -627,6 +603,8 @@
 /* Språkvelgeren i bunnen står på linje med resten. */
 .gard .gardbunn .sprakvelger { margin-top: 0; }
 @media (max-width: 900px) {
+  .gard .droppene .flisliste { margin-top: 30px; }
+  .gard .droppene .flisliste + .flisliste { margin-top: 10px; }
   .gard .tilbudliste .tilbudrad { grid-template-columns: 64px 1fr auto; gap: 2px 16px; padding: 18px 0; }
   .gard .serievalg { justify-content: flex-start; }
   .gard .serievalg .filtre { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; }

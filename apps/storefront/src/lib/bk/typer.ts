@@ -393,6 +393,11 @@ export type SortISlekt = Omit<Sortoppslag, "art"> & {
 // Administrator kan be henne rette søknaden (rettes → soknad), og hun kan trekke den mens den venter (trukket).
 export type Soknadsstatus = "soknad" | "avvist" | "utkast" | "til_godkjenning" | "lagt_ut" | "rettes" | "trukket"
 
+// Toppbildet slik bonden velger det i oppsettet og når hun endrer droppet. fokus er utsnittet hun har valgt, som
+// object-position med hele prosenter («70% 45%»). null: midten. Utkast lagret før utsnittet fantes, mangler det, og
+// leses som midten. Feltene står i denne rekkefølgen overalt, for endringsskjemaet sammenligner dem som JSON.
+export type Bondetoppbilde = { url: string; speilet: boolean; fokus: string | null }
+
 // Oppsettet bonden redigerer. Kan være ufullstendig mens det er et utkast. art og sort er adressene i plantebiblioteket.
 export type Utkast = {
   navn: string
@@ -406,7 +411,7 @@ export type Utkast = {
   frakt: number
   tagger: string[]
   levering: string[]
-  toppbilde: { url: string; speilet: boolean } | null
+  toppbilde: Bondetoppbilde | null
   rabattrinn: { fra: number; prosent: number }[]
   varer: { art: string; sort: string; pris: number; antall: number; med_i_rabatt: boolean }[]
   pakker: { navn: string; tekst: string; pris: number; innhold: { art: string; sort: string; antall: number }[] }[]
@@ -457,7 +462,7 @@ export type Droppendringsgrunnlag = {
   frakt: number
   tagger: string[]
   levering: string[]
-  toppbilde: { url: string; speilet: boolean } | null
+  toppbilde: Bondetoppbilde | null
   rabattrinn: { fra: number; prosent: number }[]
   sorter: {
     vare_id: string
@@ -484,7 +489,7 @@ export type Droppendring = {
   frist?: string
   // null tar «Lukker for pakking» bort, så droppet stenger på fristen.
   stenger?: string | null
-  toppbilde?: { url: string; speilet: boolean } | null
+  toppbilde?: Bondetoppbilde | null
   varer?: { art: string; sort: string; antall: number; pris?: number; med_i_rabatt?: boolean }[]
 }
 

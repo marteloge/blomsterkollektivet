@@ -1,25 +1,26 @@
 import { Droppkort } from "@lib/bk/typer"
-import { bondeneI, utsnitt } from "@modules/bk/felles/bondemerke"
+import { bondeneI, merkene, utsnitt } from "@modules/bk/felles/bondemerke"
 import { dagerTil } from "@modules/bk/felles/format"
 import { getFormatter, getTranslations } from "next-intl/server"
 import { CSSProperties } from "react"
 
 // DELENE kortene, radene og toppen i «Alle dropp» har felles (design/runde17/dropp-ny-mal.js): ordene, leveringen,
-// bøndene, hodene og bildet. Bare på serveren.
+// bøndene, hodene og bildet. Kortene står også på forsiden og bondens side. Bare på serveren.
 
 // Ordene og datoene alle delene trenger, hentet én gang for siden.
 export async function droppord() {
-  const [t, tk, ts, tside, format] = await Promise.all([
+  const [t, tk, ts, tside, tb, format] = await Promise.all([
     getTranslations("dropp.liste"),
     getTranslations("dropp.kort"),
     getTranslations("dropp.sluttsalg"),
     getTranslations("dropp.side"),
+    getTranslations("bonde.dropp"),
     getFormatter(),
   ])
   // Datoene står i norsk tid, uansett hvor serveren står: «31. januar».
   const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long", timeZone: "Europe/Oslo" })
-  // Merkelappen sier hvor mye det haster, med de samme ordene som på forsiden (forside/droppliste.tsx).
-  // I sluttsalget er det dagene til droppet lukker for pakking som teller (apps/backend/src/lib/fase.ts).
+  // Merkelappen sier hvor mye det haster. I sluttsalget er det dagene til droppet lukker for pakking som teller
+  // (apps/backend/src/lib/fase.ts).
   const lapp = (d: Droppkort) => {
     if (d.status === "apent") {
       if (d.fase === "sluttsalg" && d.stenger_at) {
@@ -29,8 +30,8 @@ export async function droppord() {
     }
     return d.apner_at ? tk("apnerOm", { dager: dagerTil(d.apner_at) }) : tk("kommer")
   }
-  // Merket på et toppbilde laget med KI, det samme som på droppsiden.
-  return { t, tk, ts, format, dato, lapp, ki: tside("kiTopp") }
+  // Merket på et toppbilde laget med KI, det samme som på droppsiden. tb har «Sammen med …» til bondens side.
+  return { t, tk, ts, tb, format, dato, lapp, ki: tside("kiTopp") }
 }
 export type Droppord = Awaited<ReturnType<typeof droppord>>
 
@@ -64,11 +65,13 @@ export function Sendelinje({ d, ord, tillegg }: { d: Droppkort; ord: Droppord; t
 }
 
 // Hvem droppet er fra: portrettene litt over hverandre, merkene med ord og stedene. Uten portrett står forbokstaven.
-export function Bondelinje({ d, ord }: { d: Droppkort; ord: Droppord }) {
-  const bonder = bondeneI(d)
+// uten er bonden siden er til: hun står ikke, og de andre står som «Sammen med …». Er hun alene, står ingen linje.
+export function Bondelinje({ d, ord, uten }: { d: Droppkort; ord: Droppord; uten?: string }) {
+  const bonder = bondeneI(d).filter((bonde) => bonde.handle !== uten)
   if (!bonder.length) {
     return null
   }
+  const merker = merkene(ord.format, bonder)
   return (
     <p className="bondelinje">
       <span className="portretter">
@@ -84,7 +87,7 @@ export function Bondelinje({ d, ord }: { d: Droppkort; ord: Droppord }) {
         ))}
       </span>
       <span>
-        <b>{ord.format.list(bonder.map((bonde) => bonde.merke), { type: "conjunction" })}</b>
+        <b>{uten ? ord.tb("sammenMed", { bonder: merker }) : merker}</b>
         <span className="sted">{[...new Set(bonder.map((bonde) => bonde.sted))].join(" · ")}</span>
       </span>
     </p>
@@ -119,7 +122,7 @@ export function Hodeklynge({ d }: { d: Droppkort }) {
 }
 
 // Hodene i én rad fra venstre på de åpne kortene, med «+N» sist når ikke alle får plass. Hvor mange som får plass,
-// velges med en container query etter bredden på kortet (alle-dropp.css): TRINN er antall hoder før «+N» fra det
+// velges med en container query etter bredden på kortet (droppflis.css): TRINN er antall hoder før «+N» fra det
 // bredeste til det smaleste. Klassen sN skjuler hodet på trinn N, pN viser «+N» for trinn N. Er det bare ett hode
 // for mye, står hodet i stedet for «+1». Sorter uten bilde av hodet står som en lys, rund lapp med en knopp.
 const TRINN = [6, 5, 4, 3, 2, 1]

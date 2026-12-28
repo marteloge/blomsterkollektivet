@@ -1,0 +1,229 @@
+/* DROPPKORTENE: kortet for ett dropp (modules/bk/alledropp/droppflis.tsx, design/runde17/dropp-ny.css) og listen
+   kortene står i. Brukt på «Alle dropp» (/dropp), forsiden og bondens side, og importert av komponenten.
+   Roten er listen: <ul class="flisliste"> for de åpne som kort, <ul class="flisliste radliste"> for dem som kommer
+   som lave rader. Alt står under .flisliste, så ingenting treffer andre sider. Kortet virker likt uansett hvilken side
+   det står på, og siden setter bare plassen rundt listen. Stor skjerm fra 901 px, mobil til og med 900 px. */
+
+/* Pilen i «Se droppet» og den runde pilen på mobil. Den samme som i landing.css, her også fordi bondens side ikke
+   har .landing. */
+.flisliste { --pilmaske: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 12'%3E%3Cpath d='M0 6h24M19 1l5 5-5 5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E"); }
+.flisliste .ikon { flex: none; width: 18px; height: 18px; }
+
+/* Leveringen og måneden på én linje. */
+.flisliste .sendelinje { display: flex; align-items: flex-start; gap: 6px; line-height: 1.3; }
+.flisliste .sendelinje b { font-weight: 700; }
+.flisliste .sendelinje .ikon { margin-top: 1px; }
+
+/* Bøndene: portrettene litt over hverandre, merkene og stedene. */
+.flisliste .bondelinje { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 14px; line-height: 1.3; color: var(--dus); }
+.flisliste .bondelinje b { display: block; font-size: 15px; color: var(--blekk); }
+.flisliste .bondelinje .sted { display: block; }
+.flisliste .portretter { flex: none; display: flex; }
+.flisliste .portrett { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; background: var(--bunn); font: 400 18px/1 var(--serif); color: var(--blekk); }
+.flisliste .portrett + .portrett { margin-left: -10px; box-shadow: 0 0 0 2px var(--kort); }
+.flisliste .portrett img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--fokus, 50% 50%); }
+
+/* Merket for et bilde laget med KI. */
+.flisliste .droppflis .ki { position: absolute; right: 18px; top: 18px; z-index: 1; padding: 3px 9px 4px; border-radius: 999px; background: color-mix(in srgb, var(--kort) 82%, transparent); font-size: 12.5px; line-height: 1.3; color: var(--blekk); }
+
+/* ==========================================================================================
+   LISTENE: de åpne som kort, tre i bredden, og de som kommer som lave rader, to i bredden.
+   ========================================================================================== */
+.flisliste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.flisliste .flispost { display: flex; min-width: 0; }
+.flisliste .droppflis { --hjorne: 28px; --pp: 22px; --pt: var(--pp); position: relative; isolation: isolate; flex: 1; display: flex; flex-direction: column; min-width: 0; padding: var(--pt) var(--pp) var(--pp); border-radius: var(--hjorne); background: var(--flate-kort, var(--kort)); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -24px color-mix(in srgb, var(--skygge) 36%, transparent); transition: box-shadow .35s; }
+.flisliste .flistopp { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 12px; }
+/* Lange navn brytes i stedet for å stikke ut av kortet: flexkolonnen gir ellers overskriften bredden til det lengste ordet. */
+.flisliste .droppflis h3 { max-width: 100%; font-size: 28px; line-height: 1; color: var(--blekk); overflow-wrap: anywhere; hyphens: auto; }
+.flisliste .flislenke::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: var(--hjorne); }
+.flisliste .flislenke:focus-visible { outline: none; }
+.flisliste .flislenke:focus-visible::after { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.flisliste .flislapp { flex: none; display: inline-block; padding: 6px 14px 7px; border-radius: 999px; background: var(--bunn); font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--blekk); white-space: nowrap; }
+.flisliste .flislapp.salgslutt { background: var(--tittelfarge); color: var(--kort); }
+.flisliste .flisingress { margin-top: 10px; font-size: 15px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.flisliste .droppflis .sendelinje { margin-top: 12px; font-size: 14.5px; color: var(--dus); }
+.flisliste .droppflis .sendelinje b { color: var(--blekk); }
+.flisliste .flisom { margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: var(--dus); }
+.flisliste .flisom b { font-weight: 700; color: var(--blekk); }
+.flisliste .flisom .bindende { color: var(--tittelfarge); font-weight: 700; }
+
+/* Klyngen av hoder, på mobil og i radene. */
+.flisliste .flishoder { position: relative; flex: 1; display: flex; align-items: center; }
+.flisliste .hodeklynge { position: relative; display: flex; flex-wrap: wrap; justify-content: center; width: calc(var(--per, 4) * 24%); margin: 16px auto; }
+.flisliste .hodeklynge li { width: calc(100% / var(--per, 4) + 7.8%); margin: -3% -4%; }
+.flisliste .hodeklynge img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; rotate: var(--r, 0deg); }
+.flisliste .hodeklynge li:only-child { flex: none; width: 150%; }
+.flisliste .hodeklynge li:nth-child(3n+1) { --r: -8deg; }
+.flisliste .hodeklynge li:nth-child(4n+2) { --r: 9deg; }
+.flisliste .ingenhoder { display: grid; place-items: center; width: 100%; margin: 16px 0; }
+.flisliste .ingenhoder img { width: 120px; opacity: .85; }
+.flisliste .hoderekke { display: none; }
+.flisliste .knopp { display: block; width: 64%; height: 64%; background: var(--trykk); -webkit-mask: url("/blaatrykk/blomster/knopp.svg") no-repeat center / contain; mask: url("/blaatrykk/blomster/knopp.svg") no-repeat center / contain; }
+
+/* Foten: «Se droppet» med pil, høyrejustert, på de åpne kortene. En lett pille i radene. Pynt: lenken er navnet. */
+.flisliste .flisfot { display: flex; align-items: center; margin-top: auto; }
+/* Overgangen på fargen gjelder bare pillen i radene på stor skjerm, der den fylles ved peker. Ellers ville den runde,
+   fylte pilen fra mobil tone ut som en flate bak «Se droppet» når vinduet blir bredere. */
+.flisliste .flisknapp { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px 12px; border: 1.5px solid var(--knapp); border-radius: 999px; background: var(--knapp); color: var(--bunn); font-size: 15px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+@media (min-width: 901px) {
+  .flisliste.radliste .flisknapp { transition: background-color .2s, color .2s; }
+}
+.flisliste .flisknapp.lett { background: none; color: var(--knapp); }
+.flisliste .kpil { display: none; }
+
+@media (min-width: 901px) {
+  /* BILDET I KORTET (hel): toppbildet dekker hele kortet, og kortfargen legger seg over nedenfra, tett bak teksten.
+     Bildet er 1,35 ganger kortets høyde og flyttet opp så fokuspunktet (--fx, --fy, fra toppbilde.fokus) står 15 %
+     ned i kortet, i den klare delen. Uten fokuspunkt: midten. Uten toppbilde: flaten i droppets to første farger med
+     den blå tegningen. Kortfargen er --kortfarge (toppbilde.farge, eller regnet ut fra droppets farger). */
+  .flisliste:not(.radliste) .droppflis { --pt: 166px; --flate-kort: var(--kortfarge); }
+  .flisliste:not(.radliste) .flisbilde { position: absolute; inset: 0; z-index: -1; display: block; border-radius: var(--hjorne); overflow: hidden; }
+  .flisliste .flisbilde picture { display: contents; }
+  .flisliste .flisbilde .flisfoto { position: absolute; left: 0; top: min(0%, calc(15% - var(--fy, 50%) * 1.35)); width: 100%; height: 135%; object-fit: cover; object-position: var(--fx, 50%) 50%; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); transition: scale .6s cubic-bezier(.2, .8, .2, 1); }
+  .flisliste .flisbilde.speilet .flisfoto { scale: -1 1; }
+  .flisliste .flisbilde::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0, transparent 16%, color-mix(in srgb, var(--kortfarge) 58%, transparent) 26%, color-mix(in srgb, var(--kortfarge) 90%, transparent) 36%, color-mix(in srgb, var(--kortfarge) 95%, transparent) 50%, color-mix(in srgb, var(--kortfarge) 97%, transparent) 100%); }
+  .flisliste .flisbilde.tegnet { background: radial-gradient(90% 120% at 85% 10%, color-mix(in srgb, var(--tone2) 60%, #fff), transparent 70%), linear-gradient(120deg, color-mix(in srgb, var(--tone) 62%, #fff), color-mix(in srgb, var(--tone2) 40%, #fff)); }
+  .flisliste .flisbilde .tegning { position: absolute; right: 18px; top: 10px; width: 150px; height: 150px; background: var(--trykk); -webkit-mask: var(--motiv) no-repeat center / contain; mask: var(--motiv) no-repeat center / contain; }
+  .flisliste:not(.radliste) .flislapp { position: absolute; left: 18px; top: 18px; box-shadow: 0 6px 16px -8px rgb(42 26 31 / .45); }
+
+  /* HODENE I ÉN RAD fra venstre tekstkant, litt over hverandre, og «+N» sist. Trinnet velges etter bredden på raden:
+     6 hoder fra 324 px, 5 fra 280, 4 fra 214 (litt mindre), 3 fra 176, 2 fra 136, ellers 1. Raden brytes aldri. */
+  .flisliste:not(.radliste) .flishoder { container: rekke / inline-size; align-items: flex-start; }
+  .flisliste:not(.radliste) :is(.hodeklynge, .ingenhoder) { display: none; }
+  .flisliste:not(.radliste) .hoderekke { --hode: 52px; display: flex; align-items: center; margin: 14px 0 6px; }
+  .flisliste .hoderekke li { flex: none; display: grid; place-items: center; width: var(--hode); height: var(--hode); margin-right: calc(var(--hode) * -.15); transition: translate .35s cubic-bezier(.2, .8, .2, 1.3), scale .35s cubic-bezier(.2, .8, .2, 1.3); transition-delay: calc(var(--j, 0) * 30ms); }
+  .flisliste .hoderekke img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 6px rgb(42 26 31 / .22)); }
+  .flisliste .hoderekke li:nth-child(odd) img { rotate: -7deg; }
+  .flisliste .hoderekke li:nth-child(even) img { rotate: 8deg; }
+  .flisliste .hoderekke .utenbilde { border-radius: 50%; background: color-mix(in srgb, var(--kort) 75%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--trykk) 25%, transparent); }
+  .flisliste .hoderekke .flere { width: auto; height: auto; margin: 0 0 0 14px; padding: 5px 10px 6px; border-radius: 999px; background: var(--kort); font-size: 14px; font-weight: 700; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 20%, transparent); }
+  .flisliste .hoderekke .s0, .flisliste .hoderekke :is(.p1, .p2, .p3, .p4, .p5) { display: none; }
+  @container rekke (width < 324px) {
+    .flisliste .hoderekke .s1, .flisliste .hoderekke .p0 { display: none; }
+    .flisliste .hoderekke .p1 { display: block; }
+  }
+  @container rekke (width < 280px) {
+    .flisliste .hoderekke { --hode: 46px; }
+    .flisliste .hoderekke .s2, .flisliste .hoderekke .p1 { display: none; }
+    .flisliste .hoderekke .p2 { display: block; }
+  }
+  @container rekke (width < 214px) {
+    .flisliste .hoderekke .s3, .flisliste .hoderekke .p2 { display: none; }
+    .flisliste .hoderekke .p3 { display: block; }
+  }
+  @container rekke (width < 176px) {
+    .flisliste .hoderekke .s4, .flisliste .hoderekke .p3 { display: none; }
+    .flisliste .hoderekke .p4 { display: block; }
+  }
+  @container rekke (width < 136px) {
+    .flisliste .hoderekke .s5, .flisliste .hoderekke .p4 { display: none; }
+    .flisliste .hoderekke .p5 { display: block; }
+  }
+
+  /* «Se droppet» med pil, høyrejustert. Ved peker og fokus glir pilen 6 px, og en strek tegner seg under teksten. */
+  .flisliste:not(.radliste) .flisfot { justify-content: flex-end; min-height: 28px; padding-right: 6px; }
+  .flisliste:not(.radliste) .flisknapp { gap: 10px; padding: 3px 0; border: 0; border-radius: 0; background: none; color: var(--knapp); font-size: 15.5px; font-weight: 700; }
+  .flisliste:not(.radliste) .ktekst { padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1.5px; transition: background-size .45s cubic-bezier(.2, .8, .2, 1); }
+  .flisliste:not(.radliste) .kpil { display: block; width: 26px; height: 12px; background: currentColor; -webkit-mask: var(--pilmaske) no-repeat center / contain; mask: var(--pilmaske) no-repeat center / contain; transition: translate .45s cubic-bezier(.2, .8, .2, 1); }
+
+  /* Ved tastaturfokus det samme som ved peker. */
+  .flisliste:not(.radliste) .droppflis:has(.flislenke:focus-visible) { box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 14%, transparent), 0 38px 60px -26px color-mix(in srgb, var(--skygge) 66%, transparent); }
+  .flisliste .droppflis:has(.flislenke:focus-visible) .hoderekke li { translate: 0 -6px; scale: 1.08; }
+  .flisliste .droppflis:has(.flislenke:focus-visible) .flisfoto { scale: 1.05; }
+  .flisliste .droppflis:has(.flislenke:focus-visible) .flisbilde.speilet .flisfoto { scale: -1.05 1.05; }
+  .flisliste .droppflis:has(.flislenke:focus-visible) .ktekst { background-size: 100% 1.5px; }
+  .flisliste .droppflis:has(.flislenke:focus-visible) .kpil { translate: 6px 0; }
+  .flisliste.radliste .droppflis:has(.flislenke:focus-visible) .flisknapp.lett { background: var(--knapp); color: var(--bunn); }
+}
+
+/* PEKEREN OVER KORTET: bare bevegelse, ingen ny tekst. Bare med ekte peker og på stor skjerm. */
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+  .flisliste:not(.radliste) .droppflis:hover { box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 14%, transparent), 0 38px 60px -26px color-mix(in srgb, var(--skygge) 66%, transparent); }
+  .flisliste .droppflis:hover .hoderekke li { translate: 0 -6px; scale: 1.08; }
+  .flisliste .droppflis:hover .flisfoto { scale: 1.05; }
+  .flisliste .droppflis:hover .flisbilde.speilet .flisfoto { scale: -1.05 1.05; }
+  .flisliste .droppflis:hover .ktekst { background-size: 100% 1.5px; }
+  .flisliste .droppflis:hover .kpil { translate: 6px 0; }
+  .flisliste.radliste .droppflis:hover { box-shadow: inset 0 0 0 1.5px var(--blekk); }
+  .flisliste.radliste .droppflis:hover .flisknapp.lett { background: var(--knapp); color: var(--bunn); }
+}
+
+/* «KOMMER»: lave rader på en lysere flate uten skygge. Hodene til venstre, navnet, lappen, leveringen og bonden i
+   midten, og knappen til høyre. Ingen omtale og ingen bilde. */
+.flisliste.radliste { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+.flisliste.radliste .droppflis { --hjorne: 22px; display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; grid-template-areas: "klynge linje fot" "klynge sending fot" "klynge bonde fot"; align-content: center; align-items: center; column-gap: 18px; padding: 12px 18px 12px 12px; background: color-mix(in srgb, var(--kort) 45%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--blekk) 11%, transparent); }
+.flisliste.radliste .flistopp { grid-area: linje; gap: 5px; }
+.flisliste.radliste .droppflis h3 { font-size: 23px; }
+.flisliste.radliste .flislapp { display: inline-flex; align-items: center; gap: 7px; padding: 3px 11px 4px 9px; background: var(--kort); font-size: 13px; }
+.flisliste.radliste .flislapp::before { content: ""; flex: none; width: 9px; height: 9px; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.flisliste.radliste .flisom { display: none; }
+.flisliste.radliste .droppflis .sendelinje { grid-area: sending; margin-top: 6px; font-size: 14px; }
+.flisliste.radliste .bondelinje { grid-area: bonde; gap: 6px; margin-top: 5px; font-size: 13.5px; }
+.flisliste.radliste .bondelinje b { display: inline; font-size: 13.5px; font-weight: 600; }
+.flisliste.radliste .bondelinje .sted { display: inline; margin-left: 6px; }
+.flisliste.radliste .portrett { width: 22px; height: 22px; font-size: 12px; }
+.flisliste.radliste .portrett + .portrett { margin-left: -6px; }
+.flisliste.radliste .flishoder { grid-area: klynge; }
+.flisliste.radliste .hodeklynge { width: 100%; margin: 0; }
+.flisliste.radliste .hodeklynge li { width: 50%; margin: -5% -4%; }
+.flisliste.radliste .hodeklynge li:nth-child(n+5) { display: none; }
+.flisliste.radliste .hodeklynge li:only-child { width: 100%; }
+.flisliste.radliste .ingenhoder { margin: 0; }
+.flisliste.radliste .ingenhoder img { width: 64px; }
+.flisliste.radliste .flisfot { grid-area: fot; margin: 0; }
+.flisliste.radliste .flisknapp { padding: 9px 16px 10px; font-size: 14.5px; }
+
+/* ==========================================================================================
+   MELLOMSTORE SKJERMER
+   ========================================================================================== */
+@media (max-width: 1199px) {
+  .flisliste.radliste { grid-template-columns: minmax(0, 1fr); }
+  .flisliste .droppflis { --pp: 18px; }
+  .flisliste .droppflis h3 { font-size: 25px; }
+}
+
+/* ==========================================================================================
+   MOBIL: alle droppene er lave rader. Klyngen til venstre, lappen, navnet, leveringen og bonden til høyre, og en
+   rund pil. Hele raden er lenken.
+   ========================================================================================== */
+@media (max-width: 900px) {
+  .flisliste .droppflis { --hjorne: 22px; display: grid; grid-template-columns: 84px minmax(0, 1fr) 30px; align-content: center; align-items: center; column-gap: 12px; padding: 14px 12px 14px 10px; }
+
+  .flisliste, .flisliste.radliste { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .flisliste .flisingress { display: none; }
+  .flisliste .droppflis { grid-template-areas: "klynge linje fot" "klynge sending fot" "klynge om fot" "klynge bonde fot"; }
+  .flisliste.radliste .droppflis { grid-template-areas: "klynge linje fot" "klynge sending fot" "klynge bonde fot"; column-gap: 12px; padding: 14px 12px 14px 10px; }
+  .flisliste .flisbilde, .flisliste .droppflis .ki { display: none; }
+  .flisliste .flistopp { grid-area: linje; gap: 6px; }
+  .flisliste .droppflis h3, .flisliste.radliste .droppflis h3 { font-size: 23px; }
+  .flisliste .flislapp { max-width: 100%; padding: 3px 10px 4px; font-size: 13px; white-space: normal; }
+  .flisliste .droppflis .sendelinje { grid-area: sending; margin-top: 6px; font-size: 13.5px; }
+  .flisliste .sendelinje .ikon { width: 16px; height: 16px; }
+  .flisliste .flisom { grid-area: om; margin-top: 2px; font-size: 13.5px; }
+  .flisliste .bondelinje { gap: 6px; margin-top: 4px; font-size: 13.5px; }
+  .flisliste .droppflis .bondelinje { grid-area: bonde; }
+  .flisliste .bondelinje b { font-size: 13.5px; font-weight: 600; }
+  .flisliste .bondelinje .sted, .flisliste.radliste .bondelinje .sted { display: none; }
+  .flisliste .portrett { width: 22px; height: 22px; font-size: 12px; }
+  .flisliste .portrett + .portrett { margin-left: -6px; }
+  .flisliste .flishoder { grid-area: klynge; }
+  .flisliste .hodeklynge { width: 100%; margin: 0; }
+  .flisliste .hodeklynge li { width: 50%; margin: -5% -4%; }
+  .flisliste .hodeklynge li:nth-child(n+5) { display: none; }
+  .flisliste .hodeklynge li:only-child { width: 100%; }
+  .flisliste .ingenhoder { margin: 0; }
+  .flisliste .ingenhoder img { width: 64px; }
+  .flisliste .flisfot { grid-area: fot; margin: 0; }
+  /* Den runde pilen: fylt når droppet er åpent, med kant når det kommer. */
+  .flisliste .flisknapp { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-width: 1.5px; box-shadow: none; }
+  .flisliste .flisknapp::before { content: ""; width: 14px; height: 10px; background: currentColor; -webkit-mask: var(--pilmaske) no-repeat center / contain; mask: var(--pilmaske) no-repeat center / contain; }
+  .flisliste .flisknapp .ktekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* ROLIG BEVEGELSE: ingen zoom, gliding eller løfting. Fargene og streken under lenken skifter fortsatt. */
+@media (prefers-reduced-motion: reduce) {
+  .flisliste *, .flisliste *::before, .flisliste *::after { transition-duration: 0s !important; transition-delay: 0s !important; }
+  .flisliste .droppflis .flisfoto { scale: none !important; }
+  .flisliste .flisbilde.speilet .flisfoto { scale: -1 1 !important; }
+  .flisliste .hoderekke li, .flisliste .kpil { translate: none !important; scale: none !important; }
+}

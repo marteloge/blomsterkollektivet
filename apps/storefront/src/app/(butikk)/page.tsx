@@ -1,10 +1,10 @@
 import { hentBonder, hentDroppliste } from "@lib/bk/api"
 import { hentDyrkere, utvalgteBonder, utvalgteDropp } from "@lib/bk/forside"
 import { absolutt, NETTSTED } from "@lib/bk/nettsted"
+import { Droppflisene } from "@modules/bk/alledropp/droppflis"
 import StrukturertData from "@modules/bk/bibliotek/strukturert-data"
 import { EPOST } from "@modules/bk/felles/bunn"
 import Bondefliser from "@modules/bk/forside/bondefliser"
-import Droppliste from "@modules/bk/forside/droppliste"
 import HvemDyrker from "@modules/bk/forside/hvem-dyrker"
 import Nyhetsbrev from "@modules/bk/forside/nyhetsbrev"
 import VilSkape from "@modules/bk/forside/vil-skape"
@@ -118,7 +118,7 @@ export default async function Forside() {
               </Link>
             </div>
             {dropp.length > 0 ? (
-              <Droppliste dropp={dropp} />
+              <Droppflisene dropp={dropp} />
             ) : (
               <div className="droppetom" data-vis="">
                 <i className="m-knopp" aria-hidden="true"></i>

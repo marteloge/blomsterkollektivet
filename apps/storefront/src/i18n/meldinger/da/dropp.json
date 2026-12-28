@@ -267,19 +267,10 @@
     "gaTil": "Gå til droppet",
     "se": "Se hele droppet",
     "fortsett": "Fortsæt med din bakke",
-    "sendes": "Sendes",
-    "sortene": "Sorterne i {navn}",
-    "flere": "{antall, plural, one {og # sort mere} other {og # sorter mere}}",
     "sorter": "{antall, plural, one {# sort} other {# sorter}}",
     "sendesIPosten": "Sendes med posten",
     "seDroppet": "Se droppet",
-    "bindende": "Bindende bestilling",
-    "tom": {
-      "tittel": "Ingen drops lige nu",
-      "tekst": "Når en avler lægger et drop ud, står det her. Tilmeld dig nyhedsbrevet, så får du besked, når et drop åbner. Du kan også se avlerne og følge dem, du kan lide.",
-      "brev": "Få besked, når et drop åbner",
-      "bonder": "Se avlerne"
-    }
+    "bindende": "Bindende bestilling"
   },
   "plugg": {
     "omrade": "Hvad er en plug?",

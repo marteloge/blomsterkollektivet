@@ -205,8 +205,8 @@
 .forside .kortbilde.tegnet i { height: 90%; --tid: 6s; --vai: 2deg; }
 .forside .kortkropp { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 18px 2px 0; }
 .forside .bkort h3 { margin: 0; font: 400 clamp(26px, 2.2vw, 32px)/1.05 var(--serif); color: var(--blekk); }
-.forside .sted { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14.5px; font-weight: 600; color: var(--dus); }
-.forside .sted svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.forside .bkort .sted { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14.5px; font-weight: 600; color: var(--dus); }
+.forside .bkort .sted svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; }
 .forside .omhenne { display: -webkit-box; margin-top: 8px; overflow: hidden; font-size: 15.5px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
 .forside .harliste { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .forside .harliste li { padding: 4px 11px 5px; border-radius: 999px; background: var(--bunn); font-size: 13.5px; font-weight: 600; }
@@ -241,9 +241,11 @@
   }
 }
 
-/* 3. DROPP. Kortene er Droppliste (modules/bk/forside/droppliste.tsx) med sin egen stil. Her står bare plassen rundt,
-   og den tomme tilstanden: en knopp som vaier, og veien til nyhetsbrevet. */
-.forside .k-dropp .droppliste { margin-top: 34px; }
+/* 3. DROPP. Kortene er de samme som på «Alle dropp» (modules/bk/alledropp/droppflis.tsx) med sin egen stil
+   (droppflis.css): de åpne som kort, og de som kommer som rader under. Her står bare plassen rundt listene, og den
+   tomme tilstanden: en knopp som vaier, og veien til nyhetsbrevet. */
+.forside .k-dropp .flisliste { margin-top: 34px; }
+.forside .k-dropp .flisliste + .flisliste { margin-top: 20px; }
 .forside .droppetom { display: flex; align-items: flex-end; gap: 28px; max-width: 760px; margin-top: 34px; padding: 26px 32px 28px; border: 1.5px dashed color-mix(in srgb, var(--trykk) 55%, transparent); border-radius: 28px; }
 .forside .droppetom i { width: 92px; --tid: 6s; --vai: 2deg; }
 .forside .droppetom h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.1; text-wrap: balance; }
@@ -317,7 +319,7 @@
   /* ARKET (design/runde14/favoritt-mobil-a.html): panelet kommer opp fra bunnen og står over siden, så klyngen blir
      stående og ingenting under flytter seg. Hodet til venstre, navnet ved siden av, bøndene under. Lukkes med krysset,
      ved å dra i håndtaket (--dra, satt mens man drar), med Esc, eller når klyngen er rullet ut av skjermen. */
-  .forside .sortpanel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 76px 1fr; column-gap: 14px; max-height: 64svh; overflow: auto; overscroll-behavior: contain; padding: 26px 20px calc(18px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; box-shadow: 0 -18px 50px -20px color-mix(in srgb, var(--skygge) 80%, transparent); opacity: 1; transform: translateY(105%); transition: transform .42s cubic-bezier(.2, .8, .2, 1), visibility 0s .42s; }
+  .forside .sortpanel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 76px 1fr; column-gap: 14px; max-height: 64svh; overflow: auto; overscroll-behavior: contain; padding: 26px max(20px, env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); border-radius: 26px 26px 0 0; box-shadow: 0 -18px 50px -20px color-mix(in srgb, var(--skygge) 80%, transparent); opacity: 1; transform: translateY(105%); transition: transform .42s cubic-bezier(.2, .8, .2, 1), visibility 0s .42s; }
   .forside .sortpanel[data-apen] { transform: translateY(var(--dra, 0px)); transition: transform .42s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
   .forside .sortpanel.drar { transition: none; }
   /* Arket dekker bunnen av skjermen, og spørsmålet om informasjonskapsler ville ligget over bestillingsknappen. */
@@ -363,12 +365,14 @@
   .forside .bondeliste[data-antall] .bkort-neste { display: block; margin-top: 14px; padding: 24px 6px 0; border-top: 1px solid var(--linje); }
   .forside .bondeliste[data-antall] .bkort-neste .kortbilde { display: none; }
 
+  .forside .k-dropp .flisliste { margin-top: 24px; }
+  .forside .k-dropp .flisliste + .flisliste { margin-top: 10px; }
   .forside .droppetom { gap: 18px; padding: 22px 20px 24px; }
   .forside .droppetom i { width: 64px; }
 
   /* Det blå feltet går nesten ut til kanten. Av pynten står bare stempelet igjen, som et merke over hjørnet. */
   .forside .tegnebrett { margin: 0 8px; padding: 56px 0 60px; border-radius: 32px; }
-  .forside .tegnebrett > .bredde { padding: 0 16px; }
+  .forside .tegnebrett > .bredde { padding: 0 max(16px, env(safe-area-inset-right) - 8px) 0 max(16px, env(safe-area-inset-left) - 8px); }
   .forside .snarttopp { position: relative; }
   .forside .pynt-snart { display: block; position: absolute; right: 0; top: -104px; height: auto; padding: 0; }
   .forside .pynt-snart i { display: none; }

@@ -280,7 +280,7 @@ html.fester .pitch .telefon.spiller .samtale li { animation: pitch-boble .45s cu
 
   /* Det blå feltet går nesten ut til kanten. */
   .pitch .tegnebrett { margin: 0 8px; padding: 56px 0 60px; border-radius: 32px; }
-  .pitch .tegnebrett > .bredde { padding: 0 16px; }
+  .pitch .tegnebrett > .bredde { padding: 0 max(16px, env(safe-area-inset-right) - 8px) 0 max(16px, env(safe-area-inset-left) - 8px); }
   .pitch .brettpynt { display: none; }
   .pitch #skjer { margin-top: 34px; }
   .pitch .snartslutt { margin-top: 44px; padding: 22px; border-radius: 28px; }

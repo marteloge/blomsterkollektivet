@@ -69,8 +69,9 @@ html:has(.landing) { scroll-padding-top: 70px; }
 }
 /* Spalten mellom tegningene er 28 % av bredden. Under 1400 piksler har den ikke plass til de lange navnene. */
 @media (min-width: 901px) and (max-width: 1399px) { .midt .velger .lang { display: none; } }
-/* Knappen krymper med spalten: mindre hoder under 1400 piksler, og ingen hoder under 1140. */
-@media (min-width: 901px) and (max-width: 1399px) {
+/* Knappen krymper med spalten: mindre hoder under 1400 piksler, og ingen hoder under 1140. Det samme på telefoner
+   smalere enn 375 piksler, der knappen ellers er bredere enn skjermen og drar overskriften med seg ut til høyre. */
+@media (min-width: 901px) and (max-width: 1399px), (max-width: 374px) {
   .landing .midt .knapp.stor { gap: 9px; padding-right: 20px; font-size: 16px; }
   .landing .midt .knapp.stor .knapphoder img { width: 34px; height: 34px; margin-right: -13px; }
   .landing .midt .knapp.stor .knapphoder img:nth-child(3) { margin-right: 0; }
@@ -79,6 +80,15 @@ html:has(.landing) { scroll-padding-top: 70px; }
   .landing .midt .knapp.stor .knapphoder { display: none; }
   .landing .midt .knapp.stor { padding: 15px 20px 15px 24px; }
 }
+/* Spalten kan ikke bli bredere enn skjermen (uten dette vokser den med det bredeste i den). Under 340 piksler er det
+   plass til to hoder i knappen. */
+@media (max-width: 374px) {
+  .landing .midt { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 339px) {
+  .landing .midt .knapp.stor .knapphoder img:nth-child(3) { display: none; }
+  .landing .midt .knapp.stor .knapphoder img:nth-child(2) { margin-right: 0; }
+}
 /* Det første kapitlet under toppen toner inn mens blomstene faller ut, så tekst og tegninger aldri ligger oppå hverandre.
    --rull settes på <html> av landingskript.tsx. */
 html.fester .landing .kapittel.forst { opacity: clamp(0, (var(--rull, 1) - .55) * 3, 1); }
@@ -86,7 +96,7 @@ html.fester .landing .kapittel.forst { opacity: clamp(0, (var(--rull, 1) - .55) 
 
 /* KAPITTELLINJEN: en linje i sidens bunnfarge som står fast øverst, uten skygge. Lenken til kapitlet man leser, er understreket.
    På mobil står bare navnet på kapitlet man er i (.naa), og velgeren. */
-.landing .kapitler { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 10px 40px; background: var(--bunn); transition: opacity .3s, visibility .3s; }
+.landing .kapitler { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 10px max(40px, env(safe-area-inset-right)) 10px max(40px, env(safe-area-inset-left)); background: var(--bunn); transition: opacity .3s, visibility .3s; }
 /* Mens toppen står fast og blomstene faller ut, er linjen borte, så den ikke legger en rett kant over tegningene. */
 html.fester:not(.forbi) .kapitler { opacity: 0; visibility: hidden; }
 .landing .kapittelrull { display: flex; gap: 4px 22px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
@@ -126,7 +136,7 @@ html.fester:not(.forbi) .kapitler { opacity: 0; visibility: hidden; }
   .landing .toppen .venstre { height: clamp(104px, 100% - 500px, 65.4vw); }
   .landing .toppen .hoyre { height: clamp(104px, 100% - 500px, 62.8vw); }
 
-  .landing .kapitler { gap: 10px; padding: 8px 10px 8px 20px; }
+  .landing .kapitler { gap: 10px; padding: 8px max(10px, env(safe-area-inset-right)) 8px max(20px, env(safe-area-inset-left)); }
   .landing .kapittelrull { display: none; }
   .landing .naa { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 700; }
   .landing .liten-velger { padding: 3px; }

@@ -198,7 +198,6 @@
     "tittel": "Dropp fra {merke}",
     "under": "Et dropp er et parti planter fra {navn}. Du forhåndsbestiller, og alt du bestiller i et dropp, sendes i samme forsendelse.",
     "apent": "Åpent for bestilling",
-    "gaTil": "Gå til droppet",
     "igjen": "{dager, plural, =0 {Siste dag å bestille} one {# dag igjen å bestille} other {# dager igjen å bestille}}",
     "sluttsalgTil": "Sluttsalg til {dato}",
     "bestillInnen": "Bestill innen",

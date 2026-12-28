@@ -24,7 +24,7 @@
 .vurdinnboks .valg label { display: grid; grid-template-columns: 20px 1fr; gap: 2px 10px; align-items: start; padding: 12px 14px; border-radius: 16px; background: var(--kort); cursor: pointer; font-weight: 700; font-size: 15px; }
 .vurdinnboks .valg input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--tittelfarge); }
 .vurdinnboks .valg small { grid-column: 2; font-weight: 500; font-size: 13.5px; color: var(--dus); }
-.vurdinnboks .beskjed { position: fixed; left: 50%; bottom: 28px; z-index: 70; display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 999px; background: var(--blekk); color: var(--bunn); font-size: 15px; font-weight: 600; box-shadow: 0 20px 40px -18px rgb(0 0 0 / .55); translate: -50% 0; transition: opacity .2s ease, translate .2s ease; }
+.vurdinnboks .beskjed { position: fixed; left: 50%; bottom: 28px; z-index: 70; display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 2 * max(16px, env(safe-area-inset-left), env(safe-area-inset-right))); padding: 12px 18px; border-radius: 999px; background: var(--blekk); color: var(--bunn); font-size: 15px; font-weight: 600; box-shadow: 0 20px 40px -18px rgb(0 0 0 / .55); translate: -50% 0; transition: opacity .2s ease, translate .2s ease; }
 .vurdinnboks .beskjed.borte { opacity: 0; translate: -50% 12px; pointer-events: none; }
 .vurdinnboks .beskjed::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #6FD69B; }
 .vurdinnboks .beskjed[data-feil]::before { background: #E5674F; }

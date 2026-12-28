@@ -198,7 +198,6 @@
     "tittel": "Drops från {merke}",
     "under": "En drop är ett parti plantor från {navn}. Du förbeställer, och allt du beställer i en drop skickas i samma försändelse.",
     "apent": "Öppen för beställning",
-    "gaTil": "Gå till dropen",
     "igjen": "{dager, plural, =0 {Sista dag att beställa} one {# dag kvar att beställa} other {# dagar kvar att beställa}}",
     "sluttsalgTil": "Slutförsäljning till {dato}",
     "bestillInnen": "Beställ senast",

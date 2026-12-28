@@ -20,7 +20,7 @@
 /* Rullefeltet tar alltid plass, så toppen ikke flytter seg når siden blir kortere eller lengre av et filter. */
 html:has(.utforsker) { scrollbar-gutter: stable; }
 /* Én venstrekant for alt: toppen, overskriften, menyen og blomstene står innenfor samme ramme som logoen. */
-.bibside .bredde { max-width: 1440px; margin: 0 auto; padding: 0 40px; }
+.bibside .bredde { max-width: 1440px; }
 .bibside .skjult { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .bibside .dus { color: var(--dus); }
 /* Overskrifter som får fokus fra skriptet (tabindex="-1"), tegner ingen ramme. Det man tabber til selv, gjør det. */
@@ -389,7 +389,6 @@ html:not(.js) .bibside :is(.filtermeny .lukk, .menyknapp, .filterark, .arkbak) {
 /* ================= MOBIL */
 @media (max-width: 900px) {
   .bibside { font-size: 16px; }
-  .bibside .bredde { padding: 0 20px; }
   .bibside .tomt { min-height: max(260px, calc(100svh - 330px)); }
   .bibside .tomt .tomttittel { font-size: 26px; }
   .bibside .omarten { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 60px; }
@@ -434,7 +433,7 @@ html:not(.js) .bibside :is(.filtermeny .lukk, .menyknapp, .filterark, .arkbak) {
   /* Plassen til linjen står etter bunnen av siden (.bib-side er rammen i blomst/layout.tsx), så ingenting blir liggende
      under den når siden er rullet helt ned. Bare på sidene med utforskeren: sortssiden har ingen linje. */
   .js .bib-side:has(.utforsker) { padding-bottom: calc(60px + 16px + env(safe-area-inset-bottom)); }
-  .js .bibside .filterark { --apen: min(86svh, 720px); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; flex-direction: column; height: calc(var(--apen) + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: var(--kort); box-shadow: 0 -8px 26px -12px rgb(60 20 30 / .32); transform: translateY(calc(100% - var(--linjeh) - env(safe-area-inset-bottom))); transition: transform .42s var(--ease); }
+  .js .bibside .filterark { --apen: min(86svh, 720px); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; flex-direction: column; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); height: calc(var(--apen) + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: var(--kort); box-shadow: 0 -8px 26px -12px rgb(60 20 30 / .32); transform: translateY(calc(100% - var(--linjeh) - env(safe-area-inset-bottom))); transition: transform .42s var(--ease); }
   .js .bibside .filterark.apen { transform: none; box-shadow: 0 -20px 50px -20px rgb(0 0 0 / .3); }
   .js .bibside .filterark.drar { transition: none; }
   .bibside .valgapent .filterark { transform: translateY(100%) !important; }
@@ -455,7 +454,7 @@ html:not(.js) .bibside :is(.filtermeny .lukk, .menyknapp, .filterark, .arkbak) {
 
   /* Den valgte sorten: et ark fra bunnen. */
   .bibside .treffscene.harvalg { grid-template-columns: minmax(0, 1fr) 0; column-gap: 0; }
-  .bibside .panel { position: fixed; inset: auto 0 0; z-index: 70; width: auto; max-height: 86svh; padding: 10px 20px calc(20px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; opacity: 1; transform: translateY(105%); transition: transform .42s var(--ease); }
+  .bibside .panel { position: fixed; inset: auto 0 0; z-index: 70; width: auto; max-height: 86svh; padding: 10px max(20px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); border-radius: 26px 26px 0 0; opacity: 1; transform: translateY(105%); transition: transform .42s var(--ease); }
   .bibside .panel .handling { bottom: calc(-20px - env(safe-area-inset-bottom)); margin: 20px -20px calc(-20px - env(safe-area-inset-bottom)); padding: 12px 20px calc(20px + env(safe-area-inset-bottom)); }
   .bibside .harvalg .panel { transform: none; }
   .bibside .dbilde { height: 190px; }

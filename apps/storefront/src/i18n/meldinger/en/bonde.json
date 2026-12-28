@@ -198,7 +198,6 @@
     "tittel": "Drops from {merke}",
     "under": "A drop is a batch of plants from {navn}. You pre-order, and everything you order in a drop is sent in the same shipment.",
     "apent": "Open for orders",
-    "gaTil": "Go to the drop",
     "igjen": "{dager, plural, =0 {Last day to order} one {# day left to order} other {# days left to order}}",
     "sluttsalgTil": "Final sale until {dato}",
     "bestillInnen": "Order by",
