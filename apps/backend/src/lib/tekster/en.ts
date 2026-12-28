@@ -297,6 +297,7 @@ export const en: Tekster = {
   "skjema.dropp.rabattrinn": "Two discount tiers start at the same quantity",
   "skjema.dropp.sammeSortIPakke": "The same variety is listed twice in a pack",
   "skjema.dropp.pakkeUtenfor": "A pack contains a variety that isn't part of the drop",
+  "skjema.dropp.fokus": "The crop of the header photo is invalid.",
   "skjema.droppsoknad.prising": "Tell us what the plugs will cost",
   "skjema.droppsoknad.sending": "Tell us how you'll ship",
   "skjema.droppsoknad.pakking": "Tell us how you'll pack",

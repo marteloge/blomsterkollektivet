@@ -45,6 +45,23 @@ Da er butikken på http://localhost:18000, Medusa på http://localhost:19000 og 
 
 Logger: `ssh bk-1 journalctl CONTAINER_NAME=bk-medusa-1 -n 100`.
 
+### Engangsskript i Medusa
+
+Skriptene i `apps/backend/src/scripts/` kjøres med `medusa exec`. Lokalt, fra `apps/backend`:
+
+```
+pnpm exec medusa exec ./src/scripts/oversettbar-farge.ts
+```
+
+På tjeneren ligger den bygde utgaven i bildet `bk-medusa` (`/app`, se `deploy/medusa.Dockerfile`), med skriptene som `.js`:
+
+```
+ssh bk-1 'cd /opt/bk && docker compose exec -T medusa npx medusa exec ./src/scripts/oversettbar-farge.js'
+```
+
+- **`oversettbar-farge`** legger `farge` til blant feltene for `plantesort` i oversettelsesinnstillingene (`translation_settings`). Uten det leverer ikke Medusa oversatte farger, og butikken viser fargegruppen. Kjøres én gang etter utleggingen som gjorde fargen oversettbar. Trygt å kjøre flere ganger. Det rører ikke om oversettelsene er slått på (`is_active`), men sier hvordan det står.
+- **`fyll-kortfarger`** og **`fyll-frilagt`** fyller inn kortfargen på dropp og `frilagt` på bilder som ble lagt inn før feltene fantes.
+
 ## Koble til KI (MCP)
 
 Lagt ut 2026-12-23. MCP-tjenesten har ikke egen adresse. Caddy sender `/mcp` og `/.well-known/oauth-protected-resource/mcp` på `api.blomsterkollektivet.no` til tjenesten `mcp`, og alt annet til Medusa. `/.well-known/oauth-authorization-server` og `/oauth/*` er Medusas, for Medusa er autorisasjonsserveren.

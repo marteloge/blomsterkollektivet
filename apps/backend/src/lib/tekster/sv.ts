@@ -295,6 +295,7 @@ export const sv: Tekster = {
   "skjema.dropp.rabattrinn": "Två rabattsteg börjar på samma antal",
   "skjema.dropp.sammeSortIPakke": "Samma sort står två gånger i ett paket",
   "skjema.dropp.pakkeUtenfor": "Ett paket innehåller en sort som inte ingår i dropen",
+  "skjema.dropp.fokus": "Utsnittet av toppbilden är ogiltigt.",
   "skjema.droppsoknad.prising": "Berätta vad pluggarna ska kosta",
   "skjema.droppsoknad.sending": "Berätta hur du ska skicka",
   "skjema.droppsoknad.pakking": "Berätta hur du ska packa",

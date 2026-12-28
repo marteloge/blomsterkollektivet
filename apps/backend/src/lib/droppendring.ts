@@ -23,7 +23,7 @@ export async function lesDroppForEndring(container: MedusaContainer, handle: str
     entity: "dropp",
     fields: [
       "id", "handle", "navn", "ingress", "status", "frist_at", "stenger_at", "sendes", "enhet", "frakt", "tagger",
-      "levering", "toppbilde", "toppbilde_speilet",
+      "levering", "toppbilde", "toppbilde_speilet", "toppbilde_fokus",
       "rabattrinn.fra", "rabattrinn.prosent", "rabattrinn.kampanjekode",
       "rabattkoder.id", "rabattkoder.kode", "rabattkoder.prosent", "rabattkoder.hvem", "rabattkoder.stoppet_at",
       "rabattkoder.created_at",
@@ -135,7 +135,10 @@ export async function lesDroppForEndring(container: MedusaContainer, handle: str
     frakt: tall(dropp.frakt),
     tagger: dropp.tagger as string[],
     levering: dropp.levering as string[],
-    toppbilde: dropp.toppbilde ? { url: dropp.toppbilde, speilet: dropp.toppbilde_speilet } : null,
+    // Feltene i samme rekkefølge som bondens skjema sender dem, for butikken sammenligner dem som JSON.
+    toppbilde: dropp.toppbilde
+      ? { url: dropp.toppbilde, speilet: dropp.toppbilde_speilet, fokus: dropp.toppbilde_fokus ?? null }
+      : null,
     rabattrinn: dropp.rabattrinn
       .flatMap((trinn) => (trinn ? [trinn] : []))
       .sort((a, b) => a.fra - b.fra),

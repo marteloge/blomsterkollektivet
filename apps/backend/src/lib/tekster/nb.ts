@@ -303,6 +303,7 @@ export const nb = {
   "skjema.dropp.rabattrinn": "To rabattrinn starter på samme antall",
   "skjema.dropp.sammeSortIPakke": "Samme sort står to ganger i en pakke",
   "skjema.dropp.pakkeUtenfor": "En pakke inneholder en sort som ikke er med i droppet",
+  "skjema.dropp.fokus": "Utsnittet av toppbildet er ugyldig.",
   "skjema.droppsoknad.prising": "Fortell hva pluggene skal koste",
   "skjema.droppsoknad.sending": "Fortell hvordan du skal sende",
   "skjema.droppsoknad.pakking": "Fortell hvordan du skal pakke",

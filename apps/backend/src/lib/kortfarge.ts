@@ -14,7 +14,8 @@ import { bildeadresse, hentBilde, MAKS_PIKSLER } from "./bilder"
 //   3. Lysheten låses til OKLCH L 0,91, kuløren beholdes, og metningen får tak på 0,05. Da har svart tekst alltid god
 //      kontrast mot fargen, uansett hvor mørkt bildet er.
 //
-// Regnes ut én gang, når toppbildet settes eller byttes (src/workflows/dropp), og lagres som dropp.toppbilde_farge.
+// Regnes ut når toppbildet settes eller byttes, og når bonden velger et nytt utsnitt (src/workflows/dropp), og lagres
+// som dropp.toppbilde_farge.
 
 const HEL_K = 1.35
 const HEL_MAL = 0.15

@@ -72,7 +72,7 @@ Marte 2026-12-20: legge inn språkstøtte før vi får innhold. Ja, men bare der
 
 - **Språket står ikke i adressen.** Det kommer fra informasjonskapselen `sprak`, ellers fra domenet (`.se` gir svensk, `.dk` dansk, ellers norsk). Engelsk velges i språkvelgeren nederst og har ingen egne sider for søkemotorer. Språket lagres på kundekontoen.
 - **Tekstlistene** ligger i `apps/storefront/src/i18n` (next-intl), og backends e-poster og feilmeldinger i `apps/backend/src/lib/tekster`. E-post til bonden går på `bonde.sprak`.
-- **Plantebiblioteket:** `norsk_navn` er `navn`, og navn og omtale på slekt, art, serie og sort er merket `.translatable()`. Oversettelsene rettes i Medusa-admin i et eget felt ved siden av norsk, fordi Medusas egen oversettelsesside åpner på norsk og ville skrevet over den norske teksten.
+- **Plantebiblioteket:** `norsk_navn` er `navn`, og navn og omtale på slekt og art, dyrkerådet på arten, omtalen på serien og fargen og omtalen på sorten er merket `.translatable()`. Oversettelsene rettes i Medusa-admin i et eget felt ved siden av norsk, fordi Medusas egen oversettelsesside åpner på norsk og ville skrevet over den norske teksten.
 - **Svensk, dansk og engelsk er oversatt av agenten** og må leses av noen med språket som morsmål. Ordlisten er `apps/storefront/src/i18n/ORDLISTE.md` («drop» på svensk, dansk og engelsk).
 
 Planen slik den var:

@@ -89,7 +89,7 @@ type AdminArt = {
 }
 
 // Høyeste antall tegn, de samme som i backend (workflows/plantebibliotek/oversettelse.ts).
-const MAKS = { artsnavn: 80, artsomtale: 3000, dyrkerad: 5000, serieomtale: 1000, sortsomtale: 1000 }
+const MAKS = { artsnavn: 80, artsomtale: 3000, dyrkerad: 5000, serieomtale: 1000, sortsfarge: 60, sortsomtale: 1000 }
 
 const SPORRING = "plantebibliotek-arter"
 
@@ -587,7 +587,10 @@ function Sortrad({ sort, serier }: { sort: AdminSort; serier: AdminSerie[] }) {
       <Oversettelser
         modell="plantesort"
         id={sort.id}
-        felter={[{ felt: "omtale", navn: "Omtale", norsk: sort.omtale, maks: MAKS.sortsomtale }]}
+        felter={[
+          { felt: "farge", navn: "Farge med ord", norsk: sort.farge, maks: MAKS.sortsfarge },
+          { felt: "omtale", navn: "Omtale", norsk: sort.omtale, maks: MAKS.sortsomtale },
+        ]}
         oversatt={sort.oversettelser}
         sporring={SPORRING}
       />

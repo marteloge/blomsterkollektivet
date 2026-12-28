@@ -17,7 +17,7 @@ import { OVERSETTBARE } from "./oversettelse"
 import { cm, fraTil, valgfri } from "./skjema"
 
 // ADMINISTRATOR RETTER EN SORT som er godkjent: navnene, serien, fargen, målene, egenskapene og omtalen.
-// Omtalen her er den norske, oversettelsene rettes for seg. Adressen (handle) står fast: den står i lenker,
+// Fargen og omtalen her er de norske, oversettelsene rettes for seg. Adressen (handle) står fast: den står i lenker,
 // QR-koder, søknader og utkast. Bildene rettes ikke her.
 
 export const sortrettingSkjema = z
@@ -27,7 +27,7 @@ export const sortrettingSkjema = z
     andre_navn: z.array(z.string().trim().min(1).max(60)).max(20),
     // Serien må høre til samme art. Null tar sorten ut av serien.
     serie_id: z.string().min(1).nullable(),
-    farge: valgfri(60),
+    farge: valgfri(OVERSETTBARE.plantesort.farge),
     // Filtrene i butikken bygger på fargegruppene, så en sort må ha minst én.
     fargegrupper: z.array(z.enum(FARGEGRUPPER)).min(1),
     blomst_cm_min: cm.nullable(),

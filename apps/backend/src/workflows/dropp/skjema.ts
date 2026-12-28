@@ -11,6 +11,11 @@ export const sortnokkel = (ref: { art: string; sort: string }) => `${ref.art}/${
 
 const unike = (verdier: string[]) => new Set(verdier).size === verdier.length
 
+// Utsnittet av toppbildet bonden velger: CSS object-position med to hele prosenter fra 0 til 100, «70% 45%».
+// Kortene, delingsbildet og kortfargen (src/lib/kortfarge.ts) leser det. null eller tomt: midten.
+const TOPPBILDE_FOKUS = /^(100|[1-9]?\d)% (100|[1-9]?\d)%$/
+const fokus = z.string().regex(TOPPBILDE_FOKUS, norsk("skjema.dropp.fokus"))
+
 export const droppSkjema = z
   .object({
     bonde: handle,
@@ -20,7 +25,7 @@ export const droppSkjema = z
     toppbilde: z
       .object({
         url: z.string().min(1),
-        fokus: z.string().optional(),
+        fokus: fokus.nullable().optional(),
         speilet: z.boolean().default(false),
         // Vises som «Bildet er laget med KI» på droppsiden. Bonden blir ikke spurt (Marte 2026-12-19).
         ki_generert: z.boolean().default(false),
@@ -114,7 +119,10 @@ export const utkastSkjema = z.object({
   frakt: z.number().min(0).max(10000),
   tagger: z.array(z.string().trim().min(1).max(40)).max(8),
   levering: z.array(z.string().trim().min(1).max(40)).max(4),
-  toppbilde: z.object({ url: z.string().min(1).max(500), speilet: z.boolean() }).nullable(),
+  // fokus: utsnittet bonden har valgt. Utkast som ble lagret før det fantes, har det ikke, og får midten.
+  toppbilde: z
+    .object({ url: z.string().min(1).max(500), speilet: z.boolean(), fokus: fokus.nullable().default(null) })
+    .nullable(),
   rabattrinn: z.array(z.object({ fra: z.number().int().min(0), prosent: z.number().min(0).max(100) })).max(6),
   varer: z
     .array(
@@ -162,6 +170,8 @@ export const tomtUtkast = (soknad: {
 // lageret ikke kan bli mindre enn det som er bestilt, kontrolleres i arbeidsflyten (endre-dropp.ts).
 //   varer: sortene som endres eller legges til. En sort som er i droppet, får nytt antall og eventuelt ny pris.
 //          En ny sort må ha pris. med_i_rabatt gjelder bare nye sorter.
+//   toppbilde.fokus: utsnittet. null setter det tilbake til midten. Uten fokus står det som er valgt, med mindre
+//          bildet byttes: da begynner det nye bildet på midten.
 // Frakt, salgsenhet, levering, rabattrinn og pakker står fast etter at droppet er lagt ut.
 // Lengdekravene er refine, ikke min: Medusa skriver om min-feil til engelsk, og da blir de ikke oversatt.
 export const droppendringSkjema = z.object({
@@ -173,7 +183,10 @@ export const droppendringSkjema = z.object({
   frist: z.iso.date().optional(),
   // «Lukker for pakking»: siste dag det går an å bestille. null tar den bort, så droppet stenger på fristen.
   stenger: z.iso.date().nullable().optional(),
-  toppbilde: z.object({ url: z.string().min(1).max(500), speilet: z.boolean() }).nullable().optional(),
+  toppbilde: z
+    .object({ url: z.string().min(1).max(500), speilet: z.boolean(), fokus: fokus.nullable().optional() })
+    .nullable()
+    .optional(),
   varer: z
     .array(
       z.object({

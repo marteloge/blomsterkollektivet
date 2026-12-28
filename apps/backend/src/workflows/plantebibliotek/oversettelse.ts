@@ -29,11 +29,13 @@ import { valider } from "../../lib/valider"
 
 // Feltene som kan oversettes, med høyeste antall tegn. Samme grenser som for den norske teksten. Feltene er
 // merket translatable() i modellene. Navnet på en serie og en sort er et handelsnavn og står likt på alle språk.
+// Medusa leverer bare felt som står i oversettelsesinnstillingene (translation_settings). Et felt som merkes
+// translatable() etter at innstillingene ble laget, kommer ikke med av seg selv (se scripts/oversettbar-farge.ts).
 export const OVERSETTBARE = {
   planteslekt: { navn: 60, omtale: 3000 },
   planteart: { navn: 80, omtale: 3000, dyrkerad: 5000 },
   planteserie: { omtale: 1000 },
-  plantesort: { omtale: 1000 },
+  plantesort: { farge: 60, omtale: 1000 },
 } as const
 
 type Modell = keyof typeof OVERSETTBARE

@@ -295,6 +295,7 @@ export const da: Tekster = {
   "skjema.dropp.rabattrinn": "To rabattrin starter ved samme antal",
   "skjema.dropp.sammeSortIPakke": "Samme sort står to gange i en pakke",
   "skjema.dropp.pakkeUtenfor": "En pakke indeholder en sort, som ikke er med i droppet",
+  "skjema.dropp.fokus": "Udsnittet af billedet i toppen er ugyldigt.",
   "skjema.droppsoknad.prising": "Fortæl hvad plugsene skal koste",
   "skjema.droppsoknad.sending": "Fortæl hvordan du vil sende",
   "skjema.droppsoknad.pakking": "Fortæl hvordan du vil pakke",

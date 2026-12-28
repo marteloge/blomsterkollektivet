@@ -200,8 +200,11 @@ export async function lesForhandsvisning(
     rabattkode: null,
     enhet: utkast.enhet,
     frakt: utkast.frakt,
-    // Kortfargen regnes ut når droppet lages. Forhåndsvisningen er droppsiden, som ikke bruker den.
-    toppbilde: utkast.toppbilde ? { ...utkast.toppbilde, fokus: null, ki_generert: false, farge: null } : null,
+    // Kortfargen regnes ut når droppet lages. Forhåndsvisningen er droppsiden, som ikke bruker den. Utkast som ble
+    // lagret før bonden kunne velge utsnitt, har ikke fokus.
+    toppbilde: utkast.toppbilde
+      ? { ...utkast.toppbilde, fokus: utkast.toppbilde.fokus ?? null, ki_generert: false, farge: null }
+      : null,
     rabattrinn: [...utkast.rabattrinn].sort((a, b) => a.fra - b.fra),
     // Varene har ikke fått noen id ennå. Adressen til sorten gjør nytten.
     sorter: utkast.varer.flatMap((vare) => {

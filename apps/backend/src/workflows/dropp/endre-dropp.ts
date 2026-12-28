@@ -32,7 +32,8 @@ import { Droppendring, sluttenAvDagen, sortnokkel } from "./skjema"
 
 // BONDEN ENDRER ET DROPP SOM ER LAGT UT. Kundene har kanskje bestilt, så reglene er strengere enn for et utkast:
 //
-//   Tekst, sendetid, merkelapper og bildet i toppen: fritt.
+//   Tekst, sendetid, merkelapper og bildet i toppen med utsnittet: fritt. Kortfargen regnes ut på nytt når bildet
+//              eller utsnittet endres.
 //   Fristen:   bare senere, og ikke en dag som er passert. Kunder kan ha planlagt etter fristen.
 //   Lukker for pakking (stenger_at): begge veier, men aldri før fristen og ikke en dag som er passert. Tom (null)
 //              betyr at droppet stenger på fristen. Flyttes fristen forbi den, må den flyttes også.
@@ -71,7 +72,7 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
     frist_at?: Date
     stenger_at?: Date | null
     toppbilde?: string | null
-    toppbilde_fokus?: null
+    toppbilde_fokus?: string | null
     toppbilde_speilet?: boolean
     toppbilde_ki_generert?: boolean
     toppbilde_farge?: string | null
@@ -134,8 +135,13 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
       if (!erOpplastet(inn.toppbilde.url)) {
         mangler.push({ nokkel: "feil.toppbildet" })
       }
-      Object.assign(felter, { toppbilde: inn.toppbilde.url, toppbilde_fokus: null, toppbilde_ki_generert: false })
-      kortfarge = { url: inn.toppbilde.url, fokus: null }
+      // Et nytt bilde begynner på midten, med mindre utsnittet følger med.
+      const fokus = inn.toppbilde.fokus ?? null
+      Object.assign(felter, { toppbilde: inn.toppbilde.url, toppbilde_fokus: fokus, toppbilde_ki_generert: false })
+      kortfarge = { url: inn.toppbilde.url, fokus }
+    } else if (inn.toppbilde.fokus !== undefined && inn.toppbilde.fokus !== dropp.toppbilde?.fokus) {
+      felter.toppbilde_fokus = inn.toppbilde.fokus
+      kortfarge = { url: inn.toppbilde.url, fokus: inn.toppbilde.fokus }
     }
     if (inn.toppbilde.speilet !== (dropp.toppbilde?.speilet ?? false)) {
       felter.toppbilde_speilet = inn.toppbilde.speilet
@@ -227,16 +233,17 @@ const planleggDroppendringStep = createStep("planlegg-droppendring", async (inn:
   return new StepResponse(await planlegg(container, inn, new Date()))
 })
 
-// Id-en til droppet, til låsen, og toppbildet slik det er nå, så kortfargen bare regnes ut når bonden sender et nytt.
+// Id-en til droppet, til låsen, og toppbildet og utsnittet slik de er nå, så kortfargen bare regnes ut når bonden
+// sender et nytt bilde eller et nytt utsnitt.
 // Om droppet er bondens, kontrolleres når endringen planlegges, under låsen.
 const finnDroppetSomEndresStep = createStep("finn-droppet-som-endres", async ({ handle }: EndreInn, { container }) => {
   const { data } = await container
     .resolve(ContainerRegistrationKeys.QUERY)
-    .graph({ entity: "dropp", fields: ["id", "toppbilde"], filters: { handle } })
+    .graph({ entity: "dropp", fields: ["id", "toppbilde", "toppbilde_fokus"], filters: { handle } })
   if (!data[0]) {
     throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeDroppet")
   }
-  return new StepResponse({ id: data[0].id, toppbilde: data[0].toppbilde })
+  return new StepResponse({ id: data[0].id, toppbilde: data[0].toppbilde, toppbilde_fokus: data[0].toppbilde_fokus })
 })
 
 const oppdaterDroppStep = createStep(
@@ -318,17 +325,26 @@ const leggNyeIRabattenStep = createStep(
 export const endreDroppWorkflow = createWorkflow("endre-dropp", function (inn: EndreInn) {
   const droppet = finnDroppetSomEndresStep(inn)
   const las = transform({ droppet }, ({ droppet }) => lagerlas(droppet.id))
-  // Kortfargen regnes ut før låsen tas, av bildet bonden sender. Ellers ville kassen ventet mens tjeneren henter og
-  // pakker ut bildet (src/lib/kortfarge.ts).
-  const nyttBilde = transform({ inn, droppet }, ({ inn, droppet }) =>
-    inn.toppbilde && inn.toppbilde.url !== droppet.toppbilde ? { url: inn.toppbilde.url, fokus: null } : null
-  )
+  // Kortfargen regnes ut før låsen tas, av bildet og utsnittet bonden sender. Ellers ville kassen ventet mens tjeneren
+  // henter og pakker ut bildet (src/lib/kortfarge.ts). Reglene er de samme som i planlegg.
+  const nyttBilde = transform({ inn, droppet }, ({ inn, droppet }) => {
+    const bilde = inn.toppbilde
+    if (!bilde) {
+      return null
+    }
+    if (bilde.url !== droppet.toppbilde) {
+      return { url: bilde.url, fokus: bilde.fokus ?? null }
+    }
+    return bilde.fokus !== undefined && bilde.fokus !== droppet.toppbilde_fokus
+      ? { url: bilde.url, fokus: bilde.fokus }
+      : null
+  })
   const kortfarge = regnKortfargeStep(nyttBilde)
   // Medusa hopper over låsen når workflowen kjøres inne i en annen, med mindre executeOnSubWorkflow er satt.
   acquireLockStep({ key: las, timeout: 30, ttl: 120, executeOnSubWorkflow: true }).config({ name: "las-droppets-lager" })
   const plan = planleggDroppendringStep(inn)
-  // Fargen lagres bare når den er regnet ut av det samme bildet og fokuset som lagres nå. Ble bildet byttet av noen
-  // andre mellom oppslaget og låsen, er fargen ukjent (null) heller enn feil.
+  // Fargen lagres bare når den er regnet ut av det samme bildet og fokuset som lagres nå. Ble bildet eller utsnittet
+  // byttet av noen andre mellom oppslaget og låsen, er fargen ukjent (null) heller enn feil.
   oppdaterDroppStep(
     transform({ plan, nyttBilde, kortfarge }, ({ plan, nyttBilde, kortfarge }) => ({
       dropp_id: plan.dropp_id,
