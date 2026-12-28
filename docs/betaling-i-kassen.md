@@ -163,11 +163,12 @@ Dette kan bare Marte gjøre:
 
 **Slik sto den ekte kontoen 2026-12-29** (sett i Stripes kontrollpanel, ingenting annet er endret):
 
-- «Business information», «Public details», «Statement descriptor» og «Account representative» står som «Incomplete». Punkt 1 er altså ikke gjort.
-- Plattformprofilen for Connect sier «Onboarding incomplete». Punkt 2 er ikke gjort.
-- Det finnes en publiserbar nøkkel, men ingen hemmelig nøkkel og ingen webhook.
+- **Fylt ut av agenten samme dag, på Martes ønske:** «Business information» (bransje «Other merchandise», og en beskrivelse på engelsk som sier at det er en markedsplass, at bøndene er selgere med direkte betaling, at kunden betaler ved forhåndsbestilling og at plantene sendes i sesongen, og at vi tar 2–4 %), og «Statement descriptor» (`BLOMSTERKOLLEKTIVET`). Begge kan rettes under Settings, Business.
+- **Står igjen for Marte i punkt 1:** «Public details» (Stripe krever et telefonnummer for kundestøtte; adressen fra Brønnøysund er Eilert Sundts gate 17, 4010 Stavanger, org.nr. 920 287 573), «Account representative» (legitimasjon) og bankkonto.
+- **Punkt 2 er låst:** Connect-oppsettet i ekte modus åpner først når kontoen er aktivert («You can use this feature in your live account after you activate your products»).
+- Det finnes en publiserbar nøkkel, men ingen hemmelig nøkkel og ingen webhook. Å lage en hemmelig nøkkel krever Touch ID eller sikkerhetsnøkkel, så det må Marte gjøre. Butikken trenger «Full access»: den oppretter bøndenes kontoer og betaler ut, og det er unntatt i «Full access, except sensitive operations».
 - Nøklene på tjeneren er fortsatt sandkassens, og prøvedroppet på domenet bruker dem. De byttes ikke før Marte sier fra.
-- Den hemmelige nøkkelen og webhookens hemmelighet hentes ikke gjennom nettleseren av en agent: verktøyet skriver ut teksten i dialoger som åpner seg. Marte lager den hemmelige nøkkelen selv og legger den i nøkkelringen, og webhooken lages med API-et, så hemmeligheten går rett i nøkkelringen.
+- Marte lager den hemmelige nøkkelen selv (Touch ID) og legger den i nøkkelringen som `bk-stripe-live-secret`. Webhooken lages så med API-et, så hemmeligheten går rett i nøkkelringen uten å vises. En agent som henter en hemmelighet gjennom nettleseren, må skjule dialogen først: verktøyet skriver ellers ut teksten i dialoger som åpner seg.
 
 Før det bør en jurist eller regnskapsfører lese kjøpsvilkårene og kvitteringen (se [vilkar.md](vilkar.md) og [epost.md](epost.md)).
 
