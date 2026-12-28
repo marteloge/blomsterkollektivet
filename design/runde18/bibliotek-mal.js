@@ -73,6 +73,9 @@
       filtre: p.get("filtre") === "idag" ? "idag" : "alle",
       visning: p.get("visning") === "foto" ? "foto" : p.get("visning") === "hoder" ? "hoder" : null,
       enart: p.get("enart") === "1",
+      // Skissens brytere for stor skjerm: menyen flyter over innholdet eller står ved siden av, og raden over blomstene.
+      meny: p.get("meny") === "over" ? "over" : "ved",
+      rad: ["full", "farger"].includes(p.get("rad")) ? p.get("rad") : "ingen",
       ekstra: Object.fromEntries(BEHOLD.filter((n) => p.has(n)).map((n) => [n, p.get(n)])),
     }
   }
@@ -90,6 +93,8 @@
     if (n.antall !== 15) p.set("antall", n.antall)
     if (n.filtre === "idag") p.set("filtre", "idag")
     if (n.enart) p.set("enart", "1")
+    if (n.meny !== "ved") p.set("meny", n.meny)
+    if (n.rad !== "ingen") p.set("rad", n.rad)
     for (const [k, v] of Object.entries(n.ekstra || {})) p.set(k, v)
     const s = p.toString().replace(/%2C/g, ",")
     return s ? `?${s}` : "?"
@@ -196,9 +201,10 @@
   const folg = (navn, stor = false) => `<button type="button" class="folg${stor ? " stor" : ""}" aria-pressed="false" data-folg="${esc(navn)}"><i aria-hidden="true"></i><span>Følg</span></button>`
 
   // ============ VALG. Utenfor arket er valgene lenker til den nye adressen. I arket er de knapper i et utkast.
-  const valg = (t, g, v, n, { som = "lenke", klasse = "valg", innhold } = {}) => {
+  // pre skiller samme valg på to steder (raden og menyen), så fokus kommer tilbake til riktig sted etter et valg.
+  const valg = (t, g, v, n, { som = "lenke", klasse = "valg", innhold, pre = "" } = {}) => {
     const på = (t.valg[g.id] || []).includes(v)
-    const nokkel = `${g.id}:${v}`
+    const nokkel = `${pre ? `${pre}-` : ""}${g.id}:${v}`
     const tekst = innhold ?? `${g.id === "farge" ? prikk([v]) : ""}<span class="vnavn">${esc(g.navn(v))}${g.hint ? `<span class="hint"> · ${g.hint(v)}</span>` : ""}</span>`
     const tallet = `<small>${n}<span class="skjult"> ${n === 1 ? "sort" : "sorter"}</span></small>`
     if (!på && n === 0) return `<span class="${klasse} av" aria-disabled="true" data-nokkel="${nokkel}">${tekst}${tallet}</span>`
@@ -209,7 +215,7 @@
   const merkeKilde = (g) => (g.kilde === "idag" ? "" : ` ${OPP}<span class="kilde">${g.kilde === "tomt" ? "tomt i dag" : "nytt felt"}</span>`)
   const gruppe = (t, g, tall, opts = {}) => {
     const id = `${opts.pre || "g"}-${g.id}`
-    return `<div class="gruppe g-${g.id}" role="group" aria-labelledby="${id}"><p class="gtittel" id="${id}">${g.tittel}${merkeKilde(g)}</p><div class="gvalg">${tall.finnes[g.id].map((v) => valg(t, g, v, tall[g.id][v], { som: opts.som })).join("")}</div></div>`
+    return `<div class="gruppe g-${g.id}" role="group" aria-labelledby="${id}"><p class="gtittel" id="${id}">${g.tittel}${merkeKilde(g)}</p><div class="gvalg">${tall.finnes[g.id].map((v) => valg(t, g, v, tall[g.id][v], { som: opts.som, pre: opts.som ? "" : opts.pre })).join("")}</div></div>`
   }
   // Hovedfiltrene først. Høyde, blomstring og lys er tomme i dag, så de står for seg under en stiplet strek.
   const alleGrupper = (t, tall, opts = {}) => {
@@ -313,7 +319,14 @@
     return tegn(liste, 0, liste.length)
   }
 
-  // Fremme på stor skjerm: fargene, fire snarveier og «Flere filtre».
+  // Knappen som åpner menyen til venstre. aria-expanded settes av skriptet. Tallet er hvor mange filtre som er valgt,
+  // eller i raden «full» hvor mange som er valgt utenom fargene og snarveiene.
+  const menyknapp = (t, { tekst = "Filtre", n = antallValgt(t) - (t.q ? 1 : 0), nokkel = "menyknapp" } = {}) =>
+    `<button type="button" class="valg menyknapp" aria-expanded="false" aria-controls="meny" data-menyknapp data-nokkel="${nokkel}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>${tekst}${n > 0 ? ` <b class="merketall">${n}<span class="skjult"> valgt</span></b>` : ""}</button>`
+
+  // Raden over blomstene på stor skjerm, etter ?rad=: full (fargene, snarveiene og «Flere filtre»), farger (fargene og
+  // «Filtre») eller ingen (bare «Filtre», og den står på linjen med tittelen). Fargene står alltid i markeringen, for
+  // på mobil er raden den samme som før.
   const SNARVEI = [["bestill", "1"], ["livssyklus", "ettarig"], ["livssyklus", "flerarig"], ["blomst", "stor"]]
   const filtre = (alle, t) => {
     const tall = telling(alle, t)
@@ -321,10 +334,20 @@
     const snarveier = SNARVEI.filter(([g, v]) => tall.finnes[g]?.includes(v))
       .map(([g, v]) => valg(t, GRUPPE[g], v, tall[g][v], { klasse: "valg snarvei", innhold: `${g === "bestill" ? "<i class=\"kanlegende\" aria-hidden=\"true\"></i>" : ""}<span class="vnavn">${g === "blomst" ? "Store blomster" : esc(GRUPPE[g].navn(v))}</span>` }))
     const andre = antallValgt(t) - (t.q ? 1 : 0) - (t.valg.farge || []).length - SNARVEI.filter(([g, v]) => (t.valg[g] || []).includes(v)).length
+    const knapp = t.rad === "full" ? menyknapp(t, { tekst: "Flere filtre", n: andre }) : menyknapp(t)
     return `<div class="fargerad" role="group" aria-label="Farge">${tall.finnes.farge.map((v) => valg(t, farge, v, tall.farge[v], { klasse: "fargevalg" })).join("")}</div>
-<div class="snarveier" role="group" aria-label="Snarveier">${snarveier.join("")}<button type="button" class="valg flereknapp" aria-expanded="false" aria-controls="flere" data-flere data-nokkel="flere">Flere filtre${andre > 0 ? ` <b class="merketall">${andre}</b>` : ""}</button></div>`
+<div class="snarveier" role="group" aria-label="Snarveier">${t.rad === "full" ? snarveier.join("") : ""}${knapp}</div>`
   }
-  const flere = (alle, t) => alleGrupper(t, telling(alle, t), { pre: "f", uten: ["farge"] })
+  // Knappen ved tittelen når raden er «ingen».
+  const toppknapp = (t) => (t.rad === "ingen" ? menyknapp(t, { nokkel: "menyknapp-topp" }) : "")
+
+  // MENYEN TIL VENSTRE: alle gruppene, antallet og «Fjern alle». Valgene virker med en gang (lenker), som raden.
+  const meny = (alle, t) => {
+    const n = treff(alle, t).length
+    return `<div class="menytopp"><h2 id="menytittel" tabindex="-1">Filtre</h2><p class="antall">${antallTekst(n, alle.length)}</p><button type="button" class="rund lukk" data-lukkmeny aria-label="Lukk filtrene"></button></div>
+<div class="menyrull">${alleGrupper(t, telling(alle, t), { pre: "m" })}</div>
+<div class="menyfot">${harValg(t) ? `<a class="fjernalle" href="${esc(adresse(nullstilt(t)))}" data-nokkel="m-fjernalle">Fjern alle</a>` : "<span class=\"dus\">Ingenting valgt</span>"}</div>`
+  }
 
   // Den valgte sorten: panelet til høyre på stor skjerm, arket fra bunnen på mobil. Likt i begge visningene.
   const detalj = (s, t, plass = "") => `<div class="dtopp">${plass}<button type="button" class="rund forrige" data-bla="-1" aria-label="Forrige sort"></button><button type="button" class="rund neste" data-bla="1" aria-label="Neste sort"></button><button type="button" class="rund lukk" data-lukkvalg aria-label="Lukk"></button></div>
@@ -336,6 +359,6 @@
     GRUPPER, GRUPPE, LEVETID, HARDFOR, esc, stor, kort, cm, sorter, OPP, art, livsmerke, lesAdresse, visning, adresse, medVerdi,
     utenGruppe, nullstilt, harValg, grupperFor, treff, telling, synligeGrupper, ordne, prikk, sortlenke, tegning, ansikt, merker,
     dyrkere, folg, valg, gruppe, alleGrupper, valgte, antallTekst, antallValgt, tomt, sok, bryter, linjetekst, arkInnhold,
-    hode, klynge, flis, fliser, treffliste, filtre, flere, detalj, navnMedOpp,
+    hode, klynge, flis, fliser, treffliste, filtre, menyknapp, toppknapp, meny, detalj, navnMedOpp,
   }
 })()

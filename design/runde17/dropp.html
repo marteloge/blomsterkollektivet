@@ -51,7 +51,117 @@
     <a href="dropp-ny.html?topp=stor">Toppen stor</a>
     <a href="dropp-ny.html?topp=lav">Toppen lav</a>
   </div>
-  <p>Styringen nederst på siden bytter tilstand (flere, ett, ingen, sluttsalg, tomt), antall (5 eller 20), toppen (stor, middels, lav), veien til pluggene (lenke eller flytende), spørsmålet om informasjonskapsler, og rolig bevegelse. Alt står i adressen.</p>
+  <p>Styringen nederst på siden bytter tilstand (flere, ett, ingen, sluttsalg, ingen åpne, tomt), antall (5 eller 20), toppen (stor, middels, lav), hodene i toppen (av, rad, klynge), toppbildet (med eller uten), «Laget med KI» (skjult eller vist), veien til pluggene (lenke eller flytende), spørsmålet om informasjonskapsler, og rolig bevegelse. Alt står i adressen.</p>
+
+  <h2>Andre omgang: Martes fire punkter</h2>
+  <ul class="sitat">
+    <li>«"Sendes" - bør det der evt stå "hentes" eller "sendes/hentes"? Bør gjøre det tydelig om det kan hentes, sendes, eller begge.»</li>
+    <li>«På dropp med bakgrunn på toppen - kanskje fjerne pluggene nede til høyre? Eller gjøre noe lurt med visningen av blomsterhodene?»</li>
+    <li>«Bør også gjøre det tydelig om droppet er åpent og hvor mange dager det er igjen på hoveddropp på toppen?»</li>
+    <li>«Jeg angrer litt på "bilde er laget med KI" opplegget...»</li>
+  </ul>
+  <div class="knapper">
+    <a href="dropp-ny.html?antall=20&amp;sted=klepp">Tre måter å levere på</a>
+    <a href="dropp-ny.html?hoder=av">Hodene av</a>
+    <a href="dropp-ny.html?hoder=rad">Hodene som rad</a>
+    <a href="dropp-ny.html?hoder=klynge">Hodene som klynge</a>
+    <a href="dropp-ny.html?bilde=uten">Uten toppbilde</a>
+    <a href="dropp-ny.html?tilstand=sluttsalg">Sluttsalg øverst</a>
+    <a href="dropp-ny.html?tilstand=kommer">Ingen åpne</a>
+    <a href="dropp-ny.html?ki=vis">KI-merket vist</a>
+  </div>
+
+  <h3>1. Sendes, hentes eller begge</h3>
+  <ul class="funn">
+    <li><b>Ordlyden:</b> «Sendes i posten», «Hentes i Klepp» og «Sendes eller hentes i Klepp». Stedet står bare ved henting, så det kan ikke leses som at pakken sendes til Klepp. Det tredje er kortest mulig. «Sendes i posten eller hentes i Klepp» var tydeligere, men ble tre linjer på mobilraden.</li>
+    <li><b>Merket og datoen er slått sammen</b> til én linje, så ordet bare står én gang: «Sendes i posten · april 2027», «Hentes i Klepp · juni 2027» og «Sendes eller hentes i Klepp · mai 2027». Ikonet viser det samme: konvolutt, nål, eller begge. Antall sorter har fått sin egen linje. Linjen er lik på kortet, raden og toppen.</li>
+    <li><b>Filteret:</b> «Sendes i posten» og «Kan hentes». Et dropp med begge treffer begge valgene. Med de 5 droppene står det 4 og 3, fordi to har begge. Velger man begge valgene, er det 5 av 5, og velger man «Sendes i posten», er det 4. Med «Kan hentes» og Oslo blir «Sendes i posten» grått (0). Alt er prøvd i nettleseren.</li>
+    <li><b>Dataene:</b> 2 av de 5 droppene har begge (Sommerblomster til snitt og Sommerskabiosa), og 5 av de 20. Feltet på droppet trenger tre verdier: bare sending, bare henting, eller begge. Se tabellen under.</li>
+  </ul>
+  <h3>Der «Sendes» står fast i butikken i dag</h3>
+  <p>Søkt i koden. Alle tekstene finnes på fire språk: <code>apps/storefront/src/i18n/meldinger/{nb,en,sv,da}/*.json</code> og <code>apps/backend/src/lib/tekster/{nb,en,sv,da}.ts</code>. På norsk er det om lag 45 tekster i butikken og 12 i Medusa som sier «sendes», «forsendelse» eller «pakke». Tallet er talt med søk og er omtrentlig.</p>
+  <ul class="funn">
+    <li><b>Droppkortet</b> (forsiden og /dropp): <code>modules/bk/forside/droppliste.tsx</code>, <code>dropp.kort.sendes</code>. Det samme kortet brukes i den innebygde widgeten (<code>modules/bk/innebygd/droppwidget.tsx</code>).</li>
+    <li><b>Droppsiden:</b>
+      <ul class="funn">
+        <li><code>modules/bk/dropp/droppside.tsx</code>: <code>dropp.side.sendes</code>, <code>sendesTittel</code>, <code>sammeForsendelse</code> («Alt i droppet i samme forsendelse») og <code>betalerTekst</code>.</li>
+        <li><code>modules/bk/dropp/merboks.tsx</code>: <code>dropp.merboks.sendes</code>.</li>
+        <li>Beskrivelsen for søkemotorene, <code>dropp.meta.beskrivelse</code> («Sendes {sendes}»).</li>
+        <li>Notisen om tillegg, <code>dropp.tillegg.notis</code>.</li>
+      </ul>
+    </li>
+    <li><b>Brettet og kassen:</b>
+      <ul class="funn">
+        <li><code>app/(butikk)/bonde/[handle]/dropp/[dropp]/kasse/page.tsx</code>: <code>kasse.ingress</code> og <code>ingressFrist</code> («Alt på brettet sendes samlet»), og <code>frakt.under</code>.</li>
+        <li><code>modules/bk/kasse/leveringsskjema.tsx</code>: <code>levering.under</code>, <code>ferdigTittel</code> («Sendes til») og <code>landHjelp</code>. Adressen er påkrevd i dag.</li>
+        <li><code>modules/bk/kasse/felles.tsx</code>: <code>vilkar.sendes</code>.</li>
+        <li><code>modules/bk/kasse/kortbetaling.tsx</code>: <code>betaling.naar</code>.</li>
+        <li>Tilleggstekstene i <code>kasse.tillegg.*</code>.</li>
+        <li>I Medusa: fraktmåten (<code>workflows/kasse/sikre-fraktmate.ts</code>) og <code>skjema.kasse.adresse</code>.</li>
+      </ul>
+    </li>
+    <li><b>Kvitteringen og kontoen:</b> <code>modules/bk/kasse/kvittering.tsx</code> (<code>kasse.kvittering.sendesTekst</code> og <code>sendesTil</code>), <code>app/(butikk)/bestilling/[id]/page.tsx</code>, og <code>app/(butikk)/(konto)/konto/bestillinger/page.tsx</code> (<code>ordre.konto.sendes</code>).</li>
+    <li><b>E-postene</b> (<code>apps/backend/src/lib/epost/ordre.ts</code>):
+      <ul class="funn">
+        <li><code>epost.kvittering.sendes</code>, <code>forhand</code> («{dropp} sendes {sendes}») og <code>fraktTillegg</code>.</li>
+        <li><code>epost.ordre.sendesTil</code>, tilleggstekstene, og e-posten om ny sendetid (<code>sendNySendetid</code>, <code>epost.ordre.sendetid.tekst</code>).</li>
+        <li>I tillegg følge-e-posten (<code>epost.folg.fakta.sendes</code>) og sluttsalget (<code>epost.sluttsalg.forhandKjoper</code>).</li>
+      </ul>
+    </li>
+    <li><b>Bondens side:</b> <code>modules/bk/bondeside/droppene.tsx</code> (<code>bonde.dropp.sendes</code> og <code>under</code>), og <code>modules/bk/bondeside/sporsmal.tsx</code> (<code>bonde.sporsmal.sendes.*</code>, «De sendes …»).</li>
+    <li><b>Andre steder:</b> plantebiblioteket (<code>modules/bk/bibliotek/hvem-selger.tsx</code>, <code>bibliotek.hvem.sendes</code>), forsiden (<code>forside.droppene.tekst</code>), «Alle dropp» i dag (<code>dropp.liste.slik.tre</code>, «Alt sendes samlet») og prissiden (<code>priser.json</code>).</li>
+    <li><b>Bondens admin:</b>
+      <ul class="funn">
+        <li><code>modules/bk/bonde/oppsett.tsx</code>, <code>oppsummering.tsx</code>, <code>droppendring.tsx</code>, <code>oversikt/ute-na.tsx</code> og <code>siden/rediger-les.tsx</code>.</li>
+        <li>Tekstene <code>admin.*.sendes</code> og <code>admin.oppsett.leveringHjelp</code> («for eksempel Sendes i Norge»), og <code>admin.dropp.sluttsalg.lukketTekst</code> («Du pakker og sender»).</li>
+        <li>Medusa-admin (<code>admin/routes/dropp/page.tsx</code>).</li>
+      </ul>
+    </li>
+    <li><b>Kjøpsvilkårene</b> har et eget avsnitt om levering (<code>juss.json</code>). Det må leses av den som kjenner vilkårene. Jeg har ikke vurdert det.</li>
+  </ul>
+
+  <h3>2. Blomsterhodene på toppen (<code>?hoder=av|rad|klynge</code>)</h3>
+  <ul class="funn">
+    <li><b>Anbefalt: rad</b>, og den er satt som standard. Hodene står i en hvit stripe som stikker ut under nedre kant, i stedet for oppå bildet. Høyst 8 hoder, og «+5» når droppet har flere. Bildet får være i fred, og man ser fortsatt hvilke blomster droppet har. Stripen skyver kortene 30 px ned: det første lille kortet står på 561 px i stedet for 531 på 1440 × 900.</li>
+    <li><b>Av:</b> bare bildet, og «13 sorter» står i teksten. Det roligste valget, og nær det hun foreslo først. Hodene synes først på kortene under.</li>
+    <li><b>Klynge:</b> som før, oppå bildet.</li>
+    <li><b>Uten toppbilde</b> er hodene det eneste bildet, så alle tre valgene viser klyngen til høyre på hvitt. Et tomt hvitt kort ville sett uferdig ut.</li>
+    <li><b>3 mot 13 sorter:</b> med 3 er stripen kort: tre hoder nede i hjørnet (bilde med «Hvite blomster til bryllup», 20 dropp). Med 13 er den full, med 8 hoder og «+5». Klyngen har én rad med 3 og to rader med 8. Av ser lik ut i begge tilfellene.</li>
+  </ul>
+
+  <h3>3. Status på droppet øverst</h3>
+  <ul class="funn">
+    <li>Statusen står øverst i toppen, i en egen pille som er større enn resten av teksten. Ordene er de samme som i lappene på kortene.
+      <ul class="funn">
+        <li><b>Åpent:</b> «● Åpent nå · 34 dager igjen | Bestill innen 31. januar» på hvitt.</li>
+        <li><b>Sluttsalg:</b> «● Sluttsalg, 2 dager igjen | Selges til 30. desember · bindende bestilling» på burgunder.</li>
+        <li><b>Ingen åpne:</b> «◐ Åpner om 12 dager | 9. januar · Planlegg brettet før det åpner». Knappen er da lett og sier «Se hele droppet».</li>
+      </ul>
+    </li>
+    <li>Lappen og den lille fakta-linjen midt i teksten er tatt bort, så fristen bare står ett sted.</li>
+    <li>Ny tilstand i styringen: «Ingen åpne, neste kommer» (<code>?tilstand=kommer</code>).</li>
+  </ul>
+
+  <h3>4. «Bildet er laget med KI» (<code>?ki=skjul|vis</code>, skjult som standard)</h3>
+  <p>Slik virker det i dag:</p>
+  <ul class="funn">
+    <li><b>Toppbildet på droppet:</b>
+      <ul class="funn">
+        <li>Feltet er <code>dropp.toppbilde_ki_generert</code> (ja eller nei).</li>
+        <li><b>Bonden blir ikke spurt.</b> Kommentaren i <code>workflows/dropp/skjema.ts</code> sier «Bonden blir ikke spurt (Marte 2026-12-19)», og toppbildet i bondens oppsett (<code>modules/bk/bonde/oppsett.tsx</code>) har bare valget «speilet».</li>
+        <li>Flagget settes bare når droppet lages med det i skjemaet. I dag gjør bare <code>scripts/legg-inn-testdropp.ts</code> det, for Scoop. Bytter bonden bildet, settes det tilbake til nei (<code>endre-dropp.ts</code>).</li>
+        <li>Det vises bare på droppsiden, som «Bildet er laget med KI» (<code>dropp.side.kiTopp</code>) nede til høyre på toppbildet (<code>droppside.tsx</code>, <code>.bildemerke.paa-topp</code> i <code>blaatrykk.css</code>). Dropplisten har ikke toppbildet i dag, så merket finnes ikke der.</li>
+      </ul>
+    </li>
+    <li><b>Bildene av sortene</b> er noe annet:
+      <ul class="funn">
+        <li>Der krysser bonden av «Bildet er laget med KI» når hun foreslår en sort (<code>admin.sortforslag.ki</code>, <code>modules/bk/bonde/sortforslag.tsx</code>).</li>
+        <li>Det vises som «Laget med KI» i merboksen på droppsiden (<code>dropp.merboks.lagetMedKi</code>) og i krediteringen i plantebiblioteket (<code>bibliotek/kreditering.tsx</code>). Medusa-admin viser det også.</li>
+        <li>Kommentaren i <code>kreditering.tsx</code> sier at «bilder laget med KI merkes synlig» er et krav fra eieren.</li>
+      </ul>
+    </li>
+    <li>I skissen gjelder bryteren både merket på Scoop og «Lånt bilde ◇» på de oppdiktede droppene, siden de ser like ut.</li>
+  </ul>
 
   <h2>Det Marte sa</h2>
   <ul class="sitat">
@@ -65,8 +175,8 @@
 
   <h2>Valgene der hun var usikker</h2>
   <ul class="funn">
-    <li><b>Toppen: middels.</b> Stor (som i runde 15) tar 52 % av skjermhøyden på 1440 × 900 og 61 % på 1366 × 768. Der står det første lille kortet 666 px ned, så bare 100 px av kortene synes. Lav mister omtalen og gjør bildet til en stripe. Middels beholder bildet og omtalen, og viser toppen av kortene på begge skjermene. Bør toppen bli lav av seg selv når vinduet er under 800 px høyt? Det er ikke laget.</li>
-    <li><b>Antall sorter:</b> «13 sorter» står som tekst på kortet, ved siden av når det sendes. «+5» er tatt bort. Tallet sier hvor mange sorter det er, uten at man må legge sammen hodene og pillen. Kortet viser høyst åtte hoder.</li>
+    <li><b>Toppen: middels.</b> Stor (som i runde 15) tar 52 % av skjermhøyden på 1440 × 900 og 59 % på 1366 × 768. Der står det første lille kortet 646 px ned (med hodene som rad), så bare 120 px av kortene synes. Lav mister omtalen og gjør bildet til en stripe. Middels beholder bildet og omtalen, og viser toppen av kortene på begge skjermene. Bør toppen bli lav av seg selv når vinduet er under 800 px høyt? Det er ikke laget.</li>
+    <li><b>Antall sorter:</b> «13 sorter» står som tekst på kortet, på en egen linje under leveringen. «+5» er tatt bort fra kortene. Tallet sier hvor mange sorter det er, uten at man må legge sammen hodene og pillen. Kortet viser høyst åtte hoder.</li>
     <li><b>Mer på hover:</b> omtalen (ingressen), navnene på sortene og fristen, over hodene. Det samme kommer fram når knappen i kortet har tastaturfokus. Alt man trenger for å velge, står alltid på kortet: lappen med hvor mye det haster, sending og sted, antall sorter, når det sendes og bonden. Uten hover (berøring) mister man bare omtalen og sortnavnene, og de står på droppsiden.</li>
     <li><b>Mobil (900 px og smalere, som ellers i butikken):</b> alle droppene er lave rader, også det første. Et bilde øverst tar om lag 500 px, og da synes bare ett dropp (slik det var i retning 1 på mobil). Det kompakte var det hun likte. Bildet står på droppsiden. Tre rader synes på 390 × 844.</li>
     <li><b>Veien til pluggene: lenken i linjen øverst.</b> Den står alltid på samme sted og dekker ingenting. Den flytende knappen virker, forsvinner når pluggdelen er i bildet og står over linjen med filtre. Men på mobil blir det tre lag nederst når spørsmålet om informasjonskapsler også vises (se <a class="lenke" href="dropp-ny-flytende-390.png">bildet</a>). Vil hun ha den flytende, bør den bare finnes på stor skjerm.</li>
@@ -76,19 +186,19 @@
   </ul>
 
   <h2>Tallene</h2>
-  <h3>Toppen og det første lille kortet (5 dropp, målt i nettleseren)</h3>
+  <h3>Toppen og det første lille kortet (5 dropp, målt i nettleseren etter andre omgang)</h3>
   <div class="bred"><table>
-    <thead><tr><th>Toppen</th><th>Skjerm</th><th>Vinduet</th><th>Høyde</th><th>Andel av skjermhøyden</th><th>Bunnen av vinduet</th><th>Første lille kort</th></tr></thead>
+    <thead><tr><th>Toppen</th><th>Skjerm</th><th>Vinduet</th><th>Høyde</th><th>Andel av skjermhøyden</th><th>Bunnen av vinduet</th><th>Første lille kort (hoder rad / av)</th></tr></thead>
     <tbody>
-      <tr><td>Stor</td><td>1440 × 900</td><td class="tall">131–603 px</td><td class="tall">472 px</td><td class="tall">52 %</td><td class="tall">67 %</td><td class="tall">672 px</td></tr>
-      <tr><td>Stor</td><td>1366 × 768</td><td class="tall">131–597 px</td><td class="tall">466 px</td><td class="tall">61 %</td><td class="tall">78 %</td><td class="tall">666 px</td></tr>
-      <tr><td><b>Middels</b></td><td>1440 × 900</td><td class="tall">131–509 px</td><td class="tall">378 px</td><td class="tall">42 %</td><td class="tall">57 %</td><td class="tall">578 px</td></tr>
-      <tr><td><b>Middels</b></td><td>1366 × 768</td><td class="tall">131–505 px</td><td class="tall">374 px</td><td class="tall">49 %</td><td class="tall">66 %</td><td class="tall">574 px</td></tr>
-      <tr><td>Lav</td><td>1440 × 900</td><td class="tall">131–364 px</td><td class="tall">233 px</td><td class="tall">26 %</td><td class="tall">40 %</td><td class="tall">433 px</td></tr>
-      <tr><td>Lav</td><td>1366 × 768</td><td class="tall">131–361 px</td><td class="tall">230 px</td><td class="tall">30 %</td><td class="tall">47 %</td><td class="tall">429 px</td></tr>
+      <tr><td>Stor</td><td>1440 × 900</td><td class="tall">131–599 px</td><td class="tall">468 px</td><td class="tall">52 %</td><td class="tall">67 %</td><td class="tall">659 / 629 px</td></tr>
+      <tr><td>Stor</td><td>1366 × 768</td><td class="tall">131–586 px</td><td class="tall">455 px</td><td class="tall">59 %</td><td class="tall">76 %</td><td class="tall">646 / 616 px</td></tr>
+      <tr><td><b>Middels</b></td><td>1440 × 900</td><td class="tall">131–501 px</td><td class="tall">370 px</td><td class="tall">41 %</td><td class="tall">56 %</td><td class="tall">561 / 531 px</td></tr>
+      <tr><td><b>Middels</b></td><td>1366 × 768</td><td class="tall">131–496 px</td><td class="tall">365 px</td><td class="tall">48 %</td><td class="tall">65 %</td><td class="tall">556 / 526 px</td></tr>
+      <tr><td>Lav</td><td>1440 × 900</td><td class="tall">131–331 px</td><td class="tall">200 px</td><td class="tall">22 %</td><td class="tall">37 %</td><td class="tall">391 / 361 px</td></tr>
+      <tr><td>Lav</td><td>1366 × 768</td><td class="tall">131–331 px</td><td class="tall">200 px</td><td class="tall">26 %</td><td class="tall">43 %</td><td class="tall">391 / 361 px</td></tr>
     </tbody>
   </table></div>
-  <p>På 1045 × 940 går filtrene over to linjer, og vinduet begynner på 165 px. Det første lille kortet står på 722 px (stor), 589 px (middels) og 448 px (lav). Med 20 dropp er navnet øverst lengre, så middels blir om lag 30 px høyere (første lille kort 609 px på 1440 × 900). På mobil (390 × 844) står den første raden 153 px ned med 5 dropp og 188 px ned med 20 (der står «Åpne nå» over). I dag står det første kortet 3698 px ned.</p>
+  <p>På 1045 × 940 går filtrene over to linjer, og vinduet begynner på 165 px. Det første lille kortet står på 714 px (stor), 575 px (middels) og 425 px (lav), med hodene som rad. Med 20 dropp er navnet øverst lengre, så middels blir om lag 30 px høyere (første lille kort 630 px på 1440 × 900). På mobil (390 × 844) står den første raden 153 px ned med 5 dropp og 188 px ned med 20 (der står «Åpne nå» over). I dag står det første kortet 3698 px ned.</p>
   <h3>Pluggdelen</h3>
   <ul class="funn">
     <li><b>Stor skjerm</b> (bredere enn 900 px og minst 680 px høy, samme grense som butikken): delen er 290svh høy, 2610 px på 1440 × 900, og står fast i <b>1710 px</b> mens pluggene blir til foto (1459 px på 1366 × 768). Når alle tre er ferdige, krymper den til én skjerm (900 px), rullingen flyttes så ingenting hopper, og den festes ikke mer i besøket.</li>
@@ -117,7 +227,7 @@
       <tr><td>Nettopp stengt</td><td>Status <code>pakkes</code></td><td>Nei. Listen viser bare planlagt, kommer og åpent (<code>SYNLIGE_DROPP</code>)</td><td>Ta med <code>pakkes</code> en tid etter at droppet stengte, for eksempel 14 dager. ◇</td></tr>
       <tr><td>Region og «nær meg»</td><td><code>bonde.postnummer</code>, <code>poststed</code>, <code>land</code> og punktene i kartmodulen</td><td>Nei</td><td>Ikke brukt i skissen. Trengs hvis sted skal bli fylke eller avstand i stedet for tekst.</td></tr>
       <tr class="gruppe"><td colspan="4">Krever nye felter</td></tr>
-      <tr><td>Sending per dropp: «Sendes i posten» eller «Bare henting»</td><td>Finnes ikke</td><td>Nei</td><td>Nytt felt på droppet (for eksempel <code>sending: ["post", "henting"]</code>) med migrering, i skjemaet bonden fyller ut, og i listen. ◇</td></tr>
+      <tr><td>Levering per dropp, med tre verdier: bare sending, bare henting, eller begge</td><td>Finnes ikke. <code>dropp.levering</code> er fritekst</td><td>Nei</td><td>Nytt felt på droppet med tre verdier, for eksempel <code>levering_type: "post" | "henting" | "begge"</code> (eller to av/på-felter, post og henting). Det trengs migrering, et valg i skjemaet bonden fyller ut, og feltet i listen. Ordet i hele butikken må følge feltet (se listen over steder). Med henting må kassen klare seg uten adresse og frakt. ◇</td></tr>
       <tr><td>Hentested, når det ikke er der bonden bor</td><td>Finnes ikke</td><td>Nei</td><td>Nytt felt på droppet, eller bruk <code>bonde.sted</code>. ◇</td></tr>
     </tbody>
   </table></div>
@@ -145,7 +255,27 @@
   </ul>
 
   <h2>Hva som er sett, målt og ikke sett</h2>
-  <h3>Sett som bilde av meg (Chromium uten vindu)</h3>
+  <h3>Andre omgang: sett som bilde av meg</h3>
+  <ul class="funn">
+    <li><b>1440:</b>
+      <ul class="funn">
+        <li>Hodene som rad, av, og klynge uten toppbilde. Raden med 3 sorter.</li>
+        <li>Statusen åpent, sluttsalg og ingen åpne.</li>
+        <li>Toppen lav, og KI-merket vist.</li>
+      </ul>
+    </li>
+    <li><b>1045:</b> sluttsalg.</li>
+    <li><b>390:</b> de tre måtene å levere på i hver sin rad, starten, og ingen åpne.</li>
+  </ul>
+  <h3>Andre omgang: bare målt eller prøvd i skript</h3>
+  <ul class="funn">
+    <li>Alle tilstander og alle tre valgene for hodene, med og uten toppbilde, og KI-merket av og på. Målt på 1440 × 900, 1366 × 768, 1045 × 940 og 390 × 844: ingen vannrett rulling, ingen manglende bilder og tom konsoll.</li>
+    <li>Filteret med dropp som har begge: tallene 4 og 3 for 5 dropp, begge valgt gir 5, og «Sendes i posten» alene gir 4. Tilbakeknappen virker, og det samme i arket på mobil.</li>
+    <li>Hover og tastaturfokus på kortene, på nytt.</li>
+    <li>Uten JavaScript: statusen og raden med hoder står, og KI-merket er skjult.</li>
+    <li>Bildene <code>-hoder-klynge-1440</code>, <code>-hoder-rad-uten-bilde-1440</code>, <code>-ett-*</code>, <code>-ingen-*</code>, <code>-20-*</code>, <code>-tomt-*</code>, <code>-flytende-*</code>, <code>-filtre-*</code>, <code>-hover</code> og <code>-fokus</code> er tatt på nytt, men ikke sett på etter denne omgangen.</li>
+  </ul>
+  <h3>Første omgang: sett som bilde av meg (Chromium uten vindu)</h3>
   <ul class="funn">
     <li>1440: starten med 5 og med 20 dropp, de tre toppene, hover, tastaturfokus, filtre med åpen liste, tomt resultat, sluttsalg, ett dropp, og pluggdelen i fem steg og med rolig bevegelse. Den flytende knappen med spørsmålet om informasjonskapsler.</li>
     <li>1366: toppen middels. 1045: 20 dropp.</li>
@@ -170,6 +300,22 @@
 
   <h2>Skjermbilder</h2>
   <div class="bilder">
+    <a href="dropp-ny-status-apent-1440.png"><img src="dropp-ny-status-apent-1440.png" alt="">Status: åpent</a>
+    <a href="dropp-ny-status-sluttsalg-1440.png"><img src="dropp-ny-status-sluttsalg-1440.png" alt="">Status: sluttsalg</a>
+    <a href="dropp-ny-status-kommer-1440.png"><img src="dropp-ny-status-kommer-1440.png" alt="">Status: ingen åpne</a>
+    <a href="dropp-ny-kommer-390.png"><img src="dropp-ny-kommer-390.png" alt="">Ingen åpne, 390</a>
+    <a href="dropp-ny-hoder-rad-1440.png"><img src="dropp-ny-hoder-rad-1440.png" alt="">Hodene: rad</a>
+    <a href="dropp-ny-hoder-av-1440.png"><img src="dropp-ny-hoder-av-1440.png" alt="">Hodene: av</a>
+    <a href="dropp-ny-hoder-klynge-1440.png"><img src="dropp-ny-hoder-klynge-1440.png" alt="">Hodene: klynge</a>
+    <a href="dropp-ny-hoder-rad-3-sorter-1440.png"><img src="dropp-ny-hoder-rad-3-sorter-1440.png" alt="">Rad med 3 sorter</a>
+    <a href="dropp-ny-hoder-rad-uten-bilde-1440.png"><img src="dropp-ny-hoder-rad-uten-bilde-1440.png" alt="">Uten toppbilde (rad)</a>
+    <a href="dropp-ny-hoder-av-uten-bilde-1440.png"><img src="dropp-ny-hoder-av-uten-bilde-1440.png" alt="">Uten toppbilde (av)</a>
+    <a href="dropp-ny-hoder-klynge-uten-bilde-1440.png"><img src="dropp-ny-hoder-klynge-uten-bilde-1440.png" alt="">Uten toppbilde (klynge)</a>
+    <a href="dropp-ny-ki-vis-1440.png"><img src="dropp-ny-ki-vis-1440.png" alt="">KI-merket vist</a>
+    <a href="dropp-ny-levering-390.png"><img src="dropp-ny-levering-390.png" alt="">Begge, bare sending, bare henting (390)</a>
+    <a href="dropp-ny-levering-1440.png"><img src="dropp-ny-levering-1440.png" alt="">Levering på kortene, 1440</a>
+    <a href="dropp-ny-filtre-begge-1440.png"><img src="dropp-ny-filtre-begge-1440.png" alt="">«Kan hentes» valgt</a>
+    <a href="dropp-ny-kommer-1440.png"><img src="dropp-ny-kommer-1440.png" alt="">Ingen åpne, hele siden</a>
     <a href="dropp-ny-flere-1440.png"><img src="dropp-ny-flere-1440.png" alt="">5 dropp, 1440</a>
     <a href="dropp-ny-flere-390.png"><img src="dropp-ny-flere-390.png" alt="">5 dropp, 390</a>
     <a href="dropp-ny-20-1440.png"><img src="dropp-ny-20-1440.png" alt="">20 dropp, 1440</a>

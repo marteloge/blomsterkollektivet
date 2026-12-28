@@ -28,6 +28,8 @@
     const liste = M.treff(alle, t)
     rot.dataset.topp = t.topp
     rot.dataset.hjelp = t.hjelp
+    rot.dataset.hoder = t.hoder
+    rot.dataset.ki = t.ki
     rot.classList.toggle("kapsel", t.kapsel)
     rot.classList.toggle("rolig", roligBevegelse())
     sett($("#linje"), M.linje(alle, liste, t))

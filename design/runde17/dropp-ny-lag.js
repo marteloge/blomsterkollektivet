@@ -1,4 +1,4 @@
-// Lager dropp-ny.html med standardtilstanden skrevet inn (5 dropp, toppen middels, lenken i linjen), så siden virker uten skript.
+// Lager dropp-ny.html med standardtilstanden skrevet inn (5 dropp, toppen middels, hodene som rad, KI-merket skjult, lenken i linjen), så siden virker uten skript.
 // Kjør fra roten av repoet: bun design/runde17/dropp-ny-lag.js
 // Markeringen kommer fra dropp-ny-mal.js, den samme som dropp-ny.js bruker i nettleseren.
 
@@ -84,7 +84,7 @@ const pluggene = `<section class="plugg" id="plugg" aria-labelledby="plugg-titte
 </section>`
 
 const side = `<!doctype html>
-<html lang="nb" data-topp="${t.topp}" data-hjelp="${t.hjelp}">
+<html lang="nb" data-topp="${t.topp}" data-hjelp="${t.hjelp}" data-hoder="${t.hoder}" data-ki="${t.ki}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -101,6 +101,8 @@ const side = `<!doctype html>
     rot.classList.add("js")
     if (["stor", "middels", "lav"].indexOf(sok.get("topp")) >= 0) rot.dataset.topp = sok.get("topp")
     if (sok.get("hjelp") === "flytende") rot.dataset.hjelp = "flytende"
+    if (["av", "rad", "klynge"].indexOf(sok.get("hoder")) >= 0) rot.dataset.hoder = sok.get("hoder")
+    if (sok.get("ki") === "vis") rot.dataset.ki = "vis"
     if (sok.get("kapsel") === "1") rot.classList.add("kapsel")
     if (sok.get("rolig") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches) rot.classList.add("rolig")
   })()

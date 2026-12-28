@@ -1,7 +1,7 @@
 // RUNDE 17: markeringen i «Alle dropp» (dropp-ny.html). Rene funksjoner fra tilstand til HTML.
 // Brukes av dropp-ny.js i nettleseren og av dropp-ny-lag.js, som skriver standardtilstanden inn i siden så den virker uten skript.
-// Tilstanden står i adressen: ?tilstand=flere|ett|ingen|sluttsalg|tomt &antall=5|20 &topp=stor|middels|lav &hjelp=lenke|flytende
-// &kapsel=1 &rolig=1, og filtrene &sending=post,henting &sted=stavanger &type=staude &farge=rosa,hvit.
+// Tilstanden står i adressen: ?tilstand=flere|ett|ingen|sluttsalg|kommer|tomt &antall=5|20 &topp=stor|middels|lav &hjelp=lenke|flytende
+// &hoder=av|rad|klynge &ki=skjul|vis &bilde=uten &kapsel=1 &rolig=1, og filtrene &sending=post,henting &sted=stavanger &type=staude &farge=rosa,hvit.
 
 (() => {
   const D = globalThis.DROPPDATA
@@ -13,9 +13,9 @@
   const flertall = (n, en, flere) => `${n} ${n === 1 ? en : flere}`
 
   // ============ ADRESSEN
-  const TILSTANDER = ["flere", "ett", "ingen", "sluttsalg", "tomt"]
+  const TILSTANDER = ["flere", "ett", "ingen", "sluttsalg", "kommer", "tomt"]
   const GRUPPER = ["sending", "sted", "type", "farge"]
-  const STANDARD = { tilstand: "flere", antall: 5, topp: "middels", hjelp: "lenke" }
+  const STANDARD = { tilstand: "flere", antall: 5, topp: "middels", hjelp: "lenke", hoder: "rad", ki: "skjul" }
 
   const lesAdresse = (sok) => {
     const p = new URLSearchParams(sok)
@@ -25,6 +25,9 @@
       antall: p.get("antall") === "20" ? 20 : 5,
       topp: verdi("topp", ["stor", "middels", "lav"], STANDARD.topp),
       hjelp: verdi("hjelp", ["lenke", "flytende"], STANDARD.hjelp),
+      hoder: verdi("hoder", ["av", "rad", "klynge"], STANDARD.hoder),
+      ki: verdi("ki", ["skjul", "vis"], STANDARD.ki),
+      bilde: p.get("bilde") === "uten" ? "uten" : "med",
       kapsel: p.get("kapsel") === "1",
       rolig: p.get("rolig") === "1",
     }
@@ -43,6 +46,9 @@
     if (t.antall !== STANDARD.antall) p.set("antall", String(t.antall))
     if (t.topp !== STANDARD.topp) p.set("topp", t.topp)
     if (t.hjelp !== STANDARD.hjelp) p.set("hjelp", t.hjelp)
+    if (t.hoder !== STANDARD.hoder) p.set("hoder", t.hoder)
+    if (t.ki !== STANDARD.ki) p.set("ki", t.ki)
+    if (t.bilde === "uten") p.set("bilde", "uten")
     if (t.kapsel) p.set("kapsel", "1")
     if (t.rolig) p.set("rolig", "1")
     for (const g of GRUPPER) if (t[g].length) p.set(g, t[g].join(","))
@@ -53,7 +59,8 @@
   // ============ FILTRENE
   // Hvilke verdier et dropp har i hver gruppe.
   const verdier = (d, g) => {
-    if (g === "sending") return [d.post ? "post" : "henting"]
+    // Et dropp som kan både sendes og hentes, har begge verdiene og treffer begge valgene.
+    if (g === "sending") return d.levering === "begge" ? ["post", "henting"] : [d.levering]
     if (g === "sted") return [...new Set(d.bonder.map((b) => slug(D.BONDER[b].sted)))]
     if (g === "type") return [d.type]
     return [...new Set(d.hoder.flatMap((h) => h.farger))]
@@ -132,11 +139,14 @@
   }
 
   // ============ DROPPENE
-  const sending = (d) => {
-    const sted = D.BONDER[d.bonder[0]].sted
-    if (d.post && d.henting) return `${IKON.post}<span>Sendes i posten · kan hentes i ${esc(sted)}</span>`
-    if (d.post) return `${IKON.post}<span>Sendes i posten</span>`
-    return `${IKON.henting}<span>Hentes i ${esc(sted)}</span>`
+  // Leveringen og måneden på én linje, så ordet står én gang: «Sendes i posten · april 2027», «Hentes i Klepp · mai 2027»
+  // og «Sendes eller hentes i Klepp · mai 2027». Stedet hører til hentingen. ekstra (◇) står inne i teksten, så den ikke henger alene.
+  const levering = (d, ekstra = "") => {
+    const sted = esc(D.BONDER[d.bonder[0]].sted)
+    const mnd = esc(d.sendes.toLowerCase())
+    if (d.levering === "begge") return `<span class="likoner">${IKON.post}${IKON.henting}</span><span><b>Sendes eller hentes i ${sted}</b> · ${mnd}${ekstra}</span>`
+    if (d.levering === "post") return `${IKON.post}<span><b>Sendes i posten</b> · ${mnd}${ekstra}</span>`
+    return `${IKON.henting}<span><b>Hentes i ${sted}</b> · ${mnd}${ekstra}</span>`
   }
 
   const portretter = (d, liten = false) => `<span class="dportretter">${d.bonder.map((k) => {
@@ -176,32 +186,50 @@
     const id = `k-${d.id}`
     return `<li class="kortpost${forst ? " forst" : ""}" style="--i: ${i}"><article class="dkort${d.status === "stengt" ? " stengt" : ""}">
   <div class="kortlinje"><h3 id="${id}">${esc(d.navn)}</h3><span class="${lappklasse(d)}">${esc(D.lapp(d))}${d.status === "stengt" ? ` ${OPP}` : ""}</span></div>
-  <p class="sending">${sending(d)} ${OPP}</p>
-  <p class="droppom"><b>${flertall(d.hoder.length, "sort", "sorter")}</b> · Sendes ${esc(d.sendes.toLowerCase())}${d.fase === "sluttsalg" ? "<span class=\"bindende\">Bindende bestilling</span>" : ""}</p>
+  <p class="sending">${levering(d, ` ${OPP}`)}</p>
+  <p class="droppom"><b>${flertall(d.hoder.length, "sort", "sorter")}</b>${d.fase === "sluttsalg" ? " · <span class=\"bindende\">Bindende bestilling</span>" : ""}</p>
   ${bondelinje(d)}
   <div class="klynge">${hodeklynge(d)}<div class="mer"><p class="ingress">${esc(d.ingress)}</p><p class="sortene"><b>Sortene:</b> ${esc(sortnavn(d))}</p><p class="frist">${esc(nar(d))}</p></div></div>
   <div class="droppfot"><a class="${knappeklasse(d)}" href="#" aria-describedby="${id}"><span class="ktekst">${esc(knappetekst(d))}</span></a></div>
 </article></li>`
   }
 
+  // Statusen øverst i vinduet: om droppet er åpent og hvor lenge, med de samme ordene som lappene på kortene.
+  // Åpent: «Åpent nå · 34 dager igjen | Bestill innen 31. januar». Sluttsalg: «Sluttsalg, 2 dager igjen | Selges til 30. desember.
+  // Bindende bestilling». Kommer: «Åpner om 12 dager | 9. januar».
+  const vstatus = (d) => {
+    if (d.fase === "sluttsalg") {
+      return `<p class="vstatus v-slutt"><span class="vhoved">${esc(D.lapp(d))}</span><span class="vmer">Selges til ${esc(d.stenger)} · bindende bestilling</span></p>`
+    }
+    if (d.status === "apent") {
+      return `<p class="vstatus v-apent"><span class="vhoved">Åpent nå · ${esc(D.lapp(d))}</span><span class="vmer">Bestill innen ${esc(D.dato(d.frist))}</span></p>`
+    }
+    return `<p class="vstatus v-kommer"><span class="vhoved">${esc(D.lapp(d))}</span>${d.apner ? `<span class="vmer">${esc(D.dato(d.apner))} · Planlegg brettet før det åpner</span>` : ""}</p>`
+  }
+
+  // Hodene i vinduet finnes i to former, og ?hoder=av|rad|klynge velger hvilken som vises (dropp-ny.css):
+  // klyngen oppå bildet, eller en lav rad på en hvit flate langs nedre kant. Uten toppbilde står alltid klyngen.
+  const hoderad = (d) => {
+    const vises = d.hoder.slice(0, 8)
+    const flere = d.hoder.length - vises.length
+    return `<ul class="hoderad" aria-hidden="true">${vises.map((h) => `<li><img src="${h.src}" alt="" loading="lazy"></li>`).join("")}${flere > 0 ? `<li class="flere">+${flere}</li>` : ""}</ul>`
+  }
+
   // Droppet som haster mest, stort med toppbildet. Bare på stor skjerm. På mobil står det som første rad.
   const vindu = (d, t) => {
     const id = `v-${d.id}`
-    const fakta = d.fase === "sluttsalg"
-      ? `<span class="${lappklasse(d)}">${esc(D.lapp(d))}</span> <span>Sendes <b>${esc(d.sendes.toLowerCase())}</b></span>`
-      : `<span class="${lappklasse(d)}">${esc(D.lapp(d))}</span> <span>Bestill innen <b>${esc(D.dato(d.frist))}</b></span> <span>Sendes <b>${esc(d.sendes.toLowerCase())}</b></span>`
     return `<article class="vindu${d.topp ? "" : " uten-bilde"}" aria-labelledby="${id}">
   ${d.topp ? `<img class="vindubilde" src="${d.topp}" alt="" width="1672" height="941">` : ""}
   <div class="vinduinn">
+    ${vstatus(d)}
     ${bondelinje(d)}
     <h2 id="${id}"${d.navn.length > 10 ? " class=\"langt\"" : ""}>${esc(d.navn)}</h2>
     <p class="ingress">${esc(d.ingress)}</p>
-    <p class="fakta">${fakta}</p>
-    <p class="sending">${sending(d)} ${OPP} <span class="antsort">· ${flertall(d.hoder.length, "sort", "sorter")}</span></p>
-    ${d.fase === "sluttsalg" ? `<p class="sluttekst">Fristen var ${esc(D.dato(d.frist))}. Det som er igjen, selges fram til ${esc(d.stenger)}. Bestillingen er bindende.</p>` : ""}
-    <a class="knapp stor kortlenke" href="#" aria-describedby="${id}">Gå til droppet</a>
+    <p class="sending">${levering(d, ` ${OPP} <span class="antsort">· ${flertall(d.hoder.length, "sort", "sorter")}</span>`)}</p>
+    <a class="${d.status === "apent" ? "knapp stor" : "knapp stor lett"} kortlenke" href="#" aria-describedby="${id}">${esc(knappetekst(d))}</a>
   </div>
   ${hodeklynge(d)}
+  ${d.topp ? hoderad(d) : ""}
   ${d.ki ? "<span class=\"ki\">Bildet er laget med KI</span>" : d.toppOpp ? `<span class="ki">Lånt bilde ${OPP}</span>` : ""}
 </article>`
   }
@@ -266,7 +294,7 @@
       ? "Ingen åpne nå"
       : valgt
         ? `${liste.length} av ${flertall(alle.length, "dropp", "dropp")}`
-        : `${flertall(alle.length, "dropp", "dropp")} · ${apne} ${apne === 1 ? "åpent" : "åpne"} nå`
+        : `${flertall(alle.length, "dropp", "dropp")} · ${apne ? `${apne} ${apne === 1 ? "åpent" : "åpne"}` : "ingen åpne"} nå`
     const fjern = valgt ? `<a class="fjern" href="${adresse({ ...t, sending: [], sted: [], type: [], farge: [] })}" data-nokkel="fjern">Fjern alle</a>` : ""
     return `<div class="tittel"><h1>Alle dropp</h1><p class="tall" id="tall" role="status">${tall}</p>${fjern}</div>
 ${filtre(alle, t)}
@@ -280,7 +308,9 @@ ${t.hjelp === "lenke" ? "<a class=\"pil hjelpelenke\" href=\"#plugg\">Hva er en 
     const neste = alle.length === 1
       ? "<div class=\"neste\"><p><b>Flere dropp kommer.</b> Få e-post når neste åpner.</p><form class=\"epost\" action=\"#\" onsubmit=\"return false\"><label class=\"skjult\" for=\"epost-neste\">E-postadresse</label><input id=\"epost-neste\" type=\"email\" placeholder=\"E-postadressen din\" autocomplete=\"email\"><button class=\"knapp\" type=\"submit\">Si fra til meg</button></form></div>"
       : ""
-    return `${vindu(liste[0], t)}\n${lister(liste)}\n${neste}`
+    // ?bilde=uten: det første droppet uten toppbilde, for å se hva hodene gjør da.
+    const forst = t.bilde === "uten" ? { ...liste[0], topp: null, ki: false, toppOpp: false } : liste[0]
+    return `${vindu(forst, t)}\n${lister(liste)}\n${neste}`
   }
 
   const mobillinje = (alle, liste, t) => {
@@ -299,9 +329,12 @@ ${t.hjelp === "lenke" ? "<a class=\"pil hjelpelenke\" href=\"#plugg\">Hva er en 
       if (nokkel === "tilstand") Object.assign(ny, { sending: [], sted: [], type: [], farge: [] })
       return `<a href="${adresse(ny)}" data-styr${t[nokkel] === v ? " aria-current=\"true\"" : ""}>${navn}</a>`
     }).join("")}</div>`
-    return `${rad("Tilstand", "tilstand", [["flere", "Flere åpne"], ["ett", "Ett åpent"], ["ingen", "Ingen dropp"], ["sluttsalg", "Sluttsalg og stengt"], ["tomt", "Tomt etter filtre"]])}
+    return `${rad("Tilstand", "tilstand", [["flere", "Flere åpne"], ["ett", "Ett åpent"], ["ingen", "Ingen dropp"], ["sluttsalg", "Sluttsalg og stengt"], ["kommer", "Ingen åpne, neste kommer"], ["tomt", "Tomt etter filtre"]])}
 ${rad("Antall", "antall", [[5, "5 dropp"], [20, "20 dropp"]])}
 ${rad("Toppen", "topp", [["stor", "Stor (runde 15)"], ["middels", "Middels"], ["lav", "Lav"]])}
+${rad("Hodene i toppen", "hoder", [["av", "Av"], ["rad", "Rad"], ["klynge", "Klynge (som før)"]])}
+${rad("Toppbildet", "bilde", [["med", "Med"], ["uten", "Uten"]])}
+${rad("«Laget med KI»", "ki", [["skjul", "Skjult"], ["vis", "Vist"]])}
 ${rad("Vei til pluggene", "hjelp", [["lenke", "Lenke i linjen"], ["flytende", "Flytende knapp"]])}
 ${rad("Informasjonskapsler", "kapsel", [[false, "Svart"], [true, "Spørsmålet vises"]])}
 ${rad("Bevegelse", "rolig", [[false, "Vanlig"], [true, "Rolig"]])}`

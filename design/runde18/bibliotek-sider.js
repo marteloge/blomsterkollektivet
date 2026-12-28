@@ -37,9 +37,15 @@
     const valgt = (t.valg.art || [])[0]
     const artlinje = (id) => `<p class="artlinje"><i lang="la">${ARTER[id].latinsk}</i> · ${artmerke(id, t)}</p>`
     return `${smuler()}
-<header class="bredde sl1"><div class="slnavn"><h1>Scabiosa</h1>${en ? `<p class="art">${ARTER[ider[0]].navn} · ${artmerke(ider[0], t)}</p>` : ""}</div><ul class="merker"><li>${sorter(alle.length)}</li>${en ? "" : `<li>${ider.length} arter</li>`}<li>Snittblomst</li></ul>${M.folg("Scabiosa")}${M.bryter(t)}</header>
-${en ? "" : `<div class="bredde">${faner(t, alle, ider)}${valgt ? artlinje(valgt) : ""}</div>`}
-<div class="bredde scene" id="scene"><div id="treff">${M.treffliste(alle, t)}</div><aside class="panel" id="panel" aria-labelledby="dnavn" hidden></aside></div>
+<header class="bredde sl1"><div class="slnavn"><h1>Scabiosa</h1>${en ? `<p class="art">${ARTER[ider[0]].navn} · ${artmerke(ider[0], t)}</p>` : ""}</div><ul class="merker"><li>${sorter(alle.length)}</li>${en ? "" : `<li>${ider.length} arter</li>`}<li>Snittblomst</li></ul>${M.folg("Scabiosa")}${M.menyknapp(t, { nokkel: "menyknapp-topp" })}${M.bryter(t)}</header>
+<div class="arbeid" id="arbeid">
+<aside class="filtermeny" id="meny" aria-labelledby="menytittel"><div class="menyinn" id="menyinn">${M.meny(alle, t)}</div></aside>
+<div class="arbeidinn">
+${en ? "" : `${faner(t, alle, ider)}${valgt ? artlinje(valgt) : ""}`}
+<div id="valgte">${M.valgte(t)}</div>
+<div class="scene" id="scene"><div id="treff">${M.treffliste(alle, t)}</div><aside class="panel" id="panel" aria-labelledby="dnavn" hidden></aside></div>
+</div>
+</div>
 ${droppliste()}
 ${omArtene(valgt ? [valgt] : ider)}`
   }

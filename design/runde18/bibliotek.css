@@ -177,7 +177,7 @@ button, input, select { font: inherit; color: inherit; }
 
 /* ================================================================================================
    1. FARGEKLYNGEN. Som «Hvem dyrker favoritten din?» på forsiden: frilagte hoder i full bredde, sortert etter farge.
-   Fargene og fire snarveier står fremme. Resten under «Flere filtre». Sorten kommer i et panel fra høyre.
+   Raden over blomstene er ?rad=full|farger|ingen. Alle filtrene står i menyen til venstre. Sorten kommer i et panel fra høyre.
    ================================================================================================ */
 .topp1 { display: flex; align-items: center; gap: 16px; padding-top: 6px; }
 .topp1 h1 { font-size: 30px; }
@@ -194,11 +194,54 @@ button, input, select { font: inherit; color: inherit; }
 .fargevalg.av { color: color-mix(in srgb, var(--blekk) 35%, var(--bunn)); cursor: not-allowed; }
 .fargevalg.av .prikk { opacity: .3; }
 .snarveier { display: flex; flex-wrap: wrap; gap: 7px; padding-left: 18px; border-left: 1px solid var(--linje); }
-.flere { position: relative; z-index: 15; }
-.flereinn { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 32px; margin-top: 2px; padding: 22px 26px 24px; border-radius: 24px; background: var(--kort); box-shadow: var(--skygge-hoy); }
-.flereinn .nye { margin: 0; padding: 0 0 0 30px; border-top: 0; border-left: 1px dashed color-mix(in srgb, var(--trykk) 40%, transparent); }
-.flereinn .grupper.nye { align-content: start; }
-.js .flere:not([hidden]) .flereinn { animation: inn .3s var(--ease); }
+.snarveier:not(:has(.snarvei)) { padding-left: 0; border-left: 0; }
+.menyknapp { gap: 8px; padding: 8px 15px 8px 11px; border-color: var(--blekk); background: var(--kort); }
+.menyknapp svg { width: 19px; height: 19px; }
+.menyknapp[aria-expanded="true"] { background: var(--blekk); color: var(--bunn); }
+.menyknapp[aria-expanded="true"] .merketall { background: var(--bunn); color: var(--blekk); }
+#toppknapp:empty { display: none; }
+
+/* ================= MENYEN TIL VENSTRE (fra 901 piksler). «Arbeidet» er et rutenett med menyen i første spalte.
+   Lukket: spalten er 0 bred, og menyen er borte. ?meny=ved (fra 1200 piksler): spalten blir 284 piksler, og blomstene
+   gir plass. Siden bruker da hele bredden, så blomstene ikke blir smalere enn nødvendig. ?meny=over, og alltid under
+   1200 piksler: spalten forblir 0, og menyen flyter oppå blomstene ute ved venstre kant av vinduet. Blomstene står stille.
+   Menyen står fast (sticky) mens man ruller, og ruller selv når den er høyere enn vinduet. */
+.filtermeny { display: none; }
+@media (min-width: 901px) {
+  .arbeid { display: grid; grid-template-columns: 0 minmax(0, 1fr); max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+  .arbeidinn { grid-column: 2; grid-row: 1; min-width: 0; }
+  .filtermeny { grid-column: 1; grid-row: 1; position: sticky; top: 12px; z-index: 30; align-self: start; display: flex; flex-direction: column; width: 284px; max-height: calc(100vh - 24px); margin-left: calc(-1 * (max(0px, (100vw - 1240px) / 2) + 24px)); border-radius: 24px; background: var(--kort); box-shadow: var(--skygge-hoy); visibility: hidden; opacity: 0; transform: translateX(-28px); transition: transform .4s var(--ease), opacity .25s ease, visibility 0s .4s; }
+  .menyapen .filtermeny { visibility: visible; opacity: 1; transform: none; transition: transform .4s var(--ease), opacity .25s ease, visibility 0s; }
+  .menyinn { display: flex; flex-direction: column; min-height: 0; }
+  .menytopp { display: flex; align-items: center; gap: 10px; padding: 16px 14px 6px 20px; }
+  .menytopp h2 { font-size: 26px; }
+  .menytopp h2:focus { outline: none; }
+  .menytopp h2:focus-visible { outline: 2px solid var(--blekk); outline-offset: 4px; }
+  .menytopp .antall { margin-right: auto; font-size: 13.5px; }
+  .menyrull { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 6px 20px 16px; scrollbar-width: thin; }
+  .menyrull .grupper { gap: 16px; }
+  .menyrull .gvalg { gap: 6px; }
+  .menyrull .valg { padding: 5px 11px; font-size: 13.5px; }
+  .menyrull .nye { margin-top: 18px; padding-top: 14px; }
+  .menyfot { padding: 10px 20px 14px; border-top: 1px solid var(--linje); font-size: 14px; }
+  .menyfot .fjernalle { margin: 0; }
+
+  /* Raden over blomstene: ingen (standard) har bare «Filtre» ved tittelen, farger har fargene og «Filtre». */
+  [data-rad="ingen"] .filterlinje { display: none; }
+  [data-rad="ingen"] #valgte .valgte { margin-top: 12px; }
+}
+@media (min-width: 1200px) {
+  [data-meny="ved"].menyapen :is(.arbeid, .topp1, .sl1, .smuler) { max-width: none; padding: 0 24px; }
+  [data-meny="ved"].menyapen .arbeid { grid-template-columns: 284px minmax(0, 1fr); column-gap: 28px; }
+  [data-meny="ved"].menyapen .filtermeny { margin-left: 0; }
+}
+/* Uten skript står menyen åpen ved siden av, så alle filtrene kan nås som lenker. Krysset trengs ikke da. */
+@media (min-width: 901px) {
+  html:not(.js) :is(.arbeid, .topp1, .sl1, .smuler) { max-width: none; padding: 0 24px; }
+  html:not(.js) .arbeid { grid-template-columns: 284px minmax(0, 1fr); column-gap: 28px; }
+  html:not(.js) .filtermeny { margin-left: 0; visibility: visible; opacity: 1; transform: none; }
+  html:not(.js) :is(.filtermeny .lukk, .menyknapp) { display: none; }
+}
 #valgte { margin-top: 6px; }
 
 .scene { position: relative; display: grid; margin-top: 6px; }
@@ -251,7 +294,9 @@ button, input, select { font: inherit; color: inherit; }
 .panel { position: sticky; top: 84px; z-index: 6; justify-self: end; align-self: start; width: 400px; max-height: calc(100vh - 100px); overflow: auto; padding: 16px 24px 22px; border-radius: 28px; background: var(--kort); box-shadow: var(--skygge-hoy); opacity: 0; transform: translateX(48px); transition: transform .5s var(--ease), opacity .3s ease; }
 .harvalg .panel { opacity: 1; transform: none; transition-delay: .06s; }
 .scene #treff { transform-origin: 0 0; transition: transform .6s var(--ease); }
-.harvalg #treff { transform: scale(.64); }
+/* Hvor mye blomstene krymper, regnes ut av skriptet (--k) ut fra bredden på scenen og panelet, så de aldri havner
+   under panelet, heller ikke når menyen står ved siden av. */
+.harvalg #treff { transform: scale(var(--k, .64)); }
 .dtopp { display: flex; align-items: center; gap: 6px; }
 .teller { margin-right: auto; font-size: 13.5px; font-weight: 700; color: var(--dus); font-variant-numeric: tabular-nums; }
 .dbilde { position: relative; display: grid; place-items: center; height: 200px; margin: 4px 0 6px; }
@@ -370,7 +415,7 @@ button, input, select { font: inherit; color: inherit; }
 /* ================= MELLOMSTORE SKJERMER */
 @media (min-width: 901px) and (max-width: 1160px) {
   .panel { width: 340px; padding: 14px 20px 20px; }
-  .harvalg #treff { transform: scale(.6); }
+  .harvalg #treff { transform: scale(var(--k, .6)); }
   .dbilde { height: 180px; }
   .dbilde .dstilk { max-height: 180px; }
   .snarveier .valg { padding: 6px 11px; font-size: 13.5px; }
@@ -380,7 +425,7 @@ button, input, select { font: inherit; color: inherit; }
   .topp1 .antall { display: none; }
 }
 @media (min-width: 901px) and (max-width: 1060px) {
-  .snarveier .valg:nth-child(n+3):not(.flereknapp) { display: none; }
+  .snarveier .valg:nth-child(n+3):not(.menyknapp) { display: none; }
 }
 
 /* ================= MOBIL */
@@ -411,7 +456,8 @@ button, input, select { font: inherit; color: inherit; }
   #filtre { gap: 8px; }
   .sl1 .visbryter { order: 4; }
   .snarveier { display: none; }
-  .flere { display: none !important; }
+  .menyknapp, #toppknapp { display: none; }
+  .arbeid { padding: 0 20px; }
   .fargerad { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; gap: 0; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
   .fargerad::-webkit-scrollbar { display: none; }
   .fargevalg { flex: none; min-width: 50px; font-size: 11.5px; }
@@ -428,7 +474,7 @@ button, input, select { font: inherit; color: inherit; }
   .flislenke:hover { transform: none; }
 
   /* LINJEN NEDERST og arket med filtrene. Høyden på linjen og safe-area står i --linjeh. */
-  .js[data-side="oversikt"] body { padding-bottom: calc(var(--linjeh) + env(safe-area-inset-bottom)); }
+  .js:not([data-side="sort"]) body { padding-bottom: calc(var(--linjeh) + env(safe-area-inset-bottom)); }
   .js .filterark { --apen: min(86svh, 720px); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; flex-direction: column; height: calc(var(--apen) + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: var(--kort); box-shadow: 0 -8px 26px -12px rgb(60 20 30 / .32); transform: translateY(calc(100% - var(--linjeh) - env(safe-area-inset-bottom))); transition: transform .42s var(--ease); }
   .js .filterark.apen { transform: none; box-shadow: 0 -20px 50px -20px rgb(0 0 0 / .3); }
   .js .filterark.drar { transition: none; }
@@ -444,7 +490,7 @@ button, input, select { font: inherit; color: inherit; }
   .js .arkbak:not([hidden]) { position: fixed; inset: 0; z-index: 45; display: block; background: rgb(40 8 18 / .38); opacity: 0; transition: opacity .3s; }
   .arkapent .arkbak { opacity: 1; }
   .kapsel { bottom: calc(12px + env(safe-area-inset-bottom)); }
-  [data-side="oversikt"] .kapsel { bottom: calc(var(--linjeh) + 10px + env(safe-area-inset-bottom)); }
+  :not([data-side="sort"]) .kapsel { bottom: calc(var(--linjeh) + 10px + env(safe-area-inset-bottom)); }
   .treff b { display: none; }
   .treff:has(.utenbilde) b { display: none; }
   .kan { width: 11px; height: 11px; border-width: 2px; }
@@ -474,7 +520,8 @@ button, input, select { font: inherit; color: inherit; }
 
 /* ================= MINDRE BEVEGELSE: ingenting glir eller spretter. Panelet, arkene og treffene toner bare. */
 .rolig *, .rolig *::before, .rolig *::after { animation: none !important; }
-.rolig :is(.panel, #treff, .treff img, .treff::before, .flislenke, .fstilk, .fhode, .fom, .fmer, .fargevalg .prikk, .filterark) { transition: opacity .2s ease !important; }
+.rolig :is(.panel, #treff, .treff img, .treff::before, .flislenke, .fstilk, .fhode, .fom, .fmer, .fargevalg .prikk, .filterark, .filtermeny) { transition: opacity .2s ease, visibility 0s !important; }
+.rolig .filtermeny { transform: none; }
 .rolig .panel, .rolig .harvalg .panel, .rolig .fhode, .rolig .fmer { transform: none; }
 .rolig .flislenke:is(:hover, :focus-visible), .rolig .flislenke:is(:hover, :focus-visible) .fstilk { transform: none; }
 @media (max-width: 900px) {

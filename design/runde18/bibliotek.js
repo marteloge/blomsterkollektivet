@@ -25,7 +25,11 @@
   }
   let alle = D.sorter(t.antall, t.enart)
   let utkast = null
-  let flereApen = false
+  // MENYEN TIL VENSTRE (stor skjerm). Åpen eller lukket står på <html> (.menyapen), satt allerede i <head>, så siden
+  // ikke blinker. Valget huskes i nettleseren, ikke i adressen: det er hvordan man liker å se siden, ikke hva man leter
+  // etter, og en delt lenke skal ikke åpne menyen hos den som får den.
+  const MENY = "bib18-meny"
+  let menyOpner = null
   let fokusForArk = null
 
   const sett = (el, html) => {
@@ -42,25 +46,24 @@
     rot.dataset.visning = M.visning(t)
     if (side === "oversikt") {
       sett($("#filtre"), M.filtre(alle, t))
-      sett($("#flereinn"), M.flere(alle, t))
+      sett($("#menyinn"), M.meny(alle, t))
+      sett($("#toppknapp"), M.toppknapp(t))
       sett($("#valgte"), M.valgte(t))
       const bryter = $(".topp1 .visbryter")
       if (bryter) bryter.outerHTML = M.bryter(t)
       if (sett($("#treff"), M.treffliste(alle, t)) && ny) animerInn()
-      sett($("#linjetekst"), M.linjetekst(alle, t))
     } else if (side === "slekt") {
       if (sett($("#innhold"), S.slekt(t, alle)) && ny) animerInn()
     } else if (side === "sort") {
       const s = finnSort(t.sort) || alle[0]
       if (sett($("#side"), S.sort(s, t, alle))) document.title = document.title.replace(/^[^·]+/, `${s.fullt} `)
     }
+    sett($("#linjetekst"), M.linjetekst(alle, t))
     const antall = $("#antall")
     if (antall) antall.textContent = M.antallTekst(M.treff(alle, t).length, alle.length)
-    const knapp = $("[data-flere]")
-    if (knapp) {
-      knapp.setAttribute("aria-expanded", String(flereApen))
-      $("#flere").hidden = !flereApen
-    }
+    rot.dataset.meny = t.meny
+    rot.dataset.rad = t.rad
+    menyknapper()
     if (utkast) sett($("#arkinnhold"), M.arkInnhold(alle, utkast))
     // Fokus står der det sto. Var det et valg som ble fjernet, går det til neste valgte, og ellers til overskriften.
     if (fokus && document.activeElement === document.body) {
@@ -114,6 +117,35 @@
   // ark fra bunnen over linjen med filtrene. Likt i begge visningene.
   const harPanel = () => Boolean($("#panel"))
 
+  // ============ MENYEN. Under 1200 piksler flyter den alltid over innholdet, for ved siden av blir det for trangt.
+  // Når den flyter over, lukkes den når man velger en sort, så menyen og panelet aldri dekker hver sin halvdel.
+  const menyApen = () => rot.classList.contains("menyapen")
+  const overModus = () => t.meny === "over" || innerWidth < 1200
+  // Blomstene krymper akkurat så mye at de får plass ved siden av panelet.
+  const maalScene = () => {
+    const scene = $("#scene")
+    const panel = $("#panel")
+    if (!scene || !panel || smal.matches) return
+    const b = scene.clientWidth
+    scene.style.setProperty("--k", String(Math.max(0.35, Math.min(0.7, (b - panel.offsetWidth - 24) / b))))
+  }
+  const menyknapper = () => {
+    for (const b of document.querySelectorAll("[data-menyknapp]")) b.setAttribute("aria-expanded", String(menyApen()))
+  }
+  const settMeny = (apen, { fokus = true, husk = true } = {}) => {
+    if (!$("#meny")) return
+    rot.classList.toggle("menyapen", apen)
+    if (husk) localStorage.setItem(MENY, apen ? "apen" : "lukket")
+    menyknapper()
+    maalScene()
+    if (!fokus) return
+    if (apen) {
+      $("#menytittel")?.focus({ preventScroll: true })
+    } else {
+      ;((menyOpner && document.querySelector(`[data-nokkel="${CSS.escape(menyOpner)}"]`)) || document.querySelector("[data-menyknapp]"))?.focus({ preventScroll: true })
+    }
+  }
+
   const synkValg = (forrige, start = false) => {
     if (!harPanel()) return
     if (t.sort) apnePanel(finnSort(t.sort), forrige, start)
@@ -132,8 +164,10 @@
     const liste = synlige()
     const i = liste.findIndex((x) => x.handle === s.handle)
     const varApen = scene.classList.contains("harvalg")
+    if (!smal.matches && overModus() && menyApen()) settMeny(false, { fokus: false, husk: false })
     panel.innerHTML = M.detalj(s, t, `<span class="teller">${i >= 0 ? `${i + 1} av ${liste.length}` : ""}</span>`)
     panel.hidden = false
+    maalScene()
     if (varApen && forrige?.sort !== s.handle && !rolig) {
       panel.classList.remove("bytter")
       void panel.offsetWidth
@@ -175,6 +209,7 @@
   }
 
   addEventListener("resize", () => {
+    maalScene()
     if (harPanel() && t.sort) {
       $(".bakteppe").hidden = !smal.matches
       rot.classList.toggle("valgapent", smal.matches)
@@ -259,7 +294,9 @@
   // ============ KLIKK
   document.addEventListener("click", (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-    const el = e.target.closest("[data-sort], [data-utkast], [data-arkvis], [data-arkfjern], [data-lukkark], [data-arklinje], [data-flere], [data-lukkvalg], [data-bla], [data-folg], [data-kapsel], [data-kapselsvar], [data-kapseligjen], a[href]")
+    const el = e.target.closest("[data-sort], [data-utkast], [data-arkvis], [data-arkfjern], [data-lukkark], [data-arklinje], [data-menyknapp], [data-lukkmeny], [data-lukkvalg], [data-bla], [data-folg], [data-kapsel], [data-kapselsvar], [data-kapseligjen], a[href]")
+    // Flyter menyen over innholdet, lukker et trykk utenfor den. Trykket gjør det det ellers skulle.
+    if (menyApen() && overModus() && !smal.matches && !e.target.closest("#meny, [data-menyknapp], .styring")) settMeny(false, { fokus: false, husk: false })
     if (!el) return
     const d = el.dataset
     if (d.sort !== undefined && harPanel() && el.closest("#treff")) {
@@ -289,10 +326,11 @@
       $("[data-arkvis]")?.focus()
     } else if (d.lukkark !== undefined) {
       lukkArk()
-    } else if (d.flere !== undefined) {
-      flereApen = !flereApen
-      el.setAttribute("aria-expanded", String(flereApen))
-      $("#flere").hidden = !flereApen
+    } else if (d.menyknapp !== undefined) {
+      menyOpner = d.nokkel
+      settMeny(!menyApen())
+    } else if (d.lukkmeny !== undefined) {
+      settMeny(false)
     } else if (d.lukkvalg !== undefined) {
       ga(M.adresse({ ...t, sort: null }))
     } else if (d.bla !== undefined) {
@@ -335,12 +373,8 @@
         $("[data-kapsel]").setAttribute("aria-expanded", "false")
         $("[data-kapsel]").focus()
       } else if (arkApen()) lukkArk()
-      else if (flereApen && document.activeElement?.closest("#flere, [data-flere]")) {
-        flereApen = false
-        $("#flere").hidden = true
-        $("[data-flere]").setAttribute("aria-expanded", "false")
-        $("[data-flere]").focus()
-      } else if (t.sort && side !== "sort") ga(M.adresse({ ...t, sort: null }))
+      else if (menyApen() && !smal.matches && (document.activeElement?.closest("#meny") || !t.sort)) settMeny(false)
+      else if (t.sort && side !== "sort") ga(M.adresse({ ...t, sort: null }))
       return
     }
     if (document.activeElement?.closest("#panel") && !e.target.matches("input, select, textarea") && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
@@ -397,6 +431,14 @@
     for (const a of document.querySelectorAll("[data-filtre]")) {
       a.href = M.adresse({ ...t, filtre: a.dataset.filtre })
       a.toggleAttribute("aria-current", t.filtre === a.dataset.filtre)
+    }
+    for (const a of document.querySelectorAll(".styring [data-meny]")) {
+      a.href = M.adresse({ ...t, meny: a.dataset.meny })
+      a.toggleAttribute("aria-current", t.meny === a.dataset.meny)
+    }
+    for (const a of document.querySelectorAll(".styring [data-rad]")) {
+      a.href = M.adresse({ ...t, rad: a.dataset.rad })
+      a.toggleAttribute("aria-current", t.rad === a.dataset.rad)
     }
     for (const a of document.querySelectorAll("[data-enart]")) {
       const en = a.dataset.enart === "1"
