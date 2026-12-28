@@ -1264,6 +1264,13 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
   - Telefon: logo og «Meny» målt i WebKit på 320 og 360 px, forsiden på 320–390 px.
 - **Sjekker:** tsc 0 i begge apper, eslint 0 på endrede filer, enhetstester 19 filer og 230 av 230.
 - **Ikke sett:** sikre soner på en ekte iPhone (kan ikke prøves i Playwright), «Sammen med …» på et kort (ingen lokale dropp har flere bønder), «Fortsett» på et kort med lagret brett, og velgeren med finger.
+- **Lagt ut på `bk-1` ca. kl. 23.50** fra `main` ved `38de892`. De forrige bildene ligger som `bk-medusa:for-kort` og `bk-butikk:for-kort`. Ingen migrering. Skriptet `oversettbar-farge` er kjørt på tjeneren: `plantesort` har nå `["omtale", "farge"]`, og oversettelsene er på.
+- **To økter la ut samtidig.** En annen økt la ut `main` rett før og rett etter (Apple Pay og Google Pay, nye blomsterhoder). Begge gangene var endringene her med. Første runde med WebKit traff omstarten deres og fikk 500 på tolv sider, andre runde var ren. Det finnes ingen lås mot at to økter legger ut samtidig, og en økt med et eldre tre ville ha lagt ut uten disse endringene.
+- **Sett på domenet etterpå:**
+  - De nye kortene på `/`, `/dropp` og `/bonde/testgarden` med prøvedroppet den andre økten la inn, på 1440 og 390 px. På bondens side står ikke «Testgården» på kortet.
+  - `<meta name="viewport">` har `viewport-fit=cover`. Logo og «Meny» står på én linje på 320 og 360 px, og overskriften og knappen på forsiden er innenfor skjermen på 320 px (målt i WebKit).
+  - WebKit på 1440, 390 og 320 px og fire språk, 120 lastinger: ingen funn.
+  - Ikke sett på domenet: feltet for farge i Medusa-admin og velgeren for utsnitt (krever innlogging som administrator og bonde).
 
 ### 2026-12-28, midnatt: nye blomsterhoder for Scoop
 
