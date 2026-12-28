@@ -1102,3 +1102,35 @@ Alt er gjort i prototypene av agentene som laget dem. Ingenting i `apps/` er end
 - **Funnet under planleggingen:** bonden kan ikke sette utsnitt (`toppbilde_fokus`) på toppbildet selv. Feltet settes bare av frøskriptet. Kortene viser derfor bildene hennes fra midten. Presentasjonen sa noe annet og er rettet.
 - **Forsiden og bondens side** bruker de gamle droppkortene og er ikke endret i denne omgangen. Kortene der ser derfor annerledes ut enn på «Alle dropp».
 - **Mobilgjennomgang** gjøres som eget steg før hun ser det: smale skjermer, berøring, og WebKit (motoren Safari bruker).
+
+### 2026-12-28, kveld: «Alle dropp» og plantebiblioteket er bygget, gjennomgått og rettet
+
+Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre gjennomgikk (kode, sikkerhet, mobil), og de som bygde, rettet funnene.
+
+- **Bygget i Medusa:** `dropp.toppbilde_farge` (regnes ut med `sharp` når toppbildet settes, samme farge som `design/runde17/kortfarger.py` på alle ti prøvebildene), `GET /store/dropp` med `toppbilde`, `punkter` og `filter`, `planteart.kulde` og vaseliv, `plantebilde.frilagt`, og `GET /store/plantebibliotek/oversikt` med `selges_i` og `dyrkes_av`. To migreringer, begge rene tillegg. Skjemaet for en art i Medusa-admin har fått «Tåler kulde» og vaseliv. Engangsskriptene `fyll-kortfarger.ts` og `fyll-frilagt.ts` må kjøres én gang etter utlegging.
+- **Bygget i butikken:** `/dropp` (filterlinje, hoveddropp, kort, «Kommer» som rader, kart, filtre i adressen), `/blomst` og `/blomst/[slekt]` (Foto og Hoder, meny, panel og ark, glidende overganger), og `/blomst/[slekt]/[sort]` med galleri og kreditering per bilde. Tekster på fire språk.
+- **Avvik fra prototypen, med grunn:**
+  - E-postfeltet i tilstandene uten åpne dropp er en knapp til nyhetsbrevet. Butikken har ikke noe «si fra når neste åpner».
+  - Valget mellom Foto og Hoder og om menyen er åpen huskes i informasjonskapsler (`bib-visning`, `bib-meny`, bare under `/blomst`), ikke i nettleserens lager, så tjeneren tegner det samme som nettleseren. De er lagt inn i personvernerklæringen.
+  - Sortssiden har ikke hodet i en sirkel ved ett bilde: i butikken er hodet selv et bilde, så stilker og hode blir et galleri med to.
+  - Håndtaket på sortsarket på mobil er fjernet, fordi arket ikke kan dras ned.
+  - Slektssiden viser alle artene under blomstene, også når en art er valgt.
+- **Funnet og rettet etter gjennomgangene:**
+  - **Stilen til biblioteket lekket inn på forsiden** («Hvem dyrker» bruker også klassen `.bibliotek`). Oversikten har fått egen rotklasse, `.bibside`.
+  - **Tilbakeknappen** ga en side som ikke stemte med adressen etter «Se hele sorten». Utvalget leses nå fra adressen.
+  - **På mobil lå språkvalget i bunnen skjult under filterlinjen** på `/dropp` og `/blomst`. Plassen til linjen ligger nå etter bunnen.
+  - **Tjeneren kunne lures til å hente en annen sti på fillageret** når den sjekket om et bilde er frilagt. Hentingen er nå felles med kortfargen (`lib/bilder.ts`), med tolket adresse, tidsgrense, størrelsesgrense og pikselgrense. Opplasting avviser nå bilder over 50 millioner piksler.
+  - **Sortsoppslaget sendte ut mer enn butikken bruker** (blant annet bondens første forslag og `kilde` på bildene). Rutene sender nå navngitte felter.
+  - **Kortfargen ble regnet ut mens droppets lager var låst**, så kassen kunne vente i opptil fem sekunder. Den regnes nå ut før låsen tas.
+  - **Svensk og dansk:** «dropp» var brukt der det skal stå «drop», og flertall («1 valda»).
+  - **Mobil ellers:** tekst som stakk ut på 320 px, trykkflater under 44 px, siden bak som rullet når et ark var åpent, flisen som så valgt ut etter at arket ble lukket (bare WebKit), tilbakeknappen som åpnet arket igjen, og sortsnavn som bare kom fram ved peker.
+  - **En sirkelimport** kom inn med rettingene (`bilder.ts` hentet fra `oauth.ts`) og stoppet seks testfiler. `butikkadresse` er flyttet til `lib/butikk.ts`.
+- **Sjekker etter siste endring:** typesjekk grønn i begge apper, lint uten feil på de endrede filene i butikken og uten feil i Medusa (11 advarsler i gamle skript), enhetstestene 12 av 12 filer og 156 av 156 tester. Butikkens lint har 12 feil i fire filer som ikke er rørt.
+- **Sett av hovedagenten:** `/dropp`, `/blomst`, en slektsside og en sortsside i Chromium på 1440 og 390. Filter, panel og tilbakeknappen på `/blomst`. Forsiden har samme stil før og etter et besøk på `/blomst`. I WebKit med iPhone-oppsett (390 og 320) og på 1440: åtte sider på fire språk, 96 lastinger, uten vannrett rulling, uten ødelagte bilder, uten tekstnøkler på skjermen, uten feil i konsollen, og med språkvalget fritt for linjen nederst.
+- **Ikke sett av noen:** en ekte iPhone eller iPad (WebKit i emulering er nærmeste), draing og sveip med finger i Safari, skjermleser, kartet og stedsfilteret med ekte data (alle lokale dropp har samme sted), filtrene for kulde og vaseliv med ekte verdier, foto med bakgrunn i en flis (alle bildene lokalt er frilagte), 20 dropp, oversatte artsnavn, og produksjonsbygg.
+- **Funn som ikke er rettet og må avgjøres av Marte:**
+  - **Oversettelser i Medusa er slått av lokalt** for slekt, art, serie og sort (`translation_settings`, satt 2026-12-22). Da vises artsnavn og farger på norsk også på svensk, dansk og engelsk. Om det samme gjelder i produksjon, er ikke sjekket.
+  - **Alle 26 bildene av skabiosa har rettighet «uavklart».** Butikken viser dem i dag og gjør det fortsatt.
+  - **`viewport-fit=cover` mangler** i hele butikken, så hensynet til hjemlinjen nederst på iPhone (`env(safe-area-inset-bottom)`) gjør ingenting. Det må ses på en ekte telefon før det endres.
+  - **Meny-knappen i toppen stikker ut på 320 px** på alle sider. Den hører til den felles toppen fra før.
+  - **Mellomlager:** oversikten i biblioteket mellomlagres i 60 sekunder per språk, så «kan bestilles nå» kan ligge opptil et minutt etter.
