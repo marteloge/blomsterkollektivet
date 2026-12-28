@@ -24,8 +24,12 @@
      «Hvorfor meldte du deg av?» vises bare når hun er meldt av, og forsvinner når hun angrer.
      Variantene (?type=): bonde (standard), frist, oppdatering (ikke bygget, se docs/ideer.md), plante og nyhetsbrev.
      Marte 2026-12-28: ingen «Bare én sort» for en plante. Enten følger hun skabiosa, eller ikke. Bare de vanlige valgene.
+     Marte 2026-12-28: «Meld av alt» skal vise hva hun faktisk melder seg av. Boksen lister derfor det hun følger, og
+     lenken til siden der hun endrer hver for seg, står i boksen. Følger hun ikke noe annet, står det «Du følger ikke
+     noe annet hos oss.» Kortet «Samlet én gang i uka» sier hva hun gir opp.
      Ekte: Blomster i Byen, Marte, Stavanger, bildet av Marte, og tekstene fra siden som er bygget.
-     Funnet på: kunden og adressen hennes, og tekstene som er nye i dette forslaget. -->
+     Funnet på: kunden og adressen hennes, at hun også følger Blom i Vase, kosmos og nyhetsbrevet, og tekstene som er
+     nye i dette forslaget. -->
 <span class="skisse">Skisse, forslag 28. desember. Navn og tall er funnet på.<span class="varianter">Fra e-posten om: <a href="?type=bonde">bonden</a> · <a href="?type=frist">fristen</a> · <a href="?type=oppdatering">det bonden skriver selv</a> · <a href="?type=plante">planten</a> · <a href="?type=nyhetsbrev">nyhetsbrevet</a></span><span class="varianter"><a href="varsler-av.html">Skissen fra 20. desember</a></span></span>
 
 <header class="hode">
@@ -52,11 +56,17 @@
     <ul class="hellervalg" id="hellervalg" aria-labelledby="status"></ul>
   </section>
 
-  <!-- MELD AV ALT: alle bønder, planter og nyhetsbrevet. Som i dag. -->
+  <!-- MELD AV ALT: boksen viser hva «alt» er for henne, så hun ser hva hun melder seg av før hun trykker. -->
   <section class="altav" aria-labelledby="alttittel">
     <div>
       <h2 id="alttittel">Meld av alt fra Blomsterkollektivet</h2>
-      <p>Alle bønder, planter og nyhetsbrevet. Kvitteringer for bestillinger får du uansett.</p>
+      <p>Da stopper alt dette. Kvitteringer for bestillinger får du uansett.</p>
+      <dl class="altliste">
+        <div><dt>Bønder</dt><dd>Blomster i Byen, Blom i Vase</dd></div>
+        <div><dt>Planter</dt><dd>Skabiosa, kosmos</dd></div>
+        <div><dt>Nyhetsbrev</dt><dd>Nyhetsbrevet fra Blomsterkollektivet</dd></div>
+      </dl>
+      <p class="altlenke"><a class="lenke" href="konto-varsler.html?fra=epost">Endre hver for seg</a></p>
     </div>
     <button type="button" class="knapp kontur" id="altknapp">Meld av alt</button>
   </section>
@@ -81,8 +91,6 @@
     </form>
     <p class="takk" id="takk" tabindex="-1" hidden></p>
   </section>
-
-  <p class="noyaktig"><a class="lenke" href="konto-varsler.html?fra=epost">Velg nøyaktig hva du får</a></p>
 </main>
 
 <div class="beskjed" role="status" aria-live="polite">
@@ -108,7 +116,7 @@
 
   // VARIANTENE. Hver har spørsmålet, bildet, og valgene i rekkefølge. «av» er full avmelding og står alltid sist.
   const felles = {
-    uke: { tittel: "Samlet én gang i uka", linje: "Alt i én e-post i uka, i stedet for når det skjer." },
+    uke: { tittel: "Samlet én gang i uka", linje: "Én e-post hver mandag med det som fortsatt gjelder. Du kan få vite om et dropp noen dager etter at det åpnet." },
     pause: { tittel: "Pause all e-post i 30 dager", linje: `Fra Blomsterkollektivet. Den kommer av seg selv tilbake ${PAUSE_TIL}.` },
   };
   const BONDE = {
@@ -146,7 +154,7 @@
       rekke: ["sjelden", "uke", "pause", "av"],
       valg: {
         sjelden: { tittel: "Bare et par ganger i året", linje: "De største nyhetene, ikke mer.", status: "Du får nyhetsbrevet bare et par ganger i året." },
-        uke: { ...felles.uke, status: "Du får nyhetsbrevet samlet med resten, én gang i uka." },
+        uke: { ...felles.uke, linje: "Én e-post hver mandag, sammen med resten du følger.", status: "Du får nyhetsbrevet samlet med resten, én gang i uka." },
         pause: felles.pause,
         av: { tittel: "Ikke noe nyhetsbrev", linje: "Du kan melde deg på igjen når du vil." },
       },

@@ -37,7 +37,7 @@ body { padding-bottom: 120px; }
 .epost iframe { display: block; width: 100%; height: 660px; border: 1px solid var(--linje); border-radius: 16px; background: #fff; }
 /* FORSLAGET: skissen i en ramme som er bred nok til at den viser utgaven for bred skjerm. */
 .ramme { margin-top: 16px; border: 1px solid var(--linje); border-radius: 16px; overflow: hidden; background: var(--bunn); }
-.ramme iframe { display: block; width: 100%; height: 900px; border: 0; }
+.ramme iframe { display: block; width: 100%; height: 1060px; border: 0; }
 .rammelinje { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; margin-top: 8px; font-size: 14.5px; color: var(--dus); }
 .rammelinje a { font-weight: 700; color: var(--blekk); text-decoration: underline; text-underline-offset: 3px; }
 /* SPØRSMÅL og funn: en flate, så de er lette å finne igjen. */
@@ -53,7 +53,19 @@ body { padding-bottom: 120px; }
 <main class="ov">
   <h1>Følg og meld av: i dag og forslaget</h1>
   <p class="ingress">Slik ser det ut når noen følger en plante eller nyhetsbrevet, og når hun melder seg av igjen. «I dag» er skjermbilder fra butikken slik den er bygget, og e-postene slik koden tegner dem. «Forslaget» er skissen av avmeldingen, og den kan du trykke på.</p>
-  <nav aria-label="På siden"><a href="#plante">Planter</a><a href="#nyhetsbrev">Nyhetsbrevet</a><a href="#konto">Med konto</a><a href="#velg">Velg hva du får</a><a href="#funn">Det jeg så</a><a href="#bonde">En bonde</a></nav>
+  <nav aria-label="På siden"><a href="#nytt">Nytt etter svarene dine</a><a href="#plante">Planter</a><a href="#nyhetsbrev">Nyhetsbrevet</a><a href="#konto">Med konto</a><a href="#velg">Velg hva du får</a><a href="#funn">Det jeg så</a><a href="#bonde">En bonde</a></nav>
+
+  <section id="nytt">
+    <h2>Nytt etter svarene dine</h2>
+    <ul class="punkter">
+      <li><b>«Meld av alt» viser hva hun melder seg av.</b> Boksen lister bøndene, plantene og nyhetsbrevet hun følger. Knappen er fortsatt ett trykk.</li>
+      <li><b>Lenken «Endre hver for seg» står i boksen.</b> Den går til «Velg hva du får», der hun slår av én og én. Lenken nederst på siden er tatt bort.</li>
+      <li><b>«Samlet én gang i uka» sier hva hun gir opp.</b></li>
+      <li><b>«Bare én sort» er borte fra avmeldingen.</b> Knappen for å følge én sort blir stående.</li>
+    </ul>
+    <div class="ramme"><iframe src="varsler-av-valg.html?type=bonde" title="Skissen med det som er nytt"></iframe></div>
+    <p class="rammelinje"><span>Den brune boksen står under de fire kortene. Navnene i listen er funnet på.</span><a href="varsler-av-valg.html?type=bonde">Åpne skissen alene</a></p>
+  </section>
 
   <section id="plante">
     <h2>Planter</h2>
@@ -70,7 +82,7 @@ body { padding-bottom: 120px; }
     <div class="epost"><p>4. Velkomsten kommer med en gang, med «Var det ikke deg? Meld av med ett trykk».</p><iframe src="../epostoversikt/eposter/folgere-velkommen-plante.html" title="Velkomst-e-posten for en plante"></iframe></div>
     <div class="epost"><p>5. E-posten hun får når et dropp med planten åpner.</p><iframe src="../epostoversikt/eposter/folgere-dropp-apnet-plante.html" title="E-posten om et nytt dropp med planten"></iframe></div>
 
-    <div class="merk"><b>Spørsmål: skal en kunne følge én sort?</b>I dag har hver sort sin egen knapp, «Følg Banana Scoop», i tillegg til knappen for hele slekten. Du sa at en enten følger skabiosa eller ikke. Gjelder det også her, så knappen på sortsiden følger hele slekten?</div>
+    <div class="merk"><b>Svar fra deg: en kan fortsatt følge én sort.</b>Hver sort har sin egen knapp, «Følg Banana Scoop», i tillegg til knappen for hele slekten. Det blir stående. Det som tas bort, er bare valget «Bare én sort» på avmeldingen.</div>
     <div class="idag">
       <figure><figcaption>Siden til én sort, med egen knapp.</figcaption><img src="folg-i-dag/sort-1-side.png" alt="Siden til Banana Scoop med knappen «Følg Banana Scoop»" width="1440" height="900"></figure>
     </div>

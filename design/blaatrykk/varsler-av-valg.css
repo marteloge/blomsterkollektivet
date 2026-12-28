@@ -9,6 +9,16 @@
 .valgene { margin-top: 20px; }
 .valgene .hellervalg { margin-top: 0; }
 
+/* MELD AV ALT: listen over det hun følger, så hun ser hva «alt» er. Lenken til siden der hun endrer hver for seg. */
+.altav { align-items: flex-start; }
+.altav .knapp { margin-top: 4px; }
+.altliste { display: grid; gap: 6px; margin-top: 14px; font-size: 15.5px; line-height: 1.45; }
+.altliste div { display: grid; grid-template-columns: 104px 1fr; gap: 12px; }
+.altliste dt { color: var(--dus); }
+.altliste dd { margin: 0; font-weight: 600; }
+.altav .altlenke { margin-top: 14px; font-size: 15px; }
+.altav .altlenke a { color: var(--blekk); }
+
 /* HVORFOR vises bare når hun er meldt av. */
 .hvorfor[hidden] { display: none; }
 
