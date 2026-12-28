@@ -29,6 +29,7 @@ import {
   type Folgingsepost,
   type Hendelsedata,
 } from "../../lib/varsel"
+import { lesBlomster } from "../../lib/epost/bilder"
 import { lesSluttsalg, sluttsalgDel, sluttsalgTilFolger, type Sluttsalg } from "../../lib/epost/sluttsalg"
 import { KOLLEKTIVET, lesBondetema } from "../../lib/epost/tema"
 import { lesMedbonderI } from "../../lib/medbonde"
@@ -150,6 +151,7 @@ function lagLeser(container: MedusaContainer, grunner: Grunn[]) {
             sendes: d.sendes,
             frakt: Number(d.frakt),
             antall_sorter: (d.varer ?? []).filter((v) => v?.type === "sort").length,
+            blomster: await lesBlomster(container, { dropp: d.id }),
           },
         }
       }),

@@ -81,34 +81,39 @@ export type Endring =
   | { handling: "nyhetsbrev"; pa: boolean; hvem?: "jobb" | "hobby"; sjelden?: boolean }
   | { handling: "apne" }
 
-export type EtterAvmelding = "angre" | "bare_dropp" | "uten_frist" | "uke" | "pause" | "alt" | "bare_sort" | "sjelden"
+// Valgene på avmeldingssiden: de milde, full avmelding («av») og «Meld av alt» («alt»). Hvert er ett trykk.
+export type Avmeldingsvalg = "bare_dropp" | "uten_frist" | "uke" | "pause" | "sjelden" | "av" | "alt"
+export type EtterAvmelding = Avmeldingsvalg | "angre"
 export type Avmeldingsgrunn = "for_mange" | "ikke_interessant" | "aldri_bedt" | "annet"
 
 export type Avmelding = {
-  // Hva e-posten gjaldt. Velger teksten og valgene på siden (design/blaatrykk/varsler-av.html).
+  // Hva e-posten gjaldt. Velger teksten og valgene på siden (design/blaatrykk/varsler-av-valg.html).
   type: "bonde" | "frist" | "plante" | "nyhetsbrev"
+  // «Blomster i Byen», «Skabiosa», eller tomt for nyhetsbrevet.
   navn: string
+  // Velkomsten til en som også krysset av for nyhetsbrevet: lenken gjelder begge («Skabiosa og nyhetsbrevet»).
+  ogsa_nyhetsbrev: boolean
   bilde: { url: string; fokus: string | null; zoom: number | null; portrett: boolean } | null
   // «k•••@gmail.com».
   epost: string
-  // Til /varsler/<lenke>: «Velg nøyaktig hva du får».
+  // Til /varsler/<lenke>: «Endre hver for seg».
   lenke: string
-  status: {
-    folger: boolean
-    valg: string[]
-    takt: "straks" | "uke"
-    stoppet: boolean
-    pause_til: string | null
-    sperret: boolean
-  }
-  // «Bare én sort: Banana Scoop».
-  sort: { id: string; navn: string } | null
-  // Valgene i rekkefølgen siden viser dem. «angre» og «alt» står alltid for seg.
-  valg: EtterAvmelding[]
-  // Det som skal stå øverst nå: «av» rett etter avmeldingen, ellers det hun valgte sist med lenken (som åpnes
-  // flere ganger). «igjen» er følgingen tilbake, «alt» stopp all e-post, «aldri» sperret.
-  // «klar»: lenken er ikke brukt, og siden viser «Meld av»-knappen. Å åpne siden melder aldri av.
-  tilstand: "klar" | "av" | "igjen" | "alt" | "aldri" | Exclude<EtterAvmelding, "angre" | "alt">
+  pause_til: string | null
+  // Det adressen følger nå, på språket hennes, for «Meld av alt». annet: hun følger mer enn det lenken gjelder.
+  alt: { bonder: string[]; planter: string[]; nyhetsbrev: boolean; annet: boolean }
+  // Kortene i rekkefølgen siden viser dem, med full avmelding sist.
+  valg: Avmeldingsvalg[]
+  // Det som står øverst: «klar» før hun har valgt (å åpne siden endrer aldri noe), ellers det hun valgte sist med
+  // lenken, som kan åpnes flere ganger. «alt» er stopp all e-post, «aldri» sperret.
+  tilstand: "klar" | "aldri" | Avmeldingsvalg
+  // Om «Angre» vises: det som står, er valget lenken tok, og det er fortsatt lenken som har satt det. Angre setter
+  // tilbake det lenken gjorde, men ikke det hun har endret et annet sted siden.
+  angre: boolean
+  // Stoppet eller sperret, uansett av hvem. Stoppet: bare full avmelding kan velges, og «Angre» er veien tilbake når
+  // lenken stoppet. Sperret: ingenting.
+  sperre: "stoppet" | "sperret" | null
+  // Om hovedfølgingen er avsluttet. Kortet for full avmelding står da som valgt, også når adressen er stoppet.
+  avmeldt: boolean
 }
 
 // En konto som ikke har bevist adressen sin: lenken «Koble varslene til kontoen din» er sendt hit.
@@ -224,8 +229,8 @@ export const nyInnstillingslenke = async (lenke: string) =>
     })
   ).lenke
 
-// AVMELDINGEN. Leser bare: hva lenken gjelder, og hvordan det står («klar» før hun har trykket «Meld av»). Siden
-// må aldri melde av når den åpnes, for lenkeskannere åpner lenker i e-post. Null når nøkkelen ikke finnes.
+// AVMELDINGEN. Leser bare: hva lenken gjelder, og hvordan det står («klar» før hun har valgt). Siden må aldri endre
+// noe når den åpnes, for lenkeskannere åpner lenker i e-post. Null når nøkkelen ikke finnes.
 export async function hentAvmelding(nokkel: string) {
   try {
     return (await kall<{ avmelding: Avmelding }>(`/store/varsler/av/${encodeURIComponent(nokkel)}`)).avmelding
@@ -237,28 +242,10 @@ export async function hentAvmelding(nokkel: string) {
   }
 }
 
-// «Meld av»-knappen. Melder av første gang for nøkkelen. Senere kall endrer ingenting og gir tilstanden slik den er.
-// alt: en ukesamling, som stopper all e-post.
-// Null når nøkkelen ikke finnes.
-export async function meldAv(nokkel: string, alt = false) {
-  try {
-    return (
-      await kall<{ avmelding: Avmelding }>(`/store/varsler/av/${encodeURIComponent(nokkel)}${alt ? "?alt=1" : ""}`, {
-        method: "POST",
-      })
-    ).avmelding
-  } catch (feil) {
-    if (feil instanceof FetchError && feil.status === 404) {
-      return null
-    }
-    throw feil
-  }
-}
-
-// Ett trykk etterpå, og/eller hvorfor hun meldte seg av. sort_id trengs for «bare_sort» (Avmelding.sort.id).
+// Ett valg, og/eller hvorfor hun meldte seg av.
 export const velgEtterAvmelding = async (
   nokkel: string,
-  valg: { valg?: EtterAvmelding; sort_id?: string; grunn?: Avmeldingsgrunn; tekst?: string }
+  valg: { valg?: EtterAvmelding; grunn?: Avmeldingsgrunn; tekst?: string }
 ) =>
   (
     await kall<{ avmelding: Avmelding }>(`/store/varsler/av/${encodeURIComponent(nokkel)}/valg`, {

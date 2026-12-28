@@ -174,7 +174,7 @@
         "innhold": [
           {
             "punkter": [
-              "Vi sælger ikke dine oplysninger, og vi har ingen reklamer. Vi måler besøgene i butikken, og du vælger selv, om din browser skal genkendes.",
+              "Vi sælger ikke dine oplysninger, og vi har ingen reklamer. Vi måler kun dit besøg i butikken, hvis du siger ja.",
               "Avleren ser ikke din e-mailadresse, når du køber eller skriver en anmeldelse. Den ser hun kun, når du tilmelder dig eller sender hende en forespørgsel.",
               "Dit kortnummer går direkte til Stripe. Hverken vi eller avleren ser det.",
               "Du kan afmelde alle e-mails med ét klik."
@@ -368,9 +368,9 @@
         "innhold": [
           {
             "fakta": [
-              ["Hvad", "Hvilke sider der bliver vist, hvilken side du kom fra, og hvilken slags browser, skærm og sprog du har. Siger du ja til cookies, får din browser et tilfældigt nummer, så vi kan se, at det er samme browser næste gang, og omtrent hvor du er (land og by). Siger du nej, gemmes der ingenting i browseren, og besøget tælles med et nummer, der skiftes hver dag."],
+              ["Hvad", "Siger du ja til cookies, ser vi, hvilke sider der bliver vist, hvilken side du kom fra, og hvilken slags browser, skærm og sprog du har. Din browser får et tilfældigt nummer, så vi kan se, at det er samme browser næste gang, og omtrent hvor du er (land og by). Siger du nej, måles dit besøg ikke. Browseren husker kun svaret."],
               ["Hvorfor", "For at se, hvilke sider der bliver brugt, og hvor folk giver op, så vi kan gøre butikken bedre."],
-              ["Grundlag", "Dit samtykke til cookien (artikel 6, stk. 1, litra a, og den norske ekomloven § 3-15). Målingen uden cookie bygger på vores legitime interesse i at vide, hvor meget butikken bliver brugt (artikel 6, stk. 1, litra f)."],
+              ["Grundlag", "Dit samtykke (artikel 6, stk. 1, litra a, og den norske ekomloven § 3-15)."],
               ["Hvem får det", "PostHog, som gemmer det for os i Tyskland. Avleren ser det ikke."],
               ["Hvor længe", "Et år. Du kan ændre dit svar, når du vil, med «Cookies» nederst på siden."]
             ]

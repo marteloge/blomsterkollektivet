@@ -1,6 +1,7 @@
 import { tekst } from "../tekster"
 import { datoMedOrd, merkene } from "../varsel"
-import { avsnitt, bunn, dokument, fakta, knapp, tittel, topp } from "./oppsett"
+import type { Blomst } from "./bilder"
+import { avsnitt, blomster, bunn, dokument, fakta, knapp, tittel, topp } from "./oppsett"
 import type { Eposttema } from "./tema"
 
 // E-POSTEN OM ET PLANLAGT BRETT: «Scoop har åpnet, brettet ditt venter». Hun får den én gang, når droppet åpner, på
@@ -15,6 +16,8 @@ export type Brettepost = {
   // Bøndene som selger sammen med hovedbonden. Med dem står alle merkene, og ikke navnet og stedet til den ene.
   medbonder: { merke: string }[]
   linjer: { navn: string; type: "sort" | "pakke"; antall: number }[]
+  // Sortene på brettet med hode, til blomsterflaten. Tom når bryteren for blomsterbildene er av.
+  blomster: Blomst[]
   // Lenken som henter brettet fram, og lenken som sletter det.
   hent: string
   slett: string
@@ -24,13 +27,19 @@ export function brettepost(e: Brettepost) {
   const { sprak } = e
   const emne = tekst(sprak, "epost.planlagtBrett.emne", { dropp: e.dropp.navn })
   // Droppet er fra alle bøndene i det, hovedbonden først. Med medbønder står merkene over tittelen, og ikke navnet og
-  // stedet til den ene. Toppen er hovedbondens, for e-posten er i hennes tema.
+  // stedet til den ene. Toppen er hovedbondens, for e-posten er i hennes tema, og der står navnet og stedet hennes
+  // alt. Uten temaet hennes står de over tittelen.
   const merke = merkene(sprak, [e.bonde, ...e.medbonder])
   const forste = tekst(sprak, "epost.planlagtBrett.tekst", { dropp: e.dropp.navn, merke })
   const epost = dokument(e.tema, { sprak, emne, forhandstekst: forste }, [
+    blomster(e.blomster),
     topp(),
     tittel({
-      overlinje: e.medbonder.length ? merke : [e.bonde.navn, e.bonde.sted].filter(Boolean).join(", "),
+      overlinje: e.medbonder.length
+        ? merke
+        : e.tema.merke
+          ? null
+          : [e.bonde.navn, e.bonde.sted].filter(Boolean).join(", "),
       tittel: emne,
     }),
     avsnitt([

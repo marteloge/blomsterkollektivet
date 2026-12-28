@@ -151,7 +151,7 @@
   },
   "skjer": {
     "tittel": "Det der sker",
-    "under": "Drops, kurser og dage i haven. Det næste står først.",
+    "under": "Drops, kurser og arrangementer. Det næste står først.",
     "vis": "Vis",
     "gruppe": {
       "alle": "Alt",
@@ -175,7 +175,7 @@
       "aapen_hage": "Åben have",
       "selvplukk": "Selvpluk",
       "marked": "Marked",
-      "annet": "Begivenhed"
+      "annet": "Arrangement"
     },
     "frist": "Sidste dag at bestille {navn}",
     "bestillingsfrist": "Bestillingsfrist for {navn}",

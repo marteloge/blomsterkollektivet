@@ -1,6 +1,21 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
-import { avsnitt, bunn, dokument, fakta, knapp, lenker, skille, tittel, topp, type Kloss, type Lenke } from "./epost/oppsett"
+import type { Blomst } from "./epost/bilder"
+import {
+  avsnitt,
+  blomster,
+  bunn,
+  dokument,
+  fakta,
+  hilsen,
+  knapp,
+  lenker,
+  skille,
+  tittel,
+  topp,
+  type Kloss,
+  type Lenke,
+} from "./epost/oppsett"
 import type { Eposttema } from "./epost/tema"
 import { harSluttsalg } from "./fase"
 import { tekst } from "./tekster"
@@ -133,10 +148,14 @@ export type Epostdel = {
   overlinje: string | null
   tittel: string
   avsnitt: string[]
+  // Det bonden selv har skrevet (ingressen til droppet). Står i kursiv, så det skiller seg fra vår tekst.
+  bondetekst?: string | null
   fakta: { navn: string; verdi: string }[]
   lenke: Lenke
   merknad: string | null
   av: Lenke
+  // Sortene e-posten handler om, til blomsterflaten. Tom når bryteren for blomsterbildene er av.
+  blomster?: Blomst[]
 }
 
 export type Folgingsepost = {
@@ -155,23 +174,36 @@ export type Folgingsepost = {
   ikkeDeg: Lenke | null
 }
 
+// Noen få korte fakta (frist, sending, frakt) står på én rad med store tall. Lengre tekster står som liste.
+const PA_RAD = { antall: 3, tegn: 24 }
+
 // HTML-en og tekstutgaven. En samlet e-post har en mindre tittel per del, og avmeldingen for hver del under den.
+// Blomsterflaten står bare i en e-post om én ting, først i kortet.
 export function folgingsepost(e: Folgingsepost) {
   const flere = e.deler.length > 1
   const velg = { href: e.velg, tekst: tekst(e.sprak, "epost.folg.velg") }
   const del = (d: Epostdel): Kloss[] => [
     tittel({ overlinje: d.overlinje, tittel: d.tittel, niva: flere ? 2 : 1 }),
     avsnitt(d.avsnitt),
-    d.fakta.length ? fakta(d.fakta) : null,
+    d.bondetekst ? hilsen({ tekster: [d.bondetekst] }) : null,
+    d.fakta.length
+      ? fakta(d.fakta, { rad: d.fakta.length <= PA_RAD.antall && d.fakta.every((f) => f.verdi.length <= PA_RAD.tegn) })
+      : null,
     knapp(d.lenke),
     d.merknad ? avsnitt([d.merknad], { dempet: true }) : null,
     flere ? avsnitt([d.av], { dempet: true }) : null,
   ].filter((k): k is Kloss => !!k)
   return dokument(
     e.tema,
-    { sprak: e.sprak, emne: e.emne, forhandstekst: e.innledning ?? e.deler[0]?.avsnitt[0] ?? e.emne },
+    {
+      sprak: e.sprak,
+      emne: e.emne,
+      forhandstekst: e.innledning ?? e.deler[0]?.avsnitt[0] ?? e.emne,
+      lenker: [velg, { href: e.av.href, tekst: tekst(e.sprak, "epost.folg.meldAv") }],
+    },
     [
-      topp([velg, { href: e.av.href, tekst: tekst(e.sprak, "epost.folg.meldAv") }]),
+      !flere && e.deler[0]?.blomster?.length ? blomster(e.deler[0].blomster) : null,
+      topp(),
       e.innledning ? avsnitt([e.innledning]) : null,
       ...e.deler.flatMap((d, i) => [...(i ? [skille] : []), ...del(d)]),
       e.ikkeDeg ? lenker([e.ikkeDeg]) : null,
@@ -192,6 +224,8 @@ export type Droppdata = {
   sendes: string
   frakt: number
   antall_sorter: number
+  // Sortene i droppet med hode, til blomsterflaten (lesBlomster i src/lib/epost/bilder.ts).
+  blomster?: Blomst[]
 }
 export type Hendelsedata = {
   type: string
@@ -328,6 +362,7 @@ export function droppApnetDel(
         ],
         lenke,
         merknad: null,
+        blomster: dropp.blomster,
       },
     }
   }
@@ -343,11 +378,12 @@ export function droppApnetDel(
           bonder,
           dropp: dropp.navn,
         }),
-        ...(dropp.ingress ? [dropp.ingress] : []),
       ],
+      bondetekst: dropp.ingress || null,
       fakta: droppfakta(sprak, dropp),
       lenke,
       merknad: null,
+      blomster: dropp.blomster,
     },
   }
 }
@@ -379,6 +415,7 @@ export function fristSnartDel(
       fakta: [],
       lenke: { href: `${butikk}${droppsti(bonde.handle, dropp.handle)}`, tekst: tekst(sprak, "epost.folg.seDroppet") },
       merknad: tekst(sprak, "epost.folg.frist.bestilt"),
+      blomster: dropp.blomster,
     },
   }
 }

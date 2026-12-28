@@ -318,8 +318,8 @@
       "pameldte": "{pameldte} af {plasser} tilmeldt",
       "pameldteUten": "{pameldte} tilmeldt",
       "alle": "Se tilmeldingerne",
-      "tomt": "Du har ingen kommende begivenheder.",
-      "leggInn": "Tilføj en begivenhed på din side"
+      "tomt": "Du har ingen kommende arrangementer.",
+      "leggInn": "Tilføj et arrangement på din side"
     },
     "henvendelser": {
       "tittel": "Henvendelser",
@@ -815,7 +815,7 @@
       },
       "skjer": {
         "navn": "Det sker",
-        "om": "Kurser, dage i haven og markeder. Datoerne for dropsene kommer af sig selv."
+        "om": "Kurser, selvpluk, åben have og markeder. Datoerne for dropsene kommer af sig selv."
       },
       "dropp": {
         "navn": "Drops",
@@ -862,8 +862,8 @@
       "topp": "Billedet, indledningen og {antall, plural, one {# genvej} other {# genveje}}",
       "tilbud": "{antall, plural, one {# tilbud} other {# tilbud}}",
       "bilder": "{antall, plural, one {# billede} other {# billeder}} i {album} album",
-      "skjer": "{antall, plural, one {# begivenhed} other {# begivenheder}}, næste {dato}",
-      "skjerIngen": "Ingen begivenheder endnu",
+      "skjer": "{antall, plural, one {# arrangement} other {# arrangementer}}, næste {dato}",
+      "skjerIngen": "Ingen arrangementer endnu",
       "dropp": "Udfyldes af dine drops",
       "blomstene": "{antall, plural, one {# sort} other {# sorter}}",
       "sesongen": "{antall, plural, one {# slægt} other {# slægter}}, blomstrer {fra}–{til}",
@@ -1095,7 +1095,7 @@
       "manglerTittel": "Skriv en titel først.",
       "lagret": "«{tittel}» er gemt. Det er på siden nu.",
       "lagtUt": "«{tittel}» er lagt på siden.",
-      "slettTittel": "Slet begivenheden?",
+      "slettTittel": "Slet arrangementet?",
       "slettTekst": "«{tittel}» fjernes fra siden med det samme.",
       "slett": "Slet",
       "slettet": "«{tittel}» er slettet.",
@@ -1108,8 +1108,8 @@
       },
       "endreNavn": "Ændr {tittel}",
       "slettNavn": "Slet {tittel}",
-      "endre": "Ændr begivenheden",
-      "ny": "Ny begivenhed",
+      "endre": "Ændr arrangementet",
+      "ny": "Nyt arrangement",
       "hvaSlags": "Hvilken slags",
       "tittel": "Titel",
       "tittelPlass": "Såkursus i drivhuset",
@@ -1139,14 +1139,14 @@
       "tekst": "Kort tekst",
       "tekstHjelp": "Hvad man laver, og hvad man går hjem med.",
       "bildet": "Billedet",
-      "bildetTil": "Billedet til begivenheden",
+      "bildetTil": "Billedet til arrangementet",
       "midten": "Midten af billedet",
       "fjernBilde": "Fjern billedet",
-      "lagreHendelsen": "Gem begivenheden",
+      "lagreHendelsen": "Gem arrangementet",
       "leggUt": "Læg på siden",
       "avbryt": "Annullér",
-      "nyHendelse": "Ny begivenhed",
-      "ingen": "Ingen kommende begivenheder. Læg et kursus, en dag i haven eller et marked ud.",
+      "nyHendelse": "Nyt arrangement",
+      "ingen": "Ingen kommende arrangementer. Læg et kursus, en dag i haven eller et marked ud.",
       "droppHjelp": "Datoerne for dropsene (når de åbner, og sidste frist for at bestille) kommer fra dine drops. Du ændrer dem i droppet.",
       "tidligere": "Tidligere"
     },
@@ -1487,12 +1487,12 @@
     },
     "venter": {
       "tittel": "Venter på dig",
-      "tekst": "Disse begivenheder blev lagt ind med en nøgle. De står på din side, men dine følgere får ikke e-mail om dem, før du siger ja.",
+      "tekst": "Disse arrangementer blev lagt ind med en nøgle. De står på din side, men dine følgere får ikke e-mail om dem, før du siger ja.",
       "send": "Send e-mail til følgerne",
       "ok": "Markér som set",
       "passert": "overstået, ingen e-mail",
       "sendt": "E-mailen om «{tittel}» går til dine følgere.",
-      "ikkeSendt": "Begivenheden er overstået, så der blev ikke sendt nogen e-mail."
+      "ikkeSendt": "Arrangementet er overstået, så der blev ikke sendt nogen e-mail."
     },
     "skjema": {
       "tittel": "Lav en nøgle",
@@ -1507,7 +1507,7 @@
     },
     "grupper": {
       "side": "Din side",
-      "hendelser": "Kurser og begivenheder",
+      "hendelser": "Kurser og arrangementer",
       "dropp": "Drop",
       "foresporsler": "Forespørgsler",
       "vurderinger": "Anmeldelser"
@@ -1515,8 +1515,8 @@
     "tilganger": {
       "side_les": "læse delene på siden",
       "side_skriv": "ændre tekst, billeder og åbningstider",
-      "hendelser_les": "læse kurser og begivenheder, med antal tilmeldte",
-      "hendelser_skriv": "lægge ind og ændre begivenheder. E-mailen til følgerne venter på dig",
+      "hendelser_les": "læse kurser og arrangementer, med antal tilmeldte",
+      "hendelser_skriv": "lægge ind og ændre arrangementer. E-mailen til følgerne venter på dig",
       "dropp_les": "læse droppene og ansøgningerne",
       "dropp_soknad": "lave en ansøgning om et drop, som vi godkender",
       "foresporsler_les": "læse forespørgslerne, uden navn og kontaktoplysninger",
@@ -1556,9 +1556,9 @@
       "flere": "Vis flere",
       "hva": {
         "side_endre": "Ændrede siden ({del})",
-        "hendelse_opprett": "Lagde en begivenhed ind",
-        "hendelse_endre": "Ændrede en begivenhed",
-        "hendelse_bekreft": "Bekræftede e-mailen om en begivenhed",
+        "hendelse_opprett": "Lagde et arrangement ind",
+        "hendelse_endre": "Ændrede et arrangement",
+        "hendelse_bekreft": "Bekræftede e-mailen om et arrangement",
         "droppsoknad_soknad": "Søgte om et drop",
         "api_nokkel_lag_nokkel": "Lavede en nøgle",
         "api_nokkel_trekk_tilbake": "Trak en nøgle tilbage",

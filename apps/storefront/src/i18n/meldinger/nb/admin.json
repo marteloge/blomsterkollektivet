@@ -318,8 +318,8 @@
       "pameldte": "{pameldte} av {plasser} påmeldt",
       "pameldteUten": "{pameldte} påmeldt",
       "alle": "Se påmeldingene",
-      "tomt": "Du har ingen hendelser framover.",
-      "leggInn": "Legg inn en hendelse på siden din"
+      "tomt": "Du har ingen arrangementer framover.",
+      "leggInn": "Legg inn et arrangement på siden din"
     },
     "henvendelser": {
       "tittel": "Henvendelser",
@@ -815,7 +815,7 @@
       },
       "skjer": {
         "navn": "Det som skjer",
-        "om": "Kurs, dager i hagen og marked. Datoene for droppene kommer av seg selv."
+        "om": "Kurs, selvplukk, åpen hage og marked. Datoene for droppene kommer av seg selv."
       },
       "dropp": {
         "navn": "Dropp",
@@ -862,8 +862,8 @@
       "topp": "Bildet, ingressen og {antall, plural, one {# snarvei} other {# snarveier}}",
       "tilbud": "{antall} tilbud",
       "bilder": "{antall, plural, one {# bilde} other {# bilder}} i {album} album",
-      "skjer": "{antall, plural, one {# hendelse} other {# hendelser}}, neste {dato}",
-      "skjerIngen": "Ingen hendelser ennå",
+      "skjer": "{antall, plural, one {# arrangement} other {# arrangementer}}, neste {dato}",
+      "skjerIngen": "Ingen arrangementer ennå",
       "dropp": "Fylles ut av droppene dine",
       "blomstene": "{antall, plural, one {# sort} other {# sorter}}",
       "sesongen": "{antall, plural, one {# slekt} other {# slekter}}, blomstrer {fra}–{til}",
@@ -1095,7 +1095,7 @@
       "manglerTittel": "Skriv en tittel først.",
       "lagret": "«{tittel}» er lagret. Det er ute på siden nå.",
       "lagtUt": "«{tittel}» er lagt ut på siden.",
-      "slettTittel": "Slette hendelsen?",
+      "slettTittel": "Slette arrangementet?",
       "slettTekst": "«{tittel}» tas bort fra siden med en gang.",
       "slett": "Slett",
       "slettet": "«{tittel}» er slettet.",
@@ -1108,8 +1108,8 @@
       },
       "endreNavn": "Endre {tittel}",
       "slettNavn": "Slett {tittel}",
-      "endre": "Endre hendelsen",
-      "ny": "Ny hendelse",
+      "endre": "Endre arrangementet",
+      "ny": "Nytt arrangement",
       "hvaSlags": "Hva slags",
       "tittel": "Tittel",
       "tittelPlass": "Såkurs i drivhuset",
@@ -1139,14 +1139,14 @@
       "tekst": "Kort tekst",
       "tekstHjelp": "Hva man gjør, og hva man går hjem med.",
       "bildet": "Bildet",
-      "bildetTil": "Bildet til hendelsen",
+      "bildetTil": "Bildet til arrangementet",
       "midten": "Midten av bildet",
       "fjernBilde": "Fjern bildet",
-      "lagreHendelsen": "Lagre hendelsen",
+      "lagreHendelsen": "Lagre arrangementet",
       "leggUt": "Legg ut på siden",
       "avbryt": "Avbryt",
-      "nyHendelse": "Ny hendelse",
-      "ingen": "Ingen hendelser fremover. Legg ut et kurs, en dag i hagen eller et marked.",
+      "nyHendelse": "Nytt arrangement",
+      "ingen": "Ingen arrangementer fremover. Legg ut et kurs, en dag i hagen eller et marked.",
       "droppHjelp": "Datoene for droppene (når de åpner, og siste dag å bestille) kommer fra droppene dine. Du endrer dem i droppet.",
       "tidligere": "Tidligere"
     },
@@ -1340,8 +1340,8 @@
       "dropp": "Dropp",
       "droppAvgift": "{avgift} kr når droppet godkjennes, og {andel} % av plantesalget",
       "droppAndel": "{andel} % av plantesalget",
-      "pamelding": "Kurs og hendelser med påmelding",
-      "betaling": "Kurs og hendelser med betaling",
+      "pamelding": "Kurs og arrangementer med påmelding",
+      "betaling": "Kurs og arrangementer med betaling",
       "plass": "{andel} % per plass",
       "gratis": "0 kr",
       "vipps": "Pengene går rett til din Vipps, og det Vipps tar per betaling, kommer i tillegg."
@@ -1412,8 +1412,8 @@
     "salg": {
       "tittel": "Per salg",
       "dropp": "Dropp",
-      "pamelding": "Kurs og hendelser med påmelding",
-      "betaling": "Kurs og hendelser med betaling",
+      "pamelding": "Kurs og arrangementer med påmelding",
+      "betaling": "Kurs og arrangementer med betaling",
       "utenom": "Det du selger utenom, på markedet eller til butikker",
       "droppGratis": "{avgift} kr og {andel} %",
       "prosent": "{andel} %",
@@ -1487,12 +1487,12 @@
     },
     "venter": {
       "tittel": "Venter på deg",
-      "tekst": "Disse hendelsene ble lagt inn med en nøkkel. De står på siden din, men følgerne dine får ikke e-post om dem før du sier ja.",
+      "tekst": "Disse arrangementene ble lagt inn med en nøkkel. De står på siden din, men følgerne dine får ikke e-post om dem før du sier ja.",
       "send": "Send e-post til følgerne",
       "ok": "Merk som sett",
       "passert": "passert, ingen e-post",
       "sendt": "E-posten om «{tittel}» går til følgerne dine.",
-      "ikkeSendt": "Hendelsen er passert, så ingen e-post ble sendt."
+      "ikkeSendt": "Arrangementet er passert, så ingen e-post ble sendt."
     },
     "skjema": {
       "tittel": "Lag en nøkkel",
@@ -1507,7 +1507,7 @@
     },
     "grupper": {
       "side": "Siden din",
-      "hendelser": "Kurs og hendelser",
+      "hendelser": "Kurs og arrangementer",
       "dropp": "Dropp",
       "foresporsler": "Forespørsler",
       "vurderinger": "Vurderinger"
@@ -1515,8 +1515,8 @@
     "tilganger": {
       "side_les": "lese delene på siden",
       "side_skriv": "endre tekst, bilder og åpningstider",
-      "hendelser_les": "lese kurs og hendelser, med antall påmeldte",
-      "hendelser_skriv": "legge inn og endre hendelser. E-posten til følgerne venter på deg",
+      "hendelser_les": "lese kurs og arrangementer, med antall påmeldte",
+      "hendelser_skriv": "legge inn og endre arrangementer. E-posten til følgerne venter på deg",
       "dropp_les": "lese droppene og søknadene",
       "dropp_soknad": "lage en søknad om et dropp, som vi godkjenner",
       "foresporsler_les": "lese forespørslene, uten navn og kontaktinfo",
@@ -1556,9 +1556,9 @@
       "flere": "Vis flere",
       "hva": {
         "side_endre": "Endret siden ({del})",
-        "hendelse_opprett": "La inn en hendelse",
-        "hendelse_endre": "Endret en hendelse",
-        "hendelse_bekreft": "Bekreftet e-posten om en hendelse",
+        "hendelse_opprett": "La inn et arrangement",
+        "hendelse_endre": "Endret et arrangement",
+        "hendelse_bekreft": "Bekreftet e-posten om et arrangement",
         "droppsoknad_soknad": "Søkte om et dropp",
         "api_nokkel_lag_nokkel": "Laget en nøkkel",
         "api_nokkel_trekk_tilbake": "Trakk tilbake en nøkkel",
@@ -1608,7 +1608,7 @@
     },
     "grupper": {
       "side": "Siden din",
-      "hendelser": "Kurs og hendelser",
+      "hendelser": "Kurs og arrangementer",
       "dropp": "Dropp",
       "foresporsler": "Forespørsler",
       "ordre": "Bestillinger",
@@ -1646,7 +1646,7 @@
   "vurderinger": {
     "meta": "Vurderinger",
     "tittel": "Vurderinger",
-    "ingress": "Det kundene sier om deg, sortene, kursene og hendelsene. Kunder som har betalt, får en e-post etter kjøpet, og bare de kan skrive en vurdering. Vurderinger er med for alle bønder, uten Pro.",
+    "ingress": "Det kundene sier om deg, sortene, kursene og arrangementene. Kunder som har betalt, får en e-post etter kjøpet, og bare de kan skrive en vurdering. Vurderinger er med for alle bønder, uten Pro.",
     "oversikt": "Oversikt",
     "avFem": "av 5",
     "stjerner": "{antall} av 5 stjerner",
@@ -1671,7 +1671,7 @@
       "sort": "Sorter",
       "bonde": "Bonden",
       "kurs": "Kurs",
-      "hendelse": "Hendelser"
+      "hendelse": "Arrangementer"
     },
     "antall": "Viser {vist} av {alle}",
     "ny": "Ny",
@@ -1681,7 +1681,7 @@
       "bondeAspekter": "Bonden: {aspekter}",
       "sort": "Sort: {navn}",
       "kurs": "Kurs: {navn}",
-      "hendelse": "Hendelse: {navn}"
+      "hendelse": "Arrangement: {navn}"
     },
     "aspekt": {
       "pakking": "pakking",

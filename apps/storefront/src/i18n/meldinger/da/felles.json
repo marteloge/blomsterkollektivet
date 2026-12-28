@@ -3,7 +3,7 @@
   "sprakvelger": "Sprog",
   "kapsler": {
     "tittel": "Cookies",
-    "tekst": "Vi vil se, hvordan butikken bliver brugt, så vi kan gøre den bedre. Siger du ja, gemmer vi en cookie, der genkender din browser. Siger du nej, måler vi besøget uden at gemme noget hos dig.",
+    "tekst": "Vi vil se, hvordan butikken bliver brugt, så vi kan gøre den bedre. Siger du ja, gemmer vi en cookie, der genkender din browser. Siger du nej, måler vi ikke dit besøg.",
     "lesMer": "Læs mere",
     "ja": "Ja, det er fint",
     "nei": "Nej tak",

@@ -149,15 +149,15 @@ Følgerne får e-post om dropp, frister og hendelser (docs/folg-og-varsler.md). 
 
 Satt opp 2026-12-27. Butikken måler besøk med PostHog i EU (`eu.posthog.com`), i organisasjonen «Blomsterkollektivet», prosjektet «Blomsterkollektivet» (421514). Nordic Lithium har sin egen organisasjon på samme innlogging, og de to deler ingenting.
 
-- **Spørsmålet om informasjonskapsler** (`apps/storefront/src/modules/bk/felles/kapselvalg.tsx`) står nederst til kunden har svart. Før svaret sendes og lagres ingenting. Ja: PostHog lagrer en informasjonskapsel i ett år. Nei: besøket telles uten at noe lagres, med et nummer PostHog bytter hver dag. Svaret kan endres med «Informasjonskapsler» i bunnen av siden.
+- **Spørsmålet om informasjonskapsler** (`apps/storefront/src/modules/bk/felles/kapselvalg.tsx`) står nederst til kunden har svart. Før svaret sendes og lagres ingenting. Ja: PostHog lagrer en informasjonskapsel i ett år. Nei: besøket måles ikke, og ingenting sendes (Marte 2026-12-28, den strengeste lesningen av loven). Nettleseren husker bare svaret. Svaret kan endres med «Informasjonskapsler» i bunnen av siden.
 - **Det som sendes:** sidevisninger, og hendelsen `nyhetsbrev_pameldt` med `hvem` (jobb eller hobby). Nye hendelser sendes med `hendelse()` i `apps/storefront/src/lib/bk/maling.ts`. Aldri e-postadresser, navn eller fritekst.
 - **Det som aldri sendes** (`apps/storefront/src/lib/bk/maling-rens.ts`): admin og sider med en nøkkel i adressen måles ikke, leddet som peker på en bestilling, en samtale eller et brett byttes ut med `skjult`, og spørringen i adressen fjernes. En ny side med en nøkkel i adressen må inn i listen der.
 - **Av i koden:** klikk, opptak, varmekart, undersøkelser, feilfangst og personprofiler. De kan ikke slås på i PostHog alene.
-- **I PostHog:** «Cookieless tracking» er på (Settings, Web analytics). Uten den kaster PostHog besøkene til dem som sier nei. Tidssonen er Oslo, og uken starter mandag. IP-adressen lagres ikke (standardvalget «Discard client IP data»).
+- **I PostHog:** tidssonen er Oslo, og uken starter mandag. IP-adressen lagres ikke (standardvalget «Discard client IP data»). «Cookieless tracking» (Settings, Web analytics) ble slått på 2026-12-27 og brukes ikke lenger, fordi butikken ikke sender noe fra dem som sier nei. Den kan stå.
 - **Nøkkelen** er `POSTHOG_KEY` i `.env` på tjeneren. Den er offentlig, og `deploy/legg-ut.sh` bygger den inn i butikken. Uten den bygges butikken uten måling og uten spørsmålet. Lokalt er den ikke satt.
 - **Roboter telles ikke.** PostHog sender ingenting fra en nettleser som kaller seg `HeadlessChrome`. En prøve med Puppeteer må derfor sette en vanlig `User-Agent`.
 - **Personvernerklæringen** (`#maling`, `#behandlere`, `#informasjonskapsler`) sier det samme som koden. Endres det ene, må det andre endres.
-- **Kjent tak:** reklameblokkere stopper kall til `eu.i.posthog.com`, så tallene er lavere enn virkeligheten. Oppgraderingsstien er å sende kallene gjennom vårt eget domene (PostHogs «reverse proxy»).
+- **Kjent tak:** tallene er lavere enn virkeligheten. De som sier nei eller ikke svarer, telles ikke, og reklameblokkere stopper kall til `eu.i.posthog.com`. Kallene kan sendes gjennom vårt eget domene (PostHogs «reverse proxy»), men det hjelper bare mot blokkerne.
 - **Gratisnivået** har én million hendelser i måneden og lagrer dem i ett år.
 
 ## Search Console

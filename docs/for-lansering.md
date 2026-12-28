@@ -44,6 +44,10 @@ Listen bygger på koden og databasen slik de er lokalt, og på sidene sett i net
 | **Feillogg og varsling i drift** | I dag ser ingen at noe feiler uten å lese loggen |
 | **Automatiske tester** | Tre enhetstester i `apps/backend/src/lib/__tests__` (kassen, e-postene til følgerne og webhooken fra Resend). Resten er prøvd for hånd i nettleser. Reglene for brett og rabatt har ingen tester |
 | **To bønder med samme navn** | Marte har to i databasen nå: «Blomster i Byen» (har Scoop-droppet, ingen konto har tilgang) og «Blomster i byen 2» (Martes konto har tilgang). Gi kontoen tilgang til den første på siden «Bønder», og avvis den andre |
+| **Se e-postene i Gmail, Outlook og Apple Mail** | Det nye utseendet (2026-12-28) er bare sett i Chromium. Outlook på Windows viser knappen og portrettet firkantet. Se [epost.md](epost.md), «Nytt utseende» |
+| **Blomsterbildene i e-post** | Av til Danziger har svart (punkt 8 under). Slås på med `EPOST_BLOMSTERBILDER=1` på tjeneren. Nye hoder må da lages som PNG for hånd |
+| **Teksten ved «Følg» og avmeldingen leses av en jurist** | Alt står på når noen følger en bonde. Forbrukertilsynets veileder sier at et forhåndsavkrysset felt ikke er gyldig samtykke, og at hun skal få vite hvor ofte og hva hun får |
+| **Nyhetsbrevet lover hvor ofte det kommer** | «Et par ganger i måneden» står på «Velg hva du får», men nyhetsbrevet kan ikke skrives eller sendes fra systemet ennå |
 
 ## Kan vente
 

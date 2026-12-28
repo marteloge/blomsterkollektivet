@@ -62,10 +62,11 @@ export const Kalender = () => (
   </svg>
 )
 
-export const Sort = () => (
+// Full avmelding.
+export const Kryss = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="3" />
-    <path d="M12 3.5a3.5 3.5 0 0 1 0 5M12 15.5a3.5 3.5 0 0 1 0 5M3.5 12a3.5 3.5 0 0 1 5 0M15.5 12a3.5 3.5 0 0 1 5 0" />
+    <circle cx="12" cy="12" r="9" />
+    <path d="M8.5 8.5l7 7M15.5 8.5l-7 7" />
   </svg>
 )
 

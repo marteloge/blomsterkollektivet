@@ -1310,6 +1310,22 @@
           "enumItems": [],
           "mappedType": "text"
         },
+        "for_valg": {
+          "name": "for_valg",
+          "type": "jsonb",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "json"
+        },
         "nokkel": {
           "name": "nokkel",
           "type": "text",

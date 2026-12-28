@@ -263,10 +263,12 @@
   .vs .spor, .vs .spor::after, .vs .valgene, .vs .postkort { transition: none; }
 }
 
-/* AVMELDT (varsler-av.html). Bygger på delen over (kortene).
-   Én smal spalte: kvitteringen øverst, så alternativene, «Meld av alt», hvorfor, og lenken til alle valgene. */
+/* AVMELDINGEN (varsler-av-valg.html, som bygger på varsler-av.html). Bygger på delen over (kortene).
+   Én smal spalte: spørsmålet eller kvitteringen øverst, så valgene, «Meld av alt», og hvorfor. Ingenting skjer før
+   hun velger. De milde valgene og full avmelding er like store kort i samme liste, på første skjerm. */
 
-.vs.avside { max-width: 760px; margin: 0 auto; padding-top: 56px; padding-bottom: 140px; }
+/* Spalten er like bred som i skissen: 760 px med 40 px luft på hver side. */
+.vs.avside { max-width: 680px; margin: 0 auto; padding-top: 56px; padding-bottom: 140px; }
 
 /* KVITTERINGEN: bildet med et merke, teksten, og «Angre». */
 .vs .kvittert { display: grid; grid-template-columns: auto 1fr auto; gap: 26px; align-items: center; padding: 30px 32px; border-radius: 28px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 26px 54px -28px color-mix(in srgb, var(--skygge) 42%, transparent); }
@@ -286,12 +288,16 @@
 .vs .kvittert h1:focus { outline: none; }
 .vs .statuslinje { margin-top: 10px; font-size: 16px; color: var(--dus); }
 .vs .statuslinje b { color: var(--blekk); }
-.vs .angreknapp[hidden] { display: none; }
+/* Uten «Angre» er det to spalter. */
+.vs .kvittert.klar { grid-template-columns: auto 1fr; }
+/* Ord med bindestrek («e-poster») deles ikke ved bindestreken. */
+.vs .helord { white-space: nowrap; }
 
-/* VIL DU HELLER: hvert valg er en knapp med ikon, tittel og en linje. Det valgte har kant og hake. */
-.vs .heller { margin-top: 64px; }
-.vs .heller h2, .vs .altav h2, .vs .hvorfor h2 { font-size: clamp(30px, 3vw, 40px); }
-.vs .hellervalg { display: grid; gap: 12px; margin-top: 20px; }
+/* VALGENE står rett under toppen, uten egen overskrift: spørsmålet er overskriften. Hvert valg er en knapp med ikon,
+   tittel og en linje. Det valgte har kant og hake. */
+.vs .avvalg { margin-top: 20px; }
+.vs .altav h2, .vs .hvorfor h2 { font-size: clamp(30px, 3vw, 40px); }
+.vs .hellervalg { display: grid; gap: 12px; }
 .vs .hellervalg button { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; width: 100%; min-height: 76px; padding: 16px 20px; border: 2px solid transparent; border-radius: 22px; background: var(--kort); text-align: left; cursor: pointer; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 18px 36px -26px color-mix(in srgb, var(--skygge) 40%, transparent); transition: border-color .2s ease, translate .2s ease; }
 .vs .hellervalg button:hover { border-color: var(--linje); translate: 0 -1px; }
 .vs .hellervalg button[aria-pressed="true"] { border-color: var(--tittelfarge); }
@@ -303,12 +309,20 @@
 .vs .valgt svg { width: 16px; height: 16px; }
 .vs [aria-pressed="true"] .valgt { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--kort); }
 
-/* MELD AV ALT: en flate uten skygge, med en konturknapp. Sekundær. */
-.vs .altav { display: flex; align-items: center; justify-content: space-between; gap: 18px 30px; margin-top: 48px; padding: 26px 28px; border-radius: 24px; background: var(--flate); }
+/* MELD AV ALT: en flate uten skygge, med en konturknapp. Sekundær. Listen over det hun følger, så hun ser hva «alt»
+   er, og lenken til innstillingene der hun endrer hver for seg. */
+.vs .altav { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px 30px; margin-top: 48px; padding: 26px 28px; border-radius: 24px; background: var(--flate); }
 .vs .altav h2 { font-size: 26px !important; }
 .vs .altav p { margin-top: 6px; font-size: 15px; color: var(--dus); }
-.vs .altav .knapp { flex: none; }
+.vs .altav .knapp { flex: none; margin-top: 4px; }
 .vs .altav .knapp:disabled { opacity: .55; }
+.vs .altliste { display: grid; gap: 6px; margin: 14px 0 0; font-size: 15.5px; line-height: 1.45; }
+.vs .altliste div { display: grid; grid-template-columns: 104px 1fr; gap: 12px; }
+.vs .altliste dt { color: var(--dus); }
+.vs .altliste dd { margin: 0; font-weight: 600; }
+.vs .altav .altingen { margin-top: 14px; font-size: 15.5px; font-weight: 600; color: var(--blekk); }
+.vs .altav .altlenke { margin-top: 14px; font-size: 15px; }
+.vs .altav .altlenke a { color: var(--blekk); }
 
 /* HVORFOR: fire radioknapper i to spalter, og et felt for «Noe annet». */
 .vs .hvorfor { margin-top: 64px; }
@@ -332,20 +346,21 @@
 .vs .takk:focus { outline: none; }
 .vs .hvorfor form[hidden], .vs .takk[hidden] { display: none; }
 
-.vs .noyaktig { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--linje); font-size: 16px; }
-
 @media (max-width: 900px) {
-  .vs.avside { padding-top: 28px; }
-  .vs .kvittert { grid-template-columns: auto 1fr; gap: 16px 18px; padding: 22px 20px; }
+  .vs.avside { padding-top: 18px; }
+  .vs .kvittert { grid-template-columns: auto 1fr; gap: 16px 18px; padding: 18px; }
   .vs .kvittertbilde { width: 68px; height: 68px; align-self: start; }
   .vs .merke { width: 30px; height: 30px; right: -6px; bottom: -6px; }
   .vs .merke svg { width: 15px; height: 15px; }
-  .vs .kvittert h1 { font-size: 28px; }
+  .vs .kvittert h1 { font-size: 25px; }
   .vs .statuslinje { font-size: 15px; }
   .vs .angreknapp { grid-column: 1 / -1; justify-self: start; }
-  .vs .heller { margin-top: 48px; }
-  .vs .hellervalg button { gap: 14px; padding: 14px; }
+  .vs .avvalg { margin-top: 14px; }
+  .vs .hellervalg { gap: 9px; }
+  .vs .hellervalg button { gap: 14px; min-height: 0; padding: 12px 14px; }
   .vs .hellervalg .ikon { width: 42px; height: 42px; }
+  .vs .valgtekst b { font-size: 16.5px; }
+  .vs .valgtekst small { font-size: 14px; }
   .vs .altav { flex-direction: column; align-items: flex-start; padding: 22px 20px; }
   .vs .grunner { grid-template-columns: 1fr; }
   .vs .hvorfor { margin-top: 48px; }

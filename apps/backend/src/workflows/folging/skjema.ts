@@ -74,21 +74,19 @@ export const endringSkjema = z.discriminatedUnion("handling", [
 ])
 export type Endring = z.infer<typeof endringSkjema>
 
-// Valgene på siden etter avmeldingen (design/blaatrykk/varsler-av.html). Hvert er ett trykk. Grunnen er valgfri og
-// kan sendes for seg.
-export const ETTER_AVMELDING = ["angre", "bare_dropp", "uten_frist", "uke", "pause", "alt", "bare_sort", "sjelden"] as const
+// Valgene på avmeldingssiden (design/blaatrykk/varsler-av-valg.html). Hvert er ett trykk: de milde, full avmelding
+// («av»), «Meld av alt» og «Angre». Grunnen er valgfri og kan sendes for seg.
+export const ETTER_AVMELDING = ["angre", "bare_dropp", "uten_frist", "uke", "pause", "sjelden", "av", "alt"] as const
+export type Valg = Exclude<(typeof ETTER_AVMELDING)[number], "angre">
 export const GRUNNER = ["for_mange", "ikke_interessant", "aldri_bedt", "annet"] as const
 
 export const etterAvmeldingSkjema = z
   .object({
     valg: z.enum(ETTER_AVMELDING).optional(),
-    // «Bare én sort»: sorten fra planten hun meldte av.
-    sort_id: id.optional(),
     grunn: z.enum(GRUNNER).optional(),
     tekst: z.string().trim().max(1000).optional(),
   })
   .refine((inn) => inn.valg || inn.grunn, { message: norsk("skjema.side.mangler") })
-  .refine((inn) => inn.valg !== "bare_sort" || inn.sort_id, { message: norsk("skjema.side.mangler") })
 export type EtterAvmelding = z.infer<typeof etterAvmeldingSkjema>
 
 // «Send en e-post til meg selv» i Medusa-admin: hvilken e-post, og på hvilket språk.

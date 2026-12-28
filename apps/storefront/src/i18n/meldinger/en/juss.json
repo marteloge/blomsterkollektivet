@@ -174,7 +174,7 @@
         "innhold": [
           {
             "punkter": [
-              "We do not sell your details, and we have no advertising. We measure visits to the shop, and you choose whether your browser is recognised.",
+              "We do not sell your details, and we have no advertising. We only measure your visit to the shop if you say yes.",
               "The grower does not see your email address when you buy or write a review. She only sees it when you sign up or send her a request.",
               "Your card number goes straight to Stripe. Neither we nor the grower see it.",
               "You can unsubscribe from every email with one click."
@@ -368,9 +368,9 @@
         "innhold": [
           {
             "fakta": [
-              ["What", "Which pages are shown, which page you came from, and what kind of browser, screen and language you have. If you say yes to cookies, your browser gets a random number, so we can see it is the same browser next time, and roughly where you are (country and town). If you say no, nothing is stored in your browser, and the visit is counted with a number that changes every day."],
+              ["What", "If you say yes to cookies, we see which pages are shown, which page you came from, and what kind of browser, screen and language you have. Your browser gets a random number, so we can see it is the same browser next time, and roughly where you are (country and town). If you say no, your visit is not measured. Your browser only remembers the answer."],
               ["Why", "To see which pages are used, and where people give up, so we can make the shop better."],
-              ["Legal basis", "Your consent for the cookie (Article 6(1)(a) and section 3-15 of the Norwegian Electronic Communications Act). Measuring without a cookie is based on our legitimate interest in knowing how much the shop is used (Article 6(1)(f))."],
+              ["Legal basis", "Your consent (Article 6(1)(a) and section 3-15 of the Norwegian Electronic Communications Act)."],
               ["Who gets it", "PostHog, which stores it for us in Germany. The grower does not see it."],
               ["How long", "One year. You can change your answer whenever you like, with «Cookies» at the bottom of the page."]
             ]

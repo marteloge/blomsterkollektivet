@@ -151,7 +151,7 @@
   },
   "skjer": {
     "tittel": "Det som händer",
-    "under": "Drops, kurser och dagar i trädgården. Det närmaste står först.",
+    "under": "Drops, kurser och evenemang. Det närmaste står först.",
     "vis": "Visa",
     "gruppe": {
       "alle": "Allt",
@@ -175,7 +175,7 @@
       "aapen_hage": "Öppen trädgård",
       "selvplukk": "Självplock",
       "marked": "Marknad",
-      "annet": "Händelse"
+      "annet": "Evenemang"
     },
     "frist": "Sista dag att beställa {navn}",
     "bestillingsfrist": "Beställningsfrist för {navn}",

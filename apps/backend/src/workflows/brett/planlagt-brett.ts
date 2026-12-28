@@ -4,6 +4,7 @@ import { z } from "@medusajs/framework/zod"
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
 import { kanBestilles } from "../../lib/fase"
 import { lesMedbondekart, medbonderI } from "../../lib/medbonde"
+import { lesBlomster, type Blomst } from "../../lib/epost/bilder"
 import { brettepost } from "../../lib/epost/planlagt-brett"
 import { fraBonden, KOLLEKTIVET, lesBondetema, type Bondetema } from "../../lib/epost/tema"
 import { butikkadresse, maskert, nyNokkel } from "../../lib/folging"
@@ -299,8 +300,9 @@ const sendPlanlagteBrettStep = createStep(
     const varsler = container.resolve(Modules.NOTIFICATION)
     const utvikling = (process.env.NODE_ENV || "development") === "development"
     let sendt = 0
-    // Temaet og avsenderen leses én gang per bonde.
+    // Temaet og avsenderen leses én gang per bonde, og blomsterhodene én gang per dropp (bare med bryteren på).
     const temaer = new Map<string, Promise<Bondetema | null>>()
+    const blomster = new Map<string, Promise<Blomst[]>>()
     for (const rad of rader) {
       const dropp = droppene.find((d) => d.id === rad.dropp_id)
       if (!dropp?.bonde) {
@@ -313,23 +315,30 @@ const sendPlanlagteBrettStep = createStep(
       const bonde = await temaer.get(handle)
       const varer = varerI(dropp)
       const sti = droppsti(dropp.bonde.handle, dropp.handle)
-      const epost = brettepost({
-        sprak: rad.sprak,
-        tema: bonde?.tema ?? KOLLEKTIVET,
-        dropp: { navn: dropp.navn, frist_at: dropp.frist_at ? new Date(dropp.frist_at) : null },
-        bonde: { merke: dropp.bonde.merke, navn: dropp.bonde.navn, sted: dropp.bonde.sted },
-        medbonder: medbonderI(medbonde, dropp.medbonder),
-        linjer: somLinjer(rad.linjer).map((l) => ({
-          navn: l.navn,
-          antall: l.antall,
-          type: varer.find((v) => v.id === l.vare_id)?.type ?? "sort",
-        })),
-        hent: `${butikk}${sti}?brett=${encodeURIComponent(rad.nokkel)}`,
-        slett: `${butikk}${sti}/brett/${encodeURIComponent(rad.nokkel)}/slett`,
-      })
+      const linjer = somLinjer(rad.linjer)
       const { avsendernavn } = fraBonden(rad.sprak, { merke: dropp.bonde.merke, epost: null })
       const svarTil = bonde?.epost ?? null
       try {
+        if (!blomster.has(dropp.id)) {
+          blomster.set(dropp.id, lesBlomster(container, { dropp: dropp.id }))
+        }
+        const iDroppet = await blomster.get(dropp.id)!
+        const epost = brettepost({
+          sprak: rad.sprak,
+          tema: bonde?.tema ?? KOLLEKTIVET,
+          dropp: { navn: dropp.navn, frist_at: dropp.frist_at ? new Date(dropp.frist_at) : null },
+          bonde: { merke: dropp.bonde.merke, navn: dropp.bonde.navn, sted: dropp.bonde.sted },
+          medbonder: medbonderI(medbonde, dropp.medbonder),
+          linjer: linjer.map((l) => ({
+            navn: l.navn,
+            antall: l.antall,
+            type: varer.find((v) => v.id === l.vare_id)?.type ?? "sort",
+          })),
+          // Sortene på brettet, i brettets rekkefølge.
+          blomster: linjer.flatMap((l) => iDroppet.filter((b) => b.vare_id === l.vare_id)),
+          hent: `${butikk}${sti}?brett=${encodeURIComponent(rad.nokkel)}`,
+          slett: `${butikk}${sti}/brett/${encodeURIComponent(rad.nokkel)}/slett`,
+        })
         await varsler.createNotifications({
           to: rad.epost,
           channel: "email",

@@ -4,23 +4,30 @@ import type { Innhold } from "../../workflows/bondeside/skjema"
 import { lesSide } from "../bonde"
 import { lesAbonnement, sideForNiva, type Abonnementsrad } from "../niva"
 import { tekst } from "../tekster"
+import { fullAdresse } from "./bilder"
+import { portrettadresse } from "./portrett"
 
-// TEMAET for e-postene (docs/epost.md del 4 og 5). E-posten ser ut som bondens side slik kundene ser den: fargene,
-// merket, logoen og skriften fra «Siden din», gjennom sideForNiva, så egne farger blir det nærmeste forslaget uten
-// Pro. Kortet er alltid hvitt. Fargene rettes her så teksten alltid kan leses, også i mørk modus. Ingenting av det
-// bonden har valgt, endres på siden. Kontrasten regnes som i WCAG 2 (relativ luminans).
+// TEMAET for e-postene (docs/epost.md del 4 og 5, utseendet fra design/runde14/d). Flaten rundt kortet, titlene,
+// knappen og logoen følger bondens side slik kundene ser den: fargene, merket, logoen og skriften fra «Siden din»,
+// gjennom sideForNiva, så egne farger blir det nærmeste forslaget uten Pro. Navnet øverst, det hvite kortet, teksten
+// og erteblomsten er alltid Blomsterkollektivets. Fargene rettes her så teksten alltid kan leses, også i mørk modus.
+// Ingenting av det bonden har valgt, endres på siden. Kontrasten regnes som i WCAG 2 (relativ luminans).
 
 export type Eposttema = {
   // null: Blomsterkollektivet selv
   merke: string | null
   // Full adresse til logoen fra «Siden din», eller null
   logo: string | null
+  // Portrettet fra profilen som liten JPEG (src/lib/epost/portrett.ts), brukt når hun ikke har logo. Full adresse.
+  portrett: string | null
+  // Linjen under merket: «Marte, Stavanger»
+  undertekst: string | null
   skrift: "serif" | "sans"
-  // Flaten rundt kortet og toppen
+  // Flaten rundt kortet
   bunn: string
-  // Titler og merket i toppen, minst 3:1 mot hvitt og mot bunnen
+  // Titlene, minst 3:1 mot hvitt og mot bunnen
   tittel: string
-  // Brødtekst, minst 7:1 mot hvitt
+  // Brødteksten. Alltid vår, minst 7:1 mot hvitt og bunnen
   blekk: string
   // Smått, minst 4,5:1 mot hvitt, bunnen og boksen
   dempet: string
@@ -30,9 +37,11 @@ export type Eposttema = {
   // Minst 4,5:1 mot hvitt
   lenke: string
   linje: string
-  // Bakgrunnen i boksene og bunnen av e-posten
+  // Streken til venstre for bondens egen tekst
+  strek: string
+  // Bakgrunnen i boksene
   boks: string
-  mork: { tittel: string; knapp: string; knapptekst: string; lenke: string; topp: string }
+  mork: { tittel: string; knapp: string; knapptekst: string; lenke: string }
 }
 
 // Fargene i mørk modus som ikke kommer fra bonden. Samme som i skissene.
@@ -48,7 +57,9 @@ export const MORK = {
 
 const HVIT = "#ffffff"
 const SVART = "#000000"
-export const STANDARD_BLEKK = "#2b2220"
+// Teksten er alltid vår: svart brødtekst og en varm grå for det dempede (design/runde14/d).
+const BLEKK = "#111111"
+const DEMPET = "#665953"
 
 type Rgb = [number, number, number]
 const rgb = (hex: string): Rgb => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Rgb
@@ -85,30 +96,75 @@ function rettMot(farge: string, mot: string, flater: string[], krav: number) {
   return mot
 }
 
-type Grunnlag = { bunn: string; tittel: string; knapp: string; blekk: string }
+// Farge som tone, metning og lyshet (0 til 1).
+function hsl(farge: string): [number, number, number] {
+  const [r, g, b] = rgb(farge).map((v) => v / 255)
+  const [hoy, lav] = [Math.max(r, g, b), Math.min(r, g, b)]
+  const l = (hoy + lav) / 2
+  if (hoy === lav) {
+    return [0, 0, l]
+  }
+  const d = hoy - lav
+  const s = l > 0.5 ? d / (2 - hoy - lav) : d / (hoy + lav)
+  const h = hoy === r ? (g - b) / d + (g < b ? 6 : 0) : hoy === g ? (b - r) / d + 2 : (r - g) / d + 4
+  return [h / 6, s, l]
+}
 
-// Fargene fra siden blir et tema med kontrastreglene i docs/epost.md del 4.
-export function lagTema(farger: Grunnlag, valg: { merke: string | null; logo: string | null; skrift: "serif" | "sans" }): Eposttema {
-  const blekk = kontrast(farger.blekk, HVIT) >= 7 ? farger.blekk : STANDARD_BLEKK
-  // Bunnen er flaten under toppen og rundt kortet. En mørk bunn lysnes, så det som står på den, kan leses.
+function fraHsl([h, s, l]: [number, number, number]) {
+  const kanal = (n: number) => {
+    const k = (n + h * 12) % 12
+    return (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255
+  }
+  return hex([kanal(0), kanal(8), kanal(4)])
+}
+
+// Lysner fargen med samme tone og metning til den har krav mot flaten: burgunder blir rosa, ikke grå, i mørk modus.
+function lysne(farge: string, flate: string, krav: number) {
+  const [h, s, l] = hsl(farge)
+  for (let lyshet = l; lyshet <= 1; lyshet += 0.01) {
+    const prove = fraHsl([h, s, lyshet])
+    if (kontrast(prove, flate) >= krav) {
+      return prove
+    }
+  }
+  return HVIT
+}
+
+type Grunnlag = { bunn: string; tittel: string; knapp: string }
+type Valg = {
+  merke: string | null
+  logo: string | null
+  skrift: "serif" | "sans"
+  portrett?: string | null
+  undertekst?: string | null
+}
+
+// Fargene fra siden blir et tema med kontrastreglene i docs/epost.md del 4. Bondens blekk brukes ikke: teksten er
+// alltid vår.
+export function lagTema(farger: Grunnlag, valg: Valg): Eposttema {
+  const blekk = BLEKK
+  // Bunnen er flaten rundt kortet. En mørk bunn lysnes, så det som står på den (bunnteksten), kan leses.
   const bunn = rettMot(farger.bunn, HVIT, [blekk], 7)
   const boks = bland(bunn, HVIT, 0.5)
-  const linje = bland(bunn, blekk, 0.08)
+  const linje = bland(bunn, blekk, 0.06)
   const tittel = rettMot(farger.tittel, SVART, [HVIT, bunn], 3)
-  const dempet = rettMot(bland(blekk, HVIT, 0.45), blekk, [HVIT, bunn, boks], 4.5)
+  const dempet = rettMot(DEMPET, blekk, [HVIT, bunn, boks], 4.5)
   // Knappen: bondens farge, men aldri så lys at den forsvinner mot det hvite kortet.
   const knapp = rettMot(farger.knapp, SVART, [HVIT], 1.5)
   const knapptekst = velgTekst(knapp, blekk)
   const knappRettet = knapptekst ? knapp : rettMot(knapp, SVART, [HVIT], 4.5)
   const lenke = [knappRettet, tittel].find((f) => kontrast(f, HVIT) >= 4.5) ?? blekk
 
-  // Mørk modus: bondens farger lysnet til de kan leses på det mørke kortet.
-  const morkTittel = rettMot(tittel, HVIT, [MORK.kort], 4.5)
-  const morkKnapp = rettMot(knappRettet, HVIT, [MORK.kort], 3)
-  const morkTopp = bland(MORK.bunn, tittel, 0.12)
+  // Mørk modus: bondens farger lysnet med samme tone til de står tydelig på det mørke kortet. Knappen får samme
+  // lyse farge som titlene, med mørk tekst (design/runde14/d). Kravet er strengere enn 4,5:1 og 3:1, for en
+  // lys pastell er det skissene viser.
+  const morkTittel = lysne(tittel, MORK.kort, 9)
+  const morkKnapp = lysne(knappRettet, MORK.kort, 9)
   return {
     merke: valg.merke,
     logo: valg.logo,
+    portrett: valg.portrett ?? null,
+    undertekst: valg.undertekst ?? null,
     skrift: valg.skrift,
     bunn,
     tittel,
@@ -118,13 +174,13 @@ export function lagTema(farger: Grunnlag, valg: { merke: string | null; logo: st
     knapptekst: knapptekst ?? HVIT,
     lenke,
     linje,
+    strek: bland(bunn, tittel, 0.16),
     boks,
     mork: {
-      tittel: rettMot(morkTittel, HVIT, [morkTopp], 4.5),
+      tittel: morkTittel,
       knapp: morkKnapp,
       knapptekst: velgTekst(morkKnapp, MORK.morkKnapptekst) ?? rettMot(MORK.morkKnapptekst, SVART, [morkKnapp], 4.5),
-      lenke: rettMot(lenke, HVIT, [MORK.kort], 4.5),
-      topp: morkTopp,
+      lenke: lysne(lenke, MORK.kort, 7),
     },
   }
 }
@@ -137,17 +193,18 @@ function velgTekst(knapp: string, mork: string) {
   return kontrast(mork, knapp) >= 4.5 ? mork : null
 }
 
-// Blomsterkollektivets eget utseende, til e-postene fra oss og til bønder som har standardforslaget.
-const KOLLEKTIVFARGER = { bunn: "#f6f1ea", tittel: "#5e1a2b", knapp: "#5e1a2b", blekk: STANDARD_BLEKK }
+// Blomsterkollektivets eget utseende, til e-postene fra oss og til bønder som har standardforslaget. Kremfarget
+// flate, som butikken (FARGEFORSLAG.burgunder).
+const KOLLEKTIVFARGER = { bunn: "#ffede0", tittel: "#5e1a2b", knapp: "#5e1a2b" }
 export const KOLLEKTIVET = lagTema(KOLLEKTIVFARGER, { merke: null, logo: null, skrift: "serif" })
 
 // Temaet til en bonde, av siden hennes slik kundene ser den. Standardforslaget (burgunder) er Blomsterkollektivets
 // utseende. Skriftvalget «moderne» blir systemskriften i titlene, de andre Georgia: nettskrifter virker ikke i Gmail
-// og Outlook. logo er den fulle adressen, eller null.
-export function epostTema(side: Innhold, rad: Abonnementsrad | null, merke: string, logo: string | null = null) {
+// og Outlook. logo og portrett er fulle adresser, eller null.
+export function epostTema(side: Innhold, rad: Abonnementsrad | null, valg: Omit<Valg, "skrift">) {
   const { utseende } = sideForNiva(side, rad)
   const farger = utseende.tema === "burgunder" ? KOLLEKTIVFARGER : utseende.farger
-  return lagTema(farger, { merke, logo, skrift: utseende.skrift === "moderne" ? "sans" : "serif" })
+  return lagTema(farger, { ...valg, skrift: utseende.skrift === "moderne" ? "sans" : "serif" })
 }
 
 export type Bondeavsender = { merke: string; epost: string | null }
@@ -161,16 +218,6 @@ export const fraBonden = (sprak: string, bonde: Bondeavsender): Avsender => ({
   ...(bonde.epost ? { svarTil: bonde.epost } : { ingenSvar: true }),
 })
 
-// Logoen må være en full adresse i e-post. WebP vises ikke i Outlook, så da står merket alene.
-function logoadresse(container: MedusaContainer, logo: string | null | undefined) {
-  if (!logo || /\.webp(\?|$)/i.test(logo)) {
-    return null
-  }
-  return logo.startsWith("/")
-    ? `${container.resolve(ContainerRegistrationKeys.CONFIG_MODULE).admin.storefrontUrl}${logo}`
-    : logo
-}
-
 export type Bondetema = { id: string; handle: string; merke: string; epost: string | null; tema: Eposttema }
 
 // Leser temaet og avsenderen til en bonde, med id eller handle. Null når bonden ikke finnes.
@@ -180,7 +227,7 @@ export async function lesBondetema(
 ): Promise<Bondetema | null> {
   const { data } = await container.resolve(ContainerRegistrationKeys.QUERY).graph({
     entity: "bonde",
-    fields: ["id", "handle", "merke", "epost", "sted", "omtale", "bilde", "bilde_fokus", "sprak"],
+    fields: ["id", "handle", "merke", "navn", "epost", "sted", "omtale", "bilde", "bilde_fokus", "bilde_zoom", "sprak"],
     filters: finn,
   })
   const bonde = data[0]
@@ -188,11 +235,18 @@ export async function lesBondetema(
     return null
   }
   const [{ side }, abonnement] = await Promise.all([lesSide(container, bonde.id, bonde), lesAbonnement(container, bonde.id)])
+  // Logoen og portrettet er hennes egne, og vises uansett bryteren for blomsterbildene. En logo i WebP vises ikke i
+  // Outlook, så da står merket alene. Portrettet gjøres alltid om til en liten JPEG.
   return {
     id: bonde.id,
     handle: bonde.handle,
     merke: bonde.merke,
     epost: bonde.epost ?? null,
-    tema: epostTema(side, abonnement, bonde.merke, logoadresse(container, side.topp.logo)),
+    tema: epostTema(side, abonnement, {
+      merke: bonde.merke,
+      logo: fullAdresse(side.topp.logo),
+      portrett: portrettadresse(container, bonde),
+      undertekst: [bonde.navn, bonde.sted].filter(Boolean).join(", ") || null,
+    }),
   }
 }

@@ -151,7 +151,7 @@
   },
   "skjer": {
     "tittel": "Det som skjer",
-    "under": "Dropp, kurs og dager i hagen. Det neste står først.",
+    "under": "Dropp, kurs og arrangementer. Det neste står først.",
     "vis": "Vis",
     "gruppe": {
       "alle": "Alt",
@@ -175,7 +175,7 @@
       "aapen_hage": "Åpen hage",
       "selvplukk": "Selvplukk",
       "marked": "Marked",
-      "annet": "Hendelse"
+      "annet": "Arrangement"
     },
     "frist": "Siste dag å bestille {navn}",
     "bestillingsfrist": "Bestillingsfrist for {navn}",
@@ -350,12 +350,12 @@
     "alle": "Alle",
     "sort": "Sorter",
     "kurs": "Kurs",
-    "hendelse": "Hendelser",
+    "hendelse": "Arrangementer",
     "merke": {
       "bonde": "{navn}",
       "bondeAspekter": "{navn}: {aspekter}",
       "kurs": "Kurs: {navn}",
-      "hendelse": "Hendelse: {navn}"
+      "hendelse": "Arrangement: {navn}"
     },
     "aspekt": {
       "pakking": "pakking",

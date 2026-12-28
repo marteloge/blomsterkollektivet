@@ -15,6 +15,20 @@ Kartleggingen er skrevet av designagenten mens Marte er borte, med modellen for 
 - **Følgernes e-poster** går ikke gjennom den ekte utsendingen, som skriver status tilbake i køen. `folgere.ts` har en kopi av `lagDel` og `sendEn` fra `workflows/folging/send.ts`, og må rettes for hånd når utsendingen endres.
 - **Ikke med:** prøve-e-posten en administrator sender til seg selv, og dropp med to bønder (bare navnene er annerledes).
 
+## Nytt utseende (bygget 2026-12-28)
+
+Marte valgte anbefalingen «D» fra designrunden (`design/runde14/anbefalingen.html`, skissene i `design/runde14/d/`). Den er bygget i det felles oppsettet, så alle e-postene har den. Der dette avsnittet og del 4 og 5 under sier ulike ting, gjelder dette.
+
+- **Grunnmuren:** kremfarget flate (`#ffede0`) rundt et hvitt kort. «Blomsterkollektivet» står øverst som bilde i butikkens skrift, med en lys utgave i mørk modus. Titlene er Georgia i burgunder. Knappen står til venstre, også på mobil.
+- **Signaturen:** en liten blå erteblomst mellom kortet og bunnteksten i alle e-postene. Den står også når bonden har egne farger.
+- **Bondens farger:** flaten rundt kortet, titlene, knappen og logoen eller portrettet følger bonden, med kontrastreglene i `tema.ts`. Navnet øverst, det hvite kortet, teksten og erteblomsten er alltid våre. Teksten er alltid svart, ikke bondens farge.
+- **Bonden øverst i kortet:** logoen eller portrettet, navnet og stedet. Stripen med logo og «via Blomsterkollektivet» finnes ikke lenger. Kvitteringen har ikke bonden øverst, hun står ved selgeren.
+- **Portrettet** hentes fra `GET /epost/portrett/:handle` på Medusa (`apps/backend/src/lib/epost/portrett.ts`): 192 px JPEG, beskåret som på siden, bare for godkjente bønder. Bildet lages første gang det åpnes, og ligger i minnet (høyst 200). Taket er at et nytt bilde lages etter hver omstart. Oppgraderingsstien er å lage kopien når portrettet lastes opp.
+- **Blomsterbildene er av.** Rettighetene til sortsbildene er ikke avklart med Danziger. Bryteren er `EPOST_BLOMSTERBILDER=1` (`apps/backend/src/lib/epost/bilder.ts`), og den er ikke satt noe sted. Med bryteren på får e-postene som selger bestemte blomster, en flate med hodene øverst i kortet (høyst 12), og e-postene om en bestilling får hodet ved hver linje. Med bryteren av spørres det ikke etter hodene.
+- **Hodene må ligge som PNG.** Biblioteket har dem som WebP, som Outlook på Windows ikke viser. E-posten lenker til en PNG-kopi med samme sti under `apps/storefront/public/epost/bibliotek/`. Kopien lages for hånd når et nytt hode kommer, med kommandoen i `bilder.ts`. De 13 Scoop-hodene er laget.
+- **Bildene til oppsettet** (navnet, erteblomsten og de lyse utgavene) ligger i `apps/storefront/public/epost/`.
+- **Ikke sett:** ingen e-post er sett i Gmail, Outlook eller Apple Mail. I Outlook på Windows er knappen og portrettet firkantet.
+
 ## Kort sagt
 
 - **Systemet sender 45 ulike e-poster** fra fem ulike oppsett. De nyeste (følgerne, planlagt brett) er gode. Kvitteringen er nesten god. Resten er avsnitt uten oppsett.
@@ -340,11 +354,11 @@ Kan ikke endre, på noe nivå: emnene, titlene og knappetekstene (kundene skal k
 Fargene på siden kontrolleres ikke i dag («Fargene er hennes valg, og de sjekkes ikke», `apps/storefront/src/modules/bk/siden/tema.ts`). I e-posten må de være lesbare, for en kvittering må kunne leses. Regelen regnes ut når e-posten lages, og bonden ser resultatet i forhåndsvisningen. Ingenting av det hun har valgt, endres på siden.
 
 - **Kortet er alltid hvitt** (`#ffffff`). Bondens `kort` brukes ikke, for en mørk flate gir problemer i mørk modus og med utskrift.
-- **Teksten** er bondens `blekk` når kontrasten mot hvitt er minst 7:1, ellers `#2b2220`.
+- **Teksten** er alltid vår, svart, fra 2026-12-28. Før var den bondens `blekk` når kontrasten mot hvitt var minst 7:1.
 - **Titlene** er bondens `tittel` når kontrasten mot hvitt er minst 3:1 (store bokstaver), ellers blandes fargen med svart til den er det.
 - **Knappen** har bondens `knapp`. Teksten på knappen er hvit når den gir minst 4,5:1, ellers blekket. I skissen gir den lyse rosa knappen 1,9:1 med hvitt, og 8,5:1 med blekket.
 - **Lenkene** er `knapp` når den gir 4,5:1 mot hvitt, ellers `tittel`, ellers blekket. Lenkene er alltid understreket.
-- **Toppen** har bondens `bunn` som bakgrunn, med merket i `tittel` (minst 3:1, ellers blekket).
+- **Flaten rundt kortet** har bondens `bunn`. Fra 2026-12-28 står «Blomsterkollektivet» øverst, og bonden står øverst i kortet.
 - **Den dempede teksten** er blekket blandet med hvitt, men aldri under 4,5:1.
 
 Kontrasten regnes som i WCAG 2 (relativ luminans). Det er en funksjon på noen linjer.
@@ -390,7 +404,7 @@ Alle e-postene bygges av de samme klossene, i én fil (`apps/backend/src/lib/epo
 |---|---|---|
 | `dokument` | `<!doctype>`, `lang`, `color-scheme`, stilarket for mobil og mørk modus, forhåndsteksten, bunnflaten, tabellen på 600 px for Outlook | Nei |
 | `testmerke` | Gult felt øverst: «Testbetaling. Ingen penger trekkes.» Settes av betalingen, ikke av e-posten | Nei |
-| `topp` | Logoen på hvit flate, merket, «via Blomsterkollektivet». Uten bonde: «Blomsterkollektivet» | Gjennom siden |
+| `topp` | Bonden øverst i kortet: logoen eller portrettet, navnet og stedet. Uten bonde: ingenting | Gjennom siden |
 | `tittel` | Overlinje (dempet, liten) og tittelen | Nei |
 | `tekst` | Avsnitt. Bare tekst som escapes, med enkle lenker | Nei |
 | `hilsen` | Bondens hilsen og signatur, med en strek til venstre | Pro, teksten |

@@ -4,8 +4,8 @@ import { rensHendelse } from "./maling-rens"
 // MÅLING AV BESØK med PostHog i EU (docs/drift.md, «Måling»). Bare i nettleseren. Reglene:
 //   - Ingenting sendes og ingenting lagres før kunden har svart på spørsmålet om informasjonskapsler (kapselvalg.tsx).
 //   - Ja: PostHog lagrer en informasjonskapsel og kjenner igjen nettleseren neste gang.
-//   - Nei: besøket telles uten at noe lagres i nettleseren, med et nummer PostHog regner ut hos seg og bytter hver
-//     dag (cookieless_mode «on_reject»). Må være slått på i prosjektet: Settings, Web analytics, Cookieless tracking.
+//   - Nei: besøket måles ikke, og ingenting sendes (Marte 2026-12-28). Nettleseren husker bare svaret, så vi ikke
+//     spør igjen.
 //   - Målingen kobles ikke til kontoen, e-postadressen eller bestillingene: vi kaller aldri identify(), og
 //     person_profiles «never» gjør at et kall ved en feil ikke ville virket.
 //   - Adresser som er nøkkelen til noe privat, sendes aldri (maling-rens.ts).
@@ -31,7 +31,9 @@ export const startMaling = (): Promise<PostHog | null> => {
       ui_host: "https://eu.posthog.com",
       // Sidevisninger sendes også når Next bytter side uten å laste på nytt.
       defaults: "2026-08-30",
-      cookieless_mode: "on_reject",
+      // Av til kunden sier ja: ingenting sendes og ingenting lagres før svaret, og heller ikke etter et nei.
+      opt_out_capturing_by_default: true,
+      opt_out_persistence_by_default: true,
       // Ingen personprofiler: besøk telles på nummeret i informasjonskapselen, og identify() gjør ingenting.
       person_profiles: "never",
       // Bare sidevisninger og hendelsene vi selv har gitt navn (hendelse under). Alt annet er av her i koden, så

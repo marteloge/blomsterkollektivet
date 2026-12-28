@@ -174,7 +174,7 @@
         "innhold": [
           {
             "punkter": [
-              "Vi selger ikke opplysningene dine, og vi har ingen reklame. Vi måler besøkene i butikken, og du velger selv om nettleseren din skal kjennes igjen.",
+              "Vi selger ikke opplysningene dine, og vi har ingen reklame. Vi måler besøket ditt i butikken bare hvis du sier ja.",
               "Bonden ser ikke e-postadressen din når du kjøper eller skriver en omtale. Den ser hun bare når du melder deg på eller sender en forespørsel til henne.",
               "Kortnummeret ditt går rett til Stripe. Verken vi eller bonden ser det.",
               "Du kan melde deg av alle e-poster med ett trykk."
@@ -368,9 +368,9 @@
         "innhold": [
           {
             "fakta": [
-              ["Hva", "Hvilke sider som blir vist, hvilken side du kom fra, og hva slags nettleser, skjerm og språk du har. Sier du ja til informasjonskapsler, får nettleseren din et tilfeldig nummer, så vi ser at det er samme nettleser neste gang, og omtrent hvor du er (land og by). Sier du nei, lagres ingenting i nettleseren, og besøket telles med et nummer som byttes hver dag."],
+              ["Hva", "Sier du ja til informasjonskapsler, ser vi hvilke sider som blir vist, hvilken side du kom fra, og hva slags nettleser, skjerm og språk du har. Nettleseren din får et tilfeldig nummer, så vi ser at det er samme nettleser neste gang, og omtrent hvor du er (land og by). Sier du nei, måles ikke besøket ditt. Nettleseren husker bare svaret."],
               ["Hvorfor", "For å se hvilke sider som blir brukt, og hvor folk gir opp, så vi kan gjøre butikken bedre."],
-              ["Grunnlag", "Samtykket ditt for informasjonskapselen (artikkel 6 nr. 1 a og ekomloven § 3-15). Målingen uten informasjonskapsel bygger på vår berettigede interesse i å vite hvor mye butikken brukes (artikkel 6 nr. 1 f)."],
+              ["Grunnlag", "Samtykket ditt (artikkel 6 nr. 1 a og ekomloven § 3-15)."],
               ["Hvem får det", "PostHog, som lagrer det for oss i Tyskland. Bonden ser det ikke."],
               ["Hvor lenge", "Ett år. Du kan endre svaret når du vil, med «Informasjonskapsler» nederst på siden."]
             ]

@@ -1,6 +1,7 @@
 import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, getVariantAvailability, MathBN, QueryContext } from "@medusajs/framework/utils"
 import { VALUTA } from "../../lib/butikk"
+import { lesBlomster } from "../../lib/epost/bilder"
 import { brettepost } from "../../lib/epost/planlagt-brett"
 import { sluttsalgDel, sluttsalgTilFolger, sluttsalgTilKjoper, type Sluttsalg } from "../../lib/epost/sluttsalg"
 import { fraBonden, KOLLEKTIVET, lesBondetema } from "../../lib/epost/tema"
@@ -132,6 +133,7 @@ async function lesDropp(container: MedusaContainer, id: string): Promise<Droppin
       sendes: d.sendes,
       frakt: Number(d.frakt),
       antall_sorter: (d.varer ?? []).filter((v) => v?.type === "sort").length,
+      blomster: await lesBlomster(container, { dropp: d.id }),
     },
   }
 }
@@ -309,7 +311,7 @@ async function lagSluttsalg(container: MedusaContainer, kode_id: string): Promis
     entity: "dropp",
     fields: [
       "id", "handle", "navn", "frist_at", "frakt", "bonde.id", "bonde.handle", "bonde.merke",
-      "varer.type", "varer.rekkefolge", "varer.med_i_rabatt", "varer.product.id", "varer.product.title",
+      "varer.id", "varer.type", "varer.rekkefolge", "varer.med_i_rabatt", "varer.product.id", "varer.product.title",
       "varer.product.variants.id", "varer.product.sales_channels.id",
     ],
     filters: { id: kode.dropp!.id },
@@ -322,7 +324,7 @@ async function lagSluttsalg(container: MedusaContainer, kode_id: string): Promis
     .flatMap((v) => {
       const variant = v?.product?.variants?.[0]
       return v?.product && variant && v.type === "sort" && v.med_i_rabatt
-        ? [{ rekkefolge: v.rekkefolge, produkt: v.product.id, navn: v.product.title, variant: variant.id, kanal: v.product.sales_channels?.[0]?.id ?? null }]
+        ? [{ id: v.id, rekkefolge: v.rekkefolge, produkt: v.product.id, navn: v.product.title, variant: variant.id, kanal: v.product.sales_channels?.[0]?.id ?? null }]
         : []
     })
     .sort((a, b) => a.rekkefolge - b.rekkefolge)
@@ -346,7 +348,9 @@ async function lagSluttsalg(container: MedusaContainer, kode_id: string): Promis
       igjen.set(id, a?.availability ?? 0)
     }
   }
+  const medIgjen = varer.filter((v) => (igjen.get(v.variant) ?? 0) > 0 && (pris.get(v.produkt) ?? 0) > 0)
   return {
+    blomster: await lesBlomster(container, { varer: medIgjen.map((v) => v.id) }),
     kode: { id: kode.id, kode: kode.kode, prosent: kode.prosent, hvem: kode.hvem },
     dropp: {
       id: dropp.id,
@@ -356,12 +360,9 @@ async function lagSluttsalg(container: MedusaContainer, kode_id: string): Promis
       frakt: tall(dropp.frakt),
     },
     bonde: { id: dropp.bonde.id, handle: dropp.bonde.handle, merke: dropp.bonde.merke },
-    sorter: varer.flatMap((v) => {
-      const antall = igjen.get(v.variant) ?? 0
+    sorter: medIgjen.map((v) => {
       const listepris = pris.get(v.produkt) ?? 0
-      return antall > 0 && listepris > 0
-        ? [{ navn: v.navn, igjen: antall, pris: listepris, med_kode: sluttpris(listepris, 0, kode.prosent) }]
-        : []
+      return { navn: v.navn, igjen: igjen.get(v.variant) ?? 0, pris: listepris, med_kode: sluttpris(listepris, 0, kode.prosent) }
     }),
   }
 }
@@ -492,6 +493,36 @@ export const scener: Scene[] = [
         (m) => harBonde(m) && m.abonnent.sprak === "nb" && apne.includes(m.kilde_id)
       )
       await sendFolging(container, [await droppBit(container, m)], false)
+    },
+  },
+  {
+    id: "folgere-dropp-apnet-standard",
+    navn: "Droppet er åpent, fra en bonde uten egne farger",
+    gruppe: "folgerne",
+    nar: "Som «Droppet er åpent», fra en bonde som har standardfargene og et portrett på profilen.",
+    fil: "lib/varsel.ts",
+    kjor: async (container, h) => {
+      // Bondene som har dropp i testdataene, har egne farger. Her er det samme droppet bygget i minnet som om det var
+      // fra den første bonden med portrett og standardfargene (Blomsterkollektivets utseende).
+      const apne = await apneDropp(h)
+      const m = finn(
+        await lesMottakere(h, "dropp_apnet"),
+        "en mottaker av et åpent dropp",
+        (m) => harBonde(m) && m.abonnent.sprak === "nb" && apne.includes(m.kilde_id)
+      )
+      const [b] = await h.sql<Bondedata & { id: string }>(
+        `select b.id, b.merke, b.navn, b.sted, b.handle from bonde b left join bondeside s on s.bonde_id = b.id
+          where b.bilde is not null and b.deleted_at is null and coalesce(s.utseende->>'tema', 'burgunder') = 'burgunder'
+          order by b.created_at limit 1`
+      )
+      if (!b) {
+        throw new Error("Fant ingen bonde med portrett og standardfargene i testdataene.")
+      }
+      const dropp = await lesDropp(container, m.kilde_id)
+      const bit = await droppBit(container, m)
+      const bonde = { merke: b.merke, navn: b.navn, sted: b.sted, handle: b.handle }
+      const { emne, del } = droppApnetDel("nb", { dropp: dropp.data, bonde, medbonder: [], plante: null }, butikkadresse(container))
+      await sendFolging(container, [{ ...bit, emne, del, avNavn: b.merke, merke: b.merke, bonde_id: b.id }], false)
     },
   },
   {
@@ -694,7 +725,7 @@ export const scener: Scene[] = [
       const sti = droppsti(dropp.bonde.handle, dropp.handle)
       const butikk = butikkadresse(container)
       const varer = dropp.varer
-        .flatMap((v) => (v?.product ? [{ navn: v.product.title, type: v.type as "sort" | "pakke", rekkefolge: v.rekkefolge }] : []))
+        .flatMap((v) => (v?.product ? [{ id: v.id, navn: v.product.title, type: v.type as "sort" | "pakke", rekkefolge: v.rekkefolge }] : []))
         .sort((a, b) => Number(a.type === "sort") - Number(b.type === "sort") || a.rekkefolge - b.rekkefolge)
       const epost = brettepost({
         sprak,
@@ -704,6 +735,7 @@ export const scener: Scene[] = [
         medbonder: await lesMedbonderI(container, dropp.medbonder),
         // Pakken én gang, og sortene i hele enheter: to, tre, fire …
         linjer: varer.map((v, i) => ({ navn: v.navn, type: v.type, antall: v.type === "pakke" ? 1 : (dropp.enhet ?? 1) * (i + 1) })),
+        blomster: await lesBlomster(container, { varer: varer.map((v) => v.id) }),
         hent: `${butikk}${sti}?brett=${encodeURIComponent(nokkel)}`,
         slett: `${butikk}${sti}/brett/${encodeURIComponent(nokkel)}/slett`,
       })

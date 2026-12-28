@@ -5,7 +5,9 @@ import { fase } from "../fase"
 import { sluttpris } from "../rabattkode"
 import { tekst } from "../tekster"
 import { droppsti, locale, type Epostdel } from "../varsel"
+import { lesBlomster, type Blomst } from "./bilder"
 import {
+  blomster,
   bunn,
   dokument,
   fakta,
@@ -34,6 +36,8 @@ export type Sluttsalg = {
   bonde: { id: string; handle: string; merke: string }
   // Sortene i rabatten som har noe igjen nå, i rekkefølgen i droppet.
   sorter: Sluttsalgsort[]
+  // De samme sortene med hode, til blomsterflaten. Tom når bryteren for blomsterbildene er av.
+  blomster: Blomst[]
 }
 
 const tall = (verdi: unknown) => MathBN.convert((verdi ?? 0) as BigNumberInput).toNumber()
@@ -55,7 +59,7 @@ export async function lesSluttsalg(container: MedusaContainer, rabattkode_id: st
     entity: "dropp",
     fields: [
       "id", "handle", "navn", "status", "frist_at", "stenger_at", "frakt", "bonde.id", "bonde.handle", "bonde.merke",
-      "varer.type", "varer.rekkefolge", "varer.med_i_rabatt", "varer.product.id", "varer.product.title",
+      "varer.id", "varer.type", "varer.rekkefolge", "varer.med_i_rabatt", "varer.product.id", "varer.product.title",
       "varer.product.variants.id", "varer.product.sales_channels.id",
     ],
     filters: { id: kode.dropp.id },
@@ -68,7 +72,7 @@ export async function lesSluttsalg(container: MedusaContainer, rabattkode_id: st
     .flatMap((v) => {
       const variant = v?.product?.variants?.[0]
       return v?.product && variant && v.type === "sort" && v.med_i_rabatt
-        ? [{ rekkefolge: v.rekkefolge, produkt: v.product.id, navn: v.product.title, variant: variant.id, kanal: v.product.sales_channels?.[0]?.id ?? null }]
+        ? [{ id: v.id, rekkefolge: v.rekkefolge, produkt: v.product.id, navn: v.product.title, variant: variant.id, kanal: v.product.sales_channels?.[0]?.id ?? null }]
         : []
     })
     .sort((a, b) => a.rekkefolge - b.rekkefolge)
@@ -93,7 +97,9 @@ export async function lesSluttsalg(container: MedusaContainer, rabattkode_id: st
       igjen.set(id, a?.availability ?? 0)
     }
   }
+  const medIgjen = varer.filter((v) => (igjen.get(v.variant) ?? 0) > 0 && (pris.get(v.produkt) ?? 0) > 0)
   return {
+    blomster: await lesBlomster(container, { varer: medIgjen.map((v) => v.id) }),
     kode: { id: kode.id, kode: kode.kode, prosent: kode.prosent, hvem: kode.hvem },
     dropp: {
       id: dropp.id,
@@ -103,12 +109,9 @@ export async function lesSluttsalg(container: MedusaContainer, rabattkode_id: st
       frakt: tall(dropp.frakt),
     },
     bonde: { id: dropp.bonde.id, handle: dropp.bonde.handle, merke: dropp.bonde.merke },
-    sorter: varer.flatMap((v) => {
-      const antall = igjen.get(v.variant) ?? 0
+    sorter: medIgjen.map((v) => {
       const listepris = pris.get(v.produkt) ?? 0
-      return antall > 0 && listepris > 0
-        ? [{ navn: v.navn, igjen: antall, pris: listepris, med_kode: sluttpris(listepris, 0, kode.prosent) }]
-        : []
+      return { navn: v.navn, igjen: igjen.get(v.variant) ?? 0, pris: listepris, med_kode: sluttpris(listepris, 0, kode.prosent) }
     }),
   }
 }
@@ -186,6 +189,7 @@ export function sluttsalgTilKjoper(
       forhandstekst: tekst(sprak, "epost.sluttsalg.forhandKjoper", { kode: s.kode.kode, dato: kortDato(sprak, s.dropp.stenger_at) }),
     },
     [
+      blomster(s.blomster),
       topp(),
       tittel({ overlinje: f.overlinje, tittel: f.tittel }),
       avsnitt([hel(tekst(sprak, "epost.sluttsalg.tekstKjoper", { ...f.v, nummer }))]),
@@ -220,9 +224,11 @@ export function sluttsalgTilFolger(
       sprak,
       emne,
       forhandstekst: tekst(sprak, "epost.sluttsalg.forhandFolger", { kode: s.kode.kode, dato: kortDato(sprak, s.dropp.stenger_at) }),
+      lenker: [velg, { href: av.href, tekst: tekst(sprak, "epost.folg.meldAv") }],
     },
     [
-      topp([velg, { href: av.href, tekst: tekst(sprak, "epost.folg.meldAv") }]),
+      blomster(s.blomster),
+      topp(),
       tittel({ overlinje: f.overlinje, tittel: f.tittel }),
       avsnitt([hel(tekst(sprak, "epost.sluttsalg.tekstFolger", f.v))]),
       kodeboks(f.kode),

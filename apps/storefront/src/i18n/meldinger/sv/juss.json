@@ -174,7 +174,7 @@
         "innhold": [
           {
             "punkter": [
-              "Vi säljer inte dina uppgifter, och vi har ingen reklam. Vi mäter besöken i butiken, och du väljer själv om din webbläsare ska kännas igen.",
+              "Vi säljer inte dina uppgifter, och vi har ingen reklam. Vi mäter ditt besök i butiken bara om du säger ja.",
               "Odlaren ser inte din e-postadress när du köper eller skriver ett omdöme. Den ser hon bara när du anmäler dig eller skickar en förfrågan till henne.",
               "Ditt kortnummer går direkt till Stripe. Varken vi eller odlaren ser det.",
               "Du kan avsluta alla e-postutskick med ett klick."
@@ -368,9 +368,9 @@
         "innhold": [
           {
             "fakta": [
-              ["Vad", "Vilka sidor som visas, vilken sida du kom från, och vilken sorts webbläsare, skärm och språk du har. Säger du ja till kakor får din webbläsare ett slumpmässigt nummer, så att vi ser att det är samma webbläsare nästa gång, och ungefär var du är (land och ort). Säger du nej sparas ingenting i webbläsaren, och besöket räknas med ett nummer som byts varje dag."],
+              ["Vad", "Säger du ja till kakor ser vi vilka sidor som visas, vilken sida du kom från, och vilken sorts webbläsare, skärm och språk du har. Din webbläsare får ett slumpmässigt nummer, så att vi ser att det är samma webbläsare nästa gång, och ungefär var du är (land och ort). Säger du nej mäts inte ditt besök. Webbläsaren kommer bara ihåg svaret."],
               ["Varför", "För att se vilka sidor som används, och var folk ger upp, så att vi kan göra butiken bättre."],
-              ["Rättslig grund", "Ditt samtycke för kakan (artikel 6.1 a och den norska ekomloven § 3-15). Mätningen utan kaka bygger på vårt berättigade intresse av att veta hur mycket butiken används (artikel 6.1 f)."],
+              ["Rättslig grund", "Ditt samtycke (artikel 6.1 a och den norska ekomloven § 3-15)."],
               ["Vem får det", "PostHog, som lagrar det åt oss i Tyskland. Odlaren ser det inte."],
               ["Hur länge", "Ett år. Du kan ändra ditt svar när du vill, med «Kakor» längst ner på sidan."]
             ]

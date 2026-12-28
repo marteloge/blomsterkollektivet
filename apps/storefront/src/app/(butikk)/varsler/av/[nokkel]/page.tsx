@@ -12,10 +12,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // AVMELDINGEN. Hit sender Medusa (GET /varsler/av/<nøkkel>, 303) den som trykker «Få ikke flere e-poster om …» i en
-// e-post. Siden melder ikke av når den åpnes: lenkeskannere (som Defender SafeLinks) åpner lenker i e-post, så hun
-// trykker «Meld av» først, og ser så valgene. E-postprogrammets egen knapp (List-Unsubscribe-Post) melder av rett i
-// Medusa. Åpnes lenken igjen, viser siden det hun valgte sist (Avmelding.tilstand). ?alt=1 er ukesamlingen, der
-// knappen stopper all e-post.
+// e-post. Siden viser valgene og endrer ingenting når den åpnes: lenkeskannere (som Defender SafeLinks) åpner lenker
+// i e-post. E-postprogrammets egen knapp (List-Unsubscribe-Post) melder av rett i Medusa. Åpnes lenken igjen, viser
+// siden det hun valgte sist (Avmelding.tilstand). ?alt=1 er ukesamlingen, der lenken gjelder all e-post.
 export default async function Avmeldingsside(props: Props) {
   const [{ nokkel }, { alt }] = await Promise.all([props.params, props.searchParams])
   const nokkelen = decodeURIComponent(nokkel)

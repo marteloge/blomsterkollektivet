@@ -122,23 +122,26 @@ Marte 2026-12-20: arkitekturen må være god, så varslene bare virker. Ti regle
 
 ## Avmeldingen, så vi ikke mister kunden
 
-Marte 2026-12-20: man skal kunne melde seg av detaljert, for denne typen e-post, for bonden, eller for alt, så vi ikke mister kunden. Skissen er [`../design/blaatrykk/varsler-av.html`](../design/blaatrykk/varsler-av.html).
+Marte 2026-12-20: man skal kunne melde seg av detaljert, for denne typen e-post, for bonden, eller for alt, så vi ikke mister kunden. Skissen er [`../design/blaatrykk/varsler-av-valg.html`](../design/blaatrykk/varsler-av-valg.html) (valgene først, 28. desember), som bygger på [`varsler-av.html`](../design/blaatrykk/varsler-av.html).
 
-**Ett trykk melder av det hun forventer.** Trykker hun «Meld av» i Gmail, eller lenken i bunnen av en e-post fra Blomster i Byen og så «Meld av» på siden, får hun ingen flere e-poster fra Blomster i Byen. Siden melder ikke av før hun trykker, for lenkeskannere åpner lenker i e-post av seg selv (regel 5). Hun er ikke meldt av alt, og ikke bare av påminnelsene om fristen. Det er det hun mente. Melder vi av mindre, kommer neste e-post fra samme bonde, og da trykker hun «søppel» i stedet. Det skader alle e-postene våre.
+**Ett trykk melder av det hun forventer.** Trykker hun «Meld av» i Gmail, eller lenken i bunnen av en e-post fra Blomster i Byen og så «Ingen e-post om Blomster i Byen» på siden, får hun ingen flere e-poster fra Blomster i Byen. Siden endrer ingenting før hun velger, for lenkeskannere åpner lenker i e-post av seg selv (regel 5). Hun er ikke meldt av alt, og ikke bare av påminnelsene om fristen. Det er det hun mente. Melder vi av mindre, kommer neste e-post fra samme bonde, og da trykker hun «søppel» i stedet. Det skader alle e-postene våre.
 
-**Så kommer siden, med valg som er ett trykk hver:**
+**Siden viser valgene først, som like store kort, med full avmelding sist.** Hvert valg er ett trykk. Et mildt valg virker uten at hun først er meldt av. Etter et valg står det som gjelder nå øverst, med «Angre». Åpnes lenken igjen, vises det hun valgte sist.
+
+**En lenke får bare endre det lenken gjelder, og bare angre det den selv har gjort** (2026-12-28). Hvert valg lagrer feltene det endret, med verdien før og verdien valget satte (`for_valg` på mottakeren). Hvert valg er et lag. «Angre» setter tilbake ett lag om gangen, laget for det siden viser, felt for felt, men bare felt som fortsatt har verdien lenken satte, så det hun har endret i innstillingene eller med en annen lenke siden, står. For en følging teller bare om den er avsluttet, ikke når. «Angre» vises bare når det siden viser, er et valg lenken tok, og lenken fortsatt har satt det. Aldri på en sperret adresse. Et nytt valg er «Angre» for alle lagene og så det nye valget, bortsett fra «Meld av alt», og full avmelding på en stoppet adresse, som legges oppå som et nytt lag. Ligger stoppet over en avmelding, viser siden stoppet, og «Angre» tar bare det. Så viser siden avmeldingen, med sin egen «Angre». Et nei gitt med e-postprogrammets knapp oppheves bare av en side som viste det. Foran et mildt valg angres ikke et nei til nyhetsbrevet i samme velkomst: det oppheves bare av «Angre» eller av henne selv i innstillingene. Et mildt valg gjelder bare bonden eller planten, og åpner følgingen igjen med et ja om den var avsluttet. Det rører aldri «Stopp all e-post» eller en sperre, og avvises når adressen er stoppet eller sperret, uansett hvem som gjorde det. Er adressen stoppet, står bare kortet for full avmelding, for et nei skal alltid gå, og det legges oppå så stoppet står. Er stoppet satt med lenken («Meld av alt»), er «Angre» eneste vei tilbake. Er den sperret, står ingen kort. Siden viser bonden eller planten: er følgingen avsluttet, står det at hun ikke får flere e-poster om den. Reglene står samlet øverst i `apps/backend/src/workflows/folging/avmelding.ts`. E-postprogrammets knapp avslutter følgingene lenken gjelder og lagrer et nei, også når adressen er stoppet eller sperret, og rører aldri takt, pause eller stopp (bare `?alt=1` stopper).
 
 | Valg | Hva det gjør |
 |---|---|
-| Angre | Alt som før |
-| Bare når hun åpner et dropp | Følgingen tilbake, med bare `dropp` på |
+| Angre | Det lenken gjorde, tilbake, felt for felt |
+| Bare når hun åpner et dropp | Følgingen med bare `dropp` på |
 | Behold alt unntatt påminnelser om fristen | Øverst når e-posten var «Tre dager igjen» |
 | Samlet én gang i uka | `takt = uke` |
 | Pause all e-post i 30 dager | `pause_til` på abonnenten, kommer av seg selv tilbake |
-| Meld av alt fra Blomsterkollektivet | `stoppet_at`. Kvitteringer kommer fortsatt |
-| Hvorfor? (valgfritt) | «Jeg har aldri bedt om dette» sperrer adressen. Svarene lagres som en grunn på samtykket, og blir en liste Marte kan lese |
+| Ingen e-post om Blomster i Byen | Full avmelding: `avsluttet_at` på følgingen. Velkomsten gjelder alt hun fulgte i det trykket |
+| Meld av alt fra Blomsterkollektivet | `stoppet_at`. Boksen lister det hun følger. Kvitteringer kommer fortsatt |
+| Hvorfor? (valgfritt, bare når hun er meldt av) | «Jeg har aldri bedt om dette» sperrer adressen. Svarene lagres som en grunn på samtykket, og blir en liste Marte kan lese |
 
-For en plante og for nyhetsbrevet er valgene tilpasset: «Bare én sort: Banana Scoop», og «Bare et par ganger i året».
+For en plante og for nyhetsbrevet er valgene tilpasset: for en plante bare samlet i uka, pause og full avmelding (Marte 2026-12-28: ingen «Bare én sort»), og for nyhetsbrevet «Bare et par ganger i året».
 
 Modellen trenger to felt til: `pause_til` på abonnenten, og `grunn` på samtykket.
 

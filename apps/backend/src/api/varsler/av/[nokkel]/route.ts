@@ -10,7 +10,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   res.status(200).json({ ok: true })
 }
 
-// Åpnes adressen i en nettleser, går hun til siden i butikken, som melder av og viser valgene.
+// Åpnes adressen i en nettleser, går hun til siden i butikken, som viser valgene og ikke endrer noe før hun velger.
 export async function GET(req: MedusaRequest, res: MedusaResponse) {
   const alt = req.query.alt === "1" ? "?alt=1" : ""
   res.redirect(303, `${butikkadresse(req.scope)}/varsler/av/${encodeURIComponent(req.params.nokkel)}${alt}`)

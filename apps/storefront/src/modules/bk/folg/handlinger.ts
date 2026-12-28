@@ -9,7 +9,6 @@ import {
   Avmelding,
   bekreftKobling,
   Kontobekreftelse,
-  meldAv,
   sendKoblingPaNytt,
   folg,
   Folgemal,
@@ -100,23 +99,13 @@ export async function lagNyLenke(lenke: string): Promise<{ lenke: string } | Fei
   }
 }
 
-// AVMELDINGEN: ett trykk etterpå, og hvorfor.
+// AVMELDINGEN: ett trykk per valg, og hvorfor. Siden endrer ingenting av seg selv (lenkeskannere åpner lenker i e-post).
 export async function velgEtter(
   nokkel: string,
-  valg: { valg?: EtterAvmelding; sort_id?: string; grunn?: Avmeldingsgrunn; tekst?: string }
-) {
+  valg: { valg?: EtterAvmelding; grunn?: Avmeldingsgrunn; tekst?: string }
+): Promise<{ avmelding: Avmelding } | Feil> {
   try {
     return { avmelding: await velgEtterAvmelding(nokkel, valg) }
-  } catch (feil) {
-    return feiltekst(feil)
-  }
-}
-
-// «Meld av»-knappen på avmeldingssiden. Siden melder ikke av av seg selv (lenkeskannere åpner lenker i e-post).
-export async function meldAvNa(nokkel: string, alt: boolean): Promise<{ avmelding: Avmelding } | Feil> {
-  try {
-    const avmelding = await meldAv(nokkel, alt)
-    return avmelding ? { avmelding } : { feil: (await getTranslations("folg.av"))("finnesIkke") }
   } catch (feil) {
     return feiltekst(feil)
   }

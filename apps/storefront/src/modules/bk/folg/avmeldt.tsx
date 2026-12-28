@@ -3,6 +3,7 @@
 import type {
   Avmelding,
   Avmeldingsgrunn,
+  Avmeldingsvalg,
   EtterAvmelding,
 } from "@lib/bk/folging"
 import { useFormatter, useTranslations } from "next-intl"
@@ -17,22 +18,24 @@ import {
   useTransition,
 } from "react"
 import { useBeskjed } from "./beskjed"
-import { meldAvNa, velgEtter } from "./handlinger"
-import { Bjelle, Brev, Kalender, Klokke, Merke, Pause, Sort } from "./ikoner"
+import { velgEtter } from "./handlinger"
+import { Bjelle, Brev, Kalender, Klokke, Kryss, Merke, Pause } from "./ikoner"
 
-// AVMELDT (design/blaatrykk/varsler-av.html). Avmeldingen har skjedd når siden vises. Ett trykk melder av alt fra bonden,
-// planten eller nyhetsbrevet. Siden lar henne så snevre inn eller utvide, med ett trykk per valg, og si hvorfor.
+// AVMELDINGEN (design/blaatrykk/varsler-av-valg.html). Valgene står først, og ingenting endres før hun velger: siden
+// endrer ikke noe når den åpnes, for lenkeskannere åpner lenker i e-post (docs/folg-og-varsler.md, regel 5).
+// Hvert valg er ett trykk og erstatter det forrige. Full avmelding er et kort som de andre, sist. Etter et valg står
+// det som gjelder nå øverst, med «Angre». «Hvorfor?» vises bare når hun er meldt av.
+// alt: ukesamlingen om flere ting, der lenken gjelder all e-post. Da er «Meld av alt» det eneste valget.
 
-type Tilstand = Avmelding["tilstand"]
-type Hellervalg = Exclude<EtterAvmelding, "angre" | "alt">
+type Kort = Exclude<Avmeldingsvalg, "alt">
 
-const IKON: Record<Hellervalg, () => ReactNode> = {
+const IKON: Record<Kort, () => ReactNode> = {
   bare_dropp: Bjelle,
   uten_frist: Klokke,
   uke: Kalender,
   pause: Pause,
-  bare_sort: Sort,
   sjelden: Brev,
+  av: Kryss,
 }
 const GRUNNER: Avmeldingsgrunn[] = [
   "for_mange",
@@ -42,10 +45,20 @@ const GRUNNER: Avmeldingsgrunn[] = [
 ]
 const PAUSE_DAGER = 30
 
-// Tilstanden øverst kommer fra Medusa (Avmelding.tilstand): «av» første gang, og det hun valgte sist når lenken åpnes
-// på nytt.
-// Før hun har trykket («klar») vises bare «Meld av»-knappen: siden melder ikke av når den åpnes, for lenkeskannere
-// åpner lenker i e-post (docs/folg-og-varsler.md, regel 5). alt: ukesamlingen, der knappen stopper all e-post.
+// Ord med bindestrek («e-poster») deles ikke over to linjer ved bindestreken.
+const hele = (tekst: string) =>
+  tekst
+    .split(/(\S+-\S+)/)
+    .map((del, i) =>
+      i % 2 ? (
+        <span key={i} className="helord">
+          {del}
+        </span>
+      ) : (
+        del
+      )
+    )
+
 export default function Avmeldt({
   nokkel,
   start,
@@ -59,14 +72,13 @@ export default function Avmeldt({
   const tb = useTranslations("folg.beskjed")
   const format = useFormatter()
   const [avmelding, settAvmelding] = useState(start)
-  const [na, settNa] = useState<Tilstand>(start.tilstand)
   const [grunn, settGrunn] = useState<Avmeldingsgrunn | null>(null)
   const [takk, settTakk] = useState<string | null>(null)
   const [venter, startOverforing] = useTransition()
   const { si, beskjed } = useBeskjed()
   const status = useRef<HTMLHeadingElement>(null)
   const takkRef = useRef<HTMLParagraphElement>(null)
-  // Fokus til overskriften etter «Angre» og «Meld av alt», og til takken etter «Hvorfor?», når de er tegnet.
+  // Fokus til overskriften etter et valg, og til takken etter «Hvorfor?», når de er tegnet.
   const [fokusStatus, settFokusStatus] = useState(0)
   useEffect(() => {
     if (fokusStatus) {
@@ -79,53 +91,36 @@ export default function Avmeldt({
     }
   }, [takk])
 
+  const na = avmelding.tilstand
   const nyhetsbrev = avmelding.type === "nyhetsbrev"
+  // Spørsmålet og de milde valgene gjelder bonden eller planten. Full avmelding gjelder alt lenken gjelder: i
+  // velkomsten til en som også krysset av for nyhetsbrevet, «Skabiosa og nyhetsbrevet».
   const navn = avmelding.navn
-  const sort = avmelding.sort?.navn ?? ""
+  const navnAv = avmelding.ogsa_nyhetsbrev
+    ? format.list([navn, t("nyhetsbrevet")], { type: "conjunction" })
+    : navn
   const dato = (iso: string | Date) =>
     format.dateTime(new Date(iso), { day: "numeric", month: "long" })
   // Når en pause som startes nå, slutter. Regnes én gang, ikke ved hver tegning.
   const [omPause] = useState(
     () => new Date(Date.now() + PAUSE_DAGER * 86400000)
   )
-  const pauseTil = avmelding.status.pause_til ?? omPause.toISOString()
-  const gjelder = t.rich("gjelder", {
-    epost: avmelding.epost,
-    b: (x) => <b>{x}</b>,
-  })
+  const epost = { epost: avmelding.epost, b: (x: ReactNode) => <b>{x}</b> }
+  const gjelder = t.rich("gjelder", epost)
 
-  const velg = (valg: EtterAvmelding, ny: Tilstand, fokus = false) =>
+  const velg = (valg: EtterAvmelding) =>
     startOverforing(async () => {
-      const svar = await velgEtter(nokkel, {
-        valg,
-        sort_id: valg === "bare_sort" ? avmelding.sort?.id : undefined,
-      })
+      const svar = await velgEtter(nokkel, { valg })
       if ("feil" in svar) {
         si(svar.feil)
         return
       }
       settAvmelding(svar.avmelding)
-      settNa(ny)
       si(tb("lagret"))
-      if (fokus) {
-        settFokusStatus((n) => n + 1)
-      }
-    })
-
-  // «Meld av»: først nå skjer avmeldingen. Så vises valgene.
-  const meldAvNaa = () =>
-    startOverforing(async () => {
-      const svar = await meldAvNa(nokkel, alt)
-      if ("feil" in svar) {
-        si(svar.feil)
-        return
-      }
-      settAvmelding(svar.avmelding)
-      settNa(svar.avmelding.tilstand)
       settFokusStatus((n) => n + 1)
     })
 
-  // Teksten øverst følger det hun har valgt.
+  // Teksten øverst: spørsmålet før hun har valgt, så det som gjelder nå.
   const visning: {
     tekst: string
     linje: ReactNode
@@ -138,25 +133,21 @@ export default function Avmeldt({
             ? t("klarAlt")
             : nyhetsbrev
             ? t("klarNyhetsbrev")
+            : avmelding.type === "plante"
+            ? t("klarPlante", { navn })
             : t("klar", { navn }),
-          linje: gjelder,
+          linje: t.rich("klarLinje", epost),
           merke: "pa",
         }
       case "av":
         return {
-          tekst: nyhetsbrev ? t("avNyhetsbrev") : t("av", { navn }),
+          tekst: nyhetsbrev ? t("avNyhetsbrev") : t("av", { navn: navnAv }),
           linje: gjelder,
           merke: "av",
         }
-      case "igjen":
-        return {
-          tekst: nyhetsbrev ? t("igjenNyhetsbrev") : t("igjen", { navn }),
-          linje: gjelder,
-          merke: "pa",
-        }
       case "pause":
         return {
-          tekst: t("pause", { dato: dato(pauseTil) }),
+          tekst: t("pause", { dato: dato(avmelding.pause_til ?? omPause) }),
           linje: (
             <>
               {t("pauseLinje")} {gjelder}
@@ -186,12 +177,31 @@ export default function Avmeldt({
         }
       default:
         return {
-          tekst: t(`valg.${na}Status`, { navn, sort }),
+          tekst: t(`valg.${na}Status`, { navn }),
           linje: gjelder,
           merke: "pa",
         }
     }
   })()
+
+  // Tittelen og linjen på hvert kort.
+  const kort = (v: Kort): [string, string] => {
+    switch (v) {
+      case "av":
+        return nyhetsbrev
+          ? [t("valg.avNyhetsbrev"), t("valg.avNyhetsbrevLinje")]
+          : [t("valg.av", { navn: navnAv }), t("valg.avLinje")]
+      case "pause":
+        return [t("valg.pause"), t("valg.pauseLinje", { dato: dato(omPause) })]
+      case "uke":
+        return [
+          t("valg.uke"),
+          nyhetsbrev ? t("valg.ukeLinjeNyhetsbrev") : t("valg.ukeLinje"),
+        ]
+      default:
+        return [t(`valg.${v}`, { navn }), t(`valg.${v}Linje`)]
+    }
+  }
 
   const sendGrunn = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -209,19 +219,40 @@ export default function Avmeldt({
         return
       }
       settAvmelding(svar.avmelding)
-      if (grunn === "aldri_bedt") {
-        settNa("aldri")
-      }
       settTakk(grunn === "aldri_bedt" ? t("takkAldri") : t("takk"))
     })
   }
 
   const bilde = avmelding.bilde
-  const altAv = na === "alt" || na === "aldri"
+  const altAv = na === "alt" || na === "aldri" || avmelding.sperre !== null
+  // Stoppet: bare full avmelding, for et nei skal alltid gå. Sperret: ingen kort.
+  const kortene = avmelding.valg.filter(
+    (v): v is Kort =>
+      v !== "alt" &&
+      avmelding.sperre !== "sperret" &&
+      (avmelding.sperre !== "stoppet" || v === "av")
+  )
+  // «Hvorfor?» hører til når hun er meldt av med lenken. Takken etter «aldri bedt om dette» blir stående.
+  const visHvorfor =
+    na === "av" ||
+    (na === "alt" && avmelding.angre) ||
+    (na === "aldri" && takk !== null)
+  const folger = avmelding.alt
+  // Listen viser hva «alt» er. Følger hun ikke noe annet enn det lenken gjelder, står det i stedet. I ukesamlingen
+  // gjelder lenken alt, så der står listen alltid.
+  const visListe =
+    folger.annet ||
+    (alt &&
+      (folger.bonder.length > 0 ||
+        folger.planter.length > 0 ||
+        folger.nyhetsbrev))
 
   return (
     <div className="vs avside">
-      <section className="kvittert" aria-labelledby="vs-status">
+      <section
+        className={avmelding.angre ? "kvittert" : "kvittert klar"}
+        aria-labelledby="vs-status"
+      >
         <div className="kvittertbilde">
           <span className={bilde?.portrett ? "avbilde" : "avbilde hode"}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -244,59 +275,43 @@ export default function Avmeldt({
         </div>
         <div className="kvitterttekst" aria-live="polite">
           <h1 id="vs-status" ref={status} tabIndex={-1}>
-            {visning.tekst}
+            {hele(visning.tekst)}
           </h1>
           <p className="statuslinje">{visning.linje}</p>
         </div>
-        {na === "klar" ? (
+        {avmelding.angre && (
           <button
             type="button"
-            className="knapp angreknapp"
+            className="knapp kontur angreknapp"
             disabled={venter}
-            onClick={meldAvNaa}
+            onClick={() => velg("angre")}
           >
-            {t("meldAvKnapp")}
+            {t("angre")}
           </button>
-        ) : (
-          na !== "igjen" &&
-          na !== "aldri" && (
-            <button
-              type="button"
-              className="knapp kontur angreknapp"
-              disabled={venter}
-              onClick={() => velg("angre", "igjen", true)}
-            >
-              {t("angre")}
-            </button>
-          )
         )}
       </section>
 
-      {na !== "aldri" && na !== "klar" && (
-        <section className="heller" aria-labelledby="vs-heller">
-          <h2 id="vs-heller">{t("heller")}</h2>
-          <ul className="hellervalg">
-            {avmelding.valg
-              .filter((v): v is Hellervalg => v !== "angre" && v !== "alt")
-              .map((v) => {
+      {!alt && kortene.length > 0 && (
+        <section className="avvalg">
+          <ul className="hellervalg" aria-labelledby="vs-status">
+            {kortene.map((v) => {
                 const Ikon = IKON[v]
-                const linje =
-                  v === "pause"
-                    ? t("valg.pauseLinje", { dato: dato(omPause) })
-                    : t(`valg.${v}Linje`, { navn, sort })
+                const [tittel, linje] = kort(v)
+                // Full avmelding står som valgt når hovedfølgingen er avsluttet, også når adressen er stoppet.
+                const valgt = na === v || (v === "av" && avmelding.avmeldt)
                 return (
                   <li key={v}>
                     <button
                       type="button"
-                      aria-pressed={na === v}
+                      aria-pressed={valgt}
                       disabled={venter}
-                      onClick={() => na !== v && velg(v, v)}
+                      onClick={() => !valgt && velg(v)}
                     >
                       <span className="ikon" aria-hidden="true">
                         <Ikon />
                       </span>
                       <span className="valgtekst">
-                        <b>{t(`valg.${v}`, { navn, sort })}</b>
+                        <b>{hele(tittel)}</b>
                         <small>{linje}</small>
                       </span>
                       <span className="valgt" aria-hidden="true">
@@ -319,24 +334,55 @@ export default function Avmeldt({
         </section>
       )}
 
-      {na !== "klar" && (
-        <section className="altav" aria-labelledby="vs-alt">
-          <div>
-            <h2 id="vs-alt">{t("altTittel")}</h2>
-            <p>{t("altTekst")}</p>
-          </div>
-          <button
-            type="button"
-            className="knapp kontur"
-            disabled={altAv || venter}
-            onClick={() => velg("alt", "alt", true)}
-          >
-            {altAv ? t("meldtAv") : t("altKnapp")}
-          </button>
-        </section>
-      )}
+      {/* Boksen viser hva «alt» er for henne, så hun ser hva hun melder seg av før hun trykker. */}
+      <section className="altav" aria-labelledby="vs-alt">
+        <div>
+          <h2 id="vs-alt">{t("altTittel")}</h2>
+          <p>{t("altTekst")}</p>
+          {visListe ? (
+            <dl className="altliste">
+              {folger.bonder.length > 0 && (
+                <div>
+                  <dt>{t("altBonder")}</dt>
+                  <dd>{folger.bonder.join(", ")}</dd>
+                </div>
+              )}
+              {folger.planter.length > 0 && (
+                <div>
+                  <dt>{t("altPlanter")}</dt>
+                  <dd>{folger.planter.join(", ")}</dd>
+                </div>
+              )}
+              {folger.nyhetsbrev && (
+                <div>
+                  <dt>{t("altNyhetsbrev")}</dt>
+                  <dd>{t("altNyhetsbrevNavn")}</dd>
+                </div>
+              )}
+            </dl>
+          ) : (
+            <p className="altingen">{t("altIngenAnnet")}</p>
+          )}
+          <p className="altlenke">
+            <Link
+              className="lenke"
+              href={`/varsler/${encodeURIComponent(avmelding.lenke)}`}
+            >
+              {t("altEndre")}
+            </Link>
+          </p>
+        </div>
+        <button
+          type="button"
+          className="knapp kontur"
+          disabled={altAv || venter}
+          onClick={() => velg("alt")}
+        >
+          {altAv ? t("meldtAv") : t("altKnapp")}
+        </button>
+      </section>
 
-      {na !== "klar" && (
+      {visHvorfor && (
         <section className="hvorfor" aria-labelledby="vs-hvorfor">
           {takk ? (
             <p className="takk" ref={takkRef} tabIndex={-1}>
@@ -383,15 +429,6 @@ export default function Avmeldt({
           )}
         </section>
       )}
-
-      <p className="noyaktig">
-        <Link
-          className="lenke"
-          href={`/varsler/${encodeURIComponent(avmelding.lenke)}`}
-        >
-          {t("noyaktig")}
-        </Link>
-      </p>
       {beskjed}
     </div>
   )

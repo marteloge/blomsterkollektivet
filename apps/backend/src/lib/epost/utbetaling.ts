@@ -5,7 +5,7 @@ import { fraOre, stripe, stripeErPa, stripeErTest } from "../stripe"
 import { tekst } from "../tekster"
 import { lesStripeordre, META } from "../utbetaling"
 import { butikkLenke, locale, sendEpost } from "../varsel"
-import { avsnitt, bunn, dokument, fakta, knapp, kroner, ordretabell, testmerke, tittel, topp, type Sumlinje } from "./oppsett"
+import { avsnitt, bunn, dokument, fakta, knapp, kroner, ordretabell, testmerke, tittel, type Sumlinje } from "./oppsett"
 import { KOLLEKTIVET } from "./tema"
 
 // E-POSTENE OM UTBETALINGEN, til bonden (docs/epost.md del 3, skissen design/blaatrykk/epost-utbetaling.html):
@@ -73,7 +73,6 @@ export function utbetalingPaVei(e: Utbetalingsepost) {
     },
     [
       e.test ? testmerke(tekst(sprak, "epost.utbetaling.test")) : null,
-      topp(),
       tittel({ overlinje: tekst(sprak, "epost.utbetaling.overlinje", { belop }), tittel: tekst(sprak, "epost.utbetaling.tittel") }),
       avsnitt([tekst(sprak, "epost.utbetaling.tekst", { belop, antall, dropp })]),
       fakta([
@@ -126,7 +125,6 @@ export function utbetalingFeilet(e: Feiletepost) {
     : tekst(sprak, "epost.utbetaling.feilet.tekstUtenBelop")
   const epost = dokument(KOLLEKTIVET, { sprak, emne, forhandstekst: forste }, [
     e.test ? testmerke(tekst(sprak, "epost.utbetaling.test")) : null,
-    topp(),
     tittel({ tittel: tekst(sprak, "epost.utbetaling.feilet.tittel") }),
     avsnitt([forste, tekst(sprak, "epost.utbetaling.feilet.hva")]),
     fakta([
@@ -152,7 +150,6 @@ export function kontoKlar(e: { sprak: string; test: boolean; lenke: string }) {
   const forste = tekst(sprak, "epost.utbetaling.klar.tekst")
   const epost = dokument(KOLLEKTIVET, { sprak, emne, forhandstekst: forste }, [
     e.test ? testmerke(tekst(sprak, "epost.utbetaling.test")) : null,
-    topp(),
     tittel({ tittel: tekst(sprak, "epost.utbetaling.klar.emne") }),
     avsnitt([forste, tekst(sprak, "epost.utbetaling.klar.utbetales")]),
     knapp({ href: e.lenke, tekst: tekst(sprak, "epost.utbetaling.klar.knapp") }),

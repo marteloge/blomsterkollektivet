@@ -5,6 +5,7 @@ import { lesBestilling, type Ordre } from "../kassevisning"
 import { avmeldingForKjoper } from "../kjopervarsel"
 import { tekst } from "../tekster"
 import { butikkLenke, droppsti, locale, merkene, sendEpost } from "../varsel"
+import { lesBlomster } from "./bilder"
 import {
   avsnitt,
   beskjed,
@@ -102,9 +103,22 @@ function betalt(sprak: string, o: Pick<Ordre, "betaling">, belop: number) {
     : tekst(sprak, "epost.kvittering.medKortUtenMerke", { belop: sum })
 }
 
-// ORDRETABELLEN: hver sort, summen av pluggene, mengderabatten og rabattkoden hver for seg, frakten, totalen og
-// merverdiavgiften når selgeren er registrert. Beløpene er Medusas. tillegg: frakten står som «sendes i samme pakke».
-function tabell(sprak: string, o: Ordre, { tittel: overskrift, tillegg = false }: { tittel: string; tillegg?: boolean }) {
+// Blomsterhodet til hver vare i ordrene, til linjene i tabellen. Tomt når bryteren for blomsterbildene er av.
+type Hoder = Map<string, string>
+const lesHoder = async (container: MedusaContainer, ...ordrer: Ordre[]): Promise<Hoder> =>
+  new Map(
+    (await lesBlomster(container, { varer: ordrer.flatMap((o) => o.linjer.map((l) => l.vare_id)) })).map((b) => [b.vare_id, b.bilde])
+  )
+const hodet = (hoder: Hoder, l: Ordre["linjer"][number]) => (l.vare_id ? hoder.get(l.vare_id) ?? null : null)
+
+// ORDRETABELLEN: hver sort med hodet sitt, summen av pluggene, mengderabatten og rabattkoden hver for seg, frakten,
+// totalen og merverdiavgiften når selgeren er registrert. Beløpene er Medusas. tillegg: frakten står som «sendes i
+// samme pakke».
+function tabell(
+  sprak: string,
+  o: Ordre,
+  { tittel: overskrift, tillegg = false, hoder }: { tittel: string; tillegg?: boolean; hoder: Hoder }
+) {
   const mengde = o.sum.rabatt - o.rabattkoder.reduce((s, k) => s + k.belop, 0)
   const summer: Sumlinje[] = [
     { navn: tekst(sprak, "epost.ordre.varer", { antall: o.plugger }), belop: kroner(sprak, o.sum.varer) },
@@ -129,18 +143,20 @@ function tabell(sprak: string, o: Ordre, { tittel: overskrift, tillegg = false }
   ]
   return ordretabell({
     tittel: overskrift,
-    linjer: o.linjer.map((l): Ordrelinje => ({ navn: l.navn, detalj: detalj(sprak, l), belop: kroner(sprak, l.sum) })),
+    linjer: o.linjer.map(
+      (l): Ordrelinje => ({ navn: l.navn, detalj: detalj(sprak, l), belop: kroner(sprak, l.sum), bilde: hodet(hoder, l) })
+    ),
     summer,
     total: { navn: tekst(sprak, "epost.kvittering.totalt"), belop: kroner(sprak, o.sum.total) },
     mva: o.selger?.mva_registrert ? { navn: tekst(sprak, "epost.kvittering.mva"), belop: kroner(sprak, o.sum.mva) } : null,
   })
 }
 
-// Det som er i pakken, uten priser («Pakken er sendt»).
-const innhold = (sprak: string, o: Ordre) =>
+// Det som er i pakken, uten priser («Pakken er sendt», og hele pakken i tillegget til bonden).
+const innhold = (o: Ordre, overskrift: string, sprak: string, hoder: Hoder) =>
   ordretabell({
-    tittel: tekst(sprak, "epost.sendt.iPakken"),
-    linjer: o.linjer.map((l) => ({ navn: l.navn, belop: antallTekst(sprak, l) })),
+    tittel: overskrift,
+    linjer: o.linjer.map((l) => ({ navn: l.navn, belop: antallTekst(sprak, l), bilde: hodet(hoder, l) })),
   })
 
 const adresse = (sprak: string, o: Ordre): Kloss | null =>
@@ -231,7 +247,7 @@ export async function sendKvittering(container: MedusaContainer, o: Ordre) {
     return
   }
   const sprak = o.sprak
-  const k = await kunden(container, o)
+  const [k, hoder] = await Promise.all([kunden(container, o), lesHoder(container, o)])
   const emne = testEmne(o, tekst(sprak, "epost.kvittering.emne", { nummer: o.nummer, merke: k.merke }))
   const navn = o.adresse?.fornavn?.trim()
   const epost = dokument(
@@ -245,9 +261,9 @@ export async function sendKvittering(container: MedusaContainer, o: Ordre) {
         sendes: o.dropp.sendes,
       }),
     },
+    // Ingen bonde øverst: det hun betalte, står først, og bonden står med bildet sitt ved selgeren.
     [
       test(sprak, o),
-      topp(),
       tittel({
         overlinje: tekst(sprak, "epost.kvittering.overlinje"),
         tittel: navn ? tekst(sprak, "epost.kvittering.tittel", { navn }) : tekst(sprak, "epost.ordre.kunde.tittel"),
@@ -264,6 +280,7 @@ export async function sendKvittering(container: MedusaContainer, o: Ordre) {
         tittel: o.dropp.medbonder.length
           ? tekst(sprak, "epost.ordre.bestilt", { dropp: o.dropp.navn, merke: fraBondene(sprak, o) })
           : tekst(sprak, "epost.kvittering.kjopt"),
+        hoder,
       }),
       avbestilling(sprak, o, k.merke),
       adresse(sprak, o),
@@ -289,12 +306,11 @@ export async function sendTilleggKvittering(container: MedusaContainer, tillegg:
     return
   }
   const sprak = tillegg.sprak
-  const k = await kunden(container, hele)
+  const [k, hoder] = await Promise.all([kunden(container, hele), lesHoder(container, tillegg)])
   const emne = testEmne(tillegg, tekst(sprak, "epost.kvittering.tilleggEmne", { nummer: hele.nummer, merke: k.merke }))
   const forste = tekst(sprak, "epost.ordre.tillegg.tekst", { merke: k.merke, dropp: hele.dropp.navn })
   const epost = dokument(k.tema, { sprak, emne, forhandstekst: forste }, [
     test(sprak, tillegg),
-    topp(),
     tittel({ overlinje: tekst(sprak, "epost.kvittering.overlinje"), tittel: tekst(sprak, "epost.ordre.tillegg.tittel") }),
     avsnitt([forste]),
     fakta([
@@ -305,7 +321,7 @@ export async function sendTilleggKvittering(container: MedusaContainer, tillegg:
       { navn: tekst(sprak, "epost.kvittering.dato"), verdi: dato(sprak, tillegg.lagt_inn) },
       { navn: tekst(sprak, "epost.kvittering.betaltNa"), verdi: betalt(sprak, tillegg, tillegg.sum.total) },
     ]),
-    tabell(sprak, tillegg, { tittel: tekst(sprak, "epost.ordre.tillegg.lagtTil"), tillegg: true }),
+    tabell(sprak, tillegg, { tittel: tekst(sprak, "epost.ordre.tillegg.lagtTil"), tillegg: true, hoder }),
     tittel({ tittel: tekst(sprak, "epost.kvittering.hele"), niva: 2 }),
     fakta([
       { navn: tekst(sprak, "epost.kvittering.plugger"), verdi: String(hele.plugger) },
@@ -344,7 +360,6 @@ export async function sendRefusjon(
   const kort = o.betaling?.mate === "kort" ? o.betaling : null
   const epost = dokument(k.tema, { sprak, emne, forhandstekst: forste }, [
     test(sprak, o),
-    topp(),
     tittel({ tittel: tekst(sprak, "epost.refusjon.tittel") }),
     avsnitt([forste]),
     fakta([
@@ -525,7 +540,7 @@ export async function sendPakkenErSendt(container: MedusaContainer, o: Ordre, sp
     return
   }
   const sprak = o.sprak
-  const k = await kunden(container, o)
+  const [k, hoder] = await Promise.all([kunden(container, o), lesHoder(container, o)])
   const emne = tekst(sprak, "epost.ordre.sendt.emne", { merke: k.merke })
   const forste = tekst(sprak, "epost.ordre.sendt.tekst", { merke: k.merke, dropp: o.dropp.navn })
   const epost = dokument(k.tema, { sprak, emne, forhandstekst: forste }, [
@@ -537,7 +552,7 @@ export async function sendPakkenErSendt(container: MedusaContainer, o: Ordre, sp
       ...(sporingsnummer ? [{ navn: tekst(sprak, "epost.sendt.sporing"), verdi: sporingsnummer }] : []),
     ]),
     knapp({ href: kvitteringslenke(container, o), tekst: tekst(sprak, "epost.kvittering.knapp") }),
-    innhold(sprak, o),
+    innhold(o, tekst(sprak, "epost.sendt.iPakken"), sprak, hoder),
     adresse(sprak, o),
     boks({ tittel: tekst(sprak, "epost.sendt.narKommer"), tekster: [tekst(sprak, "epost.ordre.sendt.pakkUt")] }),
     avsnitt([tekst(sprak, "epost.sendt.galt", { merke: k.merke })], { liten: true }),
@@ -644,7 +659,6 @@ function tilBonden(
   const betalt = tillegg ?? o
   return dokument(KOLLEKTIVET, { sprak, emne, forhandstekst: forste.join(" ") }, [
     betalt.test ? testmerke(tekst(sprak, "epost.ordre.bonde.test")) : null,
-    topp(),
     tittel({
       overlinje: o.dropp.navn,
       tittel: tekst(sprak, "epost.ordre.bonde.tittel", { navn: kundenavn(o) }),
@@ -675,13 +689,14 @@ export async function sendNyOrdreTilBonden(container: MedusaContainer, o: Ordre)
       : tekst(sprak, "epost.ordre.bonde.tekst", { navn, plugger: o.plugger, dropp: o.dropp.navn }),
     ...[bindende(sprak, o)].filter((t): t is string => !!t),
   ]
+  const hoder = await lesHoder(container, o)
   await sendEpost(container, "ny bestilling til bonden", {
     til,
     emne,
     ...tilBonden(container, o, {
       emne,
       forste,
-      tabeller: [tabell(sprak, o, { tittel: tekst(sprak, "epost.ordre.bonde.bestillingen") })],
+      tabeller: [tabell(sprak, o, { tittel: tekst(sprak, "epost.ordre.bonde.bestillingen"), hoder })],
     }),
   })
 }
@@ -703,6 +718,7 @@ export async function sendTilleggTilBonden(container: MedusaContainer, tillegg: 
     }),
     ...[bindende(sprak, tillegg)].filter((t): t is string => !!t),
   ]
+  const hoder = await lesHoder(container, tillegg, hele)
   await sendEpost(container, "tillegg til bestilling, til bonden", {
     til,
     emne,
@@ -711,11 +727,8 @@ export async function sendTilleggTilBonden(container: MedusaContainer, tillegg: 
       forste,
       tillegg,
       tabeller: [
-        tabell(sprak, tillegg, { tittel: tekst(sprak, "epost.ordre.tillegg.lagtTil"), tillegg: true }),
-        ordretabell({
-          tittel: tekst(sprak, "epost.ordre.bonde.helePakken"),
-          linjer: hele.linjer.map((l) => ({ navn: l.navn, belop: antallTekst(sprak, l) })),
-        }),
+        tabell(sprak, tillegg, { tittel: tekst(sprak, "epost.ordre.tillegg.lagtTil"), tillegg: true, hoder }),
+        innhold(hele, tekst(sprak, "epost.ordre.bonde.helePakken"), sprak, hoder),
       ],
     }),
   })

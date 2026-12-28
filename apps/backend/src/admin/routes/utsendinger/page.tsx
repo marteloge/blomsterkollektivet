@@ -53,7 +53,7 @@ const TYPER: Record<string, string> = {
   velkommen: "Velkomst",
   dropp_apnet: "Dropp åpnet",
   frist_snart: "Fristen nærmer seg",
-  ny_hendelse: "Ny hendelse",
+  ny_hendelse: "Nytt arrangement",
   nyhetsbrev: "Nyhetsbrev",
 }
 
@@ -65,7 +65,7 @@ const STATUSER: { status: Status; tekst: string; farge: "grey" | "blue" | "green
   { status: "feilet", tekst: "Feilet", farge: "red" },
 ]
 
-const VALG: Record<string, string> = { dropp: "nye dropp", frist: "siste dager", hendelser: "kurs og dager i hagen" }
+const VALG: Record<string, string> = { dropp: "nye dropp", frist: "siste dager", hendelser: "kurs og arrangementer" }
 
 // Admin og API-et ligger på samme adresse, og nettleseren sender med innloggingen.
 async function hent<T>(sti: string): Promise<T> {
@@ -329,8 +329,8 @@ const PROVER: Record<string, string> = {
   dropp_apnet: "Dropp åpnet",
   dropp_apnet_plante: "Dropp åpnet, til en som følger en plante",
   frist_snart: "Fristen nærmer seg",
-  ny_hendelse: "Ny hendelse",
-  samlet: "Samlet (dropp og hendelse)",
+  ny_hendelse: "Nytt arrangement",
+  samlet: "Samlet (dropp og arrangement)",
 }
 
 const SPRAK: Record<string, string> = { nb: "Norsk", sv: "Svensk", da: "Dansk", en: "Engelsk" }

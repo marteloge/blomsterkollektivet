@@ -1,17 +1,15 @@
 {
   "felles": [
-    "Ingen av de 79 e-postene har bilder. Skissen for «Et dropp åpner» har blomsterhodene, bildet av bonden og navnet i butikkens skrift. E-postene til følgerne har ingen plass til bilder i koden.",
-    "Kvitteringen har plass til et bilde av sorten på hver linje, men ingen sender bildet inn. Linjene er derfor bare tekst.",
-    "Logoen til bonden vises bare når den er lastet opp som PNG. Et JPEG gjøres om til WebP ved opplasting, og WebP hoppes over i e-post fordi Outlook ikke leser det. Da står bare navnet.",
-    "Blomsterkollektivets egne e-poster har en gråbeige bunn (#f6f1ea). Butikken har den varme (#FFEDE0). Navnet øverst står i Georgia, ikke i logoskriften.",
-    "Brødteksten er mørk brun (#2b2220). Designregelen sier svart.",
+    "Utseendet er anbefalingen D fra runde 14 (design/runde14/d): kremfarget flate, navnet som bilde øverst, erteblomsten under kortet og bunnteksten på flaten. Bondens farger gjelder flaten, titlene og knappen. Teksten er alltid svart.",
+    "Blomsterhodene er slått av (EPOST_BLOMSTERBILDER), for retten til sortsbildene er ikke avklart. Med bryteren på får e-postene som selger blomster en flate med hodene øverst, og ordrelinjene får hodet sitt. Ny sendetid og refusjon har ingen ordrelinjer, og får ingen hoder.",
+    "Logoen til bonden vises når den er PNG eller JPG. WebP hoppes over i e-post fordi Outlook ikke leser det. Da står bare navnet. Portrettet hentes fra /epost/portrett/:handle i Medusa som en liten JPEG (192 px) med utsnittet hun har valgt.",
     "Klokkeslett skrives på tre måter: «kl. 10–14», «kl. 10:00–14:00» og «kl. 23:59» ved siden av «kl. 23.59».",
     "Samtalene og forespørslene sier at svar på e-posten ikke kommer fram. På tjeneren er adressen uten svar (EPOST_INGEN_SVAR) ikke satt, så de sendes fra hei@, og svar havner der.",
-    "Alle har tekstutgave og forhåndstekst, og alle holder seg på mobil og i mørk modus i denne oversikten. Ingen er sett i Gmail, Outlook eller Apple Mail.",
+    "Alle har tekstutgave og forhåndstekst, og alle er sett i Chromium på 660 og 375 piksler, lyst og mørkt. Ingen er sett i Gmail, Outlook eller Apple Mail.",
     "Testgården har rosa farger på siden sin, så e-postene fra henne er rosa. Det er bondens eget utseende. Lenkene går til localhost fordi e-postene er tegnet lokalt."
   ],
   "eposter": {
-    "bestilling-kvittering": ["Linjene har ikke bilde av sorten.", "Fristen står som «kl. 23:59». Andre e-poster skriver «kl. 23.59»."],
+    "bestilling-kvittering": ["Fristen står som «kl. 23:59». Andre e-poster skriver «kl. 23.59»."],
     "bestilling-kvittering-tillegg": ["«Hele bestillingen» nevner ikke rabattkodene som er brukt."],
     "bestilling-tillegg-til-bonden": ["Emnet sier tillegg, men overskriften sier «Ny bestilling»."],
     "bestilling-refusjon-hel": ["«Til kortet: Som slutter på 0007» har stor S midt i linjen."],
@@ -25,7 +23,7 @@
     "konto-kontaktkvittering": ["Sier at svar ikke kommer fram. På tjeneren kommer de fram til hei@."],
     "konto-foresporsel-bonde": ["Sier at svar ikke kommer fram. På tjeneren kommer de fram til hei@."],
     "konto-meldt-samtale": ["Knappen går til listen over samtaler, ikke til samtalen som er meldt."],
-    "folgere-dropp-apnet": ["Skissen har blomsterhodene og bildet av bonden. Denne har bare tekst."],
+    "folgere-dropp-apnet": ["Testgården har verken logo eller portrett, så bonden står uten bilde. Se «fra en bonde uten egne farger» for bildet."],
     "folgere-velkommen-nyhetsbrev": ["Bunnen sier «for å følge Blomsterkollektivet på Blomsterkollektivet»."],
     "folgere-ny-hendelse": ["«Plasser: 8 plasser» sier ordet to ganger.", "Tiden står som «kl. 10:00–14:00». Påmeldingen skriver «kl. 10–14»."],
     "folgere-planlagt-brett": ["Har ikke avmelding med ett trykk, bare «Slett brettet» nederst."],

@@ -21,10 +21,13 @@ const Mottaker = model
     forsok: model.number().default(0),
     // Hvorfor den ble hoppet over, eller siste feil.
     merknad: model.text().nullable(),
-    // Avmeldingen med nøkkelen skjer bare første gang. Lenken åpnes ofte flere ganger, og e-postprogram kan hente
-    // den på forhånd. Et nytt kall skal ikke oppheve det hun valgte etterpå (etter_valg, siste valg på siden).
+    // Avmeldingssiden (src/workflows/folging/avmelding.ts). etter_valg er det hun valgte sist med nøkkelen, og
+    // avmeldt_at når nøkkelen sist meldte henne av (full avmelding eller alt). for_valg er feltene lenken har endret,
+    // med verdien før og verdien den satte, så «Angre» bare setter tilbake det lenken gjorde, også når lenken åpnes
+    // på nytt.
     avmeldt_at: model.dateTime().nullable(),
     etter_valg: model.text().nullable(),
+    for_valg: model.json().nullable(),
     nokkel: model.text().unique(),
     utsending: model.belongsTo(() => Utsending, { mappedBy: "mottakere" }),
     abonnent: model.belongsTo(() => Abonnent, { mappedBy: "mottakere" }),
