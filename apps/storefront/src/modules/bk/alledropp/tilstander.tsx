@@ -4,7 +4,6 @@ import { utsnitt } from "@modules/bk/felles/bondemerke"
 import { Folgknapp } from "@modules/bk/folg/folgknapp"
 import { getTranslations } from "next-intl/server"
 import Link from "next/link"
-import { CSSProperties } from "react"
 
 // DE ANDRE TILSTANDENE på «Alle dropp» (design/runde17/dropp-ny-mal.js): ingen dropp passer valgene, ingen dropp
 // i det hele tatt, og bare ett dropp. Påmeldingen er nyhetsbrevet på forsiden, som sier fra når et dropp åpner, og
@@ -49,20 +48,12 @@ export async function Tomtresultat({
   )
 }
 
-// Ingen dropp er ute: tegningene, nyhetsbrevet, og bøndene man kan følge for å få e-post når de åpner et dropp.
+// Ingen dropp er ute: midtstilt og uten tegning, som de andre tomme tilstandene. Nyhetsbrevet, og bøndene man kan
+// følge for å få e-post når de åpner et dropp.
 export async function Ingendropp({ bonder }: { bonder: Kartbonde[] }) {
   const t = await getTranslations("dropp.liste.ingen")
   return (
     <article className="vindu ingenvindu" aria-labelledby="ingen-tittel">
-      <div className="tegninger" aria-hidden="true">
-        {(["kosmos", "skabiosa", "knopp"] as const).map((motiv) => (
-          <span
-            key={motiv}
-            className={`tegning t-${motiv}`}
-            style={{ "--motiv": `url("/blaatrykk/blomster/${motiv}.svg")` } as CSSProperties}
-          />
-        ))}
-      </div>
       <div className="vinduinn">
         <h2 id="ingen-tittel">{t("tittel")}</h2>
         <p className="vingress">{t("tekst")}</p>

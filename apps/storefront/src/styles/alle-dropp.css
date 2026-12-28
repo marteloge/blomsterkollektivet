@@ -331,16 +331,12 @@ html:not(.js) .alledropp .kartknapp { display: none; }
 .alledropp .tomtresultat .fjernalle { color: var(--blekk); font-size: 15px; }
 .alledropp .tomtresultat p:last-child { margin-top: 16px; }
 
-.alledropp .vindu.ingenvindu { min-height: 430px; background: color-mix(in srgb, var(--kort) 60%, var(--bunn)); }
-.alledropp .vindu.ingenvindu .vinduinn { padding: 32px 0 40px 48px; }
-.alledropp .vindu.ingenvindu h2 { font-size: clamp(52px, 6vw, 84px); }
-.alledropp .vindu.ingenvindu .vingress { margin-top: 14px; color: var(--dus); }
-.alledropp .tegninger { position: absolute; z-index: -1; right: 0; top: 0; bottom: 0; width: 46%; }
-.alledropp .tegninger .tegning { position: absolute; aspect-ratio: 489 / 668; background: var(--trykk); -webkit-mask: var(--motiv) no-repeat center / contain; mask: var(--motiv) no-repeat center / contain; }
-.alledropp .t-kosmos { right: 34%; top: 6%; width: 40%; }
-.alledropp .t-skabiosa { right: 6%; top: 34%; width: 34%; }
-.alledropp .t-knopp { right: 44%; top: 56%; width: 22%; }
+.alledropp .vindu.ingenvindu { justify-content: center; min-height: 380px; background: color-mix(in srgb, var(--kort) 60%, var(--bunn)); text-align: center; }
+.alledropp .vindu.ingenvindu .vinduinn { max-width: 900px; padding: 48px 32px 52px; }
+.alledropp .vindu.ingenvindu h2 { font-size: clamp(52px, 6vw, 84px); text-wrap: balance; }
+.alledropp .vindu.ingenvindu .vingress { margin: 14px auto 0; color: var(--dus); }
 .alledropp .ingenvalg { margin-top: 22px; }
+.alledropp .vindu.ingenvindu .folgliste { justify-content: center; text-align: left; }
 .alledropp .folgtittel { margin-top: 24px; font-size: 15px; font-weight: 700; }
 .alledropp .folgliste { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .alledropp .folgliste li { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 8px; border-radius: 999px; background: var(--kort); box-shadow: 0 0 0 1px var(--linje); font-size: 14px; line-height: 1.25; color: var(--dus); }
@@ -478,16 +474,10 @@ html:has(.alledropp :is(.filterark, .kartdialog)[open]) { overflow: hidden; }
   .alledropp .tomtresultat { min-height: calc(100svh - 120px - var(--linjeh)); padding: 20px 8px 40px; }
 
   .alledropp .vindu.ingenvindu { flex-direction: column; align-items: stretch; min-height: 0; --hjorne: 24px; }
-  .alledropp .vindu.ingenvindu .tegninger { position: relative; width: 100%; height: 150px; }
-  .alledropp .vindu.ingenvindu .vinduinn { padding: 8px 20px 24px; }
+  .alledropp .vindu.ingenvindu .vinduinn { padding: 36px 20px 32px; }
   .alledropp .vindu.ingenvindu h2 { font-size: 44px; }
   .alledropp .folgliste li { width: 100%; border-radius: 18px; }
   .alledropp .folgliste li > :last-child { margin-left: auto; }
-  .alledropp .vindu.ingenvindu .tegninger { height: 170px; }
-  .alledropp .tegninger .tegning { width: auto; height: 100%; }
-  .alledropp .t-kosmos { right: 42%; top: 0; }
-  .alledropp .t-skabiosa { right: 8%; top: 22%; height: 78%; }
-  .alledropp .t-knopp { display: none; }
 
   .alledropp .plugg { margin-top: 56px; }
   .alledropp .steg { grid-template-columns: 1fr; gap: 14px; margin-top: 22px; }

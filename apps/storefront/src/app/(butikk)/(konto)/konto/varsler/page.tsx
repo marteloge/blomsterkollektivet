@@ -21,7 +21,6 @@ export default async function Kontovarsler() {
   if (!kunde || !status) {
     redirect(`/logg-inn?neste=${encodeURIComponent("/konto/varsler")}`)
   }
-  const t = await getTranslations("konto.varsler")
   const navn = [kunde.first_name, kunde.last_name].filter(Boolean).join(" ") || kunde.email
 
   const nav = <Kontonav navn={navn} her="varsler" />
