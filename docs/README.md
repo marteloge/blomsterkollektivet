@@ -1236,3 +1236,24 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
   - «Fortsett med Google» med Martes konto førte til «Min side» uten feilmelding. Kontoen har nå både passord og Google, fortsatt én konto, og passordet er urørt (innloggingen er også administrator).
   - Feil nøkkel gir 401, administrator med lenke 400, `reset-password` for `lenke` 404.
   - WebKit på 1440, 390 og 320 px og fire språk, 120 lastinger med `/logg-inn`, `/ny-konto` og `/logg-inn/lenke`: ingen funn.
+
+### 2026-12-28, nær midnatt: farger kan oversettes, nye droppkort på forsiden og bondens side, smale telefoner, og bonden velger utsnitt
+
+- Fra Marte: «Oversette farger, Forsiden og bondens side, Små mobilting fra gjennomgangen, Toppbildet på kortet, --> kan du fikse alle disse? Ekte betaling --> kan du ta meg gjennom steg for steg? Danziger: - dropp å tenk på dette. Frakt og merverdiavgift -->usikker på hva du mener her?»
+- **Danziger er lagt bort** (Martes valg). Bildene ligger ute som de er, og vi venter ikke på svar. Ført i `docs/for-lansering.md`. Blomsterbildene i e-post er fortsatt av, det har hun ikke sagt noe om.
+- Bygget av fire agenter samtidig, gjennomgått av én som ikke hadde bygget noe.
+- **Fargen på en sort kan oversettes.** Feltet «Farge med ord» står nå under hvert språk for en sort på siden Plantebibliotek i Medusa-admin. Medusa legger ikke nye felt til i oversettelsesinnstillingene av seg selv, så skriptet `oversettbar-farge` gjør det (`docs/drift.md`, «Engangsskript i Medusa»). Uten oversettelse vises fargegruppen som før.
+- **Oversettelsene er slått på lokalt** for slekt, art, serie og sort, så lokalt er likt produksjon (de sto av siden 2026-12-22).
+- **Forsiden og bondens side bruker kortene fra «Alle dropp».** Kortet er én delt komponent med egen stil (`styles/droppflis.css`, rotklasse `.flisliste`). De gamle kortene, `droppkort.css` og tekstnøklene deres er fjernet. På bondens side står ikke hennes eget navn på kortet, men «Sammen med …» når droppet har flere bønder.
+  - **Valg:** tre kort i bredden også når bonden bare har ett dropp. Da står ett kort på en tredjedel av bredden. Seksjonen har ikke lenger egen overskrift for dem som kommer: merkelappen sier «Åpner om …».
+- **Smale telefoner:** logoen krymper under 375 px, så «Meny» står innenfor skjermen ned til 320 px. Funnet underveis og rettet: knappen «Finn favoritten din» var 331 px bred og dro overskriften og ingressen på forsiden ut til høyre under 375 px. Det lå også i produksjon. Knappen krymper nå, og har to hoder under 340 px.
+- **`viewport-fit=cover`** er lagt inn, så `env(safe-area-inset-*)` virker på iPhone. Ytterrammene, toppen, bunnen og alt som er festet til kanten, har fått sideinnrykk for hakket, også de tre dialogene som fyller skjermen på mobil. På skjerm uten hakk er alt som før (målt: 0 ulike elementer på 32 kjøringer).
+- **Bonden velger utsnittet av toppbildet** under «Bildet i toppen»: hun trykker eller drar et merke på bildet, eller bruker to skyvere, og ser kortet og toppen av droppsiden med en gang. «Midtstill» nullstiller. Verdien lagres som hele prosenter («77% 60%»), og kortfargen regnes ut på nytt.
+- **Fra gjennomgangen, rettet:** pulsen på «Åpent nå» på bondens side var slettet ved en feil, en regel for stedsnavn på forsiden traff de nye kortene, og dialogene manglet sideinnrykk for hakket.
+- **Prøvd lokalt:**
+  - Farge: lagret «Ljusgul» for Banana Scoop på svensk gjennom admin-ruten, sett i feltet i Medusa-admin, i `/blomst` og på sortssiden på svensk, ikke på norsk eller dansk. For lang tekst og norsk som oversettelse gir 400. Skriptet kjørt to ganger: første la til feltet, andre endret ingenting. Prøveverdien er tatt bort igjen.
+  - Kort: `/`, `/dropp` og `/bonde/blomster-i-byen` sett som bilde på 1440, 390 og 320 px.
+  - Utsnitt som testbonden i nettleser: trykk, dra, piltaster, lagring (`77% 60%` og ny kortfarge i databasen, og `--fx`/`--fy` på kortet på `/dropp`), speiling, «Midtstill» (tomt felt, ny farge). Ugyldige verdier gir 400, og en annen bondes dropp gir 404. Testdroppet er satt tilbake.
+  - Telefon: logo og «Meny» målt i WebKit på 320 og 360 px, forsiden på 320–390 px.
+- **Sjekker:** tsc 0 i begge apper, eslint 0 på endrede filer, enhetstester 19 filer og 230 av 230.
+- **Ikke sett:** sikre soner på en ekte iPhone (kan ikke prøves i Playwright), «Sammen med …» på et kort (ingen lokale dropp har flere bønder), «Fortsett» på et kort med lagret brett, og velgeren med finger.

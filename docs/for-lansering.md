@@ -31,7 +31,7 @@ Listen bygger på koden og databasen slik de er lokalt, og på sidene sett i net
 | **Startmalens sider må stenges** | Gjort 2026-12-21: koden ligger i `apps/storefront/src/app/_startmal/`, så `/no/store`, `/no/cart`, `/buy`, `/ucp/v1` og `/.well-known/ucp` gir 404. Siden for «fant ikke» er fortsatt Next sin egen på engelsk |
 | **Drift** | Butikken og Medusa kjører på `bk-1` hos Hetzner, på `blomsterkollektivet.no` bak Cloudflare, med brannmur, e-post, nattlig kopi og måling. Det som gjenstår, står i [drift.md](drift.md): kopi av backupen utenfor Hetzner |
 | **Det ekte droppet** | Databasen har et testdropp med tre sorter og én pakke. Det ekte Scoop-droppet (13 sorter, priser, antall, frist, tekst, bilde) må settes opp gjennom bondens sider |
-| **Bildene** | Alle 26 bildene i plantebiblioteket står med rettighet «uavklart». De er Danzigers. Uten et ja kan de ikke ligge ute |
+| **Bildene** | Alle 26 bildene i plantebiblioteket står med rettighet «uavklart». De er Danzigers. Marte 2026-12-28: «dropp å tenk på dette». Det er ikke lenger en stopper, og bildene ligger ute som de er |
 
 ## Bør være på plass
 
@@ -71,7 +71,7 @@ Dette stopper kassen, og kan ikke løses i koden.
 5. **E-post.** Utsending virker (2026-12-20): Resend, fra `Blomsterkollektivet <hei@blomsterkollektivet.no>`, med en nøkkel som bare kan sende fra dette domenet. Marte har Resend Pro fra før, uten dagsgrense og med 50 000 e-poster i måneden. `hei@` går til Martes egen Gmail fra 2026-12-28, og hun svarer som `hei@` derfra gjennom Resend (se [drift.md](drift.md), «Innboksen for `hei@`»). Alt annet til domenet går også dit. Åpent: en felles innboks som Fjola også kan lese.
 6. **Drift.** Hvor skal det kjøre? Medusa Cloud er det enkleste og har søket som trengs for semantisk søk. Egen tjener er mer arbeid og gir mer kontroll. Prisene er ikke sammenlignet.
 7. **Vilkår, angrerett og personvern.** Skrevet 2026-12-22 ([vilkar.md](vilkar.md)). Bør leses av noen som kan forbrukerkjøp, og Forbrukertilsynet bør svare på om levende pluggplanter er unntatt fra angreretten.
-8. **Danziger.** Tillatelse til å selge Scoop videre til privatkunder og til å bruke bildene.
+8. **Danziger.** Tillatelse til å selge Scoop videre til privatkunder og til å bruke bildene. Marte 2026-12-28: lagt bort, vi venter ikke på svar. Blomsterbildene i e-post er fortsatt av (`EPOST_BLOMSTERBILDER`), det har hun ikke sagt noe om.
 9. **Adressen til bonden.** Skal gateadressen vises på bondens side? Den lagres, men vises ikke nå, fordi den for mange er hjemmeadressen.
 10. **Domenet.** `blomsterkollektivet.no` viser i dag en skisse Marte har laget av en floristtjeneste («Finn din florist», på undersidene kalt «Knopp»). Det finnes ingen tjeneste bak, så siden kan byttes ut. Den lover tilbud fra tre florister innen 48 timer og har et påmeldingsskjema, og bør derfor ikke bli liggende under navnet. `lokaleblomster.no` er også Martes og står parkert.
 11. **Nyhetsbrevet.** Bygget 2026-12-20 i butikken, ikke som egen kommer-side: påmelding nederst på forsiden med valget jobb eller hobby, de fire delene som kommer i 2027, og siden «Om oss». Adressene lagres i Medusa og ses på siden «Påmeldinger» i admin. Det som mangler før noen får e-post: en tjeneste som sender, bekreftelse av adressen og en lenke for avmelding. Tekstene må godkjennes.
