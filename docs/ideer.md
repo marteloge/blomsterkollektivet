@@ -13,6 +13,7 @@ Ideer fra Marte som ikke er bestemt eller bygget. Nye ideer legges her, med dato
 | Sesongplanlegging med KI (MCP) | 2026-12-22 | Bare idé, for senere | Under |
 | Prisliste for godkjente forhandlere (stilker) | 2026-12-22 | Notert. Bygger på [stilker.md](stilker.md) | Under |
 | Bondens e-poster: skriv til følgerne, se hvordan e-postene ser ut, og egne farger | 2026-12-28 | Idé, ikke bygget. Deler er planlagt i [epost.md](epost.md) | Under |
+| Kundens profil: se kjøpene, lagre blomster, logge inn med Google, og kjøp som følger med e-postadressen | 2026-12-28 | Skrevet ned. Mye finnes, se under | Under |
 
 ## Blomsterabonnement
 
@@ -285,3 +286,35 @@ Det er tre ting:
 
 - **Bonden ser tallet før hun sender:** «Sendes til 214 følgere. 31 av dem får den mandag, samlet med resten.»
 - **Et valgfritt felt «Gjelder til».** Er datoen passert når e-posten skal sendes, hoppes den over, som for kurs i dag.
+
+## Kundens profil: se kjøpene, lagre blomster, logge inn med Google
+
+**Marte, 2026-12-28:** «Når noen handler, så skulle vi gjerne hatt en profil til kunden sånn at de kan se sine ordre, og at de skal kunne "lagre" blomster, følge ting osv. med en egen profil. Bør nok ha login med Google osv.» Og: «Om en kjøper noe på en e-post, så kan kanskje kjøpene dukke opp om en lager en profil med den e-posten?» Skrives ned enn så lenge.
+
+**Det som finnes i dag** (sett i den lokale butikken 2026-12-28, bilder i `design/blaatrykk/folg-i-dag/konto-*.png`):
+
+- **Min side (`/konto`)** med Om deg, Bestillinger, Meldinger og Følger og varsler.
+- **Bestillinger** viser det hun har bestilt mens hun var logget inn.
+- **Følger og varsler** viser bøndene, plantene og nyhetsbrevet hun følger. Først må adressen være bevist, med Google eller med lenken i e-posten «Koble varslene til kontoen din». Det hun fulgte før hun laget kontoen, følger da med.
+- **Google-innlogging er bygget, men ikke slått på.** Nøklene fra Google mangler, både lokalt og på tjeneren (`GOOGLE_CLIENT_ID` og `GOOGLE_CLIENT_SECRET` i `apps/backend/medusa-config.ts`).
+- **Hun kan handle uten konto.** Da ser hun bestillingen med lenken i kvitteringen.
+
+**Det som mangler:**
+
+- **Kjøp uten konto dukker ikke opp** når hun lager konto med samme adresse. Bestillingene henger på kunden som handlet (`customer_id` i `apps/backend/src/lib/ordre.ts`), og Medusas overføring av ordre er stengt med vilje (`stengtOrdreoverforing` i `apps/backend/src/lib/kasse.ts`).
+- **Å «lagre» en blomst uten e-post finnes ikke.** Å følge en plante gir e-post når et dropp åpner.
+- **Ingen spør om hun vil lage konto etter et kjøp.** Det spørres bare når hun lagrer et planlagt brett uten å være logget inn (`apps/storefront/src/modules/bk/dropp/kontovindu.tsx`).
+- **Andre innlogginger enn e-post og Google** er ikke bygget, for eksempel Vipps eller Apple.
+
+**Forslag (ikke bestemt):**
+
+- **Kjøpene følger med når adressen er bevist,** med Google eller med lenken i e-posten. Det er samme bevis som varslene bruker i dag. Uten bevis følger de ikke med, for en bestilling viser navn, adresse og telefon, og en konto kan lages med hvilken som helst adresse.
+- **Etter et kjøp:** «Lag konto, så ser du bestillingen på Min side», med adressen fylt inn.
+- **«Lagre» som et hjerte på sorten,** med en liste under Min side, uten e-post.
+- **Slå på Google.** Du lager en OAuth-klient i Google Cloud, og nøklene legges i `.env` på tjeneren.
+- **Vipps-innlogging** passer norske kunder, og kan tas sammen med Vipps i kassen. Hva det koster, er ikke sjekket.
+
+**Spørsmål:**
+
+- **Skal hun fortsatt kunne handle uten konto?**
+- **Skal «lagre» og «følg» være samme knapp,** med e-post som et valg?

@@ -23,8 +23,9 @@
      Knappen e-postprogrammet selv viser (List-Unsubscribe-Post), melder fortsatt av med en gang, uten denne siden.
      «Hvorfor meldte du deg av?» vises bare når hun er meldt av, og forsvinner når hun angrer.
      Variantene (?type=): bonde (standard), frist, oppdatering (ikke bygget, se docs/ideer.md), plante og nyhetsbrev.
+     Marte 2026-12-28: ingen «Bare én sort» for en plante. Enten følger hun skabiosa, eller ikke. Bare de vanlige valgene.
      Ekte: Blomster i Byen, Marte, Stavanger, bildet av Marte, og tekstene fra siden som er bygget.
-     Funnet på: kunden og adressen hennes, at hun følger Banana Scoop, og tekstene som er nye i dette forslaget. -->
+     Funnet på: kunden og adressen hennes, og tekstene som er nye i dette forslaget. -->
 <span class="skisse">Skisse, forslag 28. desember. Navn og tall er funnet på.<span class="varianter">Fra e-posten om: <a href="?type=bonde">bonden</a> · <a href="?type=frist">fristen</a> · <a href="?type=oppdatering">det bonden skriver selv</a> · <a href="?type=plante">planten</a> · <a href="?type=nyhetsbrev">nyhetsbrevet</a></span><span class="varianter"><a href="varsler-av.html">Skissen fra 20. desember</a></span></span>
 
 <header class="hode">
@@ -100,7 +101,6 @@
     uke: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>`,
     pause: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>`,
     frist: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`,
-    sort: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3.5a3.5 3.5 0 0 1 0 5M12 15.5a3.5 3.5 0 0 1 0 5M3.5 12a3.5 3.5 0 0 1 5 0M15.5 12a3.5 3.5 0 0 1 5 0"/></svg>`,
     sjelden: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>`,
     oppdatering: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg>`,
     av: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>`,
@@ -132,9 +132,8 @@
       bilde: "../assets/blaatrykk/hoder/marshmallow.webp",
       sporsmal: "Hva vil du få om skabiosa?",
       avstatus: "Du får ikke flere e-poster om skabiosa.",
-      rekke: ["sort", "uke", "pause", "av"],
+      rekke: ["uke", "pause", "av"],
       valg: {
-        sort: { tittel: "Bare én sort: Banana Scoop", linje: "E-post når et dropp med Banana Scoop åpner. Ikke resten av skabiosaen.", status: "Du får bare e-post om Banana Scoop." },
         uke: { ...felles.uke, status: "Du får e-post om skabiosa samlet én gang i uka." },
         pause: felles.pause,
         av: { tittel: "Ingen e-post om skabiosa", linje: "Du slutter å følge. Du kan følge igjen når du vil." },

@@ -4,23 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Avmeldingen: i dag og forslaget — Blomsterkollektivet</title>
+<title>Følg og meld av: i dag og forslaget — Blomsterkollektivet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="blaatrykk.css">
 <style>
-/* OVERSIKTEN over avmeldingen, 2026-12-28. Til Marte, som ikke ser bilder i samtalen. «I dag» er skjermbilder fra den
-   lokale butikken. «Forslaget» er skissen varsler-av-valg.html i en ramme, og den kan trykkes på. */
+/* OVERSIKTEN over å følge og melde seg av, 2026-12-28. Til Marte, som ikke ser bilder i samtalen. «I dag» er skjermbilder
+   fra den lokale butikken og e-postene slik koden tegner dem (../epostoversikt). «Forslaget» er skissen
+   varsler-av-valg.html i en ramme, og den kan trykkes på. */
 body { padding-bottom: 120px; }
 .ov { max-width: 1280px; margin: 0 auto; padding: 48px 40px 0; }
 .ov h1 { font-size: clamp(40px, 4.4vw, 60px); line-height: 1.04; }
 .ov .ingress { max-width: 720px; margin-top: 14px; font-size: 18px; line-height: 1.55; color: var(--dus); }
 .ov nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-weight: 700; }
 .ov nav a { text-decoration: underline; text-underline-offset: 4px; }
-.ov section { margin-top: 84px; }
-.ov h2 { font-size: clamp(30px, 3vw, 40px); }
-.ov h3 { margin-top: 40px; font: 800 13px/1.2 "Manrope", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--dus); }
+.ov section { margin-top: 96px; }
+.ov h2 { font-size: clamp(32px, 3.2vw, 44px); }
+.ov h3 { margin-top: 48px; font: 400 26px/1.15 var(--serif); color: var(--tittelfarge); }
+.ov h4 { margin-top: 28px; font: 800 13px/1.2 "Manrope", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--dus); }
 .ov section > p { max-width: 720px; margin-top: 10px; font-size: 17px; line-height: 1.55; }
 .ov ul.punkter { max-width: 720px; margin-top: 12px; padding-left: 20px; list-style: disc; font-size: 16.5px; line-height: 1.55; }
 .ov ul.punkter li + li { margin-top: 6px; }
@@ -29,11 +31,18 @@ body { padding-bottom: 120px; }
 .idag figure { margin: 0; }
 .idag figcaption { margin-bottom: 8px; font-size: 15px; font-weight: 700; }
 .idag img { display: block; width: 100%; height: auto; border: 1px solid var(--linje); border-radius: 16px; }
+/* E-POSTENE slik koden tegner dem i dag, i en ramme på e-postens bredde. */
+.epost { max-width: 700px; margin-top: 16px; }
+.epost p { margin-bottom: 8px; font-size: 15px; font-weight: 700; }
+.epost iframe { display: block; width: 100%; height: 660px; border: 1px solid var(--linje); border-radius: 16px; background: #fff; }
 /* FORSLAGET: skissen i en ramme som er bred nok til at den viser utgaven for bred skjerm. */
 .ramme { margin-top: 16px; border: 1px solid var(--linje); border-radius: 16px; overflow: hidden; background: var(--bunn); }
-.ramme iframe { display: block; width: 100%; height: 940px; border: 0; }
+.ramme iframe { display: block; width: 100%; height: 900px; border: 0; }
 .rammelinje { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; margin-top: 8px; font-size: 14.5px; color: var(--dus); }
 .rammelinje a { font-weight: 700; color: var(--blekk); text-decoration: underline; text-underline-offset: 3px; }
+/* SPØRSMÅL og funn: en flate, så de er lette å finne igjen. */
+.merk { max-width: 760px; margin-top: 20px; padding: 18px 22px; border-radius: 18px; background: var(--flate); font-size: 16.5px; line-height: 1.55; }
+.merk b { display: block; margin-bottom: 4px; }
 @media (max-width: 900px) {
   .ov { padding: 28px 20px 0; }
 }
@@ -42,20 +51,114 @@ body { padding-bottom: 120px; }
 <body>
 
 <main class="ov">
-  <h1>Avmeldingen: i dag og forslaget</h1>
-  <p class="ingress">Siden kunden kommer til når hun trykker «Få ikke flere e-poster om …» nederst i en e-post. Under «I dag» er skjermbilder fra butikken slik den er bygget. Under «Forslaget» er skissen, og den kan du trykke på.</p>
-  <nav aria-label="På siden"><a href="#bonde">Fra en e-post om en bonde</a><a href="#plante">Fra en e-post om en plante</a><a href="#velg">Velg hva du får</a></nav>
+  <h1>Følg og meld av: i dag og forslaget</h1>
+  <p class="ingress">Slik ser det ut når noen følger en plante eller nyhetsbrevet, og når hun melder seg av igjen. «I dag» er skjermbilder fra butikken slik den er bygget, og e-postene slik koden tegner dem. «Forslaget» er skissen av avmeldingen, og den kan du trykke på.</p>
+  <nav aria-label="På siden"><a href="#plante">Planter</a><a href="#nyhetsbrev">Nyhetsbrevet</a><a href="#konto">Med konto</a><a href="#velg">Velg hva du får</a><a href="#funn">Det jeg så</a><a href="#bonde">En bonde</a></nav>
+
+  <section id="plante">
+    <h2>Planter</h2>
+    <p>En plante følges uansett hvilken bonde som selger den. Hun får e-post når et dropp med planten åpner, og ingenting annet. Bildene sier «Scabiosa» fordi den lokale databasen er eldre. I butikken som er ute, heter slekten «Skabiosa».</p>
+
+    <h3>Hun begynner å følge</h3>
+    <h4>I dag</h4>
+    <div class="idag">
+      <figure><figcaption>1. Knappen står på siden til planten i plantebiblioteket.</figcaption><img src="folg-i-dag/plante-1-side.png" alt="Siden til Scabiosa med knappen «Følg Scabiosa»" width="1440" height="900"></figure>
+      <figure><figcaption>2. Uten konto skriver hun e-postadressen. Nyhetsbrevet er ikke krysset av.</figcaption><img src="folg-i-dag/plante-2-skjema.png" alt="Skjemaet «Følg Scabiosa» med felt for e-postadresse og et valg for nyhetsbrevet" width="1440" height="900"></figure>
+      <figure><figcaption>3. Hun følger med en gang. Ingen bekreftelse i e-post først.</figcaption><img src="folg-i-dag/plante-3-takk.png" alt="Kvitteringen «Du følger Scabiosa»" width="1440" height="900"></figure>
+    </div>
+    <p>E-postene under er tegnet av koden med testdata, i utseendet de har i dag. Det nye e-postdesignet er ikke bygget.</p>
+    <div class="epost"><p>4. Velkomsten kommer med en gang, med «Var det ikke deg? Meld av med ett trykk».</p><iframe src="../epostoversikt/eposter/folgere-velkommen-plante.html" title="Velkomst-e-posten for en plante"></iframe></div>
+    <div class="epost"><p>5. E-posten hun får når et dropp med planten åpner.</p><iframe src="../epostoversikt/eposter/folgere-dropp-apnet-plante.html" title="E-posten om et nytt dropp med planten"></iframe></div>
+
+    <div class="merk"><b>Spørsmål: skal en kunne følge én sort?</b>I dag har hver sort sin egen knapp, «Følg Banana Scoop», i tillegg til knappen for hele slekten. Du sa at en enten følger skabiosa eller ikke. Gjelder det også her, så knappen på sortsiden følger hele slekten?</div>
+    <div class="idag">
+      <figure><figcaption>Siden til én sort, med egen knapp.</figcaption><img src="folg-i-dag/sort-1-side.png" alt="Siden til Banana Scoop med knappen «Følg Banana Scoop»" width="1440" height="900"></figure>
+    </div>
+
+    <h3>Hun melder seg av</h3>
+    <h4>I dag</h4>
+    <div class="idag">
+      <figure><figcaption>1. Lenken nederst i e-posten åpner et spørsmål.</figcaption><img src="avmelding-i-dag/plante-1-sporsmal.png" alt="Spørsmålet «Få ikke flere e-poster om Scabiosa?» med knappen «Meld av»" width="1440" height="900"></figure>
+      <figure><figcaption>2. Etter «Meld av». Bare to milde valg.</figcaption><img src="avmelding-i-dag/plante-2-avmeldt.png" alt="Siden etter avmelding fra en plante, med «Samlet én gang i uka» og «Pause all e-post i 30 dager»" width="1440" height="1791"></figure>
+    </div>
+    <ul class="punkter">
+      <li>I dag kommer «Bare én sort» i tillegg når e-posten gjaldt en sort og hun følger hele slekten. Det tas bort når siden bygges.</li>
+      <li>I tittelen deles «e-poster» over to linjer ved bindestreken. Ikke rettet.</li>
+    </ul>
+    <h4>Forslaget</h4>
+    <div class="ramme"><iframe src="varsler-av-valg.html?type=plante" title="Skissen for en plante"></iframe></div>
+    <p class="rammelinje"><span>Bare de vanlige valgene. Ingen «Bare én sort».</span><a href="varsler-av-valg.html?type=plante">Åpne skissen alene</a></p>
+  </section>
+
+  <section id="nyhetsbrev">
+    <h2>Nyhetsbrevet fra Blomsterkollektivet</h2>
+    <p>Nyhetsbrevet er det eneste som ikke gjelder en bonde eller en plante. Hun kan melde seg på to steder: nederst på forsiden, og med krysset i skjemaet når hun følger noe annet.</p>
+    <div class="merk"><b>Nyhetsbrevet kan ikke skrives eller sendes fra systemet ennå.</b>Påmeldingen og avmeldingen virker, og du ser dem som er påmeldt, i admin. Selve brevet finnes ikke. Tekstene lover likevel noe: «Et par ganger i måneden» står på siden «Velg hva du får».</div>
+
+    <h3>Hun melder seg på</h3>
+    <h4>I dag</h4>
+    <div class="idag">
+      <figure><figcaption>1. Nederst på forsiden. Jobb eller hobby må velges.</figcaption><img src="folg-i-dag/nyhet-1-skjema.png" alt="«Få beskjed når noe åpner» med felt for e-postadresse og valget jobb eller hobby" width="1440" height="900"></figure>
+      <figure><figcaption>2. Etterpå kan hun skrive et ønske.</figcaption><img src="folg-i-dag/nyhet-2-takk.png" alt="Takk, med et felt for å skrive et ønske" width="1440" height="900"></figure>
+    </div>
+    <div class="epost"><p>3. Velkomsten.</p><iframe src="../epostoversikt/eposter/folgere-velkommen-nyhetsbrev.html" title="Velkomst-e-posten for nyhetsbrevet"></iframe></div>
+
+    <h3>Hun melder seg av</h3>
+    <h4>I dag</h4>
+    <div class="idag">
+      <figure><figcaption>1. Spørsmålet.</figcaption><img src="avmelding-i-dag/nyhet-1-sporsmal.png" alt="Spørsmålet «Få ikke flere nyhetsbrev?» med knappen «Meld av»" width="1440" height="900"></figure>
+      <figure><figcaption>2. Etter «Meld av». Det første milde valget er «Bare et par ganger i året».</figcaption><img src="avmelding-i-dag/nyhet-2-avmeldt.png" alt="Siden etter avmelding fra nyhetsbrevet" width="1440" height="1887"></figure>
+    </div>
+    <h4>Forslaget</h4>
+    <div class="ramme"><iframe src="varsler-av-valg.html?type=nyhetsbrev" title="Skissen for nyhetsbrevet"></iframe></div>
+    <p class="rammelinje"><span>Prøv et valg, og så «Angre».</span><a href="varsler-av-valg.html?type=nyhetsbrev">Åpne skissen alene</a></p>
+  </section>
+
+  <section id="konto">
+    <h2>Med konto</h2>
+    <p>Ja, hun ser det hun følger, under Min side. Først må hun vise at adressen er hennes, fordi en konto kan lages med hvilken som helst adresse. Uten det kunne hvem som helst sett og endret varslene til en annen.</p>
+    <div class="idag">
+      <figure><figcaption>1. Min side, rett etter at kontoen er laget.</figcaption><img src="folg-i-dag/konto-1-minside.png" alt="Min side med Om deg, Bestillinger, Meldinger og Følger og varsler" width="1440" height="1813"></figure>
+      <figure><figcaption>2. «Følger og varsler» første gang. Vi sender en lenke til adressen.</figcaption><img src="folg-i-dag/konto-2-bekreft.png" alt="«Bekreft adressen din først», med knappen «Send på nytt»" width="1440" height="1066"></figure>
+      <figure><figcaption>3. Lenken i e-posten åpner denne siden. Hun trykker på knappen.</figcaption><img src="folg-i-dag/konto-3-koble.png" alt="«Koble varslene til kontoen din» med knappen «Koble til kontoen»" width="1440" height="900"></figure>
+      <figure><figcaption>4. Nå står det hun fulgte før hun laget kontoen, under Min side.</figcaption><img src="folg-i-dag/konto-4-varsler.png" alt="«Følger og varsler» under Min side, med Scabiosa og nyhetsbrevet" width="1440" height="2481"></figure>
+      <figure><figcaption>5. Bestillinger under Min side. Tom her, fordi prøvekontoen ikke har handlet.</figcaption><img src="folg-i-dag/konto-5-bestillinger.png" alt="Bestillinger under Min side, uten bestillinger" width="1440" height="900"></figure>
+    </div>
+    <ul class="punkter">
+      <li>Logger hun inn med Google, er adressen bevist med en gang, og steg 2 og 3 faller bort. Google-innlogging er bygget, men ikke slått på.</li>
+      <li>Bestillinger gjort uten konto dukker ikke opp når hun lager konto med samme adresse. Det står i idébanken.</li>
+    </ul>
+  </section>
+
+  <section id="velg">
+    <h2>Velg hva du får</h2>
+    <p>Den andre lenken i e-postene går hit, uten innlogging. Her følger hun én plante og nyhetsbrevet.</p>
+    <div class="idag">
+      <figure><img src="folg-i-dag/velg-plante-nyhet.png" alt="Siden «Følger og varsler» med Scabiosa under Planter du følger, og nyhetsbrevet slått på" width="1440" height="2578"></figure>
+    </div>
+  </section>
+
+  <section id="funn">
+    <h2>Det jeg så</h2>
+    <ul class="punkter">
+      <li><b>Velkomsten kan gjelde to ting.</b> Følger hun en plante og krysser av for nyhetsbrevet i samme skjema, stopper «Meld av» i velkomsten begge. Siden sier bare «Du får ikke flere e-poster om Scabiosa».</li>
+      <li><b>Nyhetsbrevet lover hvor ofte det kommer,</b> men kan ikke sendes ennå.</li>
+      <li><b>Etter «Angre» står «Hvorfor meldte du deg av?» fortsatt.</b> Forslaget retter det.</li>
+    </ul>
+  </section>
 
   <section id="bonde">
-    <h2>Fra en e-post om en bonde</h2>
+    <h2>En bonde</h2>
+    <p>Dette har du sett før. Det står her så alt er på ett sted.</p>
 
-    <h3>I dag</h3>
+    <h4>I dag</h4>
     <div class="idag">
       <figure><figcaption>1. Lenken åpner et spørsmål. Ingenting er endret ennå.</figcaption><img src="avmelding-i-dag/1-sporsmal.png" alt="Spørsmålet «Få ikke flere e-poster om Blomster i Byen?» med knappen «Meld av»" width="1440" height="900"></figure>
       <figure><figcaption>2. Etter «Meld av». Nå kommer de milde valgene.</figcaption><img src="avmelding-i-dag/2-avmeldt.png" alt="Siden etter avmelding, med «Vil du heller …», «Meld av alt» og «Hvorfor meldte du deg av?»" width="1440" height="1932"></figure>
+      <figure><figcaption>3. «Velg hva du får», med de tre valgene per bonde.</figcaption><img src="avmelding-i-dag/3-velg.png" alt="Siden «Følger og varsler» med valgene for Blomster i Byen" width="1440" height="2745"></figure>
     </div>
 
-    <h3>Forslaget</h3>
+    <h4>Forslaget</h4>
     <ul class="punkter">
       <li>De milde valgene står først, og ingenting skjer før hun velger.</li>
       <li>Full avmelding er det fjerde kortet, like stort som de andre.</li>
@@ -63,35 +166,6 @@ body { padding-bottom: 120px; }
     </ul>
     <div class="ramme"><iframe src="varsler-av-valg.html?type=bonde" title="Skissen for en bonde"></iframe></div>
     <p class="rammelinje"><span>Prøv et valg, og så «Angre».</span><a href="varsler-av-valg.html?type=bonde">Åpne skissen alene</a></p>
-  </section>
-
-  <section id="plante">
-    <h2>Fra en e-post om en plante</h2>
-    <p>Siden er den samme, med blomsten i stedet for bildet av bonden. Bildene sier «Scabiosa» fordi den lokale databasen er eldre. I butikken som er ute, heter slekten «Skabiosa».</p>
-
-    <h3>I dag</h3>
-    <div class="idag">
-      <figure><figcaption>1. Spørsmålet.</figcaption><img src="avmelding-i-dag/plante-1-sporsmal.png" alt="Spørsmålet «Få ikke flere e-poster om Scabiosa?» med knappen «Meld av»" width="1440" height="900"></figure>
-      <figure><figcaption>2. Etter «Meld av». Bare to milde valg.</figcaption><img src="avmelding-i-dag/plante-2-avmeldt.png" alt="Siden etter avmelding fra en plante, med «Samlet én gang i uka» og «Pause all e-post i 30 dager»" width="1440" height="1791"></figure>
-    </div>
-    <ul class="punkter">
-      <li>«Bare én sort» kommer i tillegg når e-posten gjaldt en sort og hun følger hele slekten. Det er lest i koden, ikke sett.</li>
-      <li>I tittelen deles «e-poster» over to linjer ved bindestreken. Ikke rettet.</li>
-    </ul>
-
-    <h3>Forslaget</h3>
-    <div class="ramme"><iframe src="varsler-av-valg.html?type=plante" title="Skissen for en plante"></iframe></div>
-    <p class="rammelinje"><span>Her følger hun hele slekten, og e-posten gjaldt Banana Scoop.</span><a href="varsler-av-valg.html?type=plante">Åpne skissen alene</a></p>
-  </section>
-
-  <section id="velg">
-    <h2>Velg hva du får</h2>
-    <p>Den andre lenken i e-postene går hit, uten innlogging. De tre kortene under bonden er valgene hun har i dag. «Oppdateringer fra bonden» blir et fjerde kort i samme rad, hvis det bygges.</p>
-
-    <h3>I dag</h3>
-    <div class="idag">
-      <figure><img src="avmelding-i-dag/3-velg.png" alt="Siden «Følger og varsler» med valgene for Blomster i Byen, nyhetsbrevet og hvor ofte" width="1440" height="2745"></figure>
-    </div>
   </section>
 </main>
 
