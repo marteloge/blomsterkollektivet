@@ -384,11 +384,11 @@ Alt som betyr noe, er tekst. Logoen og sortsbildene i sluttsalget kan mangle ute
 ### Avsendernavn og svaradresse
 
 - **Avsender:** «{merke} via Blomsterkollektivet» &lt;hei@blomsterkollektivet.no&gt; i alt kunden får om ett kjøp, én påmelding eller én bonde. Det finnes allerede som `epost.folg.fra` på fire språk. Adressen er alltid vår, for SPF, DKIM og DMARC gjelder vårt domene.
-- **E-post er enveis (Marte 2026-12-29).** Ingen e-post har svaradresse til bonden, uansett nivå. Bunnen sier «Svarer du på denne e-posten, kommer svaret ikke fram.», med lenken «Skriv til {merke}».
+- **E-post er enveis (Marte 2026-12-28).** Ingen e-post har svaradresse til bonden, uansett nivå. Bunnen sier «Svarer du på denne e-posten, kommer svaret ikke fram.», med lenken «Skriv til {merke}».
   - **Lenken går til** samtalen på bestillingen når e-posten har en bestilling, til påmeldingen når den har en påmelding, og ellers til kontaktskjemaet på bondens side (`/bonde/<handle>#kontakt`). Har bonden skjult kontaktdelen, står bare setningen.
   - **Bondens e-post står fortsatt i selgerblokken på kvitteringen,** fordi selgeren skal kunne nås.
   - **Svar som likevel sendes:** e-postene går fra `EPOST_INGEN_SVAR` når den er satt. Er den ikke satt, går de fra `hei@`, og svar havner hos Marte. Slik er det på tjeneren nå, og slik bør det være så lenge det er få svar, så ingen forsvinner.
-  - **Før 2026-12-29** gikk svar til e-posten på bondens profil.
+  - **Før 2026-12-28** gikk svar til e-posten på bondens profil.
 - **Samtalene** går fortsatt fra `EPOST_INGEN_SVAR`, med «Svar her».
 - **Til bonden og til Marte:** «Blomsterkollektivet», svar til oss.
 - **Premium, senere:** eget avsenderdomene («Blom i Vase &lt;post@blomivase.no&gt;»). Krever at domenet hennes legges inn hos Resend med DKIM, og at vi følger med på at det virker. Ikke nå.

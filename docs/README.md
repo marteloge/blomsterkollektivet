@@ -813,7 +813,7 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Vist Marte:** delen «Bygget 28. desember» øverst i `design/blaatrykk/avmelding-oversikt.html`, og e-postene i `design/epostoversikt/`.
   - **Ikke gjort:** lagt ut. Da kjører migrasjonen ved oppstart, butikken må bygges på nytt, og `EPOST_INGEN_SVAR` bør settes samtidig. Nytt på lista i [for-lansering.md](for-lansering.md): se e-postene i tre e-postprogrammer, blomsterbildene, jurist på teksten ved «Følg», og at nyhetsbrevet lover hvor ofte det kommer uten at det kan sendes.
 
-### 2026-12-29, bondens adresse og svar på e-post
+### 2026-12-28, bondens adresse og svar på e-post
 
 - Fra Marte: nyhetsbrevet har to lag, ett fra oss og ett fra bøndene. Kan bonden sende fra `fjola@blomsterkollektivet.no` og videresende til sin egen e-post? Skal svar komme inn som melding på plattformen, eller holder «videresend e-post til»? Kan Pro og Premium få `[navn]@blomsterkollektivet.no`? Svar: svar går allerede til e-posten på bondens profil, så «videresend til» finnes uten noen regel. Egen adresse går an (systemet sender, Cloudflare videresender), men hun kan ikke skrive nye e-poster fra den. Svar inn på plattformen er den dyre varianten. Forslag: behold dagens, legg til knappen «Skriv til Fjola», og ta egen adresse som Pro eller Premium senere. Skrevet i [ideer.md](ideer.md), «Egen adresse og svar». Ikke bygget, ikke bestemt.
 - Fra Marte: enig, adressen forblir vår. Skal bare Pro og Premium kunne ta imot svar, og gratis sende fra en adresse uten svar? Eller kompliserer det, og alle henvises til nettsiden? Svar: det kompliserer. Forslag: samme regel for alle, med knappen «Skriv til Fjola» inn i innboksen som finnes, svaradressen til bonden tas bort, og e-postsvar går til `hei@` så lenge det er få. Skrevet i [ideer.md](ideer.md). Bestemt: adressen er vår. Resten ikke bestemt, ikke bygget.
@@ -825,5 +825,5 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Sett kjøre:** fulgte Blomster i Byen med en prøveadresse. Varselet i databasen har ingen svaradresse, tekstutgaven har setningen og lenken, og lenken lander med «Ta kontakt» øverst i 390 og 1440 piksler. Etter «Følg» går fokus fortsatt til «Du følger Blomster i Byen». Kvitteringen og følger-e-posten er sett i oversikten.
   - **Kjørt etter siste endring:** `tsc` i begge appene (ingen feil), lint på endrede filer (ingen feil), `pnpm test:unit` (169 av 169).
   - **Ikke sett:** lenken på blomsterkollektivet.no. Der finnes ingen bonde ennå, så det er ingen side å åpne.
-  - **Endrer det som sto 28. desember:** `EPOST_INGEN_SVAR` bør ikke settes på tjeneren nå. Uten den går e-postene fra `hei@`, og svar som likevel sendes, havner hos Marte i stedet for å forsvinne.
+  - **Endrer det som sto tidligere i dag:** `EPOST_INGEN_SVAR` bør ikke settes på tjeneren nå. Uten den går e-postene fra `hei@`, og svar som likevel sendes, havner hos Marte i stedet for å forsvinne.
   - Prøvefølgerne er slettet.

@@ -652,7 +652,7 @@ export function beskjed(t: Eposttema, b: Beskjed) {
   )
 }
 
-// E-POST ER ENVEIS (Marte 2026-12-29). Det som går i en bondes navn, sendes fra adressen som ikke tar imot svar, og
+// E-POST ER ENVEIS (Marte 2026-12-28). Det som går i en bondes navn, sendes fra adressen som ikke tar imot svar, og
 // sier i bunnen at svar ikke kommer fram, med lenken «Skriv til {merke}» dit hun kan skrive på nettsiden. Uten
 // lenke (bonden viser ikke kontaktskjemaet) står bare setningen.
 export const ikkeSvar = (sprak: string, merke: string, href: string | null): Inline =>

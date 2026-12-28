@@ -209,7 +209,7 @@ export function epostTema(side: Innhold, rad: Abonnementsrad | null, valg: Omit<
 }
 
 // Avsenderen for det kunden får i en bondes navn: «{merke} via Blomsterkollektivet», fra adressen som ikke tar imot
-// svar. E-post er enveis (Marte 2026-12-29): bunnen sier at svar ikke kommer fram, og hvor hun kan skrive (ikkeSvar i
+// svar. E-post er enveis (Marte 2026-12-28): bunnen sier at svar ikke kommer fram, og hvor hun kan skrive (ikkeSvar i
 // src/lib/epost/oppsett.ts).
 export type Avsender = { avsendernavn: string; ingenSvar: true }
 

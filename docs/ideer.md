@@ -287,7 +287,7 @@ Det er tre ting:
 - **Bonden ser tallet før hun sender:** «Sendes til 214 følgere. 31 av dem får den mandag, samlet med resten.»
 - **Et valgfritt felt «Gjelder til».** Er datoen passert når e-posten skal sendes, hoppes den over, som for kurs i dag.
 
-**Egen adresse og svar. Marte, 2026-12-29:** «Nyhetsbrevet: det er to lag her. Den ene er fra oss og den andre er fra bøndene.» Hun spør om bonden kan sende fra `fjola@blomsterkollektivet.no` og videresende til sin egen e-post, om svar bør komme inn som melding på plattformen, og om bønder med Pro eller Premium kan få `[navn]@blomsterkollektivet.no`. Ikke bestemt.
+**Egen adresse og svar. Marte, 2026-12-28:** «Nyhetsbrevet: det er to lag her. Den ene er fra oss og den andre er fra bøndene.» Hun spør om bonden kan sende fra `fjola@blomsterkollektivet.no` og videresende til sin egen e-post, om svar bør komme inn som melding på plattformen, og om bønder med Pro eller Premium kan få `[navn]@blomsterkollektivet.no`. Ikke bestemt.
 
 **Slik er det i dag:**
 
@@ -309,7 +309,7 @@ Det er tre ting:
 - **Ser `fjola@blomsterkollektivet.no` ut som en ansatt hos oss?** Adressen sier at hun er Blomsterkollektivet. Navnet «Fjola via Blomsterkollektivet» sier at hun selger gjennom oss.
 - **Hva skjer med adressen når en bonde slutter?**
 
-**Marte, 2026-12-29:** «Enig, tror vi beholder adressen som vår.» Bestemt: avsenderadressen er vår, ingen `[navn]@` nå. Hun spør om bare Pro og Premium skal kunne ta imot svar, og gratis sende fra en adresse som ikke tar imot svar, eller om alle bare skal henvises til nettsiden. Ikke bestemt.
+**Marte, 2026-12-28:** «Enig, tror vi beholder adressen som vår.» Bestemt: avsenderadressen er vår, ingen `[navn]@` nå. Hun spør om bare Pro og Premium skal kunne ta imot svar, og gratis sende fra en adresse som ikke tar imot svar, eller om alle bare skal henvises til nettsiden. Ikke bestemt.
 
 **Forslag (ikke bestemt): samme regel for alle, ikke per nivå.**
 
@@ -320,7 +320,7 @@ Det er tre ting:
 
 **Spørsmål:** vil bøndene ha svarene i sin egen e-post? Spør Fjola.
 
-**Bestemt av Marte 2026-12-29:** «Da holder vi e-post som enveis», og henviser til nettsiden der kunden kan ta kontakt med bonden. Likt for alle nivåer. Bygget samme dag, se [epost.md](epost.md), «Avsendernavn og svaradresse». Egen adresse per bonde og svar inn på plattformen er ikke bygget.
+**Bestemt av Marte 2026-12-28:** «Da holder vi e-post som enveis», og henviser til nettsiden der kunden kan ta kontakt med bonden. Likt for alle nivåer. Bygget samme dag, se [epost.md](epost.md), «Avsendernavn og svaradresse». Egen adresse per bonde og svar inn på plattformen er ikke bygget.
 
 ## Kundens profil: se kjøpene, lagre blomster, logge inn med Google
 

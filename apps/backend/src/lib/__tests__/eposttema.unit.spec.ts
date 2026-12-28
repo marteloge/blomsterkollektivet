@@ -93,7 +93,7 @@ describe("klossene", () => {
   })
 })
 
-// E-post er enveis (Marte 2026-12-29): det som går i en bondes navn, har ingen svaradresse, og sier nederst at svar
+// E-post er enveis (Marte 2026-12-28): det som går i en bondes navn, har ingen svaradresse, og sier nederst at svar
 // ikke kommer fram, med lenken dit hun kan skrive.
 describe("e-post i en bondes navn", () => {
   it("sendes fra adressen uten svar, aldri med svar til bonden", () => {

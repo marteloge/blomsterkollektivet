@@ -6,7 +6,7 @@ import { BONDE_MODULE } from "../../../modules/bonde"
 import { FOLGING_MODULE } from "../../../modules/folging"
 import { sendVarsler } from "../send"
 
-// E-POST ER ENVEIS (Marte 2026-12-29): e-posten til en følger om én bonde går i hennes navn, fra adressen som ikke tar
+// E-POST ER ENVEIS (Marte 2026-12-28): e-posten til en følger om én bonde går i hennes navn, fra adressen som ikke tar
 // imot svar, uten svaradresse, og med lenken til kontaktskjemaet hennes nederst. sendVarsler kjøres med en container
 // der databasen er byttet ut med rader i minnet, som i ukesamling.unit.spec.ts.
 

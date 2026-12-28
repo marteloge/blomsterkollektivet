@@ -53,7 +53,7 @@ export async function adminEposter(container: MedusaContainer) {
 }
 
 // Adressen som ikke tar imot svar (EPOST_INGEN_SVAR), eller null når den ikke er satt. Da går e-posten fra EPOST_FRA.
-// E-post i en bondes navn og fra samtalene og forespørslene sendes herfra: e-post er enveis (Marte 2026-12-29).
+// E-post i en bondes navn og fra samtalene og forespørslene sendes herfra: e-post er enveis (Marte 2026-12-28).
 export const ingenSvarAdresse = () => process.env.EPOST_INGEN_SVAR?.trim() || null
 
 // Det epost-resend tar imot (src/modules/epost-resend/service.ts), og avsenderen etter docs/epost.md del 4.
