@@ -1218,3 +1218,10 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
 - **Prøvd lokalt i nettleser:** ny kunde med lenke, samme lenke to ganger (avvist), konto med passord → lenke (samme kunde, navnet beholdt, gammelt passord avvist), «Glemt passord» etterpå og nytt passord som overlever ny innlogging med lenke, lenke bedt om på svensk (svensk e-post og side), Google mot Martes lokale konto som også er administrator (koblet, passordet urørt), ny konto med passord på adresse som bare har lenke (melding, ingen løs innlogging igjen). Med `curl`: gammelt bevis 401 etter passordbytte og nytt 200, uten bevis som før, 5 lenker sendt av 6 forespørsler på en time, 400 for ugyldig adresse, 404 for `lenke` på `reset-password` og `register`, 400 for administrator med lenke.
 - **Sjekker:** tsc 0 i begge apper, eslint 0 på endrede filer, enhetstester 18 filer og 213 av 213, WebKit 144 lastinger (1440, 390 og 320 px, fire språk) uten nye funn.
 - **Ikke sett:** e-posten i en ekte innboks, 429-meldingen i butikken, og Google som gjør et passord ubrukelig (bare lenke er prøvd for det; regelen er den samme og har enhetstest).
+- **Lagt ut på `bk-1` ca. kl. 22.55** fra `main` ved `10d9350` (Medusa og butikken). De forrige bildene ligger som `bk-medusa:for-lenke` og `bk-butikk:for-lenke`. Ingen migrering.
+- **Sett på domenet etterpå:**
+  - `/logg-inn` og `/ny-konto` har Google-knappen med G-en, «eller» og «Send meg en lenke i stedet», på 1440 og 390 px.
+  - «Send meg en lenke i stedet» med Martes adresse ga «Vi har sendt en lenke til …», og varselet `innloggingslenke` står som sendt med Resend. Lenken står ikke i loggen på tjeneren. Marte fikk e-posten og logget inn med lenken: «Jeg fikk en lenke med logg inn på epost som funket».
+  - «Fortsett med Google» med Martes konto førte til «Min side» uten feilmelding. Kontoen har nå både passord og Google, fortsatt én konto, og passordet er urørt (innloggingen er også administrator).
+  - Feil nøkkel gir 401, administrator med lenke 400, `reset-password` for `lenke` 404.
+  - WebKit på 1440, 390 og 320 px og fire språk, 120 lastinger med `/logg-inn`, `/ny-konto` og `/logg-inn/lenke`: ingen funn.
