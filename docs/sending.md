@@ -12,13 +12,17 @@ Henger sammen med [betaling-i-kassen.md](betaling-i-kassen.md) (slik kassen er b
 - Kanskje hovedbonden på det felles droppet tar frakten på alt. Det avhenger av hva Stripe kan.
 - Mengderabatten telles per dropp, ikke på tvers.
 - Handlekurven viser handelen fra hvert dropp, med frakten nederst. Handler kunden i flere sendinger, står frakten som flere linjer («frakt til X», «frakt til Y»).
+- Samme dag, etter å ha lest dette: ja til ett kort og én betaling per bonde. Frakten går alltid til hovedbonden når flere er med, «hvis ikke blir det helt kaos». Er det vanskelig å få alt gjennom i én omgang, deles det opp i flere betalinger, og det er ikke noe problem.
+- **Apple Pay og Google Pay må løses.** Det må vi ha når vi ikke har Vipps.
 
 ## Kort
 
 - **Stripe kan dele én betaling på flere bønder.** Da er det vi som tar betalingen, og vi som står for gebyrer, refusjoner og tvister. Det bryter med det kassen er bygget på.
 - **Det finnes en bedre vei: ett kort, ett trykk, én betaling per bonde.** Kunden skriver kortet én gang og godkjenner én gang. Hver bonde får sin egen betaling, som i dag. Prøvd i sandboxen, og det virker.
-- **Forslag:** bygg sendingen og den felles kurven på den veien. Frakten hører til sendingen og går til den som pakker.
-- **Én ting må Stripe svare på før vi bygger:** om det er greit å bruke lagret kort på denne måten mens kunden står i kassen.
+- **Bestemt av Marte:** én betaling per bonde, og frakten går alltid til hovedbonden. Flere betalinger etter hverandre er greit.
+- **Apple Pay og Google Pay kan slås på i kassen vi har.** Kassen bruker allerede Stripes felt, som har dem. Det som mangler, er å registrere domenet på hver bondes konto, slå på Google Pay, og fjerne sperren i kassen. Prøvd hos Stripe i sandboxen, ikke sett på en telefon.
+- **Med flere bønder i kurven betaler kunden én gang per bonde, etter hverandre.** Med Apple Pay er det ett dobbelttrykk per bonde. Det trenger ikke noe svar fra Stripe.
+- **Ett trykk for alle bøndene** er en forbedring for senere. Den må Stripe svare på først.
 
 ## Modellen
 
@@ -112,9 +116,33 @@ Det sandboxen ikke viser: hva norske banker gjør med ekte kort.
 4. **Svindel.** En betaling som ikke er godkjent hos banken, har ikke bankens ansvar ved svindel. En slik tvist faller på bonden.
 5. **Vi lagrer en kunde og et kort hos Stripe på vår konto.** Det må stå i personvernteksten. Forslag: slett det når kjøpet er ferdig, hvis kunden ikke har konto.
 
+## Apple Pay og Google Pay
+
+Marte 2026-12-28: dette må løses, for vi har ikke Vipps.
+
+**Slik det er i dag:** kassen bruker Stripes Payment Element, som har Apple Pay og Google Pay innebygd. De er slått av med vilje (`wallets` i `apps/storefront/src/modules/bk/kasse/kortbetaling.tsx`). Begge er kort hos Stripe, så reservasjon, trekk, andel, refusjon og utbetaling er som for et kort som tastes inn ([Apple Pay](https://docs.stripe.com/apple-pay), [Google Pay](https://docs.stripe.com/google-pay): begge støtter Connect og reservasjon).
+
+**Det som må til:**
+
+| | Hva | Sett 2026-12-28 |
+|---|---|---|
+| Domenet | `blomsterkollektivet.no` må registreres på **hver bondes konto** hos Stripe, fordi betalingen lages der ([register domains](https://docs.stripe.com/payments/payment-methods/pmd-registration)). Stripe ordner godkjenningen hos Apple | Ingen domener er registrert, verken hos oss eller hos testbøndene. Registrert på én testbonde i sandboxen: Apple Pay og Google Pay ble «active» med en gang |
+| Google Pay | Er slått av i oppsettet for betalingsmåter, og bøndenes kontoer arver det. Apple Pay er på | Slått på for én testbonde i sandboxen, og ble tilgjengelig |
+| Kassen | Sperren tas bort, så knappene vises når telefonen og nettleseren har dem | Ikke gjort |
+| Kvitteringen | Sier i dag «Visa som slutter på 0007». Med Apple Pay er de fire sifrene telefonens, ikke kortets. Den bør si «Apple Pay» | Ikke gjort |
+| `www` | Sender videre til `blomsterkollektivet.no`, så bare det ene domenet trenger registrering | Sett i svaret fra tjeneren |
+
+**Det jeg ikke kan prøve selv:**
+
+- **Apple Pay vises bare i Safari på en Apple-enhet med et ekte kort i Wallet,** på et registrert domene med https. Google Pay trenger en Google-konto med et ekte kort. I testmodus trekkes ikke kortet.
+- **Butikken på nett har ingen bonde og ingen dropp ennå** (talt 2026-12-28: 0 bønder, 0 dropp, 0 ordre). Marte må prøve på sin egen telefon, og da må det finnes et testdropp hun kan nå over https.
+- **Registreringen er bare prøvd i sandboxen.** Om Apple krever noe mer med ekte nøkler, vet jeg ikke før de er på plass.
+
+**Flere bønder i kurven:** Apple krever ett trykk fra kunden hver gang betalingsarket åpnes. Da blir det én betaling per bonde, etter hverandre: «Betal 379 kr til Fjolas gård», så «Betal 225 kr til Blomster i Byen». Det er det Marte sa er greit. Om en betaling med Apple Pay kan lagres og kopieres til flere bønder, er ikke prøvd, og står som spørsmål til Stripe.
+
 ## Frakten
 
-Forslag: **frakten hører til sendingen, og går alltid til den som pakker.**
+Bestemt av Marte 2026-12-28: **frakten hører til sendingen, og går alltid til hovedbonden,** hun som pakker.
 
 - Handler kunden av Fjola, legges frakten på Fjolas betaling.
 - Handler kunden bare av Marte, blir frakten en egen liten betaling til Fjola. Kunden ser «Frakt: 79 kr, til Fjola» nederst i kurven, som Marte beskrev.
@@ -149,12 +177,13 @@ Dette er en stor endring. Den rører modellen, kurven, kassen, kvitteringen, bon
 
 | Del | Hva |
 |---|---|
+| 0 | Apple Pay og Google Pay i kassen vi har, for ett dropp. Henger ikke sammen med sendingen, og trengs uansett |
 | 1 | Sendingen som modell. Dropp flyttes inn i hver sin sending. Ingenting endres for kunden |
 | 2 | Frakt og tillegg følger sendingen. To dropp i samme sending gir én frakt, men fortsatt to turer gjennom kassen |
-| 3 | Felles kurv og én tur gjennom kassen, med ett kort og én betaling per bonde |
+| 3 | Felles kurv og én tur gjennom kassen, med én betaling per bonde etter hverandre. Kort, Apple Pay og Google Pay |
 | 4 | Felles pakkeliste, «Pakket» og «Sendt» for hele pakken |
 
-Del 1 og 2 trenger ikke svaret fra Stripe. Del 3 gjør det.
+Ingen av delene trenger svaret fra Stripe. Det trengs bare for å gjøre alle betalingene med ett trykk.
 
 Til den første sendingen i april finnes en vei uten bygging: egne sorter legges i Scoop-droppet, og medbonden står med alle pluggene av sine sorter. Da er Fjola selger av alt, og Marte og Fjola gjør opp etter rapporten.
 
@@ -172,6 +201,7 @@ Til den første sendingen i april finnes en vei uten bygging: egne sorter legges
 
 **Til Marte:**
 
-1. Skal vi gå for ett kort og én betaling per bonde?
-2. Skal frakten alltid gå til den som pakker, også som egen betaling når kunden bare handler av en annen?
-3. Skal jeg skrive spørsmålet til Stripe, så du kan sende det?
+1. Besvart 2026-12-28: ja til én betaling per bonde.
+2. Besvart 2026-12-28: frakten går alltid til hovedbonden.
+3. Skal Apple Pay og Google Pay bygges inn i kassen nå (del 0)?
+4. Hvordan vil du prøve Apple Pay på telefonen: et testdropp på blomsterkollektivet.no, eller venter vi til Fjolas dropp er satt opp der?

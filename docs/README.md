@@ -860,6 +860,13 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Usikkert:** banken kan kreve godkjenning per bonde likevel, og Stripe må svare på om lagret kort kan brukes slik mens kunden står i kassen. Sandboxen viser ikke hva norske banker gjør.
   - **Frakten** foreslås lagt på sendingen og betalt til den som pakker, også som egen betaling når kunden bare handler av en annen.
   - Alt som ble laget i sandboxen (sju betalinger, én kunde), er refundert, kansellert og slettet.
+- Fra Marte: ja til ett kort og én betaling per bonde. Frakten skal alltid gå til hovedbonden når flere er med, ellers blir det kaos. Er det vanskelig å få alt gjennom i én betaling, deles det opp i flere, og det er ikke noe problem. Apple Pay og Google Pay MÅ løses når vi ikke har Vipps. Gjort, i [sending.md](sending.md), «Apple Pay og Google Pay»: lest Stripes sider, sett på kassen, og prøvd hos Stripe i sandboxen. Ingenting er bygget, og ingenting er sett på en telefon.
+  - **Kassen har dem alt, slått av.** Den bruker Stripes Payment Element, og sperren står i `kortbetaling.tsx`.
+  - **Tre ting mangler:** domenet må registreres på hver bondes konto, Google Pay må slås på i oppsettet for betalingsmåter, og kvitteringen må si «Apple Pay» i stedet for fire sifre som er telefonens.
+  - **Prøvd i sandboxen:** domenet registrert på én testbonde, og Apple Pay og Google Pay ble «active» med en gang. Google Pay slått på for samme testbonde. Begge deler står igjen i sandboxen.
+  - **Kan ikke prøves av meg:** Apple Pay krever Safari, en Apple-enhet med ekte kort og et registrert domene med https. Butikken på nett har 0 bønder, 0 dropp og 0 ordre, så det finnes ingen kasse å prøve i der ennå.
+  - **Flere bønder:** én betaling per bonde etter hverandre, ett dobbelttrykk hver med Apple Pay. Det trenger ikke svar fra Stripe.
+  - Ført i [for-lansering.md](for-lansering.md) som noe som må på plass.
 
 ### 2026-12-27, forsiden, runde 2: bølgekanten, «Er det deg?», «Mer enn planter», menyen og toppen på mobil
 
