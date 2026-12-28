@@ -1090,3 +1090,15 @@ Alt er gjort i prototypene av agentene som laget dem. Ingenting i `apps/` er end
 - **Sett av hovedagenten:** droppkortene med 20 dropp på 1440 som bilde (hele bildet, hoderad, «Se droppet» til høyre), og uten vannrett rulling eller ødelagte bilder på 1440, 1366, 1045 og 390. De fire lenkevariantene side om side. Biblioteket på 1440 og 390 og med 300 sorter: fem merker med navnet «Kan bestilles nå», artsnavn på alle fliser (også når adressen ber om latin), foto over hele flisen, og hel mot felt side om side.
 - **Bare sett av agentene:** kontrasttallene, effekten på lenken ved fokus og med rolig bevegelse. **Ikke sett av noen:** Safari, iPhone, ekte berøring, skjermleser.
 - **Presentasjonen** er oppdatert på samme adresse.
+
+### 2026-12-28, kveld: bygging av «Alle dropp» og plantebiblioteket startet
+
+- Fra Marte: «Vi kan jobbe med detljer. Og du kan jo ta med en review spesifikt for mobil når du bygger? Tenker vi må bygge nå! Og få det live». Byggingen er startet på grenen `marteloge/alle-dropp-og-bibliotek`, som bygger på forsidegrenen (PR #32). Ingenting legges ut før hun har sagt ja til den konkrete utleggingen.
+- **Bygges med forslagene hun ikke sa imot:**
+  - **KI-merket:** butikkens regel står. Toppbilder laget med KI får det lille merket på kortet og i toppen. Droppsiden er ikke endret.
+  - **Kreditering:** butikkens regel står. Bildene krediteres under rammen på sortssiden og i panelet. Ingen samlelinje på oversikten.
+  - **Vaseliv og «tåler kulde»:** nye felter på arten som administrator fyller inn. Filtrene vises først når minst én sort har en verdi. Ingen oppdiktede verdier legges inn.
+  - **Henting:** filtrene «Sendes» og «Hentes» bygges ikke nå, fordi ingen dropp kan hentes før kassen kan det. Kortet sier «Sendes i posten».
+- **Funnet under planleggingen:** bonden kan ikke sette utsnitt (`toppbilde_fokus`) på toppbildet selv. Feltet settes bare av frøskriptet. Kortene viser derfor bildene hennes fra midten. Presentasjonen sa noe annet og er rettet.
+- **Forsiden og bondens side** bruker de gamle droppkortene og er ikke endret i denne omgangen. Kortene der ser derfor annerledes ut enn på «Alle dropp».
+- **Mobilgjennomgang** gjøres som eget steg før hun ser det: smale skjermer, berøring, og WebKit (motoren Safari bruker).
