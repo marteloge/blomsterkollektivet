@@ -225,9 +225,9 @@ Det er tre ting:
 **Spørsmål:**
 
 - **Hvilket nivå?** Se «Nivået» under.
-- **Hvor ofte?** Planen sier høyst to i måneden. Følgeren har sagt ja til e-post om bonden, ikke til reklame hver uke.
+- **Hvor ofte?** Se «Hvor ofte og hvem som leser» under.
 - **Hvem får den?** Alle følgerne, eller bare dem som har «Nye dropp» på? Skal de som har valgt samlet e-post én gang i uka, få den med en gang?
-- **Skal noen lese den før den sendes?** En e-post med feil eller noe som bryter reglene, kan ikke tas tilbake.
+- **Skal noen lese den før den sendes?** Se «Hvor ofte og hvem som leser» under.
 - **Hva skjer med svarene?** Går de til bonden, som for de andre e-postene fra henne?
 - **Språk:** følgere i Sverige og Danmark får de faste e-postene på sitt språk. En e-post bonden skriver selv, finnes bare på språket hun skrev den på.
 
@@ -246,3 +246,26 @@ Det er tre ting:
 - **«Eget design» i den egne e-posten er hennes farger, logo, bilde og tekst i vårt oppsett,** ikke fri HTML. Fri HTML ser ofte feil ut i Gmail og Outlook, og avsenderen og avmeldingen må alltid være våre.
 
 **Spørsmål:** mente du med «egen styling» fargene på siden, som er Pro i dag, eller utseendet på e-postene?
+
+**Hvor ofte og hvem som leser. Marte, 2026-12-28:**
+
+- **Et eget valg for følgeren, «Oppdateringer fra bonden».** «At bonden selv har noe å skrive som ikke nødvendigvis er kvittering, eller automatisk sending om dropp er åpnet. Om noen som følger synes det er pain, så er det jo bare å unsubscribe.»
+- **Ingen leser e-posten før den sendes.** «Usikker? Bonden må jo selv lese det som står. Kan ha en preview.»
+
+**Slik passer det med det som finnes:**
+
+- **Følgeren har allerede tre valg per bonde:** dropp, frist og hendelser (`BONDEVALG` i `apps/backend/src/modules/folging/models/felles.ts`). «Oppdateringer» blir det fjerde, og kan slås av for seg.
+- **Høyst én e-post om dagen per bonde gjelder allerede** for alt følgerne får, og ingenting sendes mellom 21 og 08. Følgere som har valgt én e-post i uka, får alt samlet mandag.
+- **Avmelding med ett trykk** finnes, og setter valget av uten at hun slutter å følge.
+- **Ingen følger noen i butikken som er ute, sjekket 2026-12-28** (0 følginger, 0 abonnenter). Kommer valget med før følging tas i bruk, har alle sagt ja til den samme teksten, og ingen må spørres på nytt.
+
+**Forslag (ikke bestemt):**
+
+- **Grensen på to i måneden tas bort.** Én om dagen per bonde er grensen, og den er bygget.
+- **Bonden ser e-posten, sender en prøve til seg selv, og bekrefter med antallet** («Sendes til 214 følgere»), slik «Send koden» virker i sluttsalget i dag.
+- **Marte ser det som er sendt, etterpå,** under «Utsendinger» i Medusa-admin, og kan stenge egne e-poster for en bonde som misbruker dem. Klager på søppelpost rammer avsenderadressen alle bøndene deler.
+- **Følgeren kan melde en e-post,** med en lenke nederst, så vi får vite det før hun merker den som søppel.
+
+**Spørsmål:**
+
+- **Skal «Oppdateringer» stå på når noen begynner å følge,** som de tre andre, eller må hun slå det på selv? Jeg er ikke jurist. Teksten ved «Følg» må uansett si at hun også får det bonden skriver selv.
