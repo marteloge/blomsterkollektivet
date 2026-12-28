@@ -1,9 +1,12 @@
 # Fargen bak teksten i kortene, regnet ut fra toppbildet. Slik det bør gjøres i butikken: én gang, når bildet lastes opp.
 # Kjør fra roten av repoet: python3 design/runde17/kortfarger.py
 #
-# 1. Utsnittet: bildet vises med object-fit: cover i et felt på 4:3 (374 × 280 px på kortet), med object-position 60 % 45 %
-#    (dropp-ny.css). Fargen tas fra den nederste tredjedelen av det utsnittet, der bildet toner over i fargen, så skjøten
-#    ikke synes.
+# 1. Utsnittet, der overgangen skjer, så skjøten ikke synes:
+#    hel (standard): bildet dekker kortet (374 × 478 px), forstørret 1,35 ganger i høyden, og flyttet opp så fokuspunktet
+#    står 15 % ned i kortet, i den klare delen øverst (dropp-ny.css). Fargen tas fra bandet 16–40 % ned i kortet, der
+#    fargelaget legger seg over. Uten fokuspunkt brukes midten (50 % 50 %), som i butikken.
+#    halv: et felt på 4:3 øverst, med object-position 60 % 45 %. Fargen tas fra den nederste tredjedelen av feltet.
+#    FOKUS er det bonden velger i butikken (toppbilde_fokus). I skissen er det satt for hånd ◇, og to bilder står uten.
 # 2. Den rå fargen: den største fargegruppen der (PIL quantize med 5 farger), ikke gjennomsnittet, som blir grumsete i
 #    brokete bilder. Gjennomsnittet skrives også ut, til sammenligning.
 # 3. Regelen (valgt): lysheten låses til OKLCH L 0,91, kuløren beholdes, og metningen tak-legges på 0,05. Teksten er alltid
@@ -34,6 +37,18 @@ FORKLARING = {
   "hage-sti.jpg": "Grønt, med himmel",
   "scoop.webp": "Lyst",
 }
+# Fokuspunktet som bonden har valgt (toppbilde_fokus, «x% y%»). Georginer og Marked står uten, for å vise midten.
+FOKUS = {
+  "bukett-kosmos.jpg": "50% 45%",
+  "scoop.webp": "70% 45%",
+  "plugg-hender.jpg": "55% 45%",
+  "scabiosa-burgunder.jpg": "50% 58%",
+  "cosmos-hvit.jpg": "55% 40%",
+  "scabiosa-rosa-hvit.jpg": "65% 40%",
+  "scabiosa-rosa.jpg": "50% 45%",
+}
+HEL_K, HEL_MAL, HEL_BAND = 1.35, 0.15, (0.16, 0.40)
+KORT_B, KORT_H = 374, 478
 LYS_L, LYS_C = 0.91, 0.05
 MORK_L, MORK_C = 0.40, 0.09
 SVART = (0, 0, 0)
@@ -115,10 +130,28 @@ def utsnitt(im, forhold=4 / 3, px=0.60, py=0.45):
   return im.crop((0, y, w, y + nh))
 
 
-def rafarge(sti):
-  im = utsnitt(Image.open(sti).convert("RGB"))
+def band_halv(im):
+  im = utsnitt(im)
   w, h = im.size
-  bunn = im.crop((0, round(h * 2 / 3), w, h)).resize((96, 32))
+  return im.crop((0, round(h * 2 / 3), w, h))
+
+
+def band_hel(im, fx, fy):
+  # Bildeboksen er kortets bredde og 1,35 ganger kortets høyde (cover), flyttet opp så fokuspunktet står 15 % ned i kortet.
+  boks = KORT_B / (KORT_H * HEL_K)
+  w, h = im.size
+  if w / h > boks:
+    nw = round(h * boks)
+    x = round((w - nw) * fx)
+    im = im.crop((x, 0, x + nw, h))
+  topp = min(0, HEL_MAL - fy * HEL_K)
+  fra, til = ((c - topp) / HEL_K for c in HEL_BAND)
+  w, h = im.size
+  return im.crop((0, round(h * max(0, fra)), w, round(h * min(1, til))))
+
+
+def rafarge(bunn):
+  bunn = bunn.resize((96, 32))
   data = bunn.tobytes()
   piksler = [data[i:i + 3] for i in range(0, len(data), 3)]
   snitt = tuple(round(sum(p[i] for p in piksler) / len(piksler)) for i in range(3))
@@ -130,7 +163,11 @@ def rafarge(sti):
 
 
 def regn(mappe, fil):
-  raa, snitt, andel = rafarge(os.path.join(MAPPE, mappe, fil))
+  im = Image.open(os.path.join(MAPPE, mappe, fil)).convert("RGB")
+  fokus = FOKUS.get(fil)
+  fx, fy = (float(v.rstrip("%")) / 100 for v in (fokus or "50% 50%").split())
+  raa, snitt, andel = rafarge(band_hel(im, fx, fy))
+  halv = med_lyshet(rafarge(band_halv(im))[0], LYS_L, LYS_C)
   lys = med_lyshet(raa, LYS_L, LYS_C)
   mork = med_lyshet(raa, MORK_L, MORK_C)
   return {
@@ -138,7 +175,9 @@ def regn(mappe, fil):
     "raa": heks(raa),
     "snitt": heks(snitt),
     "andel": round(andel, 2),
+    "fokus": fokus,
     "farge": heks(lys),
+    "fargeHalv": heks(halv),
     "mork": heks(mork),
     "kontrast": {
       "svartPaRaa": round(kontrast(SVART, raa), 1),
@@ -154,7 +193,8 @@ prove = {fil: regn(mappe, fil) for mappe, fil, _ in PROVE}
 
 with open(os.path.join(MAPPE, "dropp-ny-farger.js"), "w") as ut:
   ut.write("// LAGET AV kortfarger.py. Ikke rediger for hånd: kjør python3 design/runde17/kortfarger.py.\n")
-  ut.write("// Fargen bak teksten i kortene, regnet ut fra den nederste delen av toppbildet, løftet til en lys tone (OKLCH L 0,91).\n")
+  ut.write("// Fargen bak teksten i kortene, regnet ut fra delen av toppbildet der fargelaget legger seg over, løftet til en lys tone\n")
+  ut.write("// (OKLCH L 0,91). farge er for hel (standard), fargeHalv for halv og felt. fokus er bondens fokuspunkt.\n")
   ut.write("// I butikken: regnes ut når bildet lastes opp, og lagres på droppet.\n")
   ut.write("globalThis.KORTFARGER = " + json.dumps({**topp, **prove}, ensure_ascii=False, indent=2) + "\n")
 
@@ -167,13 +207,13 @@ for mappe, fil, *rest in [(m, f, FORKLARING.get(f, "")) for m, f in BILDER] + PR
   hva = rest[0] if rest else ""
   rader.append(
     f'      <tr><td><img class="liten" src="{r["bilde"]}" alt=""></td><td>{fil}<br><small>{hva}</small></td>'
-    f'<td>{felt(r["raa"])}<br><small>{round(r["andel"] * 100)} % av bunnen</small></td><td>{felt(r["snitt"])}</td>'
+    f'<td>{r["fokus"] or "<small>uten (midten)</small>"}</td><td>{felt(r["raa"])}<br><small>{round(r["andel"] * 100)} % av bandet</small></td><td>{felt(r["snitt"])}</td>'
     f'<td>{felt(r["farge"])}</td><td class="tall">{k["svartPaRaa"]}:1</td><td class="tall"><b>{k["svartPaFarge"]}:1</b></td>'
     f'<td class="tall"><b>{k["dusPaFarge"]}:1</b></td><td>{felt(r["mork"])}</td><td class="tall">{k["hvitPaMork"]}:1</td></tr>'
   )
 tabell = (
   '<!-- KORTFARGER -->\n  <div class="bred" id="kortfarger"><table>\n'
-  '    <thead><tr><th>Bilde</th><th>Fil</th><th>Rå farge (største gruppe)</th><th>Gjennomsnitt</th><th>Etter regelen</th>'
+  '    <thead><tr><th>Bilde</th><th>Fil</th><th>Fokus</th><th>Rå farge (største gruppe)</th><th>Gjennomsnitt</th><th>Etter regelen</th>'
   '<th>Svart på rå</th><th>Svart på fargen</th><th>Grå (--dus) på fargen</th><th>Mørk variant</th><th>Hvit på mørk</th></tr></thead>\n'
   '    <tbody>\n' + "\n".join(rader) + '\n    </tbody>\n  </table></div>\n  <!-- /KORTFARGER -->'
 )

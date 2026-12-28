@@ -36,6 +36,7 @@
     rot.dataset.toppfarge = t.toppfarge
     rot.dataset.radfarge = t.radfarge
     rot.dataset.knapp = t.knapp
+    rot.dataset.knapptekst = t.knapptekst
     rot.classList.toggle("kapsel", t.kapsel)
     rot.classList.toggle("rolig", roligBevegelse())
     sett($("#linje"), M.linje(alle, liste, t))

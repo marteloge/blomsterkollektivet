@@ -144,8 +144,12 @@
       slekter: alle((h) => [ARTER[h.art][0]]),
       farger: alle((h) => h.farger),
       topp: topp ? `assets/${topp.includes("/") ? topp : `topp/${topp}`}` : null,
-      // Fargen bak teksten, regnet ut fra bildet av kortfarger.py (dropp-ny-farger.js). I butikken lagret på droppet.
-      farge: topp ? globalThis.KORTFARGER?.[topp.split("/").pop()]?.farge ?? null : null,
+      // Fargen bak teksten og fokuspunktet, fra kortfarger.py (dropp-ny-farger.js). I butikken lagret på droppet
+      // (toppbilde_farge og toppbilde_fokus). farge er for kortbildet hel, fargeHalv for halv, felt og toppen.
+      ...(() => {
+        const k = topp ? globalThis.KORTFARGER?.[topp.split("/").pop()] : null
+        return { farge: k?.farge ?? null, fargeHalv: k?.fargeHalv ?? null, fokus: k?.fokus ?? null }
+      })(),
       ki: id === "scoop",
       // Toppbildet er ekte bare for Scoop. De andre er bilder fra forsiden, lånt for skissen.
       toppOpp: Boolean(topp) && id !== "scoop",

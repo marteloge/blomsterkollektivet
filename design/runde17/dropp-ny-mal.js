@@ -1,7 +1,7 @@
 // RUNDE 17: markeringen i «Alle dropp» (dropp-ny.html). Rene funksjoner fra tilstand til HTML.
 // Brukes av dropp-ny.js i nettleseren og av dropp-ny-lag.js, som skriver standardtilstanden inn i siden så den virker uten skript.
 // Tilstanden står i adressen: ?tilstand=flere|ett|ingen|sluttsalg|kommer|tomt &antall=5|20 &topp=stor|middels|lav &hjelp=lenke|flytende
-// &hoder=av|rad|klynge &ki=skjul|vis &tittel=av|over &kortbilde=halv|hel|felt|av &toppfarge=lys|bilde &radfarge=av|pa &knapp=lett|fylt|bred|lenke &apne=2|3|4|7 &bilde=uten &kapsel=1 &rolig=1,
+// &hoder=av|rad|klynge &ki=skjul|vis &tittel=av|over &kortbilde=hel|halv|felt|av &toppfarge=lys|bilde &radfarge=av|pa &knapp=lenke|linje|lett|fylt|bred &knapptekst=se-droppet|se-alt|se-alle|ga-til &apne=2|3|4|7 &bilde=uten &kapsel=1 &rolig=1,
 // og filtrene &sending=post,henting &sted=stavanger &livssyklus=flerarig &bruk=snittblomst &blomst=skabiosa &farge=rosa,hvit.
 
 (() => {
@@ -17,7 +17,7 @@
   const TILSTANDER = ["flere", "ett", "ingen", "sluttsalg", "kommer", "tomt"]
   // Filtergruppene i adressen. Livssyklus og bruk står i samme liste («Kategori»), men er to grupper.
   const GRUPPER = ["sending", "sted", "livssyklus", "bruk", "blomst", "farge"]
-  const STANDARD = { tilstand: "flere", antall: 5, topp: "middels", hjelp: "flytende", hoder: "rad", ki: "skjul", tittel: "av", kortbilde: "halv", toppfarge: "lys", radfarge: "av", knapp: "lett" }
+  const STANDARD = { tilstand: "flere", antall: 5, topp: "middels", hjelp: "flytende", hoder: "rad", ki: "skjul", tittel: "av", kortbilde: "hel", toppfarge: "lys", radfarge: "av", knapp: "lenke", knapptekst: "se-droppet" }
 
   const lesAdresse = (sok) => {
     const p = new URLSearchParams(sok)
@@ -33,7 +33,8 @@
       kortbilde: verdi("kortbilde", ["halv", "hel", "felt", "av"], STANDARD.kortbilde),
       toppfarge: verdi("toppfarge", ["lys", "bilde"], STANDARD.toppfarge),
       radfarge: verdi("radfarge", ["av", "pa"], STANDARD.radfarge),
-      knapp: verdi("knapp", ["lett", "fylt", "bred", "lenke"], STANDARD.knapp),
+      knapp: verdi("knapp", ["lenke", "linje", "lett", "fylt", "bred"], STANDARD.knapp),
+      knapptekst: verdi("knapptekst", ["se-droppet", "se-alt", "se-alle", "ga-til"], STANDARD.knapptekst),
       apne: ["2", "3", "4", "7"].includes(p.get("apne")) ? +p.get("apne") : 0,
       bilde: p.get("bilde") === "uten" ? "uten" : "med",
       kapsel: p.get("kapsel") === "1",
@@ -52,7 +53,7 @@
     const p = new URLSearchParams()
     if (t.tilstand !== STANDARD.tilstand) p.set("tilstand", t.tilstand)
     if (t.antall !== STANDARD.antall) p.set("antall", String(t.antall))
-    for (const k of ["topp", "hjelp", "hoder", "ki", "tittel", "kortbilde", "toppfarge", "radfarge", "knapp"]) if (t[k] !== STANDARD[k]) p.set(k, t[k])
+    for (const k of ["topp", "hjelp", "hoder", "ki", "tittel", "kortbilde", "toppfarge", "radfarge", "knapp", "knapptekst"]) if (t[k] !== STANDARD[k]) p.set(k, t[k])
     if (t.apne) p.set("apne", String(t.apne))
     if (t.bilde === "uten") p.set("bilde", "uten")
     if (t.kapsel) p.set("kapsel", "1")
@@ -232,6 +233,13 @@
 
   const lappklasse = (d) => (d.fase === "sluttsalg" ? "lapp slutt" : d.status === "stengt" ? "lapp stengt" : d.status === "apent" ? "lapp hast" : "lapp")
   const knappetekst = (d) => (d.status === "stengt" ? `Følg ${D.BONDER[d.bonder[0]].merke}` : d.status === "apent" ? "Gå til droppet" : "Se hele droppet")
+  // Teksten på lenken i de åpne kortene (?knapptekst=). Alle står i markeringen, og CSS viser én på stor skjerm. På mobil, og
+  // i radene, står teksten fra før (knappetekst), lest av skjermleser. Tallet i «Se alle 13» er antall sorter.
+  const kortlenketekst = (d) => {
+    const hele = `<span class="kt kt-hele">${esc(knappetekst(d))}</span>`
+    if (d.status !== "apent") return hele
+    return `${hele}<span class="kt kt-se-droppet">Se droppet</span><span class="kt kt-se-alt">Se alt</span><span class="kt kt-se-alle">Se alle ${d.hoder.length}</span><span class="kt kt-ga-til">Gå til droppet</span>`
+  }
   const knappeklasse = (d) => (d.status === "apent" ? "knapp kortlenke" : "knapp lett kortlenke")
 
   // Bare sortene som har bilde, vises. Har ingen av dem bilde, står den blå tegningen av en plugg der.
@@ -246,7 +254,7 @@
   // avhenger av bredden på kortet: TRINN er antall hoder før «+N» på et bredt, middels og smalt kort (dropp-ny.css velger
   // trinnet med en container query). Er det bare ett hode for mye, står det hodet i stedet for «+1».
   // Sorter uten bilde av hodet står som en rund lapp med den blå tegningen av en knopp.
-  const TRINN = [6, 5, 4]
+  const TRINN = [6, 5, 4, 3, 2, 1]
   const hoderekke = (d) => {
     const n = d.hoder.length
     const vis = TRINN.map((k) => (n <= k + 1 ? n : k))
@@ -271,17 +279,20 @@
     const tone = farger[0] ?? "#F3E3D3"
     const tone2 = farger[1] ?? tone
     const tegning = TEGNINGER[d.slekter.find((s) => TEGNINGER[s])] ?? "blad-1"
+    // Fokuspunktet («x% y%») plasserer motivet i den klare delen øverst i hel. Uten fokuspunkt: midten (dropp-ny.css).
+    const [fx, fy] = d.fokus ? d.fokus.split(" ") : []
+    const fokus = d.fokus ? `; --fx: ${fx}; --fy: ${fy}` : ""
     const bilde = d.topp
       ? `<span class="kortbilde" aria-hidden="true"><img src="${d.topp}" alt="" loading="lazy"></span>`
       : `<span class="kortbilde tegnet" aria-hidden="true"><img src="assets/tegninger/${tegning}.svg" alt="" loading="lazy"></span>`
-    return `<li class="kortpost${forst ? " forst" : ""}" style="--i: ${i}"><article class="dkort${d.status === "stengt" ? " stengt" : ""}${d.topp ? " har-bilde" : ""}" style="--tone: ${tone}; --tone2: ${tone2}${d.farge ? `; --kortfarge: ${d.farge}` : ""}">${bilde}
+    return `<li class="kortpost${forst ? " forst" : ""}" style="--i: ${i}"><article class="dkort${d.status === "stengt" ? " stengt" : ""}${d.topp ? " har-bilde" : ""}" style="--tone: ${tone}; --tone2: ${tone2}${d.farge ? `; --kortfarge: ${d.farge}; --kortfarge-halv: ${d.fargeHalv}` : ""}${fokus}">${bilde}
   <div class="kortlinje"><h3 id="${id}">${esc(d.navn)}</h3><span class="${lappklasse(d)}">${esc(D.lapp(d))}${d.status === "stengt" ? ` ${OPP}` : ""}</span></div>
   <p class="kortingress">${esc(d.ingress)}</p>
   <p class="sending">${levering(d, ` ${OPP}`)}</p>
   <p class="droppom"><b>${flertall(d.hoder.length, "sort", "sorter")}</b>${d.fase === "sluttsalg" ? " · <span class=\"bindende\">Bindende bestilling</span>" : ""}</p>
   ${bondelinje(d)}
   <div class="klynge">${hodeklynge(d)}${hoderekke(d)}</div>
-  <div class="droppfot"><a class="${knappeklasse(d)}" href="#" aria-describedby="${id}"><span class="ktekst">${esc(knappetekst(d))}</span><i class="kpil" aria-hidden="true"></i></a></div>
+  <div class="droppfot"><a class="${knappeklasse(d)}" href="#" aria-describedby="${id}"><span class="ktekst">${kortlenketekst(d)}</span><i class="kpil" aria-hidden="true"></i></a></div>
 </article></li>`
   }
 
@@ -309,7 +320,7 @@
   // Droppet som haster mest, stort med toppbildet. Bare på stor skjerm. På mobil står det som første rad.
   const vindu = (d, t) => {
     const id = `v-${d.id}`
-    return `<article class="vindu${d.topp ? "" : " uten-bilde"}" aria-labelledby="${id}"${d.farge ? ` style="--toppfarge: ${d.farge}"` : ""}>
+    return `<article class="vindu${d.topp ? "" : " uten-bilde"}" aria-labelledby="${id}"${d.fargeHalv ? ` style="--toppfarge: ${d.fargeHalv}"` : ""}>
   ${d.topp ? `<span class="vinduramme" aria-hidden="true"><img class="vindubilde" src="${d.topp}" alt="" width="1672" height="941"></span>` : ""}
   <div class="vinduinn">
     ${vstatus(d)}
@@ -430,8 +441,9 @@
 ${rad("Antall", "antall", [[5, "5 dropp"], [20, "20 dropp"]])}
 ${rad("Åpne under toppen", "apne", [[0, "Som tilstanden"], [2, "2"], [3, "3"], [4, "4"], [7, "7"]])}
 ${rad("Overskriften", "tittel", [["av", "Av"], ["over", "Over filtrene"]])}
-${rad("Bilde i kortene", "kortbilde", [["halv", "Halv, toner i fargen"], ["hel", "Hel, fargen nedenfra"], ["felt", "Felt øverst (forrige)"], ["av", "Av"]])}
-${rad("Knappen i kortene", "knapp", [["lett", "Lett (kant)"], ["fylt", "Fylt"], ["bred", "Full bredde"], ["lenke", "Lenke med pil"]])}
+${rad("Bilde i kortene", "kortbilde", [["hel", "Hel, fargen nedenfra"], ["halv", "Halv, toner i fargen"], ["felt", "Felt øverst"], ["av", "Av"]])}
+${rad("Knappen i kortene", "knapp", [["lenke", "Tekst med pil, egen linje"], ["linje", "Tekst med pil, på linjen med hodene"], ["lett", "Lett (kant)"], ["fylt", "Fylt"], ["bred", "Full bredde"]])}
+${rad("Teksten i kortene", "knapptekst", [["se-droppet", "Se droppet"], ["se-alt", "Se alt"], ["se-alle", "Se alle 13"], ["ga-til", "Gå til droppet"]])}
 ${rad("Toppen til venstre", "toppfarge", [["lys", "Lys flate"], ["bilde", "Bildets farge"]])}
 ${rad("«Kommer»-radene", "radfarge", [["av", "Uten farge"], ["pa", "Svak tone"]])}
 ${rad("Toppen", "topp", [["stor", "Stor (runde 15)"], ["middels", "Middels"], ["lav", "Lav"]])}

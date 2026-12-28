@@ -88,8 +88,8 @@ ${flere ? `<div class="gsma">${b.map(sma).join("")}</div>` : ""}</section>`
 
   const sort = (s, t, alle) => `${smuler(s)}
 <div class="bredde s1">${galleri(s)}
-<div class="s1tekst"><h1>${esc(s.fullt)}${s.oppdiktet ? ` ${OPP}` : ""}</h1><p class="serie">${M.underMedSerie(s, t)}</p>${M.merker(s, t, { alt: true })}${M.dyrkere(s)}<div class="handling">${M.folg(s.fullt, true)}</div></div></div>
-<section class="bredde naboer" aria-labelledby="nab"><h2 id="nab" class="smalltittel">Flere scabiosa</h2>${M.klynge(naboer(s, alle), t, 0, 40)}</section>
+<div class="s1tekst"><h1>${esc(s.fullt)}${s.oppdiktet ? ` ${OPP}` : ""}</h1><p class="serie">${M.underMedSerie(s)}</p>${M.merker(s, t, { alt: true })}${M.dyrkere(s)}<div class="handling">${M.folg(s.fullt, true)}</div></div></div>
+<section class="bredde naboer" aria-labelledby="nab"><h2 id="nab" class="smalltittel">Flere scabiosa</h2>${M.klynge(naboer(s, alle), 0, 40)}</section>
 ${omArtene([s.art])}`
 
   globalThis.BIBSIDER = { slekt, slektDeler, sort }

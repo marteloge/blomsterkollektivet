@@ -18,17 +18,14 @@
   const HARDFOR = { hardfor: "Hardfør", halvhardfor: "Halvhardfør", varmekjaer: "Varmekjær" }
   const HARDFOR_HINT = { hardfor: "tåler frost", halvhardfor: "ut etter siste frost", varmekjaer: "trenger varm jord" }
   const art = (s) => ARTER[s.art]
-  // LINJEN UNDER SORTSNAVNET sier hva slags blomst det er (Marte 2026-12-28). Skissebryter ?under=:
-  // art (standard): det norske artsnavnet, «Sørgeskabiosa». slekt: «Skabiosa». latin: «Scabiosa atropurpurea».
-  // artliv: «Sørgeskabiosa · ettårig». Samme linje på flisen, i klyngen, i panelet og på sortssiden.
-  const UNDER = ["art", "slekt", "latin", "artliv"]
-  const under = (s, t) => {
-    const a = art(s)
-    if (t.under === "slekt") return esc(SLEKT.norsk)
-    if (t.under === "latin") return `<i lang="la">${esc(a.latinsk)}</i>`
-    if (t.under === "artliv") return `${esc(a.navn)} · ${LEVETID[a.levetid].toLowerCase()}`
-    return esc(a.navn)
-  }
+  // «KAN BESTILLES NÅ» er en handlepose (Marte 2026-12-28). Butikken har ikke noe ikon for brettet eller kurven, så posen
+  // er tegnet i samme strek som de andre ikonene i skissen. Den står likt på flisen, ved hodet i klyngen, foran filteret
+  // og over bøndene som kan ta imot bestilling. På flisen står den i en rund burgunder skive med lys kant.
+  const KANIKON = "<i class=\"kanikon\" aria-hidden=\"true\"></i>"
+  const KANMERKE = `<span class="kanmerke" title="Kan bestilles nå">${KANIKON}<span class="skjult">Kan bestilles nå. </span></span>`
+  // LINJEN UNDER SORTSNAVNET sier hva slags blomst det er: det norske artsnavnet, «Sørgeskabiosa» (valgt av Marte
+  // 2026-12-28). Samme linje på flisen, i klyngen, i panelet og på sortssiden. Søket treffer også det latinske navnet.
+  const under = (s) => esc(art(s).navn)
   const livsmerke = (s, t) => {
     const a = art(s)
     if (t.filtre !== "alle") return LEVETID[a.levetid]
@@ -87,7 +84,8 @@
       // Skissens brytere for stor skjerm: menyen flyter over innholdet eller står ved siden av, og raden over blomstene.
       meny: p.get("meny") === "over" ? "over" : "ved",
       rad: ["full", "farger"].includes(p.get("rad")) ? p.get("rad") : "ingen",
-      under: UNDER.includes(p.get("under")) ? p.get("under") : "art",
+      // Flisen: hel (standard) lar fotoet dekke hele flisen med fargen over nedenfra, felt er bildet i øvre del.
+      flis: p.get("flis") === "felt" ? "felt" : "hel",
       ekstra: Object.fromEntries(BEHOLD.filter((n) => p.has(n)).map((n) => [n, p.get(n)])),
     }
   }
@@ -108,7 +106,7 @@
     if (n.enart) p.set("enart", "1")
     if (n.meny !== "ved") p.set("meny", n.meny)
     if (n.rad !== "ingen") p.set("rad", n.rad)
-    if (n.under && n.under !== "art") p.set("under", n.under)
+    if (n.flis === "felt") p.set("flis", "felt")
     for (const [k, v] of Object.entries(n.ekstra || {})) p.set(k, v)
     const s = p.toString().replace(/%2C/g, ",")
     return s ? `?${s}` : "?"
@@ -215,7 +213,7 @@
     const apne = s.bonder.filter((b) => b.dropp && DROPP[b.dropp])
     const andre = s.bonder.filter((b) => !(b.dropp && DROPP[b.dropp]))
     if (!apne.length) return liste("Dyrkes av", andre)
-    return liste("Kan bestilles av", apne) + (andre.length ? liste("Dyrkes også av", andre) : "")
+    return liste(`${KANIKON}Kan bestilles av`, apne) + (andre.length ? liste("Dyrkes også av", andre) : "")
   }
   const dyrkesKort = (s) => (s.bonder.length ? `Dyrkes av ${s.bonder.map((b) => BONDER[b.bonde].merke).join(" og ")}` : "Ingen bonde ennå")
 
@@ -226,7 +224,7 @@
   const valg = (t, g, v, n, { som = "lenke", klasse = "valg", innhold, pre = "" } = {}) => {
     const på = (t.valg[g.id] || []).includes(v)
     const nokkel = `${pre ? `${pre}-` : ""}${g.id}:${v}`
-    const tekst = innhold ?? `${g.id === "farge" ? prikk([v]) : ""}<span class="vnavn">${esc(g.navn(v))}${g.hint ? `<span class="hint"> · ${g.hint(v)}</span>` : ""}</span>`
+    const tekst = innhold ?? `${g.id === "farge" ? prikk([v]) : g.id === "bestill" ? KANIKON : ""}<span class="vnavn">${esc(g.navn(v))}${g.hint ? `<span class="hint"> · ${g.hint(v)}</span>` : ""}</span>`
     const tallet = `<small>${n}<span class="skjult"> ${n === 1 ? "sort" : "sorter"}</span></small>`
     if (!på && n === 0) return `<span class="${klasse} av" aria-disabled="true" data-nokkel="${nokkel}">${tekst}${tallet}</span>`
     if (som === "knapp") return `<button type="button" class="${klasse}" aria-pressed="${på}" data-utkast="${nokkel}" data-nokkel="ark-${nokkel}">${tekst}${tallet}</button>`
@@ -307,19 +305,21 @@
 
   // ============ HODENE (klyngen)
   // Navnelappen som kommer fram når pekeren er over hodet, har linjen under navnet som en liten andre linje.
-  const hode = (s, i, t) => `<li style="--i:${i}"><a class="treff" href="${sortlenke(s)}" data-sort="${s.handle}" data-nokkel="sort:${s.handle}">${s.bilde ? `<img src="${s.bilde}" alt="" width="380" height="380"${i > 20 ? " loading=\"lazy\"" : ""}>` : plass("hodeplass", s.fullt)}<b${s.bilde ? "" : " class=\"skjult\""}>${navnMedOpp(s)}<span class="skjult">, </span><span class="hart">${under(s, t)}</span></b>${s.bestilles ? "<span class=\"kan\"><span class=\"skjult\">, kan bestilles nå</span></span>" : ""}${s.bilde ? "" : UTEN}</a></li>`
+  const hode = (s, i) => `<li style="--i:${i}"><a class="treff" href="${sortlenke(s)}" data-sort="${s.handle}" data-nokkel="sort:${s.handle}">${s.bilde ? `<img src="${s.bilde}" alt="" width="380" height="380"${i > 20 ? " loading=\"lazy\"" : ""}>` : plass("hodeplass", s.fullt)}<b${s.bilde ? "" : " class=\"skjult\""}>${navnMedOpp(s)}<span class="skjult">, </span><span class="hart">${under(s)}</span></b>${s.bestilles ? `<span class="kan" title="Kan bestilles nå">${KANIKON}<span class="skjult">, kan bestilles nå</span></span>` : ""}${s.bilde ? "" : UTEN}</a></li>`
 
   // Hoder per rad på stor og liten skjerm. Med få sorter blir hodene store, så klyngen fyller første skjerm.
   const per = (n) => (n <= 18 ? [6, 3] : [9, 4])
-  const klynge = (liste, t, start = 0, n = liste.length) => {
+  const klynge = (liste, start = 0, n = liste.length) => {
     const [bred, smal] = per(n)
-    return `<ul class="klynge" style="--per-bred:${bred};--per-smal:${smal}">${liste.map((s, i) => hode(s, start + i, t)).join("")}</ul>`
+    return `<ul class="klynge" style="--per-bred:${bred};--per-smal:${smal}">${liste.map((s, i) => hode(s, start + i)).join("")}</ul>`
   }
 
   // ============ FLISENE (foto). Hele planten på en flis tonet i blomstens farge. Pekeren over: flisen løfter seg,
   // blomsterhodet kommer fram i hjørnet, og linjen under navnet sier hvem som dyrker den. Trykk: samme panel som hodene.
-  // Bildet på flisen: et foto med bakgrunn fyller øvre del og toner over i flisens farge nederst. Frilagte stilker står
-  // på fargen. Har sorten bare et blomsterhode, står det stort. Uten bilde: plassholderen. Samme høyde i alle tilfeller.
+  // Bildet på flisen, ?flis=hel (standard): et foto med bakgrunn dekker hele flisen, og flisens farge legger seg over
+  // nedenfra bak teksten, som på droppkortene. ?flis=felt: fotoet fyller øvre del og toner ut i fargen. Frilagte stilker
+  // står på fargen i begge, over teksten. Har sorten bare et blomsterhode, står det stort. Uten bilde: plassholderen.
+  // Samme høyde i alle tilfeller.
   const flisbilde = (s, i) => {
     const lat = i > 9 ? " loading=\"lazy\"" : ""
     if (s.foto) return `<img class="fstilk ffoto" src="${s.foto.url}" alt="" width="900" height="600" style="--fokus:${s.foto.fokus}"${lat}>`
@@ -329,7 +329,9 @@
   }
   const flis = (s, i, t) => {
     const hjorne = (s.foto || s.stilker) && s.bilde
-    return `<li class="flis${s.foto ? " flis-foto" : ""}" style="--i:${i};--t:${FARGE[s.grupper[0]].hex};--t2:${FARGE[s.grupper[1] || s.grupper[0]].hex}"><a class="flislenke" href="${sortlenke(s)}" data-sort="${s.handle}" data-nokkel="sort:${s.handle}"><span class="fbilde">${flisbilde(s, i)}${hjorne ? `<img class="fhode" src="${s.bilde}" alt="" width="380" height="380" loading="lazy">` : ""}</span>${s.bestilles ? "<span class=\"fkan\">Kan bestilles</span>" : ""}<span class="ftekst"><b>${navnMedOpp(s)}${s.foto || s.stilker || s.bilde ? "" : UTEN}</b><span class="fart">${under(s, t)}</span><span class="fom">${prikk(s.grupper)}${esc(stor(s.farge))} · ${cm(s.cm)}</span><span class="fmer" aria-hidden="true">${dyrkesKort(s)}</span></span></a></li>`
+    const hel = t.flis !== "felt" && s.foto
+    const bak = hel ? `<img class="fbak" src="${s.foto.url}" alt="" width="900" height="600" style="--fokus:${s.foto.fokus}"${i > 9 ? " loading=\"lazy\"" : ""}>` : ""
+    return `<li class="flis${s.foto ? " flis-foto" : ""}${hel ? " flis-hel" : ""}" style="--i:${i};--t:${FARGE[s.grupper[0]].hex};--t2:${FARGE[s.grupper[1] || s.grupper[0]].hex}"><a class="flislenke" href="${sortlenke(s)}" data-sort="${s.handle}" data-nokkel="sort:${s.handle}">${bak}<span class="fbilde">${hel ? "" : flisbilde(s, i)}${hjorne ? `<img class="fhode" src="${s.bilde}" alt="" width="380" height="380" loading="lazy">` : ""}</span>${s.bestilles ? KANMERKE : ""}<span class="ftekst"><b>${navnMedOpp(s)}${s.foto || s.stilker || s.bilde ? "" : UTEN}</b><span class="fart">${under(s)}</span><span class="fom">${prikk(s.grupper)}${esc(stor(s.farge))} · ${cm(s.cm)}</span><span class="fmer" aria-hidden="true">${dyrkesKort(s)}</span></span></a></li>`
   }
   const fliser = (liste, t, start = 0) => `<ul class="fliser">${liste.map((s, i) => flis(s, start + i, t)).join("")}</ul>`
 
@@ -339,7 +341,7 @@
     const liste = ordne(treff(alle, t))
     if (!liste.length) return tomt(alle, t)
     const foto = visning(t) === "foto"
-    const tegn = (l, start, n) => (foto ? fliser(l, t, start) : klynge(l, t, start, n))
+    const tegn = (l, start, n) => (foto ? fliser(l, t, start) : klynge(l, start, n))
     if (liste.length > 60) {
       const forst = foto ? 10 : 18
       let i = 0
@@ -367,7 +369,7 @@
     const tall = telling(alle, t)
     const farge = GRUPPE.farge
     const snarveier = SNARVEI.filter(([g, v]) => tall.finnes[g]?.includes(v))
-      .map(([g, v]) => valg(t, GRUPPE[g], v, tall[g][v], { klasse: "valg snarvei", innhold: `${g === "bestill" ? "<i class=\"kanlegende\" aria-hidden=\"true\"></i>" : ""}<span class="vnavn">${g === "blomst" ? "Store blomster" : esc(GRUPPE[g].navn(v))}</span>` }))
+      .map(([g, v]) => valg(t, GRUPPE[g], v, tall[g][v], { klasse: "valg snarvei", innhold: `${g === "bestill" ? KANIKON : ""}<span class="vnavn">${g === "blomst" ? "Store blomster" : esc(GRUPPE[g].navn(v))}</span>` }))
     const andre = antallValgt(t) - (t.q ? 1 : 0) - (t.valg.farge || []).length - SNARVEI.filter(([g, v]) => (t.valg[g] || []).includes(v)).length
     const knapp = t.rad === "full" ? menyknapp(t, { tekst: "Flere filtre", n: andre }) : menyknapp(t)
     return `<div class="fargerad" role="group" aria-label="Farge">${tall.finnes.farge.map((v) => valg(t, farge, v, tall.farge[v], { klasse: "fargevalg" })).join("")}</div>
@@ -387,11 +389,11 @@
   // Den valgte sorten: panelet til høyre på stor skjerm, arket fra bunnen på mobil. Likt i begge visningene.
   const detalj = (s, t, teller = "") => `<div class="dtopp">${teller}<button type="button" class="rund forrige" data-bla="-1" aria-label="Forrige sort"></button><button type="button" class="rund neste" data-bla="1" aria-label="Neste sort"></button><button type="button" class="rund lukk" data-lukkvalg aria-label="Lukk"></button></div>
 <div class="dbilde${s.foto ? " dbilde-foto" : ""}">${s.foto ? `<img class="dstilk dfoto" src="${s.foto.url}" alt="" width="900" height="600" style="--fokus:${s.foto.fokus}">` : s.stilker ? `<img class="dstilk" src="${s.stilker}" alt="" width="711" height="760">` : s.bilde ? `<img class="dstilk" src="${s.bilde}" alt="" width="380" height="380">` : plass("dstilk")}${(s.foto || s.stilker) && s.bilde ? `<img class="dhode" src="${s.bilde}" alt="" width="380" height="380">` : ""}</div>
-<div class="dtekst"><h2 id="dnavn" tabindex="-1">${navnMedOpp(s)}</h2><p class="serie">${underMedSerie(s, t)}</p>${merker(s, t)}${dyrkere(s)}
+<div class="dtekst"><h2 id="dnavn" tabindex="-1">${navnMedOpp(s)}</h2><p class="serie">${underMedSerie(s)}</p>${merker(s, t)}${dyrkere(s)}
 <div class="handling"><a class="knapp" href="${sortlenke(s)}">Se hele sorten</a>${folg(s.fullt)}</div></div>`
 
   // Panelet og sortssiden: samme linje som flisen, under navnet, og serien etter.
-  const underMedSerie = (s, t) => `${under(s, t)}${s.serie ? ` · ${SERIER[s.serie]}-serien` : ""}`
+  const underMedSerie = (s) => `${under(s)}${s.serie ? ` · ${SERIER[s.serie]}-serien` : ""}`
 
   globalThis.BIBMAL = {
     GRUPPER, GRUPPE, LEVETID, HARDFOR, esc, stor, kort, cm, sorter, OPP, art, livsmerke, lesAdresse, visning, adresse, medVerdi,

@@ -581,9 +581,9 @@
       a.href = M.adresse({ ...t, rad: a.dataset.rad })
       a.toggleAttribute("aria-current", t.rad === a.dataset.rad)
     }
-    for (const a of document.querySelectorAll(".styring [data-under]")) {
-      a.href = M.adresse({ ...t, under: a.dataset.under })
-      a.toggleAttribute("aria-current", t.under === a.dataset.under)
+    for (const a of document.querySelectorAll(".styring [data-flis]")) {
+      a.href = M.adresse({ ...t, flis: a.dataset.flis })
+      a.toggleAttribute("aria-current", t.flis === a.dataset.flis)
     }
     for (const a of document.querySelectorAll("[data-enart]")) {
       const en = a.dataset.enart === "1"

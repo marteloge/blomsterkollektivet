@@ -53,20 +53,64 @@
     <a href="dropp-ny.html?topp=stor">Toppen stor</a>
     <a href="dropp-ny.html?topp=lav">Toppen lav</a>
   </div>
-  <p>Styringen nederst på siden bytter tilstand (flere, ett, ingen, sluttsalg, ingen åpne, tomt), antall (5 eller 20), hvor mange åpne som står under toppen (2, 3, 4, 7), overskriften (av eller over filtrene), bildet i kortene (halv, hel, felt, av), flaten til venstre i toppen (lys eller bildets farge), tonen på «Kommer»-radene, toppen (stor, middels, lav), hodene i toppen (av, rad, klynge), toppbildet (med eller uten), «Laget med KI» (skjult eller vist), veien til pluggene (flytende eller lenke), knappen i kortene (lett, fylt, bred, lenke), spørsmålet om informasjonskapsler, og rolig bevegelse. Alt står i adressen.</p>
+  <p>Styringen nederst på siden bytter tilstand (flere, ett, ingen, sluttsalg, ingen åpne, tomt), antall (5 eller 20), hvor mange åpne som står under toppen (2, 3, 4, 7), overskriften (av eller over filtrene), bildet i kortene (hel, halv, felt, av), flaten til venstre i toppen (lys eller bildets farge), tonen på «Kommer»-radene, toppen (stor, middels, lav), hodene i toppen (av, rad, klynge), toppbildet (med eller uten), «Laget med KI» (skjult eller vist), veien til pluggene (flytende eller lenke), knappen i kortene (tekst med pil på egen linje eller på linjen med hodene, lett, fylt, bred), teksten på den (Se droppet, Se alt, Se alle 13, Gå til droppet), spørsmålet om informasjonskapsler, og rolig bevegelse. Alt står i adressen.</p>
+
+  <h2>Åttende omgang: tekst med pil, og bildet over hele kortet</h2>
+  <ul class="sitat">
+    <li>«Kan jeg få se "gå til droppet" som en tekst med pil? Gjerne få en effekt når en hovrer? Evt si "Se alt" i stedet? Du vet best. Tenker den bør være alignet til høyre?»</li>
+    <li>«Synes nesten det var finest med bildet som dekker hele kortet og fargen legger seg over nedenfra.»</li>
+  </ul>
+  <div class="knapper">
+    <a href="dropp-ny.html?antall=20">Standard: tekst til høyre, «Se droppet», hel</a>
+    <a href="dropp-ny.html?antall=20&amp;knapp=linje">På linjen med hodene</a>
+    <a href="dropp-ny.html?antall=20&amp;knapptekst=se-alt">«Se alt»</a>
+    <a href="dropp-ny.html?antall=20&amp;knapptekst=se-alle">«Se alle 13»</a>
+    <a href="dropp-ny.html?antall=20&amp;knapptekst=ga-til">«Gå til droppet»</a>
+    <a href="dropp-ny.html?antall=20&amp;kortbilde=halv">Bildet halv</a>
+  </div>
+  <h3>Lenken</h3>
+  <ul class="funn">
+    <li><b>Standard: egen linje, til høyre</b> (<code>?knapp=lenke</code>). Teksten med pil står nederst til høyre, og pilen står ved høyre innrykk (22 px, det samme som teksten har til venstre) når den har glidd. Toppen beholder sin fylte knapp.</li>
+    <li><b>På linjen med hodene</b> (<code>?knapp=linje</code>) gjør kortet 29 px lavere (449 mot 478 px på 1440), men hodene kommer ikke høyere opp: hoderaden står på samme sted, og det er bare luften under som blir borte. Raden får mindre plass og viser færre hoder (TRINN i <code>dropp-ny-mal.js</code>, nå 6, 5, 4, 3, 2 eller 1 og «+N»). Den brytes aldri, og «+N» stemmer, men det blir trangt: med «Se droppet» står det 3 hoder og «+10» på 1440 og 1366, med 14 px luft mellom «+10» og lenken, og 1 hode og «+12» på 1045. Med «Gå til droppet» 2 hoder på 1440. Det ser rotete ut, og hodene er det som viser hva droppet er. Derfor egen linje.</li>
+    <li><b>Effekten</b> når pekeren er over kortet, og ved tastaturfokus: pilen glir 6 px mot høyre, og en strek på 1,5 px tegner seg under teksten fra venstre mot høyre. Samme kurve og fart som bildet i kortet (0,45 s, <code>cubic-bezier(.2, .8, .2, 1)</code>). Ingenting annet på kortet flytter seg (hodene løfter seg som før). Med rolig bevegelse: streken står der med en gang, og pilen står stille (målt: <code>translate: none</code>).</li>
+    <li><b>Teksten</b> (<code>?knapptekst=</code>): <b>«Se droppet»</b> er standard. Den er kort, sier hva en kommer til, og er lett å oversette (<i>See the drop</i>, <i>Se droppet</i>, <i>Zobacz drop</i> ◇). «Se alt» virker ved siden av «+7», men ved et dropp med tre sorter og ingen «+N» er det uklart hva «alt» er, og på en side som heter «Alle dropp» kan det leses som alle droppene. «Se alle 13» leses godt ved siden av «+7», men «Se alle 3» ved tre hoder som alt synes er rart. «Gå til droppet» er lengst og tar mest plass på linjen. Alle fire står i markeringen, og bryteren viser én. På mobil, og for skjermleser, står den gamle teksten.</li>
+    <li><b>Kontrasten</b> for lenken oppå hel: 9,3–9,7:1 på de ni åpne kortene i 20-settet og på de ti prøvebildene (målt mot det som står bak bokstavene).</li>
+    <li><b>Berøring:</b> uten peker er det tekst og pil i burgunder, og pilen sier at kortet går videre. Tydeligere enn tekst alene, men roligere enn en pille.</li>
+    <li><b>Mot «Kommer»-radene</b>, som har en lett pille: de åpne kortene ser fortsatt mer aktive ut, fordi de er store og har bilde og farge. Knappen i radene er strengt tatt tydeligere enn lenken i kortene. Det synes jeg er greit, men om det skurrer, kan radene få den samme teksten med pil.</li>
+    <li><b>Fokusringen</b> rundt kortet synes (sett som bilde), og lenken får strek og glir.</li>
+    <li><b>Hodene</b> nå: 6 og «+N» på 1440 og 1366, 4 og «+N» på 1045, på egen linje. Med <code>linje</code>: 3 (eller 2 med «Gå til droppet») på 1440 og 1366, 1 på 1045.</li>
+    <li><b>Høydene</b> med 20 dropp: 478 px (503 px når navnet går over to linjer) på 1440 og 1366, 471 og 515 px på 1045. Med <code>linje</code>: 449 og 474 px, og 442 og 486 px på 1045.</li>
+    <li><b>Mobilradene</b> har den runde pilen og er uendret. Teksten gjelder bare stor skjerm.</li>
+  </ul>
+  <h3>Bildet over hele kortet (<code>?kortbilde=hel</code>, nå standard)</h3>
+  <ul class="funn">
+    <li><b>Utsnittet:</b> bildet er 1,35 ganger kortets høyde og flyttes opp så fokuspunktet står 15 % ned i kortet, i den klare delen øverst. Fokuspunktet er <code>toppbilde_fokus</code> fra butikken («x% y%»). I skissen er det satt for hånd ◇ på sju av bildene. Georginer og Marked («Snittbed») står uten, og da brukes midten (50 % 50 %), som i butikken ellers. Flyttingen stopper ved toppen, så det blir aldri et hull over bildet. Nederst toner bildet ut, så kanten ikke synes. Mørke skabiosa viser nå blomsten øverst, ikke himmelen.</li>
+    <li><b>Fargelaget</b> er tettere bak teksten: klart 0–16 %, 58 % ved 26 %, 90 % ved 36 % (der navnet står), 95 % ved 50 % og 97 % i bunnen. Bildet anes, men teksten står på en nesten jevn flate.</li>
+    <li><b>Kontrasten</b>, målt mot det som står bak bokstavene i de ni åpne kortene i 20-settet og med hvert av de ti prøvebildene i et kort:
+      <ul class="funn">
+        <li>Navnet: 10,1–15,2:1 (kravet er 3:1).</li>
+        <li>Liten svart tekst: 13,4–15,7:1.</li>
+        <li>Grå tekst (<code>--dus</code>): 5,4–6,0:1 (var 4,8:1, kravet er 4,5:1).</li>
+        <li>Lenken: 9,3–9,7:1. Lappen med dager igjen: 18,4:1.</li>
+      </ul>
+    </li>
+    <li><b>Fargen</b> regnes nå fra det som faktisk står der overgangen skjer i hel: bandet 16–40 % ned i kortet, regnet tilbake til bildet med fokuspunktet og forstørringen (<code>kortfarger.py</code>). Halv og felt bruker fargen fra halv som før (<code>fargeHalv</code>). Regelen er den samme: OKLCH L 0,91 og metning høyst 0,05. Toppen bruker fargen fra halv.</li>
+    <li><b>Hodene</b> står på en nesten jevn flate (95–97 %), så skyggen holder også for mørke hoder på mørke bilder (Mørke skabiosa, sett som bilde).</li>
+    <li><b>Kort uten bilde</b> (Rogalandsbrettet, Stemorsblomst) har tonen og tegningen over hele kortet, med samme lag, og står i samme form som kortene med bilde. «Kommer»-radene er lave og bleke, med hodene til venstre, og hører til siden uten å konkurrere.</li>
+  </ul>
 
   <h2>Sjuende omgang: knappen i de små kortene</h2>
   <ul class="sitat">
     <li>«Gå til droppet kanppern på de mindre visningene - kan den dekke hele bredden nede? Eller blir det for mye? Eller trengs den egentlig så markant?»</li>
   </ul>
   <div class="knapper">
-    <a href="dropp-ny.html?antall=20">Lett (standard)</a>
+    <a href="dropp-ny.html?antall=20&amp;knapp=lett">Lett</a>
     <a href="dropp-ny.html?antall=20&amp;knapp=fylt">Fylt</a>
     <a href="dropp-ny.html?antall=20&amp;knapp=bred">Full bredde</a>
     <a href="dropp-ny.html?antall=20&amp;knapp=lenke">Lenke med pil</a>
   </div>
   <ul class="funn">
-    <li><b>Anbefalt: lett</b> (<code>?knapp=lett</code>, standard). En pille med burgunder kant og tekst på en lys bunn, som fylles burgunder når pekeren er over kortet eller knappen har fokus. Hele kortet er allerede lenken. Med ni åpne kort blir det da bare én fylt knapp på skjermen, den i toppen, og den er det tydeligste på siden. Knappen ser fortsatt trykkbar ut på berøring, der det ikke finnes peker.</li>
+    <li><b>Anbefalt da: lett</b> (<code>?knapp=lett</code>). Marte valgte tekst med pil i åttende omgang. En pille med burgunder kant og tekst på en lys bunn, som fylles burgunder når pekeren er over kortet eller knappen har fokus. Hele kortet er allerede lenken. Med ni åpne kort blir det da bare én fylt knapp på skjermen, den i toppen, og den er det tydeligste på siden. Knappen ser fortsatt trykkbar ut på berøring, der det ikke finnes peker.</li>
     <li><b>Fylt</b> (som før): ti burgunder knapper på én skjerm med 20 dropp, og de konkurrerer med toppen.</li>
     <li><b>Full bredde:</b> det tyngste. Hvert kort får en burgunder stripe nederst, og raden av kort blir en rad av knapper.</li>
     <li><b>Lenke med pil:</b> det roligste. Pilen flytter seg 6 px og teksten får strek under når pekeren er over kortet. Men på berøring er det bare tekst, og det er mindre tydelig at kortet går videre. Kortet blir 16 px lavere (478 mot 494 px), men hoderaden står på samme sted, så den kommer ikke nærmere første skjerm.</li>
@@ -155,18 +199,18 @@
   </ul>
 <!-- KORTFARGER -->
   <div class="bred" id="kortfarger"><table>
-    <thead><tr><th>Bilde</th><th>Fil</th><th>Rå farge (største gruppe)</th><th>Gjennomsnitt</th><th>Etter regelen</th><th>Svart på rå</th><th>Svart på fargen</th><th>Grå (--dus) på fargen</th><th>Mørk variant</th><th>Hvit på mørk</th></tr></thead>
+    <thead><tr><th>Bilde</th><th>Fil</th><th>Fokus</th><th>Rå farge (største gruppe)</th><th>Gjennomsnitt</th><th>Etter regelen</th><th>Svart på rå</th><th>Svart på fargen</th><th>Grå (--dus) på fargen</th><th>Mørk variant</th><th>Hvit på mørk</th></tr></thead>
     <tbody>
-      <tr><td><img class="liten" src="assets/topp/bukett-kosmos.jpg" alt=""></td><td>bukett-kosmos.jpg<br><small>Mørk vegg</small></td><td><span class="prove" style="background: #312C2B"></span><code>#312C2B</code><br><small>22 % av bunnen</small></td><td><span class="prove" style="background: #36302E"></span><code>#36302E</code></td><td><span class="prove" style="background: #E6DFDE"></span><code>#E6DFDE</code></td><td class="tall">1.5:1</td><td class="tall"><b>16.0:1</b></td><td class="tall"><b>6.4:1</b></td><td><span class="prove" style="background: #4C4645"></span><code>#4C4645</code></td><td class="tall">9.3:1</td></tr>
-      <tr><td><img class="liten" src="assets/topp/georginer.jpg" alt=""></td><td>georginer.jpg<br><small>Brokete, sterke farger</small></td><td><span class="prove" style="background: #182A0C"></span><code>#182A0C</code><br><small>28 % av bunnen</small></td><td><span class="prove" style="background: #5E622D"></span><code>#5E622D</code></td><td><span class="prove" style="background: #D4E9C8"></span><code>#D4E9C8</code></td><td class="tall">1.4:1</td><td class="tall"><b>16.3:1</b></td><td class="tall"><b>6.6:1</b></td><td><span class="prove" style="background: #3B4E2F"></span><code>#3B4E2F</code></td><td class="tall">9.1:1</td></tr>
-      <tr><td><img class="liten" src="assets/topp/hage-sti.jpg" alt=""></td><td>hage-sti.jpg<br><small>Grønt, med himmel</small></td><td><span class="prove" style="background: #757038"></span><code>#757038</code><br><small>27 % av bunnen</small></td><td><span class="prove" style="background: #8B7D3F"></span><code>#8B7D3F</code></td><td><span class="prove" style="background: #E6E4BE"></span><code>#E6E4BE</code></td><td class="tall">4.1:1</td><td class="tall"><b>16.2:1</b></td><td class="tall"><b>6.5:1</b></td><td><span class="prove" style="background: #4F490D"></span><code>#4F490D</code></td><td class="tall">9.2:1</td></tr>
-      <tr><td><img class="liten" src="assets/topp/scoop.webp" alt=""></td><td>scoop.webp<br><small>Lyst</small></td><td><span class="prove" style="background: #D1B2A6"></span><code>#D1B2A6</code><br><small>34 % av bunnen</small></td><td><span class="prove" style="background: #D8C1B5"></span><code>#D8C1B5</code></td><td><span class="prove" style="background: #FAD9CD"></span><code>#FAD9CD</code></td><td class="tall">10.6:1</td><td class="tall"><b>15.9:1</b></td><td class="tall"><b>6.4:1</b></td><td><span class="prove" style="background: #5B4137"></span><code>#5B4137</code></td><td class="tall">9.3:1</td></tr>
-      <tr><td><img class="liten" src="assets/prove/plugg-hender.jpg" alt=""></td><td>plugg-hender.jpg<br><small>Mørkt</small></td><td><span class="prove" style="background: #2E2A27"></span><code>#2E2A27</code><br><small>30 % av bunnen</small></td><td><span class="prove" style="background: #65574B"></span><code>#65574B</code></td><td><span class="prove" style="background: #E5E0DC"></span><code>#E5E0DC</code></td><td class="tall">1.5:1</td><td class="tall"><b>16.0:1</b></td><td class="tall"><b>6.4:1</b></td><td><span class="prove" style="background: #4B4743"></span><code>#4B4743</code></td><td class="tall">9.2:1</td></tr>
-      <tr><td><img class="liten" src="assets/prove/scabiosa-burgunder.jpg" alt=""></td><td>scabiosa-burgunder.jpg<br><small>Mørkt, lys himmel øverst</small></td><td><span class="prove" style="background: #3C352B"></span><code>#3C352B</code><br><small>28 % av bunnen</small></td><td><span class="prove" style="background: #55463A"></span><code>#55463A</code></td><td><span class="prove" style="background: #E9E0D3"></span><code>#E9E0D3</code></td><td class="tall">1.7:1</td><td class="tall"><b>16.1:1</b></td><td class="tall"><b>6.5:1</b></td><td><span class="prove" style="background: #4E463C"></span><code>#4E463C</code></td><td class="tall">9.3:1</td></tr>
-      <tr><td><img class="liten" src="assets/prove/cosmos-hvit.jpg" alt=""></td><td>cosmos-hvit.jpg<br><small>Hvit blomst på mørk bunn</small></td><td><span class="prove" style="background: #161709"></span><code>#161709</code><br><small>31 % av bunnen</small></td><td><span class="prove" style="background: #7D7C75"></span><code>#7D7C75</code></td><td><span class="prove" style="background: #E1E3D0"></span><code>#E1E3D0</code></td><td class="tall">1.2:1</td><td class="tall"><b>16.1:1</b></td><td class="tall"><b>6.5:1</b></td><td><span class="prove" style="background: #484939"></span><code>#484939</code></td><td class="tall">9.2:1</td></tr>
-      <tr><td><img class="liten" src="assets/prove/scabiosa-rosa-hvit.jpg" alt=""></td><td>scabiosa-rosa-hvit.jpg<br><small>Veldig lyst</small></td><td><span class="prove" style="background: #D2CCBB"></span><code>#D2CCBB</code><br><small>43 % av bunnen</small></td><td><span class="prove" style="background: #D0CBBA"></span><code>#D0CBBA</code></td><td><span class="prove" style="background: #E7E1D0"></span><code>#E7E1D0</code></td><td class="tall">13.1:1</td><td class="tall"><b>16.1:1</b></td><td class="tall"><b>6.5:1</b></td><td><span class="prove" style="background: #4C4739"></span><code>#4C4739</code></td><td class="tall">9.3:1</td></tr>
-      <tr><td><img class="liten" src="assets/prove/marked.jpg" alt=""></td><td>marked.jpg<br><small>Brokete</small></td><td><span class="prove" style="background: #614322"></span><code>#614322</code><br><small>28 % av bunnen</small></td><td><span class="prove" style="background: #755B36"></span><code>#755B36</code></td><td><span class="prove" style="background: #F9DCBF"></span><code>#F9DCBF</code></td><td class="tall">2.3:1</td><td class="tall"><b>16.0:1</b></td><td class="tall"><b>6.4:1</b></td><td><span class="prove" style="background: #5E4120"></span><code>#5E4120</code></td><td class="tall">9.3:1</td></tr>
-      <tr><td><img class="liten" src="assets/prove/scabiosa-rosa.jpg" alt=""></td><td>scabiosa-rosa.jpg<br><small>Himmel</small></td><td><span class="prove" style="background: #5778AF"></span><code>#5778AF</code><br><small>34 % av bunnen</small></td><td><span class="prove" style="background: #606C94"></span><code>#606C94</code></td><td><span class="prove" style="background: #D2E2FD"></span><code>#D2E2FD</code></td><td class="tall">4.7:1</td><td class="tall"><b>16.0:1</b></td><td class="tall"><b>6.5:1</b></td><td><span class="prove" style="background: #2A4778"></span><code>#2A4778</code></td><td class="tall">9.2:1</td></tr>
+      <tr><td><img class="liten" src="assets/topp/bukett-kosmos.jpg" alt=""></td><td>bukett-kosmos.jpg<br><small>Mørk vegg</small></td><td>50% 45%</td><td><span class="prove" style="background: #312F24"></span><code>#312F24</code><br><small>34 % av bandet</small></td><td><span class="prove" style="background: #322B23"></span><code>#322B23</code></td><td><span class="prove" style="background: #E4E2D4"></span><code>#E4E2D4</code></td><td class="tall">1.6:1</td><td class="tall"><b>16.1:1</b></td><td class="tall"><b>6.5:1</b></td><td><span class="prove" style="background: #4A483C"></span><code>#4A483C</code></td><td class="tall">9.2:1</td></tr>
+      <tr><td><img class="liten" src="assets/topp/georginer.jpg" alt=""></td><td>georginer.jpg<br><small>Brokete, sterke farger</small></td><td><small>uten (midten)</small></td><td><span class="prove" style="background: #766F2D"></span><code>#766F2D</code><br><small>25 % av bandet</small></td><td><span class="prove" style="background: #968A46"></span><code>#968A46</code></td><td><span class="prove" style="background: #E7E3BE"></span><code>#E7E3BE</code></td><td class="tall">4.1:1</td><td class="tall"><b>16.1:1</b></td><td class="tall"><b>6.5:1</b></td><td><span class="prove" style="background: #4F490A"></span><code>#4F490A</code></td><td class="tall">9.2:1</td></tr>
+      <tr><td><img class="liten" src="assets/topp/hage-sti.jpg" alt=""></td><td>hage-sti.jpg<br><small>Grønt, med himmel</small></td><td><small>uten (midten)</small></td><td><span class="prove" style="background: #77713A"></span><code>#77713A</code><br><small>26 % av bandet</small></td><td><span class="prove" style="background: #8A7D41"></span><code>#8A7D41</code></td><td><span class="prove" style="background: #E7E3BD"></span><code>#E7E3BD</code></td><td class="tall">4.2:1</td><td class="tall"><b>16.1:1</b></td><td class="tall"><b>6.5:1</b></td><td><span class="prove" style="background: #4F490F"></span><code>#4F490F</code></td><td class="tall">9.2:1</td></tr>
+      <tr><td><img class="liten" src="assets/topp/scoop.webp" alt=""></td><td>scoop.webp<br><small>Lyst</small></td><td>70% 45%</td><td><span class="prove" style="background: #DBB4AB"></span><code>#DBB4AB</code><br><small>29 % av bandet</small></td><td><span class="prove" style="background: #DFBFB8"></span><code>#DFBFB8</code></td><td><span class="prove" style="background: #FFD7CD"></span><code>#FFD7CD</code></td><td class="tall">11.1:1</td><td class="tall"><b>15.9:1</b></td><td class="tall"><b>6.4:1</b></td><td><span class="prove" style="background: #5F3E37"></span><code>#5F3E37</code></td><td class="tall">9.4:1</td></tr>
+      <tr><td><img class="liten" src="assets/prove/plugg-hender.jpg" alt=""></td><td>plugg-hender.jpg<br><small>Mørkt</small></td><td>55% 45%</td><td><span class="prove" style="background: #494831"></span><code>#494831</code><br><small>35 % av bandet</small></td><td><span class="prove" style="background: #707951"></span><code>#707951</code></td><td><span class="prove" style="background: #E4E3C8"></span><code>#E4E3C8</code></td><td class="tall">2.3:1</td><td class="tall"><b>16.1:1</b></td><td class="tall"><b>6.5:1</b></td><td><span class="prove" style="background: #4A4932"></span><code>#4A4932</code></td><td class="tall">9.2:1</td></tr>
+      <tr><td><img class="liten" src="assets/prove/scabiosa-burgunder.jpg" alt=""></td><td>scabiosa-burgunder.jpg<br><small>Mørkt, lys himmel øverst</small></td><td>50% 58%</td><td><span class="prove" style="background: #473630"></span><code>#473630</code><br><small>26 % av bandet</small></td><td><span class="prove" style="background: #554339"></span><code>#554339</code></td><td><span class="prove" style="background: #F2DCD4"></span><code>#F2DCD4</code></td><td class="tall">1.8:1</td><td class="tall"><b>16.0:1</b></td><td class="tall"><b>6.4:1</b></td><td><span class="prove" style="background: #55433D"></span><code>#55433D</code></td><td class="tall">9.3:1</td></tr>
+      <tr><td><img class="liten" src="assets/prove/cosmos-hvit.jpg" alt=""></td><td>cosmos-hvit.jpg<br><small>Hvit blomst på mørk bunn</small></td><td>55% 40%</td><td><span class="prove" style="background: #A29D97"></span><code>#A29D97</code><br><small>28 % av bandet</small></td><td><span class="prove" style="background: #979389"></span><code>#979389</code></td><td><span class="prove" style="background: #E6E0DA"></span><code>#E6E0DA</code></td><td class="tall">7.8:1</td><td class="tall"><b>16.0:1</b></td><td class="tall"><b>6.5:1</b></td><td><span class="prove" style="background: #4B4742"></span><code>#4B4742</code></td><td class="tall">9.2:1</td></tr>
+      <tr><td><img class="liten" src="assets/prove/scabiosa-rosa-hvit.jpg" alt=""></td><td>scabiosa-rosa-hvit.jpg<br><small>Veldig lyst</small></td><td>65% 40%</td><td><span class="prove" style="background: #480936"></span><code>#480936</code><br><small>29 % av bandet</small></td><td><span class="prove" style="background: #A07381"></span><code>#A07381</code></td><td><span class="prove" style="background: #FAD5EA"></span><code>#FAD5EA</code></td><td class="tall">1.4:1</td><td class="tall"><b>15.8:1</b></td><td class="tall"><b>6.3:1</b></td><td><span class="prove" style="background: #683255"></span><code>#683255</code></td><td class="tall">9.7:1</td></tr>
+      <tr><td><img class="liten" src="assets/prove/marked.jpg" alt=""></td><td>marked.jpg<br><small>Brokete</small></td><td><small>uten (midten)</small></td><td><span class="prove" style="background: #B6A172"></span><code>#B6A172</code><br><small>24 % av bandet</small></td><td><span class="prove" style="background: #565239"></span><code>#565239</code></td><td><span class="prove" style="background: #F0E0BC"></span><code>#F0E0BC</code></td><td class="tall">8.3:1</td><td class="tall"><b>16.1:1</b></td><td class="tall"><b>6.5:1</b></td><td><span class="prove" style="background: #584516"></span><code>#584516</code></td><td class="tall">9.2:1</td></tr>
+      <tr><td><img class="liten" src="assets/prove/scabiosa-rosa.jpg" alt=""></td><td>scabiosa-rosa.jpg<br><small>Himmel</small></td><td>50% 45%</td><td><span class="prove" style="background: #976889"></span><code>#976889</code><br><small>31 % av bandet</small></td><td><span class="prove" style="background: #A67892"></span><code>#A67892</code></td><td><span class="prove" style="background: #F9D5ED"></span><code>#F9D5ED</code></td><td class="tall">4.7:1</td><td class="tall"><b>15.8:1</b></td><td class="tall"><b>6.3:1</b></td><td><span class="prove" style="background: #623756"></span><code>#623756</code></td><td class="tall">9.5:1</td></tr>
     </tbody>
   </table></div>
   <!-- /KORTFARGER -->
@@ -537,6 +581,20 @@
   </ul>
 
   <h2>Hva som er sett, målt og ikke sett</h2>
+  <h3>Åttende omgang</h3>
+  <ul class="funn">
+    <li><b>Sett som bilde:</b> standarden med 20 dropp på 1440 (hel, «Se droppet» til høyre), med pekeren over, med tastaturfokus, på 1366, 1045 og 390, ved siden av «Kommer», <code>linje</code> med og uten peker, og de fire tekstene side om side.</li>
+    <li><b>Bare målt:</b>
+      <ul class="funn">
+        <li>Kontrasten for navnet, den svarte og den grå teksten, lappen og lenken, i de ni åpne kortene og med de ti prøvebildene.</li>
+        <li>Hvor mange hoder som vises, luften mellom «+N» og lenken, og høydene, med alle tekstene på 1440, 1366 og 1045.</li>
+        <li>At pilen glir og streken tegnes ved peker og ved fokus, og at pilen står stille med rolig bevegelse.</li>
+        <li>Ingen vannrett rulling, ingen manglende bilder og tom konsoll på 1440 × 900, 1045 × 940 og 390 × 844 med alle fem knappene og alle fire bildene, alle tekstene på 1366 × 768, og alle tilstandene.</li>
+        <li><code>-kortbilde-hel-20-1440</code>, <code>-kortbilde-hel-1440</code> og de andre bildene som er tatt på nytt er lagret, men ikke sett på etterpå.</li>
+      </ul>
+    </li>
+    <li><b>Ikke sett:</b> ekte berøring og ekte mus, skjermleser, Safari, og bilder med fokuspunkt satt av en bonde.</li>
+  </ul>
   <h3>Sjuende omgang</h3>
   <ul class="funn">
     <li><b>Sett som bilde:</b> lett med 20 dropp, lett ved siden av «Kommer», lenke med pekeren over, og tastaturfokus med lett og lenke.</li>
@@ -636,12 +694,27 @@
   </ul>
 
   <h2>Skjermbilder</h2>
+  <h3>Åttende omgang</h3>
+  <div class="bilder">
+    <a href="dropp-ny-knapp-lenke-hoyre-20-1440.png"><img src="dropp-ny-knapp-lenke-hoyre-20-1440.png" alt="">Standard: til høyre</a>
+    <a href="dropp-ny-knapp-lenke-hoyre-pekeren-20-1440.png"><img src="dropp-ny-knapp-lenke-hoyre-pekeren-20-1440.png" alt="">Pekeren over</a>
+    <a href="dropp-ny-knapp-lenke-fokus-1440.png"><img src="dropp-ny-knapp-lenke-fokus-1440.png" alt="">Tastaturfokus</a>
+    <a href="dropp-ny-knapp-linje-20-1440.png"><img src="dropp-ny-knapp-linje-20-1440.png" alt="">På linjen med hodene</a>
+    <a href="dropp-ny-knapp-linje-pekeren-20-1440.png"><img src="dropp-ny-knapp-linje-pekeren-20-1440.png" alt="">Linje, pekeren over</a>
+    <a href="dropp-ny-knapptekst-side-om-side-1440.png"><img src="dropp-ny-knapptekst-side-om-side-1440.png" alt="">De fire tekstene</a>
+    <a href="dropp-ny-kortbilde-hel-20-1440.png"><img src="dropp-ny-kortbilde-hel-20-1440.png" alt="">Hel, 20 dropp</a>
+    <a href="dropp-ny-kortbilde-hel-1440.png"><img src="dropp-ny-kortbilde-hel-1440.png" alt="">Hel, 5 dropp</a>
+    <a href="dropp-ny-knapp-lenke-kommer-1440.png"><img src="dropp-ny-knapp-lenke-kommer-1440.png" alt="">Ved siden av «Kommer»</a>
+    <a href="dropp-ny-knapp-lenke-1366.png"><img src="dropp-ny-knapp-lenke-1366.png" alt="">1366</a>
+    <a href="dropp-ny-knapp-lenke-1045.png"><img src="dropp-ny-knapp-lenke-1045.png" alt="">1045</a>
+    <a href="dropp-ny-knapp-lenke-390.png"><img src="dropp-ny-knapp-lenke-390.png" alt="">Mobil, 390</a>
+  </div>
   <h3>Sjuende omgang</h3>
   <div class="bilder">
-    <a href="dropp-ny-knapp-lett-20-1440.png"><img src="dropp-ny-knapp-lett-20-1440.png" alt="">Lett (standard)</a>
+    <a href="dropp-ny-knapp-lett-20-1440.png"><img src="dropp-ny-knapp-lett-20-1440.png" alt="">Lett (standard da)</a>
     <a href="dropp-ny-knapp-fylt-20-1440.png"><img src="dropp-ny-knapp-fylt-20-1440.png" alt="">Fylt</a>
     <a href="dropp-ny-knapp-bred-20-1440.png"><img src="dropp-ny-knapp-bred-20-1440.png" alt="">Full bredde</a>
-    <a href="dropp-ny-knapp-lenke-20-1440.png"><img src="dropp-ny-knapp-lenke-20-1440.png" alt="">Lenke med pil</a>
+    <a href="dropp-ny-knapp-lenke-20-1440.png"><img src="dropp-ny-knapp-lenke-20-1440.png" alt="">Lenke med pil (til venstre, forrige omgang)</a>
     <a href="dropp-ny-knapp-lett-pekeren-1440.png"><img src="dropp-ny-knapp-lett-pekeren-1440.png" alt="">Lett, pekeren over</a>
     <a href="dropp-ny-knapp-lenke-pekeren-1440.png"><img src="dropp-ny-knapp-lenke-pekeren-1440.png" alt="">Lenke, pekeren over</a>
     <a href="dropp-ny-knapp-lett-kommer-1440.png"><img src="dropp-ny-knapp-lett-kommer-1440.png" alt="">Lett ved siden av «Kommer»</a>
