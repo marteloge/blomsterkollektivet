@@ -1,0 +1,24 @@
+/* AVMELDINGEN MED VALGENE FØRST (varsler-av-valg.html), forslag 2026-12-28. Bygger på varsler-av.css.
+   Ingenting skjer før hun velger. De milde valgene og full avmelding er like store kort i samme liste,
+   så den som bare vil ut, finner knappen på første skjerm. */
+
+/* TOPPEN: spørsmålet før hun har valgt, kvitteringen etterpå. Uten «Angre» er det to spalter. */
+.kvittert.klar { grid-template-columns: auto 1fr; }
+
+/* VALGENE står rett under toppen, uten egen overskrift. Spørsmålet i toppen er overskriften. */
+.valgene { margin-top: 20px; }
+.valgene .hellervalg { margin-top: 0; }
+
+/* HVORFOR vises bare når hun er meldt av. */
+.hvorfor[hidden] { display: none; }
+
+@media (max-width: 900px) {
+  .avside { padding-top: 18px; }
+  .kvittert { padding: 18px 18px; }
+  .kvittert h1 { font-size: 25px; }
+  .valgene { margin-top: 14px; }
+  .valgene .hellervalg { gap: 9px; }
+  .valgene .hellervalg button { min-height: 0; padding: 12px 14px; }
+  .valgene .valgtekst b { font-size: 16.5px; }
+  .valgene .valgtekst small { font-size: 14px; }
+}
