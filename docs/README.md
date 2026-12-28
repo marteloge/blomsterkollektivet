@@ -1134,3 +1134,17 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
   - **`viewport-fit=cover` mangler** i hele butikken, så hensynet til hjemlinjen nederst på iPhone (`env(safe-area-inset-bottom)`) gjør ingenting. Det må ses på en ekte telefon før det endres.
   - **Meny-knappen i toppen stikker ut på 320 px** på alle sider. Den hører til den felles toppen fra før.
   - **Mellomlager:** oversikten i biblioteket mellomlagres i 60 sekunder per språk, så «kan bestilles nå» kan ligge opptil et minutt etter.
+
+### 2026-12-28, kveld: forsiden, «Alle dropp» og plantebiblioteket er lagt ut
+
+- Fra Marte: «Legg ut så kan vi ta det derfra? Ang navn - bør en vise latinsk navn på andre språk?»
+- **Lagt ut på `bk-1` kl. 16.35** fra `main` ved `e249760`, og på nytt kl. 16.45 ved `76a5fa2` (bare butikken). PR #32 og #33 er flettet inn i `main`.
+  - **Før utleggingen:** `main` hadde fått 24 nye commits fra annet arbeid (avmelding og e-post). Grenen ble lagt oppå dem. To konflikter: samme retting i `folgknapp.tsx` (bare kommentaren var ulik), og tekstene til informasjonskapsel-pillen i `felles.json` (pillens tekster beholdt). Etterpå: typesjekk grønn i begge apper, lint uten feil, enhetstestene 192 av 192, produksjonsbygget grønt, og samme WebKit-sjekk som før.
+  - **Kopi av databasen først:** `/opt/bk/backup/for-alle-dropp-2026-12-28.dump`. De forrige bildene ligger på tjeneren som `bk-medusa:for-alle-dropp`, `bk-butikk:for-alle-dropp` og `bk-mcp:for-alle-dropp`.
+  - **Migreringene kjørte ved start** (`dropp.toppbilde_farge`, `planteart.kulde` og vaseliv, `plantebilde.frilagt`). `fyll-frilagt` satte alle 26 bildene til frilagt. `fyll-kortfarger` hadde ingenting å gjøre, for tjeneren har ingen dropp.
+  - **Én utlegging, ikke to.** Planen var forsiden først og resten etterpå. Det ble én, fordi det var den samlede grenen som var sjekket etter at den ble lagt oppå `main`.
+- **Funnet på domenet og rettet samme kveld:** informasjonskapsel-pillen dekket språkvalget nederst på alle sider til kunden hadde svart. Pillen vises ikke lokalt (målenøkkelen finnes bare på tjeneren), så det ble først sett der. Bunnen av siden får nå 70 px luft mens spørsmålet står der.
+- **Sett på `https://blomsterkollektivet.no` etter utleggingen:** forsiden, `/dropp`, `/blomst`, `/blomst?farge=rosa`, `/blomst/skabiosa`, en sortsside og `/personvern` i WebKit på 1440, 390 og 320 px, på fire språk (84 lastinger): ingen vannrett rulling, ingen ødelagte bilder, ingen tekstnøkler på skjermen, ingen feil i konsollen, og språkvalget ligger fritt for pillen og linjen nederst. Én lasting gikk ut på tid (forsiden på engelsk, 320 px). Filtrert adresse har `noindex, follow` og canonical til `/dropp`. `/sprak` sender videre med sti, ikke hel adresse. `api.blomsterkollektivet.no/health` svarer 200.
+- **Tjeneren har ingen dropp, ingen bønder og ingen ordre.** `/dropp` viser derfor «Ingen åpne dropp nå», og kortene, filtrene og kartet er ikke sett på domenet. Slekten heter `skabiosa` i adressen der, ikke `scabiosa` som lokalt.
+- **Oversettelser er slått på på tjeneren** (lokalt er de av), men artsnavnet og fargeteksten har ingen oversettelser, så «Sørgeskabiosa» og «Rosa og hvit» står på norsk på svensk, dansk og engelsk. Forslag til Marte: vis det latinske navnet der oversettelsen mangler, og fargegruppen i stedet for fritekstfargen. Ikke bygget.
+- **Ikke sett:** en ekte iPhone, og droppkortene på domenet.
