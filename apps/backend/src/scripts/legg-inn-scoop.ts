@@ -10,7 +10,9 @@ import type { ArtInn } from "../workflows/plantebibliotek/skjema"
 // Hvor opplysningene kommer fra: sortene, seriene, fargene og blomsterstørrelsene er de samme som i
 // bestillingen hos Kolster og på Danzigers sider (docs/import-scoop.md, design/blaatrykk/dropp.html).
 // Det norske navnet er sjekket mot Planteportalen (docs/blomster.md). Høyde, lys og dyrkeråd er ikke lagt inn,
-// for de er ikke kontrollert. Bildene er Danzigers og ikke klarert, derfor «uavklart».
+// for de er ikke kontrollert. Bildene er ikke klarert, derfor «uavklart». Stilkbildene er Danzigers. Hodene er de
+// Marte la inn 2026-12-28, og de krediteres ikke synlig. Et bibliotek som ble lagt inn før det, følger etter med
+// oppdater-scoop-hoder.ts.
 
 const ART = "scabiosa-atropurpurea"
 
@@ -29,7 +31,7 @@ const SORTER: [string, string, string, Fargegruppe[], string][] = [
   ["scoop", "Marshmallow", "rosa og hvit", ["rosa", "hvit"], "marshmallow"],
   ["scoop", "Candy", "rosa", ["rosa"], "candy"],
   ["scoop", "Lavender", "pastell lavendel", ["lilla"], "lavender"],
-  ["scoop", "Raspberry Ripple", "klar rød", ["rod"], "raspberry-ripple"],
+  ["scoop", "Mascarpone", "kremhvit", ["hvit"], "mascarpone"],
   ["scoop", "Red Velvet", "mørk lilla", ["lilla"], "red-velvet"],
   ["scoop", "Sweet Cherry", "mørk lilla", ["lilla"], "sweet-cherry"],
   ["focal-scoop", "White", "hvit", ["hvit"], "focal-white"],
@@ -70,7 +72,8 @@ export default async function leggInnScoop({ container }: { container: MedusaCon
       // Scoop-sortene heter «Banana Scoop». De andre seriene har serienavnet først: «Focal Scoop White».
       const fulltNavn = serieHandle === "scoop" ? `${navn} Scoop` : `${serie.navn} ${navn}`
       const handle = tilHandle(fulltNavn)
-      const bilde = { kreditering: "Danziger", kilde: "https://www.danzigeronline.com/", rettighet: "uavklart" as const, ki_generert: false }
+      const bilde = { rettighet: "uavklart" as const, ki_generert: false }
+      const danziger = { ...bilde, kreditering: "Danziger", kilde: "https://www.danzigeronline.com/" }
       return {
         handle,
         navn,
@@ -84,7 +87,10 @@ export default async function leggInnScoop({ container }: { container: MedusaCon
         status: "godkjent" as const,
         bilder: [
           { ...bilde, url: `/bibliotek/${ART}/${handle}-portrett.webp`, rolle: "portrett" as const, alt: `Blomsten til ${fulltNavn}` },
-          { ...bilde, url: `/bibliotek/${ART}/${handle}-stilker.webp`, rolle: "stilker" as const, alt: `Tre stilker av ${fulltNavn}` },
+          // Mascarpone har bare hodet.
+          ...(handle === "mascarpone-scoop"
+            ? []
+            : [{ ...danziger, url: `/bibliotek/${ART}/${handle}-stilker.webp`, rolle: "stilker" as const, alt: `Tre stilker av ${fulltNavn}` }]),
         ],
       }
     }),

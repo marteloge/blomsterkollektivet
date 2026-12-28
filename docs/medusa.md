@@ -76,7 +76,7 @@ API for butikken (krever butikkens publiserbare nøkkel):
 
 Søket treffer på sortsnavn, serie, slektens navn, latinsk og norsk artsnavn, andre navn, farge og egenskaper. Det siste ordet treffer også som begynnelsen på et ord, så «ban» finner Banana mens man skriver. Skrivefeil tåles når ingenting annet treffer: «bananna» finner Banana. (Medusas Postgres-søk kan begge deler. Det var ikke slått på før 2026-12-19, og det som sto her om betalt søk, var feil.) Feilstavinger er ikke på hele tiden, for da traff «rosa» alle skabiosaene: ordet ligner på slutten av «sørgeskabiosa».
 
-Lagt inn: *Scabiosa atropurpurea* med fire serier, de tretten Scoop-sortene og to bilder per sort (`src/scripts/legg-inn-scoop.ts`). Høyde, lys og dyrkeråd er ikke lagt inn, for de er ikke kontrollert. Bildene er Danzigers og står som uavklart.
+Lagt inn: *Scabiosa atropurpurea* med fire serier og de tretten Scoop-sortene i bestillingen, hver med hode og stilkbilde (`src/scripts/legg-inn-scoop.ts`). Mascarpone har bare hodet. Høyde, lys og dyrkeråd er ikke lagt inn, for de er ikke kontrollert. Alle bildene står som uavklart. Stilkbildene er Danzigers og krediteres. Hodene er de Marte la inn 2026-12-28, og de krediteres ikke synlig. Et bibliotek fra før den datoen følger etter med `src/scripts/oppdater-scoop-hoder.ts`, som også tar ut Raspberry Ripple.
 
 Oppslaget for en sort sier også hvem som selger den: `selges_i` er droppene sorten er med i, som er annonsert eller åpne, med hovedbonden og medbøndene (navn og portrett: `bilde`, `bilde_fokus`, `bilde_zoom`). Oversikten tar bare med dropp som kan bestilles nå.
 
