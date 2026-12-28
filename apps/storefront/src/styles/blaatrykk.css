@@ -518,6 +518,9 @@ html[data-brett="full"] .pakkenavn { margin-top: 24px; font-size: 16px; }
    bestilling». Arket med valgt blomst på forsiden ligger inne i <main>, som har sitt eget lag, så der hjelper ikke
    z-index: pillen skjules mens arket er åpent (forside.css), og står der igjen når det lukkes. */
 .kapselvalg { position: fixed; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 27; display: flex; align-items: stretch; width: fit-content; max-width: calc(100vw - 24px); margin-inline: auto; padding-left: 22px; border-radius: 999px; background: var(--tittelfarge); color: var(--bunn); font-size: 15px; line-height: 1.3; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 12%, transparent), 0 18px 40px -18px color-mix(in srgb, var(--skygge) 80%, transparent); }
+/* Mens spørsmålet står der, får bunnen av siden plass til pillen, så siste rad (språkvalget) kan rulles fri av den.
+   Høyden er pillen (46px) og avstanden under den, med litt luft. Luften forsvinner når kunden har svart. */
+html:has(.kapselvalg) .bunn::after { content: ""; flex: none; height: 70px; }
 .kapselvalg:focus { outline: none; }
 .kapselvalg p { align-self: center; min-width: 0; margin: 0 16px 0 0; padding: 4px 0; }
 .kapselvalg a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
