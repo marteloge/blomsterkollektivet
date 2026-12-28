@@ -41,7 +41,7 @@ Listen bygger på koden og databasen slik de er lokalt, og på sidene sett i net
 | **Egen side for «fant ikke siden»** | Den som skriver feil adresse, får Next sin svarte side på engelsk |
 | **E-post til dem som har bedt om beskjed** | Bygget 2026-12-21: påmeldingen er en følging av nyhetsbrevet, og de som følger en bonde, en slekt eller en sort, får e-post når et dropp åpner og før fristen. Se [folg-og-varsler.md](folg-og-varsler.md). Sendes ikke på ordentlig før Resend er satt opp |
 | **Bekrefte e-postadressen ved ny konto**, og en grense for antall innloggingsforsøk | En konto kan lages med en adresse man ikke eier |
-| **Merverdiavgift per bonde** | Butikken regner 25 % for alle. En bonde som ikke er registrert, skal ikke kreve avgift |
+| **Merverdiavgift per bonde** | Butikken regner 25 % for alle. En bonde som ikke er registrert, skal ikke kreve avgift. Fjola er registrert (Marte 2026-12-29), så det første droppet er riktig. Valget per bonde må bygges før en bonde som ikke er registrert, selger |
 | **Avgiften til plattformen** | Satsene per nivå står i koden (`apps/backend/src/lib/niva.ts`: 200 kr og 4 % på Gratis, 3 % på Pro, 2 % på Premium), men ingenting regnes ut eller lagres på ordren, og det finnes ingen avregning |
 | **Feillogg og varsling i drift** | I dag ser ingen at noe feiler uten å lese loggen |
 | **Automatiske tester** | Tre enhetstester i `apps/backend/src/lib/__tests__` (kassen, e-postene til følgerne og webhooken fra Resend). Resten er prøvd for hånd i nettleser. Reglene for brett og rabatt har ingen tester |
@@ -66,7 +66,7 @@ Dette stopper kassen, og kan ikke løses i koden.
 
 1. **Vipps.** Testnøkler for et salgssted, og svar fra Vipps på om beløpet kan trekkes ved bestilling når varen sendes flere måneder senere. Se [betaling.md](betaling.md).
 2. **Hvem selger Scoop?** [forste-versjon.md](forste-versjon.md) sier Fjola. Testdroppet står under Marte.
-3. **Merverdiavgift.** Er Fjola registrert?
+3. **Merverdiavgift.** Er Fjola registrert? Svar fra Marte 2026-12-29: ja.
 4. **Frakt.** Hvem frakter levende planter, hvor i landet, og til hvilken pris? Marte har snakket med Bring (2026-12-20). Hva de ble enige om, er ikke ført her.
 5. **E-post.** Utsending virker (2026-12-20): Resend, fra `Blomsterkollektivet <hei@blomsterkollektivet.no>`, med en nøkkel som bare kan sende fra dette domenet. Marte har Resend Pro fra før, uten dagsgrense og med 50 000 e-poster i måneden. `hei@` går til Martes egen Gmail fra 2026-12-28, og hun svarer som `hei@` derfra gjennom Resend (se [drift.md](drift.md), «Innboksen for `hei@`»). Alt annet til domenet går også dit. Åpent: en felles innboks som Fjola også kan lese.
 6. **Drift.** Hvor skal det kjøre? Medusa Cloud er det enkleste og har søket som trengs for semantisk søk. Egen tjener er mer arbeid og gir mer kontroll. Prisene er ikke sammenlignet.

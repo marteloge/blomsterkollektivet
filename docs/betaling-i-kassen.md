@@ -159,7 +159,15 @@ Dette kan bare Marte gjøre:
 2. Lag de ekte nøklene, og et webhook-endepunkt for Connect som over.
 3. Bytt de tre verdiene i `/opt/bk/.env` på tjeneren, og start Medusa på nytt (`docker compose up -d medusa`). Regionen har alt leverandøren.
 4. Hver bonde kobler til på nytt i ekte modus. Kontoene fra testmodus følger ikke med.
-5. Slå på Google Pay for tilkoblede kontoer i ekte modus: Settings, Connect, Payment methods, oppsettet for tilkoblede kontoer, Google Pay «On by default», og «Review changes». Apple Pay står på fra før, men se etter.
+5. Slå på Google Pay for tilkoblede kontoer i ekte modus: Settings, Connect, Payment methods, oppsettet for tilkoblede kontoer, Google Pay «On by default», og «Review changes». **Gjort 2026-12-29** i den ekte kontoen, på Martes ønske, og lest tilbake: Google Pay og Apple Pay står «On by default».
+
+**Slik sto den ekte kontoen 2026-12-29** (sett i Stripes kontrollpanel, ingenting annet er endret):
+
+- «Business information», «Public details», «Statement descriptor» og «Account representative» står som «Incomplete». Punkt 1 er altså ikke gjort.
+- Plattformprofilen for Connect sier «Onboarding incomplete». Punkt 2 er ikke gjort.
+- Det finnes en publiserbar nøkkel, men ingen hemmelig nøkkel og ingen webhook.
+- Nøklene på tjeneren er fortsatt sandkassens, og prøvedroppet på domenet bruker dem. De byttes ikke før Marte sier fra.
+- Den hemmelige nøkkelen og webhookens hemmelighet hentes ikke gjennom nettleseren av en agent: verktøyet skriver ut teksten i dialoger som åpner seg. Marte lager den hemmelige nøkkelen selv og legger den i nøkkelringen, og webhooken lages med API-et, så hemmeligheten går rett i nøkkelringen.
 
 Før det bør en jurist eller regnskapsfører lese kjøpsvilkårene og kvitteringen (se [vilkar.md](vilkar.md) og [epost.md](epost.md)).
 

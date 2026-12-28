@@ -1288,3 +1288,12 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
 - **Sett på domenet etterpå:** de 13 filene er byte for byte like dem i mappen, også uten å gå utenom mellomlageret. `/blomst` viser 13 sorter med de nye hodene, Mascarpone er med og Raspberry Ripple er borte, og søk på «mascarpone» finner sorten. `/blomst/skabiosa/mascarpone-scoop` gir 200 og `/blomst/skabiosa/raspberry-ripple-scoop` gir 404. Forsiden og prøvedroppet har ingen ødelagte bilder. I databasen: 13 hoder uten kreditering, 12 stilkbilder med.
 - **Ikke gjort:** hodene i `public/blaatrykk/hoder/` (knappen «Finn favoritten din» på forsiden, eksemplene på siden for bønder og i varselinnstillingene) er de gamle, sett fra siden. Nettlesere som har de gamle hodene i mellomlageret, kan vise dem i opptil fire timer.
 - **Lokalt:** skriptet er kjørt mot den lokale databasen. Der står hodet til Mascarpone uten svar på `frilagt`, for butikken som kjørte, hadde ikke filen. `fyll-frilagt.ts` retter det når butikken er på `main`.
+
+### 2026-12-29: Fjola er registrert for merverdiavgift, og Google Pay er slått på i den ekte Stripe-kontoen
+
+- Fra Marte: «ja, fjola er registrert. Kan du fullføre en del på listen her selv?» (listen er stegene for ekte betaling).
+- **Merverdiavgift:** Fjola er registrert, så 25 % på det første droppet er riktig. Valget per bonde må bygges før en bonde som ikke er registrert, selger. Ført i `docs/for-lansering.md`.
+- **Gjort i Stripe, i den ekte kontoen «Blomsterkollektivet»:** Google Pay satt til «On by default» for tilkoblede kontoer (steg 3). Oppsummeringen før lagring viste bare den ene endringen, og verdien er lest tilbake etter omlasting. Apple Pay sto på fra før.
+- **Sett, ikke endret:** foretaket, kundeopplysningene, teksten på kontoutskriften og representanten står som «Incomplete», og plattformprofilen for Connect er ikke fullført. Det finnes ingen hemmelig nøkkel og ingen webhook. Status står i `docs/betaling-i-kassen.md`, «Slå på ekte betaling».
+- **Valg:** jeg fyller ikke ut foretaket, representanten eller plattformprofilen for Marte. Det er opplysninger og erklæringer til Stripe i hennes navn, og de krever legitimasjon, telefonnummer og bankkonto. Jeg henter heller ikke den hemmelige nøkkelen gjennom nettleseren, fordi verktøyet skriver ut dialoger.
+- **Nøklene på tjeneren er ikke byttet.** Prøvedroppet på domenet går i testmodus og ville sluttet å virke.
