@@ -851,3 +851,4 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Ikke sett:** en e-post fra en ekte kunde, og et svar på en slik.
   - **Underveis:** to av Martes private etikettnavn og en adresse med Gmails skjematoken ble skrevet ut i arbeidsloggen min. Ingen passord eller nøkler.
   - **Svar på det siste:** ja. Med Google Workspace får `hei@` en egen postkasse som Fjola også kan bruke. Da flyttes mottaket fra Cloudflare til Google, og kundene merker ingenting. Prisen er ikke sjekket.
+- Fra Marte: kan jeg fikse navnet kundene ser? Og: alt annet til domenet skal også til henne. Gjort: regelen for alt annet (`*@`) i Cloudflare peker nå til Martes Gmail, lest tilbake etterpå. Navnet: hun fikk tre forslag og valgte å beholde «Blomsterkollektivet», så ingenting er endret i Gmail.
