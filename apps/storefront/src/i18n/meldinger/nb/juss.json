@@ -188,7 +188,7 @@
         "innhold": [
           {
             "fakta": [
-              ["Hva", "Navn, e-postadresse og passord. Passordet lagres slik at ingen kan lese det. Logger du inn med Google, får vi navnet, e-postadressen og lenken til profilbildet ditt fra Google, og ikke noe passord."],
+              ["Hva", "Navn, e-postadresse og passord. Passordet lagres slik at ingen kan lese det. Logger du inn med Google, får vi navnet, e-postadressen og lenken til profilbildet ditt fra Google, og ikke noe passord. Ber du om en lenke for å logge inn, sender vi den på e-post til adressen du skriver."],
               ["Hvorfor", "Så du kan logge inn, se bestillingene og påmeldingene dine, og velge hva du får på e-post."],
               ["Grunnlag", "Avtalen med deg (personvernforordningen artikkel 6 nr. 1 b)."],
               ["Hvem får det", "Bare vi. Bonden ser ikke kontoen din. Logger du inn med Google, får Google vite at du logger inn hos oss."],
@@ -426,7 +426,8 @@
               "rader": [
                 ["_medusa_jwt", "Holder deg innlogget", "7 dager"],
                 ["_medusa_pending_customer", "Mens kontoen din blir laget", "1 dag"],
-                ["_bk_neste", "Hvor du skal videre etter innlogging med Google", "10 minutter"],
+                ["_bk_neste", "Hvor du skal videre etter innlogging med Google eller med lenke", "15 minutter"],
+                ["_bk_lenke", "Lenken du fikk på e-post for å logge inn og adressen den ble sendt til, til du trykker på knappen", "15 minutter"],
                 ["_medusa_cart_id", "Handlekurven", "7 dager"],
                 ["_bk_brett_<dropp>", "Brettet ditt i et dropp", "60 dager"],
                 ["_bk_plan_<dropp>", "Et brett du har lagret før droppet åpner", "60 dager"],

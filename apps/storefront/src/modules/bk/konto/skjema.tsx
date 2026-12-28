@@ -7,15 +7,25 @@ import { FormEvent, InputHTMLAttributes, ReactNode, useState, useTransition } fr
 
 type Handling = (skjema: FormData) => Promise<Skjemasvar>
 
-export function Skjema(props: { handling: Handling; knapp: string; children: ReactNode; kontur?: boolean }) {
+// `annen` er en knapp nummer to under hovedknappen, med sin egen handling og uten krav til feltene (handlingen
+// sjekker dem selv). `ikon` står til venstre for teksten på hovedknappen, og gjør den hvit (innlogging hos andre).
+export function Skjema(props: {
+  handling: Handling
+  knapp: string
+  children: ReactNode
+  kontur?: boolean
+  ikon?: ReactNode
+  annen?: { knapp: string; handling: Handling }
+}) {
   const [svar, settSvar] = useState<Skjemasvar | null>(null)
   const [venter, start] = useTransition()
 
   const send = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const skjema = new FormData(e.currentTarget)
+    const handling = props.annen && (e.nativeEvent as SubmitEvent).submitter?.dataset.annen ? props.annen.handling : props.handling
     // Når handlingen sender kunden videre til en annen side, kommer det ikke noe svar hit.
-    start(async () => settSvar((await props.handling(skjema)) ?? null))
+    start(async () => settSvar((await handling(skjema)) ?? null))
   }
 
   return (
@@ -31,9 +41,18 @@ export function Skjema(props: { handling: Handling; knapp: string; children: Rea
           {svar.ok}
         </p>
       )}
-      <button className={props.kontur ? "knapp konto-kontur" : "knapp"} disabled={venter}>
+      <button
+        className={props.ikon ? "knapp konto-ikonknapp" : props.kontur ? "knapp konto-kontur" : "knapp"}
+        disabled={venter}
+      >
+        {props.ikon}
         {props.knapp}
       </button>
+      {props.annen && (
+        <button className="konto-annen" data-annen="ja" formNoValidate disabled={venter}>
+          {props.annen.knapp}
+        </button>
+      )}
     </form>
   )
 }

@@ -12,11 +12,20 @@
     "google": "Continue with Google",
     "nyKonto": "Create an account",
     "glemt": "Forgot your password?",
+    "lenke": "Email me a link instead",
+    "eller": "or",
     "melding": {
       "passord": "Your password has been changed. Log in with the new one.",
-      "google": "Logging in with Google didn't work. Try again, or log in with email and password.",
-      "finnes": "There is already an account with the email address you use with Google. Log in with email and password instead."
+      "google": "Logging in with Google didn't work. Try again, or log in with email and password."
     }
+  },
+  "lenke": {
+    "tittel": "Log in",
+    "ingress": "Press the button to log in.",
+    "som": "Log in as {epost}.",
+    "knapp": "Log in",
+    "ugyldig": "The link no longer works.",
+    "beOmNy": "Ask for a new one."
   },
   "nyKonto": {
     "tittel": "New account",
@@ -78,6 +87,7 @@
   },
   "feil": {
     "innlogging": "Wrong email address or password.",
+    "forMange": "You have asked for many links. Wait a little and try again.",
     "steg": "This login requires a step the shop doesn't support yet.",
     "epostOgPassord": "Enter your email address and password.",
     "navn": "Enter your first and last name.",
@@ -92,6 +102,7 @@
   },
   "ok": {
     "lenkeSendt": "If the address has an account, a link has been sent to it. The link works for 15 minutes.",
+    "innloggingslenke": "We have sent a link to {epost}. It works for 15 minutes.",
     "lagret": "Saved."
   },
   "meldinger": {

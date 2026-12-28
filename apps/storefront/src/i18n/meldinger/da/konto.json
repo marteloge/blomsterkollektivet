@@ -12,11 +12,20 @@
     "google": "Fortsæt med Google",
     "nyKonto": "Opret ny konto",
     "glemt": "Glemt adgangskoden?",
+    "lenke": "Send mig et link i stedet",
+    "eller": "eller",
     "melding": {
       "passord": "Adgangskoden er ændret. Log ind med den nye.",
-      "google": "Login med Google mislykkedes. Prøv igen, eller log ind med e-mail og adgangskode.",
-      "finnes": "Der findes allerede en konto med den e-mailadresse, du bruger hos Google. Log ind med e-mail og adgangskode i stedet."
+      "google": "Login med Google mislykkedes. Prøv igen, eller log ind med e-mail og adgangskode."
     }
+  },
+  "lenke": {
+    "tittel": "Log ind",
+    "ingress": "Tryk på knappen for at logge ind.",
+    "som": "Log ind som {epost}.",
+    "knapp": "Log ind",
+    "ugyldig": "Linket virker ikke længere.",
+    "beOmNy": "Bed om et nyt."
   },
   "nyKonto": {
     "tittel": "Ny konto",
@@ -78,6 +87,7 @@
   },
   "feil": {
     "innlogging": "Forkert e-mailadresse eller adgangskode.",
+    "forMange": "Du har bedt om mange links. Vent lidt, og prøv igen.",
     "steg": "Login kræver et trin, som butikken ikke understøtter endnu.",
     "epostOgPassord": "Skriv e-mailadresse og adgangskode.",
     "navn": "Skriv fornavn og efternavn.",
@@ -92,6 +102,7 @@
   },
   "ok": {
     "lenkeSendt": "Har adressen en konto, er der sendt et link dertil. Linket virker i 15 minutter.",
+    "innloggingslenke": "Vi har sendt et link til {epost}. Det virker i 15 minutter.",
     "lagret": "Gemt."
   },
   "meldinger": {

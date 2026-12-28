@@ -1,6 +1,7 @@
 import { harGoogle, hentKunde } from "@lib/bk/api"
 import { trygg } from "@lib/bk/innlogging"
 import { lagKonto, loggInnMedGoogle } from "@lib/bk/konto"
+import { GoogleIkon } from "@modules/bk/konto/google-ikon"
 import { Felt, Skjema } from "@modules/bk/konto/skjema"
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
@@ -42,9 +43,12 @@ export default async function NyKonto(props: { searchParams: Promise<{ neste?: s
       </Skjema>
       {/* Første gang lager Google-innloggingen kontoen, så den hører hjemme her også. */}
       {google && (
-        <Skjema handling={loggInnMedGoogle} knapp={t("loggInn.google")} kontur>
-          <input type="hidden" name="neste" value={neste ?? ""} />
-        </Skjema>
+        <>
+          <p className="konto-eller">{t("loggInn.eller")}</p>
+          <Skjema handling={loggInnMedGoogle} knapp={t("loggInn.google")} ikon={<GoogleIkon />}>
+            <input type="hidden" name="neste" value={neste ?? ""} />
+          </Skjema>
+        </>
       )}
       <p className="konto-lenker">
         <Link className="lenke" href={`/logg-inn${neste ? `?neste=${encodeURIComponent(neste)}` : ""}`}>

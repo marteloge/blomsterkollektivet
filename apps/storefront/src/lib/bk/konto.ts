@@ -1,13 +1,15 @@
 "use server"
 
+import { MEDUSA_LOCALE, Sprak } from "@i18n/sprak"
 import { sdk } from "@lib/config"
 import { getAuthHeaders, removeAuthToken } from "@lib/data/cookies"
 import { FetchError } from "@medusajs/js-sdk"
-import { getTranslations } from "next-intl/server"
+import { getLocale, getTranslations } from "next-intl/server"
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 import { erBestillingskake, erBrettkake } from "./brettkake"
-import { NESTE_ETTER_GOOGLE, taImot, trygg } from "./innlogging"
+import { KAKE_LEVETID, LENKEKAKE, lesBevis, lesLenkekake, NESTE_ETTER_INNLOGGING, taImot, trygg } from "./innlogging"
+import { klientIpHode } from "./klient-ip"
 
 // KONTOEN: registrering, innlogging og det kunden gjør med kontoen sin. Alt går til Medusa.
 // Beviset på innloggingen ligger i en informasjonskapsel nettleseren ikke kan lese (@lib/data/cookies).
@@ -25,22 +27,37 @@ const passordI = (skjema: FormData) => {
 }
 const feiltekst = () => getTranslations("konto.feil")
 const avvist = (feil: unknown): feil is FetchError => feil instanceof FetchError && !!feil.status && feil.status < 500
+// E-postene fra Medusa kommer på språket butikken viser.
+const sprakhode = async () => ({ "x-medusa-locale": MEDUSA_LOCALE[(await getLocale()) as Sprak] })
 
-// Logger inn med e-post og passord. Gir en feilmelding til kunden, eller null når hun er inne.
-async function loggInnMedPassord(epost: string, passord: string, navn?: { first_name: string; last_name: string }) {
+// Logger inn med e-post og passord. Gir nøkkelen til en feilmelding (konto.feil), eller null når hun er inne.
+// «finnes»: passordet stemte, men adressen har en kundekonto som ikke er koblet til passordet (laget med Google
+// eller lenke). Passord kobles aldri til en konto som finnes (taImot), så da kommer hun ikke inn med passordet.
+async function loggInnMedPassord(
+  epost: string,
+  passord: string,
+  navn?: { first_name: string; last_name: string }
+): Promise<"innlogging" | "steg" | "finnes" | null> {
   let svar: Awaited<ReturnType<typeof sdk.auth.login>>
   try {
     svar = await sdk.auth.login("customer", "emailpass", { email: epost, password: passord })
   } catch (feil) {
     if (avvist(feil)) {
-      return (await feiltekst())("innlogging")
+      return "innlogging"
     }
     throw feil
   }
   if (typeof svar !== "string") {
-    return (await feiltekst())("steg")
+    return "steg"
   }
-  await taImot(svar, { email: epost, ...navn })
+  try {
+    await taImot(svar, { email: epost, ...navn })
+  } catch (feil) {
+    if (avvist(feil)) {
+      return "finnes"
+    }
+    throw feil
+  }
   return null
 }
 
@@ -52,7 +69,8 @@ export async function loggInn(skjema: FormData): Promise<Skjemasvar> {
   }
   const feil = await loggInnMedPassord(epost, passord)
   if (feil) {
-    return { feil }
+    // Hun skal ikke få vite at adressen har en konto når passordet ikke gir tilgang til den.
+    return { feil: (await feiltekst())(feil === "finnes" ? "innlogging" : feil) }
   }
   redirect(trygg(tekst(skjema, "neste")))
 }
@@ -88,7 +106,7 @@ export async function opprettKonto(felt: Nykonto): Promise<string | null> {
     finnes = true
   }
   const feil = await loggInnMedPassord(epost, passord, navn)
-  return feil ? (finnes ? (await feiltekst())("finnes") : feil) : null
+  return feil ? (await feiltekst())(finnes || feil === "finnes" ? "finnes" : feil) : null
 }
 
 export async function lagKonto(skjema: FormData): Promise<Skjemasvar> {
@@ -104,20 +122,80 @@ export async function lagKonto(skjema: FormData): Promise<Skjemasvar> {
   redirect(trygg(tekst(skjema, "neste")))
 }
 
+// Husker hvor kunden skulle, til hun kommer tilbake fra Google eller fra lenken i e-posten.
+async function huskNeste(skjema: FormData) {
+  ;(await cookies()).set(NESTE_ETTER_INNLOGGING, trygg(tekst(skjema, "neste")), {
+    maxAge: KAKE_LEVETID,
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+  })
+}
+
 // Sender kunden til Google. Hun kommer tilbake til /logg-inn/google.
 export async function loggInnMedGoogle(skjema: FormData): Promise<Skjemasvar> {
   const svar = await sdk.auth.login("customer", "google", {})
   if (typeof svar !== "object" || !("location" in svar)) {
     return { feil: (await feiltekst())("google") }
   }
-  ;(await cookies()).set(NESTE_ETTER_GOOGLE, trygg(tekst(skjema, "neste")), {
-    maxAge: 600,
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-  })
+  await huskNeste(skjema)
   redirect(svar.location)
+}
+
+// Ber Medusa sende en lenke som logger inn uten passord. Svaret er det samme enten adressen har konto eller ikke:
+// har den ingen, lages kontoen når lenken brukes. Lenken kommer til /logg-inn/lenke/<nøkkel>.
+export async function sendInnloggingslenke(skjema: FormData): Promise<Skjemasvar> {
+  const epost = tekst(skjema, "epost").toLowerCase()
+  if (!/^\S+@\S+\.\S+$/.test(epost)) {
+    return { feil: (await feiltekst())("epost") }
+  }
+  try {
+    await sdk.client.fetch("/store/konto/lenke", {
+      method: "POST",
+      body: { epost },
+      // Medusa teller lenkene per besøkende (klient-ip.ts), og skriver e-posten på språket hun leser.
+      headers: { ...(await sprakhode()), ...(await klientIpHode()) },
+      cache: "no-store",
+    })
+  } catch (feil) {
+    if (avvist(feil)) {
+      return { feil: (await feiltekst())(feil.status === 429 ? "forMange" : "epost") }
+    }
+    throw feil
+  }
+  await huskNeste(skjema)
+  return { ok: (await getTranslations("konto.ok"))("innloggingslenke", { epost }) }
+}
+
+// Knappen på /logg-inn/lenke. Nøkkelen fra e-posten ligger i en kake (se lenke/[nokkel]/route.ts), og brukes én gang.
+// Går det ikke, sendes hun tilbake til siden, som da sier at lenken ikke virker lenger.
+// Siden viste adressen fra lenken. Gjelder beviset en annen adresse, logges hun ikke inn: da trykket hun på knappen
+// i tro på at det var den viste kontoen.
+export async function loggInnMedLenke() {
+  const kaker = await cookies()
+  const lenke = lesLenkekake(kaker.get(LENKEKAKE)?.value)
+  kaker.delete({ name: LENKEKAKE, path: "/logg-inn" })
+  if (!lenke) {
+    redirect("/logg-inn/lenke")
+  }
+  let token: Awaited<ReturnType<typeof sdk.auth.login>>
+  try {
+    token = await sdk.auth.login("customer", "lenke", { token: lenke.nokkel })
+  } catch (feil) {
+    if (avvist(feil)) {
+      redirect("/logg-inn/lenke")
+    }
+    throw feil
+  }
+  const epost = typeof token === "string" ? lesBevis(token).email : undefined
+  if (typeof token !== "string" || !epost || (lenke.epost && lenke.epost.toLowerCase() !== epost.toLowerCase())) {
+    redirect("/logg-inn/lenke")
+  }
+  await taImot(token, { email: epost.toLowerCase() })
+  const neste = trygg(kaker.get(NESTE_ETTER_INNLOGGING)?.value)
+  kaker.delete(NESTE_ETTER_INNLOGGING)
+  redirect(neste)
 }
 
 // Brettene blir stående i Medusa, men denne nettleseren glemmer dem, så nestemann på samme maskin ikke ser dem.

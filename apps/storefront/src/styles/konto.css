@@ -15,6 +15,19 @@
 .konto .konto-dor .konto-skjema .knapp { justify-self: stretch; text-align: center; }
 .konto .konto-dor .konto-skjema + .konto-skjema { margin-top: 12px; }
 .konto .konto-dor .konto-lenker { justify-content: center; }
+/* Innlogging hos Google: Googles G står på hvit bunn (Googles retningslinjer), med tynn ramme og mørk tekst. Samme
+   form og høyde som de andre knappene, og bunnen blir ikke mørk når man holder over. */
+.konto .knapp.konto-ikonknapp { display: flex; align-items: center; justify-content: center; gap: 10px; border-width: 1px; border-color: var(--linje); background: var(--kort); color: var(--blekk); padding-block: 15.5px; }
+.konto .knapp.konto-ikonknapp:hover { border-color: var(--blekk); background: var(--kort); color: var(--blekk); }
+.konto .konto-ikonknapp svg { flex: none; }
+/* Knapp nummer to i et skjema («Send meg en lenke i stedet»): bare teksten, så hovedknappen er det tydelige valget. */
+.konto .konto-annen { justify-self: center; padding: 4px 0 1px; border: 0; border-bottom: 1px solid currentColor; background: none; font: 600 16px/1.4 var(--sans); color: var(--knapp); cursor: pointer; }
+.konto .konto-annen:hover { color: var(--blekk); }
+.konto .konto-annen:disabled { opacity: .4; pointer-events: none; }
+/* Skillelinjen «eller» mellom skjemaet og Google. */
+.konto .konto-eller { display: flex; align-items: center; gap: 14px; margin: 26px 0 12px; font-size: 15px; color: var(--dus); }
+.konto .konto-eller::before, .konto .konto-eller::after { content: ""; flex: 1; border-top: 1px solid var(--linje); }
+.konto .konto-eller + .konto-skjema { margin-top: 0; }
 .konto-ingress { margin-top: 14px; font-size: clamp(18px, 1.5vw, 21px); }
 .konto-ingress p + p { margin-top: 10px; }
 

@@ -12,11 +12,20 @@
     "google": "Fortsett med Google",
     "nyKonto": "Lag ny konto",
     "glemt": "Glemt passordet?",
+    "lenke": "Send meg en lenke i stedet",
+    "eller": "eller",
     "melding": {
       "passord": "Passordet er endret. Logg inn med det nye.",
-      "google": "Innloggingen med Google gikk ikke. Prøv igjen, eller logg inn med e-post og passord.",
-      "finnes": "Det finnes allerede en konto med e-postadressen du bruker hos Google. Logg inn med e-post og passord i stedet."
+      "google": "Innloggingen med Google gikk ikke. Prøv igjen, eller logg inn med e-post og passord."
     }
+  },
+  "lenke": {
+    "tittel": "Logg inn",
+    "ingress": "Trykk på knappen for å logge inn.",
+    "som": "Logg inn som {epost}.",
+    "knapp": "Logg inn",
+    "ugyldig": "Lenken virker ikke lenger.",
+    "beOmNy": "Be om en ny."
   },
   "nyKonto": {
     "tittel": "Ny konto",
@@ -78,6 +87,7 @@
   },
   "feil": {
     "innlogging": "Feil e-postadresse eller passord.",
+    "forMange": "Du har bedt om mange lenker. Vent litt og prøv igjen.",
     "steg": "Innloggingen krever et steg butikken ikke støtter ennå.",
     "epostOgPassord": "Skriv e-postadresse og passord.",
     "navn": "Skriv fornavn og etternavn.",
@@ -92,6 +102,7 @@
   },
   "ok": {
     "lenkeSendt": "Har adressen en konto, er det sendt en lenke dit. Lenken virker i 15 minutter.",
+    "innloggingslenke": "Vi har sendt en lenke til {epost}. Den virker i 15 minutter.",
     "lagret": "Lagret."
   },
   "meldinger": {

@@ -188,7 +188,7 @@
         "innhold": [
           {
             "fakta": [
-              ["Vad", "Namn, e-postadress och lösenord. Lösenordet sparas så att ingen kan läsa det. Loggar du in med Google får vi ditt namn, din e-postadress och länken till din profilbild från Google, och inget lösenord."],
+              ["Vad", "Namn, e-postadress och lösenord. Lösenordet sparas så att ingen kan läsa det. Loggar du in med Google får vi ditt namn, din e-postadress och länken till din profilbild från Google, och inget lösenord. Ber du om en länk för att logga in, skickar vi den via e-post till adressen du skriver."],
               ["Varför", "Så att du kan logga in, se dina beställningar och anmälningar, och välja vad du får via e-post."],
               ["Rättslig grund", "Avtalet med dig (dataskyddsförordningen artikel 6.1 b)."],
               ["Vem får det", "Bara vi. Odlaren ser inte ditt konto. Loggar du in med Google får Google veta att du loggar in hos oss."],
@@ -426,7 +426,8 @@
               "rader": [
                 ["_medusa_jwt", "Håller dig inloggad", "7 dagar"],
                 ["_medusa_pending_customer", "Medan ditt konto skapas", "1 dag"],
-                ["_bk_neste", "Vart du ska vidare efter inloggning med Google", "10 minuter"],
+                ["_bk_neste", "Vart du ska vidare efter inloggning med Google eller med länk", "15 minuter"],
+                ["_bk_lenke", "Länken du fick via e-post för att logga in och adressen den skickades till, tills du trycker på knappen", "15 minuter"],
                 ["_medusa_cart_id", "Kundvagnen", "7 dagar"],
                 ["_bk_brett_<dropp>", "Ditt brätte i en drop", "60 dagar"],
                 ["_bk_plan_<dropp>", "Ett brätte du har sparat innan dropen öppnar", "60 dagar"],
