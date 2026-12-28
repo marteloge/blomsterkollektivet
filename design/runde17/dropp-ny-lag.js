@@ -1,4 +1,5 @@
-// Lager dropp-ny.html med standardtilstanden skrevet inn (5 dropp, toppen middels, hodene som rad, KI-merket skjult, lenken i linjen), så siden virker uten skript.
+// Lager dropp-ny.html med standardtilstanden skrevet inn (5 dropp, toppen middels, hodene som rad, KI-merket skjult, den flytende
+// knappen, bildet i kortene, ingen synlig overskrift), så siden virker uten skript.
 // Kjør fra roten av repoet: bun design/runde17/dropp-ny-lag.js
 // Markeringen kommer fra dropp-ny-mal.js, den samme som dropp-ny.js bruker i nettleseren.
 
@@ -12,7 +13,7 @@ const D = globalThis.DROPPDATA
 const M = globalThis.DROPPMAL
 
 const t = M.lesAdresse("")
-const alle = D.droppene(t.tilstand, t.antall)
+const alle = D.droppene(t.tilstand, t.antall, t.apne)
 const liste = M.treff(alle, t)
 
 // Rotstrekene i den første pluggen, fra pluggene.tsx. Skriptet tegner dem én og én.
@@ -84,7 +85,7 @@ const pluggene = `<section class="plugg" id="plugg" aria-labelledby="plugg-titte
 </section>`
 
 const side = `<!doctype html>
-<html lang="nb" data-topp="${t.topp}" data-hjelp="${t.hjelp}" data-hoder="${t.hoder}" data-ki="${t.ki}">
+<html lang="nb" data-topp="${t.topp}" data-hjelp="${t.hjelp}" data-hoder="${t.hoder}" data-ki="${t.ki}" data-kortbilde="${t.kortbilde}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -92,6 +93,7 @@ const side = `<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="dropp-ny.css">
 <script>
   // Før siden tegnes: JavaScript finnes, og toppen, hjelpen og bevegelsen fra adressen, så ingenting hopper.
@@ -100,7 +102,8 @@ const side = `<!doctype html>
     var sok = new URLSearchParams(location.search)
     rot.classList.add("js")
     if (["stor", "middels", "lav"].indexOf(sok.get("topp")) >= 0) rot.dataset.topp = sok.get("topp")
-    if (sok.get("hjelp") === "flytende") rot.dataset.hjelp = "flytende"
+    if (sok.get("hjelp") === "lenke") rot.dataset.hjelp = "lenke"
+    if (["av", "alle"].indexOf(sok.get("kortbilde")) >= 0) rot.dataset.kortbilde = sok.get("kortbilde")
     if (["av", "rad", "klynge"].indexOf(sok.get("hoder")) >= 0) rot.dataset.hoder = sok.get("hoder")
     if (sok.get("ki") === "vis") rot.dataset.ki = "vis"
     if (sok.get("kapsel") === "1") rot.classList.add("kapsel")
@@ -146,6 +149,13 @@ ${M.styring(t)}
   <div class="arkinnhold" id="arkinnhold"></div>
   <div class="arkfot" id="arkfot"></div>
 </div>
+
+<dialog class="kartdialog" id="kart" aria-labelledby="kart-tittel">
+  <div class="karthode"><div><h2 id="kart-tittel">Droppene på kartet</h2><p id="kart-tall"></p></div><button type="button" class="lukk" aria-label="Lukk kartet">×</button></div>
+  <ul class="kartliste" id="kartliste" aria-label="Stedene"></ul>
+  <div class="kartflate" id="kartflate"></div>
+  <div class="kartfot" id="kartfot"></div>
+</dialog>
 
 <script src="dropp-ny-data.js"></script>
 <script src="dropp-ny-mal.js"></script>

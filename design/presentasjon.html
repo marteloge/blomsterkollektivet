@@ -25,11 +25,11 @@
 </nav>
 <main>
   <h1>Runde 2: ny «Alle dropp», nytt plantebibliotek og pillen</h1>
-  <p class="dus">28. desember. Oppdatert etter den andre omgangen med tilbakemeldinger: levering med tre tilstander, status og blomsterhoder på toppen, og filtermenyen til venstre i biblioteket. Ingenting er lagt ut. <a href="presentasjon-natt.html">Siden fra i natt</a> ligger der fortsatt.</p>
+  <p class="dus">28. desember. Sist oppdatert etter den tredje omgangen på «Alle dropp»: korte filtre, kart, kategorier, tre åpne dropp i bredden, «Kommer» som rader og bilde i kortene. Ingenting er lagt ut. <a href="presentasjon-natt.html">Siden fra i natt</a> ligger der fortsatt.</p>
 
   <ul class="oversikt">
-    <li><a href="#dropp"><i>Valg 1 · oppdatert</i><b>«Alle dropp»</b><span>Sendes, hentes eller begge. Tydelig status på toppen. Tre måter å vise blomsterhodene på. Merket «laget med KI».</span></a></li>
-    <li><a href="#bibliotek"><i>Valg 2 · oppdatert</i><b>Plantebiblioteket</b><span>Filtrene i en meny til venstre som kan lukkes, og ingen rad over blomstene.</span></a></li>
+    <li><a href="#dropp"><i>Valg 1 · sist oppdatert</i><b>«Alle dropp»</b><span>Korte filtre med kart og kategorier. Tre åpne dropp i bredden med bilde i kortene, og «Kommer» som lave rader.</span></a></li>
+    <li><a href="#bibliotek"><i>Valg 2</i><b>Plantebiblioteket</b><span>Filtrene i en meny til venstre som kan lukkes, og ingen rad over blomstene.</span></a></li>
     <li><a href="#ark"><i>Valg 3</i><b>Filtrene på mobil</b><span>En linje nederst som trekkes opp. Skal valgene gjelde med en gang?</span></a></li>
     <li><a href="#kapsler"><i>Valg 4</i><b>Informasjonskapsler</b><span>Pillen er bygget, med Ja og Nei. Vil du ha den helt uten spørsmål, må vi slutte med kapselen.</span></a></li>
     <li><a href="#forst"><i>Valg 5</i><b>Hva bygger jeg først?</b><span>Begge sidene trenger nye felter. Jeg foreslår «Alle dropp» først.</span></a></li>
@@ -37,70 +37,76 @@
   </ul>
 
   <!-- ───────────── Valg 1 ───────────── -->
-  <h2 id="dropp"><small>Valg 1 · oppdatert</small>«Alle dropp»</h2>
-  <p><a href="runde17/dropp-ny.html">Åpne prototypen</a>. Styringen nederst på siden bytter mellom tilstandene, 5 og 20 dropp, størrelsen på toppen, blomsterhodene og KI-merket.</p>
+  <h2 id="dropp"><small>Valg 1 · sist oppdatert</small>«Alle dropp»</h2>
+  <p><a href="runde17/dropp-ny.html">Åpne prototypen</a>. Styringen nederst på siden bytter mellom tilstandene, 5 og 20 dropp, og hvert av valgene under.</p>
   <figure>
-    <img src="presentasjon/runde2/dropp-forste.png" alt="Alle dropp: filterlinjen, Scoop med bakgrunnsbilde og status øverst, blomsterhodene i en stripe, og fire kort under" loading="lazy">
-    <div class="kant" style="--kant: 76.3"><span>Hit ser du uten å rulle</span></div>
-    <figcaption>Stor skjerm, slik den står nå.</figcaption>
+    <img src="presentasjon/runde2/dropp-forste.png" alt="Alle dropp: filterlinjen, Scoop med bakgrunnsbilde, overskriften Åpne nå med to kort, og Kommer som to lave rader" loading="lazy">
+    <div class="kant" style="--kant: 57.7"><span>Hit ser du uten å rulle</span></div>
+    <figcaption>Stor skjerm med fem dropp, slik den står nå.</figcaption>
   </figure>
 
-  <h3>Sendes, hentes eller begge</h3>
-  <p>Leveringen og måneden står på én linje, så ordet ikke står to ganger. Linjen er lik på toppen, kortene og radene på mobil:</p>
+  <h3>Filtrene</h3>
+  <p>«Sendes» og «Hentes» med ikon, så «Sted» og «Kart», og så det som handler om plantene: «Kategori», «Blomst» og «Farge». Overskriften «Alle dropp · 5 dropp · 3 åpne nå» er tatt bort.</p>
+  <figure>
+    <img src="presentasjon/runde2/dropp-filter-kategori.png" alt="Filterlinjen med 20 dropp: Hentes er valgt, og Kategori er åpen med Livssyklus og Bruk" loading="lazy">
+    <figcaption>20 dropp. «Hentes» er valgt, og «Kategori» er åpen. Det som er valgt, står som piller på linjen under.</figcaption>
+  </figure>
   <ul>
-    <li>«<b>Sendes i posten</b> · april 2027»</li>
-    <li>«<b>Hentes i Klepp</b> · juni 2027»</li>
-    <li>«<b>Sendes eller hentes i Klepp</b> · mai 2027»</li>
+    <li><b>Sted</b> er en liste der du kan krysse av flere, med søk når det er mange steder.</li>
+    <li><b>Kategori</b> har to deler. Livssyklus: ettårig, toårig, staude. Bruk: snittblomst, tørkeblomst, til bed, til krukke, bievennlig, spiselig. De seks bruksområdene finnes allerede i plantebiblioteket.</li>
+    <li><b>Blomst</b> er det du kalte sorter: skabiosa, stemorsblomst, petunia, zinnia. I modellen er det slekten.</li>
+    <li>Kategori, blomst og farge regnes ut fra sortene i droppet, så bonden fyller ikke ut noe ekstra.</li>
+    <li>Staude og flerårig er det samme her, så det er tre valg i livssyklus, ikke fire.</li>
+    <li>Et valg som alle droppene har, skjules. Med fem dropp er linjen derfor kort.</li>
   </ul>
-  <p>Stedet står bare ved henting, så «i Klepp» ikke kan leses som at pakken sendes dit. Filteret heter «Sendes i posten» og «Kan hentes», og et dropp med begge treffer begge.</p>
+
+  <h3>Kartet</h3>
   <figure>
-    <img src="presentasjon/runde2/dropp-mobil.png" alt="Mobil: radene, filterarket, og tre rader med hver sin levering" loading="lazy">
-    <figcaption>Mobil: radene, arket med filtrene, og de tre leveringene i hver sin rad (til høyre).</figcaption>
+    <img src="presentasjon/runde2/dropp-kart.png" alt="Vinduet Droppene på kartet: en liste med ti steder til venstre og et kart over Norge med punkter til høyre" loading="lazy">
+    <figcaption>«Kart» åpner et vindu over siden. Stedene står også som liste, så alt kan gjøres uten å bruke kartet.</figcaption>
   </figure>
-  <p><b>Henting er mer enn et ord.</b> «Sendes» står fast rundt 45 steder i butikken og 12 i Medusa, på fire språk: droppsiden, brettet, kassen, kvitteringen, e-postene og bondens sider. Kassen krever adresse og legger på frakt i dag. Skal et dropp kunne hentes, må kassen klare seg uten begge deler. Tallene er designagentens, og kjøpsvilkårene er ikke vurdert.</p>
+  <p class="dus">Kartet er det samme som butikken bruker for bøndene. Stedene til de oppdiktede droppene er lagt inn for skissen.</p>
 
-  <h3>Status på toppen</h3>
-  <p>Statusen står i en egen pille øverst i toppen, med fristen ved siden av. Den lille pillen midt i teksten er borte.</p>
+  <h3>Tre åpne dropp i bredden, og «Kommer» som rader</h3>
   <figure>
-    <img src="presentasjon/runde2/dropp-status.png" alt="Toppen i tre tilstander: Åpent nå 34 dager igjen, Sluttsalg 2 dager igjen, og Åpner om 12 dager" loading="lazy">
-    <figcaption>Åpent, sluttsalg, og når ingen er åpne og det neste åpner om 12 dager.</figcaption>
+    <img src="presentasjon/runde2/dropp-20.png" alt="20 dropp: et hoveddropp øverst og åpne dropp tre i bredden, med bilde som toner ut i øvre del av hvert kort" loading="lazy">
+    <figcaption>20 dropp. Kortene er bredere, så omtalen står fast på kortet. Pekeren over viser sortnavnene og fristen.</figcaption>
   </figure>
-
-  <h3>Blomsterhodene på toppen</h3>
-  <figure>
-    <img src="presentasjon/runde2/dropp-hoder.png" alt="Tre måter å vise blomsterhodene på: en hvit stripe over nedre kant, ingen, og klyngen oppå bildet" loading="lazy">
-    <figcaption>Ovenfra: en stripe over nedre kant (anbefalt av designagenten), ingen hoder, og klyngen som før.</figcaption>
-  </figure>
-  <p>Stripen ligger ikke oppå bildet, men skyver kortene 30 px ned. Uten hoder står «13 sorter» bare som tekst. Et dropp uten bilde øverst viser klyngen uansett, ellers blir toppen tom. Prøv dem: <a href="runde17/dropp-ny.html?hoder=rad">stripe</a>, <a href="runde17/dropp-ny.html?hoder=av">ingen</a>, <a href="runde17/dropp-ny.html?hoder=klynge">klynge</a>.</p>
-
-  <h3>«Bildet er laget med KI»</h3>
-  <p>I prototypen er merket skjult nå, så du ser toppen uten. <a href="runde17/dropp-ny.html?ki=vis">Se den med merket</a>. Slik virker det i butikken i dag:</p>
-  <div class="rad">
-    <div class="rute"><h4>Bildet øverst på et dropp</h4><p>Bonden blir ikke spurt. Merket er bare satt på Scoop, av skriptet som la inn testdroppet, og faller bort hvis bildet byttes. Det vises bare på droppsiden.</p></div>
-    <div class="rute"><h4>Bildene av sortene</h4><p>Bonden krysser selv av når hun foreslår en sort. Da står «Laget med KI» ved bildet på droppsiden og i plantebiblioteket.</p></div>
-  </div>
-  <p>Jeg ville tatt det bort på bildet øverst, som er stemning, og beholdt det på bildene av sortene, som viser det kunden faktisk kjøper. Du ba selv om synlig merking 18. desember, så dette er ditt valg å snu. Om det finnes regler som krever merking, har jeg ikke sjekket.</p>
-
-  <h3>Størrelsen på bildet øverst</h3>
-  <figure>
-    <img src="presentasjon/runde2/dropp-topper.png" alt="Toppen i tre størrelser: stor, middels og lav" loading="lazy">
-    <figcaption>Fra venstre: stor, middels (anbefalt) og lav. Middels tar 42 % av skjermen på 1440 × 900, stor 52 % og lav 26 %. Tallene er designagentens, fra før stripen med hodene kom til.</figcaption>
-  </figure>
-
-  <h3>Resten er som i forrige omgang</h3>
   <ul>
-    <li>Pekeren over et kort viser omtalen og navnene på sortene.</li>
-    <li>«Hva er en plugg?» står nederst med rulleeffekten fra landingssiden, og en lenke øverst tar deg dit.</li>
-    <li>Filterlinjen øverst er ikke endret. Du skrev om menyen til venstre, og jeg leste det som biblioteket. Si fra om du vil ha den her også.</li>
+    <li><b>«Åpne nå» og «Kommer»</b> er overskrifter med antall, ikke små piller.</li>
+    <li><b>«Kommer»</b> er lave rader, to i bredden, med lysere flate og lett knapp. Se dem nederst i det første bildet.</li>
+    <li><b>Den flytende knappen</b> «Hva er en plugg?» står nede til høyre på stor skjerm. På mobil er det en lenke øverst, så det ikke blir tre lag nederst.</li>
+    <li><b>Hele kortet og hele raden er klikkbar</b>, også på mobil. Blomsterhodene forsvinner ikke lenger ved trykk.</li>
   </ul>
+  <p class="dus">To ting jeg så selv: med fem dropp sier overskriften «Åpne nå 3 dropp», men bare to kort står under, fordi Scoop er på toppen. Og det første lille kortet står nå 588 px ned på 1440 × 900, så du ser bare toppen av kortene uten å rulle.</p>
+
+  <h3>Bilde i kortene</h3>
   <figure>
-    <img src="presentasjon/runde2/dropp-hover.png" alt="Kortet Sommerblomster til snitt med pekeren over: omtalen og navnene på sortene vises" loading="lazy">
-    <figcaption>Kortet til venstre har pekeren over seg.</figcaption>
+    <img src="presentasjon/runde2/dropp-kortbilde.png" alt="De samme to kortene med bilde som toner ut i øvre del, og helt hvite" loading="lazy">
+    <figcaption>Øverst med bildet fra droppet som toner ut til hvitt før blomsterhodene. Nederst helt hvite, som før. Et dropp uten bilde får en rolig flate i droppets farge (kortet til høyre).</figcaption>
   </figure>
+  <p class="dus">«Kommer»-radene og mobilradene har ikke bilde. Designagenten prøvde det på mobil og fant det urolig bak to linjer tekst. <a href="runde17/dropp-ny.html?kortbilde=alle">Se det på mobil</a> i en smal fane.</p>
+
+  <h3>Stempel på hoveddroppet?</h3>
   <figure>
-    <img src="presentasjon/runde2/dropp-plugg-steg.png" alt="Pluggdelen i fire steg mens en ruller: tegningene blir til foto én etter én" loading="lazy">
-    <figcaption>«Hva er en plugg?» i fire steg mens du ruller.</figcaption>
+    <img src="presentasjon/runde2/dropp-stempel.png" alt="Toppen med det runde stempelet fra bonden" loading="lazy">
+    <figcaption>Med stempelet. Det sier det samme som statuspillen og linjen med bonden, så designagenten anbefaler å la det være.</figcaption>
   </figure>
+
+  <h3>Mobil</h3>
+  <figure>
+    <img src="presentasjon/runde2/dropp-mobil.png" alt="Mobil: radene, filterarket, og kartet i full skjerm" loading="lazy">
+    <figcaption>Radene, arket med filtrene, og kartet i full skjerm.</figcaption>
+  </figure>
+
+  <h3>Fra forrige omgang, ikke endret</h3>
+  <ul>
+    <li>Leveringen på kortene: «Sendes i posten · april 2027», «Hentes i Klepp · juni 2027», «Sendes eller hentes i Klepp · mai 2027». Bare filteret er kortet ned.</li>
+    <li>Statusen øverst i toppen, og blomsterhodene som en stripe over nedre kant. <a href="runde17/dropp-ny.html?hoder=av">Uten hoder</a>, <a href="runde17/dropp-ny.html?hoder=klynge">klyngen</a>.</li>
+    <li>Toppen i middels størrelse. <a href="runde17/dropp-ny.html?topp=stor">Stor</a>, <a href="runde17/dropp-ny.html?topp=lav">lav</a>.</li>
+    <li><b>Henting er mer enn et ord.</b> Kassen krever adresse og legger på frakt i dag, og «Sendes» står fast rundt 45 steder i butikken og 12 i Medusa, på fire språk (designagentens telling).</li>
+    <li><b>«Laget med KI»</b> er skjult i prototypen. I butikken er merket på bildet øverst bare satt på Scoop, og bonden blir ikke spurt. På bildene av sortene krysser bonden selv av. Du ba om synlig merking 18. desember. Om regler krever det, har jeg ikke sjekket.</li>
+  </ul>
 
   <fieldset data-valg="Alle dropp">
     <legend>Valg 1a · Siden</legend>
@@ -109,31 +115,35 @@
   </fieldset>
   <fieldset data-valg="Levering">
     <legend>Valg 1b · Sendes, hentes eller begge</legend>
-    <label><input type="radio" name="levering" value="ordene er gode. Bygg siden med sending nå, og henting i kassen som egen jobb etterpå" checked> Ordene er gode. Bygg siden med sending nå, og henting i kassen som egen jobb etterpå (anbefalt)</label>
-    <label><input type="radio" name="levering" value="ordene er gode. Bygg henting hele veien med en gang, også i kassen og e-postene"> Ordene er gode. Bygg henting hele veien med en gang, også i kassen og e-postene</label>
-    <label><input type="radio" name="levering" value="andre ord, jeg skriver dem"> Andre ord, jeg skriver dem</label>
+    <label><input type="radio" name="levering" value="bygg siden med sending nå, og henting i kassen som egen jobb etterpå" checked> Bygg siden med sending nå, og henting i kassen som egen jobb etterpå (anbefalt)</label>
+    <label><input type="radio" name="levering" value="bygg henting hele veien med en gang, også i kassen og e-postene"> Bygg henting hele veien med en gang, også i kassen og e-postene</label>
+  </fieldset>
+  <fieldset data-valg="Bilde i kortene">
+    <legend>Valg 1c · Bilde i kortene</legend>
+    <label><input type="radio" name="kortbilde" value="med bilde som toner ut, på stor skjerm" checked> Med bilde som toner ut, på stor skjerm (det du ba om)</label>
+    <label><input type="radio" name="kortbilde" value="også på mobil"> Også på mobil</label>
+    <label><input type="radio" name="kortbilde" value="hvite kort som før"> Hvite kort som før</label>
+  </fieldset>
+  <fieldset data-valg="Stempel på hoveddroppet">
+    <legend>Valg 1d · Stempel på hoveddroppet</legend>
+    <label><input type="radio" name="stempel" value="uten stempel" checked> Uten (anbefalt)</label>
+    <label><input type="radio" name="stempel" value="med stempel"> Med</label>
   </fieldset>
   <fieldset data-valg="Blomsterhodene på toppen">
-    <legend>Valg 1c · Blomsterhodene på toppen</legend>
+    <legend>Valg 1e · Blomsterhodene på toppen</legend>
     <label><input type="radio" name="hoder" value="stripe over nedre kant" checked> Stripe over nedre kant (anbefalt)</label>
     <label><input type="radio" name="hoder" value="ingen hoder"> Ingen hoder</label>
     <label><input type="radio" name="hoder" value="klyngen som før"> Klyngen som før</label>
   </fieldset>
-  <fieldset data-valg="Toppen på Alle dropp">
-    <legend>Valg 1d · Størrelsen på bildet øverst</legend>
-    <label><input type="radio" name="topp" value="middels" checked> Middels (anbefalt)</label>
-    <label><input type="radio" name="topp" value="stor"> Stor</label>
-    <label><input type="radio" name="topp" value="lav"> Lav</label>
-  </fieldset>
   <fieldset data-valg="Laget med KI">
-    <legend>Valg 1e · Merket «laget med KI»</legend>
+    <legend>Valg 1f · Merket «laget med KI»</legend>
     <label><input type="radio" name="ki" value="ta det bort på bildet øverst, behold det på bildene av sortene"> Ta det bort på bildet øverst, behold det på bildene av sortene</label>
     <label><input type="radio" name="ki" value="ta det bort overalt"> Ta det bort overalt</label>
     <label><input type="radio" name="ki" value="behold det som i dag"> Behold det som i dag</label>
   </fieldset>
 
   <!-- ───────────── Valg 2 ───────────── -->
-  <h2 id="bibliotek"><small>Valg 2 · oppdatert</small>Plantebiblioteket</h2>
+  <h2 id="bibliotek"><small>Valg 2</small>Plantebiblioteket</h2>
   <p><a href="runde18/bibliotek-ny.html">Åpne prototypen</a>. Filtrene ligger nå i en meny til venstre på stor skjerm. Knappen «Filtre» ved overskriften åpner og lukker den.</p>
   <figure>
     <img src="runde18/bibliotek-ny-hoder-meny-ved-1440.png" alt="Plantebiblioteket med filtermenyen åpen til venstre og klyngen ved siden av" loading="lazy">
@@ -267,7 +277,7 @@
   <!-- ───────────── Svaret ───────────── -->
   <div class="svar" id="svar">
     <h3>Svaret ditt</h3>
-    <p>Kryssene over havner her. Rett på det du vil, kopier, og lim inn i samtalen. Anbefalingene er krysset av på forhånd. Valg 1e og 6 er ikke det: KI-merket og å legge ut må du si selv.</p>
+    <p>Kryssene over havner her. Rett på det du vil, kopier, og lim inn i samtalen. Anbefalingene er krysset av på forhånd. Valg 1f og 6 er ikke det: KI-merket og å legge ut må du si selv.</p>
     <textarea id="svartekst" aria-label="Svaret ditt"></textarea>
     <button type="button" id="kopier">Kopier svaret</button><span role="status" id="kopiert"></span>
   </div>
@@ -304,8 +314,8 @@
     <tr><th></th><th>Sett av meg</th><th>Sett bare av agenten som laget det</th><th>Ikke sett av noen</th></tr>
     <tr>
       <td><b>Alle dropp</b> (skisse)</td>
-      <td>Etter siste omgang: de tre valgene for hodene, åpent, sluttsalg, «åpner om», ingen dropp og 20 dropp på 1440, 1366 og 390 px, uten sidelengs rulling og uten bilder som mangler. De tre leveringene står på kortene. «Kan hentes» gir 3 av 5, begge filtre gir 5, og tilbakeknappen virker. Fra forrige omgang: pekeren over et kort og pluggdelen mens en ruller.</td>
-      <td>Tallene for toppen og antall steder «Sendes» står, 1045 px, tastaturfokus, nedtrekkslistene, arket på mobil, toppen uten bilde, rolig bevegelse, uten JavaScript.</td>
+      <td>Etter siste omgang: åtte varianter på 1440, 1366, 1045 og 390 px uten sidelengs rulling og uten bilder som mangler. Med 20 dropp: «Hentes» gir 10 av 20, «Hentes» og «Staude» gir 2, og tilbakeknappen virker. Kartet åpner med ti steder, Esc lukker og gir fokus tilbake til «Kart». Kortene er 373 px brede. På mobil med berøring treffer et trykk midt i raden lenken, og hodene blir stående. Fra før: pluggdelen mens en ruller.</td>
+      <td>Tallene (bredden på linjen, kontrasten på kortene, hvor første kort står på 1366), tastatur i listene og kartet, et punkt valgt i kartet, arket og kartet på mobil, 2, 3, 4 og 7 åpne dropp, den flytende knappen som viker, uten JavaScript.</td>
       <td>Safari, iPhone, å dra arket med fingeren, skjermleser.</td>
     </tr>
     <tr>

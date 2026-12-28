@@ -51,7 +51,110 @@
     <a href="dropp-ny.html?topp=stor">Toppen stor</a>
     <a href="dropp-ny.html?topp=lav">Toppen lav</a>
   </div>
-  <p>Styringen nederst på siden bytter tilstand (flere, ett, ingen, sluttsalg, ingen åpne, tomt), antall (5 eller 20), toppen (stor, middels, lav), hodene i toppen (av, rad, klynge), toppbildet (med eller uten), «Laget med KI» (skjult eller vist), veien til pluggene (lenke eller flytende), spørsmålet om informasjonskapsler, og rolig bevegelse. Alt står i adressen.</p>
+  <p>Styringen nederst på siden bytter tilstand (flere, ett, ingen, sluttsalg, ingen åpne, tomt), antall (5 eller 20), hvor mange åpne som står under toppen (2, 3, 4, 7), overskriften (av eller over filtrene), stempelet (av eller på), bildet i kortene (på, også mobil, av), toppen (stor, middels, lav), hodene i toppen (av, rad, klynge), toppbildet (med eller uten), «Laget med KI» (skjult eller vist), veien til pluggene (flytende eller lenke), spørsmålet om informasjonskapsler, og rolig bevegelse. Alt står i adressen.</p>
+
+  <h2>Tredje omgang: filtrene, kartet og listen</h2>
+  <ul class="sitat">
+    <li>«Ellers likte jeg den flytende knappen.»</li>
+    <li>«På dropp som "Kommer". Kanskje ha en horisontal view eller mindre visning?»</li>
+    <li>«"Åpne nå" - kanskje en skal gi litt mer horisontal plass at en på stor skjerm har 3 pr rad»</li>
+    <li>«"Åpne nå og kommer" pill er kanskje litt liten?»</li>
+    <li>«Bør en ha med noe stempel som vi har andre steder på hoveddropp?»</li>
+    <li>«På mobil on hover så forsvinner blomsterhodene. Kanskje ha hele som klikkbar?»</li>
+    <li>«Jeg skulle gjerne sett droppene under med øvre del med bakgrunnsbilde som fader ut sånn at plugghodene kan vises på hvit bakgrunn.»</li>
+  </ul>
+  <div class="knapper">
+    <a href="dropp-ny.html?antall=20">20 dropp</a>
+    <a href="dropp-ny.html?antall=20&amp;sending=post&amp;livssyklus=ettarig&amp;bruk=snittblomst&amp;farge=rosa,hvit">Valgte filtre</a>
+    <a href="dropp-ny.html?tittel=over">Overskrift over</a>
+    <a href="dropp-ny.html?apne=7">7 åpne</a>
+    <a href="dropp-ny.html?stempel=pa">Stempel på</a>
+    <a href="dropp-ny.html?kortbilde=av">Kortene uten bilde</a>
+    <a href="dropp-ny.html?kortbilde=alle&amp;antall=20">Bilde også på mobil</a>
+    <a href="dropp-ny.html?hjelp=lenke">Lenke i stedet for flytende</a>
+  </div>
+
+  <h3>Filterlinjen</h3>
+  <ul class="funn">
+    <li><b>Rekkefølgen:</b> «Sendes» «Hentes» | «Sted ▾» «Kart» | «Kategori ▾» | «Blomst ▾» | «Farge ▾». Det man må vite for å kunne få plantene (sending og sted), står først, så det som handler om plantene. Livssyklus og bruk står i samme liste, «Kategori», med hver sin overskrift. Det sparer en knapp, og begge svarer på «hva slags planter». I adressen er de to grupper (<code>livssyklus</code> og <code>bruk</code>).</li>
+    <li><b>Hvordan valgene virker:</b> i samme gruppe er det «eller», mellom gruppene «og». Tallet bak hvert valg er det man får om man velger det, med de andre valgene stående. Et valg som gir 0, er grått og stiplet. En gruppe med bare én verdi skjules, og nå også et valg som alle droppene har, for det kan ikke skille noe. Med 5 dropp er alle ettårige og alle snittblomster, så «Kategori» viser bare bruk, uten «Snittblomst».</li>
+    <li><b>«Sendes» og «Hentes»</b> med konvolutt og nål. Kortene beholder «Sendes i posten · april 2027», «Hentes i Klepp · juni 2027» og «Sendes eller hentes i Klepp · mai 2027». På kortet er det en setning man leser, og «i posten» sier hvordan. På knappen er det et valg, og der holder ett ord når ikonet står ved siden av.</li>
+    <li><b>«Blomst»</b> for slekten (Skabiosa, Kosmos, Zinnia …), fordi det er ordet butikken bruker om slektene i adressen (<code>/blomst/skabiosa</code>) og i plantebiblioteket. «Slekt» er et ord for den som kan botanikk. «Sort» er feil nivå: Scoop er en sort, Skabiosa er blomsten.</li>
+    <li><b>Listene:</b> en avkrysningsrute, navnet og antallet på hver rad. Søkefelt når listen har mer enn 7 valg (Sted med 10 steder, Blomst med 8 slekter). «Fjern» nederst når noe er valgt i listen. Knappen viser hvor mange som er valgt. Pil ned på knappen åpner og går til søket eller første rad, pilene flytter, Home og End, mellomrom og Enter velger, Esc lukker og setter fokus på knappen. Uten skript er listene <code>&lt;details&gt;</code> med vanlige lenker.</li>
+    <li><b>De valgte</b> står i en linje under filtrene, bare når noe er valgt: «7 av 20 dropp», en pille med kryss for hvert valg, og «Fjern alle». Filterlinjen selv blir aldri to linjer av det.</li>
+    <li><b>Bredden:</b> med 5 dropp er filtrene 770 px brede, med 20 dropp 785 px. Det er plass til 1160 px på både 1440 og 1366, og 965 px på 1045. Alt står på én linje på alle tre.</li>
+  </ul>
+
+  <h3>Overskriften (<code>?tittel=av|over</code>)</h3>
+  <ul class="funn">
+    <li><b>Anbefalt: av</b> (standard). Toppen med droppet er starten på siden, og det står «Dropp» i menyen. «Alle dropp» står som overskrift for skjermlesere. Antallet meldes i et statusfelt når noe er valgt, og står synlig i linjen med de valgte. «Hva er en plugg?» er den flytende knappen på stor skjerm, og lenken til høyre i linjen på mobil. Med <code>?hjelp=lenke</code> står lenken til høyre på filterlinjen.</li>
+    <li><b>Over:</b> «Alle dropp · 5 dropp · 3 åpne nå» i en lav linje over filtrene. Med <code>?hjelp=lenke</code> står lenken til høyre i den linjen. Den skyver alt 35 px ned: det første lille kortet står på 624 px i stedet for 588 på 1440 × 900.</li>
+  </ul>
+
+  <h3>Kartet</h3>
+  <ul class="funn">
+    <li>«Kart» ved siden av «Sted» åpner en dialog over siden, med tittel, kryss og Esc. Fokus står i dialogen (resten av siden er utilgjengelig så lenge den er åpen) og går tilbake til knappen når den lukkes. På mobil fyller den skjermen og åpnes med «Vis på kart» i arket. Lukker man med «Vis n dropp», lukkes arket også, og fokus går til «Filtre» nederst.</li>
+    <li>Til venstre (på mobil under kartet) står stedene med antall dropp. Et trykk på et sted, i listen eller på kartet, viser droppene der og knappen «Velg Klepp», som legger stedet i filteret. Alt kartet gjør, kan gjøres i listen. Kartet viser droppene som passer de andre filtrene, og et sted uten treff er grått.</li>
+    <li>Det bygger på bondekartet i butikken (<code>apps/storefront/src/modules/bk/bondekart/</code>): MapLibre GL 6.23.0 (kopiert til <code>assets/maplibre/</code>, BSD-lisens), flisene fra OpenFreeMap (Positron, uten nøkkel), de varme fargene fra <code>varmBunn()</code>, nålene i burgunder med rosa ring rundt det valgte, og klynger. Steder som ligger tett (Stavanger og Klepp, Oslo, Hamar og Tønsberg), blir én klynge som viser hvor mange steder den har. Et dropp med bønder på to steder ville ellers blitt talt to ganger. Et trykk på klyngen zoomer inn. Biblioteket lastes først når kartet åpnes.</li>
+    <li>Punktene er satt på bondens sted i skissen ◇. I butikken har kartmodulen punktene (<code>bondepunkt</code>, regnet ut fra postnummeret og hentet fra <code>/store/bonder</code>), men de er ikke med i dropplisten.</li>
+  </ul>
+
+  <h3>Åpne nå: tre i bredden</h3>
+  <ul class="funn">
+    <li>Kortene er 374 px brede på 1440 (før 275). Plassen er brukt til <b>omtalen</b>, som nå står fast under navnet (høyst to linjer), og til større hoder. Hover og tastaturfokus viser <b>sortene og fristen</b> over hodene, ikke omtalen, siden den alt står der.</li>
+    <li>2, 3, 4 og 7 åpne under toppen (<code>?apne=</code>): en ufull siste rad står til venstre med samme bredde, og plassen til høyre er tom. Jeg har ikke strukket det siste kortet: da ville ett dropp sett viktigere ut enn de andre.</li>
+    <li><b>1045 px:</b> fortsatt tre i bredden, 308 px per kort. Omtalen går over to linjer, og lange navn får to linjer.</li>
+  </ul>
+
+  <h3>«Kommer»: lave rader</h3>
+  <ul class="funn">
+    <li><b>Valgt: to i bredden</b> på stor skjerm, én i bredden under 1200 px og på mobil. Hodene til venstre, så «◐ Åpner om 45 dager» eller «◐ Kommer», navnet, leveringen og bonden, og knappen «Se hele droppet» til høyre. Én i bredden ble lange, tomme rader på 1440. To i bredden er halvparten så høyt.</li>
+    <li>De kan ikke forveksles med de åpne: lysere flate uten skygge og med en tynn kant, mindre navn, ingen omtale, den halve prikken, ingen bilde, en lett knapp i stedet for en fylt, og ingenting som løfter seg eller bytter på hover (bare kanten blir mørk).</li>
+    <li>«Nettopp stengt» bruker de samme radene, med den stiplede kanten.</li>
+  </ul>
+
+  <h3>Overskriftene «Åpne nå» og «Kommer»</h3>
+  <ul class="funn">
+    <li>Gloock i burgunder, 34 px (26 px på mobil), med antallet i liten grå tekst ved siden av: «Åpne nå 3 dropp». Det er skriften og fargen butikken bruker på delingene, men mindre enn kapittelhodene (36–54 px). Overskriftene står alltid, også med 5 dropp, fordi «Kommer» nå ser annerledes ut. «Åpne nå» teller med droppet i toppen.</li>
+    <li>Det første lille kortet står nå på <b>588 px på 1440 × 900</b> (før 561) og <b>584 px på 1366 × 768</b> (før 556). Overskriften står i høyde med stripen med hoder, så den koster 27–28 px. På mobil står den første raden på 147 px (før 153), fordi lenken og overskriften har tatt plassen til linjen med «Alle dropp».</li>
+  </ul>
+
+  <h3>Stempelet (<code>?stempel=av|pa</code>)</h3>
+  <ul class="funn">
+    <li>Stempelet er <code>modules/bk/forside/stempel.tsx</code> med stilen fra <code>forside.css</code>: hvit sirkel, blå skrift, ringen med teksten går sakte rundt. På flisene i «Møt bøndene» står bondens merke og sted i ringen («BLOMSTER I BYEN · STAVANGER ·») og fornavnet i midten. Bondesiden har en egen variant med «· DROPP ·» i ringen og forbokstavene i midten. I skissen står «BLOMSTER I BYEN · STAVANGER · DROPP ·» og «Marte», øverst til høyre over kanten, unna statusen og hodene.</li>
+    <li><b>Anbefalt: av.</b> Statusen sier alt det stempelet kunne si om droppet. Bondens navn og sted står alt under statusen, med bildet. Stempelet hører til bonden og er det som skiller bondeflisene på forsiden. Her blir det et merke til, og det eneste som beveger seg i toppen. Det er pent, men det er pynt.</li>
+  </ul>
+
+  <h3>Bildet øverst i kortene (<code>?kortbilde=pa|alle|av</code>)</h3>
+  <ul class="funn">
+    <li><b>Stor skjerm, standard på:</b> toppbildet til droppet står bak de øverste 330 px av kortet og toner ut til hvitt før hodene, så de står på hvit bunn. Bildet er litt blekere og svakt uskarpt, så det er stemning bak teksten og ikke et nytt motiv. Hoveddroppet øverst er det eneste skarpe bildet.</li>
+    <li><b>Lesbarheten</b> er løst med uttoningen: hinnen er minst 52 % hvit der teksten står. Den lille grå teksten (måneden, «4 sorter», bondens sted) blir svart på kort med bilde, for grått ville trengt over 74 % hvitt, og da forsvinner bildet. Målt i skjermbildene, med teksten skjult, mot det mørkeste og det lyseste punktet bak teksten:
+      <ul class="funn">
+        <li>Mørkeste bilde (<code>bukett-kosmos.jpg</code>): navnet <b>6,6:1</b>, den lille teksten <b>7,0:1</b>.</li>
+        <li>Fargesterkt (<code>georginer.jpg</code>): 7,3:1 og 7,8:1. <code>hage-sti.jpg</code>: 7,2:1 og 8,2:1.</li>
+        <li>Lyseste (<code>scoop.webp</code>): 13,1:1 og 8,7:1.</li>
+        <li>Mot det lyseste punktet er det 16,6–21:1. Lappen har sin egen bunn.</li>
+      </ul>
+    </li>
+    <li><b>Uten toppbilde</b> (Rogalandsbrettet blant de åpne i 5-settet, og 3 av de 10 åpne i 20-settet; ingen av «Kommer»-droppene har bilde): en rolig flate i droppets første farge, lilla for Rogalandsbrettet, som toner ut på samme måte. Et helt hvitt kort ved siden av et med bilde så glemt ut. I 20-settet er bildene brukt om igjen, så noen dropp deler bilde ◇.</li>
+    <li><b>«Kommer»-radene: ikke bilde.</b> De skal være de rolige, og en rad er for lav til at bildet rekker å tone ut.</li>
+    <li><b>Mobil: anbefalt uten.</b> Med <code>?kortbilde=alle</code> står bildet bak teksten i raden, hvitt under hodene og tonet ut mot høyre. Det blir urolig bak to linjer tekst på 110 px, og raden mister det kompakte hun likte. Bildet står på droppsiden.</li>
+    <li><b>Vekten:</b> ett bilde per åpent kort. Kortet er 374 px bredt og bildet 330 px høyt, og bildet er uskarpt, så 750 × 660 px er nok (2× skjerm). Som WebP med kvalitet 50 er det om lag 15–40 kB per bilde, målt med <code>cwebp</code> på de fire bildene (hele bildene, 750 px brede: 19, 21, 54 og 54 kB). Med 10 åpne dropp er det 150–400 kB, og bildene lastes først når de nærmer seg (<code>loading="lazy"</code>). Toppbildet må uansett med i dropplisten fra <code>lib/dropp.ts</code> (se tabellen).</li>
+  </ul>
+
+  <h3>Den flytende knappen</h3>
+  <ul class="funn">
+    <li><b>Standard på stor skjerm.</b> Den forsvinner når pluggdelen er i bildet, når arket er åpent, og når den ville dekket knappen i et kort. Det siste skjer med «Kommer»-radene, som har knappen til høyre. Knappen viker mens raden passerer, og kommer tilbake.</li>
+    <li><b>På mobil står lenken «Hva er en plugg? →» øverst til høyre i stedet.</b> Der ville knappen vært et tredje lag nederst, over «Filtre» og spørsmålet om informasjonskapsler.</li>
+  </ul>
+
+  <h3>Hele kortet er lenken, og ingenting forsvinner ved trykk</h3>
+  <ul class="funn">
+    <li><b>Hva som utløste feilen:</b> hover-regelen som gjemmer hodene, gjaldt alle bredder. På mobilraden er «mer» skjult, så hover gjemte bare hodene, uten å vise noe i stedet. Det skjer med mus i et smalt vindu, og på telefoner og nettbrett som sier at de har hover. Gjenskapt med mus på 390 px i forrige versjon: hodene gikk fra synlige til borte (opacity 1 → 0). Med berøring i Chromium kunne jeg ikke gjenskape det, fordi Chromium da sier at det ikke finnes hover.</li>
+    <li><b>Rettet:</b> hover gjelder bare med en ekte peker (<code>(hover: hover) and (pointer: fine)</code>) og bredere enn 900 px. Tastaturfokus viser «mer» bare på stor skjerm. Prøvd etterpå: mus på 390 px (hodene står), og trykk med berøring på 390 og 1045 px (hodene står, ingenting flytter seg).</li>
+    <li><b>Hele raden var ikke klikkbar:</b> på mobil var pilen plassert med <code>position: absolute</code>, så lenkens flate dekket bare pilen. Et trykk midt på raden traff ikke lenken (prøvd i forrige versjon). Nå står pilen i sin egen kolonne. På toppen løftet knappen seg på hover, og da krympet flaten til knappen, så et klikk på bildet ikke traff.</li>
+    <li><b>Nå:</b> én lenke per dropp (knappen), strukket over hele kortet med et pseudoelement. Prøvd med klikk og trykk på bildet i toppen, stripen med hoder, navnet, hodene og bonden i kortene, og hodene og navnet i «Kommer»-radene, på 1440 med mus og 390 og 1045 med berøring. Alle traff droppets lenke. Kortene har ingen egen lenke til bonden i dag. Får de det, må den løftes over flaten.</li>
+  </ul>
 
   <h2>Andre omgang: Martes fire punkter</h2>
   <ul class="sitat">
@@ -75,7 +178,7 @@
   <ul class="funn">
     <li><b>Ordlyden:</b> «Sendes i posten», «Hentes i Klepp» og «Sendes eller hentes i Klepp». Stedet står bare ved henting, så det kan ikke leses som at pakken sendes til Klepp. Det tredje er kortest mulig. «Sendes i posten eller hentes i Klepp» var tydeligere, men ble tre linjer på mobilraden.</li>
     <li><b>Merket og datoen er slått sammen</b> til én linje, så ordet bare står én gang: «Sendes i posten · april 2027», «Hentes i Klepp · juni 2027» og «Sendes eller hentes i Klepp · mai 2027». Ikonet viser det samme: konvolutt, nål, eller begge. Antall sorter har fått sin egen linje. Linjen er lik på kortet, raden og toppen.</li>
-    <li><b>Filteret:</b> «Sendes i posten» og «Kan hentes». Et dropp med begge treffer begge valgene. Med de 5 droppene står det 4 og 3, fordi to har begge. Velger man begge valgene, er det 5 av 5, og velger man «Sendes i posten», er det 4. Med «Kan hentes» og Oslo blir «Sendes i posten» grått (0). Alt er prøvd i nettleseren.</li>
+    <li><b>Filteret</b> (andre omgang, nå «Sendes» og «Hentes»): «Sendes i posten» og «Kan hentes». Et dropp med begge treffer begge valgene. Med de 5 droppene står det 4 og 3, fordi to har begge. Velger man begge valgene, er det 5 av 5, og velger man «Sendes i posten», er det 4. Med «Kan hentes» og Oslo blir «Sendes i posten» grått (0). Alt er prøvd i nettleseren.</li>
     <li><b>Dataene:</b> 2 av de 5 droppene har begge (Sommerblomster til snitt og Sommerskabiosa), og 5 av de 20. Feltet på droppet trenger tre verdier: bare sending, bare henting, eller begge. Se tabellen under.</li>
   </ul>
   <h3>Der «Sendes» står fast i butikken i dag</h3>
@@ -177,12 +280,12 @@
   <ul class="funn">
     <li><b>Toppen: middels.</b> Stor (som i runde 15) tar 52 % av skjermhøyden på 1440 × 900 og 59 % på 1366 × 768. Der står det første lille kortet 646 px ned (med hodene som rad), så bare 120 px av kortene synes. Lav mister omtalen og gjør bildet til en stripe. Middels beholder bildet og omtalen, og viser toppen av kortene på begge skjermene. Bør toppen bli lav av seg selv når vinduet er under 800 px høyt? Det er ikke laget.</li>
     <li><b>Antall sorter:</b> «13 sorter» står som tekst på kortet, på en egen linje under leveringen. «+5» er tatt bort fra kortene. Tallet sier hvor mange sorter det er, uten at man må legge sammen hodene og pillen. Kortet viser høyst åtte hoder.</li>
-    <li><b>Mer på hover:</b> omtalen (ingressen), navnene på sortene og fristen, over hodene. Det samme kommer fram når knappen i kortet har tastaturfokus. Alt man trenger for å velge, står alltid på kortet: lappen med hvor mye det haster, sending og sted, antall sorter, når det sendes og bonden. Uten hover (berøring) mister man bare omtalen og sortnavnene, og de står på droppsiden.</li>
+    <li><b>Mer på hover</b> (i tredje omgang står omtalen fast, og hover viser sortene og fristen): omtalen (ingressen), navnene på sortene og fristen, over hodene. Det samme kommer fram når knappen i kortet har tastaturfokus. Alt man trenger for å velge, står alltid på kortet: lappen med hvor mye det haster, sending og sted, antall sorter, når det sendes og bonden. Uten hover (berøring) mister man bare omtalen og sortnavnene, og de står på droppsiden.</li>
     <li><b>Mobil (900 px og smalere, som ellers i butikken):</b> alle droppene er lave rader, også det første. Et bilde øverst tar om lag 500 px, og da synes bare ett dropp (slik det var i retning 1 på mobil). Det kompakte var det hun likte. Bildet står på droppsiden. Tre rader synes på 390 × 844.</li>
-    <li><b>Veien til pluggene: lenken i linjen øverst.</b> Den står alltid på samme sted og dekker ingenting. Den flytende knappen virker, forsvinner når pluggdelen er i bildet og står over linjen med filtre. Men på mobil blir det tre lag nederst når spørsmålet om informasjonskapsler også vises (se <a class="lenke" href="dropp-ny-flytende-390.png">bildet</a>). Vil hun ha den flytende, bør den bare finnes på stor skjerm.</li>
-    <li><b>Filtrene:</b> sending står først, alltid som to valg. Sted står som valg når det er høyst fire steder, ellers i en liste. Type og farge står i lister. En gruppe med bare én verdi blant droppene skjules: med de 5 droppene er alle sommerblomster, så type er borte. Med ett dropp er det ingen filtre. Med 5 dropp tar filtrene én linje sammen med tittelen og lenken.</li>
+    <li><b>Veien til pluggene</b> (andre omgang; i tredje er den flytende knappen standard på stor skjerm): lenken i linjen øverst. Den står alltid på samme sted og dekker ingenting. Den flytende knappen virker, forsvinner når pluggdelen er i bildet og står over linjen med filtre. Men på mobil blir det tre lag nederst når spørsmålet om informasjonskapsler også vises (se <a class="lenke" href="dropp-ny-flytende-390.png">bildet</a>). Vil hun ha den flytende, bør den bare finnes på stor skjerm.</li>
+    <li><b>Filtrene</b> (andre omgang, se tredje omgang over for det nye): sending står først, alltid som to valg. Sted står som valg når det er høyst fire steder, ellers i en liste. Type og farge står i lister. En gruppe med bare én verdi blant droppene skjules: med de 5 droppene er alle sommerblomster, så type er borte. Med ett dropp er det ingen filtre. Med 5 dropp tar filtrene én linje sammen med tittelen og lenken.</li>
     <li><b>Arket på mobil:</b> valgene virker med en gang, og listen bak oppdateres. «Vis n dropp», krysset, Esc, et trykk utenfor eller å dra ned lukker arket. Ingen valg går tapt. Hvert valg legges i adressen, så tilbakeknappen går ett valg tilbake.</li>
-    <li><b>Få dropp:</b> med høyst åtte står de i én liste uten overskrifter, så fem dropp fyller én rad under vinduet. Med flere deles listen i «Åpne nå», «Kommer» og «Nettopp stengt».</li>
+    <li><b>Få dropp</b> (andre omgang; i tredje står overskriftene alltid): med høyst åtte står de i én liste uten overskrifter, så fem dropp fyller én rad under vinduet. Med flere deles listen i «Åpne nå», «Kommer» og «Nettopp stengt».</li>
   </ul>
 
   <h2>Tallene</h2>
@@ -198,6 +301,7 @@
       <tr><td>Lav</td><td>1366 × 768</td><td class="tall">131–331 px</td><td class="tall">200 px</td><td class="tall">26 %</td><td class="tall">43 %</td><td class="tall">391 / 361 px</td></tr>
     </tbody>
   </table></div>
+  <p><b>Tredje omgang</b> (toppen middels, hodene som rad, 5 dropp): vinduet står på 127–497 px, overskriften «Åpne nå» på 537 og det første lille kortet på <b>588 px på 1440 × 900</b> og <b>584 px på 1366 × 768</b>. Med <code>?tittel=over</code>: 624 og 619 px. Filtrene står på én linje også på 1045. Tallene i tabellen og resten av avsnittet er fra andre omgang.</p>
   <p>På 1045 × 940 går filtrene over to linjer, og vinduet begynner på 165 px. Det første lille kortet står på 714 px (stor), 575 px (middels) og 425 px (lav), med hodene som rad. Med 20 dropp er navnet øverst lengre, så middels blir om lag 30 px høyere (første lille kort 630 px på 1440 × 900). På mobil (390 × 844) står den første raden 153 px ned med 5 dropp og 188 px ned med 20 (der står «Åpne nå» over). I dag står det første kortet 3698 px ned.</p>
   <h3>Pluggdelen</h3>
   <ul class="funn">
@@ -220,8 +324,13 @@
       <tr><td>Frist, åpner, sendes, sluttsalg</td><td>På droppet</td><td>Ja</td><td>Ingenting.</td></tr>
       <tr class="gruppe"><td colspan="4">Finnes, men ikke med i listen, ikke utfylt eller ikke ordnet</td></tr>
       <tr><td>Toppbildet</td><td><code>dropp.toppbilde</code> med fokus, speilet og KI</td><td>Nei. Det leses (<code>DROPPFELT</code>), men <code>hode()</code> tar det ikke med</td><td>Ta det med i <code>hode()</code> eller <code>lesDroppliste</code>, og i <code>Droppkort</code>. Dropp uten bilde får hodene på hvitt (vist med 20 dropp og filtre).</td></tr>
-      <tr><td>Farge</td><td><code>plantesort.fargegrupper</code> (hvit, gul, oransje …)</td><td>Nei. Bare fargen som tekst, inne i <code>hoder[].om</code></td><td>Legg <code>varer.plantesort.fargegrupper</code> til i <code>DROPPFELT</code> og listen.</td></tr>
-      <tr><td>Type (sommerblomst, staude, toårig)</td><td><code>planteart.levetid</code> (ettarig, toarig, flerarig). I tillegg <code>dropp.tagger</code> som fritekst («Ettårige»)</td><td>Nei. <code>tagger</code> er med, men er fritekst</td><td>Legg <code>varer.plantesort.art.levetid</code> til. Droppets type er levetidene til sortene, og ett dropp kan ha flere. ◇ i skissen fordi verdiene per dropp er diktet opp.</td></tr>
+      <tr><td>Farge</td><td><code>plantesort.fargegrupper</code> (hvit, gul, oransje …)</td><td>Nei. Bare fargen som tekst, inne i <code>hoder[].om</code></td><td>Legg <code>varer.plantesort.fargegrupper</code> til i <code>DROPPFELT</code> og listen. Droppet har fargene til sortene.</td></tr>
+      <tr><td>Livssyklus (Ettårig, Toårig, Staude)</td><td><code>planteart.levetid</code> (<code>ettarig</code>, <code>toarig</code>, <code>flerarig</code>)</td><td>Nei</td><td>Legg <code>varer.plantesort.art.levetid</code> til. Et dropp treffer når minst én sort gjør det, så ett dropp kan ha flere. «Staude» for <code>flerarig</code>, som i runde 18.</td></tr>
+      <tr><td>Bruk (Snittblomst, Tørkeblomst, Til bed, Til krukke, Bievennlig, Spiselig)</td><td><code>planteart.bruk</code>, en liste med <code>snittblomst</code>, <code>torkeblomst</code>, <code>bed</code>, <code>krukke</code>, <code>pollinator</code>, <code>spiselig</code></td><td>Nei</td><td>Legg <code>varer.plantesort.art.bruk</code> til. Ordene i plantebiblioteket er «Bed», «Krukke» og «Pollinatorvennlig». Her står «Til bed», «Til krukke» og «Bievennlig», som er det man velger etter. «Til bed» og «Bievennlig» passer nesten alle blomster: i skissen er de bare med fordi bruken er diktet opp ◇. Er de på alle droppene, skjules de.</td></tr>
+      <tr><td>Blomst (slekten: Skabiosa, Kosmos …)</td><td><code>planteslekt.navn</code> via <code>plantesort.art.slekt</code></td><td>Nei</td><td>Legg <code>varer.plantesort.art.slekt.navn</code> og <code>handle</code> til. Handle er det samme som i <code>/blomst/skabiosa</code>.</td></tr>
+      <tr><td>Det som mangler for den som dyrker</td><td><code>planteart.lys</code> (sol, halvskygge, skygge), <code>hoyde</code>, <code>blomstring_fra</code>/<code>til</code>, <code>herdighet</code>, og <code>plantesort.egenskaper</code> (duft, fylt, pollenfri)</td><td>Nei</td><td>Ikke med i filtrene nå. Lys og herdighet er de neste jeg ville tatt med, særlig for stauder. Duft kan bli et valg under «Bruk».</td></tr>
+      <tr><td><code>dropp.tagger</code> (merkelappene)</td><td>Fritekst bonden skriver, skilt med komma («Ettårige, Snittblomster»)</td><td>Ja</td><td>Vises på droppsiden, bondens side og i widgeten. Bør ikke brukes til filtrene: fritekst gir «Ettårige», «ettårig» og «Sommerblomster» om hverandre. Kategoriene regnes ut fra sortene. Merkelappene kan bli stående som bondens egne ord.</td></tr>
+      <tr><td>Punktene på kartet</td><td><code>bondepunkt</code> i kartmodulen, regnet ut fra postnummeret, hentet fra <code>/store/bonder</code></td><td>Nei</td><td>Ta med punktet for bonden og medbøndene i listen (eller slå opp i bondelisten). I skissen står punktet på bondens sted ◇.</td></tr>
       <tr><td>Henting og post hos bonden</td><td><code>bonde.henting</code> (ja eller nei) og <code>bonde.sender_med_posten</code> (nei, plugger, ja)</td><td>Nei, ikke i <code>BONDEFELT</code></td><td>Gjelder forespørsler, ikke det enkelte droppet. Kan brukes som standard når bonden lager et dropp.</td></tr>
       <tr><td>Levering på droppet</td><td><code>dropp.levering</code>, fritekst («Sendes i Norge»)</td><td>Ja</td><td>Kan ikke filtreres på slik det er.</td></tr>
       <tr><td>Nettopp stengt</td><td>Status <code>pakkes</code></td><td>Nei. Listen viser bare planlagt, kommer og åpent (<code>SYNLIGE_DROPP</code>)</td><td>Ta med <code>pakkes</code> en tid etter at droppet stengte, for eksempel 14 dager. ◇</td></tr>
@@ -255,6 +364,30 @@
   </ul>
 
   <h2>Hva som er sett, målt og ikke sett</h2>
+  <h3>Tredje omgang: sett som bilde av meg</h3>
+  <ul class="funn">
+    <li><b>1440:</b> filterlinjen med 5 og 20, Sted, Kategori og Blomst åpne, valgte filtre, kartet, et valgt sted og en klynge, overskriften av og over, 7 åpne, «Kommer»-radene, stempelet på, kortene med og uten bilde og 20 dropp med bilder, tastaturfokus, tomt resultat.</li>
+    <li><b>1366:</b> starten. <b>1045:</b> 20 dropp og 7 åpne.</li>
+    <li><b>390:</b> starten med lenken, «Kommer»-radene, arket med «Vis på kart», kartet, og raden med bilde (<code>?kortbilde=alle</code>).</li>
+  </ul>
+  <h3>Tredje omgang: bare målt eller prøvd i skript</h3>
+  <ul class="funn">
+    <li>Ingen vannrett rulling, ingen manglende bilder og tom konsoll på 1440 × 900, 1366 × 768, 1045 × 940 og 390 × 844, i alle tilstandene i styringen, med kartet åpent og med <code>?kortbilde=alle</code>.</li>
+    <li>Filtrene: hvert valg, flere i én gruppe og på tvers (sending, livssyklus, bruk, farge): 14, 10 og 7 av 20, tallene følger med, og tilbakeknappen går ett valg tilbake om gangen. Tomt resultat med forslag. Søk i stedene («tr» gir Tromsø og Trondheim, «trxx» gir «Ingen treff»).</li>
+    <li>Tastaturet i listene: pil ned åpner og går til søket, pilene flytter, mellomrom velger (Hamar og Klepp), Esc lukker og setter fokus på «Sted». Klikk utenfor lukker.</li>
+    <li>Kartet: åpne, trykk på Trondheim (stedet åpnes i listen), «Velg» legger stedet i filteret, trykk på en klynge zoomer inn, Tab går rundt inne i dialogen (16 trykk, aldri ut), Esc, krysset og bakteppet lukker, og fokus går tilbake til «Kart». På mobil: fra arket, Esc tilbake til «Vis på kart», og «Vis 3 dropp» lukker både kartet og arket.</li>
+    <li>Den flytende knappen viker når en «Kommer»-knapp står bak den, og kommer tilbake når man ruller videre.</li>
+    <li>Klikk og trykk på hele kortet, raden og toppen (se over), og at ingenting forsvinner ved trykk.</li>
+    <li>Kontrasten i kortene med bilde (tallene over).</li>
+    <li>Uten JavaScript: listene åpnes, lenkene virker, kartknappen er skjult, og den flytende knappen er en vanlig lenke. Filtrene filtrerer ikke i skissen uten skript. I butikken gjør tjeneren det.</li>
+    <li>Bildene <code>-apne-2</code>, <code>-apne-3</code>, <code>-apne-4</code>, <code>-skiller</code>, <code>-stempel-av</code>, <code>-flytende-1440</code>, <code>-hover</code> og de andre som er tatt på nytt, er lagret men ikke sett på.</li>
+  </ul>
+  <h3>Tredje omgang: ikke sett av noen</h3>
+  <ul class="funn">
+    <li>En ekte telefon eller et ekte nettbrett. Feilen med hodene er ikke gjenskapt med berøring, bare med mus.</li>
+    <li>Kartet med skjermleser, og kartet med fingeren (klype og dra).</li>
+    <li>Safari.</li>
+  </ul>
   <h3>Andre omgang: sett som bilde av meg</h3>
   <ul class="funn">
     <li><b>1440:</b>
@@ -299,6 +432,39 @@
   </ul>
 
   <h2>Skjermbilder</h2>
+  <h3>Tredje omgang</h3>
+  <div class="bilder">
+    <a href="dropp-ny-filtre-linje-5-1440.png"><img src="dropp-ny-filtre-linje-5-1440.png" alt="">Filterlinjen, 5 dropp, 1440</a>
+    <a href="dropp-ny-filtre-linje-20-1440.png"><img src="dropp-ny-filtre-linje-20-1440.png" alt="">Filterlinjen, 20 dropp, 1440</a>
+    <a href="dropp-ny-filtre-linje-5-1366.png"><img src="dropp-ny-filtre-linje-5-1366.png" alt="">Filterlinjen, 5 dropp, 1366</a>
+    <a href="dropp-ny-filtre-linje-20-1366.png"><img src="dropp-ny-filtre-linje-20-1366.png" alt="">Filterlinjen, 20 dropp, 1366</a>
+    <a href="dropp-ny-filtre-sted-apen-1440.png"><img src="dropp-ny-filtre-sted-apen-1440.png" alt="">Sted åpen, to valgt</a>
+    <a href="dropp-ny-filtre-kategori-apen-1440.png"><img src="dropp-ny-filtre-kategori-apen-1440.png" alt="">Kategori åpen</a>
+    <a href="dropp-ny-filtre-blomst-apen-1440.png"><img src="dropp-ny-filtre-blomst-apen-1440.png" alt="">Blomst åpen</a>
+    <a href="dropp-ny-filtre-valgt-1440.png"><img src="dropp-ny-filtre-valgt-1440.png" alt="">Valgte filtre</a>
+    <a href="dropp-ny-kart-1440.png"><img src="dropp-ny-kart-1440.png" alt="">Kartet</a>
+    <a href="dropp-ny-kart-punkt-1440.png"><img src="dropp-ny-kart-punkt-1440.png" alt="">Kartet, Oslo valgt</a>
+    <a href="dropp-ny-kart-390.png"><img src="dropp-ny-kart-390.png" alt="">Kartet, 390</a>
+    <a href="dropp-ny-filtre-apne-390.png"><img src="dropp-ny-filtre-apne-390.png" alt="">Arket med «Vis på kart»</a>
+    <a href="dropp-ny-tittel-av-1440.png"><img src="dropp-ny-tittel-av-1440.png" alt="">Overskriften av</a>
+    <a href="dropp-ny-tittel-over-1440.png"><img src="dropp-ny-tittel-over-1440.png" alt="">Overskriften over</a>
+    <a href="dropp-ny-apne-2-1440.png"><img src="dropp-ny-apne-2-1440.png" alt="">2 åpne</a>
+    <a href="dropp-ny-apne-3-1440.png"><img src="dropp-ny-apne-3-1440.png" alt="">3 åpne</a>
+    <a href="dropp-ny-apne-4-1440.png"><img src="dropp-ny-apne-4-1440.png" alt="">4 åpne</a>
+    <a href="dropp-ny-apne-7-1440.png"><img src="dropp-ny-apne-7-1440.png" alt="">7 åpne</a>
+    <a href="dropp-ny-kommer-rader-1440.png"><img src="dropp-ny-kommer-rader-1440.png" alt="">«Kommer», 1440</a>
+    <a href="dropp-ny-kommer-rader-390.png"><img src="dropp-ny-kommer-rader-390.png" alt="">«Kommer», 390</a>
+    <a href="dropp-ny-skiller-1440.png"><img src="dropp-ny-skiller-1440.png" alt="">Overskriftene</a>
+    <a href="dropp-ny-stempel-av-1440.png"><img src="dropp-ny-stempel-av-1440.png" alt="">Stempel av</a>
+    <a href="dropp-ny-stempel-pa-1440.png"><img src="dropp-ny-stempel-pa-1440.png" alt="">Stempel på</a>
+    <a href="dropp-ny-kortbilde-pa-1440.png"><img src="dropp-ny-kortbilde-pa-1440.png" alt="">Bilde i kortene</a>
+    <a href="dropp-ny-kortbilde-av-1440.png"><img src="dropp-ny-kortbilde-av-1440.png" alt="">Kortene uten bilde</a>
+    <a href="dropp-ny-kortbilde-pa-20-1440.png"><img src="dropp-ny-kortbilde-pa-20-1440.png" alt="">Bilde i kortene, 20 dropp</a>
+    <a href="dropp-ny-kortbilde-pa-390.png"><img src="dropp-ny-kortbilde-pa-390.png" alt="">Mobil uten bilde (anbefalt)</a>
+    <a href="dropp-ny-kortbilde-alle-390.png"><img src="dropp-ny-kortbilde-alle-390.png" alt="">Mobil med bilde</a>
+    <a href="dropp-ny-flytende-viker-1440.png"><img src="dropp-ny-flytende-viker-1440.png" alt="">Knappen viker for en «Kommer»-knapp</a>
+  </div>
+  <h3>Første og andre omgang (de som er endret, er tatt på nytt)</h3>
   <div class="bilder">
     <a href="dropp-ny-status-apent-1440.png"><img src="dropp-ny-status-apent-1440.png" alt="">Status: åpent</a>
     <a href="dropp-ny-status-sluttsalg-1440.png"><img src="dropp-ny-status-sluttsalg-1440.png" alt="">Status: sluttsalg</a>
