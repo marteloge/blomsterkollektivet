@@ -18,6 +18,7 @@ import {
   Slektkort,
   Sokesvar,
   Sortforslag,
+  Visningsnavn,
   SortISlekt,
   Sortoppslag,
   Valgbarart,
@@ -217,7 +218,7 @@ export type Blomsterkort = {
   handle: string
   navn: string
   slekt: { handle: string; navn: string }
-  art: string
+  art: Visningsnavn
   portrett: string | null
   i_dropp: boolean
 }
