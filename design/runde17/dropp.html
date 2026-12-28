@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runde 17 · Alle dropp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dropp-ny.css">
+<style>
+  .rapport { max-width: 1080px; margin: 0 auto; padding: 56px 40px 100px; }
+  .rapport h1 { font-size: clamp(40px, 5vw, 64px); }
+  .rapport h2 { margin-top: 60px; font-size: clamp(28px, 3vw, 40px); }
+  .rapport h3 { margin-top: 26px; font: 700 17px/1.3 var(--sans); color: var(--blekk); }
+  .rapport > p, .rapport li { max-width: 780px; }
+  .rapport p { margin-top: 12px; font-size: 16.5px; line-height: 1.55; }
+  .sitat { display: grid; gap: 8px; margin-top: 18px; padding-left: 18px; border-left: 3px solid var(--trykk); list-style: none; font-family: var(--serif); font-size: 19px; line-height: 1.35; }
+  .funn { display: grid; gap: 8px; margin-top: 14px; padding-left: 20px; list-style: disc; font-size: 16px; line-height: 1.5; }
+  .knapper { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .knapper a { padding: 9px 16px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--knapp); color: var(--knapp); font-size: 15px; font-weight: 700; }
+  .knapper a:first-child { background: var(--knapp); color: var(--bunn); }
+  table { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--linje); text-align: left; vertical-align: top; }
+  th { font-weight: 700; }
+  td.tall { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.gruppe td { padding-top: 18px; font-weight: 800; color: var(--tittelfarge); border-bottom-color: var(--tittelfarge); }
+  code { font-size: .9em; }
+  .bilder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .bilder a { display: block; font-size: 13px; color: var(--dus); }
+  .bilder img { height: 170px; width: 100%; object-fit: cover; object-position: top; border-radius: 12px; box-shadow: 0 0 0 1px var(--linje); margin-bottom: 4px; }
+  @media (max-width: 900px) {
+    .rapport { padding: 36px 16px 80px; }
+    .bilder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    table { font-size: 13.5px; }
+    th, td { padding: 7px 5px; }
+    .bred { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+<main class="rapport">
+  <h1>Runde 17: Alle dropp</h1>
+  <p>Én ny versjon av <b>/dropp</b>, satt sammen av det Marte likte i runde 15: vinduet med bakgrunnsbildet fra 1 på stor skjerm, de lave radene fra 2 på mobil, og «Hva er en plugg?» nederst med rulleeffekten fra landingssiden. Nytt: filtre, sending og sted på hvert dropp, antall sorter, og mer tekst når pekeren står på et kort.</p>
+  <div class="knapper">
+    <a href="dropp-ny.html">Åpne siden</a>
+    <a href="dropp-ny.html?antall=20">20 dropp</a>
+    <a href="dropp-ny.html?antall=20&amp;sending=henting&amp;sted=oslo">Med filtre</a>
+    <a href="dropp-ny.html?tilstand=tomt">Tomt etter filtre</a>
+    <a href="dropp-ny.html?hjelp=flytende&amp;kapsel=1">Flytende knapp</a>
+    <a href="dropp-ny.html?topp=stor">Toppen stor</a>
+    <a href="dropp-ny.html?topp=lav">Toppen lav</a>
+  </div>
+  <p>Styringen nederst på siden bytter tilstand (flere, ett, ingen, sluttsalg, tomt), antall (5 eller 20), toppen (stor, middels, lav), veien til pluggene (lenke eller flytende), spørsmålet om informasjonskapsler, og rolig bevegelse. Alt står i adressen.</p>
+
+  <h2>Det Marte sa</h2>
+  <ul class="sitat">
+    <li>«Fra #1 "Vinduet" liker "hva er en plugg" nederst på siden! ønsker å ha det med scroll effekten vi tidligere hadde på landingssiden.»</li>
+    <li>«Jeg synes også på desktop at det ser bra ut med bakgrunnsbildet fra droppet, men kan bli litt for stort?»</li>
+    <li>«#3 Bedet så ville jeg hatt pluggene nederst og heller hatt en CTA eller en floating ting noe sted med "hva er en plugg" som tar brukeren dit.»</li>
+    <li>«På mobil likte jeg #2 best med den kompakte visningen.»</li>
+    <li>«Det jeg savner er kanskje noen filter? Typ sommerblomster, stauder, farger og lokasjon. Og om de sender i posten.»</li>
+    <li>«På desktop - kan en da ha hover på dropp tile? Kanskje vise mer tekst om droppet on hover? Bør en på tile også vise antall sorter?»</li>
+  </ul>
+
+  <h2>Valgene der hun var usikker</h2>
+  <ul class="funn">
+    <li><b>Toppen: middels.</b> Stor (som i runde 15) tar 52 % av skjermhøyden på 1440 × 900 og 61 % på 1366 × 768. Der står det første lille kortet 666 px ned, så bare 100 px av kortene synes. Lav mister omtalen og gjør bildet til en stripe. Middels beholder bildet og omtalen, og viser toppen av kortene på begge skjermene. Bør toppen bli lav av seg selv når vinduet er under 800 px høyt? Det er ikke laget.</li>
+    <li><b>Antall sorter:</b> «13 sorter» står som tekst på kortet, ved siden av når det sendes. «+5» er tatt bort. Tallet sier hvor mange sorter det er, uten at man må legge sammen hodene og pillen. Kortet viser høyst åtte hoder.</li>
+    <li><b>Mer på hover:</b> omtalen (ingressen), navnene på sortene og fristen, over hodene. Det samme kommer fram når knappen i kortet har tastaturfokus. Alt man trenger for å velge, står alltid på kortet: lappen med hvor mye det haster, sending og sted, antall sorter, når det sendes og bonden. Uten hover (berøring) mister man bare omtalen og sortnavnene, og de står på droppsiden.</li>
+    <li><b>Mobil (900 px og smalere, som ellers i butikken):</b> alle droppene er lave rader, også det første. Et bilde øverst tar om lag 500 px, og da synes bare ett dropp (slik det var i retning 1 på mobil). Det kompakte var det hun likte. Bildet står på droppsiden. Tre rader synes på 390 × 844.</li>
+    <li><b>Veien til pluggene: lenken i linjen øverst.</b> Den står alltid på samme sted og dekker ingenting. Den flytende knappen virker, forsvinner når pluggdelen er i bildet og står over linjen med filtre. Men på mobil blir det tre lag nederst når spørsmålet om informasjonskapsler også vises (se <a class="lenke" href="dropp-ny-flytende-390.png">bildet</a>). Vil hun ha den flytende, bør den bare finnes på stor skjerm.</li>
+    <li><b>Filtrene:</b> sending står først, alltid som to valg. Sted står som valg når det er høyst fire steder, ellers i en liste. Type og farge står i lister. En gruppe med bare én verdi blant droppene skjules: med de 5 droppene er alle sommerblomster, så type er borte. Med ett dropp er det ingen filtre. Med 5 dropp tar filtrene én linje sammen med tittelen og lenken.</li>
+    <li><b>Arket på mobil:</b> valgene virker med en gang, og listen bak oppdateres. «Vis n dropp», krysset, Esc, et trykk utenfor eller å dra ned lukker arket. Ingen valg går tapt. Hvert valg legges i adressen, så tilbakeknappen går ett valg tilbake.</li>
+    <li><b>Få dropp:</b> med høyst åtte står de i én liste uten overskrifter, så fem dropp fyller én rad under vinduet. Med flere deles listen i «Åpne nå», «Kommer» og «Nettopp stengt».</li>
+  </ul>
+
+  <h2>Tallene</h2>
+  <h3>Toppen og det første lille kortet (5 dropp, målt i nettleseren)</h3>
+  <div class="bred"><table>
+    <thead><tr><th>Toppen</th><th>Skjerm</th><th>Vinduet</th><th>Høyde</th><th>Andel av skjermhøyden</th><th>Bunnen av vinduet</th><th>Første lille kort</th></tr></thead>
+    <tbody>
+      <tr><td>Stor</td><td>1440 × 900</td><td class="tall">131–603 px</td><td class="tall">472 px</td><td class="tall">52 %</td><td class="tall">67 %</td><td class="tall">672 px</td></tr>
+      <tr><td>Stor</td><td>1366 × 768</td><td class="tall">131–597 px</td><td class="tall">466 px</td><td class="tall">61 %</td><td class="tall">78 %</td><td class="tall">666 px</td></tr>
+      <tr><td><b>Middels</b></td><td>1440 × 900</td><td class="tall">131–509 px</td><td class="tall">378 px</td><td class="tall">42 %</td><td class="tall">57 %</td><td class="tall">578 px</td></tr>
+      <tr><td><b>Middels</b></td><td>1366 × 768</td><td class="tall">131–505 px</td><td class="tall">374 px</td><td class="tall">49 %</td><td class="tall">66 %</td><td class="tall">574 px</td></tr>
+      <tr><td>Lav</td><td>1440 × 900</td><td class="tall">131–364 px</td><td class="tall">233 px</td><td class="tall">26 %</td><td class="tall">40 %</td><td class="tall">433 px</td></tr>
+      <tr><td>Lav</td><td>1366 × 768</td><td class="tall">131–361 px</td><td class="tall">230 px</td><td class="tall">30 %</td><td class="tall">47 %</td><td class="tall">429 px</td></tr>
+    </tbody>
+  </table></div>
+  <p>På 1045 × 940 går filtrene over to linjer, og vinduet begynner på 165 px. Det første lille kortet står på 722 px (stor), 589 px (middels) og 448 px (lav). Med 20 dropp er navnet øverst lengre, så middels blir om lag 30 px høyere (første lille kort 609 px på 1440 × 900). På mobil (390 × 844) står den første raden 153 px ned med 5 dropp og 188 px ned med 20 (der står «Åpne nå» over). I dag står det første kortet 3698 px ned.</p>
+  <h3>Pluggdelen</h3>
+  <ul class="funn">
+    <li><b>Stor skjerm</b> (bredere enn 900 px og minst 680 px høy, samme grense som butikken): delen er 290svh høy, 2610 px på 1440 × 900, og står fast i <b>1710 px</b> mens pluggene blir til foto (1459 px på 1366 × 768). Når alle tre er ferdige, krymper den til én skjerm (900 px), rullingen flyttes så ingenting hopper, og den festes ikke mer i besøket.</li>
+    <li><b>Mobil:</b> festes ikke, som i butikken. Pluggene står under hverandre (1543 px til sammen), og hver blir til foto når den kommer inn i bildet.</li>
+    <li><b>Rolig bevegelse</b> (<code>prefers-reduced-motion</code> eller <code>?rolig=1</code>) og <b>uten JavaScript</b>: ingen festing, delen er én skjerm høy, og sluttbildet står ferdig.</li>
+    <li>Delen står etter droppene, før bunnen. Logikken og tallene er kopiert fra <code>pluggskript.tsx</code>, og stilen fra «PLUGGEN» i <code>blaatrykk.css</code>. Den er uendret siden den ble flyttet fra forsiden. Effekten bruker <code>mask-image</code>, <code>clip-path</code> og <code>stroke-dashoffset</code> som i butikken, ikke bare <code>transform</code> og <code>opacity</code>.</li>
+  </ul>
+
+  <h2>Dataene</h2>
+  <p>Lest i <code>apps/backend/src/lib/dropp.ts</code> (<code>DROPPFELT</code>, <code>hode()</code>, <code>lesDroppliste</code>), modellene <code>dropp</code>, <code>bonde</code>, <code>plantesort</code> og <code>planteart</code>, <code>lib/medbonde.ts</code> (<code>BONDEFELT</code>) og <code>Droppkort</code> i <code>apps/storefront/src/lib/bk/typer.ts</code>. Det som ikke finnes i dag, er merket ◇ på siden.</p>
+  <div class="bred"><table>
+    <thead><tr><th>Opplysning</th><th>I Medusa</th><th>I dropplisten</th><th>Hva som må til</th></tr></thead>
+    <tbody>
+      <tr class="gruppe"><td colspan="4">Kan bygges nå</td></tr>
+      <tr><td>Omtale på hover</td><td><code>dropp.ingress</code></td><td>Ja</td><td>Ingenting.</td></tr>
+      <tr><td>Antall sorter</td><td>Varene av typen sort</td><td>Ja, <code>hoder.length</code></td><td>Ingenting. Pakker telles ikke med.</td></tr>
+      <tr><td>Sortnavnene på hover</td><td><code>plantesort.navn</code></td><td>Ja, <code>hoder[].navn</code></td><td>Ingenting.</td></tr>
+      <tr><td>Sted (bondens)</td><td><code>bonde.sted</code>, tekst</td><td>Ja, for bonden og medbøndene</td><td>Ingenting for å vise det. Filteret samler på teksten, så «Stavanger» og «Stavanger sentrum» blir to steder.</td></tr>
+      <tr><td>Frist, åpner, sendes, sluttsalg</td><td>På droppet</td><td>Ja</td><td>Ingenting.</td></tr>
+      <tr class="gruppe"><td colspan="4">Finnes, men ikke med i listen, ikke utfylt eller ikke ordnet</td></tr>
+      <tr><td>Toppbildet</td><td><code>dropp.toppbilde</code> med fokus, speilet og KI</td><td>Nei. Det leses (<code>DROPPFELT</code>), men <code>hode()</code> tar det ikke med</td><td>Ta det med i <code>hode()</code> eller <code>lesDroppliste</code>, og i <code>Droppkort</code>. Dropp uten bilde får hodene på hvitt (vist med 20 dropp og filtre).</td></tr>
+      <tr><td>Farge</td><td><code>plantesort.fargegrupper</code> (hvit, gul, oransje …)</td><td>Nei. Bare fargen som tekst, inne i <code>hoder[].om</code></td><td>Legg <code>varer.plantesort.fargegrupper</code> til i <code>DROPPFELT</code> og listen.</td></tr>
+      <tr><td>Type (sommerblomst, staude, toårig)</td><td><code>planteart.levetid</code> (ettarig, toarig, flerarig). I tillegg <code>dropp.tagger</code> som fritekst («Ettårige»)</td><td>Nei. <code>tagger</code> er med, men er fritekst</td><td>Legg <code>varer.plantesort.art.levetid</code> til. Droppets type er levetidene til sortene, og ett dropp kan ha flere. ◇ i skissen fordi verdiene per dropp er diktet opp.</td></tr>
+      <tr><td>Henting og post hos bonden</td><td><code>bonde.henting</code> (ja eller nei) og <code>bonde.sender_med_posten</code> (nei, plugger, ja)</td><td>Nei, ikke i <code>BONDEFELT</code></td><td>Gjelder forespørsler, ikke det enkelte droppet. Kan brukes som standard når bonden lager et dropp.</td></tr>
+      <tr><td>Levering på droppet</td><td><code>dropp.levering</code>, fritekst («Sendes i Norge»)</td><td>Ja</td><td>Kan ikke filtreres på slik det er.</td></tr>
+      <tr><td>Nettopp stengt</td><td>Status <code>pakkes</code></td><td>Nei. Listen viser bare planlagt, kommer og åpent (<code>SYNLIGE_DROPP</code>)</td><td>Ta med <code>pakkes</code> en tid etter at droppet stengte, for eksempel 14 dager. ◇</td></tr>
+      <tr><td>Region og «nær meg»</td><td><code>bonde.postnummer</code>, <code>poststed</code>, <code>land</code> og punktene i kartmodulen</td><td>Nei</td><td>Ikke brukt i skissen. Trengs hvis sted skal bli fylke eller avstand i stedet for tekst.</td></tr>
+      <tr class="gruppe"><td colspan="4">Krever nye felter</td></tr>
+      <tr><td>Sending per dropp: «Sendes i posten» eller «Bare henting»</td><td>Finnes ikke</td><td>Nei</td><td>Nytt felt på droppet (for eksempel <code>sending: ["post", "henting"]</code>) med migrering, i skjemaet bonden fyller ut, og i listen. ◇</td></tr>
+      <tr><td>Hentested, når det ikke er der bonden bor</td><td>Finnes ikke</td><td>Nei</td><td>Nytt felt på droppet, eller bruk <code>bonde.sted</code>. ◇</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Hva det koster å bygge</h2>
+  <ul class="funn">
+    <li><b>Medusa:</b> <code>apps/backend/src/lib/dropp.ts</code> (toppbilde, fargegrupper og levetid i listen), <code>modules/dropp/models/dropp.ts</code> med migrering for sending og hentested, skjemaet for droppet (<code>src/workflows/dropp/skjema.ts</code> og <code>app/(butikk)/(bonde)/admin/dropp/[id]/page.tsx</code> i butikken), og <code>SYNLIGE_DROPP</code> hvis stengte dropp skal vises.</li>
+    <li><b>Butikken:</b>
+      <ul class="funn">
+        <li><code>app/(butikk)/dropp/page.tsx</code> får en ny rekkefølge: linjen, vinduet, listen, så pluggene. Den filtrerer ut fra <code>searchParams</code> på tjeneren, så lenkene virker uten skript.</li>
+        <li>Nye komponenter: <code>modules/bk/alledropp/vindu.tsx</code>, <code>filtre.tsx</code> og et ark for mobil. Arket bør lages felles med plantebiblioteket i runde 18.</li>
+        <li><code>modules/bk/forside/droppliste.tsx</code> og <code>styles/droppkort.css</code> får sending, antall sorter, «mer» og raden på mobil. Kortene er de samme på forsiden, så forsiden endres også.</li>
+        <li>Tekstene i <code>lib/bk/typer.ts</code> og <code>i18n/meldinger/nb|en|sv|da</code>.</li>
+        <li><code>pluggene.tsx</code>, <code>pluggskript.tsx</code> og stilen i <code>blaatrykk.css</code> kan brukes som de er. De flyttes bare til etter listen og får en overskrift.</li>
+      </ul>
+    </li>
+    <li><b>Risiko:</b>
+      <ul class="funn">
+        <li>Sending er det viktigste filteret, og det finnes ikke ennå.</li>
+        <li>Sted som fritekst splitter seg.</li>
+        <li>Forsiden får de nye kortene samtidig.</li>
+        <li>Det skal lite til før rekkefølgen og festingen i pluggdelen blir feil når den står etter en liste som endrer høyde når man filtrerer. Den regner fra vinduet og ikke fra toppen av siden, så det virker i skissen.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>Hva som er sett, målt og ikke sett</h2>
+  <h3>Sett som bilde av meg (Chromium uten vindu)</h3>
+  <ul class="funn">
+    <li>1440: starten med 5 og med 20 dropp, de tre toppene, hover, tastaturfokus, filtre med åpen liste, tomt resultat, sluttsalg, ett dropp, og pluggdelen i fem steg og med rolig bevegelse. Den flytende knappen med spørsmålet om informasjonskapsler.</li>
+    <li>1366: toppen middels. 1045: 20 dropp.</li>
+    <li>390: starten, arket åpent, etter valg, sluttsalg, ingen dropp, tomt resultat, og den flytende knappen.</li>
+  </ul>
+  <h3>Bare målt eller prøvd i skript</h3>
+  <ul class="funn">
+    <li>Ingen vannrett rulling og ingen manglende bilder i noen tilstand på 1440 × 900, 1366 × 768, 1045 × 940 og 390 × 844, og tom konsoll.</li>
+    <li>Hvert filter og to sammen, tilbakeknappen (to steg), Esc og klikk utenfor nedtrekkslisten, og arket: åpne med trykk og ved å dra opp, velge, lukke med Esc og ved å dra ned. Fokus går tilbake til knappen.</li>
+    <li>Den flytende knappen forsvinner når pluggdelen er i bildet. Lenken og knappen ruller til toppen av pluggdelen.</li>
+    <li>Uten JavaScript: alt synlig, pluggene ferdige. Filtrene står som lenker, men i skissen filtrerer de ikke uten skript. I butikken gjør tjeneren det.</li>
+    <li>Pluggene på mobil, steg for steg.</li>
+  </ul>
+  <h3>Ikke sett av noen</h3>
+  <ul class="funn">
+    <li>Safari og iPhone, særlig at arket kan dras med fingeren og den nederste kanten under hjemlinjen (<code>safe-area</code>).</li>
+    <li>Skjermleser.</li>
+    <li>Ekte berøring.</li>
+    <li>En lav bærbar med musehjul gjennom pluggdelen.</li>
+    <li>Bildene jeg har lagret men ikke sett på: <code>dropp-ny-ett-390</code>, <code>-20-390</code>, <code>-ingen-1440</code>, <code>-utenjs-*</code>, <code>-plugg-0-1440</code> og <code>-plugg-2-1440</code>.</li>
+  </ul>
+
+  <h2>Skjermbilder</h2>
+  <div class="bilder">
+    <a href="dropp-ny-flere-1440.png"><img src="dropp-ny-flere-1440.png" alt="">5 dropp, 1440</a>
+    <a href="dropp-ny-flere-390.png"><img src="dropp-ny-flere-390.png" alt="">5 dropp, 390</a>
+    <a href="dropp-ny-20-1440.png"><img src="dropp-ny-20-1440.png" alt="">20 dropp, 1440</a>
+    <a href="dropp-ny-20-390.png"><img src="dropp-ny-20-390.png" alt="">20 dropp, 390</a>
+    <a href="dropp-ny-topp-stor-1440.png"><img src="dropp-ny-topp-stor-1440.png" alt="">Toppen stor</a>
+    <a href="dropp-ny-topp-middels-1440.png"><img src="dropp-ny-topp-middels-1440.png" alt="">Toppen middels</a>
+    <a href="dropp-ny-topp-lav-1440.png"><img src="dropp-ny-topp-lav-1440.png" alt="">Toppen lav</a>
+    <a href="dropp-ny-flere-1366.png"><img src="dropp-ny-flere-1366.png" alt="">Middels, 1366 × 768</a>
+    <a href="dropp-ny-hover-1440.png"><img src="dropp-ny-hover-1440.png" alt="">Hover</a>
+    <a href="dropp-ny-fokus-1440.png"><img src="dropp-ny-fokus-1440.png" alt="">Tastaturfokus</a>
+    <a href="dropp-ny-filtre-1440.png"><img src="dropp-ny-filtre-1440.png" alt="">Filtre, 1440</a>
+    <a href="dropp-ny-20-1045.png"><img src="dropp-ny-20-1045.png" alt="">20 dropp, 1045</a>
+    <a href="dropp-ny-filtre-390.png"><img src="dropp-ny-filtre-390.png" alt="">Linjen nederst, 390</a>
+    <a href="dropp-ny-filtre-apne-390.png"><img src="dropp-ny-filtre-apne-390.png" alt="">Arket åpent, 390</a>
+    <a href="dropp-ny-filtre-valgt-390.png"><img src="dropp-ny-filtre-valgt-390.png" alt="">Etter valg, 390</a>
+    <a href="dropp-ny-tomt-1440.png"><img src="dropp-ny-tomt-1440.png" alt="">Tomt resultat</a>
+    <a href="dropp-ny-ett-1440.png"><img src="dropp-ny-ett-1440.png" alt="">Ett dropp</a>
+    <a href="dropp-ny-ingen-1440.png"><img src="dropp-ny-ingen-1440.png" alt="">Ingen dropp</a>
+    <a href="dropp-ny-sluttsalg-1440.png"><img src="dropp-ny-sluttsalg-1440.png" alt="">Sluttsalg og stengt</a>
+    <a href="dropp-ny-sluttsalg-390.png"><img src="dropp-ny-sluttsalg-390.png" alt="">Sluttsalg, 390</a>
+    <a href="dropp-ny-plugg-0-1440.png"><img src="dropp-ny-plugg-0-1440.png" alt="">Pluggene, steg 0</a>
+    <a href="dropp-ny-plugg-1-1440.png"><img src="dropp-ny-plugg-1-1440.png" alt="">Steg 1</a>
+    <a href="dropp-ny-plugg-3-1440.png"><img src="dropp-ny-plugg-3-1440.png" alt="">Steg 3</a>
+    <a href="dropp-ny-plugg-4-1440.png"><img src="dropp-ny-plugg-4-1440.png" alt="">Ferdig</a>
+    <a href="dropp-ny-plugg-midt-390.png"><img src="dropp-ny-plugg-midt-390.png" alt="">Pluggene på mobil</a>
+    <a href="dropp-ny-flytende-1440.png"><img src="dropp-ny-flytende-1440.png" alt="">Flytende knapp, 1440</a>
+    <a href="dropp-ny-flytende-390.png"><img src="dropp-ny-flytende-390.png" alt="">Flytende knapp, 390</a>
+    <a href="dropp-ny-utenjs-1440.png"><img src="dropp-ny-utenjs-1440.png" alt="">Uten JavaScript</a>
+  </div>
+  <p>Bildene av hele siden er tatt med <code>?rolig=1</code>, så pluggdelen står ferdig. Ellers viser et bilde av hele siden pluggene i startstillingen.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nb" data-side="inngang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plantebiblioteket · runde 18</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bibliotek.css">
+<style>
+/* Bare inngangen. */
+.inngang { padding-bottom: 120px; }
+.inngang h1 { margin-top: 10px; font-size: 44px; }
+.inngang h2 { margin: 52px 0 14px; font-size: 28px; }
+.inngang p, .inngang li { max-width: 760px; font-size: 16px; }
+.inngang ul.punkt { display: grid; gap: 6px; padding-left: 18px; list-style: disc; }
+.sider { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.sider a { padding: 8px 16px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font-weight: 700; font-size: 15px; }
+.sider a:hover { border-color: var(--blekk); }
+.bilder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.bilder figure { margin: 0; }
+.bilder img { border-radius: 14px; box-shadow: var(--skygge-kort); }
+.bilder figcaption { margin-top: 6px; font-size: 14px; color: var(--dus); }
+.tabellrull { overflow-x: auto; }
+.inngang table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14.5px; }
+.inngang :is(th, td) { padding: 9px 12px; border-bottom: 1px solid var(--linje); text-align: left; vertical-align: top; }
+.inngang thead th { font-size: 13px; color: var(--dus); }
+@media (max-width: 900px) { .bilder { grid-template-columns: minmax(0, 1fr); } .inngang h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<header class="hode"><span class="logo">Blomsterkollektivet</span><span class="dus">Runde 18 · skisse</span></header>
+<main class="bredde inngang">
+  <h1>Plantebiblioteket, ny versjon</h1>
+  <p>Fargeklyngen fra runde 16, med det Marte ba om: velg mellom blomsterhoder og foto av hele planten, filtrene på mobil i en linje nederst, og den nye filterlisten. Slektssiden viser artene i stedet for seriene.</p>
+  <p class="sider"><a href="bibliotek-ny.html">Oversikten</a><a href="bibliotek-ny.html?visning=foto">Oversikten med foto</a><a href="bibliotek-ny-slekt.html">Slekten med to arter</a><a href="bibliotek-ny-slekt.html?enart=1">Slekten med én art</a><a href="bibliotek-ny-sort.html?sort=banana-scoop">Sorten</a><a href="bibliotek-ny.html?antall=300">300 sorter</a></p>
+
+  <h2>Hoder eller foto</h2>
+  <div class="bilder">
+    <figure><img src="bibliotek-ny-hoder-forste-1440.png" alt="Hoder: klyngen med blomsterhoder." width="1440" height="900"><figcaption>Hoder (standard). Pekeren over: hodet retter seg opp og viser navnet.</figcaption></figure>
+    <figure><img src="bibliotek-ny-foto-hover-1440.png" alt="Foto: fliser med hele planten. Pekeren er over Candy Scoop: flisen er løftet, hodet står i hjørnet, og linjen sier hvem som dyrker den." width="1440" height="900"><figcaption>Foto, pekeren over Candy Scoop: flisen løfter seg, hodet kommer fram i hjørnet, og linjen bytter til hvem som dyrker den.</figcaption></figure>
+    <figure><img src="bibliotek-ny-foto-valgt-1440.png" alt="Foto: Candy Scoop er trykket på. Flisene trekker seg mot venstre, og panelet kommer fra høyre." width="1440" height="900"><figcaption>Trykk: samme panel fra høyre som i klyngen, på mobil samme ark fra bunnen.</figcaption></figure>
+  </div>
+  <p>Hoder er standard. Det er det Marte valgte på forsiden, det gir mest blomst og minst tekst på første skjerm, og blomsterhodet er det eneste bildet hver sort må ha (docs/blomster.md). Stilkbildet er valgfritt, så Foto viser hodet der stilkene mangler. Valget står i adressen (<code>?visning=foto</code>) og huskes i nettleseren.</p>
+
+  <h2>Mobil: linjen nederst</h2>
+  <div class="bilder">
+    <figure><img src="bibliotek-ny-hoder-linje-kapsel-390.png" alt="Mobil: linjen «Filtre · 15 sorter» nederst, og pillen «Informasjonskapsler?» over den." width="390" height="844"><figcaption>Linjen nederst, og pillen om informasjonskapsler over den.</figcaption></figure>
+    <figure><img src="bibliotek-ny-hoder-ark-390.png" alt="Mobil: arket med filtrene er trukket opp, med «Vis 14 sorter» nederst." width="390" height="844"><figcaption>Trykk eller dra opp: arket. Pillen er borte så lenge arket er oppe.</figcaption></figure>
+    <figure><img src="bibliotek-ny-hoder-valgt-390.png" alt="Mobil: Candy Scoop er valgt, og arket for sorten dekker linjen." width="390" height="844"><figcaption>Velger man en sort, legger arket for sorten seg over linjen. Lukkes det, er linjen der igjen.</figcaption></figure>
+  </div>
+  <ul class="punkt">
+    <li>Øverst ligger det man sist åpnet: kortet om informasjonskapsler, så arket for valgt sort, så arket med filtrene, så linjen. Pillen ligger over linjen og skjules når et ark er oppe.</li>
+    <li>Linjen og arkene holder seg over safe-area nederst (<code>env(safe-area-inset-bottom)</code>).</li>
+    <li>Dra ned, trykk på linjen eller Esc: tilbake til linjen. Valgene i arket er et utkast til man trykker «Vis N sorter».</li>
+  </ul>
+
+  <h2>Filtrene</h2>
+  <p>Farge, Kan bestilles nå, Livssyklus (ettårig, toårig, staude), Tåler kulde (hardfør, halvhardfør, varmekjær), Blomsten, Vaseliv og Dyrkes av. Høyde, Blomstrer i og Lys ligger under «Flere filtre», merket som ikke utfylt. Serie og Fylt/Pollenfri/Tofarget er tatt ut.</p>
+  <p>På sorten står livssyklusen og hardførheten som ett merke: «Halvhardfør ettårig», «Hardfør staude · H4».</p>
+
+  <h2>Slik leser du skissen</h2>
+  <ul class="punkt">
+    <li><span class="opp">◇</span> og stiplet kant: oppdiktet i skissen. Gjelder arten Scabiosa caucasica, sortene Fama White og Salmon Queen, hardførheten, sonen, vaselivet, høyden, blomstringen og lyset.</li>
+    <li>Stripen øverst er styringen for skissen: 15, 60 eller 300 sorter, alle filtrene eller bare dem som kan bygges i dag, slekten med to arter eller én, og spørsmålet om informasjonskapsler igjen. <code>?ren=1</code> skjuler den, <code>?rolig=1</code> viser rolig bevegelse.</li>
+    <li>De 13 ekte sortene, fargene, bøndene og droppene er fra den lokale kopien. 60 og 300 er kopier av dem.</li>
+  </ul>
+</main>
+</body>
+</html>

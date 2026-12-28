@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="nb" data-side="slekt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scabiosa · Plantebiblioteket · runde 18</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bibliotek.css">
+<!-- Laget av lag-bibliotek.js. Adressen: ?visning=hoder|foto, ?antall=60|300, ?filtre=idag, ?enart=1, ?rolig=1, ?ren=1 (uten styringen), ?kapsel=1. -->
+<script>
+{
+  const r = document.documentElement
+  const s = new URLSearchParams(location.search)
+  r.classList.add("js")
+  if (s.get("ren") === "1") r.classList.add("ren")
+  if (s.get("rolig") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches) r.classList.add("rolig")
+}
+</script>
+<script src="bibliotek-data.js" defer></script>
+<script src="bibliotek-mal.js" defer></script>
+<script src="bibliotek-sider.js" defer></script>
+<script src="bibliotek.js" defer></script>
+</head>
+<body>
+<a class="hopplenke" href="#innhold">Hopp til innholdet</a>
+<div class="styring" role="region" aria-label="Styring for skissen">
+  <b>Runde 18</b>
+  <span class="sgruppe">Sorter <a href="?" data-antall="15">15</a><a href="?antall=60" data-antall="60">60</a><a href="?antall=300" data-antall="300">300</a></span>
+  <span class="sgruppe">Filtre <a href="?" data-filtre="alle">med nye ◇</a><a href="?filtre=idag" data-filtre="idag">bare i dag</a></span>
+  <span class="sgruppe">Slekten <a href="?" data-enart="0">to arter ◇</a><a href="?enart=1" data-enart="1">én art</a></span>
+  <span class="sgruppe"><button type="button" data-kapseligjen>Spør om informasjonskapsler igjen</button></span>
+  <span class="sgruppe">Side <a href="bibliotek-ny.html">Oversikt</a><a href="bibliotek-ny-slekt.html" aria-current="page">Slekt</a><a href="bibliotek-ny-sort.html?sort=banana-scoop">Sort</a></span>
+  <a href="bibliotek.html">Inngangen</a>
+</div>
+<header class="hode">
+  <a class="logo" href="bibliotek.html">Blomsterkollektivet</a>
+  <nav aria-label="Hovedmeny"><a href="#">Dropp</a><a href="bibliotek-ny.html" aria-current="page">Planter</a><a href="#">Bønder</a><a href="#">Min side</a></nav>
+  <button type="button" class="meny"><i aria-hidden="true"></i>Meny</button>
+</header>
+<main id="innhold">
+<nav class="bredde smuler" aria-label="Du er her"><ol><li><a href="bibliotek-ny.html">Plantebiblioteket</a></li><li><span aria-current="page">Scabiosa</span></li></ol></nav>
+<header class="bredde sl1"><div class="slnavn"><h1>Scabiosa</h1></div><ul class="merker"><li>15 sorter</li><li>2 arter</li><li>Snittblomst</li></ul><button type="button" class="folg" aria-pressed="false" data-folg="Scabiosa"><i aria-hidden="true"></i><span>Følg</span></button><div class="visbryter" role="group" aria-label="Visning"><a href="?visning=hoder" data-visning="hoder" aria-current="true" data-nokkel="vis:hoder"><i class="vis-hoder" aria-hidden="true"></i>Hoder</a><a href="?visning=foto" data-visning="foto" data-nokkel="vis:foto"><i class="vis-foto" aria-hidden="true"></i>Foto</a></div></header>
+<div class="bredde"><nav class="faner artfaner" aria-label="Artene"><a class="fane" href="?" aria-current="true" data-nokkel="fane:alle"><span>Alle <small>15</small></span></a><a class="fane" href="?art=scabiosa-atropurpurea" data-nokkel="fane:scabiosa-atropurpurea"><span>Sørgeskabiosa <small>14</small></span><small class="fliv">Halvhardfør ettårig <span class="opp" title="Oppdiktet i skissen">◇</span></small></a><a class="fane" href="?art=scabiosa-caucasica" data-nokkel="fane:scabiosa-caucasica"><span>Kaukasusskabiosa <span class="opp" title="Oppdiktet i skissen">◇</span> <small>1</small></span><small class="fliv">Hardfør staude · H4 <span class="opp" title="Oppdiktet i skissen">◇</span></small></a></nav></div>
+<div class="bredde scene" id="scene"><div id="treff"><ul class="klynge" style="--per-bred:6;--per-smal:3"><li style="--i:0"><a class="treff" href="bibliotek-ny-sort.html?sort=focal-scoop-white" data-sort="focal-scoop-white" data-nokkel="sort:focal-scoop-white"><img src="assets/hoder/focal-scoop-white.webp" alt="" width="380" height="380"><b>Focal Scoop White</b><span class="kan"><span class="skjult">, kan bestilles nå</span></span></a></li><li style="--i:1"><a class="treff" href="bibliotek-ny-sort.html?sort=bon-bon-scoop-french-vanilla" data-sort="bon-bon-scoop-french-vanilla" data-nokkel="sort:bon-bon-scoop-french-vanilla"><img src="assets/hoder/bon-bon-scoop-french-vanilla.webp" alt="" width="380" height="380"><b>Bon Bon Scoop French Vanilla</b></a></li><li style="--i:2"><a class="treff" href="bibliotek-ny-sort.html?sort=fama-white" data-sort="fama-white" data-nokkel="sort:fama-white"><span class="utenbilde"><i class="tegning t-skabiosa" aria-hidden="true"></i></span><b>Fama White <span class="opp" title="Oppdiktet i skissen">◇</span></b><span class="skjult">, uten bilde</span></a></li><li style="--i:3"><a class="treff" href="bibliotek-ny-sort.html?sort=banana-scoop" data-sort="banana-scoop" data-nokkel="sort:banana-scoop"><img src="assets/hoder/banana-scoop.webp" alt="" width="380" height="380"><b>Banana Scoop</b><span class="kan"><span class="skjult">, kan bestilles nå</span></span></a></li><li style="--i:4"><a class="treff" href="bibliotek-ny-sort.html?sort=candy-scoop" data-sort="candy-scoop" data-nokkel="sort:candy-scoop"><img src="assets/hoder/candy-scoop.webp" alt="" width="380" height="380"><b>Candy Scoop</b><span class="kan"><span class="skjult">, kan bestilles nå</span></span></a></li><li style="--i:5"><a class="treff" href="bibliotek-ny-sort.html?sort=focal-scoop-popsicle" data-sort="focal-scoop-popsicle" data-nokkel="sort:focal-scoop-popsicle"><img src="assets/hoder/focal-scoop-popsicle.webp" alt="" width="380" height="380"><b>Focal Scoop Popsicle</b></a></li><li style="--i:6"><a class="treff" href="bibliotek-ny-sort.html?sort=bon-bon-scoop-punch" data-sort="bon-bon-scoop-punch" data-nokkel="sort:bon-bon-scoop-punch"><img src="assets/hoder/bon-bon-scoop-punch.webp" alt="" width="380" height="380"><b>Bon Bon Scoop Punch</b></a></li><li style="--i:7"><a class="treff" href="bibliotek-ny-sort.html?sort=hoop-scoop-strawberry" data-sort="hoop-scoop-strawberry" data-nokkel="sort:hoop-scoop-strawberry"><img src="assets/hoder/hoop-scoop-strawberry.webp" alt="" width="380" height="380"><b>Hoop Scoop Strawberry</b></a></li><li style="--i:8"><a class="treff" href="bibliotek-ny-sort.html?sort=marshmallow-scoop" data-sort="marshmallow-scoop" data-nokkel="sort:marshmallow-scoop"><img src="assets/hoder/marshmallow-scoop.webp" alt="" width="380" height="380"><b>Marshmallow Scoop</b></a></li><li style="--i:9"><a class="treff" href="bibliotek-ny-sort.html?sort=salmon-queen" data-sort="salmon-queen" data-nokkel="sort:salmon-queen"><span class="utenbilde"><i class="tegning t-skabiosa" aria-hidden="true"></i></span><b>Salmon Queen <span class="opp" title="Oppdiktet i skissen">◇</span></b><span class="skjult">, uten bilde</span></a></li><li style="--i:10"><a class="treff" href="bibliotek-ny-sort.html?sort=raspberry-ripple-scoop" data-sort="raspberry-ripple-scoop" data-nokkel="sort:raspberry-ripple-scoop"><img src="assets/hoder/raspberry-ripple-scoop.webp" alt="" width="380" height="380"><b>Raspberry Ripple Scoop</b></a></li><li style="--i:11"><a class="treff" href="bibliotek-ny-sort.html?sort=bon-bon-scoop-sweetness" data-sort="bon-bon-scoop-sweetness" data-nokkel="sort:bon-bon-scoop-sweetness"><img src="assets/hoder/bon-bon-scoop-sweetness.webp" alt="" width="380" height="380"><b>Bon Bon Scoop Sweetness</b></a></li><li style="--i:12"><a class="treff" href="bibliotek-ny-sort.html?sort=lavender-scoop" data-sort="lavender-scoop" data-nokkel="sort:lavender-scoop"><img src="assets/hoder/lavender-scoop.webp" alt="" width="380" height="380"><b>Lavender Scoop</b><span class="kan"><span class="skjult">, kan bestilles nå</span></span></a></li><li style="--i:13"><a class="treff" href="bibliotek-ny-sort.html?sort=red-velvet-scoop" data-sort="red-velvet-scoop" data-nokkel="sort:red-velvet-scoop"><img src="assets/hoder/red-velvet-scoop.webp" alt="" width="380" height="380"><b>Red Velvet Scoop</b><span class="kan"><span class="skjult">, kan bestilles nå</span></span></a></li><li style="--i:14"><a class="treff" href="bibliotek-ny-sort.html?sort=sweet-cherry-scoop" data-sort="sweet-cherry-scoop" data-nokkel="sort:sweet-cherry-scoop"><img src="assets/hoder/sweet-cherry-scoop.webp" alt="" width="380" height="380"><b>Sweet Cherry Scoop</b></a></li></ul></div><aside class="panel" id="panel" aria-labelledby="dnavn" hidden></aside></div>
+<section class="bredde droppene" aria-labelledby="hvem"><h2 id="hvem" class="smalltittel">Dropp med scabiosa</h2><ul><li><a href="#"><span class="ansikt"><img src="assets/folk/marte.jpg" alt="" style="--fokus:47% 32%;--zoom:1.7"></span><span><b>Scoop</b><span>Blomster i Byen · Åpent</span><span>Bestill innen 31. januar. Sendes i april.</span></span></a></li><li><a href="#"><span class="ansikt tegnet"><i></i></span><span><b>Kassetest vinter</b><span>Testgården · Åpent</span><span>Bestill innen 28. februar. Sendes i midten av april.</span></span></a></li><li><a href="#"><span class="ansikt tegnet"><i></i></span><span><b>Vårskabiosa</b><span>Testgården · Åpent</span><span>Bestill innen 15. februar. Sendes i april.</span></span></a></li><li><a href="#"><span class="ansikt tegnet"><i></i></span><span><b>Testgardens låsetest</b><span>Testgården · Kommer</span><span>Kommer snart. Sendes i mai.</span></span></a></li><li><a href="#"><span class="ansikt tegnet"><i></i></span><span><b>Sommerskabiosa</b><span>Testgården · Kommer</span><span>Åpner 10. februar. Sendes i mai.</span></span></a></li></ul></section>
+<section class="bredde omarten" aria-label="Om artene"><div class="omen"><h2 id="om-scabiosa-atropurpurea">Om sørgeskabiosa</h2><p>Tette, runde blomster på lange stilker. En god snittblomst som blomstrer fra midtsommer til frosten kommer, og som bier og sommerfugler liker.</p><p class="dus">Også kalt skabiosa, sweet scabious, pincushion flower.</p><dl class="fakta"><div><dt>Latinsk</dt><dd><i lang="la">Scabiosa atropurpurea</i></dd></div><div><dt>Livssyklus</dt><dd>Ettårig</dd></div><div><dt>Bruk</dt><dd>Snittblomst</dd></div><div><dt>Familie</dt><dd>Caprifoliaceae</dd></div></dl></div><div class="omen"><h2 id="om-scabiosa-caucasica">Om kaukasusskabiosa <span class="opp" title="Oppdiktet i skissen">◇</span></h2><p>Staude med store, flate blomster i blått og hvitt. Kommer igjen år etter år.</p><p class="dus">Også kalt pincushion flower.</p><dl class="fakta"><div><dt>Latinsk</dt><dd><i lang="la">Scabiosa caucasica</i></dd></div><div><dt>Livssyklus</dt><dd>Staude</dd></div><div><dt>Bruk</dt><dd>Snittblomst</dd></div><div><dt>Familie</dt><dd>Caprifoliaceae</dd></div></dl></div><p class="dus kreditt">Foto: Danziger</p></section>
+</main>
+
+<div class="bakteppe" data-lukkvalg hidden></div>
+<div class="kapsel" id="kapsel" hidden>
+  <button type="button" class="kapselpille" aria-expanded="false" aria-controls="kapselkort" data-kapsel><i aria-hidden="true"></i>Informasjonskapsler?</button>
+  <section class="kapselkort" id="kapselkort" aria-labelledby="kapseltittel" hidden>
+    <h2 id="kapseltittel">Informasjonskapsler</h2>
+    <p>Vi vil se hvordan butikken brukes, så vi kan gjøre den bedre. Sier du ja, lagrer vi en informasjonskapsel som kjenner igjen nettleseren din. Sier du nei, måler vi besøket uten å lagre noe hos deg.</p>
+    <div><button type="button" class="knapp" data-kapselsvar="ja">Ja, det er greit</button><button type="button" class="knapp" data-kapselsvar="nei">Nei takk</button></div>
+  </section>
+</div>
+</body>
+</html>

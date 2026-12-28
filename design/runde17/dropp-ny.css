@@ -1,0 +1,421 @@
+/* RUNDE 17: «Alle dropp» satt sammen av det Marte likte i runde 15. Stilarket til dropp-ny.html.
+   Grunnlaget er det samme som i runde 15 (dropp.css: blaatrykk.css, landing.css, droppkort.css forenklet), med de ekte fargene og skriftene.
+   Pluggdelen nederst er reglene fra blaatrykk.css («PLUGGEN»), med <img> i stedet for masker, så skissen virker rett fra disken.
+   Tilstanden står på <html>: data-topp = stor | middels | lav, data-hjelp = lenke | flytende, og klassene js, rolig, kapsel,
+   arkapent og plugg-synlig. Stor skjerm fra 901 px, mobil til og med 900 px, som i butikken. */
+
+:root {
+  --bunn: #FFEDE0;
+  --trykk: #1546BD;
+  --blekk: #000000;
+  --kort: #FFFFFF;
+  --skygge: color-mix(in srgb, var(--bunn) 35%, #8A5A3C);
+  --dus: color-mix(in srgb, var(--blekk) 68%, var(--bunn));
+  --linje: color-mix(in srgb, var(--blekk) 15%, var(--bunn));
+  --flate: color-mix(in srgb, var(--bunn) 88%, var(--tittelfarge));
+  --tittelfarge: #5E1A2B;
+  --knapp: var(--tittelfarge);
+  --serif: "Gloock", Georgia, serif;
+  --sans: "Manrope", system-ui, sans-serif;
+  --pilmaske: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 12'%3E%3Cpath d='M0 6h24M19 1l5 5-5 5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+  --linjeh: 62px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: 20px; }
+body { margin: 0; background: var(--bunn); color: var(--blekk); font: 400 18px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, figure, ul, ol { margin: 0; padding: 0; }
+h1, h2, h3 { font: 400 1em/1.04 var(--serif); letter-spacing: -.005em; color: var(--tittelfarge); }
+h3 { color: var(--blekk); }
+ul, ol { list-style: none; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.bredde { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+.skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hopplenke { position: absolute; left: 12px; top: -60px; z-index: 80; padding: 10px 16px; border-radius: 999px; background: var(--kort); font-weight: 700; }
+.hopplenke:focus { top: 12px; }
+.opp { color: var(--trykk); font-weight: 700; font-size: .85em; text-decoration: none; }
+.ikon { flex: none; width: 18px; height: 18px; }
+
+/* KNAPPENE OG PILENE, som i butikken. */
+.knapp { display: inline-block; padding: 15px 28px; border: 1.5px solid var(--knapp); border-radius: 999px; background: var(--knapp); color: var(--bunn); font-weight: 600; font-size: 16px; line-height: 1.3; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+.knapp:hover { background: none; color: var(--knapp); }
+.knapp.lett { background: none; color: var(--knapp); }
+.knapp.lett:hover { background: var(--knapp); color: var(--bunn); }
+.knapp.stor { display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px 16px 30px; font-size: 17px; box-shadow: 0 16px 28px -16px color-mix(in srgb, var(--knapp) 75%, transparent); transition: transform .3s cubic-bezier(.2, .8, .2, 1.3); }
+.knapp.stor:hover { background: var(--knapp); color: var(--bunn); transform: translateY(-3px); }
+.pil { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: var(--blekk); }
+.pil::after, .knapp.stor::after { content: ""; flex: none; width: 26px; height: 12px; background: currentColor; -webkit-mask: var(--pilmaske) no-repeat center / contain; mask: var(--pilmaske) no-repeat center / contain; transition: transform .25s ease; }
+.pil:hover::after, .knapp.stor:hover::after { transform: translateX(6px); }
+.pil:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
+.status { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px 5px 9px; border-radius: 999px; background: var(--kort); color: var(--blekk); font: 700 13px/1.2 var(--sans); white-space: nowrap; }
+.status::before { content: ""; flex: none; width: 9px; height: 9px; border: 1.5px solid var(--blekk); border-radius: 50%; }
+.s-na::before { background: var(--blekk); }
+.s-forst::before { background: linear-gradient(90deg, var(--blekk) 50%, transparent 50%); }
+
+/* HODET, som i butikken. */
+.hode { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 40px 0; }
+.logo { font: 400 30px/1 var(--serif); letter-spacing: -.005em; color: var(--tittelfarge); }
+.hode nav { display: flex; align-items: center; gap: 32px; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.hode nav [aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
+.menyknapp { display: none; }
+
+/* ==========================================================================================
+   LINJEN ØVERST: «Alle dropp», antallet, filtrene og lenken ned til pluggene, på én linje.
+   ========================================================================================== */
+.linje { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-top: 24px; padding-bottom: 16px; }
+.linje .tittel { display: flex; align-items: baseline; gap: 10px; margin-right: 4px; }
+.linje h1 { font: 700 16px/1.2 var(--sans); letter-spacing: 0; color: var(--blekk); white-space: nowrap; }
+.linje .tall { font-size: 14.5px; color: var(--dus); white-space: nowrap; }
+.linje .fjern, .arkfot .fjern { font-size: 14.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.linje .hjelpelenke { margin-left: auto; font-size: 15px; white-space: nowrap; }
+
+/* FILTRENE: små piller med antall treff, som i runde 16. Valgt er fylt med tekstfargen, og et valg som gir null, er grått og stiplet. */
+.filtre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.fgruppe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fgruppe .ftittel { display: grid; place-items: center; color: var(--dus); }
+.valg { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border: 1px solid var(--linje); border-radius: 999px; background: color-mix(in srgb, var(--kort) 55%, transparent); color: var(--blekk); font-size: 14.5px; font-weight: 600; line-height: 1.3; white-space: nowrap; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.valg small { font-size: 12.5px; font-weight: 500; color: var(--dus); font-variant-numeric: tabular-nums; }
+.valg:hover { border-color: var(--blekk); }
+.valg[aria-current="true"] { border-color: var(--blekk); background: var(--blekk); color: var(--bunn); }
+.valg[aria-current="true"] small { color: color-mix(in srgb, var(--bunn) 70%, transparent); }
+.valg.av, .valg.av:hover { border-color: var(--linje); }
+.valg.av { border-style: dashed; background: none; color: color-mix(in srgb, var(--blekk) 38%, var(--bunn)); cursor: not-allowed; }
+.valg.av small, .valg.av .ikon { color: inherit; opacity: .8; }
+.valg .ikon { width: 16px; height: 16px; margin-left: -3px; }
+.prikk { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--f); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blekk) 20%, transparent); }
+.valg.av .prikk { opacity: .35; }
+.nedtrekk { position: relative; }
+.nedtrekk summary { list-style: none; }
+.nedtrekk summary::-webkit-details-marker { display: none; }
+.nedknapp .merke { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--tittelfarge); color: var(--kort); font-size: 12px; }
+.vinkel { width: 8px; height: 8px; margin: -3px 2px 0 2px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .2s; }
+.nedtrekk[open] .vinkel { margin-top: 3px; transform: rotate(-135deg); }
+.nedtrekk[open] .nedknapp { border-color: var(--blekk); }
+.pop { position: absolute; left: 0; top: calc(100% + 8px); z-index: 30; display: flex; flex-wrap: wrap; gap: 8px; width: max-content; max-width: min(440px, 80vw); padding: 16px; border-radius: 18px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 16%, transparent), 0 24px 44px -20px color-mix(in srgb, var(--skygge) 70%, transparent); }
+
+/* ==========================================================================================
+   VINDUET: droppet som haster mest, med toppbildet. Tre høyder (?topp=stor|middels|lav). Bare på stor skjerm.
+   ========================================================================================== */
+.vindu { --hjorne: 32px; position: relative; display: flex; align-items: center; border-radius: var(--hjorne); overflow: hidden; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 30px 60px -30px color-mix(in srgb, var(--skygge) 50%, transparent); isolation: isolate; }
+.vindu .vindubilde { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.vindu::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--bunn) 0, var(--bunn) 30%, color-mix(in srgb, var(--bunn) 70%, transparent) 46%, transparent 72%); }
+.vindu.uten-bilde::before, .vindu.tomt::before { display: none; }
+.vinduinn { position: relative; max-width: 620px; padding: 40px 0 40px 56px; }
+.vindu h2 { margin-top: 14px; font-size: clamp(76px, 9.4vw, 140px); line-height: .92; overflow-wrap: break-word; }
+.vindu h2.langt { font-size: clamp(48px, 4.6vw, 68px); line-height: .98; text-wrap: balance; }
+.vindu .ingress { max-width: 480px; margin-top: 14px; font-size: 19px; line-height: 1.45; }
+.vindu .fakta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; font-size: 16px; color: var(--dus); }
+.vindu .fakta b { color: var(--blekk); font-weight: 700; }
+.vindu .fakta .lapp { background: var(--kort); box-shadow: 0 0 0 1px var(--linje); }
+.vindu .fakta .lapp.slutt { background: var(--tittelfarge); box-shadow: none; }
+.vindu .sending { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 16px; font-weight: 700; }
+.vindu .sending .antsort { font-weight: 500; color: var(--dus); }
+.vindu .sluttekst { max-width: 480px; margin-top: 12px; font-size: 16px; line-height: 1.45; }
+.vindu .knapp.stor { margin-top: 24px; }
+.vindu .kortlenke::after { content: ""; position: absolute; inset: 0; border-radius: var(--hjorne); }
+.vindu .sorthoder { position: absolute; right: 4%; bottom: 7%; width: min(34%, 400px); margin: 0; }
+.vindu .ki { position: absolute; right: 18px; top: 14px; font-size: 12.5px; color: color-mix(in srgb, var(--blekk) 55%, transparent); }
+
+html[data-topp="stor"] .vindu { min-height: clamp(430px, 52vh, 520px); }
+html[data-topp="middels"] .vindu { min-height: clamp(300px, 38vh, 350px); }
+html[data-topp="middels"] .vinduinn { padding: 30px 0 30px 48px; }
+html[data-topp="middels"] .vindu h2 { margin-top: 10px; font-size: clamp(60px, 6.2vw, 92px); }
+html[data-topp="middels"] .vindu h2.langt { font-size: clamp(44px, 4vw, 58px); }
+html[data-topp="middels"] .vindu .ingress { margin-top: 10px; font-size: 17px; }
+html[data-topp="middels"] .vindu .fakta { margin-top: 12px; font-size: 15px; }
+html[data-topp="middels"] .vindu .sending { margin-top: 8px; font-size: 15px; }
+html[data-topp="middels"] .vindu .knapp.stor { margin-top: 18px; padding: 13px 22px 13px 26px; font-size: 16px; }
+html[data-topp="middels"] .vindu .sorthoder { width: min(28%, 330px); bottom: 9%; }
+/* Lav: en bred stripe. Navn, fakta og knappen på to linjer, ingressen er borte. */
+html[data-topp="lav"] .vindu { min-height: 200px; }
+html[data-topp="lav"] .vinduinn { display: grid; grid-template-columns: auto auto; align-items: end; column-gap: 28px; max-width: 760px; padding: 24px 0 24px 44px; }
+html[data-topp="lav"] .vindu .dbonde { grid-column: 1 / -1; margin: 0; }
+html[data-topp="lav"] .vindu h2 { grid-column: 1; margin-top: 8px; font-size: clamp(52px, 5vw, 72px); }
+html[data-topp="lav"] .vindu h2.langt { font-size: clamp(36px, 3.2vw, 46px); }
+html[data-topp="lav"] .vindu .ingress { display: none; }
+html[data-topp="lav"] .vindu .knapp.stor { grid-column: 2; grid-row: 2; justify-self: start; margin: 0 0 4px; padding: 12px 20px 12px 24px; font-size: 15.5px; }
+html[data-topp="lav"] .vindu .fakta { grid-column: 1 / -1; margin-top: 12px; font-size: 15px; }
+html[data-topp="lav"] .vindu .sending { grid-column: 1 / -1; margin-top: 6px; font-size: 15px; }
+html[data-topp="lav"] .vindu .sluttekst { grid-column: 1 / -1; font-size: 15px; }
+html[data-topp="lav"] .vindu .sorthoder { --per: 4 !important; width: min(24%, 280px); bottom: 50%; transform: translateY(50%); }
+html[data-topp="lav"] .vindu .sorthoder li:nth-child(n+5) { display: none; }
+
+/* ==========================================================================================
+   KORTENE under vinduet: dagens kort med sending, antall sorter og «mer» på hover og fokus.
+   ========================================================================================== */
+.del { margin-top: 30px; }
+.skille { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font: 700 15px/1.2 var(--sans); letter-spacing: 0; color: var(--blekk); }
+.skille::after { content: ""; flex: 1; height: 1px; background: var(--linje); }
+.kortliste { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.kortpost { display: flex; min-width: 0; }
+.dkort { --hjorne: 28px; position: relative; flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 20px; border-radius: var(--hjorne); background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -24px color-mix(in srgb, var(--skygge) 36%, transparent); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+.kortlinje { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 12px; }
+.dkort h3 { font-size: 28px; line-height: 1; overflow-wrap: break-word; }
+.lapp { flex: none; display: inline-block; padding: 6px 14px 7px; border-radius: 999px; background: var(--bunn); font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--blekk); white-space: nowrap; }
+.lapp.slutt { background: var(--tittelfarge); color: var(--kort); }
+.lapp.stengt { background: none; box-shadow: inset 0 0 0 1.5px var(--linje); color: var(--dus); }
+.dkort .sending { display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+.droppom { margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: var(--dus); }
+.droppom b { font-weight: 700; color: var(--blekk); }
+.droppom .bindende { display: block; color: var(--tittelfarge); font-weight: 700; }
+.dbonde { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 14px; line-height: 1.3; color: var(--dus); }
+.dbonde b { display: block; font-size: 15px; color: var(--blekk); }
+.dbonde .sted { display: block; }
+.dportretter { flex: none; display: flex; }
+.dportrett + .dportrett { margin-left: -10px; box-shadow: 0 0 0 2px var(--kort); }
+.dportrett { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; background: var(--bunn); font: 400 18px/1 var(--serif); color: var(--blekk); }
+.dportrett img { width: 100%; height: 100%; object-fit: cover; }
+.klynge { position: relative; flex: 1; display: flex; align-items: center; min-height: 190px; }
+.sorthoder { position: relative; display: flex; flex-wrap: wrap; justify-content: center; width: calc(var(--per, 4) * 24%); margin: 16px auto; transition: opacity .3s, transform .4s cubic-bezier(.2, .8, .2, 1); }
+.sorthoder li { width: calc(100% / var(--per, 4) + 7.8%); margin: -3% -4%; }
+.sorthoder img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; rotate: var(--r, 0deg); }
+.sorthoder li:only-child { flex: none; width: 150%; }
+.sorthoder li:nth-child(3n+1) { --r: -8deg; }
+.sorthoder li:nth-child(4n+2) { --r: 9deg; }
+/* «Mer»: omtalen, sortene og fristen. Ligger over hodene og kommer fram på hover eller når knappen har fokus.
+   Alt som er viktig for valget (sending, sted, antall sorter, når det sendes, fristen i lappen), står alltid på kortet. */
+.mer { position: absolute; inset: 8px 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 14px 16px; border-radius: 18px; background: var(--bunn); font-size: 14px; line-height: 1.45; opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .3s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.mer .ingress { color: var(--blekk); font-size: 14.5px; }
+.mer .sortene, .mer .frist { color: var(--dus); }
+.mer .sortene b { color: var(--blekk); }
+.mer .frist { font-weight: 700; color: var(--tittelfarge); }
+@media (hover: hover) {
+  .dkort:hover { transform: translateY(-6px); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 14%, transparent), 0 34px 54px -24px color-mix(in srgb, var(--skygge) 60%, transparent); }
+  .dkort:hover .mer { opacity: 1; transform: none; }
+  .dkort:hover .sorthoder { opacity: 0; transform: scale(.9); }
+  .dkort:hover .knapp.lett { background: var(--knapp); color: var(--bunn); }
+}
+.dkort:has(.kortlenke:focus-visible) { transform: translateY(-6px); }
+.dkort:has(.kortlenke:focus-visible) .mer { opacity: 1; transform: none; }
+.dkort:has(.kortlenke:focus-visible) .sorthoder { opacity: 0; transform: scale(.9); }
+.droppfot { display: flex; align-items: center; min-height: 46px; margin-top: auto; }
+.droppfot .knapp { padding: 11px 18px 12px; font-size: 15px; }
+.dkort .kortlenke::after { content: ""; position: absolute; inset: 0; border-radius: var(--hjorne); }
+/* Hele kortet er lenken, så pekeren står alltid på knappen. Den fylte knappen blir stående fylt, som i droppkort.css. */
+.dkort .knapp.kortlenke:not(.lett):hover { background: var(--knapp); color: var(--bunn); }
+.kortlenke:focus-visible { outline: none; }
+.kortlenke:focus-visible::after { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.dkort.stengt { background: color-mix(in srgb, var(--kort) 45%, transparent); box-shadow: none; outline: 1.5px dashed color-mix(in srgb, var(--blekk) 22%, transparent); outline-offset: -1.5px; }
+.stengt .sorthoder img { opacity: .5; }
+.stengt h3 { color: var(--dus); }
+/* Det første droppet står i vinduet på stor skjerm, og som første rad på mobil. */
+.kortpost.forst, .del.bare-forst { display: none; }
+
+/* ETT DROPP: e-postfeltet i en smal linje under. */
+.neste { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 30px; margin-top: 22px; padding: 14px 14px 14px 30px; border-radius: 999px; background: color-mix(in srgb, var(--kort) 55%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--blekk) 14%, transparent); }
+.neste p { font-size: 17px; }
+.neste .epost { flex: 1; max-width: 460px; margin: 0; }
+
+/* TOMT ETTER FILTRENE */
+.tomt-resultat { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 30px; padding: 36px 44px; border-radius: 28px; background: color-mix(in srgb, var(--kort) 55%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--blekk) 14%, transparent); }
+.tomt-resultat h2 { font-size: clamp(30px, 3vw, 42px); }
+.tomt-resultat p { margin-top: 8px; font-size: 16.5px; color: var(--dus); }
+.tomt-resultat ul { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 14px; }
+
+/* INGEN DROPP: flaten med de blå tegningene, e-post og bøndene. */
+.vindu.tomt { min-height: 430px; background: color-mix(in srgb, var(--kort) 60%, var(--bunn)); }
+.vindu.tomt h2 { font-size: clamp(52px, 6vw, 84px); }
+.vindu.tomt .ingress { color: var(--dus); }
+.vindu .tegninger { position: absolute; z-index: -1; right: 0; top: 0; bottom: 0; width: 46%; }
+.vindu .tegninger img { position: absolute; }
+.epost { display: flex; gap: 8px; max-width: 480px; margin-top: 22px; padding: 6px; border-radius: 999px; background: var(--kort); box-shadow: 0 0 0 1px var(--linje); }
+.epost input { flex: 1; min-width: 0; padding: 10px 16px; border: 0; background: none; font-size: 16px; }
+.epost input:focus-visible { outline: none; }
+.epost:focus-within { outline: 2px solid var(--blekk); outline-offset: 2px; }
+.epost .knapp { padding: 11px 20px 12px; font-size: 15px; }
+.folgtittel { margin-top: 24px; font-size: 15px; font-weight: 700; }
+.folgliste { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.folgliste li { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 999px; background: var(--kort); box-shadow: 0 0 0 1px var(--linje); font-size: 14px; line-height: 1.25; color: var(--dus); }
+.folgliste b { display: block; font-size: 15px; color: var(--blekk); }
+.folgliste .knapp { margin-left: 6px; padding: 7px 14px 8px; font-size: 14px; }
+
+/* ==========================================================================================
+   PLUGGENE: «Hva er en plugg?» nederst. Reglene fra blaatrykk.css. Skriptet (dropp-ny.js) setter klassen fester på <html>,
+   og tallene --kom, --strek, --foto og --senk på hver plugg. Uten skript, og med rolig bevegelse, står sluttbildet.
+   ========================================================================================== */
+.plugg { position: relative; margin-top: clamp(70px, 8vw, 110px); }
+.scene { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; min-height: 100svh; padding: 40px 5vw; }
+.scene .pluggtopp { max-width: 640px; text-align: center; }
+.scene h2 { font-size: clamp(38px, 3.8vw, 56px); }
+.scene .pluggtopp p { margin-top: 10px; font-size: 17px; color: var(--dus); }
+.pluggrad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vw; width: 100%; max-width: 1400px; }
+.pluggrad li { display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+.motiv { position: relative; width: min(100%, 40svh); aspect-ratio: 1; margin: 0 auto 18px; }
+.motiv > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.motiv .foto { left: 15.909%; top: 2.727%; width: 68.182%; height: 90.909%; }
+.motiv .strek { display: none; }
+.motiv .dekor { color: var(--trykk); overflow: visible; }
+#spade { transform-origin: 335px 320px; }
+.motiv .blom { inset: var(--y) auto auto var(--x); width: var(--b); height: auto; aspect-ratio: 1; rotate: calc(var(--snu) + var(--vri, 0deg)); }
+.blom-1 { --x: 1.85%;  --y: 23.21%; --b: 28.57%; --snu: -15deg; }
+.blom-2 { --x: 63.77%; --y: 47.86%; --b: 18.82%; --snu: 12deg; }
+.blom-3 { --x: 66.98%; --y: 23.8%;  --b: 26.95%; --snu: -10deg; }
+.fester .motiv { opacity: var(--kom, 1); transform: translateY(calc((1 - var(--kom, 1)) * 36px)); }
+.fester .motiv .strek { display: block; -webkit-mask-image: linear-gradient(#000 calc(var(--strek, -6%) - 5%), transparent calc(var(--strek, -6%) + 5%)); mask-image: linear-gradient(#000 calc(var(--strek, -6%) - 5%), transparent calc(var(--strek, -6%) + 5%)); }
+.fester .motiv .foto { -webkit-mask-image: linear-gradient(transparent calc(var(--foto, -10%) - 5.5%), #000 calc(var(--foto, -10%) + 5.5%)); mask-image: linear-gradient(transparent calc(var(--foto, -10%) - 5.5%), #000 calc(var(--foto, -10%) + 5.5%)); }
+.fester .motiv .foto, .fester .motiv .strek { transform: translateY(var(--senk, 0px)); }
+@media (min-width: 901px) and (min-height: 680px) {
+  .fester .plugg { height: 290svh; }
+  .fester .scene { position: sticky; top: 0; }
+}
+.fester .plugg.spilt { height: auto; }
+.fester .plugg.spilt .scene { position: static; }
+.pluggrad b { font: 400 clamp(24px, 2.3vw, 38px)/1.08 var(--serif); color: var(--tittelfarge); text-wrap: balance; }
+.pluggrad li > span { max-width: 320px; margin-top: 10px; font-size: clamp(16px, 1.2vw, 18px); color: var(--dus); }
+
+/* BUNNEN */
+.bunn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 60px 20px 40px; font-size: 15px; color: var(--dus); text-align: center; }
+.bunn .logo { margin-bottom: 8px; font-size: 26px; }
+
+/* ==========================================================================================
+   VEIEN NED TIL PLUGGENE: lenken i linjen (over), eller en flytende knapp nede til høyre (?hjelp=flytende).
+   Knappen forsvinner når pluggdelen er i bildet, og når filterarket er åpent.
+   ========================================================================================== */
+.flytende { position: fixed; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 35; display: none; align-items: center; gap: 10px; padding: 6px 18px 6px 6px; border-radius: 999px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 16%, transparent), 0 18px 34px -16px color-mix(in srgb, var(--skygge) 80%, transparent); font-size: 15px; font-weight: 700; transition: opacity .3s, transform .3s, visibility .3s; }
+.flytende img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; background: var(--bunn); }
+html[data-hjelp="flytende"] .flytende { display: inline-flex; }
+.plugg-synlig .flytende, .arkapent .flytende { opacity: 0; transform: translateY(14px); visibility: hidden; }
+
+/* Spørsmålet om informasjonskapsler, slik Main beskrev det: en liten pille nederst i midten (?kapsel=1). Bare en attrapp. */
+.kapselpille { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 70; display: none; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border-radius: 999px; background: var(--kort); box-shadow: 0 18px 34px -16px color-mix(in srgb, var(--skygge) 80%, transparent); font-size: 14px; font-weight: 600; transform: translateX(-50%); white-space: nowrap; }
+.kapselpille b { padding: 5px 12px; border-radius: 999px; background: var(--knapp); color: var(--bunn); font-size: 13px; }
+.kapsel .kapselpille { display: inline-flex; }
+
+/* MOBILLINJEN OG ARKET finnes bare på mobil. */
+.mobillinje, .ark, .bakteppe { display: none; }
+
+/* STYRINGEN for skissen, nederst. Ikke en del av forslaget. */
+.styring { display: grid; gap: 10px; width: min(1160px, 100% - 40px); margin: 0 auto 40px; padding: 18px 22px; border-radius: 18px; background: #2A1A1F; color: #F6E7DC; font-size: 14px; line-height: 1.4; }
+.styring .rad { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.styring .rad > span { min-width: 140px; color: #C9B3A8; }
+.styring a { padding: 6px 12px 7px; border-radius: 999px; box-shadow: inset 0 0 0 1px #6B4B52; font-weight: 600; }
+.styring a[aria-current] { background: #F6E7DC; color: #2A1A1F; box-shadow: none; }
+.styring a:hover { box-shadow: inset 0 0 0 1px #F6E7DC; }
+
+/* ==========================================================================================
+   MELLOMSTORE SKJERMER
+   ========================================================================================== */
+@media (max-width: 1199px) {
+  .kortliste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vinduinn { max-width: 540px; }
+}
+
+/* ==========================================================================================
+   MOBIL: den kompakte visningen fra runde 15, retning 2. Alle droppene er lave rader, også det første.
+   Filtrene ligger i en fast linje nederst som åpner et ark.
+   ========================================================================================== */
+@media (max-width: 900px) {
+  .bredde { padding: 0 16px; }
+  .hode { gap: 12px; padding: 18px 20px 0; }
+  .logo { font-size: 25px; }
+  .hode nav { display: none; }
+  .menyknapp { display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px 9px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 15px; font-weight: 700; }
+  .menystrek, .menystrek::before { display: block; width: 14px; height: 1.5px; background: currentColor; }
+  .menystrek { position: relative; margin-top: -4px; }
+  .menystrek::before { content: ""; position: absolute; top: 5px; }
+
+  .linje { gap: 6px 12px; padding-top: 18px; padding-bottom: 10px; }
+  .linje .filtre, .linje .fjern { display: none; }
+  .linje .tittel { flex-wrap: wrap; row-gap: 0; }
+  .linje .hjelpelenke { font-size: 14.5px; }
+  .linje .hjelpelenke::after { width: 20px; }
+
+  .vindu:not(.tomt) { display: none; }
+  .kortpost.forst { display: flex; }
+  .del.bare-forst { display: block; }
+  .del { margin-top: 12px; }
+  .del + .del { margin-top: 26px; }
+  .skille { margin-bottom: 10px; }
+  .kortliste { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  /* Raden: hodene i en liten klynge til venstre, og lappen, navnet, sendingen, antall sorter og bonden til høyre. Hele raden er lenken. */
+  .dkort { --hjorne: 22px; display: grid; grid-template-columns: 84px minmax(0, 1fr); grid-template-areas: "klynge linje" "klynge sending" "klynge om" "klynge bonde"; align-content: center; column-gap: 14px; padding: 14px 46px 14px 10px; }
+  .kortlinje { grid-area: linje; gap: 6px; }
+  .dkort h3 { font-size: 24px; }
+  .lapp { padding: 3px 10px 4px; font-size: 13px; }
+  .dkort .sending { grid-area: sending; margin-top: 6px; font-size: 14px; }
+  .dkort .sending .ikon { width: 16px; height: 16px; }
+  .droppom { grid-area: om; margin-top: 2px; font-size: 13.5px; }
+  .dbonde { grid-area: bonde; gap: 6px; margin-top: 4px; font-size: 13.5px; }
+  .dbonde b { font-size: 13.5px; font-weight: 600; }
+  .dbonde .sted { display: none; }
+  .dportrett { width: 22px; height: 22px; font-size: 12px; }
+  .dportrett + .dportrett { margin-left: -6px; }
+  .klynge { grid-area: klynge; min-height: 0; }
+  .sorthoder { width: 100%; margin: 0; }
+  .sorthoder li { width: 50%; margin: -5% -4%; }
+  .sorthoder li:nth-child(n+5) { display: none; }
+  .sorthoder li:only-child { width: 100%; }
+  .mer { display: none; }
+  .droppfot { position: absolute; right: 12px; top: 50%; min-height: 0; margin: 0; transform: translateY(-50%); }
+  .droppfot .knapp { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-width: 1.5px; }
+  .droppfot .knapp::before { content: ""; width: 14px; height: 10px; background: currentColor; -webkit-mask: var(--pilmaske) no-repeat center / contain; mask: var(--pilmaske) no-repeat center / contain; }
+  .droppfot .ktekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .dkort:has(.kortlenke:focus-visible) { transform: none; }
+
+  .neste { margin-top: 12px; padding: 18px; border-radius: 22px; }
+  .tomt-resultat { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 24px 20px; }
+  .tomt-resultat img { width: 70px; }
+  .tomt-resultat ul { flex-direction: column; }
+
+  .vindu.tomt { flex-direction: column; align-items: stretch; min-height: 0; --hjorne: 24px; }
+  .vindu.tomt .tegninger { position: relative; width: 100%; height: 150px; }
+  .vindu.tomt .vinduinn { padding: 8px 20px 24px; }
+  .vindu.tomt h2 { font-size: 44px; }
+  .epost { flex-direction: column; border-radius: 22px; }
+  .epost .knapp { width: 100%; }
+  .folgliste li { width: 100%; border-radius: 18px; }
+  .folgliste .knapp { margin-left: auto; }
+
+  /* Pluggene står under hverandre og festes ikke, som i butikken. */
+  .plugg { margin-top: 56px; }
+  .scene { gap: 34px; padding: 40px 20px 60px; min-height: 0; }
+  .pluggrad { grid-template-columns: 1fr; gap: 48px; max-width: 420px; }
+  .motiv { width: min(88%, 340px); margin-bottom: 10px; }
+  .pluggrad b { font-size: 28px; }
+  .pluggrad li > span { font-size: 16px; }
+
+  /* Linjen nederst: «Filtre · 2 valgt» og antallet. Trykk eller dra opp for arket. */
+  html.js.har-filtre body { padding-bottom: calc(var(--linjeh) + env(safe-area-inset-bottom)); }
+  html.js.har-filtre .mobillinje { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: calc(var(--linjeh) + env(safe-area-inset-bottom)); padding: 8px 20px calc(8px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: var(--kort); box-shadow: 0 -1px 0 var(--linje), 0 -16px 30px -22px color-mix(in srgb, var(--skygge) 80%, transparent); touch-action: none; }
+  .mobillinje .filterknapp { display: flex; align-items: center; gap: 10px; height: 100%; padding: 0; border: 0; background: none; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .mobillinje .filterknapp::before { content: ""; width: 18px; height: 14px; background: linear-gradient(currentColor 0 0) 0 1px / 18px 1.6px no-repeat, linear-gradient(currentColor 0 0) 3px 6px / 12px 1.6px no-repeat, linear-gradient(currentColor 0 0) 6px 11px / 6px 1.6px no-repeat; }
+  .mobillinje .grep, .ark .grep { position: absolute; left: 50%; top: 6px; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: var(--linje); }
+  .mobillinje .mtall { font-size: 14.5px; color: var(--dus); }
+  html.js .bakteppe { position: fixed; inset: 0; z-index: 55; display: block; background: color-mix(in srgb, #2A1A1F 40%, transparent); opacity: 0; transition: opacity .3s; pointer-events: none; }
+  html.arkapent .bakteppe { opacity: 1; pointer-events: auto; }
+  html.js .ark { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; flex-direction: column; max-height: 86svh; border-radius: 24px 24px 0 0; background: var(--bunn); box-shadow: 0 -20px 50px -20px color-mix(in srgb, var(--skygge) 80%, transparent); transform: translateY(105%); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  html.js .ark[hidden] { display: none; }
+  html.js .ark.apen { transform: translateY(var(--dra, 0px)); }
+  html.js .ark.drar { transition: none; }
+  .arkhode { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 22px 20px 10px; touch-action: none; }
+  .arkhode h2 { font-size: 34px; }
+  .arkhode .lukk { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--linje); border-radius: 50%; background: var(--kort); font-size: 24px; line-height: 1; cursor: pointer; }
+  .arkinnhold { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px 16px; }
+  .agruppe + .agruppe { margin-top: 18px; }
+  .atittel { margin-bottom: 8px; font-size: 14px; font-weight: 700; color: var(--dus); }
+  .avalg { display: flex; flex-wrap: wrap; gap: 8px; }
+  .avalg .valg { padding: 8px 14px; font-size: 15px; }
+  .arkfot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); border-top: 1px dashed var(--linje); }
+  .arkfot .vis { flex: 1; max-width: 260px; text-align: center; }
+
+  /* Den flytende knappen står over linjen nederst, og over spørsmålet om informasjonskapsler når det vises. */
+  .flytende { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); padding-right: 14px; font-size: 14px; }
+  .flytende img { width: 32px; height: 32px; }
+  html.js.har-filtre .flytende { bottom: calc(var(--linjeh) + 12px + env(safe-area-inset-bottom)); }
+  html.js.har-filtre .kapselpille { bottom: calc(var(--linjeh) + 12px + env(safe-area-inset-bottom)); }
+  html.kapsel .flytende { bottom: calc(16px + 56px + env(safe-area-inset-bottom)); }
+  html.js.har-filtre.kapsel .flytende { bottom: calc(var(--linjeh) + 12px + 56px + env(safe-area-inset-bottom)); }
+
+  .styring { width: auto; margin: 0 12px 30px; }
+  .styring .rad > span { min-width: 100%; }
+}
+
+/* BEVEGELSE: bare med skript, og ikke ved rolig bevegelse. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+.rolig *, .rolig *::before, .rolig *::after { transition: none !important; animation: none !important; }
+.rolig { scroll-behavior: auto; }
