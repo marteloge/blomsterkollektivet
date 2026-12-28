@@ -53,7 +53,37 @@
     <a href="dropp-ny.html?topp=stor">Toppen stor</a>
     <a href="dropp-ny.html?topp=lav">Toppen lav</a>
   </div>
-  <p>Styringen nederst på siden bytter tilstand (flere, ett, ingen, sluttsalg, ingen åpne, tomt), antall (5 eller 20), hvor mange åpne som står under toppen (2, 3, 4, 7), overskriften (av eller over filtrene), bildet i kortene (halv, hel, felt, av), flaten til venstre i toppen (lys eller bildets farge), tonen på «Kommer»-radene, toppen (stor, middels, lav), hodene i toppen (av, rad, klynge), toppbildet (med eller uten), «Laget med KI» (skjult eller vist), veien til pluggene (flytende eller lenke), pekeren over kortet (rolig, flipp, tekst), 30 sorter i det første kortet, spørsmålet om informasjonskapsler, og rolig bevegelse. Alt står i adressen.</p>
+  <p>Styringen nederst på siden bytter tilstand (flere, ett, ingen, sluttsalg, ingen åpne, tomt), antall (5 eller 20), hvor mange åpne som står under toppen (2, 3, 4, 7), overskriften (av eller over filtrene), bildet i kortene (halv, hel, felt, av), flaten til venstre i toppen (lys eller bildets farge), tonen på «Kommer»-radene, toppen (stor, middels, lav), hodene i toppen (av, rad, klynge), toppbildet (med eller uten), «Laget med KI» (skjult eller vist), veien til pluggene (flytende eller lenke), knappen i kortene (lett, fylt, bred, lenke), spørsmålet om informasjonskapsler, og rolig bevegelse. Alt står i adressen.</p>
+
+  <h2>Sjuende omgang: knappen i de små kortene</h2>
+  <ul class="sitat">
+    <li>«Gå til droppet kanppern på de mindre visningene - kan den dekke hele bredden nede? Eller blir det for mye? Eller trengs den egentlig så markant?»</li>
+  </ul>
+  <div class="knapper">
+    <a href="dropp-ny.html?antall=20">Lett (standard)</a>
+    <a href="dropp-ny.html?antall=20&amp;knapp=fylt">Fylt</a>
+    <a href="dropp-ny.html?antall=20&amp;knapp=bred">Full bredde</a>
+    <a href="dropp-ny.html?antall=20&amp;knapp=lenke">Lenke med pil</a>
+  </div>
+  <ul class="funn">
+    <li><b>Anbefalt: lett</b> (<code>?knapp=lett</code>, standard). En pille med burgunder kant og tekst på en lys bunn, som fylles burgunder når pekeren er over kortet eller knappen har fokus. Hele kortet er allerede lenken. Med ni åpne kort blir det da bare én fylt knapp på skjermen, den i toppen, og den er det tydeligste på siden. Knappen ser fortsatt trykkbar ut på berøring, der det ikke finnes peker.</li>
+    <li><b>Fylt</b> (som før): ti burgunder knapper på én skjerm med 20 dropp, og de konkurrerer med toppen.</li>
+    <li><b>Full bredde:</b> det tyngste. Hvert kort får en burgunder stripe nederst, og raden av kort blir en rad av knapper.</li>
+    <li><b>Lenke med pil:</b> det roligste. Pilen flytter seg 6 px og teksten får strek under når pekeren er over kortet. Men på berøring er det bare tekst, og det er mindre tydelig at kortet går videre. Kortet blir 16 px lavere (478 mot 494 px), men hoderaden står på samme sted, så den kommer ikke nærmere første skjerm.</li>
+    <li><b>Kontrasten</b>, regnet mot de ti fargene fra <code>kortfarger.py</code> og målt i nettleseren på de ni åpne kortene i 20-settet (også kortene uten bilde):
+      <ul class="funn">
+        <li>Lett: teksten 11,7–11,8:1 på knappens lyse bunn, og kanten 8,1–9,7:1 mot kortet.</li>
+        <li>Fylt og full bredde: teksten 11,1:1 på burgunder, og knappen 8,1–9,8:1 mot kortet.</li>
+        <li>Lenke: teksten 9,5–9,8:1 på kortfargen (regnet: 9,6–9,8:1 på alle ti fargene).</li>
+        <li>Kravet er 4,5:1 for teksten og 3:1 for kanten. Alle holder god margin.</li>
+      </ul>
+    </li>
+    <li><b>Høyden på knappen:</b> pillen er 45 px høy i lett, fylt og full bredde. Trykkflaten er uansett hele kortet.</li>
+    <li><b>Tastaturfokus:</b> fokusringen ligger rundt hele kortet og ser lik ut med alle fire. Lett fylles, og lenken får strek under, når knappen har fokus (sett som bilde for lett og lenke, de andre målt).</li>
+    <li><b>Høydene:</b> 494 px med lett, fylt og full bredde (519 px der navnet går over to linjer), 478 px med lenke (503 px). Første kort står på 588 px på 1440 × 900 og 584 px på 1366 × 768 med alle fire. Hoderaden står på 1010 px på 1440 og synes ikke uten å rulle med noen av dem.</li>
+    <li><b>«Kommer»-radene</b> har den samme lette knappen fra før («Se hele droppet»), så knappene ser like ut. Kortene skiller seg likevel tydelig: de åpne er store, med bilde og farge, og radene er lave og bleke. Jeg synes ikke de blir for like. Med lenke blir de åpne kortene litt mindre aktive enn radene, som da har en pille, og det er enda en grunn til å velge lett.</li>
+    <li><b>Mobilradene</b> har en liten rund pil (30 px) til høyre, ikke en knapp med tekst. Den er fylt på åpne dropp og har kant på «Kommer». Den står som den er: på mobil står ikke toppen over, så det er ingen fylt knapp å konkurrere med, og pilen er det eneste tegnet på at raden går videre. Bryteren gjelder bare stor skjerm.</li>
+  </ul>
 
   <h2>Sjette omgang: pekeren over kortet, og hodene i én rad</h2>
   <ul class="sitat">
@@ -62,26 +92,13 @@
   </ul>
   <div class="knapper">
     <a href="dropp-ny.html?antall=20">Bare bevegelse (standard)</a>
-    <a href="dropp-ny.html?antall=20&amp;hover=flipp">Kortet snur</a>
-    <a href="dropp-ny.html?sorter=30&amp;hover=flipp">Snur, 30 sorter</a>
-    <a href="dropp-ny.html?antall=20&amp;hover=tekst">Boksen fra før</a>
   </div>
 
-  <h3>Pekeren over kortet (<code>?hover=rolig|flipp|tekst</code>)</h3>
+  <h3>Pekeren over kortet</h3>
   <ul class="funn">
-    <li><b>Standard: rolig</b>, bare bevegelse og ingen ny informasjon, i samme språk som toppen. Skyggen blir dypere, bildet zoomer rolig til 1,05, hodene løfter seg 6 px og vokser litt, ett og ett med 30 ms mellom, og knappen blir mørkere. Målt: kortet, navnet, hoderaden og knappen står på samme sted før og etter, og høyden er den samme. Det samme ved tastaturfokus. Bare med ekte peker. Med rolig bevegelse blir bare skyggen og knappen endret.</li>
-    <li><b>Flipp:</b> kortet snur etter 180 ms og viser alle sortene med hode og navn i to kolonner, og fristen nederst. Knappen står utenfor vendingen, så den står stille på samme sted mens kortet snur, og hele kortet er fortsatt lenken.
-      <ul class="funn">
-        <li><b>4 og 13 sorter</b> får plass. <b>30 sorter:</b> de 15 første, og «og 15 til på droppsiden». Baksiden ruller ikke, for et kort som ruller under pekeren er vanskelig å bruke. Baksiden har samme høyde som forsiden.</li>
-        <li><b>Berøring:</b> ingen hover, så kortet er bare en lenke som før, og baksiden er skjult (også for skjermleser). Prøvd på 1045 med berøring.</li>
-        <li><b>Tastatur:</b> fokus på knappen snur kortet med en gang. Skjermleseren leser forsiden og så listen over sortene. Navnene står bare der, så ingenting leses to ganger.</li>
-        <li><b>Rolig bevegelse:</b> baksiden toner inn i stedet for å vende.</li>
-        <li><b>Sveip over tre kort:</b> med pekeren over raden på et halvt sekund snudde ingen av dem, takket være de 180 ms. Går man sakte over raden, snur de etter tur, og da blir det urolig: tre kort som vender seg, og bildet og hodene forsvinner mens man leser.</li>
-      </ul>
-    </li>
-    <li><b>Min vurdering:</b> vendingen er pen og føles god å leke med, men den viser noe bare den som har mus får se, og den skjuler bildet og hodene akkurat når man ser på kortet. Navnene på sortene hjelper lite før man er inne på droppet, og der står de uansett. Jeg anbefaler rolig, og lar flipp stå som bryter.</li>
-    <li><b>Tekst</b> er boksen fra før, til sammenligning. Med 13 og 30 sorter står de fire første navnene og «og 9 til» (eller «og 26 til»). Boksen dekker bonden og hodene.</li>
-    <li><b>Fristen</b> («Bestill innen 14. februar») sto bare i boksen. Den står ikke på forsiden av kortet nå: lappen («48 dager igjen») sier hvor mye det haster, og datoen står på droppsiden og på baksiden i flipp. Da blir ikke kortet høyere.</li>
+    <li><b>Bare bevegelse, ingen ny informasjon</b>, i samme språk som toppen. Skyggen blir dypere, bildet zoomer rolig til 1,05, hodene løfter seg 6 px og vokser litt, ett og ett med 30 ms mellom, og knappen svarer. Målt: kortet, navnet, hoderaden og knappen står på samme sted før og etter, og høyden er den samme. Det samme ved tastaturfokus. Bare med ekte peker. Med rolig bevegelse endres bare skyggen og knappen.</li>
+    <li>Et kort som snur og viser alle sortene, og boksen med sortsnavnene fra før, ble prøvd og lagt bort. Marte valgte rolig bevegelse.</li>
+    <li><b>Fristen</b> («Bestill innen 14. februar») sto bare i boksen. Den står ikke på kortet nå: lappen («48 dager igjen») sier hvor mye det haster, og datoen står på droppsiden. Da blir ikke kortet høyere.</li>
     <li><b>«Kommer»-radene</b> har ingen boks ved peker, bare en mørk kant. Uendret.</li>
   </ul>
 
@@ -520,19 +537,24 @@
   </ul>
 
   <h2>Hva som er sett, målt og ikke sett</h2>
+  <h3>Sjuende omgang</h3>
+  <ul class="funn">
+    <li><b>Sett som bilde:</b> lett med 20 dropp, lett ved siden av «Kommer», lenke med pekeren over, og tastaturfokus med lett og lenke.</li>
+    <li><b>Bare målt:</b> kontrasten for tekst og kant i alle fire, høyden på knappen og kortene, første skjerm, og fokus med fylt og full bredde. Ingen vannrett rulling, ingen manglende bilder og tom konsoll på 1440 × 900, 1366 × 768, 1045 × 940 og 390 × 844, med 5 og 20 dropp og alle fire variantene. Bildene av fylt, full bredde, lett med pekeren over, 1366, 1045 og 390 er lagret, men ikke sett på.</li>
+    <li><b>Ikke sett:</b> ekte berøring og ekte mus, og Safari.</li>
+  </ul>
   <h3>Sjette omgang</h3>
   <ul class="funn">
-    <li><b>Sett som bilde:</b> hoderaden med 5 og 20 dropp på 1440 og med 20 på 1045, med hoder uten bilde, pekeren over (rolig), baksiden med 13 og 30 sorter, og boksen fra før med 13.</li>
+    <li><b>Sett som bilde:</b> hoderaden med 5 og 20 dropp på 1440 og med 20 på 1045, med hoder uten bilde, og pekeren over et kort.</li>
     <li><b>Bare målt:</b>
       <ul class="funn">
-        <li>Hvor mange hoder som vises, og at «+N» stemmer og raden ikke brytes, på 1440, 1366, 1190, 1180, 1100, 1050, 1045 og 960 med 5, 20 og 30 sorter.</li>
-        <li>Høydene og første skjerm. At rolig ikke flytter noe. At baksiden får plass.</li>
-        <li>At fokus snur kortet, at berøring ikke gjør det, at rolig bevegelse toner, og sveipet over tre kort.</li>
+        <li>Hvor mange hoder som vises, og at «+N» stemmer og raden ikke brytes, på 1440, 1366, 1190, 1180, 1100, 1050, 1045 og 960 med 5 og 20 dropp, og med 30 sorter i et prøvekort som er tatt ut igjen.</li>
+        <li>Høydene og første skjerm. At pekeren over ikke flytter noe.</li>
         <li>Ingen vannrett rulling, ingen manglende bilder og tom konsoll på 1440 × 900, 1366 × 768, 1045 × 940 og 390 × 844, med 5 og 20 dropp og alle de nye bryterne. Uten skript står hoderaden.</li>
         <li>De andre bildene er tatt på nytt, men ikke sett på etterpå.</li>
       </ul>
     </li>
-    <li><b>Ikke sett:</b> vendingen med ekte mus og øye (hvor urolig den føles), skjermleser, og Safari, som har hatt egne feil med vending og <code>backface-visibility</code>.</li>
+    <li><b>Ikke sett:</b> bevegelsen med ekte mus, skjermleser, og Safari.</li>
   </ul>
   <h3>Femte omgang</h3>
   <ul class="funn">
@@ -614,6 +636,19 @@
   </ul>
 
   <h2>Skjermbilder</h2>
+  <h3>Sjuende omgang</h3>
+  <div class="bilder">
+    <a href="dropp-ny-knapp-lett-20-1440.png"><img src="dropp-ny-knapp-lett-20-1440.png" alt="">Lett (standard)</a>
+    <a href="dropp-ny-knapp-fylt-20-1440.png"><img src="dropp-ny-knapp-fylt-20-1440.png" alt="">Fylt</a>
+    <a href="dropp-ny-knapp-bred-20-1440.png"><img src="dropp-ny-knapp-bred-20-1440.png" alt="">Full bredde</a>
+    <a href="dropp-ny-knapp-lenke-20-1440.png"><img src="dropp-ny-knapp-lenke-20-1440.png" alt="">Lenke med pil</a>
+    <a href="dropp-ny-knapp-lett-pekeren-1440.png"><img src="dropp-ny-knapp-lett-pekeren-1440.png" alt="">Lett, pekeren over</a>
+    <a href="dropp-ny-knapp-lenke-pekeren-1440.png"><img src="dropp-ny-knapp-lenke-pekeren-1440.png" alt="">Lenke, pekeren over</a>
+    <a href="dropp-ny-knapp-lett-kommer-1440.png"><img src="dropp-ny-knapp-lett-kommer-1440.png" alt="">Lett ved siden av «Kommer»</a>
+    <a href="dropp-ny-knapp-lett-1366.png"><img src="dropp-ny-knapp-lett-1366.png" alt="">Lett, 1366</a>
+    <a href="dropp-ny-knapp-lett-1045.png"><img src="dropp-ny-knapp-lett-1045.png" alt="">Lett, 1045</a>
+    <a href="dropp-ny-knapp-lett-390.png"><img src="dropp-ny-knapp-lett-390.png" alt="">Mobil, 390</a>
+  </div>
   <h3>Sjette omgang</h3>
   <div class="bilder">
     <a href="dropp-ny-hoderad-1440.png"><img src="dropp-ny-hoderad-1440.png" alt="">Hodene i én rad, 1440</a>
@@ -622,11 +657,6 @@
     <a href="dropp-ny-hoderad-1045.png"><img src="dropp-ny-hoderad-1045.png" alt="">Hodene, 1045</a>
     <a href="dropp-ny-hoderad-uten-bilde-1440.png"><img src="dropp-ny-hoderad-uten-bilde-1440.png" alt="">Uten bilde av hodet</a>
     <a href="dropp-ny-hover-rolig-1440.png"><img src="dropp-ny-hover-rolig-1440.png" alt="">Pekeren over: rolig</a>
-    <a href="dropp-ny-hover-flipp-1440.png"><img src="dropp-ny-hover-flipp-1440.png" alt="">Snudd, 4 sorter</a>
-    <a href="dropp-ny-hover-flipp-13-1440.png"><img src="dropp-ny-hover-flipp-13-1440.png" alt="">Snudd, 13 sorter</a>
-    <a href="dropp-ny-hover-flipp-30-1440.png"><img src="dropp-ny-hover-flipp-30-1440.png" alt="">Snudd, 30 sorter</a>
-    <a href="dropp-ny-hover-tekst-13-1440.png"><img src="dropp-ny-hover-tekst-13-1440.png" alt="">Boksen fra før, 13</a>
-    <a href="dropp-ny-hover-tekst-30-1440.png"><img src="dropp-ny-hover-tekst-30-1440.png" alt="">Boksen fra før, 30</a>
   </div>
   <h3>Femte omgang</h3>
   <div class="bilder">
@@ -706,7 +736,6 @@
     <a href="dropp-ny-topp-middels-1440.png"><img src="dropp-ny-topp-middels-1440.png" alt="">Toppen middels</a>
     <a href="dropp-ny-topp-lav-1440.png"><img src="dropp-ny-topp-lav-1440.png" alt="">Toppen lav</a>
     <a href="dropp-ny-flere-1366.png"><img src="dropp-ny-flere-1366.png" alt="">Middels, 1366 × 768</a>
-    <a href="dropp-ny-hover-1440.png"><img src="dropp-ny-hover-1440.png" alt="">Hover</a>
     <a href="dropp-ny-fokus-1440.png"><img src="dropp-ny-fokus-1440.png" alt="">Tastaturfokus</a>
     <a href="dropp-ny-filtre-1440.png"><img src="dropp-ny-filtre-1440.png" alt="">Filtre, 1440</a>
     <a href="dropp-ny-20-1045.png"><img src="dropp-ny-20-1045.png" alt="">20 dropp, 1045</a>

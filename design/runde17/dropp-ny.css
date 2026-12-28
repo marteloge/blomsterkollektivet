@@ -240,7 +240,7 @@ html[data-topp="lav"] .vindu .sorthoder { --per: 4 !important; width: min(24%, 2
 html[data-topp="lav"] .vindu .sorthoder li:nth-child(n+5) { display: none; }
 
 /* ==========================================================================================
-   KORTENE under vinduet: tre i bredden, med omtalen fast på kortet og sortene og fristen i «mer» på hover og fokus.
+   KORTENE under vinduet: tre i bredden, med omtalen fast på kortet og hodene i én rad.
    ========================================================================================== */
 .del { margin-top: 26px; }
 /* Overskriftene over hver del: serifen og burgunderen som butikken bruker på delingene, men mindre enn kapittelhodene. */
@@ -286,8 +286,6 @@ html[data-topp="lav"] .vindu .sorthoder li:nth-child(n+5) { display: none; }
   /* Hodene er frilagte og sto på hvitt. På fargen får de en svak skygge, så de ikke flyter ut når hodene har samme farge som
      flaten (rosa på rosa). */
   html:is([data-kortbilde="halv"], [data-kortbilde="hel"]) .kortliste:not(.radliste) .hoderekke img { filter: drop-shadow(0 4px 6px rgb(42 26 31 / .22)); }
-  /* «Mer» på hover står på fargen, ikke på den lyse bunnen. */
-  html:is([data-kortbilde="halv"], [data-kortbilde="hel"]) .kortliste:not(.radliste) .mer { background: color-mix(in srgb, var(--kf) 55%, #fff); }
 }
 /* «Kommer»-radene med en svak tone av droppets farge (?radfarge=pa). */
 html[data-radfarge="pa"] .radliste .dkort:not(.stengt) { background: color-mix(in srgb, oklch(from var(--tone) 0.93 min(c, 0.045) h) 85%, transparent); }
@@ -318,8 +316,7 @@ html[data-radfarge="pa"] .radliste .dkort:not(.stengt) { background: color-mix(i
 /* HODENE I ÉN RAD (åpne kort på stor skjerm): fra venstre tekstkant, litt over hverandre som stripen i toppen, og «+N» sist.
    Hvor mange som står, velges etter bredden på kortet med en container query (TRINN i dropp-ny-mal.js): 6 hoder og «+N»
    (eller 7) fra 318 px, 5 og «+N» (eller 6) fra 274 px, ellers 4 og «+N» (eller 5) med litt mindre hoder. Raden brytes aldri. */
-.vender, .forside { display: contents; }
-.bakside, .hoderekke { display: none; }
+.hoderekke { display: none; }
 @media (min-width: 901px) {
   .kortliste:not(.radliste) .klynge { container: rekke / inline-size; flex: 1; align-items: flex-start; min-height: 0; }
   .kortliste:not(.radliste) :is(.sorthoder, .ingenbilde) { display: none; }
@@ -343,66 +340,39 @@ html[data-radfarge="pa"] .radliste .dkort:not(.stengt) { background: color-mix(i
   }
 }
 
-/* «Mer» (?hover=tekst, fra før, bare til sammenligning): sortene og fristen i en boks over hodene. */
-.mer { position: absolute; inset: auto 0 0; display: none; flex-direction: column; justify-content: center; gap: 8px; padding: 14px 16px; border-radius: 18px; background: var(--bunn); font-size: 14px; line-height: 1.45; opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .3s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
-html[data-hover="tekst"] .mer { display: flex; }
-.mer .sortene, .mer .frist { color: var(--dus); }
-.mer .sortene b { color: var(--blekk); }
-.mer .frist { font-weight: 700; color: var(--tittelfarge); }
-
-/* PEKEREN OVER KORTET (?hover=rolig|flipp|tekst). Bare der det finnes en ekte peker, og på stor skjerm. Det samme ved
-   tastaturfokus på knappen. På berøring er kortet bare en lenke, og ingenting bytter plass når man trykker.
-   rolig (standard): bare bevegelse, ingen ny informasjon, i samme språk som toppen. Skyggen blir dypere, bildet zoomer
-   rolig, hodene løfter seg ett og ett, og knappen blir mørkere. Ingenting flytter seg i oppsettet. Med rolig bevegelse:
-   bare skyggen og knappen. */
+/* PEKEREN OVER KORTET: bare bevegelse, ingen ny informasjon, i samme språk som toppen. Bare der det finnes en ekte peker,
+   og på stor skjerm. Det samme ved tastaturfokus på knappen. Skyggen blir dypere, bildet zoomer rolig, hodene løfter seg
+   ett og ett, og knappen svarer (se ?knapp= nedenfor). Ingenting flytter seg i oppsettet. Med rolig bevegelse: bare
+   skyggen og knappen. På berøring er kortet bare en lenke, og ingenting bytter plass når man trykker. */
 @media (hover: hover) and (pointer: fine) and (min-width: 901px) {
-  html[data-hover="rolig"] .kortliste:not(.radliste) .dkort:hover { box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 14%, transparent), 0 38px 60px -26px color-mix(in srgb, var(--skygge) 66%, transparent); }
-  html[data-hover="rolig"]:not(.rolig) .kortliste:not(.radliste) .dkort:hover .hoderekke li { translate: 0 -6px; scale: 1.08; }
+  .kortliste:not(.radliste) .dkort:hover { box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 14%, transparent), 0 38px 60px -26px color-mix(in srgb, var(--skygge) 66%, transparent); }
+  html:not(.rolig) .kortliste:not(.radliste) .dkort:hover .hoderekke li { translate: 0 -6px; scale: 1.08; }
   .kortliste:not(.radliste) .dkort:hover .knapp.kortlenke:not(.lett) { background: color-mix(in srgb, var(--knapp) 82%, #000); }
-  html[data-hover="tekst"] .dkort:hover { transform: translateY(-6px); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 14%, transparent), 0 34px 54px -24px color-mix(in srgb, var(--skygge) 60%, transparent); }
-  html[data-hover="tekst"] .dkort:hover .mer { opacity: 1; transform: none; }
-  html[data-hover="tekst"] .dkort:hover :is(.sorthoder, .hoderekke) { opacity: 0; }
   .dkort:hover .knapp.lett { background: var(--knapp); color: var(--bunn); }
 }
 @media (min-width: 901px) {
-  html[data-hover="rolig"] .kortliste:not(.radliste) .dkort:has(.kortlenke:focus-visible) { box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 14%, transparent), 0 38px 60px -26px color-mix(in srgb, var(--skygge) 66%, transparent); }
-  html[data-hover="rolig"]:not(.rolig) .kortliste:not(.radliste) .dkort:has(.kortlenke:focus-visible) .hoderekke li { translate: 0 -6px; scale: 1.08; }
+  .kortliste:not(.radliste) .dkort:has(.kortlenke:focus-visible) { box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 14%, transparent), 0 38px 60px -26px color-mix(in srgb, var(--skygge) 66%, transparent); }
+  html:not(.rolig) .kortliste:not(.radliste) .dkort:has(.kortlenke:focus-visible) .hoderekke li { translate: 0 -6px; scale: 1.08; }
   .kortliste:not(.radliste) .dkort:has(.kortlenke:focus-visible) .knapp.kortlenke:not(.lett) { background: color-mix(in srgb, var(--knapp) 82%, #000); }
-  html[data-hover="tekst"] .dkort:has(.kortlenke:focus-visible) { transform: translateY(-6px); }
-  html[data-hover="tekst"] .dkort:has(.kortlenke:focus-visible) .mer { opacity: 1; transform: none; }
-  html[data-hover="tekst"] .dkort:has(.kortlenke:focus-visible) :is(.sorthoder, .hoderekke) { opacity: 0; }
 }
-
-/* flipp: kortet snur etter 180 ms og viser alle sortene på baksiden. Knappen står utenfor vendingen, på samme sted på begge
-   sider, og lenken dekker fortsatt hele kortet. Vendingen ligger under knappen (z-index -1 i kortet). Fokus på knappen snur
-   kortet med en gang. Med rolig bevegelse toner baksiden inn i stedet. Bare med ekte peker: ellers står kortet som før, og
-   baksiden er skjult også for skjermleser. */
-@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
-  html[data-hover="flipp"] .kortliste:not(.radliste) .dkort { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); padding: 0; background: none; box-shadow: none; perspective: 1600px; }
-  html[data-hover="flipp"] .kortliste:not(.radliste) .vender { grid-area: 1 / 1; position: relative; z-index: -1; display: grid; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
-  html[data-hover="flipp"] .kortliste:not(.radliste) :is(.forside, .bakside) { grid-area: 1 / 1; position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: var(--hjorne); background: var(--flate, var(--kort)); box-shadow: var(--skygge-kort); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: opacity .3s; }
-  html[data-hover="flipp"] .kortliste:not(.radliste) .forside { padding: var(--pt) var(--pp) calc(var(--pp) + 46px); }
-  html[data-hover="flipp"] .kortliste:not(.radliste) .bakside { padding: var(--pp) var(--pp) calc(var(--pp) + 58px); transform: rotateY(180deg); }
-  html[data-hover="flipp"] .kortliste:not(.radliste) .droppfot { grid-area: 1 / 1; align-self: end; justify-self: start; margin: 0 0 var(--pp) var(--pp); }
-  html[data-hover="flipp"] .kortliste:not(.radliste) .dkort:hover .vender { transform: rotateY(180deg); transition-delay: .18s; }
-  html[data-hover="flipp"] .kortliste:not(.radliste) .dkort:has(.kortlenke:focus-visible) .vender { transform: rotateY(180deg); }
-  html.rolig[data-hover="flipp"] .kortliste:not(.radliste) .vender { transform: none !important; }
-  html.rolig[data-hover="flipp"] .kortliste:not(.radliste) .bakside { transform: none; opacity: 0; }
-  html.rolig[data-hover="flipp"] .kortliste:not(.radliste) .vender > * { transition: opacity .3s ease !important; }
-  html.rolig[data-hover="flipp"] .kortliste:not(.radliste) .dkort:is(:hover, :has(.kortlenke:focus-visible)) .bakside { opacity: 1; transition-delay: .18s !important; }
-  html.rolig[data-hover="flipp"] .kortliste:not(.radliste) .dkort:is(:hover, :has(.kortlenke:focus-visible)) .forside { opacity: 0; transition-delay: .18s !important; }
-  .baktittel { font: 400 26px/1.1 var(--serif); color: var(--tittelfarge); }
-  .baktittel small { margin-left: 6px; font: 600 15px/1 var(--sans); color: var(--dus); }
-  .sortliste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; margin-top: 14px; }
-  .sortliste li { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.2; }
-  .sortliste img { flex: none; width: 30px; height: 30px; object-fit: contain; }
-  .sortliste img.ub { padding: 5px; border-radius: 50%; background: color-mix(in srgb, var(--kort) 75%, transparent); }
-  .sortliste span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .flere-sorter { margin-top: 10px; font-size: 14px; color: var(--dus); }
-  .bakfrist { margin-top: auto; padding-top: 12px; font-size: 14px; font-weight: 700; color: var(--tittelfarge); }
 }
 .droppfot { display: flex; align-items: center; min-height: 46px; margin-top: auto; }
 .droppfot .knapp { padding: 11px 18px 12px; font-size: 15px; }
+.kpil { display: none; }
+/* KNAPPEN I DE ÅPNE KORTENE (?knapp=lett|fylt|bred|lenke). Hele kortet er lenken uansett. Toppen beholder sin fylte knapp.
+   lett (standard): pille med kant og burgunder tekst på en lys bunn, som fylles når pekeren er over kortet eller knappen har
+   fokus. Toppen har da den eneste fylte knappen på skjermen.
+   fylt: som før. bred: den fylte i full bredde. lenke: bare teksten med pil, som flytter seg når pekeren er over kortet. */
+@media (min-width: 901px) {
+  html[data-knapp="lett"] .kortliste:not(.radliste) .droppfot .knapp { background: color-mix(in srgb, var(--kort) 72%, transparent); color: var(--knapp); }
+  html[data-knapp="lett"] .kortliste:not(.radliste) .dkort:is(:hover, :has(.kortlenke:focus-visible)) .droppfot .knapp { background: var(--knapp); color: var(--bunn); }
+  html[data-knapp="bred"] .kortliste:not(.radliste) .droppfot .knapp { display: block; width: 100%; text-align: center; }
+  html[data-knapp="lenke"] .kortliste:not(.radliste) .droppfot { min-height: 26px; }
+  html[data-knapp="lenke"] .kortliste:not(.radliste) .droppfot .knapp { display: inline-flex; align-items: center; gap: 10px; padding: 2px 0; border: 0; border-radius: 0; background: none; color: var(--knapp); font-weight: 700; }
+  html[data-knapp="lenke"] .kortliste:not(.radliste) .kpil { display: block; width: 26px; height: 12px; background: currentColor; -webkit-mask: var(--pilmaske) no-repeat center / contain; mask: var(--pilmaske) no-repeat center / contain; transition: translate .3s cubic-bezier(.2, .8, .2, 1.3); }
+  html[data-knapp="lenke"] .kortliste:not(.radliste) .dkort:is(:hover, :has(.kortlenke:focus-visible)) .droppfot .knapp { background: none; color: var(--knapp); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  html[data-knapp="lenke"]:not(.rolig) .kortliste:not(.radliste) .dkort:is(:hover, :has(.kortlenke:focus-visible)) .kpil { translate: 6px 0; }
+}
 .dkort .kortlenke::after { content: ""; position: absolute; inset: 0; border-radius: var(--hjorne); }
 /* Hele kortet er lenken, så pekeren står alltid på knappen. Den fylte knappen blir stående fylt, som i droppkort.css. */
 .dkort .knapp.kortlenke:not(.lett):hover { background: var(--knapp); color: var(--bunn); }
@@ -415,14 +385,14 @@ html[data-hover="tekst"] .mer { display: flex; }
 .kortpost.forst, .del.bare-forst { display: none; }
 
 /* «KOMMER» OG «NETTOPP STENGT»: lave rader, to i bredden, på en lysere flate uten skygge. Hodene til venstre, navnet,
-   «Åpner om 45 dager» og leveringen i midten, og knappen til høyre. Ingen omtale, ingen «mer», og hodene står stille. */
+   «Åpner om 45 dager» og leveringen i midten, og knappen til høyre. Ingen omtale, og hodene står stille. */
 .radliste { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
 .radliste .dkort { --hjorne: 22px; display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; grid-template-areas: "klynge linje fot" "klynge sending fot" "klynge bonde fot"; align-content: center; align-items: center; column-gap: 18px; padding: 12px 18px 12px 12px; background: color-mix(in srgb, var(--kort) 45%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--blekk) 11%, transparent); }
 .radliste .kortlinje { grid-area: linje; gap: 5px; }
 .radliste .dkort h3 { font-size: 23px; }
 .radliste .lapp { display: inline-flex; align-items: center; gap: 7px; padding: 3px 11px 4px 9px; background: var(--kort); font-size: 13px; }
 .radliste .lapp:not(.stengt)::before { content: ""; flex: none; width: 9px; height: 9px; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
-.radliste .kortingress, .radliste .droppom, .radliste .mer, .radliste .kortbilde { display: none !important; }
+.radliste .kortingress, .radliste .droppom, .radliste .kortbilde { display: none !important; }
 .radliste .dkort .sending { grid-area: sending; margin-top: 6px; font-size: 14px; }
 .radliste .dbonde { grid-area: bonde; gap: 6px; margin-top: 5px; font-size: 13.5px; }
 .radliste .dbonde b { display: inline; font-size: 13.5px; font-weight: 600; }
@@ -650,7 +620,6 @@ html[data-hjelp="flytende"] .flytende { display: inline-flex; }
   .sorthoder li { width: 50%; margin: -5% -4%; }
   .sorthoder li:nth-child(n+5) { display: none; }
   .sorthoder li:only-child { width: 100%; }
-  .mer { display: none; }
   .droppfot, .radliste .droppfot { grid-area: fot; align-self: center; min-height: 0; margin: 0; }
   .radliste .droppfot .knapp { padding: 0; }
   .droppfot .knapp { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-width: 1.5px; }
