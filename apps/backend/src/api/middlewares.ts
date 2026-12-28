@@ -41,6 +41,9 @@ import { onskeSkjema } from "../workflows/bondeside/onsker"
 // Påmelding (bolk 4)
 import { pameldingSkjema } from "../workflows/pamelding/skjema"
 import { endringSkjema, etterAvmeldingSkjema, folgSkjema, proveSkjema } from "../workflows/folging/skjema"
+// Innlogging med lenke på e-post, og kobling til kontoen som finnes (src/workflows/konto/innlogging.ts)
+import { lenkeSkjema } from "../workflows/konto/innlogging"
+import { avvisBevisFraForPassordbytte, barePassordleverandoren } from "../lib/innloggingsvakt"
 
 // Kartet over bøndene
 import { punktSkjema } from "../workflows/kart/skjema"
@@ -304,6 +307,20 @@ export default defineMiddlewares({
       matcher: "/store/konto/varsler/bekreftelse",
       middlewares: [authenticate("customer", ["session", "bearer"])],
     },
+    // Innlogging med lenke på e-post: «send meg en lenke» krever ingen innlogging. Koblingen krever beviset fra
+    // innloggingen med Google eller lenke, også før identiteten hører til en kunde (allowUnregistered).
+    { method: ["POST"], matcher: "/store/konto/lenke", middlewares: [validateAndTransformBody(lenkeSkjema)] },
+    {
+      method: ["POST"],
+      matcher: "/store/konto/koble",
+      middlewares: [authenticate("customer", ["bearer"], { allowUnregistered: true })],
+    },
+    // Bevis laget før passordet ble byttet, gjelder ikke (src/lib/innloggingsvakt.ts). Bare emailpass har passord, så
+    // nytt passord og registrering er stengt for de andre leverandørene.
+    { matcher: "/store/*", middlewares: [avvisBevisFraForPassordbytte] },
+    { method: ["POST"], matcher: "/auth/:actor_type/:auth_provider/reset-password", middlewares: [barePassordleverandoren] },
+    { method: ["POST"], matcher: "/auth/:actor_type/:auth_provider/update", middlewares: [barePassordleverandoren] },
+    { method: ["POST"], matcher: "/auth/:actor_type/:auth_provider/register", middlewares: [barePassordleverandoren] },
     // Resend melder om e-post som ikke kom fram. Signaturen gjelder den rå bodyen, så den tas vare på.
     { method: ["POST"], matcher: "/hooks/resend", bodyParser: { preserveRawBody: true } },
     { method: ["POST"], matcher: "/admin/utsendinger/prove", middlewares: [validateAndTransformBody(proveSkjema)] },

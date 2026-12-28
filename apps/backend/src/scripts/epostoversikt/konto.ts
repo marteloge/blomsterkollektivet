@@ -9,6 +9,7 @@ import {
   sendNyeMeldinger,
 } from "../../lib/epost/samtale"
 import { lesBondetema } from "../../lib/epost/tema"
+import { sendInnloggingslenke } from "../../lib/epost/innlogging"
 import { stedMedNavn } from "../../lib/foresporsel"
 import { lesBondeTilSamtale } from "../../lib/samtale"
 import { tekst } from "../../lib/tekster"
@@ -131,6 +132,19 @@ export const scener: Scene[] = [
         container,
         pluginOptions: {},
       } as Parameters<typeof glemtPassord>[0])
+    },
+  },
+  {
+    id: "konto-innloggingslenke",
+    navn: "Logg inn med lenke",
+    gruppe: "kunden",
+    nar: "Når noen har bedt om en lenke for å logge inn uten passord på innloggingssiden.",
+    fil: "lib/epost/innlogging.ts",
+    kjor: async (container, h) => {
+      // Samme kall som send-innloggingslenke i src/workflows/konto/innlogging.ts, med en nøkkel som aldri er lagret,
+      // så lenken i oversikten ikke logger noen inn.
+      const [kunde] = await h.sql<{ email: string }>("select email from customer where has_account and deleted_at is null order by created_at limit 1")
+      await sendInnloggingslenke(container, { til: kunde.email, sprak: "nb", nokkel: "provenokkel" })
     },
   },
   {

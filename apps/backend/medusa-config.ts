@@ -11,7 +11,8 @@ const redis = (!utvikling && process.env.REDIS_URL) || null
 // Adressen til butikken. Lenkene i e-postene peker dit, og Google sender kunden tilbake dit etter innlogging.
 const butikk = process.env.STOREFRONT_URL || "http://localhost:8000"
 
-// Innlogging med Google slås på når nøklene finnes (se README.md i roten). Uten dem er det bare e-post og passord.
+// Innlogging med Google slås på når nøklene finnes (se README.md i roten). E-post med passord og lenke på e-post
+// (src/modules/innlogging-lenke) er alltid med.
 const google =
   process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
     ? {
@@ -50,10 +51,11 @@ module.exports = defineConfig({
       authCors: process.env.AUTH_CORS!,
       jwtSecret: process.env.JWT_SECRET,
       cookieSecret: process.env.COOKIE_SECRET,
-      // Administratorer logger bare inn med passord. Hvem som helst har en Google-konto, så Google gjelder bare kunder.
+      // Administratorer logger bare inn med passord. Hvem som helst har en Google-konto og en e-postadresse, så Google
+      // og lenken på e-post gjelder bare kunder.
       authMethodsPerActor: {
         user: ["emailpass"],
-        customer: google ? ["emailpass", "google"] : ["emailpass"],
+        customer: ["emailpass", "lenke", ...(google ? ["google"] : [])],
       },
     },
   },
@@ -119,19 +121,18 @@ module.exports = defineConfig({
         ],
       },
     },
-    ...(google
-      ? [
-          {
-            resolve: "@medusajs/medusa/auth",
-            dependencies: [ContainerRegistrationKeys.LOGGER, Modules.CACHING, Modules.LOCKING],
-            options: {
-              providers: [
-                { resolve: "@medusajs/medusa/auth-emailpass", id: "emailpass" },
-                { resolve: "@medusajs/medusa/auth-google", id: "google", options: google },
-              ],
-            },
-          },
-        ]
-      : []),
+    // Innlogging. Lenken på e-post og Google lagrer nøklene sine i mellomlageret (Modules.CACHING), og getState
+    // sletter dem når de leses. Google er med når nøklene finnes.
+    {
+      resolve: "@medusajs/medusa/auth",
+      dependencies: [ContainerRegistrationKeys.LOGGER, Modules.CACHING, Modules.LOCKING],
+      options: {
+        providers: [
+          { resolve: "@medusajs/medusa/auth-emailpass", id: "emailpass" },
+          { resolve: "./src/modules/innlogging-lenke", id: "lenke" },
+          ...(google ? [{ resolve: "@medusajs/medusa/auth-google", id: "google", options: google }] : []),
+        ],
+      },
+    },
   ],
 })

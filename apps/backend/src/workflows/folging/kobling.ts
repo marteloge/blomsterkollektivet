@@ -14,9 +14,10 @@ import {
 } from "./felles"
 
 // KOBLE VARSLENE TIL KONTOEN. Medusa sjekker ikke adressen når en konto lages, så en konto får ikke se eller endre
-// varslene til adressen sin før den har bevist at adressen er hennes: med Google, eller med lenken i e-posten
-// «Koble varslene til kontoen din». Lenken krever et trykk på en knapp i butikken (POST), så et e-postprogram som
-// henter lenken på forhånd, ikke kobler noe. Den virker i to døgn, og en ny lenke gjør de gamle ugyldige.
+// varslene til adressen sin før den har bevist at adressen er hennes: ved innlogging med Google eller lenke på e-post,
+// eller med lenken i e-posten «Koble varslene til kontoen din». Lenken krever et trykk på en knapp i butikken (POST),
+// så et e-postprogram som henter lenken på forhånd, ikke kobler noe. Den virker i to døgn, og en ny lenke gjør de
+// gamle ugyldige.
 
 type SendInn = { kunde_id: string; sprak: Sprak; tving: boolean }
 type Koblingsangre =

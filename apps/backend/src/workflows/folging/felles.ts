@@ -1,6 +1,7 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MedusaError, Modules } from "@medusajs/framework/utils"
 import { idFraLenke, lenkenStemmer, nyHemmelighet, nyNokkel } from "../../lib/folging"
+import { bevistAdresse } from "../../lib/innlogging"
 import { feil, tekst, type Sprak } from "../../lib/tekster"
 import { FOLGING_MODULE } from "../../modules/folging"
 import { BONDEVALG, type Maltype } from "../../modules/folging/models/felles"
@@ -138,9 +139,10 @@ export async function fjernKundelenke(container: MedusaContainer, abonnent_id: s
   })
 }
 
-// Har kontoen bevist adressen sin med Google? Google har bekreftet adressen (auth-google avviser en adresse som ikke
-// er bekreftet), og den står i user_metadata på identiteten. Medusa sjekker ikke adressen ved vanlig registrering.
-async function bevistMedGoogle(
+// Har kontoen bevist adressen sin ved innloggingen? Med Google (auth-google avviser en adresse Google ikke har
+// bekreftet, og adressen står i user_metadata) eller med lenke på e-post (adressen er entity_id). Se bevistAdresse i
+// src/lib/innlogging.ts. Medusa sjekker ikke adressen ved vanlig registrering med passord.
+async function innloggingBeviserAdressen(
   container: MedusaContainer,
   kunde: { id: string; email: string },
   auth_identity_id: string | undefined
@@ -155,25 +157,21 @@ async function bevistMedGoogle(
   if (!identitet || identitet.app_metadata?.customer_id !== kunde.id) {
     return false
   }
-  return (identitet.provider_identities ?? []).some(
-    (p) =>
-      p.provider === "google" &&
-      typeof p.user_metadata?.email === "string" &&
-      p.user_metadata.email.toLowerCase() === kunde.email.toLowerCase()
-  )
+  return (identitet.provider_identities ?? []).some((p) => bevistAdresse(p) === kunde.email.toLowerCase())
 }
 
 // Abonnenten til en innlogget kunde. En konto kobles bare til abonnenten med samme adresse når adressen er bevist:
-// med Google, eller med lenken i e-posten «Koble varslene til kontoen din» (src/workflows/folging/kobling.ts, som
-// lager lenken mellom dem). Ellers kunne hvem som helst lage en konto med en annen sin adresse og se og endre varslene
-// hennes. bevist er false når kontoen ikke har bevist adressen. Da er abonnent alltid null.
+// ved innlogging med Google eller lenke på e-post, eller med lenken i e-posten «Koble varslene til kontoen din»
+// (src/workflows/folging/kobling.ts, som lager lenken mellom dem). Ellers kunne hvem som helst lage en konto med en
+// annen sin adresse og se og endre varslene hennes. bevist er false når kontoen ikke har bevist adressen. Da er
+// abonnent alltid null.
 export async function abonnentForKunde(container: MedusaContainer, kunde_id: string, auth_identity_id?: string) {
   const tjeneste = folgingene(container)
   const kunde = await lesKunde(container, kunde_id)
   if (kunde.abonnent?.id) {
     return { kunde, abonnent: await tjeneste.retrieveAbonnent(kunde.abonnent.id), koblet: false, bevist: true }
   }
-  if (!(await bevistMedGoogle(container, kunde, auth_identity_id))) {
+  if (!(await innloggingBeviserAdressen(container, kunde, auth_identity_id))) {
     return { kunde, abonnent: null, koblet: false, bevist: false }
   }
   const abonnent = await finnAbonnent(tjeneste, kunde.email)

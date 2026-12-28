@@ -182,9 +182,11 @@ Satt opp 2026-12-28. Kunden kan lage konto og logge inn med «Fortsett med Googl
   E-postadressen for brukerstøtte som Google viser, er Martes Gmail. Den kan bare byttes til en adresse kontoen eier.
 - **Nøklene** ligger i `/opt/bk/.env` som `GOOGLE_CLIENT_ID` og `GOOGLE_CLIENT_SECRET`. Uten dem er knappen borte, og
   alt annet virker som før. Ny nøkkel lages under klienten hos Google («Add secret»). Slå av og slett den gamle etterpå.
-- **Har adressen en konto med passord fra før,** får kunden beskjed om å logge inn med passordet. Kontoene slås ikke
-  sammen av seg selv: da kunne den som først registrerte adressen med passord, kommet inn på kontoen til den som eier
-  adressen hos Google.
+- **Har adressen en konto fra før,** kobles Google til den kontoen. Første gang gjøres passordet på kontoen ubrukelig,
+  så den som først registrerte adressen med passord, ikke kommer inn på kontoen til den som eier adressen hos Google.
+  Bevis som ble laget med det gamle passordet, avvises etterpå: Medusa sjekker økter og `/auth/token/refresh` selv, og
+  `apps/backend/src/lib/innloggingsvakt.ts` sjekker bearer-bevis mot `/store`, som Medusa ikke gjør. «Glemt passord»
+  virker etterpå. Det samme gjelder innlogging med lenke på e-post (`README.md` i roten).
 - **Slå av:** ta de to linjene ut av `.env` og kjør `docker compose up -d medusa`.
 
 ## Search Console

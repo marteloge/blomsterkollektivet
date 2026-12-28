@@ -153,6 +153,12 @@ export const nb = {
   "epost.passord.bedtOm": "Du har bedt om å sette nytt passord.",
   "epost.passord.lenke": "Velg nytt passord",
   "epost.passord.virker": "Lenken virker i 15 minutter. Har du ikke bedt om dette, kan du se bort fra e-posten.",
+  // Innlogging med lenke på e-post (src/lib/epost/innlogging.ts)
+  "epost.innlogging.emne": "Logg inn hos Blomsterkollektivet",
+  "epost.innlogging.tekst": "Du ba om en lenke for å logge inn uten passord.",
+  "epost.innlogging.lenke": "Logg inn",
+  "epost.innlogging.virker": "Lenken virker i 15 minutter og bare én gang.",
+  "epost.innlogging.ikkeDeg": "Ba du ikke om den, kan du se bort fra e-posten.",
   "epost.bonde.godkjent.emne": "Du er godkjent som bonde",
   "epost.bonde.godkjent.tekst": "{merke} er godkjent som bonde i Blomsterkollektivet. Nå kan du søke om dropp.",
   "epost.bonde.godkjent.lenke": "Gå til admin",

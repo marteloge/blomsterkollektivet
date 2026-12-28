@@ -76,6 +76,7 @@ Art: **Kjøp** = beskjed om et kjøp eller en påmelding, kommer alltid. **Tjene
 | 21 | Bonden kan ikke | `workflows/foresporsel/status.ts` | K | {merke} kan ikke ta oppdraget | Tjeneste | Ingen | `foresporsel.ts` `avslag` |
 | 22 | Nytt passord | `auth.password_reset` (`subscribers/glemt-passord.ts`), også for administratorer | K | Nytt passord til Blomsterkollektivet | Tjeneste | Ingen | `subscribers/glemt-passord.ts` |
 | 23 | Koble varslene til kontoen | Første gang hun åpner `/konto/varsler` | K | Koble varslene til kontoen din | Tjeneste | Ingen | `workflows/folging/kobling.ts` |
+| 46 | Logg inn med lenke | `POST /store/konto/lenke` (`workflows/konto/innlogging.ts`) | K | Logg inn hos Blomsterkollektivet | Tjeneste | Ingen | `lib/epost/innlogging.ts` |
 
 ### Til følgerne
 

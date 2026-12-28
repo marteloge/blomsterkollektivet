@@ -14,7 +14,7 @@ Tillegg 2026-12-21: kassen, ordren, kvitteringen og bestillingene er bygget, med
 | Lokalt | Node 22.24 (`.nvmrc`), Postgres i Docker på port 54330 (`docker-compose.yml`) |
 | Søk | Medusas søkemodul med Postgres. Ingen egen søketjeneste |
 | Betaling | Kort med Stripe Connect, bygget 2026-12-23: betalingen lages på bondens konto ([betaling-i-kassen.md](betaling-i-kassen.md)). Virker i testmodus. Medusas testbetaling finnes for lokal prøving, og virker bare med `BETALING_MANUELL=1` |
-| Innlogging | E-post med passord er bygget. Google er bygget, men ikke prøvd, og slås på med nøkler. Passkey og Vipps må skrives selv |
+| Innlogging | E-post med passord og lenke på e-post er bygget. Google er bygget og slås på med nøkler. Passkey og Vipps må skrives selv |
 | Drift | Ikke valgt |
 
 Slik kjører du det: se `README.md` i roten.
@@ -214,7 +214,8 @@ Dette avviker fra det som sto her før («bonde som egen aktørtype»). En egen 
 | Hva | Hvordan |
 |---|---|
 | Ny konto og innlogging | E-post og passord, minst 8 tegn. Beviset ligger i en informasjonskapsel nettleseren ikke kan lese, i sju dager |
-| Google | Knappen vises når Medusa har nøkler fra Google (se `README.md` i roten). **Ikke prøvd**, for nøklene finnes ikke ennå |
+| Google | Knappen vises når Medusa har nøkler fra Google (se `README.md` i roten) |
+| Lenke på e-post | `POST /store/konto/lenke` sender en lenke som virker i 15 minutter og én gang. Svaret er det samme enten adressen har konto eller ikke. Leverandøren `lenke` i auth-modulen (`src/modules/innlogging-lenke`) logger inn med den |
 | Glemt passord | Medusa lager en engangslenke som virker i 15 minutter. Svaret er det samme enten adressen har konto eller ikke |
 | Brettet følger kunden | Et brett som lages mens hun er logget inn, er hennes. Et brett fra før innlogging blir hennes når hun logger inn. På en ny enhet hentes brettet hun sist rørte i hvert dropp. Når hun logger ut, glemmer nettleseren brettene |
 | Søke om å bli bonde | Skjema på `/konto/bli-bonde`: navnet hun selger under, navn, sted, omtale og Instagram. Adressen til bonden lages av navnet og endres aldri |
@@ -226,7 +227,7 @@ Regler som er bygget inn:
 - En bonde som har dropp, kan ikke avvises.
 - To bønder kan ikke ha samme adresse. «Blomster i byen» er opptatt når «Blomster i Byen» finnes.
 - Etter innlogging sendes kunden bare videre til adresser i butikken, aldri til et annet nettsted.
-- Google og passord slås ikke sammen. Har adressen en konto med passord, får den som kommer fra Google, beskjed om å logge inn med passord. Ellers kunne den som først registrerte en adresse med passord, kommet inn på kontoen til den som eier adressen hos Google.
+- Google og lenke på e-post kobles til kontoen som har samme adresse (`POST /store/konto/koble`, `src/workflows/konto/innlogging.ts`). Bare de har bevist adressen. Første gang gjøres passordet på kontoen ubrukelig, ellers kunne den som først registrerte en adresse med passord, kommet inn på kontoen til den som eier adressen. Bevis laget med et passord som er byttet siden, avvises også mot `/store` (`src/lib/innloggingsvakt.ts`), som Medusa selv bare gjør for økter og `/auth/token/refresh`. «Glemt passord» virker etterpå. En konto som også er administrator, får beholde passordet.
 
 Ikke løst, og må løses før noen andre slipper inn:
 

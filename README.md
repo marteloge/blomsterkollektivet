@@ -34,7 +34,8 @@ cd apps/storefront && pnpm dev     # http://localhost:8000
 
 Administratorbruker lager du selv: `cd apps/backend && pnpm exec medusa user -e <e-post> -p <passord>`.
 
-Lokalt sendes ingen e-post. Lenken for «glemt passord» og varslene til administrator og bønder står i loggen til serveren.
+Lokalt sendes ingen e-post. Lenken for «glemt passord», lenken for innlogging uten passord og varslene til
+administrator og bønder står i loggen til serveren.
 
 ### E-post
 
@@ -46,6 +47,19 @@ lenkene til admin i e-postene til localhost.
 
 Administrator får e-post og et varsel under bjella i admin når en søknad om å bli bonde, en søknad om dropp, et dropp
 til godkjenning eller et sortforslag venter. Bonden får e-post når administrator har svart.
+
+### Innlogging med lenke på e-post
+
+Kunden kan be om en lenke på e-post og logge inn uten passord. Det trengs ingen nye miljøvariabler: lenken peker til
+`STOREFRONT_URL` + `/logg-inn/lenke/<nøkkel>?e=<adressen>`, og e-posten går gjennom Resend som de andre. Lenken virker
+i 15 minutter og bare én gang, og nøkkelen ligger i mellomlageret til Medusa (i minnet), så en omstart gjør lenkene som
+er sendt, ugyldige. En adresse får høyst én lenke i minuttet og fem i timen. Lokalt står lenken i loggen til serveren
+(`Innlogging for <adresse>: …`).
+
+Har adressen en konto fra før, kobles innlogging med lenke eller Google til den kontoen. Første gang gjøres passordet
+på kontoen ubrukelig, for Medusa sjekker ikke adressen når en konto lages med passord, og bevis laget med det gamle
+passordet slutter å virke. «Glemt passord» virker som før. Se `apps/backend/src/lib/innlogging.ts` og
+`apps/backend/src/lib/innloggingsvakt.ts`.
 
 ### Innlogging med Google
 

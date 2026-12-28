@@ -5,9 +5,9 @@ import { endreVarslerWorkflow, lesInnstillinger, tommeInnstillinger } from "../.
 import { sendKoblingWorkflow } from "../../../../workflows/folging/kobling"
 import type { Endring } from "../../../../workflows/folging/skjema"
 
-// Innstillingene under Min side (/konto/varsler). Bare en konto som har bevist adressen sin (Google, eller lenken i
-// e-posten «Koble varslene til kontoen din»), ser og endrer varslene til adressen. Medusa sjekker ikke adressen når
-// en konto lages, så uten bevis kunne hvem som helst ta over varslene til en annen.
+// Innstillingene under Min side (/konto/varsler). Bare en konto som har bevist adressen sin (innlogget med Google eller
+// lenke på e-post, eller med lenken i e-posten «Koble varslene til kontoen din»), ser og endrer varslene til adressen.
+// Medusa sjekker ikke adressen når en konto lages, så uten bevis kunne hvem som helst ta over varslene til en annen.
 
 // GET /store/konto/varsler?send=1
 // Bevist: { innstillinger, bekreftelse: null }. Ikke bevist: { innstillinger: null, bekreftelse: { epost, sendt_at } },
