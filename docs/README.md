@@ -1174,4 +1174,11 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
 - **«Ingen åpne dropp nå» er midtstilt og uten blomstertegninger,** som de andre tomme tilstandene.
 - **Lint:** den ubrukte variabelen i `konto/varsler/page.tsx` er fjernet.
 - **Ikke sett:** «Det som vokser her» på en bondeside (ingen lokal bonde har blomster på siden sin), og en oversatt farge eller et oversatt navn i butikken på domenet (ingen finnes ennå, prøvd lokalt mot Medusa).
+- **Lagt ut på `bk-1` ca. kl. 21.45** fra `main` ved `c523545` (Medusa og butikken). De forrige bildene ligger som `bk-medusa:for-google` og `bk-butikk:for-google`. Ingen migrering.
+- **Sett på domenet etterpå:**
+  - «Fortsett med Google» står på `/logg-inn` og `/ny-konto`. Google viser «Fortsett til blomsterkollektivet.no» og sender tilbake til domenet. Med Martes konto kom meldingen om at adressen har en konto fra før, som ventet. At en ny kunde blir laget, er bare sett lokalt.
+  - `/blomst` og sortssiden på svensk og engelsk viser «*Scabiosa atropurpurea*» og fargegruppen («Vit och rosa»). Norsk viser «Sørgeskabiosa» som før.
+  - `/dropp` viser «Ingen åpne dropp nå» midtstilt uten tegninger, på 1440 og 390 px.
+  - Personvernerklæringen har teksten om Google og `_bk_neste`.
+  - WebKit på 1440, 390 og 320 px og fire språk, 84 lastinger: ingen funn.
 - **Svar til Marte om andre innlogginger:** Google og e-post med passord nå. Innlogging med lenke på e-post (uten passord) er den jeg ville lagt til først, og Vipps sammen med betalingen. Apple og Facebook ville jeg latt være.
