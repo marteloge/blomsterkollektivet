@@ -890,6 +890,7 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Ikke sett:** Apple Pay og Google Pay på en telefon. Det er Martes prøve.
   - **Frakt:** svar i [frakt-og-levering.md](frakt-og-levering.md), «Hentested hos Posten eller PostNord, og hvem som får regningen». Kunden betaler frakten til bonden i samme betaling som plantene, og fraktselskapet fakturerer bonden. For hentested i kassen må vi koble oss på Brings API-er, som alle krever en bruker i Mybring, og bestillingen krever kundenummer. Mer frakt etterpå går ikke uten en ny betaling. Lest hos Bring og Shipmondo selv. En rask søkeagent ga mer, men det er ikke kontrollert og ikke ført.
   - **«Hent selv»** bygges av en egen agent etter en kontrakt jeg skrev. Valgene jeg tok for Marte: henting kan settes klar av hovedbonden og av bonden på hentestedet, utbetalingen følger «Klar til henting», og telefon er valgfri. Ikke ferdig da dette ble skrevet.
+- Fra Marte 2026-12-29, uten tekst: et skjermbilde fra iPhone av betalingstrinnet i prøvedroppet. Sett på bildet: Apple Pay står som eget valg ved siden av «Kort», og er valgt. Sett hos Stripe og i databasen på tjeneren etterpå: ingen betaling med Apple Pay ennå, bare min egen prøve med testkort. Svar: Apple Pay vises, og betalingen gjenstår.
 
 ### 2026-12-27, forsiden, runde 2: bølgekanten, «Er det deg?», «Mer enn planter», menyen og toppen på mobil
 

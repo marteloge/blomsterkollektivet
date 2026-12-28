@@ -101,7 +101,7 @@ En agent som ikke hadde bygget noe, leste endringen etter feil med penger og til
 
 **Ikke prøvd:**
 
-- **Apple Pay og Google Pay på en ekte telefon.** Nettleseren jeg prøver i, har ingen av dem, og da viser kortfeltet bare kort. Dette er den viktigste prøven som gjenstår.
+- **En betaling med Apple Pay eller Google Pay.** Marte sendte 2026-12-29 et skjermbilde fra iPhone: Apple Pay står som eget valg ved siden av kort i kassen på `blomsterkollektivet.no`. Betalingen var ikke gjennomført da jeg så etter hos Stripe. Google Pay er ikke sett på noen telefon.
 - **Om lommeboken sender kundens e-post til bondens konto hos Stripe.** Personvernteksten lover at bonden ikke får den. Sjekkes på den første betalingen med Apple Pay og Google Pay (`billing_details.email` hos Stripe).
 - **Registreringen med ekte nøkler.** Sandboxen godtok også et domene som ikke finnes, så den sier lite om hva Apple krever i ekte modus.
 - **Bønder som var klare før dette.** Det finnes ingen i drift. De får domenet neste gang statusen leses.
