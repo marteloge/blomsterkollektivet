@@ -12,6 +12,7 @@ Ideer fra Marte som ikke er bestemt eller bygget. Nye ideer legges her, med dato
 | Bondens egen kalender: bestillinger og hendelser i Google, Apple og Outlook | 2026-12-22 | **Feature, planlagt.** Nivå 1 først. Marte ser på det senere | Under |
 | Sesongplanlegging med KI (MCP) | 2026-12-22 | Bare idé, for senere | Under |
 | Prisliste for godkjente forhandlere (stilker) | 2026-12-22 | Notert. Bygger på [stilker.md](stilker.md) | Under |
+| Bondens e-poster: skriv til følgerne, se hvordan e-postene ser ut, og egne farger | 2026-12-28 | Idé, ikke bygget. Deler er planlagt i [epost.md](epost.md) | Under |
 
 ## Blomsterabonnement
 
@@ -188,3 +189,44 @@ Tall i parentes betyr at selskapet ikke har egen pris og får den generelle.
 - **Når bonden lager eller endrer en kolonne,** får selskapet beskjed i innboksen, i samtalen med bonden.
 - **Endrer bonden den generelle prisen,** endres alle tomme felt i kolonnene samtidig. Egne priser blir stående.
 - **Prisen på en bestilling låses** når bestillingen sendes. Endringer i tilbudet etterpå gjelder bare nye bestillinger.
+
+## Bondens e-poster: skriv til følgerne, se hvordan e-postene ser ut, og egne farger
+
+**Marte, 2026-12-28:** «Jeg ønsker at en skal kunne sende epost til sine følgere fra adminsiden og jeg ønsker at de skal kunne se hvordan kommunikasjonen ser ut, altså en view eller example. Også promotere at en skal kunne velge egne farger.» Lagt her enn så lenge. Trenger kanskje ikke bygges nå.
+
+Det er tre ting:
+
+- **Skrive til følgerne.** Bonden skriver en e-post i admin og sender den til dem som følger henne.
+- **Se e-postene.** Bonden ser hvordan e-postene kundene får fra henne, ser ut, før noen kunde gjør det.
+- **Egne farger.** Vise fram at hun kan velge farger, og at de også brukes i e-postene.
+
+**Det som finnes i dag:**
+
+- **Bonden kan ikke se e-postene.** Bondens admin har ingen side for dem. Hun ser dem først når de er sendt, og bare de som går til henne selv.
+- **Bonden kan ikke skrive egne e-poster.** Følgerne får bare de faste e-postene: droppet er åpent, fristen nærmer seg, ny hendelse og rabattkoden i sluttsalget.
+- **Fargene følger allerede med.** E-postene til kundene bruker fargene, skriften og logoen fra «Siden din» (`apps/backend/src/lib/epost/tema.ts`). Det står ingen steder i admin.
+- **Egne farger krever Pro.** Uten Pro får hun det nærmeste av de ferdige forslagene.
+- **Bare administrator kan sende en prøve,** til seg selv, av seks av følger-e-postene («Utsendinger» i Medusa-admin).
+
+**Det som allerede er planlagt, men ikke bygget ([epost.md](epost.md) del 4, punkt 12 og 14):**
+
+- **Siden «E-poster» i bondens admin (`/admin/eposter`):** e-postene kundene får fra henne, vist i hennes farger, med avsender og svaradresse, og «Send en prøve til meg».
+- **Egne e-poster til følgerne:** emne, tittel, tekst, ett bilde og én knapp, med forhåndsvisning. På Pro, høyst to i måneden, med samme avmelding som de andre e-postene.
+- **Én linje under Utseende på «Siden din»:** «E-postene til kundene dine bruker de samme fargene.»
+
+**Forslag (ikke bestemt):**
+
+- **Eksemplene vises med hennes egne ting.** Navnet, logoen, fargene og et av droppene hennes, ikke et oppdiktet eksempel. Har hun ikke dropp ennå, brukes et eksempel som er merket som eksempel.
+- **Fargene vises fram der de velges.** Ved siden av fargevalget på «Siden din» står en liten e-post som endrer seg mens hun velger.
+- **Uten Pro ser hun begge.** E-posten slik den er nå, og slik den ville sett ut med egne farger, med Pro-merket. Slik vises det fram uten at noe låses opp.
+- **Den egne e-posten bruker samme oppsett som resten** (`apps/backend/src/lib/epost/oppsett.ts`), så den ser ut som de andre og virker i mørk modus.
+- **Forhåndsvisningen er den samme koden som sender.** Da kan ikke det hun ser og det kunden får, bli forskjellig.
+
+**Spørsmål:**
+
+- **Hvilket nivå?** I [prismodell.md](prismodell.md) er egne e-poster Pro. Skal alle bønder kunne skrive til følgerne, eller bare Pro?
+- **Hvor ofte?** Planen sier høyst to i måneden. Følgeren har sagt ja til e-post om bonden, ikke til reklame hver uke.
+- **Hvem får den?** Alle følgerne, eller bare dem som har «Nye dropp» på? Skal de som har valgt samlet e-post én gang i uka, få den med en gang?
+- **Skal noen lese den før den sendes?** En e-post med feil eller noe som bryter reglene, kan ikke tas tilbake.
+- **Hva skjer med svarene?** Går de til bonden, som for de andre e-postene fra henne?
+- **Språk:** følgere i Sverige og Danmark får de faste e-postene på sitt språk. En e-post bonden skriver selv, finnes bare på språket hun skrev den på.
