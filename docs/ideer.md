@@ -16,6 +16,7 @@ Ideer fra Marte som ikke er bestemt eller bygget. Nye ideer legges her, med dato
 | Prisliste for godkjente forhandlere (stilker) | 2026-12-22 | Notert. Bygger på [stilker.md](stilker.md) | Under |
 | Bondens e-poster: skriv til følgerne, se hvordan e-postene ser ut, og egne farger | 2026-12-28 | Idé, ikke bygget. Deler er planlagt i [epost.md](epost.md) | Under |
 | Kundens profil: se kjøpene, lagre blomster, logge inn med Google, og kjøp som følger med e-postadressen | 2026-12-28 | Skrevet ned. Mye finnes, se under | Under |
+| Sending: flere dropp i samme pakke, med én frakt | 2026-12-28 | Vurdert. Ikke tegnet, ikke bygget. Fire spørsmål til Marte | Under |
 
 ## Blomsterabonnement
 
@@ -396,6 +397,7 @@ Det er tre ting:
 
 - **Skal hun fortsatt kunne handle uten konto?**
 - **Skal «lagre» og «følg» være samme knapp,** med e-post som et valg?
+
 ## Filtre som egne sider (for eksempel /blomst/stauder)
 
 **Fra Marte 2026-12-28:** «Skal filter også fungere som en slags landingsside? Evt noen av dem? Som feks /stauder ?»
@@ -410,3 +412,44 @@ Det er tre ting:
 - **Adressen:** `/blomst/stauder` (under biblioteket, samme side med filteret satt og egen tekst) eller `/stauder` (kortere, men kolliderer med slekter hvis de ligger på samme nivå).
 - **Fire språk:** adressen og teksten må finnes på nb, sv, da og en («stauder», «perenner», «stauder», «perennials»).
 - **Hvem skriver teksten:** to–tre setninger per side, ellers blir siden bare en filtrert liste som Google regner som en kopi.
+
+## Sending: flere dropp i samme pakke
+
+**Marte 2026-12-28:** hun og Fjola har Scoop-droppet sammen, men skal selge egenproduserte planter hver for seg. Kan de ha hvert sitt dropp som kobles til samme frakt, så kunden kan handle fra alle og få én pakke? Kanskje slik at flere dropp er koblet til én sending.
+
+**Slik er det i dag** (lest i koden 2026-12-28, ikke kjørt):
+
+- Et dropp har én selger, én sendetid og én fraktpris. Alt står på droppet (`apps/backend/src/modules/dropp/models/dropp.ts`, feltene `sendes` og `frakt`).
+- Betalingen går rett til selgerens konto hos Stripe. En betaling har én selger ([betalingslosning.md](betalingslosning.md), «Flere bønder i én betaling»).
+- «Tillegg» finnes: en ny bestilling i samme dropp, til samme adresse, går i samme pakke uten ny frakt. Den er en egen ordre med egen betaling og en fraktmåte til 0 kr (`apps/backend/src/lib/tillegg.ts`, `apps/backend/src/workflows/kasse/sikre-fraktmate.ts`).
+- Medbonde finnes: flere bønder i ett dropp. Hovedbonden er selger og får pengene, og rapporten viser hvem som skal ha hva (`apps/backend/src/workflows/dropp/fordeling.ts`).
+
+**Ideen:** del droppet i to. Droppet sier hvem som selger, og hva. Sendingen sier når det sendes, hvor det pakkes, og hva frakten koster. Flere dropp kan høre til samme sending. Frakten betales én gang per adresse i sendingen.
+
+**Tre veier:**
+
+| | A. Egne sorter i Scoop-droppet | B. Sending med én frakt | C. Felles kurv med én betaling |
+|---|---|---|---|
+| Kunden | Ett brett, én betaling, én frakt | Ett brett og én betaling per dropp, én frakt | Én kurv, én betaling, én frakt |
+| Selger | Fjola, også for Martes planter | Hver bonde for sine egne | Blomsterkollektivet |
+| Pengene | Til Fjola. Marte og Fjola gjør opp etter rapporten | Rett til hver bonde. Frakten går til den kunden betalte først | Til oss, og vi overfører til hver bonde |
+| Egen droppside og egne e-poster til følgerne | Nei | Ja | Ja |
+| Bygging | Ingen. En medbonde kan ha alle pluggene av en sort | Middels. Bygger på tillegg | Stor. Vi blir selger, med mva og ansvar deretter |
+
+**Det B fører med seg:**
+
+- **Alt må pakkes på ett sted.** Den som pakker, må ha pluggene fra alle droppene den dagen, og må se bestillingene i de andre bøndenes dropp. Det er kundeopplysninger på tvers av selgere, og må stå i personvernteksten.
+- **Fraktpengene havner hos én selger.** Den som pakker og betaler Bring, er kanskje en annen. Rapporten må vise frakten, og bøndene gjør opp seg imellom, som for medbønder.
+- **Avbestilling.** Avbestiller kunden den bestillingen som har frakten, og beholder en annen, trenger vi en regel. Forslag: frakten betales tilbake først når den siste bestillingen i sendingen er avbestilt.
+- **Samme sendedag.** Droppene i en sending må ha frist før pakkingen starter. «Pakket» og «Sendt» med sporingsnummer må gjelde hele pakken, og kunden skal få én e-post om at pakken er sendt.
+- **Mengderabatten.** Den regnes per dropp i dag. Skal den telle på tvers av selgere, gir én bonde rabatt for en annens salg.
+- **Flere betalinger.** En kunde som handler fra tre dropp, betaler tre ganger, med kort. Om kortet kan huskes fra én betaling til den neste, er ikke sjekket.
+
+**Forslag:** B, tegnet før det bygges, fordi det rører frakt, refusjon og kassen. A virker i dag og kan brukes for den første sendingen hvis B ikke er ferdig. C bør vi ikke gjøre.
+
+**Spørsmål til Marte:**
+
+1. Pakkes alt på ett sted, for eksempel hos Fjola?
+2. Er det greit at kunden betaler én gang per bonde?
+3. Hvem skal ha fraktpengene, og hvem betaler fraktselskapet?
+4. Skal mengderabatten telle per dropp, som i dag?
