@@ -838,3 +838,4 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **Ikke sett:** e-posten i et e-postprogram, og lenken «Skriv til {merke}» på den ekte siden, for `bk-1` har ingen bønder.
   - **Funnet:** én utsending av typen velkommen fra 2026-12-27 kl. 23.44 uten mottakere ligger i databasen på `bk-1`. Den er trolig fra prøvingen etter forrige utlegging. Ikke slettet.
   - **`EPOST_INGEN_SVAR` er ikke satt,** med vilje. Svar som likevel sendes, går til `hei@`.
+- Fra Marte: «Er vi ferdige her nå da?» Svar: ja, alt hun ba om er bygget, lagt ut og prøvd på den ekte siden. Åpent hos henne: se velkomsten i sitt eget e-postprogram, og si om den tomme utsendingen fra 27. desember skal slettes. Fra før står jurist på teksten ved «Følg», svaret fra Danziger, innboksen for `hei@`, og at nyhetsbrevet ikke kan sendes ennå.
