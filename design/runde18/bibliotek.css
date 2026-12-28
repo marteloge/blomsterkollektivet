@@ -335,16 +335,33 @@ button, input, select { font: inherit; color: inherit; }
 .fane small { font-weight: 500; }
 .fane[aria-current="true"] { background: var(--kort); color: var(--blekk); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 25%, transparent), 0 6px 14px -8px color-mix(in srgb, var(--skygge) 60%, transparent); }
 
-/* SORTEN i retning 1: stilkene store til venstre, rett på bunnen, med hodet på en hvit skive. Teksten er kort. */
+/* SORTEN: galleriet til venstre, teksten til høyre. */
 .s1 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: center; margin-top: 14px; }
-.s1bilde { position: relative; display: flex; align-items: center; justify-content: center; height: min(640px, calc(100vh - 150px)); min-height: 420px; }
-.s1stilk { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
-.s1stilk.utenbilde { height: auto; width: min(70%, 380px); }
-.s1foto .s1stilk { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); border-radius: 30px; }
-.s1foto .s1hode { right: 4%; bottom: 4%; }
-.s1hode { position: absolute; right: 2%; bottom: 6%; width: 32%; padding: 10px; border-radius: 50%; background: var(--kort); box-shadow: var(--skygge-hoy); }
-.js:not(.rolig) .s1hode { animation: sveve 6s ease-in-out infinite alternate; }
-@keyframes sveve { from { transform: translateY(3px) rotate(-3deg); } to { transform: translateY(-5px) rotate(3deg); } }
+/* GALLERIET: én fast ramme for alle bildene, så ingenting hopper når bildet byttes. Frilagte bilder står på sortens
+   farge (som flisen), foto med bakgrunn fyller rammen. Bildene ligger oppå hverandre og toner over i hverandre. */
+.gramme { position: relative; height: clamp(380px, calc(100vh - 250px), 600px); overflow: hidden; border-radius: 30px; background: linear-gradient(160deg, color-mix(in srgb, var(--t) 26%, var(--kort)) 30%, color-mix(in srgb, var(--t2) 26%, var(--kort))); touch-action: pan-y; user-select: none; }
+.gramme:focus-visible { outline: 2.5px solid var(--blekk); outline-offset: 4px; }
+.gbilde { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .35s ease; }
+.gbilde.na { opacity: 1; }
+.gbilde img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); }
+.gbilde.gfri img { object-fit: contain; object-position: 50% 100%; padding: 7% 8% 0; }
+/* Blomsterhodet står midt i rammen, ikke på bunnen som stilkene. */
+.gbilde.gport img { object-position: 50% 50%; padding: 9%; }
+.gramme.gtom { display: grid; place-items: center; background: none; }
+.gramme .utenbilde { width: min(70%, 380px); height: auto; }
+.gpil { position: absolute; top: 50%; z-index: 2; translate: 0 -50%; box-shadow: var(--skygge-kort); }
+.gpil.forrige { left: 14px; }
+.gpil.neste { right: 14px; }
+.gteller { position: absolute; left: 16px; bottom: 14px; z-index: 2; margin: 0; padding: 4px 11px; border-radius: 999px; background: color-mix(in srgb, var(--kort) 88%, transparent); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gsma { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.gsmabilde { width: 72px; height: 72px; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: 16px; background: linear-gradient(160deg, color-mix(in srgb, var(--t) 26%, var(--kort)) 30%, color-mix(in srgb, var(--t2) 26%, var(--kort))); cursor: pointer; }
+.gsmabilde img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); }
+.gsmabilde.gfri img { object-fit: contain; padding: 6px; }
+.gsmabilde[aria-current="true"] { border-color: var(--blekk); }
+.gsmabilde:not([aria-current="true"]):hover { border-color: var(--linje); }
+html:not(.js) .galleri :is(.gpil, .gsma, .gteller) { display: none; }
+/* Hodet står fast i en sirkel nede til høyre, bare når sorten har ett bilde og hodet ikke er det bildet. */
+.s1hode { position: absolute; right: 16px; bottom: 16px; z-index: 1; width: min(28%, 150px); padding: 8px; border-radius: 50%; background: var(--kort); box-shadow: var(--skygge-hoy); }
 .s1tekst .serie { font-size: 14px; font-weight: 700; color: var(--dus); }
 .s1tekst h1 { margin: 4px 0 16px; font-size: 48px; text-wrap: balance; }
 .s1tekst h1 + .serie { margin: -10px 0 16px; }
@@ -362,7 +379,8 @@ button, input, select { font: inherit; color: inherit; }
 /* Spøkelsene: blomster som tas bort av et filter, ligger et øyeblikk i et eget lag og toner ut der de sto. */
 .spokelag { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 .spokelag > * { position: fixed; margin: 0; list-style: none; }
-@keyframes inn { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+/* Panelet som bytter sort, toner bare: bildet og hodet flytter seg ikke. */
+@keyframes inn { from { opacity: 0; } }
 
 /* ================= TOPPEN på oversikten: tittelen, antallet, visningsbryteren og søket på én linje. */
 .topp1 .visbryter { margin-left: 6px; }
@@ -531,8 +549,10 @@ button, input, select { font: inherit; color: inherit; }
   .artfaner { flex-wrap: wrap; width: auto; }
   .fane { padding: 7px 12px 8px; font-size: 13.5px; }
   .s1 { grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 6px; }
-  .s1bilde { height: 330px; min-height: 0; }
-  .s1hode { width: 34%; right: 0; bottom: 0; }
+  .gramme { height: 360px; border-radius: 24px; }
+  .gsmabilde { width: 56px; height: 56px; border-radius: 12px; }
+  .gpil { width: 36px; height: 36px; }
+  .s1hode { width: 30%; right: 10px; bottom: 10px; }
   .s1tekst h1 { font-size: 32px; margin-bottom: 12px; }
   .naboer .klynge { --per-smal: 4; }
 }

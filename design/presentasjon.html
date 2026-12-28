@@ -70,7 +70,7 @@
   <h3>Tre åpne dropp i bredden, og «Kommer» som rader</h3>
   <figure>
     <img src="presentasjon/runde2/dropp-20.png" alt="20 dropp: et hoveddropp øverst og åpne dropp tre i bredden, der hvert kort har bilde i øvre halvdel og en lys farge hentet fra bildet" loading="lazy">
-    <figcaption>20 dropp. Kortene er bredere, så omtalen står fast på kortet. Pekeren over viser sortnavnene og fristen.</figcaption>
+    <figcaption>20 dropp. Blomsterhodene står på én rad fra venstre kant, med «+7» når det er flere sorter enn det er plass til.</figcaption>
   </figure>
   <ul>
     <li><b>«Åpne nå» og «Kommer»</b> er overskrifter med antall, ikke små piller.</li>
@@ -78,7 +78,19 @@
     <li><b>Den flytende knappen</b> «Hva er en plugg?» står nede til høyre på stor skjerm. På mobil er det en lenke øverst, så det ikke blir tre lag nederst.</li>
     <li><b>Hele kortet og hele raden er klikkbar</b>, også på mobil. Blomsterhodene forsvinner ikke lenger ved trykk.</li>
   </ul>
-  <p class="dus">Rettet siden sist: tallet i «Åpne nå» teller nå kortene som står under overskriften. Fortsatt slik: det første lille kortet står 588 px ned på 1440 × 900, så du ser bildet og navnet på kortene uten å rulle, men ikke blomsterhodene.</p>
+  <p class="dus">Kortene er 42 px lavere enn sist (495 px), fordi hodene står på én rad. Fortsatt slik: det første lille kortet står 588 px ned på 1440 × 900, så du ser bildet, navnet og omtalen uten å rulle, men ikke blomsterhodene. De mangler om lag 110 px.</p>
+
+  <h3>Pekeren over et kort</h3>
+  <p>Boksen med sortsnavnene er tatt bort, fordi den vokser med antall sorter og dekket hodene. Nå skjer det samme som på hoveddroppet: skyggen blir dypere, bildet zoomer rolig, hodene løfter seg, og knappen blir mørkere. Ingenting flytter seg, og ingen ny tekst kommer fram.</p>
+  <figure>
+    <img src="presentasjon/runde2/dropp-hover.png" alt="Tre kort der det første har snudd og viser de 13 sortene med hode og navn i to kolonner, med fristen og knappen Gå til droppet nederst" loading="lazy">
+    <figcaption><a href="runde17/dropp-ny.html?antall=20&hover=flipp">Prøv vendingen</a>, og <a href="runde17/dropp-ny.html?antall=20">den rolige</a> til sammenligning. Knappen står stille på samme sted på begge sider.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Vendingen</b> er pen, men bare den som har mus ser den, og den skjuler bildet og hodene mens en ser på kortet. Går pekeren sakte over en rad, snur kortene etter tur, og det blir urolig. Sortsnavnene står uansett på droppsiden.</li>
+    <li><b>Med mange sorter</b> viser baksiden de 15 første og «og 15 til på droppsiden».</li>
+    <li><b>Fristen</b> («Bestill innen 14. februar») sto bare i boksen. Nå sier lappen «48 dager igjen», og datoen står på droppsiden.</li>
+  </ul>
 
   <h3>Bilde i kortene</h3>
   <p>Du ville se mer av bildet, og at det toner over i en farge som passer til bildet. Nå fyller bildet øvre del av kortet, og resten av kortet har en lys farge som er regnet ut fra bildet. Kortet er ikke høyere enn før.</p>
@@ -137,6 +149,11 @@
     <label><input type="radio" name="kortbilde" value="bildet dekker hele kortet"> Bildet dekker hele kortet</label>
     <label><input type="radio" name="kortbilde" value="lite felt og hvitt kort som sist"> Lite felt og hvitt kort som sist</label>
   </fieldset>
+  <fieldset data-valg="Pekeren over et kort">
+    <legend>Valg 1f · Pekeren over et kort</legend>
+    <label><input type="radio" name="hover" value="bare bevegelse, ingen ny tekst" checked> Bare bevegelse, ingen ny tekst (anbefalt)</label>
+    <label><input type="radio" name="hover" value="kortet snur og viser sortene"> Kortet snur og viser sortene</label>
+  </fieldset>
   <fieldset data-valg="Blomsterhodene på toppen">
     <legend>Valg 1d · Blomsterhodene på toppen</legend>
     <label><input type="radio" name="hoder" value="stripe over nedre kant" checked> Stripe over nedre kant (anbefalt)</label>
@@ -192,6 +209,20 @@
     <li>For at flisen skal vite om et bilde er frilagt eller har bakgrunn, trengs ett nytt felt på bildet. Det kan settes av seg selv ut fra om bildet er gjennomsiktig.</li>
     <li>Med over 120 blomster på skjermen samtidig byttes de uten å gli, så 300 sorter ikke hakker.</li>
   </ul>
+
+  <h3>Sortssiden: flere bilder</h3>
+  <p>Ja, en skal kunne bla når sorten har flere bilder. <a href="runde18/bibliotek-ny-sort.html?sort=bon-bon-scoop-french-vanilla">Prøv den</a>.</p>
+  <figure>
+    <img src="presentasjon/runde2/bibliotek-galleri.png" alt="Sortssiden for Bon Bon Scoop French Vanilla to ganger: med stilkene valgt, og med et foto valgt. Rammen er like stor, med piler, småbilder under og 1 av 4 i hjørnet" loading="lazy">
+    <figcaption>Samme sort med første og tredje bilde valgt. Rammen er like stor for alle bildene, så ingenting hopper.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Slik blar en:</b> piler på bildet, småbilder under, piltaster, og sveip på mobil.</li>
+    <li><b>Blomsterhodet står stille.</b> Svevingen er borte. Når sorten har flere bilder, er hodet et eget bilde i galleriet, ikke en sirkel oppå. Med ett bilde står sirkelen fast i hjørnet.</li>
+    <li><b>Panelet</b> på oversikten viser fortsatt ett bilde, så det holder seg lett.</li>
+    <li><b>Butikken har bildene allerede:</b> et bilde kan være stilker, hode, plante, bukett eller plugg, men sortssiden viser i dag bare de to første.</li>
+  </ul>
+  <p class="dus">Fotoene i galleriet er de samme lånte som før, og viser ikke disse sortene. Med flere bilder må kreditering og KI-merke følge hvert bilde. Det ville stått under rammen, ved «2 av 4».</p>
 
   <h3>Rettet etter at du prøvde den</h3>
   <ul>
@@ -337,6 +368,12 @@
   <h3>Hvordan sjekker vi at bonden har satt opp betaling hos Stripe?</h3>
   <p>Det gjør vi allerede. Stripe sier fra hver gang kontoen til en bonde endrer seg, og vi lagrer om hun kan ta imot kort og om hun kan få utbetalt. Kassen bruker det i dag: det var derfor du fikk «kan ikke ta imot kortbetaling ennå».</p>
   <p>Det som mangler, er å bruke det tidligere, altså før kunden har fylt brettet, og når bonden vil åpne et dropp. Det er sperren du svarte «vent» på, så den er ikke bygget. Si fra når du vil ha den.</p>
+
+  <h3>Skal filtre også være egne sider, som /stauder?</h3>
+  <p>Noen få, ikke alle. Egne sider med adresse, overskrift og et par setninger tekst for det folk søker etter: livssyklus (stauder, ettårige) og bruk (snittblomster, tørkeblomster). Farge, kulde og kombinasjoner blir vanlige filtre som kan deles, men ikke blir egne treff. Det er ikke bygget, og «Stauder» ville vært tom i dag, siden alle 13 sortene er ettårige. Forslaget står i <code>docs/ideer.md</code>.</p>
+
+  <h3>Hva betyr diamanten ◇?</h3>
+  <p>«Oppdiktet i skissen». Den står bak sorter, bønder, steder og fakta som er funnet på for prototypen, og kommer ikke med i butikken.</p>
 
   <h3>Notert</h3>
   <ul>

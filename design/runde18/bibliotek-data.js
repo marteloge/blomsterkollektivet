@@ -108,14 +108,35 @@
     "fama-white": ["scabiosa-hvit", "50% 40%"],
   }
 
+  // GALLERIET på sortssiden: bildene sorten har, i rekkefølge, med rollen fra butikken (plantebilde.rolle: stilker,
+  // portrett, plante, bukett, plugg, annet). «foto» er sortens eget foto med bakgrunn. Ekstra foto er plassholdere fra
+  // assets/foto og viser ikke denne sorten. Sorter som ikke står her, har ett bilde: det flisen viser.
+  const GALLERI = {
+    "bon-bon-scoop-french-vanilla": ["stilker", "portrett", ["plante", "scabiosa-hvit", "50% 40%"], ["plante", "scabiosa-rosa-hvit", "55% 35%"]],
+    "hoop-scoop-strawberry": ["foto", "stilker", "portrett", ["plante", "scabiosa-rosa", "55% 55%"]],
+    "sweet-cherry-scoop": ["foto", "stilker", "portrett"],
+    "lavender-scoop": ["foto", "stilker", "portrett"],
+    "candy-scoop": ["stilker", "portrett"],
+  }
+  const galleri = (handle, bilde, stilker, foto) => {
+    const fra = {
+      foto: foto && { url: foto.url, rolle: "plante", fokus: foto.fokus, frilagt: false },
+      stilker: stilker && { url: stilker, rolle: "stilker", frilagt: true },
+      portrett: bilde && { url: bilde, rolle: "portrett", frilagt: true },
+    }
+    const valgt = GALLERI[handle] || [foto ? "foto" : stilker ? "stilker" : "portrett"]
+    return valgt.map((x) => (Array.isArray(x) ? { url: `assets/foto/${x[1]}.jpg`, rolle: x[0], fokus: x[2], frilagt: false, laant: true } : fra[x])).filter(Boolean)
+  }
+
   const lagSort = (oppdiktet) => ([handle, navn, fullt, serie, art, farge, grupper, cm, dyrkes]) => {
     const o = OPP[serie || art]
     const bonder = dyrkes.map(([bonde, dropp]) => ({ bonde, dropp }))
+    const bilde = oppdiktet ? null : `assets/hoder/${handle}.webp`
+    const stilker = oppdiktet ? null : `assets/stilker/${handle}.webp`
+    const foto = FOTO[handle] ? { url: `assets/foto/${FOTO[handle][0]}.jpg`, fokus: FOTO[handle][1] } : null
     return {
-      handle, navn, fullt, serie, art, farge, grupper, cm, oppdiktet,
-      bilde: oppdiktet ? null : `assets/hoder/${handle}.webp`,
-      stilker: oppdiktet ? null : `assets/stilker/${handle}.webp`,
-      foto: FOTO[handle] ? { url: `assets/foto/${FOTO[handle][0]}.jpg`, fokus: FOTO[handle][1] } : null,
+      handle, navn, fullt, serie, art, farge, grupper, cm, oppdiktet, bilde, stilker, foto,
+      bilder: galleri(handle, bilde, stilker, foto),
       bonder, bestilles: bonder.some((b) => b.dropp),
       hoyde: o.hoyde, blomstring: o.blomstring, vaseliv: o.vaseliv, lys: art === A ? ["sol"] : ["sol", "halvskygge"],
     }
@@ -140,6 +161,7 @@
       ut.push({
         ...m, handle: `${m.handle}-${nr}`, nr, navn: `${m.navn} · ${nr}`, fullt: `${m.fullt} · ${nr}`,
         bilde: utenBilde ? null : m.bilde, stilker: utenBilde ? null : m.stilker, foto: utenBilde ? null : m.foto,
+        bilder: utenBilde ? [] : m.bilder,
         bonder, bestilles: bonder.some((b) => b.dropp),
       })
     }

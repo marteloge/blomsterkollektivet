@@ -201,6 +201,7 @@
     } else if (side === "sort") {
       const s = finnSort(t.sort) || alle[0]
       if (sett($("#side"), S.sort(s, t, alle))) document.title = document.title.replace(/^[^·]+/, `${s.fullt} `)
+      forberedGalleri()
     }
     sett($("#linjetekst"), M.linjetekst(alle, t))
     const antall = $("#antall")
@@ -590,6 +591,92 @@
       a.toggleAttribute("aria-current", t.enart === en)
     }
   }
+
+  // ============ GALLERIET på sortssiden. Piler, småbilder, piltaster når rammen har fokus, og sveip. Bare bildet som
+  // vises, er lastet fra starten. Når det står, lastes det neste og det forrige, så de er klare ved trykk. Et nytt bilde
+  // byttes inn først når det er dekodet, og toner over det gamle i rammen, som har fast høyde.
+  const lastInn = (fig) => {
+    const img = fig?.querySelector("img[data-src]")
+    if (!img) return
+    img.src = img.dataset.src
+    img.removeAttribute("data-src")
+  }
+  const naboerAv = (g, i) => {
+    const alle = g.querySelectorAll(".gbilde")
+    lastInn(alle[(i + 1) % alle.length])
+    lastInn(alle[(i - 1 + alle.length) % alle.length])
+  }
+  const forberedGalleri = () => {
+    const g = $(".galleri.flere")
+    if (!g) return
+    const forst = g.querySelector(".gbilde.na img")
+    const klar = () => naboerAv(g, 0)
+    if (forst.complete) (window.requestIdleCallback || setTimeout)(klar)
+    else forst.addEventListener("load", klar, { once: true })
+  }
+  const visBilde = async (g, i) => {
+    const alle = g.querySelectorAll(".gbilde")
+    const n = alle.length
+    const ny = (i + n) % n
+    const forrige = g.querySelector(".gbilde.na")
+    const neste = alle[ny]
+    if (forrige === neste) return
+    g.dataset.mal = ny
+    lastInn(neste)
+    await neste.querySelector("img").decode().catch(() => {})
+    // Trykker man flere ganger fort, er det bare det siste valget som vises.
+    if (+g.dataset.mal !== ny) return
+    forrige.classList.remove("na")
+    forrige.setAttribute("aria-hidden", "true")
+    neste.classList.add("na")
+    neste.removeAttribute("aria-hidden")
+    const teller = g.querySelector(".gteller")
+    teller.firstElementChild.textContent = `${ny + 1} av ${n}`
+    teller.lastElementChild.textContent = `: ${g.querySelectorAll(".gsmabilde")[ny].dataset.rolle}`
+    for (const b of g.querySelectorAll(".gsmabilde")) {
+      if (+b.dataset.gvelg === ny) b.setAttribute("aria-current", "true")
+      else b.removeAttribute("aria-current")
+    }
+    naboerAv(g, ny)
+  }
+  const naaIndeks = (g) => +g.querySelector(".gbilde.na").dataset.i
+  let sveipetTid = 0
+  document.addEventListener("click", (e) => {
+    const bla = e.target.closest("[data-gbla]")
+    const velg = e.target.closest("[data-gvelg]")
+    const g = (bla || velg)?.closest(".galleri")
+    // Et sveip som startet på en pil, har allerede bladd. Klikket som følger, teller ikke.
+    if (!g || (bla && performance.now() - sveipetTid < 400)) return
+    visBilde(g, bla ? naaIndeks(g) + +bla.dataset.gbla : +velg.dataset.gvelg)
+  })
+  document.addEventListener("keydown", (e) => {
+    const ramme = e.target.closest?.(".galleri.flere .gramme")
+    if (!ramme || e.target !== ramme) return
+    const g = ramme.closest(".galleri")
+    const n = g.querySelectorAll(".gbilde").length
+    const til = { ArrowLeft: naaIndeks(g) - 1, ArrowRight: naaIndeks(g) + 1, Home: 0, End: n - 1 }[e.key]
+    if (til === undefined) return
+    e.preventDefault()
+    visBilde(g, til)
+  })
+  // Sveip: et vannrett drag på minst 40 piksler blar. Loddrett drag ruller siden som vanlig (touch-action: pan-y).
+  let sveip = null
+  document.addEventListener("pointerdown", (e) => {
+    const ramme = e.target.closest(".galleri.flere .gramme")
+    if (!ramme) return
+    sveip = { ramme, x: e.clientX, y: e.clientY }
+  })
+  document.addEventListener("pointerup", (e) => {
+    if (!sveip) return
+    const { ramme, x, y } = sveip
+    sveip = null
+    const dx = e.clientX - x
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(e.clientY - y)) return
+    const g = ramme.closest(".galleri")
+    sveipetTid = performance.now()
+    visBilde(g, naaIndeks(g) + (dx < 0 ? 1 : -1))
+  })
+  addEventListener("pointercancel", () => { sveip = null })
 
   tegn()
   visKapsel()

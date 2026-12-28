@@ -26,7 +26,7 @@
   // ============ TEGN SIDEN ut fra tilstanden
   const tegn = () => {
     const fokus = document.activeElement?.dataset?.nokkel
-    const alle = D.droppene(t.tilstand, t.antall, t.apne)
+    const alle = D.droppene(t.tilstand, t.antall, t.apne, t.sorter)
     const liste = M.treff(alle, t)
     rot.dataset.topp = t.topp
     rot.dataset.hjelp = t.hjelp
@@ -35,6 +35,7 @@
     rot.dataset.kortbilde = t.kortbilde
     rot.dataset.toppfarge = t.toppfarge
     rot.dataset.radfarge = t.radfarge
+    rot.dataset.hover = t.hover
     rot.classList.toggle("kapsel", t.kapsel)
     rot.classList.toggle("rolig", roligBevegelse())
     sett($("#linje"), M.linje(alle, liste, t))
@@ -278,7 +279,7 @@
   let kartet = null
   let kartKlar = false
   const kartData = () => {
-    const alle = D.droppene(t.tilstand, t.antall, t.apne)
+    const alle = D.droppene(t.tilstand, t.antall, t.apne, t.sorter)
     return { alle, steder: M.kartSteder(alle, t), liste: M.treff(alle, t) }
   }
   const punkter = (steder) => ({

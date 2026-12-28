@@ -2,7 +2,7 @@
 // Teksten søkemotorer og skjermlesere trenger (omtalen, «også kalt», faktaene og droppene) står under blomstene.
 
 (() => {
-  const { BONDER, SERIER, ARTER, SLEKT } = globalThis.BIB
+  const { BONDER, SERIER, ARTER, SLEKT, FARGE } = globalThis.BIB
   const M = globalThis.BIBMAL
   const { esc, OPP, sorter, adresse } = M
 
@@ -67,8 +67,27 @@ ${droppliste()}
     return [...andre.filter((x) => x.art === s.art && x.serie === s.serie), ...andre.filter((x) => !(x.art === s.art && x.serie === s.serie))].slice(0, 10)
   }
 
+  // GALLERIET på sortssiden. Én fast ramme for alle bildene: frilagte bilder står på sortens farge, foto fyller rammen.
+  // Bare bildet som vises, har src. Skriptet laster det neste og det forrige når siden står, så de er klare ved trykk.
+  // Med ett bilde: ingen piler, ingen småbilder. Står ikke hodet i galleriet, står det fast i en sirkel nede til høyre.
+  const ROLLE = { stilker: "Stilkene", portrett: "Blomsterhodet", plante: "I åkeren", bukett: "I bukett", plugg: "Pluggen", annet: "Bilde" }
+  const altFor = (x, s) => (x.rolle === "stilker" ? `Stilkene til ${s.fullt}` : x.rolle === "portrett" ? `Blomsterhodet til ${s.fullt}` : x.laant ? `Skabiosa i åkeren (plassholder, ikke ${s.fullt})` : `${s.fullt} i åkeren`)
+  const galleri = (s) => {
+    const b = s.bilder || []
+    const farger = `--t:${FARGE[s.grupper[0]].hex};--t2:${FARGE[s.grupper[1] || s.grupper[0]].hex}`
+    if (!b.length) return `<div class="galleri" style="${farger}"><div class="gramme gtom">${M.plass("s1stilk")}</div></div>`
+    const flere = b.length > 1
+    const fokus = (x) => (x.fokus ? ` style="--fokus:${x.fokus}"` : "")
+    const hode = !flere && s.bilde && b[0].rolle !== "portrett" ? `<img class="s1hode" src="${s.bilde}" alt="" width="380" height="380">` : ""
+    const bilde = (x, i) => `<figure class="gbilde${x.frilagt ? " gfri" : ""}${x.rolle === "portrett" ? " gport" : ""}${i ? "" : " na"}" data-i="${i}"${i ? " aria-hidden=\"true\"" : ""}><img ${i ? "data-src" : "src"}="${x.url}" alt="${esc(altFor(x, s))}"${fokus(x)} draggable="false"></figure>`
+    const sma = (x, i) => `<button type="button" class="gsmabilde${x.frilagt ? " gfri" : ""}" data-gvelg="${i}" data-rolle="${ROLLE[x.rolle]}" aria-label="Bilde ${i + 1} av ${b.length}: ${ROLLE[x.rolle]}"${i ? "" : " aria-current=\"true\""}><img src="${x.url}" alt=""${fokus(x)} loading="lazy" draggable="false"></button>`
+    return `<section class="galleri${flere ? " flere" : ""}" aria-label="Bilder av ${esc(s.fullt)}" style="${farger}">
+<div class="gramme"${flere ? " tabindex=\"0\" role=\"group\" aria-roledescription=\"bildegalleri\" aria-label=\"Bildene. Bla med piltastene.\"" : ""}>${b.map(bilde).join("")}${hode}${flere ? `<button type="button" class="rund forrige gpil" data-gbla="-1" aria-label="Forrige bilde"></button><button type="button" class="rund neste gpil" data-gbla="1" aria-label="Neste bilde"></button><p class="gteller" aria-live="polite"><span>1 av ${b.length}</span><span class="skjult">: ${ROLLE[b[0].rolle]}</span></p>` : ""}</div>
+${flere ? `<div class="gsma">${b.map(sma).join("")}</div>` : ""}</section>`
+  }
+
   const sort = (s, t, alle) => `${smuler(s)}
-<div class="bredde s1"><div class="s1bilde${s.foto ? " s1foto" : ""}">${s.foto ? `<img class="s1stilk" src="${s.foto.url}" alt="" width="900" height="600" style="--fokus:${s.foto.fokus}">` : s.stilker ? `<img class="s1stilk" src="${s.stilker}" alt="" width="711" height="760">` : s.bilde ? `<img class="s1stilk s1bare" src="${s.bilde}" alt="" width="380" height="380">` : M.plass("s1stilk")}${(s.foto || s.stilker) && s.bilde ? `<img class="s1hode" src="${s.bilde}" alt="" width="380" height="380">` : ""}</div>
+<div class="bredde s1">${galleri(s)}
 <div class="s1tekst"><h1>${esc(s.fullt)}${s.oppdiktet ? ` ${OPP}` : ""}</h1><p class="serie">${M.underMedSerie(s, t)}</p>${M.merker(s, t, { alt: true })}${M.dyrkere(s)}<div class="handling">${M.folg(s.fullt, true)}</div></div></div>
 <section class="bredde naboer" aria-labelledby="nab"><h2 id="nab" class="smalltittel">Flere scabiosa</h2>${M.klynge(naboer(s, alle), t, 0, 40)}</section>
 ${omArtene([s.art])}`

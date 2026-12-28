@@ -396,3 +396,17 @@ Det er tre ting:
 
 - **Skal hun fortsatt kunne handle uten konto?**
 - **Skal «lagre» og «følg» være samme knapp,** med e-post som et valg?
+## Filtre som egne sider (for eksempel /blomst/stauder)
+
+**Fra Marte 2026-12-28:** «Skal filter også fungere som en slags landingsside? Evt noen av dem? Som feks /stauder ?»
+
+**Forslag (ikke bestemt): noen få, ikke alle.**
+- **Egne sider med egen adresse, overskrift og et par setninger tekst** for det folk faktisk søker etter: livssyklus (stauder, ettårige, toårige) og bruk (de seks i `BRUK`, for eksempel snittblomster og tørkeblomster). Disse kan bli treff i Google og lenkes til fra forsiden, e-post og Instagram.
+- **Slektssiden** (`/blomst/scabiosa`) er allerede en slik side.
+- **Alt annet er vanlige filtre** i adressen (`?farge=rosa&kulde=hardfor`): kan deles, men blir ikke egne treff. Slik gjør bondekartet det i dag (`noindex, follow` og canonical til `/bonde`).
+- **En side vises først når den har noe å vise.** Biblioteket har 13 sorter, alle ettårig skabiosa, så «Stauder» ville vært tom i dag.
+
+**Må avklares før det bygges:**
+- **Adressen:** `/blomst/stauder` (under biblioteket, samme side med filteret satt og egen tekst) eller `/stauder` (kortere, men kolliderer med slekter hvis de ligger på samme nivå).
+- **Fire språk:** adressen og teksten må finnes på nb, sv, da og en («stauder», «perenner», «stauder», «perennials»).
+- **Hvem skriver teksten:** to–tre setninger per side, ellers blir siden bare en filtrert liste som Google regner som en kopi.

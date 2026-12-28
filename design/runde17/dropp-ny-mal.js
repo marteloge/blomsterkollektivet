@@ -1,7 +1,7 @@
 // RUNDE 17: markeringen i «Alle dropp» (dropp-ny.html). Rene funksjoner fra tilstand til HTML.
 // Brukes av dropp-ny.js i nettleseren og av dropp-ny-lag.js, som skriver standardtilstanden inn i siden så den virker uten skript.
 // Tilstanden står i adressen: ?tilstand=flere|ett|ingen|sluttsalg|kommer|tomt &antall=5|20 &topp=stor|middels|lav &hjelp=lenke|flytende
-// &hoder=av|rad|klynge &ki=skjul|vis &tittel=av|over &kortbilde=halv|hel|felt|av &toppfarge=lys|bilde &radfarge=av|pa &apne=2|3|4|7 &bilde=uten &kapsel=1 &rolig=1,
+// &hoder=av|rad|klynge &ki=skjul|vis &tittel=av|over &kortbilde=halv|hel|felt|av &toppfarge=lys|bilde &radfarge=av|pa &hover=rolig|flipp|tekst &sorter=30 &apne=2|3|4|7 &bilde=uten &kapsel=1 &rolig=1,
 // og filtrene &sending=post,henting &sted=stavanger &livssyklus=flerarig &bruk=snittblomst &blomst=skabiosa &farge=rosa,hvit.
 
 (() => {
@@ -17,7 +17,7 @@
   const TILSTANDER = ["flere", "ett", "ingen", "sluttsalg", "kommer", "tomt"]
   // Filtergruppene i adressen. Livssyklus og bruk står i samme liste («Kategori»), men er to grupper.
   const GRUPPER = ["sending", "sted", "livssyklus", "bruk", "blomst", "farge"]
-  const STANDARD = { tilstand: "flere", antall: 5, topp: "middels", hjelp: "flytende", hoder: "rad", ki: "skjul", tittel: "av", kortbilde: "halv", toppfarge: "lys", radfarge: "av" }
+  const STANDARD = { tilstand: "flere", antall: 5, topp: "middels", hjelp: "flytende", hoder: "rad", ki: "skjul", tittel: "av", kortbilde: "halv", toppfarge: "lys", radfarge: "av", hover: "rolig" }
 
   const lesAdresse = (sok) => {
     const p = new URLSearchParams(sok)
@@ -33,6 +33,8 @@
       kortbilde: verdi("kortbilde", ["halv", "hel", "felt", "av"], STANDARD.kortbilde),
       toppfarge: verdi("toppfarge", ["lys", "bilde"], STANDARD.toppfarge),
       radfarge: verdi("radfarge", ["av", "pa"], STANDARD.radfarge),
+      hover: verdi("hover", ["rolig", "flipp", "tekst"], STANDARD.hover),
+      sorter: p.get("sorter") === "30" ? 30 : 0,
       apne: ["2", "3", "4", "7"].includes(p.get("apne")) ? +p.get("apne") : 0,
       bilde: p.get("bilde") === "uten" ? "uten" : "med",
       kapsel: p.get("kapsel") === "1",
@@ -51,8 +53,9 @@
     const p = new URLSearchParams()
     if (t.tilstand !== STANDARD.tilstand) p.set("tilstand", t.tilstand)
     if (t.antall !== STANDARD.antall) p.set("antall", String(t.antall))
-    for (const k of ["topp", "hjelp", "hoder", "ki", "tittel", "kortbilde", "toppfarge", "radfarge"]) if (t[k] !== STANDARD[k]) p.set(k, t[k])
+    for (const k of ["topp", "hjelp", "hoder", "ki", "tittel", "kortbilde", "toppfarge", "radfarge", "hover"]) if (t[k] !== STANDARD[k]) p.set(k, t[k])
     if (t.apne) p.set("apne", String(t.apne))
+    if (t.sorter) p.set("sorter", String(t.sorter))
     if (t.bilde === "uten") p.set("bilde", "uten")
     if (t.kapsel) p.set("kapsel", "1")
     if (t.rolig) p.set("rolig", "1")
@@ -251,12 +254,40 @@
     return d.apner ? `Åpner ${D.dato(d.apner)}` : "Datoen er ikke satt"
   }
 
-  // Kortet. Stor skjerm: kortet fra i dag med sending, antall sorter og «mer» som kommer fram over hodene når pekeren
-  // står på kortet eller knappen har fokus. Mobil: samme markering som en lav rad (dropp-ny.css).
-  // De åpne kortene står tre i bredden og har plass til omtalen, som derfor står fast. «Mer» på hover er sortene og fristen.
+  // Hodene i én vannrett rad fra venstre tekstkant, med «+N» sist når ikke alle får plass. Hvor mange som får plass,
+  // avhenger av bredden på kortet: TRINN er antall hoder før «+N» på et bredt, middels og smalt kort (dropp-ny.css velger
+  // trinnet med en container query). Er det bare ett hode for mye, står det hodet i stedet for «+1».
+  // Sorter uten bilde av hodet står som en rund lapp med den blå tegningen av en knopp.
+  const TRINN = [6, 5, 4]
+  const hoderekke = (d) => {
+    const n = d.hoder.length
+    const vis = TRINN.map((k) => (n <= k + 1 ? n : k))
+    const hoder = d.hoder.slice(0, vis[0]).map((h, i) => {
+      const skjul = vis.map((v, t) => (i >= v ? `s${t}` : "")).filter(Boolean).join(" ")
+      const innhold = h.src ? `<img src="${h.src}" alt="" loading="lazy">` : "<img src=\"assets/tegninger/knopp.svg\" alt=\"\" loading=\"lazy\">"
+      return `<li class="${[h.src ? "" : "utenbilde", skjul].filter(Boolean).join(" ")}" style="--j: ${i}">${innhold}</li>`
+    })
+    const pluss = vis.map((v, t) => (n > v ? `<li class="flere p${t}">+${n - v}</li>` : "")).join("")
+    return `<ul class="hoderekke" aria-hidden="true">${hoder.join("")}${pluss}</ul>`
+  }
+
+  // Baksiden (?hover=flipp): alle sortene med hodet og navnet, høyst 16, og fristen. Knappen står utenfor vendingen, så den
+  // står på samme sted på begge sider. Baksiden leses av skjermleser bare når den kan vises (dropp-ny.css).
+  const BAKSIDE_HOYST = 16
+  const bakside = (d) => {
+    const n = d.hoder.length
+    const vis = n > BAKSIDE_HOYST ? d.hoder.slice(0, BAKSIDE_HOYST - 1) : d.hoder
+    const rader = vis.map((h) => `<li>${h.src ? `<img src="${h.src}" alt="" loading="lazy">` : "<img class=\"ub\" src=\"assets/tegninger/knopp.svg\" alt=\"\" loading=\"lazy\">"}<span>${esc(h.navn)}</span></li>`).join("")
+    return `<div class="bakside"><p class="baktittel">Sortene <small>${n}</small></p><ul class="sortliste">${rader}</ul>${n > vis.length ? `<p class="flere-sorter">og ${n - vis.length} til på droppsiden</p>` : ""}<p class="bakfrist">${esc(nar(d))}</p></div>`
+  }
+
+  // Kortet. Stor skjerm: navnet, omtalen, sendingen, antall sorter, bonden og hodene i én rad. Pekeren over kortet
+  // (?hover=rolig|flipp|tekst): bare bevegelse (standard), kortet snur og viser alle sortene, eller boksen med sortene og
+  // fristen fra før. Mobil: samme markering som en lav rad (dropp-ny.css).
   // Bildet (?kortbilde=halv|hel|felt): toppbildet til droppet, som toner over i fargen regnet ut fra bildet (--kortfarge,
   // kortfarger.py). Uten toppbilde: flaten i droppets to første farger med den blå tegningen av blomsten, og kortfargen
-  // regnet ut fra droppets første farge med samme regel i CSS. Bryteren står på <html> (dropp-ny.css).
+  // regnet ut fra droppets første farge med samme regel i CSS. Bryterne står på <html> (dropp-ny.css).
+  // .vender og .forside er display: contents, unntatt når kortet kan snus.
   const TEGNINGER = { skabiosa: "skabiosa", kosmos: "kosmos", revebjelle: "revebjelle", kornblomst: "knopp" }
   const kort = (d, i, forst = false) => {
     const id = `k-${d.id}`
@@ -267,13 +298,14 @@
     const bilde = d.topp
       ? `<span class="kortbilde" aria-hidden="true"><img src="${d.topp}" alt="" loading="lazy"></span>`
       : `<span class="kortbilde tegnet" aria-hidden="true"><img src="assets/tegninger/${tegning}.svg" alt="" loading="lazy"></span>`
-    return `<li class="kortpost${forst ? " forst" : ""}" style="--i: ${i}"><article class="dkort${d.status === "stengt" ? " stengt" : ""}${d.topp ? " har-bilde" : ""}" style="--tone: ${tone}; --tone2: ${tone2}${d.farge ? `; --kortfarge: ${d.farge}` : ""}">${bilde}
+    return `<li class="kortpost${forst ? " forst" : ""}" style="--i: ${i}"><article class="dkort${d.status === "stengt" ? " stengt" : ""}${d.topp ? " har-bilde" : ""}" style="--tone: ${tone}; --tone2: ${tone2}${d.farge ? `; --kortfarge: ${d.farge}` : ""}"><div class="vender"><div class="forside">${bilde}
   <div class="kortlinje"><h3 id="${id}">${esc(d.navn)}</h3><span class="${lappklasse(d)}">${esc(D.lapp(d))}${d.status === "stengt" ? ` ${OPP}` : ""}</span></div>
   <p class="kortingress">${esc(d.ingress)}</p>
   <p class="sending">${levering(d, ` ${OPP}`)}</p>
   <p class="droppom"><b>${flertall(d.hoder.length, "sort", "sorter")}</b>${d.fase === "sluttsalg" ? " · <span class=\"bindende\">Bindende bestilling</span>" : ""}</p>
   ${bondelinje(d)}
-  <div class="klynge">${hodeklynge(d)}<div class="mer"><p class="sortene"><b>Sortene:</b> ${esc(sortnavn(d))}</p><p class="frist">${esc(nar(d))}</p></div></div>
+  <div class="klynge">${hodeklynge(d)}${hoderekke(d)}<div class="mer"><p class="sortene"><b>Sortene:</b> ${esc(sortnavn(d))}</p><p class="frist">${esc(nar(d))}</p></div></div>
+  </div>${bakside(d)}</div>
   <div class="droppfot"><a class="${knappeklasse(d)}" href="#" aria-describedby="${id}"><span class="ktekst">${esc(knappetekst(d))}</span></a></div>
 </article></li>`
   }
@@ -424,6 +456,8 @@ ${rad("Antall", "antall", [[5, "5 dropp"], [20, "20 dropp"]])}
 ${rad("Åpne under toppen", "apne", [[0, "Som tilstanden"], [2, "2"], [3, "3"], [4, "4"], [7, "7"]])}
 ${rad("Overskriften", "tittel", [["av", "Av"], ["over", "Over filtrene"]])}
 ${rad("Bilde i kortene", "kortbilde", [["halv", "Halv, toner i fargen"], ["hel", "Hel, fargen nedenfra"], ["felt", "Felt øverst (forrige)"], ["av", "Av"]])}
+${rad("Pekeren over kortet", "hover", [["rolig", "Bare bevegelse"], ["flipp", "Kortet snur"], ["tekst", "Boksen med sortene (før)"]])}
+${rad("Sorter i et kort", "sorter", [[0, "Som dataene"], [30, "30 i det første kortet"]])}
 ${rad("Toppen til venstre", "toppfarge", [["lys", "Lys flate"], ["bilde", "Bildets farge"]])}
 ${rad("«Kommer»-radene", "radfarge", [["av", "Uten farge"], ["pa", "Svak tone"]])}
 ${rad("Toppen", "topp", [["stor", "Stor (runde 15)"], ["middels", "Middels"], ["lav", "Lav"]])}

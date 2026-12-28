@@ -14,7 +14,7 @@ const D = globalThis.DROPPDATA
 const M = globalThis.DROPPMAL
 
 const t = M.lesAdresse("")
-const alle = D.droppene(t.tilstand, t.antall, t.apne)
+const alle = D.droppene(t.tilstand, t.antall, t.apne, t.sorter)
 const liste = M.treff(alle, t)
 
 // Rotstrekene i den første pluggen, fra pluggene.tsx. Skriptet tegner dem én og én.
@@ -86,7 +86,7 @@ const pluggene = `<section class="plugg" id="plugg" aria-labelledby="plugg-titte
 </section>`
 
 const side = `<!doctype html>
-<html lang="nb" data-topp="${t.topp}" data-hjelp="${t.hjelp}" data-hoder="${t.hoder}" data-ki="${t.ki}" data-kortbilde="${t.kortbilde}" data-toppfarge="${t.toppfarge}" data-radfarge="${t.radfarge}">
+<html lang="nb" data-topp="${t.topp}" data-hjelp="${t.hjelp}" data-hoder="${t.hoder}" data-ki="${t.ki}" data-kortbilde="${t.kortbilde}" data-toppfarge="${t.toppfarge}" data-radfarge="${t.radfarge}" data-hover="${t.hover}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -107,6 +107,7 @@ const side = `<!doctype html>
     if (["hel", "felt", "av"].indexOf(sok.get("kortbilde")) >= 0) rot.dataset.kortbilde = sok.get("kortbilde")
     if (sok.get("toppfarge") === "bilde") rot.dataset.toppfarge = "bilde"
     if (sok.get("radfarge") === "pa") rot.dataset.radfarge = "pa"
+    if (["flipp", "tekst"].indexOf(sok.get("hover")) >= 0) rot.dataset.hover = sok.get("hover")
     if (["av", "rad", "klynge"].indexOf(sok.get("hoder")) >= 0) rot.dataset.hoder = sok.get("hoder")
     if (sok.get("ki") === "vis") rot.dataset.ki = "vis"
     if (sok.get("kapsel") === "1") rot.classList.add("kapsel")

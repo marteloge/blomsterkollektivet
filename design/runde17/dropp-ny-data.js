@@ -41,6 +41,7 @@
   const SLEKTER = {
     skabiosa: "Skabiosa", kornblomst: "Kornblomst", ringblomst: "Ringblomst", kosmos: "Kosmos", zinnia: "Zinnia",
     stemorsblomst: "Stemorsblomst", revebjelle: "Revebjelle", petunia: "Petunia",
+    aster: "Aster", knautia: "Knautia", nigella: "Nigella", solhatt: "Solhatt",
   }
   // Artene: slekt, levetid og bruk. Bruken er satt for skissen.
   const ARTER = {
@@ -54,6 +55,11 @@
     viola: ["stemorsblomst", "toarig", ["bed", "krukke", "spiselig"]],
     digitalis: ["revebjelle", "toarig", ["bed", "pollinator"]],
     petunia: ["petunia", "ettarig", ["krukke"]],
+    // Bare i prøven med 30 sorter (?sorter=30).
+    callistephus: ["aster", "ettarig", ["snittblomst"]],
+    knautia: ["knautia", "flerarig", ["snittblomst", "pollinator"]],
+    nigella: ["nigella", "ettarig", ["snittblomst", "torkeblomst"]],
+    rudbeckia: ["solhatt", "flerarig", ["bed", "pollinator"]],
   }
 
   // Blomsterhodene: fil (null: ingen bilde), navn, fargegrupper og art.
@@ -80,6 +86,15 @@
     revebjelle: [null, "Revebjelle Dalmatian Peach", ["rosa"], "digitalis"],
     petunia: [null, "Petunia Night Sky", ["lilla"], "petunia"],
     petunia2: [null, "Petunia Tidal Wave Red", ["rod"], "petunia"],
+    // Bare i prøven med 30 sorter (?sorter=30). Bildene er fra design/assets/blomst, navnene på sortene er diktet opp.
+    asterlilla: ["asters-lilla", "Aster Lilla Prinsesse", ["lilla"], "callistephus"],
+    asterrod: ["asters-rod", "Aster Rød Prinsesse", ["rod"], "callistephus"],
+    fama: ["fama", "Fama Deep Blue", ["lilla"], "caucasica"],
+    knautia: ["knautia", "Knautia Mars Midget", ["rod"], "knautia"],
+    nigella: ["nigella", "Nigella Miss Jekyll", ["bla"], "nigella"],
+    purity: ["purity", "Kosmos Purity", ["hvit"], "cosmos"],
+    solhatt: ["solhatt", "Solhatt Prairie Sun", ["gul"], "rudbeckia"],
+    zinniaq: ["zinnia-queen", "Zinnia Queen Red Lime", ["rod"], "zinnia"],
   }
   // I stauder er skabiosaen kaukasusskabiosa og kornblomsten fjellkornblomst (◇, samme bilder).
   const STAUDE = { atropurpurea: "caucasica", cyanus: "montana" }
@@ -181,7 +196,15 @@
     ...lag(["vaarskabiosa", "Vårskabiosa", ["vase"], "stengt", null, "April 2027", "Tidlig skabiosa til mai og juni.", ["banana", "white", "candy"], "henting", "ettarig"]),
   }
   // apne (2, 3, 4 eller 7): så mange åpne under toppen, pluss det i toppen, og de som kommer blant de fem første.
-  const droppene = (tilstand, antall, apne = 0) => {
+  // sorter = 30: det første droppet under toppen får 30 sorter, for å se hva hodene og baksiden gjør med mange.
+  const MANGE = Object.keys(HODER)
+  const droppene = (tilstand, antall, apne = 0, sorter = 0) => {
+    const liste = droppeneUten(tilstand, antall, apne)
+    if (sorter !== 30 || liste.length < 2) return liste
+    const rad = RADER.find((r) => r[0] === liste[1].id)
+    return liste.map((d, i) => (i === 1 ? { ...lag([...rad.slice(0, 7), MANGE.slice(0, 30), ...rad.slice(8)]), ...(d.fase ? { fase: d.fase } : {}) } : d))
+  }
+  const droppeneUten = (tilstand, antall, apne = 0) => {
     if (apne && tilstand === "flere") {
       const apneListe = ordne(ALLE.filter((d) => d.status === "apent")).slice(0, apne + 1)
       return ordne([...apneListe, ...ALLE.slice(0, 5).filter((d) => d.status === "kommer")])
