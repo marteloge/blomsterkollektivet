@@ -309,6 +309,17 @@ Det er tre ting:
 - **Ser `fjola@blomsterkollektivet.no` ut som en ansatt hos oss?** Adressen sier at hun er Blomsterkollektivet. Navnet «Fjola via Blomsterkollektivet» sier at hun selger gjennom oss.
 - **Hva skjer med adressen når en bonde slutter?**
 
+**Marte, 2026-12-29:** «Enig, tror vi beholder adressen som vår.» Bestemt: avsenderadressen er vår, ingen `[navn]@` nå. Hun spør om bare Pro og Premium skal kunne ta imot svar, og gratis sende fra en adresse som ikke tar imot svar, eller om alle bare skal henvises til nettsiden. Ikke bestemt.
+
+**Forslag (ikke bestemt): samme regel for alle, ikke per nivå.**
+
+- **E-postene om en bonde får knappen «Skriv til Fjola»,** som åpner en samtale i innboksen. Samtaler kan allerede høre til en ordre, en påmelding eller en vanlig henvendelse (`apps/backend/src/modules/samtale/models/felles.ts`).
+- **Svaradressen til bonden tas bort.** Da vises ikke den private e-posten hennes til kunden, og alt om en ordre står ett sted.
+- **Svar på e-posten skal ikke forsvinne.** Så lenge det er få, kan de gå til `hei@`, som i dag når `EPOST_INGEN_SVAR` ikke er satt. Blir det mange, er det da svar inn på plattformen (måte 3) er verdt å bygge.
+- **Hvorfor ikke per nivå:** kunden vet ikke hvilket nivå bonden har. Svarer hun på kvitteringen fra en gratisbonde og ingen leser det, er det butikken som ser dårlig ut. Å kunne nås er ikke noe å ta betalt for.
+
+**Spørsmål:** vil bøndene ha svarene i sin egen e-post? Spør Fjola.
+
 ## Kundens profil: se kjøpene, lagre blomster, logge inn med Google
 
 **Marte, 2026-12-28:** «Når noen handler, så skulle vi gjerne hatt en profil til kunden sånn at de kan se sine ordre, og at de skal kunne "lagre" blomster, følge ting osv. med en egen profil. Bør nok ha login med Google osv.» Og: «Om en kjøper noe på en e-post, så kan kanskje kjøpene dukke opp om en lager en profil med den e-posten?» Skrives ned enn så lenge.
