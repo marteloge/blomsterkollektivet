@@ -21,6 +21,8 @@
   --pilmaske: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 12'%3E%3Cpath d='M0 6h24M19 1l5 5-5 5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
   --bjellemaske: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E");
   --ease: cubic-bezier(.2, .8, .2, 1);
+  /* Samme kurve og varighet som klyngen på forsiden når den gir plass til panelet (forside.css: .62s). */
+  --flyt: cubic-bezier(.2, .8, .2, 1);
   --linjeh: 60px;
 }
 * { box-sizing: border-box; }
@@ -33,8 +35,13 @@ ul, ol { list-style: none; }
 h1, h2, h3 { font: 400 1em/1.04 var(--serif); letter-spacing: -.005em; color: var(--tittelfarge); }
 button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--blekk); outline-offset: 3px; }
+/* Overskrifter som får fokus fra skriptet (tabindex="-1"), tegner ingen ramme. Det man tabber til selv, gjør det. */
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; }
 .skjult { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.bredde { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+/* RUTENETTET: én venstrekant for alt. Toppen, logoen, overskriften, menyen og blomstene står innenfor samme ramme
+   (høyst 1440 piksler, 40 piksler inn fra kanten). Menyen og panelet tar plass inne i rammen. Bare området med
+   blomstene endrer bredde. Ingenting i toppen flytter seg når menyen eller panelet åpnes. */
+.bredde { max-width: 1440px; margin: 0 auto; padding: 0 40px; }
 .hopplenke { position: absolute; left: 12px; top: -60px; z-index: 60; padding: 10px 16px; border-radius: 999px; background: var(--kort); font-weight: 700; }
 .hopplenke:focus { top: 12px; }
 .dus { color: var(--dus); }
@@ -56,7 +63,7 @@ button, input, select { font: inherit; color: inherit; }
 .rund.forrige::before { transform: scaleX(-1); }
 
 /* ================= TOPPEN, som i butikken */
-.hode { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 40px 18px; }
+.hode { display: flex; justify-content: space-between; align-items: center; gap: 24px; max-width: 1440px; margin: 0 auto; padding: 22px 40px 18px; }
 .logo { font: 400 30px/1 var(--serif); color: var(--tittelfarge); }
 .hode nav { display: flex; gap: 32px; font-size: 16px; font-weight: 600; }
 .hode nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
@@ -75,7 +82,7 @@ button, input, select { font: inherit; color: inherit; }
 .kilde { display: inline-block; margin-left: 6px; padding: 0 7px; border: 1px dashed color-mix(in srgb, var(--trykk) 55%, transparent); border-radius: 999px; color: var(--trykk); font-size: 11px; font-weight: 700; letter-spacing: 0; text-transform: none; vertical-align: 1px; }
 .antall { font-size: 14.5px; font-weight: 700; color: var(--dus); font-variant-numeric: tabular-nums; }
 .smalltittel { font: 700 13px/1.3 var(--sans); letter-spacing: .02em; color: var(--dus); }
-.kreditt { margin-top: 36px; padding-bottom: 120px; font-size: 13px; color: var(--dus); }
+.kreditt { margin-top: 28px; padding-bottom: 120px; font-size: 13px; color: var(--dus); }
 
 .tegning { display: block; background: no-repeat center / contain; }
 .t-skabiosa { background-image: url("assets/tegninger/skabiosa.svg"); }
@@ -140,17 +147,16 @@ button, input, select { font: inherit; color: inherit; }
 .folg[aria-pressed="true"] { background: var(--tittelfarge); color: var(--bunn); }
 .handling { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
 
-.utenbilde { display: grid; place-items: center; align-content: center; gap: 4px; aspect-ratio: 1; border: 1.5px dashed color-mix(in srgb, var(--trykk) 45%, transparent); border-radius: 50%; }
-.utenbilde .tegning { width: 46%; aspect-ratio: 1; }
-.treff .utenbilde .tegning { transform: translateY(-10%); }
-.utenbilde small { font-size: 12px; font-weight: 700; color: var(--trykk); }
+/* PLASSHOLDEREN: den blå stiplede sirkelen og én linje tekst, uten tegning. Teksten følger størrelsen på sirkelen
+   (container-enheter), så den holder seg lesbar og inne i sirkelen også når den er liten. */
+.utenbilde { container-type: inline-size; padding: 14%; text-align: center; display: grid; place-items: center; align-content: center; gap: 4px; aspect-ratio: 1; border: 1.5px dashed color-mix(in srgb, var(--trykk) 45%, transparent); border-radius: 50%; }
+.utenbilde small { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 3; -webkit-box-orient: vertical; font-size: clamp(10px, 12cqi, 16px); font-weight: 700; line-height: 1.15; color: var(--trykk); overflow-wrap: anywhere; hyphens: auto; }
 
-/* Tomt resultat: en blå tegning, én linje, og hva hvert valg gir om det tas bort. */
-.tomt { display: flex; align-items: center; gap: 32px; padding: 34px 0 60px; }
-.tomt .tegning { flex: none; width: 130px; height: 178px; }
+/* TOMT RESULTAT: midt i området der blomstene står, vannrett og loddrett i det synlige området under toppen. */
+.tomt { display: grid; justify-items: center; align-content: center; min-height: max(300px, calc(100svh - 210px)); padding: 0 0 24px; text-align: center; }
 .tomt .tomttittel { margin: 0; font: 400 32px/1.1 var(--serif); color: var(--tittelfarge); }
-.tomt p { margin-top: 6px; font-size: 15.5px; }
-.tomt ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+.tomt p { margin-top: 8px; font-size: 15.5px; }
+.tomt ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 14px; }
 
 .smuler { padding-top: 6px; }
 .smuler ol { display: flex; flex-wrap: wrap; font-size: 14px; }
@@ -195,28 +201,26 @@ button, input, select { font: inherit; color: inherit; }
 .fargevalg.av .prikk { opacity: .3; }
 .snarveier { display: flex; flex-wrap: wrap; gap: 7px; padding-left: 18px; border-left: 1px solid var(--linje); }
 .snarveier:not(:has(.snarvei)) { padding-left: 0; border-left: 0; }
-.menyknapp { gap: 8px; padding: 8px 15px 8px 11px; border-color: var(--blekk); background: var(--kort); }
+.menyknapp { gap: 8px; padding: 8px 15px 8px 11px; border-color: var(--blekk); background: var(--kort); transition: border-color .15s, background-color .15s, color .15s; }
 .menyknapp svg { width: 19px; height: 19px; }
 .menyknapp[aria-expanded="true"] { background: var(--blekk); color: var(--bunn); }
 .menyknapp[aria-expanded="true"] .merketall { background: var(--bunn); color: var(--blekk); }
 #toppknapp:empty { display: none; }
 
 /* ================= MENYEN TIL VENSTRE (fra 901 piksler). «Arbeidet» er et rutenett med menyen i første spalte.
-   Lukket: spalten er 0 bred, og menyen er borte. ?meny=ved (fra 1200 piksler): spalten blir 284 piksler, og blomstene
-   gir plass. Siden bruker da hele bredden, så blomstene ikke blir smalere enn nødvendig. ?meny=over, og alltid under
-   1200 piksler: spalten forblir 0, og menyen flyter oppå blomstene ute ved venstre kant av vinduet. Blomstene står stille.
+   Lukket: spalten er 0 bred, og menyen er borte. ?meny=ved (fra 1200 piksler): spalten blir 284 piksler, og bare
+   blomstene gir plass (de glir dit med FLIP). Toppen står stille. ?meny=over, og alltid under 1200 piksler: spalten
+   forblir 0, og menyen flyter oppå venstre del av blomstene. Blomstene står stille.
    Menyen står fast (sticky) mens man ruller, og ruller selv når den er høyere enn vinduet. */
 .filtermeny { display: none; }
 @media (min-width: 901px) {
-  .arbeid { display: grid; grid-template-columns: 0 minmax(0, 1fr); max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+  .arbeid { display: grid; grid-template-columns: 0 minmax(0, 1fr); }
   .arbeidinn { grid-column: 2; grid-row: 1; min-width: 0; }
-  .filtermeny { grid-column: 1; grid-row: 1; position: sticky; top: 12px; z-index: 30; align-self: start; display: flex; flex-direction: column; width: 284px; max-height: calc(100vh - 24px); margin-left: calc(-1 * (max(0px, (100vw - 1240px) / 2) + 24px)); border-radius: 24px; background: var(--kort); box-shadow: var(--skygge-hoy); visibility: hidden; opacity: 0; transform: translateX(-28px); transition: transform .4s var(--ease), opacity .25s ease, visibility 0s .4s; }
-  .menyapen .filtermeny { visibility: visible; opacity: 1; transform: none; transition: transform .4s var(--ease), opacity .25s ease, visibility 0s; }
+  .filtermeny { grid-column: 1; grid-row: 1; position: sticky; top: 12px; z-index: 30; align-self: start; display: flex; flex-direction: column; width: 284px; max-height: calc(100vh - 24px); border-radius: 24px; background: var(--kort); box-shadow: var(--skygge-hoy); visibility: hidden; opacity: 0; transform: translateX(-28px); transition: transform .62s var(--flyt), opacity .3s ease, visibility 0s .62s; }
+  .menyapen .filtermeny { visibility: visible; opacity: 1; transform: none; transition: transform .62s var(--flyt), opacity .3s ease .08s, visibility 0s; }
   .menyinn { display: flex; flex-direction: column; min-height: 0; }
   .menytopp { display: flex; align-items: center; gap: 10px; padding: 16px 14px 6px 20px; }
   .menytopp h2 { font-size: 26px; }
-  .menytopp h2:focus { outline: none; }
-  .menytopp h2:focus-visible { outline: 2px solid var(--blekk); outline-offset: 4px; }
   .menytopp .antall { margin-right: auto; font-size: 13.5px; }
   .menyrull { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 6px 20px 16px; scrollbar-width: thin; }
   .menyrull .grupper { gap: 16px; }
@@ -231,21 +235,20 @@ button, input, select { font: inherit; color: inherit; }
   [data-rad="ingen"] #valgte .valgte { margin-top: 12px; }
 }
 @media (min-width: 1200px) {
-  [data-meny="ved"].menyapen :is(.arbeid, .topp1, .sl1, .smuler) { max-width: none; padding: 0 24px; }
   [data-meny="ved"].menyapen .arbeid { grid-template-columns: 284px minmax(0, 1fr); column-gap: 28px; }
-  [data-meny="ved"].menyapen .filtermeny { margin-left: 0; }
 }
 /* Uten skript står menyen åpen ved siden av, så alle filtrene kan nås som lenker. Krysset trengs ikke da. */
 @media (min-width: 901px) {
-  html:not(.js) :is(.arbeid, .topp1, .sl1, .smuler) { max-width: none; padding: 0 24px; }
   html:not(.js) .arbeid { grid-template-columns: 284px minmax(0, 1fr); column-gap: 28px; }
-  html:not(.js) .filtermeny { margin-left: 0; visibility: visible; opacity: 1; transform: none; }
+  html:not(.js) .filtermeny { visibility: visible; opacity: 1; transform: none; }
   html:not(.js) :is(.filtermeny .lukk, .menyknapp) { display: none; }
 }
 #valgte { margin-top: 6px; }
 
-.scene { position: relative; display: grid; margin-top: 6px; }
-.scene > * { grid-area: 1 / 1; min-width: 0; }
+/* SCENEN: blomstene og panelet i to spalter. Uten valgt sort er panelspalten 0 bred. Blomstene glir på plass (FLIP i
+   bibliotek.js) i stedet for å krympe som et bilde, så flisene får færre spalter og teksten holder størrelsen. */
+.scene { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 0; margin-top: 6px; }
+.scene > #treff { grid-column: 1; grid-row: 1; min-width: 0; }
 #treff { min-width: 0; }
 /* KLYNGEN, fra favoritt.css: hodene overlapper, er vridd og har ulik størrelse. --per er hoder per rad. */
 .klynge { --per: var(--per-bred, 7); display: flex; flex-wrap: wrap; justify-content: center; padding: 1.5% 2% 5%; }
@@ -262,15 +265,15 @@ button, input, select { font: inherit; color: inherit; }
 .treff:focus-visible { outline-offset: -4px; }
 .treff::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; background: var(--kort); box-shadow: 0 14px 28px -16px color-mix(in srgb, var(--skygge) 70%, transparent); opacity: 0; transform: scale(.7); transition: opacity .3s ease, transform .4s cubic-bezier(.2, .8, .2, 1.3); }
 .treff[aria-current="true"]::before { opacity: 1; transform: scale(1); }
+.treff, .flislenke { transform-origin: 0 0; }
 .treff img, .treff .utenbilde { position: relative; width: 100%; aspect-ratio: 1; object-fit: contain; transform: rotate(var(--r, 0deg)) scale(var(--s, 1)); transition: transform .3s cubic-bezier(.2, .8, .2, 1.4); }
 .treff .utenbilde { transform: scale(.78); background: color-mix(in srgb, var(--kort) 40%, transparent); }
 .treff:is(:hover, :focus-visible) img { transform: rotate(0deg) scale(calc(var(--s, 1) * 1.14)); }
 .treff[aria-current="true"] img { transform: rotate(0deg) scale(calc(var(--s, 1) * 1.1)); }
 .treff b { position: absolute; left: 50%; top: calc(100% - 14px); z-index: 2; padding: 5px 11px 6px; border-radius: 10px; background: var(--kort); box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--skygge) 80%, transparent); font-size: 13px; line-height: 1.2; white-space: nowrap; opacity: 0; transform: translate(-50%, -6px); pointer-events: none; transition: opacity .15s, transform .2s; }
-.treff:is(:hover, :focus-visible) b, .treff:has(.utenbilde) b { opacity: 1; transform: translate(-50%, 0); }
-/* Uten bilde: navnet står inne i den stiplede sirkelen, under tegningen, så det ikke dekker hodet under. */
-.treff:has(.utenbilde) b { top: auto; bottom: 20%; padding: 0; background: none; box-shadow: none; font-size: 12px; font-weight: 700; color: var(--trykk); }
-.treff .utenbilde small { display: none; }
+.treff:is(:hover, :focus-visible) b { opacity: 1; transform: translate(-50%, 0); }
+/* Uten bilde: navnet står inne i den stiplede sirkelen (Hoder har ikke noe annet å kjenne sorten igjen på). */
+.treff .utenbilde small { font-size: clamp(9.5px, 12cqi, 14px); }
 /* Kan bestilles nå: en liten burgunder prikk ved hodet. Forklart i panelet og for skjermlesere. */
 .kan { position: absolute; right: 21%; top: 19%; z-index: 1; width: 17px; height: 17px; border: 3px solid var(--kort); border-radius: 50%; background: var(--tittelfarge); box-shadow: 0 3px 8px -2px rgb(0 0 0 / .35); transition: opacity .2s; }
 .treff:is(:hover, :focus-visible) .kan { opacity: 0; }
@@ -291,22 +294,23 @@ button, input, select { font: inherit; color: inherit; }
 .fargebolk .fliser + .resten { margin-top: 14px; }
 
 /* PANELET. Klyngen krymper og legger seg til venstre, panelet glir inn fra høyre. */
-.panel { position: sticky; top: 84px; z-index: 6; justify-self: end; align-self: start; width: 400px; max-height: calc(100vh - 100px); overflow: auto; padding: 16px 24px 22px; border-radius: 28px; background: var(--kort); box-shadow: var(--skygge-hoy); opacity: 0; transform: translateX(48px); transition: transform .5s var(--ease), opacity .3s ease; }
-.harvalg .panel { opacity: 1; transform: none; transition-delay: .06s; }
-.scene #treff { transform-origin: 0 0; transition: transform .6s var(--ease); }
-/* Hvor mye blomstene krymper, regnes ut av skriptet (--k) ut fra bredden på scenen og panelet, så de aldri havner
-   under panelet, heller ikke når menyen står ved siden av. */
-.harvalg #treff { transform: scale(var(--k, .64)); }
+.panel { position: sticky; top: 84px; z-index: 6; justify-self: end; align-self: start; width: 400px; max-height: calc(100vh - 100px); overflow: auto; padding: 16px 24px 22px; border-radius: 28px; background: var(--kort); box-shadow: var(--skygge-hoy); opacity: 0; transform: translateX(48px); transition: transform .62s var(--flyt), opacity .4s ease; }
+.harvalg .panel { opacity: 1; transform: none; }
+.scene.harvalg { grid-template-columns: minmax(0, 1fr) 400px; column-gap: 24px; }
+.scene > .panel { grid-column: 2; grid-row: 1; width: auto; justify-self: stretch; }
+/* Mens panelet lukkes, ligger det oppå høyre kant og glir ut, så blomstene kan ta plassen med en gang. */
+.scene > .panel.ut { position: absolute; right: 0; top: 0; width: 400px; }
 .dtopp { display: flex; align-items: center; gap: 6px; }
 .teller { margin-right: auto; font-size: 13.5px; font-weight: 700; color: var(--dus); font-variant-numeric: tabular-nums; }
 .dbilde { position: relative; display: grid; place-items: center; height: 200px; margin: 4px 0 6px; }
 .dbilde .dstilk { max-height: 200px; width: auto; max-width: 78%; object-fit: contain; }
-.dbilde .dstilk.utenbilde { height: 200px; width: 200px; max-width: none; }
+.dbilde .dstilk.utenbilde { height: 180px; width: 180px; max-width: none; }
+.dbilde-foto { height: 230px; margin: 6px -8px 8px; }
+.dbilde-foto .dstilk { width: 100%; max-width: none; height: 100%; max-height: none; object-fit: cover; object-position: var(--fokus, 50% 50%); border-radius: 18px; }
+.dbilde-foto .dhode { right: 10px; bottom: -14px; }
 .dhode { position: absolute; right: 0; bottom: 4px; width: 104px; padding: 6px; border-radius: 50%; background: var(--kort); box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--skygge) 80%, transparent); }
 .dtekst .serie { font-size: 13.5px; font-weight: 700; color: var(--dus); }
 .dtekst h2 { margin: 2px 0 12px; font-size: 32px; text-wrap: balance; }
-.dtekst h2:focus { outline: none; }
-.dtekst h2:focus-visible { outline: 2px solid var(--blekk); outline-offset: 4px; }
 .panel.bytter :is(.dbilde, .dtekst) { animation: inn .35s var(--ease); }
 .bakteppe { display: none; }
 
@@ -329,7 +333,9 @@ button, input, select { font: inherit; color: inherit; }
 .s1 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: center; margin-top: 14px; }
 .s1bilde { position: relative; display: flex; align-items: center; justify-content: center; height: min(640px, calc(100vh - 150px)); min-height: 420px; }
 .s1stilk { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
-.s1stilk.utenbilde { height: 70%; width: auto; }
+.s1stilk.utenbilde { height: auto; width: min(70%, 380px); }
+.s1foto .s1stilk { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); border-radius: 30px; }
+.s1foto .s1hode { right: 4%; bottom: 4%; }
 .s1hode { position: absolute; right: 2%; bottom: 6%; width: 32%; padding: 10px; border-radius: 50%; background: var(--kort); box-shadow: var(--skygge-hoy); }
 .js:not(.rolig) .s1hode { animation: sveve 6s ease-in-out infinite alternate; }
 @keyframes sveve { from { transform: translateY(3px) rotate(-3deg); } to { transform: translateY(-5px) rotate(3deg); } }
@@ -346,8 +352,9 @@ button, input, select { font: inherit; color: inherit; }
 .sgruppe { display: inline-flex; gap: 7px; align-items: center; }
 .ren .styring { display: none; }
 
-/* Nye treff toner inn, de første først. */
-.kommer :is(.klynge > li, .flis, .tomt) { animation: inn .45s var(--ease) backwards; animation-delay: calc(min(var(--i, 0), 24) * 14ms); }
+/* Spøkelsene: blomster som tas bort av et filter, ligger et øyeblikk i et eget lag og toner ut der de sto. */
+.spokelag { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.spokelag > * { position: fixed; margin: 0; list-style: none; }
 @keyframes inn { from { opacity: 0; transform: translateY(10px) scale(.96); } }
 
 /* ================= TOPPEN på oversikten: tittelen, antallet, visningsbryteren og søket på én linje. */
@@ -369,10 +376,15 @@ button, input, select { font: inherit; color: inherit; }
 .flislenke:focus-visible { outline: 2.5px solid var(--blekk); outline-offset: 3px; }
 .flislenke:is(:hover, :focus-visible) { transform: translateY(-4px); box-shadow: var(--skygge-hoy); }
 .flislenke[aria-current="true"] { box-shadow: 0 0 0 2.5px var(--blekk), var(--skygge-hoy); }
-.fbilde { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 236px; padding: 20px 14px 0; }
+.fbilde { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 236px; padding: 20px 14px 0; border-radius: 22px 22px 0 0; }
+/* FOTO MED BAKGRUNN fyller hele bildeflaten, beholder fargene og skarpheten, og toner bare i nederste kant over i
+   flisens farge. Teksten står under bildet, på fargen. Samme høyde og samme tekstlinje som de frilagte stilkene. */
+.flis-foto .fbilde { padding: 0; overflow: hidden; }
+.fstilk.ffoto { object-fit: cover; object-position: var(--fokus, 50% 50%); transform-origin: 50% 50%; -webkit-mask-image: linear-gradient(to bottom, #000 64%, transparent 100%); mask-image: linear-gradient(to bottom, #000 64%, transparent 100%); }
+.flis-foto .fhode { bottom: 10px; }
 .fstilk { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; transition: transform .45s var(--ease); }
 .fstilk.fhodestor { padding: 8% 8% 4%; object-position: 50% 50%; filter: drop-shadow(0 10px 12px color-mix(in srgb, var(--skygge) 40%, transparent)); }
-.fstilk.utenbilde { flex: none; align-self: center; width: 140px; height: 140px; background: color-mix(in srgb, var(--kort) 50%, transparent); }
+.fstilk.utenbilde { flex: none; align-self: center; width: 140px; height: 140px; padding: 16px; background: color-mix(in srgb, var(--kort) 50%, transparent); }
 .flislenke:is(:hover, :focus-visible, [aria-current="true"]) .fstilk { transform: scale(1.04); }
 .fhode { position: absolute; right: 8px; bottom: 4px; width: 38%; padding: 4px; border-radius: 50%; background: var(--kort); box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--skygge) 80%, transparent); opacity: 0; transform: scale(.6) rotate(-14deg); transition: opacity .25s, transform .35s cubic-bezier(.2, .8, .2, 1.3); }
 .flislenke:is(:hover, :focus-visible, [aria-current="true"]) .fhode { opacity: 1; transform: none; }
@@ -414,8 +426,9 @@ button, input, select { font: inherit; color: inherit; }
 
 /* ================= MELLOMSTORE SKJERMER */
 @media (min-width: 901px) and (max-width: 1160px) {
-  .panel { width: 340px; padding: 14px 20px 20px; }
-  .harvalg #treff { transform: scale(var(--k, .6)); }
+  .panel { padding: 14px 20px 20px; }
+  .scene.harvalg { grid-template-columns: minmax(0, 1fr) 340px; }
+  .scene > .panel.ut { width: 340px; }
   .dbilde { height: 180px; }
   .dbilde .dstilk { max-height: 180px; }
   .snarveier .valg { padding: 6px 11px; font-size: 13.5px; }
@@ -437,8 +450,7 @@ button, input, select { font: inherit; color: inherit; }
   .hode nav { display: none; }
   .meny { display: inline-flex; }
   .kreditt { padding-bottom: 40px; }
-  .tomt { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 20px; }
-  .tomt .tegning { width: 80px; height: 110px; }
+  .tomt { min-height: max(260px, calc(100svh - 330px)); }
   .tomt .tomttittel { font-size: 26px; }
   .omarten { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 60px; }
   .omarten h2 { font-size: 26px; }
@@ -457,7 +469,6 @@ button, input, select { font: inherit; color: inherit; }
   .sl1 .visbryter { order: 4; }
   .snarveier { display: none; }
   .menyknapp, #toppknapp { display: none; }
-  .arbeid { padding: 0 20px; }
   .fargerad { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; gap: 0; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
   .fargerad::-webkit-scrollbar { display: none; }
   .fargevalg { flex: none; min-width: 50px; font-size: 11.5px; }
@@ -492,9 +503,8 @@ button, input, select { font: inherit; color: inherit; }
   .kapsel { bottom: calc(12px + env(safe-area-inset-bottom)); }
   :not([data-side="sort"]) .kapsel { bottom: calc(var(--linjeh) + 10px + env(safe-area-inset-bottom)); }
   .treff b { display: none; }
-  .treff:has(.utenbilde) b { display: none; }
   .kan { width: 11px; height: 11px; border-width: 2px; }
-  .harvalg #treff { transform: none; }
+  .scene.harvalg { grid-template-columns: minmax(0, 1fr) 0; column-gap: 0; }
   .panel { position: fixed; inset: auto 0 0; z-index: 70; width: auto; max-height: 86svh; padding: 10px 20px calc(20px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; opacity: 1; transform: translateY(105%); transition: transform .42s var(--ease); }
   .panel::before { content: ""; display: block; width: 40px; height: 4px; margin: 0 auto 8px; border-radius: 4px; background: var(--linje); }
   .harvalg .panel { transform: none; transition-delay: 0s; }
@@ -520,7 +530,7 @@ button, input, select { font: inherit; color: inherit; }
 
 /* ================= MINDRE BEVEGELSE: ingenting glir eller spretter. Panelet, arkene og treffene toner bare. */
 .rolig *, .rolig *::before, .rolig *::after { animation: none !important; }
-.rolig :is(.panel, #treff, .treff img, .treff::before, .flislenke, .fstilk, .fhode, .fom, .fmer, .fargevalg .prikk, .filterark, .filtermeny) { transition: opacity .2s ease, visibility 0s !important; }
+.rolig :is(.panel, .treff img, .treff::before, .flislenke, .fstilk, .fhode, .fom, .fmer, .fargevalg .prikk, .filterark, .filtermeny) { transition: opacity .2s ease, visibility 0s !important; }
 .rolig .filtermeny { transform: none; }
 .rolig .panel, .rolig .harvalg .panel, .rolig .fhode, .rolig .fmer { transform: none; }
 .rolig .flislenke:is(:hover, :focus-visible), .rolig .flislenke:is(:hover, :focus-visible) .fstilk { transform: none; }

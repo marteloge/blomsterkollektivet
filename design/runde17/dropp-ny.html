@@ -17,7 +17,7 @@
     rot.classList.add("js")
     if (["stor", "middels", "lav"].indexOf(sok.get("topp")) >= 0) rot.dataset.topp = sok.get("topp")
     if (sok.get("hjelp") === "lenke") rot.dataset.hjelp = "lenke"
-    if (["av", "alle"].indexOf(sok.get("kortbilde")) >= 0) rot.dataset.kortbilde = sok.get("kortbilde")
+    if (["navn", "alle", "av"].indexOf(sok.get("kortbilde")) >= 0) rot.dataset.kortbilde = sok.get("kortbilde")
     if (["av", "rad", "klynge"].indexOf(sok.get("hoder")) >= 0) rot.dataset.hoder = sok.get("hoder")
     if (sok.get("ki") === "vis") rot.dataset.ki = "vis"
     if (sok.get("kapsel") === "1") rot.classList.add("kapsel")
@@ -41,7 +41,7 @@
   </div>
   <div class="bredde" id="innhold">
 <article class="vindu" aria-labelledby="v-scoop">
-  <img class="vindubilde" src="assets/topp/scoop.webp" alt="" width="1672" height="941">
+  <span class="vinduramme" aria-hidden="true"><img class="vindubilde" src="assets/topp/scoop.webp" alt="" width="1672" height="941"></span>
   <div class="vinduinn">
     <p class="vstatus v-apent"><span class="vhoved">Åpent nå · 34 dager igjen</span><span class="vmer">Bestill innen 31. januar</span></p>
     <p class="dbonde"><span class="dportretter"><span class="dportrett"><img src="assets/folk/marte.jpg" alt="" loading="lazy" style="object-position: 47% 32%; transform: scale(1.7); transform-origin: 47% 32%"></span></span><span><b>Blomster i Byen</b><span class="sted">Stavanger</span></span></p>
@@ -53,9 +53,8 @@
   <ul class="sorthoder" style="--per: 4" aria-hidden="true"><li><img src="assets/hoder/banana-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/focal-scoop-white.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/red-velvet-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/lavender-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/candy-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/bon-bon-scoop-punch.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/sweet-cherry-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/marshmallow-scoop.webp" alt="" loading="lazy"></li></ul>
   <ul class="hoderad" aria-hidden="true"><li><img src="assets/hoder/banana-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/focal-scoop-white.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/red-velvet-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/lavender-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/candy-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/bon-bon-scoop-punch.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/sweet-cherry-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/marshmallow-scoop.webp" alt="" loading="lazy"></li><li class="flere">+5</li></ul>
   <span class="ki">Bildet er laget med KI</span>
-  
 </article>
-<section class="del d-apne" aria-labelledby="h-apne"><h2 class="delskille" id="h-apne">Åpne nå <small>3 dropp</small></h2><ul class="kortliste"><li class="kortpost forst" style="--i: 0"><article class="dkort har-bilde" style="--tone: #F2DB73"><span class="kortbilde" aria-hidden="true"><img src="assets/topp/scoop.webp" alt="" loading="lazy"></span>
+<section class="del d-apne" aria-labelledby="h-apne"><h2 class="delskille" id="h-apne">Åpne nå <small class="bare-stor">2 dropp</small><small class="bare-mobil">3 dropp</small></h2><ul class="kortliste"><li class="kortpost forst" style="--i: 0"><article class="dkort har-bilde" style="--tone: #F2DB73; --tone2: #9B7FCB"><span class="kortbilde" aria-hidden="true"><img src="assets/topp/scoop.webp" alt="" loading="lazy"></span>
   <div class="kortlinje"><h3 id="k-scoop">Scoop</h3><span class="lapp hast">34 dager igjen</span></div>
   <p class="kortingress">Skabiosa med tette, runde blomster på lange stilker.</p>
   <p class="sending"><svg class="ikon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h14v9H3z M3 6.5l7 5 7-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><b>Sendes i posten</b> · april 2027 <span class="opp" title="Oppdiktet i skissen: finnes ikke på droppet i dag">◇</span></span></p>
@@ -64,7 +63,7 @@
   <div class="klynge"><ul class="sorthoder" style="--per: 4" aria-hidden="true"><li><img src="assets/hoder/banana-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/focal-scoop-white.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/red-velvet-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/lavender-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/candy-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/bon-bon-scoop-punch.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/sweet-cherry-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/marshmallow-scoop.webp" alt="" loading="lazy"></li></ul><div class="mer"><p class="sortene"><b>Sortene:</b> Banana, White, Red Velvet, Lavender og 9 til</p><p class="frist">Bestill innen 31. januar</p></div></div>
   <div class="droppfot"><a class="knapp kortlenke" href="#" aria-describedby="k-scoop"><span class="ktekst">Gå til droppet</span></a></div>
 </article></li>
-<li class="kortpost" style="--i: 1"><article class="dkort har-bilde" style="--tone: #EE9B4E"><span class="kortbilde" aria-hidden="true"><img src="assets/topp/bukett-kosmos.jpg" alt="" loading="lazy"></span>
+<li class="kortpost" style="--i: 1"><article class="dkort har-bilde" style="--tone: #EE9B4E; --tone2: #F3A1BE"><span class="kortbilde" aria-hidden="true"><img src="assets/topp/bukett-kosmos.jpg" alt="" loading="lazy"></span>
   <div class="kortlinje"><h3 id="k-sommer">Sommerblomster til snitt</h3><span class="lapp hast">48 dager igjen</span></div>
   <p class="kortingress">Zinnia, kosmos, kornblomst og ringblomst. Blomstrer hele sommeren.</p>
   <p class="sending"><span class="likoner"><svg class="ikon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h14v9H3z M3 6.5l7 5 7-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="ikon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s-5.5-5.2-5.5-9.2a5.5 5.5 0 0 1 11 0C15.5 12.8 10 18 10 18z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8.6" r="2" fill="currentColor"/></svg></span><span><b>Sendes eller hentes i Klepp</b> · mai 2027 <span class="opp" title="Oppdiktet i skissen: finnes ikke på droppet i dag">◇</span></span></p>
@@ -73,7 +72,7 @@
   <div class="klynge"><ul class="sorthoder" style="--per: 3" aria-hidden="true"><li><img src="assets/hoder/zinnia-korall.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/sensation.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/kornblomst.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/ringblomst.webp" alt="" loading="lazy"></li></ul><div class="mer"><p class="sortene"><b>Sortene:</b> Zinnia, Kosmos Sensation, Kornblomst og Ringblomst</p><p class="frist">Bestill innen 14. februar</p></div></div>
   <div class="droppfot"><a class="knapp kortlenke" href="#" aria-describedby="k-sommer"><span class="ktekst">Gå til droppet</span></a></div>
 </article></li>
-<li class="kortpost" style="--i: 2"><article class="dkort" style="--tone: #9B7FCB">
+<li class="kortpost" style="--i: 2"><article class="dkort" style="--tone: #9B7FCB; --tone2: #EE9B4E"><span class="kortbilde tegnet" aria-hidden="true"><img src="assets/tegninger/skabiosa.svg" alt="" loading="lazy"></span>
   <div class="kortlinje"><h3 id="k-rogaland">Rogalandsbrettet</h3><span class="lapp hast">62 dager igjen</span></div>
   <p class="kortingress">Skabiosa fra Stavanger og sommerblomster fra Klepp i samme pakke.</p>
   <p class="sending"><svg class="ikon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h14v9H3z M3 6.5l7 5 7-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><b>Sendes i posten</b> · mai 2027 <span class="opp" title="Oppdiktet i skissen: finnes ikke på droppet i dag">◇</span></span></p>
@@ -82,7 +81,7 @@
   <div class="klynge"><ul class="sorthoder" style="--per: 3" aria-hidden="true"><li><img src="assets/hoder/red-velvet-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/sweet-cherry-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/zinnia-korall.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/raspberry-ripple-scoop.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/sensation.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/kornblomst.webp" alt="" loading="lazy"></li></ul><div class="mer"><p class="sortene"><b>Sortene:</b> Red Velvet, Sweet Cherry, Zinnia, Raspberry Ripple og 2 til</p><p class="frist">Bestill innen 28. februar</p></div></div>
   <div class="droppfot"><a class="knapp kortlenke" href="#" aria-describedby="k-rogaland"><span class="ktekst">Gå til droppet</span></a></div>
 </article></li></ul></section>
-<section class="del d-kommer" aria-labelledby="h-kommer"><h2 class="delskille" id="h-kommer">Kommer <small>2 dropp</small></h2><ul class="kortliste radliste"><li class="kortpost" style="--i: 3"><article class="dkort" style="--tone: #F3A1BE">
+<section class="del d-kommer" aria-labelledby="h-kommer"><h2 class="delskille" id="h-kommer">Kommer <small>2 dropp</small></h2><ul class="kortliste radliste"><li class="kortpost" style="--i: 3"><article class="dkort" style="--tone: #F3A1BE; --tone2: #F3A1BE"><span class="kortbilde tegnet" aria-hidden="true"><img src="assets/tegninger/skabiosa.svg" alt="" loading="lazy"></span>
   <div class="kortlinje"><h3 id="k-sommerskabiosa">Sommerskabiosa</h3><span class="lapp">Åpner om 45 dager</span></div>
   <p class="kortingress">Focal Scoop og Hoop Scoop, til sensommeren.</p>
   <p class="sending"><span class="likoner"><svg class="ikon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h14v9H3z M3 6.5l7 5 7-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="ikon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s-5.5-5.2-5.5-9.2a5.5 5.5 0 0 1 11 0C15.5 12.8 10 18 10 18z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8.6" r="2" fill="currentColor"/></svg></span><span><b>Sendes eller hentes i Stavanger</b> · juni 2027 <span class="opp" title="Oppdiktet i skissen: finnes ikke på droppet i dag">◇</span></span></p>
@@ -91,7 +90,7 @@
   <div class="klynge"><ul class="sorthoder" style="--per: 3" aria-hidden="true"><li><img src="assets/hoder/focal-scoop-popsicle.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/hoop-scoop-strawberry.webp" alt="" loading="lazy"></li><li><img src="assets/hoder/marshmallow-scoop.webp" alt="" loading="lazy"></li></ul><div class="mer"><p class="sortene"><b>Sortene:</b> Popsicle, Strawberry og Marshmallow</p><p class="frist">Åpner 11. februar</p></div></div>
   <div class="droppfot"><a class="knapp lett kortlenke" href="#" aria-describedby="k-sommerskabiosa"><span class="ktekst">Se hele droppet</span></a></div>
 </article></li>
-<li class="kortpost" style="--i: 4"><article class="dkort" style="--tone: #F3A1BE">
+<li class="kortpost" style="--i: 4"><article class="dkort" style="--tone: #F3A1BE; --tone2: #5B7FD1"><span class="kortbilde tegnet" aria-hidden="true"><img src="assets/tegninger/kosmos.svg" alt="" loading="lazy"></span>
   <div class="kortlinje"><h3 id="k-kosmos">Kosmos og kornblomst</h3><span class="lapp">Kommer</span></div>
   <p class="kortingress">Lette, luftige blomster til bukett og bed.</p>
   <p class="sending"><svg class="ikon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s-5.5-5.2-5.5-9.2a5.5 5.5 0 0 1 11 0C15.5 12.8 10 18 10 18z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8.6" r="2" fill="currentColor"/></svg><span><b>Hentes i Klepp</b> · juni 2027 <span class="opp" title="Oppdiktet i skissen: finnes ikke på droppet i dag">◇</span></span></p>
@@ -168,8 +167,7 @@
 <div class="rad"><span>Antall</span><a href="?" data-styr aria-current="true">5 dropp</a><a href="?antall=20" data-styr>20 dropp</a></div>
 <div class="rad"><span>Åpne under toppen</span><a href="?" data-styr aria-current="true">Som tilstanden</a><a href="?apne=2" data-styr>2</a><a href="?apne=3" data-styr>3</a><a href="?apne=4" data-styr>4</a><a href="?apne=7" data-styr>7</a></div>
 <div class="rad"><span>Overskriften</span><a href="?" data-styr aria-current="true">Av</a><a href="?tittel=over" data-styr>Over filtrene</a></div>
-<div class="rad"><span>Stempel</span><a href="?" data-styr aria-current="true">Av</a><a href="?stempel=pa" data-styr>På</a></div>
-<div class="rad"><span>Bilde i kortene</span><a href="?" data-styr aria-current="true">På (stor skjerm)</a><a href="?kortbilde=alle" data-styr>På, også mobil</a><a href="?kortbilde=av" data-styr>Av</a></div>
+<div class="rad"><span>Bilde i kortene</span><a href="?" data-styr aria-current="true">Felt øverst</a><a href="?kortbilde=navn" data-styr>Navnet på bildet</a><a href="?kortbilde=alle" data-styr>Felt, og bak raden på mobil</a><a href="?kortbilde=av" data-styr>Av</a></div>
 <div class="rad"><span>Toppen</span><a href="?topp=stor" data-styr>Stor (runde 15)</a><a href="?" data-styr aria-current="true">Middels</a><a href="?topp=lav" data-styr>Lav</a></div>
 <div class="rad"><span>Hodene i toppen</span><a href="?hoder=av" data-styr>Av</a><a href="?" data-styr aria-current="true">Rad</a><a href="?hoder=klynge" data-styr>Klynge (som før)</a></div>
 <div class="rad"><span>Toppbildet</span><a href="?" data-styr aria-current="true">Med</a><a href="?bilde=uten" data-styr>Uten</a></div>

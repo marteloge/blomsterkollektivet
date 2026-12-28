@@ -1,7 +1,7 @@
 // RUNDE 17: markeringen i «Alle dropp» (dropp-ny.html). Rene funksjoner fra tilstand til HTML.
 // Brukes av dropp-ny.js i nettleseren og av dropp-ny-lag.js, som skriver standardtilstanden inn i siden så den virker uten skript.
 // Tilstanden står i adressen: ?tilstand=flere|ett|ingen|sluttsalg|kommer|tomt &antall=5|20 &topp=stor|middels|lav &hjelp=lenke|flytende
-// &hoder=av|rad|klynge &ki=skjul|vis &tittel=av|over &stempel=av|pa &kortbilde=pa|alle|av &apne=2|3|4|7 &bilde=uten &kapsel=1 &rolig=1,
+// &hoder=av|rad|klynge &ki=skjul|vis &tittel=av|over &kortbilde=pa|navn|alle|av &apne=2|3|4|7 &bilde=uten &kapsel=1 &rolig=1,
 // og filtrene &sending=post,henting &sted=stavanger &livssyklus=flerarig &bruk=snittblomst &blomst=skabiosa &farge=rosa,hvit.
 
 (() => {
@@ -17,7 +17,7 @@
   const TILSTANDER = ["flere", "ett", "ingen", "sluttsalg", "kommer", "tomt"]
   // Filtergruppene i adressen. Livssyklus og bruk står i samme liste («Kategori»), men er to grupper.
   const GRUPPER = ["sending", "sted", "livssyklus", "bruk", "blomst", "farge"]
-  const STANDARD = { tilstand: "flere", antall: 5, topp: "middels", hjelp: "flytende", hoder: "rad", ki: "skjul", tittel: "av", stempel: "av", kortbilde: "pa" }
+  const STANDARD = { tilstand: "flere", antall: 5, topp: "middels", hjelp: "flytende", hoder: "rad", ki: "skjul", tittel: "av", kortbilde: "pa" }
 
   const lesAdresse = (sok) => {
     const p = new URLSearchParams(sok)
@@ -30,8 +30,7 @@
       hoder: verdi("hoder", ["av", "rad", "klynge"], STANDARD.hoder),
       ki: verdi("ki", ["skjul", "vis"], STANDARD.ki),
       tittel: verdi("tittel", ["av", "over"], STANDARD.tittel),
-      stempel: verdi("stempel", ["av", "pa"], STANDARD.stempel),
-      kortbilde: verdi("kortbilde", ["pa", "av", "alle"], STANDARD.kortbilde),
+      kortbilde: verdi("kortbilde", ["pa", "navn", "alle", "av"], STANDARD.kortbilde),
       apne: ["2", "3", "4", "7"].includes(p.get("apne")) ? +p.get("apne") : 0,
       bilde: p.get("bilde") === "uten" ? "uten" : "med",
       kapsel: p.get("kapsel") === "1",
@@ -50,7 +49,7 @@
     const p = new URLSearchParams()
     if (t.tilstand !== STANDARD.tilstand) p.set("tilstand", t.tilstand)
     if (t.antall !== STANDARD.antall) p.set("antall", String(t.antall))
-    for (const k of ["topp", "hjelp", "hoder", "ki", "tittel", "stempel", "kortbilde"]) if (t[k] !== STANDARD[k]) p.set(k, t[k])
+    for (const k of ["topp", "hjelp", "hoder", "ki", "tittel", "kortbilde"]) if (t[k] !== STANDARD[k]) p.set(k, t[k])
     if (t.apne) p.set("apne", String(t.apne))
     if (t.bilde === "uten") p.set("bilde", "uten")
     if (t.kapsel) p.set("kapsel", "1")
@@ -253,13 +252,20 @@
   // Kortet. Stor skjerm: kortet fra i dag med sending, antall sorter og «mer» som kommer fram over hodene når pekeren
   // står på kortet eller knappen har fokus. Mobil: samme markering som en lav rad (dropp-ny.css).
   // De åpne kortene står tre i bredden og har plass til omtalen, som derfor står fast. «Mer» på hover er sortene og fristen.
-  // Bildet øverst (?kortbilde=pa): toppbildet til droppet, tonet ut nedover mot hvitt, så hodene står på hvit bunn.
-  // Uten toppbilde: en rolig flate i droppets første farge. Bryteren står på <html> (dropp-ny.css), så markeringen er den samme.
+  // Bildet øverst (?kortbilde=pa|navn): toppbildet til droppet i et klart felt øverst i kortet, som bare toner over i hvitt
+  // i nedre kant. Uten toppbilde: feltet i droppets to første farger med den blå tegningen av blomsten.
+  // Bryteren står på <html> (dropp-ny.css), så markeringen er den samme.
+  const TEGNINGER = { skabiosa: "skabiosa", kosmos: "kosmos", revebjelle: "revebjelle", kornblomst: "knopp" }
   const kort = (d, i, forst = false) => {
     const id = `k-${d.id}`
-    const tone = D.FARGER.find((f) => f[0] === d.farger.find((x) => x !== "hvit"))?.[2] ?? "#F3E3D3"
-    const bilde = d.topp ? `<span class="kortbilde" aria-hidden="true"><img src="${d.topp}" alt="" loading="lazy"></span>` : ""
-    return `<li class="kortpost${forst ? " forst" : ""}" style="--i: ${i}"><article class="dkort${d.status === "stengt" ? " stengt" : ""}${d.topp ? " har-bilde" : ""}" style="--tone: ${tone}">${bilde}
+    const farger = d.farger.filter((x) => x !== "hvit").map((x) => D.FARGER.find((f) => f[0] === x)?.[2]).filter(Boolean)
+    const tone = farger[0] ?? "#F3E3D3"
+    const tone2 = farger[1] ?? tone
+    const tegning = TEGNINGER[d.slekter.find((s) => TEGNINGER[s])] ?? "blad-1"
+    const bilde = d.topp
+      ? `<span class="kortbilde" aria-hidden="true"><img src="${d.topp}" alt="" loading="lazy"></span>`
+      : `<span class="kortbilde tegnet" aria-hidden="true"><img src="assets/tegninger/${tegning}.svg" alt="" loading="lazy"></span>`
+    return `<li class="kortpost${forst ? " forst" : ""}" style="--i: ${i}"><article class="dkort${d.status === "stengt" ? " stengt" : ""}${d.topp ? " har-bilde" : ""}" style="--tone: ${tone}; --tone2: ${tone2}">${bilde}
   <div class="kortlinje"><h3 id="${id}">${esc(d.navn)}</h3><span class="${lappklasse(d)}">${esc(D.lapp(d))}${d.status === "stengt" ? ` ${OPP}` : ""}</span></div>
   <p class="kortingress">${esc(d.ingress)}</p>
   <p class="sending">${levering(d, ` ${OPP}`)}</p>
@@ -295,7 +301,7 @@
   const vindu = (d, t) => {
     const id = `v-${d.id}`
     return `<article class="vindu${d.topp ? "" : " uten-bilde"}" aria-labelledby="${id}">
-  ${d.topp ? `<img class="vindubilde" src="${d.topp}" alt="" width="1672" height="941">` : ""}
+  ${d.topp ? `<span class="vinduramme" aria-hidden="true"><img class="vindubilde" src="${d.topp}" alt="" width="1672" height="941"></span>` : ""}
   <div class="vinduinn">
     ${vstatus(d)}
     ${bondelinje(d)}
@@ -307,17 +313,7 @@
   ${hodeklynge(d)}
   ${d.topp ? hoderad(d) : ""}
   ${d.ki ? "<span class=\"ki\">Bildet er laget med KI</span>" : d.toppOpp ? `<span class="ki">Lånt bilde ${OPP}</span>` : ""}
-  ${t.stempel === "pa" ? stempel(d) : ""}
 </article>`
-  }
-
-  // Stempelet fra bøndene (modules/bk/forside/stempel.tsx): bondens merke og sted i ringen, fornavnet i midten. ?stempel=pa.
-  const stempel = (d) => {
-    const b = D.BONDER[d.bonder[0]]
-    const ring = `${b.merke} · ${b.sted} · Dropp · `.toUpperCase()
-    // Fornavnet i midten, som på flisene. Der skissen ikke har det, forbokstaven i merket.
-    const midt = b.fornavn ?? b.merke.charAt(0)
-    return `<svg class="stempel" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring-${d.id}" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/></defs><circle cx="50" cy="50" r="49"/><g class="ringgruppe"><text class="ringtekst"><textPath href="#ring-${d.id}" textLength="230" lengthAdjust="${ring.length > 32 ? "spacingAndGlyphs" : "spacing"}">${esc(ring)}</textPath></text></g><text class="navn" x="50" y="57">${esc(midt)}</text></svg>`
   }
 
   // Listene under vinduet, hver med en overskrift og antallet: de åpne som kort, tre i bredden; de som kommer som lave,
@@ -332,7 +328,13 @@
     let i = 0
     return deler.filter(([, , l]) => l.length).map(([k, tittel, l]) => {
       const barForst = l.length === 1 && l[0] === liste[0]
-      return `<section class="del d-${k}${barForst ? " bare-forst" : ""}" aria-labelledby="h-${k}"><h2 class="delskille" id="h-${k}">${tittel}${k === "stengt" ? ` ${OPP}` : ""} <small>${flertall(l.length, "dropp", "dropp")}</small></h2><ul class="kortliste${k === "apne" ? "" : " radliste"}">${l.map((d) => kort(d, i++, d === liste[0])).join("\n")}</ul></section>`
+      // Tallet teller det som står under overskriften. På stor skjerm står det første droppet i toppen, så det telles ikke der.
+      // På mobil er det første droppet den første raden, og da telles det med.
+      const under = l.filter((d) => d !== liste[0]).length
+      const tall = under === l.length
+        ? `<small>${flertall(l.length, "dropp", "dropp")}</small>`
+        : `<small class="bare-stor">${flertall(under, "dropp", "dropp")}</small><small class="bare-mobil">${flertall(l.length, "dropp", "dropp")}</small>`
+      return `<section class="del d-${k}${barForst ? " bare-forst" : ""}" aria-labelledby="h-${k}"><h2 class="delskille" id="h-${k}">${tittel}${k === "stengt" ? ` ${OPP}` : ""} ${tall}</h2><ul class="kortliste${k === "apne" ? "" : " radliste"}">${l.map((d) => kort(d, i++, d === liste[0])).join("\n")}</ul></section>`
     }).join("\n")
   }
 
@@ -343,21 +345,12 @@
     const forslag = valgte.map((v) => {
       const uten = veksle(t, v.g, v.id)
       const n = treff(alle, uten).length
-      return n ? `<li><a class="pil" href="${adresse(uten)}" data-nokkel="uten:${v.g}:${v.id}">Uten «${esc(v.navn)}»: ${flertall(n, "dropp", "dropp")}</a></li>` : ""
+      return n ? `<li><a class="valg" href="${adresse(uten)}" data-nokkel="uten:${v.g}:${v.id}">Uten ${esc(v.g === "sted" ? v.navn : v.navn.toLowerCase())}<small>${n}<span class="skjult"> dropp</span></small></a></li>` : ""
     }).join("")
-    // Setningen: «Ingen dropp som kan hentes i Tromsø», «Ingen dropp i Bergen med «Staude» og «Rosa» eller «Hvit»».
-    const av = (g) => valgte.filter((v) => v.g === g)
-    const sending = av("sending").map((v) => (v.id === "post" ? "sendes" : "kan hentes"))
-    const steder = av("sted").map((v) => v.navn)
-    // I samme gruppe «eller», mellom gruppene «og», som filtrene virker.
-    const andre = ["livssyklus", "bruk", "blomst", "farge"].map((g) => av(g).map((v) => `«${v.navn}»`).join(" eller ")).filter(Boolean)
-    const setning = [
-      sending.length ? `som ${sending.join(" eller ")}` : "",
-      steder.length ? `i ${steder.join(" eller ")}` : "",
-      andre.length ? `med ${liste(andre)}` : "",
-    ].filter(Boolean).join(" ")
-    return `<div class="tomt-resultat"><img src="assets/plugg/03.svg" alt=""><div><h2>Ingen dropp ${esc(setning)}</h2><p>Prøv å ta bort ett av valgene:</p><ul>${forslag}<li><a class="pil" href="${adresse(utenFiltre(t))}" data-nokkel="fjern">Vis alle ${alle.length} dropp</a></li></ul></div></div>`
+    // Som i plantebiblioteket (runde 18): ingen tegning, midtstilt i området der droppene ellers står.
+    return `<div class="tomt-resultat"><h2>Ingen dropp passer.</h2>${forslag ? `<p>Ta bort ett av valgene:</p><ul>${forslag}</ul>` : ""}<p><a class="fjern" href="${adresse(utenFiltre(t))}" data-nokkel="fjern">Fjern alle</a></p></div>`
   }
+
 
   // Ingen dropp i det hele tatt: e-postfeltet og bøndene man kan følge, med de blå tegningene.
   const ingen = () => `<article class="vindu tomt" aria-labelledby="tom-tittel">
@@ -428,8 +421,7 @@
 ${rad("Antall", "antall", [[5, "5 dropp"], [20, "20 dropp"]])}
 ${rad("Åpne under toppen", "apne", [[0, "Som tilstanden"], [2, "2"], [3, "3"], [4, "4"], [7, "7"]])}
 ${rad("Overskriften", "tittel", [["av", "Av"], ["over", "Over filtrene"]])}
-${rad("Stempel", "stempel", [["av", "Av"], ["pa", "På"]])}
-${rad("Bilde i kortene", "kortbilde", [["pa", "På (stor skjerm)"], ["alle", "På, også mobil"], ["av", "Av"]])}
+${rad("Bilde i kortene", "kortbilde", [["pa", "Felt øverst"], ["navn", "Navnet på bildet"], ["alle", "Felt, og bak raden på mobil"], ["av", "Av"]])}
 ${rad("Toppen", "topp", [["stor", "Stor (runde 15)"], ["middels", "Middels"], ["lav", "Lav"]])}
 ${rad("Hodene i toppen", "hoder", [["av", "Av"], ["rad", "Rad"], ["klynge", "Klynge (som før)"]])}
 ${rad("Toppbildet", "bilde", [["med", "Med"], ["uten", "Uten"]])}

@@ -95,13 +95,12 @@ ${bunn(side)}
 // Oversikten: toppen i full bredde, så «arbeidet»: menyen til venstre (lukket eller åpen) og ved siden av raden,
 // valgene og blomstene. Uten skript står menyen åpen ved siden av, så alle filtrene kan nås som lenker.
 const oversikt = `<div class="bredde topp1"><h1>Plantebiblioteket</h1><p class="antall" id="antall" role="status">${M.antallTekst(alle.length, alle.length)}</p>${M.bryter(t)}<span id="toppknapp">${M.toppknapp(t)}</span>${M.sok(t)}</div>
-<div class="arbeid" id="arbeid">
+<div class="bredde arbeid" id="arbeid">
 <aside class="filtermeny" id="meny" aria-labelledby="menytittel"><div class="menyinn" id="menyinn">${M.meny(alle, t)}</div></aside>
 <div class="arbeidinn">
 <div class="filterlinje"><div id="filtre">${M.filtre(alle, t)}</div></div>
 <div id="valgte">${M.valgte(t)}</div>
 <div class="scene" id="scene"><div id="treff">${M.treffliste(alle, t)}</div><aside class="panel" id="panel" aria-labelledby="dnavn" hidden></aside></div>
-<p class="kreditt">Foto: Danziger</p>
 </div>
 </div>`
 

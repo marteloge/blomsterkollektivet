@@ -25,11 +25,11 @@
 </nav>
 <main>
   <h1>Runde 2: ny «Alle dropp», nytt plantebibliotek og pillen</h1>
-  <p class="dus">28. desember. Sist oppdatert etter den tredje omgangen på «Alle dropp»: korte filtre, kart, kategorier, tre åpne dropp i bredden, «Kommer» som rader og bilde i kortene. Ingenting er lagt ut. <a href="presentasjon-natt.html">Siden fra i natt</a> ligger der fortsatt.</p>
+  <p class="dus">28. desember. Sist oppdatert etter den fjerde omgangen: klare bilder i droppkortene og effekt på hoveddroppet, og i biblioteket en topp som står stille, myke overganger og Foto som standard med ekte foto. Ingenting er lagt ut. <a href="presentasjon-natt.html">Siden fra i natt</a> ligger der fortsatt.</p>
 
   <ul class="oversikt">
     <li><a href="#dropp"><i>Valg 1 · sist oppdatert</i><b>«Alle dropp»</b><span>Korte filtre med kart og kategorier. Tre åpne dropp i bredden med bilde i kortene, og «Kommer» som lave rader.</span></a></li>
-    <li><a href="#bibliotek"><i>Valg 2</i><b>Plantebiblioteket</b><span>Filtrene i en meny til venstre som kan lukkes, og ingen rad over blomstene.</span></a></li>
+    <li><a href="#bibliotek"><i>Valg 2 · sist oppdatert</i><b>Plantebiblioteket</b><span>Foto er standard og tåler bilder med bakgrunn. Toppen står stille, og blomstene glir på plass når filtrene endres.</span></a></li>
     <li><a href="#ark"><i>Valg 3</i><b>Filtrene på mobil</b><span>En linje nederst som trekkes opp. Skal valgene gjelde med en gang?</span></a></li>
     <li><a href="#kapsler"><i>Valg 4</i><b>Informasjonskapsler</b><span>Pillen er bygget, med Ja og Nei. Vil du ha den helt uten spørsmål, må vi slutte med kapselen.</span></a></li>
     <li><a href="#forst"><i>Valg 5</i><b>Hva bygger jeg først?</b><span>Begge sidene trenger nye felter. Jeg foreslår «Alle dropp» først.</span></a></li>
@@ -78,20 +78,18 @@
     <li><b>Den flytende knappen</b> «Hva er en plugg?» står nede til høyre på stor skjerm. På mobil er det en lenke øverst, så det ikke blir tre lag nederst.</li>
     <li><b>Hele kortet og hele raden er klikkbar</b>, også på mobil. Blomsterhodene forsvinner ikke lenger ved trykk.</li>
   </ul>
-  <p class="dus">To ting jeg så selv: med fem dropp sier overskriften «Åpne nå 3 dropp», men bare to kort står under, fordi Scoop er på toppen. Og det første lille kortet står nå 588 px ned på 1440 × 900, så du ser bare toppen av kortene uten å rulle.</p>
+  <p class="dus">Rettet siden sist: tallet i «Åpne nå» teller nå kortene som står under overskriften. Fortsatt slik: det første lille kortet står 588 px ned på 1440 × 900, så du ser bildet, navnet og omtalen på kortene uten å rulle, men ikke blomsterhodene.</p>
 
   <h3>Bilde i kortene</h3>
+  <p>Bildet er klart nå, med fargene i behold, og bare nedre kant toner over i hvitt. Navnet og resten av teksten står på hvitt under, og blomsterhodene nederst.</p>
   <figure>
-    <img src="presentasjon/runde2/dropp-kortbilde.png" alt="De samme to kortene med bilde som toner ut i øvre del, og helt hvite" loading="lazy">
-    <figcaption>Øverst med bildet fra droppet som toner ut til hvitt før blomsterhodene. Nederst helt hvite, som før. Et dropp uten bilde får en rolig flate i droppets farge (kortet til høyre).</figcaption>
+    <img src="presentasjon/runde2/dropp-kortbilde.png" alt="Kortene med et klart bildefelt øverst, og med navnet stående på bildet" loading="lazy">
+    <figcaption>Øverst: et klart felt med bare lappen oppå (anbefalt av designagenten). Nederst: et høyere felt der navnet står på bildet idet det toner ut. <a href="runde17/dropp-ny.html?antall=20&kortbilde=navn">Prøv den andre</a>.</figcaption>
   </figure>
-  <p class="dus">«Kommer»-radene og mobilradene har ikke bilde. Designagenten prøvde det på mobil og fant det urolig bak to linjer tekst. <a href="runde17/dropp-ny.html?kortbilde=alle">Se det på mobil</a> i en smal fane.</p>
+  <p class="dus">Et dropp uten bilde får en flate i droppets farger med en blå tegning. «Kommer»-radene og mobilradene har ikke bilde. Det er bare fire bilder i skissen, så de går igjen på flere kort.</p>
 
-  <h3>Stempel på hoveddroppet?</h3>
-  <figure>
-    <img src="presentasjon/runde2/dropp-stempel.png" alt="Toppen med det runde stempelet fra bonden" loading="lazy">
-    <figcaption>Med stempelet. Det sier det samme som statuspillen og linjen med bonden, så designagenten anbefaler å la det være.</figcaption>
-  </figure>
+  <h3>Hoveddroppet når pekeren er over</h3>
+  <p>Bildet zoomer rolig inn, skyggen blir dypere, hodene i stripen vokser litt, og knappen blir mørkere. Ingenting flytter seg. Det samme skjer ved tastaturfokus. Prøv det i <a href="runde17/dropp-ny.html">prototypen</a>: det synes ikke på et stillbilde.</p>
 
   <h3>Mobil</h3>
   <figure>
@@ -120,62 +118,65 @@
   </fieldset>
   <fieldset data-valg="Bilde i kortene">
     <legend>Valg 1c · Bilde i kortene</legend>
-    <label><input type="radio" name="kortbilde" value="med bilde som toner ut, på stor skjerm" checked> Med bilde som toner ut, på stor skjerm (det du ba om)</label>
-    <label><input type="radio" name="kortbilde" value="også på mobil"> Også på mobil</label>
+    <label><input type="radio" name="kortbilde" value="klart felt øverst, navnet på hvitt" checked> Klart felt øverst, navnet på hvitt (anbefalt)</label>
+    <label><input type="radio" name="kortbilde" value="høyere felt med navnet på bildet"> Høyere felt med navnet på bildet</label>
     <label><input type="radio" name="kortbilde" value="hvite kort som før"> Hvite kort som før</label>
   </fieldset>
-  <fieldset data-valg="Stempel på hoveddroppet">
-    <legend>Valg 1d · Stempel på hoveddroppet</legend>
-    <label><input type="radio" name="stempel" value="uten stempel" checked> Uten (anbefalt)</label>
-    <label><input type="radio" name="stempel" value="med stempel"> Med</label>
-  </fieldset>
   <fieldset data-valg="Blomsterhodene på toppen">
-    <legend>Valg 1e · Blomsterhodene på toppen</legend>
+    <legend>Valg 1d · Blomsterhodene på toppen</legend>
     <label><input type="radio" name="hoder" value="stripe over nedre kant" checked> Stripe over nedre kant (anbefalt)</label>
     <label><input type="radio" name="hoder" value="ingen hoder"> Ingen hoder</label>
     <label><input type="radio" name="hoder" value="klyngen som før"> Klyngen som før</label>
   </fieldset>
   <fieldset data-valg="Laget med KI">
-    <legend>Valg 1f · Merket «laget med KI»</legend>
+    <legend>Valg 1e · Merket «laget med KI»</legend>
     <label><input type="radio" name="ki" value="ta det bort på bildet øverst, behold det på bildene av sortene"> Ta det bort på bildet øverst, behold det på bildene av sortene</label>
     <label><input type="radio" name="ki" value="ta det bort overalt"> Ta det bort overalt</label>
     <label><input type="radio" name="ki" value="behold det som i dag"> Behold det som i dag</label>
   </fieldset>
 
   <!-- ───────────── Valg 2 ───────────── -->
-  <h2 id="bibliotek"><small>Valg 2</small>Plantebiblioteket</h2>
-  <p><a href="runde18/bibliotek-ny.html">Åpne prototypen</a>. Filtrene ligger nå i en meny til venstre på stor skjerm. Knappen «Filtre» ved overskriften åpner og lukker den.</p>
+  <h2 id="bibliotek"><small>Valg 2 · sist oppdatert</small>Plantebiblioteket</h2>
+  <p><a href="runde18/bibliotek-ny.html">Åpne prototypen</a>. Foto er standard nå. Knappen «Filtre» ved overskriften åpner og lukker menyen til venstre.</p>
   <figure>
-    <img src="runde18/bibliotek-ny-hoder-meny-ved-1440.png" alt="Plantebiblioteket med filtermenyen åpen til venstre og klyngen ved siden av" loading="lazy">
-    <figcaption>Menyen åpen. Blomstene gir plass, og ingenting skyves ned.</figcaption>
+    <img src="presentasjon/runde2/bibliotek-foto-meny.png" alt="Plantebiblioteket i Foto med menyen åpen: logoen, overskriften og menyen står på samme venstrekant" loading="lazy">
+    <figcaption>Menyen åpen. Logoen, overskriften og menyen står på samme venstrekant.</figcaption>
   </figure>
   <figure>
-    <img src="runde18/bibliotek-ny-hoder-rad-ingen-1440.png" alt="Plantebiblioteket med menyen lukket: bare knappen Filtre ved overskriften, og klyngen i full bredde" loading="lazy">
-    <figcaption>Menyen lukket. Raden med fargeprikker og snarveier er borte, så blomstene står 95 px høyere. Valgte filtre vises som piller også når menyen er lukket.</figcaption>
+    <img src="presentasjon/runde2/bibliotek-foto-lukket.png" alt="Det samme med menyen lukket: toppen står på nøyaktig samme sted, og flisene fyller bredden" loading="lazy">
+    <figcaption>Menyen lukket. Toppen står på nøyaktig samme sted, og bare området med blomstene endrer bredde.</figcaption>
   </figure>
 
-  <h3>Ved siden av, eller flytende over?</h3>
-  <p>Du skrev «flyter over på venstre side». Begge finnes i prototypen. Designagenten anbefaler ved siden av: da er menyen, blomstene og panelet tre kolonner, og ingenting dekker noe.</p>
-  <figure>
-    <img src="runde18/bibliotek-ny-foto-meny-og-panel-ved-1440.png" alt="Foto-visningen med menyen til venstre, flisene i midten og panelet for Candy Scoop til høyre" loading="lazy">
-    <figcaption>Ved siden av, med en sort valgt: meny, fliser og panel.</figcaption>
-  </figure>
-  <figure>
-    <img src="runde18/bibliotek-ny-hoder-meny-over-1440.png" alt="Menyen flyter over venstre del av klyngen og dekker blomstene lengst til venstre" loading="lazy">
-    <figcaption>Flytende over: blomstene står stille, men de lengst til venstre dekkes. <a href="runde18/bibliotek-ny.html?meny=over">Prøv den</a>.</figcaption>
-  </figure>
+  <h3>Det du ba om</h3>
   <ul>
-    <li>Første gang står menyen åpen på skjermer fra 1200 px. Lukker du den, huskes det.</li>
-    <li>Mellom 900 og 1200 px flyter menyen alltid over, og lukkes når du velger en sort. Der er det ikke plass til tre kolonner.</li>
-    <li>På mobil er det som før: linjen nederst som trekkes opp.</li>
-    <li>Slektssiden har samme meny.</li>
+    <li><b>Overskriften og raden flytter seg ikke</b> når menyen åpnes og lukkes. Før byttet siden til full bredde, så overskriften hoppet og havnet på en annen kant enn logoen.</li>
+    <li><b>Menyen og blomstene glir.</b> Menyen toner inn, og blomstene glir til ny plass i samme bevegelse, med samme fart og kurve som klyngen på forsiden. Det samme når panelet til høyre åpnes.</li>
+    <li><b>Ingen blinking ved filterbytte.</b> Årsaken var at hele listen ble tegnet på nytt ved hvert valg, så alle bildene ble laget på nytt. Nå blir de som skal stå, stående og glir til ny plass. De som går ut, toner ut, og nye toner inn.</li>
+    <li><b>Den svarte rammen rundt «Filtre»</b> er borte. Det var fokusmarkeringen etter at menyen åpnet seg.</li>
+    <li><b>«Bilde kommer»</b> er bare den blå stiplede sirkelen og teksten, uten tegning. I klyngen står sortsnavnet i sirkelen, fordi det ellers ikke er noe å kjenne sorten igjen på.</li>
+    <li><b>«Ingen sorter passer»</b> står uten tegning, midt i området både vannrett og loddrett. «Alle dropp» har fått det samme.</li>
   </ul>
-
-  <h3>Hoder og Foto</h3>
   <figure>
-    <img src="runde18/bibliotek-ny-foto-hover-1440.png" alt="Foto-visningen med pekeren over en flis: hodet i hjørnet og hvem som dyrker den" loading="lazy">
-    <figcaption>Foto, med pekeren over en flis: den løfter seg, hodet kommer fram i hjørnet, og linjen under navnet sier hvem som dyrker den. Et trykk gir samme panel som i klyngen.</figcaption>
+    <img src="runde18/bibliotek-ny-foto-tomt-meny-1440.png" alt="Ingen sorter passer, midtstilt i området til høyre for menyen, med forslag til hva en kan ta bort" loading="lazy">
+    <figcaption>Tomt resultat.</figcaption>
   </figure>
+  <p class="dus">Overgangene synes ikke på stillbilder. Åpne prototypen, trykk «Filtre» et par ganger og velg en farge.</p>
+
+  <h3>Foto med ekte bilder</h3>
+  <p>Seks av sortene har fått et vanlig foto med bakgrunn, blandet med de frilagte stilkene. Fotoet fyller øvre del av flisen, klart og med fargene i behold, og toner i nedre kant over i blomstens farge der navnet står. Teksten står aldri på selve fotoet.</p>
+  <figure>
+    <img src="presentasjon/runde2/bibliotek-foto-hover.png" alt="Foto-visningen med frilagte stilker og vanlige foto side om side. Pekeren står over Salmon Queen" loading="lazy">
+    <figcaption>Blandingen. Pekeren står over Salmon Queen (blå himmel): flisen løfter seg, og linjen under navnet sier hvem som dyrker den. Sorter med blomsterhode viser hodet i hjørnet.</figcaption>
+  </figure>
+  <figure>
+    <img src="presentasjon/runde2/bibliotek-foto-valgt.png" alt="Salmon Queen valgt: flisene til venstre og panelet til høyre med fotoet øverst" loading="lazy">
+    <figcaption>En sort med foto er valgt. Jeg ser at navnet står helt inntil bildet i panelet. Det bør få luft.</figcaption>
+  </figure>
+  <ul class="dus">
+    <li>Fotoene er lånte bilder av skabiosa fra Unsplash, med kildene i <code>design/assets/KILDER.md</code>. De viser ikke disse sortene, og står bare for å vise hvordan et bilde med bakgrunn tar seg ut.</li>
+    <li>For at flisen skal vite om et bilde er frilagt eller har bakgrunn, trengs ett nytt felt på bildet. Det kan settes av seg selv ut fra om bildet er gjennomsiktig.</li>
+    <li>Med over 120 blomster på skjermen samtidig byttes de uten å gli, så 300 sorter ikke hakker.</li>
+  </ul>
 
   <h3>Filtrene</h3>
   <div class="rad">
@@ -187,8 +188,8 @@
 
   <h3>Mobil</h3>
   <figure>
-    <img src="presentasjon/runde2/bibliotek-mobil.png" alt="Mobil: Hoder, Foto, og filterarket trukket opp" loading="lazy">
-    <figcaption>Hoder, Foto, og filtrene trukket opp fra linjen nederst.</figcaption>
+    <img src="presentasjon/runde2/bibliotek-mobil.png" alt="Mobil: Foto, Hoder, og filterarket trukket opp" loading="lazy">
+    <figcaption>Foto, Hoder, og filtrene trukket opp fra linjen nederst.</figcaption>
   </figure>
 
   <fieldset data-valg="Plantebiblioteket">
@@ -198,22 +199,11 @@
   </fieldset>
   <fieldset data-valg="Filtermenyen">
     <legend>Valg 2b · Menyen til venstre</legend>
-    <label><input type="radio" name="meny" value="ved siden av, blomstene gir plass" checked> Ved siden av, blomstene gir plass (anbefalt)</label>
+    <label><input type="radio" name="meny" value="ved siden av, blomstene gir plass" checked> Ved siden av, blomstene gir plass (slik den står nå)</label>
     <label><input type="radio" name="meny" value="flytende over blomstene"> Flytende over blomstene</label>
   </fieldset>
-  <fieldset data-valg="Raden over blomstene">
-    <legend>Valg 2c · Raden over blomstene</legend>
-    <label><input type="radio" name="rad" value="ingen rad, bare knappen Filtre" checked> Ingen rad, bare knappen «Filtre» (anbefalt)</label>
-    <label><input type="radio" name="rad" value="bare fargeprikkene"> Bare fargeprikkene</label>
-    <label><input type="radio" name="rad" value="fargeprikker og snarveier som før"> Fargeprikker og snarveier som før</label>
-  </fieldset>
-  <fieldset data-valg="Visningen en møter først">
-    <legend>Valg 2d · Hva en ser først</legend>
-    <label><input type="radio" name="visning" value="Hoder" checked> Hoder (anbefalt: mest blomst, og hodet er det eneste bildet hver sort må ha)</label>
-    <label><input type="radio" name="visning" value="Foto"> Foto</label>
-  </fieldset>
   <fieldset data-valg="Ordene for kulde">
-    <legend>Valg 2e · Ordene for hvor mye den tåler</legend>
+    <legend>Valg 2c · Ordene for hvor mye den tåler</legend>
     <label><input type="radio" name="kulde" value="hardfør, halvhardfør, varmekjær" checked> Hardfør, halvhardfør, varmekjær</label>
     <label><input type="radio" name="kulde" value="andre ord, jeg skriver dem"> Andre ord, jeg skriver dem</label>
   </fieldset>
@@ -277,7 +267,7 @@
   <!-- ───────────── Svaret ───────────── -->
   <div class="svar" id="svar">
     <h3>Svaret ditt</h3>
-    <p>Kryssene over havner her. Rett på det du vil, kopier, og lim inn i samtalen. Anbefalingene er krysset av på forhånd. Valg 1f og 6 er ikke det: KI-merket og å legge ut må du si selv.</p>
+    <p>Kryssene over havner her. Rett på det du vil, kopier, og lim inn i samtalen. Anbefalingene er krysset av på forhånd. Valg 1e og 6 er ikke det: KI-merket og å legge ut må du si selv.</p>
     <textarea id="svartekst" aria-label="Svaret ditt"></textarea>
     <button type="button" id="kopier">Kopier svaret</button><span role="status" id="kopiert"></span>
   </div>
@@ -314,14 +304,14 @@
     <tr><th></th><th>Sett av meg</th><th>Sett bare av agenten som laget det</th><th>Ikke sett av noen</th></tr>
     <tr>
       <td><b>Alle dropp</b> (skisse)</td>
-      <td>Etter siste omgang: åtte varianter på 1440, 1366, 1045 og 390 px uten sidelengs rulling og uten bilder som mangler. Med 20 dropp: «Hentes» gir 10 av 20, «Hentes» og «Staude» gir 2, og tilbakeknappen virker. Kartet åpner med ti steder, Esc lukker og gir fokus tilbake til «Kart». Kortene er 373 px brede. På mobil med berøring treffer et trykk midt i raden lenken, og hodene blir stående. Fra før: pluggdelen mens en ruller.</td>
-      <td>Tallene (bredden på linjen, kontrasten på kortene, hvor første kort står på 1366), tastatur i listene og kartet, et punkt valgt i kartet, arket og kartet på mobil, 2, 3, 4 og 7 åpne dropp, den flytende knappen som viker, uten JavaScript.</td>
+      <td>Etter siste omgang: seks varianter på 1440, 1366, 1045 og 390 px uten sidelengs rulling og uten bilder som mangler. Kortene med klart bilde, 5 og 20 dropp, sett som bilde. Stempelet er borte. Tomt resultat står midtstilt. Fra forrige omgang: filtrene, kartet, og trykk midt i raden på mobil.</td>
+      <td>At hover på toppen ikke flytter noe, tastaturfokus på toppen, kontrasten, hvor mye av kortet som synes på 1366, tallet i «Åpne nå» på mobil, tastatur i listene og kartet, uten JavaScript.</td>
       <td>Safari, iPhone, å dra arket med fingeren, skjermleser.</td>
     </tr>
     <tr>
       <td><b>Biblioteket</b> (skisse)</td>
-      <td>Etter siste omgang: menyen på 1440, 1000 og 390 px i begge visninger og med 300 sorter, uten sidelengs rulling. Rosa valgt i menyen gir «7 av 15» og «Filtre 1 valgt». Meny og panel åpne samtidig: blomstene står mellom dem. Esc lukker panelet, så menyen, og fokus går til knappen. Lukket meny huskes etter ny lasting. Fra forrige omgang: bytte visning, trykk på en flis, og arket på mobil.</td>
-      <td>Ord og hvor første blomst står, menyen flytende over, raden «full» og «farger», tastaturfokus i menyen, slektssiden med meny, uten JavaScript, rolig bevegelse.</td>
+      <td>Etter siste omgang: oversikten i begge visninger, slekten, sorten og 300 sorter på 1440, 1200, 1000 og 390 px uten sidelengs rulling. Logoen, overskriften, knappen og søket står på samme piksel med menyen åpen, lukket og åpen igjen. Rammer tatt midt i menyåpningen og midt i et filterbytte viser fliser som glir, ingen tom flate. Etter «Rosa» er alle 13 bildene som står igjen, de samme elementene som før. Tre bytter på under et sekund etterlater ingenting halvveis.</td>
+      <td>Panelet som åpner og lukker seg, rolig bevegelse, bildefrekvensen ved 300 sorter, kontrasten på flisene, plassholderen i minste størrelse, tomt resultat på mobil og slektssiden, uten JavaScript.</td>
       <td>Safari, iPhone (kanten nederst på skjermen), ekte berøring, skjermleser.</td>
     </tr>
     <tr>

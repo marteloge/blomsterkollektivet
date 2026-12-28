@@ -95,6 +95,18 @@
   const FARGE = Object.fromEntries(FARGER.map(([id, navn, hex]) => [id, { navn, hex }]))
   const MANEDER = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"]
 
+  // FOTO MED BAKGRUNN: slik mange bilder bøndene laster opp, vil se ut (åker, himmel, gress). Plassholdere fra Unsplash
+  // (Unsplash-lisensen) som ligger i design/assets (KILDER.md). De viser skabiosa, men ikke disse sortene. fokus er
+  // hvor i bildet blomsten står, så den ikke skjæres bort når bildet fyller flisen.
+  const FOTO = {
+    "sweet-cherry-scoop": ["scabiosa-burgunder", "38% 62%"],
+    "hoop-scoop-strawberry": ["scabiosa-rosa-hvit", "55% 35%"],
+    "lavender-scoop": ["scabiosa-lavendel", "50% 45%"],
+    "bon-bon-scoop-sweetness": ["scabiosa-gress", "50% 42%"],
+    "salmon-queen": ["scabiosa-rosa", "55% 55%"],
+    "fama-white": ["scabiosa-hvit", "50% 40%"],
+  }
+
   const lagSort = (oppdiktet) => ([handle, navn, fullt, serie, art, farge, grupper, cm, dyrkes]) => {
     const o = OPP[serie || art]
     const bonder = dyrkes.map(([bonde, dropp]) => ({ bonde, dropp }))
@@ -102,6 +114,7 @@
       handle, navn, fullt, serie, art, farge, grupper, cm, oppdiktet,
       bilde: oppdiktet ? null : `assets/hoder/${handle}.webp`,
       stilker: oppdiktet ? null : `assets/stilker/${handle}.webp`,
+      foto: FOTO[handle] ? { url: `assets/foto/${FOTO[handle][0]}.jpg`, fokus: FOTO[handle][1] } : null,
       bonder, bestilles: bonder.some((b) => b.dropp),
       hoyde: o.hoyde, blomstring: o.blomstring, vaseliv: o.vaseliv, lys: art === A ? ["sol"] : ["sol", "halvskygge"],
     }
@@ -125,7 +138,7 @@
       const bonder = i % 7 === 0 ? [] : m.bonder
       ut.push({
         ...m, handle: `${m.handle}-${nr}`, nr, navn: `${m.navn} · ${nr}`, fullt: `${m.fullt} · ${nr}`,
-        bilde: utenBilde ? null : m.bilde, stilker: utenBilde ? null : m.stilker,
+        bilde: utenBilde ? null : m.bilde, stilker: utenBilde ? null : m.stilker, foto: utenBilde ? null : m.foto,
         bonder, bestilles: bonder.some((b) => b.dropp),
       })
     }

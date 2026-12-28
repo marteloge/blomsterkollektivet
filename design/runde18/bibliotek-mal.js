@@ -79,7 +79,8 @@
       ekstra: Object.fromEntries(BEHOLD.filter((n) => p.has(n)).map((n) => [n, p.get(n)])),
     }
   }
-  const visning = (t) => t.visning || "hoder"
+  // Foto er standard (Marte 2026-12-28): man ser hele planten, og blomsterhodet kommer fram når pekeren er over.
+  const visning = (t) => t.visning || "foto"
 
   const adresse = (t, endre = {}) => {
     const n = { ...t, ...endre, valg: endre.valg ?? t.valg }
@@ -249,10 +250,24 @@
         forslag.push([`Uten ${esc(g.navn(v).toLowerCase())}`, adresse(ny), treff(alle, ny).length])
       }
     }
-    return `<div class="tomt">${tegning("kosmos")}<div><p class="tomttittel">Ingen sorter passer.</p><p>Ta bort ett av valgene:</p><ul>${forslag
+    // Midt i området der blomstene ellers står. Ingen tegning (Marte 2026-12-28).
+    return `<div class="tomt"><p class="tomttittel">Ingen sorter passer.</p><p>Ta bort ett av valgene:</p><ul>${forslag
       .filter((f) => f[2] > 0)
       .map(([navn, href, n]) => `<li><a class="valg" href="${esc(href)}">${navn}<small>${n}</small></a></li>`)
-      .join("")}</ul><p><a class="lenke" href="${esc(adresse(nullstilt(t)))}">Fjern alle valg</a></p></div></div>`
+      .join("")}</ul><p><a class="lenke" href="${esc(adresse(nullstilt(t)))}">Fjern alle valg</a></p></div>`
+  }
+
+  // Plassholderen for en sort uten bilde: den blå stiplede sirkelen med én linje tekst, uten tegning. Teksten er pynt
+  // for skjermleseren (aria-hidden): navnet står i lenken, og «uten bilde» står én gang som skjult tekst.
+  const plass = (klasse, tekst = "Bilde kommer") => `<span class="${klasse} utenbilde" aria-hidden="true"><small>${esc(tekst)}</small></span>`
+  const UTEN = "<span class=\"skjult\">, uten bilde</span>"
+
+  // Krediteringen står under blomstene, og bare når det vises bilder.
+  const kreditt = (liste, foto) => {
+    const kilder = []
+    if (liste.some((s) => (foto ? !s.foto && (s.stilker || s.bilde) : s.bilde))) kilder.push("Danziger")
+    if (foto && liste.some((s) => s.foto)) kilder.push("Unsplash (bildene med bakgrunn, plassholdere)")
+    return kilder.length ? `<p class="kreditt">Foto: ${kilder.join(". ")}</p>` : ""
   }
 
   const sok = (t) => `<form class="sok" role="search" action="" method="get">
@@ -279,7 +294,7 @@
   }
 
   // ============ HODENE (klyngen)
-  const hode = (s, i) => `<li style="--i:${i}"><a class="treff" href="${sortlenke(s)}" data-sort="${s.handle}" data-nokkel="sort:${s.handle}">${s.bilde ? `<img src="${s.bilde}" alt="" width="380" height="380"${i > 20 ? " loading=\"lazy\"" : ""}>` : `<span class="utenbilde">${tegning()}</span>`}<b>${navnMedOpp(s)}</b>${s.bestilles ? "<span class=\"kan\"><span class=\"skjult\">, kan bestilles nå</span></span>" : ""}${s.bilde ? "" : "<span class=\"skjult\">, uten bilde</span>"}</a></li>`
+  const hode = (s, i) => `<li style="--i:${i}"><a class="treff" href="${sortlenke(s)}" data-sort="${s.handle}" data-nokkel="sort:${s.handle}">${s.bilde ? `<img src="${s.bilde}" alt="" width="380" height="380"${i > 20 ? " loading=\"lazy\"" : ""}>` : plass("hodeplass", s.fullt)}<b${s.bilde ? "" : " class=\"skjult\""}>${navnMedOpp(s)}</b>${s.bestilles ? "<span class=\"kan\"><span class=\"skjult\">, kan bestilles nå</span></span>" : ""}${s.bilde ? "" : UTEN}</a></li>`
 
   // Hoder per rad på stor og liten skjerm. Med få sorter blir hodene store, så klyngen fyller første skjerm.
   const per = (n) => (n <= 18 ? [6, 3] : [9, 4])
@@ -290,11 +305,18 @@
 
   // ============ FLISENE (foto). Hele planten på en flis tonet i blomstens farge. Pekeren over: flisen løfter seg,
   // blomsterhodet kommer fram i hjørnet, og linjen under navnet sier hvem som dyrker den. Trykk: samme panel som hodene.
+  // Bildet på flisen: et foto med bakgrunn fyller øvre del og toner over i flisens farge nederst. Frilagte stilker står
+  // på fargen. Har sorten bare et blomsterhode, står det stort. Uten bilde: plassholderen. Samme høyde i alle tilfeller.
+  const flisbilde = (s, i) => {
+    const lat = i > 9 ? " loading=\"lazy\"" : ""
+    if (s.foto) return `<img class="fstilk ffoto" src="${s.foto.url}" alt="" width="900" height="600" style="--fokus:${s.foto.fokus}"${lat}>`
+    if (s.stilker) return `<img class="fstilk" src="${s.stilker}" alt="" width="711" height="760"${lat}>`
+    if (s.bilde) return `<img class="fstilk fhodestor" src="${s.bilde}" alt="" width="380" height="380"${lat}>`
+    return plass("fstilk")
+  }
   const flis = (s, i) => {
-    const bilde = s.stilker
-      ? `<img class="fstilk" src="${s.stilker}" alt="" width="711" height="760"${i > 9 ? " loading=\"lazy\"" : ""}>`
-      : s.bilde ? `<img class="fstilk fhodestor" src="${s.bilde}" alt="" width="380" height="380">` : `<span class="fstilk utenbilde">${tegning()}<small>Bilde kommer</small></span>`
-    return `<li class="flis" style="--i:${i};--t:${FARGE[s.grupper[0]].hex};--t2:${FARGE[s.grupper[1] || s.grupper[0]].hex}"><a class="flislenke" href="${sortlenke(s)}" data-sort="${s.handle}" data-nokkel="sort:${s.handle}"><span class="fbilde">${bilde}${s.stilker && s.bilde ? `<img class="fhode" src="${s.bilde}" alt="" width="380" height="380" loading="lazy">` : ""}</span>${s.bestilles ? "<span class=\"fkan\">Kan bestilles</span>" : ""}<span class="ftekst"><b>${navnMedOpp(s)}</b><span class="fom">${prikk(s.grupper)}${esc(stor(s.farge))} · ${cm(s.cm)}</span><span class="fmer" aria-hidden="true">${dyrkesKort(s)}</span></span></a></li>`
+    const hjorne = (s.foto || s.stilker) && s.bilde
+    return `<li class="flis${s.foto ? " flis-foto" : ""}" style="--i:${i};--t:${FARGE[s.grupper[0]].hex};--t2:${FARGE[s.grupper[1] || s.grupper[0]].hex}"><a class="flislenke" href="${sortlenke(s)}" data-sort="${s.handle}" data-nokkel="sort:${s.handle}"><span class="fbilde">${flisbilde(s, i)}${hjorne ? `<img class="fhode" src="${s.bilde}" alt="" width="380" height="380" loading="lazy">` : ""}</span>${s.bestilles ? "<span class=\"fkan\">Kan bestilles</span>" : ""}<span class="ftekst"><b>${navnMedOpp(s)}${s.foto || s.stilker || s.bilde ? "" : UTEN}</b><span class="fom">${prikk(s.grupper)}${esc(stor(s.farge))} · ${cm(s.cm)}</span><span class="fmer" aria-hidden="true">${dyrkesKort(s)}</span></span></a></li>`
   }
   const fliser = (liste, start = 0) => `<ul class="fliser">${liste.map((s, i) => flis(s, start + i)).join("")}</ul>`
 
@@ -305,6 +327,7 @@
     if (!liste.length) return tomt(alle, t)
     const foto = visning(t) === "foto"
     const tegn = (l, start, n) => (foto ? fliser(l, start) : klynge(l, start, n))
+    const kred = kreditt(liste, foto)
     if (liste.length > 60) {
       const forst = foto ? 10 : 18
       let i = 0
@@ -314,9 +337,9 @@
         const ut = `<section class="fargebolk" aria-labelledby="fb-${id}"><h2 id="fb-${id}">${prikk([id])}${FARGE[id].navn} <small>${sorter(l.length)}</small></h2>${tegn(vis, i, liste.length)}${rest.length ? `<details class="resten"><summary><span class="pil">Vis ${rest.length} til</span></summary>${tegn(rest, i + forst, liste.length)}</details>` : ""}</section>`
         i += l.length
         return ut
-      }).join("")
+      }).join("") + kred
     }
-    return tegn(liste, 0, liste.length)
+    return tegn(liste, 0, liste.length) + kred
   }
 
   // Knappen som åpner menyen til venstre. aria-expanded settes av skriptet. Tallet er hvor mange filtre som er valgt,
@@ -350,8 +373,8 @@
   }
 
   // Den valgte sorten: panelet til høyre på stor skjerm, arket fra bunnen på mobil. Likt i begge visningene.
-  const detalj = (s, t, plass = "") => `<div class="dtopp">${plass}<button type="button" class="rund forrige" data-bla="-1" aria-label="Forrige sort"></button><button type="button" class="rund neste" data-bla="1" aria-label="Neste sort"></button><button type="button" class="rund lukk" data-lukkvalg aria-label="Lukk"></button></div>
-<div class="dbilde">${s.stilker ? `<img class="dstilk" src="${s.stilker}" alt="" width="711" height="760">` : s.bilde ? `<img class="dstilk" src="${s.bilde}" alt="" width="380" height="380">` : `<span class="dstilk utenbilde">${tegning()}<small>Bilde kommer</small></span>`}${s.stilker && s.bilde ? `<img class="dhode" src="${s.bilde}" alt="" width="380" height="380">` : ""}</div>
+  const detalj = (s, t, teller = "") => `<div class="dtopp">${teller}<button type="button" class="rund forrige" data-bla="-1" aria-label="Forrige sort"></button><button type="button" class="rund neste" data-bla="1" aria-label="Neste sort"></button><button type="button" class="rund lukk" data-lukkvalg aria-label="Lukk"></button></div>
+<div class="dbilde${s.foto ? " dbilde-foto" : ""}">${s.foto ? `<img class="dstilk dfoto" src="${s.foto.url}" alt="" width="900" height="600" style="--fokus:${s.foto.fokus}">` : s.stilker ? `<img class="dstilk" src="${s.stilker}" alt="" width="711" height="760">` : s.bilde ? `<img class="dstilk" src="${s.bilde}" alt="" width="380" height="380">` : plass("dstilk")}${(s.foto || s.stilker) && s.bilde ? `<img class="dhode" src="${s.bilde}" alt="" width="380" height="380">` : ""}</div>
 <div class="dtekst"><p class="serie">${esc(art(s).navn)}${s.serie ? ` · ${SERIER[s.serie]}-serien` : ""}</p><h2 id="dnavn" tabindex="-1">${navnMedOpp(s)}</h2>${merker(s, t)}${dyrkere(s)}
 <div class="handling"><a class="knapp" href="${sortlenke(s)}">Se hele sorten</a>${folg(s.fullt)}</div></div>`
 
@@ -359,6 +382,6 @@
     GRUPPER, GRUPPE, LEVETID, HARDFOR, esc, stor, kort, cm, sorter, OPP, art, livsmerke, lesAdresse, visning, adresse, medVerdi,
     utenGruppe, nullstilt, harValg, grupperFor, treff, telling, synligeGrupper, ordne, prikk, sortlenke, tegning, ansikt, merker,
     dyrkere, folg, valg, gruppe, alleGrupper, valgte, antallTekst, antallValgt, tomt, sok, bryter, linjetekst, arkInnhold,
-    hode, klynge, flis, fliser, treffliste, filtre, menyknapp, toppknapp, meny, detalj, navnMedOpp,
+    hode, klynge, flis, fliser, treffliste, plass, filtre, menyknapp, toppknapp, meny, detalj, navnMedOpp,
   }
 })()

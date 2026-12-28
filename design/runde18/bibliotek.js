@@ -15,11 +15,12 @@
   const KAPSEL = "bib18-kapsel"
 
   let t = M.lesAdresse(location.search)
-  // Står ikke visningen i adressen, brukes den man valgte sist. Den skrives inn i adressen, så lenken kan deles.
+  // Står ikke visningen i adressen, brukes den man valgte sist (Foto er standard). Den skrives inn i adressen, så
+  // lenken kan deles.
   if (!t.visning && side !== "sort") {
     const husket = localStorage.getItem(HUSK)
-    if (husket === "foto") {
-      t = { ...t, visning: "foto" }
+    if (husket === "hoder") {
+      t = { ...t, visning: "hoder" }
       history.replaceState(null, "", location.pathname + M.adresse(t).replace(/^\?$/, ""))
     }
   }
@@ -40,20 +41,159 @@
   const synlige = () => M.ordne(M.treff(alle, t))
   const finnSort = (handle) => alle.find((s) => s.handle === handle) || D.sorter(300).find((s) => s.handle === handle)
 
+  // ============ FLYT (FLIP): mål hvor blomstene står, gjør endringen, mål igjen, og la hver blomst gli fra det gamle
+  // stedet til det nye med transform. Samme varighet og kurve som klyngen på forsiden når den gir plass til panelet
+  // (forside.css: transform .62s cubic-bezier(.2, .8, .2, 1)). Brukes når menyen og panelet åpnes og lukkes, og når et
+  // filter endres. Med mindre bevegelse byttes alt bare.
+  const VARIGHET = 620
+  const KURVE = "cubic-bezier(.2, .8, .2, 1)"
+  // Over så mange blomster på skjermen samtidig glir de ikke, de bare bytter plass. Bare de som er synlige (pluss en
+  // margin) telles og animeres, så 300 sorter koster det samme som en full skjerm. Grensen er satt romslig ut fra
+  // målingen i rapporten (◇ ikke målt på en svak telefon).
+  const GRENSE = 120
+  const blomster = () => document.querySelectorAll("#treff [data-sort]")
+  const iSyne = (r) => r.width > 0 && r.bottom > -150 && r.top < innerHeight + 150
+  // Blokkene som ikke er blomster, men flytter seg med dem: raden med valgte filtre, fanene, overskriftene i
+  // fargegruppene, «Vis flere», krediteringen og det tomme resultatet.
+  const BLOKKER = ".arbeidinn > :not(.scene), #treff .fargebolk > h2, #treff .resten > summary, #treff > .kreditt, #treff > .tomt"
+  let foerNa = null
+  const maal = () => {
+    const kart = new Map()
+    for (const el of blomster()) {
+      const r = el.getBoundingClientRect()
+      if (iSyne(r)) kart.set(el.dataset.sort, r)
+    }
+    for (const el of document.querySelectorAll(BLOKKER)) kart.set(el, el.getBoundingClientRect())
+    return kart
+  }
+  const animer = (foer) => {
+    let n = 0
+    for (const el of blomster()) {
+      for (const a of el.getAnimations()) a.cancel()
+      const r = el.getBoundingClientRect()
+      if (!iSyne(r)) continue
+      const a = foer.get(el.dataset.sort)
+      if (!a) {
+        // Ny i lista: toner inn litt etter at de andre har begynt å gli, de første først.
+        el.animate([{ opacity: 0, transform: "scale(.92)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 200 + Math.min(n++, 12) * 18, easing: KURVE, fill: "backwards" })
+        continue
+      }
+      const s = a.width / r.width
+      const dx = a.left - r.left
+      const dy = a.top - r.top
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 && Math.abs(s - 1) < 0.005) continue
+      el.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${s})` }, { transform: "none" }], { duration: VARIGHET, easing: KURVE })
+    }
+    for (const el of document.querySelectorAll(BLOKKER)) {
+      for (const a of el.getAnimations()) a.cancel()
+      const a = foer.get(el)
+      const r = el.getBoundingClientRect()
+      if (!a || el.dataset.byttet) {
+        delete el.dataset.byttet
+        el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 160, easing: "ease", fill: "backwards" })
+        continue
+      }
+      const dx = a.left - r.left
+      const dy = a.top - r.top
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) continue
+      el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: VARIGHET, easing: KURVE })
+    }
+  }
+  // Kjører endre() inne i en flyt. Ligger vi allerede i en (filteret lukker samtidig panelet), blir det én bevegelse.
+  const flyt = (endre) => {
+    if (foerNa) return endre()
+    let synlig = 0
+    if (!rolig) for (const el of blomster()) if (iSyne(el.getBoundingClientRect()) && ++synlig > GRENSE) break
+    const glir = !rolig && synlig <= GRENSE
+    foerNa = glir ? maal() : new Map()
+    const foer = foerNa
+    try {
+      endre()
+    } finally {
+      foerNa = null
+    }
+    if (glir) animer(foer)
+  }
+
+  // Blomster som filtreres bort, legges i et eget lag der de sto, og toner og krymper ut der.
+  const spokelag = () => $(".spokelag") || document.body.appendChild(Object.assign(document.createElement("div"), { className: "spokelag" }))
+  const spokelse = (li, r) => {
+    const stil = getComputedStyle(li)
+    for (const v of ["--r", "--s", "--t", "--t2"]) li.style.setProperty(v, stil.getPropertyValue(v))
+    Object.assign(li.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, transform: "none" })
+    li.querySelector("[data-sort]")?.removeAttribute("aria-current")
+    spokelag().append(li)
+    li.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.88)" }], { duration: 220, easing: "ease-out", fill: "forwards" }).finished.then(() => li.remove(), () => li.remove())
+  }
+
+  // TREFFENE uten å blinke. Før byttet innerHTML hele lista, så hvert bilde ble laget på nytt, og klassen .kommer
+  // startet en inntoning på alle blomstene hver gang. Nå beholder hver sort som blir stående, sitt element (og sitt
+  // bilde), og bare de nye lages.
+  let sisteTreff = null
+  const oppdaterTreff = (html) => {
+    const treff = $("#treff")
+    if (!treff || html === sisteTreff) return
+    sisteTreff = html
+    const mal = document.createElement("template")
+    mal.innerHTML = html
+    const gamle = new Map([...blomster()].map((a) => [a.dataset.sort, a.closest("li")]))
+    for (const a of mal.content.querySelectorAll("[data-sort]")) {
+      const li = a.closest("li")
+      const gammel = gamle.get(a.dataset.sort)
+      // Bare samme slags blomst gjenbrukes: et hode blir ikke en flis når visningen byttes.
+      if (!gammel || gammel.className !== li.className) continue
+      gamle.delete(a.dataset.sort)
+      gammel.setAttribute("style", li.getAttribute("style") || "")
+      li.replaceWith(gammel)
+    }
+    // Overskriftene i fargegruppene og krediteringen gjenbrukes også, så de glir i stedet for å tone inn på nytt.
+    for (const h of mal.content.querySelectorAll(".fargebolk > h2[id]")) {
+      const gammel = treff.querySelector(`#${CSS.escape(h.id)}`)
+      if (!gammel) continue
+      if (gammel.innerHTML !== h.innerHTML) gammel.innerHTML = h.innerHTML
+      h.replaceWith(gammel)
+    }
+    for (const sel of [":scope > .kreditt", ":scope > .tomt"]) {
+      const ny = mal.content.querySelector(sel)
+      const gammel = treff.querySelector(sel)
+      if (!ny || !gammel) continue
+      if (gammel.innerHTML !== ny.innerHTML) gammel.innerHTML = ny.innerHTML
+      ny.replaceWith(gammel)
+    }
+    for (const [sort, li] of gamle) {
+      const r = foerNa?.get(sort)
+      if (r) spokelse(li, r)
+    }
+    treff.replaceChildren(mal.content)
+  }
+
+  // Som sett(), men en blokk som får nytt innhold midt i en flyt, toner inn i stedet for å stå over blomstene som
+  // ennå ikke har glidd unna.
+  const byttet = (el, html) => {
+    if (sett(el, html) && foerNa?.size) el.dataset.byttet = "1"
+  }
+
   // ============ TEGN SIDEN PÅ NYTT ut fra tilstanden
-  const tegn = ({ ny = false } = {}) => {
+  const tegn = () => {
     const fokus = document.activeElement?.dataset?.nokkel
     rot.dataset.visning = M.visning(t)
     if (side === "oversikt") {
       sett($("#filtre"), M.filtre(alle, t))
       sett($("#menyinn"), M.meny(alle, t))
       sett($("#toppknapp"), M.toppknapp(t))
-      sett($("#valgte"), M.valgte(t))
+      byttet($("#valgte"), M.valgte(t))
       const bryter = $(".topp1 .visbryter")
-      if (bryter) bryter.outerHTML = M.bryter(t)
-      if (sett($("#treff"), M.treffliste(alle, t)) && ny) animerInn()
+      if (bryter && bryter.outerHTML !== M.bryter(t)) bryter.outerHTML = M.bryter(t)
+      oppdaterTreff(M.treffliste(alle, t))
     } else if (side === "slekt") {
-      if (sett($("#innhold"), S.slekt(t, alle)) && ny) animerInn()
+      // Slektssiden byttes del for del, så blomstene beholder elementene sine her også.
+      const d = S.slektDeler(t, alle)
+      sett($("#slekthode"), d.hode)
+      sett($("#faner"), d.faner)
+      sett($("#menyinn"), d.meny)
+      byttet($("#valgte"), d.valgte)
+      oppdaterTreff(d.treff)
+      sett($("#omarter"), d.om)
     } else if (side === "sort") {
       const s = finnSort(t.sort) || alle[0]
       if (sett($("#side"), S.sort(s, t, alle))) document.title = document.title.replace(/^[^·]+/, `${s.fullt} `)
@@ -75,17 +215,6 @@
     styring()
   }
 
-  const animerInn = () => {
-    if (rolig) return
-    const el = $("#treff")
-    if (!el) return
-    el.classList.remove("kommer")
-    void el.offsetWidth
-    el.classList.add("kommer")
-    clearTimeout(animerInn.tid)
-    animerInn.tid = setTimeout(() => el.classList.remove("kommer"), 900)
-  }
-
   // ============ ADRESSEN
   const ga = (href, { erstatt = false } = {}) => {
     const url = new URL(href, location.href)
@@ -98,8 +227,10 @@
     if (t.visning) localStorage.setItem(HUSK, t.visning)
     if (t.antall !== forrige.antall || t.enart !== forrige.enart) alle = D.sorter(t.antall, t.enart)
     history[erstatt ? "replaceState" : "pushState"](null, "", url.pathname + url.search)
-    tegn({ ny: true })
-    synkValg(forrige)
+    flyt(() => {
+      tegn()
+      synkValg(forrige)
+    })
     if (side === "sort" && forrige.sort !== t.sort) scrollTo({ top: 0, behavior: "instant" })
   }
 
@@ -109,8 +240,10 @@
     if (t.antall !== forrige.antall || t.enart !== forrige.enart) alle = D.sorter(t.antall, t.enart)
     const felt = $("#q")
     if (felt && felt.value.trim() !== t.q) felt.value = t.q
-    tegn({ ny: true })
-    synkValg(forrige)
+    flyt(() => {
+      tegn()
+      synkValg(forrige)
+    })
   })
 
   // ============ DEN VALGTE SORTEN: panelet til høyre (klyngen eller flisene trekker seg mot venstre), på mobil et
@@ -121,23 +254,14 @@
   // Når den flyter over, lukkes den når man velger en sort, så menyen og panelet aldri dekker hver sin halvdel.
   const menyApen = () => rot.classList.contains("menyapen")
   const overModus = () => t.meny === "over" || innerWidth < 1200
-  // Blomstene krymper akkurat så mye at de får plass ved siden av panelet.
-  const maalScene = () => {
-    const scene = $("#scene")
-    const panel = $("#panel")
-    if (!scene || !panel || smal.matches) return
-    const b = scene.clientWidth
-    scene.style.setProperty("--k", String(Math.max(0.35, Math.min(0.7, (b - panel.offsetWidth - 24) / b))))
-  }
   const menyknapper = () => {
     for (const b of document.querySelectorAll("[data-menyknapp]")) b.setAttribute("aria-expanded", String(menyApen()))
   }
   const settMeny = (apen, { fokus = true, husk = true } = {}) => {
     if (!$("#meny")) return
-    rot.classList.toggle("menyapen", apen)
+    flyt(() => rot.classList.toggle("menyapen", apen))
     if (husk) localStorage.setItem(MENY, apen ? "apen" : "lukket")
     menyknapper()
-    maalScene()
     if (!fokus) return
     if (apen) {
       $("#menytittel")?.focus({ preventScroll: true })
@@ -166,21 +290,24 @@
     const varApen = scene.classList.contains("harvalg")
     if (!smal.matches && overModus() && menyApen()) settMeny(false, { fokus: false, husk: false })
     panel.innerHTML = M.detalj(s, t, `<span class="teller">${i >= 0 ? `${i + 1} av ${liste.length}` : ""}</span>`)
+    clearTimeout(lukkPanel.tid)
+    panel.classList.remove("ut")
+    panel.style.top = ""
     panel.hidden = false
-    maalScene()
     if (varApen && forrige?.sort !== s.handle && !rolig) {
       panel.classList.remove("bytter")
       void panel.offsetWidth
       panel.classList.add("bytter")
     }
     merkValgt(s.handle)
-    requestAnimationFrame(() => {
-      scene.classList.add("harvalg")
-      if (smal.matches) {
-        $(".bakteppe").hidden = false
-        rot.classList.add("valgapent")
-      }
-    })
+    // Panelet tegnes først lukket (utenfor, gjennomsiktig), så det har noe å gli fra. Så får scenen panelspalten, og
+    // blomstene glir til sin nye plass i samme bevegelse.
+    void panel.offsetWidth
+    flyt(() => scene.classList.add("harvalg"))
+    if (smal.matches) {
+      $(".bakteppe").hidden = false
+      rot.classList.add("valgapent")
+    }
     if (!start) panel.querySelector("#dnavn").focus({ preventScroll: true })
     if (!smal.matches && scene.getBoundingClientRect().top > innerHeight * 0.6) {
       scene.scrollIntoView({ behavior: rolig ? "instant" : "smooth", block: "start" })
@@ -190,14 +317,24 @@
   const lukkPanel = (handle) => {
     const panel = $("#panel")
     const scene = $("#scene")
-    scene.classList.remove("harvalg")
+    // Panelet legger seg oppå høyre kant der det sto, og glir ut, mens blomstene glir inn på plassen det hadde.
+    const over = panel.getBoundingClientRect().top - scene.getBoundingClientRect().top
+    flyt(() => {
+      scene.classList.remove("harvalg")
+      if (smal.matches || panel.hidden) return
+      panel.style.top = `${over}px`
+      panel.classList.add("ut")
+    })
     rot.classList.remove("valgapent")
     $(".bakteppe").hidden = true
     merkValgt(null)
     clearTimeout(lukkPanel.tid)
     lukkPanel.tid = setTimeout(() => {
-      if (!scene.classList.contains("harvalg")) panel.hidden = true
-    }, rolig ? 0 : 520)
+      if (scene.classList.contains("harvalg")) return
+      panel.hidden = true
+      panel.classList.remove("ut")
+      panel.style.top = ""
+    }, rolig ? 0 : VARIGHET)
     if (handle) document.querySelector(`#treff [data-sort="${CSS.escape(handle)}"]`)?.focus({ preventScroll: true })
   }
 
@@ -209,7 +346,6 @@
   }
 
   addEventListener("resize", () => {
-    maalScene()
     if (harPanel() && t.sort) {
       $(".bakteppe").hidden = !smal.matches
       rot.classList.toggle("valgapent", smal.matches)

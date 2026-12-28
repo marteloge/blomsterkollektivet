@@ -103,7 +103,7 @@ const side = `<!doctype html>
     rot.classList.add("js")
     if (["stor", "middels", "lav"].indexOf(sok.get("topp")) >= 0) rot.dataset.topp = sok.get("topp")
     if (sok.get("hjelp") === "lenke") rot.dataset.hjelp = "lenke"
-    if (["av", "alle"].indexOf(sok.get("kortbilde")) >= 0) rot.dataset.kortbilde = sok.get("kortbilde")
+    if (["navn", "alle", "av"].indexOf(sok.get("kortbilde")) >= 0) rot.dataset.kortbilde = sok.get("kortbilde")
     if (["av", "rad", "klynge"].indexOf(sok.get("hoder")) >= 0) rot.dataset.hoder = sok.get("hoder")
     if (sok.get("ki") === "vis") rot.dataset.ki = "vis"
     if (sok.get("kapsel") === "1") rot.classList.add("kapsel")

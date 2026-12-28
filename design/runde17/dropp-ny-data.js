@@ -15,7 +15,7 @@
   const I_DAG = new Date("2026-12-28T12:00:00")
 
   const BONDER = {
-    byen: { merke: "Blomster i Byen", fornavn: "Marte", sted: "Stavanger", bilde: "assets/folk/marte.jpg", fokus: "47% 32%", zoom: 1.7 },
+    byen: { merke: "Blomster i Byen", sted: "Stavanger", bilde: "assets/folk/marte.jpg", fokus: "47% 32%", zoom: 1.7 },
     vase: { merke: "Blom i Vase", sted: "Klepp" },
     engen: { merke: "Engen blomster", sted: "Bergen", opp: true },
     lia: { merke: "Lia gård", sted: "Tønsberg", opp: true },

@@ -51,7 +51,59 @@
     <a href="dropp-ny.html?topp=stor">Toppen stor</a>
     <a href="dropp-ny.html?topp=lav">Toppen lav</a>
   </div>
-  <p>Styringen nederst på siden bytter tilstand (flere, ett, ingen, sluttsalg, ingen åpne, tomt), antall (5 eller 20), hvor mange åpne som står under toppen (2, 3, 4, 7), overskriften (av eller over filtrene), stempelet (av eller på), bildet i kortene (på, også mobil, av), toppen (stor, middels, lav), hodene i toppen (av, rad, klynge), toppbildet (med eller uten), «Laget med KI» (skjult eller vist), veien til pluggene (flytende eller lenke), spørsmålet om informasjonskapsler, og rolig bevegelse. Alt står i adressen.</p>
+  <p>Styringen nederst på siden bytter tilstand (flere, ett, ingen, sluttsalg, ingen åpne, tomt), antall (5 eller 20), hvor mange åpne som står under toppen (2, 3, 4, 7), overskriften (av eller over filtrene), bildet i kortene (felt øverst, navnet på bildet, også bak raden på mobil, av), toppen (stor, middels, lav), hodene i toppen (av, rad, klynge), toppbildet (med eller uten), «Laget med KI» (skjult eller vist), veien til pluggene (flytende eller lenke), spørsmålet om informasjonskapsler, og rolig bevegelse. Alt står i adressen.</p>
+
+  <h2>Fjerde omgang: klare bilder i kortene, hover på toppen</h2>
+  <ul class="sitat">
+    <li>«Ønsker kanskje at hoveddropp skal ha noe effekt on hover.»</li>
+    <li>«Bakgrunnsbildet ble veldig utydelig? likte at det var farger der! Jeg tenker at bildet kanskje må være tydeligere og at det bare er bunnen som fader over i hvit?»</li>
+    <li>«Ikke ta med stempel.»</li>
+  </ul>
+  <div class="knapper">
+    <a href="dropp-ny.html">Felt øverst (standard)</a>
+    <a href="dropp-ny.html?antall=20">20 dropp</a>
+    <a href="dropp-ny.html?antall=20&amp;kortbilde=navn">Navnet på bildet</a>
+    <a href="dropp-ny.html?kortbilde=av">Uten bilde</a>
+    <a href="dropp-ny.html?tilstand=tomt">Tomt etter filtre</a>
+  </div>
+
+  <h3>Bildet i kortene (<code>?kortbilde=pa|navn|av</code>)</h3>
+  <ul class="funn">
+    <li><b>Valgt: et klart felt øverst</b> (<code>pa</code>, standard). Bildet står uten bleking og uskarphet i et felt på 136 px øverst i kortet, og bare de nederste 56 px toner over i hvitt. Oppå bildet står bare lappen («48 dager igjen»), med sin egen bunn. Navnet, omtalen, leveringen og bonden står på hvitt under, og hodene på hvitt nederst. Da trenger ikke bildet å vaskes ut for at teksten skal kunne leses.</li>
+    <li><b>Bryter: navnet på bildet</b> (<code>navn</code>). Feltet er 176 px, og navnet står nederst i det, der bildet toner ut. Det gir mer bilde, men navnet står oppå blomster i de fargesterke bildene. Det leses (tallene under), men det blir urolig. Jeg anbefaler feltet.</li>
+    <li><b>Kontrasten</b>, målt i skjermbildene med teksten skjult, mot det mørkeste og det lyseste punktet bak teksten. Bildene er <code>bukett-kosmos.jpg</code> (det mørkeste), <code>georginer.jpg</code>, <code>hage-sti.jpg</code> og <code>scoop.webp</code> (det lyseste):
+      <ul class="funn">
+        <li><b>Felt øverst:</b> lappen 18,4:1 på alle (den har egen bunn). Ingen annen tekst står på bildet: navnet begynner 6 px under feltet. Navnet og den svarte teksten er 21:1 på hvitt, og den grå teksten 8,4:1.</li>
+        <li><b>Navnet på bildet:</b> navnet 7,0:1 på det mørkeste bildet og 9,0:1 på det lyseste, mot det mørkeste punktet bak bokstavene (7,6–8,2:1 på de andre). Mot det lyseste punktet er det 20–21:1. Navnet er stor tekst (28 px), og kravet er 3:1. Resten står på hvitt, som over.</li>
+      </ul>
+    </li>
+    <li><b>Dropp uten bilde:</b> feltet i droppets to første farger, med den blå tegningen av blomsten (skabiosa, kosmos, revebjelle, knopp) fra <code>assets/tegninger/</code>, som i butikken. Rogalandsbrettet blir lilla og oransje med en blå skabiosa. Det står ikke fattig ved siden av et kort med foto, og det skiller seg tydelig fra et foto.</li>
+    <li><b>Høyden:</b> kortet er 538 px høyt med 5 dropp (521 uten bilde, før 521) og 540 px med 20. Hodene er gjort litt mindre (høyst 62 px per hode i bredden), så feltet nesten ikke koster høyde. Det første lille kortet står fortsatt på <b>588 px på 1440 × 900</b> og <b>584 px på 1366 × 768</b>. Uten å rulle synes 312 px av kortet på 1440 × 900 (bildet, navnet, omtalen og leveringen) og 184 px på 1366 × 768 (bildet og navnet).</li>
+    <li><b>Toppen er fortsatt det tydeligste:</b> den er tre ganger så høy og full bredde. Kortene har bildet bare i en stripe. De mørke bildene (bukett-kosmos) er sterke i en stripe. Med ekte toppbilder fra bøndene vil det variere mer enn i skissen.</li>
+    <li><b>Vekten:</b> feltet er 374 × 136 px, så 750 × 272 px er nok (2× skjerm). Som WebP med kvalitet 60, skåret til feltet, er det 11, 17, 17 og 36 kB for de fire bildene (målt med <code>cwebp</code>). Toppbildet må med i dropplisten fra <code>lib/dropp.ts</code>.</li>
+    <li><b>Mobil:</b> uendret, ingen bilde i radene (anbefalt). <code>?kortbilde=alle</code> viser fortsatt forsøket med bildet bak raden.</li>
+  </ul>
+
+  <h3>Hover på toppen</h3>
+  <ul class="funn">
+    <li>I samme familie som kortene i butikken (<code>droppkort.css</code>: dypere skygge og hodene som vipper; <code>forside.css</code>: bildet zoomer til 1,06 på bondeflisene). Toppen gjør dette når pekeren er over hele flaten:
+      <ul class="funn">
+        <li>Skyggen blir dypere.</li>
+        <li>Bildet zoomer rolig inn til 1,045 på 0,8 s, inne i en ramme som klipper hjørnene.</li>
+        <li>Hodene i stripen vokser til 1,1 og retter seg opp.</li>
+        <li>Knappen blir mørkere og får dypere skygge.</li>
+      </ul>
+    </li>
+    <li>Ingenting flytter tekst eller endrer høyden: målt før og etter, vinduet, navnet og knappen står på samme piksel. Flaten løftes ikke, så teksten står stille.</li>
+    <li>Det samme ved tastaturfokus på knappen, med fokusringen rundt hele toppen. Bare med ekte peker (<code>hover: hover</code> og <code>pointer: fine</code>). Med rolig bevegelse blir bare knappen mørkere (målt: ingen zoom, ingen vipping).</li>
+    <li>Kortene under har fått den samme rolige zoomen på bildet i feltet.</li>
+  </ul>
+
+  <h3>Tallet i «Åpne nå», og det tomme resultatet</h3>
+  <ul class="funn">
+    <li><b>Tallet teller det som står under overskriften.</b> På stor skjerm står det første droppet i toppen, så med 5 dropp står det «Åpne nå 2 dropp» over to kort. På mobil er det første droppet den første raden, og der står det «Åpne nå 3 dropp». Å flytte toppen under overskriften ville skjøvet alt 50 px ned og gjort toppen til ett av flere kort.</li>
+    <li><b>Tomt etter filtrene,</b> som i plantebiblioteket: ingen tegning, og «Ingen dropp passer.», «Ta bort ett av valgene:» med forslagene som piller på en midtstilt rad («Uten hentes 2», «Uten Tromsø 10»), og «Fjern alle». Alt står midtstilt, vannrett og loddrett, i det synlige området under filterlinjen, og på mobil over «Filtre» nederst. «Ingen dropp er åpne» med e-postfeltet er uendret.</li>
+  </ul>
 
   <h2>Tredje omgang: filtrene, kartet og listen</h2>
   <ul class="sitat">
@@ -68,7 +120,7 @@
     <a href="dropp-ny.html?antall=20&amp;sending=post&amp;livssyklus=ettarig&amp;bruk=snittblomst&amp;farge=rosa,hvit">Valgte filtre</a>
     <a href="dropp-ny.html?tittel=over">Overskrift over</a>
     <a href="dropp-ny.html?apne=7">7 åpne</a>
-    <a href="dropp-ny.html?stempel=pa">Stempel på</a>
+    <a href="dropp-ny.html?kortbilde=navn&amp;antall=20">Navnet på bildet</a>
     <a href="dropp-ny.html?kortbilde=av">Kortene uten bilde</a>
     <a href="dropp-ny.html?kortbilde=alle&amp;antall=20">Bilde også på mobil</a>
     <a href="dropp-ny.html?hjelp=lenke">Lenke i stedet for flytende</a>
@@ -115,32 +167,15 @@
 
   <h3>Overskriftene «Åpne nå» og «Kommer»</h3>
   <ul class="funn">
-    <li>Gloock i burgunder, 34 px (26 px på mobil), med antallet i liten grå tekst ved siden av: «Åpne nå 3 dropp». Det er skriften og fargen butikken bruker på delingene, men mindre enn kapittelhodene (36–54 px). Overskriftene står alltid, også med 5 dropp, fordi «Kommer» nå ser annerledes ut. «Åpne nå» teller med droppet i toppen.</li>
+    <li>Gloock i burgunder, 34 px (26 px på mobil), med antallet i liten grå tekst ved siden av: «Åpne nå 3 dropp». Det er skriften og fargen butikken bruker på delingene, men mindre enn kapittelhodene (36–54 px). Overskriftene står alltid, også med 5 dropp, fordi «Kommer» nå ser annerledes ut. Tallet teller det som står under overskriften (endret i fjerde omgang).</li>
     <li>Det første lille kortet står nå på <b>588 px på 1440 × 900</b> (før 561) og <b>584 px på 1366 × 768</b> (før 556). Overskriften står i høyde med stripen med hoder, så den koster 27–28 px. På mobil står den første raden på 147 px (før 153), fordi lenken og overskriften har tatt plassen til linjen med «Alle dropp».</li>
   </ul>
 
-  <h3>Stempelet (<code>?stempel=av|pa</code>)</h3>
-  <ul class="funn">
-    <li>Stempelet er <code>modules/bk/forside/stempel.tsx</code> med stilen fra <code>forside.css</code>: hvit sirkel, blå skrift, ringen med teksten går sakte rundt. På flisene i «Møt bøndene» står bondens merke og sted i ringen («BLOMSTER I BYEN · STAVANGER ·») og fornavnet i midten. Bondesiden har en egen variant med «· DROPP ·» i ringen og forbokstavene i midten. I skissen står «BLOMSTER I BYEN · STAVANGER · DROPP ·» og «Marte», øverst til høyre over kanten, unna statusen og hodene.</li>
-    <li><b>Anbefalt: av.</b> Statusen sier alt det stempelet kunne si om droppet. Bondens navn og sted står alt under statusen, med bildet. Stempelet hører til bonden og er det som skiller bondeflisene på forsiden. Her blir det et merke til, og det eneste som beveger seg i toppen. Det er pent, men det er pynt.</li>
-  </ul>
+  <h3>Stempelet</h3>
+  <p>Stempelet fra bondeflisene (<code>modules/bk/forside/stempel.tsx</code>) ble prøvd på toppen i tredje omgang og valgt bort i fjerde. Det er tatt helt ut.</p>
 
-  <h3>Bildet øverst i kortene (<code>?kortbilde=pa|alle|av</code>)</h3>
-  <ul class="funn">
-    <li><b>Stor skjerm, standard på:</b> toppbildet til droppet står bak de øverste 330 px av kortet og toner ut til hvitt før hodene, så de står på hvit bunn. Bildet er litt blekere og svakt uskarpt, så det er stemning bak teksten og ikke et nytt motiv. Hoveddroppet øverst er det eneste skarpe bildet.</li>
-    <li><b>Lesbarheten</b> er løst med uttoningen: hinnen er minst 52 % hvit der teksten står. Den lille grå teksten (måneden, «4 sorter», bondens sted) blir svart på kort med bilde, for grått ville trengt over 74 % hvitt, og da forsvinner bildet. Målt i skjermbildene, med teksten skjult, mot det mørkeste og det lyseste punktet bak teksten:
-      <ul class="funn">
-        <li>Mørkeste bilde (<code>bukett-kosmos.jpg</code>): navnet <b>6,6:1</b>, den lille teksten <b>7,0:1</b>.</li>
-        <li>Fargesterkt (<code>georginer.jpg</code>): 7,3:1 og 7,8:1. <code>hage-sti.jpg</code>: 7,2:1 og 8,2:1.</li>
-        <li>Lyseste (<code>scoop.webp</code>): 13,1:1 og 8,7:1.</li>
-        <li>Mot det lyseste punktet er det 16,6–21:1. Lappen har sin egen bunn.</li>
-      </ul>
-    </li>
-    <li><b>Uten toppbilde</b> (Rogalandsbrettet blant de åpne i 5-settet, og 3 av de 10 åpne i 20-settet; ingen av «Kommer»-droppene har bilde): en rolig flate i droppets første farge, lilla for Rogalandsbrettet, som toner ut på samme måte. Et helt hvitt kort ved siden av et med bilde så glemt ut. I 20-settet er bildene brukt om igjen, så noen dropp deler bilde ◇.</li>
-    <li><b>«Kommer»-radene: ikke bilde.</b> De skal være de rolige, og en rad er for lav til at bildet rekker å tone ut.</li>
-    <li><b>Mobil: anbefalt uten.</b> Med <code>?kortbilde=alle</code> står bildet bak teksten i raden, hvitt under hodene og tonet ut mot høyre. Det blir urolig bak to linjer tekst på 110 px, og raden mister det kompakte hun likte. Bildet står på droppsiden.</li>
-    <li><b>Vekten:</b> ett bilde per åpent kort. Kortet er 374 px bredt og bildet 330 px høyt, og bildet er uskarpt, så 750 × 660 px er nok (2× skjerm). Som WebP med kvalitet 50 er det om lag 15–40 kB per bilde, målt med <code>cwebp</code> på de fire bildene (hele bildene, 750 px brede: 19, 21, 54 og 54 kB). Med 10 åpne dropp er det 150–400 kB, og bildene lastes først når de nærmer seg (<code>loading="lazy"</code>). Toppbildet må uansett med i dropplisten fra <code>lib/dropp.ts</code> (se tabellen).</li>
-  </ul>
+  <h3>Bildet øverst i kortene</h3>
+  <p>Laget om i fjerde omgang: se over. Det bleke og uskarpe bildet bak teksten er borte.</p>
 
   <h3>Den flytende knappen</h3>
   <ul class="funn">
@@ -364,9 +399,15 @@
   </ul>
 
   <h2>Hva som er sett, målt og ikke sett</h2>
+  <h3>Fjerde omgang</h3>
+  <ul class="funn">
+    <li><b>Sett som bilde:</b> kortene med felt (5 og 20 dropp), navnet på bildet (20), hover og fokus på toppen, starten på 1366, tomt resultat på 1440 og 390.</li>
+    <li><b>Bare målt:</b> kontrasten, høyden på kortene og hvor mye som synes, at hover ikke flytter noe, at rolig bevegelse bare gir fargen, tallet i «Åpne nå» på 1440, 1045 og 390. Ingen vannrett rulling, ingen manglende bilder og tom konsoll i alle tilstandene på 1440 × 900, 1366 × 768, 1045 × 940 og 390 × 844. Alle bildene med kort er tatt på nytt. De fleste av dem har jeg ikke sett på etterpå.</li>
+    <li><b>Ikke sett:</b> hover med ekte mus og en ekte skjerm, Safari, og ekte toppbilder fra bøndene i kortene.</li>
+  </ul>
   <h3>Tredje omgang: sett som bilde av meg</h3>
   <ul class="funn">
-    <li><b>1440:</b> filterlinjen med 5 og 20, Sted, Kategori og Blomst åpne, valgte filtre, kartet, et valgt sted og en klynge, overskriften av og over, 7 åpne, «Kommer»-radene, stempelet på, kortene med og uten bilde og 20 dropp med bilder, tastaturfokus, tomt resultat.</li>
+    <li><b>1440:</b> filterlinjen med 5 og 20, Sted, Kategori og Blomst åpne, valgte filtre, kartet, et valgt sted og en klynge, overskriften av og over, 7 åpne, «Kommer»-radene, kortene med og uten bilde og 20 dropp med bilder, tastaturfokus, tomt resultat.</li>
     <li><b>1366:</b> starten. <b>1045:</b> 20 dropp og 7 åpne.</li>
     <li><b>390:</b> starten med lenken, «Kommer»-radene, arket med «Vis på kart», kartet, og raden med bilde (<code>?kortbilde=alle</code>).</li>
   </ul>
@@ -380,7 +421,7 @@
     <li>Klikk og trykk på hele kortet, raden og toppen (se over), og at ingenting forsvinner ved trykk.</li>
     <li>Kontrasten i kortene med bilde (tallene over).</li>
     <li>Uten JavaScript: listene åpnes, lenkene virker, kartknappen er skjult, og den flytende knappen er en vanlig lenke. Filtrene filtrerer ikke i skissen uten skript. I butikken gjør tjeneren det.</li>
-    <li>Bildene <code>-apne-2</code>, <code>-apne-3</code>, <code>-apne-4</code>, <code>-skiller</code>, <code>-stempel-av</code>, <code>-flytende-1440</code>, <code>-hover</code> og de andre som er tatt på nytt, er lagret men ikke sett på.</li>
+    <li>Bildene <code>-apne-2</code>, <code>-apne-3</code>, <code>-apne-4</code>, <code>-skiller</code>, <code>-flytende-1440</code>, <code>-hover</code> og de andre som er tatt på nytt, er lagret men ikke sett på.</li>
   </ul>
   <h3>Tredje omgang: ikke sett av noen</h3>
   <ul class="funn">
@@ -432,6 +473,20 @@
   </ul>
 
   <h2>Skjermbilder</h2>
+  <h3>Fjerde omgang</h3>
+  <div class="bilder">
+    <a href="dropp-ny-kortbilde-pa-1440.png"><img src="dropp-ny-kortbilde-pa-1440.png" alt="">Felt øverst, 5 dropp</a>
+    <a href="dropp-ny-kortbilde-pa-20-1440.png"><img src="dropp-ny-kortbilde-pa-20-1440.png" alt="">Felt øverst, 20 dropp</a>
+    <a href="dropp-ny-kortbilde-navn-20-1440.png"><img src="dropp-ny-kortbilde-navn-20-1440.png" alt="">Navnet på bildet</a>
+    <a href="dropp-ny-kortbilde-av-1440.png"><img src="dropp-ny-kortbilde-av-1440.png" alt="">Uten bilde</a>
+    <a href="dropp-ny-topp-hover-1440.png"><img src="dropp-ny-topp-hover-1440.png" alt="">Hover på toppen</a>
+    <a href="dropp-ny-topp-fokus-1440.png"><img src="dropp-ny-topp-fokus-1440.png" alt="">Tastaturfokus på toppen</a>
+    <a href="dropp-ny-flere-1440.png"><img src="dropp-ny-flere-1440.png" alt="">Starten, 1440</a>
+    <a href="dropp-ny-flere-1366.png"><img src="dropp-ny-flere-1366.png" alt="">Starten, 1366</a>
+    <a href="dropp-ny-20-1440.png"><img src="dropp-ny-20-1440.png" alt="">20 dropp, 1440</a>
+    <a href="dropp-ny-tomt-1440.png"><img src="dropp-ny-tomt-1440.png" alt="">Tomt resultat</a>
+    <a href="dropp-ny-tomt-390.png"><img src="dropp-ny-tomt-390.png" alt="">Tomt resultat, 390</a>
+  </div>
   <h3>Tredje omgang</h3>
   <div class="bilder">
     <a href="dropp-ny-filtre-linje-5-1440.png"><img src="dropp-ny-filtre-linje-5-1440.png" alt="">Filterlinjen, 5 dropp, 1440</a>
@@ -455,8 +510,6 @@
     <a href="dropp-ny-kommer-rader-1440.png"><img src="dropp-ny-kommer-rader-1440.png" alt="">«Kommer», 1440</a>
     <a href="dropp-ny-kommer-rader-390.png"><img src="dropp-ny-kommer-rader-390.png" alt="">«Kommer», 390</a>
     <a href="dropp-ny-skiller-1440.png"><img src="dropp-ny-skiller-1440.png" alt="">Overskriftene</a>
-    <a href="dropp-ny-stempel-av-1440.png"><img src="dropp-ny-stempel-av-1440.png" alt="">Stempel av</a>
-    <a href="dropp-ny-stempel-pa-1440.png"><img src="dropp-ny-stempel-pa-1440.png" alt="">Stempel på</a>
     <a href="dropp-ny-kortbilde-pa-1440.png"><img src="dropp-ny-kortbilde-pa-1440.png" alt="">Bilde i kortene</a>
     <a href="dropp-ny-kortbilde-av-1440.png"><img src="dropp-ny-kortbilde-av-1440.png" alt="">Kortene uten bilde</a>
     <a href="dropp-ny-kortbilde-pa-20-1440.png"><img src="dropp-ny-kortbilde-pa-20-1440.png" alt="">Bilde i kortene, 20 dropp</a>

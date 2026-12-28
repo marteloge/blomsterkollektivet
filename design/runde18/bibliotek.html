@@ -34,13 +34,47 @@
 <main class="bredde inngang">
   <h1>Plantebiblioteket, ny versjon</h1>
   <p>Fargeklyngen fra runde 16, med det Marte ba om: velg mellom blomsterhoder og foto av hele planten, filtrene på mobil i en linje nederst, og den nye filterlisten. Slektssiden viser artene i stedet for seriene.</p>
-  <p class="sider"><a href="bibliotek-ny.html">Oversikten</a><a href="bibliotek-ny.html?visning=foto">Oversikten med foto</a><a href="bibliotek-ny-slekt.html">Slekten med to arter</a><a href="bibliotek-ny-slekt.html?enart=1">Slekten med én art</a><a href="bibliotek-ny-sort.html?sort=banana-scoop">Sorten</a><a href="bibliotek-ny.html?antall=300">300 sorter</a></p>
+  <p class="sider"><a href="bibliotek-ny.html">Oversikten (foto)</a><a href="bibliotek-ny.html?visning=hoder">Oversikten med hoder</a><a href="bibliotek-ny-slekt.html">Slekten med to arter</a><a href="bibliotek-ny-slekt.html?enart=1">Slekten med én art</a><a href="bibliotek-ny-sort.html?sort=banana-scoop">Sorten</a><a href="bibliotek-ny.html?antall=300">300 sorter</a></p>
+
+  <h2>Nytt nå: toppen står stille, og alt glir</h2>
+  <div class="bilder">
+    <figure><img src="bibliotek-ny-overgang-meny-apne-1.png" alt="Første bilde i overgangen: menyen er lukket og flisene står i seks spalter." width="1440" height="900"><figcaption>Menyen åpnes, 0 ms. Bildene <a href="bibliotek-ny-overgang-meny-apne-1.png">1</a> <a href="bibliotek-ny-overgang-meny-apne-3.png">3</a> <a href="bibliotek-ny-overgang-meny-apne-5.png">5</a> <a href="bibliotek-ny-overgang-meny-apne-8.png">8</a>, og <a href="bibliotek-ny-overgang-meny-lukke-3.png">lukkes</a>.</figcaption></figure>
+    <figure><img src="bibliotek-ny-overgang-filter-3.png" alt="Midt i et filterbytte: flisene som blir stående, glir mot sin nye plass, og de som går ut, toner bort." width="1440" height="900"><figcaption>Filteret Rosa, 140 ms: de som blir, glir. De som går, toner ut der de sto. Bildene <a href="bibliotek-ny-overgang-filter-1.png">1</a> til <a href="bibliotek-ny-overgang-filter-8.png">8</a>.</figcaption></figure>
+    <figure><img src="bibliotek-ny-overgang-panel-apne-3.png" alt="Panelet glir inn fra høyre mens flisene får fire spalter." width="1440" height="900"><figcaption>Panelet åpnes, 180 ms. Bildene <a href="bibliotek-ny-overgang-panel-apne-1.png">åpne</a> og <a href="bibliotek-ny-overgang-panel-lukke-3.png">lukke</a>.</figcaption></figure>
+  </div>
+  <ul class="punkt">
+    <li>Ett rutenett: alt står innenfor høyst 1440 px, 40 px fra kanten (20 på mobil). Logoen, «Plantebiblioteket» og menyen står på samme venstrekant. Åpnes menyen eller panelet, er det bare området med blomstene som blir smalere. Logoen, tittelen, Hoder/Foto, «Filtre» og søket flytter seg 0 px.</li>
+    <li>Menyen glir og toner inn. Blomstene glir til ny plass og størrelse i samme bevegelse (FLIP: mål, endre, gli med transform). 620 ms, <code>cubic-bezier(.2, .8, .2, 1)</code>, som klyngen på forsiden. Panelet er nå en egen spalte: flisene får færre spalter i stedet for å krympe som et bilde.</li>
+    <li>Filter uten blinking: før byttet skissen hele lista (<code>innerHTML</code>), så hvert bilde ble laget på nytt, og klassen <code>.kommer</code> tonet inn alle blomstene hver gang. Nå beholder hver sort som blir stående, sitt element og bilde.</li>
+    <li>Med mindre bevegelse (<code>prefers-reduced-motion</code> eller <code>?rolig=1</code>): ingenting glir, alt bare bytter. Over 120 blomster på skjermen samtidig glir de heller ikke. Bare de som synes, telles.</li>
+    <li>Overskrifter som får fokus fra skriptet («Filtre» i menyen og navnet i panelet), får ikke lenger en ramme. Det man tabber til selv, har ramme som før.</li>
+  </ul>
+
+  <h2>Foto med bakgrunn</h2>
+  <div class="bilder">
+    <figure><img src="bibliotek-ny-foto-blanding-1440.png" alt="Fliser der noen har frilagte stilker og noen har foto med bakgrunn. Alle er like høye, og navnet står på samme linje." width="1440" height="900"><figcaption>Frilagte stilker og foto med bakgrunn side om side: samme høyde, samme tekstlinje.</figcaption></figure>
+    <figure><img src="bibliotek-ny-foto-bakgrunn-hover-1440.png" alt="Pekeren over Sweet Cherry Scoop: flisen er løftet, og hodet står i hjørnet over fotoet." width="1440" height="900"><figcaption>Pekeren over et foto: hodet kommer fram i hjørnet som før.</figcaption></figure>
+    <figure><img src="bibliotek-ny-sort-bakgrunn-1440.png" alt="Sortssiden for Hoop Scoop Strawberry med fotoet stort og hodet på en hvit skive." width="1440" height="900"><figcaption>Sortssiden med foto. Se også <a href="bibliotek-ny-foto-bakgrunn-valgt-1440.png">panelet</a> og <a href="bibliotek-ny-foto-blanding-390.png">mobil</a>.</figcaption></figure>
+  </div>
+  <ul class="punkt">
+    <li>Fotoet fyller øvre del av flisen og beholder fargene og skarpheten. Bare nederste tredjedel toner over i flisens farge. Navnet og den lille teksten står under fotoet, på fargen.</li>
+    <li>Kontrast målt i skjermbildet bak teksten: navnet 21:1 på den lyseste flisen (Fama White, hvit) og 15,9:1 på den mørkeste (Sweet Cherry Scoop, lilla). Den lille teksten 7,0:1 og 6,3:1. Teksten står aldri på selve fotoet.</li>
+    <li>Fotoene er seks bilder av scabiosa fra Unsplash, men ikke av disse sortene. De står bare i skissen for å vise formen.</li>
+    <li>For dataene: <code>plantebilde</code> trenger å vite om et bilde er frilagt eller har bakgrunn. Forslag: feltet <code>frilagt</code> (ja/nei), satt ut fra gjennomsiktigheten når bildet lastes opp, og som admin kan endre.</li>
+  </ul>
+
+  <h2>Uten bilde og uten treff</h2>
+  <div class="bilder">
+    <figure><img src="bibliotek-ny-foto-utenbilde-valgt-1440.png" alt="En flis og panelet for en sort uten bilde: blå stiplet sirkel med «Bilde kommer»." width="1440" height="900"><figcaption>Uten bilde: den stiplede sirkelen og «Bilde kommer», uten tegning. Også på <a href="bibliotek-ny-sort-utenbilde-1440.png">sortssiden</a>.</figcaption></figure>
+    <figure><img src="bibliotek-ny-hoder-utenbilde-390.png" alt="Hoder på mobil: sirkelen uten bilde viser navnet på sorten." width="390" height="844"><figcaption>I klyngen står navnet i sirkelen. Skjermleseren leser navnet én gang, og «uten bilde».</figcaption></figure>
+    <figure><img src="bibliotek-ny-foto-tomt-meny-1440.png" alt="Ingen sorter passer: meldingen står midt i området der blomstene ellers står." width="1440" height="900"><figcaption>Ingen treff: midt i blomsterområdet, uten tegning og uten «Foto: Danziger». Se også <a href="bibliotek-ny-hoder-tomt-1440.png">Hoder</a> og <a href="bibliotek-ny-tomt-390.png">mobil</a>.</figcaption></figure>
+  </div>
 
   <h2>Filtrene i en meny til venstre</h2>
   <div class="bilder">
     <figure><img src="bibliotek-ny-hoder-meny-ved-1440.png" alt="Stor skjerm: menyen med alle filtrene står til venstre, og blomstene gir plass." width="1440" height="900"><figcaption>Ved siden av (anbefalt): blomstene gir plass. Står åpen første gang fra 1200 px.</figcaption></figure>
     <figure><img src="bibliotek-ny-hoder-meny-over-1440.png" alt="Stor skjerm: menyen flyter oppå venstre kant, blomstene står stille bak." width="1440" height="900"><figcaption>Over: menyen flyter oppå venstre kant. Under 1200 px gjør den alltid det.</figcaption></figure>
-    <figure><img src="bibliotek-ny-foto-meny-og-panel-ved-1440.png" alt="Stor skjerm: menyen til venstre, flisene i midten og panelet for Candy Scoop til høyre." width="1440" height="900"><figcaption>Menyen og panelet samtidig: flisene krymper akkurat så mye at de får plass mellom dem.</figcaption></figure>
+    <figure><img src="bibliotek-ny-foto-meny-og-panel-ved-1440.png" alt="Stor skjerm: menyen til venstre, flisene i midten og panelet for Candy Scoop til høyre." width="1440" height="900"><figcaption>Menyen og panelet samtidig: flisene får færre spalter mellom dem.</figcaption></figure>
   </div>
   <ul class="punkt">
     <li>«Filtre» ved tittelen åpner og lukker menyen. Krysset og Esc lukker den også. Valgene virker med en gang, og tellingen og adressen følger.</li>
@@ -51,11 +85,11 @@
 
   <h2>Hoder eller foto</h2>
   <div class="bilder">
-    <figure><img src="bibliotek-ny-hoder-forste-1440.png" alt="Hoder: klyngen med blomsterhoder." width="1440" height="900"><figcaption>Hoder (standard). Pekeren over: hodet retter seg opp og viser navnet.</figcaption></figure>
+    <figure><img src="bibliotek-ny-hoder-forste-1440.png" alt="Hoder: klyngen med blomsterhoder." width="1440" height="900"><figcaption>Hoder. Pekeren over: hodet retter seg opp og viser navnet.</figcaption></figure>
     <figure><img src="bibliotek-ny-foto-hover-1440.png" alt="Foto: fliser med hele planten. Pekeren er over Candy Scoop: flisen er løftet, hodet står i hjørnet, og linjen sier hvem som dyrker den." width="1440" height="900"><figcaption>Foto, pekeren over Candy Scoop: flisen løfter seg, hodet kommer fram i hjørnet, og linjen bytter til hvem som dyrker den.</figcaption></figure>
-    <figure><img src="bibliotek-ny-foto-valgt-1440.png" alt="Foto: Candy Scoop er trykket på. Flisene trekker seg mot venstre, og panelet kommer fra høyre." width="1440" height="900"><figcaption>Trykk: samme panel fra høyre som i klyngen, på mobil samme ark fra bunnen.</figcaption></figure>
+    <figure><img src="bibliotek-ny-foto-valgt-1440.png" alt="Foto: Candy Scoop er trykket på. Flisene trekker seg mot venstre, og panelet kommer fra høyre." width="1440" height="900"><figcaption>Trykk: panelet fra høyre, og flisene får færre spalter. På mobil et ark fra bunnen.</figcaption></figure>
   </div>
-  <p>Hoder er standard. Det er det Marte valgte på forsiden, det gir mest blomst og minst tekst på første skjerm, og blomsterhodet er det eneste bildet hver sort må ha (docs/blomster.md). Stilkbildet er valgfritt, så Foto viser hodet der stilkene mangler. Valget står i adressen (<code>?visning=foto</code>) og huskes i nettleseren.</p>
+  <p>Foto er standard (Marte). Har en sort bare blomsterhodet, viser Foto hodet stort. Velger man Hoder, står det i adressen (<code>?visning=hoder</code>) og huskes i nettleseren.</p>
 
   <h2>Mobil: linjen nederst</h2>
   <div class="bilder">
