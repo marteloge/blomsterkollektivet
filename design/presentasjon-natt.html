@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natt til 28. desember · Det som er laget, og valgene dine</title>
+<!-- Morgenpresentasjonen til Marte (2026-12-28): det som er designet og bygget i natt, og valgene hun må ta.
+     Siden vises av tjeneren bk-presentasjon (hele design/ på port 8770), så skissene i runde15/ og runde16/ nås med relative stier.
+     Fargene og skriftene er de samme som i runde14/valg.html. Skriptet nederst setter bare sammen et svar hun kan lime inn i samtalen. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="presentasjon.css">
+</head>
+<body>
+<nav class="hopp" aria-label="Hopp til">
+  <a href="#valg-dropp">1 Alle dropp</a>
+  <a href="#valg-bibliotek">2 Biblioteket</a>
+  <a href="#valg-filtre">3 Filtre</a>
+  <a href="#valg-ut">4 Legge ut</a>
+  <a href="#valg-stripe">5 Stripe</a>
+  <a href="#valg-sma">6 Tre små</a>
+  <a href="#svar">Svaret ditt</a>
+  <a href="#bygget">Bygget</a>
+</nav>
+<main>
+  <p class="dus"><a href="presentasjon.html">Runde 2, etter svarene dine</a> ligger på en egen side. Denne siden er slik den var om morgenen 28. desember.</p>
+  <h1>God morgen. Dette er laget, og dette må du velge.</h1>
+  <p class="dus">Natt til 28. desember. To designrunder står klare (siden med alle dropp og plantebiblioteket), og «Hvem dyrker favoritten din?» er bygget på forsiden. Ingenting er lagt ut. Kryss av underveis, så står svaret ditt klart til å lime inn <a href="#svar">nederst</a>.</p>
+
+  <ul class="oversikt">
+    <li><a href="#valg-dropp"><i>Valg 1</i><b>Hvordan skal «Alle dropp» se ut?</b><span>Tre retninger. Anbefalt: 3, Bedet.</span></a></li>
+    <li><a href="#valg-bibliotek"><i>Valg 2</i><b>Hvordan skal plantebiblioteket se ut?</b><span>Tre retninger. Anbefalt: 1, Fargeklyngen.</span></a></li>
+    <li><a href="#valg-filtre"><i>Valg 3</i><b>Hvilke filtre begynner vi med?</b><span>Seks kan bygges nå. Fem venter på at noen fyller ut feltene.</span></a></li>
+    <li><a href="#valg-ut"><i>Valg 4</i><b>Skal forsiden legges ut?</b><span>Alt fra i går og i natt ligger i én gren og venter på ja.</span></a></li>
+    <li><a href="#valg-stripe"><i>Valg 5</i><b>Bønder uten Stripe</b><span>Skal et dropp kunne åpnes før bonden kan ta imot betaling?</span></a></li>
+    <li><a href="#valg-sma"><i>Valg 6</i><b>Tre små</b><span>«Blomsterabonnement» eller «CSA», hva plukklisten er, og fotokreditering.</span></a></li>
+  </ul>
+  <nav>
+    <a href="#bygget">Det som er bygget siden sist</a>
+    <a href="#sett">Hva som er sett, og hva som ikke er det</a>
+    <a href="#ikke-rettet">Funnet, ikke rettet</a>
+  </nav>
+  <p class="dus">E-postene har sin egen presentasjon, laget i en annen økt samme natt: <a href="runde14/index.html">designrunden for e-postene</a>. Valgene der er ikke gjentatt her.</p>
+
+  <!-- ───────────── Valg 1 ───────────── -->
+  <h2 id="valg-dropp"><small>Valg 1</small>Hvordan skal «Alle dropp» se ut?</h2>
+  <p>I dag må du rulle fire skjermer før du ser et dropp. Overskriften er 104 px høy, og forklaringen av plugg kommer før alt annet.</p>
+  <figure>
+    <img src="presentasjon/bilder/dropp-idag.png" alt="Siden med alle dropp i dag: stor overskrift og pluggforklaring, ingen dropp" loading="lazy">
+    <div class="kant" style="--kant: 60"><span>Hit ser du uten å rulle</span></div>
+    <figcaption>I dag. Første dropp står 3698 px ned. Bildet viser bare de første 1500.</figcaption>
+  </figure>
+
+  <div class="tabell"><table>
+    <tr><th></th><th class="tall">Første dropp, stor skjerm</th><th class="tall">Første dropp, mobil</th><th>Krever</th></tr>
+    <tr><td>I dag</td><td class="tall">3698 px ned</td><td class="tall">2634 px ned</td><td></td></tr>
+    <tr><td>1. Vinduet</td><td class="tall">125</td><td class="tall">116</td><td>Et toppbilde for hvert dropp, og at butikken får det med i listen</td></tr>
+    <tr><td>2. Lista</td><td class="tall">260</td><td class="tall">269</td><td>Ingenting nytt</td></tr>
+    <tr class="best"><td>3. Bedet</td><td class="tall">459</td><td class="tall">274</td><td>Ingenting nytt, dagens kort brukes om igjen</td></tr>
+  </table></div>
+
+  <h3><a href="runde15/dropp-3.html?tilstand=flere">3. Bedet</a><span class="merke anbefalt">Anbefalt</span></h3>
+  <p>De tre pluggene står på rad øverst, og droppene rett under. Ingen stor overskrift. Billigst å bygge, og forklaringen av plugg blir bilde i stedet for tekst.</p>
+  <p class="dus">Svakheten: på en lav skjerm (1366 × 768) havner knappene «Gå til droppet» under kanten.</p>
+  <figure>
+    <img src="presentasjon/bilder/dropp-3-flere.png" alt="Retning 3: tre plugger på rad øverst, droppkortene under" loading="lazy">
+    <div class="kant" style="--kant: 63.8"><span>Hit ser du uten å rulle</span></div>
+  </figure>
+
+  <h3><a href="runde15/dropp-1.html?tilstand=flere">1. Vinduet</a></h3>
+  <p>Det droppet som haster mest, står stort med bilde. Resten på rad under, og pluggene nederst. Fenger mest.</p>
+  <p class="dus">Svakheten: hvert dropp må ha et toppbilde som tåler å stå stort. Bildet i skissen er laget med KI.</p>
+  <figure>
+    <img src="presentasjon/bilder/dropp-1-flere.png" alt="Retning 1: Scoop stort øverst med bilde, fire dropp på rad under" loading="lazy">
+    <div class="kant" style="--kant: 60"><span>Hit ser du uten å rulle</span></div>
+  </figure>
+
+  <h3><a href="runde15/dropp-2.html?tilstand=flere">2. Lista</a></h3>
+  <p>«3 dropp er åpne» og lave rader med frist og sendetid ved siden av. Raskest å lese. Fenger minst, og siden blir tynn når bare ett dropp er åpent.</p>
+  <figure>
+    <img src="presentasjon/bilder/dropp-2-flere.png" alt="Retning 2: overskriften 3 dropp er åpne og fem lave rader" loading="lazy">
+    <div class="kant" style="--kant: 75"><span>Hit ser du uten å rulle</span></div>
+  </figure>
+
+  <h3>De tre på mobil</h3>
+  <figure>
+    <img src="presentasjon/bilder/dropp-mobil-123.png" alt="Første skjerm på mobil i retning 1, 2 og 3" loading="lazy">
+    <figcaption>Fra venstre: 1 Vinduet, 2 Lista, 3 Bedet.</figcaption>
+  </figure>
+
+  <h3>Når ingen dropp er åpne</h3>
+  <p>Alle tre retningene har et felt for e-post og bøndene du kan følge. Slik ser det ut i Bedet.</p>
+  <figure>
+    <img src="presentasjon/bilder/dropp-3-ingen.png" alt="Retning 3 uten åpne dropp: pluggene, og et kort med e-postfelt og to bønder å følge" loading="lazy">
+  </figure>
+  <p class="dus">Prøv tilstandene selv: <a href="runde15/dropp-3.html?tilstand=ett">ett åpent</a>, <a href="runde15/dropp-3.html?tilstand=ingen">ingen</a>, <a href="runde15/dropp-3.html?tilstand=sluttsalg">sluttsalg og nettopp stengt</a>. <a href="runde15/dropp.html">Inngangssiden for runden</a> har alt.</p>
+  <ul class="dus">
+    <li>«Nettopp stengt» krever nye data. Butikken får i dag bare vite om planlagte, kommende og åpne dropp.</li>
+    <li>Bare Scoop er et ekte dropp. De fire andre er laget for skissen.</li>
+  </ul>
+
+  <fieldset data-valg="Alle dropp">
+    <legend>Valg 1 · Alle dropp</legend>
+    <label><input type="radio" name="dropp" value="3, Bedet" checked> 3. Bedet (anbefalt)</label>
+    <label><input type="radio" name="dropp" value="1, Vinduet"> 1. Vinduet</label>
+    <label><input type="radio" name="dropp" value="2, Lista"> 2. Lista</label>
+    <label><input type="radio" name="dropp" value="ingen av dem, ny runde"> Ingen av dem, ny runde</label>
+  </fieldset>
+
+  <!-- ───────────── Valg 2 ───────────── -->
+  <h2 id="valg-bibliotek"><small>Valg 2</small>Hvordan skal plantebiblioteket se ut?</h2>
+  <p>Biblioteket i dag er en side med stor skrift, der blomstene kommer etter tre blokker med tekst. Fargen står som ord, og ingenting viser hva som kan bestilles nå. På mobil er det ingen blomst på første skjerm av slektssiden.</p>
+  <figure>
+    <img src="runde16/bibliotek-idag-1440.png" alt="Plantebiblioteket i dag: overskrift på 96 px, søkefelt og filterpiller, blomstene så vidt synlige nederst" loading="lazy">
+    <figcaption>I dag, første skjerm.</figcaption>
+  </figure>
+
+  <div class="tabell"><table>
+    <tr><th></th><th class="tall">Ord på første skjerm</th><th class="tall">Overskrift</th><th class="tall">Første blomst</th><th class="tall">Bilde av skjermen</th></tr>
+    <tr><td>I dag</td><td class="tall">72 / 46</td><td class="tall">96 / 41 px</td><td class="tall">641 / 727</td><td class="tall">14 % / 4 %</td></tr>
+    <tr class="best"><td>1. Fargeklyngen</td><td class="tall">34 / 13</td><td class="tall">30 / 24 px</td><td class="tall">212 / 242</td><td class="tall">47 % / 41 %</td></tr>
+    <tr><td>2. Hyllene</td><td class="tall">92 / 52</td><td class="tall">30 / 24 px</td><td class="tall">298 / 295</td><td class="tall">30 % / 29 %</td></tr>
+    <tr><td>3. Fargekartet</td><td class="tall">161 / 53</td><td class="tall">28 / 24 px</td><td class="tall">283 / 348</td><td class="tall">18 % / 20 %</td></tr>
+  </table></div>
+  <p class="dus">Stor skjerm / mobil. Tallene er målt av designagenten.</p>
+
+  <h3><a href="runde16/bibliotek-1.html">1. Fargeklyngen</a><span class="merke anbefalt">Anbefalt</span></h3>
+  <p>Blomstene står frilagt i en klynge sortert etter farge, som på forsiden. Fargene er prikker, ikke ord. En burgunder prikk på blomsten betyr at den kan bestilles nå. Minst tekst, mest bilde, og forsiden har allerede klyngen og panelet.</p>
+  <figure>
+    <img src="runde16/bibliotek-1-forste-1440.png" alt="Retning 1: fargeprikker, fire snarveier og en klynge med 13 blomsterhoder" loading="lazy">
+  </figure>
+  <p>Trykker du på en blomst, gir klyngen plass til et panel, akkurat som du valgte for forsiden.</p>
+  <figure>
+    <img src="runde16/bibliotek-1-valgt-1440.png" alt="Retning 1 med Candy Scoop valgt: klyngen til venstre og et panel med stilker, merker og bonden til høyre" loading="lazy">
+    <figcaption>Merkene med stiplet kant og ◇ er oppdiktet for skissen: feltene er ikke fylt ut ennå.</figcaption>
+  </figure>
+  <figure>
+    <img src="presentasjon/bilder/bibliotek-1-mobil-flyt.png" alt="Retning 1 på mobil: filterarket, valgt sort og sortssiden" loading="lazy">
+    <figcaption>Mobil: filtrene i et ark, valgt sort, og sortssiden.</figcaption>
+  </figure>
+  <p class="dus">Svakheter jeg så selv:</p>
+  <ul class="dus">
+    <li>Med 13 sorter er nedre halvdel av en stor skjerm tom.</li>
+    <li>Navnet synes bare når du peker eller trykker.</li>
+    <li>Med 300 sorter samles de etter farge, to rader per farge. I skissen står rosa og røde blomster under «Hvit», fordi tofargede teller i begge, og et navneskilt dekker lenken «Alle 115 hvite». Begge deler må løses når det bygges. <a href="runde16/bibliotek-1.html?antall=300">Se 300 sorter</a>.</li>
+  </ul>
+  <p>Resten av retningen: <a href="runde16/bibliotek-1-slekt.html">slektssiden</a> og <a href="runde16/bibliotek-1-sort.html?sort=banana-scoop">sortssiden</a>.</p>
+
+  <h3><a href="runde16/bibliotek-2.html">2. Hyllene</a></h3>
+  <p>Rader du blar sidelengs i: «Kan bestilles nå», seriene, etter farge. Kortene viser hele stilken. Mer tekst, og hyllene blir like hverandre så lenge det bare er én slekt.</p>
+  <figure>
+    <img src="runde16/bibliotek-2-forste-1440.png" alt="Retning 2: en hylle med fem kort som kan bestilles nå, og en hylle med seriene" loading="lazy">
+  </figure>
+
+  <h3><a href="runde16/bibliotek-3.html">3. Fargekartet</a></h3>
+  <p>Fliser tonet i blomstens egen farge, alle filtrene i en spalte til venstre og en blomstringskalender øverst. Billigst, men mest tekst, og det ligner mest på en vanlig nettbutikk. Kalenderen er tom til noen har fylt ut blomstringen.</p>
+  <figure>
+    <img src="runde16/bibliotek-3-forste-1440.png" alt="Retning 3: filterspalte til venstre, blomstringskalender og fargede fliser" loading="lazy">
+  </figure>
+
+  <h3>De tre på mobil</h3>
+  <figure>
+    <img src="presentasjon/bilder/bibliotek-mobil-123.png" alt="Første skjerm på mobil i retning 1, 2 og 3" loading="lazy">
+    <figcaption>Fra venstre: 1 Fargeklyngen, 2 Hyllene, 3 Fargekartet. <a href="runde16/bibliotek.html">Inngangssiden for runden</a> har alt, også 60 og 300 sorter.</figcaption>
+  </figure>
+
+  <fieldset data-valg="Plantebiblioteket">
+    <legend>Valg 2 · Plantebiblioteket</legend>
+    <label><input type="radio" name="bibliotek" value="1, Fargeklyngen" checked> 1. Fargeklyngen (anbefalt)</label>
+    <label><input type="radio" name="bibliotek" value="2, Hyllene"> 2. Hyllene</label>
+    <label><input type="radio" name="bibliotek" value="3, Fargekartet"> 3. Fargekartet</label>
+    <label><input type="radio" name="bibliotek" value="ingen av dem, ny runde"> Ingen av dem, ny runde</label>
+  </fieldset>
+
+  <!-- ───────────── Valg 3 ───────────── -->
+  <h2 id="valg-filtre"><small>Valg 3</small>Hvilke filtre begynner vi med?</h2>
+  <p>Alle 13 sortene i biblioteket er samme art, sørgeskabiosa. Alt som ligger på arten (høyde, lys, blomstring), er derfor likt for alle, og ingen av de feltene er fylt ut.</p>
+  <div class="rad">
+    <div class="rute">
+      <h4>Kan bygges nå</h4>
+      <ul>
+        <li><b>Farge</b> (alle 13 har)</li>
+        <li><b>Kan bestilles nå</b> (5 av 13, regnes ut fra droppene)</li>
+        <li><b>Store blomster</b> (2 av 13 er 8 cm eller mer)</li>
+        <li><b>Fylt, pollenfri, tofarget</b> (4 av 13 har et merke)</li>
+        <li><b>Serie</b> (Scoop, Focal, Bon Bon, Hoop)</li>
+        <li><b>Dyrkes av</b> (6 av 13 har en bonde)</li>
+      </ul>
+    </div>
+    <div class="rute">
+      <h4>Feltet finnes, men er tomt</h4>
+      <ul>
+        <li>Høyde</li>
+        <li>Blomstrer i (måned)</li>
+        <li>Lys: sol, halvskygge, skygge</li>
+        <li>Bievennlig</li>
+        <li>Duft</li>
+      </ul>
+      <p class="dus">Bonden kan foreslå dem når hun melder inn en art, og du godkjenner i admin.</p>
+    </div>
+    <div class="rute">
+      <h4>Krever nye felter</h4>
+      <ul>
+        <li>Vaseliv (dager)</li>
+        <li>Tåler regn og vind, lettstelt</li>
+        <li>Når den kan plantes ut</li>
+      </ul>
+      <p class="dus">Herdighet venter til de flerårige kommer. Den gir ikke mening for ettårige.</p>
+    </div>
+  </div>
+  <p>Slik oppfører filtrene seg i alle tre retningene: hvert valg viser antall treff før du velger, valg som gir null blir grå, alt står i adressen så tilbakeknappen virker, og tomt resultat sier hva du får om du tar bort ett valg.</p>
+  <figure>
+    <img src="runde16/bibliotek-1-filtre-1440.png" alt="Retning 1 med filtre valgt: hvite piller med kryss og Fjern alle" loading="lazy">
+    <figcaption>Valgte filtre i Fargeklyngen.</figcaption>
+  </figure>
+
+  <fieldset data-valg="Filtre">
+    <legend>Valg 3 · Filtre</legend>
+    <label><input type="radio" name="filtre" value="start med de seks som kan bygges nå" checked> Start med de seks som kan bygges nå (anbefalt)</label>
+    <label><input type="radio" name="filtre" value="de seks, og fyll ut høyde, blomstring og lys for scabiosa først, så de er med fra start"> De seks, og fyll ut høyde, blomstring og lys for scabiosa først, så de er med fra start</label>
+    <label><input type="radio" name="filtre" value="annet"> Annet, jeg skriver det selv</label>
+  </fieldset>
+
+  <!-- ───────────── Valg 4 ───────────── -->
+  <h2 id="valg-ut"><small>Valg 4</small>Skal forsiden legges ut?</h2>
+  <p id="pr-status">Alt som er bygget på forsiden siden 27. desember, ligger i én gren (<a href="https://github.com/marteloge/blomsterkollektivet/pull/32">PR 32</a>). Den er ikke flettet inn og ikke lagt ut. På domenet står forsiden slik den var 27. desember om ettermiddagen, sammen med målingen og spørsmålet om informasjonskapsler, som etter loggen fra den andre økten ble lagt ut klokka 23.42.</p>
+  <p>I natt kolliderte grenen med målingen. Jeg la den oppå det som ligger ute, og prøvde forsiden på nytt etterpå: knappen i toppen, valg av blomst, tilbakeknappen og arket på mobil virker som før.</p>
+  <p>Se hva som er med under <a href="#bygget">Det som er bygget siden sist</a>. Sier du ja, fletter jeg og legger ut, og ser på den ekte siden etterpå.</p>
+  <h3>Én ting du bør vite før du svarer</h3>
+  <p>Spørsmålet om informasjonskapsler og arket fra bunnen er aldri sett sammen før i natt. På mobil dekker spørsmålet bonden og bestillingsknappen i arket til kunden har svart ja eller nei. Ingenting er ødelagt, men det er det første en ny besøkende ser når hun trykker på en blomst.</p>
+  <figure class="smal">
+    <img src="presentasjon/bilder/kapsel-over-arket-390.png" alt="Mobil: spørsmålet om informasjonskapsler ligger over arket med Candy Scoop" loading="lazy">
+    <figcaption>Lokalt finnes ingen målenøkkel, så jeg åpnet spørsmålet med lenken i bunnen. På domenet kommer det av seg selv.</figcaption>
+  </figure>
+
+  <fieldset data-valg="Legge ut forsiden">
+    <legend>Valg 4 · Legge ut</legend>
+    <label><input type="radio" name="ut" value="ja, flett og legg ut"> Ja, flett og legg ut</label>
+    <label><input type="radio" name="ut" value="vent, jeg vil se på den lokalt først"> Vent, jeg vil se på den lokalt først</label>
+    <label><input type="radio" name="ut" value="vent til Safari og iPhone er prøvd"> Vent til Safari og iPhone er prøvd</label>
+    <label><input type="radio" name="ut" value="vent, gjør noe med spørsmålet om informasjonskapsler over arket først"> Vent, gjør noe med spørsmålet om informasjonskapsler over arket først</label>
+  </fieldset>
+
+  <!-- ───────────── Valg 5 ───────────── -->
+  <h2 id="valg-stripe"><small>Valg 5</small>Bønder uten Stripe</h2>
+  <p>Du så det selv i kassen: «Blomster i Byen kan ikke ta imot kortbetaling ennå.» Kunden får fylle brettet og skrive navn og adresse før kassen sier fra. En bonde kan i dag åpne et dropp uten å være koblet til Stripe.</p>
+  <p>Det samme skjer på domenet den dagen nøklene byttes til ekte: alle bønder må koble til på nytt, og til da ender hvert åpne dropp i den meldingen.</p>
+  <div class="rad">
+    <div class="rute"><h4>1. På brettet</h4><p>Beskjeden står der «Til bestilling» ellers står, så kunden får vite det før hun fyller inn noe.</p></div>
+    <div class="rute"><h4>2. Droppet kan ikke åpnes</h4><p>Verken med knappen eller med planlagt åpning, før bonden kan ta imot betaling.</p></div>
+    <div class="rute"><h4>3. Lapp til bonden</h4><p>På siden med droppene hennes, med lenke til «Utbetaling».</p></div>
+  </div>
+
+  <fieldset data-valg="Bønder uten Stripe">
+    <legend>Valg 5 · Sperren</legend>
+    <label><input type="radio" name="stripe" value="bygg alle tre" checked> Bygg alle tre (anbefalt)</label>
+    <label><input type="radio" name="stripe" value="bare beskjeden på brettet og lappen til bonden, ikke sperr åpningen"> Bare beskjeden på brettet og lappen til bonden, ikke sperr åpningen</label>
+    <label><input type="radio" name="stripe" value="vent"> Vent</label>
+  </fieldset>
+
+  <!-- ───────────── Valg 6 ───────────── -->
+  <h2 id="valg-sma"><small>Valg 6</small>Tre små</h2>
+
+  <h3>Hva skal det sjette kortet hete?</h3>
+  <p>Du skrev «CSA». Jeg satte «Blomsterabonnement», fordi de fleste med hage ikke kjenner forkortelsen. Si fra om du vil ha det andre.</p>
+  <fieldset data-valg="Kortet">
+    <legend>Valg 6a · Kortet i «Dette vil vi skape»</legend>
+    <label><input type="radio" name="kort" value="Blomsterabonnement" checked> Blomsterabonnement (står nå)</label>
+    <label><input type="radio" name="kort" value="CSA"> CSA</label>
+    <label><input type="radio" name="kort" value="Blomsterabonnement (CSA)"> Blomsterabonnement (CSA)</label>
+  </fieldset>
+
+  <h3>Hva er plukklisten?</h3>
+  <p>Du nevnte at kjøperen skal kunne «legge til i plukkliste» på bondens profil. Ideen er notert, men jeg vet ikke hva du mente.</p>
+  <fieldset data-valg="Plukklisten">
+    <legend>Valg 6b · Plukklisten</legend>
+    <label><input type="radio" name="plukk" value="en ønskeliste over sorter jeg vil ha"> En ønskeliste over sorter jeg vil ha</label>
+    <label><input type="radio" name="plukk" value="det jeg skal hente i et abonnement"> Det jeg skal hente i et abonnement</label>
+    <label><input type="radio" name="plukk" value="en liste til selvplukk hos bonden"> En liste til selvplukk hos bonden</label>
+    <label><input type="radio" name="plukk" value="vet ikke ennå, la det ligge" checked> Vet ikke ennå, la det ligge</label>
+  </fieldset>
+
+  <h3>Holder én linje med «Foto: Danziger» per side?</h3>
+  <p>I dag står krediteringen på hvert kort. I alle tre retningene for biblioteket står den én gang nederst. Rettighetene til bildene står som «uavklart» i den lokale kopien.</p>
+  <fieldset data-valg="Fotokreditering">
+    <legend>Valg 6c · Fotokreditering</legend>
+    <label><input type="radio" name="foto" value="én linje per side holder"> Én linje per side holder</label>
+    <label><input type="radio" name="foto" value="behold den på hvert bilde"> Behold den på hvert bilde</label>
+    <label><input type="radio" name="foto" value="må sjekke med Danziger først" checked> Må sjekke med Danziger først</label>
+  </fieldset>
+
+  <!-- ───────────── Svaret ───────────── -->
+  <div class="svar" id="svar">
+    <h3>Svaret ditt</h3>
+    <p>Kryssene over havner her. Rett på det du vil, kopier, og lim inn i samtalen. Anbefalingene er krysset av på forhånd. Valg 4 er ikke det: å legge ut må du si ja til selv.</p>
+    <textarea id="svartekst" aria-label="Svaret ditt"></textarea>
+    <button type="button" id="kopier">Kopier svaret</button><span role="status" id="kopiert"></span>
+  </div>
+
+  <!-- ───────────── Bygget ───────────── -->
+  <h2 id="bygget">Det som er bygget siden sist</h2>
+  <p>Alt under står på <a href="http://localhost:8100/">den lokale forsiden</a> og ligger i grenen som venter i valg 4. Bildene er tatt i natt av den ekte koden.</p>
+
+  <h3>«Hvem dyrker favoritten din?»<span class="merke bygget">Bygget</span></h3>
+  <p>Slik du valgte: ingenting er valgt på forhånd, buketten åpner seg én gang, og klyngen gir plass til panelet. Piltastene blar, Esc lukker, og søket virker sammen med fargene.</p>
+  <figure>
+    <img src="presentasjon/bilder/favoritt-ferdig-1440.png" alt="Kapitlet Hvem dyrker favoritten din med klyngen i full bredde, ingenting valgt" loading="lazy">
+    <figcaption>Etter at buketten har åpnet seg.</figcaption>
+  </figure>
+  <figure>
+    <img src="presentasjon/bilder/favoritt-valgt-1440.png" alt="En blomst er valgt: klyngen har trukket seg mot venstre og panelet står til høyre" loading="lazy">
+    <figcaption>En blomst er valgt.</figcaption>
+  </figure>
+  <figure>
+    <img src="presentasjon/bilder/mobil-topp-og-favoritt.png" alt="Mobil: toppen av forsiden, kapitlet med klyngen, og arket fra bunnen med Candy Scoop" loading="lazy">
+    <figcaption>Mobil: toppen, kapitlet, og arket fra bunnen når en blomst er valgt.</figcaption>
+  </figure>
+
+  <h3>Toppen<span class="merke bygget">Bygget</span></h3>
+  <p>Teksten begynner en femdel ned på store skjermer. Knappen «Finn favoritten din» ruller ned til blomstene. «For bønder» er ute av hovedmenyen.</p>
+  <figure>
+    <img src="presentasjon/bilder/topp-1440.png" alt="Toppen av forsiden på stor skjerm" loading="lazy">
+  </figure>
+
+  <h3>«Møt bøndene» og «Er det deg?»<span class="merke bygget">Bygget</span></h3>
+  <p>Bølgekanten er tegnet på nytt, litt tydeligere, og innholdet har fått luft. «Er det deg?» er en linje uten flis, med tegningen stor ved siden av bøndene.</p>
+  <figure>
+    <img src="presentasjon/bilder/bonder-1440.png" alt="Kapitlet Møt bøndene med fliser med bølgekant, og Er det deg ved siden av" loading="lazy">
+  </figure>
+  <figure class="smal">
+    <img src="presentasjon/bilder/bonder-390.png" alt="Møt bøndene på mobil: tekst til venstre og bilde til høyre i hver flis" loading="lazy">
+    <figcaption>Mobil: tekst til venstre, bilde til høyre.</figcaption>
+  </figure>
+
+  <h3>«Dette vil vi skape»<span class="merke bygget">Bygget</span></h3>
+  <p>Seks kort med dempede bilder, merket «Kommer». De er ikke lenker. Det sjette er Blomsterabonnement.</p>
+  <figure>
+    <img src="presentasjon/bilder/mer-1440.png" alt="Feltet Dette vil vi skape med seks kort merket Kommer" loading="lazy">
+  </figure>
+
+  <h3>Siden med blomsterbøndene<span class="merke bygget">Bygget</span></h3>
+  <p>«Kjenner du noen som burde bli med? Tips oss» åpner en e-post til deg.</p>
+  <figure>
+    <img src="presentasjon/bilder/blomsterbonder-1440.png" alt="Siden med blomsterbøndene, med linjen Kjenner du noen som burde bli med" loading="lazy">
+  </figure>
+
+  <h3>To feil rettet</h3>
+  <ul>
+    <li><b>Tilbakeknappen.</b> Etter en lenke nedover på siden og et trykk videre, byttet tilbakeknappen adressen, men siden du var på, ble stående. Feilen fantes fra før, men ble viktig da «Finn favoritten din» ble en slik lenke. Nå kommer du tilbake til forsiden på samme sted.</li>
+    <li><b>Bondens side åpnet nederst.</b> Skjemaet for å følge tok fokus og dro siden ned. Nå åpner den øverst.</li>
+  </ul>
+
+  <!-- ───────────── Sett ───────────── -->
+  <h2 id="sett">Hva som er sett, og hva som ikke er det</h2>
+  <p>Alt er sett i Chromium uten vindu på denne maskinen. Ingenting er sett på en ekte telefon.</p>
+  <div class="tabell"><table>
+    <tr><th></th><th>Sett av meg</th><th>Sett bare av agenten som laget det</th><th>Ikke sett av noen</th></tr>
+    <tr>
+      <td><b>Favoritten</b> (bygget)</td>
+      <td>1440 px: bukett, valg, piltast, søk, Esc. 390 px: arket, bytte, Esc.</td>
+      <td>1000 px, bare tastatur, rolig bevegelse, uten JavaScript, svensk, dra arket ned, 60 sorter.</td>
+      <td>Safari, iPhone, ekte berøring, skjermleser, dansk og engelsk.</td>
+    </tr>
+    <tr>
+      <td><b>Tilbakeknappen</b> (bygget)</td>
+      <td>Knapp, bonde, tilbake. Ankere i kapittellinjen og på vilkårssiden.</td>
+      <td></td>
+      <td>Safari.</td>
+    </tr>
+    <tr>
+      <td><b>Alle dropp</b> (skisser)</td>
+      <td>Alle 24 kombinasjonene av retning, tilstand og bredde lastet: ingen ruller sidelengs, ingen bilder mangler, første dropp målt. Ni av dem sett som bilde.</td>
+      <td>1045 og 1366 px, og resten av bildene.</td>
+      <td>Ekte telefon. Ekte dropp utover Scoop.</td>
+    </tr>
+    <tr>
+      <td><b>Biblioteket</b> (skisser)</td>
+      <td>De tre oversiktene, slekts- og sortssiden i retning 1, og 300 sorter, på 1440 og 390 px: ingen ruller sidelengs, ingen bilder mangler. I retning 1: farge, to filtre sammen, tilbakeknappen.</td>
+      <td>Mobilarket, tastatur, tomt resultat, 60 sorter, slekt og sort i retning 2 og 3, uten JavaScript.</td>
+      <td>Ekte telefon, skjermleser, hvordan 300 ekte bilder yter.</td>
+    </tr>
+  </table></div>
+
+  <!-- ───────────── Ikke rettet ───────────── -->
+  <h2 id="ikke-rettet">Funnet, ikke rettet</h2>
+  <ul>
+    <li>På mobil dekker spørsmålet om informasjonskapsler arket med valgt blomst til kunden har svart. Se valg 4.</li>
+    <li>Mappen <code>design/runde14</code> inneholder nå to runder: forsiden (denne økten) og e-postene (den andre økten). Ingen filer kolliderer, men navnet er brukt to ganger.</li>
+    <li>Et langt droppnavn («Vårskabiosa») klippes i overskriften på droppsiden på mobil.</li>
+    <li>Bølgekanten på siden for bønder og i innloggingsvinduet er ikke justert slik flisene på forsiden er.</li>
+    <li>Skjemaet for vurdering bruker samme mønster som ga feilen der bondens side åpnet nederst. Ikke sett at det feiler, ikke rettet.</li>
+    <li>Forsiden laster 13 blomsterbilder med siden (rundt 250 kB). Med 60 sorter blir det rundt 1,2 MB, og da bør de lastes etter hvert.</li>
+    <li>Ekte betaling venter på deg: bekrefte Løge Consulting AS hos Stripe og lage ekte nøkler.</li>
+  </ul>
+</main>
+<script>
+// Setter kryssene sammen til et svar Marte kan lime inn i samtalen. Uten skript står valgene der likevel.
+const felt = document.getElementById("svartekst")
+const lagSvar = () => {
+  felt.value = [...document.querySelectorAll("fieldset[data-valg]")].map((f) => {
+    const valgt = f.querySelector("input:checked")
+    return `${f.dataset.valg}: ${valgt ? valgt.value : "ikke valgt"}`
+  }).join("\n")
+}
+document.addEventListener("change", (e) => { if (e.target.matches("fieldset input")) lagSvar() })
+document.getElementById("kopier").addEventListener("click", async () => {
+  const status = document.getElementById("kopiert")
+  try {
+    await navigator.clipboard.writeText(felt.value)
+    status.textContent = "Kopiert"
+  } catch {
+    // Utklippstavlen kan være stengt i en innebygd fane. Da merkes teksten, så hun kan kopiere selv.
+    felt.select()
+    status.textContent = "Trykk ⌘C"
+  }
+})
+lagSvar()
+</script>
+</body>
+</html>
