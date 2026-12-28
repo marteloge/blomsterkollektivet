@@ -170,6 +170,23 @@ Satt opp 2026-12-27. Butikken måler besøk med PostHog i EU (`eu.posthog.com`),
 - **Kjent tak:** tallene er lavere enn virkeligheten. De som sier nei eller ikke svarer, telles ikke, og reklameblokkere stopper kall til `eu.i.posthog.com`. Kallene kan sendes gjennom vårt eget domene (PostHogs «reverse proxy»), men det hjelper bare mot blokkerne.
 - **Gratisnivået** har én million hendelser i måneden og lagrer dem i ett år.
 
+## Innlogging med Google
+
+Satt opp 2026-12-28. Kunden kan lage konto og logge inn med «Fortsett med Google» på `/logg-inn` og `/ny-konto`.
+
+- **Hos Google:** prosjektet `blomsterkollektivet` i Google Cloud, på Martes egen konto (`marte.loge@gmail.com`).
+  Under «Google Auth Platform» ligger appen «Blomsterkollektivet» (ekstern, publisert, uten logo) og klienten
+  «Butikken» av typen «Web application». Appen ber bare om navn, e-postadresse og profilbilde, så Google krever ingen
+  godkjenning.
+- **Kunden ser** «Fortsett til Blomsterkollektivet» hos Google, med lenke til personvernerklæringen og vilkårene våre.
+  E-postadressen for brukerstøtte som Google viser, er Martes Gmail. Den kan bare byttes til en adresse kontoen eier.
+- **Nøklene** ligger i `/opt/bk/.env` som `GOOGLE_CLIENT_ID` og `GOOGLE_CLIENT_SECRET`. Uten dem er knappen borte, og
+  alt annet virker som før. Ny nøkkel lages under klienten hos Google («Add secret»). Slå av og slett den gamle etterpå.
+- **Har adressen en konto med passord fra før,** får kunden beskjed om å logge inn med passordet. Kontoene slås ikke
+  sammen av seg selv: da kunne den som først registrerte adressen med passord, kommet inn på kontoen til den som eier
+  adressen hos Google.
+- **Slå av:** ta de to linjene ut av `.env` og kjør `docker compose up -d medusa`.
+
 ## Search Console
 
 `blomsterkollektivet.no` er lagt til som domeneeiendom i Google Search Console av Marte, og bekreftet. Nettstedskartet `https://blomsterkollektivet.no/sitemap.xml` ble sendt inn 2026-12-27 og lest med 25 adresser. Google trenger noen dager før rapportene har tall.

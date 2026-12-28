@@ -188,10 +188,10 @@
         "innhold": [
           {
             "fakta": [
-              ["Vad", "Namn, e-postadress och lösenord. Lösenordet sparas så att ingen kan läsa det."],
+              ["Vad", "Namn, e-postadress och lösenord. Lösenordet sparas så att ingen kan läsa det. Loggar du in med Google får vi ditt namn, din e-postadress och länken till din profilbild från Google, och inget lösenord."],
               ["Varför", "Så att du kan logga in, se dina beställningar och anmälningar, och välja vad du får via e-post."],
               ["Rättslig grund", "Avtalet med dig (dataskyddsförordningen artikel 6.1 b)."],
-              ["Vem får det", "Bara vi. Odlaren ser inte ditt konto."],
+              ["Vem får det", "Bara vi. Odlaren ser inte ditt konto. Loggar du in med Google får Google veta att du loggar in hos oss."],
               ["Hur länge", "Tills du ber oss radera det. Konton raderas inte automatiskt, och det finns ingen knapp för att radera kontot. Skriv till <epost>hei@blomsterkollektivet.no</epost>, så raderar vi det."]
             ]
           }
@@ -426,6 +426,7 @@
               "rader": [
                 ["_medusa_jwt", "Håller dig inloggad", "7 dagar"],
                 ["_medusa_pending_customer", "Medan ditt konto skapas", "1 dag"],
+                ["_bk_neste", "Vart du ska vidare efter inloggning med Google", "10 minuter"],
                 ["_medusa_cart_id", "Kundvagnen", "7 dagar"],
                 ["_bk_brett_<dropp>", "Ditt brätte i en drop", "60 dagar"],
                 ["_bk_plan_<dropp>", "Ett brätte du har sparat innan dropen öppnar", "60 dagar"],

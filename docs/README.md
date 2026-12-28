@@ -1156,3 +1156,22 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
 - **Innloggingen:** `/logg-inn`, `/ny-konto`, `/glemt-passord` og `/nytt-passord` er én spalte på 420 px midt på siden, med midtstilt overskrift og lenker, og knapper i full bredde (`.konto-dor` i `styles/konto.css`). «Min side» er som før.
 - **Innlogging med Google var bygget fra før, men er slått av** til serveren har nøkler fra Google, og er aldri prøvd. Knappen «Fortsett med Google» vises nå også på `/ny-konto` når nøklene finnes. Det som mangler, er at Marte lager nøklene (oppskrift i `README.md` i roten).
 - **Ikke sett:** knappen for Google, for den vises ikke uten nøkler.
+
+### 2026-12-28, natt: Google-innlogging, latinsk navn på andre språk, og «Ingen åpne dropp nå» uten tegninger
+
+- Fra Marte: «Kan du bare fikse alt? Ønsker at folk skal kunne signe opp med google. Hvilke andre signin skal en kunne bruke?» Hun laget prosjektet `blomsterkollektivet` i Google Cloud og pekte på det. Hun spurte også om bondens «min side» med redigering er bygget eller bare designet: den er bygget (`/admin` for en godkjent bonde), men ingen bonde finnes på domenet ennå.
+- **Innlogging med Google er slått på.** Oppsettet står i `docs/drift.md` under «Innlogging med Google».
+  - **Gjort hos Google, i Martes Chrome:** appen «Blomsterkollektivet» (ekstern, publisert), klienten «Butikken», lenker til personvernerklæringen og vilkårene. Jeg krysset av for Googles «API Services: User Data Policy» på Martes vegne, som oppsettet krever.
+  - **Den første nøkkelen ble skrevet ut i loggen til økten** av verktøyet da Google viste den i en dialog. Jeg laget en ny med en gang, og slo av og slettet den første hos Google. Bare den nye er i bruk, og den er ikke skrevet ut.
+  - **Prøvd lokalt med Martes Google-konto:** ny kunde ble laget med navnet fra Google og havnet innlogget på «Min side». For å få prøvd det flyttet jeg Martes lokale konto til side et øyeblikk, og satte alt tilbake etterpå (prøvekunden og Google-koblingen er slettet lokalt). Med kontoen på plass kom meldingen «Det finnes allerede en konto med e-postadressen du bruker hos Google», som den skal.
+  - **Knappen står nå også på `/ny-konto`.** Personvernerklæringen sier hva vi får fra Google (navn, e-postadresse, lenke til profilbildet), at Google får vite at kunden logger inn hos oss, og har fått informasjonskapselen `_bk_neste` i tabellen. På fire språk.
+  - **Kjent grense:** en adresse som har konto med passord fra før, kan ikke logge inn med Google. Kontoene slås ikke sammen. Marte har selv en slik konto på domenet og får den meldingen. Å slå sammen trygt krever at kontoen har bevist adressen sin først. Ikke bygget.
+- **Navn og farge på svensk, dansk og engelsk** (Martes spørsmål: «bør en vise latinsk navn på andre språk?»). Der arts- eller slektsnavnet ikke er oversatt, vises det latinske navnet i kursiv i stedet for det norske. Der fritekstfargen ikke er oversatt, vises fargegruppen («Rosa och vit»). Norsk er uendret.
+  - Medusa avgjør det (`apps/backend/src/lib/navnevisning.ts`): `navn` er det som skal vises, og `navn_latinsk` sier at det er det latinske. `farge` er `null` når den ikke er oversatt. Alle butikklesingene går gjennom den: biblioteket, droppene, bondesiden og forsiden.
+  - En oversettelse som er lik den norske (dansk «Kornblomst»), vises som oversettelse. Det avgjøres av raden i Medusa, ikke ved å sammenligne tekst.
+  - `plantesort.farge` kan nå oversettes. Ingen migrering. **Administrator må legge `farge` til blant feltene for plantesort i oversettelsesinnstillingene i Medusa-admin** før noen farge kan oversettes. Til da vises fargegruppen.
+  - Droppene sendte ikke kundens språk til Medusa før. Nå gjør de det.
+- **«Ingen åpne dropp nå» er midtstilt og uten blomstertegninger,** som de andre tomme tilstandene.
+- **Lint:** den ubrukte variabelen i `konto/varsler/page.tsx` er fjernet.
+- **Ikke sett:** «Det som vokser her» på en bondeside (ingen lokal bonde har blomster på siden sin), og en oversatt farge eller et oversatt navn i butikken på domenet (ingen finnes ennå, prøvd lokalt mot Medusa).
+- **Svar til Marte om andre innlogginger:** Google og e-post med passord nå. Innlogging med lenke på e-post (uten passord) er den jeg ville lagt til først, og Vipps sammen med betalingen. Apple og Facebook ville jeg latt være.

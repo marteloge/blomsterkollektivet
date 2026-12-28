@@ -7,7 +7,7 @@ import { NextRequest } from "next/server"
 // GET /logg-inn/google
 // Hit sender Google kunden tilbake. Medusa kontrollerer svaret fra Google og gir et bevis på hvem hun er.
 // Første gang lages kundekontoen med navnet og e-postadressen fra Google.
-// IKKE PRØVD: det finnes ingen nøkler fra Google ennå (se README.md i roten).
+// Prøvd lokalt 2026-12-28, både at en ny kunde blir laget, og at adressen har en konto fra før.
 
 type Bevis = { user_metadata?: { email?: string; given_name?: string; family_name?: string } }
 

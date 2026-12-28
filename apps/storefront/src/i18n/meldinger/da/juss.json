@@ -188,10 +188,10 @@
         "innhold": [
           {
             "fakta": [
-              ["Hvad", "Navn, e-mailadresse og adgangskode. Adgangskoden gemmes, så ingen kan læse den."],
+              ["Hvad", "Navn, e-mailadresse og adgangskode. Adgangskoden gemmes, så ingen kan læse den. Logger du ind med Google, får vi dit navn, din e-mailadresse og linket til dit profilbillede fra Google, og ingen adgangskode."],
               ["Hvorfor", "Så du kan logge ind, se dine bestillinger og tilmeldinger, og vælge, hvad du får på e-mail."],
               ["Grundlag", "Aftalen med dig (databeskyttelsesforordningen artikel 6, stk. 1, litra b)."],
-              ["Hvem får det", "Kun os. Avleren ser ikke din konto."],
+              ["Hvem får det", "Kun os. Avleren ser ikke din konto. Logger du ind med Google, får Google at vide, at du logger ind hos os."],
               ["Hvor længe", "Indtil du beder os slette den. Konti slettes ikke automatisk, og der er ingen knap til at slette kontoen. Skriv til <epost>hei@blomsterkollektivet.no</epost>, så sletter vi den."]
             ]
           }
@@ -426,6 +426,7 @@
               "rader": [
                 ["_medusa_jwt", "Holder dig logget ind", "7 dage"],
                 ["_medusa_pending_customer", "Mens din konto oprettes", "1 dag"],
+                ["_bk_neste", "Hvor du skal hen efter login med Google", "10 minutter"],
                 ["_medusa_cart_id", "Indkøbskurven", "7 dage"],
                 ["_bk_brett_<dropp>", "Din bakke i et drop", "60 dage"],
                 ["_bk_plan_<dropp>", "En bakke, du har gemt, før droppet åbner", "60 dage"],

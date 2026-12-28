@@ -188,10 +188,10 @@
         "innhold": [
           {
             "fakta": [
-              ["What", "Name, email address and password. The password is stored so that nobody can read it."],
+              ["What", "Name, email address and password. The password is stored so that nobody can read it. If you log in with Google, we get your name, your email address and the link to your profile picture from Google, and no password."],
               ["Why", "So you can log in, see your orders and sign-ups, and choose what you get by email."],
               ["Legal basis", "The agreement with you (GDPR Article 6(1)(b))."],
-              ["Who gets it", "Only us. The grower does not see your account."],
+              ["Who gets it", "Only us. The grower does not see your account. If you log in with Google, Google learns that you are logging in with us."],
               ["How long", "Until you ask us to delete it. Accounts are not deleted automatically, and there is no button to delete your account. Write to <epost>hei@blomsterkollektivet.no</epost> and we will delete it."]
             ]
           }
@@ -426,6 +426,7 @@
               "rader": [
                 ["_medusa_jwt", "Keeps you logged in", "7 days"],
                 ["_medusa_pending_customer", "While your account is being created", "1 day"],
+                ["_bk_neste", "Where you are headed after logging in with Google", "10 minutes"],
                 ["_medusa_cart_id", "The shopping cart", "7 days"],
                 ["_bk_brett_<dropp>", "Your tray in a drop", "60 days"],
                 ["_bk_plan_<dropp>", "A tray you saved before the drop opens", "60 days"],

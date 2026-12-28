@@ -49,11 +49,14 @@ til godkjenning eller et sortforslag venter. Bonden får e-post når administrat
 
 ### Innlogging med Google
 
-Knappen «Fortsett med Google» vises først når serveren har nøkler fra Google. Ikke prøvd ennå.
+Knappen «Fortsett med Google» vises på `/logg-inn` og `/ny-konto` når serveren har nøkler fra Google. Satt opp og prøvd
+2026-12-28 (se «Innlogging med Google» i [`docs/drift.md`](docs/drift.md)).
 
-1. Lag et prosjekt i [Google Cloud](https://console.cloud.google.com/), og under «APIs & Services» → «Credentials» en «OAuth client ID» av typen «Web application».
-2. Legg `http://localhost:8000/logg-inn/google` inn som «Authorized redirect URI». I drift: samme sti på blomsterkollektivet.no.
-3. Legg nøklene i `apps/backend/.env` som `GOOGLE_CLIENT_ID` og `GOOGLE_CLIENT_SECRET`, og start serveren på nytt.
+- Nøklene ligger i `apps/backend/.env` som `GOOGLE_CLIENT_ID` og `GOOGLE_CLIENT_SECRET`. Serveren må startes på nytt
+  etter at de er lagt inn.
+- Adressen Google sender kunden tilbake til, er `STOREFRONT_URL` + `/logg-inn/google`. Den må stå som «Authorized
+  redirect URI» på klienten hos Google. I dag står `https://blomsterkollektivet.no/logg-inn/google` og
+  `http://localhost:8100/logg-inn/google` der.
 
 Skissene ses uten noe av dette: `python3 tools/forhandsvis.py`, og åpne http://127.0.0.1:4173/.
 
