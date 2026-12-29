@@ -113,7 +113,12 @@ En agent som ikke hadde bygget noe, leste endringen etter feil med penger og til
 - **Utbetaling:** når en bestilling er merket sendt, betales det bonden sitter igjen med for den, ut til bankkontoen hennes. Tallene hentes fra Stripe. Én utbetaling per bonde per kjøring, aldri mer enn det som er tilgjengelig, og en daglig jobb tar det som ikke gikk. Pengene fra et kortkjøp er ikke tilgjengelige før etter noen dager.
 - **Etter 85 dager** betales pengene ut selv om pakken ikke er sendt, fordi Stripe ikke kan holde dem lenger enn 90 dager. Marte får varsel.
 - **Et krasj midt i en utbetaling** gir aldri to utbetalinger: ordrene merkes med en nøkkel før utbetalingen lages, og samme nøkkel sendes til Stripe.
-- **Refusjon** gjøres av Marte i Medusa-admin. Den går rett til Stripe, også etter at pengene er utbetalt. Har bonden ikke nok på saldoen, venter refusjonen hos Stripe, og feiler den, får Marte varsel. Kunden kan ikke avbestille selv ennå.
+- **Refusjon** gjøres av bonden fra bestillingene i droppet («Betal tilbake», hel eller delvis, fra 2026-12-29), eller av Marte i Medusa-admin. Begge går samme vei (Medusas refusjonsflyt og `refundPayment` i leverandøren) rett til Stripe, også etter at pengene er utbetalt. Har bonden ikke nok på saldoen, venter refusjonen hos Stripe, og feiler den, får Marte varsel. Kunden kan ikke avbestille selv ennå.
+  - **Bare bondens egne kortbetalinger:** droppet må være hennes og betalingen må ligge på hennes konto hos Stripe. Andre får «fant ikke bestillingen». Ruten er `POST /store/bonde/ordre/:id/refusjon` (`apps/backend/src/workflows/ordre/refusjon.ts`, reglene i `src/lib/refusjon.ts`).
+  - **To trykk gir én refusjon:** skjemaet lager en nøkkel per trykk, og den er refusjonens nøkkel i Medusa og hos Stripe. Vet vi ikke om pengene gikk (ikke noe svar), låses beløpet i skjemaet, og neste trykk er det samme trykket.
+  - **Sperre mot Stripe:** før en ny refusjon leses betalingen hos Stripe. Har Stripe betalt tilbake mer enn Medusa har ført (noen har refundert rett hos Stripe, eller et forsøk gikk uten at vi fikk svaret), stoppes refusjonen, og det står i loggen («Må ryddes for hånd»). Derfor skal refusjon ikke gjøres i Stripes eget dashbord.
+  - **Betalt helt tilbake er «refundert»:** bestillingen går ut av plukk- og pakkelisten, og kunden ser «Refundert». Medusa lar betalingen stå som `completed`, så statusen regnes av beløpene (`statusFor` i `src/lib/ordre.ts`). Pluggene legges ikke ut for salg igjen: det gjør bare en avbestilling.
+- **Ingen andel («Ingen andel» i Medusa-admin, fra 2026-12-29):** administrator kan frita en bonde på kortet hennes under Bønder. Da er andelen vår 0 % og 0 kr uansett nivå, til krysset tas bort (`abonnement.uten_andel`, `andeler` i `src/lib/niva.ts`). Stripes eget gebyr trekkes fra bonden som før. En betaling uten andel refunderes uten `refund_application_fee`, for Stripe avviser refusjonen når feltet er med og det ikke finnes en andel (målt i sandkassen).
 
 ## Frister
 
@@ -196,7 +201,11 @@ Ikke prøvd mot Stripe, bare i enhetstester: tvist, en utbetalingskjøring som v
 
 ## Ikke bygget
 
-- Avbestillingsknapp for kunden, og bondens egen refusjonsknapp.
+- Avbestillingsknapp for kunden.
+- Refusjoner gjort rett hos Stripe føres ikke i Medusa. Butikken lytter ikke på dem, men stopper nye refusjoner på bestillingen til det er ryddet.
+- En grense for hvor mange refusjoner en bonde kan gjøre på én bestilling. Hver refusjon sender e-post til kunden.
+- En bestilling som er betalt helt tilbake, regnes fortsatt som betalt for vurderinger og for «Tre dager igjen» (`src/lib/vurdering.ts`, `src/lib/folging.ts`).
+- «Ingen andel» for en medbonde i en annen bondes dropp. Andelen følger hovedbonden.
 - Betaling for kurs, selvplukk og hendelser. Retningen står i [kassedesign.md](kassedesign.md).
 - Vipps og Klarna.
 - Én betaling per bonde når kurven har varer fra flere, og «Hent selv» ([sending.md](sending.md)).

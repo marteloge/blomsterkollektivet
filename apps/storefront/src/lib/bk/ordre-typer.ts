@@ -23,7 +23,12 @@ export type Bondeordre = {
   hentet_at: string | null
   // Det kunden har lagt til på bestillingen senere. Linjene og summen over har det med, og alt går i én pakke.
   tillegg: { id: string; nummer: number; dato: string; plugger: number; sum: number }[]
+  // Kortbetalingene som er trukket, én per ordre i bestillingen (bestillingen og tilleggene), i kroner. id er ordren.
+  // andel er Blomsterkollektivets andel av betalingen, 0 når bonden ikke betaler andel.
+  betalinger: Kortbetaling[]
 }
+
+export type Kortbetaling = { id: string; nummer: number; trukket: number; refundert: number; andel: number }
 
 export type Ordredropp = { id: string; handle: string; navn: string; sendes: string; status: string }
 

@@ -62,6 +62,7 @@ import {
   stoppMetadataPaBrett,
 } from "../lib/kasse"
 import { sendtSkjema } from "../workflows/ordre/ordre"
+import { refusjonSkjema } from "../workflows/ordre/refusjon"
 import { oversettelseSkjema, stoppOversettelseTilGrunnspraket } from "../workflows/plantebibliotek/oversettelse"
 import { serierettingSkjema } from "../workflows/plantebibliotek/serie"
 import { sortrettingSkjema } from "../workflows/plantebibliotek/sort"
@@ -435,6 +436,7 @@ export default defineMiddlewares({
     { matcher: "/store/orders/:id/transfer/*", middlewares: [stengtOrdreoverforing] },
     // Bestillingene i Bakrommet (src/workflows/ordre). Innloggingen gjelder fra /store/bonde/* over.
     { method: ["POST"], matcher: "/store/bonde/ordre/:id/sendt", middlewares: [validateAndTransformBody(sendtSkjema)] },
+    { method: ["POST"], matcher: "/store/bonde/ordre/:id/refusjon", middlewares: [validateAndTransformBody(refusjonSkjema)] },
     // Kundens egne bestillinger på Min side.
     { matcher: "/store/konto/bestillinger", middlewares: [authenticate("customer", ["session", "bearer"])] },
     {

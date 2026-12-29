@@ -20,6 +20,9 @@ const Abonnement = model.define("abonnement", {
   andel_dropp: model.number().default(4),
   andel_plass: model.number().default(4),
   fast_avgift_dropp: model.number().default(200),
+  // «Ingen andel»: administrator har fritatt bonden. Da tar vi 0 % og 0 kr uansett nivå, til krysset tas bort
+  // (andeler i src/lib/niva.ts). Tallene over står urørt, så nivået gjelder igjen den dagen fritaket slutter.
+  uten_andel: model.boolean().default(false),
 })
 
 export default Abonnement

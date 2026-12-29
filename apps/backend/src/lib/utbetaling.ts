@@ -5,7 +5,7 @@ import { BONDE_MODULE } from "../modules/bonde"
 import type BondeService from "../modules/bonde/service"
 import { VALUTA } from "./butikk"
 import { aktivtNiva, andeler, lesAbonnement } from "./niva"
-import { eldsteOrdre, statusFor, type Ordrestatus, type Raordre } from "./ordre"
+import { BETALINGSSTATUSFELT, eldsteOrdre, statusFor, type Ordrestatus, type Raordre } from "./ordre"
 import { STRIPE_BETALING, fraOre, stripe, stripeErPa, stripeErTest } from "./stripe"
 
 // UTBETALING TIL BONDEN (docs/betaling-i-kassen.md, modellen punkt 3). Kunden betaler rett til bondens konto hos Stripe, og
@@ -224,7 +224,7 @@ export function kontostatus(bonde: {
 const ORDREFELT = [
   "id", "display_id", "created_at", "status", "metadata",
   "fulfillments.id", "fulfillments.shipped_at", "fulfillments.canceled_at",
-  "payment_collections.status",
+  ...BETALINGSSTATUSFELT,
   "payment_collections.payments.id", "payment_collections.payments.provider_id",
   "payment_collections.payments.data", "payment_collections.payments.created_at",
   "payment_collections.payments.captured_at", "payment_collections.payments.canceled_at",
@@ -721,5 +721,6 @@ export async function lesUtbetaling(container: MedusaContainer, bonde_id: string
     stripe_svarte,
     niva: aktivtNiva(abonnement),
     andel_dropp: andeler(abonnement).andel_dropp,
+    uten_andel: !!abonnement?.uten_andel,
   }
 }

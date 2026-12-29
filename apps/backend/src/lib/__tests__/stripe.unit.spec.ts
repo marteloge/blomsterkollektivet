@@ -1,6 +1,6 @@
 /// <reference types="jest" />
 import type Stripe from "stripe"
-import { tilKortdata } from "../../modules/stripe-betaling/service"
+import { refusjonsvalg, tilKortdata } from "../../modules/stripe-betaling/service"
 import { betalingsdomene, lommeboknavn } from "../stripe"
 
 // En betaling slik Stripe gir den, med kortet og lommeboken det lå i.
@@ -23,6 +23,28 @@ describe("tilKortdata", () => {
   it("har ingen lommebok for et kort som er tastet inn", () => {
     const data = tilKortdata(betaling({ brand: "visa", last4: "4242", wallet: null }), "acct_1")
     expect(data.kort).toEqual({ merke: "visa", siste4: "4242", lommebok: null })
+  })
+})
+
+// Stripe avviser en refusjon med refund_application_fee når betalingen ikke har noen andel (bonden er fritatt).
+describe("refusjonsvalg", () => {
+  it("gir andelen vår tilbake når betalingen har en andel", () => {
+    expect(refusjonsvalg({ id: "pi_1", konto: "acct_1", avgift_ore: 900 }, 10000)).toEqual({
+      payment_intent: "pi_1",
+      amount: 10000,
+      refund_application_fee: true,
+    })
+  })
+
+  it("ber ikke om andelen tilbake for en betaling uten andel", () => {
+    expect(refusjonsvalg({ id: "pi_1", konto: "acct_1", avgift_ore: 0 }, 10000)).toEqual({
+      payment_intent: "pi_1",
+      amount: 10000,
+    })
+  })
+
+  it("ber om andelen tilbake når betalingen ikke sier hva andelen var", () => {
+    expect(refusjonsvalg({ id: "pi_1", konto: "acct_1" }, 5000).refund_application_fee).toBe(true)
   })
 })
 

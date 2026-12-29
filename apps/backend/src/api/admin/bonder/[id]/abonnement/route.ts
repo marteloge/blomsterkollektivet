@@ -9,9 +9,9 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   res.json({ abonnement: await lesNiva(req.scope, req.params.id) })
 }
 
-// POST /admin/bonder/:id/abonnement   { niva, provetid_til, gyldig_til, ny_prove }
+// POST /admin/bonder/:id/abonnement   { niva, provetid_til, gyldig_til, ny_prove, uten_andel? }
 // Setter nivået. Datoene er dager (ÅÅÅÅ-MM-DD), og null betyr ingen slutt. Andelene følger nivået. ny_prove gir
-// bonden «Prøv Pro gratis ut sesongen» tilbake.
+// bonden «Prøv Pro gratis ut sesongen» tilbake. uten_andel fritar bonden for andelen vår til det tas bort.
 export async function POST(req: MedusaRequest<z.output<typeof settAbonnementSkjema>>, res: MedusaResponse) {
   await settAbonnementWorkflow(req.scope).run({ input: { bonde_id: req.params.id, ...req.validatedBody } })
   res.json({ abonnement: await lesNiva(req.scope, req.params.id) })

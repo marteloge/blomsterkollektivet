@@ -231,8 +231,8 @@ export default async function Utbetalingsside({ u }: { u: Utbetaling }) {
               <dd>−{ore(regning.stripe)}</dd>
             </div>
             <div>
-              <dt>{t("viTar", { prosent: u.andel_dropp, belop: ore(EKSEMPEL.pluggene) })}</dt>
-              <dd>−{ore(regning.vaar)}</dd>
+              <dt>{u.uten_andel ? t("viTarIngen") : t("viTar", { prosent: u.andel_dropp, belop: ore(EKSEMPEL.pluggene) })}</dt>
+              <dd>{u.uten_andel ? ore(0) : `−${ore(regning.vaar)}`}</dd>
             </div>
             <div data-sum>
               <dt>{t("duFar")}</dt>
@@ -241,10 +241,10 @@ export default async function Utbetalingsside({ u }: { u: Utbetaling }) {
           </dl>
           <ul className="utb-slik">
             <li>{t("frakten")}</li>
-            <li>{t("nivaer")}</li>
+            {!u.uten_andel && <li>{t("nivaer")}</li>}
             <li>{t("utbetales")}</li>
             <li>{t("utenforEos")}</li>
-            <li>{t("refusjon")}</li>
+            <li>{t(u.uten_andel ? "refusjonUtenAndel" : "refusjon")}</li>
             <li>{t("gratis")}</li>
           </ul>
         </div>

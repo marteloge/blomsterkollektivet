@@ -138,7 +138,7 @@ Med i første utgave (Marte 2026-12-20). Bygget 2026-12-21, i admin (`/admin/dro
 
 | Kall | Gir |
 |---|---|
-| `GET /dropp/{id}/ordre` | Bestillingene i droppet: nummer, dato, status (`betalt`, `pakket`, `sendt`, `refundert`), sortene og antallet, sum, navn, leveringsadresse, telefon og kundens melding |
+| `GET /dropp/{id}/ordre` | Bestillingene i droppet: nummer, dato, status (`betalt`, `pakket`, `sendt`, `refundert`), sortene og antallet, sum, navn, leveringsadresse, telefon og kundens melding. `betalinger` har kortbetalingene i kroner (`trukket`, `refundert`, `andel`). En bestilling som er betalt helt tilbake, har status `refundert`. Å betale tilbake kan ikke gjøres gjennom API-et, bare fra bondens side i butikken |
 | `GET /ordre/{id}` | Én bestilling, med det samme |
 | `GET /dropp/{id}/pakkeliste` | To lister. Plukklisten: hver sort med antall totalt, til å hente fra brettene. Pakkelisten: hver bestilling med adresse og det som skal i pakken, sortert på postnummer |
 | `?format=csv` på begge listene | Til regneark og etikettskriver, med de samme kolonnene |

@@ -39,6 +39,8 @@ export type Abonnement = {
   kan_prove: boolean
   i_provetid: boolean
   andeler: { andel_dropp: number; andel_plass: number; fast_avgift_dropp: number }
+  // Administrator har fritatt bonden for andelen vår. Da er andelene 0.
+  uten_andel: boolean
   tilganger: Record<Funksjon, boolean>
   funksjoner: typeof FUNKSJONER
 }

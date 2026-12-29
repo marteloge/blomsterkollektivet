@@ -40,6 +40,19 @@
 .ordre-handlinger .konto-felt small { font-size: 13px; }
 .ordre-handlinger .knapp { padding: 11px 20px; font-size: 15px; }
 
+/* BETAL TILBAKE (modules/bk/ordre/refusjon.tsx): knappen, skjemaet med beløpet og bekreftelsen. Raden skjules når
+   alt er betalt tilbake og det ikke er noe svar å vise. */
+.ordre-side .ordre-refundert { display: grid; gap: 2px; margin-top: 12px; font-size: 15px; font-weight: 700; color: var(--blekk); }
+.ordre-side .ordre-tilbakerad:not(:has(.ordre-tilbake > *)) { display: none; }
+.ordre-side .ordre-tilbake { display: grid; gap: 10px; max-width: 520px; }
+.ordre-side .ordre-tilbake .knapp { min-height: 44px; }
+.ordre-side .ordre-tilbake > .knapp { justify-self: start; }
+.ordre-side .ordre-tilbake h4 { font: 700 16px/1.3 var(--sans); letter-spacing: 0; color: var(--blekk); }
+.ordre-side .ordre-tilbake .konto-felt { max-width: 240px; }
+.ordre-side .ordre-tilbake-vilkar { font-size: 14.5px; line-height: 1.45; color: var(--dus); }
+.ordre-side .ordre-tilbake-knapper { display: flex; flex-wrap: wrap; gap: 10px; }
+.ordre-side .ordre-tilbake [tabindex="-1"]:focus { outline: none; }
+
 /* KUNDENS BESTILLINGER på Min side. */
 .ordre-kunde { display: grid; gap: 12px; margin-top: 26px; }
 .ordre-kunde li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 18px; padding: 18px 22px; border-radius: 20px; background: var(--kort); }
@@ -54,6 +67,8 @@
   .ordre-innhold { grid-template-columns: 1fr; }
   .ordre-dato { margin-left: 0; flex-basis: 100%; }
   .ordre-handlinger .konto-skjema, .ordre-handlinger .konto-felt { width: 100%; }
+  .ordre-side .ordre-tilbake, .ordre-side .ordre-tilbake .konto-felt { max-width: none; width: 100%; }
+  .ordre-side .ordre-tilbake .knapp { flex: 1 1 auto; }
 }
 
 /* PÅ PAPIR: bare listene. Menyen, knappene og skjemaene blir igjen på skjermen. */

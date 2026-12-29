@@ -2,7 +2,7 @@
 
 Status 2026-12-20: forslag, ikke bestemt. Tallene er utgangspunkt til å prøve, ikke regnet på kostnader. Bygger på [blomsterbonder.md](blomsterbonder.md), «Hva plattformen tar betalt», og [stilker.md](stilker.md), der prisen for butikksalg er drøftet.
 
-Bygget 2026-12-21: nivåene Gratis, Pro og Premium (modellen `abonnement` på bonden, og listen over hva hvert nivå gir i `apps/backend/src/lib/niva.ts`). Egne farger, Pro-delen (Sesongen) og widget uten linjen krever Pro. API og MCP krever Premium. «Prøv Pro gratis ut sesongen» gir Pro til 31. oktober, én gang per bonde, uten betaling. Marte setter nivået i Medusa-admin under Bønder, og bonden ser sitt på `/admin/abonnement`. Ikke bygget: betaling for abonnementet, egne e-poster til følgerne, statistikk over besøk, at andelen regnes ut og lagres på ordren, stilker og eget domene.
+Bygget 2026-12-21: nivåene Gratis, Pro og Premium (modellen `abonnement` på bonden, og listen over hva hvert nivå gir i `apps/backend/src/lib/niva.ts`). Egne farger, Pro-delen (Sesongen) og widget uten linjen krever Pro. API og MCP krever Premium. «Prøv Pro gratis ut sesongen» gir Pro til 31. oktober, én gang per bonde, uten betaling. Fra 2026-12-29 kan Marte også frita en bonde for andelen vår med krysset «Ingen andel» samme sted (0 % og 0 kr uansett nivå, til krysset tas bort). Marte setter nivået i Medusa-admin under Bønder, og bonden ser sitt på `/admin/abonnement`. Ikke bygget: betaling for abonnementet, egne e-poster til følgerne, statistikk over besøk, at andelen regnes ut og lagres på ordren, stilker og eget domene.
 
 ## Det Marte har sagt
 

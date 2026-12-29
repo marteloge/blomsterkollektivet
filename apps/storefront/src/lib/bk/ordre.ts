@@ -2,6 +2,7 @@
 
 import { sdk } from "@lib/config"
 import { getAuthHeaders } from "@lib/data/cookies"
+import { kr } from "@modules/bk/felles/format"
 import { FetchError } from "@medusajs/js-sdk"
 import { getTranslations } from "next-intl/server"
 import { revalidatePath } from "next/cache"
@@ -110,6 +111,38 @@ export async function sendAllePakkede(dropp: string): Promise<Skjemasvar> {
     }
     console.error("Send alle pakkede gikk ikke:", feil)
     return { feil: t("gikkIkke") }
+  }
+}
+
+const NOKKEL = /^[A-Za-z0-9-]{8,64}$/
+
+// Svaret på «Betal tilbake». behold: vi vet ikke om Stripe betalte tilbake (Medusa svarer med koden refusjon_usikker,
+// eller vi fikk 5xx eller ikke noe svar). Skjemaet holder da på nøkkelen og beløpet, så neste trykk er det samme
+// trykket og ikke betaler tilbake en gang til. Ellers ny nøkkel.
+export type Refusjonssvar = { ok: string } | { feil: string; behold: boolean }
+
+// BETAL TILBAKE en kortbetalt bestilling, hel (belop null) eller delvis, i kroner. Medusa sjekker at betalingen er
+// bondens, regner resten og fører refusjonen (apps/backend/src/workflows/ordre/refusjon.ts). Kunden får e-post.
+export async function betalTilbake(dropp: string, ordre: string, belop: number | null, nokkel: string): Promise<Refusjonssvar> {
+  const t = await getTranslations("ordre.handling")
+  if (!HANDLE.test(dropp) || !ID.test(ordre) || !NOKKEL.test(nokkel) || (belop !== null && !(Number.isFinite(belop) && belop > 0))) {
+    return { feil: t("gikkIkke"), behold: false }
+  }
+  try {
+    const svar = await sdk.client.fetch<{ nummer: number; belop: number }>(`/store/bonde/ordre/${ordre}/refusjon`, {
+      method: "POST",
+      body: { belop, nokkel },
+      headers: await getAuthHeaders(),
+      cache: "no-store",
+    })
+    revalidatePath(`/admin/dropp/${dropp}/ordre`)
+    return { ok: t("betaltTilbake", { belop: kr(svar.belop), nummer: svar.nummer }) }
+  } catch (feil) {
+    if (feil instanceof FetchError && feil.status && feil.status < 500) {
+      return { feil: feil.message, behold: feil.code === "refusjon_usikker" }
+    }
+    console.error(`Refusjonen av ${ordre} gikk ikke:`, feil)
+    return { feil: t("tilbakeGikkIkke"), behold: true }
   }
 }
 

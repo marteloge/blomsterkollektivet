@@ -420,7 +420,10 @@ export async function sendRefusjonTilBonden(container: MedusaContainer, o: Ordre
       test: o.test ? tekst(sprak, "epost.ordre.bonde.test") : null,
       tekster: [
         tekst(sprak, "epost.refusjon.bonde.tekst", { belop: sum, nummer: o.nummer, navn }),
-        ...(o.betaling?.mate === "kort" ? [tekst(sprak, "epost.refusjon.bonde.andel")] : []),
+        // En betaling uten andel (bonden er fritatt) har ingen andel som går tilbake.
+        ...(o.betaling?.mate === "kort"
+          ? [tekst(sprak, o.betaling.avgift_ore > 0 ? "epost.refusjon.bonde.andel" : "epost.refusjon.bonde.gebyr")]
+          : []),
       ],
       knapp: bondeknapp(container, sprak, o),
       fordi: [tekst(sprak, "epost.bunn.bonde")],
@@ -699,7 +702,7 @@ function pengene(sprak: string, o: Ordre): Kloss[] {
       linjer: [],
       summer: [
         { navn: tekst(sprak, "epost.ordre.bonde.kundenBetalte"), belop: kroner(sprak, o.sum.total) },
-        { navn: tekst(sprak, "epost.ordre.bonde.andel"), belop: kroner(sprak, -andel) },
+        { navn: tekst(sprak, "epost.ordre.bonde.andel"), belop: kroner(sprak, andel ? -andel : 0) },
       ],
       total: { navn: tekst(sprak, "epost.ordre.bonde.duFar"), belop: kroner(sprak, o.sum.total - andel) },
       merknad: tekst(sprak, "epost.ordre.bonde.gebyr"),

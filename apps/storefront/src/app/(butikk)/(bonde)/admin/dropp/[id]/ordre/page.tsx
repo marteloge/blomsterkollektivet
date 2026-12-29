@@ -5,6 +5,7 @@ import { krevBonde } from "@modules/bk/bonde/vakt"
 import { kr } from "@modules/bk/felles/format"
 import { Skjema } from "@modules/bk/konto/skjema"
 import { SendAlle, SkrivUt } from "@modules/bk/ordre/handlinger"
+import { BetalTilbake } from "@modules/bk/ordre/refusjon"
 import { statusnokkel } from "@modules/bk/ordre/status"
 import { Metadata } from "next"
 import { getFormatter, getTranslations } from "next-intl/server"
@@ -24,6 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // (apps/backend/src/workflows/ordre). Kundens e-post står ikke her. Siden kan skrives ut.
 // En bestilling som hentes, står med «Hentes hos <sted>» i stedet for adressen, og har «Klar til henting» og «Hentet»
 // i stedet for «Merk som sendt». «Send alle pakkede» tar bare med det som skal sendes.
+// «Betal tilbake» står på hver kortbetaling i bestillingen som har noe igjen å betale tilbake (bestillingen og hvert
+// tillegg har sin egen betaling). Det som er betalt tilbake, også fra Medusa-admin, står under summen.
 export default async function Bestillinger({ params }: Props) {
   const { id: handle } = await params
   await krevBonde(`/admin/dropp/${handle}/ordre`)
@@ -162,6 +165,19 @@ export default async function Bestillinger({ params }: Props) {
                       {o.sporingsnummer && ` · ${t("sporing", { nummer: o.sporingsnummer })}`}
                     </p>
                   )}
+                  {o.betalinger.some((b) => b.refundert > 0) && (
+                    <ul className="ordre-refundert">
+                      {o.betalinger
+                        .filter((b) => b.refundert > 0)
+                        .map((b) => (
+                          <li key={b.id}>
+                            {o.betalinger.length > 1
+                              ? t("betaltTilbakeNr", { belop: kr(b.refundert), nummer: b.nummer })
+                              : t("betaltTilbakeSum", { belop: kr(b.refundert) })}
+                          </li>
+                        ))}
+                    </ul>
+                  )}
                   {/* Samtalen om bestillingen i innboksen. Den lages først når hun skriver. */}
                   <form action={skrivTilKunden} className="sa-skrivtil">
                     <input type="hidden" name="ordre" value={o.id} />
@@ -195,6 +211,14 @@ export default async function Bestillinger({ params }: Props) {
                           </label>
                         </Skjema>
                       )}
+                    </div>
+                  )}
+                  {/* Står også når alt er betalt tilbake, så svaret på den siste refusjonen blir stående. */}
+                  {o.betalinger.length > 0 && (
+                    <div className="ordre-handlinger ordre-tilbakerad">
+                      {o.betalinger.map((b) => (
+                        <BetalTilbake key={b.id} dropp={handle} navn={o.navn} betaling={b} nummerVises={o.betalinger.length > 1} />
+                      ))}
                     </div>
                   )}
                   {o.henting && o.status === "sendt" && !o.hentet_at && (

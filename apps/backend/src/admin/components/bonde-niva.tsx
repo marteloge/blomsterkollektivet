@@ -1,4 +1,4 @@
-import { Badge, Button, Input, Label, Select, Text, toast } from "@medusajs/ui"
+import { Badge, Button, Checkbox, Input, Label, Select, Text, toast } from "@medusajs/ui"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
 import { kall } from "../routes/plantebibliotek/kall"
@@ -16,6 +16,7 @@ type Abonnement = {
   prove_brukt: boolean
   i_provetid: boolean
   andeler: { andel_dropp: number; andel_plass: number; fast_avgift_dropp: number }
+  uten_andel: boolean
 }
 
 const NIVANAVN: Record<Niva, string> = { gratis: "Gratis", pro: "Pro", premium: "Premium" }
@@ -35,12 +36,14 @@ export const BondeNiva = ({ bondeId }: { bondeId: string }) => {
   const [niva, setNiva] = useState<Niva>("gratis")
   const [provetid, setProvetid] = useState("")
   const [gyldig, setGyldig] = useState("")
+  const [utenAndel, setUtenAndel] = useState(false)
 
   useEffect(() => {
     if (abonnement) {
       setNiva(abonnement.valgt_niva)
       setProvetid(dag(abonnement.provetid_til))
       setGyldig(dag(abonnement.gyldig_til))
+      setUtenAndel(abonnement.uten_andel)
     }
   }, [abonnement])
 
@@ -51,10 +54,13 @@ export const BondeNiva = ({ bondeId }: { bondeId: string }) => {
         provetid_til: provetid || null,
         gyldig_til: gyldig || null,
         ny_prove,
+        uten_andel: utenAndel,
       }),
     onSuccess: (svar) => {
       klient.setQueryData(nokkel, svar)
-      toast.success(`Nivået er ${NIVANAVN[svar.abonnement.niva]}`)
+      toast.success(
+        `Nivået er ${NIVANAVN[svar.abonnement.niva]}${svar.abonnement.uten_andel ? ", og vi tar ingen andel" : ""}`
+      )
     },
     onError: (feil: Error) => toast.error(feil.message),
   })
@@ -81,8 +87,14 @@ export const BondeNiva = ({ bondeId }: { bondeId: string }) => {
           {abonnement.valgt_niva !== abonnement.niva &&
             `${NIVANAVN[abonnement.valgt_niva]} er gått ut, så Gratis gjelder. `}
           {abonnement.prove_brukt ? "Har brukt prøven. " : ""}
-          Andel {andeler.andel_dropp} % av dropp, {andeler.andel_plass} % per plass
-          {andeler.fast_avgift_dropp ? `, ${andeler.fast_avgift_dropp} kr per dropp` : ""}.
+          {abonnement.uten_andel ? (
+            "Ingen andel: vi tar 0 % og 0 kr."
+          ) : (
+            <>
+              Andel {andeler.andel_dropp} % av dropp, {andeler.andel_plass} % per plass
+              {andeler.fast_avgift_dropp ? `, ${andeler.fast_avgift_dropp} kr per dropp` : ""}.
+            </>
+          )}
         </Text>
       </div>
       <form
@@ -148,8 +160,19 @@ export const BondeNiva = ({ bondeId }: { bondeId: string }) => {
           </Button>
         )}
       </form>
+      <div className="flex items-center gap-x-2">
+        <Checkbox
+          id={`uten-andel-${bondeId}`}
+          checked={utenAndel}
+          onCheckedChange={(verdi) => setUtenAndel(verdi === true)}
+        />
+        <Label size="xsmall" htmlFor={`uten-andel-${bondeId}`}>
+          Ingen andel: vi tar 0 % og 0 kr av denne bonden til krysset tas bort. Lagres med «Lagre nivået».
+        </Label>
+      </div>
       <Text size="xsmall" className="text-ui-fg-subtle">
-        Uten datoer gjelder nivået til det endres. Med datoer gjelder det ut den siste av dem, så Gratis.
+        Uten datoer gjelder nivået til det endres. Med datoer gjelder det ut den siste av dem, så Gratis. Stripes eget
+        gebyr trekkes fra bonden uansett.
       </Text>
     </div>
   )

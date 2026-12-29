@@ -8,7 +8,7 @@ import { andelEtterRefusjon, fordel, type Fordelingsordre } from "../../lib/ford
 import { STRIPE_BETALING, tilOre } from "../../lib/stripe"
 import { andeler as plattformandeler, lesAbonnement } from "../../lib/niva"
 import { hentestedIdForOrdre } from "../../lib/hentested"
-import { type Raordre, statusFor, tilleggTil } from "../../lib/ordre"
+import { BETALINGSSTATUSFELT, type Raordre, statusFor, tilleggTil } from "../../lib/ordre"
 import { type Del, feil, feilAv, norsk } from "../../lib/tekster"
 import type { Kilde } from "../../modules/bondeapi/models/felles"
 import { DROPP_MODULE } from "../../modules/dropp"
@@ -121,7 +121,7 @@ const ORDREFELT = [
   "id", "status", "metadata", "shipping_total",
   "items.id", "items.product_id", "items.quantity", "items.total", "items.detail.fulfilled_quantity",
   "fulfillments.id", "fulfillments.canceled_at", "fulfillments.shipped_at",
-  "payment_collections.status",
+  ...BETALINGSSTATUSFELT,
   // Andelen vi tok for kortbetalingen (data.avgift_ore) og det som er refundert (rapporten, «Til Blomsterkollektivet»).
   "payment_collections.payments.provider_id", "payment_collections.payments.data",
   "payment_collections.payments.amount", "payment_collections.payments.canceled_at",
@@ -351,7 +351,7 @@ async function hentestederForUttatte(container: MedusaContainer, d: Droppet, utt
     ? await query.graph({
         entity: "order",
         fields: [
-          "id", "status", "shipping_methods.data", "payment_collections.status",
+          "id", "status", "shipping_methods.data", ...BETALINGSSTATUSFELT,
           "fulfillments.id", "fulfillments.shipped_at", "fulfillments.canceled_at", "fulfillments.delivered_at",
         ],
         filters: { id: ider },

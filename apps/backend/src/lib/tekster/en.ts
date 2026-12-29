@@ -42,6 +42,7 @@ export const en: Tekster = {
   "epost.utbetaling.utbetalt": "Paid out",
   "epost.utbetaling.refusjonMerknad":
     "With the refund, you got back our share of what was refunded. The Stripe fee is not returned.",
+  "epost.utbetaling.refusjonMerknadUtenAndel": "The Stripe fee for what was refunded is not returned.",
   "epost.utbetaling.knapp": "See your payouts",
   "epost.utbetaling.sjekk": "If the money hasn't arrived three business days after the date above, reply to this email.",
   "epost.utbetaling.sjekkUtenDato": "If the money hasn't arrived within a week, reply to this email.",
@@ -123,6 +124,7 @@ export const en: Tekster = {
     "You refunded {belop} of order no. {nummer} to {navn}. The amount is taken from your balance at Stripe.",
   "epost.refusjon.bonde.andel":
     "Our share comes back to you in the same proportion. The Stripe fee for the payment is not returned.",
+  "epost.refusjon.bonde.gebyr": "The Stripe fee for the payment is not returned.",
   "epost.ordre.bonde.emneNy": "New order in {dropp}: no. {nummer}, {plugger, plural, one {# plug} other {# plugs}}",
   "epost.ordre.bonde.tittel": "New order from {navn}",
   "epost.ordre.bonde.kort":
@@ -721,6 +723,26 @@ export const en: Tekster = {
   "feil.ordre.kanIkkeSendes": "Order no. {nummer} has already been shipped or refunded.",
   "feil.ordre.erTillegg": "No. {nummer} is an addition to order no. {bestilling}. It is packed and shipped together with it.",
   "skjema.ordre.sporingsnummer": "The tracking number can be up to 60 characters.",
+  "skjema.refusjon.belop": "The amount must be more than 0 kr, with at most two decimals.",
+  "skjema.refusjon.nokkel": "The form is out of date. Reload the page and try again.",
+  "feil.refusjon.ikkeKort":
+    "Order no. {nummer} wasn't paid by card, or the payment hasn't been captured yet. It can't be refunded here.",
+  "feil.refusjon.ingentingIgjen": "Order no. {nummer} has already been refunded in full.",
+  "feil.refusjon.overResten":
+    "The amount is more than what's left to refund on order no. {nummer}. Reload the page to see what's left.",
+  "feil.refusjon.saldo":
+    "There isn't enough money in your Stripe balance to make the refund, so nothing has been refunded. Try again when new payments have come in, or top up your balance in Stripe.",
+  "feil.refusjon.altRefundert": "Stripe says the payment has already been refunded. Reload the page.",
+  "feil.refusjon.tvist":
+    "The customer has disputed the payment with their bank, so it can't be refunded here. Respond to the dispute in Stripe.",
+  "feil.refusjon.avvist": "Stripe declined the refund, and nothing has been refunded. Try again later, or write to us.",
+  "feil.refusjon.usikker":
+    "We don't know whether the money was refunded. Try again in a little while. The amount is locked, so it won't be refunded twice.",
+  "feil.refusjon.pagar": "A refund of this order is already in progress. Wait a moment, then reload the page.",
+  "feil.refusjon.gikkIkke": "The refund didn't go through, and nothing has been refunded. Reload the page and try again.",
+  "feil.refusjon.stripeNede": "We couldn't reach Stripe, so nothing has been refunded. Try again in a little while.",
+  "feil.refusjon.ulikt":
+    "Stripe has refunded more for order no. {nummer} than is shown here. Don't refund more now. Write to us and we'll sort it out.",
   "epost.ordre.sendt.emne": "Your parcel from {merke} has shipped",
   "epost.ordre.sendt.tekst": "{merke} has shipped the plugs you ordered in the drop {dropp}.",
   "epost.ordre.sendt.pakkUt": "Unpack the plugs as soon as they arrive, and water them if the soil is dry.",

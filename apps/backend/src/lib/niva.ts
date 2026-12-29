@@ -40,6 +40,7 @@ export type Abonnementsrad = {
   andel_dropp?: number
   andel_plass?: number
   fast_avgift_dropp?: number
+  uten_andel?: boolean
 }
 
 const tid = (dato: Date | string | null | undefined) => (dato ? new Date(dato).getTime() : null)
@@ -72,8 +73,11 @@ export function tilganger(rad: Abonnementsrad | null | undefined, na = new Date(
 }
 
 // Andelene som gjelder nå. Raden har andelene for nivået sitt (en avtale kan gi andre tall). Når nivået er
-// gått ut, gjelder tallene for Gratis.
+// gått ut, gjelder tallene for Gratis. Den som er fritatt (uten_andel), betaler ingenting, også når nivået er gått ut.
 export function andeler(rad: Abonnementsrad | null | undefined, na = new Date()) {
+  if (rad?.uten_andel) {
+    return { andel_dropp: 0, andel_plass: 0, fast_avgift_dropp: 0 }
+  }
   const niva = aktivtNiva(rad, na)
   if (rad && niva === rad.niva && rad.andel_dropp != null && rad.andel_plass != null && rad.fast_avgift_dropp != null) {
     return { andel_dropp: rad.andel_dropp, andel_plass: rad.andel_plass, fast_avgift_dropp: rad.fast_avgift_dropp }
@@ -136,6 +140,8 @@ export function nivaInfo(rad: Abonnementsrad | null, na = new Date()) {
     kan_prove: !rad?.prove_startet && niva === "gratis",
     i_provetid: niva !== "gratis" && !!rad?.provetid_til && rad.niva === "pro" && !!rad.prove_startet,
     andeler: andeler(rad, na),
+    // Administrator har fritatt bonden for andelen vår. Da er andelene over 0.
+    uten_andel: !!rad?.uten_andel,
     tilganger: tilganger(rad, na),
     funksjoner: FUNKSJONER,
   }

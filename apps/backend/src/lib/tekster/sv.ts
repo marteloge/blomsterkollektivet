@@ -42,6 +42,7 @@ export const sv: Tekster = {
   "epost.utbetaling.utbetalt": "Utbetalt",
   "epost.utbetaling.refusjonMerknad":
     "Vid återbetalningen fick du tillbaka vår andel för det som återbetalades. Stripe-avgiften kommer inte tillbaka.",
+  "epost.utbetaling.refusjonMerknadUtenAndel": "Stripe-avgiften för det som återbetalades kommer inte tillbaka.",
   "epost.utbetaling.knapp": "Se utbetalningarna",
   "epost.utbetaling.sjekk": "Har pengarna inte kommit tre bankdagar efter datumet ovan, svara på det här mejlet.",
   "epost.utbetaling.sjekkUtenDato": "Har pengarna inte kommit inom en vecka, svara på det här mejlet.",
@@ -123,6 +124,7 @@ export const sv: Tekster = {
     "Du har betalat tillbaka {belop} av beställning nr {nummer} till {navn}. Beloppet dras från ditt saldo hos Stripe.",
   "epost.refusjon.bonde.andel":
     "Vår andel går tillbaka till dig i samma proportion. Stripe-avgiften för betalningen kommer inte tillbaka.",
+  "epost.refusjon.bonde.gebyr": "Stripe-avgiften för betalningen kommer inte tillbaka.",
   "epost.ordre.bonde.emneNy": "Ny beställning i {dropp}: nr {nummer}, {plugger, plural, one {# pluggplanta} other {# pluggplantor}}",
   "epost.ordre.bonde.tittel": "Ny beställning från {navn}",
   "epost.ordre.bonde.kort":
@@ -720,6 +722,26 @@ export const sv: Tekster = {
   "feil.ordre.kanIkkeSendes": "Beställning nr {nummer} är redan skickad eller återbetald.",
   "feil.ordre.erTillegg": "Nr {nummer} är ett tillägg till beställning nr {bestilling}. Det packas och skickas tillsammans med den.",
   "skjema.ordre.sporingsnummer": "Spårningsnumret får vara högst 60 tecken.",
+  "skjema.refusjon.belop": "Beloppet måste vara mer än 0 kr, med högst två decimaler.",
+  "skjema.refusjon.nokkel": "Formuläret är för gammalt. Ladda om sidan och försök igen.",
+  "feil.refusjon.ikkeKort":
+    "Beställning nr {nummer} är inte betald med kort, eller så är betalningen inte dragen än. Den kan inte återbetalas här.",
+  "feil.refusjon.ingentingIgjen": "Beställning nr {nummer} är redan återbetald i sin helhet.",
+  "feil.refusjon.overResten":
+    "Beloppet är mer än det som återstår att återbetala av beställning nr {nummer}. Ladda om sidan för att se vad som återstår.",
+  "feil.refusjon.saldo":
+    "Det finns inte tillräckligt med pengar i ditt saldo hos Stripe för att återbetala, så inget är återbetalt. Försök igen när nya betalningar har kommit in, eller fyll på saldot hos Stripe.",
+  "feil.refusjon.altRefundert": "Stripe säger att betalningen redan är återbetald. Ladda om sidan.",
+  "feil.refusjon.tvist":
+    "Kunden har bestridit betalningen hos sin bank, så den kan inte återbetalas här. Svara på tvisten hos Stripe.",
+  "feil.refusjon.avvist": "Stripe avvisade återbetalningen, och inget är återbetalt. Försök igen senare, eller skriv till oss.",
+  "feil.refusjon.usikker":
+    "Vi vet inte om pengarna är återbetalda. Försök igen om en stund. Beloppet är låst, så det återbetalas inte två gånger.",
+  "feil.refusjon.pagar": "Återbetalningen av beställningen pågår redan. Vänta lite och ladda om sidan.",
+  "feil.refusjon.gikkIkke": "Återbetalningen gick inte, och inget är återbetalt. Ladda om sidan och försök igen.",
+  "feil.refusjon.stripeNede": "Vi fick ingen kontakt med Stripe, så inget är återbetalt. Försök igen om en stund.",
+  "feil.refusjon.ulikt":
+    "Stripe har återbetalat mer för beställning nr {nummer} än det som står här. Betala inte tillbaka mer nu. Skriv till oss, så reder vi ut det.",
   "epost.ordre.sendt.emne": "Paketet från {merke} är skickat",
   "epost.ordre.sendt.tekst": "{merke} har skickat pluggarna du beställde i dropen {dropp}.",
   "epost.ordre.sendt.pakkUt": "Packa upp pluggarna direkt när de kommer, och vattna om jorden är torr.",

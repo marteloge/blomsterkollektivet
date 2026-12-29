@@ -33,6 +33,8 @@ export type Utbetaling = {
   // Nivået hennes og andelen vår av plantesalget i et dropp, i prosent.
   niva: "gratis" | "pro" | "premium"
   andel_dropp: number
+  // Administrator har fritatt bonden for andelen vår. Da er andel_dropp 0.
+  uten_andel: boolean
 }
 
 const hode = async () => ({ ...(await getAuthHeaders()), "x-medusa-locale": MEDUSA_LOCALE[(await getLocale()) as Sprak] })

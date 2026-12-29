@@ -401,7 +401,7 @@ export async function registrerVerktoy(server: McpServer, auth: AuthInfo) {
       {
         title: "List bestillingene i et dropp",
         description:
-          "Bestillingene i ett av droppene hennes, nyeste først: nummer, dato, status (betalt, pakket, sendt, refundert), sortene og antallet, sum, navn, leveringsadresse, telefon, kundens melding og sporingsnummer. Kundens e-post er aldri med. Bare bestillinger fra de siste 13 månedene. Finn droppet med list_dropp (id er adressen til droppet). Eksempel: «Hvem har bestilt fra vårdroppet?» Del ikke opplysningene om kundene med andre enn bonden.",
+          "Bestillingene i ett av droppene hennes, nyeste først: nummer, dato, status (betalt, pakket, sendt, refundert), sortene og antallet, sum, navn, leveringsadresse, telefon, kundens melding og sporingsnummer. betalinger har kortbetalingene i kroner: trukket, refundert og andelen til Blomsterkollektivet. En bestilling som er betalt helt tilbake, har status refundert. Kundens e-post er aldri med. Bare bestillinger fra de siste 13 månedene. Finn droppet med list_dropp (id er adressen til droppet). Eksempel: «Hvem har bestilt fra vårdroppet?» Del ikke opplysningene om kundene med andre enn bonden.",
         inputSchema: side.extend({
           dropp: z.string().min(1).max(200).describe("Droppet, adressen (id) fra list_dropp. Eksempel: «vardropp-2027»."),
         }),

@@ -135,7 +135,7 @@ async function paVei(container: MedusaContainer, h: Hjelp, test: boolean) {
       belop: o.ore / 100,
       refundert: 0,
     })),
-    summer: { betalt: betalt / 100, refundert: 0, andel: andel / 100, gebyr: (betalt - andel - ore) / 100 },
+    summer: { betalt: betalt / 100, refundert: 0, andel: andel / 100, andel_tilbake: 0, gebyr: (betalt - andel - ore) / 100 },
     lenke: butikkLenke(container, "/admin/utbetaling"),
   } satisfies Utbetalingsepost)
   await sendEpost(container, "utbetaling på vei", { til: bonde.til, ...epost, nokkel: `utbetaling:${siste.utbetaling_id}` })

@@ -1,7 +1,7 @@
 import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MathBN, MedusaError } from "@medusajs/framework/utils"
 import { hentestedIdForOrdre } from "./hentested"
-import { foldTillegg, lesEnOrdre, type Ordrestatus, type Raordre, statusFor, tilleggTil } from "./ordre"
+import { BETALINGSSTATUSFELT, foldTillegg, lesEnOrdre, type Ordrestatus, type Raordre, statusFor, tilleggTil } from "./ordre"
 import { feil } from "./tekster"
 
 // TILLEGG: i et dropp har en kunde én bestilling til én adresse. Vil hun ha flere plugger før droppet stenger, legger
@@ -24,7 +24,7 @@ const tall = (verdi: unknown) => MathBN.convert((verdi ?? 0) as BigNumberInput).
 const FELT = [
   "id", "display_id", "email", "customer_id", "customer.has_account", "metadata", "status", "created_at",
   "fulfillments.id", "fulfillments.shipped_at", "fulfillments.canceled_at",
-  "payment_collections.status",
+  ...BETALINGSSTATUSFELT,
   "items.product_id", "items.quantity",
   "shipping_address.first_name", "shipping_address.last_name", "shipping_address.address_1",
   "shipping_address.postal_code", "shipping_address.city", "shipping_address.phone",

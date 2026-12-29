@@ -65,9 +65,11 @@ export default async function Abonnementside({ abonnement, merke }: { abonnement
           <div>
             <dt>{t("naa.dropp")}</dt>
             <dd>
-              {andeler.fast_avgift_dropp
-                ? t("naa.droppAvgift", { avgift: andeler.fast_avgift_dropp, andel: andeler.andel_dropp })
-                : t("naa.droppAndel", { andel: andeler.andel_dropp })}
+              {abonnement.uten_andel
+                ? t("naa.ingenAndel")
+                : andeler.fast_avgift_dropp
+                  ? t("naa.droppAvgift", { avgift: andeler.fast_avgift_dropp, andel: andeler.andel_dropp })
+                  : t("naa.droppAndel", { andel: andeler.andel_dropp })}
             </dd>
           </div>
           <div>

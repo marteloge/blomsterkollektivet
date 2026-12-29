@@ -44,14 +44,32 @@
     "ja": "Ja, send",
     "avbryt": "Avbryt",
     "ingen": "Ingen har bestilt fra droppet ennå.",
-    "bestillinger": "Bestillinger"
+    "bestillinger": "Bestillinger",
+    "betalTilbake": "Betal tilbake",
+    "betalTilbakeNr": "Betal tilbake for nr. {nummer}",
+    "betaltTilbakeSum": "Betalt tilbake {belop}",
+    "betaltTilbakeNr": "Betalt tilbake {belop} for nr. {nummer}",
+    "tilbakeTittel": "Betal tilbake for nr. {nummer}",
+    "tilbakeBelop": "Beløp i kroner",
+    "tilbakeHjelp": "Igjen å betale tilbake: {rest}.",
+    "tilbakeStripe": "Pengene trekkes fra saldoen din hos Stripe. Stripes gebyr for betalingen får du ikke tilbake. Kunden får e-post om refusjonen.",
+    "tilbakeAndel": "Andelen til Blomsterkollektivet av beløpet får du tilbake.",
+    "tilbakeVidere": "Gå videre",
+    "tilbakeSporsmal": "Betale tilbake {belop} til {navn} for nr. {nummer}? Det kan ikke angres.",
+    "tilbakeJa": "Ja, betal tilbake {belop}",
+    "tilbakeVenter": "Betaler tilbake …",
+    "tilbakeFeilTall": "Skriv et beløp i kroner, for eksempel 150 eller 99,50.",
+    "tilbakeFeilNull": "Beløpet må være mer enn 0 kr.",
+    "tilbakeFeilOver": "Du kan betale tilbake høyst {rest}."
   },
   "handling": {
     "gikkIkke": "Det gikk ikke. Prøv en gang til.",
     "pakket": "Nr. {nummer} er merket som pakket.",
     "sendt": "Nr. {nummer} er sendt, og kunden har fått e-post.",
     "alleSendt": "{antall, plural, =0 {Ingen bestillinger var pakket.} one {# bestilling er sendt.} other {# bestillinger er sendt.}}",
-    "noenFeilet": "{sendt} sendt. Disse gikk ikke: nr. {numre}."
+    "noenFeilet": "{sendt} sendt. Disse gikk ikke: nr. {numre}.",
+    "betaltTilbake": "{belop} er betalt tilbake for nr. {nummer}. Kunden får e-post.",
+    "tilbakeGikkIkke": "Vi fikk ikke svar, så vi vet ikke om pengene er betalt tilbake. Prøv igjen om litt. Beløpet står fast, så det blir ikke betalt tilbake to ganger."
   },
   "konto": {
     "tittel": "Bestillinger",

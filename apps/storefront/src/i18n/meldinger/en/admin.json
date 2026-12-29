@@ -1347,6 +1347,7 @@
       "dropp": "Drop",
       "droppAvgift": "{avgift} kr when the drop is approved, and {andel} % of plant sales",
       "droppAndel": "{andel} % of plant sales",
+      "ingenAndel": "We take no share of your sales",
       "pamelding": "Courses and events with sign-up",
       "betaling": "Courses and events with payment",
       "plass": "{andel} % per place",
@@ -1840,11 +1841,13 @@
     "kundenBetaler": "The customer pays",
     "stripeTar": "Stripe takes 2.4 % and NOK 2 for a Norwegian card, plus 25 % VAT on that",
     "viTar": "We take {prosent} % of the plugs after discounts ({belop})",
+    "viTarIngen": "We take no share of your sales",
     "duFar": "You get",
     "frakten": "The shipping is yours. We take no share of it.",
     "nivaer": "Our share is 4 % on Gratis, 3 % on Pro and 2 % on Premium.",
     "utenforEos": "Cards from countries outside the EEA cost more at Stripe, 3.25 % and NOK 2.",
     "refusjon": "If you refund an order, you get our share back in the same proportion. Stripe does not give back what it took.",
+    "refusjonUtenAndel": "If you refund an order, Stripe does not give back what it took.",
     "utbetales": "The money is paid out once you have marked the parcel as sent, and after 85 days at the latest.",
     "gratis": "Connecting to Stripe costs nothing, and nothing per month."
   }

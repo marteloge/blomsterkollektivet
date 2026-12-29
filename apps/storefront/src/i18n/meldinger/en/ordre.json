@@ -44,14 +44,32 @@
     "ja": "Yes, ship",
     "avbryt": "Cancel",
     "ingen": "No one has ordered from the drop yet.",
-    "bestillinger": "Orders"
+    "bestillinger": "Orders",
+    "betalTilbake": "Refund",
+    "betalTilbakeNr": "Refund no. {nummer}",
+    "betaltTilbakeSum": "Refunded {belop}",
+    "betaltTilbakeNr": "Refunded {belop} for no. {nummer}",
+    "tilbakeTittel": "Refund no. {nummer}",
+    "tilbakeBelop": "Amount in kroner",
+    "tilbakeHjelp": "Left to refund: {rest}.",
+    "tilbakeStripe": "The money is taken from your Stripe balance. You don't get Stripe's fee for the payment back. The customer gets an email about the refund.",
+    "tilbakeAndel": "You get Blomsterkollektivet's share of the amount back.",
+    "tilbakeVidere": "Continue",
+    "tilbakeSporsmal": "Refund {belop} to {navn} for no. {nummer}? This can't be undone.",
+    "tilbakeJa": "Yes, refund {belop}",
+    "tilbakeVenter": "Refunding …",
+    "tilbakeFeilTall": "Enter an amount in kroner, for example 150 or 99.50.",
+    "tilbakeFeilNull": "The amount must be more than 0 kr.",
+    "tilbakeFeilOver": "You can refund at most {rest}."
   },
   "handling": {
     "gikkIkke": "That didn't work. Please try again.",
     "pakket": "No. {nummer} is marked as packed.",
     "sendt": "No. {nummer} is shipped, and the customer has been e-mailed.",
     "alleSendt": "{antall, plural, =0 {No orders were packed.} one {# order is shipped.} other {# orders are shipped.}}",
-    "noenFeilet": "{sendt} shipped. These failed: no. {numre}."
+    "noenFeilet": "{sendt} shipped. These failed: no. {numre}.",
+    "betaltTilbake": "{belop} has been refunded for no. {nummer}. The customer gets an email.",
+    "tilbakeGikkIkke": "We got no answer, so we don't know whether the money was refunded. Try again in a little while. The amount is locked, so it won't be refunded twice."
   },
   "konto": {
     "tittel": "Orders",

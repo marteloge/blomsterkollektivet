@@ -42,6 +42,7 @@ export const nb = {
   "epost.utbetaling.utbetalt": "Utbetalt",
   "epost.utbetaling.refusjonMerknad":
     "Ved refusjonen fikk du tilbake andelen vår for det som ble refundert. Stripe-gebyret kommer ikke tilbake.",
+  "epost.utbetaling.refusjonMerknadUtenAndel": "Stripe-gebyret for det som ble refundert, kommer ikke tilbake.",
   "epost.utbetaling.knapp": "Se utbetalingene",
   "epost.utbetaling.sjekk": "Er ikke pengene kommet tre virkedager etter datoen over, svar på denne e-posten.",
   "epost.utbetaling.sjekkUtenDato": "Er ikke pengene kommet innen en uke, svar på denne e-posten.",
@@ -123,6 +124,7 @@ export const nb = {
     "Du har betalt tilbake {belop} av bestilling nr. {nummer} til {navn}. Beløpet trekkes fra saldoen din hos Stripe.",
   "epost.refusjon.bonde.andel":
     "Andelen vår går tilbake til deg i samme forhold. Stripe-gebyret for betalingen kommer ikke tilbake.",
+  "epost.refusjon.bonde.gebyr": "Stripe-gebyret for betalingen kommer ikke tilbake.",
   "epost.ordre.bonde.emneNy": "Ny bestilling i {dropp}: nr. {nummer}, {plugger, plural, one {# plugg} other {# plugger}}",
   "epost.ordre.bonde.tittel": "Ny bestilling fra {navn}",
   "epost.ordre.bonde.kort":
@@ -731,6 +733,27 @@ export const nb = {
   "feil.ordre.kanIkkeSendes": "Bestilling nr. {nummer} er alt sendt eller refundert.",
   "feil.ordre.erTillegg": "Nr. {nummer} er et tillegg til bestilling nr. {bestilling}. Det pakkes og sendes sammen med den.",
   "skjema.ordre.sporingsnummer": "Sporingsnummeret kan ha opptil 60 tegn.",
+  // Bonden betaler tilbake en bestilling (src/workflows/ordre/refusjon.ts, src/lib/refusjon.ts)
+  "skjema.refusjon.belop": "Beløpet må være mer enn 0 kr, med høyst to desimaler.",
+  "skjema.refusjon.nokkel": "Skjemaet er for gammelt. Last siden på nytt og prøv igjen.",
+  "feil.refusjon.ikkeKort":
+    "Bestilling nr. {nummer} er ikke betalt med kort, eller betalingen er ikke trukket ennå. Den kan ikke betales tilbake her.",
+  "feil.refusjon.ingentingIgjen": "Bestilling nr. {nummer} er alt betalt tilbake i sin helhet.",
+  "feil.refusjon.overResten":
+    "Beløpet er mer enn det som er igjen å betale tilbake av bestilling nr. {nummer}. Last siden på nytt for å se hva som er igjen.",
+  "feil.refusjon.saldo":
+    "Det er ikke nok penger på saldoen din hos Stripe til å betale tilbake, så ingenting er betalt tilbake. Prøv igjen når nye betalinger er kommet inn, eller fyll på saldoen hos Stripe.",
+  "feil.refusjon.altRefundert": "Stripe sier at betalingen alt er betalt tilbake. Last siden på nytt.",
+  "feil.refusjon.tvist":
+    "Kunden har bestridt betalingen hos banken sin, så den kan ikke betales tilbake her. Svar på tvisten hos Stripe.",
+  "feil.refusjon.avvist": "Stripe avviste refusjonen, og ingenting er betalt tilbake. Prøv igjen senere, eller skriv til oss.",
+  "feil.refusjon.usikker":
+    "Vi vet ikke om pengene er betalt tilbake. Prøv igjen om litt. Beløpet står fast, så det blir ikke betalt tilbake to ganger.",
+  "feil.refusjon.pagar": "Refusjonen av bestillingen er alt i gang. Vent litt, og last siden på nytt.",
+  "feil.refusjon.gikkIkke": "Refusjonen gikk ikke, og ingenting er betalt tilbake. Last siden på nytt og prøv igjen.",
+  "feil.refusjon.stripeNede": "Vi fikk ikke kontakt med Stripe, så ingenting er betalt tilbake. Prøv igjen om litt.",
+  "feil.refusjon.ulikt":
+    "Stripe har betalt tilbake mer for bestilling nr. {nummer} enn det som står her. Ikke betal tilbake mer nå. Skriv til oss, så rydder vi opp.",
   "epost.ordre.sendt.emne": "Pakken fra {merke} er sendt",
   "epost.ordre.sendt.tekst": "{merke} har sendt pluggene du bestilte i droppet {dropp}.",
   "epost.ordre.sendt.pakkUt": "Pakk ut pluggene med en gang de kommer, og vann dem om jorda er tørr.",

@@ -138,7 +138,7 @@ const RUTER: Rute[] = [
     tilgang: "ordre:les",
     sammendrag: "List bestillingene i et dropp",
     beskrivelse:
-      "Bestillingene i droppet ({id} er adressen til droppet), nyeste først: nummer, dato, status (betalt, pakket, sendt, refundert), sortene og antallet, sum, navn, leveringsadresse, telefon, kundens melding og sporingsnummer. Kundens e-post er ikke med. ?format=csv gir hele listen som CSV med semikolon. Hver lesing logges.",
+      "Bestillingene i droppet ({id} er adressen til droppet), nyeste først: nummer, dato, status (betalt, pakket, sendt, refundert), sortene og antallet, sum, navn, leveringsadresse, telefon, kundens melding og sporingsnummer. betalinger har kortbetalingene i kroner: trukket, refundert og andelen til Blomsterkollektivet. En bestilling som er betalt helt tilbake, har status refundert. Kundens e-post er ikke med. ?format=csv gir hele listen som CSV med semikolon. Hver lesing logges.",
     liste: true,
     svar: "{ dropp, ordre, neste }",
   },

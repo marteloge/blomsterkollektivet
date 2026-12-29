@@ -2,6 +2,7 @@ import type { BigNumberInput, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MathBN, MedusaError } from "@medusajs/framework/utils"
 import { type Henting, hentestedIdForOrdre, lesHentestederMedId, tilHenting } from "./hentested"
 import { lesMedbondekart, medbonderI } from "./medbonde"
+import { kortbetaling, REFUSJONSFELT } from "./refusjon"
 import { feil } from "./tekster"
 
 // BESTILLINGENE I ET DROPP, slik bonden ser dem i Bakrommet og gjennom API-et (docs/api-og-mcp.md, «Ordre og
@@ -9,7 +10,8 @@ import { feil } from "./tekster"
 // aldri med et id fra den som spør. Kundens e-post er aldri med. Bare bestillinger fra de siste 13 månedene.
 //
 // Statusen er Medusas: «pakket» er en forsendelse (fulfillment) som er laget, «sendt» en forsendelse som er sendt
-// (shipment), «refundert» en betaling som er refundert eller en ordre som er avbestilt. Ellers «betalt».
+// (shipment), «refundert» en betaling som er betalt helt tilbake eller en ordre som er avbestilt. Ellers «betalt».
+// En bestilling som er delvis betalt tilbake, er fortsatt «betalt» og skal pakkes.
 //
 // En kunde har én bestilling per dropp. Legger hun til plugger senere, er tillegget en egen ordre i Medusa som peker
 // på bestillingen (metadata.tillegg_til, se src/lib/tillegg.ts). Her foldes tilleggene inn i bestillingen, så bonden
@@ -31,6 +33,12 @@ export const eldsteOrdre = (na = new Date()) => {
   return fra
 }
 
+// Det statusFor trenger om betalingen. Medusa lar betalingen stå som «completed» når alt er betalt tilbake («Refund» i
+// Medusa-admin og «Betal tilbake» i Bakrommet), så beløpene må med.
+export const BETALINGSSTATUSFELT = [
+  "payment_collections.status", "payment_collections.captured_amount", "payment_collections.refunded_amount",
+]
+
 const ORDREFELT = [
   "id", "display_id", "created_at", "status", "metadata", "total",
   "items.id", "items.product_id", "items.product_title", "items.title", "items.quantity",
@@ -38,7 +46,8 @@ const ORDREFELT = [
   "shipping_address.postal_code", "shipping_address.city", "shipping_address.phone",
   "fulfillments.id", "fulfillments.shipped_at", "fulfillments.canceled_at", "fulfillments.created_at",
   "fulfillments.delivered_at", "fulfillments.labels.tracking_number",
-  "payment_collections.status",
+  ...BETALINGSSTATUSFELT,
+  ...REFUSJONSFELT,
   "shipping_methods.data",
 ]
 
@@ -69,6 +78,10 @@ export type Bondeordre = {
   tillegg_til: string | null
   // Tilleggene som er foldet inn i bestillingen, eldste først. Linjene og summen over har dem med.
   tillegg: { id: string; nummer: number; dato: string; plugger: number; sum: number }[]
+  // Kortbetalingene som er trukket, én per ordre i bestillingen (bestillingen og tilleggene, også et tillegg som er
+  // betalt helt tilbake), i kroner. id er ordren, og den betales tilbake med POST /store/bonde/ordre/:id/refusjon.
+  // andel er andelen vår av betalingen (0 når bonden ikke betaler andel). Tom uten kortbetaling.
+  betalinger: { id: string; nummer: number; trukket: number; refundert: number; andel: number }[]
 }
 
 // Bestillingen en ordre er et tillegg til (metadata.tillegg_til), eller null.
@@ -92,9 +105,20 @@ export type Raordre = Record<string, unknown> & {
 
 const aktive = (o: Raordre) => (o.fulfillments ?? []).flatMap((f) => (f && !f.canceled_at ? [f] : []))
 
+type Betalingsstatus = { status?: string; captured_amount?: unknown; refunded_amount?: unknown } | null
+
+// Alt som er trukket, er betalt tilbake. Regnes i øre, så 529,35 og 529,35 er like.
+const heltTilbake = (b: Betalingsstatus) => {
+  const trukket = Math.round(tall(b?.captured_amount) * 100)
+  return trukket > 0 && Math.round(tall(b?.refunded_amount) * 100) >= trukket
+}
+
 export function statusFor(o: Raordre): Ordrestatus {
-  const betalinger = (o.payment_collections ?? []) as ({ status?: string } | null)[]
-  if (o.status === "canceled" || betalinger.some((b) => b?.status === "refunded" || b?.status === "canceled")) {
+  const betalinger = (o.payment_collections ?? []) as Betalingsstatus[]
+  if (
+    o.status === "canceled" ||
+    betalinger.some((b) => b?.status === "refunded" || b?.status === "canceled" || heltTilbake(b))
+  ) {
     return "refundert"
   }
   const forsendelser = aktive(o)
@@ -130,6 +154,7 @@ export function tilBondeordre(o: Raordre, varer: Vare[]): Bondeordre {
   const sporing = aktive(o)
     .flatMap((f) => f.labels ?? [])
     .find((l) => l?.tracking_number)?.tracking_number
+  const kort = kortbetaling(o)
   return {
     id: o.id,
     nummer: Number(o.display_id),
@@ -151,6 +176,9 @@ export function tilBondeordre(o: Raordre, varer: Vare[]): Bondeordre {
     hentet_at: hentet ? new Date(hentet.delivered_at as string).toISOString() : null,
     tillegg_til: tilleggTil(metadata),
     tillegg: [],
+    betalinger: kort
+      ? [{ id: o.id, nummer: Number(o.display_id), trukket: kort.trukket_ore / 100, refundert: kort.refundert_ore / 100, andel: kort.avgift_ore / 100 }]
+      : [],
   }
 }
 
@@ -173,6 +201,10 @@ export function foldTillegg(ordre: Bondeordre[]): Bondeordre[] {
   const tillegg = ordre.filter((o) => o.tillegg_til).sort((a, b) => a.dato.localeCompare(b.dato))
   for (const t of tillegg) {
     const h = hoved.get(t.tillegg_til!)
+    // Betalingen følger tillegget dit det står: inn i bestillingen, også når tillegget er betalt helt tilbake.
+    if (h && (t.status === "refundert" || h.status !== "refundert")) {
+      h.betalinger = [...h.betalinger, ...t.betalinger]
+    }
     if (t.status === "refundert" && h) {
       continue
     }

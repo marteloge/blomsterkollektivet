@@ -16,10 +16,12 @@ type Endring = {
   provetid_til: Date | null
   gyldig_til: Date | null
   prove_startet?: Date | null
+  uten_andel?: boolean
 }
 type Forrige = { id: string; ny: boolean; felter: Record<string, unknown> }
 
-// Raden lages første gang nivået endres. Andelene følger nivået.
+// Raden lages første gang nivået endres. Andelene følger nivået. Fritaket (uten_andel) står som det sto når det ikke
+// er med i endringen, så prøven og et nytt nivå tar det ikke bort.
 async function lagre(container: MedusaContainer, bonde_id: string, endring: Endring) {
   const bonder: BondeService = container.resolve(BONDE_MODULE)
   const rad = await lesAbonnement(container, bonde_id)
@@ -83,13 +85,15 @@ export const settAbonnementSkjema = z.object({
   gyldig_til: dag.default(null),
   // Gir bonden prøven tilbake, så hun kan prøve Pro én gang til.
   ny_prove: z.boolean().default(false),
+  // «Ingen andel»: vi tar 0 % og 0 kr av denne bonden til krysset tas bort. Uten feltet står det som det sto.
+  uten_andel: z.boolean().optional(),
 })
 
 type SettInn = { bonde_id: string } & z.output<typeof settAbonnementSkjema>
 
 const settAbonnementStep = createStep(
   "sett-abonnement",
-  async ({ bonde_id, niva, provetid_til, gyldig_til, ny_prove }: SettInn, { container }) => {
+  async ({ bonde_id, niva, provetid_til, gyldig_til, ny_prove, uten_andel }: SettInn, { container }) => {
     const bonder: BondeService = container.resolve(BONDE_MODULE)
     // Kaster «ikke funnet» når bonden ikke finnes.
     await bonder.retrieveBonde(bonde_id, { select: ["id"] })
@@ -98,6 +102,7 @@ const settAbonnementStep = createStep(
       provetid_til: provetid_til ? sluttenPaDag(provetid_til) : null,
       gyldig_til: gyldig_til ? sluttenPaDag(gyldig_til) : null,
       ...(ny_prove ? { prove_startet: null } : {}),
+      ...(uten_andel === undefined ? {} : { uten_andel }),
     })
     return new StepResponse(id, forrige)
   },

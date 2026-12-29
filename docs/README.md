@@ -1334,6 +1334,31 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
   - **Svar:** det er bygget i Medusa. «Refund» på ordren i Medusa-admin, hel eller delvis, betaler tilbake fra bondens konto hos Stripe, gir andelen vår tilbake i samme forhold, og sender e-post til kunden og bonden (`modules/stripe-betaling/service.ts`, `subscribers/refusjon.ts`). Feiler refusjonen hos Stripe, får vi beskjed.
   - **Express kan også**, hvis vi slår på «View payments» og «Issue refunds» i Connect-innstillingene. **Anbefalt av:** butikken lytter ikke på refusjoner gjort hos Stripe, så ordren ville stått som betalt, kunden ville ikke fått e-posten vår, og fordelingen ville vist feil andel.
   - **Ikke bygget:** at bonden selv kan betale tilbake fra sin side i butikken. I dag gjør administrator det.
+- Fra Marte: «Ja, bygg 🙂» til begge: krysset «Ingen andel» og at bonden kan betale tilbake selv.
+  - **«Ingen andel» er bygget.** Nytt felt `abonnement.uten_andel` med migrering. Marte krysser av på bondens kort under Bønder i Medusa-admin og lagrer med «Lagre nivået». Da er andelen 0 % og 0 kr uansett nivå, til krysset tas bort. Bondens sider for utbetaling og abonnement sier «Vi tar ingen andel av salget ditt», på fire språk. E-postene til bonden lover ikke lenger andelen tilbake når det ikke var noen.
+  - **«Betal tilbake» er bygget** på bondens side for bestillingene i et dropp: beløp (ferdig utfylt med det som er igjen), så en bekreftelse. Det går samme vei som «Refund» i Medusa-admin, så kunden og bonden får e-postene som før. Bygget av en agent etter en kontrakt, lest og prøvd av meg.
+  - **Funnet underveis og rettet:**
+    - Stripe avviser en refusjon med `refund_application_fee` når betalingen ikke har noen andel. Leverandøren utelater feltet da. Uten dette ville ingen bestilling hos en fritatt bonde kunne betales tilbake, heller ikke fra Medusa-admin.
+    - En bestilling som var betalt helt tilbake, sto fortsatt som «Betalt» og i pakkelisten (også etter «Refund» i Medusa-admin, fra før). Medusa lar betalingen stå som `completed`. Nå regnes statusen av beløpene, alle steder som viser den.
+  - **Valg:** hel refusjon legger ikke pluggene ut for salg igjen (det gjør bare en avbestilling). Refusjon kan ikke gjøres gjennom API-et eller MCP. Bare bonden som eier droppet, kan betale tilbake: en medbonde kan ikke.
+  - **Gjennomgang** av kode og sikkerhet av to uavhengige agenter: ingen feil i tilgangen. Fire funn om doble refusjoner og feilmeldinger, alle rettet:
+    - Beløpet var en del av nøkkelen, så et endret beløp etter et svar som ikke kom, kunne blitt en refusjon til. Nå er nøkkelen bare trykket, og beløpet låses i skjemaet til vi har et svar.
+    - Et forsøk som alt fantes med samme nøkkel, ble svart «gjort» uten å spørre Medusa. Nå kjøres Medusas flyt på nytt med beløpet fra forsøket.
+    - Meldingen «vi vet ikke om pengene gikk» ble byttet ut med en engelsk tekst av Medusa (409). Den går nå som 400 med en egen kode.
+    - Ny sperre: har Stripe betalt tilbake mer enn Medusa har ført, stoppes nye refusjoner på bestillingen, og det står i loggen.
+  - **Sett selv, lokalt mot Stripes sandkasse:**
+    - Krysset i Medusa-admin lagret (200, `uten_andel` sant, andeler 0), og bondens sider viste «ingen andel» på norsk og svensk.
+    - Kjøp med testkort hos den fritatte testbonden: 529,35 kr trukket, andel 0 hos Stripe, bare Stripes eget gebyr (24 kr).
+    - 100 kr og så resten betalt tilbake fra bondens side: Medusa, Stripe og e-postene stemte, og bestillingen ble «Refundert» hos bonden og kunden og gikk ut av plukklisten.
+    - En betaling med andel (nr. 11): andelen gikk tilbake i samme forhold (89 av 444 øre for 42 av 210 kr).
+    - Fire like kall ga én refusjon og én e-post. Samme nøkkel med annet beløp ble avvist. En annen godkjent bonde fikk «fant ikke», uten innlogging 401.
+    - Medusa stoppet midt i trykket: skjemaet låste beløpet, også etter lukk og åpne, og trykket etterpå ga én refusjon.
+    - 1 kr refundert rett hos Stripe: neste refusjon ble stoppet med beskjed, på norsk og svensk.
+    - Skjemaet på 390 px: ingen vannrett rulling, knappene 48 px høye.
+  - **Ikke sett:** et ekte svar som uteblir fra Stripe (bare Medusa nede), for lav saldo hos Stripe, skjermleser, og ekte telefon.
+  - **Sjekker:** tsc 0 i Medusa, butikken og MCP, eslint 0 på endrede filer, enhetstester 24 filer og 296 tester, `next build` exit 0.
+  - **Lokalt står testdata igjen:** Testgården er fritatt, nr. 36 er betalt helt tilbake, og nr. 11 har 1 kr refundert hos Stripe som Medusa ikke kjenner (sperren slår derfor til på den).
+  - **Ikke lagt ut.** Venter på Martes ja.
 
 ### 2026-12-29: frøsortene til 2027 i plantebiblioteket
 

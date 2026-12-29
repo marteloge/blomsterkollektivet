@@ -4,7 +4,7 @@ import { z } from "@medusajs/framework/zod"
 import { createStep, createWorkflow, StepResponse, transform, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
 import { acquireLockStep, releaseLockStep } from "@medusajs/medusa/core-flows"
 import { HENTESTEDFELT, type Hentested, hentestedIdForOrdre } from "../../lib/hentested"
-import { type Raordre, statusFor } from "../../lib/ordre"
+import { BETALINGSSTATUSFELT, type Raordre, statusFor } from "../../lib/ordre"
 import { feil, type Nokkel, norsk } from "../../lib/tekster"
 import type { Kilde } from "../../modules/bondeapi/models/felles"
 import { DROPP_MODULE } from "../../modules/dropp"
@@ -129,7 +129,7 @@ export async function lesHentestedForBonde(container: MedusaContainer, handle: s
     hentested && ider.length
       ? await query.graph({
           entity: "order",
-          fields: ["id", "status", "shipping_methods.data", "payment_collections.status", "fulfillments.id", "fulfillments.shipped_at", "fulfillments.canceled_at"],
+          fields: ["id", "status", "shipping_methods.data", ...BETALINGSSTATUSFELT, "fulfillments.id", "fulfillments.shipped_at", "fulfillments.canceled_at"],
           filters: { id: ider },
         })
       : { data: [] }

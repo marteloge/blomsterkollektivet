@@ -30,7 +30,8 @@ const droppene = (sprak: string, navn: string[]) =>
 
 export type Utbetalingsordre = { nummer: number; navn: string | null; dropp: string; belop: number; refundert: number }
 // Summene for alle ordrene, i kroner. Null når Stripe ikke ga alle tallene, eller de ikke går opp i beløpet.
-export type Utbetalingssummer = { betalt: number; refundert: number; andel: number; gebyr: number }
+// andel er det vi beholdt, og andel_tilbake det som gikk tilbake til bonden ved refusjon.
+export type Utbetalingssummer = { betalt: number; refundert: number; andel: number; andel_tilbake: number; gebyr: number }
 
 export type Utbetalingsepost = {
   sprak: string
@@ -58,7 +59,7 @@ export function utbetalingPaVei(e: Utbetalingsepost) {
         ...(e.summer.refundert
           ? [{ navn: tekst(sprak, "epost.utbetaling.refusjoner"), belop: kroner(sprak, -e.summer.refundert) }]
           : []),
-        { navn: tekst(sprak, "epost.utbetaling.andelen"), belop: kroner(sprak, -e.summer.andel) },
+        { navn: tekst(sprak, "epost.utbetaling.andelen"), belop: kroner(sprak, e.summer.andel ? -e.summer.andel : 0) },
         { navn: tekst(sprak, "epost.utbetaling.gebyr"), belop: kroner(sprak, -e.summer.gebyr) },
       ]
     : []
@@ -95,7 +96,9 @@ export function utbetalingPaVei(e: Utbetalingsepost) {
         })),
         summer,
         total: { navn: tekst(sprak, "epost.utbetaling.utbetalt"), belop },
-        merknad: e.summer?.refundert ? tekst(sprak, "epost.utbetaling.refusjonMerknad") : null,
+        merknad: e.summer?.refundert
+          ? tekst(sprak, e.summer.andel_tilbake > 0 ? "epost.utbetaling.refusjonMerknad" : "epost.utbetaling.refusjonMerknadUtenAndel")
+          : null,
       }),
       knapp({ href: e.lenke, tekst: tekst(sprak, "epost.utbetaling.knapp") }),
       avsnitt([tekst(sprak, dato ? "epost.utbetaling.sjekk" : "epost.utbetaling.sjekkUtenDato")], { liten: true }),
@@ -211,6 +214,7 @@ async function lesFordeling(konto: string, betaling: string) {
       betalt: charge.amount,
       refundert: charge.amount_refunded,
       andel: sum(["application_fee"]) - tilbake,
+      andel_tilbake: tilbake,
       gebyr: sum(["stripe_fee", "tax"]),
     }
   } catch {
@@ -262,7 +266,13 @@ export async function sendUtbetalingPaVei(
     ankommer: payout?.ankommer ?? null,
     ordre,
     summer: gaarOpp
-      ? { betalt: fraOre(ore("betalt")), refundert: fraOre(ore("refundert")), andel: fraOre(ore("andel")), gebyr: fraOre(ore("gebyr")) }
+      ? {
+          betalt: fraOre(ore("betalt")),
+          refundert: fraOre(ore("refundert")),
+          andel: fraOre(ore("andel")),
+          andel_tilbake: fraOre(ore("andel_tilbake")),
+          gebyr: fraOre(ore("gebyr")),
+        }
       : null,
     lenke: butikkLenke(container, sti),
   })

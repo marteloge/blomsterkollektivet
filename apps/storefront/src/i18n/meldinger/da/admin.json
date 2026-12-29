@@ -1347,6 +1347,7 @@
       "dropp": "Drop",
       "droppAvgift": "{avgift} kr når droppet godkendes, og {andel} % af plantesalget",
       "droppAndel": "{andel} % af plantesalget",
+      "ingenAndel": "Vi tager ingen andel af dit salg",
       "pamelding": "Kurser og arrangementer med tilmelding",
       "betaling": "Kurser og arrangementer med betaling",
       "plass": "{andel} % per plads",
@@ -1840,11 +1841,13 @@
     "kundenBetaler": "Kunden betaler",
     "stripeTar": "Stripe tager 2,4 % og 2 kr. for et norsk kort, og 25 % moms af det",
     "viTar": "Vi tager {prosent} % af plugsene efter rabat ({belop})",
+    "viTarIngen": "Vi tager ingen andel af dit salg",
     "duFar": "Du får",
     "frakten": "Fragten er din. Vi tager ingen andel af den.",
     "nivaer": "Vores andel er 4 % med Gratis, 3 % med Pro og 2 % med Premium.",
     "utenforEos": "Kort fra lande uden for EØS koster mere hos Stripe, 3,25 % og 2 kr.",
     "refusjon": "Refunderer du en bestilling, får du vores andel tilbage i samme forhold. Stripe giver ikke det tilbage, de tog.",
+    "refusjonUtenAndel": "Refunderer du en bestilling, giver Stripe ikke det tilbage, de tog.",
     "utbetales": "Pengene udbetales, når du har markeret pakken som sendt, og senest efter 85 dage.",
     "gratis": "Det koster intet at forbinde til Stripe, og intet om måneden."
   }

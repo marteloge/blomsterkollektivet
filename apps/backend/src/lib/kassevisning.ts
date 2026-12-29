@@ -7,7 +7,7 @@ import { lesMedbonderI } from "./medbonde"
 import { MANUELL_BETALING, type Selger } from "./kasse"
 import { rabatterIOrdre } from "./rabattkode"
 import { lommeboknavn, STRIPE_BETALING, stripeErPa, stripeErTest, tilOre } from "./stripe"
-import { type Raordre, statusFor, tilBondeordre, tilleggTil } from "./ordre"
+import { BETALINGSSTATUSFELT, type Raordre, statusFor, tilBondeordre, tilleggTil } from "./ordre"
 import { feil } from "./tekster"
 import { finnApenBestilling, lesKundeordreMedId, lesPakke } from "./tillegg"
 
@@ -229,7 +229,7 @@ export async function lesOrdre(container: MedusaContainer, order_id: string) {
       "id", "display_id", "email", "created_at", "customer_id", "metadata", "status",
       "fulfillments.id", "fulfillments.shipped_at", "fulfillments.canceled_at", "fulfillments.labels.tracking_number",
       "fulfillments.delivered_at", "shipping_methods.data",
-      "payment_collections.status",
+      ...BETALINGSSTATUSFELT,
       "original_item_total", "item_total", "shipping_total", "tax_total", "total",
       "items.id", "items.product_id", "items.product_title", "items.title", "items.quantity", "items.original_total",
       "shipping_address.*",

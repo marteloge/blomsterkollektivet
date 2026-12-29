@@ -84,6 +84,14 @@ export function tilKortdata(pi: Stripe.PaymentIntent, konto: string): Kortdata {
   }
 }
 
+// Det Stripe får når en betaling refunderes. Andelen vår går tilbake i samme forhold som beløpet
+// (refund_application_fee), men bare når betalingen har en andel: for en betaling uten andel (bonden er fritatt,
+// uten_andel på abonnementet) avviser Stripe hele refusjonen når feltet er med. Målt i sandkassen 2026-12-29.
+export function refusjonsvalg(data: unknown, belop_ore: number): Stripe.RefundCreateParams {
+  const { id, avgift_ore } = (data ?? {}) as Partial<Kortdata>
+  return { payment_intent: id, amount: belop_ore, ...(avgift_ore === 0 ? {} : { refund_application_fee: true }) }
+}
+
 export function oktstatus(status: Stripe.PaymentIntent.Status): Oktstatus {
   switch (status) {
     case "requires_capture":
@@ -208,16 +216,22 @@ class StripeBetaling extends AbstractPaymentProvider {
     return this.cancelPayment({ data })
   }
 
-  // Refusjon fra Medusa-admin, hel eller delvis. Pengene trekkes fra bondens saldo, og andelen vår går tilbake i
-  // samme forhold (refund_application_fee). Stripes gebyr kommer ikke tilbake.
+  // Refusjon, hel eller delvis. Pengene trekkes fra bondens saldo, og andelen vår går tilbake i samme forhold
+  // (refusjonsvalg). Stripes gebyr kommer ikke tilbake.
   async refundPayment({ data, amount, context }: RefundPaymentInput): Promise<RefundPaymentOutput> {
-    const { id, konto } = referanse(data)
-    await stripe().refunds.create(
-      { payment_intent: id, amount: tilOre(new BigNumber(amount).numeric), refund_application_fee: true },
-      { stripeAccount: konto, idempotencyKey: context?.idempotency_key ? `refusjon-${context.idempotency_key}` : undefined }
-    )
-    const { pi } = await this.hent(data)
-    return { data: tilKortdata(pi, konto) }
+    const { konto } = referanse(data)
+    await stripe().refunds.create(refusjonsvalg(data, tilOre(new BigNumber(amount).numeric)), {
+      stripeAccount: konto,
+      idempotencyKey: context?.idempotency_key ? `refusjon-${context.idempotency_key}` : undefined,
+    })
+    // Pengene er betalt tilbake. Får vi ikke lest betalingen etterpå, står dataene som de var: en feil her ville fått
+    // Medusa til å føre refusjonen som mislykket, og bonden kunne betalt tilbake en gang til.
+    try {
+      const { pi } = await this.hent(data)
+      return { data: tilKortdata(pi, konto) }
+    } catch {
+      return { data: data ?? {} }
+    }
   }
 
   async retrievePayment({ data }: RetrievePaymentInput): Promise<RetrievePaymentOutput> {
