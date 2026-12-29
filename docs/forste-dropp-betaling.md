@@ -243,7 +243,7 @@ Fra Marte: «dette må bygges». Scoop selges tre og tre, og en annen bondes sor
 - **Som hovedbonden:** hennes egne sorter har feltet, medbondens står med tallet til å lese, og «Vanlig salgsenhet: 3 plugger» står under «Det som står fast».
 - **Sjekker:** `pnpm run test:unit` 302 av 302, med tre nye for kontrollen før kjøp. `tsc` 0 i backend og butikk, eslint 0 på filene som er endret.
 - **Ikke sett:** planleggeren før droppet åpner (droppet lokalt er åpent), og sidene på svensk, dansk og engelsk.
-- **Ikke lagt ut.** Migreringen sletter tabellen `droppandel`. På `bk-1` var den tom 2026-12-29 (0 rader, og 0 medbønder). Tell på nytt før utlegg.
+- **Lagt ut 2026-12-29 kl. 13.02,** sammen med salgsenhet per sort. `droppandel` hadde 0 rader og det var 0 medbønder rett før, og en kopi av databasen ligger i `backup/db-2026-12-29-for-flere-bonder.dump` på `bk-1`. På domenet er droppsiden og brettet sett. Sidene for en innlogget bonde og et dropp med medbonde er ikke sett der, bare lokalt.
 
 ## Status 2026-12-23: her stoppet arbeidet
 
