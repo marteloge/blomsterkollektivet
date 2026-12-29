@@ -18,8 +18,8 @@ export const vurderingService = (container: MedusaContainer) => container.resolv
 // pluggene i noen dager når e-posten kommer. Skissen sier tre dager etter at pakken kom: det er det samme, regnet
 // fra sendingen. Når sporingen finnes, kan dagen regnes fra leveringen i stedet.
 export const PAKKE_DAGER = 5
-// En bestilling som hentes, er «sendt» når den er klar til henting, og kunden har mandag til fredag på seg. Spørsmålet
-// om pakken går da en uke senere.
+// En bestilling som hentes, er «sendt» når den er klar til henting, og kunden har fem dager på seg til å hente.
+// Spørsmålet om pakken går da en uke senere: tolv dager etter «Klar til henting», sju dager etter at vinduet er ute.
 export const HENTING_EKSTRA_DAGER = 7
 // Klokka e-postene går, norsk tid.
 export const SENDES_KLOKKA = 10

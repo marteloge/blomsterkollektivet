@@ -671,7 +671,7 @@ export const en: Tekster = {
   "epost.ordre.hentes.adresse": "Address",
   "epost.ordre.hentes.nar": "When you can pick up",
   "epost.ordre.hentes.regel":
-    "Pick up the plugs Monday to Friday after you are told they are ready. The plugs can't be watered once they are packed. If you pick up later, it is at your own risk. Neither the grower nor Blomsterkollektivet is responsible for plants that aren't picked up in time.",
+    "Pick up the plugs at the pickup point as soon as you can, and no later than five days after the e-mail saying they are ready. The plugs can't be watered once they are packed, so every day they wait is a risk. If you pick up later, it is at your own risk. Neither the grower nor Blomsterkollektivet is responsible for plants that aren't picked up in time.",
   "epost.ordre.hentes.ta": "Unpack the plugs as soon as you are home, and water them if the soil is dry.",
   "skjema.kasse.epost": "Enter a valid e-mail address, like name@example.com.",
   "skjema.kasse.fornavn": "Enter your first name.",

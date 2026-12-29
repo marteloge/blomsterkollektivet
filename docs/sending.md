@@ -178,7 +178,7 @@ Marte 2026-12-28: kunden skal kunne velge «hent selv» hvis droppet har det. Ha
 
 **Bestemt av Marte 2026-12-28:**
 
-- **Hentes mandag til fredag etter hentemeldingen.** Kunden får varsel om det. Det er ikke faste klokkeslett per sted.
+- **Hentes så fort som mulig, og senest fem dager etter hentemeldingen.** Hver dag pluggene står pakket, er en risiko. Henter kunden senere, er det på egen risiko. Kunden får varsel om det. Det er ikke faste klokkeslett per sted.
 - **Den som venter for lenge, bærer risikoen selv.** Vi og bonden tar ikke ansvar for planter som ikke hentes i tide, for de kan ikke vannes etter at de er pakket. Det må stå i kjøpsvilkårene og i kassen før valget tas i bruk. En jurist bør lese den setningen, for forbrukerkjøpsloven setter grenser for hva som kan avtales bort.
 - **Alt pakkes sammen hos Fjola,** og Marte tar med seg det som skal hentes hos henne.
 
@@ -257,7 +257,7 @@ Til den første sendingen i april finnes en vei uten bygging: egne sorter legges
 2. Besvart 2026-12-28: frakten går alltid til hovedbonden.
 3. Besvart 2026-12-28: ja, Apple Pay og Google Pay er bygget.
 4. Hvordan vil du prøve Apple Pay på telefonen: et testdropp på blomsterkollektivet.no, eller venter vi til Fjolas dropp er satt opp der?
-5. Besvart 2026-12-28: henting mandag til fredag etter hentemeldingen.
+5. Besvart 2026-12-28: henting mandag til fredag etter hentemeldingen. Endret av Marte: så fort som mulig, og senest fem dager etter hentemeldingen.
 6. Besvart 2026-12-28: Marte tar med seg det som skal hentes hos henne.
 7. Besvart 2026-12-28: kundens risiko, og det må stå i vilkårene.
 8. Besvart 2026-12-28: ja, «Hent selv» er bygget etter alternativ B i [frakt-i-medusa.md](frakt-i-medusa.md).

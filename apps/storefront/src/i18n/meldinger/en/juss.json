@@ -82,7 +82,7 @@
         "tittel": "Pick up yourself",
         "innhold": [
           "If the drop has pickup points, you can choose to pick up yourself instead of having the parcel shipped. You then pay no shipping. The pickup point is at the grower you buy from or at another grower in the drop, and is shown at checkout and on the receipt.",
-          "You get an e-mail when the plugs are ready for pickup. Pick them up Monday to Friday after you have received that e-mail.",
+          "You get an e-mail when the plugs are ready for pickup. Pick them up as soon as you can, and no later than five days after you have received that e-mail.",
           "The plugs can't be watered once they are packed. If you pick up later, it is at your own risk. Neither the grower nor Blomsterkollektivet is responsible for plants that aren't picked up in time."
         ]
       },
@@ -534,7 +534,7 @@
           {
             "punkter": [
               "the goods, packing and delivery, on the date stated in the drop;",
-              "when you have turned on «Customers can pick up at my place»: receiving what is to be picked up at your place, letting customers pick it up Monday to Friday after you have marked it ready, and using their name and phone number only for the pickup;",
+              "when you have turned on «Customers can pick up at my place»: receiving what is to be picked up at your place, letting customers pick it up for five days after you have marked it ready, and using their name and phone number only for the pickup;",
               "complaints, refunds and the customer’s rights under the Consumer Purchases Act;",
               "the prices and shipping you set, receipts and VAT for your sales;",
               "that you have the rights to the photos and texts you post;",

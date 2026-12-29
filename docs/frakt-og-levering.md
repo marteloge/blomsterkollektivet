@@ -129,7 +129,7 @@ Marte 2026-12-28: Posten og PostNord lar kunden velge sted. Må vi ha tilgang ti
 - **Uten egen avtale:** Shipmondo har en gratis plan der avsenderen kjøper frakt på Shipmondos avtaler, og betalte planer til 129 og 309 kr i måneden ([shipmondo.com/no/priser](https://shipmondo.com/no/priser/), lest 2026-12-28). Hvilke fraktselskap og priser det gir i Norge, og om vi kan styre mange avsendere, er ikke undersøkt.
 - **Mer frakt etterpå går ikke uten en ny betaling.** Kortet er trukket for det kunden så. Veier pakken mer enn bonden regnet med, tar bonden forskjellen. Tre måter å leve med det: en fast pris med litt å gå på, som i dag. Pris etter vekt, regnet i kassen før kunden betaler. Eller at et tillegg til en bestilling betaler mellomlegget når pakken går opp en vektklasse. I dag er tillegg uten ny frakt.
 
-**Forslag til rekkefølge:** fast frakt og «Hent selv» nå. Bring med hentested i kassen og etikett som eget arbeid etterpå, slik [frakt-i-medusa.md](frakt-i-medusa.md) beskriver. Det første vi trenger svar på, er om Fjola og Marte har kundenummer hos Bring.
+**Forslag til rekkefølge:** fast frakt og «Hent selv» nå. Bring med hentested i kassen og etikett som eget arbeid etterpå, slik [frakt-i-medusa.md](frakt-i-medusa.md) beskriver. Besvart av Marte 2026-12-29: verken hun eller Fjola har kundenummer hos Bring. Før noe kan bygges mot Bring, må hver av dem lage en bedriftskonto i Mybring og få et kundenummer. Kontoen er gratis ifølge vei A over. Hva en avtale koster per pakke, er ikke undersøkt.
 
 ### Sverige, Danmark og Finland
 

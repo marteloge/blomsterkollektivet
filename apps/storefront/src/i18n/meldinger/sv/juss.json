@@ -82,7 +82,7 @@
         "tittel": "Hämta själv",
         "innhold": [
           "Har dropen upphämtningsställen kan du välja att hämta själv i stället för att få paketet skickat. Då betalar du ingen frakt. Upphämtningsstället finns hos odlaren du köper av eller hos en annan odlare i dropen, och står i kassan och på kvittot.",
-          "Du får e-post när pluggarna kan hämtas. Hämta dem måndag till fredag efter att du har fått det e-postmeddelandet.",
+          "Du får e-post när pluggarna kan hämtas. Hämta dem så fort du kan, och senast fem dagar efter att du har fått det e-postmeddelandet.",
           "Pluggarna kan inte vattnas efter att de har packats. Hämtar du senare sker det på egen risk. Varken odlaren eller Blomsterkollektivet tar ansvar för växter som inte hämtas i tid."
         ]
       },
@@ -534,7 +534,7 @@
           {
             "punkter": [
               "varan, packningen och leveransen, vid den tid som står i dropen;",
-              "när du har slagit på «Kunder kan hämta hos mig»: att ta emot det som ska hämtas hos dig, låta kunderna hämta det måndag till fredag efter att du har markerat det som redo, och använda deras namn och telefonnummer bara till upphämtningen;",
+              "när du har slagit på «Kunder kan hämta hos mig»: att ta emot det som ska hämtas hos dig, låta kunderna hämta det i fem dagar efter att du har markerat det som redo, och använda deras namn och telefonnummer bara till upphämtningen;",
               "reklamationer, återbetalningar och kundens rättigheter enligt konsumentköplagen;",
               "priserna och frakten du sätter, kvitton och moms för din försäljning;",
               "att du har rätt till bilderna och texterna du lägger ut;",

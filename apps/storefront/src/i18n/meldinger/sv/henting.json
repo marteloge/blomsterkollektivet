@@ -19,7 +19,7 @@
     "poststed": "Ort",
     "merknad": "Anteckning",
     "merknadHjelp": "Valfritt och kort, som «Ring på i det gula huset». Kunden får den i kassan och när det kan hämtas.",
-    "forplikter": "När stället är på tar du emot det som ska hämtas hos dig, och kunderna kan hämta det måndag till fredag efter att du har markerat det som redo. Du får namn och telefon till dem som hämtar hos dig, och använder dem bara till upphämtningen.",
+    "forplikter": "När stället är på tar du emot det som ska hämtas hos dig, och kunderna kan hämta det i fem dagar efter att du har markerat det som redo. Du får namn och telefon till dem som hämtar hos dig, och använder dem bara till upphämtningen.",
     "lagre": "Spara"
   },
   "liste": {
@@ -30,7 +30,7 @@
     "tillegg": "{antall, plural, one {med tillägg nr {numre}} other {med tilläggen nr {numre}}}",
     "plugger": "{antall, plural, one {# plugg} other {# pluggar}}",
     "klar": "Redo att hämtas",
-    "klarHjelp": "Kunden får e-post om att pluggarna kan hämtas måndag till fredag.",
+    "klarHjelp": "Kunden får e-post om att pluggarna kan hämtas, och kan hämta dem i fem dagar efter att du har markerat det som redo.",
     "klarDato": "Redo att hämtas {dato}",
     "hentet": "Markera som hämtad (kan inte ångras)",
     "hentetDato": "Hämtad {dato}"

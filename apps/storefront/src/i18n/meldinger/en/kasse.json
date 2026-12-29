@@ -7,7 +7,7 @@
     "selvUnderEtt": "At {navn} in {poststed}.",
     "selvUnder": "Choose between {antall} pickup points.",
     "hvor": "Where do you want to pick up?",
-    "regel": "You get an e-mail when the plugs are ready for pickup. Pick them up Monday to Friday after that. The plugs can't be watered once they are packed, so if you pick up later, it is at your own risk. Neither the grower nor Blomsterkollektivet is responsible for plants that aren't picked up in time.",
+    "regel": "You get an e-mail when the plugs are ready for pickup. Pick them up as soon as you can, and no later than five days after the e-mail. The plugs can't be watered once they are packed, so every day they wait is a risk. If you pick up later, it is at your own risk. Neither the grower nor Blomsterkollektivet is responsible for plants that aren't picked up in time.",
     "telefonHjelp": "Optional. The grower at the pickup point can use it about the pickup.",
     "under": "The grower uses your name and phone number when you pick up. The receipt and the pickup notice go to your e-mail.",
     "ferdigTittel": "Pick up at",
@@ -92,7 +92,7 @@
   },
   "betaling": {
     "tittel": "Payment",
-    "forst": "You'll see the total and the payment once your address is in.",
+    "forst": "You'll see the total and the payment once you have filled in step 1.",
     "ingen": "Payment isn't connected yet. You can't order until it is. Your tray will be kept.",
     "ingenTittel": "Payment isn't connected yet.",
     "ingenTekst": "You can't order until it is. Your tray will be kept.",
@@ -152,7 +152,7 @@
     "sluttsalg": "This is the final sale after the order deadline. The order is final and can't be cancelled. There is no right of withdrawal for live plants.",
     "lenker": "Read the <vilkar>terms of purchase</vilkar> and the <personvern>privacy notice</personvern>.",
     "henting": "You pick up yourself at {navn}. Ready for pickup: {sendes}. You get an e-mail when the plugs are ready.",
-    "hentingRisiko": "Pick up the plugs Monday to Friday after the e-mail. They can't be watered once they are packed. If you pick up later, it is at your own risk, and neither the grower nor Blomsterkollektivet is responsible for plants that aren't picked up in time.",
+    "hentingRisiko": "Pick up the plugs at the pickup point as soon as you can, and no later than five days after the e-mail saying they are ready. They can't be watered once they are packed. If you pick up later, it is at your own risk, and neither the grower nor Blomsterkollektivet is responsible for plants that aren't picked up in time.",
     "prisHenting": "Prices include VAT. There is no shipping when you pick up yourself.",
     "prisHentingUtenMva": "There is no shipping when you pick up yourself."
   },

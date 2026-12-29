@@ -585,7 +585,8 @@ export async function sendPakkenErSendt(container: MedusaContainer, o: Ordre, sp
 }
 
 // Til kunden: bestillingen er klar til henting (src/workflows/ordre/ordre.ts). Stedet, adressen, merknaden,
-// nummeret og regelen: hentes mandag til fredag etter denne e-posten, og den som venter lenger, bærer risikoen selv.
+// nummeret og regelen: hentes så fort som mulig og senest fem dager etter denne e-posten, og den som venter lenger,
+// bærer risikoen selv.
 export async function sendKanHentes(container: MedusaContainer, o: Ordre) {
   const h = o.henting
   if (!o.epost || !h) {

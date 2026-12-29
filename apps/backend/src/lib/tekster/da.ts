@@ -670,7 +670,7 @@ export const da: Tekster = {
   "epost.ordre.hentes.adresse": "Adresse",
   "epost.ordre.hentes.nar": "Hvornår du kan hente",
   "epost.ordre.hentes.regel":
-    "Hent pluggerne mandag til fredag, efter at du har fået besked om, at de kan hentes. Pluggerne kan ikke vandes, efter at de er pakket. Henter du senere, er det på egen risiko. Hverken avleren eller Blomsterkollektivet tager ansvar for planter, der ikke hentes i tide.",
+    "Hent pluggerne på afhentningsstedet, så snart du kan, og senest fem dage efter e-mailen om, at de kan hentes. Pluggerne kan ikke vandes, efter at de er pakket, så hver dag de venter, er en risiko. Henter du senere, er det på egen risiko. Hverken avleren eller Blomsterkollektivet tager ansvar for planter, der ikke hentes i tide.",
   "epost.ordre.hentes.ta": "Pak pluggerne ud, så snart du er hjemme, og vand dem, hvis jorden er tør.",
   "skjema.kasse.epost": "Skriv en gyldig e-mailadresse, som navn@eksempel.dk.",
   "skjema.kasse.fornavn": "Skriv fornavnet.",

@@ -7,7 +7,7 @@
     "selvUnderEtt": "Hos {navn} i {poststed}.",
     "selvUnder": "Velg mellom {antall} hentesteder.",
     "hvor": "Hvor vil du hente?",
-    "regel": "Du får e-post når pluggene kan hentes. Hent dem mandag til fredag etter det. Pluggene kan ikke vannes etter at de er pakket, så henter du senere, er det på egen risiko. Verken bonden eller Blomsterkollektivet tar ansvar for planter som ikke hentes i tide.",
+    "regel": "Du får e-post når pluggene kan hentes. Hent dem så fort du kan, og senest fem dager etter e-posten. Pluggene kan ikke vannes etter at de er pakket, så hver dag de venter, er en risiko. Henter du senere, er det på egen risiko. Verken bonden eller Blomsterkollektivet tar ansvar for planter som ikke hentes i tide.",
     "telefonHjelp": "Valgfritt. Bonden på hentestedet kan bruke det om hentingen.",
     "under": "Bonden bruker navnet og telefonen når du henter. E-posten får kvitteringen og beskjeden om at det kan hentes.",
     "ferdigTittel": "Hentes hos",
@@ -92,7 +92,7 @@
   },
   "betaling": {
     "tittel": "Betaling",
-    "forst": "Du ser summen og betalingen når adressen er lagt inn.",
+    "forst": "Du ser summen og betalingen når du har fylt ut trinn 1.",
     "ingen": "Betaling er ikke koblet på ennå. Du kan ikke bestille før den er på plass. Brettet ditt blir liggende.",
     "ingenTittel": "Betaling er ikke koblet på ennå.",
     "ingenTekst": "Du kan ikke bestille før den er på plass. Brettet ditt blir liggende.",
@@ -152,7 +152,7 @@
     "sluttsalg": "Dette er sluttsalget etter bestillingsfristen. Bestillingen er bindende og kan ikke avbestilles. Det er ikke angrerett på levende planter.",
     "lenker": "Les <vilkar>kjøpsvilkårene</vilkar> og <personvern>personvernerklæringen</personvern>.",
     "henting": "Du henter selv hos {navn}. Klar til henting: {sendes}. Du får e-post når pluggene kan hentes.",
-    "hentingRisiko": "Hent pluggene mandag til fredag etter e-posten. De kan ikke vannes etter at de er pakket. Henter du senere, er det på egen risiko, og verken bonden eller Blomsterkollektivet tar ansvar for planter som ikke hentes i tide.",
+    "hentingRisiko": "Hent pluggene på hentestedet så fort du kan, og senest fem dager etter e-posten om at de kan hentes. De kan ikke vannes etter at de er pakket. Henter du senere, er det på egen risiko, og verken bonden eller Blomsterkollektivet tar ansvar for planter som ikke hentes i tide.",
     "prisHenting": "Prisene er med merverdiavgift. Det er ingen frakt når du henter selv.",
     "prisHentingUtenMva": "Det er ingen frakt når du henter selv."
   },

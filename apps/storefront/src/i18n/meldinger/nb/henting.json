@@ -19,7 +19,7 @@
     "poststed": "Poststed",
     "merknad": "Merknad",
     "merknadHjelp": "Valgfritt og kort, som «Ring på i det gule huset». Kunden får den i kassen og når det kan hentes.",
-    "forplikter": "Når stedet er på, tar du imot det som skal hentes hos deg, og kundene kan hente det mandag til fredag etter at du har merket det klart. Du får navn og telefon til dem som henter hos deg, og bruker dem bare til hentingen.",
+    "forplikter": "Når stedet er på, tar du imot det som skal hentes hos deg, og kundene kan hente det i fem dager etter at du har merket det klart. Du får navn og telefon til dem som henter hos deg, og bruker dem bare til hentingen.",
     "lagre": "Lagre"
   },
   "liste": {
@@ -30,7 +30,7 @@
     "tillegg": "{antall, plural, one {med tillegg nr. {numre}} other {med tilleggene nr. {numre}}}",
     "plugger": "{antall, plural, one {# plugg} other {# plugger}}",
     "klar": "Klar til henting",
-    "klarHjelp": "Kunden får e-post om at pluggene kan hentes mandag til fredag.",
+    "klarHjelp": "Kunden får e-post om at pluggene kan hentes, og kan hente dem i fem dager etter at du har merket det klart.",
     "klarDato": "Klar til henting {dato}",
     "hentet": "Merk som hentet (kan ikke angres)",
     "hentetDato": "Hentet {dato}"

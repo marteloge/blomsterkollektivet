@@ -680,7 +680,7 @@ export const nb = {
   "epost.ordre.hentes.adresse": "Adresse",
   "epost.ordre.hentes.nar": "Når du kan hente",
   "epost.ordre.hentes.regel":
-    "Hent pluggene mandag til fredag etter at du har fått beskjed om at de kan hentes. Pluggene kan ikke vannes etter at de er pakket. Henter du senere, er det på egen risiko. Verken bonden eller Blomsterkollektivet tar ansvar for planter som ikke hentes i tide.",
+    "Hent pluggene på hentestedet så fort du kan, og senest fem dager etter e-posten om at de kan hentes. Pluggene kan ikke vannes etter at de er pakket, så hver dag de venter, er en risiko. Henter du senere, er det på egen risiko. Verken bonden eller Blomsterkollektivet tar ansvar for planter som ikke hentes i tide.",
   "epost.ordre.hentes.ta": "Pakk ut pluggene så snart du er hjemme, og vann dem om jorda er tørr.",
   "skjema.kasse.epost": "Skriv en gyldig e-postadresse, som navn@eksempel.no.",
   "skjema.kasse.fornavn": "Skriv fornavnet.",

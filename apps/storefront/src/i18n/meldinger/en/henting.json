@@ -19,7 +19,7 @@
     "poststed": "Town",
     "merknad": "Note",
     "merknadHjelp": "Optional and short, like «Ring the bell at the yellow house». The customer sees it at checkout and when the plugs are ready.",
-    "forplikter": "When the pickup point is on, you receive what is to be picked up at your place, and customers can pick it up Monday to Friday after you have marked it ready. You get the name and phone number of those who pick up at your place, and use them only for the pickup.",
+    "forplikter": "When the pickup point is on, you receive what is to be picked up at your place, and customers can pick it up for five days after you have marked it ready. You get the name and phone number of those who pick up at your place, and use them only for the pickup.",
     "lagre": "Save"
   },
   "liste": {
@@ -30,7 +30,7 @@
     "tillegg": "{antall, plural, one {with addition no. {numre}} other {with additions no. {numre}}}",
     "plugger": "{antall, plural, one {# plug} other {# plugs}}",
     "klar": "Ready for pickup",
-    "klarHjelp": "The customer gets an e-mail saying the plugs can be picked up Monday to Friday.",
+    "klarHjelp": "The customer gets an e-mail saying the plugs are ready, and can pick them up for five days after you have marked it ready.",
     "klarDato": "Ready for pickup {dato}",
     "hentet": "Mark as picked up (can't be undone)",
     "hentetDato": "Picked up {dato}"

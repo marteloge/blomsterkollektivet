@@ -670,7 +670,7 @@ export const sv: Tekster = {
   "epost.ordre.hentes.adresse": "Adress",
   "epost.ordre.hentes.nar": "När du kan hämta",
   "epost.ordre.hentes.regel":
-    "Hämta pluggarna måndag till fredag efter att du har fått besked om att de kan hämtas. Pluggarna kan inte vattnas efter att de har packats. Hämtar du senare sker det på egen risk. Varken odlaren eller Blomsterkollektivet tar ansvar för växter som inte hämtas i tid.",
+    "Hämta pluggarna på upphämtningsstället så fort du kan, och senast fem dagar efter e-posten om att de kan hämtas. Pluggarna kan inte vattnas efter att de har packats, så varje dag de väntar är en risk. Hämtar du senare sker det på egen risk. Varken odlaren eller Blomsterkollektivet tar ansvar för växter som inte hämtas i tid.",
   "epost.ordre.hentes.ta": "Packa upp pluggarna så snart du är hemma, och vattna om jorden är torr.",
   "skjema.kasse.epost": "Skriv en giltig e-postadress, som namn@exempel.se.",
   "skjema.kasse.fornavn": "Skriv förnamnet.",

@@ -7,7 +7,7 @@
     "selvUnderEtt": "Hos {navn} i {poststed}.",
     "selvUnder": "Välj mellan {antall} upphämtningsställen.",
     "hvor": "Var vill du hämta?",
-    "regel": "Du får e-post när pluggarna kan hämtas. Hämta dem måndag till fredag efter det. Pluggarna kan inte vattnas efter att de har packats, så hämtar du senare sker det på egen risk. Varken odlaren eller Blomsterkollektivet tar ansvar för växter som inte hämtas i tid.",
+    "regel": "Du får e-post när pluggarna kan hämtas. Hämta dem så fort du kan, och senast fem dagar efter e-posten. Pluggarna kan inte vattnas efter att de har packats, så varje dag de väntar är en risk. Hämtar du senare sker det på egen risk. Varken odlaren eller Blomsterkollektivet tar ansvar för växter som inte hämtas i tid.",
     "telefonHjelp": "Valfritt. Odlaren på upphämtningsstället kan använda det om upphämtningen.",
     "under": "Odlaren använder namnet och telefonen när du hämtar. Till e-posten går kvittot och beskedet om att det kan hämtas.",
     "ferdigTittel": "Hämtas hos",
@@ -92,7 +92,7 @@
   },
   "betaling": {
     "tittel": "Betalning",
-    "forst": "Du ser summan och betalningen när adressen är ifylld.",
+    "forst": "Du ser summan och betalningen när du har fyllt i steg 1.",
     "ingen": "Betalningen är inte kopplad ännu. Du kan inte beställa förrän den är på plats. Ditt brätte ligger kvar.",
     "ingenTittel": "Betalningen är inte kopplad ännu.",
     "ingenTekst": "Du kan inte beställa förrän den är på plats. Ditt brätte ligger kvar.",
@@ -152,7 +152,7 @@
     "sluttsalg": "Det här är slutförsäljningen efter beställningsfristen. Beställningen är bindande och kan inte avbokas. Det finns ingen ångerrätt för levande växter.",
     "lenker": "Läs <vilkar>köpvillkoren</vilkar> och <personvern>integritetspolicyn</personvern>.",
     "henting": "Du hämtar själv hos {navn}. Redo att hämtas: {sendes}. Du får e-post när pluggarna kan hämtas.",
-    "hentingRisiko": "Hämta pluggarna måndag till fredag efter e-posten. De kan inte vattnas efter att de har packats. Hämtar du senare sker det på egen risk, och varken odlaren eller Blomsterkollektivet tar ansvar för växter som inte hämtas i tid.",
+    "hentingRisiko": "Hämta pluggarna på upphämtningsstället så fort du kan, och senast fem dagar efter e-posten om att de kan hämtas. De kan inte vattnas efter att de har packats. Hämtar du senare sker det på egen risk, och varken odlaren eller Blomsterkollektivet tar ansvar för växter som inte hämtas i tid.",
     "prisHenting": "Priserna är inklusive moms. Det är ingen frakt när du hämtar själv.",
     "prisHentingUtenMva": "Det är ingen frakt när du hämtar själv."
   },
