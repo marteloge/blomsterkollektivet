@@ -1378,6 +1378,7 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
   - **Gjort:** åpnet aktiveringen og siden for API-nøkler i Chrome for Marte. Ingenting er endret hos Stripe eller på tjeneren.
   - **Venter på Marte:** aktiveringen (hun velger bankkonto og godtar vilkårene) og den hemmelige nøkkelen (Touch ID). Etterpå gjør jeg resten: webhook, de tre verdiene på tjeneren og prøve.
   - **Må avklares før byttet:** prøvedroppet og Testgården på domenet slutter å virke med ekte nøkler og må tas bort først, og hver bonde må koble til Stripe på nytt i ekte modus.
+- Fra Marte etter aktiveringen: «hva mer? kan du se i browser hva neste er?» **Sett hos Stripe:** kontoen er aktivert («Your products are already enabled»), og bankkonto i DNB er lagt inn for NOK. Under Connect, «Connected accounts», ber Stripe om legitimasjon for Marte før ekte tilkoblede kontoer kan lages («Verify identity»), og sier «Connect setup almost complete». Det finnes fortsatt ingen hemmelig nøkkel. Jeg trykket ikke på «Create a live connected account».
 - Fra Marte, med skjermbilde fra aktiveringen («Automate tax collection on your sales», merket «Optional»): må hun ha på dette? Svar: nei, trykk «Skip for now». Det er Stripe Tax, som koster per betaling. Butikken regner merverdiavgiften selv i Medusa, og bonden er selgeren. Kategorien Stripe foreslo («Electronically Supplied Services») gjelder dessuten digitale tjenester, ikke planter.
 
 ### 2026-12-29: frøsortene til 2027 i plantebiblioteket
