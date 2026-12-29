@@ -86,7 +86,7 @@ Er frakten på droppet endret, rettes prisen neste gang. Valgt framfor en egen l
 
 ## Hent selv
 
-Bygget 2026-12-29, alternativ B i [frakt-i-medusa.md](frakt-i-medusa.md). Ikke lagt ut.
+Bygget og lagt ut 2026-12-29, alternativ B i [frakt-i-medusa.md](frakt-i-medusa.md). Prøvd på tjeneren med prøvedroppet, se [drift.md](drift.md), «Prøvedroppet på tjeneren».
 
 - **Hentestedene** er vår egen modell i droppmodulen (`hentested`): dropp, bonde, navn (bondens merke), adresse, postnummer, poststed, merknad og aktiv. Høyst ett per bonde per dropp. Hovedbonden og hver medbonde slår på «Kunder kan hente hos meg» på `/admin/dropp/<dropp>/henting`, med adressen fra profilen. Når noen har en bestilling som hentes der, kan stedet ikke slås av eller flyttes, bare merknaden endres (`src/workflows/dropp/hentested.ts`, under droppets lagerlås, i endringsloggen).
 - **I Medusa** er henting én fraktmåte per dropp, «Hent selv: <dropp>», 0 kr, `data: { dropp_id, henting: true }`, i leveringssettet `henting-<lagersted>` av typen `pickup` på hovedbondens lagersted. Den lages av `sikre-fraktmate` som frakten. Valgt sted står i `shipping_method.data.hentested_id`.

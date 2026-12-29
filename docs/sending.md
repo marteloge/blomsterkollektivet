@@ -28,7 +28,7 @@ Henger sammen med [betaling-i-kassen.md](betaling-i-kassen.md) (slik kassen er b
 - **Med flere bønder i kurven betaler kunden én gang per bonde, etter hverandre.** Med Apple Pay er det ett dobbelttrykk per bonde. Det trenger ikke noe svar fra Stripe.
 - **Ett trykk for alle bøndene** er en forbedring for senere. Den må Stripe svare på først.
 - **Bøndene arver betalingsmåtene fra Marte.** Hun slår dem på ett sted hos Stripe, og bonden gjør ingenting.
-- **«Hent selv» er bygget 2026-12-29** på droppet slik det er, uten sendingen. Slik det virker, står i [kasse.md](kasse.md), «Hent selv». Ikke lagt ut.
+- **«Hent selv» er bygget 2026-12-29** på droppet slik det er, uten sendingen. Slik det virker, står i [kasse.md](kasse.md), «Hent selv». Lagt ut samme dag.
 
 ## Modellen
 
@@ -229,7 +229,7 @@ Dette er en stor endring. Den rører modellen, kurven, kassen, kvitteringen, bon
 | Del | Hva |
 |---|---|
 | 0 | Apple Pay og Google Pay i kassen vi har, for ett dropp. **Bygget 2026-12-28.** Må ses på en telefon |
-| H | «Hent selv» på droppet vi har, med hentesteder hos hovedbonden og medbøndene. Henger heller ikke sammen med sendingen. **Bygget 2026-12-29**, ikke lagt ut |
+| H | «Hent selv» på droppet vi har, med hentesteder hos hovedbonden og medbøndene. Henger heller ikke sammen med sendingen. **Bygget og lagt ut 2026-12-29** |
 | 1 | Sendingen som modell. Dropp flyttes inn i hver sin sending. Ingenting endres for kunden |
 | 2 | Frakt og tillegg følger sendingen. To dropp i samme sending gir én frakt, men fortsatt to turer gjennom kassen |
 | 3 | Felles kurv og én tur gjennom kassen, med én betaling per bonde etter hverandre. Kort, Apple Pay og Google Pay |

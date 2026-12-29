@@ -35,6 +35,14 @@ Skriptet bygger de tre bildene (`bk-medusa`, `bk-butikk`, `bk-mcp`) på Mac-en, 
 
 Sjekk butikken etter hver utlegging: `curl -s -o /dev/null -w '%{http_code}\n' https://blomsterkollektivet.no/`. 2026-12-23 svarte butikken 502 i omtrent 35 sekunder: `public/landing` var sjekket ut med rettigheter bare for eieren (umask 077 i skallet), og brukeren `node` i bildet fikk ikke lese mappen. `butikk` hadde ingen helsesjekk, så `docker compose up --wait` sa «Healthy» selv om Next stoppet ved oppstart. Etter det setter bildet `node` som eier av filene, og `butikk` har en helsesjekk i `compose.yml` som krever at forsiden svarer. Forrige butikkbilde ligger på tjeneren som `bk-butikk:forrige-1019`.
 
+**To utlegg samtidig ødelegger hverandre.** 2026-12-29 la to økter ut i samme minutt, fra hver sin arbeidskopi. Begge bygger bildet `bk-medusa:latest` på samme Mac, så det siste bygget vant: tjeneren fikk et bilde uten «Hent selv», mens databasen alt var migrert av det første. Butikken svarte 200 hele veien, så det syntes ikke på helsesjekken. Det ble oppdaget fordi filene manglet i containeren (`docker compose exec -T medusa ls src/workflows/dropp`). Tre regler:
+
+- Legg ut fra en ren kopi av `origin/main`, ikke fra en arbeidskopi der agenter jobber: `git archive origin/main | tar -x -C /tmp/bk-utlegg && bash /tmp/bk-utlegg/deploy/legg-ut.sh`.
+- Sjekk at ingen andre legger ut: `ps aux | grep legg-ut`.
+- Sjekk etterpå at det som skulle ut, faktisk ligger i containeren, ikke bare at siden svarer.
+
+Skriptet har ingen lås og skriver ikke ned hvilken commit som ligger ute. Det er ikke rettet.
+
 Nå tjenestene utenom Cloudflare:
 
 ```
@@ -230,6 +238,8 @@ Lagt inn 2026-12-28, for å prøve Apple Pay og Google Pay på en ekte telefon m
 - **Tas bort med** `docker compose exec -T -e PROVE_FJERN=1 medusa npx medusa exec ./src/scripts/legg-inn-provedropp.js`. Prøvd lokalt: droppsiden svarer 404 etterpå. Medusa logger en feil fra sin egen lytter når produktet slettes, og fjerningen går gjennom likevel.
 - **Bestillingene blir stående.** Bestilling nr. 1 på tjeneren er min prøve med testkort (`delivered@resend.dev`), og e-posten til bonden gikk til `hei@`.
 - **Må tas bort før ekte nøkler,** og helst så snart telefonprøven er gjort.
+- **«Hent selv» er prøvd her 2026-12-29.** Testgården har hentestedet «Prøveveien 1, 4014 Stavanger». Bestilling nr. 2 og 3 er prøvekjøp med henting (`delivered+hent@resend.dev`, `delivered+hent2@resend.dev`). Nr. 2 er merket hentet, og nr. 3 er klar til henting.
+- **Testgården har en innlogging:** `delivered+provegard@resend.dev`, med passordet i Keychain på Martes Mac under `bk-provegard-passord`. Kunden ble laget gjennom API-et og lenket til bonden med et engangsskript i containeren, som er slettet. Kontoen blir stående når droppet tas bort, og må slettes for seg (`cus_01MB0K3ZEM95BG89ZFS3Z8EJ3M`).
 
 ## Stengt før noe er offentlig
 
