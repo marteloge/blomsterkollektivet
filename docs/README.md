@@ -1371,6 +1371,8 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
     - De tre bestillingene på tjeneren er urørt (ingen refusjoner).
   - **Ikke sett på domenet:** krysset i Medusa-admin og «Betal tilbake» på bondens side. Begge krever innlogging som Marte eller bonden. Det er prøvd lokalt, ikke der.
   - **Marte gjør:** krysser av «Ingen andel» på Fjola og seg selv under Bønder i Medusa-admin når de er lagt inn.
+- Fra Marte, med skjermbilde fra Medusa-admin: hvordan gi bonden gratis Premium og fjerne andelen? Svar: velg Premium, tøm begge datoene, kryss av «Ingen andel» og trykk «Lagre nivået». Premium koster ikke bonden noe, for butikken tar ikke betalt for nivåene.
+  - **Sett i databasen på tjeneren etterpå:** Testgården står med Premium og «Ingen andel». Det er første gang krysset er brukt på domenet, og det ble lagret. Datoene er ikke tømt, så Premium går ut 31.12.2027. Fritaket for andelen gjelder uansett.
 
 ### 2026-12-29: frøsortene til 2027 i plantebiblioteket
 
