@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runde 19 er bygget: droppsiden og kassen</title>
+<link rel="stylesheet" href="presentasjon.css">
+<style>
+  .bygg { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; margin: 20px 0 8px; }
+  .bygg figure { margin: 0; background: #fff; border-radius: 20px; padding: 12px; }
+  .bygg img { display: block; border-radius: 10px; max-width: 100%; }
+  .bygg .mob img { width: 300px; }
+  .bygg .stor img { width: 720px; }
+  .bygg figcaption { font-size: 14px; padding: 10px 4px 2px; max-width: 44ch; }
+  .bygg .rull { max-height: 720px; overflow-y: auto; }
+  main h1 { font-size: clamp(40px, 5vw, 68px); margin-bottom: 18px; }
+  main h2 { font-size: clamp(30px, 3.2vw, 42px); margin: 80px 0 10px; padding-top: 36px; border-top: 1px solid var(--linje); }
+  main p { max-width: 820px; margin-bottom: 10px; }
+  main ul { max-width: 820px; padding-left: 22px; }
+  main li { margin-bottom: 6px; }
+  .liten { font-size: 15px; color: var(--dus); }
+  .bygg figcaption { font-weight: 400; margin-bottom: 0; }
+  table.tall { border-collapse: collapse; margin: 16px 0; }
+  table.tall th, table.tall td { text-align: left; padding: 8px 20px 8px 0; border-bottom: 1px solid rgba(0,0,0,.12); font-size: 15px; vertical-align: top; }
+  table.tall td:last-child { font-weight: 700; }
+</style>
+</head>
+<body>
+<main class="side">
+<h1>Runde 19 er bygget</h1>
+<p>Dette er den ekte butikken slik den ser ut lokalt 29. desember, etter at skissene ble bygget. «Før» er bildene fra samme dag, før endringen. Ingenting av dette er lagt ut. Bildene på mobil kan rulles.</p>
+
+<table class="tall">
+  <tr><th></th><th>Før</th><th>Nå</th></tr>
+  <tr><td>Droppsiden på mobil: knappen på første pakke</td><td>1185 px ned</td><td>637 px, på første skjerm</td></tr>
+  <tr><td>Droppsiden: tittelen</td><td>78 px, klippes ved langt navn</td><td>55 px, brytes på to linjer</td></tr>
+  <tr><td>Trinn 1 på mobil</td><td>3,7 skjermer</td><td>2,4 skjermer med sending, 2,6 med henting</td></tr>
+  <tr><td>Betalingen på mobil: lengde</td><td>3,9 skjermer</td><td>2,3 skjermer</td></tr>
+  <tr><td>Betalingen på mobil: kortfeltet</td><td>1,5 skjermer ned</td><td>552 px ned</td></tr>
+  <tr><td>Betalingen på mobil: fra toppen av trinnet til knappen</td><td>ikke målt</td><td>876 px ved sending, litt over én skjerm</td></tr>
+  <tr><td>Betalingen på stor skjerm: knappen</td><td>1275 px, under kanten</td><td>797 til 860 px ved sending, over kanten. 1050 px ved henting, under kanten</td></tr>
+</table>
+<p class="liten">Én skjerm er 844 px. Målt i automatisert Chrome på 390 × 844 og 1440 × 900, ikke på en ekte telefon.</p>
+
+<h2>Droppsiden på mobil</h2>
+<p>Toppen er kortere, fakta står på én rad, og pakken står som ett kort med knappen på første skjerm. Merkelappene og forklaringene til fristen, sendingen og frakten står i en ny del, «Om droppet», lenger ned.</p>
+<div class="bygg">
+  <figure class="mob"><div class="rull"><img src="i-dag/dropp-mobil-1.png" alt="Droppsiden før"></div><figcaption>Før, første skjerm.</figcaption></figure>
+  <figure class="mob"><div class="rull"><img src="bygget/dropp-390.png" alt="Droppsiden nå"></div><figcaption>Nå, hele siden.</figcaption></figure>
+  <figure class="mob"><img src="bygget/dropp-langt-390.png" alt="Langt navn"><figcaption>Et langt navn brytes på to linjer.</figcaption></figure>
+</div>
+<div class="bygg">
+  <figure class="stor"><img src="bygget/dropp-1440.png" alt="Droppsiden på stor skjerm"><figcaption>Stor skjerm er som før.</figcaption></figure>
+</div>
+
+<h2>Kassen, trinn 1</h2>
+<p>Brettet er én linje som kan åpnes. Valget mellom sending og henting står først. «Land» er borte, og meldingen til bonden ligger bak en lenke.</p>
+<div class="bygg">
+  <figure class="mob"><div class="rull"><img src="i-dag/kasse-trinn1-mobil-1.png" alt="Trinn 1 før"></div><figcaption>Før, første skjerm av 3,7.</figcaption></figure>
+  <figure class="mob"><div class="rull"><img src="bygget/kasse-trinn1-390.png" alt="Trinn 1 nå, sending"></div><figcaption>Nå, med sending.</figcaption></figure>
+  <figure class="mob"><div class="rull"><img src="bygget/kasse-trinn1-hent-390.png" alt="Trinn 1 nå, henting"></div><figcaption>Nå, med «Hent selv».</figcaption></figure>
+</div>
+
+<h2>Betalingen på mobil</h2>
+<p>Kortfeltet står rett under overskriften. «Dette sier du ja til» har linjene og summen øverst, så selgeren, sendingen, fristen og lenkene. Avkrysningen står igjen.</p>
+<div class="bygg">
+  <figure class="mob"><div class="rull"><img src="i-dag/kasse-trinn2-mobil-1.png" alt="Betalingen før"></div><figcaption>Før, første skjerm av 3,9.</figcaption></figure>
+  <figure class="mob"><div class="rull"><img src="bygget/kasse-trinn2-390.png" alt="Betalingen nå"></div><figcaption>Nå, med sending.</figcaption></figure>
+  <figure class="mob"><div class="rull"><img src="bygget/kasse-trinn2-hent-390.png" alt="Betalingen nå, henting"></div><figcaption>Nå, med henting. Punktet om henting og risiko gjør boksen lengre. Bildet er tatt før selgerlinjen fikk setningen om næringsdrivende og markedsplass.</figcaption></figure>
+  <figure class="mob"><div class="rull"><img src="bygget/kasse-trinn2-apnet-390.png" alt="Brettet og selgeren åpnet"></div><figcaption>Med selgeren åpnet: foretak, org.nr., sted og e-post.</figcaption></figure>
+</div>
+
+<h2>Betalingen på stor skjerm</h2>
+<div class="bygg">
+  <figure class="stor"><img src="i-dag/kasse-trinn2-1440-1.png" alt="Betalingen på stor skjerm før"><figcaption>Før. Knappen lå under kanten.</figcaption></figure>
+  <figure class="stor"><img src="bygget/kasse-trinn2-1440.png" alt="Betalingen på stor skjerm nå"><figcaption>Nå. Knappen er synlig uten å rulle på en skjerm som er 900 høy.</figcaption></figure>
+</div>
+
+<h2>Avvik fra skissen</h2>
+<ul>
+  <li>Etikettene står over kortfeltene, ikke inni. Med etikettene inni la Stripe de tre feltene på hver sin rad på mobil, og det ble høyere.</li>
+  <li>Punktene i «Dette sier du ja til» er lengre enn i skissen, fordi teksten om frist og henting er beholdt ord for ord.</li>
+  <li>Selgerlinjen sier også at selgeren er næringsdrivende, og at Blomsterkollektivet er markedsplassen. Skissen hadde det bak et trykk på mobil. En uavhengig gjennomgang mente det må stå synlig før kunden betaler. Derfor er betalingstrinnet 876 px, ikke 818 som i skissen.</li>
+  <li>Under knappen står én linje om når kortet trekkes, og under «Gå videre» én linje om hva bonden bruker opplysningene til.</li>
+  <li>Under adressen står «Sendes bare i Norge.», siden feltet «Land» er borte.</li>
+  <li>Ved henting ligger knappen under kanten også på stor skjerm, fordi punktet om henting og risiko er langt.</li>
+</ul>
+
+<h2>Ikke prøvd</h2>
+<ul>
+  <li>En ekte iPhone og Safari. Med Apple Pay-fanen blir betalingen omtrent 75 px høyere.</li>
+  <li>Svensk, dansk og engelsk i nettleser.</li>
+  <li>Et dropp som er stengt, et dropp uten pakker, og salg etter fristen.</li>
+  <li>Å betale et tillegg i den nye kassen.</li>
+</ul>
+</main>
+</body>
+</html>

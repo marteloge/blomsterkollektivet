@@ -223,6 +223,86 @@ export default function Droppside(props: Props) {
   const teller = dropp.sorter.reduce((sum, sort) => sum + (sort.med_i_rabatt ? (antall[sort.id] ?? 0) : 0), 0)
   const topp = dropp.toppbilde
 
+  // Ingressen er klippet til to linjer på mobil. «Les mer» viser resten, bare når noe faktisk er klippet.
+  const ingressRef = useRef<HTMLParagraphElement>(null)
+  const [klippet, setKlippet] = useState(false)
+  const [helIngress, setHelIngress] = useState(false)
+  useEffect(() => {
+    const p = ingressRef.current
+    if (!p) {
+      return
+    }
+    const sjekk = () => setKlippet(p.scrollHeight > p.clientHeight + 1)
+    const observator = new ResizeObserver(sjekk)
+    observator.observe(p)
+    return () => observator.disconnect()
+  }, [])
+  // Knappen forsvinner når hele teksten vises. Fokus flyttes til ingressen, så det ikke faller tilbake til starten av siden.
+  useEffect(() => {
+    if (helIngress) {
+      ingressRef.current?.focus()
+    }
+  }, [helIngress])
+
+  // FAKTA: fristen, sendingen og frakten. På stor skjerm står forklaringene (mer) under verdien. På mobil står bare
+  // verdiene på én rad, og forklaringene står i «Om droppet» lenger ned (stilarket velger).
+  const hentes =
+    dropp.hentesteder.length > 0
+      ? t("side.hentes", {
+          steder: format.list(
+            dropp.hentesteder.map((h) => t("side.hentesSted", { navn: h.navn, poststed: h.poststed })),
+            { type: "disjunction" }
+          ),
+        })
+      : null
+  const fakta: { noekkel: string; klasse?: string; dt: ReactNode; dd: string; mer: string[] }[] = []
+  // Den fristen som gjelder nå: bestillingsfristen, eller i sluttsalget dagen droppet lukker for pakking.
+  if (slutt && dropp.stenger_at && dagerIgjen !== null) {
+    fakta.push({
+      noekkel: "slutt",
+      klasse: "slutt",
+      dt: t.rich("sluttsalg.til", { merke: (del) => <span className="sluttmerke">{del}</span> }),
+      dd: dato(dropp.stenger_at),
+      mer: [t("sluttsalg.sluttsalgMer", { antall: dagerIgjen })],
+    })
+  } else if (aapent && dropp.frist_at && dagerIgjen !== null) {
+    fakta.push({
+      noekkel: "frist",
+      dt: t("side.bestillInnen"),
+      dd: dato(dropp.frist_at),
+      mer: [t("sluttsalg.bestillInnenMer", { antall: dagerIgjen })],
+    })
+  }
+  if (!aapent) {
+    const stengt = dropp.status === "apent" || dropp.status === "pakkes" || dropp.status === "sendt"
+    fakta.push({
+      noekkel: "bestilling",
+      dt: t("side.bestilling"),
+      dd: stengt ? t("side.stengt") : dropp.apner_at ? t("side.apner", { dato: dato(dropp.apner_at) }) : t("side.ikkeApnet"),
+      mer: [],
+    })
+  }
+  fakta.push({ noekkel: "sendes", dt: t("side.sendes"), dd: dropp.sendes, mer: [t("side.sammeForsendelse")] })
+  fakta.push({
+    noekkel: "frakt",
+    dt: t("side.frakt"),
+    dd: kr(tillegg ? 0 : dropp.frakt),
+    // Hent selv: kunden velger i kassen, og henter uten frakt.
+    mer: [tillegg ? t("tillegg.ingenNyFrakt") : t("side.perBestilling"), ...(hentes ? [hentes] : [])],
+  })
+  const tagger = (
+    <>
+      {dropp.tagger.map((tagg) => (
+        <li key={tagg}>{tagg}</li>
+      ))}
+      {dropp.levering.map((tagg) => (
+        <li key={tagg} className="levering">
+          {tagg}
+        </li>
+      ))}
+    </>
+  )
+
   return (
     <div className="droppside">
       {banner}
@@ -257,72 +337,37 @@ export default function Droppside(props: Props) {
               ))}
             </div>
             <h1>{dropp.navn}</h1>
-            <p className="ingress">{dropp.ingress}</p>
-            <ul className="tagger">
-              {dropp.tagger.map((tagg) => (
-                <li key={tagg}>{tagg}</li>
-              ))}
-              {dropp.levering.map((tagg) => (
-                <li key={tagg} className="levering">
-                  {tagg}
-                </li>
-              ))}
-            </ul>
+            <p className="ingress" ref={ingressRef} data-hel={helIngress || undefined} tabIndex={-1}>
+              {dropp.ingress}
+            </p>
+            {klippet && !helIngress && (
+              <button type="button" className="heleingress" onClick={() => setHelIngress(true)}>
+                <span className="lenke">{t("side.lesMer")}</span>
+              </button>
+            )}
+            <ul className="tagger">{tagger}</ul>
           </div>
           {topp?.ki_generert && <p className="bildemerke paa-topp">{t("side.kiTopp")}</p>}
         </section>
         <div className="bredde toppfakta">
           <dl className="nokkel">
-            {/* Den fristen som gjelder nå: bestillingsfristen, eller i sluttsalget dagen droppet lukker for pakking. */}
-            {slutt && dropp.stenger_at && dagerIgjen !== null ? (
-              <div className="slutt">
-                <dt>{t.rich("sluttsalg.til", { merke: (del) => <span className="sluttmerke">{del}</span> })}</dt>
-                <dd>{dato(dropp.stenger_at)}</dd>
-                <dd className="mer">{t("sluttsalg.sluttsalgMer", { antall: dagerIgjen })}</dd>
+            {fakta.map((f) => (
+              <div key={f.noekkel} className={f.klasse}>
+                <dt>{f.dt}</dt>
+                <dd>{f.dd}</dd>
+                {f.mer.map((m) => (
+                  <dd className="mer" key={m}>
+                    {m}
+                  </dd>
+                ))}
               </div>
-            ) : (
-              aapent &&
-              dropp.frist_at &&
-              dagerIgjen !== null && (
-                <div>
-                  <dt>{t("side.bestillInnen")}</dt>
-                  <dd>{dato(dropp.frist_at)}</dd>
-                  <dd className="mer">{t("sluttsalg.bestillInnenMer", { antall: dagerIgjen })}</dd>
-                </div>
-              )
-            )}
-            {!aapent && (
-              <div>
-                <dt>{t("side.bestilling")}</dt>
-                {dropp.status === "apent" || dropp.status === "pakkes" || dropp.status === "sendt" ? (
-                  <dd>{t("side.stengt")}</dd>
-                ) : (
-                  <dd>{dropp.apner_at ? t("side.apner", { dato: dato(dropp.apner_at) }) : t("side.ikkeApnet")}</dd>
-                )}
-              </div>
-            )}
-            <div>
-              <dt>{t("side.sendes")}</dt>
-              <dd>{dropp.sendes}</dd>
-              <dd className="mer">{t("side.sammeForsendelse")}</dd>
-            </div>
-            <div>
-              <dt>{t("side.frakt")}</dt>
-              <dd>{kr(tillegg ? 0 : dropp.frakt)}</dd>
-              <dd className="mer">{tillegg ? t("tillegg.ingenNyFrakt") : t("side.perBestilling")}</dd>
-              {/* Hent selv: kunden velger i kassen, og henter uten frakt. */}
-              {dropp.hentesteder.length > 0 && (
-                <dd className="mer">
-                  {t("side.hentes", {
-                    steder: format.list(
-                      dropp.hentesteder.map((h) => t("side.hentesSted", { navn: h.navn, poststed: h.poststed })),
-                      { type: "disjunction" }
-                    ),
-                  })}
-                </dd>
-              )}
-            </div>
+            ))}
           </dl>
+          {/* Bare på mobil: én linje under raden, og hentestedene, som ikke får plass i raden. */}
+          <div className="faktaunder">
+            {aapent && !slutt && dropp.frist_at && <p>{t("side.gratisAvbestilling")}</p>}
+            {hentes && <p>{hentes}</p>}
+          </div>
           {/* SLUTTSALGET: det som er igjen selges, og bestillingen er bindende. Med koden fra lenken står det om den er
               lagt på brettet, eller blir det når hun legger noe på. */}
           {slutt && dropp.frist_at && dropp.stenger_at && (
@@ -397,6 +442,26 @@ export default function Droppside(props: Props) {
         ) : (
           <Hyller dropp={dropp} antall={antall} aapent={aapent} slutt={slutt} endre={endreOgVis} apne={setApen} />
         )}
+
+        {/* Bare på mobil: taggene og forklaringene til faktaraden, som er tatt ut av toppen der. */}
+        <section className="bredde omdroppet">
+          <h2>{t("side.omDroppet")}</h2>
+          {dropp.tagger.length + dropp.levering.length > 0 && <ul className="tagger">{tagger}</ul>}
+          <dl>
+            {fakta
+              .filter((f) => f.mer.length)
+              .map((f) => (
+                <div key={f.noekkel}>
+                  <dt>
+                    {f.dt} {f.dd}
+                  </dt>
+                  {f.mer.map((m) => (
+                    <dd key={m}>{m}</dd>
+                  ))}
+                </div>
+              ))}
+          </dl>
+        </section>
 
         <section className="bredde praktisk">
           <div>

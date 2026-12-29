@@ -135,9 +135,25 @@ Lokalt skrives bare mottakeren i loggen. Innholdet er sett ved å lage e-postene
 
 `VILKARSVERSJON` i `src/lib/kasse.ts` er `"2026-12-22"`, datoen kjøpsvilkårene gjelder fra, og lagres på ordren. Endres vilkårene eller punktene, byttes den sammen med datoen på sidene.
 
+## Utseendet etter runde 19
+
+Bygget 2026-12-29 etter skissene i `design/runde19/`, se [design.md](design.md), «Runde 19». Ikke lagt ut.
+
+- **Trinn 1:** valget mellom sending og henting står først. Fornavn og etternavn står side om side, telefonen er merket «(valgfritt)», og meldingen til bonden ligger bak «Skriv en melding til bonden». Feltet «Land» er borte. Det ble aldri sendt, og under adressen står «Sendes bare i Norge.» Under «Gå videre» står én linje om hva bonden bruker opplysningene til, med lenke til personvernerklæringen.
+- **Brettet** er én linje øverst på mobil, som åpnes med «Vis» (`brettlinje.tsx`). På stor skjerm står det i høyre kolonne som før.
+- **Trinn 2:** testbåndet, kortfeltet, «Dette sier du ja til», avkrysningen og knappen. På mobil står linjene og summen øverst i boksen. Ingressen, fraktlinjen og setningene «Du betaler …» og «Kortet trekkes nå …» er ute. Under knappen står én linje om når kortet trekkes.
+- **Det kunden sier ja til** er de samme punktene ord for ord, og kvitteringen er uendret. Derfor er `VILKARSVERSJON` ikke byttet.
+- **Stripes felt** har etikettene over feltene. Med etikettene inni la Stripe de tre feltene på hver sin rad på mobil. Valgt fane har svart kant.
+
+Målt på 390 × 844 lokalt: trinn 1 er 2,4 skjermer (før 3,7), betalingen 2,3 skjermer (før 3,9), og det er 876 px fra toppen av betalingstrinnet til knappen ved sending. På 1440 × 900 står knappen på 797 til 860 px ved sending og 1050 px ved henting.
+
+**Gjennomgått** av en uavhengig agent, som fant at markedsplass og næringsdrivende var gjemt bak et trykk, at nye stiler traff kvitteringen, og at «sendes bare i Norge» var borte. Alt er rettet.
+
+**Ikke prøvd:** ekte iPhone, Apple Pay-fanen i den nye kassen, andre språk i nettleser, lukket dropp, og å betale et tillegg.
+
 ## Selgeren
 
-Kassen viser bonden som selger og Blomsterkollektivet som markedsplassen: merket, foretaket, organisasjonsnummeret, stedet og e-posten. Har bonden organisasjonsnummer, står «Selgeren er næringsdrivende» under (angrerettloven § 9 a b). **Gateadressen står bare i kvitteringen og e-posten** til den som har kjøpt, ikke i kassen, som alle med et brett kan se, og ikke på bondens side. Hva loven krever vist før kjøpet, er ikke kontrollert. Står det at gateadressen skal vises før kunden betaler, er det én linje i `Selger`.
+Kassen viser bonden som selger og Blomsterkollektivet som markedsplassen. Fra runde 19 (2026-12-29) står det som ett punkt øverst i «Dette sier du ja til»: «Du kjøper av <bonde>, org.nr. X. Selgeren er næringsdrivende, og Blomsterkollektivet er markedsplassen.» (angrerettloven § 9 a b). Et trykk på linjen viser foretaket, organisasjonsnummeret, stedet og e-posten. Selgerkortet står ikke lenger i kassen, bare på kvitteringen. **Gateadressen står bare i kvitteringen og e-posten** til den som har kjøpt, ikke i kassen, som alle med et brett kan se, og ikke på bondens side. Hva loven krever vist før kjøpet, er ikke kontrollert. Står det at gateadressen skal vises før kunden betaler, er det én linje i `Selger`.
 
 ## Det en ekte betalingsleverandør trenger
 

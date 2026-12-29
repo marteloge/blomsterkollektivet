@@ -960,7 +960,20 @@ Det som må stå før kunden betaler, står fortsatt: hvem selgeren er, summen m
 
 **Funnet på i skissene:** kunden, adressen, org.nr., de to hentestedene, den tredje sorten i Scoop og «Sendes i april».
 
-**Ikke gjort:** ingenting er bygget. Skissene er ikke sett i Safari på en iPhone, der feltene til nettleseren tar noe av høyden. På 320 px er betalingstrinnet 942 px, altså lengre enn én skjerm. Etikettene inni kortfeltene er ikke prøvd i Stripes ekte felt. Senere, ikke tegnet: Apple Pay og Google Pay kan gi navn og adresse, så kunden kan slippe trinn 1.
+**Da skissene ble vist:** ingenting var bygget. Skissene er ikke sett i Safari på en iPhone, der feltene til nettleseren tar noe av høyden. På 320 px er betalingstrinnet 942 px, altså lengre enn én skjerm. Etikettene inni kortfeltene er ikke prøvd i Stripes ekte felt. Senere, ikke tegnet: Apple Pay og Google Pay kan gi navn og adresse, så kunden kan slippe trinn 1.
+
+**Bygget 2026-12-29,** etter at Marte sa ja til alle fem valgene. Ikke lagt ut. Før og etter i den ekte butikken står på `design/runde19/bygget.html` (`http://localhost:4173/runde19/bygget.html`).
+
+| Flate | Før | Bygget |
+|---|---|---|
+| Droppsiden: knappen på første pakke | 1185 px | 637 px |
+| Droppsiden: tittelen på mobil | 78 px, klippes | 55 px, brytes |
+| Trinn 1 | 3,7 skjermer | 2,4 med sending, 2,6 med henting |
+| Betalingen på mobil | 3,9 skjermer | 2,3 skjermer |
+| Betalingen på mobil: fra toppen av trinnet til knappen | ikke målt | 876 px ved sending |
+| Betalingen på 1440: knappen | 1275 px | 797 til 860 px ved sending, 1050 px ved henting |
+
+Avvik fra skissen: etikettene står over kortfeltene, punktene om frist og henting er beholdt ord for ord, og selgerlinjen sier synlig at selgeren er næringsdrivende og at Blomsterkollektivet er markedsplassen. Droppsiden har fått delen «Om droppet» på mobil, med merkelappene og forklaringene som sto i toppen. Hvordan kassen er satt sammen nå, står i [kasse.md](kasse.md), «Utseendet etter runde 19».
 
 ## Må bestemmes
 

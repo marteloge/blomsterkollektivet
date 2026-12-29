@@ -250,7 +250,8 @@ main, .slutt { position: relative; z-index: 1; }
 .tilbake { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 36px; font-size: 16px; font-weight: 700; }
 .tilbake svg { width: 32px; height: 16px; overflow: visible; transition: translate .25s ease; }
 .tilbake:hover svg { translate: -8px 0; }
-.dropptopp h1 { margin-top: 20px; font-size: clamp(64px, 9vw, 132px); }
+/* Navnet kan være langt. Det brytes og deles heller enn å gå ut av skjermen. */
+.dropptopp h1 { margin-top: 20px; font-size: clamp(64px, 9vw, 132px); overflow-wrap: break-word; hyphens: auto; text-wrap: balance; }
 .ingress { max-width: 560px; margin-top: 16px; font-size: clamp(18px, 1.5vw, 21px); }
 .nokkel { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-bottom: 1px solid var(--linje); }
 .nokkel div { padding: 18px 20px 20px 0; }
@@ -260,6 +261,8 @@ main, .slutt { position: relative; z-index: 1; }
 .nokkel dt { font-size: 14px; color: var(--dus); }
 .nokkel dd { font-size: 19px; font-weight: 700; line-height: 1.35; }
 .nokkel dd.mer { font-size: 14.5px; font-weight: 400; color: var(--dus); }
+/* Bare på mobil (se brytepunktet under): linjen under faktaraden, «Les mer» på ingressen og «Om droppet» nederst. */
+.faktaunder, .heleingress, .droppside .omdroppet { display: none; }
 /* Hyllene har hele bredden. Brettet ligger over siden som en skuff i høyre kant. Til høyre er det luft til fliken. */
 .butikk { margin-top: 56px; }
 @media (min-width: 901px) { .butikk.bredde { padding-right: 76px; } }
@@ -568,13 +571,53 @@ html:has(.kapselvalg) .bunn::after { content: ""; flex: none; height: 70px; }
   .bunn { padding: 56px max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); }
   .bunn a, .bunn .kapsellenke { padding: 8px 0; } /* lenkene er lave, og trenger luft for å treffes med tommelen */
   /* Droppsiden: én spalte. Brettet er lukket, og en linje nederst på skjermen viser antall og sum og åpner det. */
-  .dropptopp { --hode: 43px; padding: calc(var(--hode) + 22px) 0 36px; }
+  /* Toppen er kort: tilbake, navnet, bonden, ingressen på to linjer og bildemerket. Taggene står i «Om droppet». */
+  .dropptopp { --hode: 43px; padding: calc(var(--hode) + 20px) 0 34px; }
   .tilbake { margin-bottom: 26px; }
-  .dropptopp h1 { font-size: clamp(60px, 20vw, 96px); }
-  .nokkel { grid-template-columns: 1fr 1fr; }
-  .butikk { margin-top: 50px; }
-  .hyller section + section { margin-top: 60px; }
-  .pakkeliste { grid-template-columns: 1fr; gap: 14px; }
+  .dropptopp .topptekst { display: flex; flex-direction: column; align-items: flex-start; }
+  .dropptopp .tilbake { order: -2; min-height: 44px; margin-bottom: 4px; }
+  .dropptopp h1 { order: -1; margin-top: 0; margin-bottom: 12px; font-size: clamp(44px, 14vw, 64px); line-height: 1; }
+  .dropptopp .droppbondene { gap: 8px 20px; }
+  .dropptopp .bonde { gap: 10px; font-size: 14px; }
+  .dropptopp .bonde .portrett { width: 36px; height: 36px; }
+  .dropptopp .bonde b { font-size: 15px; }
+  .dropptopp .ingress { margin-top: 10px; font-size: 17px; line-height: 1.45; }
+  .dropptopp .ingress:not([data-hel]) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .heleingress { display: block; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; color: var(--blekk); cursor: pointer; }
+  .dropptopp .tagger { display: none; }
+  /* Fakta: tre verdier på én rad. Forklaringene står i «Om droppet» nederst, hentestedene under raden. */
+  .nokkel { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 14px 0 12px; border-bottom: 0; }
+  .nokkel div { padding: 0; }
+  .nokkel dt { font-size: 13px; line-height: 1.3; }
+  .nokkel dd { font-size: 17px; line-height: 1.3; overflow-wrap: break-word; }
+  .nokkel dd.mer { display: none; }
+  .faktaunder { display: grid; gap: 4px; padding-bottom: 14px; border-bottom: 1px solid var(--linje); font-size: 14px; line-height: 1.4; color: var(--dus); }
+  .faktaunder:empty { padding-bottom: 0; }
+  .droppside .omdroppet { display: block; margin-top: 70px; }
+  .omdroppet h2 { font-size: 32px; }
+  .omdroppet .tagger { margin-top: 14px; }
+  .omdroppet dl { display: grid; gap: 14px; margin-top: 18px; font-size: 15.5px; }
+  .omdroppet dt { font-weight: 700; }
+  .omdroppet dd { color: var(--dus); }
+  .butikk { margin-top: 26px; }
+  .hyller section + section { margin-top: 44px; }
+  .hyller h2 { font-size: 30px; }
+  .hyller .under { margin-top: 4px; font-size: 14.5px; line-height: 1.45; }
+  #pakker .under { display: none; }
+  /* Pakken som ett kort i bredden: hodene til venstre, navnet til høyre, knappen under. */
+  .pakkeliste { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+  .pakke { display: grid; grid-template-columns: 92px minmax(0, 1fr); grid-template-rows: auto auto auto auto; column-gap: 14px; align-items: center; padding: 12px 14px 14px; }
+  .pakke .vifte { grid-row: 1 / 4; padding: 0; }
+  .pakke .vifte img { width: 40px; height: 40px; margin: 0 -14px 0 0; object-fit: contain; }
+  /* Kolonnen er 92 px. Med fire eller fem hoder blir de mindre og står tettere, så de ikke går inn i navnet. */
+  .pakke .vifte:has(img:nth-child(4)) img { width: 34px; height: 34px; margin-right: -15px; }
+  .pakke .vifte:has(img:nth-child(5)) img { width: 30px; height: 30px; }
+  .pakke .vifte img:last-child { margin-right: 0; }
+  .pakke .serie, .pakke h3, .pakke .om { grid-column: 2; padding-right: 26px; }
+  .pakke h3 { font-size: 23px; }
+  .pakke .om { font-size: 13.5px; }
+  .pakke .velg { grid-column: 1 / -1; padding-top: 10px; }
+  .sortliste { margin-top: 14px; }
   .sortliste { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .sort { padding: 12px 12px 14px; }
   .sort h3 { font-size: 21px; }

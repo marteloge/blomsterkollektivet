@@ -3,6 +3,7 @@ import { utsnitt } from "@modules/bk/felles/bondemerke"
 import { kr } from "@modules/bk/felles/format"
 import { useFormatter, useTranslations } from "next-intl"
 import Link from "next/link"
+import type { ReactNode } from "react"
 
 // Delene kassen og kvitteringen har felles: selgeren, punktene kunden sier ja til, og blomsterhodene på brettet.
 
@@ -21,7 +22,8 @@ type Selgerdata = {
   adresse?: string | null
 }
 
-export function Selger({ selger, kvittering = false, mobil = false }: { selger: Selgerdata; kvittering?: boolean; mobil?: boolean }) {
+// Foretaket, organisasjonsnummeret, stedet (kassen) eller gateadressen (kvitteringen) og e-posten.
+function Selgerfelt({ selger, kvittering }: { selger: Selgerdata; kvittering: boolean }) {
   const t = useTranslations("kasse.selger")
   const felt: [string, string | null | undefined][] = [
     [t("foretak"), selger.firmanavn],
@@ -30,7 +32,24 @@ export function Selger({ selger, kvittering = false, mobil = false }: { selger: 
     [t("epost"), selger.epost],
   ]
   return (
-    <aside className={`kasse-selger${mobil ? " mobil" : ""}`} aria-label={t("tittel")}>
+    <dl>
+      {felt.map(([navn, verdi]) =>
+        verdi ? (
+          <div key={navn}>
+            <dt>{navn}</dt>
+            <dd>{verdi}</dd>
+          </div>
+        ) : null
+      )}
+    </dl>
+  )
+}
+
+// Selgerkortet i kvitteringen. I kassen står selgeren som første punkt i «Dette sier du ja til» (Vilkar).
+export function Selger({ selger, kvittering = false }: { selger: Selgerdata; kvittering?: boolean }) {
+  const t = useTranslations("kasse.selger")
+  return (
+    <aside className="kasse-selger" aria-label={t("tittel")}>
       <div className="kasse-hvem">
         {selger.bilde && (
           <span className="portrett">
@@ -43,16 +62,7 @@ export function Selger({ selger, kvittering = false, mobil = false }: { selger: 
           {t("tittel")}
         </span>
       </div>
-      <dl>
-        {felt.map(([navn, verdi]) =>
-          verdi ? (
-            <div key={navn}>
-              <dt>{navn}</dt>
-              <dd>{verdi}</dd>
-            </div>
-          ) : null
-        )}
-      </dl>
+      <Selgerfelt selger={selger} kvittering={kvittering} />
       {/* Angrerettloven § 9 a b: om selgeren er næringsdrivende. Bare bønder med foretak kan selge i kassen (/vilkar-for-bonder),
           og organisasjonsnummeret i profilen er erklæringen. Uten det sier kassen ingenting den ikke vet. */}
       {selger.orgnr && <p className="kasse-plattform">{t("naeringsdrivende")}</p>}
@@ -63,11 +73,17 @@ export function Selger({ selger, kvittering = false, mobil = false }: { selger: 
 
 // Punktene over avkryssingen: hvem som selger, når det sendes, at prisene er med merverdiavgift, hva frakten er, om
 // betalingen er en test, og lenkene til kjøpsvilkårene og personvernet (docs/kasse.md, «Vilkår»).
+// I kassen (runde 19, design/runde19/kasse-trinn2-mobil.html) står summen øverst i boksen (sum), og den tar plassen
+// til punktet om pris og frakt. Testbetalingen står i båndet over kortfeltet, så kassen sender test={false}.
+// Selgeren er én linje med navn og org.nr., og et trykk viser foretaket, stedet og e-posten (selger). Kvitteringen
+// sender ingen av dem: der står punktene som før, og selgerkortet står for seg.
 export function Vilkar(props: {
   merke: string
   sendes: string
   frakt: number
   test: boolean
+  sum?: ReactNode
+  selger?: Selgerdata
   // Selgeren er registrert i Merverdiavgiftsregisteret. Uten: punktet sier ikke at prisene er med merverdiavgift.
   mva: boolean
   kvittering?: { tid: string | null }
@@ -86,8 +102,9 @@ export function Vilkar(props: {
   return (
     <div className="kasse-vilkar" id="vilkar">
       <h3>{props.kvittering ? t("tittelKvittering") : t("tittel")}</h3>
+      {props.sum}
       <ul>
-        <li>{t("selger", { merke: props.merke })}</li>
+        <li>{props.selger ? <Selgerlinje selger={props.selger} /> : t("selger", { merke: props.merke })}</li>
         {props.henting ? (
           <>
             <li>{t("henting", { navn: props.henting.navn, sendes: props.sendes })}</li>
@@ -96,15 +113,21 @@ export function Vilkar(props: {
         ) : (
           <li>{t("sendes", { sendes: props.sendes })}</li>
         )}
-        <li>
-          {props.tillegg
-            ? props.henting
+        {props.tillegg ? (
+          <li>
+            {props.henting
               ? tt(props.mva ? "vilkarHenting" : "vilkarHentingUtenMva", { nummer: props.tillegg })
-              : tt(props.mva ? "vilkar" : "vilkarUtenMva", { nummer: props.tillegg })
-            : props.henting
-              ? t(props.mva ? "prisHenting" : "prisHentingUtenMva")
-              : t(props.mva ? "pris" : "prisUtenMva", { frakt: kr(props.frakt) })}
-        </li>
+              : tt(props.mva ? "vilkar" : "vilkarUtenMva", { nummer: props.tillegg })}
+          </li>
+        ) : (
+          !props.sum && (
+            <li>
+              {props.henting
+                ? t(props.mva ? "prisHenting" : "prisHentingUtenMva")
+                : t(props.mva ? "pris" : "prisUtenMva", { frakt: kr(props.frakt) })}
+            </li>
+          )
+        )}
         {props.test && <li>{t("test")}</li>}
         {avbestilling && (
           <li>
@@ -139,6 +162,29 @@ export function Vilkar(props: {
       </ul>
       {props.kvittering?.tid && <p className="godtatt">{t("godtatt", { tid: props.kvittering.tid })}</p>}
     </div>
+  )
+}
+
+// Selgeren i kassen: navnet, org.nr., at selgeren er næringsdrivende og at Blomsterkollektivet er markedsplassen står
+// på linjen. Foretaket, stedet og e-posten står bak et trykk, og pilen viser at linjen kan åpnes. Erstatter
+// selgerkortet som sto under brettet og nederst på mobil. «Næringsdrivende» står bare med org.nr., som i Selger.
+function Selgerlinje({ selger }: { selger: Selgerdata }) {
+  const t = useTranslations("kasse.vilkar")
+  const navn = (del: ReactNode) => <u>{del}</u>
+  return (
+    <details className="kasse-selgerlinje">
+      <summary>
+        {selger.orgnr
+          ? t.rich("selgerOrgnr", { merke: selger.merke, orgnr: selger.orgnr, navn })
+          : t.rich("selgerNavn", { merke: selger.merke, navn })}
+        <svg className="kasse-pil" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        </svg>
+      </summary>
+      <div className="kasse-selger">
+        <Selgerfelt selger={selger} kvittering={false} />
+      </div>
+    </details>
   )
 }
 

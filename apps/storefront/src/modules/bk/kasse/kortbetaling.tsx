@@ -26,7 +26,10 @@ import { FormEvent, ReactNode, useEffect, useMemo, useRef, useState } from "reac
 // Knappen sender bare én gang. Et kort kan bare bekreftes én gang hos Stripe, og fullføringen gir samme ordre to ganger.
 
 // Utseendet til feltene, som feltene i trinn 1 (kasse.css). Skriften er systemets: kortfeltet ligger i en ramme fra
-// Stripe, og butikkens skrift ligger hos oss.
+// Stripe, og butikkens skrift ligger hos oss. Valgt fane («Kort», «Apple Pay») har svart kant og hvit flate: fylt med
+// burgunder lignet den betalknappen (design/runde19/kasse-trinn2-mobil.html). Etikettene står over feltene: inni
+// feltene (labels: "floating") la Stripe utløpsdato og sikkerhetskode på hver sin rad på 390 px, og feltet ble 249 px
+// høyt mot 167 px.
 const UTSEENDE: Appearance = {
   theme: "flat",
   variables: {
@@ -43,6 +46,13 @@ const UTSEENDE: Appearance = {
     ".Input": { border: "1px solid #c7c7c7", boxShadow: "none" },
     ".Input:focus": { outline: "2px solid #000000", boxShadow: "none" },
     ".Label": { fontWeight: "600", fontSize: "14.5px" },
+    ".Tab": { border: "1px solid #c7c7c7", borderRadius: "14px", backgroundColor: "#FFFFFF", boxShadow: "none" },
+    ".Tab:hover": { borderColor: "#000000", color: "#000000" },
+    ".Tab--selected": { borderColor: "#000000", backgroundColor: "#FFFFFF", color: "#000000", boxShadow: "inset 0 0 0 1px #000000" },
+    ".Tab--selected:hover": { borderColor: "#000000", backgroundColor: "#FFFFFF", color: "#000000" },
+    ".Tab--selected:focus": { borderColor: "#000000", boxShadow: "inset 0 0 0 1px #000000, 0 0 0 2px #000000" },
+    ".TabIcon--selected": { fill: "#000000", color: "#000000" },
+    ".TabLabel--selected": { color: "#000000" },
   },
 }
 
@@ -70,14 +80,9 @@ type Props = {
   kort: Kortfelt
   total: number
   merke: string
-  sendes: string
-  // Kunden henter selv. Da står det når pluggene er klare til henting, ikke når de sendes.
-  henting?: boolean
   sprak: string
   kunde: Kunde
   kanBestilles: boolean
-  // Teksten under knappen: når gratis avbestilling slutter, eller at sluttsalget er bindende.
-  under: string | null
   vilkar: ReactNode
   // Kunden er sendt tilbake fra banken (/kasse/betalt): «avbrutt» eller «stoppet».
   retur: string | null
@@ -242,7 +247,6 @@ function Skjema(props: Props) {
     }
   }
 
-  const b = (del: ReactNode) => <b>{del}</b>
   const knapp = !props.kanBestilles
     ? t("stengtKnapp")
     : tilstand === "betaler"
@@ -290,35 +294,20 @@ function Skjema(props: Props) {
         </svg>
         {t("sikker")}
       </p>
-      <ul className="kasse-slik">
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
-            <path d="M4 10.5 12 4l8 6.5V20H4z" />
-            <path d="M10 20v-5h4v5" />
-          </svg>
-          <span>{t.rich("hvem", { merke: props.merke, b })}</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
-            <rect x="3" y="6" width="18" height="13" rx="2" />
-            <path d="M3 10h18M7 15h4" />
-          </svg>
-          <span>{t(props.henting ? "naarHenting" : "naar", { sendes: props.sendes })}</span>
-        </li>
-      </ul>
       {props.vilkar}
-      <label className="kasse-godta">
-        <input type="checkbox" name="vilkar" value="ja" required disabled={!props.kanBestilles || opptatt} />
-        <span>{tv("godta")}</span>
-      </label>
       {melding && <Meldingen melding={melding} merke={props.merke} droppsti={props.droppsti} />}
       <div className="kasse-betal">
+        <label className="kasse-godta">
+          <input type="checkbox" name="vilkar" value="ja" required disabled={!props.kanBestilles || opptatt} />
+          <span>{tv("godta")}</span>
+        </label>
         <button className={`knapp${opptatt ? " venter" : ""}`} disabled={!kan || opptatt} aria-busy={opptatt}>
           {opptatt && <span className="kasse-snurr" aria-hidden="true" />}
           {knapp}
         </button>
-        {opptatt ? <p>{t("ikkeLukk")}</p> : props.kanBestilles && props.under ? <p>{props.under}</p> : null}
       </div>
+      {/* Når kortet trekkes, og at beløpet står med bondens navn (docs/kasse.md: teksten ved knappen sier når). */}
+      {props.kanBestilles && <p className="kasse-trekkes">{opptatt ? t("ikkeLukk") : t("trekkes")}</p>}
     </form>
   )
 }

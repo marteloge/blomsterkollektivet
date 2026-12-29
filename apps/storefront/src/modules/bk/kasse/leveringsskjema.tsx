@@ -4,8 +4,9 @@ import { lagreLevering } from "@lib/bk/kasse"
 import type { Hentested, Kasse } from "@lib/bk/kasse-typer"
 import { kr } from "@modules/bk/felles/format"
 import { useTranslations } from "next-intl"
+import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { FormEvent, useState, useTransition } from "react"
+import { FormEvent, ReactNode, useState, useTransition } from "react"
 
 // Første trinn: hvem pluggene skal til. Lagres på brettet i Medusa, og frakten legges på. Går det bra, tegnes
 // kassen på nytt med summen. Feilene er Medusas, på kundens språk, og det hun skrev, blir stående.
@@ -13,6 +14,9 @@ import { FormEvent, useState, useTransition } from "react"
 // Har droppet hentesteder, velger kunden mellom å få det sendt og å hente selv, og da hvor. Ved henting skjules
 // adressefeltene: adressen på bestillingen er stedets, satt av Medusa. Valget står også i adressen (?levering=henting),
 // så brettet ved siden av viser frakten for valget før det er lagret. Uten hentesteder er skjemaet som før.
+// Runde 19 (design/runde19/kasse-trinn1-mobil.html): valget står først, fornavn og etternavn ved siden av hverandre,
+// «valgfritt» i etiketten, meldingen til bonden bak en lenke, og ikke noe felt for landet. Landet er Norge, og
+// backend setter det (forbered-kasse).
 export default function Leveringsskjema(props: {
   dropp: string
   kunde: Kasse["kunde"]
@@ -56,34 +60,19 @@ export default function Leveringsskjema(props: {
     start(async () => settFeil((await lagreLevering(props.dropp, skjema))?.feil ?? null))
   }
 
+  const personvern = (del: ReactNode) => (
+    <Link className="lenke" href="/personvern" target="_blank">
+      {del}
+    </Link>
+  )
+  const valgfritt = (navn: string) => (
+    <span>
+      {navn} <span className="valgfritt">({t("valgfritt")})</span>
+    </span>
+  )
+
   return (
     <form className="kasse-felter" onSubmit={send}>
-      <label className="kasse-felt hel">
-        {t("epost")}
-        {props.kunde.innlogget ? (
-          <>
-            <input type="email" value={props.kunde.epost ?? ""} readOnly />
-            <small>{t("epostInnlogget")}</small>
-          </>
-        ) : (
-          <input
-            type="email"
-            name="epost"
-            autoComplete="email"
-            required
-            maxLength={200}
-            defaultValue={props.kunde.epost ?? ""}
-          />
-        )}
-      </label>
-      <label className="kasse-felt">
-        {t("fornavn")}
-        <input name="fornavn" autoComplete="given-name" required maxLength={100} defaultValue={navn?.fornavn ?? props.forslag.fornavn} />
-      </label>
-      <label className="kasse-felt">
-        {t("etternavn")}
-        <input name="etternavn" autoComplete="family-name" required maxLength={100} defaultValue={navn?.etternavn ?? props.forslag.etternavn} />
-      </label>
       {props.hentingBorte && (
         <p className="kasse-feil hel" role="status">
           {th("borte")}
@@ -114,7 +103,7 @@ export default function Leveringsskjema(props: {
           </label>
         </fieldset>
       )}
-      {henting ? (
+      {henting && (
         <fieldset className="kasse-felt hel kasse-levering">
           <legend>{th("hvor")}</legend>
           {props.hentesteder.map((h) => (
@@ -129,9 +118,36 @@ export default function Leveringsskjema(props: {
               </span>
             </label>
           ))}
-          <p className="kasse-henteregel">{th("regel")}</p>
+          <p className="kasse-henteregel">{th("regelKort")}</p>
         </fieldset>
-      ) : (
+      )}
+      <label className="kasse-felt hel">
+        {t("epost")}
+        {props.kunde.innlogget ? (
+          <>
+            <input type="email" value={props.kunde.epost ?? ""} readOnly />
+            <small>{t("epostInnlogget")}</small>
+          </>
+        ) : (
+          <input
+            type="email"
+            name="epost"
+            autoComplete="email"
+            required
+            maxLength={200}
+            defaultValue={props.kunde.epost ?? ""}
+          />
+        )}
+      </label>
+      <label className="kasse-felt">
+        {t("fornavn")}
+        <input name="fornavn" autoComplete="given-name" required maxLength={100} defaultValue={navn?.fornavn ?? props.forslag.fornavn} />
+      </label>
+      <label className="kasse-felt">
+        {t("etternavn")}
+        <input name="etternavn" autoComplete="family-name" required maxLength={100} defaultValue={navn?.etternavn ?? props.forslag.etternavn} />
+      </label>
+      {!henting && (
         <>
           <label className="kasse-felt hel">
             {t("adresse")}
@@ -155,34 +171,34 @@ export default function Leveringsskjema(props: {
               <input name="poststed" autoComplete="address-level2" required maxLength={100} defaultValue={a?.poststed ?? ""} />
             </label>
           </div>
+          {/* Uten hentesteder står sendetiden ikke i valget over, så den står her. */}
+          <p className="kasse-land">
+            {props.hentesteder.length > 0 ? t("bareNorge") : t("sendesNorge", { sendes: props.sendes })}
+          </p>
         </>
       )}
       <label className="kasse-felt hel">
-        {t("telefon")}
+        {valgfritt(t("telefon"))}
         <input type="tel" name="telefon" autoComplete="tel" maxLength={30} defaultValue={navn?.telefon ?? ""} />
-        <small>{henting ? th("telefonHjelp") : t("telefonHjelp")}</small>
       </label>
-      <label className="kasse-felt hel">
-        {t("melding")}
-        <textarea name="melding" rows={3} maxLength={500} defaultValue={props.kunde.melding ?? ""} />
-        <small>{t("meldingHjelp")}</small>
-      </label>
+      {/* Meldingen til bonden bak en lenke. Står det en melding fra før, er den åpen. */}
+      <details className="kasse-ekstra hel" open={!!props.kunde.melding}>
+        <summary>{t("meldingApne")}</summary>
+        <label className="kasse-felt">
+          {valgfritt(t("melding"))}
+          <textarea name="melding" rows={3} maxLength={500} defaultValue={props.kunde.melding ?? ""} />
+        </label>
+      </details>
       {/* E-posten om droppet til dem som har bestilt (apps/backend/src/workflows/ordre/kjopervarsel.ts). Den sendes
-          bare til den som krysser av her. Ruten står tom til kunden selv sier ja. */}
-      <div className="kasse-varselvalg">
-        <p>{t("varsel")}</p>
-        <label className="kasse-godta">
-          <input type="checkbox" name="varsel" defaultChecked={props.kunde.varsel} />
-          <span>{t("jaVarsel")}</span>
-        </label>
-      </div>
-      {!henting && (
-        <label className="kasse-felt hel">
-          {t("land")}
-          <input value={t("norge")} readOnly />
-          <small>{t("landHjelp")}</small>
-        </label>
-      )}
+          bare til den som krysser av her. Ruten står tom til kunden selv sier ja. Teksten er den samme som kunden sa ja
+          til før (DROPPVARSEL_VERSJON i apps/backend/src/lib/kjopervarsel.ts), bare med avkrysningen først. */}
+      <label className="kasse-godta kasse-varselvalg">
+        <input type="checkbox" name="varsel" defaultChecked={props.kunde.varsel} />
+        <span>
+          {t("jaVarsel")}
+          <small>{t("varsel")}</small>
+        </span>
+      </label>
       {feil && (
         <p className="kasse-feil hel" role="alert">
           {feil}
@@ -193,6 +209,8 @@ export default function Leveringsskjema(props: {
           {venter ? t("lagrer") : t("videre")}
         </button>
       </div>
+      {/* Hva navnet, adressen og telefonen brukes til. */}
+      <p className="kasse-bruk">{henting ? th.rich("bruk", { lenke: personvern }) : t.rich("bruk", { lenke: personvern })}</p>
     </form>
   )
 }

@@ -139,6 +139,8 @@
     "sammeForsendelse": "Everything in the drop in one shipment",
     "frakt": "Shipping",
     "perBestilling": "Per order",
+    "gratisAvbestilling": "Free cancellation until the deadline.",
+    "omDroppet": "About the drop",
     "hentes": "Can be picked up at {steder}.",
     "hentesSted": "{navn} in {poststed}",
     "betalerTittel": "You pay when you order",

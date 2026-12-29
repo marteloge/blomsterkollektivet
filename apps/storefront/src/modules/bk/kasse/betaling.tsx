@@ -11,8 +11,8 @@ import Kortbetaling from "./kortbetaling"
 
 // Betalingstrinnet: kortfeltet når bonden tar imot kort (kortbetaling.tsx), ellers Medusas testbetaling for lokal
 // prøving. Kan bonden ikke ta imot betaling ennå, står det her, og brettet blir liggende.
-// Under: punktene kunden sier ja til, avkryssingen og knappen. Knappen sender bare én gang mens bestillingen legges
-// inn. Trykker hun likevel to ganger (to faner), gir Medusa tilbake den samme ordren.
+// Under: punktene kunden sier ja til med summen øverst, avkryssingen og knappen. Knappen sender bare én gang mens
+// bestillingen legges inn. Trykker hun likevel to ganger (to faner), gir Medusa tilbake den samme ordren.
 export default function Betaling(props: {
   dropp: string
   kassesti: string
@@ -21,8 +21,6 @@ export default function Betaling(props: {
   kasse: Kasse
   mate: ValgtBetaling | null
   sprak: string
-  // Teksten under knappen: når gratis avbestilling slutter, eller at sluttsalget er bindende.
-  under: string | null
   vilkar: ReactNode
   retur: string | null
 }) {
@@ -48,8 +46,6 @@ export default function Betaling(props: {
         kort={kasse.kort}
         total={kasse.sum.total}
         merke={merke}
-        sendes={kasse.dropp.sendes}
-        henting={!!(kasse.henting || kasse.tillegg?.henting)}
         sprak={props.sprak}
         kunde={
           // Ved henting er adressen på brettet hentestedets. Den sendes ikke til Stripe som kundens kortadresse.
@@ -58,7 +54,6 @@ export default function Betaling(props: {
             : { navn: `${a.fornavn} ${a.etternavn}`.trim(), adresse: a.adresse, postnummer: a.postnummer, poststed: a.poststed }
         }
         kanBestilles={kasse.dropp.kan_bestilles}
-        under={props.under}
         vilkar={props.vilkar}
         retur={props.retur}
       />
@@ -107,16 +102,16 @@ function Testbetaling(props: Parameters<typeof Betaling>[0]) {
         </div>
       )}
       {props.vilkar}
-      <label className="kasse-godta">
-        <input type="checkbox" name="vilkar" value="ja" required disabled={!kan} />
-        <span>{tv("godta")}</span>
-      </label>
       {feil && (
         <p className="kasse-feil" role="alert">
           {feil}
         </p>
       )}
       <div className="kasse-betal">
+        <label className="kasse-godta">
+          <input type="checkbox" name="vilkar" value="ja" required disabled={!kan} />
+          <span>{tv("godta")}</span>
+        </label>
         <button className="knapp" disabled={!kan || venter} aria-busy={venter}>
           {venter
             ? t("bestiller")
@@ -126,7 +121,6 @@ function Testbetaling(props: Parameters<typeof Betaling>[0]) {
                 ? t("knappUten")
                 : t("knapp", { sum: kr(props.kasse.sum.total) })}
         </button>
-        {kan && props.under && <p>{props.under}</p>}
       </div>
     </form>
   )
