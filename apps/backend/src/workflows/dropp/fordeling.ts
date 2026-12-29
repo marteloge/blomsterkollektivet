@@ -14,30 +14,39 @@ import type { Kilde } from "../../modules/bondeapi/models/felles"
 import { DROPP_MODULE } from "../../modules/dropp"
 import type DroppService from "../../modules/dropp/service"
 import { loggEndringStep } from "../bondeapi/logg"
+import { lagerlas } from "../kasse/fullfor-brett"
 
-// MEDBØNDER OG FORDELINGSNØKKEL i et dropp (docs/forste-dropp-betaling.md, del 5 og 6). Hovedbonden eier droppet, er
-// selgeren og får pengene. Medbøndene har plugger i noen av sortene, og salget av hver sort deles etter hvor mange
-// plugger hver har (regel A, src/lib/fordeling.ts). Det er et grunnlag for oppgjøret mellom bøndene. Ingen penger går
-// en annen vei.
+// MEDBØNDER OG FORDELING i et dropp (docs/forste-dropp-betaling.md, del 5 og 6). Hovedbonden eier droppet, er
+// selgeren og får pengene. Medbøndene legger inn sine egne sorter i droppet (src/workflows/dropp/endre-dropp.ts) og
+// får hele salget av dem. Sortene hovedbonden merker som felles, deles etter medbøndenes prosent
+// (src/lib/fordeling.ts). Det er et grunnlag for oppgjøret mellom bøndene. Ingen penger går en annen vei.
 //
-//   Hvem:    bare hovedbonden endrer. En medbonde er en annen godkjent bonde. Rapporten kan leses av hovedbonden og
-//            medbøndene. Alle andre får «fant ikke», som for et dropp som ikke finnes.
-//   Antall:  et helt tall, 0 eller mer, bare for medbønder i droppet, og til sammen ikke flere enn sortens plugger.
-//            Hovedbonden har resten. Når som helst, også etter at droppet er sendt: fordelingen kan rettes etterpå.
+//   Hvem:    bare hovedbonden endrer medbøndene, prosentene og hva som er felles. En medbonde er en annen godkjent
+//            bonde. Rapporten kan leses av hovedbonden og medbøndene. Alle andre får «fant ikke», som for et dropp
+//            som ikke finnes.
+//   Prosent: et helt tall fra 0 til 100 per medbonde, og høyst 100 til sammen. Hovedbonden har resten. Når som helst,
+//            også etter at droppet er sendt: fordelingen kan rettes etterpå.
+//   Felles:  bare sorter uten eier, altså dem hovedbonden har lagt inn. En sort en medbonde har lagt inn, er hennes.
+//   Ta ut:   en medbonde som har sorter i droppet, kan ikke tas ut. Sortene hennes ville blitt stående uten eier.
+//            Derfor lagres fordelingen under samme lås som endringer i droppet (lagerlas): ellers kunne medbonden
+//            lagt inn en sort mellom kontrollen og lagringen.
+//   Godkjent: bare en godkjent bonde kan bli medbonde. En som alt er medbonde, blir stående om hun ikke er godkjent
+//            lenger, ellers kunne ikke hovedbonden lagre noe mens sortene hennes står i droppet.
 //   Lageret: pluggene av sorten i droppet er det som står på hovedbondens lagersted (som i lib/droppendring.ts), og det
-//            som alt er pakket. Medusa trekker pluggene fra lageret når en bestilling pakkes, så uten dem ville andelene
-//            endret seg etter hvert som droppet pakkes.
+//            som alt er pakket. Rapporten viser dem, men de avgjør ikke delingen.
 //
 // Hver endring står i endringsloggen, med fordelingen før og etter.
 
 // Som en regel (refine), så meldingen kommer fram: Medusa skriver sin egen for for små tall og feil type.
-const antall = z.number().refine((n) => Number.isInteger(n) && n >= 0, norsk("skjema.fordeling.antall"))
+const prosent = z
+  .number()
+  .refine((n) => Number.isInteger(n) && n >= 0 && n <= 100, norsk("skjema.fordeling.prosent"))
 
-// Hele fordelingen på én gang: medbøndene (adressene deres), og antallet hver har av sortene. En sort eller en
-// medbonde som ikke står, har 0. En medbonde som tas bort, mister andelene sine.
+// Hele fordelingen på én gang: medbøndene (adressene deres) med prosenten av de felles sortene, og sortene som er
+// felles. En sort som ikke står, er ikke felles. En medbonde som ikke står, tas ut.
 export const fordelingSkjema = z.object({
-  medbonder: z.array(z.string().trim().min(1)).max(20),
-  andeler: z.array(z.object({ vare_id: z.string().min(1), bonde: z.string().trim().min(1), antall })).max(1000),
+  medbonder: z.array(z.object({ bonde: z.string().trim().min(1), prosent })).max(20),
+  felles: z.array(z.string().min(1)).max(1000),
 })
 
 export type Fordelingsinn = z.infer<typeof fordelingSkjema>
@@ -52,17 +61,18 @@ type Droppfelt = {
   navn: string
   status: string
   bonde: { id: string; handle: string; merke: string } | null
-  medbonder: ({ id: string; bonde_id: string } | null)[]
+  medbonder: ({ id: string; bonde_id: string; prosent: number } | null)[]
   varer: ({
     id: string
     type: string
+    eier_id: string | null
+    felles: boolean
     product: { id: string } | null
     innhold: ({ vare_id: string; antall: number } | null)[]
-    andeler: ({ id: string; bonde_id: string; antall: number } | null)[]
   } | null)[]
 }
 
-// Droppet med medbøndene og andelene, og hvem den som spør er i det. Er hun verken hovedbonde eller medbonde, finnes
+// Droppet med medbøndene og varene, og hvem den som spør er i det. Er hun verken hovedbonde eller medbonde, finnes
 // droppet ikke for henne.
 async function lesDroppet(container: MedusaContainer, handle: string, bonde_id: string) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
@@ -70,9 +80,9 @@ async function lesDroppet(container: MedusaContainer, handle: string, bonde_id: 
     entity: "dropp",
     fields: [
       "id", "handle", "navn", "status", "bonde.id", "bonde.handle", "bonde.merke",
-      "medbonder.id", "medbonder.bonde_id",
-      "varer.id", "varer.type", "varer.product.id", "varer.innhold.vare_id", "varer.innhold.antall",
-      "varer.andeler.id", "varer.andeler.bonde_id", "varer.andeler.antall",
+      "medbonder.id", "medbonder.bonde_id", "medbonder.prosent",
+      "varer.id", "varer.type", "varer.eier_id", "varer.felles",
+      "varer.product.id", "varer.innhold.vare_id", "varer.innhold.antall",
     ],
     filters: { handle },
   })
@@ -98,7 +108,6 @@ async function lesDroppet(container: MedusaContainer, handle: string, bonde_id: 
     hovedbonde: dropp.bonde,
     medbonder,
     varer,
-    andeler: varer.flatMap((v) => v.andeler.flatMap((a) => (a ? [{ ...a, vare_id: v.id }] : []))),
   }
 }
 
@@ -122,7 +131,8 @@ const ORDREFELT = [
   "items.id", "items.product_id", "items.quantity", "items.total", "items.detail.fulfilled_quantity",
   "fulfillments.id", "fulfillments.canceled_at", "fulfillments.shipped_at",
   ...BETALINGSSTATUSFELT,
-  // Andelen vi tok for kortbetalingen (data.avgift_ore) og det som er refundert (rapporten, «Til Blomsterkollektivet»).
+  // Andelen vi tok for kortbetalingen (data.avgift_ore) og det som er refundert (rapporten, «Til Blomsterkollektivet»
+  // og «Delvis refundert»).
   "payment_collections.payments.provider_id", "payment_collections.payments.data",
   "payment_collections.payments.amount", "payment_collections.payments.canceled_at",
   "payment_collections.payments.refunds.amount",
@@ -136,12 +146,21 @@ type Betalingsfelt = {
   refunds?: ({ amount?: unknown } | null)[] | null
 }
 
+const betalingerFor = (o: Ordrefelt) =>
+  ((o.payment_collections ?? []) as ({ payments?: (Betalingsfelt | null)[] | null } | null)[]).flatMap(
+    (pc) => pc?.payments ?? []
+  )
+
+// Det som er betalt tilbake på ordren, i kroner, uansett betalingsmåte.
+const refundertFor = (o: Ordrefelt) =>
+  betalingerFor(o).reduce((sum, p) => sum + (p?.refunds ?? []).reduce((s, r) => s + tilOre(tall(r?.amount)), 0), 0) / 100
+
 // Andelen vi tok for en ordre betalt med kort, i kroner: andelen som fulgte betalingen (data.avgift_ore, satt av
 // kassen fra application_fee_amount), minus det som gikk tilbake ved refusjon. Null når ordren ikke er betalt med kort.
 function andelForOrdre(o: Ordrefelt) {
-  const betaling = ((o.payment_collections ?? []) as ({ payments?: (Betalingsfelt | null)[] | null } | null)[])
-    .flatMap((pc) => pc?.payments ?? [])
-    .find((p) => p?.provider_id === STRIPE_BETALING && !p.canceled_at && typeof p.data?.avgift_ore === "number")
+  const betaling = betalingerFor(o).find(
+    (p) => p?.provider_id === STRIPE_BETALING && !p.canceled_at && typeof p.data?.avgift_ore === "number"
+  )
   if (!betaling) {
     return null
   }
@@ -202,6 +221,8 @@ async function lesGrunnlag(container: MedusaContainer, d: Droppet) {
     vare_id: sort.vare_id,
     navn: sort.navn,
     lager: sort.antall + (pakket.get(sort.vare_id) ?? 0),
+    eier_id: sort.eier_id,
+    felles: sort.felles,
   }))
   const fordelingsordre: Fordelingsordre[] = ordre.map((o) => ({
     status: statusFor(o),
@@ -219,29 +240,26 @@ async function lesGrunnlag(container: MedusaContainer, d: Droppet) {
         : []
     ),
     andel: andelForOrdre(o),
+    refundert: refundertFor(o),
   }))
   return { sorter, pakker, ordre: fordelingsordre }
 }
 
 type Grunnlag = Awaited<ReturnType<typeof lesGrunnlag>>
 
-// Fordelingen slik hovedbonden endrer den: medbøndene, og hver sort med pluggene i droppet og antallet hver
-// medbonde har. Hovedbonden har resten.
+// Fordelingen slik hovedbonden endrer den: medbøndene med prosenten av de felles sortene, og hver sort med pluggene
+// i droppet, medbonden som eier den, og om den er felles.
 function fordelingFor(d: Droppet, sorter: Grunnlag["sorter"], medbonder: { id: string; handle: string; merke: string }[]) {
+  const handleFor = new Map(medbonder.map((b) => [b.id, b.handle]))
   return {
     dropp: { handle: d.handle, navn: d.navn, status: d.status },
     hovedbonde: { handle: d.hovedbonde.handle, merke: d.hovedbonde.merke },
-    medbonder: medbonder.map((b) => ({ handle: b.handle, merke: b.merke })),
-    sorter: sorter.map((sort) => {
-      const andeler = Object.fromEntries(
-        medbonder.map((b) => [
-          b.handle,
-          d.andeler.find((a) => a.vare_id === sort.vare_id && a.bonde_id === b.id)?.antall ?? 0,
-        ])
-      )
-      const medbondene = Object.values(andeler).reduce((s, a) => s + a, 0)
-      return { ...sort, hovedbonde: Math.max(0, sort.lager - medbondene), andeler }
-    }),
+    medbonder: medbonder.map((b) => ({
+      handle: b.handle,
+      merke: b.merke,
+      prosent: d.medbonder.find((m) => m.bonde_id === b.id)?.prosent ?? 0,
+    })),
+    sorter: sorter.map(({ eier_id, ...sort }) => ({ ...sort, eier: (eier_id && handleFor.get(eier_id)) || null })),
   }
 }
 
@@ -262,7 +280,7 @@ export const lesFordelingWorkflow = createWorkflow("les-fordeling", (inn: { hand
   return new WorkflowResponse(lesFordelingStep(inn))
 })
 
-// RAPPORTEN: salget per sort delt etter nøkkelen, og summen per bonde. Hovedbonden og medbøndene kan lese den.
+// RAPPORTEN: salget per sort delt etter eier og prosent, og summen per bonde. Hovedbonden og medbøndene kan lese den.
 const lesFordelingsrapportStep = createStep(
   "les-fordelingsrapport",
   async ({ handle, bonde_id }: { handle: string; bonde_id: string }, { container }) => {
@@ -277,11 +295,12 @@ const lesFordelingsrapportStep = createStep(
     const rapport = fordel({
       hovedbonde: d.hovedbonde.handle,
       medbonder: bonder.slice(1).map((b) => b.handle),
-      sorter: grunnlag.sorter.map((sort) => ({
+      prosent: Object.fromEntries(
+        d.medbonder.flatMap((m) => (handleFor.has(m.bonde_id) ? [[handleFor.get(m.bonde_id)!, m.prosent]] : []))
+      ),
+      sorter: grunnlag.sorter.map(({ eier_id, ...sort }) => ({
         ...sort,
-        andeler: Object.fromEntries(
-          d.andeler.flatMap((a) => (a.vare_id === sort.vare_id && handleFor.has(a.bonde_id) ? [[handleFor.get(a.bonde_id)!, a.antall]] : []))
-        ),
+        eier: (eier_id && handleFor.get(eier_id)) || null,
       })),
       pakker: grunnlag.pakker,
       ordre: grunnlag.ordre,
@@ -305,6 +324,7 @@ const lesFordelingsrapportStep = createStep(
       plattform_prosent: rapport.plattform_prosent,
       ordre: rapport.ordre,
       refundert: rapport.refundert,
+      delvis_refundert: rapport.delvis_refundert,
     })
   }
 )
@@ -318,12 +338,13 @@ export const lesFordelingsrapportWorkflow = createWorkflow(
 
 // ENDRE FORDELINGEN
 
-type Rader = { medbonder: { id: string; bonde_id: string }[]; andeler: { id: string; vare_id: string; bonde_id: string; antall: number }[] }
+// Medbøndene med prosenten, og id-ene til sortene som er felles.
+type Rader = { medbonder: { id: string; bonde_id: string; prosent: number }[]; felles: string[] }
 
 type Plan = {
   dropp_id: string
   for: Rader
-  nye: { medbonder: string[]; andeler: Omit<Rader["andeler"][number], "id">[] }
+  nye: { medbonder: Omit<Rader["medbonder"][number], "id">[]; felles: string[] }
   // Hentestedene til medbønder som tas ut. De slås av, så kunden ikke kan velge dem lenger.
   hentesteder_av: string[]
   logg: { for: unknown; etter: unknown }
@@ -380,62 +401,63 @@ const planleggFordelingStep = createStep(
     }
     const mangler: Del[] = []
 
-    // Medbøndene: godkjente bønder, ikke hovedbonden selv. Står en to ganger, telles hun én gang.
-    const handles = [...new Set(inn.medbonder)]
+    // Medbøndene: godkjente bønder, ikke hovedbonden selv. Står en to ganger, gjelder den første.
+    const prosentFor = new Map<string, number>()
+    for (const m of inn.medbonder) {
+      if (!prosentFor.has(m.bonde)) {
+        prosentFor.set(m.bonde, m.prosent)
+      }
+    }
+    const handles = [...prosentFor.keys()]
     const { data: funnet } = handles.length
       ? await container.resolve(ContainerRegistrationKeys.QUERY).graph({
           entity: "bonde",
           fields: ["id", "handle", "merke", "status"],
-          filters: { handle: handles, status: "godkjent" },
+          filters: { handle: handles },
         })
       : { data: [] }
-    const medbonder: { id: string; handle: string; merke: string }[] = []
+    const erMedbonde = new Set(d.medbonder.map((m) => m.bonde_id))
+    const medbonder: { id: string; handle: string; merke: string; prosent: number }[] = []
     for (const handle of handles) {
-      const bonde = funnet.find((b) => b.handle === handle)
+      const bonde = funnet.find((b) => b.handle === handle && (b.status === "godkjent" || erMedbonde.has(b.id)))
       if (handle === d.hovedbonde.handle) {
         mangler.push({ nokkel: "feil.fordeling.segSelv" })
       } else if (!bonde) {
         mangler.push({ nokkel: "feil.fordeling.fantIkkeBonden", verdier: { bonde: handle } })
       } else {
-        medbonder.push({ id: bonde.id, handle: bonde.handle, merke: bonde.merke })
+        medbonder.push({ id: bonde.id, handle: bonde.handle, merke: bonde.merke, prosent: prosentFor.get(handle)! })
       }
     }
+    const sum = medbonder.reduce((s, b) => s + b.prosent, 0)
+    if (sum > 100) {
+      mangler.push({ nokkel: "feil.fordeling.over100", verdier: { prosent: sum } })
+    }
 
+    const { sorter } = await lesGrunnlag(container, d)
+
+    // En medbonde som tas ut, kan ikke ha sorter i droppet, og ingen kan vente på å hente hos henne.
     const nyeIder = new Set(medbonder.map((b) => b.id))
-    const uttatte = await lesBonder(container, d.medbonder.map((m) => m.bonde_id).filter((id) => !nyeIder.has(id)))
+    const uttattIder = d.medbonder.map((m) => m.bonde_id).filter((id) => !nyeIder.has(id))
+    const uttatte = await lesBonder(container, uttattIder)
+    for (const id of uttattIder) {
+      const antall = sorter.filter((s) => s.eier_id === id).length
+      if (antall) {
+        const bonde = uttatte.find((b) => b.id === id)?.merke ?? id
+        mangler.push({ nokkel: "feil.fordeling.harSorter", verdier: { bonde, antall } })
+      }
+    }
     const henting = await hentestederForUttatte(container, d, uttatte)
     mangler.push(...henting.mangler)
 
-    const { sorter } = await lesGrunnlag(container, d)
+    // Felles: bare sorter uten eier. Står en sort to ganger, telles den én gang.
     const sortFor = new Map(sorter.map((s) => [s.vare_id, s]))
-    const bondeFor = new Map(medbonder.map((b) => [b.handle, b]))
-    const sett = new Set<string>()
-    const andeler: Plan["nye"]["andeler"] = []
-    for (const a of inn.andeler) {
-      const sort = sortFor.get(a.vare_id)
-      const bonde = bondeFor.get(a.bonde)
+    const felles = [...new Set(inn.felles)]
+    for (const vare_id of felles) {
+      const sort = sortFor.get(vare_id)
       if (!sort) {
         mangler.push({ nokkel: "feil.fordeling.ikkeSort" })
-      } else if (!bonde) {
-        // En bonde som ikke kunne bli medbonde, har alt fått sin melding over.
-        if (handles.includes(a.bonde)) {
-          continue
-        }
-        mangler.push({ nokkel: "feil.fordeling.ikkeMedbonde", verdier: { bonde: a.bonde } })
-      } else if (sett.has(`${a.vare_id}/${a.bonde}`)) {
-        mangler.push({ nokkel: "feil.fordeling.dobbel", verdier: { bonde: bonde.merke, sort: sort.navn } })
-      } else {
-        sett.add(`${a.vare_id}/${a.bonde}`)
-        // 0 plugger er det samme som ingen andel, og lagres ikke.
-        if (a.antall > 0) {
-          andeler.push({ vare_id: a.vare_id, bonde_id: bonde.id, antall: a.antall })
-        }
-      }
-    }
-    for (const sort of sorter) {
-      const sum = andeler.filter((a) => a.vare_id === sort.vare_id).reduce((s, a) => s + a.antall, 0)
-      if (sum > sort.lager) {
-        mangler.push({ nokkel: "feil.fordeling.overLager", verdier: { sort: sort.navn, antall: sum, lager: sort.lager } })
+      } else if (sort.eier_id) {
+        mangler.push({ nokkel: "feil.fordeling.fellesHarEier", verdier: { sort: sort.navn } })
       }
     }
     if (mangler.length) {
@@ -445,43 +467,53 @@ const planleggFordelingStep = createStep(
     // Loggen har fordelingen før og etter, med adressene til bøndene og navnene på sortene.
     const tidligere = await lesBonder(container, d.medbonder.map((m) => m.bonde_id))
     const handleFor = new Map([...tidligere, ...medbonder].map((b) => [b.id, b.handle]))
-    const navnFor = new Map(sorter.map((s) => [s.vare_id, s.navn]))
-    const somLogg = (m: string[], a: { vare_id: string; bonde_id: string; antall: number }[]) => ({
-      medbonder: m.map((id) => handleFor.get(id) ?? id),
-      andeler: a.map((x) => ({ sort: navnFor.get(x.vare_id) ?? x.vare_id, bonde: handleFor.get(x.bonde_id) ?? x.bonde_id, antall: x.antall })),
+    const somLogg = (m: { bonde_id: string; prosent: number }[], f: string[]) => ({
+      medbonder: m.map((x) => ({ bonde: handleFor.get(x.bonde_id) ?? x.bonde_id, prosent: x.prosent })),
+      felles: f.map((vare_id) => sortFor.get(vare_id)?.navn ?? vare_id),
     })
+    const for_: Rader = {
+      medbonder: d.medbonder.map(({ id, bonde_id, prosent }) => ({ id, bonde_id, prosent })),
+      felles: sorter.filter((s) => s.felles).map((s) => s.vare_id),
+    }
+    const nye = { medbonder: medbonder.map((b) => ({ bonde_id: b.id, prosent: b.prosent })), felles }
     return new StepResponse({
       dropp_id: d.id,
-      for: { medbonder: d.medbonder, andeler: d.andeler.map(({ id, vare_id, bonde_id, antall }) => ({ id, vare_id, bonde_id, antall })) },
-      nye: { medbonder: medbonder.map((b) => b.id), andeler },
+      for: for_,
+      nye,
       hentesteder_av: henting.av,
-      logg: {
-        for: somLogg(d.medbonder.map((m) => m.bonde_id), d.andeler),
-        etter: somLogg(medbonder.map((b) => b.id), andeler),
-      },
+      logg: { for: somLogg(for_.medbonder, for_.felles), etter: somLogg(nye.medbonder, nye.felles) },
     })
   }
 )
 
-// Bytter ut medbøndene og andelene i droppet. Går noe galt senere i arbeidsflyten, settes de gamle tilbake.
+// Sortene som skifter mellom felles og ikke felles, fra den ene listen til den andre.
+const fellesendringer = (fra: string[], til: string[]) => [
+  ...til.filter((id) => !fra.includes(id)).map((id) => ({ id, felles: true })),
+  ...fra.filter((id) => !til.includes(id)).map((id) => ({ id, felles: false })),
+]
+
+// Bytter ut medbøndene i droppet, og merker sortene som er felles. Går noe galt senere i arbeidsflyten, settes det
+// gamle tilbake.
 const erstattFordelingStep = createStep(
   "erstatt-fordeling",
   async (plan: Pick<Plan, "dropp_id" | "for" | "nye" | "hentesteder_av">, { container }) => {
     const droppene: DroppService = container.resolve(DROPP_MODULE)
-    await droppene.deleteDroppandels(plan.for.andeler.map((a) => a.id))
     await droppene.deleteMedbondes(plan.for.medbonder.map((m) => m.id))
     if (plan.hentesteder_av.length) {
       await droppene.updateHentesteds(plan.hentesteder_av.map((id) => ({ id, aktiv: false })))
     }
-    const medbonder = await droppene.createMedbondes(plan.nye.medbonder.map((bonde_id) => ({ dropp_id: plan.dropp_id, bonde_id })))
-    const andeler = await droppene.createDroppandels(plan.nye.andeler)
+    const medbonder = await droppene.createMedbondes(plan.nye.medbonder.map((m) => ({ dropp_id: plan.dropp_id, ...m })))
+    const endres = fellesendringer(plan.for.felles, plan.nye.felles)
+    if (endres.length) {
+      await droppene.updateDroppvares(endres)
+    }
     return new StepResponse(
-      { medbonder: medbonder.length, andeler: andeler.length },
+      { medbonder: medbonder.length, felles: plan.nye.felles.length },
       {
         for: plan.for,
         dropp_id: plan.dropp_id,
         hentesteder_av: plan.hentesteder_av,
-        nye: { medbonder: medbonder.map((m) => m.id), andeler: andeler.map((a) => a.id) },
+        nye: { medbonder: medbonder.map((m) => m.id), felles: plan.nye.felles },
       }
     )
   },
@@ -490,24 +522,38 @@ const erstattFordelingStep = createStep(
       return
     }
     const droppene: DroppService = container.resolve(DROPP_MODULE)
-    await droppene.deleteDroppandels(angre.nye.andeler)
     await droppene.deleteMedbondes(angre.nye.medbonder)
-    await droppene.createMedbondes(angre.for.medbonder.map((m) => ({ id: m.id, dropp_id: angre.dropp_id, bonde_id: m.bonde_id })))
-    await droppene.createDroppandels(angre.for.andeler)
+    await droppene.createMedbondes(angre.for.medbonder.map((m) => ({ ...m, dropp_id: angre.dropp_id })))
+    const endres = fellesendringer(angre.nye.felles, angre.for.felles)
+    if (endres.length) {
+      await droppene.updateDroppvares(endres)
+    }
     if (angre.hentesteder_av.length) {
       await droppene.updateHentesteds(angre.hentesteder_av.map((id) => ({ id, aktiv: true })))
     }
   }
 )
 
-// To lagringer samtidig skal ikke blande medbøndene og andelene fra hver sin.
-const fordelingslas = (inn: { handle: string }) => transform({ inn }, ({ inn }) => `dropp-fordeling-${inn.handle}`)
+// Id-en til droppet, til låsen. Hvem som får endre, kontrolleres når fordelingen planlegges, under låsen.
+const finnDroppetForFordelingStep = createStep("finn-droppet-for-fordeling", async ({ handle }: { handle: string }, { container }) => {
+  const { data } = await container
+    .resolve(ContainerRegistrationKeys.QUERY)
+    .graph({ entity: "dropp", fields: ["id"], filters: { handle } })
+  if (!data[0]) {
+    throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeDroppet")
+  }
+  return new StepResponse(data[0].id)
+})
 
+// Fordelingen lagres under låsen på droppets lager, den samme som endringer i droppet og kassen tar
+// (src/workflows/kasse/fullfor-brett.ts). To lagringer samtidig blander da ikke medbøndene og de felles sortene fra
+// hver sin, og en medbonde kan ikke legge inn en sort mens hovedbonden tar henne ut.
 export const settFordelingWorkflow = createWorkflow(
   "sett-fordeling",
   (inn: Fordelingsinn & Hvem & { handle: string }) => {
-    const las = fordelingslas(inn)
-    acquireLockStep({ key: las, timeout: 5, ttl: 30, executeOnSubWorkflow: true })
+    const dropp_id = finnDroppetForFordelingStep(inn)
+    const las = transform({ dropp_id }, ({ dropp_id }) => lagerlas(dropp_id))
+    acquireLockStep({ key: las, timeout: 30, ttl: 120, executeOnSubWorkflow: true })
     const plan = planleggFordelingStep(inn)
     const svar = erstattFordelingStep(plan)
     loggEndringStep(

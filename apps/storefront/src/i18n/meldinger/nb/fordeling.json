@@ -5,26 +5,33 @@
   "tilbake": "Alle droppene",
   "tittel": "Fordeling",
   "lenke": "Fordeling",
-  "ingressHovedbonde": "Selger du plugger sammen med andre bønder, legger du dem til som medbønder og skriver hvor mange plugger hver har av sortene. Salget av hver sort deles i samme forhold. Pengene kommer til deg, og rapporten under er grunnlaget når dere gjør opp.",
-  "ingressMedbonde": "Du er medbonde i {dropp} fra {merke}. Salget av hver sort deles etter hvor mange plugger hver har. {merke} får pengene og gjør opp med deg etter rapporten.",
+  "ingressHovedbonde": "Selger du plugger sammen med andre bønder, legger du dem til som medbønder. Hver medbonde legger inn sine egne sorter i droppet og får hele salget av dem. Sortene dere har kjøpt inn sammen, merker du som felles, og de deles etter prosenten. Pengene kommer til deg, og rapporten under er grunnlaget når dere gjør opp.",
+  "ingressMedbonde": "Du er medbonde i {dropp} fra {merke}. Du får hele salget av sortene du har lagt inn, og din prosent av de felles sortene. {merke} får pengene og gjør opp med deg etter rapporten.",
   "medbonder": {
     "tittel": "Medbønder",
-    "under": "Bønder som selger plugger i droppet sammen med deg. Bare godkjente bønder kan velges.",
+    "under": "Bønder som selger plugger i droppet sammen med deg. De legger inn og endrer sine egne sorter selv. Bare godkjente bønder kan velges.",
+    "prosent": "% av de felles sortene",
+    "prosentFor": "Prosenten {merke} har av de felles sortene",
+    "duHar": "Du har resten: {prosent} %.",
+    "over": "Medbøndene har mer enn 100 prosent til sammen.",
     "ingen": "Ingen medbønder. Hele salget er ditt.",
     "velg": "Legg til en medbonde",
     "ingenValgt": "Velg en bonde",
     "leggTil": "Legg til",
     "taBort": "Ta bort {merke}",
-    "taBortHjelp": "Tar du bort en medbonde, går pluggene hennes ut av fordelingen når du lagrer."
+    "taBortHjelp": "En medbonde som har lagt inn sorter i droppet, kan ikke tas bort."
   },
   "nokkel": {
-    "tittel": "Plugger per bonde",
-    "under": "Hvor mange plugger hver medbonde har av sorten. Du har resten. «I droppet» er pluggene på lageret og dem som alt er pakket.",
+    "tittel": "Hvem eier sortene",
+    "under": "En sort en medbonde har lagt inn, er hennes. Sortene du har lagt inn, er dine, med mindre du krysser av for felles: da deles salget etter prosentene over. «I droppet» er pluggene på lageret og dem som alt er pakket.",
     "sort": "Sort",
     "iDroppet": "I droppet",
-    "deg": "{merke} (deg)",
-    "feltFor": "Plugger av {sort} fra {merke}",
-    "forMange": "For mange",
+    "eier": "Eier",
+    "din": "Din",
+    "felles": "Felles",
+    "fellesFor": "{sort} er felles",
+    "alleFelles": "Alle mine er felles",
+    "ingenFelles": "Ingen er felles",
     "lagre": "Lagre fordelingen",
     "lagret": "Fordelingen er lagret.",
     "gikkIkke": "Det gikk ikke. Prøv en gang til."
@@ -37,7 +44,8 @@
     "iDroppet": "I droppet",
     "solgt": "Solgt",
     "omsetning": "Salg",
-    "plugger": "{antall, plural, one {# plugg} other {# plugger}}",
+    "felles": "Felles",
+    "delvisRefundert": "{belop} er betalt tilbake på bestillinger som ikke er helt refundert. Det er ikke trukket fra noen, for en refusjon står ikke på en sort. Gjør opp for det dere imellom.",
     "sum": "Sum",
     "perBonde": "Per bonde",
     "bonde": "Bonde",
@@ -50,6 +58,7 @@
   },
   "oversikt": {
     "tittel": "Dropp du er medbonde i",
-    "fra": "Fra {merke}"
+    "fra": "Fra {merke}",
+    "leggInn": "Mine sorter"
   }
 }

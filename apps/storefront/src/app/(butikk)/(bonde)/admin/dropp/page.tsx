@@ -129,7 +129,7 @@ export default async function Bondeside() {
         </ul>
       </section>
 
-      {/* Medbønder og fordeling: droppene til andre der hun er medbonde. Hun ser rapporten, og kan ikke endre. */}
+      {/* Droppene til andre der hun er medbonde. Hun legger inn og endrer sine egne sorter, og ser rapporten. */}
       {medbondeDropp.length > 0 && (
         <section>
           <h2>{tf("oversikt.tittel")}</h2>
@@ -144,6 +144,15 @@ export default async function Bondeside() {
                   {t(`droppstatus.${dropp.status}`)}
                 </span>
                 <div className="bonde-radknapper">
+                  <Link className="bonde-tekstknapp" href={`/dropp/${dropp.handle}`}>
+                    {t("droppene.seIButikken")}
+                  </Link>
+                  {/* Sortene hennes i droppet, mens det kan endres (ENDRES_I i apps/backend/src/lib/droppendring.ts) */}
+                  {(dropp.status === "planlagt" || dropp.status === "kommer" || dropp.status === "apent") && (
+                    <Link className="bonde-tekstknapp" href={`/admin/dropp/${dropp.handle}`}>
+                      {tf("oversikt.leggInn")}
+                    </Link>
+                  )}
                   <Link className="bonde-tekstknapp" href={`/admin/dropp/${dropp.handle}/fordeling`}>
                     {tf("lenke")}
                   </Link>

@@ -1,14 +1,17 @@
-// FORDELINGEN AV SALGET I ET DROPP mellom hovedbonden og medbøndene (regel A, pro rata, i
-// docs/batch-og-fordeling.md). Her regnes det bare, uten Medusa: grunnlaget leses i src/workflows/dropp/fordeling.ts.
+// FORDELINGEN AV SALGET I ET DROPP mellom hovedbonden og medbøndene. Her regnes det bare, uten Medusa: grunnlaget
+// leses i src/workflows/dropp/fordeling.ts.
 //
-//   Nøkkelen:   for hver sort har hver medbonde et antall plugger (droppandel). Hovedbonden eier resten av sortens
-//               lager i droppet. Andelen til en bonde er antallet hennes delt på lageret. Er lageret 0, eller har
-//               medbøndene flere plugger enn lageret (lageret er senket etterpå), deles det på summen i stedet, så
-//               andelene blir 1 til sammen og aldri negative.
+//   Nøkkelen:   hver sort i droppet har én eier, eller er felles (src/modules/dropp/models/droppvare.ts).
+//               En medbonde som har lagt inn sorten, får hele salget av den. En felles sort deles etter medbøndenes
+//               prosent, og hovedbonden har resten. Alt annet er hovedbondens. Prosenten endrer seg ikke når lageret
+//               gjør det, så plugger som dør, flytter ikke på delingen.
 //   Omsetningen: det kundene betalte for sortens linjer, etter rabatt og med mva, uten frakt, i alle bestillinger
 //               som ikke er refundert. En ferdig pakke deles først på sortene etter antall plugger av hver.
 //   Øre:        alt regnes i hele øre. Det som ikke går opp, gis til dem med størst rest (største rest), så
 //               bøndenes beløp for en sort alltid blir nøyaktig sortens omsetning.
+//   Delvis refusjon: en refusjon er et beløp på betalingen, ikke på en linje, så den kan ikke føres på en sort.
+//               Den står som egen post (delvis_refundert) og trekkes ikke fra noen. Taket: bøndene må selv se hvem
+//               sin sort det gjaldt. Veien videre er at refusjonen velger linje når den gjøres.
 //
 // Frakten deles ikke. Andelen til plattformen er det vi faktisk tok: for en ordre betalt med kort er det andelen som
 // fulgte betalingen hos Stripe (application_fee_amount), minus det som gikk tilbake ved refusjon. For en ordre uten
@@ -21,8 +24,10 @@ export type Fordelingssort = {
   navn: string
   // Pluggene av sorten i droppet: det som står på lageret, og det som alt er pakket.
   lager: number
-  // Medbøndenes plugger av sorten, etter bonde. Hovedbonden står ikke her.
-  andeler: Record<string, number>
+  // Medbonden som eier pluggene. Null: hovedbondens, eller felles.
+  eier: string | null
+  // Felles innkjøp, delt etter prosentene. Gjelder bare når sorten ikke har eier.
+  felles: boolean
 }
 
 export type Fordelingspakke = { vare_id: string; innhold: { vare_id: string; antall: number }[] }
@@ -40,12 +45,16 @@ export type Fordelingsordre = {
   // Andelen vi tok for ordren hos Stripe, i kroner, etter det som gikk tilbake ved refusjon (andelEtterRefusjon).
   // Null eller utelatt: ordren er ikke betalt med kort, og prosenten brukes.
   andel?: number | null
+  // Det som er betalt tilbake på ordren, i kroner. For en ordre som ikke er helt refundert, er det en delvis refusjon.
+  refundert?: number
 }
 
 export type Fordelingsgrunnlag = {
   hovedbonde: string
   // Rekkefølgen i rapporten. Hovedbonden står alltid først.
   medbonder: string[]
+  // Medbøndenes del av de felles sortene, i hele prosent. Hovedbonden har resten.
+  prosent: Record<string, number>
   sorter: Fordelingssort[]
   pakker: Fordelingspakke[]
   ordre: Fordelingsordre[]
@@ -53,10 +62,10 @@ export type Fordelingsgrunnlag = {
   plattform_prosent: number | null
 }
 
-export type Bondedel = { bonde: string; antall: number; andel: number; belop: number }
+export type Bondedel = { bonde: string; andel: number; belop: number }
 
 export type Fordelingsrapport = {
-  sorter: { vare_id: string; navn: string; lager: number; solgt: number; omsetning: number; bonder: Bondedel[] }[]
+  sorter: (Fordelingssort & { solgt: number; omsetning: number; bonder: Bondedel[] })[]
   bonder: { bonde: string; belop: number; plattform: number | null }[]
   omsetning: number
   // Salg som ikke kan knyttes til en sort i droppet (en vare som er borte, eller en tom pakke). Skal være 0.
@@ -66,6 +75,8 @@ export type Fordelingsrapport = {
   plattform_prosent: number | null
   ordre: number
   refundert: number
+  // Betalt tilbake på bestillinger som ikke er helt refundert. Ikke trukket fra noen bonde.
+  delvis_refundert: number
 }
 
 const tilOre = (kroner: number) => Math.round(kroner * 100)
@@ -96,15 +107,18 @@ export function delEtterVekt(ore: number, vekter: number[]): number[] {
   return deler
 }
 
-// Nøkkelen for en sort som vekter i hele plugger: hovedbonden først, så medbøndene i rekkefølge.
-export function nokkelFor(sort: Fordelingssort, medbonder: string[]) {
-  const antall = medbonder.map((b) => Math.max(0, Math.floor(sort.andeler[b] ?? 0)))
-  const medbondene = antall.reduce((s, a) => s + a, 0)
-  const lager = Math.max(0, Math.floor(sort.lager))
-  const deles = Math.max(lager, medbondene)
-  // Ingen plugger i det hele tatt: alt er hovedbondens.
-  const vekter = deles === 0 ? [1, ...antall] : [deles - medbondene, ...antall]
-  return { antall: [Math.max(0, lager - medbondene), ...antall], vekter }
+// Nøkkelen for en sort som vekter: hovedbonden først, så medbøndene i rekkefølge. En eier som ikke lenger er medbonde
+// i droppet, får ingenting her: sorten regnes som hovedbondens, som er selgeren. Har medbøndene mer enn 100 prosent
+// til sammen, deles det på summen, så ingen får en negativ del.
+export function nokkelFor(sort: Fordelingssort, medbonder: string[], prosent: Record<string, number>) {
+  if (sort.eier && medbonder.includes(sort.eier)) {
+    return [0, ...medbonder.map((b) => (b === sort.eier ? 1 : 0))]
+  }
+  if (!sort.eier && sort.felles) {
+    const deler = medbonder.map((b) => Math.max(0, Math.floor(prosent[b] ?? 0)))
+    return [Math.max(0, 100 - deler.reduce((s, p) => s + p, 0)), ...deler]
+  }
+  return [1, ...medbonder.map(() => 0)]
 }
 
 export function fordel(g: Fordelingsgrunnlag): Fordelingsrapport {
@@ -138,7 +152,7 @@ export function fordel(g: Fordelingsgrunnlag): Fordelingsrapport {
 
   const totalt = new Map(bonder.map((b) => [b, 0]))
   const sorter = g.sorter.map((sort) => {
-    const { antall, vekter } = nokkelFor(sort, medbonder)
+    const vekter = nokkelFor(sort, medbonder, g.prosent)
     const sum = vekter.reduce((s, v) => s + v, 0)
     const ore = omsetning.get(sort.vare_id)!
     const deler = delEtterVekt(ore, vekter)
@@ -147,11 +161,12 @@ export function fordel(g: Fordelingsgrunnlag): Fordelingsrapport {
       vare_id: sort.vare_id,
       navn: sort.navn,
       lager: sort.lager,
+      eier: sort.eier && medbonder.includes(sort.eier) ? sort.eier : null,
+      felles: !sort.eier && sort.felles,
       solgt: solgt.get(sort.vare_id)!,
       omsetning: tilKroner(ore),
       bonder: bonder.map((bonde, i) => ({
         bonde,
-        antall: antall[i],
         andel: Math.round((vekter[i] / sum) * 10000) / 100,
         belop: tilKroner(deler[i]),
       })),
@@ -190,5 +205,6 @@ export function fordel(g: Fordelingsgrunnlag): Fordelingsrapport {
     plattform_prosent: g.plattform_prosent,
     ordre: telle.filter((o) => !o.tillegg).length,
     refundert: g.ordre.length - telle.length,
+    delvis_refundert: tilKroner(telle.reduce((s, o) => s + tilOre(o.refundert ?? 0), 0)),
   }
 }

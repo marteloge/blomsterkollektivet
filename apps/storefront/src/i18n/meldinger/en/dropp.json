@@ -171,7 +171,8 @@
     "stilker": "Three stems of {navn}",
     "faaIgjen": "Few left: {antall}",
     "utsolgt": "Sold out",
-    "utenRabatt": "no discount"
+    "utenRabatt": "no discount",
+    "fra": "From {merke}"
   },
   "velg": {
     "farre": "Fewer {hva}",
@@ -215,6 +216,7 @@
     "stigeFra": "{fra} or more",
     "perPlugg": "{pris} per plug",
     "stigenote": "All the varieties you choose yourself are counted together. Packs have a fixed price.",
+    "pluggstorrelse": "Plug size",
     "selges": "Sold in",
     "selgesVerdi": "sets of {enhet} of the same variety",
     "sendes": "Ships",

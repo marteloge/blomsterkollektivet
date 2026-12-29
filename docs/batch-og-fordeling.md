@@ -1,6 +1,6 @@
 # Batcher og fordelingsnøkkel
 
-Status: regel A (pro rata) er bestemt 2026-12-10. Resten er forslag.
+Status: regel A (pro rata) ble bestemt 2026-12-10 og bygget 2026-12-22 som antall plugger per medbonde per sort. Den er erstattet 2026-12-29: hver sort har én eier, og bare det som er kjøpt inn sammen, deles, med én prosent. Se [forste-dropp-betaling.md](forste-dropp-betaling.md), «Flere bønder i samme dropp». Resten her er forslag og historie.
 
 Partneren her er det samme som en blomsterbonde i [blomsterbonder.md](blomsterbonder.md). Modellen er ikke låst til to.
 

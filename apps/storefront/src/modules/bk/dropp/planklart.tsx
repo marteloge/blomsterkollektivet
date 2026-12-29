@@ -4,7 +4,7 @@ import { Dropp } from "@lib/bk/typer"
 import { bondeneI, merkene } from "@modules/bk/felles/bondemerke"
 import "styles/planflate.css"
 import { Antall } from "./bruk-brett"
-import { useDroppTekst } from "./vare"
+import { sortlinjenavn, useDroppTekst } from "./vare"
 
 type Props = { dropp: Dropp; antall: Antall }
 
@@ -18,7 +18,7 @@ export default function Planklart({ dropp, antall }: Props) {
   const linjer = Object.entries(antall).flatMap(([vare_id, n]) => {
     const sort = dropp.sorter.find((s) => s.id === vare_id)
     if (sort) {
-      return [{ vare_id, navn: sort.fullt_navn, verdi: t("planflate.epost.plugger", { antall: n }) }]
+      return [{ vare_id, navn: sortlinjenavn(dropp, sort), verdi: t("planflate.epost.plugger", { antall: n }) }]
     }
     const pakke = dropp.pakker.find((p) => p.id === vare_id)
     return pakke ? [{ vare_id, navn: pakke.navn, verdi: t("planflate.epost.pakker", { antall: n }) }] : []
@@ -27,7 +27,7 @@ export default function Planklart({ dropp, antall }: Props) {
   const vist = eksempel
     ? dropp.sorter.slice(0, 3).map((sort) => ({
         vare_id: sort.id,
-        navn: sort.fullt_navn,
+        navn: sortlinjenavn(dropp, sort),
         verdi: t("planflate.epost.plugger", { antall: dropp.enhet }),
       }))
     : linjer

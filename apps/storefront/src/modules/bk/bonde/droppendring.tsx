@@ -14,11 +14,15 @@ import Sortvelger, { Sortvalg } from "./sortvelger"
 // ENDRE ET DROPP SOM ER LAGT UT. Kundene kan ha bestilt, så mindre kan endres enn i oppsettet. Reglene holdes av
 // Medusa (src/workflows/dropp/endre-dropp.ts), og feltene her viser dem før hun prøver: prisen er låst når den står
 // fast, og antallet kan ikke settes under det som er bestilt. Bare det hun har endret, sendes.
+//
+// FLERE BØNDER I DROPPET. Hovedbonden endrer droppet og sine egne sorter. En medbonde (dropp.rolle) ser bare sortene:
+// hun legger inn sine egne og endrer dem. Sortene til de andre bøndene står under, til å se på. Samme sort kan stå to
+// ganger i droppet, én per bonde, så sortene skilles på vare_id, ikke på navnet.
 
 // rabattkort: kortet «Sluttsalg og rabattkode», med de to fristene. Bestillingsfristen endres der, ikke under «Om droppet».
 type Props = { start: Droppendringsgrunnlag; forslag: Sortforslag[]; arter: Valgbarart[]; rabattkort: Rabattkort | null }
 
-type Ny = Sortvalg & { pris: number; antall: number; med_i_rabatt: boolean }
+type Ny = Sortvalg & { pris: number; antall: number; med_i_rabatt: boolean; pluggstorrelse: string }
 
 const liste = (tekst: string) =>
   tekst
@@ -33,7 +37,11 @@ const skjemaFra = (dropp: Droppendringsgrunnlag) => ({
   sendes: dropp.sendes,
   tagger: dropp.tagger.join(", "),
   toppbilde: dropp.toppbilde,
-  sorter: Object.fromEntries(dropp.sorter.map((sort) => [sort.nokkel, { pris: sort.pris, antall: sort.antall }])),
+  sorter: Object.fromEntries(
+    dropp.sorter
+      .filter((sort) => sort.min)
+      .map((sort) => [sort.vare_id, { pris: sort.pris, antall: sort.antall, pluggstorrelse: sort.pluggstorrelse ?? "" }])
+  ),
 })
 
 export default function Droppendringsskjema({ start, forslag, arter, rabattkort }: Props) {
@@ -47,30 +55,48 @@ export default function Droppendringsskjema({ start, forslag, arter, rabattkort 
 
   const endre = <K extends keyof typeof skjema>(felt: K, verdi: (typeof skjema)[K]) =>
     settSkjema((s) => ({ ...s, [felt]: verdi }))
-  const endreSort = (nokkel: string, endring: Partial<{ pris: number; antall: number }>) =>
-    settSkjema((s) => ({ ...s, sorter: { ...s.sorter, [nokkel]: { ...s.sorter[nokkel], ...endring } } }))
+  const endreSort = (vare_id: string, endring: Partial<{ pris: number; antall: number; pluggstorrelse: string }>) =>
+    settSkjema((s) => ({ ...s, sorter: { ...s.sorter, [vare_id]: { ...s.sorter[vare_id], ...endring } } }))
 
-  // Endringene slik Medusa tar imot dem: bare feltene og sortene som er annerledes enn i droppet.
+  const hovedbonde = dropp.rolle === "hovedbonde"
+  // Sortene hun kan endre, og de andre bøndenes, som hun bare ser.
+  const mine = dropp.sorter.filter((sort) => sort.min)
+  const andres = dropp.sorter.filter((sort) => !sort.min)
+
+  // Endringene slik Medusa tar imot dem: bare feltene og sortene som er annerledes enn i droppet. Det som gjelder
+  // hele droppet, sender bare hovedbonden.
   const endring: Droppendring = {}
-  if (skjema.navn.trim() !== dropp.navn) endring.navn = skjema.navn.trim()
-  if (skjema.ingress.trim() !== dropp.ingress) endring.ingress = skjema.ingress.trim()
-  if (skjema.sendes.trim() !== dropp.sendes) endring.sendes = skjema.sendes.trim()
-  if (liste(skjema.tagger).join("\n") !== dropp.tagger.join("\n")) endring.tagger = liste(skjema.tagger)
-  if (JSON.stringify(skjema.toppbilde) !== JSON.stringify(dropp.toppbilde)) endring.toppbilde = skjema.toppbilde
+  if (hovedbonde) {
+    if (skjema.navn.trim() !== dropp.navn) endring.navn = skjema.navn.trim()
+    if (skjema.ingress.trim() !== dropp.ingress) endring.ingress = skjema.ingress.trim()
+    if (skjema.sendes.trim() !== dropp.sendes) endring.sendes = skjema.sendes.trim()
+    if (liste(skjema.tagger).join("\n") !== dropp.tagger.join("\n")) endring.tagger = liste(skjema.tagger)
+    if (JSON.stringify(skjema.toppbilde) !== JSON.stringify(dropp.toppbilde)) endring.toppbilde = skjema.toppbilde
+  }
   const varer: NonNullable<Droppendring["varer"]> = []
-  for (const sort of dropp.sorter) {
-    const ny = skjema.sorter[sort.nokkel]
-    if (ny && (ny.antall !== sort.antall || ny.pris !== sort.pris)) {
+  for (const sort of mine) {
+    const ny = skjema.sorter[sort.vare_id]
+    const plugg = ny?.pluggstorrelse.trim() ?? ""
+    const nyPlugg = plugg !== (sort.pluggstorrelse ?? "")
+    if (ny && (ny.antall !== sort.antall || ny.pris !== sort.pris || nyPlugg)) {
       varer.push({
         art: sort.art,
         sort: sort.sort,
         antall: ny.antall,
         ...(ny.pris !== sort.pris ? { pris: ny.pris } : {}),
+        ...(nyPlugg ? { pluggstorrelse: plugg || null } : {}),
       })
     }
   }
   for (const sort of nye) {
-    varer.push({ art: sort.art, sort: sort.sort, antall: sort.antall, pris: sort.pris, med_i_rabatt: sort.med_i_rabatt })
+    varer.push({
+      art: sort.art,
+      sort: sort.sort,
+      antall: sort.antall,
+      pris: sort.pris,
+      med_i_rabatt: sort.med_i_rabatt,
+      pluggstorrelse: sort.pluggstorrelse.trim() || null,
+    })
   }
   if (varer.length) endring.varer = varer
   const endret = Object.keys(endring).length > 0
@@ -95,8 +121,9 @@ export default function Droppendringsskjema({ start, forslag, arter, rabattkort 
     })
   }
 
-  // NYE SORTER. En sort som venter på godkjenning i plantebiblioteket, kan ikke selges ennå.
-  const iDroppet = new Set([...dropp.sorter.map((sort) => sort.nokkel), ...nye.map((sort) => `${sort.art}/${sort.sort}`)])
+  // NYE SORTER. En sort som venter på godkjenning i plantebiblioteket, kan ikke selges ennå. En sort en annen bonde
+  // har i droppet, kan hun legge inn likevel: da er den hennes egen vare, ved siden av den andre.
+  const iDroppet = new Set([...mine.map((sort) => sort.nokkel), ...nye.map((sort) => `${sort.art}/${sort.sort}`)])
   const leggTil = (valg: Sortvalg) => {
     if (valg.venter) {
       settMelding({ feil: t("dropp.endre.maaGodkjennes", { navn: valg.navn }) })
@@ -105,7 +132,7 @@ export default function Droppendringsskjema({ start, forslag, arter, rabattkort 
     settNye((alle) =>
       alle.some((s) => s.art === valg.art && s.sort === valg.sort)
         ? alle
-        : [...alle, { ...valg, pris: 0, antall: 0, med_i_rabatt: true }]
+        : [...alle, { ...valg, pris: 0, antall: 0, med_i_rabatt: true, pluggstorrelse: "" }]
     )
   }
   const endreNy = (i: number, endring: Partial<Ny>) =>
@@ -130,9 +157,17 @@ export default function Droppendringsskjema({ start, forslag, arter, rabattkort 
     )
   }
 
+  // Merket ved en sort hun ikke kan endre: «Felles», eller bonden som eier den.
+  const eierAv = (sort: (typeof dropp.sorter)[number]) =>
+    sort.felles
+      ? t("dropp.endre.eierFelles")
+      : t("dropp.endre.eierFra", { merke: sort.eier?.merke ?? dropp.hovedbonde.merke })
+
   return (
     <>
-      <p className="konto-ingress">{t("dropp.endre.ingress")}</p>
+      <p className="konto-ingress">
+        {hovedbonde ? t("dropp.endre.ingress") : t("dropp.endre.ingressMedbonde", { merke: dropp.hovedbonde.merke })}
+      </p>
       <section>
         <h2>{t("dropp.endre.status")}</h2>
         <p>
@@ -151,7 +186,7 @@ export default function Droppendringsskjema({ start, forslag, arter, rabattkort 
                   : t("dropp.endre.statusApent")
             : t("dropp.endre.statusKommer")}
         </p>
-        {(dropp.status === "kommer" || dropp.status === "apent") && (
+        {hovedbonde && (dropp.status === "kommer" || dropp.status === "apent") && (
           <Bekreft
             knapp={t("dropp.avslutt.knapp")}
             sporsmal={t("dropp.avslutt.sporsmal")}
@@ -173,66 +208,83 @@ export default function Droppendringsskjema({ start, forslag, arter, rabattkort 
       </section>
 
       {/* De to fristene og rabattkoden. Datoene lagres for seg, og skjemaet under ser det nye droppet. */}
-      <Sluttsalgkort
-        dropp={dropp}
-        start={rabattkort}
-        lagret={settDropp}
-      />
+      {hovedbonde && <Sluttsalgkort dropp={dropp} start={rabattkort} lagret={settDropp} />}
 
       <form className="bonde-oppsett" onSubmit={lagre}>
-        <section>
-          <h2>{t("oppsett.omDroppet")}</h2>
-          <div className="bonde-felter">
-            <Linje tittel={t("oppsett.navn")} hjelp={t("dropp.endre.navnHjelp")}>
-              <input value={skjema.navn} maxLength={60} required onChange={(e) => endre("navn", e.target.value)} />
-            </Linje>
-            <Linje tittel={t("oppsett.ingress")} hjelp={t("oppsett.ingressHjelp")}>
-              <textarea
-                rows={3}
-                value={skjema.ingress}
-                maxLength={400}
-                required
-                onChange={(e) => endre("ingress", e.target.value)}
-              />
-            </Linje>
-            <Linje tittel={t("oppsett.sendes")} hjelp={t("oppsett.sendesHjelp")}>
-              <input value={skjema.sendes} maxLength={60} required onChange={(e) => endre("sendes", e.target.value)} />
-            </Linje>
-            <Linje tittel={t("oppsett.merkelapper")} hjelp={t("oppsett.merkelapperHjelp")}>
-              <input value={skjema.tagger} onChange={(e) => endre("tagger", e.target.value)} />
-            </Linje>
-          </div>
-        </section>
+        {hovedbonde && (
+          <>
+            <section>
+              <h2>{t("oppsett.omDroppet")}</h2>
+              <div className="bonde-felter">
+                <Linje tittel={t("oppsett.navn")} hjelp={t("dropp.endre.navnHjelp")}>
+                  <input value={skjema.navn} maxLength={60} required onChange={(e) => endre("navn", e.target.value)} />
+                </Linje>
+                <Linje tittel={t("oppsett.ingress")} hjelp={t("oppsett.ingressHjelp")}>
+                  <textarea
+                    rows={3}
+                    value={skjema.ingress}
+                    maxLength={400}
+                    required
+                    onChange={(e) => endre("ingress", e.target.value)}
+                  />
+                </Linje>
+                <Linje tittel={t("oppsett.sendes")} hjelp={t("oppsett.sendesHjelp")}>
+                  <input value={skjema.sendes} maxLength={60} required onChange={(e) => endre("sendes", e.target.value)} />
+                </Linje>
+                <Linje tittel={t("oppsett.merkelapper")} hjelp={t("oppsett.merkelapperHjelp")}>
+                  <input value={skjema.tagger} onChange={(e) => endre("tagger", e.target.value)} />
+                </Linje>
+              </div>
+            </section>
+
+            <section>
+              <h2>{t("oppsett.toppbilde")}</h2>
+              <Toppbilde toppbilde={skjema.toppbilde} endre={(bilde) => endre("toppbilde", bilde)} />
+            </section>
+          </>
+        )}
 
         <section>
-          <h2>{t("oppsett.toppbilde")}</h2>
-          <Toppbilde toppbilde={skjema.toppbilde} endre={(bilde) => endre("toppbilde", bilde)} />
-        </section>
-
-        <section>
-          <h2>{t("oppsett.sortene")}</h2>
+          <h2>{hovedbonde ? t("oppsett.sortene") : t("dropp.endre.sorteneDine")}</h2>
           <p>{t("dropp.endre.sorterTekst")}</p>
+          <p className="bonde-hjelp">{t("dropp.endre.pluggstorrelseHjelp")}</p>
           {dropp.status === "apent" && <p className="bonde-hjelp">{t("dropp.endre.prisLastApent")}</p>}
-          <div className="bonde-varer">
+          {mine.length === 0 && nye.length === 0 && <p className="bonde-tomt">{t("dropp.endre.ingenSorter")}</p>}
+          <div className="bonde-varer bonde-varer-plugg" hidden={mine.length === 0 && nye.length === 0}>
             <div className="bonde-varehode" aria-hidden="true">
               <span>{t("oppsett.sort")}</span>
+              <span>{t("dropp.endre.pluggstorrelse")}</span>
               <span>{t("oppsett.prisPerPlugg")}</span>
               <span>{t("oppsett.pluggerDuHar")}</span>
               <span>{t("dropp.endre.bestilt")}</span>
             </div>
             <ul>
-              {dropp.sorter.map((sort) => {
-                const verdi = skjema.sorter[sort.nokkel] ?? { pris: sort.pris, antall: sort.antall }
+              {mine.map((sort) => {
+                const verdi = skjema.sorter[sort.vare_id] ?? {
+                  pris: sort.pris,
+                  antall: sort.antall,
+                  pluggstorrelse: sort.pluggstorrelse ?? "",
+                }
                 // Prisen står fast når droppet er åpent (sagt én gang over), og når noen har sorten på brettet
                 // eller har bestilt den (sagt ved sorten).
                 const pabrett = sort.pa_brett || sort.solgt > 0 ? t("dropp.endre.prisLastBrett") : undefined
                 const prislas = dropp.status === "apent" ? t("dropp.endre.prisLastApent") : pabrett
+                const under = [sort.felles ? t("dropp.endre.eierFelles") : "", pabrett ?? ""].filter(Boolean).join(" · ")
                 return (
-                  <li key={sort.nokkel} className="bonde-varerad">
+                  <li key={sort.vare_id} className="bonde-varerad">
                     <div className="bonde-sorthode">
                       <Portrett url={sort.portrett} navn={sort.navn} />
-                      <Sortnavn navn={sort.navn} venter={false} under={pabrett} />
+                      <Sortnavn navn={sort.navn} venter={false} under={under || undefined} />
                     </div>
+                    <label className="bonde-celle">
+                      <span>{t("dropp.endre.pluggstorrelse")}</span>
+                      <input
+                        value={verdi.pluggstorrelse}
+                        maxLength={40}
+                        aria-label={t("dropp.endre.pluggstorrelseFor", { navn: sort.navn })}
+                        onChange={(e) => endreSort(sort.vare_id, { pluggstorrelse: e.target.value })}
+                      />
+                    </label>
                     <label className="bonde-celle">
                       <span>{t("oppsett.prisPerPlugg")}</span>
                       <Tall
@@ -241,7 +293,7 @@ export default function Droppendringsskjema({ start, forslag, arter, rabattkort 
                         disabled={!!prislas}
                         title={prislas}
                         aria-label={t("oppsett.prisFor", { navn: sort.navn })}
-                        endre={(tall) => endreSort(sort.nokkel, { pris: tall })}
+                        endre={(tall) => endreSort(sort.vare_id, { pris: tall })}
                       />
                     </label>
                     <label className="bonde-celle">
@@ -251,7 +303,7 @@ export default function Droppendringsskjema({ start, forslag, arter, rabattkort 
                         min={sort.solgt}
                         hele
                         aria-label={t("oppsett.pluggerAv", { navn: sort.navn })}
-                        endre={(tall) => endreSort(sort.nokkel, { antall: tall })}
+                        endre={(tall) => endreSort(sort.vare_id, { antall: tall })}
                       />
                     </label>
                     <span className="bonde-bestilt">
@@ -268,6 +320,15 @@ export default function Droppendringsskjema({ start, forslag, arter, rabattkort 
                     <Portrett url={sort.bilde} navn={sort.navn} />
                     <Sortnavn navn={sort.navn} venter={false} under={t("dropp.endre.ny")} />
                   </div>
+                  <label className="bonde-celle">
+                    <span>{t("dropp.endre.pluggstorrelse")}</span>
+                    <input
+                      value={sort.pluggstorrelse}
+                      maxLength={40}
+                      aria-label={t("dropp.endre.pluggstorrelseFor", { navn: sort.navn })}
+                      onChange={(e) => endreNy(i, { pluggstorrelse: e.target.value })}
+                    />
+                  </label>
                   <label className="bonde-celle">
                     <span>{t("oppsett.prisPerPlugg")}</span>
                     <Tall
@@ -307,8 +368,40 @@ export default function Droppendringsskjema({ start, forslag, arter, rabattkort 
           </div>
           <p className="bonde-undertittel">{t("dropp.endre.leggTil")}</p>
           <p className="bonde-hjelp">{t("dropp.endre.leggTilHjelp", { enhet: dropp.enhet })}</p>
+          {andres.length > 0 && <p className="bonde-hjelp">{t("dropp.endre.leggTilSamme")}</p>}
           <Sortvelger valgt={iDroppet} leggTil={leggTil} forslag={forslag} arter={arter} />
         </section>
+
+        {/* Sortene til de andre bøndene i droppet. Hun ser dem, men endrer dem ikke. */}
+        {andres.length > 0 && (
+          <section>
+            <h2>{t("dropp.endre.andresTittel")}</h2>
+            <p>{t("dropp.endre.andresTekst")}</p>
+            <div className="bonde-varer bonde-varer-plugg">
+              <div className="bonde-varehode" aria-hidden="true">
+                <span>{t("oppsett.sort")}</span>
+                <span>{t("dropp.endre.pluggstorrelse")}</span>
+                <span>{t("oppsett.prisPerPlugg")}</span>
+                <span>{t("dropp.endre.plugger")}</span>
+                <span>{t("dropp.endre.bestilt")}</span>
+              </div>
+              <ul>
+                {andres.map((sort) => (
+                  <li key={sort.vare_id} className="bonde-varerad bonde-varerad-les">
+                    <div className="bonde-sorthode">
+                      <Portrett url={sort.portrett} navn={sort.navn} />
+                      <Sortnavn navn={sort.navn} venter={false} under={eierAv(sort)} />
+                    </div>
+                    <span data-navn={t("dropp.endre.pluggstorrelse")}>{sort.pluggstorrelse}</span>
+                    <span data-navn={t("oppsett.prisPerPlugg")}>{kr(sort.pris)}</span>
+                    <span data-navn={t("dropp.endre.plugger")}>{sort.antall}</span>
+                    <span className="bonde-bestilt">{t("dropp.endre.bestiltAv", { antall: sort.solgt })}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         <section>
           <h2>{t("dropp.endre.fast")}</h2>

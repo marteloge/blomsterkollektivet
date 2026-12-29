@@ -6,7 +6,7 @@ import { useFormatter, useTranslations } from "next-intl"
 import { CSSProperties, useLayoutEffect, useRef, useState } from "react"
 import "styles/planflate.css"
 import Planlegg, { Planlegging } from "./planlegg"
-import { hoderI, useDroppTekst } from "./vare"
+import { hoderI, sortlinjenavn, useDroppTekst } from "./vare"
 
 // smal: under 900 px har brettet åtte plasser i bredden i stedet for seks. Samme grense som i stilarket.
 type Props = { dropp: Dropp; plan: Planlegging; innlogget: boolean; smal: boolean }
@@ -83,7 +83,7 @@ export default function Planflate({ dropp, plan, innlogget, smal }: Props) {
         nokkel: `${vare_id}:${i}`,
         vare_id,
         pakke: false,
-        navn: sort.fullt_navn,
+        navn: sortlinjenavn(dropp, sort),
         bilde: sort.portrett,
       }))
     }
@@ -180,11 +180,11 @@ export default function Planflate({ dropp, plan, innlogget, smal }: Props) {
                   <button
                     type="button"
                     className="pf-sort"
-                    aria-label={t("planflate.leggTil", { antall: dropp.enhet, navn: sort.fullt_navn })}
+                    aria-label={t("planflate.leggTil", { antall: dropp.enhet, navn: sortlinjenavn(dropp, sort) })}
                     onClick={(e) => leggTilSort(sort.id, e.currentTarget.querySelector("img"))}
                   >
                     <Hode bilde={sort.portrett} navn={sort.fullt_navn} />
-                    <b>{sort.fullt_navn}</b>
+                    <b>{sortlinjenavn(dropp, sort)}</b>
                     {farge && <span>{farge}</span>}
                     <i className={`pf-tall${har ? " har" : ""}`} aria-hidden="true">
                       {har || "+"}

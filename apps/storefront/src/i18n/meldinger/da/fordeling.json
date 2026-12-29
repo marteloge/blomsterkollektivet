@@ -5,26 +5,33 @@
   "tilbake": "Alle drops",
   "tittel": "Fordeling",
   "lenke": "Fordeling",
-  "ingressHovedbonde": "Sælger du plugs sammen med andre avlere, tilføjer du dem som medavlere og skriver, hvor mange plugs hver har af sorterne. Salget af hver sort deles i samme forhold. Pengene kommer til dig, og rapporten nedenfor er grundlaget, når I gør op.",
-  "ingressMedbonde": "Du er medavler i {dropp} fra {merke}. Salget af hver sort deles efter, hvor mange plugs hver har. {merke} får pengene og gør op med dig efter rapporten.",
+  "ingressHovedbonde": "Sælger du plugs sammen med andre avlere, tilføjer du dem som medavlere. Hver medavler lægger sine egne sorter ind i droppet og får hele salget af dem. De sorter, I har købt ind sammen, markerer du som fælles, og de deles efter procenten. Pengene kommer til dig, og rapporten nedenfor er grundlaget, når I gør op.",
+  "ingressMedbonde": "Du er medavler i {dropp} fra {merke}. Du får hele salget af de sorter, du har lagt ind, og din procent af de fælles sorter. {merke} får pengene og gør op med dig efter rapporten.",
   "medbonder": {
     "tittel": "Medavlere",
-    "under": "Avlere, der sælger plugs i droppet sammen med dig. Kun godkendte avlere kan vælges.",
+    "under": "Avlere, der sælger plugs i droppet sammen med dig. De lægger selv deres egne sorter ind og ændrer dem. Kun godkendte avlere kan vælges.",
+    "prosent": "% af de fælles sorter",
+    "prosentFor": "Procenten {merke} har af de fælles sorter",
+    "duHar": "Du har resten: {prosent} %.",
+    "over": "Medavlerne har mere end 100 procent tilsammen.",
     "ingen": "Ingen medavlere. Hele salget er dit.",
     "velg": "Tilføj en medavler",
     "ingenValgt": "Vælg en avler",
     "leggTil": "Tilføj",
     "taBort": "Fjern {merke}",
-    "taBortHjelp": "Fjerner du en medavler, går hendes plugs ud af fordelingen, når du gemmer."
+    "taBortHjelp": "En medavler, der har lagt sorter ind i droppet, kan ikke fjernes."
   },
   "nokkel": {
-    "tittel": "Plugs pr. avler",
-    "under": "Hvor mange plugs hver medavler har af sorten. Du har resten. »I droppet« er plugsene på lageret og dem, der allerede er pakket.",
+    "tittel": "Hvem ejer sorterne",
+    "under": "En sort, som en medavler har lagt ind, er hendes. De sorter, du har lagt ind, er dine, medmindre du sætter kryds ved fælles: så deles salget efter procenterne ovenfor. »I droppet« er plugsene på lageret og dem, der allerede er pakket.",
     "sort": "Sort",
     "iDroppet": "I droppet",
-    "deg": "{merke} (dig)",
-    "feltFor": "Plugs af {sort} fra {merke}",
-    "forMange": "For mange",
+    "eier": "Ejer",
+    "din": "Din",
+    "felles": "Fælles",
+    "fellesFor": "{sort} er fælles",
+    "alleFelles": "Alle mine er fælles",
+    "ingenFelles": "Ingen er fælles",
     "lagre": "Gem fordelingen",
     "lagret": "Fordelingen er gemt.",
     "gikkIkke": "Det lykkedes ikke. Prøv igen."
@@ -37,7 +44,8 @@
     "iDroppet": "I droppet",
     "solgt": "Solgt",
     "omsetning": "Salg",
-    "plugger": "{antall, plural, one {# plug} other {# plugs}}",
+    "felles": "Fælles",
+    "delvisRefundert": "{belop} er betalt tilbage på bestillinger, der ikke er helt refunderet. Det er ikke trukket fra nogen, for en refusion står ikke på en sort. Gør op for det indbyrdes.",
     "sum": "Sum",
     "perBonde": "Pr. avler",
     "bonde": "Avler",
@@ -50,6 +58,7 @@
   },
   "oversikt": {
     "tittel": "Drops, hvor du er medavler",
-    "fra": "Fra {merke}"
+    "fra": "Fra {merke}",
+    "leggInn": "Mine sorter"
   }
 }

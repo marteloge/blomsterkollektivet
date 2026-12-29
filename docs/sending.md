@@ -1,5 +1,7 @@
 # Sending: flere dropp i samme pakke, og betaling til flere bønder
 
+**Valgt 2026-12-29:** til den første sendingen legges alt i ett dropp med flere bønder, der hver sort har én eier. Det er bygget, se [forste-dropp-betaling.md](forste-dropp-betaling.md), «Flere bønder i samme dropp». Sendingen under, med flere dropp i samme pakke og én betaling per bonde, er ikke bygget, og er veien når bønder skal selge hver for seg med pengene rett til hver.
+
 Skrevet 2026-12-28 etter spørsmål fra Marte. Stripe er lest på Stripes egne sider og prøvd i sandboxen samme dag. Ingenting er bygget. Det som gjelder merverdiavgift og hvem som er selger etter norsk lov, er min lesning og må til regnskapsfører.
 
 Henger sammen med [betaling-i-kassen.md](betaling-i-kassen.md) (slik kassen er bygget), [betalingslosning.md](betalingslosning.md) (oppsettet i Stripe) og [forste-dropp-betaling.md](forste-dropp-betaling.md) (tillegg uten frakt, medbonde).

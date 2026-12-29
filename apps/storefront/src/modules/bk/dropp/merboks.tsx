@@ -6,7 +6,7 @@ import { useFormatter, useTranslations } from "next-intl"
 import Link from "next/link"
 import { useEffect, useRef } from "react"
 import { Antall } from "./bruk-brett"
-import { DroppTekst, FAA, hoderI, useDroppTekst, velgPakke, velgSort } from "./vare"
+import { bondeVed, DroppTekst, FAA, hoderI, sortlinjenavn, useDroppTekst, velgPakke, velgSort } from "./vare"
 import Velg from "./velg"
 
 type Props = {
@@ -86,6 +86,8 @@ export default function Merboks({ dropp, antall, aapent, teller, apen, lukk, end
   const sort = type === "s" ? dropp.sorter.find((s) => s.id === id) : undefined
   const pakke = type === "p" ? dropp.pakker.find((p) => p.id === id) : undefined
   const farge = sort && fargetekst(tb, format, sort)
+  // Har droppet flere bønder, står bonden som eier pluggene, ved sorten.
+  const fra = sort && bondeVed(dropp, sort)
 
   return (
     // Et trykk utenfor boksen lukker den, og krysset. Escape lukker den av seg selv.
@@ -115,10 +117,16 @@ export default function Merboks({ dropp, antall, aapent, teller, apen, lukk, end
             <Bildemerke bilde={sort.stilker ?? sort.portrett} />
           </div>
           <div>
-            <p className="serie">{sort.serie}</p>
+            <p className="serie">{[sort.serie, fra && t("hyller.fra", { merke: fra })].filter(Boolean).join(" · ")}</p>
             <h2 id="mertittel">{sort.navn}</h2>
             <p className="om">{[farge && `${farge}.`, sort.serieomtale].filter(Boolean).join(" ")}</p>
             <dl className="fakta">
+              {sort.pluggstorrelse && (
+                <div>
+                  <dt>{t("merboks.pluggstorrelse")}</dt>
+                  <dd>{sort.pluggstorrelse}</dd>
+                </div>
+              )}
               {dropp.enhet > 1 && (
                 <div>
                   <dt>{t("merboks.selges")}</dt>
@@ -173,7 +181,7 @@ export default function Merboks({ dropp, antall, aapent, teller, apen, lukk, end
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       {s.portrett && <img src={s.portrett.url} alt="" />}
                       <span>
-                        {linje.antall} × {s.fullt_navn}
+                        {linje.antall} × {sortlinjenavn(dropp, s)}
                       </span>
                     </li>
                   )

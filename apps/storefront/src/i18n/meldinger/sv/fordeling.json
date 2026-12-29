@@ -5,26 +5,33 @@
   "tilbake": "Alla drops",
   "tittel": "Fördelning",
   "lenke": "Fördelning",
-  "ingressHovedbonde": "Säljer du pluggar tillsammans med andra odlare lägger du till dem som medodlare och skriver hur många pluggar var och en har av sorterna. Försäljningen av varje sort delas i samma förhållande. Pengarna kommer till dig, och rapporten nedan är underlaget när ni gör upp.",
-  "ingressMedbonde": "Du är medodlare i {dropp} från {merke}. Försäljningen av varje sort delas efter hur många pluggar var och en har. {merke} får pengarna och gör upp med dig enligt rapporten.",
+  "ingressHovedbonde": "Säljer du pluggar tillsammans med andra odlare lägger du till dem som medodlare. Varje medodlare lägger in sina egna sorter i dropen och får hela försäljningen av dem. Sorterna ni har köpt in tillsammans markerar du som gemensamma, och de delas efter procenten. Pengarna kommer till dig, och rapporten nedan är underlaget när ni gör upp.",
+  "ingressMedbonde": "Du är medodlare i {dropp} från {merke}. Du får hela försäljningen av sorterna du har lagt in, och din procent av de gemensamma sorterna. {merke} får pengarna och gör upp med dig enligt rapporten.",
   "medbonder": {
     "tittel": "Medodlare",
-    "under": "Odlare som säljer pluggar i dropen tillsammans med dig. Bara godkända odlare kan väljas.",
+    "under": "Odlare som säljer pluggar i dropen tillsammans med dig. De lägger in och ändrar sina egna sorter själva. Bara godkända odlare kan väljas.",
+    "prosent": "% av de gemensamma sorterna",
+    "prosentFor": "Procenten {merke} har av de gemensamma sorterna",
+    "duHar": "Du har resten: {prosent} %.",
+    "over": "Medodlarna har mer än 100 procent tillsammans.",
     "ingen": "Inga medodlare. Hela försäljningen är din.",
     "velg": "Lägg till en medodlare",
     "ingenValgt": "Välj en odlare",
     "leggTil": "Lägg till",
     "taBort": "Ta bort {merke}",
-    "taBortHjelp": "Tar du bort en medodlare försvinner hennes pluggar ur fördelningen när du sparar."
+    "taBortHjelp": "En medodlare som har lagt in sorter i dropen kan inte tas bort."
   },
   "nokkel": {
-    "tittel": "Pluggar per odlare",
-    "under": "Hur många pluggar varje medodlare har av sorten. Du har resten. ”I dropen” är pluggarna i lagret och de som redan är packade.",
+    "tittel": "Vem äger sorterna",
+    "under": "En sort som en medodlare har lagt in är hennes. Sorterna du har lagt in är dina, om du inte kryssar för gemensam: då delas försäljningen efter procenten ovan. ”I dropen” är pluggarna i lagret och de som redan är packade.",
     "sort": "Sort",
     "iDroppet": "I dropen",
-    "deg": "{merke} (du)",
-    "feltFor": "Pluggar av {sort} från {merke}",
-    "forMange": "För många",
+    "eier": "Ägare",
+    "din": "Din",
+    "felles": "Gemensam",
+    "fellesFor": "{sort} är gemensam",
+    "alleFelles": "Alla mina är gemensamma",
+    "ingenFelles": "Ingen är gemensam",
     "lagre": "Spara fördelningen",
     "lagret": "Fördelningen är sparad.",
     "gikkIkke": "Det gick inte. Försök en gång till."
@@ -37,7 +44,8 @@
     "iDroppet": "I dropen",
     "solgt": "Sålt",
     "omsetning": "Försäljning",
-    "plugger": "{antall, plural, one {# plugg} other {# pluggar}}",
+    "felles": "Gemensam",
+    "delvisRefundert": "{belop} har betalats tillbaka på beställningar som inte är helt återbetalda. Det är inte draget från någon, eftersom en återbetalning inte hör till en sort. Gör upp om det er emellan.",
     "sum": "Summa",
     "perBonde": "Per odlare",
     "bonde": "Odlare",
@@ -50,6 +58,7 @@
   },
   "oversikt": {
     "tittel": "Drops där du är medodlare",
-    "fra": "Från {merke}"
+    "fra": "Från {merke}",
+    "leggInn": "Mina sorter"
   }
 }

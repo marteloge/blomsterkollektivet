@@ -27,6 +27,7 @@ import {
   opprettDroppvarerStep,
   Sort,
   sortproduktFor,
+  sortprodukthandle,
 } from "./opprett-dropp"
 import { Droppendring, sluttenAvDagen, sortnokkel } from "./skjema"
 
@@ -44,8 +45,16 @@ import { Droppendring, sluttenAvDagen, sortnokkel } from "./skjema"
 //              kunden alt har lagt på brettet. Bestillinger beholder alltid prisen de ble gjort med.
 //   Nye sorter: kan legges til med pris og antall, også når droppet er åpent. De må være godkjent i
 //              plantebiblioteket, med portrett, som når droppet lages.
+//   Pluggstørrelsen: fritt, som teksten om droppet. Den står på kortet i butikken.
 //   Fast:      frakt, salgsenhet, levering, rabattrinn, pakker, og om en sort som er der, er med i rabatten.
 //              Det er penger kunden har regnet med. Nye sorter i rabatten kommer med i rabattrinnene og rabattkoden.
+//
+// HVEM: hovedbonden, og medbøndene i droppet (src/modules/dropp/models/medbonde.ts). Hver bonde endrer bare sine egne
+// sorter (min i src/lib/droppendring.ts): hovedbonden sine egne og de felles, en medbonde dem hun selv har lagt inn.
+// Alt som gjelder droppet (tekst, frister, bilde), er hovedbondens alene. En sort bonden sender som ikke er blant
+// hennes egne, er ny for henne, også når en annen bonde i droppet har den samme sorten: da får droppet sorten to
+// ganger, én per bonde, med hver sin pris og sitt lager. Slik kan ingen endre en annen bondes vare ved å sende den.
+// Sorten en medbonde legger inn, er hennes (droppvare.eier_id), men ligger på hovedbondens lagersted, for alt pakkes der.
 //
 // Alt kontrolleres før noe endres, og alle feilene kommer samlet, skrevet for bonden. Går noe galt underveis,
 // settes alt tilbake. Kontrollen og endringene skjer under den samme låsen som kassen tar når et brett blir en
@@ -56,12 +65,21 @@ type EndreInn = Droppendring & { handle: string; bonde_id: string }
 
 type Plan = Awaited<ReturnType<typeof planlegg>>
 
+// Det som gjelder hele droppet, og som bare hovedbonden endrer.
+const DROPPFELT = ["navn", "ingress", "sendes", "tagger", "frist", "stenger", "toppbilde"] as const
+
 async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
-  const dropp = await lesDroppForEndring(container, inn.handle, inn.bonde_id)
+  const dropp = await lesDroppForEndring(container, inn.handle, inn.bonde_id, "bonder")
+  if (dropp.rolle === "medbonde" && DROPPFELT.some((felt) => inn[felt] !== undefined)) {
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.droppendring.bareHovedbonde", { bonde: dropp.hovedbonde.merke })
+  }
   if (!dropp.kan_endres) {
     throw feil(MedusaError.Types.NOT_ALLOWED, "feil.droppendring.status")
   }
   const mangler: Del[] = []
+  // Sortene den innloggede bonden kan endre. En medbonde som legger inn en sort, eier den.
+  const mine = dropp.sorter.filter((sort) => sort.min)
+  const eier = dropp.rolle === "medbonde" ? dropp.meg : null
 
   // Feltene på droppet som faktisk endres.
   const felter: {
@@ -152,25 +170,38 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
   const fyltPa: string[] = []
   const lager: { inventory_item_id: string; location_id: string; stocked_quantity: number }[] = []
   const priser: { id: string; prices: { amount: number; currency_code: string }[] }[] = []
-  const nyeVarer: { art: string; sort: string; pris: number; antall: number; med_i_rabatt: boolean }[] = []
+  const nyeVarer: {
+    art: string
+    sort: string
+    pris: number
+    antall: number
+    med_i_rabatt: boolean
+    pluggstorrelse: string | null
+  }[] = []
+  const varefelter: { id: string; pluggstorrelse: string | null }[] = []
 
-  // Sortene som ikke er i droppet ennå, slått opp i plantebiblioteket. De som ikke kan selges, er ikke med.
-  const iDroppet = new Set(dropp.sorter.map(sortnokkel))
+  // Sortene bonden ikke har i droppet ennå, slått opp i plantebiblioteket. De som ikke kan selges, er ikke med.
+  const harFraFor = new Set(mine.map(sortnokkel))
   const biblioteket = await lesSorterForDropp(
     container,
-    (inn.varer ?? []).filter((vare) => !iDroppet.has(sortnokkel(vare)))
+    (inn.varer ?? []).filter((vare) => !harFraFor.has(sortnokkel(vare)))
   )
 
   for (const vare of inn.varer ?? []) {
-    const sort = dropp.sorter.find((s) => sortnokkel(s) === sortnokkel(vare))
+    const sort = mine.find((s) => sortnokkel(s) === sortnokkel(vare))
+    // Tom tekst tar pluggstørrelsen bort.
+    const pluggstorrelse = vare.pluggstorrelse || null
     if (!sort) {
       if (!vare.pris) {
         const navn = biblioteket[sortnokkel(vare)]?.fullt_navn ?? sortnokkel(vare)
         mangler.push({ nokkel: "feil.droppendring.nyUtenPris", verdier: { sort: navn } })
       } else {
-        nyeVarer.push({ ...vare, pris: vare.pris, med_i_rabatt: vare.med_i_rabatt ?? true })
+        nyeVarer.push({ ...vare, pris: vare.pris, med_i_rabatt: vare.med_i_rabatt ?? true, pluggstorrelse })
       }
       continue
+    }
+    if (vare.pluggstorrelse !== undefined && pluggstorrelse !== sort.pluggstorrelse) {
+      varefelter.push({ id: sort.vare_id, pluggstorrelse })
     }
     if (vare.antall < sort.solgt) {
       mangler.push({ nokkel: "feil.droppendring.underSolgt", verdier: { sort: sort.navn, solgt: sort.solgt } })
@@ -216,6 +247,8 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
     kortfarge,
     lager,
     priser,
+    varefelter,
+    eier,
     nye: nyeVarer.map((vare) => ({ vare, sort: biblioteket[sortnokkel(vare)] as Sort })),
     // Bare et åpent dropp har kunder som kan legge til på bestillingen sin.
     fylt_pa:
@@ -262,6 +295,26 @@ const oppdaterDroppStep = createStep(
     if (forrige) {
       const droppene: DroppService = container.resolve(DROPP_MODULE)
       await droppene.updateDropps(forrige)
+    }
+  }
+)
+
+// Pluggstørrelsen på sorter som er i droppet.
+const oppdaterDroppvarerStep = createStep(
+  "oppdater-droppvarer",
+  async (varefelter: Plan["varefelter"], { container }) => {
+    if (!varefelter.length) {
+      return new StepResponse(null)
+    }
+    const droppene: DroppService = container.resolve(DROPP_MODULE)
+    const for_ = await droppene.listDroppvares({ id: varefelter.map((vare) => vare.id) })
+    await droppene.updateDroppvares(varefelter)
+    return new StepResponse(null, for_.map((vare) => ({ id: vare.id, pluggstorrelse: vare.pluggstorrelse })))
+  },
+  async (forrige, { container }) => {
+    if (forrige) {
+      const droppene: DroppService = container.resolve(DROPP_MODULE)
+      await droppene.updateDroppvares(forrige)
     }
   }
 )
@@ -358,6 +411,8 @@ export const endreDroppWorkflow = createWorkflow("endre-dropp", function (inn: E
     }))
   )
 
+  oppdaterDroppvarerStep(transform({ plan }, ({ plan }) => plan.varefelter))
+
   when({ plan }, ({ plan }) => plan.lager.length > 0).then(() => {
     updateInventoryLevelsWorkflow.runAsStep({ input: transform({ plan }, ({ plan }) => ({ updates: plan.lager })) })
   })
@@ -372,7 +427,7 @@ export const endreDroppWorkflow = createWorkflow("endre-dropp", function (inn: E
     const produkter = createProductsWorkflow
       .runAsStep({
         input: transform({ plan }, ({ plan }) => ({
-          products: plan.nye.map(({ vare, sort }) => sortproduktFor(plan.handle, vare, sort, plan.oppsett!)),
+          products: plan.nye.map(({ vare, sort }) => sortproduktFor(plan.handle, vare, sort, plan.oppsett!, plan.eier)),
         })),
       })
       .config({ name: "opprett-nye-sortprodukter" })
@@ -385,7 +440,7 @@ export const endreDroppWorkflow = createWorkflow("endre-dropp", function (inn: E
 
     const nye = transform({ plan, medLager }, ({ plan, medLager }) =>
       plan.nye.map(({ vare, sort }) => {
-        const produkt = medLager.find((p) => p.handle === `${plan.handle}-${vare.sort}`)
+        const produkt = medLager.find((p) => p.handle === sortprodukthandle(plan.handle, vare.sort, plan.eier?.handle))
         const lagervare_id = produkt?.variants[0]?.inventory_items?.[0]?.inventory_item_id
         if (!produkt || !lagervare_id) {
           throw new MedusaError(MedusaError.Types.UNEXPECTED_STATE, `Produktet for ${vare.sort} mangler lagervare`)
@@ -397,6 +452,8 @@ export const endreDroppWorkflow = createWorkflow("endre-dropp", function (inn: E
           antall: vare.antall,
           sort_id: sort.id,
           med_i_rabatt: vare.med_i_rabatt,
+          eier_id: plan.eier?.id ?? null,
+          pluggstorrelse: vare.pluggstorrelse,
         }
       })
     )

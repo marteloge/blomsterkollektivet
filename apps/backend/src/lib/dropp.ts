@@ -46,6 +46,7 @@ const DROPPFELT = [
   "bonde.bilde", "bonde.bilde_fokus", "bonde.bilde_zoom", "bonde.instagram", "bonde.facebook", "bonde.nettside",
   "medbonder.bonde_id",
   "varer.id", "varer.type", "varer.rekkefolge", "varer.med_i_rabatt",
+  "varer.eier_id", "varer.felles", "varer.pluggstorrelse",
   "varer.innhold.vare_id", "varer.innhold.antall",
   "varer.product.id",
   // Id-ene på sorten, arten og slekten trengs for å finne oversettelsene av navnene og fargen.
@@ -234,6 +235,9 @@ export async function lesForhandsvisning(
               pris: vare.pris,
               igjen: vare.antall,
               med_i_rabatt: vare.med_i_rabatt,
+              // Utkastet er hovedbondens alene: medbøndene legger inn sortene sine etter at droppet er lagt ut.
+              bonde: bonde ? { handle: bonde.handle, merke: bonde.merke } : null,
+              pluggstorrelse: null,
             },
           ]
         : []
@@ -346,6 +350,12 @@ export async function lesDropp(
   })
   const pris = (vare: (typeof varer)[number]) => tall(variant(vare).calculated_price?.calculated_amount)
   const igjen = (vare: (typeof varer)[number]) => lager[variant(vare).id]?.availability ?? 0
+  // Bonden som eier pluggene av en sort: medbonden som la den inn, ellers hovedbonden. Null for en felles sort, og
+  // for en medbonde som ikke er godkjent lenger. Butikken viser henne på kortet når droppet har flere bønder.
+  const eierAv = (vare: (typeof varer)[number]) => {
+    const eier = vare.eier_id ? medbonde.get(vare.eier_id) : vare.felles ? null : dropp.bonde
+    return eier ? { handle: eier.handle, merke: eier.merke } : null
+  }
 
   const hentesteder = await lesAktiveHentesteder(container, dropp.id)
 
@@ -389,6 +399,8 @@ export async function lesDropp(
       pris: pris(vare),
       igjen: igjen(vare),
       med_i_rabatt: vare.med_i_rabatt,
+      bonde: eierAv(vare),
+      pluggstorrelse: vare.pluggstorrelse,
     })),
     pakker: varer
       .filter((vare) => vare.type === "pakke")

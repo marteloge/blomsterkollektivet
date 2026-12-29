@@ -235,6 +235,8 @@ export const nb = {
   "feil.sortforslagKanIkkeEndres.rettes": "Forslaget skal rettes av deg, og kan ikke endres slik",
   "feil.sortforslagIBruk": "Sorten står i «{soknad}». Ta den bort der før du trekker forslaget.",
   "feil.droppendring.status": "Droppet pakkes eller er sendt, og kan ikke endres lenger.",
+  "feil.droppendring.bareHovedbonde":
+    "Du er medbonde i dette droppet, og kan legge inn og endre dine egne sorter. Teksten, fristene og bildet er det {bonde} som endrer.",
   "feil.droppendring.fristTidligere": "Fristen kan bare flyttes til en senere dag, ikke før {frist}.",
   "feil.droppendring.nyUtenPris": "{sort} er ny i droppet, og må ha en pris.",
   "feil.droppendring.utenPris": "{sort} må ha en pris.",
@@ -881,12 +883,12 @@ export const nb = {
   "feil.fordeling.ikkeHovedbonde": "Bare bonden som eier droppet, kan endre medbøndene og fordelingen.",
   "feil.fordeling.fantIkkeBonden": "Fant ingen godkjent bonde med adressen {bonde}.",
   "feil.fordeling.segSelv": "Du eier droppet, og kan ikke være medbonde i det.",
-  "feil.fordeling.ikkeMedbonde": "{bonde} må være medbonde i droppet for å ha plugger i en sort.",
-  "feil.fordeling.ikkeSort": "Fant ikke sorten i droppet. Bare sorter har fordeling, ikke pakker.",
-  "feil.fordeling.dobbel": "{bonde} står to ganger på {sort}.",
-  "feil.fordeling.overLager":
-    "Medbøndene har {antall, plural, one {# plugg} other {# plugger}} av {sort}, men droppet har bare {lager}.",
-  "skjema.fordeling.antall": "Antallet plugger må være et helt tall, 0 eller mer.",
+  "feil.fordeling.ikkeSort": "Fant ikke sorten i droppet. Bare sorter kan være felles, ikke pakker.",
+  "feil.fordeling.fellesHarEier": "{sort} er lagt inn av en medbonde og er hennes. Den kan ikke være felles.",
+  "feil.fordeling.over100": "Medbøndene har {prosent} prosent til sammen. Det kan ikke være mer enn 100.",
+  "feil.fordeling.harSorter":
+    "{bonde} har {antall, plural, one {# sort} other {# sorter}} i droppet, og kan ikke tas ut av det.",
+  "skjema.fordeling.prosent": "Prosenten må være et helt tall fra 0 til 100.",
   // Kortbetaling med Stripe (src/workflows/betaling/start-betaling.ts, src/lib/kasse.ts, src/lib/epost/ordre.ts)
   "feil.kasse.betalingIkkeKlar":
     "Bonden kan ikke ta imot kortbetaling ennå, så bestillingen er ikke lagt inn, og ingenting er trukket. Brettet ditt blir liggende. Prøv igjen senere, eller skriv til bonden.",

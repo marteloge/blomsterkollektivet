@@ -231,6 +231,8 @@ export const en: Tekster = {
   "feil.sortforslagKanIkkeEndres.rettes": "The suggestion is with you for correction and can't be changed like this",
   "feil.sortforslagIBruk": "The variety is in “{soknad}”. Remove it there before you withdraw the suggestion.",
   "feil.droppendring.status": "The drop is being packed or has been sent, and can no longer be changed.",
+  "feil.droppendring.bareHovedbonde":
+    "You are a co-grower in this drop, and can add and change your own varieties. The text, the dates and the image are changed by {bonde}.",
   "feil.droppendring.fristTidligere": "The order deadline can only be moved to a later day, not before {frist}.",
   "feil.droppendring.nyUtenPris": "{sort} is new in the drop and needs a price.",
   "feil.droppendring.utenPris": "{sort} needs a price.",
@@ -867,12 +869,12 @@ export const en: Tekster = {
   "feil.fordeling.ikkeHovedbonde": "Only the grower who owns the drop can change the co-growers and the split.",
   "feil.fordeling.fantIkkeBonden": "Couldn't find an approved grower with the address {bonde}.",
   "feil.fordeling.segSelv": "You own the drop, and can't be a co-grower in it.",
-  "feil.fordeling.ikkeMedbonde": "{bonde} must be a co-grower in the drop to have plugs in a variety.",
-  "feil.fordeling.ikkeSort": "Couldn't find the variety in the drop. Only varieties have a split, not bundles.",
-  "feil.fordeling.dobbel": "{bonde} is listed twice for {sort}.",
-  "feil.fordeling.overLager":
-    "The co-growers have {antall, plural, one {# plug} other {# plugs}} of {sort}, but the drop only has {lager}.",
-  "skjema.fordeling.antall": "The number of plugs must be a whole number, 0 or more.",
+  "feil.fordeling.ikkeSort": "Couldn't find the variety in the drop. Only varieties can be shared, not bundles.",
+  "feil.fordeling.fellesHarEier": "{sort} was added by a co-grower and is hers. It can't be shared.",
+  "feil.fordeling.over100": "The co-growers have {prosent} percent in total. It can't be more than 100.",
+  "feil.fordeling.harSorter":
+    "{bonde} has {antall, plural, one {# variety} other {# varieties}} in the drop, and can't be removed from it.",
+  "skjema.fordeling.prosent": "The percentage must be a whole number from 0 to 100.",
   // Card payment with Stripe
   "feil.kasse.betalingIkkeKlar":
     "The grower can't take card payments yet, so your order was not placed and nothing was charged. Your tray is still here. Try again later, or write to the grower.",

@@ -229,6 +229,8 @@ export const da: Tekster = {
   "feil.sortforslagKanIkkeEndres.rettes": "Forslaget skal rettes af dig og kan ikke ændres sådan",
   "feil.sortforslagIBruk": "Sorten står i »{soknad}«. Fjern den der, før du trækker forslaget tilbage.",
   "feil.droppendring.status": "Droppet pakkes eller er sendt og kan ikke ændres længere.",
+  "feil.droppendring.bareHovedbonde":
+    "Du er medavler i dette drop og kan lægge dine egne sorter ind og ændre dem. Teksten, fristerne og billedet ændres af {bonde}.",
   "feil.droppendring.fristTidligere": "Fristen kan kun flyttes til en senere dag, ikke før {frist}.",
   "feil.droppendring.nyUtenPris": "{sort} er ny i droppet og skal have en pris.",
   "feil.droppendring.utenPris": "{sort} skal have en pris.",
@@ -866,12 +868,12 @@ export const da: Tekster = {
   "feil.fordeling.ikkeHovedbonde": "Kun avleren, der ejer droppet, kan ændre medavlerne og fordelingen.",
   "feil.fordeling.fantIkkeBonden": "Kunne ikke finde en godkendt avler med adressen {bonde}.",
   "feil.fordeling.segSelv": "Du ejer droppet og kan ikke være medavler i det.",
-  "feil.fordeling.ikkeMedbonde": "{bonde} skal være medavler i droppet for at have plugs i en sort.",
-  "feil.fordeling.ikkeSort": "Kunne ikke finde sorten i droppet. Kun sorter har en fordeling, ikke pakker.",
-  "feil.fordeling.dobbel": "{bonde} står to gange på {sort}.",
-  "feil.fordeling.overLager":
-    "Medavlerne har {antall, plural, one {# plug} other {# plugs}} af {sort}, men droppet har kun {lager}.",
-  "skjema.fordeling.antall": "Antallet plugs skal være et helt tal, 0 eller mere.",
+  "feil.fordeling.ikkeSort": "Kunne ikke finde sorten i droppet. Kun sorter kan være fælles, ikke pakker.",
+  "feil.fordeling.fellesHarEier": "{sort} er lagt ind af en medavler og er hendes. Den kan ikke være fælles.",
+  "feil.fordeling.over100": "Medavlerne har {prosent} procent tilsammen. Det kan ikke være mere end 100.",
+  "feil.fordeling.harSorter":
+    "{bonde} har {antall, plural, one {# sort} other {# sorter}} i droppet og kan ikke tages ud af det.",
+  "skjema.fordeling.prosent": "Procenten skal være et helt tal fra 0 til 100.",
   // Kortbetaling med Stripe
   "feil.kasse.betalingIkkeKlar":
     "Avleren kan ikke tage imod kortbetaling endnu, så bestillingen er ikke lagt ind, og der er ikke trukket noget. Din bakke bliver liggende. Prøv igen senere, eller skriv til avleren.",

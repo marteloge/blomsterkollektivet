@@ -8,7 +8,7 @@ import Link from "next/link"
 import { ReactNode, useEffect, useRef, useState } from "react"
 import { Antall } from "./bruk-brett"
 import Rabattkodefelt from "./rabattkode"
-import { DroppTekst, hoderI, maksAv, useDroppTekst } from "./vare"
+import { DroppTekst, hoderI, maksAv, sortlinjenavn, useDroppTekst } from "./vare"
 
 export type Nivaa = "lukket" | "vanlig" | "full"
 export type Plass = "hoyre" | "bunn"
@@ -246,7 +246,10 @@ export default function Brettskuff(props: Props) {
                   {full && (
                     <p className="rutetekst">
                       {pakke.innhold
-                        .map((linje) => `${linje.antall * antall[pakke.id]} ${sortMed(linje.vare_id)?.fullt_navn}`)
+                        .flatMap((linje) => {
+                          const sort = sortMed(linje.vare_id)
+                          return sort ? [`${linje.antall * antall[pakke.id]} ${sortlinjenavn(dropp, sort)}`] : []
+                        })
                         .join(" · ")}
                     </p>
                   )}
@@ -283,10 +286,10 @@ export default function Brettskuff(props: Props) {
               {enkle.map((sort) => (
                 <li key={sort.id}>
                   <span>
-                    <b>{sort.fullt_navn}</b>
+                    <b>{sortlinjenavn(dropp, sort)}</b>
                     <Linjevelg
                       tekst={t("antall.plugger", { antall: antall[sort.id] })}
-                      hva={sort.fullt_navn}
+                      hva={sortlinjenavn(dropp, sort)}
                       maks={antall[sort.id] >= maksAv(dropp, sort)}
                       endre={(d) => endre(sort.id, antall[sort.id] + d * dropp.enhet)}
                     />
@@ -296,7 +299,7 @@ export default function Brettskuff(props: Props) {
                   <button
                     type="button"
                     className="fjern"
-                    aria-label={t("brett.fjern", { navn: sort.fullt_navn })}
+                    aria-label={t("brett.fjern", { navn: sortlinjenavn(dropp, sort) })}
                     onClick={() => endre(sort.id, 0)}
                   >
                     ×

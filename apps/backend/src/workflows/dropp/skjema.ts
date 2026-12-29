@@ -169,7 +169,10 @@ export const tomtUtkast = (soknad: {
 // ENDRING AV ET DROPP SOM ER LAGT UT. Bare feltene som sendes, endres. Reglene som avhenger av droppet, som at
 // lageret ikke kan bli mindre enn det som er bestilt, kontrolleres i arbeidsflyten (endre-dropp.ts).
 //   varer: sortene som endres eller legges til. En sort som er i droppet, får nytt antall og eventuelt ny pris.
-//          En ny sort må ha pris. med_i_rabatt gjelder bare nye sorter.
+//          En ny sort må ha pris. med_i_rabatt gjelder bare nye sorter. Bonden endrer bare sine egne sorter: en sort
+//          en annen bonde i droppet har, er ny for henne, og blir hennes egen vare (endre-dropp.ts). Derfor står en
+//          sort høyst én gang her, selv om den kan stå flere ganger i droppet.
+//          pluggstorrelse: størrelsen på pluggen med bondens ord. Tom tekst eller null tar den bort.
 //   toppbilde.fokus: utsnittet. null setter det tilbake til midten. Uten fokus står det som er valgt, med mindre
 //          bildet byttes: da begynner det nye bildet på midten.
 // Frakt, salgsenhet, levering, rabattrinn og pakker står fast etter at droppet er lagt ut.
@@ -195,6 +198,7 @@ export const droppendringSkjema = z.object({
         // At prisen er over 0, kontrolleres i arbeidsflyten, så meldingen kan si hvilken sort det gjelder.
         pris: z.number().min(0).max(100000).optional(),
         med_i_rabatt: z.boolean().optional(),
+        pluggstorrelse: z.string().trim().max(40).nullable().optional(),
       })
     )
     .max(200)

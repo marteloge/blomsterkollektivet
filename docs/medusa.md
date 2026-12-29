@@ -168,7 +168,8 @@ erDiagram
 |---|---|
 | `bonde` | Den som selger: merke, navn, sted, omtale, portrett og status (søknad, godkjent, avvist). Har sitt eget lagersted i Medusa |
 | `dropp` | Et parti fra én bonde: navn, ingress, toppbilde (med fokus, speilet, KI-merke og kortfarge), status, åpner, frist, sendetid, enhet og frakt |
-| `droppvare` | En sort eller en ferdig pakke i droppet. Selve varen er et produkt i Medusa, med pris og lager |
+| `droppvare` | En sort eller en ferdig pakke i droppet. Selve varen er et produkt i Medusa, med pris og lager. En sort har én eier: medbonden som la den inn (`eier_id`), hovedbonden, eller felles (`felles`). Samme sort kan stå flere ganger, én per bonde. `pluggstorrelse` er fri tekst |
+| `medbonde` | En bonde som selger sammen med hovedbonden i droppet, med prosenten hennes av de felles sortene. Se [forste-dropp-betaling.md](forste-dropp-betaling.md), «Flere bønder i samme dropp» |
 | `pakkeinnhold` | Én linje i en pakke: sort og antall |
 | `rabattrinn` | «5 % fra 6 plugger». Hvert trinn er en kampanje i Medusa |
 | `varsel` | En påmelding til nyhetsbrevet: e-postadressen, om blomster er jobb eller hobby (`hvem`), og ønsker (`onske`). Det sendes ingen e-post ennå. Se «Nyhetsbrevet» |
@@ -177,7 +178,7 @@ Slik henger det sammen:
 
 - **En sort i et dropp er et produkt** med egen id, bondens pris og bondens lager. Produktet er lenket til sorten i biblioteket, som har navnet, fargen og bildene. Bonden eier produktet gjennom droppet.
 - **En pakke er et produkt med fast pris.** Lageret er satt sammen av sortenes lager, så en solgt pakke trekker fra de samme pluggene som sortene selges av.
-- **Lageret står på bondens lagersted.** Hver bonde sender selv.
+- **Lageret står på bondens lagersted.** Hver bonde sender selv. I et dropp med flere bønder står alt på hovedbondens lagersted, også medbøndenes sorter.
 - **Et dropp opprettes i ett løp** (`src/workflows/dropp/opprett-dropp.ts`): dropp, produkter, lager, pakker, lenker og kampanjer. Feiler noe, tas alt bort igjen. Sortene må være godkjent i biblioteket og ha portrett.
 - **Kortfargen** (`toppbilde_farge`, `#RRGGBB`) er fargen bak teksten på kortet i «Alle dropp». Den regnes ut av toppbildet når bildet settes eller byttes, og når bonden velger et nytt utsnitt (`toppbilde_fokus`) (`src/lib/kortfarge.ts`, steget i `src/workflows/dropp/kortfarge.ts`), med regelen i `design/runde17/kortfarger.py`: den største fargegruppen i delen av bildet der fargelaget legger seg over, med lysheten låst til OKLCH L 0,91 og tak på metningen, så svart tekst alltid kan stå på den. Bildet hentes bare fra fillageret eller butikken (`erOpplastet`), med tidsgrense på 5 sekunder og høyst 8 MB. Kan det ikke leses, blir fargen tom, og droppet lagres likevel. Butikken bruker da en farge fra droppets egne farger. Dropp som mangler fargen, fylles inn med `pnpm exec medusa exec ./src/scripts/fyll-kortfarger.ts` (kan kjøres flere ganger).
 

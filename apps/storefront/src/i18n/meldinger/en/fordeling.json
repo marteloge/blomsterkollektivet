@@ -5,26 +5,33 @@
   "tilbake": "All drops",
   "tittel": "Split",
   "lenke": "Split",
-  "ingressHovedbonde": "If you sell plugs together with other growers, add them as co-growers and enter how many plugs each has of the varieties. The sales of each variety are split in the same proportion. The money comes to you, and the report below is the basis for settling up.",
-  "ingressMedbonde": "You are a co-grower in {dropp} from {merke}. The sales of each variety are split by how many plugs each grower has. {merke} receives the money and settles up with you according to the report.",
+  "ingressHovedbonde": "If you sell plugs together with other growers, add them as co-growers. Each co-grower adds her own varieties to the drop and gets all the sales of them. Mark the varieties you bought together as shared, and they are split by the percentage. The money comes to you, and the report below is the basis for settling up.",
+  "ingressMedbonde": "You are a co-grower in {dropp} from {merke}. You get all the sales of the varieties you added, and your percentage of the shared varieties. {merke} receives the money and settles up with you according to the report.",
   "medbonder": {
     "tittel": "Co-growers",
-    "under": "Growers who sell plugs in the drop together with you. Only approved growers can be chosen.",
+    "under": "Growers who sell plugs in the drop together with you. They add and change their own varieties themselves. Only approved growers can be chosen.",
+    "prosent": "% of the shared varieties",
+    "prosentFor": "The percentage {merke} has of the shared varieties",
+    "duHar": "You have the rest: {prosent} %.",
+    "over": "The co-growers have more than 100 percent in total.",
     "ingen": "No co-growers. All the sales are yours.",
     "velg": "Add a co-grower",
     "ingenValgt": "Choose a grower",
     "leggTil": "Add",
     "taBort": "Remove {merke}",
-    "taBortHjelp": "If you remove a co-grower, her plugs leave the split when you save."
+    "taBortHjelp": "A co-grower who has added varieties to the drop can't be removed."
   },
   "nokkel": {
-    "tittel": "Plugs per grower",
-    "under": "How many plugs each co-grower has of the variety. You have the rest. “In the drop” is the plugs in stock and those already packed.",
+    "tittel": "Who owns the varieties",
+    "under": "A variety added by a co-grower is hers. The varieties you added are yours, unless you tick shared: then the sales are split by the percentages above. “In the drop” is the plugs in stock and those already packed.",
     "sort": "Variety",
     "iDroppet": "In the drop",
-    "deg": "{merke} (you)",
-    "feltFor": "Plugs of {sort} from {merke}",
-    "forMange": "Too many",
+    "eier": "Owner",
+    "din": "Yours",
+    "felles": "Shared",
+    "fellesFor": "{sort} is shared",
+    "alleFelles": "All mine are shared",
+    "ingenFelles": "None are shared",
     "lagre": "Save the split",
     "lagret": "The split is saved.",
     "gikkIkke": "That didn't work. Please try again."
@@ -37,7 +44,8 @@
     "iDroppet": "In the drop",
     "solgt": "Sold",
     "omsetning": "Sales",
-    "plugger": "{antall, plural, one {# plug} other {# plugs}}",
+    "felles": "Shared",
+    "delvisRefundert": "{belop} has been paid back on orders that are not fully refunded. It is not deducted from anyone, because a refund is not tied to a variety. Settle it between you.",
     "sum": "Total",
     "perBonde": "Per grower",
     "bonde": "Grower",
@@ -50,6 +58,7 @@
   },
   "oversikt": {
     "tittel": "Drops where you are a co-grower",
-    "fra": "From {merke}"
+    "fra": "From {merke}",
+    "leggInn": "My varieties"
   }
 }

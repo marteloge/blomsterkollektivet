@@ -1,6 +1,5 @@
 import { MedusaService } from "@medusajs/framework/utils"
 import Dropp from "./models/dropp"
-import Droppandel from "./models/droppandel"
 import Droppsoknad from "./models/droppsoknad"
 import Droppvare from "./models/droppvare"
 import Hentested from "./models/hentested"
@@ -21,7 +20,6 @@ class DroppService extends MedusaService({
   Rabattkode,
   Varsel,
   Medbonde,
-  Droppandel,
   Hentested,
 }) {}
 

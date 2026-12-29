@@ -41,6 +41,14 @@ const settBondestatusStep = createStep(
     if (status !== "godkjent" && bonde.dropps?.length) {
       throw new MedusaError(MedusaError.Types.NOT_ALLOWED, `${bonde.merke} har dropp, og må være godkjent`)
     }
+    // Det samme gjelder en medbonde med sorter i en annens dropp (droppvare.eier_id): bare hun endrer dem, og det kan
+    // hun ikke uten å være godkjent. Da ville de stått til salgs uten at noen kunne ta dem ut.
+    if (status !== "godkjent") {
+      const { data: sorter } = await query.graph({ entity: "droppvare", fields: ["id"], filters: { eier_id: bonde_id } })
+      if (sorter.length) {
+        throw new MedusaError(MedusaError.Types.NOT_ALLOWED, `${bonde.merke} har sorter i et dropp, og må være godkjent`)
+      }
+    }
     await bonder.updateBondes({ id: bonde.id, status })
     return new StepResponse(
       { id: bonde.id, merke: bonde.merke, sted: bonde.sted, status, har_lagersted: !!bonde.stock_location },

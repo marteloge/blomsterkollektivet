@@ -3,6 +3,7 @@ import { ContainerRegistrationKeys, MathBN, MedusaError, Modules, QueryContext }
 import { fristdag, sortnokkel } from "../workflows/dropp/skjema"
 import { VALUTA } from "./butikk"
 import { fase } from "./fase"
+import { lesMedbondekart } from "./medbonde"
 import { feil } from "./tekster"
 
 // ET DROPP SOM ER LAGT UT, slik bonden endrer det: det hun kan endre, og det som setter grensene. Her leses det bare.
@@ -11,13 +12,26 @@ import { feil } from "./tekster"
 //   antall: pluggene hun har av sorten i alt, også dem som er bestilt. Lageret på hennes lagersted i Medusa.
 //   solgt:  pluggene som er bestilt, av sorten alene eller i pakker. Reservert i Medusa til de sendes.
 //   pa_brett: sorten ligger på et brett i droppet, eller er bestilt. Da står prisen fast.
+//
+// HVEM SOM ENDRER HVA. Hovedbonden eier droppet. En medbonde (src/modules/dropp/models/medbonde.ts) legger inn sine
+// egne sorter og endrer dem, og ikke noe annet:
+//   min:    sorten er den innloggede bondens å endre. For hovedbonden er det sortene uten eier, altså hennes egne og
+//           de felles. For en medbonde er det sortene hun selv har lagt inn. Ingen endrer en annen bondes sorter.
+//   eier:   medbonden som eier sorten, eller null når den er hovedbondens eller felles.
+// En medbonde slipper bare inn når den som kaller, ber om det (tilgang «bonder»). Alt annet som leser droppet her,
+// er for hovedbonden alene.
 
 // Statusene der bonden kan endre droppet. Når det pakkes eller er sendt, står det fast.
 export const ENDRES_I = ["planlagt", "kommer", "apent"] as const
 
 const tall = (verdi: unknown) => MathBN.convert((verdi ?? 0) as BigNumberInput).toNumber()
 
-export async function lesDroppForEndring(container: MedusaContainer, handle: string, bonde_id: string) {
+export async function lesDroppForEndring(
+  container: MedusaContainer,
+  handle: string,
+  bonde_id: string,
+  tilgang: "hovedbonde" | "bonder" = "hovedbonde"
+) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data } = await query.graph({
     entity: "dropp",
@@ -27,8 +41,10 @@ export async function lesDroppForEndring(container: MedusaContainer, handle: str
       "rabattrinn.fra", "rabattrinn.prosent", "rabattrinn.kampanjekode",
       "rabattkoder.id", "rabattkoder.kode", "rabattkoder.prosent", "rabattkoder.hvem", "rabattkoder.stoppet_at",
       "rabattkoder.created_at",
-      "bonde.id", "bonde.stock_location.id",
+      "bonde.id", "bonde.handle", "bonde.merke", "bonde.stock_location.id",
+      "medbonder.bonde_id",
       "varer.id", "varer.type", "varer.rekkefolge", "varer.med_i_rabatt",
+      "varer.eier_id", "varer.felles", "varer.pluggstorrelse",
       "varer.innhold.vare_id", "varer.innhold.antall",
       "varer.product.id", "varer.product.title",
       "varer.plantesort.handle", "varer.plantesort.fullt_navn", "varer.plantesort.art.handle",
@@ -39,10 +55,21 @@ export async function lesDroppForEndring(container: MedusaContainer, handle: str
     filters: { handle },
   })
   const dropp = data[0]
+  const erMedbonde =
+    tilgang === "bonder" && !!dropp?.bonde && dropp.medbonder.some((medbonde) => medbonde?.bonde_id === bonde_id)
   // Andres dropp finnes ikke, sett fra bonden.
-  if (!dropp || dropp.bonde?.id !== bonde_id) {
+  if (!dropp?.bonde || (dropp.bonde.id !== bonde_id && !erMedbonde)) {
     throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeDroppet")
   }
+  const rolle = dropp.bonde.id === bonde_id ? ("hovedbonde" as const) : ("medbonde" as const)
+  // Medbøndene som er godkjent, med merket som står ved sortene deres.
+  const medbonder = await lesMedbondekart(container, dropp.medbonder)
+  const meg = rolle === "hovedbonde" ? dropp.bonde : medbonder.get(bonde_id)
+  // En medbonde som ikke lenger er godkjent, er ikke en bonde som kan endre noe.
+  if (!meg) {
+    throw feil(MedusaError.Types.NOT_FOUND, "feil.fantIkkeDroppet")
+  }
+  // Varene ligger på hovedbondens lagersted, også medbøndenes: alt pakkes og sendes derfra.
   const lagersted_id = dropp.bonde.stock_location?.id
   if (!lagersted_id) {
     throw feil(MedusaError.Types.INVALID_DATA, "feil.ingenLagersted", { bonde: handle })
@@ -97,9 +124,15 @@ export async function lesDroppForEndring(container: MedusaContainer, handle: str
     const portrett = vare.plantesort.bilder
       .flatMap((bilde) => (bilde?.status === "godkjent" && bilde.rolle === "portrett" ? [bilde] : []))
       .sort((a, b) => a.rekkefolge - b.rekkefolge)[0]
+    const eier = vare.eier_id ? medbonder.get(vare.eier_id) : undefined
     return [
       {
         vare_id: vare.id,
+        eier_id: vare.eier_id,
+        eier: eier ? { handle: eier.handle, merke: eier.merke } : null,
+        felles: !vare.eier_id && vare.felles,
+        min: rolle === "hovedbonde" ? !vare.eier_id : vare.eier_id === bonde_id,
+        pluggstorrelse: vare.pluggstorrelse,
         art: vare.plantesort.art.handle,
         sort: vare.plantesort.handle,
         navn: vare.plantesort.fullt_navn,
@@ -123,6 +156,10 @@ export async function lesDroppForEndring(container: MedusaContainer, handle: str
     navn: dropp.navn,
     ingress: dropp.ingress,
     status: dropp.status,
+    rolle,
+    // Den innloggede bonden, og hovedbonden. Butikken viser hvem droppet er fra når hun er medbonde.
+    meg: { id: bonde_id, handle: meg.handle, merke: meg.merke },
+    hovedbonde: { handle: dropp.bonde.handle, merke: dropp.bonde.merke },
     kan_endres: (ENDRES_I as readonly string[]).includes(dropp.status),
     sendes: dropp.sendes,
     frist: dropp.frist_at ? fristdag(dropp.frist_at) : null,
@@ -165,14 +202,17 @@ type DroppForEndring = Awaited<ReturnType<typeof lesDroppForEndring>>
 export const tilBonden = ({
   lagersted_id: _lagersted,
   rabattkode: _rabattkode,
+  meg: _meg,
   rabattrinn,
   sorter,
   ...dropp
 }: DroppForEndring) => ({
   ...dropp,
   rabattrinn: rabattrinn.map((trinn) => ({ fra: trinn.fra, prosent: trinn.prosent })),
-  sorter: sorter.map(({ lagervare_id: _lagervare, product_id: _produkt, variant_id: _variant, ...sort }) => ({
-    ...sort,
-    nokkel: sortnokkel(sort),
-  })),
+  sorter: sorter.map(
+    ({ lagervare_id: _lagervare, product_id: _produkt, variant_id: _variant, eier_id: _eier, ...sort }) => ({
+      ...sort,
+      nokkel: sortnokkel(sort),
+    })
+  ),
 })

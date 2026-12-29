@@ -229,6 +229,8 @@ export const sv: Tekster = {
   "feil.sortforslagKanIkkeEndres.rettes": "Förslaget ska rättas av dig och kan inte ändras så",
   "feil.sortforslagIBruk": "Sorten finns i ”{soknad}”. Ta bort den där innan du drar tillbaka förslaget.",
   "feil.droppendring.status": "Dropen packas eller har skickats och kan inte ändras längre.",
+  "feil.droppendring.bareHovedbonde":
+    "Du är medodlare i den här dropen och kan lägga in och ändra dina egna sorter. Texten, datumen och bilden ändras av {bonde}.",
   "feil.droppendring.fristTidligere": "Sista dag att beställa kan bara flyttas till en senare dag, inte före {frist}.",
   "feil.droppendring.nyUtenPris": "{sort} är ny i dropen och måste ha ett pris.",
   "feil.droppendring.utenPris": "{sort} måste ha ett pris.",
@@ -866,12 +868,12 @@ export const sv: Tekster = {
   "feil.fordeling.ikkeHovedbonde": "Bara odlaren som äger dropen kan ändra medodlarna och fördelningen.",
   "feil.fordeling.fantIkkeBonden": "Hittade ingen godkänd odlare med adressen {bonde}.",
   "feil.fordeling.segSelv": "Du äger dropen och kan inte vara medodlare i den.",
-  "feil.fordeling.ikkeMedbonde": "{bonde} måste vara medodlare i dropen för att ha pluggar i en sort.",
-  "feil.fordeling.ikkeSort": "Hittade inte sorten i dropen. Bara sorter har fördelning, inte paket.",
-  "feil.fordeling.dobbel": "{bonde} står två gånger på {sort}.",
-  "feil.fordeling.overLager":
-    "Medodlarna har {antall, plural, one {# plugg} other {# pluggar}} av {sort}, men dropen har bara {lager}.",
-  "skjema.fordeling.antall": "Antalet pluggar måste vara ett heltal, 0 eller mer.",
+  "feil.fordeling.ikkeSort": "Hittade inte sorten i dropen. Bara sorter kan vara gemensamma, inte paket.",
+  "feil.fordeling.fellesHarEier": "{sort} har lagts in av en medodlare och är hennes. Den kan inte vara gemensam.",
+  "feil.fordeling.over100": "Medodlarna har {prosent} procent tillsammans. Det kan inte vara mer än 100.",
+  "feil.fordeling.harSorter":
+    "{bonde} har {antall, plural, one {# sort} other {# sorter}} i dropen och kan inte tas bort från den.",
+  "skjema.fordeling.prosent": "Procenten måste vara ett heltal från 0 till 100.",
   // Kortbetalning med Stripe
   "feil.kasse.betalingIkkeKlar":
     "Odlaren kan inte ta emot kortbetalning ännu, så beställningen är inte lagd och ingenting har dragits. Ditt brätte finns kvar. Försök igen senare, eller skriv till odlaren.",

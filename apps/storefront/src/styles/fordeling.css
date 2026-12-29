@@ -8,6 +8,10 @@
 
 .fordeling-medbonder { display: grid; gap: 8px; margin-bottom: 14px; }
 .fordeling-medbonder li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 12px 18px; border-radius: 16px; background: var(--kort); font-size: 16px; }
+.fordeling-medbonder .bonde-tekstknapp { margin-left: auto; }
+.fordeling-prosent { display: inline-flex; align-items: baseline; gap: 8px; font-size: 15px; color: var(--dus); }
+.fordeling-alle { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0; }
+.fordeling-felles { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .fordeling-velg { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
 .fordeling-velg .konto-felt { min-width: 240px; }
 .fordeling-velg select { width: 100%; padding: 13px 20px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font: 400 16px/1.4 var(--sans); color: var(--blekk); }

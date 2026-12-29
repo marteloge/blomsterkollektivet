@@ -197,6 +197,18 @@
       "kr": "NOK {belop}",
       "lagre": "Save the changes",
       "ingenEndringer": "You haven't changed anything.",
+      "ingressMedbonde": "You are a co-grower in this drop from {merke}. You add your own varieties, and change the price and the number of plugs for them. The text, the image and the dates are changed by {merke}.",
+      "sorteneDine": "Your varieties",
+      "ingenSorter": "You haven't added any varieties yet.",
+      "pluggstorrelse": "Plug size",
+      "pluggstorrelseFor": "Plug size for {navn}",
+      "pluggstorrelseHjelp": "The plug size is shown on the card in the shop. Write for example “104 tray” or “5 cm pot”. It can be left empty.",
+      "leggTilSamme": "If another grower in the drop has the same variety, you can still add it. The variety is then listed twice in the shop, with each grower's name.",
+      "andresTittel": "The other growers' varieties in the drop",
+      "andresTekst": "You can see these, but the grower who owns them changes them.",
+      "plugger": "Plugs",
+      "eierFelles": "Shared",
+      "eierFra": "From {merke}",
       "seIButikken": "See the drop in the shop"
     },
     "avslutt": {

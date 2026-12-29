@@ -197,6 +197,18 @@
       "kr": "{belop} kr.",
       "lagre": "Gem ændringerne",
       "ingenEndringer": "Du har ikke ændret noget.",
+      "ingressMedbonde": "Du er medavler i dette drop fra {merke}. Du lægger dine egne sorter ind og ændrer prisen og antallet på dem. Teksten, billedet og fristerne ændres af {merke}.",
+      "sorteneDine": "Dine sorter",
+      "ingenSorter": "Du har ikke lagt nogen sorter ind endnu.",
+      "pluggstorrelse": "Plugstørrelse",
+      "pluggstorrelseFor": "Plugstørrelse for {navn}",
+      "pluggstorrelseHjelp": "Plugstørrelsen står på kortet i butikken. Skriv for eksempel »104-bakke« eller »5 cm potte«. Den kan stå tom.",
+      "leggTilSamme": "Har en anden avler i droppet samme sort, kan du lægge den ind alligevel. Så står sorten to gange i butikken, med navnet på hver avler.",
+      "andresTittel": "De andres sorter i droppet",
+      "andresTekst": "Dem kan du se, men det er avleren, der ejer dem, som ændrer dem.",
+      "plugger": "Plugs",
+      "eierFelles": "Fælles",
+      "eierFra": "Fra {merke}",
       "seIButikken": "Se droppet i butikken"
     },
     "avslutt": {

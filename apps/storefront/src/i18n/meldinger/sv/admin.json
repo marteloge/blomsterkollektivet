@@ -197,6 +197,18 @@
       "kr": "{belop} kr",
       "lagre": "Spara ändringarna",
       "ingenEndringer": "Du har inte ändrat något.",
+      "ingressMedbonde": "Du är medodlare i den här dropen från {merke}. Du lägger in dina egna sorter och ändrar priset och antalet på dem. Texten, bilden och datumen ändras av {merke}.",
+      "sorteneDine": "Dina sorter",
+      "ingenSorter": "Du har inte lagt in några sorter ännu.",
+      "pluggstorrelse": "Pluggstorlek",
+      "pluggstorrelseFor": "Pluggstorlek för {navn}",
+      "pluggstorrelseHjelp": "Pluggstorleken står på kortet i butiken. Skriv till exempel ”104-brätte” eller ”5 cm kruka”. Den kan stå tom.",
+      "leggTilSamme": "Har en annan odlare i dropen samma sort kan du lägga in den ändå. Då står sorten två gånger i butiken, med namnet på varje odlare.",
+      "andresTittel": "De andras sorter i dropen",
+      "andresTekst": "De här ser du, men det är odlaren som äger dem som ändrar dem.",
+      "plugger": "Pluggar",
+      "eierFelles": "Gemensam",
+      "eierFra": "Från {merke}",
       "seIButikken": "Se dropen i butiken"
     },
     "avslutt": {

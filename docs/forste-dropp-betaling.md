@@ -120,9 +120,13 @@ Marte sa 2026-12-22, før hun la seg: bygg det du klarer, og ta valgene selv. De
 
 ### Medbonde og fordeling
 
-- **Hvem:** hovedbonden eier droppet, er selgeren og får pengene. En medbonde er en annen godkjent bonde. Bare hovedbonden endrer. Medbonden kan lese rapporten. Alle andre får «fant ikke».
-- **Nøkkelen:** hovedbonden skriver hvor mange plugger hver medbonde har av hver sort. Hun selv har resten. «I droppet» er pluggene på lageret og dem som alt er pakket, så andelene ikke endrer seg mens droppet pakkes.
-- **Rapporten:** det kundene betalte for hver sort, med mva og etter rabatt, uten frakt, delt etter nøkkelen. Refunderte ordre er ikke med. En ferdig pakke deles først på sortene i den. Alt regnes i øre, og øret som ikke går opp, går til den med størst rest, så summen alltid stemmer.
+Bygget om 2026-12-29, se «Flere bønder i samme dropp» nederst. Nøkkelen med antall plugger per medbonde per sort («Fjola 70, Marte 30») er tatt bort. Hver sort har nå én eier, eller er felles.
+
+- **Hvem:** hovedbonden eier droppet, er selgeren og får pengene. En medbonde er en annen godkjent bonde. Hovedbonden endrer droppet, medbøndene, prosentene og hva som er felles. En medbonde legger inn og endrer sine egne sorter, og leser rapporten. Alle andre får «fant ikke».
+- **Eier:** en sort en medbonde har lagt inn, er hennes, og hun får hele salget av den. Sortene hovedbonden har lagt inn, er hovedbondens, med mindre hun merker dem som felles.
+- **Felles:** en felles sort deles etter medbøndenes prosent, og hovedbonden har resten. Prosenten er et helt tall per medbonde, høyst 100 til sammen. Den endrer seg ikke når lageret gjør det.
+- **Rapporten:** det kundene betalte for hver sort, med mva og etter rabatt, uten frakt, delt etter eier og prosent. Refunderte ordre er ikke med. En ferdig pakke deles først på sortene i den. Alt regnes i øre, og øret som ikke går opp, går til den med størst rest, så summen alltid stemmer.
+- **Delvis refusjon** står som egen post under tabellen, og er ikke trukket fra noen. En refusjon er et beløp på betalingen, ikke på en linje, så den kan ikke føres på en sort. Bøndene gjør opp for den seg imellom.
 - **Plattformens andel** er hovedbondens prosent av plantesalget (4 % på Gratis i dag), regnet av hver bondes del. Betalingsgebyret er ikke med, for det er ikke kjent før Stripe er på plass.
 - **Sidene:** `/admin/dropp/<dropp>/fordeling` (lenke fra listen over dropp). Rutene: `GET` og `POST /store/bonde/dropp/:handle/fordeling`, `GET /store/bonde/dropp/:handle/rapport`, `GET /store/bonde/medbonde` (droppene en bonde er medbonde i).
 - **Endringsloggen** har hver lagring, med fordelingen før og etter.
@@ -172,6 +176,54 @@ Feilmeldingen ved to bestillinger samtidig lovet en e-post som ikke ble sendt. D
 2. **Rabatten ved tillegg:** pluggene hun alt har kjøpt, teller når trinnet regnes ut, og rabatten gis bare på det nye. Marte: bra. Hun forsto det også slik at bonden kan legge inn en rabatt underveis for å bli kvitt plugger. Det går ikke i dag: rabattrinnene og prisene står fast når droppet er lagt ut (`src/workflows/dropp/endre-dropp.ts`), fordi det er penger kunden har regnet med. Å sette ned prisen på en sort i et åpent dropp er ikke bygget.
 3. **Plattformens andel i rapporten** er dagens 4 % på Gratis. Marte spurte om kunden ser den. Nei: rapporten ligger i admin og krever en godkjent bonde (`krevGodkjentBonde` i ruten). Kunden ser prisen, frakten og summen. [verdi-og-pris.md](verdi-og-pris.md) foreslår andre satser, og de er ikke bestemt.
 4. **Kunden som har en åpen bestilling, kan ikke lage en ny i samme dropp,** heller ikke til en annen adresse. Det er regelen hun ga. Når pakken er pakket eller sendt, er et nytt kjøp en ny bestilling med frakt.
+
+## Flere bønder i samme dropp (2026-12-29)
+
+Marte ville ha Scoop, som hun og Fjola importerer sammen, og egne plugger fra hver av dem i samme sending. Hun valgte ett dropp med flere bønder framfor egne dropp koblet til samme frakt ([sending.md](sending.md)), og sa ja til felles mengderabatt på tvers av bøndene.
+
+**Slik virker det:**
+
+- **Hver sort har én eier, eller er felles** (`droppvare.eier_id` og `droppvare.felles`). Scoop er felles og deles med én prosent. Egne plugger er eierens, 100 %.
+- **Samme sort kan stå flere ganger i droppet,** én gang per bonde, med egen pris, eget lager og egen pluggstørrelse. Medbondens produkt heter «Banana Scoop · Blomster i Byen», så bestillingen, kvitteringen og pakkelisten sier hvem sin plugg det er.
+- **Medbonden legger inn sortene sine selv,** på `/admin/dropp/<dropp>` («Mine sorter» i listen over dropp hun er medbonde i), etter at droppet er lagt ut og mens det kan endres. Hun endrer prisen, antallet og pluggstørrelsen på sine egne, etter de samme reglene som hovedbonden.
+- **Ingen endrer en annen bondes sorter.** Medbonden ser de andres sorter, men kan ikke endre dem, heller ikke de felles. Hovedbonden kan ikke endre medbondens. Teksten, fristene, bildet, statusen, rabatten og fordelingen er hovedbondens alene.
+- **En sort bonden sender som ikke er hennes egen, blir en ny vare som er hennes.** Slik kan ingen endre en annens vare ved å sende den (`workflows/dropp/endre-dropp.ts`).
+- **En medbonde med sorter i droppet kan ikke tas ut av det,** og kan ikke settes til ikke godkjent i Medusa-admin. Sortene hennes ville blitt stående til salgs uten at noen kunne endre dem.
+- **Alt ligger på hovedbondens lagersted,** også medbondens sorter. Alt pakkes og sendes derfra.
+- **Pluggstørrelsen** er fri tekst på sorten («104-brett», «5 cm potte»), og står på kortet i butikken.
+- **I butikken** står «Fra <bonde>» på kortet når droppet har flere bønder, ikke på de felles sortene. Står en sort to ganger, kommer bonden bak navnet på brettet, i kassen og i planleggeren.
+- **Kunden merker ellers ingenting:** ett dropp, ett brett, én betaling til hovedbonden, én frakt, og tillegg uten ny frakt som før.
+
+**Bygget:** `modules/dropp/models/droppvare.ts` og `medbonde.ts` (med migrering som tar bort tabellen `droppandel`), `lib/fordeling.ts`, `workflows/dropp/fordeling.ts`, `lib/droppendring.ts`, `workflows/dropp/endre-dropp.ts`, `lib/dropp.ts`, `lib/dyrkere.ts`, og i butikken `modules/bk/bonde/droppendring.tsx`, `modules/bk/fordeling/fordelingsskjema.tsx` og kortene i `modules/bk/dropp/`.
+
+**Prøvd lokalt 2026-12-29,** mot en kopi av databasen (`blomsterkollektivet_frakt`), backend på 9500 og butikken på 8500, med testbetalingen. Testdroppet «Scoop» har «Blomster i Byen» som hovedbonde og «Blomster i byen 2» som medbonde.
+
+- **I Chromium som medbonden:** «Mine sorter» i listen, siden viser bare sortene, lagt inn Red Velvet (som hovedbonden også har) med 39 kr, 12 plugger og «84-brett», og endret antallet på hennes egen Banana. Lagret, og lest tilbake. Sett på 1440 og 390 px. Skjermbilder: `bilder/flere-bonder-medbonde-sorter.webp` og `-mobil.webp`.
+- **I Chromium som hovedbonden:** droppsiden viser medbondens sorter uten felt. På fordelingssiden satt prosenten til 40 og krysset av en sort til som felles. Rapporten viste 60 og 40 %. Skjermbilde: `bilder/flere-bonder-fordeling.webp`.
+- **I Chromium som kunde:** droppsiden viser Banana og Red Velvet to ganger, med «Fra Blomster i byen 2» og pluggstørrelsen (`bilder/flere-bonder-droppside.png`). Kjøpt 3 felles Banana, 3 av medbondens Banana og 3 av medbondens Red Velvet: 477 kr, 5 % rabatt på alle ni, frakt 79 kr én gang, 532,15 kr i én betaling. Kvitteringen (nr. 7) har bonden bak navnet på medbondens linjer. Fra kvitteringen lagt 3 til på brettet: «Frakt, i pakken med nr. 7: 0 kr», og 10 % fordi hun da har 12.
+- **Rapporten etterpå:** felles Banana 963,75 kr delt etter prosenten, medbondens Banana 128,25 kr og Red Velvet 111,15 kr til henne alene. Summen per bonde går opp med salget, 1 353,15 kr. Etter en delvis refusjon på 128,25 kr i Medusa-admin sto beløpet som egen post, og ingen bondes sum var endret.
+- **Tilgang, med curl:** medbonden som endrer navnet, fristen eller bildet på droppet, får «Du er medbonde i dette droppet …» (400). Medbonden som sender hovedbondens sort uten pris for å sette antallet til 0, får «… er ny i droppet, og må ha en pris», og hovedbondens antall står. Hovedbonden som endrer sin Banana, endrer ikke medbondens. En godkjent bonde som ikke er med i droppet, får 404 på å lese, endre og se rapporten. En konto som ikke er bonde, får 400. Medbonden får ikke lese eller endre fordelingen, og ikke pakkelisten. Hovedbonden får ikke merke medbondens sort som felles, sette 101 prosent, ta ut en medbonde som har sorter, eller være medbonde selv. Admin får ikke avvise en bonde som har sorter i et dropp.
+- **Sjekker:** `pnpm run test:unit` i backend, 262 av 262 (12 for fordelingen). `tsc` 0 i backend og butikk, eslint 0 på filene som er endret.
+
+**Gjennomgått av to andre agenter,** som bare leste: én på korrekthet og én på tilgang. Ingen fant en vei for medbonden til å endre andres sorter eller droppet. Fem funn er rettet og prøvd på nytt:
+
+| Funn | Rettet slik |
+|---|---|
+| Hovedbonden kunne ikke lagre fordelingen når en medbonde med sorter ikke var godkjent lenger | Bare nye medbønder må være godkjent. Og en bonde med sorter i et dropp kan ikke avvises |
+| Medbonden kunne legge inn en sort i øyeblikket hovedbonden tok henne ut | Fordelingen lagres under samme lås som endringer i droppet (`lagerlas`) |
+| Planleggeren før droppet åpner viste to like fliser for samme sort | Bonden står bak navnet der også |
+| En test het «samme sort fra to bønder», men hadde to navn | Begge heter «Purity» |
+| Kommentarene på ruten for fordelingen beskrev det gamle innholdet | Skrevet om |
+
+**Ikke gjort, og kjente hull:**
+
+- **Rabatten er felles.** Medbondens sorter teller med i mengderabatten når hun lar krysset stå, og hovedbondens rabattkode i sluttsalget gjelder dem også. Medbonden ser ikke koden. Marte sa ja til felles mengderabatt. Rabattkoden er ikke spurt om.
+- **Delvis refusjon føres ikke på en sort,** se over. Veien videre er at refusjonen velger linje når den gjøres.
+- **Salgsenheten gjelder hele droppet.** Scoop selges tre og tre, og da gjør medbondens sorter det også.
+- **Medbonden kan ikke legge inn sorter i utkastet,** bare etter at droppet er lagt ut.
+- **Pengene går til hovedbonden,** som er selgeren av alt. Fjola er registrert for merverdiavgift, så det gjelder også Martes plugger i droppet. Spørsmål 9 til regnskapsfører i [betalingslosning.md](betalingslosning.md).
+- **Ikke sett:** sidene på svensk, dansk og engelsk (tekstene er skrevet, ikke lest i nettleseren), kortbetaling med Stripe, og e-posten «mer er lagt til» når det er medbonden som legger til.
+- **Ikke lagt ut.** Migreringen sletter tabellen `droppandel`. På `bk-1` var den tom 2026-12-29 (0 rader, og 0 medbønder). Tell på nytt før utlegg.
 
 ## Status 2026-12-23: her stoppet arbeidet
 

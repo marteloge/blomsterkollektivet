@@ -72,17 +72,25 @@ export async function lesSorterForDropp(container: MedusaContainer, varer: { art
 
 const valg = { options: [{ title: "Form", values: ["Plugg"] }] }
 
+// Adressen til produktet for en sort i et dropp: «<dropp>-<sort>». En medbonde kan ha samme sort som en annen bonde i
+// droppet, og da må produktene hete forskjellig: hennes får adressen hennes bak, «<dropp>-<sort>-fra-<bonde>».
+export const sortprodukthandle = (dropp: string, sort: string, eier?: string | null) =>
+  `${dropp}-${sort}${eier ? `-fra-${eier}` : ""}`
+
 // Produktet for en sort i et dropp: prisen per plugg, og lager som Medusa holder regnskap med.
-// Adressen er «<dropp>-<sort>». Brukes både når droppet lages og når bonden legger til en sort etterpå.
+// Brukes både når droppet lages og når en bonde legger til en sort etterpå. eier er medbonden som legger den inn:
+// navnet på produktet får merket hennes bak, så bestillingen, kvitteringen og pakkelisten sier hvem sin plugg det er
+// når samme sort står to ganger.
 export const sortproduktFor = (
   dropp: string,
   vare: { sort: string; pris: number },
   sort: Sort,
-  oppsett: { fraktprofil_id: string; salgskanal_id: string }
+  oppsett: { fraktprofil_id: string; salgskanal_id: string },
+  eier?: { handle: string; merke: string } | null
 ) => ({
-  title: sort.fullt_navn,
+  title: eier ? `${sort.fullt_navn} · ${eier.merke}` : sort.fullt_navn,
   subtitle: sort.latinsk_navn,
-  handle: `${dropp}-${vare.sort}`,
+  handle: sortprodukthandle(dropp, vare.sort, eier?.handle),
   status: ProductStatus.PUBLISHED,
   thumbnail: sort.portrett,
   images: sort.bilder.map((url) => ({ url })),
@@ -247,7 +255,15 @@ const opprettDroppStep = createStep(
 type NyeVarer = {
   dropp_id: string
   fra_rekkefolge?: number
-  sorter: { nokkel: string; product_id: string; sort_id: string; med_i_rabatt: boolean }[]
+  // eier_id: medbonden som legger inn sorten. Uten er den hovedbondens.
+  sorter: {
+    nokkel: string
+    product_id: string
+    sort_id: string
+    med_i_rabatt: boolean
+    eier_id?: string | null
+    pluggstorrelse?: string | null
+  }[]
   pakker: { product_id: string; innhold: { nokkel: string; antall: number }[] }[]
 }
 
@@ -261,6 +277,8 @@ export const opprettDroppvarerStep = createStep(
         type: "sort" as const,
         rekkefolge: (nye.fra_rekkefolge ?? 0) + i,
         med_i_rabatt: sort.med_i_rabatt,
+        eier_id: sort.eier_id ?? null,
+        pluggstorrelse: sort.pluggstorrelse ?? null,
       })),
       // Pakker har fast pris og er aldri med i rabatten.
       ...nye.pakker.map((_pakke, i) => ({

@@ -7,8 +7,9 @@ import { DROPPSTATUSER, SYNLIGE_DROPP } from "../modules/dropp/models/felles"
 import { lesNavnevisning } from "./navnevisning"
 
 // HVEM DYRKER EN SORT. Her leses det bare. En bonde dyrker en sort når sorten står under «Det som vokser her» på siden
-// hennes (bondeside.blomstene, og delen er ikke skjult), eller når hun selger den i et dropp. En medbonde dyrker
-// sortene hun har plugger av i droppet (droppandel, src/modules/dropp/models/droppandel.ts).
+// hennes (bondeside.blomstene, og delen er ikke skjult), eller når hun selger den i et dropp. I et dropp med flere
+// bønder dyrker hver bonde sortene hun eier (droppvare.eier_id, src/modules/dropp/models/droppvare.ts): en medbonde dem
+// hun har lagt inn, hovedbonden resten. En felles sort er hovedbondens og medbøndenes som har en prosent av den.
 // Brukes av «Hvem dyrker favoritten din?» på forsiden (lesDyrkere, droppene som er planlagt, kommer eller er åpne)
 // og av «Dyrkes av» i plantebiblioteket (lib/plantebibliotek.ts, også tidligere dropp).
 
@@ -89,8 +90,8 @@ export async function lesDyrkerkart(
       : query.graph({
           entity: "dropp",
           fields: [
-            "handle", "navn", "status", "bonde.id",
-            "varer.plantesort.id", "varer.andeler.bonde_id", "varer.andeler.antall",
+            "handle", "navn", "status", "bonde.id", "medbonder.bonde_id", "medbonder.prosent",
+            "varer.plantesort.id", "varer.eier_id", "varer.felles",
           ],
           filters: { status: [...droppstatuser], ...(kun ? { id: kun.dropp_id } : {}) },
         }),
@@ -103,7 +104,7 @@ export async function lesDyrkerkart(
     ...sider.map((side) => side.bonde_id),
     ...droppene.flatMap((dropp) => [
       ...(dropp.bonde ? [dropp.bonde.id] : []),
-      ...(dropp.varer ?? []).flatMap((vare) => (vare?.andeler ?? []).flatMap((andel) => (andel ? [andel.bonde_id] : []))),
+      ...(dropp.medbonder ?? []).flatMap((medbonde) => (medbonde ? [medbonde.bonde_id] : [])),
     ]),
   ])
   const [{ data: bonder }, topper] = ider.size
@@ -143,15 +144,15 @@ export async function lesDyrkerkart(
       continue
     }
     const droppet: Dropp = { handle: dropp.handle, navn: dropp.navn, status: dropp.status }
+    // Medbøndene som har en del av de felles sortene. En som ikke er godkjent, faller bort når bøndene slås opp under.
+    const medFelles = (dropp.medbonder ?? []).flatMap((m) => (m && m.prosent > 0 ? [m.bonde_id] : []))
     for (const vare of dropp.varer ?? []) {
-      if (vare?.plantesort) {
-        merk(vare.plantesort.id, dropp.bonde.id, droppet)
-        // Medbøndene som har plugger av sorten. En som ikke er godkjent, faller bort når bøndene slås opp under.
-        for (const andel of vare.andeler ?? []) {
-          if (andel && andel.antall > 0) {
-            merk(vare.plantesort.id, andel.bonde_id, droppet)
-          }
-        }
+      if (!vare?.plantesort) {
+        continue
+      }
+      const eiere = vare.eier_id ? [vare.eier_id] : vare.felles ? [dropp.bonde.id, ...medFelles] : [dropp.bonde.id]
+      for (const bonde_id of eiere) {
+        merk(vare.plantesort.id, bonde_id, droppet)
       }
     }
   }

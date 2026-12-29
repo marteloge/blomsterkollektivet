@@ -5,30 +5,32 @@ import type { Fordeling } from "@lib/bk/fordeling-typer"
 import { useTranslations } from "next-intl"
 import { FormEvent, useState, useTransition } from "react"
 
-// MEDBØNDENE OG PLUGGENE PER BONDE i et dropp. Bare hovedbonden ser skjemaet. Hun velger medbøndene blant de godkjente
-// bøndene, og skriver hvor mange plugger hver har av sortene. Hun har selv resten, som vises uten felt. Reglene holdes
-// av Medusa (apps/backend/src/workflows/dropp/fordeling.ts). Her vises bare det hun kan se før hun lagrer: at
-// medbøndene ikke har flere plugger enn det som er i droppet.
+// MEDBØNDENE OG HVEM SOM EIER SORTENE i et dropp. Bare hovedbonden ser skjemaet. Hun velger medbøndene blant de
+// godkjente bøndene, gir hver en prosent av de felles sortene, og krysser av for hvilke av sine egne sorter som er
+// felles. Sortene en medbonde har lagt inn, er hennes og kan ikke endres her. Reglene holdes av Medusa
+// (apps/backend/src/workflows/dropp/fordeling.ts). Her vises bare det hun kan se før hun lagrer: at medbøndene ikke
+// har mer enn 100 prosent til sammen.
 
 type Bondevalg = { handle: string; merke: string }
 
 type Props = { start: Fordeling; bonder: Bondevalg[] }
 
-// Feltene som tekst, så et felt kan stå tomt mens hun skriver. Tomt er 0.
-type Antall = Record<string, Record<string, string>>
+// Prosenten som tekst, så feltet kan stå tomt mens hun skriver. Tomt er 0.
+type Medbonde = Bondevalg & { prosent: string }
 
-const antallFra = (fordeling: Fordeling): Antall =>
-  Object.fromEntries(
-    fordeling.sorter.map((sort) => [
-      sort.vare_id,
-      Object.fromEntries(Object.entries(sort.andeler).map(([bonde, antall]) => [bonde, antall ? String(antall) : ""])),
-    ])
-  )
+const medbonderFra = (fordeling: Fordeling): Medbonde[] =>
+  fordeling.medbonder.map((m) => ({
+    handle: m.handle,
+    merke: m.merke,
+    prosent: m.prosent ? String(m.prosent) : "",
+  }))
+
+const fellesFra = (fordeling: Fordeling) => new Set(fordeling.sorter.filter((s) => s.felles).map((s) => s.vare_id))
 
 export default function Fordelingsskjema({ start, bonder }: Props) {
   const [fordeling, settFordeling] = useState(start)
-  const [medbonder, settMedbonder] = useState(start.medbonder)
-  const [antall, settAntall] = useState(() => antallFra(start))
+  const [medbonder, settMedbonder] = useState(() => medbonderFra(start))
+  const [felles, settFelles] = useState(() => fellesFra(start))
   const [valgt, settValgt] = useState("")
   const [melding, settMelding] = useState<{ feil: string } | { ok: string } | null>(null)
   const [venter, startVent] = useTransition()
@@ -37,35 +39,33 @@ export default function Fordelingsskjema({ start, bonder }: Props) {
   const ledige = bonder.filter(
     (b) => b.handle !== fordeling.hovedbonde.handle && !medbonder.some((m) => m.handle === b.handle)
   )
-  const tall = (vare_id: string, bonde: string) => Number(antall[vare_id]?.[bonde] || 0)
-  const rest = (sort: Fordeling["sorter"][number]) =>
-    sort.lager - medbonder.reduce((sum, m) => sum + tall(sort.vare_id, m.handle), 0)
+  const rest = 100 - medbonder.reduce((sum, m) => sum + Number(m.prosent || 0), 0)
+  // Sortene hovedbonden kan dele: dem ingen medbonde eier.
+  const mine = fordeling.sorter.filter((sort) => !sort.eier)
+  const merkeFor = new Map(fordeling.medbonder.map((m) => [m.handle, m.merke]))
 
   const leggTil = () => {
     const bonde = ledige.find((b) => b.handle === valgt)
     if (bonde) {
-      settMedbonder((m) => [...m, bonde])
+      settMedbonder((m) => [...m, { ...bonde, prosent: "" }])
       settValgt("")
     }
   }
 
-  const settFelt = (vare_id: string, bonde: string, verdi: string) =>
-    settAntall((a) => ({ ...a, [vare_id]: { ...a[vare_id], [bonde]: verdi } }))
-
   const lagre = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const andeler = fordeling.sorter.flatMap((sort) =>
-      medbonder.flatMap((m) => {
-        const verdi = antall[sort.vare_id]?.[m.handle]?.trim()
-        return verdi ? [{ vare_id: sort.vare_id, bonde: m.handle, antall: Number(verdi) }] : []
-      })
-    )
     startVent(async () => {
-      const svar = await lagreFordeling(fordeling.dropp.handle, { medbonder: medbonder.map((m) => m.handle), andeler })
+      const svar = await lagreFordeling(fordeling.dropp.handle, {
+        medbonder: medbonder.map((m) => ({
+          bonde: m.handle,
+          prosent: Number(m.prosent || 0),
+        })),
+        felles: [...felles],
+      })
       if ("fordeling" in svar) {
         settFordeling(svar.fordeling)
-        settMedbonder(svar.fordeling.medbonder)
-        settAntall(antallFra(svar.fordeling))
+        settMedbonder(medbonderFra(svar.fordeling))
+        settFelles(fellesFra(svar.fordeling))
         settMelding({ ok: svar.ok })
       } else {
         settMelding(svar)
@@ -81,20 +81,44 @@ export default function Fordelingsskjema({ start, bonder }: Props) {
         {medbonder.length === 0 ? (
           <p className="bonde-tomt">{t("medbonder.ingen")}</p>
         ) : (
-          <ul className="fordeling-medbonder">
-            {medbonder.map((m) => (
-              <li key={m.handle}>
-                <b>{m.merke}</b>
-                <button
-                  type="button"
-                  className="bonde-tekstknapp"
-                  onClick={() => settMedbonder((alle) => alle.filter((x) => x.handle !== m.handle))}
-                >
-                  {t("medbonder.taBort", { merke: m.merke })}
-                </button>
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className="fordeling-medbonder">
+              {medbonder.map((m) => (
+                <li key={m.handle}>
+                  <b>{m.merke}</b>
+                  <label className="fordeling-prosent">
+                    <input
+                      className="fordeling-tall"
+                      type="number"
+                      inputMode="numeric"
+                      min={0}
+                      max={100}
+                      step={1}
+                      placeholder="0"
+                      aria-label={t("medbonder.prosentFor", { merke: m.merke })}
+                      value={m.prosent}
+                      onChange={(e) =>
+                        settMedbonder((alle) =>
+                          alle.map((x) => (x.handle === m.handle ? { ...x, prosent: e.target.value } : x))
+                        )
+                      }
+                    />
+                    <span>{t("medbonder.prosent")}</span>
+                  </label>
+                  <button
+                    type="button"
+                    className="bonde-tekstknapp"
+                    onClick={() => settMedbonder((alle) => alle.filter((x) => x.handle !== m.handle))}
+                  >
+                    {t("medbonder.taBort", { merke: m.merke })}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p className={rest < 0 ? "ordre-under fordeling-for-mange" : "ordre-under"}>
+              {rest < 0 ? t("medbonder.over") : t("medbonder.duHar", { prosent: rest })}
+            </p>
+          </>
         )}
         <div className="fordeling-velg">
           <label className="konto-felt">
@@ -118,49 +142,63 @@ export default function Fordelingsskjema({ start, bonder }: Props) {
       <section className="ordre-plukk fordeling-tabell" aria-labelledby="nokkel">
         <h2 id="nokkel">{t("nokkel.tittel")}</h2>
         <p className="ordre-under">{t("nokkel.under")}</p>
+        {mine.length > 0 && (
+          <p className="fordeling-alle">
+            <button
+              type="button"
+              className="bonde-tekstknapp"
+              onClick={() => settFelles(new Set(mine.map((sort) => sort.vare_id)))}
+            >
+              {t("nokkel.alleFelles")}
+            </button>
+            <button type="button" className="bonde-tekstknapp" onClick={() => settFelles(new Set())}>
+              {t("nokkel.ingenFelles")}
+            </button>
+          </p>
+        )}
         <div className="fordeling-rull">
           <table>
             <thead>
               <tr>
                 <th scope="col">{t("nokkel.sort")}</th>
                 <th scope="col">{t("nokkel.iDroppet")}</th>
-                {medbonder.map((m) => (
-                  <th scope="col" key={m.handle}>
-                    {m.merke}
-                  </th>
-                ))}
-                <th scope="col">{t("nokkel.deg", { merke: fordeling.hovedbonde.merke })}</th>
+                <th scope="col">{t("nokkel.eier")}</th>
               </tr>
             </thead>
             <tbody>
-              {fordeling.sorter.map((sort) => {
-                const igjen = rest(sort)
-                return (
-                  <tr key={sort.vare_id}>
-                    <th scope="row">{sort.navn}</th>
-                    <td>{sort.lager}</td>
-                    {medbonder.map((m) => (
-                      <td key={m.handle}>
+              {fordeling.sorter.map((sort) => (
+                <tr key={sort.vare_id}>
+                  <th scope="row">{sort.navn}</th>
+                  <td>{sort.lager}</td>
+                  <td>
+                    {sort.eier ? (
+                      merkeFor.get(sort.eier) ?? sort.eier
+                    ) : (
+                      <label className="fordeling-felles">
                         <input
-                          className="fordeling-tall"
-                          type="number"
-                          inputMode="numeric"
-                          min={0}
-                          max={sort.lager}
-                          step={1}
-                          placeholder="0"
-                          aria-label={t("nokkel.feltFor", { merke: m.merke, sort: sort.navn })}
-                          value={antall[sort.vare_id]?.[m.handle] ?? ""}
-                          onChange={(e) => settFelt(sort.vare_id, m.handle, e.target.value)}
+                          type="checkbox"
+                          checked={felles.has(sort.vare_id)}
+                          aria-label={t("nokkel.fellesFor", {
+                            sort: sort.navn,
+                          })}
+                          onChange={(e) =>
+                            settFelles((f) => {
+                              const ny = new Set(f)
+                              if (e.target.checked) {
+                                ny.add(sort.vare_id)
+                              } else {
+                                ny.delete(sort.vare_id)
+                              }
+                              return ny
+                            })
+                          }
                         />
-                      </td>
-                    ))}
-                    <td className={igjen < 0 ? "fordeling-for-mange" : undefined}>
-                      {igjen < 0 ? t("nokkel.forMange") : igjen}
-                    </td>
-                  </tr>
-                )
-              })}
+                        <span>{felles.has(sort.vare_id) ? t("nokkel.felles") : t("nokkel.din")}</span>
+                      </label>
+                    )}
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

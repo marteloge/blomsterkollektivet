@@ -171,7 +171,8 @@
     "stilker": "Tre stjälkar av {navn}",
     "faaIgjen": "Få kvar: {antall}",
     "utsolgt": "Slutsåld",
-    "utenRabatt": "utan rabatt"
+    "utenRabatt": "utan rabatt",
+    "fra": "Från {merke}"
   },
   "velg": {
     "farre": "Färre {hva}",
@@ -215,6 +216,7 @@
     "stigeFra": "{fra} eller fler",
     "perPlugg": "{pris} per plugg",
     "stigenote": "Alla sorter du väljer själv räknas ihop. Paket har fast pris.",
+    "pluggstorrelse": "Pluggstorlek",
     "selges": "Säljs",
     "selgesVerdi": "{enhet} och {enhet} av samma sort",
     "sendes": "Skickas",

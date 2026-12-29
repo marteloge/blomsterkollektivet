@@ -197,6 +197,18 @@
       "kr": "{belop} kr",
       "lagre": "Lagre endringene",
       "ingenEndringer": "Du har ikke endret noe.",
+      "ingressMedbonde": "Du er medbonde i dette droppet fra {merke}. Du legger inn dine egne sorter, og endrer prisen og antallet på dem. Teksten, bildet og fristene er det {merke} som endrer.",
+      "sorteneDine": "Sortene dine",
+      "ingenSorter": "Du har ikke lagt inn noen sorter ennå.",
+      "pluggstorrelse": "Pluggstørrelse",
+      "pluggstorrelseFor": "Pluggstørrelse for {navn}",
+      "pluggstorrelseHjelp": "Pluggstørrelsen står på kortet i butikken. Skriv for eksempel «104-brett» eller «5 cm potte». Den kan stå tom.",
+      "leggTilSamme": "Har en annen bonde i droppet samme sort, kan du legge den inn likevel. Da står sorten to ganger i butikken, med navnet til hver bonde.",
+      "andresTittel": "Sortene til de andre i droppet",
+      "andresTekst": "Disse ser du, men det er bonden som eier dem, som endrer dem.",
+      "plugger": "Plugger",
+      "eierFelles": "Felles",
+      "eierFra": "Fra {merke}",
       "seIButikken": "Se droppet i butikken"
     },
     "avslutt": {

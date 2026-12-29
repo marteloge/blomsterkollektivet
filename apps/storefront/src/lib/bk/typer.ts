@@ -129,6 +129,11 @@ export type Droppsort = {
   pris: number
   igjen: number
   med_i_rabatt: boolean
+  // Bonden som eier pluggene: medbonden som la sorten inn, ellers hovedbonden. Null for en sort bøndene har felles.
+  // Et dropp med flere bønder kan ha samme sort flere ganger, én per bonde.
+  bonde: { handle: string; merke: string } | null
+  // Størrelsen på pluggen med bondens ord: «104-brett», «5 cm potte».
+  pluggstorrelse: string | null
 }
 
 export type Dropppakke = {
@@ -443,15 +448,20 @@ export type Droppsoknad = {
   updated_at: string
 }
 
-// GET /store/bonde/dropp/:handle: et dropp som er lagt ut, slik bonden endrer det.
+// GET /store/bonde/dropp/:handle: et dropp som er lagt ut, slik bonden endrer det. For hovedbonden og medbøndene.
 // antall er alle pluggene hun har av sorten, solgt er dem som er bestilt. pa_brett: noen har sorten på brettet eller
 // har bestilt den, og da står prisen fast.
+// rolle: hovedbonden endrer droppet og sine egne sorter. En medbonde legger inn og endrer bare sine egne sorter.
+// min på en sort: den er den innloggede bondens å endre. eier er medbonden som eier sorten, null når den er
+// hovedbondens eller felles. Samme sort kan stå flere ganger, én per bonde, så sortene skilles på vare_id.
 export type Droppendringsgrunnlag = {
   id: string
   handle: string
   navn: string
   ingress: string
   status: Droppstatus
+  rolle: "hovedbonde" | "medbonde"
+  hovedbonde: { handle: string; merke: string }
   kan_endres: boolean
   sendes: string
   frist: string | null
@@ -478,11 +488,16 @@ export type Droppendringsgrunnlag = {
     solgt: number
     pa_brett: boolean
     med_i_rabatt: boolean
+    eier: { handle: string; merke: string } | null
+    felles: boolean
+    min: boolean
+    pluggstorrelse: string | null
   }[]
   pakker: { navn: string; pris: number; innhold: { navn: string; antall: number }[] }[]
 }
 
-// POST /store/bonde/dropp/:handle: bare det som sendes, endres. En ny sort må ha pris.
+// POST /store/bonde/dropp/:handle: bare det som sendes, endres. En ny sort må ha pris. En medbonde sender bare varer.
+// Bonden sender bare sine egne sorter: en sort en annen bonde har i droppet, blir en ny vare som er hennes.
 export type Droppendring = {
   navn?: string
   ingress?: string
@@ -492,7 +507,14 @@ export type Droppendring = {
   // null tar «Lukker for pakking» bort, så droppet stenger på fristen.
   stenger?: string | null
   toppbilde?: Bondetoppbilde | null
-  varer?: { art: string; sort: string; antall: number; pris?: number; med_i_rabatt?: boolean }[]
+  varer?: {
+    art: string
+    sort: string
+    antall: number
+    pris?: number
+    med_i_rabatt?: boolean
+    pluggstorrelse?: string | null
+  }[]
 }
 
 // GET /store/bonde/dropp/:handle/rabattkode: kortet «Sluttsalg og rabattkode». regnestykke er regnet av Medusa-regelen

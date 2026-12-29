@@ -6,6 +6,19 @@ import { useFormatter, useTranslations } from "next-intl"
 // Vis «Få igjen» fra og med så mange plugger.
 export const FAA = 24
 
+// FLERE BØNDER I DROPPET. Hver sort har en bonde som eier pluggene (sort.bonde), og samme sort kan stå flere ganger,
+// én per bonde.
+// Bonden som står ved sorten på kortet: bare når droppet har flere bønder, og ikke for en sort de har felles.
+export const bondeVed = (dropp: Pick<Dropp, "medbonder">, sort: Droppsort) =>
+  dropp.medbonder.length ? (sort.bonde?.merke ?? null) : null
+
+// Navnet på sorten i lister der to linjer ellers ville vært like (brettet, kassen, innholdet i en pakke): står
+// sorten flere ganger i droppet, kommer bonden bak navnet.
+export const sortlinjenavn = (dropp: Pick<Dropp, "sorter">, sort: Droppsort) =>
+  sort.bonde && dropp.sorter.some((s) => s.id !== sort.id && s.sort === sort.sort && s.art.handle === sort.art.handle)
+    ? `${sort.fullt_navn} · ${sort.bonde.merke}`
+    : sort.fullt_navn
+
 // En sort selges i hele enheter, så det som er igjen, rundes ned til nærmeste enhet.
 export const maksAv = (dropp: Dropp, sort: Droppsort) => Math.floor(sort.igjen / dropp.enhet) * dropp.enhet
 
@@ -24,7 +37,7 @@ export const velgSort = ({ t, kr }: DroppTekst, dropp: Dropp, sort: Droppsort, a
   belop: kr(antall * sort.pris),
   leggTil: t("velg.leggTilAntall", { antall: dropp.enhet }),
   leggTilBelop: kr(dropp.enhet * sort.pris),
-  hva: sort.fullt_navn,
+  hva: sortlinjenavn(dropp, sort),
   antall,
   steg: dropp.enhet,
   maks: maksAv(dropp, sort),

@@ -2,6 +2,7 @@ import type { Kasse } from "@lib/bk/kasse-typer"
 import { droppadresse } from "@lib/bk/nettsted"
 import type { Dropp } from "@lib/bk/typer"
 import { KasseRabattkode } from "@modules/bk/dropp/rabattkode"
+import { sortlinjenavn } from "@modules/bk/dropp/vare"
 import { kr, stor } from "@modules/bk/felles/format"
 import { merkene } from "@modules/bk/felles/bondemerke"
 import { useFormatter, useTranslations } from "next-intl"
@@ -31,9 +32,11 @@ function summen(kasse: Kasse, henting: boolean, redigerer: boolean) {
 }
 
 function linjenavn(dropp: Dropp, linje: Kasse["brett"]["linjer"][number]) {
-  return linje.type === "pakke"
-    ? dropp.pakker.find((p) => p.id === linje.vare_id)?.navn
-    : dropp.sorter.find((s) => s.id === linje.vare_id)?.fullt_navn
+  if (linje.type === "pakke") {
+    return dropp.pakker.find((p) => p.id === linje.vare_id)?.navn
+  }
+  const sort = dropp.sorter.find((s) => s.id === linje.vare_id)
+  return sort && sortlinjenavn(dropp, sort)
 }
 
 // Rabattlinjene, frakten og «Å betale». Felles for brettet og summen over betalingsknappen.

@@ -19,10 +19,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const prosent = (andel: number) => `${andel.toLocaleString("nb-NO", { maximumFractionDigits: 2 })} %`
 
-// FORDELINGEN AV SALGET I ET DROPP mellom hovedbonden og medbøndene (regel A i docs/batch-og-fordeling.md).
-// Hovedbonden velger medbøndene og skriver pluggene per bonde. Under står rapporten: salget per sort delt etter
-// nøkkelen, og summen per bonde. En medbonde ser bare rapporten. Medusa sjekker hvem som får se hva
-// (apps/backend/src/workflows/dropp/fordeling.ts).
+// FORDELINGEN AV SALGET I ET DROPP mellom hovedbonden og medbøndene. Hver sort har én eier, eller er felles.
+// Hovedbonden velger medbøndene, gir dem en prosent av de felles sortene, og merker sortene som er felles. Under står
+// rapporten: salget per sort delt etter eier og prosent, og summen per bonde. En medbonde ser bare rapporten. Medusa
+// sjekker hvem som får se hva (apps/backend/src/workflows/dropp/fordeling.ts).
 export default async function Fordelingsside({ params }: Props) {
   const { id: handle } = await params
   await krevBonde(`/admin/dropp/${handle}/fordeling`)
@@ -37,6 +37,7 @@ export default async function Fordelingsside({ params }: Props) {
   const hovedbonde = rapport.rolle === "hovedbonde"
   const [fordeling, bonder] = hovedbonde ? await Promise.all([hentFordeling(handle), hentBonder()]) : [null, []]
   const hoved = rapport.bonder[0]
+  const merkeFor = new Map(rapport.bonder.map((b) => [b.handle, b.merke]))
 
   return (
     <div className="ordre-side fordeling-side">
@@ -91,16 +92,22 @@ export default async function Fordelingsside({ params }: Props) {
             <tbody>
               {rapport.sorter.map((sort) => (
                 <tr key={sort.vare_id}>
-                  <th scope="row">{sort.navn}</th>
+                  <th scope="row">
+                    {sort.navn}
+                    {/* Samme sort kan stå to ganger, én per bonde. Eieren skiller dem. */}
+                    {(sort.eier || sort.felles) && (
+                      <small className="fordeling-del">
+                        {sort.eier ? (merkeFor.get(sort.eier) ?? sort.eier) : t("rapport.felles")}
+                      </small>
+                    )}
+                  </th>
                   <td>{sort.lager}</td>
                   <td>{sort.solgt}</td>
                   <td>{kr(sort.omsetning)}</td>
                   {sort.bonder.map((del) => (
                     <td key={del.handle}>
                       <b>{kr(del.belop)}</b>
-                      <small className="fordeling-del">
-                        {t("rapport.plugger", { antall: del.antall })} · {prosent(del.andel)}
-                      </small>
+                      <small className="fordeling-del">{prosent(del.andel)}</small>
                     </td>
                   ))}
                 </tr>
@@ -154,6 +161,11 @@ export default async function Fordelingsside({ params }: Props) {
           </tfoot>
         </table>
         <p className="ordre-under fordeling-hjelp">{t("rapport.frakt", { belop: kr(rapport.frakt) })}</p>
+        {rapport.delvis_refundert > 0 && (
+          <p className="ordre-under fordeling-hjelp">
+            <b>{t("rapport.delvisRefundert", { belop: kr(rapport.delvis_refundert) })}</b>
+          </p>
+        )}
         {rapport.ufordelt > 0 && (
           <p className="konto-feil" role="alert">
             {t("rapport.ufordelt", { belop: kr(rapport.ufordelt) })}

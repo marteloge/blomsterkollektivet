@@ -5,7 +5,7 @@ import { fargetekst } from "@modules/bk/bibliotek/tekster"
 import { stor } from "@modules/bk/felles/format"
 import { useFormatter, useTranslations } from "next-intl"
 import { Antall } from "./bruk-brett"
-import { FAA, hoderI, rabattekst, useDroppTekst, velgPakke, velgSort } from "./vare"
+import { bondeVed, FAA, hoderI, rabattekst, useDroppTekst, velgPakke, velgSort } from "./vare"
 import Velg from "./velg"
 
 type Props = {
@@ -75,6 +75,8 @@ export default function Hyller({ dropp, antall, aapent, slutt = false, endre, ap
           <ul className="sortliste" id="sortliste">
             {dropp.sorter.map((sort) => {
               const bilde = sort.stilker ?? sort.portrett
+              // Har droppet flere bønder, står bonden som eier pluggene, ved sorten.
+              const fra = bondeVed(dropp, sort)
               return (
                 <li className="sort" key={sort.id}>
                   <div className="bilde">
@@ -102,7 +104,7 @@ export default function Hyller({ dropp, antall, aapent, slutt = false, endre, ap
                       )
                     )}
                   </div>
-                  <p className="serie">{sort.serie}</p>
+                  <p className="serie">{[sort.serie, fra && t("hyller.fra", { merke: fra })].filter(Boolean).join(" · ")}</p>
                   <h3>
                     <button type="button" className="apne" onClick={() => apne(`s:${sort.id}`)}>
                       {sort.navn}
@@ -110,6 +112,7 @@ export default function Hyller({ dropp, antall, aapent, slutt = false, endre, ap
                   </h3>
                   <p className="om">
                     {fargetekst(tb, format, sort)}
+                    {sort.pluggstorrelse && ` · ${sort.pluggstorrelse}`}
                     {!sort.med_i_rabatt && dropp.rabattrinn.length > 0 && ` · ${t("hyller.utenRabatt")}`}
                   </p>
                   {aapent && <Velg {...velgSort(tekst, dropp, sort, antall[sort.id] ?? 0)} endre={(n) => endre(sort.id, n)} />}
