@@ -119,6 +119,7 @@ Marte ba om at ingenting skulle være overkill. Dette er kuttet nå, med når de
 | Cloudflare Access foran admin | Innloggingen til admin er åpen for alle som finner adressen | Når det finnes ordre og kundedata |
 | Felles innboks for `hei@` | `hei@` går til Martes egen Gmail (se «Innboksen for `hei@`»). Fjola kan ikke lese den | Når Fjola skal svare kunder. Google godtok ikke Martes telefonnummer for en ny konto |
 | Egen side for «fant ikke» | Next sin egen, på engelsk | Sammen med kassen |
+| Testside med egen database og testnøkler (`test.` og `test-api.`) | Testbetaling prøves bare lokalt når butikken har ekte nøkler. Fjola kan ikke prøve uten ekte penger | Når Marte kjøper en egen tjener `bk-test`, eller vil ha den på `bk-1` (2026-12-29: plass til den, men disken må ryddes først) |
 
 Jokerposten `*` i Cloudflare peker fortsatt til Vercel. Adresser som ikke finnes, svarer derfor med en feilside fra Cloudflare (526). Den kan slettes når Vercel-prosjektet ikke skal brukes mer.
 
