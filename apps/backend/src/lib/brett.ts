@@ -36,6 +36,8 @@ type Vare = {
   med_i_rabatt: boolean
   product_id: string
   variant_id: string
+  // Salgsenheten: en sort selges i hele enheter. Sortens egen, ellers droppets. En pakke selges én og én.
+  enhet: number
   // For en pakke: hvor mange plugger av hver sort den inneholder.
   innhold: { vare_id: string; antall: number }[]
 }
@@ -60,7 +62,6 @@ export type Brettgrunnlag = Kodegrunnlag & {
     status: string
     frist_at: Date | string | null
     stenger_at: Date | string | null
-    enhet: number
     frakt: number
     rabattrinn: Trinn[]
     // Alle rabattkodene bonden har laget i droppet, også de som er stoppet.
@@ -104,7 +105,7 @@ export async function lesBrettgrunnlag(container: MedusaContainer, cart_id: stri
       "id", "handle", "navn", "status", "frist_at", "stenger_at", "enhet", "frakt",
       "rabattrinn.fra", "rabattrinn.prosent", "rabattrinn.kampanjekode",
       "rabattkoder.kode", "rabattkoder.prosent", "rabattkoder.hvem", "rabattkoder.stoppet_at", "rabattkoder.created_at",
-      "varer.id", "varer.type", "varer.med_i_rabatt", "varer.innhold.vare_id", "varer.innhold.antall",
+      "varer.id", "varer.type", "varer.med_i_rabatt", "varer.enhet", "varer.innhold.vare_id", "varer.innhold.antall",
       "varer.product.id", "varer.product.title", "varer.product.variants.id",
     ],
     filters: { id: kurv.dropp.id },
@@ -120,6 +121,7 @@ export async function lesBrettgrunnlag(container: MedusaContainer, cart_id: stri
             med_i_rabatt: vare.med_i_rabatt,
             product_id: vare.product.id,
             variant_id: vare.product.variants[0].id,
+            enhet: vare.type === "sort" ? (vare.enhet ?? dropp.enhet) : 1,
             innhold: vare.innhold.flatMap((linje) => (linje ? [{ vare_id: linje.vare_id, antall: linje.antall }] : [])),
           },
         ]
@@ -190,7 +192,6 @@ export async function lesBrettgrunnlag(container: MedusaContainer, cart_id: stri
       status: dropp.status,
       frist_at: dropp.frist_at,
       stenger_at: dropp.stenger_at,
-      enhet: dropp.enhet,
       frakt: tall(dropp.frakt),
       rabattrinn,
       rabattkoder: dropp.rabattkoder.flatMap((kode) => (kode ? [kode] : [])),
@@ -303,9 +304,9 @@ export function kontrollerBrett(g: Brettgrunnlag) {
   if (g.fremmede) {
     throw feil(MedusaError.Types.NOT_ALLOWED, "feil.fremmedeVarer")
   }
-  const skjev = g.linjer.find((linje) => linje.vare.type === "sort" && linje.antall % g.dropp.enhet !== 0)
+  const skjev = g.linjer.find((linje) => linje.antall % linje.vare.enhet !== 0)
   if (skjev) {
-    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.heleEnheter", { vare: skjev.vare.navn, enhet: g.dropp.enhet })
+    throw feil(MedusaError.Types.NOT_ALLOWED, "feil.heleEnheter", { vare: skjev.vare.navn, enhet: skjev.vare.enhet })
   }
   // Nøyaktig rabattrinnets kode og en gyldig rabattkode. En kode lagt på med Medusas egen rute stoppes her.
   if (feilKoder(g)) {

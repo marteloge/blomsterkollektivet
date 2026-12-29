@@ -233,6 +233,10 @@ export const da: Tekster = {
     "Du er medavler i dette drop og kan lægge dine egne sorter ind og ændre dem. Teksten, fristerne og billedet ændres af {bonde}.",
   "feil.droppendring.fristTidligere": "Fristen kan kun flyttes til en senere dag, ikke før {frist}.",
   "feil.droppendring.nyUtenPris": "{sort} er ny i droppet og skal have en pris.",
+  "feil.droppendring.nyForFa":
+    "{sort} sælges {enhet} ad gangen og skal have mindst {enhet, plural, one {# plug} other {# plugs}} til salg.",
+  "feil.droppendring.enhetFast":
+    "Hvor mange der sælges sammen af {sort}, ligger fast, for nogen har allerede sorten i deres bakke eller har bestilt den.",
   "feil.droppendring.utenPris": "{sort} skal have en pris.",
   "feil.droppendring.underSolgt":
     "{sort} kan ikke have færre end {solgt, plural, one {# plug} other {# plugs}}, for så mange er allerede bestilt.",

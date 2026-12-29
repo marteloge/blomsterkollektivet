@@ -5,7 +5,7 @@ import { fargetekst } from "@modules/bk/bibliotek/tekster"
 import { stor } from "@modules/bk/felles/format"
 import { useFormatter, useTranslations } from "next-intl"
 import { Antall } from "./bruk-brett"
-import { bondeVed, FAA, hoderI, rabattekst, useDroppTekst, velgPakke, velgSort } from "./vare"
+import { bondeVed, FAA, fellesEnhet, hoderI, rabattekst, useDroppTekst, velgPakke, velgSort } from "./vare"
 import Velg from "./velg"
 
 type Props = {
@@ -26,8 +26,10 @@ export default function Hyller({ dropp, antall, aapent, slutt = false, endre, ap
   const tb = useTranslations("bibliotek")
   const format = useFormatter()
   const { t } = tekst
+  // Salgsenheten står her når alle sortene har den samme. Ellers står den i knappen på hvert kort («Legg til 3»).
+  const enhet = fellesEnhet(dropp) ?? 1
   const omSalg = [
-    dropp.enhet > 1 ? t("hyller.selges", { enhet: dropp.enhet }) : "",
+    enhet > 1 ? t("hyller.selges", { enhet }) : "",
     dropp.rabattrinn.length ? `${stor(rabattekst(tekst, dropp))}.` : "",
   ]
     .filter(Boolean)
@@ -90,17 +92,17 @@ export default function Hyller({ dropp, antall, aapent, slutt = false, endre, ap
                     )}
                     {slutt ? (
                       // «Bare 3 igjen» når det er to salgsenheter eller færre igjen av sorten.
-                      <span className={`faa slutt${sort.igjen <= dropp.enhet * 2 ? " lite" : ""}`}>
-                        {sort.igjen < dropp.enhet
+                      <span className={`faa slutt${sort.igjen <= sort.enhet * 2 ? " lite" : ""}`}>
+                        {sort.igjen < sort.enhet
                           ? t("hyller.utsolgt")
-                          : sort.igjen <= dropp.enhet * 2
+                          : sort.igjen <= sort.enhet * 2
                             ? t("sluttsalg.bareIgjen", { antall: sort.igjen })
                             : t("sluttsalg.igjen", { antall: sort.igjen })}
                       </span>
                     ) : (
                       aapent &&
                       sort.igjen <= FAA && (
-                        <span className="faa">{sort.igjen >= dropp.enhet ? t("hyller.faaIgjen", { antall: sort.igjen }) : t("hyller.utsolgt")}</span>
+                        <span className="faa">{sort.igjen >= sort.enhet ? t("hyller.faaIgjen", { antall: sort.igjen }) : t("hyller.utsolgt")}</span>
                       )
                     )}
                   </div>

@@ -177,8 +177,9 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
     antall: number
     med_i_rabatt: boolean
     pluggstorrelse: string | null
+    enhet: number
   }[] = []
-  const varefelter: { id: string; pluggstorrelse: string | null }[] = []
+  const varefelter: { id: string; pluggstorrelse?: string | null; enhet?: number }[] = []
 
   // Sortene bonden ikke har i droppet ennå, slått opp i plantebiblioteket. De som ikke kan selges, er ikke med.
   const harFraFor = new Set(mine.map(sortnokkel))
@@ -192,16 +193,32 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
     // Tom tekst tar pluggstørrelsen bort.
     const pluggstorrelse = vare.pluggstorrelse || null
     if (!sort) {
+      const navn = biblioteket[sortnokkel(vare)]?.fullt_navn ?? sortnokkel(vare)
+      // En ny sort følger droppets salgsenhet når bonden ikke har valgt en annen.
+      const enhet = vare.enhet ?? dropp.enhet
       if (!vare.pris) {
-        const navn = biblioteket[sortnokkel(vare)]?.fullt_navn ?? sortnokkel(vare)
         mangler.push({ nokkel: "feil.droppendring.nyUtenPris", verdier: { sort: navn } })
+      } else if (vare.antall < enhet) {
+        mangler.push({ nokkel: "feil.droppendring.nyForFa", verdier: { sort: navn, enhet } })
       } else {
-        nyeVarer.push({ ...vare, pris: vare.pris, med_i_rabatt: vare.med_i_rabatt ?? true, pluggstorrelse })
+        nyeVarer.push({ ...vare, pris: vare.pris, med_i_rabatt: vare.med_i_rabatt ?? true, pluggstorrelse, enhet })
       }
       continue
     }
+    const felter_: (typeof varefelter)[number] = { id: sort.vare_id }
     if (vare.pluggstorrelse !== undefined && pluggstorrelse !== sort.pluggstorrelse) {
-      varefelter.push({ id: sort.vare_id, pluggstorrelse })
+      felter_.pluggstorrelse = pluggstorrelse
+    }
+    // Salgsenheten står fast når noen har sorten på brettet eller har bestilt den: antallet deres ville ikke gått opp.
+    if (vare.enhet !== undefined && vare.enhet !== sort.enhet) {
+      if (sort.pa_brett || sort.solgt > 0) {
+        mangler.push({ nokkel: "feil.droppendring.enhetFast", verdier: { sort: sort.navn } })
+      } else {
+        felter_.enhet = vare.enhet
+      }
+    }
+    if (Object.keys(felter_).length > 1) {
+      varefelter.push(felter_)
     }
     if (vare.antall < sort.solgt) {
       mangler.push({ nokkel: "feil.droppendring.underSolgt", verdier: { sort: sort.navn, solgt: sort.solgt } })
@@ -227,13 +244,10 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
     }
   }
 
-  // Nye sorter må kunne selges: godkjent i plantebiblioteket, med portrett. Og de må ha nok å selge.
+  // Nye sorter må kunne selges: godkjent i plantebiblioteket, med portrett.
   const ikkeGodkjent = nyeVarer.map(sortnokkel).filter((nokkel) => !biblioteket[nokkel])
   if (ikkeGodkjent.length) {
     mangler.push({ nokkel: "feil.sorterIkkeGodkjent", verdier: { sorter: ikkeGodkjent.join(", ") } })
-  }
-  if (nyeVarer.some((vare) => vare.antall < dropp.enhet)) {
-    mangler.push({ nokkel: "feil.utkast.antall", verdier: { enhet: dropp.enhet } })
   }
 
   if (mangler.length) {
@@ -249,6 +263,7 @@ async function planlegg(container: MedusaContainer, inn: EndreInn, naa: Date) {
     priser,
     varefelter,
     eier,
+    droppenhet: dropp.enhet,
     nye: nyeVarer.map((vare) => ({ vare, sort: biblioteket[sortnokkel(vare)] as Sort })),
     // Bare et åpent dropp har kunder som kan legge til på bestillingen sin.
     fylt_pa:
@@ -299,7 +314,7 @@ const oppdaterDroppStep = createStep(
   }
 )
 
-// Pluggstørrelsen på sorter som er i droppet.
+// Pluggstørrelsen og salgsenheten på sorter som er i droppet.
 const oppdaterDroppvarerStep = createStep(
   "oppdater-droppvarer",
   async (varefelter: Plan["varefelter"], { container }) => {
@@ -309,7 +324,10 @@ const oppdaterDroppvarerStep = createStep(
     const droppene: DroppService = container.resolve(DROPP_MODULE)
     const for_ = await droppene.listDroppvares({ id: varefelter.map((vare) => vare.id) })
     await droppene.updateDroppvares(varefelter)
-    return new StepResponse(null, for_.map((vare) => ({ id: vare.id, pluggstorrelse: vare.pluggstorrelse })))
+    return new StepResponse(
+      null,
+      for_.map((vare) => ({ id: vare.id, pluggstorrelse: vare.pluggstorrelse, enhet: vare.enhet }))
+    )
   },
   async (forrige, { container }) => {
     if (forrige) {
@@ -454,6 +472,8 @@ export const endreDroppWorkflow = createWorkflow("endre-dropp", function (inn: E
           med_i_rabatt: vare.med_i_rabatt,
           eier_id: plan.eier?.id ?? null,
           pluggstorrelse: vare.pluggstorrelse,
+          // Lik droppets lagres ikke: da følger sorten droppet.
+          enhet: vare.enhet === plan.droppenhet ? null : vare.enhet,
         }
       })
     )

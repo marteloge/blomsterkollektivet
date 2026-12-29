@@ -343,17 +343,18 @@ html:has(.bonde-dialog[open]) { overflow: hidden; }
 .bonde-lapp[data-status="trukket"], .bonde-lapp[data-status="pakkes"], .bonde-lapp[data-status="sendt"] { --prikk: var(--dus); }
 .bonde-celle input:disabled { color: var(--dus); cursor: not-allowed; }
 .bonde-bestilt { font-size: 14.5px; color: var(--dus); }
-/* Sortene med pluggstørrelsen som egen kolonne, og sortene til de andre bøndene i droppet, som bare leses. */
-.bonde-varer-plugg .bonde-varehode, .bonde-varer-plugg .bonde-varerad { grid-template-columns: minmax(0, 1fr) 150px 116px 116px 146px 32px; }
+/* Sortene med pluggstørrelsen og salgsenheten som egne kolonner, og sortene til de andre bøndene i droppet, som bare leses. */
+.bonde-varer-plugg .bonde-varehode, .bonde-varer-plugg .bonde-varerad { grid-template-columns: minmax(0, 1fr) 132px 78px 104px 104px 132px 32px; }
 .bonde-varerad-les > span { font-size: 15.5px; }
 @media (max-width: 860px) {
-  /* Seks kolonner får ikke plass. Navnet står øverst, så pluggstørrelsen i full bredde, prisen og antallet ved siden
-     av hverandre, og det som er bestilt nederst. Hvert felt har navnet sitt over. */
+  /* Sju kolonner får ikke plass. Navnet står øverst, så pluggstørrelsen i full bredde, salgsenheten, prisen og
+     antallet ved siden av hverandre, og det som er bestilt nederst. Hvert felt har navnet sitt over. */
   .bonde-varer-plugg .bonde-varehode { display: none; }
   .bonde-varer-plugg li:first-child { border-top: 0; }
-  .bonde-varer-plugg .bonde-varerad { grid-template-columns: 1fr 1fr; padding: 12px 14px; }
+  /* Feltene står på linje nederst, også når navnet over ett av dem går over to linjer. */
+  .bonde-varer-plugg .bonde-varerad { grid-template-columns: 1fr 1fr 1fr; align-items: end; padding: 12px 14px; }
   .bonde-varer-plugg .bonde-sorthode { grid-column: 1 / -1; grid-row: 1; padding-right: 40px; }
-  .bonde-varer-plugg .bonde-kryss { grid-column: 2; grid-row: 1; justify-self: end; }
+  .bonde-varer-plugg .bonde-kryss { grid-column: 3; grid-row: 1; justify-self: end; }
   .bonde-varer-plugg .bonde-celle:nth-of-type(1), .bonde-varer-plugg .bonde-bestilt, .bonde-varer-plugg .bonde-avkryss { grid-column: 1 / -1; }
   .bonde-varer-plugg .bonde-celle > span { position: static; display: block; width: auto; height: auto; margin-bottom: 4px; clip-path: none; font-size: 13px; font-weight: 600; color: var(--dus); white-space: normal; }
   /* Sortene som bare leses, har ingen felt: navnet på tallet står foran det. */

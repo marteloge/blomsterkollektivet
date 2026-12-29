@@ -1,7 +1,7 @@
 /// <reference types="jest" />
 // Lenkene trenger Medusas lenkemodul, som ikke er lastet i enhetstestene. Kontrollene under bruker dem ikke.
 jest.mock("../../links/droppvare-produkt", () => ({ __esModule: true, default: { entryPoint: "droppvare_product" } }))
-import type { Brettgrunnlag } from "../brett"
+import { type Brettgrunnlag, kontrollerBrett } from "../brett"
 import {
   andelOre,
   erRegelbrudd,
@@ -24,13 +24,14 @@ import {
 // må ha droppets egen frakt til droppets pris, bare et tillegg til en bestilling slipper frakten, og lageret regner
 // med pluggene i pakkene.
 
-const sort = (id: string) => ({
+const sort = (id: string, enhet = 3) => ({
   id,
   type: "sort" as const,
   navn: `Sort ${id}`,
   med_i_rabatt: true,
   product_id: `prod_${id}`,
   variant_id: `var_${id}`,
+  enhet,
   innhold: [],
 })
 const pakke = {
@@ -40,6 +41,7 @@ const pakke = {
   med_i_rabatt: false,
   product_id: "prod_pakke",
   variant_id: "var_pakke",
+  enhet: 1,
   innhold: [{ vare_id: "a", antall: 3 }],
 }
 
@@ -60,7 +62,6 @@ const brett = (linjer: { vare: Brettgrunnlag["linjer"][number]["vare"]; antall: 
     status: "apent",
     frist_at: null,
     stenger_at: null,
-    enhet: 3,
     frakt: 79,
     rabattrinn: [],
     rabattkoder: [],
@@ -393,6 +394,34 @@ describe("kontrollerFrakt med henting", () => {
     expect(() =>
       kontrollerFrakt(tillegg, [{ shipping_option_id: "so_h", belop: 0, hentested_id: "hsted_1" }], [henting], grunnlag(paStedet, "hsted_1"))
     ).toThrow(/Tillegget/)
+  })
+})
+
+// Hver sort har sin salgsenhet: Scoop selges tre og tre, og en annen bondes sort i samme dropp én og én.
+describe("kontrollerBrett, salgsenheten per sort", () => {
+  it("godtar tre av sorten som selges tre og tre, sammen med én av sorten som selges én og én", () => {
+    const g = brett([
+      { vare: sort("a", 3), antall: 3 },
+      { vare: sort("b", 1), antall: 1 },
+      { vare: pakke, antall: 1 },
+    ])
+    expect(() => kontrollerBrett(g)).not.toThrow()
+  })
+
+  it("stopper to av sorten som selges tre og tre, og sier hvilken sort og enhet det gjelder", () => {
+    const g = brett([
+      { vare: sort("b", 1), antall: 2 },
+      { vare: sort("a", 3), antall: 2 },
+    ])
+    expect(() => kontrollerBrett(g)).toThrow(/Sort a selges 3 og 3/)
+  })
+
+  it("stopper fire av en sort som selges fem og fem, i et dropp der de andre selges tre og tre", () => {
+    const g = brett([
+      { vare: sort("a", 3), antall: 6 },
+      { vare: sort("c", 5), antall: 4 },
+    ])
+    expect(() => kontrollerBrett(g)).toThrow(/Sort c selges 5 og 5/)
   })
 })
 

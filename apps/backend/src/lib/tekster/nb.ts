@@ -239,6 +239,10 @@ export const nb = {
     "Du er medbonde i dette droppet, og kan legge inn og endre dine egne sorter. Teksten, fristene og bildet er det {bonde} som endrer.",
   "feil.droppendring.fristTidligere": "Fristen kan bare flyttes til en senere dag, ikke før {frist}.",
   "feil.droppendring.nyUtenPris": "{sort} er ny i droppet, og må ha en pris.",
+  "feil.droppendring.nyForFa":
+    "{sort} selges {enhet} og {enhet}, og må ha minst {enhet, plural, one {# plugg} other {# plugger}} å selge.",
+  "feil.droppendring.enhetFast":
+    "Hvor mange som selges sammen av {sort}, står fast, for noen har allerede sorten på brettet eller har bestilt den.",
   "feil.droppendring.utenPris": "{sort} må ha en pris.",
   "feil.droppendring.underSolgt":
     "{sort} kan ikke ha færre enn {solgt, plural, one {# plugg} other {# plugger}}, for så mange er allerede bestilt.",

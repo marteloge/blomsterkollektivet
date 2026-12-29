@@ -59,7 +59,7 @@ async function lesDroppet(container: MedusaContainer, filters: Record<string, un
     fields: [
       "id", "handle", "navn", "status", "frist_at", "stenger_at", "enhet",
       "bonde.handle", "bonde.merke", "bonde.navn", "bonde.sted", "medbonder.bonde_id",
-      "varer.id", "varer.type", "varer.innhold.vare_id", "varer.innhold.antall",
+      "varer.id", "varer.type", "varer.enhet", "varer.innhold.vare_id", "varer.innhold.antall",
       "varer.product.title", "varer.product.variants.id",
     ],
     filters,
@@ -77,6 +77,8 @@ const varerI = (dropp: Droppet) =>
             type: v.type,
             navn: v.product.title,
             variant_id: v.product.variants[0].id,
+            // Salgsenheten: sortens egen, ellers droppets. En pakke selges én og én.
+            enhet: v.type === "sort" ? (v.enhet ?? dropp.enhet) : 1,
             innhold: v.innhold.flatMap((i) => (i ? [{ vare_id: i.vare_id, antall: i.antall }] : [])),
           },
         ]
@@ -126,8 +128,8 @@ const lagrePlanlagtBrettStep = createStep(
       if (!vare) {
         throw feil(MedusaError.Types.INVALID_DATA, "feil.ikkeIDroppet")
       }
-      if (vare.type === "sort" && linje.antall % dropp.enhet !== 0) {
-        throw feil(MedusaError.Types.INVALID_DATA, "feil.heleEnheterAvSort", { vare: vare.navn, enhet: dropp.enhet })
+      if (linje.antall % vare.enhet !== 0) {
+        throw feil(MedusaError.Types.INVALID_DATA, "feil.heleEnheterAvSort", { vare: vare.navn, enhet: vare.enhet })
       }
       samlet.set(vare.id, { vare_id: vare.id, antall: linje.antall, navn: vare.navn })
     }
@@ -258,9 +260,12 @@ export async function lesPlanlagtBrett(container: MedusaContainer, inn: Hvem & {
     }
     const maks =
       vare.type === "sort"
-        ? Math.floor((igjen.get(vare.id) ?? 0) / dropp.enhet) * dropp.enhet
+        ? igjen.get(vare.id) ?? 0
         : Math.min(...vare.innhold.map((i) => Math.floor((igjen.get(i.vare_id) ?? 0) / i.antall)), Infinity)
-    const fikk = Math.max(0, Math.min(linje.antall, Number.isFinite(maks) ? maks : 0))
+    // Hele salgsenheter. Antallet rundes ned også når det er nok igjen, for bonden kan ha endret salgsenheten på
+    // sorten etter at brettet ble planlagt.
+    const fikk =
+      Math.floor(Math.max(0, Math.min(linje.antall, Number.isFinite(maks) ? maks : 0)) / vare.enhet) * vare.enhet
     if (fikk < linje.antall) {
       fjernet.push({ navn: vare.navn, onsket: linje.antall, fikk, type: vare.type })
     }

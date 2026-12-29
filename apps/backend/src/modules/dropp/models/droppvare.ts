@@ -25,6 +25,9 @@ const Droppvare = model
     felles: model.boolean().default(false),
     // Størrelsen på pluggen med bondens ord: «104-brett», «5 cm potte». Vises på kortet i butikken.
     pluggstorrelse: model.text().nullable(),
+    // Salgsenheten for en sort: hvor mange plugger av den som selges sammen. Tom: droppets (models/dropp.ts, enhet).
+    // Scoop selges tre og tre, og en medbonde kan selge sine én og én i det samme droppet.
+    enhet: model.number().nullable(),
     dropp: model.belongsTo(() => Dropp, { mappedBy: "varer" }),
     // For en pakke: hva den inneholder. For en sort: hvilke pakker den ligger i.
     innhold: model.hasMany(() => Pakkeinnhold, { mappedBy: "pakke" }),

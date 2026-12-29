@@ -28,7 +28,7 @@ export default function Planklart({ dropp, antall }: Props) {
     ? dropp.sorter.slice(0, 3).map((sort) => ({
         vare_id: sort.id,
         navn: sortlinjenavn(dropp, sort),
-        verdi: t("planflate.epost.plugger", { antall: dropp.enhet }),
+        verdi: t("planflate.epost.plugger", { antall: sort.enhet }),
       }))
     : linjer
   const bonde = dropp.bonde

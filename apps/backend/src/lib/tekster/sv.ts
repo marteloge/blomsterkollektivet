@@ -233,6 +233,10 @@ export const sv: Tekster = {
     "Du är medodlare i den här dropen och kan lägga in och ändra dina egna sorter. Texten, datumen och bilden ändras av {bonde}.",
   "feil.droppendring.fristTidligere": "Sista dag att beställa kan bara flyttas till en senare dag, inte före {frist}.",
   "feil.droppendring.nyUtenPris": "{sort} är ny i dropen och måste ha ett pris.",
+  "feil.droppendring.nyForFa":
+    "{sort} säljs {enhet} i taget och måste ha minst {enhet, plural, one {# plugg} other {# pluggar}} att sälja.",
+  "feil.droppendring.enhetFast":
+    "Hur många som säljs tillsammans av {sort} ligger fast, för någon har redan sorten i sitt brätte eller har beställt den.",
   "feil.droppendring.utenPris": "{sort} måste ha ett pris.",
   "feil.droppendring.underSolgt":
     "{sort} kan inte ha färre än {solgt, plural, one {# plugg} other {# pluggar}}, för så många är redan beställda.",

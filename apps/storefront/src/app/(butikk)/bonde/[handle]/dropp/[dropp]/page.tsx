@@ -73,7 +73,7 @@ function strukturert(dropp: Dropp & { bonde: NonNullable<Dropp["bonde"]> }) {
           price: sort.pris,
           priceCurrency: "NOK",
           availability:
-            ferdig || sort.igjen < dropp.enhet ? "https://schema.org/SoldOut" : "https://schema.org/PreOrder",
+            ferdig || sort.igjen < sort.enhet ? "https://schema.org/SoldOut" : "https://schema.org/PreOrder",
           ...(dropp.frist_at ? { priceValidUntil: dropp.frist_at.slice(0, 10) } : {}),
           seller: selger,
           shippingDetails: {

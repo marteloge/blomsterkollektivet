@@ -290,8 +290,8 @@ export default function Brettskuff(props: Props) {
                     <Linjevelg
                       tekst={t("antall.plugger", { antall: antall[sort.id] })}
                       hva={sortlinjenavn(dropp, sort)}
-                      maks={antall[sort.id] >= maksAv(dropp, sort)}
-                      endre={(d) => endre(sort.id, antall[sort.id] + d * dropp.enhet)}
+                      maks={antall[sort.id] >= maksAv(sort)}
+                      endre={(d) => endre(sort.id, antall[sort.id] + d * sort.enhet)}
                     />
                     {!sort.med_i_rabatt && dropp.rabattrinn.length > 0 && <small>{t("brett.utenRabatt")}</small>}
                   </span>

@@ -218,12 +218,31 @@ Marte ville ha Scoop, som hun og Fjola importerer sammen, og egne plugger fra hv
 
 **Ikke gjort, og kjente hull:**
 
-- **Rabatten er felles.** Medbondens sorter teller med i mengderabatten når hun lar krysset stå, og hovedbondens rabattkode i sluttsalget gjelder dem også. Medbonden ser ikke koden. Marte sa ja til felles mengderabatt. Rabattkoden er ikke spurt om.
+- **Rabatten er felles, og det er bestemt.** Medbondens sorter teller med i mengderabatten når hun lar krysset stå, og hovedbondens rabattkode i sluttsalget gjelder dem også. Marte 2026-12-29: «tenker det må gjelde alt». Medbonden ser ikke koden i Bakrommet.
 - **Delvis refusjon føres ikke på en sort,** se over. Veien videre er at refusjonen velger linje når den gjøres.
-- **Salgsenheten gjelder hele droppet.** Scoop selges tre og tre, og da gjør medbondens sorter det også.
-- **Medbonden kan ikke legge inn sorter i utkastet,** bare etter at droppet er lagt ut.
+- **Medbonden kan ikke legge inn sorter i utkastet,** bare etter at droppet er lagt ut. Derfor kan salgsenheten per sort heller ikke settes i utkastet: der har alle sortene droppets.
 - **Pengene går til hovedbonden,** som er selgeren av alt. Fjola er registrert for merverdiavgift, så det gjelder også Martes plugger i droppet. Spørsmål 9 til regnskapsfører i [betalingslosning.md](betalingslosning.md).
 - **Ikke sett:** sidene på svensk, dansk og engelsk (tekstene er skrevet, ikke lest i nettleseren), kortbetaling med Stripe, og e-posten «mer er lagt til» når det er medbonden som legger til.
+
+### Salgsenhet per sort (2026-12-29)
+
+Fra Marte: «dette må bygges». Scoop selges tre og tre, og en annen bondes sorter i samme dropp skal kunne selges én og én.
+
+- **Hver sort har sin salgsenhet** (`droppvare.enhet`). Er den tom, gjelder droppets, så dropp som er lagt ut, virker som før. Bonden setter den i feltet «Selges sammen» når hun legger inn sorten på `/admin/dropp/<dropp>`. En ny sort begynner på droppets.
+- **Den kan endres til noen har sorten på brettet eller har bestilt den.** Etterpå står den fast, for antallet deres ville ikke gått opp. Et planlagt brett fra før droppet åpnet, rundes ned til hele enheter når det blir et ekte brett.
+- **En ny sort må ha minst én salgsenhet å selge.**
+- **Kunden ser det i knappen på kortet:** «Legg til 3» eller «Legg til 1», og pluss og minus går i samme steg. Setningen «Selges 3 og 3 av samme sort» over hyllene står bare når alle sortene i droppet har samme enhet. I «mer om sorten» står den per sort, og prisstigen begynner på sortens enhet.
+- **Reglene holdes tre steder i Medusa,** alle med sortens enhet: når brettet endres (`sett-antall-pa-brett.ts`), når et brett planlegges før droppet åpner (`planlagt-brett.ts`), og i kontrollen før kjøp (`kontrollerBrett` i `lib/brett.ts`).
+
+**Prøvd lokalt,** i droppet Scoop, der droppets enhet er 3:
+
+- **Med curl som medbonden:** la inn Focal Scoop White med 10 plugger og enhet 1. Ny sort med enhet 5 og 2 plugger: «Focal Scoop White selges 5 og 5, og må ha minst 5 plugger å selge.» Endre enheten på Banana, som er bestilt: «Hvor mange som selges sammen av Banana Scoop, står fast …». Endre enheten på den nye sorten til 2 og tilbake til 1: lagret. Enhet 0 og 101: 400.
+- **Brettet, mot Medusa:** 2 og 4 av felles Banana gir «Banana Scoop selges 3 og 3 av samme sort» (400). 3 av medbondens Focal: lagt i. 6 av Banana: lagt i.
+- **I Chromium som kunde:** kortene viser «Legg til 3 · 225 kr» for Scoop og «Legg til 1 · 30 kr» for medbondens Focal. Pluss på Focal gikk fra 1 til 2, pluss på Banana fra 3 til 6. Kjøpt 6 Banana og 2 Focal i én betaling, bestilling nr. 8: 563,50 kr, med 5 % for 8 plugger og frakt 79 kr.
+- **I Chromium som medbonden:** kolonnen «Selges sammen» i tabellen, låst på sortene som er bestilt. La inn Lavender Scoop med 5 og 5 og 4 plugger og fikk feilen over, lagret med 20 plugger, og endret til 2 og 2. Kortet i butikken viste «Legg til 2 · 50 kr». Sett på 1440 og 390 px.
+- **Som hovedbonden:** hennes egne sorter har feltet, medbondens står med tallet til å lese, og «Vanlig salgsenhet: 3 plugger» står under «Det som står fast».
+- **Sjekker:** `pnpm run test:unit` 302 av 302, med tre nye for kontrollen før kjøp. `tsc` 0 i backend og butikk, eslint 0 på filene som er endret.
+- **Ikke sett:** planleggeren før droppet åpner (droppet lokalt er åpent), og sidene på svensk, dansk og engelsk.
 - **Ikke lagt ut.** Migreringen sletter tabellen `droppandel`. På `bk-1` var den tom 2026-12-29 (0 rader, og 0 medbønder). Tell på nytt før utlegg.
 
 ## Status 2026-12-23: her stoppet arbeidet

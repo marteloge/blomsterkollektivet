@@ -23,8 +23,8 @@ const kode = (felt: Partial<Brettgrunnlag["dropp"]["rabattkoder"][number]> = {})
   ...felt,
 })
 
-const sort = { id: "a", type: "sort" as const, navn: "Banana", med_i_rabatt: true, product_id: "p_a", variant_id: "v_a", innhold: [] }
-const pakke = { id: "pk", type: "pakke" as const, navn: "Pakken", med_i_rabatt: false, product_id: "p_pk", variant_id: "v_pk", innhold: [{ vare_id: "a", antall: 3 }] }
+const sort = { id: "a", type: "sort" as const, navn: "Banana", med_i_rabatt: true, product_id: "p_a", variant_id: "v_a", enhet: 3, innhold: [] }
+const pakke = { id: "pk", type: "pakke" as const, navn: "Pakken", med_i_rabatt: false, product_id: "p_pk", variant_id: "v_pk", enhet: 1, innhold: [{ vare_id: "a", antall: 3 }] }
 const TRINN = { fra: 6, prosent: 10, kampanjekode: "DROPP-SCOOP-6-ABC" }
 
 const brett = (felt: Partial<Brettgrunnlag> = {}, dropp: Partial<Brettgrunnlag["dropp"]> = {}): Brettgrunnlag => ({
@@ -43,7 +43,6 @@ const brett = (felt: Partial<Brettgrunnlag> = {}, dropp: Partial<Brettgrunnlag["
     status: "apent",
     frist_at: FRIST,
     stenger_at: STENGER,
-    enhet: 3,
     frakt: 79,
     rabattrinn: [TRINN],
     rabattkoder: [kode()],

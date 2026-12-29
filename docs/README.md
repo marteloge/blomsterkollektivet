@@ -1493,3 +1493,13 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
 - **Til Marte:** hovedbondens rabattkode i sluttsalget gjelder også medbondens sorter, og medbonden ser ikke koden. Er det greit? Og Fjola er registrert for merverdiavgift, så dine plugger i droppet hennes selges med 25 %. Det er spørsmål 9 til regnskapsfører.
 - **Lært:** `prettier --write` skrev om rundt 1 000 linjer i ni filer i butikken, fordi koden er formatert for hånd. Filene ble hentet tilbake fra git og endringene gjort på nytt. Regelen står i `AGENTS.md`.
 - **Ikke lagt ut.** Migreringen sletter tabellen `droppandel`. På `bk-1` var den tom kl. 11.50 (0 rader, 0 medbønder, 1 dropp, 1 bonde).
+
+### 2026-12-29, sent på ettermiddagen: salgsenhet per sort
+
+- Fra Marte, svar på de tre spørsmålene: rabattkoden «må gjelde alt», salgsenhet per sort «må bygges», og merverdiavgiften er «ok fint».
+- **Rabattkoden:** ingenting endret. Den gjelder alle sortene i droppet som er med i rabatten, også medbondens. Ført som bestemt i [forste-dropp-betaling.md](forste-dropp-betaling.md).
+- **Bygget:** hver sort har sin salgsenhet, feltet «Selges sammen» i Bakrommet. Scoop kan selges tre og tre og en annen bondes sorter én og én i samme dropp. Alt står under «Salgsenhet per sort» i samme dokument, med det som er prøvd.
+- **Valg jeg tok:** salgsenheten kan endres til noen har sorten på brettet eller har bestilt den, og står fast etterpå. I utkastet har alle sortene droppets enhet, for der er det bare hovedbonden.
+- **Sjekker:** 302 av 302 enhetstester, `tsc` 0 i backend og butikk, eslint 0. Prøvd med curl og i Chromium, og bestilling nr. 8 lokalt har 6 plugger av en sort som selges tre og tre, og 2 av en som selges én og én.
+- **Ikke sett:** planleggeren før droppet åpner, og sidene på svensk, dansk og engelsk.
+- **Ikke lagt ut.** To migreringer venter: den som sletter `droppandel`, og en som legger kolonnen `enhet` på `droppvare`.

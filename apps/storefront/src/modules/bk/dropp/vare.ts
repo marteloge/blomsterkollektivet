@@ -19,8 +19,13 @@ export const sortlinjenavn = (dropp: Pick<Dropp, "sorter">, sort: Droppsort) =>
     ? `${sort.fullt_navn} · ${sort.bonde.merke}`
     : sort.fullt_navn
 
-// En sort selges i hele enheter, så det som er igjen, rundes ned til nærmeste enhet.
-export const maksAv = (dropp: Dropp, sort: Droppsort) => Math.floor(sort.igjen / dropp.enhet) * dropp.enhet
+// SALGSENHETEN. Hver sort har sin (sort.enhet): Scoop selges tre og tre, og en annen bondes sort i samme dropp kan
+// selges én og én. En sort selges i hele enheter, så det som er igjen, rundes ned til nærmeste enhet.
+export const maksAv = (sort: Droppsort) => Math.floor(sort.igjen / sort.enhet) * sort.enhet
+
+// Enheten når alle sortene i droppet har den samme, ellers null. Da står den over hyllene, og ellers bare på hver sort.
+export const fellesEnhet = (dropp: Pick<Dropp, "sorter">) =>
+  dropp.sorter.length && dropp.sorter.every((sort) => sort.enhet === dropp.sorter[0].enhet) ? dropp.sorter[0].enhet : null
 
 // Tekstene og formatene i droppet, på kundens språk. Beløp i hele kroner vises uten øre: «225 kr», «213,75 kr».
 export function useDroppTekst() {
@@ -35,12 +40,12 @@ export type DroppTekst = ReturnType<typeof useDroppTekst>
 export const velgSort = ({ t, kr }: DroppTekst, dropp: Dropp, sort: Droppsort, antall: number) => ({
   tekst: t("antall.plugger", { antall }),
   belop: kr(antall * sort.pris),
-  leggTil: t("velg.leggTilAntall", { antall: dropp.enhet }),
-  leggTilBelop: kr(dropp.enhet * sort.pris),
+  leggTil: t("velg.leggTilAntall", { antall: sort.enhet }),
+  leggTilBelop: kr(sort.enhet * sort.pris),
   hva: sortlinjenavn(dropp, sort),
   antall,
-  steg: dropp.enhet,
-  maks: maksAv(dropp, sort),
+  steg: sort.enhet,
+  maks: maksAv(sort),
 })
 
 export const velgPakke = ({ t, kr }: DroppTekst, pakke: Dropppakke, antall: number) => ({

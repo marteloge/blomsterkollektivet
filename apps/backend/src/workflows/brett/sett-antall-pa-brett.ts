@@ -53,8 +53,8 @@ const planleggBrettendringStep = createStep("planlegg-brettendring", async (inn:
   if (!vare) {
     throw feil(MedusaError.Types.INVALID_DATA, "feil.ikkeIDroppet")
   }
-  if (vare.type === "sort" && antall % g.dropp.enhet !== 0) {
-    throw feil(MedusaError.Types.INVALID_DATA, "feil.heleEnheterAvSort", { vare: vare.navn, enhet: g.dropp.enhet })
+  if (antall % vare.enhet !== 0) {
+    throw feil(MedusaError.Types.INVALID_DATA, "feil.heleEnheterAvSort", { vare: vare.navn, enhet: vare.enhet })
   }
 
   const linje = g.linjer.find((l) => l.vare.id === vare.id)

@@ -40,7 +40,7 @@ function Stige({ dropp, sort, teller, tekst }: { dropp: Dropp; sort: Droppsort; 
   if (!sort.med_i_rabatt) {
     return <p className="stigenote alene">{t("merboks.ikkeIRabatt")}</p>
   }
-  const rader = [{ fra: dropp.enhet, prosent: 0 }, ...dropp.rabattrinn]
+  const rader = [{ fra: sort.enhet, prosent: 0 }, ...dropp.rabattrinn]
   return (
     <>
       <table className="stige">
@@ -127,10 +127,10 @@ export default function Merboks({ dropp, antall, aapent, teller, apen, lukk, end
                   <dd>{sort.pluggstorrelse}</dd>
                 </div>
               )}
-              {dropp.enhet > 1 && (
+              {sort.enhet > 1 && (
                 <div>
                   <dt>{t("merboks.selges")}</dt>
-                  <dd>{t("merboks.selgesVerdi", { enhet: dropp.enhet })}</dd>
+                  <dd>{t("merboks.selgesVerdi", { enhet: sort.enhet })}</dd>
                 </div>
               )}
               <div>

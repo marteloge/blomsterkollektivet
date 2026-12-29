@@ -6,7 +6,7 @@ import { useFormatter, useTranslations } from "next-intl"
 import { CSSProperties, useLayoutEffect, useRef, useState } from "react"
 import "styles/planflate.css"
 import Planlegg, { Planlegging } from "./planlegg"
-import { hoderI, sortlinjenavn, useDroppTekst } from "./vare"
+import { fellesEnhet, hoderI, sortlinjenavn, useDroppTekst } from "./vare"
 
 // smal: under 900 px har brettet åtte plasser i bredden i stedet for seks. Samme grense som i stilarket.
 type Props = { dropp: Dropp; plan: Planlegging; innlogget: boolean; smal: boolean }
@@ -58,7 +58,7 @@ function fly(fra: Element, til: Element) {
 }
 
 // PLANFLATEN (design/runde13/anbefalt/dropp.html): droppsiden før droppet åpner. Sortene som fliser til venstre og
-// brettet fast til høyre (nederst på skjermen på mobil). Et trykk på en sort legger én enhet i brettet (dropp.enhet
+// brettet fast til høyre (nederst på skjermen på mobil). Et trykk på en sort legger én enhet i brettet (sort.enhet
 // plugger, for Medusa godtar bare hele enheter), et trykk på en pakke legger i én pakke. Brettet har ingen grense: to
 // rader fra start, og en rad til når det trengs. Én plass per plugg. En fylt plass er en knapp som tar ut en enhet av
 // sorten eller én pakke. Ingen priser før droppet åpner. Under brettet: «Lagre brettet» (planlegg.tsx).
@@ -143,9 +143,13 @@ export default function Planflate({ dropp, plan, innlogget, smal }: Props) {
     }
     endre(vare_id, (antall[vare_id] ?? 0) + mer)
   }
+  // Salgsenheten for en sort i brettet. Hver sort har sin.
+  const enhetFor = (vare_id: string) => dropp.sorter.find((sort) => sort.id === vare_id)?.enhet ?? 1
+  const enhet = fellesEnhet(dropp)
   const leggTilSort = (vare_id: string, fra: Element | null) => {
     const har = antall[vare_id] ?? 0
-    leggTil(vare_id, dropp.enhet, fra, Array.from({ length: dropp.enhet }, (_, i) => `${vare_id}:${har + i}`))
+    const mer = enhetFor(vare_id)
+    leggTil(vare_id, mer, fra, Array.from({ length: mer }, (_, i) => `${vare_id}:${har + i}`))
   }
   const leggTilPakke = (vare_id: string, fra: Element | null) => {
     const har = antall[vare_id] ?? 0
@@ -154,7 +158,7 @@ export default function Planflate({ dropp, plan, innlogget, smal }: Props) {
   const taUt = (plugg: Plugg, i: number) => {
     const har = antall[plugg.vare_id] ?? 0
     etter.current.fokus = i
-    endre(plugg.vare_id, plugg.pakke ? har - 1 : Math.max(0, har - dropp.enhet))
+    endre(plugg.vare_id, plugg.pakke ? har - 1 : Math.max(0, har - enhetFor(plugg.vare_id)))
   }
   const tom = () => {
     plan.tom()
@@ -170,7 +174,7 @@ export default function Planflate({ dropp, plan, innlogget, smal }: Props) {
       </p>
       <div className="pf-flate">
         <div className="pf-valg">
-          {dropp.enhet > 1 && <p className="pf-om">{t("hyller.selges", { enhet: dropp.enhet })}</p>}
+          {enhet !== null && enhet > 1 && <p className="pf-om">{t("hyller.selges", { enhet })}</p>}
           <ul className="pf-sorter" ref={sorter} aria-label={t("planflate.sorter", { dropp: dropp.navn })}>
             {dropp.sorter.map((sort) => {
               const har = iBrettet(sort.id)
@@ -180,7 +184,7 @@ export default function Planflate({ dropp, plan, innlogget, smal }: Props) {
                   <button
                     type="button"
                     className="pf-sort"
-                    aria-label={t("planflate.leggTil", { antall: dropp.enhet, navn: sortlinjenavn(dropp, sort) })}
+                    aria-label={t("planflate.leggTil", { antall: sort.enhet, navn: sortlinjenavn(dropp, sort) })}
                     onClick={(e) => leggTilSort(sort.id, e.currentTarget.querySelector("img"))}
                   >
                     <Hode bilde={sort.portrett} navn={sort.fullt_navn} />
@@ -247,7 +251,7 @@ export default function Planflate({ dropp, plan, innlogget, smal }: Props) {
                 aria-label={
                   plugg.pakke
                     ? t("planflate.taUtPakke", { navn: plugg.navn })
-                    : t("planflate.taUt", { antall: Math.min(dropp.enhet, antall[plugg.vare_id]), navn: plugg.navn })
+                    : t("planflate.taUt", { antall: Math.min(enhetFor(plugg.vare_id), antall[plugg.vare_id]), navn: plugg.navn })
                 }
                 onClick={() => taUt(plugg, i)}
               >
@@ -259,7 +263,7 @@ export default function Planflate({ dropp, plan, innlogget, smal }: Props) {
             ))}
           </div>
           <p className="pf-linje" aria-live="polite">
-            {n ? t("planflate.linje", { antall: n }) : t("planflate.tomt", { antall: dropp.enhet })}
+            {n ? t("planflate.linje", { antall: n }) : enhet === null ? t("planflate.tomtBlandet") : t("planflate.tomt", { antall: enhet })}
           </p>
           <Planlegg dropp={dropp} plan={plan} innlogget={innlogget} tom={tom} />
         </aside>

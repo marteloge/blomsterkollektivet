@@ -876,6 +876,22 @@
           "enumItems": [],
           "mappedType": "text"
         },
+        "enhet": {
+          "name": "enhet",
+          "type": "integer",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "integer"
+        },
         "dropp_id": {
           "name": "dropp_id",
           "type": "text",

@@ -199,6 +199,8 @@ export const droppendringSkjema = z.object({
         pris: z.number().min(0).max(100000).optional(),
         med_i_rabatt: z.boolean().optional(),
         pluggstorrelse: z.string().trim().max(40).nullable().optional(),
+        // Salgsenheten for sorten. Uten den følger en ny sort droppets.
+        enhet: z.number().int().min(1).max(100).optional(),
       })
     )
     .max(200)

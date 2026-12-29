@@ -305,6 +305,7 @@
     "leggTilPakke": "Læg pakken {navn} i bakken, {antall, plural, one {# plug} other {# plugs}}",
     "brett": "Din bakke i {dropp}",
     "tomt": "Tryk på en sort, så havner {antall, plural, one {én plug} other {# plugs}} i bakken.",
+    "tomtBlandet": "Tryk på en sort, så havner den i bakken.",
     "linje": "{antall, plural, one {# plug} other {# plugs}} i bakken.",
     "taUt": "Tag {antall, plural, one {# plug} other {# plugs}} af {navn} ud",
     "taUtPakke": "Tag pakken {navn} ud",

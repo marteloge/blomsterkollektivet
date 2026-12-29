@@ -305,6 +305,7 @@
     "leggTilPakke": "Legg pakken {navn} i brettet, {antall, plural, one {# plugg} other {# plugger}}",
     "brett": "Brettet ditt i {dropp}",
     "tomt": "Trykk på en sort, så havner {antall, plural, one {én plugg} other {# plugger}} i brettet.",
+    "tomtBlandet": "Trykk på en sort, så havner den i brettet.",
     "linje": "{antall, plural, one {# plugg} other {# plugger}} i brettet.",
     "taUt": "Ta ut {antall, plural, one {# plugg} other {# plugger}} av {navn}",
     "taUtPakke": "Ta ut pakken {navn}",

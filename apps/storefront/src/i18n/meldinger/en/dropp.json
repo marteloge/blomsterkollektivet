@@ -305,6 +305,7 @@
     "leggTilPakke": "Add the pack {navn} to the tray, {antall, plural, one {# plug} other {# plugs}}",
     "brett": "Your tray in {dropp}",
     "tomt": "Press a variety and {antall, plural, one {one plug goes} other {# plugs go}} into the tray.",
+    "tomtBlandet": "Press a variety and it goes into the tray.",
     "linje": "{antall, plural, one {# plug} other {# plugs}} in the tray.",
     "taUt": "Take out {antall, plural, one {# plug} other {# plugs}} of {navn}",
     "taUtPakke": "Take out the pack {navn}",

@@ -168,7 +168,7 @@ erDiagram
 |---|---|
 | `bonde` | Den som selger: merke, navn, sted, omtale, portrett og status (søknad, godkjent, avvist). Har sitt eget lagersted i Medusa |
 | `dropp` | Et parti fra én bonde: navn, ingress, toppbilde (med fokus, speilet, KI-merke og kortfarge), status, åpner, frist, sendetid, enhet og frakt |
-| `droppvare` | En sort eller en ferdig pakke i droppet. Selve varen er et produkt i Medusa, med pris og lager. En sort har én eier: medbonden som la den inn (`eier_id`), hovedbonden, eller felles (`felles`). Samme sort kan stå flere ganger, én per bonde. `pluggstorrelse` er fri tekst |
+| `droppvare` | En sort eller en ferdig pakke i droppet. Selve varen er et produkt i Medusa, med pris og lager. En sort har én eier: medbonden som la den inn (`eier_id`), hovedbonden, eller felles (`felles`). Samme sort kan stå flere ganger, én per bonde. `pluggstorrelse` er fri tekst. `enhet` er salgsenheten for sorten, og er den tom, gjelder droppets |
 | `medbonde` | En bonde som selger sammen med hovedbonden i droppet, med prosenten hennes av de felles sortene. Se [forste-dropp-betaling.md](forste-dropp-betaling.md), «Flere bønder i samme dropp» |
 | `pakkeinnhold` | Én linje i en pakke: sort og antall |
 | `rabattrinn` | «5 % fra 6 plugger». Hvert trinn er en kampanje i Medusa |
@@ -325,7 +325,8 @@ Bygget 2026-12-21. Reglene står i `src/workflows/dropp/endre-dropp.ts`, og hver
 - **Antallet kan økes, og senkes ned til det som er bestilt** (reservert i Medusa, av sorten alene eller i pakker). Settes det lik det bestilte, er sorten utsolgt. Slik tas en sort ut av salg.
 - **Prisen kan bare endres mens droppet ikke er åpent, og bare for en sort ingen har på brettet eller har bestilt.** Medusa regner prisene på et brett på nytt fra produktet, så en ny pris ville ellers endret det kunden alt har lagt på brettet. Bestillinger beholder prisen de ble gjort med. Valgt fordi det ikke kan gi noen kunde en annen pris enn den hun så.
 - **Nye sorter kan legges til**, også når droppet er åpent, med pris og antall. De må være godkjent i plantebiblioteket med portrett. Er en ny sort med i rabatten, legges produktet til i kampanjene for rabattrinnene.
-- **Frakt, salgsenhet, levering, rabattrinn, pakker og om en sort som er der, er med i rabatten, står fast.** Det er penger kunden har regnet med.
+- **Frakt, levering, rabattrinn, pakker og om en sort som er der, er med i rabatten, står fast.** Det er penger kunden har regnet med.
+- **Salgsenheten står på hver sort** («Selges sammen»). En ny sort begynner på droppets. Den kan endres til noen har sorten på brettet eller har bestilt den.
 - **Avslutte salget før fristen** setter droppet til `pakkes`. Siden spør først. Ingen kan bestille etterpå, og bonden kan ikke åpne eller endre det igjen.
 - **Søknaden kan trekkes** mens den venter på svar, eller mens den skal rettes. Den står igjen som `trukket`.
 - **Marte kan be om endringer** i en søknad (`rettes`), med en beskjed bonden får på e-post. Bonden retter i det samme skjemaet og sender den på nytt. Den blir en søknad igjen, Marte får varsel, og siden «Dropp» i Medusa-admin viser hva bonden endret og hva Marte ba om. Søknaden slik den var, ligger i `droppsoknad.forrige`.

@@ -134,6 +134,8 @@ export type Droppsort = {
   bonde: { handle: string; merke: string } | null
   // Størrelsen på pluggen med bondens ord: «104-brett», «5 cm potte».
   pluggstorrelse: string | null
+  // Salgsenheten: hvor mange plugger av sorten som selges sammen. Sortens egen, ellers droppets (Dropp.enhet).
+  enhet: number
 }
 
 export type Dropppakke = {
@@ -492,6 +494,8 @@ export type Droppendringsgrunnlag = {
     felles: boolean
     min: boolean
     pluggstorrelse: string | null
+    // Salgsenheten for sorten. Står fast når noen har den på brettet eller har bestilt den.
+    enhet: number
   }[]
   pakker: { navn: string; pris: number; innhold: { navn: string; antall: number }[] }[]
 }
@@ -514,6 +518,7 @@ export type Droppendring = {
     pris?: number
     med_i_rabatt?: boolean
     pluggstorrelse?: string | null
+    enhet?: number
   }[]
 }
 

@@ -235,6 +235,10 @@ export const en: Tekster = {
     "You are a co-grower in this drop, and can add and change your own varieties. The text, the dates and the image are changed by {bonde}.",
   "feil.droppendring.fristTidligere": "The order deadline can only be moved to a later day, not before {frist}.",
   "feil.droppendring.nyUtenPris": "{sort} is new in the drop and needs a price.",
+  "feil.droppendring.nyForFa":
+    "{sort} is sold in multiples of {enhet} and needs at least {enhet, plural, one {# plug} other {# plugs}} to sell.",
+  "feil.droppendring.enhetFast":
+    "How many of {sort} are sold together is fixed, because someone already has the variety on their tray or has ordered it.",
   "feil.droppendring.utenPris": "{sort} needs a price.",
   "feil.droppendring.underSolgt":
     "{sort} can't have fewer than {solgt, plural, one {# plug} other {# plugs}}, because that many have already been ordered.",

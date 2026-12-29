@@ -263,6 +263,8 @@ type NyeVarer = {
     med_i_rabatt: boolean
     eier_id?: string | null
     pluggstorrelse?: string | null
+    // Uten: droppets salgsenhet.
+    enhet?: number | null
   }[]
   pakker: { product_id: string; innhold: { nokkel: string; antall: number }[] }[]
 }
@@ -279,6 +281,7 @@ export const opprettDroppvarerStep = createStep(
         med_i_rabatt: sort.med_i_rabatt,
         eier_id: sort.eier_id ?? null,
         pluggstorrelse: sort.pluggstorrelse ?? null,
+        enhet: sort.enhet ?? null,
       })),
       // Pakker har fast pris og er aldri med i rabatten.
       ...nye.pakker.map((_pakke, i) => ({

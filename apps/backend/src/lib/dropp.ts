@@ -46,7 +46,7 @@ const DROPPFELT = [
   "bonde.bilde", "bonde.bilde_fokus", "bonde.bilde_zoom", "bonde.instagram", "bonde.facebook", "bonde.nettside",
   "medbonder.bonde_id",
   "varer.id", "varer.type", "varer.rekkefolge", "varer.med_i_rabatt",
-  "varer.eier_id", "varer.felles", "varer.pluggstorrelse",
+  "varer.eier_id", "varer.felles", "varer.pluggstorrelse", "varer.enhet",
   "varer.innhold.vare_id", "varer.innhold.antall",
   "varer.product.id",
   // Id-ene på sorten, arten og slekten trengs for å finne oversettelsene av navnene og fargen.
@@ -238,6 +238,7 @@ export async function lesForhandsvisning(
               // Utkastet er hovedbondens alene: medbøndene legger inn sortene sine etter at droppet er lagt ut.
               bonde: bonde ? { handle: bonde.handle, merke: bonde.merke } : null,
               pluggstorrelse: null,
+              enhet: utkast.enhet,
             },
           ]
         : []
@@ -401,6 +402,8 @@ export async function lesDropp(
       med_i_rabatt: vare.med_i_rabatt,
       bonde: eierAv(vare),
       pluggstorrelse: vare.pluggstorrelse,
+      // Salgsenheten for sorten. dropp.enhet er den vanlige i droppet, for sorter som ikke har sin egen.
+      enhet: vare.enhet ?? dropp.enhet,
     })),
     pakker: varer
       .filter((vare) => vare.type === "pakke")
