@@ -1320,6 +1320,11 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
   - **Svar: Platform, Express Dashboard og «Application fees».** Det er slik butikken er bygget: betalingen opprettes på bondens konto med andelen vår som gebyr (`modules/stripe-betaling/service.ts`), og bondens konto lages med `dashboard: "express"` og Stripe som ansvarlig for gebyr og tap (`workflows/betaling/konto.ts`). Lenken «Åpne Stripe» på bondens side virker bare med Express.
   - **Sett hos Stripe:** representanten er godkjent, ingenting står som «Incomplete». Bankkonto er ikke lagt inn, «Activate products» er ikke startet, og det finnes ingen hemmelig nøkkel. Første steg i aktiveringen spør om opplysninger og utbetalingskonto skal gjenbrukes fra en konto hun har fra før. Det valget er hennes, jeg valgte ingenting.
   - Siden hun sto på («Build your Connect integration») er en veiledning i Stripes dokumentasjon. Valgene der endrer ikke kontoen, de tilpasser bare kodeeksemplene.
+- Fra Marte: «Charge your sellers a subscription» skal vi vel også kunne, hvis bøndene skal ha Pro eller Premium på sikt? Svar: ja, kryss den av. Den låser ingenting, og abonnement lages med Stripe Billing senere. Nivåene finnes i butikken, betalingen for dem er ikke bygget.
+- Fra Marte: «jeg vil ikke ta betalt av Fjola eller meg og jeg vil ikke trekke en cut når vi skal teste.»
+  - **Sett i koden:** abonnementet tar ikke betalt av noen (nivået settes for hånd i Medusa-admin), og de 200 kr per dropp trekkes ingen steder. Det eneste som trekkes, er prosenten i kassen (`lib/kasse.ts`, fra `abonnement.andel_dropp`: 4, 3 eller 2 %). Den følger nivået og kan ikke settes til 0 i dag.
+  - **Foreslått, ikke bygget:** et kryss per bonde i Medusa-admin, «Ingen andel», som gir 0 % og 0 kr til det slås av. Det er penger, så planen er lagt fram for Marte først. Ikke prøvd: om Stripe godtar en betaling med andel 0.
+  - Stripes eget gebyr trekkes fra bonden uansett, også når andelen vår er 0.
 
 ### 2026-12-29: frøsortene til 2027 i plantebiblioteket
 
