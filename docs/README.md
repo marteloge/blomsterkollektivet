@@ -1361,6 +1361,16 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
   - **Sjekker:** tsc 0 i Medusa, butikken og MCP, eslint 0 på endrede filer, enhetstester 24 filer og 296 tester, `next build` exit 0.
   - **Lokalt står testdata igjen:** Testgården er fritatt, nr. 36 er betalt helt tilbake, og nr. 11 har 1 kr refundert hos Stripe som Medusa ikke kjenner (sperren slår derfor til på den).
   - **Ikke lagt ut.** Venter på Martes ja.
+- Fra Marte: «legg ut 🙂».
+  - **Lagt ut 2026-12-29 kl. 12.00** fra en ren kopi av `origin/main` (`1a1330f`, med `85e0447` under). Før: databasekopi `/opt/bk/backup/for-ingen-andel-2026-12-29.dump` (1,3 MB) og bildene merket `bk-medusa|bk-butikk|bk-mcp:for-ingen-andel` til tilbakerulling.
+  - **Første forsøk kl. 11.51 ga halvt utlegg:** en annen økt la ut `479bdc7` i samme minutt, og butikkbildet på tjeneren ble dens, uten «Betal tilbake». Medusa hadde ruten, butikken hadde ikke knappen. Begge skript sa «Healthy». Jeg fant det ved å lete etter den nye koden i containeren, og la ut på nytt. Jeg hadde ikke sjekket om noen andre la ut først. Ført i [drift.md](drift.md), «Legge ut en ny utgave».
+  - **Sett på tjeneren etter andre utlegg:**
+    - Migreringen `Migration20261229095012` er kjørt, og `abonnement.uten_andel` finnes (boolean, false).
+    - Den nye koden ligger i alle tre containerne: krysset i Medusa-admin, ruten, sperren og statusen i Medusa, skjemaet og tekstene i butikken (sammen med adressesøket fra den andre økten), og beskrivelsen i MCP.
+    - `/`, `/dropp`, `/blomst`, `/logg-inn` og `/bonde/testgarden` svarer 200, Medusa er frisk, og `POST /store/bonde/ordre/…/refusjon` svarer 401 uten innlogging.
+    - De tre bestillingene på tjeneren er urørt (ingen refusjoner).
+  - **Ikke sett på domenet:** krysset i Medusa-admin og «Betal tilbake» på bondens side. Begge krever innlogging som Marte eller bonden. Det er prøvd lokalt, ikke der.
+  - **Marte gjør:** krysser av «Ingen andel» på Fjola og seg selv under Bønder i Medusa-admin når de er lagt inn.
 
 ### 2026-12-29: frøsortene til 2027 i plantebiblioteket
 

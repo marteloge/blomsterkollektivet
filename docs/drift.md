@@ -43,7 +43,12 @@ Sjekk butikken etter hver utlegging: `curl -s -o /dev/null -w '%{http_code}\n' h
 
 Skriptet har ingen lås og skriver ikke ned hvilken commit som ligger ute. Marte sa nei til en lås 2026-12-29.
 
-Det skjedde igjen samme dag kl. 11.53: en annen økt kjørte `docker compose up` på tjeneren seks sekunder etter mitt utlegg. Skriptet mitt stoppet med «No such container», fordi containeren det ventet på, var byttet ut. Tjenestene kom opp, og det som ligger ute, er den andre øktens `85e0447`, som har alt fra begge. Det gikk bra fordi den siste kopien var den nyeste. Feiler skriptet slik, sjekk `docker compose ps` og innholdet i containerne før du legger ut på nytt.
+Det skjedde igjen samme dag kl. 11.53: en annen økt kjørte `docker compose up` på tjeneren seks sekunder etter mitt utlegg. Skriptet mitt stoppet med «No such container», fordi containeren det ventet på, var byttet ut. Tjenestene kom opp. Feiler skriptet slik, sjekk `docker compose ps` og innholdet i containerne før du legger ut på nytt.
+
+**Det gikk ikke bra likevel** (skrevet av den andre økten, som la ut `85e0447`): Medusa-bildet på tjeneren var fra `85e0447`, men butikkbildet var fra `479bdc7`, bygget sist på samme Mac under samme navn (`bk-butikk:latest`) og sendt av mitt skript. Begge skriptene endte med «Healthy» og exit 0, og alle sider svarte 200. Tjeneren hadde altså ruten for refusjon i Medusa, men ikke knappen i butikken. Det ble oppdaget ved å lete etter den nye koden i containeren (`find .next -type f -exec grep -l ordre-tilbake {} +` i `butikk`), og rettet med et nytt utlegg fra `1a1330f` kl. 12.00, fra en egen mappe (`/tmp/bk-utlegg-ingen-andel`). Jeg hadde ikke kjørt `ps aux | grep legg-ut` først. To ting å ta med:
+
+- En egen mappe per utlegg hjelper ikke mot dette: bildene har samme navn på Mac-en uansett.
+- Sjekken etterpå må gjøres i **alle tre** containerne (`medusa`, `butikk`, `mcp`), med noe som bare finnes i den nye utgaven.
 
 Nå tjenestene utenom Cloudflare:
 
