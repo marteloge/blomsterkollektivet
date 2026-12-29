@@ -153,7 +153,7 @@ Målt på 390 × 844 lokalt: trinn 1 er 2,4 skjermer (før 3,7), betalingen 2,3 
 
 ## Adressesøk
 
-Bygget 2026-12-29 etter ønske fra Marte. Ikke lagt ut.
+Bygget og lagt ut 2026-12-29 etter ønske fra Marte. Sett på `blomsterkollektivet.no` på 390 px: «Løkkeveien 10 stav» ga Stavanger og Stavern, pil ned og Enter fylte adresse, 4008 og Stavanger, og nettleseren spurte ikke `geonorge.no`.
 
 - **Feltet «Adresse»** foreslår norske adresser mens kunden skriver, etter tre tegn og en pause på 250 ms. Et valg fyller adresse, postnummer og poststed og flytter til telefonfeltet (`modules/bk/kasse/adressefelt.tsx`). Piltaster flytter, Enter velger det som er merket, Escape lukker. Ingenting er merket før kunden trykker pil, så Enter aldri bytter ut det hun skrev.
 - **Kilden** er Kartverkets åpne adresse-API, `ws.geonorge.no/adresser/v1/sok`, uten nøkkel og uten avtale. Nederst i listen står «Adresser fra Kartverket.»

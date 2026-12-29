@@ -41,7 +41,9 @@ Sjekk butikken etter hver utlegging: `curl -s -o /dev/null -w '%{http_code}\n' h
 - Sjekk at ingen andre legger ut: `ps aux | grep legg-ut`.
 - Sjekk etterpå at det som skulle ut, faktisk ligger i containeren, ikke bare at siden svarer.
 
-Skriptet har ingen lås og skriver ikke ned hvilken commit som ligger ute. Det er ikke rettet.
+Skriptet har ingen lås og skriver ikke ned hvilken commit som ligger ute. Marte sa nei til en lås 2026-12-29.
+
+Det skjedde igjen samme dag kl. 11.53: en annen økt kjørte `docker compose up` på tjeneren seks sekunder etter mitt utlegg. Skriptet mitt stoppet med «No such container», fordi containeren det ventet på, var byttet ut. Tjenestene kom opp, og det som ligger ute, er den andre øktens `85e0447`, som har alt fra begge. Det gikk bra fordi den siste kopien var den nyeste. Feiler skriptet slik, sjekk `docker compose ps` og innholdet i containerne før du legger ut på nytt.
 
 Nå tjenestene utenom Cloudflare:
 
