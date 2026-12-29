@@ -1311,6 +1311,11 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
   - **Lagret:** «Business information» (bransje «Other merchandise» og en beskrivelse av markedsplassen på engelsk) og «Statement descriptor» (`BLOMSTERKOLLEKTIVET`). Bransjen er mitt valg: listen har verken markedsplass eller blomster.
   - **Stoppet:** «Public details» krever telefonnummer, som jeg ikke har (ingenting lagret der). «Account representative» krever legitimasjon. Connect-oppsettet er låst til kontoen er aktivert. Hemmelig nøkkel krever Touch ID eller sikkerhetsnøkkel: jeg gikk fram til det steget med teksten i dialogen skjult, og avbrøt. Ingen nøkkel ble laget.
   - **Lært:** nettleserverktøyet skriver ut teksten i dialoger som åpner seg. Skjules dialogen med CSS (`visibility: hidden`), skriver det ingenting, og verdier kan fortsatt leses i siden. Prøvd med en ufarlig dialog først.
+- Fra Marte: sett telefonnummeret hennes i «Public details». Er «Account representative» henne? Må hun sende kontoinfo? Hva må hun gjøre i Connect-oppsettet? Kan jeg lage den hemmelige nøkkelen selv?
+  - **Gjort:** «Public details» er lagret i den ekte kontoen med nummeret, adressen fra Brønnøysund, `hei@`, og lenker til `/om-oss`, `/personvern` og `/vilkar`. Lest tilbake på siden etter lagring. Bare «Account representative» står igjen som «Incomplete».
+  - **Valg:** nummeret vises ikke på kvitteringer og fakturaer. Stripe hadde krysset på, jeg tok det bort fordi det trolig er mobilen hennes. Stripe sier at nummeret uansett står på kundens kontoutskrift.
+  - **Sett, ikke sendt:** verifiseringen av representanten ber om navn som i legitimasjonen, e-post, fødselsdato, hjemmeadresse og telefon, og så legitimasjon. Jeg åpnet skjemaet, leste ledetekstene og lukket det tomt.
+  - **Svar:** representanten er henne. Kontonummeret legger hun inn selv hos Stripe, ikke i samtalen. Connect-oppsettet åpner seg etter aktivering, og det kan jeg fylle ut. Nøkkelen må hun lage selv, fordi Stripe krever Touch ID.
 
 ### 2026-12-29: frøsortene til 2027 i plantebiblioteket
 
