@@ -962,7 +962,7 @@ Det som må stå før kunden betaler, står fortsatt: hvem selgeren er, summen m
 
 **Da skissene ble vist:** ingenting var bygget. Skissene er ikke sett i Safari på en iPhone, der feltene til nettleseren tar noe av høyden. På 320 px er betalingstrinnet 942 px, altså lengre enn én skjerm. Etikettene inni kortfeltene er ikke prøvd i Stripes ekte felt. Senere, ikke tegnet: Apple Pay og Google Pay kan gi navn og adresse, så kunden kan slippe trinn 1.
 
-**Bygget 2026-12-29,** etter at Marte sa ja til alle fem valgene. Ikke lagt ut. Før og etter i den ekte butikken står på `design/runde19/bygget.html` (`http://localhost:4173/runde19/bygget.html`).
+**Bygget og lagt ut 2026-12-29,** etter at Marte sa ja til alle fem valgene. Før og etter i den ekte butikken står på `design/runde19/bygget.html` (`http://localhost:4173/runde19/bygget.html`).
 
 | Flate | Før | Bygget |
 |---|---|---|

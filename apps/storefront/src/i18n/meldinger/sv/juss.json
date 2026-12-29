@@ -215,7 +215,7 @@
               ["Vad", "Namn, leveransadress, e-post och telefon om du anger det, vad du köpte, summan, ditt meddelande till odlaren, korttypen och de fyra sista siffrorna i kortnumret, och när du sa ja till villkoren."],
               ["Varför", "För att leverera, skicka kvittot och säga till när paketet har skickats eller tiden ändras."],
               ["Rättslig grund", "Avtalet med dig (artikel 6.1 b), och skyldigheten att bevara räkenskaperna (artikel 6.1 c)."],
-              ["Vem får det", "Odlaren får namn, adress, telefon, vad du köpte och ditt meddelande, men inte din e-postadress. Hämtar du själv får odlaren på upphämtningsstället ditt namn och telefonnummer och det som finns i paketet, även när hon inte är den du köper av. Har odlaren gett ett eget verktyg rätt att läsa beställningarna, får verktyget samma sak. Varje gång beställningarna läses loggas det. Stripe får det som behövs för betalningen, se nedan."],
+              ["Vem får det", "Odlaren får namn, adress, telefon, vad du köpte och ditt meddelande, men inte din e-postadress. Hämtar du själv får odlaren på upphämtningsstället ditt namn och telefonnummer och det som finns i paketet, även när hon inte är den du köper av. Har odlaren gett ett eget verktyg rätt att läsa beställningarna, får verktyget samma sak. Varje gång beställningarna läses loggas det. Stripe får det som behövs för betalningen, se nedan. För att föreslå adresser slår vi upp det du skriver i adressfältet hos Kartverket, som får texten men inte vet vem du är."],
               ["Hur länge", "Odlaren ser beställningen i 13 månader. Ordern raderas inte automatiskt, eftersom räkenskapsuppgifter ska sparas så länge bokföringsreglerna kräver."]
             ]
           }

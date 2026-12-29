@@ -908,6 +908,9 @@ Bygging i worktreen `Dropp` (gren `marteloge/dropp-share-page-slug`), mot en kop
   - **4, hentevinduet:** endret fra «mandag til fredag» til «så fort du kan, og senest fem dager etter e-posten», med setningen om at hver dag er en risiko. Byttet i kassen, «Dette sier du ja til», e-postene, kjøpsvilkårene og bondens tekster, på fire språk. Vurderingsposten går tolv dager etter «Klar til henting».
   - **5, Bring:** verken Marte eller Fjola har kundenummer. Skrevet inn i [frakt-og-levering.md](frakt-og-levering.md).
   - **6, valgene i «Hent selv»:** godtatt.
+- Fra Marte 2026-12-29: «ja legg ut. Du kan også ta å legge til automatisk adressesøk?»
+  - **Runde 19 er lagt ut** fra en ren kopi av `origin/main` (`1617046`), etter at ingen andre utlegg kjørte. Sett på `blomsterkollektivet.no` på 390 × 844: droppsiden har den nye toppen (tittelen er 55 px og holder seg innenfor skjermen, «Om droppet» finnes), trinn 1 har valget øverst og linjen «Sendes bare i Norge.», og betalingen har kortfeltet 556 px ned og knappen «Bestill og betal 304 kr» 880 px under toppen av trinnet. Selgerlinjen sier «Selgeren er næringsdrivende, og Blomsterkollektivet er markedsplassen.» Ikke sett på en ekte telefon. Ingen betaling er gjort i den nye kassen på tjeneren.
+  - **Adressesøk:** bygget lokalt 2026-12-29 av en underagent, og jeg har lest ruten og prøvd det selv på 390 px. Ikke lagt ut. Slik det virker, står i [kasse.md](kasse.md), «Adressesøk». Kilden er Kartverkets åpne adresse-API (`ws.geonorge.no/adresser/v1/sok`), som er gratis og uten nøkkel. Butikkens tjener slår opp, så Kartverket ser teksten og ikke kunden. Feltet er fortsatt et vanlig tekstfelt hvis oppslaget svikter.
 
 ### 2026-12-27, forsiden, runde 2: bølgekanten, «Er det deg?», «Mer enn planter», menyen og toppen på mobil
 

@@ -137,7 +137,7 @@ Lokalt skrives bare mottakeren i loggen. Innholdet er sett ved å lage e-postene
 
 ## Utseendet etter runde 19
 
-Bygget 2026-12-29 etter skissene i `design/runde19/`, se [design.md](design.md), «Runde 19». Ikke lagt ut.
+Bygget og lagt ut 2026-12-29 etter skissene i `design/runde19/`, se [design.md](design.md), «Runde 19».
 
 - **Trinn 1:** valget mellom sending og henting står først. Fornavn og etternavn står side om side, telefonen er merket «(valgfritt)», og meldingen til bonden ligger bak «Skriv en melding til bonden». Feltet «Land» er borte. Det ble aldri sendt, og under adressen står «Sendes bare i Norge.» Under «Gå videre» står én linje om hva bonden bruker opplysningene til, med lenke til personvernerklæringen.
 - **Brettet** er én linje øverst på mobil, som åpnes med «Vis» (`brettlinje.tsx`). På stor skjerm står det i høyre kolonne som før.
@@ -150,6 +150,17 @@ Målt på 390 × 844 lokalt: trinn 1 er 2,4 skjermer (før 3,7), betalingen 2,3 
 **Gjennomgått** av en uavhengig agent, som fant at markedsplass og næringsdrivende var gjemt bak et trykk, at nye stiler traff kvitteringen, og at «sendes bare i Norge» var borte. Alt er rettet.
 
 **Ikke prøvd:** ekte iPhone, Apple Pay-fanen i den nye kassen, andre språk i nettleser, lukket dropp, og å betale et tillegg.
+
+## Adressesøk
+
+Bygget 2026-12-29 etter ønske fra Marte. Ikke lagt ut.
+
+- **Feltet «Adresse»** foreslår norske adresser mens kunden skriver, etter tre tegn og en pause på 250 ms. Et valg fyller adresse, postnummer og poststed og flytter til telefonfeltet (`modules/bk/kasse/adressefelt.tsx`). Piltaster flytter, Enter velger det som er merket, Escape lukker. Ingenting er merket før kunden trykker pil, så Enter aldri bytter ut det hun skrev.
+- **Kilden** er Kartverkets åpne adresse-API, `ws.geonorge.no/adresser/v1/sok`, uten nøkkel og uten avtale. Nederst i listen står «Adresser fra Kartverket.»
+- **Butikkens tjener slår opp** (`GET /adressesok?q=`, `app/adressesok/route.ts`), så Kartverket ser tjeneren og teksten, ikke kunden. Det står i personvernerklæringen. Teksten vaskes, må være 3 til 80 tegn, og svaret er høyst seks adresser. Tjeneren lagrer ingenting. Ruten har ingen fartsgrense.
+- **Forslagene er bare hjelp.** Svikter oppslaget, er tregt (over tre sekunder) eller tomt, er feltet et vanlig tekstfelt, uten feilmelding. Serveren kontrollerer adressen som før.
+
+**Prøvd lokalt:** forslag, valg med tastatur og trykk på 390 og 1440 px, ingen vannrett rulling på 320 px, ukjent adresse, Kartverket utilgjengelig, og at nettleseren ikke spør `geonorge.no` selv. **Ikke prøvd:** ekte telefon, skjermleser, «Endre» etter lagret trinn 1, og andre språk i nettleser. Butikken har ingen testkjører, så de rene funksjonene i `lib/bk/adressesok.ts` har ingen tester.
 
 ## Selgeren
 

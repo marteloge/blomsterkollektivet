@@ -215,7 +215,7 @@
               ["Hvad", "Navn, leveringsadresse, e-mail og telefon, hvis du oplyser den, hvad du købte, beløbet, din besked til avleren, korttypen og de fire sidste cifre i kortnummeret, og hvornår du sagde ja til betingelserne."],
               ["Hvorfor", "For at levere, sende kvitteringen og sige til, når pakken er sendt, eller tidspunktet ændres."],
               ["Grundlag", "Aftalen med dig (artikel 6, stk. 1, litra b), og pligten til at opbevare regnskabet (artikel 6, stk. 1, litra c)."],
-              ["Hvem får det", "Avleren får navn, adresse, telefon, hvad du købte og din besked, men ikke din e-mailadresse. Henter du selv, får avleren på afhentningsstedet dit navn og telefonnummer og det, der er i pakken, også når hun ikke er den, du køber af. Har avleren givet et eget værktøj lov til at læse bestillingerne, får værktøjet det samme. Hver gang bestillingerne læses, logges det. Stripe får det, der skal til for betalingen, se nedenfor."],
+              ["Hvem får det", "Avleren får navn, adresse, telefon, hvad du købte og din besked, men ikke din e-mailadresse. Henter du selv, får avleren på afhentningsstedet dit navn og telefonnummer og det, der er i pakken, også når hun ikke er den, du køber af. Har avleren givet et eget værktøj lov til at læse bestillingerne, får værktøjet det samme. Hver gang bestillingerne læses, logges det. Stripe får det, der skal til for betalingen, se nedenfor. For at foreslå adresser slår vi det, du skriver i adressefeltet, op hos Kartverket, som får teksten, men ikke ved, hvem du er."],
               ["Hvor længe", "Avleren ser bestillingen i 13 måneder. Ordren slettes ikke automatisk, fordi regnskabsoplysninger skal opbevares så længe, som bogføringsreglerne kræver."]
             ]
           }

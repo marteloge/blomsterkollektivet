@@ -6,7 +6,8 @@ import { kr } from "@modules/bk/felles/format"
 import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { FormEvent, ReactNode, useState, useTransition } from "react"
+import { FormEvent, ReactNode, useRef, useState, useTransition } from "react"
+import Adressefelt from "./adressefelt"
 
 // Første trinn: hvem pluggene skal til. Lagres på brettet i Medusa, og frakten legges på. Går det bra, tegnes
 // kassen på nytt med summen. Feilene er Medusas, på kundens språk, og det hun skrev, blir stående.
@@ -44,6 +45,10 @@ export default function Leveringsskjema(props: {
   const navn = props.kunde.adresse
   // Ett sted er valgt på forhånd. Med flere velger kunden.
   const valgt = props.hentested ?? (props.hentesteder.length === 1 ? props.hentesteder[0].id : null)
+  // Et forslag fra adressesøket fyller postnummer og poststed, og kunden går videre til telefonen.
+  const postnummer = useRef<HTMLInputElement>(null)
+  const poststed = useRef<HTMLInputElement>(null)
+  const telefon = useRef<HTMLInputElement>(null)
 
   const velg = (ny: boolean) => {
     settHenting(ny)
@@ -149,14 +154,22 @@ export default function Leveringsskjema(props: {
       </label>
       {!henting && (
         <>
-          <label className="kasse-felt hel">
-            {t("adresse")}
-            <input name="adresse" autoComplete="street-address" required maxLength={200} defaultValue={a?.adresse ?? ""} />
-          </label>
+          <Adressefelt
+            etikett={t("adresse")}
+            startverdi={a?.adresse ?? ""}
+            velg={(f) => {
+              if (postnummer.current && poststed.current) {
+                postnummer.current.value = f.postnummer
+                poststed.current.value = f.poststed
+              }
+              telefon.current?.focus()
+            }}
+          />
           <div className="kasse-felt hel kasse-postrad">
             <label className="kasse-felt">
               {t("postnummer")}
               <input
+                ref={postnummer}
                 name="postnummer"
                 inputMode="numeric"
                 autoComplete="postal-code"
@@ -168,7 +181,14 @@ export default function Leveringsskjema(props: {
             </label>
             <label className="kasse-felt">
               {t("poststed")}
-              <input name="poststed" autoComplete="address-level2" required maxLength={100} defaultValue={a?.poststed ?? ""} />
+              <input
+                ref={poststed}
+                name="poststed"
+                autoComplete="address-level2"
+                required
+                maxLength={100}
+                defaultValue={a?.poststed ?? ""}
+              />
             </label>
           </div>
           {/* Uten hentesteder står sendetiden ikke i valget over, så den står her. */}
@@ -179,7 +199,7 @@ export default function Leveringsskjema(props: {
       )}
       <label className="kasse-felt hel">
         {valgfritt(t("telefon"))}
-        <input type="tel" name="telefon" autoComplete="tel" maxLength={30} defaultValue={navn?.telefon ?? ""} />
+        <input ref={telefon} type="tel" name="telefon" autoComplete="tel" maxLength={30} defaultValue={navn?.telefon ?? ""} />
       </label>
       {/* Meldingen til bonden bak en lenke. Står det en melding fra før, er den åpen. */}
       <details className="kasse-ekstra hel" open={!!props.kunde.melding}>

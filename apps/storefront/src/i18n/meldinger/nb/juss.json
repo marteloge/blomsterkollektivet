@@ -215,7 +215,7 @@
               ["Hva", "Navn, leveringsadresse, e-post og telefon hvis du oppgir den, det du kjøpte, summen, meldingen din til bonden, korttypen og de fire siste sifrene i kortnummeret, og når du sa ja til vilkårene."],
               ["Hvorfor", "For å levere, sende kvitteringen og si fra når pakken er sendt eller sendetiden endres."],
               ["Grunnlag", "Avtalen med deg (artikkel 6 nr. 1 b), og plikten til å ta vare på regnskapet (artikkel 6 nr. 1 c)."],
-              ["Hvem får det", "Bonden får navn, adresse, telefon, det du kjøpte og meldingen din, men ikke e-postadressen din. Henter du selv, får bonden på hentestedet navnet og telefonen din og det som er i pakken, også når hun ikke er den du kjøper av. Har bonden gitt et eget verktøy lov til å lese bestillingene, får verktøyet det samme. Hver gang bestillingene leses, logges det. Stripe får det som trengs for betalingen, se under."],
+              ["Hvem får det", "Bonden får navn, adresse, telefon, det du kjøpte og meldingen din, men ikke e-postadressen din. Henter du selv, får bonden på hentestedet navnet og telefonen din og det som er i pakken, også når hun ikke er den du kjøper av. Har bonden gitt et eget verktøy lov til å lese bestillingene, får verktøyet det samme. Hver gang bestillingene leses, logges det. Stripe får det som trengs for betalingen, se under. For å foreslå adresser slår vi opp det du skriver i adressefeltet hos Kartverket, som får teksten, men ikke vet hvem du er."],
               ["Hvor lenge", "Bonden ser bestillingen i 13 måneder. Ordren slettes ikke av seg selv, fordi regnskapsopplysninger skal tas vare på så lenge bokføringsreglene krever."]
             ]
           }
