@@ -1,5 +1,4 @@
-import type { ArtInn } from "../../workflows/plantebibliotek/skjema"
-import type { KULDE } from "../../modules/plantebibliotek/models/felles"
+import type { ArtMedFakta } from "../../lib/plantebibliotek-legg-inn"
 
 // FRØSORTENE MARTE KJØPTE TIL 2027: 97 sorter i 35 arter, til legg-inn-frosorter-2027.ts.
 // Opplysningene er hentet fra frøfirma og foredlere 2026-12-29, og hver sort er kontrollert mot minst én side som er
@@ -8,13 +7,7 @@ import type { KULDE } from "../../modules/plantebibliotek/models/felles"
 // andre_navn, så søket finner dem. Hodene er KI-illustrasjoner og er merket slik.
 // Filen er laget av researchen og rettes for hånd herfra.
 
-export type Frosort = ArtInn & {
-  kulde?: (typeof KULDE)[number]
-  vaseliv_dager_min?: number
-  vaseliv_dager_max?: number
-}
-
-export const ARTER: Frosort[] = [
+export const ARTER: ArtMedFakta[] = [
   {
     "handle": "aquilegia-caerulea",
     "latinsk_navn": "Aquilegia caerulea",
