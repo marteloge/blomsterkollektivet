@@ -3,7 +3,6 @@
 import type { Dyrkersort } from "@lib/bk/forside"
 import { sortadresse } from "@lib/bk/nettsted"
 import type { Fargegruppe } from "@lib/bk/typer"
-import { KNAPPEHODER } from "@modules/bk/landing/knappehoder"
 import { fargeord } from "@modules/bk/bibliotek/tekster"
 import { useFormatter, useLocale, useTranslations } from "next-intl"
 import Link from "next/link"
@@ -38,6 +37,9 @@ import Sortpanel from "./sortpanel"
 const FARGER: Fargegruppe[] = ["hvit", "gul", "oransje", "rosa", "rod", "lilla", "bla", "gronn", "brun", "svart"]
 // Høyst så mange hoder per rad i full bredde. Radene blir like lange: 13 blir 7 og 6, 60 blir sju rader med ni.
 const MAKS_PER_RAD = 9
+// De tre sortene som står samlet midt i klyngen før buketten åpner seg (bukett.ts). Til 2026-12-29 nikket de også i
+// knappen i toppen.
+const MIDTHODER = ["lavender-scoop", "candy-scoop", "banana-scoop"]
 const SMAL = "(max-width: 900px)"
 const ROLIG = "(prefers-reduced-motion: reduce)"
 // Mellomrommet mellom klyngen og panelet når klyngen har krympet.
@@ -148,13 +150,14 @@ export default function HvemDyrker({ sorter }: { sorter: Dyrkersort[] }) {
     return { treff: slakke, ligner: slakke.length > 0 }
   }, [sok, farge, sorter, sortord])
 
-  // De tre hodene fra knappen i toppen. Finnes ikke alle tre blant sortene, brukes de tre første.
-  const knappehoder = useMemo(() => {
-    const fraKnappen = KNAPPEHODER.map((hode) => hode.sort)
-    return fraKnappen.every((handle) => sorter.some((sort) => sort.handle === handle))
-      ? fraKnappen
-      : sorter.slice(0, 3).map((sort) => sort.handle)
-  }, [sorter])
+  // De tre i midten. Finnes ikke alle tre blant sortene, brukes de tre første.
+  const midthoder = useMemo(
+    () =>
+      MIDTHODER.every((handle) => sorter.some((sort) => sort.handle === handle))
+        ? MIDTHODER
+        : sorter.slice(0, 3).map((sort) => sort.handle),
+    [sorter]
+  )
   const perRad = Math.ceil(sorter.length / Math.ceil(sorter.length / MAKS_PER_RAD))
 
   // Den valgte kan være filtrert bort. Da står panelet til man velger en annen, og pilene går til første og siste treff.
@@ -505,7 +508,7 @@ export default function HvemDyrker({ sorter }: { sorter: Dyrkersort[] }) {
               <li
                 key={sort.handle}
                 hidden={!treff.includes(sort)}
-                data-knapp={knappehoder.includes(sort.handle) ? knappehoder.indexOf(sort.handle) : undefined}
+                data-midt={midthoder.includes(sort.handle) ? midthoder.indexOf(sort.handle) : undefined}
               >
                 {/* Uten skript en lenke til sortsiden. Med skript en knapp som åpner panelet. Ctrl- og cmd-klikk
                     åpner fortsatt sortsiden i en ny fane. */}

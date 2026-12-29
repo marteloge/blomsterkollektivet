@@ -21,11 +21,6 @@
   --tittelspor: -.005em;
   --serif: var(--font-gloock), Georgia, serif;
   --sans: var(--font-manrope), system-ui, sans-serif;
-  /* Logoen kan ha egen skrift. Uten eget valg følger den overskriftene. */
-  --logofont: var(--serif);
-  --logovekt: var(--tittelvekt);
-  --logospor: var(--tittelspor);
-  --logoskala: 1;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; overflow-x: clip; }
@@ -164,7 +159,9 @@ main, .slutt { position: relative; z-index: 1; }
 .hode { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px max(40px, env(safe-area-inset-right)) 0 max(40px, env(safe-area-inset-left)); }
 /* Åpen meny på smale skjermer ligger over det som kommer under toppen. */
 .hode:has(nav.apen) { z-index: 45; }
-.logo { font: var(--logovekt) calc(30px * var(--logoskala)) / 1 var(--logofont); letter-spacing: var(--logospor); color: var(--tittelfarge); }
+/* Logoen er ordmerket fra Svev (felles/ordmerke.tsx), et bilde som følger bredden. 44 px høy flate å trykke på. */
+.logo { flex: none; display: flex; align-items: center; width: 260px; min-height: 44px; }
+.logo img { width: 100%; height: auto; }
 .hode nav { display: flex; align-items: center; gap: 32px; font-size: 16px; font-weight: 600; white-space: nowrap; }
 .hode nav [aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
 /* «Meny» vises bare på smale skjermer (under). Står under .hode: admin har en annen .menyknapp (siden.css). */
@@ -488,7 +485,7 @@ html[data-brett="full"] .pakkenavn { margin-top: 24px; font-size: 16px; }
 .eng .blomst:nth-child(3n + 1) { --vai: .9deg; --tid: 8s; }
 .eng .blomst:nth-child(3n + 2) { --vai: 1.2deg; --tid: 7s; }
 .bunn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 90px max(20px, env(safe-area-inset-right)) 30px max(20px, env(safe-area-inset-left)); font-size: 15px; color: var(--dus); text-align: center; }
-.bunn .logo { font-size: calc(24px * var(--logoskala)); }
+.bunn .logo { width: 200px; }
 .bunn .kapsellenke { padding: 0; border: 0; background: none; cursor: pointer; }
 /* Spørsmålet om informasjonskapsler (modules/bk/felles/kapselvalg.tsx): en lav pille nederst i midten. De to svarene
    er like, så ja ikke er lettere å velge enn nei. Pillen ligger under brettet (28–30), så den ikke dekker «Til
@@ -525,10 +522,9 @@ html:has(.kapselvalg) .bunn::after { content: ""; flex: none; height: 70px; }
   .toppen { min-height: 620px; }
   .hode { padding: 18px max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); }
   /* Logoen og «Meny» skal stå på én linje helt ned til 320 px. Logoen er ett ord og kan ikke brytes, så den krymper
-     når det blir trangt: 150px er polstringen (2 × 20), mellomrommet (12) og knappen (96 på det lengste språket), og
-     «Blomsterkollektivet» i Gloock er knapt 9 ganger så bred som skriftstørrelsen. Fra 375 px er den 25 px som før.
-     Tallene gjelder Gloock: velges en bredere logoskrift i lekepanelet, må deleren opp. */
-  .logo { font-size: min(calc(25px * var(--logoskala)), (100vw - 150px) / 9); }
+     når det blir trangt: 150px er polstringen (2 × 20), mellomrommet (12) og knappen (96 på det lengste språket).
+     Fra 340 px er den 190 px bred, som i Svev. */
+  .logo { width: min(190px, 100vw - 150px); }
   /* Lenkene i toppen ligger bak knappen «Meny», og åpner seg som et kort under den (menyknapp.tsx). */
   .hode { gap: 12px; }
   .hode .menyknapp { display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px 9px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 15px; font-weight: 700; cursor: pointer; }

@@ -2,12 +2,13 @@
 
 import { useEffect } from "react"
 
-// Bevegelsene i toppen på forsiden og siden for bønder, fra design/runde13/anbefalt/skript.js (som igjen er fra
+// Bevegelsene på forsiden og siden for bønder, fra design/runde13/anbefalt/skript.js (som igjen er fra
 // design/blaatrykk/index.html). Skriptet leser og skriver rett i DOM-en, slik skissen gjør. Alt det legger til,
 // fjernes når komponenten forsvinner, så det tåler Strict Mode og at man går mellom de to sidene.
 //
-// - Toppen står fast mot skjermen mens siden ruller over den. --rull på <html> går fra 0 til 1, og stilarket lar
-//   blomstene falle ut én og én. Når de er ute (.forbi), kommer kapittellinjen fram.
+// - Toppen på siden for bønder står fast mot skjermen mens siden ruller over den. --rull på <html> går fra 0 til 1, og
+//   stilarket lar blomstene falle ut én og én. Når de er ute (.forbi), kommer kapittellinjen fram. Toppen på
+//   forsiden (forside/svev.tsx) står i vanlig flyt og har ikke #toppen, så der skjer ikke dette.
 // - Overskriften krympes til det lengste ordet får plass i spalten mellom tegningene.
 // - [data-vis] og engen nederst (#slutt) får .inne første gang de kommer til syne, som ellers i butikken.
 export default function Landingskript() {

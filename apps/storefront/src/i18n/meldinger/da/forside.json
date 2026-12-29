@@ -5,8 +5,16 @@
     "dropp": "Drops",
     "mer": "Mere end planter"
   },
+  "topp": {
+    "over": "Fra norske blomsteravlere",
+    "tittel": "Hvem dyrker <k>din favorit?</k>",
+    "tekst": "Udforsk blomsterne, og få besked, når du kan bestille plugplanter direkte fra avleren.",
+    "knapp": "Find din favorit",
+    "tekstApent": "Udforsk blomsterne, og bestil plugplanter direkte fra avleren.",
+    "knappApent": "Se åbne drops"
+  },
   "planter": {
-    "tittel": "Hvem dyrker din favorit?",
+    "tittel": "Udforsk blomsterne",
     "tekst": "Tryk på en blomst, du kan lide, så ser du, hvilken avler der dyrker den.",
     "tomt": "Plantebiblioteket bliver fyldt op nu. Når sorterne er på plads, ser du her, hvem der dyrker dem.",
     "sokEtikett": "Søg efter en blomst",

@@ -85,15 +85,16 @@
 .forside .ingentreff { margin-top: 14px; font-size: 16px; }
 .forside .ingentreff .forslag { margin-top: 12px; }
 
-/* BUKETTEN ÅPNER SEG (bukett.ts). De tre hodene fra knappen i toppen ([data-knapp]) står samlet midt i klyngen og nikker,
-   som i knappen. Så springer alle hodene ut til plassen sin. --fx og --fy er avstanden til midten. */
+/* BUKETTEN ÅPNER SEG (bukett.ts). De tre i midten ([data-midt], MIDTHODER i hvem-dyrker.tsx) står samlet midt i
+   klyngen og nikker (nikk er fra landing.css). Så springer alle hodene ut til plassen sin. --fx og --fy er avstanden
+   til midten. */
 .forside .treffliste.foer .treff { transform: translate(var(--fx), var(--fy)) scale(.3); opacity: 0; }
-.forside .treffliste.foer [data-knapp] .treff { transform: translate(calc(var(--fx) + var(--kx, 0px)), var(--fy)) scale(.62); opacity: 1; }
-.forside .treffliste.foer [data-knapp] img { animation: nikk 3.4s ease-in-out var(--kd, 0s) infinite; }
+.forside .treffliste.foer [data-midt] .treff { transform: translate(calc(var(--fx) + var(--kx, 0px)), var(--fy)) scale(.62); opacity: 1; }
+.forside .treffliste.foer [data-midt] img { animation: nikk 3.4s ease-in-out var(--kd, 0s) infinite; }
 .forside .treffliste.spiller .treff { animation: forside-bukett 1s cubic-bezier(.18, .9, .26, 1.12) var(--forsink, 0s) backwards; }
-.forside .treffliste.spiller [data-knapp] .treff { animation-name: forside-bukett-knapp; }
-.forside .treffliste:is(.foer, .spiller) [data-knapp] { z-index: 4; }
-.forside .treffliste:is(.foer, .spiller) [data-knapp="1"] { z-index: 5; }
+.forside .treffliste.spiller [data-midt] .treff { animation-name: forside-bukett-knapp; }
+.forside .treffliste:is(.foer, .spiller) [data-midt] { z-index: 4; }
+.forside .treffliste:is(.foer, .spiller) [data-midt="1"] { z-index: 5; }
 @keyframes forside-bukett { from { transform: translate(var(--fx), var(--fy)) scale(.3); opacity: 0; } 30% { opacity: 1; } }
 @keyframes forside-bukett-knapp { from { transform: translate(calc(var(--fx) + var(--kx, 0px)), var(--fy)) scale(.62); } }
 /* Etter buketten, når ingen har valgt noe: hodene nikker én gang, ett og ett fra venstre. --x er hvor langt til høyre. */
@@ -395,10 +396,10 @@
   .forside :is(.pynt i, .kortbilde.tegnet i, .droppetom i, .stempel .ringgruppe, .bkort:hover .se-mer b::after) { animation: none; }
   /* Klyngen og panelet: hodene toner inn i stedet for å springe ut, ingenting flyr eller glir, og panelet og arket
      toner inn og ut der de står. Hodene står på plassen sin med en gang når klyngen krymper. */
-  .forside .treffliste.foer .treff, .forside .treffliste.foer [data-knapp] .treff { transform: none; opacity: 0; }
-  .forside .treffliste.foer [data-knapp] img, .forside .treffliste.inviter .treff img, .forside .panelbilde:is(.fra-hoyre, .fra-venstre), .forside .paneltekst { animation: none; }
+  .forside .treffliste.foer .treff, .forside .treffliste.foer [data-midt] .treff { transform: none; opacity: 0; }
+  .forside .treffliste.foer [data-midt] img, .forside .treffliste.inviter .treff img, .forside .panelbilde:is(.fra-hoyre, .fra-venstre), .forside .paneltekst { animation: none; }
   .forside .treff b { transition: opacity .15s; }
-  .forside .treffliste.spiller .treff, .forside .treffliste.spiller [data-knapp] .treff { animation: forside-toner .6s ease backwards; }
+  .forside .treffliste.spiller .treff, .forside .treffliste.spiller [data-midt] .treff { animation: forside-toner .6s ease backwards; }
   .forside .treffliste li, .forside .treff::before { transition: none; }
   .forside .sortpanel, .forside .sortpanel[data-apen] { transform: none; transition: opacity .2s ease, visibility 0s; }
   .forside .sortpanel:not([data-apen]) { opacity: 0; transition: opacity .2s ease, visibility 0s .2s; }

@@ -5,8 +5,16 @@
     "dropp": "Drops",
     "mer": "More than plants"
   },
+  "topp": {
+    "over": "From Norwegian flower farmers",
+    "tittel": "Who grows <k>your favourite?</k>",
+    "tekst": "Explore the flowers and get notified when you can order plug plants straight from the grower.",
+    "knapp": "Find your favourite",
+    "tekstApent": "Explore the flowers and order plug plants straight from the grower.",
+    "knappApent": "See open drops"
+  },
   "planter": {
-    "tittel": "Who grows your favourite?",
+    "tittel": "Explore the flowers",
     "tekst": "Tap a flower you like to see which grower grows it.",
     "tomt": "The plant library is filling up now. Once the varieties are in, you will see here who grows them.",
     "sokEtikett": "Search for a flower",

@@ -62,7 +62,8 @@ export default function Bondehode({ ulest: start }: { ulest: number }) {
     <header className="bondehode" onKeyDown={tast}>
       <div className="bredde bondehode-inn">
         <Link className="bondehode-logo" href="/admin" onClick={lukk}>
-          Blomsterkollektivet
+          {/* Ordmerket fra Svev som maske, så det får toppens lyse farge (bonde.css). */}
+          <span className="bondehode-ordmerke" role="img" aria-label="Blomsterkollektivet" />
           <span className="bondehode-merke">{t("merke")}</span>
         </Link>
         <button

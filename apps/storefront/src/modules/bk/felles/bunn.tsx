@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { Suspense } from "react"
+import Ordmerke from "./ordmerke"
 import { Kapsellenke } from "./kapselvalg"
 import Sprakvelger from "./sprakvelger"
 
@@ -16,7 +17,7 @@ export default function Bunn() {
   return (
     <footer className="bunn">
       <Link className="logo" href="/">
-        Blomsterkollektivet
+        <Ordmerke />
       </Link>
       <a href={`mailto:${EPOST}`}>{EPOST}</a>
       <Link href="/om-oss">{t("omOss")}</Link>

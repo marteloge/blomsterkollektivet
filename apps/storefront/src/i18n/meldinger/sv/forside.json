@@ -5,8 +5,16 @@
     "dropp": "Drops",
     "mer": "Mer än plantor"
   },
+  "topp": {
+    "over": "Från norska blomsterodlare",
+    "tittel": "Vem odlar <k>din favorit?</k>",
+    "tekst": "Utforska blommorna och få besked när du kan beställa pluggplantor direkt från odlaren.",
+    "knapp": "Hitta din favorit",
+    "tekstApent": "Utforska blommorna och beställ pluggplantor direkt från odlaren.",
+    "knappApent": "Se öppna drops"
+  },
   "planter": {
-    "tittel": "Vem odlar din favorit?",
+    "tittel": "Utforska blommorna",
     "tekst": "Tryck på en blomma du gillar, så ser du vilken odlare som odlar den.",
     "tomt": "Växtbiblioteket fylls på nu. När sorterna är på plats ser du här vem som odlar dem.",
     "sokEtikett": "Sök efter en blomma",

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="64" height="64" role="img" aria-label="Blomsterkollektivet – Villblomst">
+  <rect width="512" height="512" fill="#FFECDD"/>
+  <path fill="none" stroke="#1746B6" stroke-width="36" stroke-linejoin="round" d="M256 72
+    C207 34 145 81 191 170
+    C116 113 60 158 81 205
+    C24 236 61 318 155 294
+    C70 345 93 418 148 414
+    C165 473 245 451 256 360
+    C274 456 352 469 367 414
+    C433 417 434 337 358 294
+    C458 318 486 230 430 205
+    C448 148 376 120 319 170
+    C365 80 303 34 256 72Z"/>
+  <circle cx="256" cy="256" r="37" fill="#1746B6"/>
+</svg>

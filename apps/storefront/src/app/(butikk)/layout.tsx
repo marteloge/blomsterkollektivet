@@ -32,6 +32,15 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: t("beskrivelse"),
     openGraph: await deling(),
+    // Favikonet Villblomst (Marte 2026-12-29). SVG-en er hovedikonet. ICO-en er reserven for nettlesere uten SVG, og
+    // har størrelsene oppgitt, så Chrome ikke velger den foran SVG-en. Filene ligger i public/.
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+        { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+      ],
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    },
   }
 }
 

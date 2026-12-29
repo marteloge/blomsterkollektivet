@@ -3,7 +3,7 @@
 import { RefObject, useLayoutEffect } from "react"
 
 // BUKETTEN ÅPNER SEG: overgangen inn i klyngen i «Hvem dyrker favoritten din?», fra design/runde14 (favoritt2-1.html og
-// favoritt2.js). De tre hodene fra knappen i toppen står samlet midt i klyngen og nikker. Første gang klyngen er minst
+// favoritt2.js). Tre hoder (MIDTHODER i hvem-dyrker.tsx) står samlet midt i klyngen og nikker. Første gang klyngen er minst
 // 30 prosent i bildet, springer alle hodene ut til plassen sin, de nærmeste midten først. Bevegelsen står i forside.css.
 //
 // Klassene på klyngen (<ul>): .foer mens den venter, .spiller mens den går, .ferdig etterpå, og .inviter et øyeblikk
@@ -27,9 +27,8 @@ if (typeof window !== "undefined") {
   })
 }
 
-// --fx og --fy: avstanden fra hodet til midten av klyngen. --forsink: de nærmeste midten først, og de tre fra knappen
-// før alle de andre. --kx og --kd: de tre står side om side i samme rekkefølge som i knappen (data-knapp er plassen
-// der) og nikker i hver sin takt.
+// --fx og --fy: avstanden fra hodet til midten av klyngen. --forsink: de nærmeste midten først, og de tre i midten
+// før alle de andre. --kx og --kd: de tre står side om side (data-midt er plassen) og nikker i hver sin takt.
 const plasser = (ul: HTMLUListElement) => {
   const r = ul.getBoundingClientRect()
   const cx = r.left + r.width / 2
@@ -40,7 +39,7 @@ const plasser = (ul: HTMLUListElement) => {
   })
   const lengst = Math.max(1, ...hoder.map((h) => h.d))
   for (const { li, b, d } of hoder) {
-    const k = li.dataset.knapp ? Number(li.dataset.knapp) : -1
+    const k = li.dataset.midt ? Number(li.dataset.midt) : -1
     li.style.setProperty("--fx", `${(cx - b.left - b.width / 2).toFixed(1)}px`)
     li.style.setProperty("--fy", `${(cy - b.top - b.height / 2).toFixed(1)}px`)
     li.style.setProperty("--forsink", `${k >= 0 ? 200 : Math.round(320 + (d / lengst) * 420)}ms`)
@@ -66,7 +65,7 @@ export function useBukett(klynge: RefObject<HTMLUListElement | null>) {
       clearTimeout(tid)
       ul.classList.remove("foer", "spiller")
       ul.classList.add("ferdig")
-      // Har ingen valgt noe litt etter overgangen, nikker hodene én gang, ett og ett, som hodene i knappen.
+      // Har ingen valgt noe litt etter overgangen, nikker hodene én gang, ett og ett, som de tre i midten.
       tid = window.setTimeout(() => {
         if (!rolig && !ul.querySelector('[aria-pressed="true"]')) {
           ul.classList.add("inviter")
