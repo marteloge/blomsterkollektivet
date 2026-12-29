@@ -10,7 +10,8 @@ import { lesFrilagt } from "./plantebibliotek-frilagt"
 
 // Legger en liste arter med serier, sorter og hoder inn i plantebiblioteket fra et skript (src/scripts/legg-inn-*.ts).
 // Trygg å kjøre flere ganger: en art, en serie eller en sort som finnes, lages ikke på nytt, og fakta som alt står
-// på en art, skrives ikke over. En art som fantes fra før, får bare fylt de tomme feltene.
+// på en art, skrives ikke over. En art som fantes fra før, får bare fylt de tomme feltene, og en serie som fantes,
+// får bare foredleren når den står tom.
 
 // En art slik skjemaet tar den imot, pluss kulde og vaseliv. De to står ikke i skjemaet, for bonden skal ikke
 // foreslå dem.
@@ -62,9 +63,12 @@ export const leggInnArter = async (container: MedusaContainer, arter: ArtMedFakt
 
     const serieId = new Map(finnes.serier.map((serie) => [serie.handle, serie.id]))
     for (const serie of art.serier ?? []) {
-      if (!serieId.has(serie.handle)) {
+      const gammel = finnes.serier.find((s) => s.handle === serie.handle)
+      if (!gammel) {
         serieId.set(serie.handle, (await bibliotek.createPlanteseries({ ...serie, art_id: finnes.id })).id)
         tall.serier += 1
+      } else if (!gammel.foredler && serie.foredler) {
+        await bibliotek.updatePlanteseries({ id: gammel.id, foredler: serie.foredler })
       }
     }
 
