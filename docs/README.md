@@ -1316,6 +1316,10 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
   - **Valg:** nummeret vises ikke på kvitteringer og fakturaer. Stripe hadde krysset på, jeg tok det bort fordi det trolig er mobilen hennes. Stripe sier at nummeret uansett står på kundens kontoutskrift.
   - **Sett, ikke sendt:** verifiseringen av representanten ber om navn som i legitimasjonen, e-post, fødselsdato, hjemmeadresse og telefon, og så legitimasjon. Jeg åpnet skjemaet, leste ledetekstene og lukket det tomt.
   - **Svar:** representanten er henne. Kontonummeret legger hun inn selv hos Stripe, ikke i samtalen. Connect-oppsettet åpner seg etter aktivering, og det kan jeg fylle ut. Nøkkelen må hun lage selv, fordi Stripe krever Touch ID.
+- Fra Marte, mens hun fyller ut hos Stripe: «Er vi en platform eller marketplace?» og hvilket «dashboard» bøndene skal ha («Select a dashboard for your connected accounts»).
+  - **Svar: Platform, Express Dashboard og «Application fees».** Det er slik butikken er bygget: betalingen opprettes på bondens konto med andelen vår som gebyr (`modules/stripe-betaling/service.ts`), og bondens konto lages med `dashboard: "express"` og Stripe som ansvarlig for gebyr og tap (`workflows/betaling/konto.ts`). Lenken «Åpne Stripe» på bondens side virker bare med Express.
+  - **Sett hos Stripe:** representanten er godkjent, ingenting står som «Incomplete». Bankkonto er ikke lagt inn, «Activate products» er ikke startet, og det finnes ingen hemmelig nøkkel. Første steg i aktiveringen spør om opplysninger og utbetalingskonto skal gjenbrukes fra en konto hun har fra før. Det valget er hennes, jeg valgte ingenting.
+  - Siden hun sto på («Build your Connect integration») er en veiledning i Stripes dokumentasjon. Valgene der endrer ikke kontoen, de tilpasser bare kodeeksemplene.
 
 ### 2026-12-29: frøsortene til 2027 i plantebiblioteket
 
