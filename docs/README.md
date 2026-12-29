@@ -1325,6 +1325,10 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
   - **Sett i koden:** abonnementet tar ikke betalt av noen (nivået settes for hånd i Medusa-admin), og de 200 kr per dropp trekkes ingen steder. Det eneste som trekkes, er prosenten i kassen (`lib/kasse.ts`, fra `abonnement.andel_dropp`: 4, 3 eller 2 %). Den følger nivået og kan ikke settes til 0 i dag.
   - **Foreslått, ikke bygget:** et kryss per bonde i Medusa-admin, «Ingen andel», som gir 0 % og 0 kr til det slås av. Det er penger, så planen er lagt fram for Marte først. Ikke prøvd: om Stripe godtar en betaling med andel 0.
   - Stripes eget gebyr trekkes fra bonden uansett, også når andelen vår er 0.
+- Fra Marte: hvordan gjør en med refusjon? Finnes det i Express, eller kan det bygges i Medusa?
+  - **Svar:** det er bygget i Medusa. «Refund» på ordren i Medusa-admin, hel eller delvis, betaler tilbake fra bondens konto hos Stripe, gir andelen vår tilbake i samme forhold, og sender e-post til kunden og bonden (`modules/stripe-betaling/service.ts`, `subscribers/refusjon.ts`). Feiler refusjonen hos Stripe, får vi beskjed.
+  - **Express kan også**, hvis vi slår på «View payments» og «Issue refunds» i Connect-innstillingene. **Anbefalt av:** butikken lytter ikke på refusjoner gjort hos Stripe, så ordren ville stått som betalt, kunden ville ikke fått e-posten vår, og fordelingen ville vist feil andel.
+  - **Ikke bygget:** at bonden selv kan betale tilbake fra sin side i butikken. I dag gjør administrator det.
 
 ### 2026-12-29: frøsortene til 2027 i plantebiblioteket
 
