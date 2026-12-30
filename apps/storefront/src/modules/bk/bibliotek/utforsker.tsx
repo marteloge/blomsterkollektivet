@@ -185,7 +185,8 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
     igjen?.focus({ preventScroll: true })
   }
 
-  const overModus = () => innerWidth < 1200
+  // Under 1200 piksler er det ikke plass til skuffen, blomstene og panelet ved siden av hverandre.
+  const trangt = () => innerWidth < 1200
 
   const settMeny = (apen: boolean, { fokus = true, lagre = true } = {}) => {
     flyt(() => settMenyvalg(apen ? "apen" : "lukket"))
@@ -242,8 +243,8 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
       if (lukker) {
         settPanelUt(topp)
       }
-      // Flyter menyen over blomstene, lukkes den når en sort velges, så menyen og panelet ikke dekker hver sin halvdel.
-      if (apner && !erSmal && overModus() && menyApen) {
+      // På en smalere skjerm lukkes skuffen når en sort åpnes, så blomstene får stå mellom skuffen og panelet.
+      if (apner && !erSmal && trangt() && menyApen) {
         settMenyvalg("lukket")
       }
     })
@@ -531,34 +532,21 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
     return () => document.removeEventListener("keydown", tast)
   }, [lukkValg])
 
-  // Flyter menyen over blomstene, lukker et trykk utenfor den. Trykket gjør det det ellers skulle.
-  useEffect(() => {
-    if (!menyApen) {
-      return
-    }
-    const utenfor = (e: globalThis.MouseEvent) => {
-      const mal = e.target as Element | null
-      if (!overModus() || matchMedia("(max-width: 900px)").matches || mal?.closest("#bib-meny, [data-menyknapp]")) {
-        return
-      }
-      siste.current.settMeny(false, { fokus: false, lagre: false })
-    }
-    document.addEventListener("click", utenfor)
-    return () => document.removeEventListener("click", utenfor)
-  }, [menyApen])
-
   const n = antallValgt(utvalg)
-  // «Filtre» er ikke sidens hovedhandling, så den er en kontur (.knapp.sekundaer). Åpen meny: konturen får flaten.
-  const menyknapp = (nokkel: string) => (
+  // FLIKEN «Filtre» (Marte 2026-12-31: «filteret helt inntil venstresiden som noe som animeres ut fra kanten. Kanskje
+  // ser en flik som heter filter»). Den står i venstrekanten av vinduet når skuffen med filtrene er lukket, og følger
+  // med når siden rulles. Et trykk drar skuffen ut. Tallet sier hvor mange filtre som står på. På mobil er det
+  // linjen nederst som åpner arket, og fliken vises ikke.
+  const flik = (
     <button
       type="button"
-      className="knapp sekundaer menyknapp"
+      className="filterflik"
       aria-expanded={menyApen}
       aria-controls="bib-meny"
       data-menyknapp
-      data-nokkel={nokkel}
+      data-nokkel="menyknapp-flik"
       onClick={() => {
-        menyOpner.current = nokkel
+        menyOpner.current = "menyknapp-flik"
         settMeny(!menyApen)
       }}
     >
@@ -567,7 +555,7 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
         <circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.8" />
         <circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.8" />
       </svg>
-      {t("utvalg.filtre")}
+      <span className="fliktekst">{t("utvalg.filtre")}</span>
       {n > 0 && (
         <b className="merketall">
           {n}
@@ -597,11 +585,11 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
     </div>
   )
 
-  // Søket står to steder, og stilen viser ett av dem (bibliotek-oversikt.css): øverst i spalten med filtrene når den
-  // står åpen på stor skjerm, ellers i raden over blomstene. Samme tekst i begge (sok), hver sin id for etiketten.
-  const sokefelt = (id: string, klasse: string) => (
-    <form className={klasse} role="search" method="get" action={sti} onSubmit={sendSok}>
-      <label className="skjult" htmlFor={id}>
+  // Søket står over blomstene, i samme spalte som dem, så det står på plass når skuffen med filtrene åpnes og lukkes
+  // (Marte 2026-12-31: «Bør søk heller holdes til høyresiden?»).
+  const sokefelt = (
+    <form className="sok" role="search" method="get" action={sti} onSubmit={sendSok}>
+      <label className="skjult" htmlFor="bib-q">
         {t("sok.etikett")}
       </label>
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -609,7 +597,7 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
         <path d="m15.5 15.5 5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
       </svg>
       <input
-        id={id}
+        id="bib-q"
         name="q"
         type="search"
         value={sok}
@@ -660,28 +648,16 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
               <span className="slfolg">
                 <Folgknapp variant="liten" info={slekt.folg} />
               </span>
-              {menyknapp("menyknapp-topp")}
             </div>
             {visrad}
           </header>
         ) : (
-          <>
-            {/* Sidenavnet står ikke på siden (Marte 2026-12-30): menyen sier hvor man er. Skjermlesere og søk får det.
-                Det står utenfor raden under, for den skjules når søket står i spalten. */}
-            <h1 className="skjult">{t("tittel")}</h1>
-            <div className="bredde topp1">
-              <div className="sokerad">
-                {sokefelt("bib-q", "sok")}
-                {menyknapp("menyknapp-topp")}
-              </div>
-              {visrad}
-            </div>
-          </>
+          // Sidenavnet står ikke på siden (Marte 2026-12-30): menyen sier hvor man er. Skjermlesere og søk får det.
+          <h1 className="skjult">{t("tittel")}</h1>
         )}
 
         <div className="bredde arbeid">
           <aside className="filtermeny" id="bib-meny" aria-labelledby="bib-menytittel">
-            {!slekt && sokefelt("bib-q-meny", "sok menysok")}
             <div className="menytopp">
               <h2 id="bib-menytittel" tabIndex={-1}>
                 {t("utvalg.filtre")}
@@ -702,10 +678,15 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
               )}
             </div>
           </aside>
+          {flik}
 
           <div className="arbeidinn">
-            {/* Antallet og «Skjul navn» over blomstene når raden over er borte, altså når søket står i spalten. */}
-            {!slekt && <div className="arbeidtopp">{visrad}</div>}
+            {!slekt && (
+              <div className="topp1">
+                <div className="sokerad">{sokefelt}</div>
+                {visrad}
+              </div>
+            )}
             {slekt && slekt.faner.length > 1 && (
               <div className="fanerad">
                 <nav className="faner artfaner" aria-label={t("slekt.artene")}>

@@ -1850,3 +1850,20 @@ Marte: «"Plante" i filteret bør kanskje være en søk/multiselekt? Usikker på
 - **Feil funnet underveis, ikke rettet:** sju par sorter har samme adresse i hver sin slekt (Blushing Bride i floks og erteblomst, Limoncello, Mother of Pearl, Seashells Mixed, Bronze Beauty, White Swan, Black Magic). Oversikten bruker bare sortens adresse som nøkkel og i `?sort=`, så den andre i hvert par kan ikke åpnes i panelet: et trykk på erteblomsten «Blushing Bride» etter floksen lukker panelet i stedet. Sett i nettleseren. Feilen var der før denne runden (React melder «two children with the same key»). Lenken til sortssiden er riktig for begge.
 - **Ikke sett:** Safari, Firefox, en ekte telefon. **Ikke lagt ut.**
 - **Feilen med like adresser er rettet** (Marte: «rett det som er feil.»). Oversikten kjenner nå en sort på slekten og sorten sammen (`sortnokkel` i `utvalg.ts`), og adressen er `?sort=erteblomst.blushing-bride`. En gammel lenke med bare sorten (`?sort=blushing-bride`) åpner den første med adressen, som før. Sett lokalt: i alle sju parene åpner begge sortene riktig i panelet («1 av 2» og «2 av 2», med hver sin art). «Neste» i panelet går fra floksen til erteblomsten, og tilbake i nettleseren lukker panelet. En adresse som ikke finnes, åpner ingenting. Oversikten har 537 kort med 537 ulike nøkler, og meldingen fra React om like nøkler er borte. `tsc` og eslint er grønne.
+
+### 2026-12-31, kveld: skuffen i venstrekanten, fliken «Filtre» og søket over blomstene
+
+Marte: «Jeg lurer på om jeg vil ha filteret helt inntil venstresiden som noe som animeres ut fra kanten. Kanskje ser en flik som heter filter. Søk skjules nå av filter når det åpnes. Bør søk heller holdes til høyresiden?»
+
+- **Skuffen:** filteret står helt inntil venstrekanten av vinduet (fra 0, ikke 40 piksler inn), med hvit flate, tynn kant og rundt hjørne oppe til høyre, og glir ut fra kanten. Hvordan den virker, står i [design.md](design.md), runde 22.
+- **Fliken «Filtre»** står i venstrekanten når skuffen er lukket, i sidens marg (34 piksler bred), og følger med når siden rulles. Den viser hvor mange filtre som står på. Knappen «Filtre» ved søket er tatt bort, også på slektssiden.
+- **Søket står over blomstene** og flytter seg med dem. Søket øverst i filteret (bygget tidligere samme dag) er tatt ut igjen, og med det de to utgavene av søkeskjemaet: det er ett skjema nå.
+- **Skuffen skyver alltid blomstene til side.** Før lå den over blomstene mellom 901 og 1199 piksler, og et trykk utenfor lukket den. Med søket over blomstene ville den dekket søket der, så den skyver nå på alle bredder, og «trykk utenfor lukker» er tatt bort.
+- **Sett lokalt** (Chromium):
+  - 1440 og 1728, første besøk uten informasjonskapsel: skuffen åpen fra 0 til 368 piksler, søket på 400, blomstene i 5 og 6 spalter.
+  - Lukket med krysset: skuffen glir ut (venstrekanten på −333 midt i bevegelsen, −368 til slutt), fliken står på 0, søket og blomstene flytter seg til 40, og fokuset står på fliken. Enter på fliken åpner og setter fokus på overskriften «Filtre», Escape lukker og setter fokus tilbake.
+  - 1000: lukket fra start med fliken. Åpen: søket og blomstene står til høyre for skuffen (3 spalter), ingenting er dekket. «aprikos» i søket med skuffen åpen gir 56 av 537, og skuffen blir stående. Et trykk på en sort lukker skuffen og åpner panelet.
+  - Med tre filtre valgt og skuffen lukket står «3» på fliken.
+  - 390: ingen flik og ingen skuff, linjen nederst åpner arket som før. Slektssiden: skuffen og fliken virker likt, uten søk.
+  - Ingen vannrett rulling, ingen feil eller advarsler i konsollen. `tsc` og eslint er grønne.
+- **Ikke sett:** Safari, Firefox, en ekte telefon, og skuffen med «redusert bevegelse» slått på. **Ikke lagt ut.**
