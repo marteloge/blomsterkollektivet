@@ -2073,3 +2073,20 @@ Marte sendte et skjermbilde av et oppsett: «Hva om du kan lage noe slikt?» To 
 - **Sett lokalt** (Chromium): P på fjorten vindusstørrelser fra 640×900 til 2560×1300. Blekket i tegningene er målt mot hver tekstlinje, bryteren og knappen: ingen ligger nærmere enn 17 piksler (saksen, på 1100×600), ingen tegning kuttes i siden eller går opp i menyen. På fem telefonstørrelser er det 20 til 114 piksler luft under knappen. M, N og O er sett på nytt på tre størrelser etter endringen i stykkene. Ingen vannrett rulling og ingen feil i konsollen. `tsc` og eslint er grønne.
 - **Svakhet:** i lave vinduer (for eksempel 1366×650) er toppen høyere enn vinduet, så det nederste av drivhuset, såbrettet, støvlene og trillebåra ligger under kanten til man ruller. Slik er det for blomstene på forsiden også.
 - **Ikke sett:** Safari og Firefox, en ekte telefon. **Ikke lagt ut.**
+
+### 2026-12-30, sent: oppsettet er valgt, større, ut av kanten og med tegninger oppe
+
+Marte om oppsettet sitt: «Liker det! men skulle gjerne hatt bildene noe større og at de kommer litt mer ut av kanten.» Og like etter: «Kanskje få til noen bilder oppe også?»
+
+- **Større:** 0,86 av arket hennes på en 1440 bred skjerm, mot 0,75. Buketten er 261 piksler bred mot 228.
+- **Ut av kanten:** de to haugene er skjøvet rundt 40 piksler ut over hver side og under bunnen. Buketten, drivhuset, hatten, papirbuketten og trillebåra kuttes litt i siden, og drivhuset, såbrettet, beskjæringssaksen og trillebåra litt i bunnen.
+- **Oppe:** hatten står høyere (rett under menyen), høstekurven er ny øverst til høyre, og merkelappen henger fra kanten i menyen der kvisten henger på forsiden. Den vaier rundt snora. `Svevhode` har fått `topp` («erteblomst» eller «merkelapp») i stedet for `kvist`.
+- **Ryddet, siden oppsettet er valgt:** `?tegn=`, utgavene M, N og O, vridningen (`vri`) og nitten ubrukte tegninger er fjernet. I `public/blaatrykk/jordet/` ligger de tretten som er i bruk (640 kB). Ingenting er merket «MIDLERTIDIG» lenger.
+- **Fire ting som kom fram i prøvingen, og er rettet:**
+  - Merkelappen traff bryteren i lave vinduer, der bryteren står høyere. Nå følger lengden på lappen plassen ned til bryteren (teksten er målt på fire språk og sju bredder).
+  - På engelsk, der ingressen er lengst, lå blomstersaksen inntil teksten på 1000×640. De to saksene inn mot midten vises ikke i vinduer lavere enn 672 piksler.
+  - På 1100×700 sto støvlene 6 piksler fra ingressen, som er bredere under 1120 piksler. Stykkene er en tidel mindre der.
+  - Høstekurven lå inntil teksten på engelsk på 1024×768, og er flyttet 60 piksler ut.
+- **Sett lokalt** (Chromium): «For bønder» på 25 vindusstørrelser fra 901×700 til 2560×1300, på norsk, engelsk, svensk og dansk (100 kombinasjoner). Blekket i hver tegning er målt mot hver tekstlinje, bryteren, knappen, logoen og menyen: ingen tegning ligger nærmere tekst enn 11 piksler (engelsk, 1125×700), merkelappen aldri nærmere logoen, menyen eller bryteren enn 24. Ingen tegning kuttes under menyen. På fem telefonstørrelser står buketten og trillebåra med 20 til 99 piksler luft under knappen, og merkelappen er borte. Fallet ved rulling virker for alle tretten. Forsiden har kvisten og de ni blomstene sine som før. Ingen vannrett rulling og ingen feil i konsollen. `tsc` og eslint er grønne.
+- **Svakhet som står:** i lave vinduer (for eksempel 1366×650) er toppen høyere enn vinduet, så det nederste ligger under kanten til man ruller.
+- **Ikke sett:** Safari og Firefox, en ekte telefon, skjermleser. **Ikke lagt ut.**

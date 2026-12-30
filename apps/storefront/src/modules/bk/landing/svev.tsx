@@ -20,9 +20,11 @@ import { MAL, Tegnesett, Tegning } from "./jordet"
 // Gloock og Manrope lastes i layouten (app/(butikk)/layout.tsx).
 
 // hopp: stedet på siden lenken «Hopp til innholdet» går til. aktiv: siden man står på, understreket i menyen.
-// kvist: kvisten med erteblomster ved menyen. Den er tegnet med samme tykke strek som blomstene på forsiden, og står
-// ikke sammen med de tynnere tegningene på siden for bønder (Marte 2026-12-30: «hvorfor henger den ene blomsten igjen»).
-export function Svevhode({ hopp, aktiv, kvist = true }: { hopp: string; aktiv?: Hodelenke; kvist?: boolean }) {
+// topp: tegningen som henger ned fra menyen. Forsiden har kvisten med erteblomster. Siden for bønder har merkelappen
+// fra blomsterjordet: kvisten er tegnet med samme tykke strek som blomstene på forsiden, og står ikke sammen med de
+// tynnere tegningene der (Marte 2026-12-30: «hvorfor henger den ene blomsten igjen», «noen bilder oppe også»).
+export function Svevhode(props: { hopp: string; aktiv?: Hodelenke; topp?: "erteblomst" | "merkelapp" }) {
+  const { hopp, aktiv, topp = "erteblomst" } = props
   const t = useTranslations("landing")
   return (
     <>
@@ -30,11 +32,9 @@ export function Svevhode({ hopp, aktiv, kvist = true }: { hopp: string; aktiv?: 
         {t("hopp")}
       </a>
       <div className="svev svevhode">
-        {kvist ? (
-          <span className="svev__topp" aria-hidden="true">
-            <i className="blomst b-erteblomst"></i>
-          </span>
-        ) : null}
+        <span className={`svev__topp svev__topp--${topp}`} aria-hidden="true">
+          <i className={`blomst b-${topp}`}></i>
+        </span>
         <Hode aktiv={aktiv} />
       </div>
     </>
@@ -42,7 +42,7 @@ export function Svevhode({ hopp, aktiv, kvist = true }: { hopp: string; aktiv?: 
 }
 
 // TEGNINGENE i toppen. Forsiden har blomstene fra Svev, med plassen og bevegelsene i stilarkene (.b-…). Siden for
-// bønder har «På blomsterjordet» (Marte 2026-12-30: «andre illustrasjoner på "for bønder" siden»): et sett fra
+// bønder har «På blomsterjordet» (Marte 2026-12-30: «andre illustrasjoner på "for bønder" siden»): settet i
 // jordet.ts, der plassen står som tall. Samme to stykker og samme bevegelser, så de to sidene deler åpningen.
 const BLOMSTER = {
   venstre: ["b-blad-1", "b-kosmos", "b-blad-2", "b-knopp", "b-skabiosa"],
@@ -61,16 +61,18 @@ const stykke = (tegninger: Tegning[], side: -1 | 1) =>
       "--b": `${tegning.b}%`,
       "--ar": `${bredde} / ${hoyde}`,
       "--ox": "50%",
-      "--oy": tegning.henger ? "0%" : "100%",
+      "--oy": "100%",
       "--dx": `${side * (30 + i * 8)}%`,
       "--dy": `${tegning.y > 40 ? 95 : 55}%`,
-      "--vri": `${tegning.vri ?? 0}deg`,
-      "--rot": `${(tegning.vri ?? 0) + side * (12 + i * 6)}deg`,
+      "--rot": `${side * (12 + i * 6)}deg`,
       "--d": i * 0.08,
-      "--vai": `${tegning.vai ?? 0.4}deg`,
+      "--vai": `${tegning.vai}deg`,
       "--tid": `${7 + (i % 3)}s`,
     } as CSSProperties
-    return <i className={tegning.mobil ? "blomst tegning pa-mobil" : "blomst tegning"} style={stil} key={tegning.motiv}></i>
+    // Det som står utenfor sitt eget stykke, står inn mot midten, under teksten (skjules i lave vinduer, svev.css).
+    const midt = tegning.x > 100 || tegning.x + tegning.b < 10
+    const klasse = `blomst tegning${tegning.mobil ? " pa-mobil" : ""}${midt ? " mot-midten" : ""}`
+    return <i className={klasse} style={stil} key={tegning.motiv}></i>
   })
 
 // Målene til tegningen som står igjen på mobil, så stykket får samme form som den.
@@ -90,7 +92,7 @@ export function Svevtopp(props: {
   tittel: ReactNode
   intro: string
   knapp: { tekst: string; href: string; pil: "→" | "↓" }
-  // Uten: blomstene fra Svev. Med: et sett fra jordet.ts.
+  // Uten: blomstene fra Svev. Med: settet fra jordet.ts.
   tegninger?: Tegnesett
 }) {
   const t = useTranslations("landing.bryter")

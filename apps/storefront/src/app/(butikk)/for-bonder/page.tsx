@@ -37,14 +37,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return sidedata({ tittel: t("tittel"), beskrivelse: t("beskrivelse"), sti: "/for-bonder", bilde: null })
 }
 
-// MIDLERTIDIG: ?tegn=p, m, n eller o velger mellom forslagene til tegninger i toppen (design/runde23/), til Marte har
-// valgt.
-export default async function ForBonder({ searchParams }: { searchParams: Promise<{ tegn?: string }> }) {
-  const [bonder, t, topp, { tegn }] = await Promise.all([
+export default async function ForBonder() {
+  const [bonder, t, topp] = await Promise.all([
     hentBonder(),
     getTranslations("forbonder.kapitler"),
     getTranslations("landing.topp.bonde"),
-    searchParams,
   ])
   // Bonden som vises: den med et åpent dropp og bilde først, fordi den har mest å vise. En prøvebonde
   // (lib/bk/prove.ts) vises ikke som en ekte bonde: er hun den eneste, står eksemplet.
@@ -55,7 +52,7 @@ export default async function ForBonder({ searchParams }: { searchParams: Promis
 
   return (
     <div className="landing">
-      <Svevhode hopp="#kapitler" aktiv="forBonder" kvist={false} />
+      <Svevhode hopp="#kapitler" aktiv="forBonder" topp="merkelapp" />
       <main className="pitch">
         <Svevtopp
           side="bonde"
@@ -63,7 +60,7 @@ export default async function ForBonder({ searchParams }: { searchParams: Promis
           tittel={topp.rich("tittel", { k: (del) => <em>{del}</em> })}
           intro={topp("tekst")}
           knapp={{ tekst: topp("knapp"), href: "#butikken", pil: "↓" }}
-          tegninger={JORDET[tegn ?? ""] ?? JORDET.p}
+          tegninger={JORDET}
         />
         <Kapittellinje kapitler={KAPITLER.map((id) => ({ id, navn: t(id) }))} />
         <Butikken bonde={bonde} />

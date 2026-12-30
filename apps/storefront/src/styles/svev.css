@@ -27,6 +27,17 @@
 /* MENYEN står over <main> (z-index 1 i blaatrykk.css), så toppkvisten og den åpne menyen ligger over toppen. */
 .svevhode { position: relative; z-index: 2; isolation: isolate; }
 .svevhode .svev__topp { position: absolute; z-index: -1; top: -.6cqw; left: 30%; display: block; width: min(23.5%, 23.5rem); aspect-ratio: 449 / 184; pointer-events: none; }
+/* På siden for bønder henger merkelappen fra blomsterjordet der kvisten henger på forsiden. Snora går opp over
+   kanten, og lappen vaier rundt festet. Smalere og høyere enn kvisten, så den har sine egne mål på alle bredder.
+   Lappen henger ned mot bryteren i toppen. I lave vinduer står bryteren høyere, så lappen blir kortere: den siste
+   bredden er høyden fra kanten ned til bryteren, regnet om til bredde. Bryteren står midt i det som er ledig (halve
+   menyen og halve vinduet, minus halve teksten: teksten er målt til 29.3cqw + 7.7rem på engelsk, som er lengst), men
+   aldri høyere enn rett under menyen. */
+.svevhode .svev__topp.svev__topp--merkelapp {
+  top: -1cqw; left: 31.5%; aspect-ratio: 862 / 1172;
+  width: min(11.6%, 11.6rem, max(var(--svev-hode) / 2 + var(--svev-hele) / 2 - 14.85cqw - 4.75rem, var(--svev-hode) + 3cqw - 1rem) * 862 / 1172);
+}
+.svev .b-merkelapp { --motiv: url("/blaatrykk/jordet/merkelapp.svg"); inset: 0; --ox: 18%; --oy: 2%; --dx: -8%; --dy: -115%; --rot: -8deg; --d: .04; --vai: 1.6deg; --tid: 6.5s; }
 .svev .hode {
   min-height: var(--svev-hode);
   padding: .5rem max(3.5%, env(safe-area-inset-right)) .5rem max(3.5%, env(safe-area-inset-left));
@@ -72,15 +83,18 @@
 /* PÅ BLOMSTERJORDET: tegningene i toppen på siden for bønder (public/blaatrykk/jordet/, Marte 2026-12-30). Samme
    to stykker som blomstene. Hvilke tegninger, hvor de står og hvordan de rører seg, står som tall i
    modules/bk/landing/jordet.ts og kommer hit som variabler på hver tegning. Høyden følger tegningens egne mål. */
-/* Vridningen (--vri) står på transform, vaiingen på rotate, begge rundt stilkfestet, så de ikke tar fra hverandre.
-   Fallet ved rulling fortsetter fra vridningen (--rot regnes fra den i svev.tsx). */
-.svev .tegning { left: var(--x); top: var(--y); width: var(--b); aspect-ratio: var(--ar); transform: rotate(var(--vri, 0deg)); }
-/* En blomst kan kuttes i toppen, en hatt kan ikke. I lave vinduer krymper stykkene, så de får plass under menyen,
-   også det som står litt over stykket (y ned til −9 i jordet.ts: derav 1.09). Hvor langt stykket stikker ut over
-   siden, følger bredden (samme forhold som blomstene har på full bredde), så trillebåra ikke skyves ut når stykket
-   krymper. Stykkene står på bunnen av toppen og ikke litt under, så et hjul ikke mister underkanten. */
-.svev__jordet .svev__venstre { --stykke: min(29.4%, 29.4rem, (var(--svev-hele) - var(--svev-hode) - 1.5rem) * 535 / 852 / 1.09); left: calc(var(--stykke) * -.048); bottom: 0; width: var(--stykke); }
-.svev__jordet .svev__hoyre { --stykke: min(35.7%, 35.7rem, (var(--svev-hele) - var(--svev-hode) - 1.5rem) * 633 / 844 / 1.09); right: calc(var(--stykke) * -.129); bottom: 0; width: var(--stykke); }
+.svev .tegning { left: var(--x); top: var(--y); width: var(--b); aspect-ratio: var(--ar); }
+/* Hatten og kurven står over stykket (y ned til −16 i jordet.ts: derav 1.16), og skal ikke kuttes under menyen. I
+   lave vinduer krymper derfor stykkene, så alt får plass. Hvor langt stykket stikker ut over siden, følger bredden
+   (samme forhold som blomstene har på full bredde), så tegningene stikker like mye ut når stykket krymper.
+   Stykkene står på bunnen av toppen: hvor mye tegningene går ut over kantene, er bestemt i jordet.ts. */
+.svev__jordet .svev__venstre { --stykke: min(29.4%, 29.4rem, (var(--svev-hele) - var(--svev-hode) - .5rem) * 535 / 852 / 1.16); left: calc(var(--stykke) * -.048); bottom: 0; width: var(--stykke); }
+.svev__jordet .svev__hoyre { --stykke: min(35.7%, 35.7rem, (var(--svev-hele) - var(--svev-hode) - .5rem) * 633 / 844 / 1.16); right: calc(var(--stykke) * -.129); bottom: 0; width: var(--stykke); }
+/* De to saksene står inn mot midten, under ingressen. I lave vinduer fyller teksten hele høyden, og da er det ikke
+   plass til dem der. */
+@media (max-height: 42rem) {
+  .svev__jordet .tegning.mot-midten { display: none; }
+}
 /* BEVEGELSEN. Blomstene vaier hele tiden (vai er fra blaatrykk.css, på rotate). Når man ruller, faller de ut én og
    én over de første tre firedelene av vindushøyden, og teksten synker, krymper litt og toner ut. Fallet følger
    rullingen (animation-timeline) og trenger ikke skript: det bruker translate og transform, så vaiingen går videre.
@@ -180,6 +194,9 @@
   .svev .hode nav { gap: 2cqw; }
   .svevhode .svev__topp { left: 30%; width: 20%; }
   .svev .svev__intro { width: 39%; }
+  /* Ingressen er bredere her, så stykkene på blomsterjordet er en tidel mindre: støvlene og saksen går klar av den. */
+  .svev__jordet .svev__venstre { --stykke: min(26.5%, (var(--svev-hele) - var(--svev-hode) - .5rem) * 535 / 852 / 1.16); }
+  .svev__jordet .svev__hoyre { --stykke: min(32.1%, (var(--svev-hele) - var(--svev-hode) - .5rem) * 633 / 844 / 1.16); }
 }
 @container svev (max-width: 57rem) {
   .svev .svev__over { letter-spacing: .1em; }
@@ -189,6 +206,7 @@
 @media (max-width: 900px) {
   .svev .logo { width: 32cqw; }
   .svevhode .svev__topp { left: 42%; width: 24%; }
+  .svevhode .svev__topp.svev__topp--merkelapp { left: 46%; }
 }
 /* Mobil: toppkvisten er borte, og sideblomstene vokser inn fra de nederste hjørnene. Logoen gir plass til «Meny»
    helt ned til 320 px (150px: se .logo i blaatrykk.css). */
@@ -206,12 +224,12 @@
   .svev .svev__intro { margin-top: 5cqw; width: min(86%, 22.5rem); line-height: 1.48; }
   .svev a.svev__knapp { margin-top: 6cqw; max-width: 86%; }
   /* På blomsterjordet på mobil: én tegning i hvert stykke (mobil i jordet.ts), og resten er borte. De to kommer inn
-     fra de nederste hjørnene som blomstene på forsiden, vridd som på stor skjerm, og bare så vidt over kanten:
-     en bøtte kan miste bunnen, men ikke halve seg. Stykket får formen til tegningen som står igjen, og blir aldri
-     høyere enn plassen under knappen (10.25rem i .svev__innhold over), så en høy tegning blir smalere på små skjermer. */
-  .svev__jordet :is(.svev__venstre, .svev__hoyre) { bottom: -.75rem; width: min(44%, 11.5rem, calc(max(9.75rem, 24svh) * var(--mobil-ar))); aspect-ratio: var(--mobil-ar); }
-  .svev__jordet .svev__venstre { left: -3%; }
-  .svev__jordet .svev__hoyre { right: -3%; }
+     fra de nederste hjørnene som blomstene på forsiden, og litt ut over kanten som på stor skjerm. Stykket får
+     formen til tegningen som står igjen, og blir aldri høyere enn plassen under knappen (10.25rem i .svev__innhold
+     over), så en høy tegning blir smalere på små skjermer. */
+  .svev__jordet :is(.svev__venstre, .svev__hoyre) { bottom: -1rem; width: min(48%, 12.5rem, calc(max(10rem, 25svh) * var(--mobil-ar))); aspect-ratio: var(--mobil-ar); }
+  .svev__jordet .svev__venstre { left: -7%; }
+  .svev__jordet .svev__hoyre { right: -7%; }
   .svev__jordet .tegning { display: none; }
   .svev__jordet .tegning.pa-mobil { display: block; left: 0; top: 0; width: 100%; }
 }
