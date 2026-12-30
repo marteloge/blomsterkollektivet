@@ -1942,3 +1942,39 @@ Marte, med skjermbilde fra domenet: «jeg lurer på om vi må ha litt mer space 
 - **Ikke sett:** mobil, og sidene på svensk, dansk og engelsk.
 - **Sjekker før utlegget:** tsc uten feil i de to filene, eslint 0, og skriptet kjørt to ganger lokalt på en ny kopi av databasen (andre gang: ingenting nytt). Alle 40 nye sortssidene svarte lokalt med sitt eget hode. Skabiosa-siden svarte under `/blomst/scabiosa` lokalt, fordi den lokale databasen har en eldre adresse på slekten enn produksjon.
 - **Lokalt oppsett som er nytt:** den lokale databasen `blomsterkollektivet` har ikke nyansene, så denne arbeidskopien bruker sin egen kopi, `bk_blomster`, migrert til `main`. Medusa kjøres på port 9010 og butikken på 8010 når sidene skal ses.
+
+### 2026-12-30, ti over ni om kvelden: 77 nye sorter fra pakkene «Blomsterhoder-581-620» og «Blomsterhoder-621-660»
+
+- Fra Marte: «har enda et sett til deg i downloads», og litt senere «ligger enda en mappe til deg på downloads». Pakkene er bygget hver for seg og lagt ut samlet.
+- **Biblioteket har nå 653 sorter i 97 slekter.** Alle de 641 oppføringene i sortsoversikten har hode, pluss 19 georginer som er nye forslag. Seks hoder er ikke i biblioteket: de to lupinene, Costa Apricot, og de tre opiumsvalmuene under.
+
+**581–620: 37 sorter i 9 arter**
+
+- 18 zinnia, 7 sørgeskabiosa, 3 trompetblomster, 2 sibirvalmuer, 2 storbusthirser, 2 trachelium, og én hver av stormarikåpe, talinum og veronika. Derav 6 nye arter, 6 nye slekter (Busthirse, Marikåpe, Talinum, Trachelium, Trompetblomst og Veronika) og 3 nye serier: Cresto (Takii) og Cupcakes under zinnia, og Tora (Takii) under trompetblomst.
+- **Tre opiumsvalmuer er holdt utenfor, og én er skjult.** Jeg spurte Marte om «After Midnight», «Hungarian Blue» og «Rose Feathers» (*Papaver somniferum*) fordi forskrift om såvarer § 28 sier: «Det er forbudt å innføre eller omsette frø dersom frøet inneholder narkotiske stoffer, eller stammer fra plante som inneholder narkotiske stoffer» (lest på Lovdata, og det samme står på Mattilsynets sider om import og omsetning av frø). Forbudet gjelder frøene; jeg fant ingen offentlig kilde om småplanter. Svaret: hold de tre utenfor, og skjul «Paeoniflorum Black Beauty», som alt lå ute. Skriptet setter den tilbake til forslag (`foreslatt`). Den gir 404 og står ikke i sidekartet eller søket. Medusa admin viser bare forslag fra bønder, så den må settes til godkjent igjen med et skript hvis regelen blir avklart. Ingen bonde eller droppvare var knyttet til den.
+- **Stormarikåpe er lagt ut, med risikoen i omtalen** (Martes valg). Arten er ikke forbudt i dag: den står ikke på Miljødirektoratets liste over planter det er forbudt å importere, sette ut og omsette (lest i dag), men i vedlegg V (tillatelse for utsetting i parker). Artsdatabanken gir den svært høy risiko, og Miljødirektoratet foreslo i februar 2026 å forby omsetning [det siste er lest av agenten, ikke av meg]. Blir forslaget vedtatt, må sorten ut. Arten heter Stormarikåpe som i sortsoversikten; Artsdatabankens «praktmarikåpe» er søkeord.
+- **Navn jeg valgte:** *Setaria* er slekten Busthirse med arten Storbusthirse (Store norske leksikon). *Salpiglossis* er Trompetblomst med arten Prakttrompet. *Trachelium* og *Talinum* har ikke norsk slektsnavn. «Jewels of Opar» er det engelske navnet på arten *Talinum paniculatum*, så den ligger som ren art. Zinniaserien Cupcakes heter `cupcakes-zinnia`, fordi `cupcakes` er serien til kosmos.
+- **Rettet etter agentene:** «Berries 'n' Lime» har fått sterk rosa for bærtonene (kilden navngir dem ikke, så sorten er merket usikker). «Cupcakes Pink Shades» er ikke en blanding, men én farge i flere nyanser. Høyden på Cresto Cream og Violet er 76 cm, ikke 75–76. «Fylt» og «enkel blomst» sto sammen på Cresto Peachy Pink og er tatt bort.
+- **Der kildene spriker:** «Black Beauty» og «Black Knight» (skabiosa) står som to sorter, fordi ingen kilde sier at de er den samme. «Hungarian Blue» er uansett holdt utenfor. «Lowlander» er bronse etter foredleren Takii; FloraMuse beskriver aksene som grønne til stråfargede.
+
+**621–660: 40 sorter i 7 arter**
+
+- 19 georginer, 15 zinnia, 2 løvemunn, og én hver av fiol, pyntekorg, rudbeckia og solsikke. Ingen nye arter eller slekter. Én ny serie: Karma (Verwer Dahlias) under georgine.
+- **De seks som sto med «Avklar navn»**, slik researchen fant det. Ingen er slått sammen med en sort som fantes:
+  - «Moulin Rouge» (fiol): egen blanding, ingen serie.
+  - «Madame Butterfly Bronze with White»: egen sort. Syngenta har Bronze og Bronze/White med hvert sitt varenummer.
+  - «Potomac Yellow»: egen sort hos PanAmerican. Frøene FloraMuse selger under det navnet, er etter deres egne produktdetaljer «Early Potomac Yellow».
+  - «Bonbons» (pyntekorg): trolig Plants of Distinctions blanding av de fire Double Bonbon-fargene, altså Double Click-blandingen under et annet navn. Den står i Double Click-serien og er merket usikker.
+  - «Cherry Brandy»: egen sort. Sherry Brandy er en krysning av Cherry Brandy og Sahara (Chiltern).
+  - «ProCut White and Black»: trolig samme sort som ProCut White Nite, og en annen enn White Lite, som har lys midte. Merket usikker, med «ProCut White Nite» som søkeord.
+- **Georginene** er knollsorter og har egenskapen «knoll» og blomsterformen (ballform, pomponform, dekorativ form, anemoneblomstret, collarette). De bygger bare på FloraMuse sine sider, bortsett fra Karma Prospero. Arten de ligger under, står som «varmekjær ettårig» fra frøsortene som lå der. Det passer dårligere for knoller, og er ikke endret.
+- **«Florist Summer Bouquet Mixed» er merket usikker.** Plants of Distinction kaller Benary's Giant-fargene «Benary Giant Florist» (lest på siden for Florist Bright Pink), og blandingen står i samme linje med samme tekst. Siden sier likevel ikke at den er Benary's Giant, så serien er ikke satt, og nyansene er fargene butikken selger linjen i.
+- **Tretten frøblandinger** i denne pakken og ti i den forrige har «Bildet viser én av fargene», de samme som pakkene nevner.
+
+**Felles**
+
+- **Researchen:** tolv agenter, seks per pakke. Kildene står i [kilder/blomsterhoder-581-620.md](kilder/blomsterhoder-581-620.md) og [kilder/blomsterhoder-621-660.md](kilder/blomsterhoder-621-660.md). Jeg leste gjennom alt de leverte. Selv leste jeg Lovdata (§ 28), Mattilsynets tre sider om frø, RUSinfo, Miljødirektoratets forbudsliste, og tre sider hos Plants of Distinction (Berries 'n' Lime, Florist Bright Pink og Florist Summer Bouquet Mixed).
+- **Lagt ut på `bk-1` ca. kl. 21.04** fra `main` ved `ebbdc0f` (Medusa og butikken), etter at Stripe-økten hadde byttet nøkler og sagt fra. Kopi av databasen: `/opt/bk/backup/for-hoder660-2026-12-30.dump`. De forrige bildene ligger som `bk-medusa:for-hoder660` og `bk-butikk:for-hoder660`. Ingen migrering. Skriptene kjørt i containeren: 6 nye arter, 3 serier og 37 sorter, så 1 serie og 40 sorter. Alle 641 KI-hodene står som frilagt, og ingen sort står uten nyanser. Ingen feillinjer i loggene.
+- **Sett på domenet:** sidekartet har 97 slekter og 653 sorter, alle 750 sidene under `/blomst` gir 200, alle 653 hodene svarer som WebP, og de 77 kopiene til e-post som PNG. `/blomst` viser «653 sorter» uten ødelagte bilder i Chromium. Valmue viser 6 sorter i 2 arter, og `/blomst/valmue/paeoniflorum-black-beauty` gir 404. Zinnia viser 42 sorter, Georgine 22 og Skabiosa 29. Forsiden, `/dropp` og `api…/health` svarer 200.
+- **Ikke sett:** mobil, og sidene på svensk, dansk og engelsk.
+- **Sjekker før utlegget:** tsc uten feil i de fire filene, eslint 0, og begge skriptene kjørt to ganger lokalt (andre gang: ingenting nytt). Alle 77 nye sortssidene svarte lokalt med sitt eget hode.
