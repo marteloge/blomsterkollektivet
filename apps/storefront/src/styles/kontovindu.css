@@ -23,11 +23,11 @@ html:has(.kontovindu[open]) { overflow: hidden; }
 .kontovindu form { display: grid; gap: 12px; margin-top: 22px; text-align: left; }
 .kv-rad { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .kontovindu label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; }
-.kontovindu input { width: 100%; min-width: 0; padding: 12px 18px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font: inherit; font-size: 16px; font-weight: 400; color: inherit; }
+.kontovindu input { width: 100%; min-width: 0; min-height: 48px; padding: 12px 16px; border: 1px solid var(--kontur); border-radius: 10px; background: var(--kort); font: inherit; font-size: 16px; font-weight: 400; color: inherit; }
+.kontovindu input:focus-visible { border-color: var(--kobolt); outline: 3px solid var(--kobolt); outline-offset: 1px; }
 .kv-hjelp { font-size: 13px; font-weight: 400; color: var(--dus); }
 .kv-feil { padding: 10px 14px; border-radius: 14px; background: var(--bunn); font-size: 14.5px; line-height: 1.4; color: var(--tittelfarge); }
 .kontovindu form .knapp { margin-top: 6px; text-align: center; }
-.kontovindu form .knapp:hover { background: var(--knapp); color: var(--bunn); filter: brightness(1.15); }
 .kontovindu form .knapp:disabled { opacity: .45; cursor: default; }
 .kv-samtykke { font-size: 13px; line-height: 1.45; color: var(--dus); text-align: center; }
 .kv-lenker { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-top: 16px; font-size: 15px; }

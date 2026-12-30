@@ -1,0 +1,29 @@
+/* «OM OSS» I SVEV (2026-12-29). Grunnreglene står i kommer.css, som også gjelder forsiden og /bonde. Her er bare det
+   som er annerledes på «Om oss»: kortene står i flyten med en tynn linje i stedet for skygge, overskriftene har
+   malens størrelser, og planen for 2027 er par med tynne linjer. Alt står under main.om-oss, så reglene veier mer enn
+   de i kommer.css uansett rekkefølgen stilarkene lastes i. Teksten og tegningene er de samme. */
+/* Lenkene i smulene (bibliotek.css) får 44 px høyde å treffe. Luften rundt er trukket fra, så tittelen står der den sto. */
+main.om-oss .bib-smuler { margin-bottom: 26px; }
+main.om-oss .bib-smuler ol { align-items: center; row-gap: 0; }
+main.om-oss .bib-smuler a { display: inline-flex; align-items: center; min-height: 44px; }
+main.om-oss h1 { margin-top: 18px; font-size: clamp(30px, 9.4vw, 64px); }
+main.om-oss .inn { max-width: 34em; font-size: 20px; line-height: 1.55; }
+main.om-oss section.kommer h2, main.om-oss .del h2 { font-size: clamp(32px, 3.4vw, 48px); }
+main.om-oss section.kommer { padding-top: 96px; }
+main.om-oss .del { padding-top: 96px; }
+main.om-oss .kommer .deler { margin-top: 40px; }
+main.om-oss .kommer .deler li { border: 1px solid var(--linje); border-radius: 16px; box-shadow: none; }
+main.om-oss .kommer .deler h3 { font-size: clamp(22px, 2vw, 28px); }
+main.om-oss .bonder a { border: 1px solid var(--linje); border-radius: 16px; box-shadow: none; transition: border-color .15s ease; }
+main.om-oss .bonder a:hover { border-color: var(--kobolt); }
+/* Planen: to par med en tynn linje over, ingen kort. */
+main.om-oss .plan { gap: 0 32px; }
+main.om-oss .plan div { padding: 14px 0 0; border-top: 1px solid var(--linje); border-radius: 0; background: none; box-shadow: none; }
+
+@media (max-width: 900px) {
+  main.om-oss .inn { font-size: 18px; }
+  main.om-oss section.kommer, main.om-oss .del { padding-top: 64px; }
+  main.om-oss .kommer .deler { margin-top: 28px; }
+  main.om-oss .kommer .deler li { border-radius: 16px; }
+  main.om-oss .plan { gap: 16px; }
+}

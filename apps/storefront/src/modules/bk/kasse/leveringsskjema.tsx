@@ -2,8 +2,9 @@
 
 import { lagreLevering } from "@lib/bk/kasse"
 import type { Hentested, Kasse } from "@lib/bk/kasse-typer"
+import { sendesetning } from "@modules/bk/dropp/levering"
 import { kr } from "@modules/bk/felles/format"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { FormEvent, ReactNode, useRef, useState, useTransition } from "react"
@@ -33,6 +34,9 @@ export default function Leveringsskjema(props: {
 }) {
   const t = useTranslations("kasse.levering")
   const th = useTranslations("kasse.henting")
+  const tk = useTranslations("dropp.kort")
+  // «Sendes april 2027», eller bondens egen setning (modules/bk/dropp/levering.ts).
+  const sending = sendesetning(props.sendes, useLocale(), (nar) => tk("sendes", { nar }))
   const [feil, settFeil] = useState<string | null>(null)
   const [venter, start] = useTransition()
   const [henting, settHenting] = useState(props.henting && props.hentesteder.length > 0)
@@ -90,7 +94,7 @@ export default function Leveringsskjema(props: {
             <input type="radio" name="levering" value="sending" checked={!henting} onChange={() => velg(false)} />
             <span>
               <b>{th("sendt")}</b>
-              <small>{th("sendtUnder", { sendes: props.sendes })}</small>
+              <small>{th("sendtUnder", { sending })}</small>
             </span>
             <span className="belop">{kr(props.frakt)}</span>
           </label>
@@ -193,7 +197,7 @@ export default function Leveringsskjema(props: {
           </div>
           {/* Uten hentesteder står sendetiden ikke i valget over, så den står her. */}
           <p className="kasse-land">
-            {props.hentesteder.length > 0 ? t("bareNorge") : t("sendesNorge", { sendes: props.sendes })}
+            {props.hentesteder.length > 0 ? t("bareNorge") : t("sendesNorge", { sending })}
           </p>
         </>
       )}

@@ -1,12 +1,13 @@
 import { hentBonder, hentDroppliste } from "@lib/bk/api"
 import { utvalgteBonder } from "@lib/bk/forside"
 import { absolutt, droppadresse, sidedata } from "@lib/bk/nettsted"
+import { delProve, erProvebonde, erProvedropp } from "@lib/bk/prove"
 import { Droppkort } from "@lib/bk/typer"
 import { droppord } from "@modules/bk/alledropp/deler"
 import Droppflis from "@modules/bk/alledropp/droppflis"
 import { fargehex } from "@modules/bk/alledropp/farger"
 import Filterlinje, { Nedtrekksliste } from "@modules/bk/alledropp/filterlinje"
-import Hoveddropp from "@modules/bk/alledropp/hoveddropp"
+import Dropppanel from "@modules/bk/alledropp/dropppanel"
 import { medLagretBrett } from "@modules/bk/alledropp/lagret"
 import Pluggene from "@modules/bk/alledropp/pluggene"
 import Pluggknapp from "@modules/bk/alledropp/pluggknapp"
@@ -40,6 +41,9 @@ import "styles/alle-dropp.css"
 // i toppen, «Åpne nå» som kort og «Kommer» som lave rader. Under dem hva et dropp er, Martes animerte plugger (#plugg)
 // og slik virker et dropp (#slik). Utvalget står i adressen, så filtrene virker uten JavaScript, og filtrerte
 // adresser blir ikke egne treff. Søkemotorene får siden som CollectionPage med droppene som ItemList.
+// Dropp fra prøvebønder (lib/bk/prove.ts) er ikke salg. De er tatt ut før alt annet: de telles ikke, filtreres ikke,
+// blir aldri hoveddroppet og står ikke i ItemList. De står for seg nederst, merket «Prøve», uten nedtelling og
+// sendetid. Er det bare prøvedropp, står den tomme tilstanden for ekte dropp øverst.
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> }
 
@@ -82,15 +86,19 @@ export default async function AlleDropp({ searchParams }: Props) {
     getLocale(),
   ])
   const { t } = ord
-  const alle = apneForst(hentet)
+  const { ekte: alle, prove } = delProve(apneForst(hentet), erProvedropp)
   const liste = alle.filter((d) => passer(d, valg))
-  // Hoveddroppet er det første i listen: det åpne som haster mest, eller det som åpner først når ingen er åpne.
-  const hoved = liste[0]
+  // Listen er sortert: de åpne først, det som haster mest øverst, så de som kommer, det som åpner først øverst.
   const apne = liste.filter((d) => d.status === "apent")
   const kommer = liste.filter((d) => d.status !== "apent")
   const [lagret, bonder] = await Promise.all([
     medLagretBrett(liste),
-    alle.length ? [] : hentBonder().then(utvalgteBonder, () => []),
+    alle.length
+      ? []
+      : hentBonder().then(
+          (bonder) => utvalgteBonder(bonder.filter((bonde) => !erProvebonde(bonde.handle))),
+          () => []
+        ),
   ])
 
   // Filtrene. Navnene på stedene og slektene står på droppene, de andre i meldingene.
@@ -135,50 +143,14 @@ export default async function AlleDropp({ searchParams }: Props) {
       ? kartsteder(alle, valg, steder, ord.lapp)
       : null
 
-  // På stor skjerm står hoveddroppet i toppen over listene, og tallet teller kortene under overskriften. På mobil er
-  // toppen skjult, og hoveddroppet er første rad under overskriften og telles med (alle-dropp.css). Begge tallene
-  // står i overskriften, og bredden viser ett av dem. Er hoveddroppet det eneste i delen, finnes delen bare på mobil.
-  const del = (id: "apne" | "kommer", dropp: Droppkort[]) => {
-    if (!dropp.length) {
-      return null
-    }
-    const medHoved = dropp[0] === hoved
-    const antall = (n: number) => t("filter.antallDropp", { antall: n })
-    return (
-      <section
-        className={`droppdel d-${id}${medHoved && dropp.length === 1 ? " bare-forst" : ""}`}
-        aria-labelledby={`del-${id}`}
-      >
-        <h2 className="delskille" id={`del-${id}`}>
-          {t(`del.${id}`)}{" "}
-          {medHoved ? (
-            <>
-              <small className="bare-stor">{antall(dropp.length - 1)}</small>
-              <small className="bare-mobil">{antall(dropp.length)}</small>
-            </>
-          ) : (
-            <small>{antall(dropp.length)}</small>
-          )}
-        </h2>
-        <ul className={id === "apne" ? "flisliste" : "flisliste radliste"}>
-          {dropp.map((d) => (
-            <Droppflis
-              key={d.handle}
-              d={d}
-              form={id === "apne" ? "kort" : "rad"}
-              ord={ord}
-              lagret={lagret.has(d.handle)}
-              forst={d === hoved}
-            />
-          ))}
-        </ul>
-      </section>
-    )
-  }
+  // Alle de åpne droppene står som paneler, ett per rad (dropppanel.tsx, forslag E i design/runde20). Er ingen åpne,
+  // er det første som kommer, panelet. De andre som kommer, står som rader under, og tallet i overskriften teller dem.
+  const paneler = apne.length ? apne : liste.slice(0, 1)
+  const rader = kommer.filter((d) => !paneler.includes(d))
 
   const innhold = !alle.length ? (
     <Ingendropp bonder={bonder} />
-  ) : !hoved ? (
+  ) : !liste.length ? (
     <Tomtresultat
       fjernAlle={fjernAlle}
       forslag={valgte.flatMap((v) => {
@@ -191,9 +163,23 @@ export default async function AlleDropp({ searchParams }: Props) {
     />
   ) : (
     <>
-      <Hoveddropp d={hoved} ord={ord} lagret={lagret.has(hoved.handle)} />
-      {del("apne", apne)}
-      {del("kommer", kommer)}
+      <div className="panelliste">
+        {paneler.map((d) => (
+          <Dropppanel key={d.handle} d={d} ord={ord} lagret={lagret.has(d.handle)} />
+        ))}
+      </div>
+      {rader.length > 0 && (
+        <section className="droppdel d-kommer" aria-labelledby="del-kommer">
+          <h2 className="delskille" id="del-kommer">
+            {t("del.kommer")} <small>{t("filter.antallDropp", { antall: rader.length })}</small>
+          </h2>
+          <ul className="flisliste radliste">
+            {rader.map((d) => (
+              <Droppflis key={d.handle} d={d} form="rad" ord={ord} lagret={lagret.has(d.handle)} />
+            ))}
+          </ul>
+        </section>
+      )}
       {alle.length === 1 && <Nestedropp />}
     </>
   )
@@ -222,6 +208,20 @@ export default async function AlleDropp({ searchParams }: Props) {
           <div className="bredde" id="droppene">
             {innhold}
           </div>
+          {prove.length > 0 && (
+            <section className="bredde provedel" aria-labelledby="del-prove">
+              <p className="overlinje">{t("prove.merke")}</p>
+              <h2 className="delskille" id="del-prove">
+                {t("prove.tittel")}
+              </h2>
+              <p className="provetekst">{t("prove.tekst")}</p>
+              <ul className="flisliste radliste">
+                {prove.map((d) => (
+                  <Droppflis key={d.handle} d={d} form="rad" ord={ord} lagret={lagret.has(d.handle)} prove />
+                ))}
+              </ul>
+            </section>
+          )}
 
           <Pluggene />
 

@@ -127,6 +127,8 @@ export default function Sortvelger(props: Props) {
             latinsk_navn: nyArt.latinsk_navn,
             navn: nyArt.navn,
             status: "foreslatt" as const,
+            levetid: nyArt.levetid,
+            bruk: nyArt.bruk,
             serier: [],
           },
         ].sort((a, b) => a.latinsk_navn.localeCompare(b.latinsk_navn, sprak))

@@ -18,13 +18,9 @@
     "antallValgt": "{antall} selected",
     "ingentingValgt": "Nothing selected",
     "fjernAlle": "Clear all",
-    "fjernAlleValg": "Clear all filters",
     "valgtNa": "Selected:",
     "fjern": "Remove {navn}",
     "fjernSok": "Remove the search {q}",
-    "visning": "View",
-    "foto": "Photos",
-    "hoder": "Blooms",
     "alle": "All",
     "vis": "Show {antall, plural, one {# variety} other {# varieties}}",
     "ingenPasser": "No varieties match",
@@ -56,13 +52,18 @@
     "vaseliv": {
       "7": "At least a week",
       "10": "At least ten days"
-    }
+    },
+    "fargetelling": "The number counts every variety with a touch of the colour. The list puts each variety under its main colour.",
+    "ingenPasserSok": "No variety, species or grower starts with “{q}”. Try another word, or see all varieties.",
+    "ingenPasserValg": "No varieties have everything you picked.",
+    "visAlle": "Show all {antall} varieties",
+    "iHovedfarge": "{antall, plural, one {# variety} other {# varieties}} with {farge} as the main colour",
+    "visNavn": "Show names",
+    "skjulNavn": "Hide names"
   },
   "flis": {
     "bildeKommer": "Photo coming",
-    "utenBilde": ", no photo yet",
-    "dyrkesAv": "Grown by {bonder}",
-    "ingenBonde": "No grower yet"
+    "utenBilde": ", no photo yet"
   },
   "panel": {
     "teller": "{nr} of {antall}",
@@ -70,15 +71,11 @@
     "neste": "Next variety",
     "lukk": "Close",
     "serien": "{serie} series",
-    "blomst": "{cm} flowers",
-    "vaseliv": "{dager} days in a vase",
-    "hoyde": "{cm} tall",
     "kanBestillesAv": "Order from",
     "dyrkesAv": "Grown by",
     "dyrkesOgsaAv": "Also grown by",
     "bestillInnen": "Order by {dato}.",
     "sluttsalg": "What is left is sold until {dato}.",
-    "sendes": "Ships {nar}.",
     "harIkkeApnet": "Grows it, but has not opened a drop.",
     "ingenBonde": "No grower has it yet.",
     "ingenBondeFolg": "Follow the variety and we will email you when it can be ordered.",
@@ -196,31 +193,27 @@
     "omSlekten": "About the genus {slekt}",
     "serie": "{serie} series",
     "latinsk": "Latin name",
-    "merke": {
-      "blomst": "{blomst} flower",
-      "liv": "{kulde} {levetid}",
-      "vaseliv": "{antall, plural, one {# day} other {# days}} in a vase",
-      "vaselivSpenn": "{min}–{max} days in a vase",
-      "hoyde": "{hoyde} tall",
-      "blomstrer": "Flowers {nar}"
-    },
-    "kulde": {
-      "hardfor": "Hardy",
-      "halvhardfor": "Half-hardy",
-      "varmekjaer": "Tender"
-    },
     "kanBestillesAv": "Can be ordered from",
     "dyrkesAv": "Grown by",
     "dyrkesOgsaAv": "Also grown by",
     "bestillInnen": "Order by {dato}.",
     "sluttsalg": "What is left is sold until {dato}.",
     "stengt": "The drop isn’t taking orders right now.",
-    "sendes": "Ships {nar}.",
     "apner": "Drop opens {dato}.",
     "kommer": "A drop is coming soon.",
     "harIkkeApnet": "Grows it, but hasn’t opened a drop.",
     "ingenBonde": "No grower has it yet.",
-    "ingenBondeFolg": "Follow the variety and we’ll email you when it can be ordered."
+    "ingenBondeFolg": "Follow the variety and we’ll email you when it can be ordered.",
+    "salg": {
+      "tittel": "Sale",
+      "apent": "Available to order now from {antall, plural, one {# grower} other {# growers}}.",
+      "planlagtDato": "A drop with this variety opens {dato}.",
+      "planlagt": "A drop with this variety is coming soon.",
+      "stengt": "The drop is sold out or closed for orders.",
+      "avsluttet": "The last drop with this variety has ended.",
+      "ingen": "No drops are selling this variety right now.",
+      "seDroppet": "See the drop"
+    }
   },
   "galleri": {
     "navn": "Pictures of {navn}",
@@ -252,7 +245,6 @@
     "bestillInnen": "Order by {dato}",
     "apner": "Opens {dato}",
     "kommer": "Coming soon",
-    "sendes": "Ships {nar}",
     "ingen": "No drops are selling {navn} right now."
   },
   "faq": {
@@ -326,5 +318,13 @@
       "sporsmal": "How big is the flower of {navn}?",
       "svar": "The flower of {navn} is {blomst}."
     }
+  },
+  "prove": {
+    "tittel": "Demo drops",
+    "merke": "Demo",
+    "tekst": "Shows how the shop works. Not a real sale."
+  },
+  "levering": {
+    "sendes": "Ships {nar}."
   }
 }

@@ -3,7 +3,7 @@ import { Folgknapp } from "@modules/bk/folg/folgknapp"
 import { useTranslations } from "next-intl"
 import { CSSProperties } from "react"
 import Hoydepunkter, { Hoydepunkt } from "./hoydepunkter"
-import { Del, Instagram, Kalender, Nett, Sted } from "./ikoner"
+import { Del, Instagram, Nett, Sted } from "./ikoner"
 import { fokus, trygg } from "./lenker"
 import { Delknapp } from "./sideramme"
 import { Sidedata } from "./sidedata"
@@ -14,19 +14,21 @@ import { Sidedata } from "./sidedata"
 
 export type Oppsett = (typeof OPPSETT)[number]
 
+// Neste hendelse i én rad: datoen, hva det er og handlingen. Uten noe som skjer, står bare handlingen.
+export type Neste = {
+  handling: { tekst: string; til: string }
+  dato: { iso: string; dag: number; maned: string } | null
+  tittel: string | null
+  meta: string | null
+}
+
 const Bildet = ({ bilde, alt }: { bilde: Bilde; alt: string }) => (
   /* eslint-disable-next-line @next/next/no-img-element */
   <img src={bilde.fil} alt={alt} style={{ "--fokus": fokus(bilde.fokus) } as CSSProperties} />
 )
 
-export default function Topp(props: {
-  data: Sidedata
-  oppsett: Oppsett
-  handling: { tekst: string; til: string } | null
-  neste: string | null
-  hoydepunkter: Hoydepunkt[]
-}) {
-  const { data, oppsett, handling, neste, hoydepunkter } = props
+export default function Topp(props: { data: Sidedata; oppsett: Oppsett; neste: Neste | null; hoydepunkter: Hoydepunkt[] }) {
+  const { data, oppsett, neste, hoydepunkter } = props
   const { bonde, side, sted, portrett } = data
   const topp = side.topp
   const t = useTranslations("bonde.topp")
@@ -59,14 +61,6 @@ export default function Topp(props: {
           </a>
         </li>
       )}
-      {neste && (
-        <li>
-          <a href="#skjer">
-            <Kalender />
-            <span>{neste}</span>
-          </a>
-        </li>
-      )}
     </ul>
   )
 
@@ -85,11 +79,19 @@ export default function Topp(props: {
               <img src={portrett.src} alt={bonde.navn} style={{ "--fokus": portrett.fokus } as CSSProperties} />
             </span>
           )}
+          {/* Uten logo står bondens eget foto i sirkelen. Uten foto heller står forbokstaven, liten og rolig. */}
           {oppsett === "logo" && (
-            <span className="topplogo">
+            <span className={`topplogo${topp.logo ? "" : portrett ? " foto" : " bokstav"}`}>
               {topp.logo ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={topp.logo} alt={t("logo", { merke: bonde.merke })} />
+              ) : portrett ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={portrett.src}
+                  alt={t("portrett", { navn: bonde.navn })}
+                  style={{ "--fokus": portrett.fokus } as CSSProperties}
+                />
               ) : (
                 <b aria-hidden="true">{initialer}</b>
               )}
@@ -104,17 +106,30 @@ export default function Topp(props: {
             </span>
           </p>
           {data.ingress && <p className="pitch">{data.ingress}</p>}
-          <div className="handling">
-            {handling && (
-              <a className="knapp" href={handling.til}>
-                {handling.tekst}
+          {neste && (
+            <div className={`toppneste${neste.tittel ? "" : " bare"}`}>
+              {neste.dato && (
+                <time className="toppdato" dateTime={neste.dato.iso}>
+                  <b>{neste.dato.dag}</b> <i>{neste.dato.maned}</i>
+                </time>
+              )}
+              {neste.tittel && (
+                <p className="toppnestetekst">
+                  <b>{neste.tittel}</b>
+                  {neste.meta && <span>{neste.meta}</span>}
+                </p>
+              )}
+              <a className="knapp" href={neste.handling.til}>
+                {neste.handling.tekst}
               </a>
-            )}
+            </div>
+          )}
+          <div className="handling">
             <Folgknapp
               variant="kontur"
               info={{ mal: { type: "bonde", handle: bonde.handle }, navn: bonde.merke }}
             />
-            <Delknapp className="knapp kontur ikon">
+            <Delknapp className="knapp sekundaer ikon">
               <Del />
               {t("del")}
             </Delknapp>

@@ -97,6 +97,8 @@ services:
       # Butikken snakker med Medusa rett over Docker-nettet, ikke ut om Cloudflare og inn igjen.
       MEDUSA_BACKEND_URL: http://medusa:9000
       BUTIKK_INTERN_NOKKEL: ${BUTIKK_INTERN_NOKKEL:?}
+      # Prøvebøndene (apps/storefront/src/lib/bk/prove.ts), skilt med komma. Tom: ingen er prøve.
+      BK_PROVEBONDER: ${BK_PROVEBONDER:-}
     ports:
       - "127.0.0.1:8000:8000"
     # Forsiden må svare 200, så `docker compose up --wait` i legg-ut.sh stopper når butikken ikke virker

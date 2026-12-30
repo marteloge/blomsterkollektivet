@@ -43,16 +43,17 @@ type Props = {
   ord: Droppord
   // Leseren har lagret et brett i droppet før det åpnet («Planlegg brettet»).
   lagret: boolean
-  // Hoveddroppet på «Alle dropp»: står i toppen på stor skjerm, og bare som rad her på mobil (alle-dropp.css).
-  forst?: boolean
   // Kortet står på siden til denne bonden (handle). Da står ikke hennes eget merke på kortet, bare de andre bøndene
   // i droppet, som «Sammen med …».
   bonde?: string
+  // Droppet er fra en prøvebonde (lib/bk/prove.ts, regnet ut på serveren). Det er ikke salg: kortet er merket «Prøve»
+  // i stedet for nedtellingen, og har ingen sendetid eller bindende bestilling.
+  prove?: boolean
 }
 
-export default function Droppflis({ d, form, ord, lagret, forst = false, bonde }: Props) {
+export default function Droppflis({ d, form, ord, lagret, bonde, prove = false }: Props) {
   const { tk } = ord
-  const apent = d.status === "apent"
+  const apent = d.status === "apent" && !prove
   const navnId = `flis-${d.handle}`
   const fotId = `flisfot-${d.handle}`
   const bilde = d.toppbilde
@@ -61,7 +62,7 @@ export default function Droppflis({ d, form, ord, lagret, forst = false, bonde }
   const knappetekst = apent ? tk("gaTil") : lagret ? tk("fortsett") : tk("se")
 
   return (
-    <li className={forst ? "flispost forst" : "flispost"}>
+    <li className="flispost">
       <article
         className={`droppflis${bilde ? " har-bilde" : ""}`}
         style={
@@ -89,13 +90,17 @@ export default function Droppflis({ d, form, ord, lagret, forst = false, bonde }
               {d.navn}
             </a>
           </h3>
-          <span className={sluttsalg(d) ? "flislapp salgslutt" : apent ? "flislapp hast" : "flislapp"}>{ord.lapp(d)}</span>
+          {prove ? (
+            <span className="flislapp prove">{tk("prove")}</span>
+          ) : (
+            <span className={sluttsalg(d) ? "flislapp salgslutt" : apent ? "flislapp hast" : "flislapp"}>{ord.lapp(d)}</span>
+          )}
         </div>
         {form === "kort" && d.ingress && <p className="flisingress">{d.ingress}</p>}
-        <Sendelinje d={d} ord={ord} />
+        {!prove && <Sendelinje d={d} ord={ord} />}
         <p className="flisom">
           <b>{tk("sorter", { antall: d.hoder.length })}</b>
-          {sluttsalg(d) && (
+          {!prove && sluttsalg(d) && (
             <>
               {" · "}
               <span className="bindende">{tk("bindende")}</span>

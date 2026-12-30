@@ -140,6 +140,11 @@ section > .bonde-kort-skjema { margin-top: 28px; }
 .bonde-tekstknapp:hover { color: var(--dus); }
 .bonde-trinn { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 14px; }
 .bonde-trinn .bonde-tekstknapp { margin-bottom: 14px; }
+/* Forslagene til merkelapper under feltet: små piller med strek rundt. Et trykk legger ordet til i feltet. */
+.bonde-side .bonde-merkelappforslag { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: -8px; font-size: 14px; color: var(--dus); }
+.bonde-side .bonde-merkelappforslag button { min-height: 32px; padding: 4px 13px; border: 1.5px solid var(--linje); border-radius: 999px; background: none; font: 500 14px/1.2 var(--sans); color: var(--blekk); cursor: pointer; }
+.bonde-side .bonde-merkelappforslag button:hover { border-color: var(--tittelfarge); }
+.bonde-side .bonde-merkelappforslag button:focus-visible { outline: 2px solid var(--blekk); outline-offset: 2px; }
 
 .bonde-sok { margin-bottom: 8px; }
 .bonde-treffnavn { flex: 1; min-width: 0; overflow-wrap: anywhere; }

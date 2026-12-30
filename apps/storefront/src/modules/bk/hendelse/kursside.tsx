@@ -107,17 +107,23 @@ export default async function Kursside({ bonde, kurs }: { bonde: BondesideOffent
 
           <div className="hknapper">
             {punkt?.pamelding && <MeldPaKnapp punkt={{ ...punkt, pamelding: punkt.pamelding }} klasse="knapp" />}
+            {/* Én fylt hovedhandling: med påmelding her er lenken til bondens egen påmelding det rolige alternativet. */}
             {punkt?.gjor && (
-              <a className="knapp" href={punkt.gjor.href} target="_blank" rel="noopener">
+              <a
+                className={punkt.pamelding ? "knapp sekundaer" : "knapp"}
+                href={punkt.gjor.href}
+                target="_blank"
+                rel="noopener"
+              >
                 {punkt.gjor.tekst}
               </a>
             )}
             <Folgknapp variant="kontur" info={{ mal: { type: "bonde", handle: bonde.handle }, navn: bonde.merke }} />
-            <Delknapp className="knapp kontur ikon">
+            <Delknapp className="knapp sekundaer ikon">
               <Del />
               {t("del")}
             </Delknapp>
-            <a className="knapp kontur ikon" href={kalenderfil(bonde.handle, kurs.handle)} download>
+            <a className="knapp sekundaer ikon" href={kalenderfil(bonde.handle, kurs.handle)} download>
               <Kalender />
               {t("leggIKalenderen")}
             </a>

@@ -1,10 +1,4 @@
 {
-  "kapitler": {
-    "planter": "Blomsterne",
-    "bonder": "Avlerne",
-    "dropp": "Drops",
-    "mer": "Mere end planter"
-  },
   "topp": {
     "over": "Fra norske blomsteravlere",
     "tittel": "Hvem dyrker <k>din favorit?</k>",
@@ -15,16 +9,8 @@
   },
   "planter": {
     "tittel": "Udforsk blomsterne",
-    "tekst": "Tryk på en blomst, du kan lide, så ser du, hvilken avler der dyrker den.",
     "tomt": "Plantebiblioteket bliver fyldt op nu. Når sorterne er på plads, ser du her, hvem der dyrker dem.",
-    "sokEtikett": "Søg efter en blomst",
-    "sokPlassholder": "For eksempel {farge} eller {slekt}",
-    "farge": "Farve",
-    "alle": "Alle",
     "antall": "{antall, plural, one {# sort} other {# sorter}}",
-    "ligner": "{antall, plural, one {# sort} other {# sorter}}, der ligner «{ord}»",
-    "ingenTreff": "Ingen resultater",
-    "ingenPasser": "<b>Ingen sorter passer til «{ord}».</b> Prøv en farve eller et navn.",
     "hvemDyrker": "Hvem dyrker blomsten",
     "dyrkesAv": "Dyrkes af",
     "iDroppet": "Bestil i droppet {navn}",
@@ -45,7 +31,6 @@
   },
   "bonder": {
     "tittel": "Mød avlerne",
-    "tekst": "Du handler direkte hos avleren, og avleren får pengene.",
     "ingen": "De første avlere er på vej. Her ser du dem, når de har lavet deres side.",
     "seAlle": "Se alle avlere",
     "seHva": "Se hvad {merke} tilbyder",

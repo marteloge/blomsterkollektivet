@@ -62,8 +62,8 @@
         "tekst": "Drops, courses, pick-your-own and weddings, not just a shopping cart."
       }
     },
-    "virker": "Your own page, followers, courses with sign-up, requests and reviews. Drops can be set up.",
-    "kommer": "Payment at checkout and for courses, the assistant, and sales to shops."
+    "virker": "Your own page, drops, followers, courses with sign-up, requests and reviews. The assistant with Premium.",
+    "kommer": "Live payment at checkout, payment for courses, and sales to shops."
   },
   "synlighet": {
     "idag": "You reach the people who already follow you on Instagram.",
@@ -107,8 +107,8 @@
         "tekst": "Customers order, and you see the numbers."
       }
     },
-    "status": "Drops work, payment is coming",
-    "betaling": "Payment at checkout is not connected yet, so nobody can pay for a drop today. The plan is for customers to pay with Vipps, straight to your own merchant account.",
+    "status": "Drops work, live payment is coming",
+    "betaling": "Customers pay by card, Apple Pay or Google Pay, and the money goes straight to your own Stripe account. Payment is built and tried in test mode, but live payment is not switched on yet.",
     "eksempel": {
       "dropp": "The spring drop",
       "tall": "214 plugs from 38 customers",
@@ -193,13 +193,13 @@
   "assistent": {
     "idag": "You have to get to a computer to see what has been ordered.",
     "tittel": "Ask from the field",
-    "tekst": "The system is made for the grower, not for the screen. The plan is that you connect your own AI, such as Claude or ChatGPT, to the shop, and write or talk to it from your phone. It is built but not opened yet, and is coming for Premium. Anything that goes out to customers waits for your approval.",
+    "tekst": "The system is made for the grower, not for the screen. With Premium you connect your own AI, such as Claude or ChatGPT, to the shop, and write or talk to it from your phone. Email to your followers does not go out until you say yes, and a drop is still an application to us.",
     "punkter": {
       "1": "Ask what has been ordered, and what needs packing.",
       "2": "Add a course or apply for a drop in plain words.",
       "3": "See the requests and reply to reviews."
     },
-    "status": "Built, not opened yet",
+    "status": "Works now, with Premium",
     "premium": "See what Premium costs",
     "topp": "Your assistant",
     "etikett": "Example of a conversation with the assistant",
@@ -209,7 +209,7 @@
       "1": "How much has been ordered in the spring drop?",
       "2": "214 plugs from 38 customers. Candy and Lavender sell best. The deadline is in 12 days.",
       "3": "Add a sowing course on Saturday 13 March, eight places.",
-      "4": "The course is added and waiting for you in admin.",
+      "4": "The course is on your page. Your followers get an email when you say yes.",
       "5": "What needs packing this week?",
       "6": "Nothing before April. The packing list is ready when the deadline has passed."
     },

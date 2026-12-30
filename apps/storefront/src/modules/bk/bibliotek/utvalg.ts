@@ -1,12 +1,20 @@
-import { Droppbonde, Oversiktssort } from "@lib/bk/typer"
+import { Droppbonde, Oversiktssort, SelgesI } from "@lib/bk/typer"
 import { FARGER, KULDE, LEVETIDER } from "./tekster"
 
 // UTVALGET på oversikten (/blomst) og slektssiden (/blomst/<slekt>): søket, filtrene, visningen og den valgte sorten.
 // Alt står i adressen, så et utvalg kan deles og virker uten JavaScript. Rene funksjoner, brukt både på tjeneren (første
 // visning) og i nettleseren (filtreringen etterpå), så de to alltid gir samme resultat.
 
-export type Visning = "foto" | "hoder"
-export const VISNINGER: Visning[] = ["foto", "hoder"]
+// SVEV (2026-12-29): begge de gamle visningene, «Foto» og «Hoder», viste frilagte bilder (ingen av stilkbildene er foto
+// med bakgrunn), så de ble én: blomsterhodet med navnet under. Valget er nå om navnene står der («navn») eller bare
+// hodene («hoder»). En gammel lenke med visning=hoder gir fortsatt bare hodene. visning=foto er ukjent og gir navnene.
+export type Visning = "navn" | "hoder"
+export const VISNINGER: Visning[] = ["navn", "hoder"]
+
+// En sort på oversikten slik tjeneren sender den til nettleseren: selges_i har bare ekte salg, og droppene til
+// prøvebøndene (lib/bk/prove.ts) står for seg i prove_i. Delingen gjøres på tjeneren (skillprove.ts), for listen over
+// prøvebønder leses bare der. Et prøvedropp gjør altså ikke sorten «Kan bestilles nå».
+export type Bibliotekssort = Oversiktssort & { prove_i: SelgesI[] }
 
 // Filtrene i den rekkefølgen de står i menyen. art er fanene på slektssiden og står ikke i menyen.
 export const GRUPPER = ["farge", "bestill", "levetid", "kulde", "blomst", "vaseliv", "bonde", "art"] as const
@@ -16,7 +24,7 @@ export type Valg = Partial<Record<Gruppe, string[]>>
 export type Utvalg = {
   q: string
   valg: Valg
-  // Visningen som står i adressen. Uten den gjelder den kunden valgte sist (informasjonskapselen), ellers Foto.
+  // Visningen som står i adressen. Uten den gjelder den kunden valgte sist (informasjonskapselen), ellers med navn.
   visning: Visning | null
   sort: string | null
 }
@@ -46,23 +54,23 @@ const VASELIV = ["7", "10"]
 // En adresse til en bonde eller art: små bokstaver, tall og bindestrek, som i Medusa.
 const ADRESSE = /^[a-z0-9-]{1,80}$/
 
-// Bøndene som har sorten: de som selger den i et dropp som kan bestilles nå, og de som dyrker den uten.
-export const bondeneTil = (sort: Oversiktssort): Droppbonde[] => {
-  const alle = [
-    ...sort.selges_i.flatMap((dropp) => (dropp.bonde ? [dropp.bonde, ...dropp.medbonder] : dropp.medbonder)),
-    ...sort.dyrkes_av,
-  ]
+const bondeneI = (dropp: SelgesI) => (dropp.bonde ? [dropp.bonde, ...dropp.medbonder] : dropp.medbonder)
+
+// Bøndene som har sorten: de som selger den i et dropp som kan bestilles nå, de som dyrker den uten, og til sist
+// prøvebøndene, så søket og filteret på bonde finner dem som før.
+export const bondeneTil = (sort: Bibliotekssort): Droppbonde[] => {
+  const alle = [...sort.selges_i.flatMap(bondeneI), ...sort.dyrkes_av, ...sort.prove_i.flatMap(bondeneI)]
   return alle.filter((bonde, i) => alle.findIndex((annen) => annen.handle === bonde.handle) === i)
 }
 
-const storsteBlomst = (sort: Oversiktssort) => sort.blomst_cm_max ?? sort.blomst_cm_min
+const storsteBlomst = (sort: Bibliotekssort) => sort.blomst_cm_max ?? sort.blomst_cm_min
 
 type Definisjon = {
   // Ett valg som slås av og på (Kan bestilles nå).
   bryter?: boolean
   // De faste verdiene i rekkefølge. Uten faste verdier (bønder, arter) kommer de fra sortene.
   verdier?: string[]
-  test: (sort: Oversiktssort, verdi: string) => boolean
+  test: (sort: Bibliotekssort, verdi: string) => boolean
 }
 
 export const DEFINISJONER: Record<Gruppe, Definisjon> = {
@@ -192,14 +200,14 @@ const SAMMENLIGN = new Intl.Collator("nb")
 export type Telling = { finnes: Partial<Record<Gruppe, string[]>>; antall: Partial<Record<Gruppe, Record<string, number>>> }
 
 export type Filtrering = {
-  treff: (utvalg: Utvalg, unntak?: Gruppe | null) => Oversiktssort[]
+  treff: (utvalg: Utvalg, unntak?: Gruppe | null) => Bibliotekssort[]
   telling: (utvalg: Utvalg) => Telling
   synligeGrupper: (utvalg: Utvalg, tall: Telling) => Gruppe[]
   navnPaBonde: (handle: string) => string
 }
 
 // Filtreringen for sortene på én side. Søkeordene for hver sort lages én gang.
-export const lagFiltrering = (alle: Oversiktssort[], ord: Ordbok): Filtrering => {
+export const lagFiltrering = (alle: Bibliotekssort[], ord: Ordbok): Filtrering => {
   const sokeord = new Map(
     alle.map((sort) => [
       sort.handle,
@@ -226,7 +234,7 @@ export const lagFiltrering = (alle: Oversiktssort[], ord: Ordbok): Filtrering =>
   )
 
   // Hvert ord i søket må være begynnelsen på et ord om sorten: «sco ros» finner rosa Scoop-sorter.
-  const sokPasser = (sort: Oversiktssort, q: string) => {
+  const sokPasser = (sort: Bibliotekssort, q: string) => {
     if (!q) {
       return true
     }
@@ -297,26 +305,29 @@ export const lagFiltrering = (alle: Oversiktssort[], ord: Ordbok): Filtrering =>
   return { treff, telling, synligeGrupper, navnPaBonde }
 }
 
-const fargeplass = (sort: Oversiktssort) => {
+const fargeplass = (sort: Bibliotekssort) => {
   const plass = FARGER.indexOf(sort.fargegrupper[0])
   return plass < 0 ? FARGER.length : plass
 }
 
-export const ordne = (liste: Oversiktssort[]) =>
+export const ordne = (liste: Bibliotekssort[]) =>
   [...liste].sort(
     (a, b) =>
       fargeplass(a) - fargeplass(b) ||
-      Number(!(a.stilker || a.portrett)) - Number(!(b.stilker || b.portrett)) ||
+      Number(!(a.portrett || a.stilker)) - Number(!(b.portrett || b.stilker)) ||
       Number(a.fargegrupper.length > 1) - Number(b.fargegrupper.length > 1) ||
       SAMMENLIGN.compare(a.fullt_navn, b.fullt_navn)
   )
 
 // Over så mange treff samles sortene etter hovedfargen, og bare de første i hver farge står fremme.
 export const SAMLES_OVER = 60
-export const FREMME = { foto: 10, hoder: 18 }
+export const FREMME: Record<Visning, number> = { navn: 12, hoder: 18 }
 
-// Hovedfargen til en sort, eller «uten» når den ikke har en kjent fargegruppe.
-export const hovedfarge = (sort: Oversiktssort) => (FARGER.includes(sort.fargegrupper[0]) ? sort.fargegrupper[0] : "uten")
+// TELLEREGLENE: listen samler hver sort én gang, under hovedfargen (den første fargegruppen). Fargefilteret treffer
+// alle sortene som har fargen i det hele tatt (DEFINISJONER.farge). En hvit og rosa sort står altså under «Hvit» i
+// listen, men teller både i filteret «Hvit» og i filteret «Rosa». Derfor sier overskriftene i listen «hovedfarge», og
+// fargegruppen i filtrene har en linje om at tallet teller alle med fargen.
+export const hovedfarge = (sort: Bibliotekssort) => (FARGER.includes(sort.fargegrupper[0]) ? sort.fargegrupper[0] : "uten")
 
 // Et stilkbilde er et foto med bakgrunn når det er merket slik. Er det ukjent, regnes PNG og WebP som frilagt
 // (de kan ha gjennomsiktig bakgrunn) og alt annet som foto.

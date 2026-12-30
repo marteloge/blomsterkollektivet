@@ -197,7 +197,7 @@ Ikke bygget: en ekte betaling. Brettet følger kunden når hun logger inn (se «
 
 | Kall | Svar |
 |---|---|
-| `GET /store/dropp` | Droppene som er annonsert eller åpne, med bonden, medbøndene (`medbonder`, bare godkjente bønder), blomsterhodene (`hoder`), toppbildet med kortfargen (`toppbilde.farge`), bøndene som har et punkt på bondekartet (`punkter`: bonde, merke, sted, lat, lon) og det filtrene i «Alle dropp» trenger, regnet ut fra sortene (`filter`: slekter, fargegrupper, levetid, bruk). Bondens side bruker den samme listen, avgrenset til hennes dropp |
+| `GET /store/dropp` | Droppene som er annonsert eller åpne, med bonden, medbøndene (`medbonder`, bare godkjente bønder), frakten (`frakt`, kroner per bestilling), blomsterhodene (`hoder`), toppbildet med kortfargen (`toppbilde.farge`), bøndene som har et punkt på bondekartet (`punkter`: bonde, merke, sted, lat, lon) og det filtrene i «Alle dropp» trenger, regnet ut fra sortene (`filter`: slekter, fargegrupper, levetid, bruk). Bondens side bruker den samme listen, avgrenset til hennes dropp |
 | `GET /store/dropp/:handle` | Droppet med bonden og medbøndene, toppbildet med kortfargen, sorter, pakker, priser, rabattrinn og hvor mye som er igjen |
 | `POST /store/dropp/:handle/brett` | Lager et tomt brett i droppet |
 | `GET /store/brett/:id` | Brettet med linjer, rabatt og sum |
@@ -369,7 +369,7 @@ Ikke bygget:
 
 | Kall | Svar |
 |---|---|
-| `GET /store/bonde/sortforslag` | Bondens forslag med status og beskjed, og artene hun kan velge (godkjente, og hennes egne forslag) |
+| `GET /store/bonde/sortforslag` | Bondens forslag med status og beskjed, og artene hun kan velge (godkjente, og hennes egne forslag), med `levetid` og `bruk` per art. Oppsettet bruker dem til å foreslå merkelapper |
 | `POST /store/bonde/sortforslag` | Nytt forslag: sorten, `art_handle` eller en ny `art`, og `bilder` med rettighet og kreditering |
 | `GET /admin/plantebibliotek/forslag` | Alle forslagene. De som venter på Marte, står først |
 | `POST /admin/plantebibliotek/forslag/:id` | `{ handling: "godkjenn", sort, art?, bilder, portrett? }`, `{ handling: "avvis", merknad }` eller `{ handling: "be_om_retting", merknad }` |

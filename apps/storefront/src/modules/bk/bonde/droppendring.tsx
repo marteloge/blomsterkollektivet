@@ -6,7 +6,7 @@ import { Droppendring, Droppendringsgrunnlag, Rabattkort, Sortforslag, Valgbarar
 import { useFormatter, useTranslations } from "next-intl"
 import { FormEvent, useState, useTransition } from "react"
 import Bekreft from "./bekreft"
-import { Kryss, Linje, Portrett, Sortnavn, Tall } from "./felter"
+import { Kryss, Linje, Merkelappforslag, Portrett, Sortnavn, Tall } from "./felter"
 import { Toppbilde } from "./oppsett"
 import Sluttsalgkort from "./sluttsalg"
 import Sortvelger, { Sortvalg } from "./sortvelger"
@@ -243,6 +243,12 @@ export default function Droppendringsskjema({ start, forslag, arter, rabattkort 
                 <Linje tittel={t("oppsett.merkelapper")} hjelp={t("oppsett.merkelapperHjelp")}>
                   <input value={skjema.tagger} onChange={(e) => endre("tagger", e.target.value)} />
                 </Linje>
+                <Merkelappforslag
+                  sorter={[...dropp.sorter, ...nye]}
+                  arter={arter}
+                  tagger={skjema.tagger}
+                  endre={(tagger) => endre("tagger", tagger)}
+                />
               </div>
             </section>
 

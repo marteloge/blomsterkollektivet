@@ -1,7 +1,7 @@
 {
   "meta": {
     "tittelMedBonde": "{navn} fra {bonde}",
-    "beskrivelse": "{tittel}. Sendes {sendes}."
+    "beskrivelse": "{tittel}. {sending}."
   },
   "liste": {
     "tittel": "Åpne dropp — pluggplanter på forhåndsbestilling",
@@ -10,14 +10,12 @@
       "tittel": "Alle dropp"
     },
     "del": {
-      "apne": "Åpne nå",
       "kommer": "Kommer"
     },
     "status": {
-      "apentIgjen": "Åpent nå · {dager, plural, =0 {siste dag} one {# dag igjen} other {# dager igjen}}",
       "bestillInnen": "Bestill innen {dato}",
       "sluttsalg": "Selges til {dato} · bindende bestilling",
-      "apner": "{dato} · Planlegg brettet før det åpner"
+      "apner": "Åpner {dato}"
     },
     "filter": {
       "omrade": "Filtre",
@@ -114,6 +112,11 @@
         "tittel": "Alt sendes samlet",
         "tekst": "Når det er tid for å plante. Pengene går til bonden."
       }
+    },
+    "prove": {
+      "merke": "Prøve",
+      "tittel": "Prøvedropp",
+      "tekst": "Disse droppene viser hvordan butikken virker. De er ikke ekte salg, og telles ikke med i droppene over."
     }
   },
   "forhandsvisning": {
@@ -136,23 +139,46 @@
     "apner": "Åpner {dato}",
     "ikkeApnet": "Ikke åpnet ennå",
     "sendes": "Sendes",
-    "sammeForsendelse": "Alt i droppet i samme forsendelse",
     "frakt": "Frakt",
     "perBestilling": "Per bestilling",
     "gratisAvbestilling": "Gratis avbestilling fram til fristen.",
     "omDroppet": "Om droppet",
-    "hentes": "Kan hentes hos {steder}.",
+    "hentes": "Hentes",
     "hentesSted": "{navn} i {poststed}",
     "betalerTittel": "Du betaler når du bestiller",
-    "betalerTekst": "Alt du bestiller i droppet, sendes i samme forsendelse.",
-    "sendesTittel": "Sendes {sendes}",
+    "betalerTekst": "Kortet trekkes når du bestiller.",
     "sendesTekst": "Pluggene kommer i posten, klare til å plantes ut når frosten er over.",
     "pluggTittel": "Hva er en plugg?",
     "pluggTekst": "En ung plante med egen rotklump, drevet frem i brett.",
     "lesMer": "Les mer",
     "fraBonde": "Fra {bonde}",
     "seAltFra": "Se alt fra {bonde}",
-    "feil": "Noe gikk galt. Prøv en gang til."
+    "feil": "Noe gikk galt. Prøv en gang til.",
+    "hentesMer": "Uten frakt. Du velger henting i kassen.",
+    "levering": "Levering",
+    "medPosten": "Med posten. Alt i droppet kommer i samme forsendelse.",
+    "pris": "Pris",
+    "fraPris": "Fra {pris} per plugg",
+    "mengderabatt": "Lavere pris jo flere plugger du tar.",
+    "merker": "Kjennetegn",
+    "betalerFrist": "Kortet trekkes når du bestiller. Du kan avbestille gratis fram til {dato}.",
+    "betalerSlutt": "Kortet trekkes når du bestiller. Bestillinger i sluttsalget er bindende.",
+    "ellerHent": "Du kan også hente dem selv, uten frakt.",
+    "prove": {
+      "merke": "Prøve.",
+      "tekst": "Dette droppet viser hvordan butikken virker. Det er ikke et ekte salg."
+    },
+    "over": {
+      "apent": "Fristen for å bestille er ute.",
+      "pakkes": "Droppet er stengt, og bonden pakker nå.",
+      "sendt": "Droppet er sendt.",
+      "tekst": "Det tar ikke imot flere bestillinger. Følg bonden, så får du e-post når neste dropp åpner."
+    },
+    "seAndre": "Se andre dropp",
+    "utenDato": {
+      "tittel": "Datoen er ikke satt ennå.",
+      "tekst": "Følg bonden, så får du e-post når droppet åpner."
+    }
   },
   "antall": {
     "plugger": "{antall, plural, one {# plugg} other {# plugger}}",
@@ -265,6 +291,19 @@
       "lukk": "Lukk"
     }
   },
+  "panel": {
+    "frist": "Bestill innen",
+    "selgesTil": "Selges til",
+    "apner": "Åpner",
+    "sendes": "Sendes",
+    "levering": "Levering",
+    "frakt": "Frakt",
+    "sorter": "Sorter",
+    "merkelapper": "Merkelapper",
+    "forrige": "Forrige sorter",
+    "neste": "Neste sorter",
+    "side": "Side {nr} av {antall}"
+  },
   "kort": {
     "igjen": "{dager, plural, =0 {Siste dag} one {# dag igjen} other {# dager igjen}}",
     "apentNa": "Åpent nå",
@@ -274,9 +313,10 @@
     "se": "Se hele droppet",
     "fortsett": "Fortsett på brettet ditt",
     "sorter": "{antall, plural, one {# sort} other {# sorter}}",
-    "sendesIPosten": "Sendes i posten",
     "seDroppet": "Se droppet",
-    "bindende": "Bindende bestilling"
+    "bindende": "Bindende bestilling",
+    "sendes": "Sendes {nar}",
+    "prove": "Prøve"
   },
   "plugg": {
     "omrade": "Hva er en plugg?",

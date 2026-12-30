@@ -8,13 +8,15 @@
 .bib-kreditt { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; color: var(--dus); }
 .bib-ki { display: inline-block; padding: 0 8px; border-radius: 999px; background: var(--flate); color: var(--blekk); font-weight: 600; white-space: nowrap; }
 
-/* Brødsmulene: plantebiblioteket › slekten › sorten. Det siste leddet er siden man står på. */
+/* Brødsmulene: plantebiblioteket › slekten › sorten. Leddene er lenker i kobolt med understrek (Svev: lenker til
+   navigasjon). Det siste leddet er siden man står på. */
 .bib-smuler { margin-bottom: 36px; }
-.bib-smuler ol { display: flex; flex-wrap: wrap; row-gap: 2px; font-size: 15px; }
+.bib-smuler ol { display: flex; flex-wrap: wrap; align-items: center; row-gap: 2px; font-size: 15px; }
 .bib-smuler li { min-width: 0; overflow-wrap: anywhere; }
 .bib-smuler li + li::before { content: "›" / ""; margin: 0 10px; color: var(--dus); }
-.bib-smuler a { font-weight: 700; }
-.bib-smuler a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+/* Polstringen gir lenken 44 piksler å treffe, og den negative margen holder linjen like lav. */
+.bib-smuler a { display: inline-block; margin: -12px 0; padding: 12px 0; color: var(--kobolt); font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; }
+.bib-smuler a:hover { color: var(--blekk); }
 .bib-smuler [aria-current] { color: var(--dus); }
 
 /* Seksjonene under hovedinnholdet på slektssiden og sortssiden. */

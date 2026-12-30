@@ -10,6 +10,9 @@ import "styles/blaatrykk.css"
 
 // Blomsterkollektivets egne sider: forsiden, droppene og plantebiblioteket. De har sitt eget stilark (Blåtrykk)
 // og sin egen rot, atskilt fra sidene som fulgte med Medusas startmal (stengt, i _startmal).
+//
+// SKRIFTENE: Gloock i overskriftene og Manrope i resten. Svev (2026-12-29) hadde Newsreader i overskriftene. Marte
+// tok Gloock tilbake 2026-12-30 («Liker Gloock mye bedre»). Gloock er også skriften «klassisk» på bondens egen side.
 const gloock = Gloock({ weight: "400", subsets: ["latin"], variable: "--font-gloock", display: "swap" })
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" })
 
@@ -55,7 +58,15 @@ const FORSTE_TEGNING = `(function(r,p){r.classList.add("js");if(/^\\/bonde\\/[^/
 export default async function Butikklayout(props: { children: React.ReactNode }) {
   const sprak = await getLocale()
   return (
-    <html lang={sprak} className={`${gloock.variable} ${manrope.variable}`} suppressHydrationWarning>
+    // data-scroll-behavior: siden ruller mykt (blaatrykk.css). Next slår det av mens man bytter side bare når dette
+    // står her. Uten det rullet «Dropp» i menyen til bunnen av /dropp på stor skjerm (Marte 2026-12-30): Next ruller
+    // hver del av siden inn etter tur, og den myke rullingen til bunnen ble aldri avbrutt.
+    <html
+      lang={sprak}
+      className={`${gloock.variable} ${manrope.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: FORSTE_TEGNING }} />
       </head>

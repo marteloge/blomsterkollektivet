@@ -1,6 +1,6 @@
 "use client"
 
-import { Oversiktssort, Visningsnavn } from "@lib/bk/typer"
+import { Visningsnavn } from "@lib/bk/typer"
 import { Folgeinfo, Folgknapp } from "@modules/bk/folg/folgknapp"
 import { useTranslations } from "next-intl"
 import {
@@ -24,6 +24,7 @@ import { FARGER, KULDE, LEVETIDER } from "./tekster"
 import {
   adresse,
   antallValgt,
+  Bibliotekssort,
   GRUPPER,
   harValg,
   Husket,
@@ -37,13 +38,12 @@ import {
   utenGruppe,
   Utvalg,
   Visning,
-  VISNINGER,
 } from "./utvalg"
 
-// UTFORSKEREN: oversikten over sortene på /blomst og på slektssiden. Toppen med visningen, søket og knappen for
-// filtrene, menyen til venstre (stor skjerm), blomstene, panelet for den valgte sorten til høyre, og på mobil linjen
-// nederst som trekkes opp til arket med filtrene. Tjeneren tegner første visning ut fra adressen. Etterpå filtreres det
-// her, adressen følger med (history), og blomstene glir til sin nye plass (flyt.ts).
+// UTFORSKEREN: oversikten over sortene på /blomst og på slektssiden. Toppen med overskriften, søket, knappen for
+// filtrene, antallet og «Skjul navn», menyen til venstre (stor skjerm), blomstene, panelet for den valgte sorten til
+// høyre, og på mobil linjen nederst som trekkes opp til arket med filtrene. Tjeneren tegner første visning ut fra
+// adressen. Etterpå filtreres det her, adressen følger med (history), og blomstene glir til sin nye plass (flyt.ts).
 
 export type Fane = { handle: string; navn: string; latinsk: boolean; under: string; latinsk_navn: string; antall: number }
 
@@ -59,7 +59,7 @@ export type Slekthode = {
 }
 
 type Props = {
-  sorter: Oversiktssort[]
+  sorter: Bibliotekssort[]
   start: Utvalg
   husket: Husket
   sti: string
@@ -143,7 +143,7 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
   const filtrering = useMemo(() => lagFiltrering(sorter, ordbok), [sorter, ordbok])
   const liste = useMemo(() => ordne(filtrering.treff(utvalg)), [filtrering, utvalg])
   const tall = useMemo(() => filtrering.telling(utvalg), [filtrering, utvalg])
-  const visning: Visning = utvalg.visning ?? husketVisning ?? "foto"
+  const visning: Visning = utvalg.visning ?? husketVisning ?? "navn"
   const valgt = visSort ? sorter.find((sort) => sort.handle === visSort) ?? null : null
   const harvalg = Boolean(utvalg.sort && valgt && utvalg.sort === valgt.handle)
   const antallTekst =
@@ -539,10 +539,11 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
   }, [menyApen])
 
   const n = antallValgt(utvalg)
+  // «Filtre» er ikke sidens hovedhandling, så den er en kontur (.knapp.sekundaer). Åpen meny: konturen får flaten.
   const menyknapp = (nokkel: string) => (
     <button
       type="button"
-      className="valg menyknapp"
+      className="knapp sekundaer menyknapp"
       aria-expanded={menyApen}
       aria-controls="bib-meny"
       data-menyknapp
@@ -567,21 +568,23 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
     </button>
   )
 
+  // «Skjul navn» og «Vis navn», som i designmalen: begge de gamle visningene viste frilagte blomster (utvalg.ts).
+  // En lenke, så valget står i adressen og virker uten JavaScript.
   const visbryter = (
-    <div className="visbryter" role="group" aria-label={t("utvalg.visning")}>
-      {VISNINGER.slice()
-        .reverse()
-        .map((v) => (
-          <Utvalgslenke
-            key={v}
-            til={{ ...utvalg, visning: v, sort: null }}
-            nokkel={`vis:${v}`}
-            aria-current={visning === v ? "true" : undefined}
-          >
-            <i className={`vis-${v}`} aria-hidden="true" />
-            {t(`utvalg.${v}`)}
-          </Utvalgslenke>
-        ))}
+    <Utvalgslenke
+      className="lenke visbryter"
+      til={{ ...utvalg, visning: visning === "hoder" ? "navn" : "hoder", sort: null }}
+      nokkel="visning"
+    >
+      {visning === "hoder" ? t("utvalg.visNavn") : t("utvalg.skjulNavn")}
+    </Utvalgslenke>
+  )
+  const visrad = (
+    <div className="visrad">
+      <p className="antall" role="status">
+        {antallTekst}
+      </p>
+      {visbryter}
     </div>
   )
 
@@ -611,52 +614,50 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
                 </p>
               )}
             </div>
-            <ul className="merker">
-              {slekt.merker.map((merke) => (
-                <li key={merke}>{merke}</li>
-              ))}
-            </ul>
-            <span className="slfolg">
-              <Folgknapp variant="liten" info={slekt.folg} />
-            </span>
-            {menyknapp("menyknapp-topp")}
-            {visbryter}
+            <p className="slmerker">{slekt.merker.join(" · ")}</p>
+            <div className="sokerad">
+              <span className="slfolg">
+                <Folgknapp variant="liten" info={slekt.folg} />
+              </span>
+              {menyknapp("menyknapp-topp")}
+            </div>
+            {visrad}
           </header>
         ) : (
           <div className="bredde topp1">
-            <h1>{t("tittel")}</h1>
-            <p className="antall" role="status">
-              {antallTekst}
-            </p>
-            {visbryter}
-            {menyknapp("menyknapp-topp")}
-            <form className="sok" role="search" method="get" action={sti} onSubmit={sendSok}>
-              <label className="skjult" htmlFor="bib-q">
-                {t("sok.etikett")}
-              </label>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-                <path d="m15.5 15.5 5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-              <input
-                id="bib-q"
-                name="q"
-                type="search"
-                value={sok}
-                onChange={(e) => settSok(e.target.value)}
-                placeholder={t("sok.plassholder")}
-                autoComplete="off"
-                spellCheck={false}
-                enterKeyHint="search"
-              />
-              {GRUPPER.filter((gruppe) => utvalg.valg[gruppe]?.length).map((gruppe) => (
-                <input key={gruppe} type="hidden" name={gruppe} value={utvalg.valg[gruppe]?.join(",")} />
-              ))}
-              {utvalg.visning && <input type="hidden" name="visning" value={utvalg.visning} />}
-              <button type="submit" className="skjult">
-                {t("sok.knapp")}
-              </button>
-            </form>
+            {/* Sidenavnet står ikke på siden (Marte 2026-12-30): menyen sier hvor man er. Skjermlesere og søk får det. */}
+            <h1 className="skjult">{t("tittel")}</h1>
+            <div className="sokerad">
+              <form className="sok" role="search" method="get" action={sti} onSubmit={sendSok}>
+                <label className="skjult" htmlFor="bib-q">
+                  {t("sok.etikett")}
+                </label>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                  <path d="m15.5 15.5 5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                </svg>
+                <input
+                  id="bib-q"
+                  name="q"
+                  type="search"
+                  value={sok}
+                  onChange={(e) => settSok(e.target.value)}
+                  placeholder={t("sok.plassholder")}
+                  autoComplete="off"
+                  spellCheck={false}
+                  enterKeyHint="search"
+                />
+                {GRUPPER.filter((gruppe) => utvalg.valg[gruppe]?.length).map((gruppe) => (
+                  <input key={gruppe} type="hidden" name={gruppe} value={utvalg.valg[gruppe]?.join(",")} />
+                ))}
+                {utvalg.visning && <input type="hidden" name="visning" value={utvalg.visning} />}
+                <button type="submit" className="skjult">
+                  {t("sok.knapp")}
+                </button>
+              </form>
+              {menyknapp("menyknapp-topp")}
+            </div>
+            {visrad}
           </div>
         )}
 
@@ -688,27 +689,31 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
               <div className="fanerad">
                 <nav className="faner artfaner" aria-label={t("slekt.artene")}>
                   <Utvalgslenke
-                    className="fane"
+                    className="valgknapp fane"
                     til={utenGruppe(utvalg, "art")}
                     nokkel="fane:alle"
                     aria-current={!fane ? "true" : undefined}
                   >
-                    <span>
-                      {t("utvalg.alle")} <small>{sorter.length}</small>
+                    <span className="fanetekst">
+                      <span>
+                        {t("utvalg.alle")} <small>{sorter.length}</small>
+                      </span>
                     </span>
                   </Utvalgslenke>
                   {slekt.faner.map((del) => (
                     <Utvalgslenke
                       key={del.handle}
-                      className="fane"
+                      className="valgknapp fane"
                       til={{ ...utvalg, valg: { ...utvalg.valg, art: [del.handle] }, sort: null }}
                       nokkel={`fane:${del.handle}`}
                       aria-current={fane?.handle === del.handle ? "true" : undefined}
                     >
-                      <span>
-                        {del.latinsk ? <i lang="la">{del.navn}</i> : del.navn} <small>{del.antall}</small>
+                      <span className="fanetekst">
+                        <span>
+                          {del.latinsk ? <i lang="la">{del.navn}</i> : del.navn} <small>{del.antall}</small>
+                        </span>
+                        <small className="fliv">{del.under}</small>
                       </span>
-                      <small className="fliv">{del.under}</small>
                     </Utvalgslenke>
                   ))}
                 </nav>

@@ -67,10 +67,16 @@
       "navn": "Map of the growers",
       "liste": "The growers",
       "ingenPasser": "No growers match. Change the filter.",
-      "lasterIkke": "The map couldn’t load. The list shows the same growers.",
+      "lasterIkke": "The map didn’t load. The growers are in the list.",
+      "provIgjen": "Try again",
       "kreditt": "Postcodes",
       "kart": "Map",
       "tilListen": "List"
+    },
+    "prove": {
+      "tittel": "Test growers",
+      "tekst": "They are only here to test the shop. They don’t sell.",
+      "merke": "Test"
     },
     "besok": {
       "tittel": "Your pin on the map of the growers",
@@ -107,7 +113,7 @@
     "seApentDropp": "See the open drop",
     "seDroppene": "See the drops",
     "taKontakt": "Get in touch",
-    "neste": "Next: {tittel}, {dato}"
+    "seSkjer": "See what’s on"
   },
   "deler": {
     "tilbud": "Offers",

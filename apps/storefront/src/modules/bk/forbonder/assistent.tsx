@@ -3,8 +3,8 @@ import Link from "next/link"
 import { Blomsterhode, Idag, Status } from "./deler"
 
 // 05 ASSISTENTEN: teksten til venstre, en telefon med en samtale til høyre. Boblene kommer én og én første gang
-// telefonen er i bildet (pitchskript.tsx). «Koble til KI» (/admin/ki, MCP) er bygget for Premium, men tjenesten er
-// ikke lagt ut ennå. Derfor halv prikk, og teksten lover ikke at det kan brukes i dag. Samtalen er et eksempel.
+// telefonen er i bildet (pitchskript.tsx). «Koble til KI» (/admin/ki, MCP) er bygget og lagt ut for Premium
+// (docs/api-og-mcp.md), så prikken er fylt. Samtalen er et eksempel.
 
 const PUNKTER = ["1", "2", "3"] as const
 const SAMTALE: ["jeg" | "den", string][] = [
@@ -31,7 +31,7 @@ export default function Assistent() {
             ))}
           </ul>
           <p className="pitchvalg">
-            <Status type="forst">{t("assistent.status")}</Status>
+            <Status type="na">{t("assistent.status")}</Status>
             <Link className="pil" href="/priser">
               {t("assistent.premium")}
             </Link>

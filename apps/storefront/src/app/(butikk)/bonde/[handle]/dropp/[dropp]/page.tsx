@@ -3,15 +3,17 @@ import { hentBrett } from "@lib/bk/brett"
 import { hentApenBestilling } from "@lib/bk/kasse"
 import { absolutt, bondeadresse, droppadresse, NETTSTED, sidedata } from "@lib/bk/nettsted"
 import { hentPlanlagtBrett } from "@lib/bk/planlagt-brett"
+import { erProvedropp } from "@lib/bk/prove"
 import { Dropp } from "@lib/bk/typer"
 import StrukturertData from "@modules/bk/bibliotek/strukturert-data"
+import { sendesetning } from "@modules/bk/dropp/levering"
 import Droppside from "@modules/bk/dropp/droppside"
 import { bondeneI } from "@modules/bk/felles/bondemerke"
 import Bunn from "@modules/bk/felles/bunn"
 import { dagerTil } from "@modules/bk/felles/format"
 import Hode from "@modules/bk/felles/hode"
 import { Metadata } from "next"
-import { getFormatter, getTranslations } from "next-intl/server"
+import { getFormatter, getLocale, getTranslations } from "next-intl/server"
 import { notFound, permanentRedirect } from "next/navigation"
 
 type Props = {
@@ -36,15 +38,20 @@ async function finnDroppet({ params }: Pick<Props, "params">, kode?: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const dropp = await finnDroppet({ params })
-  const [t, format] = await Promise.all([getTranslations("dropp.meta"), getFormatter()])
+  const [t, tk, format, sprak] = await Promise.all([
+    getTranslations("dropp.meta"),
+    getTranslations("dropp.kort"),
+    getFormatter(),
+    getLocale(),
+  ])
   // «Scoop fra Blom i vase og Blomster i Byen» når droppet har medbønder.
   const bonder = format.list(bondeneI(dropp).map((bonde) => bonde.merke), { type: "conjunction" })
   const tittel = t("tittelMedBonde", { navn: dropp.navn, bonde: bonder })
+  // «Sendes april 2027», eller bondens egen setning (modules/bk/dropp/levering.ts).
+  const sending = sendesetning(dropp.sendes, sprak, (nar) => tk("sendes", { nar }))
   return sidedata({
     tittel,
-    beskrivelse:
-      dropp.ingress ||
-      t("beskrivelse", { tittel, sendes: `${dropp.sendes.charAt(0).toLowerCase()}${dropp.sendes.slice(1)}` }),
+    beskrivelse: dropp.ingress || t("beskrivelse", { tittel, sending }),
     sti: droppadresse(dropp.bonde.handle, dropp.handle),
     // Delingsbildet lages av opengraph-image.tsx ved siden av denne filen.
     bilde: null,
@@ -118,6 +125,8 @@ export default async function Side({ params, searchParams }: Props) {
         plan={plan}
         fraEpost={!!nokkel && !!plan}
         innlogget={!!kunde}
+        // Prøvebønder (lib/bk/prove.ts) leses bare på serveren. Siden får svaret og sier øverst at det er en prøve.
+        prove={erProvedropp(dropp)}
         // Regnes ut her, så serveren og nettleseren viser samme tall. I sluttsalget er det dagene til droppet lukker.
         dagerIgjen={
           dropp.fase === "sluttsalg" && dropp.stenger_at

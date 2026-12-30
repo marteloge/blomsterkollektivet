@@ -7,16 +7,16 @@
     "navn": "Trinn i forespørselen",
     "1": "Hva ønsker du",
     "2": "Velg bønder",
-    "3": "Send"
+    "3": "Send",
+    "steg": "Steg {nr} av 3"
   },
   "t1": {
     "tittel": "Hva ønsker du deg?",
-    "ingress": "Fortell hva du ser for deg. Så viser vi bøndene som kan lage det, og du velger hvem som får spørsmålet. Bare anledning og sted må fylles ut.",
+    "ingress": "Velg anledning og sted. I neste steg velger du hvem du vil spørre.",
     "anledning": "Hva er anledningen?",
     "nar": "Når?",
     "dato": "Dato",
     "fleksibel": "Fleksibel",
-    "hvor": "Hvor?",
     "sted": "Postnummer eller sted",
     "stedPlassholder": "For eksempel 4010 eller Stavanger",
     "levering": "Hvordan får du blomstene?",
@@ -26,10 +26,11 @@
     "budsjett": "Omtrent hvor mye vil du bruke?",
     "mer": "Fortell litt mer",
     "merPlassholder": "Hva ser du for deg? Stil, hvor mange, hvor blomstene skal stå.",
-    "neste": "Neste: Velg bønder",
+    "neste": "Velg bønder",
     "feilAnledning": "Velg en anledning.",
     "feilSted": "Skriv postnummer eller sted.",
-    "feilSamlet": "Fyll ut anledning og sted for å gå videre."
+    "feilSamlet": "Fyll ut anledning og sted for å gå videre.",
+    "flere": "Flere ønsker (valgfritt)"
   },
   "t2": {
     "tittel": "Velg hvem som får forespørselen",

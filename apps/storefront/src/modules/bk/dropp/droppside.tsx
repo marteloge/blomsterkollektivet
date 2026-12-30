@@ -3,6 +3,8 @@
 import { bondeadresse } from "@lib/bk/nettsted"
 import { Brett, Dropp, Planlagtbrett } from "@lib/bk/typer"
 import Bondemerke, { bondeneI, utsnitt } from "@modules/bk/felles/bondemerke"
+import { stor } from "@modules/bk/felles/format"
+import { Folgknapp } from "@modules/bk/folg/folgknapp"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { CSSProperties, ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
@@ -11,10 +13,12 @@ import "styles/sluttsalg.css"
 import Brettskuff, { Nivaa, Plass } from "./brettskuff"
 import { useBrett } from "./bruk-brett"
 import Hyller from "./hyller"
+import { sendetid } from "./levering"
 import Merboks from "./merboks"
 import Planflate from "./planflate"
 import Planklart from "./planklart"
 import { usePlanlagtBrett } from "./planlegg"
+import { useLocale } from "next-intl"
 import { useDroppTekst } from "./vare"
 
 // banner står over hele siden, for eksempel stripen i bondens forhåndsvisning. Hode og bunn er serverkomponenter,
@@ -24,6 +28,8 @@ import { useDroppTekst } from "./vare"
 // forhandsvisning: bondens utkast (/forhandsvis/<id>). Det står som «kommer», men bonden skal se hyllene med priser
 // og pakker, ikke planflaten.
 // bestilling er bestillingen kunden alt har i droppet, når nettleseren husker den og den fortsatt kan legges til på.
+// prove: droppet er fra en prøvebonde (lib/bk/prove.ts, regnet ut på serveren). En linje øverst sier at det er en
+// prøve av butikken, og frakten og hentingen står ikke som fakta.
 type Props = {
   dropp: Dropp
   startbrett: Brett | null
@@ -36,6 +42,7 @@ type Props = {
   fraEpost?: boolean
   innlogget?: boolean
   forhandsvisning?: boolean
+  prove?: boolean
 }
 
 // PLASSEN. Skuffen står i høyre kant eller langs bunnen. Kunden bytter med knappen i skuffen, og valget huskes i nettleseren.
@@ -66,9 +73,19 @@ const folgSmal = (meld: () => void) => {
 // Stilarket styrer skuffen med data-brett og data-plass på <html>.
 export default function Droppside(props: Props) {
   const { dropp, startbrett, bestilling, dagerIgjen, banner, hode, bunn, plan = null } = props
-  const { fraEpost = false, innlogget = false, forhandsvisning = false } = props
+  const { fraEpost = false, innlogget = false, forhandsvisning = false, prove = false } = props
   const { t, format, kr } = useDroppTekst()
+  const sprak = useLocale()
   const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long", timeZone: "Europe/Oslo" })
+  // Før åpning står både dagen og klokkeslettet: «9. januar kl. 12:00».
+  const klokka = (tid: string) =>
+    format.dateTime(new Date(tid), {
+      day: "numeric",
+      month: "long",
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Europe/Oslo",
+    })
   const dag = (tid: string) =>
     format.dateTime(new Date(tid), { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Oslo" })
   const aapent = dropp.kan_bestilles
@@ -76,6 +93,9 @@ export default function Droppside(props: Props) {
   const slutt = aapent && dropp.fase === "sluttsalg"
   // Før droppet åpner, planlegges brettet på planflaten (planflate.tsx) og lagres med «Lagre brettet» (planlegg.tsx).
   const planlegges = !aapent && !forhandsvisning && (dropp.status === "planlagt" || dropp.status === "kommer")
+  // Salget er over: fristen er ute uten sluttsalg (apent, men kan ikke bestilles), bonden pakker, eller alt er sendt.
+  // Da står det hva som skjedde i stedet for kjøpet, med «Følg bonden» og «Se andre dropp». Ingen nedtelling.
+  const over = !aapent && (dropp.status === "apent" || dropp.status === "pakkes" || dropp.status === "sendt")
   const ekte = useBrett(dropp, startbrett)
   const planlagt = usePlanlagtBrett(planlegges ? plan : null)
   const { brett, antall, venter, endre, nytt } = ekte
@@ -244,17 +264,12 @@ export default function Droppside(props: Props) {
     }
   }, [helIngress])
 
-  // FAKTA: fristen, sendingen og frakten. På stor skjerm står forklaringene (mer) under verdien. På mobil står bare
-  // verdiene på én rad, og forklaringene står i «Om droppet» lenger ned (stilarket velger).
-  const hentes =
-    dropp.hentesteder.length > 0
-      ? t("side.hentes", {
-          steder: format.list(
-            dropp.hentesteder.map((h) => t("side.hentesSted", { navn: h.navn, poststed: h.poststed })),
-            { type: "disjunction" }
-          ),
-        })
-      : null
+  // FAKTA: fristen, sendingen, frakten og hentingen, som par i <dl>. På stor skjerm står forklaringene (mer) under
+  // verdien. På mobil står bare verdiene, to i bredden, og forklaringene står i «Om droppet» lenger ned.
+  // Hver leveringsform har sitt eget par og sine egne setninger: sendingen («Sendes» april 2027, med posten), frakten
+  // og hentingen, som bare står når droppet har hentesteder. Har bonden skrevet hele setningen selv («Sendes ikke,
+  // dette er en prøve»), står den under «Levering» i stedet for etter «Sendes» (levering.ts).
+  const tid = sendetid(dropp.sendes, sprak)
   const fakta: { noekkel: string; klasse?: string; dt: ReactNode; dd: string; mer: string[] }[] = []
   // Den fristen som gjelder nå: bestillingsfristen, eller i sluttsalget dagen droppet lukker for pakking.
   if (slutt && dropp.stenger_at && dagerIgjen !== null) {
@@ -274,38 +289,70 @@ export default function Droppside(props: Props) {
     })
   }
   if (!aapent) {
-    const stengt = dropp.status === "apent" || dropp.status === "pakkes" || dropp.status === "sendt"
     fakta.push({
       noekkel: "bestilling",
       dt: t("side.bestilling"),
-      dd: stengt ? t("side.stengt") : dropp.apner_at ? t("side.apner", { dato: dato(dropp.apner_at) }) : t("side.ikkeApnet"),
+      dd: over
+        ? t("side.stengt")
+        : dropp.apner_at
+          ? t("side.apner", { dato: klokka(dropp.apner_at) })
+          : t("side.ikkeApnet"),
       mer: [],
     })
   }
-  fakta.push({ noekkel: "sendes", dt: t("side.sendes"), dd: dropp.sendes, mer: [t("side.sammeForsendelse")] })
-  fakta.push({
-    noekkel: "frakt",
-    dt: t("side.frakt"),
-    dd: kr(tillegg ? 0 : dropp.frakt),
-    // Hent selv: kunden velger i kassen, og henter uten frakt.
-    mer: [tillegg ? t("tillegg.ingenNyFrakt") : t("side.perBestilling"), ...(hentes ? [hentes] : [])],
-  })
-  const tagger = (
-    <>
-      {dropp.tagger.map((tagg) => (
-        <li key={tagg}>{tagg}</li>
-      ))}
-      {dropp.levering.map((tagg) => (
-        <li key={tagg} className="levering">
-          {tagg}
-        </li>
-      ))}
-    </>
+  // Prisen: den laveste per plugg blant sortene. Pakkene har fast pris og står med prisen på kortet.
+  if (dropp.sorter.length > 0) {
+    fakta.push({
+      noekkel: "pris",
+      dt: t("side.pris"),
+      dd: t("side.fraPris", { pris: kr(Math.min(...dropp.sorter.map((sort) => sort.pris))) }),
+      mer: dropp.rabattrinn.length ? [t("side.mengderabatt")] : [],
+    })
+  }
+  fakta.push(
+    "egen" in tid
+      ? { noekkel: "sendes", dt: t("side.levering"), dd: tid.egen, mer: [] }
+      : { noekkel: "sendes", dt: t("side.sendes"), dd: stor(tid.nar), mer: [t("side.medPosten")] }
   )
+  if (!prove) {
+    fakta.push({
+      noekkel: "frakt",
+      dt: t("side.frakt"),
+      dd: kr(tillegg ? 0 : dropp.frakt),
+      mer: [tillegg ? t("tillegg.ingenNyFrakt") : t("side.perBestilling")],
+    })
+  }
+  // Hent selv: kunden velger det i kassen, og henter uten frakt.
+  if (!prove && dropp.hentesteder.length > 0) {
+    fakta.push({
+      noekkel: "hentes",
+      dt: t("side.hentes"),
+      dd: format.list(
+        dropp.hentesteder.map((h) => t("side.hentesSted", { navn: h.navn, poststed: h.poststed })),
+        { type: "disjunction" }
+      ),
+      mer: [t("side.hentesMer")],
+    })
+  }
+  // Taggene kan ikke trykkes. De står som en liten overlinje over navnet, skilt med prikker, ikke som piller.
+  const merker = [...dropp.tagger, ...dropp.levering]
+  const sending = "egen" in tid ? tid.egen : t("kort.sendes", { nar: tid.nar })
+  // Betalingen: kortet trekkes når kunden bestiller. Før fristen kan hun avbestille gratis, i sluttsalget er det bindende.
+  const betaling = slutt
+    ? t("side.betalerSlutt")
+    : dropp.frist_at
+      ? t("side.betalerFrist", { dato: dato(dropp.frist_at) })
+      : t("side.betalerTekst")
+  const hovedbonde = dropp.bonde
 
   return (
     <div className="droppside">
       {banner}
+      {prove && (
+        <p className="provestripe" role="note">
+          <b>{t("side.prove.merke")}</b> {t("side.prove.tekst")}
+        </p>
+      )}
       <div inert={dekker}>
         {hode}
       </div>
@@ -336,6 +383,13 @@ export default function Droppside(props: Props) {
                 <Bondemerke bonde={b} key={b.handle} />
               ))}
             </div>
+            {merker.length > 0 && (
+              <ul className="overlinje droppmerker" aria-label={t("side.merker")}>
+                {merker.map((merke) => (
+                  <li key={merke}>{merke}</li>
+                ))}
+              </ul>
+            )}
             <h1>{dropp.navn}</h1>
             <p className="ingress" ref={ingressRef} data-hel={helIngress || undefined} tabIndex={-1}>
               {dropp.ingress}
@@ -345,7 +399,6 @@ export default function Droppside(props: Props) {
                 <span className="lenke">{t("side.lesMer")}</span>
               </button>
             )}
-            <ul className="tagger">{tagger}</ul>
           </div>
           {topp?.ki_generert && <p className="bildemerke paa-topp">{t("side.kiTopp")}</p>}
         </section>
@@ -363,11 +416,37 @@ export default function Droppside(props: Props) {
               </div>
             ))}
           </dl>
-          {/* Bare på mobil: én linje under raden, og hentestedene, som ikke får plass i raden. */}
+          {/* Bare på mobil: én linje under parene om avbestillingen, som ellers står under fristen. */}
           <div className="faktaunder">
             {aapent && !slutt && dropp.frist_at && <p>{t("side.gratisAvbestilling")}</p>}
-            {hentes && <p>{hentes}</p>}
           </div>
+          {/* SALGET ER OVER: hva som skjedde, og i stedet for kjøpet «Følg bonden» (fylt) og «Se andre dropp». */}
+          {over && !forhandsvisning && (
+            <div className="droppslutt" role="note">
+              <p>
+                <b>{t(`side.over.${dropp.status as "apent" | "pakkes" | "sendt"}`)}</b> {t("side.over.tekst")}
+              </p>
+              <div className="droppvalg">
+                {hovedbonde && (
+                  <Folgknapp variant="stor" info={{ mal: { type: "bonde", handle: hovedbonde.handle }, navn: hovedbonde.merke }} />
+                )}
+                <Link className="knapp sekundaer" href="/dropp">
+                  {t("side.seAndre")}
+                </Link>
+              </div>
+            </div>
+          )}
+          {/* FØR ÅPNING UTEN DATO: bonden har ikke satt dagen. Følg bonden, så kommer e-posten når droppet åpner. */}
+          {planlegges && !dropp.apner_at && hovedbonde && (
+            <div className="droppslutt" role="note">
+              <p>
+                <b>{t("side.utenDato.tittel")}</b> {t("side.utenDato.tekst")}
+              </p>
+              <div className="droppvalg">
+                <Folgknapp variant="kontur" info={{ mal: { type: "bonde", handle: hovedbonde.handle }, navn: hovedbonde.merke }} />
+              </div>
+            </div>
+          )}
           {/* SLUTTSALGET: det som er igjen selges, og bestillingen er bindende. Med koden fra lenken står det om den er
               lagt på brettet, eller blir det når hun legger noe på. */}
           {slutt && dropp.frist_at && dropp.stenger_at && (
@@ -443,18 +522,16 @@ export default function Droppside(props: Props) {
           <Hyller dropp={dropp} antall={antall} aapent={aapent} slutt={slutt} endre={endreOgVis} apne={setApen} />
         )}
 
-        {/* Bare på mobil: taggene og forklaringene til faktaraden, som er tatt ut av toppen der. */}
+        {/* Bare på mobil: forklaringene til parene øverst, som står uten dem der. */}
         <section className="bredde omdroppet">
           <h2>{t("side.omDroppet")}</h2>
-          {dropp.tagger.length + dropp.levering.length > 0 && <ul className="tagger">{tagger}</ul>}
           <dl>
             {fakta
               .filter((f) => f.mer.length)
               .map((f) => (
                 <div key={f.noekkel}>
-                  <dt>
-                    {f.dt} {f.dd}
-                  </dt>
+                  <dt>{f.dt}</dt>
+                  <dd className="verdi">{f.dd}</dd>
                   {f.mer.map((m) => (
                     <dd key={m}>{m}</dd>
                   ))}
@@ -464,13 +541,22 @@ export default function Droppside(props: Props) {
         </section>
 
         <section className="bredde praktisk">
+          {/* Betalingen gjelder bare så lenge droppet kan bestilles eller kommer. */}
+          {!over && (
+            <div>
+              <h3>{t("side.betalerTittel")}</h3>
+              <p>{betaling}</p>
+            </div>
+          )}
           <div>
-            <h3>{t("side.betalerTittel")}</h3>
-            <p>{t("side.betalerTekst")}</p>
-          </div>
-          <div>
-            <h3>{t("side.sendesTittel", { sendes: dropp.sendes.toLowerCase() })}</h3>
-            <p>{t("side.sendesTekst")}</p>
+            <h3>{sending}</h3>
+            {/* Bondens egen setning sier selv hvordan det blir. Ellers: med posten, og henting når det finnes. */}
+            {!("egen" in tid) && (
+              <p>
+                {t("side.sendesTekst")}
+                {!prove && dropp.hentesteder.length > 0 && ` ${t("side.ellerHent")}`}
+              </p>
+            )}
           </div>
           <div>
             <h3>{t("side.pluggTittel")}</h3>

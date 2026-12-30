@@ -1,7 +1,8 @@
 import type { Dropp } from "@lib/bk/typer"
+import { sendesetning } from "@modules/bk/dropp/levering"
 import { utsnitt } from "@modules/bk/felles/bondemerke"
 import { kr } from "@modules/bk/felles/format"
-import { useFormatter, useTranslations } from "next-intl"
+import { useFormatter, useLocale, useTranslations } from "next-intl"
 import Link from "next/link"
 import type { ReactNode } from "react"
 
@@ -97,6 +98,8 @@ export function Vilkar(props: {
 }) {
   const t = useTranslations("kasse.vilkar")
   const tt = useTranslations("kasse.tillegg")
+  const tk = useTranslations("dropp.kort")
+  const sprak = useLocale()
   const format = useFormatter()
   const avbestilling = props.avbestilling
   return (
@@ -111,7 +114,8 @@ export function Vilkar(props: {
             <li>{t("hentingRisiko")}</li>
           </>
         ) : (
-          <li>{t("sendes", { sendes: props.sendes })}</li>
+          // «Sendes april 2027», eller bondens egen setning (modules/bk/dropp/levering.ts).
+          <li>{t("sendes", { sending: sendesetning(props.sendes, sprak, (nar) => tk("sendes", { nar })) })}</li>
         )}
         {props.tillegg ? (
           <li>

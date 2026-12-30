@@ -101,7 +101,8 @@ export async function Nestedropp() {
       <p>
         <b>{t("tittel")}</b> {t("tekst")}
       </p>
-      <Link className="knapp" href="/#nyhetsbrev">
+      {/* Kontur: droppet over har sidens ene fylte knapp. */}
+      <Link className="knapp sekundaer" href="/#nyhetsbrev">
         {t("knapp")}
       </Link>
     </div>

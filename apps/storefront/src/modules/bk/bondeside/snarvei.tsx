@@ -71,7 +71,7 @@ export default function Snarvei(props: {
               </li>
             ))}
           </ul>
-          <Delknapp className="knapp kontur">{t("del")}</Delknapp>
+          <Delknapp className="knapp sekundaer">{t("del")}</Delknapp>
         </div>
       </nav>
       {stripe && (

@@ -1,10 +1,4 @@
 {
-  "kapitler": {
-    "planter": "Blomstene",
-    "bonder": "Bøndene",
-    "dropp": "Dropp",
-    "mer": "Mer enn planter"
-  },
   "topp": {
     "over": "Fra norske blomsterbønder",
     "tittel": "Hvem dyrker <k>favoritten din?</k>",
@@ -15,16 +9,8 @@
   },
   "planter": {
     "tittel": "Utforsk blomstene",
-    "tekst": "Trykk på en blomst du liker, så ser du hvilken bonde som dyrker den.",
     "tomt": "Plantebiblioteket fylles opp nå. Når sortene er på plass, ser du her hvem som dyrker dem.",
-    "sokEtikett": "Søk etter en blomst",
-    "sokPlassholder": "For eksempel {farge} eller {slekt}",
-    "farge": "Farge",
-    "alle": "Alle",
     "antall": "{antall, plural, one {# sort} other {# sorter}}",
-    "ligner": "{antall, plural, one {# sort} other {# sorter}} som ligner på «{ord}»",
-    "ingenTreff": "Ingen treff",
-    "ingenPasser": "<b>Ingen sorter passer til «{ord}».</b> Prøv en farge eller et navn.",
     "hvemDyrker": "Hvem dyrker blomsten",
     "dyrkesAv": "Dyrkes av",
     "iDroppet": "Bestill i droppet {navn}",
@@ -45,7 +31,6 @@
   },
   "bonder": {
     "tittel": "Møt bøndene",
-    "tekst": "Du handler rett av bonden, og bonden får pengene.",
     "ingen": "De første bøndene er på vei. Her ser du dem når de har laget siden sin.",
     "seAlle": "Se alle bøndene",
     "seHva": "Se hva {merke} tilbyr",

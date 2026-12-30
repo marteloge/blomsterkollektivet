@@ -87,16 +87,17 @@ function Valgknapp({
       </small>
     </>
   )
-  // Et valg som gir null treff, kan ikke trykkes. Et valg som står på, kan alltid tas bort.
+  // Et valg som gir null treff, kan ikke trykkes og er grått. Et valg som står på, står alltid og kan tas bort, også når
+  // kombinasjonen gir null treff. Valgt vises med hake og kontur (.valgknapp i blaatrykk.css).
   if (!pa && antall === 0) {
     return (
-      <span className="valg av" aria-disabled="true" data-nokkel={nokkel}>
+      <span className="valgknapp av" aria-disabled="true" data-nokkel={nokkel}>
         {innhold}
       </span>
     )
   }
   return (
-    <Utvalgslenke className="valg" til={medVerdi(utvalg, gruppe, verdi)} nokkel={nokkel} aria-current={pa ? "true" : undefined}>
+    <Utvalgslenke className="valgknapp" til={medVerdi(utvalg, gruppe, verdi)} nokkel={nokkel} aria-current={pa ? "true" : undefined}>
       {innhold}
     </Utvalgslenke>
   )
@@ -122,6 +123,8 @@ export function Grupper({
           <p className="gtittel" id={`${pre}-${gruppe}`}>
             {t(`utvalg.gruppe.${gruppe as Exclude<Gruppe, "art">}`)}
           </p>
+          {/* Fargefilteret teller annerledes enn overskriftene i listen (TELLEREGLENE i utvalg.ts). Det står her. */}
+          {gruppe === "farge" && <p className="gforklaring">{t("utvalg.fargetelling")}</p>}
           <div className="gvalg">
             {(tall.finnes[gruppe] ?? []).map((verdi) => (
               <Valgknapp
@@ -141,7 +144,7 @@ export function Grupper({
   )
 }
 
-// Det som er valgt, som hvite piller med kryss, og «Fjern alle».
+// Det som er valgt, som piller med kontur og kryss, og «Fjern alle».
 export function Valgte({ utvalg, filtrering }: { utvalg: Utvalg; filtrering: Filtrering }) {
   const t = useTranslations("bibliotek")
   if (!harValg(utvalg)) {
@@ -185,7 +188,8 @@ export function Valgte({ utvalg, filtrering }: { utvalg: Utvalg; filtrering: Fil
   )
 }
 
-// Ingen treff: midt i området der blomstene ellers står, med forslag om hva som kan tas bort. Ingen tegning.
+// Ingen treff: midt i området der blomstene ellers står, med forslag om hva som kan tas bort, og én knapp som viser
+// alle sortene igjen. Ingen tegning.
 export function Tomt({ utvalg, filtrering }: { utvalg: Utvalg; filtrering: Filtrering }) {
   const t = useTranslations("bibliotek")
   const forslag: { navn: string; til: Utvalg }[] = []
@@ -206,16 +210,20 @@ export function Tomt({ utvalg, filtrering }: { utvalg: Utvalg; filtrering: Filtr
   const med = forslag
     .map((del) => ({ ...del, antall: filtrering.treff(del.til).length }))
     .filter((del) => del.antall > 0)
+  // Setningen om søket står bare når søket alene ikke finner noe. Finner det noe, er det valgene som tar alt bort.
+  const sokFinnerIngen = Boolean(utvalg.q) && filtrering.treff({ ...nullstilt(utvalg), q: utvalg.q }).length === 0
   return (
     <div className="tomt">
-      <p className="tomttittel">{t("utvalg.ingenPasser")}</p>
-      {med.length > 0 && (
+      <h2 className="tomttittel">{t("utvalg.ingenPasser")}</h2>
+      <p>{sokFinnerIngen ? t("utvalg.ingenPasserSok", { q: utvalg.q }) : t("utvalg.ingenPasserValg")}</p>
+      {/* Med bare ett valg er «uten det» det samme som «Vis alle» under, så forslagene står bare ved to eller flere. */}
+      {med.length > 0 && forslag.length > 1 && (
         <>
           <p>{t("utvalg.taBort")}</p>
           <ul>
             {med.map((del) => (
               <li key={del.navn}>
-                <Utvalgslenke className="valg" til={del.til}>
+                <Utvalgslenke className="valgknapp" til={del.til}>
                   {del.navn}
                   <small>{del.antall}</small>
                 </Utvalgslenke>
@@ -225,17 +233,16 @@ export function Tomt({ utvalg, filtrering }: { utvalg: Utvalg; filtrering: Filtr
         </>
       )}
       {harValg(utvalg) && (
-        <p>
-          <Utvalgslenke className="lenke" til={nullstilt(utvalg)}>
-            {t("utvalg.fjernAlleValg")}
-          </Utvalgslenke>
-        </p>
+        <Utvalgslenke className="knapp" til={nullstilt(utvalg)} nokkel="tomt-alle">
+          {t("utvalg.visAlle", { antall: filtrering.treff(nullstilt(utvalg)).length })}
+        </Utvalgslenke>
       )}
     </div>
   )
 }
 
-// Fargene som en rad med store prikker over blomstene på mobil.
+// Fargene som en rad med valg over blomstene på mobil, i samme form som filtrene: prikken, navnet, og hake og kontur
+// når fargen er valgt.
 export function Fargerad({ utvalg, tall }: { utvalg: Utvalg; tall: Telling }) {
   const t = useTranslations("bibliotek")
   const farger = tall.finnes.farge ?? []
@@ -258,13 +265,13 @@ export function Fargerad({ utvalg, tall }: { utvalg: Utvalg; tall: Telling }) {
           </>
         )
         return !pa && antall === 0 ? (
-          <span key={verdi} className="fargevalg av" aria-disabled="true">
+          <span key={verdi} className="valgknapp fargevalg av" aria-disabled="true">
             {innhold}
           </span>
         ) : (
           <Utvalgslenke
             key={verdi}
-            className="fargevalg"
+            className="valgknapp fargevalg"
             til={medVerdi(utvalg, "farge", verdi)}
             nokkel={`rad-farge:${verdi}`}
             aria-current={pa ? "true" : undefined}

@@ -32,29 +32,11 @@
 .forside .ansikt.tegnet { display: flex; align-items: flex-end; justify-content: center; background: var(--bunn); }
 .forside .ansikt.tegnet i { height: 86%; }
 
-/* 1. BLOMSTENE. På bred skjerm står søkefeltet til høyre for overskriften, så klyngen kommer opp i samme skjermbilde. */
-.forside .bibliotek { margin-top: 36px; }
-@media (min-width: 901px) {
-  .forside .k-planter .bredde { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; align-items: end; }
-  .forside .k-planter .bibliotek { display: contents; }
-  .forside .k-planter .sokefelt { padding-bottom: 4px; }
-  .forside .k-planter :is(.bibliotekinn, .tilbiblioteket, .tomlenke) { grid-column: 1 / -1; }
-}
-.forside .sokefelt { display: grid; gap: 14px; }
-.forside .sokefelt > label { font-size: 15px; font-weight: 700; }
-.forside .sokrad { position: relative; max-width: 660px; }
-.forside .sokrad svg { position: absolute; left: 20px; top: 50%; width: 22px; height: 22px; translate: 0 -50%; color: var(--dus); pointer-events: none; }
-.forside .sokrad input { width: 100%; padding: 17px 24px 17px 54px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font: inherit; font-size: 18px; color: inherit; box-shadow: 0 18px 36px -26px color-mix(in srgb, var(--skygge) 50%, transparent); }
-.forside .sokrad input::placeholder { color: var(--dus); }
-.forside :is(.farger, .forslag) { display: flex; flex-wrap: wrap; gap: 8px; }
-.forside :is(.farger, .forslag) button { padding: 8px 15px 9px; border: 1px solid var(--linje); border-radius: 999px; background: none; color: var(--blekk); font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; }
-.forside :is(.farger, .forslag) button:hover { border-color: var(--blekk); }
-.forside .farger button[aria-pressed="true"] { border-color: var(--blekk); background: var(--kort); box-shadow: inset 0 0 0 .5px var(--blekk); }
+/* 1. BLOMSTENE. Overskriften med lenken til plantebiblioteket til høyre (.kapitteltopp), og klyngen under. */
 .forside .treffdel { min-width: 0; }
-/* Plassen under søket: klyngen, og panelet for sorten som er valgt (sortpanel.tsx). Panelet ligger oppå, så plassen er
+/* Plassen under overskriften: klyngen, og panelet for sorten som er valgt (sortpanel.tsx). Panelet ligger oppå, så plassen er
    like høy med og uten panel, og ingenting under kapitlet flytter seg når det kommer, bytter eller går. */
 .forside .bibliotekinn { position: relative; margin-top: 30px; }
-.forside .antall { font-size: 14.5px; font-weight: 700; color: var(--dus); }
 /* Sortene står som en klynge blomsterhoder som overlapper litt og er vridd hver sin vei, som en bukett sett ovenfra.
    Navnet kommer fram når man holder over eller velger. */
 .forside .treffliste { --per: 7; position: relative; display: flex; flex-wrap: wrap; justify-content: center; margin-top: 4px; padding: 2% 2% 6%; }
@@ -82,8 +64,6 @@
 .forside .treff span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* Mens en kopi av hodet flyr inn i panelet, er hodet borte fra klyngen. */
 .forside .treff.flyr-ut img, .forside .treff.flyr-ut::before { opacity: 0; }
-.forside .ingentreff { margin-top: 14px; font-size: 16px; }
-.forside .ingentreff .forslag { margin-top: 12px; }
 
 /* BUKETTEN ÅPNER SEG (bukett.ts). De tre i midten ([data-midt], MIDTHODER i hvem-dyrker.tsx) står samlet midt i
    klyngen og nikker (nikk er fra landing.css). Så springer alle hodene ut til plassen sin. --fx og --fy er avstanden
@@ -140,7 +120,6 @@
 .forside .panelhandling { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linje); }
 .forside .panelhandling .knapp { padding: 12px 22px; font-size: 15.5px; white-space: normal; text-align: center; }
 .forside .panelhandling .pil { font-size: 15px; }
-.forside :is(.tilbiblioteket, .tomlenke) { margin-top: 18px; }
 
 /* STOR SKJERM: KLYNGEN GIR PLASS. Uten valg står klyngen i full bredde (høyst 1000 px). Velger man en blomst, krymper den
    mot venstre, hode for hode i en bølge, mens panelet glir inn fra høyre. Hvert hode får en transform ut fra plassen sin
@@ -178,16 +157,17 @@
    utenpå det. Skyggen ligger på flisen som filter, siden en maske ville klippet bort en vanlig skygge. */
 .forside .finn { margin-top: 30px; }
 .forside .bondeliste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.forside .bkort { --topp: 40px; position: relative; container-type: inline-size; display: flex; flex-direction: column; padding: var(--topp) 38px 44px; filter: drop-shadow(0 16px 18px color-mix(in srgb, var(--skygge) 20%, transparent)); transition: translate .35s cubic-bezier(.2, .8, .2, 1), filter .35s; }
+.forside .bkort { --topp: 40px; position: relative; container-type: inline-size; display: flex; flex-direction: column; padding: var(--topp) 38px 44px; transition: translate .35s cubic-bezier(.2, .8, .2, 1); }
 .forside .bkort::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--kort); -webkit-mask: url("/landing/bolge-hoy.svg") center / 100% 100% no-repeat; mask: url("/landing/bolge-hoy.svg") center / 100% 100% no-repeat; }
 /* Hele flisen er lenken til bondens side: knappens ::after dekker flisen. Holder man over, løfter flisen seg, bildet kommer
-   nærmere, stempelet vipper, og et slør legger seg over bildet med «Se hva … tilbyr» og en pil. Knappen beholder fargen. */
+   nærmere, stempelet vipper, og et slør legger seg over bildet med «Se hva … tilbyr» og en pil. Knappen er en kontur
+   og fylles. Flisene står i flyten på siden og har ingen skygge (Svev). */
 .forside .kortlenke { white-space: normal; }
-.forside .kortlenke:hover { background: var(--knapp); color: var(--bunn); }
 .forside .kortlenke::after { content: ""; position: absolute; inset: 0; border-radius: 28px; }
 .forside .kortlenke:focus-visible { outline: none; }
-.forside .kortlenke:focus-visible::after { outline: 2px solid var(--blekk); outline-offset: 3px; }
-.forside .bkort:has(.kortlenke):hover { translate: 0 -6px; filter: drop-shadow(0 28px 26px color-mix(in srgb, var(--skygge) 34%, transparent)); }
+.forside .kortlenke:focus-visible::after { outline: 3px solid var(--kobolt); outline-offset: 3px; }
+.forside .bkort:has(.kortlenke):hover { translate: 0 -6px; }
+.forside .bkort:has(.kortlenke):hover .kortlenke { background: var(--knapp); color: var(--knapptekst, #fff); }
 .forside .se-mer { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, var(--knapp) 62%, transparent); color: var(--bunn); text-align: center; opacity: 0; transition: opacity .3s; }
 .forside .se-mer b { display: inline-flex; align-items: center; gap: 12px; font: 400 clamp(22px, 2vw, 28px)/1.1 var(--serif); translate: 0 10px; transition: translate .4s cubic-bezier(.2, .8, .2, 1); }
 .forside .se-mer b::after { content: ""; flex: none; width: 30px; height: 14px; background: currentColor; -webkit-mask: var(--pilmaske) no-repeat center / contain; mask: var(--pilmaske) no-repeat center / contain; }
@@ -201,37 +181,33 @@
 .forside .kortbilde { position: relative; display: block; margin: 0; overflow: hidden; aspect-ratio: 3 / 2; border-radius: 12px; }
 .forside .kortbilde img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 30%); transition: scale .7s cubic-bezier(.2, .8, .2, 1); }
 .forside .bkort:hover .kortbilde img { scale: 1.06; }
-/* Uten bilde, og på plassen til neste bonde: en tegnet blomst der bildet skulle stått. */
+/* Uten bilde: en tegnet blomst der bildet skulle stått. */
 .forside .kortbilde.tegnet { display: flex; align-items: flex-end; justify-content: center; background: var(--bunn); }
 .forside .kortbilde.tegnet i { height: 90%; --tid: 6s; --vai: 2deg; }
 .forside .kortkropp { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 18px 2px 0; }
-.forside .bkort h3 { margin: 0; font: 400 clamp(26px, 2.2vw, 32px)/1.05 var(--serif); color: var(--blekk); }
+.forside .bkort h3 { margin: 0; font: var(--tittelvekt) clamp(24px, 2.1vw, 28px)/1.08 var(--serif); color: var(--blekk); }
 .forside .bkort .sted { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14.5px; font-weight: 600; color: var(--dus); }
 .forside .bkort .sted svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; }
 .forside .omhenne { display: -webkit-box; margin-top: 8px; overflow: hidden; font-size: 15.5px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
-.forside .harliste { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.forside .harliste li { padding: 4px 11px 5px; border-radius: 999px; background: var(--bunn); font-size: 13.5px; font-weight: 600; }
+/* Tilbudene er fakta, ikke valg, så de står som tekst med prikk mellom, ikke som piller. */
+.forside .harliste { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 12px; font-size: 14px; font-weight: 650; color: var(--dus); }
+.forside .harliste li + li::before { content: "·"; margin-right: 8px; }
 .forside .kortfot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; margin-top: auto; padding-top: 18px; }
-.forside .kortfot .knapp { padding: 11px 22px 12px; font-size: 15.5px; }
+.forside .kortfot .knapp { white-space: normal; }
 /* Plassen til neste bonde («Er det deg?»): ingen flis, bare teksten og en lenke med pil, som en rolig avslutning på
-   raden. Marte valgte dette av tre skisser (design/runde14/er-det-deg-1-linje.png).
-   Ved siden av bøndene står den som en flis uten ramme: tegningen er like høy som bildet i flisene, så streken får
-   samme tyngde som hos bøndene uten bilde, og overskriften står på linje med navnene deres. (Som liten vignett ble
-   tegningen spinkel og malplassert, Marte 2026-12-28.) Flisenes bilde er to tredeler av innerbredden, og plassen har
-   30 px mindre luft på sidene enn en flis: derav 66.667cqw - 20px.
-   Alene på en rad ligger plassen på tvers under en strek, uten tegning. */
-.forside .bkort-neste { justify-content: flex-start; align-items: flex-start; padding: var(--topp) 12px 0 34px; filter: none; }
+   raden. Marte valgte dette av tre skisser (design/runde14/er-det-deg-1-linje.png), og tok bort tegningen av
+   blomsten 2026-12-30.
+   Ved siden av bøndene står teksten midt i høyden på raden, uten ramme.
+   Alene på en rad ligger plassen på tvers under en strek. */
+.forside .bkort-neste { justify-content: center; align-items: flex-start; padding: 0 12px 0 34px; filter: none; }
 .forside .bkort-neste::before { content: none; }
-.forside .bkort-neste .kortbilde { flex: none; width: auto; height: calc(66.667cqw - 20px); aspect-ratio: 543 / 892; overflow: visible; border-radius: 0; background: none; }
-.forside .bkort-neste .kortbilde i { height: 100%; }
-.forside .bkort-neste .kortkropp { flex: none; padding: 18px 0 0; }
+.forside .bkort-neste .kortkropp { flex: none; padding: 0; }
 .forside .bkort-neste h3 { font-size: clamp(30px, 2.6vw, 40px); }
 .forside .bkort-neste .omhenne { color: var(--dus); }
 .forside .bkort-neste .kortfot { margin-top: 0; padding-top: 18px; }
 .forside .bkort-neste .pil { font-size: 17px; }
 /* Alene på en rad (ingen bønder, eller en full rad over): på tvers under en strek. */
 .forside .bondeliste:is([data-antall="0"], [data-antall="3"]) .bkort-neste { grid-column: 1 / -1; display: block; margin-top: 26px; padding: 30px 6px 0; border-top: 1px solid var(--linje); }
-.forside .bondeliste:is([data-antall="0"], [data-antall="3"]) .bkort-neste .kortbilde { display: none; }
 /* På tvers er plassen bred, og da står lenken til høyre for teksten. Plassen spør om sin egen bredde, så det samme
    gjelder uansett hvilken regel som la den på tvers. */
 @media (min-width: 901px) {
@@ -242,11 +218,11 @@
   }
 }
 
-/* 3. DROPP. Kortene er de samme som på «Alle dropp» (modules/bk/alledropp/droppflis.tsx) med sin egen stil
-   (droppflis.css): de åpne som kort, og de som kommer som rader under. Her står bare plassen rundt listene, og den
-   tomme tilstanden: en knopp som vaier, og veien til nyhetsbrevet. */
-.forside .k-dropp .flisliste { margin-top: 34px; }
-.forside .k-dropp .flisliste + .flisliste { margin-top: 20px; }
+/* 3. DROPP. De åpne er paneler som på «Alle dropp» (modules/bk/alledropp/dropppanel.tsx, dropppanel.css), og de som
+   kommer er rader under (droppflis.css). Her står bare plassen rundt listene, og den tomme tilstanden: en knopp
+   som vaier, og veien til nyhetsbrevet. */
+.forside .k-dropp :is(.panelliste, .flisliste) { margin-top: 34px; }
+.forside .k-dropp .panelliste + .flisliste { margin-top: 20px; }
 .forside .droppetom { display: flex; align-items: flex-end; gap: 28px; max-width: 760px; margin-top: 34px; padding: 26px 32px 28px; border: 1.5px dashed color-mix(in srgb, var(--trykk) 55%, transparent); border-radius: 28px; }
 .forside .droppetom i { width: 92px; --tid: 6s; --vai: 2deg; }
 .forside .droppetom h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.1; text-wrap: balance; }
@@ -300,19 +276,13 @@
 @media (max-width: 1100px) {
   .forside .bondeliste { grid-template-columns: 1fr 1fr; }
   /* To kolonner: med tre bønder står plassen ved siden av den tredje, og med to ligger den på tvers under dem. */
-  .forside .bondeliste[data-antall="3"] .bkort-neste { grid-column: auto; display: flex; margin-top: 0; padding: var(--topp) 12px 0 34px; border-top: 0; }
-  .forside .bondeliste[data-antall="3"] .bkort-neste .kortbilde { display: flex; }
+  .forside .bondeliste[data-antall="3"] .bkort-neste { grid-column: auto; display: flex; margin-top: 0; padding: 0 12px 0 34px; border-top: 0; }
   .forside .bondeliste[data-antall="2"] .bkort-neste { grid-column: 1 / -1; display: block; margin-top: 26px; padding: 30px 6px 0; border-top: 1px solid var(--linje); }
-  .forside .bondeliste[data-antall="2"] .bkort-neste .kortbilde { display: none; }
 }
 
 /* MOBIL */
 @media (max-width: 900px) {
   .forside .pynt { display: none; }
-  .forside .sokrad input { padding: 15px 20px 15px 50px; font-size: 17px; }
-  .forside .farger { flex-wrap: nowrap; margin: 0 -20px; padding: 0 20px 4px; overflow-x: auto; scrollbar-width: none; }
-  .forside .farger::-webkit-scrollbar { display: none; }
-  .forside .farger button { flex: none; }
   .forside .bibliotekinn { margin-top: 20px; }
   /* Klyngen har fem hoder i bredden. Navnelappene står ikke: de ble klippet i kanten, og navnet står i arket. */
   .forside .treffliste { --per: 5; padding: 3% 0 9%; }
@@ -362,12 +332,11 @@
   .forside .bkort .kortkropp > .kortfot { grid-column: 1 / -1; }
   .forside .omhenne { margin-top: 12px; font-size: 15px; }
   .forside .kortfot { padding-top: 14px; }
-  /* Plassen til neste bonde på mobil: under en strek, uten tegning. */
+  /* Plassen til neste bonde på mobil: under en strek. */
   .forside .bondeliste[data-antall] .bkort-neste { display: block; margin-top: 14px; padding: 24px 6px 0; border-top: 1px solid var(--linje); }
-  .forside .bondeliste[data-antall] .bkort-neste .kortbilde { display: none; }
 
-  .forside .k-dropp .flisliste { margin-top: 24px; }
-  .forside .k-dropp .flisliste + .flisliste { margin-top: 10px; }
+  .forside .k-dropp :is(.panelliste, .flisliste) { margin-top: 24px; }
+  .forside .k-dropp .panelliste + .flisliste { margin-top: 10px; }
   .forside .droppetom { gap: 18px; padding: 22px 20px 24px; }
   .forside .droppetom i { width: 64px; }
 

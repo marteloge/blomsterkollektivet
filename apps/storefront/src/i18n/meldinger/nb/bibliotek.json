@@ -18,13 +18,9 @@
     "antallValgt": "{antall} valgt",
     "ingentingValgt": "Ingenting valgt",
     "fjernAlle": "Fjern alle",
-    "fjernAlleValg": "Fjern alle valg",
     "valgtNa": "Valgt:",
     "fjern": "Fjern {navn}",
     "fjernSok": "Fjern søket {q}",
-    "visning": "Visning",
-    "foto": "Foto",
-    "hoder": "Hoder",
     "alle": "Alle",
     "vis": "Vis {antall, plural, one {# sort} other {# sorter}}",
     "ingenPasser": "Ingen sorter passer",
@@ -56,13 +52,18 @@
     "vaseliv": {
       "7": "Minst en uke",
       "10": "Minst ti dager"
-    }
+    },
+    "fargetelling": "Tallet teller alle sorter med litt av fargen. Listen samler hver sort under hovedfargen.",
+    "ingenPasserSok": "Ingen sort, art eller bonde begynner med «{q}». Prøv et annet ord, eller se alle sortene.",
+    "ingenPasserValg": "Ingen sorter har alt du har valgt.",
+    "visAlle": "Vis alle {antall} sortene",
+    "iHovedfarge": "{antall, plural, one {# sort} other {# sorter}} med {farge} som hovedfarge",
+    "visNavn": "Vis navn",
+    "skjulNavn": "Skjul navn"
   },
   "flis": {
     "bildeKommer": "Bilde kommer",
-    "utenBilde": ", uten bilde",
-    "dyrkesAv": "Dyrkes av {bonder}",
-    "ingenBonde": "Ingen bonde ennå"
+    "utenBilde": ", uten bilde"
   },
   "panel": {
     "teller": "{nr} av {antall}",
@@ -70,15 +71,11 @@
     "neste": "Neste sort",
     "lukk": "Lukk",
     "serien": "{serie}-serien",
-    "blomst": "{cm} blomst",
-    "vaseliv": "{dager} dager i vase",
-    "hoyde": "{cm} høy",
     "kanBestillesAv": "Kan bestilles av",
     "dyrkesAv": "Dyrkes av",
     "dyrkesOgsaAv": "Dyrkes også av",
     "bestillInnen": "Bestill innen {dato}.",
     "sluttsalg": "Det som er igjen, selges til og med {dato}.",
-    "sendes": "Sendes {nar}.",
     "harIkkeApnet": "Dyrker den, men har ikke åpnet et dropp.",
     "ingenBonde": "Ingen bonde dyrker den ennå.",
     "ingenBondeFolg": "Følg sorten, så får du e-post når den kan bestilles.",
@@ -196,31 +193,27 @@
     "omSlekten": "Om slekten {slekt}",
     "serie": "{serie}-serien",
     "latinsk": "Latinsk",
-    "merke": {
-      "blomst": "{blomst} blomst",
-      "liv": "{kulde} {levetid}",
-      "vaseliv": "{antall, plural, one {# dag} other {# dager}} i vase",
-      "vaselivSpenn": "{min}–{max} dager i vase",
-      "hoyde": "{hoyde} høy",
-      "blomstrer": "Blomstrer {nar}"
-    },
-    "kulde": {
-      "hardfor": "Hardfør",
-      "halvhardfor": "Halvhardfør",
-      "varmekjaer": "Varmekjær"
-    },
     "kanBestillesAv": "Kan bestilles av",
     "dyrkesAv": "Dyrkes av",
     "dyrkesOgsaAv": "Dyrkes også av",
     "bestillInnen": "Bestill innen {dato}.",
     "sluttsalg": "Det som er igjen, selges til og med {dato}.",
     "stengt": "Droppet tar ikke imot bestillinger nå.",
-    "sendes": "Sendes {nar}.",
     "apner": "Dropp åpner {dato}.",
     "kommer": "Et dropp kommer snart.",
     "harIkkeApnet": "Dyrker den, men har ikke åpnet et dropp.",
     "ingenBonde": "Ingen bonde dyrker den ennå.",
-    "ingenBondeFolg": "Følg sorten, så får du e-post når den kan bestilles."
+    "ingenBondeFolg": "Følg sorten, så får du e-post når den kan bestilles.",
+    "salg": {
+      "tittel": "Salg",
+      "apent": "Kan bestilles nå fra {antall, plural, one {# bonde} other {# bønder}}.",
+      "planlagtDato": "Et dropp med sorten åpner {dato}.",
+      "planlagt": "Et dropp med sorten kommer snart.",
+      "stengt": "Droppet er utsolgt eller stengt for bestillinger.",
+      "avsluttet": "Siste dropp med sorten er avsluttet.",
+      "ingen": "Ingen dropp selger sorten nå.",
+      "seDroppet": "Se i droppet"
+    }
   },
   "galleri": {
     "navn": "Bilder av {navn}",
@@ -252,7 +245,6 @@
     "bestillInnen": "Bestill innen {dato}",
     "apner": "Åpner {dato}",
     "kommer": "Kommer",
-    "sendes": "Sendes {nar}",
     "ingen": "Ingen dropp selger {navn} akkurat nå."
   },
   "faq": {
@@ -326,5 +318,13 @@
       "sporsmal": "Hvor stor er blomsten på {navn}?",
       "svar": "Blomsten på {navn} er {blomst}."
     }
+  },
+  "prove": {
+    "tittel": "Prøvedropp",
+    "merke": "Prøve",
+    "tekst": "Viser hvordan butikken virker. Ikke et ekte salg."
+  },
+  "levering": {
+    "sendes": "Sendes {nar}."
   }
 }

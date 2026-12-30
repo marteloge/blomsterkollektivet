@@ -1,7 +1,8 @@
 import { Droppkort } from "@lib/bk/typer"
 import { bondeneI, merkene, utsnitt } from "@modules/bk/felles/bondemerke"
+import { sendesetning } from "@modules/bk/dropp/levering"
 import { dagerTil } from "@modules/bk/felles/format"
-import { getFormatter, getTranslations } from "next-intl/server"
+import { getFormatter, getLocale, getTranslations } from "next-intl/server"
 import { CSSProperties } from "react"
 
 // DELENE kortene, radene og toppen i «Alle dropp» har felles (design/runde17/dropp-ny-mal.js): ordene, leveringen,
@@ -9,13 +10,15 @@ import { CSSProperties } from "react"
 
 // Ordene og datoene alle delene trenger, hentet én gang for siden.
 export async function droppord() {
-  const [t, tk, ts, tside, tb, format] = await Promise.all([
+  const [t, tk, tp, ts, tside, tb, format, sprak] = await Promise.all([
     getTranslations("dropp.liste"),
     getTranslations("dropp.kort"),
+    getTranslations("dropp.panel"),
     getTranslations("dropp.sluttsalg"),
     getTranslations("dropp.side"),
     getTranslations("bonde.dropp"),
     getFormatter(),
+    getLocale(),
   ])
   // Datoene står i norsk tid, uansett hvor serveren står: «31. januar».
   const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long", timeZone: "Europe/Oslo" })
@@ -31,13 +34,13 @@ export async function droppord() {
     return d.apner_at ? tk("apnerOm", { dager: dagerTil(d.apner_at) }) : tk("kommer")
   }
   // Merket på et toppbilde laget med KI, det samme som på droppsiden. tb har «Sammen med …» til bondens side.
-  return { t, tk, ts, tb, format, dato, lapp, ki: tside("kiTopp") }
+  return { t, tk, tp, ts, tb, format, sprak, dato, lapp, ki: tside("kiTopp") }
 }
 export type Droppord = Awaited<ReturnType<typeof droppord>>
 
 export const sluttsalg = (d: Droppkort) => d.status === "apent" && d.fase === "sluttsalg" && Boolean(d.stenger_at)
 
-// Konvolutten foran «Sendes i posten». Henting kommer når kassen kan det.
+// Konvolutten foran sendetiden. Om droppet også kan hentes, står på droppsiden: kortene har ikke hentestedene.
 const POST = (
   <svg className="ikon" viewBox="0 0 20 20" aria-hidden="true">
     <path
@@ -50,14 +53,14 @@ const POST = (
   </svg>
 )
 
-// Leveringen og måneden på én linje: «Sendes i posten · april 2027». Måneden står med liten bokstav midt i
-// setningen, som på droppsiden. tillegg er antall sorter i toppen.
+// Når droppet sendes, som én setning: «Sendes april 2027». Har bonden skrevet hele setningen selv («Sendes ikke, dette
+// er en prøve»), står den alene (modules/bk/dropp/levering.ts). tillegg er antall sorter i toppen.
 export function Sendelinje({ d, ord, tillegg }: { d: Droppkort; ord: Droppord; tillegg?: string }) {
   return (
     <p className="sendelinje">
       {POST}
       <span>
-        <b>{ord.tk("sendesIPosten")}</b> · {d.sendes.toLowerCase()}
+        <b>{sendesetning(d.sendes, ord.sprak, (nar) => ord.tk("sendes", { nar }))}</b>
         {tillegg && <span className="antsort"> · {tillegg}</span>}
       </span>
     </p>
@@ -157,26 +160,6 @@ export function Hoderekke({ d }: { d: Droppkort }) {
           </li>
         ) : null
       )}
-    </ul>
-  )
-}
-
-// Hodene i stripen over nedre kant av toppen: høyst åtte med bilde, og «+N» for resten.
-export function Hodestripe({ d }: { d: Droppkort }) {
-  const vises = medBilde(d).slice(0, 8)
-  const flere = d.hoder.length - vises.length
-  if (!vises.length) {
-    return null
-  }
-  return (
-    <ul className="hodestripe" aria-hidden="true">
-      {vises.map((url, i) => (
-        <li key={i}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={url} alt="" loading="lazy" decoding="async" />
-        </li>
-      ))}
-      {flere > 0 && <li className="flere">+{flere}</li>}
     </ul>
   )
 }

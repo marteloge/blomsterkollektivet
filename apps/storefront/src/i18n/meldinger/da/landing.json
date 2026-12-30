@@ -1,14 +1,9 @@
 {
-  "hopp": "Spring til kapitlerne",
-  "velger": {
-    "etikett": "Hvem er siden til?",
-    "hage": "<l>Til dig med </l>have",
-    "bonde": "<l>Til </l>blomsteravlere",
-    "bondeKort": "<l>Til </l>avlere"
-  },
+  "hopp": "Spring til indholdet",
   "topp": {
     "bonde": {
-      "tittel": "Mere tid til blomsterne",
+      "over": "Til blomsteravlere",
+      "tittel": "Mere tid til <k>blomsterne</k>",
       "tekst": "Blomster tager tid. Webshop og hjemmeside skal ikke tage resten. Her sælger du under dit eget navn, der hvor blomsterfolk leder.",
       "knapp": "Se hvad du får"
     }

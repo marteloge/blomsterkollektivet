@@ -1,9 +1,9 @@
 /* KONTOSIDENE (/logg-inn, /ny-konto, /glemt-passord, /nytt-passord, /konto og /bonde). Det finnes ingen skisse for
-   disse sidene, så de bygger på Blåtrykk: bunnfargen, hvite felt, svart tekst. Bare sidens navn og
-   seksjonsoverskriftene har overskriftsfargen. Klassene har prefikset konto-, så de ikke kolliderer med skissens. */
-.konto { padding-top: 56px; min-height: 60vh; }
-.konto h1 { font-size: clamp(36px, 7vw, 72px); }
-.konto h2 { margin-bottom: 14px; font-size: 30px; }
+   disse sidene, så de bygger på Svev (2026-12-29): papirbunn, hvite felt med 10 px hjørner og kontur, én fylt knapp
+   og kort i flyten med tynne linjer. Klassene har prefikset konto-, så de ikke kolliderer med skissens. */
+.konto { padding-top: 56px; padding-bottom: 64px; min-height: 60vh; }
+.konto h1 { font-size: clamp(38px, 5vw, 64px); }
+.konto h2 { margin-bottom: 14px; font-size: clamp(24px, 2.4vw, 30px); }
 .konto section { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--linje); }
 .konto section p + p { margin-top: 10px; }
 .konto-smal { max-width: 520px; }
@@ -17,11 +17,12 @@
 .konto .konto-dor .konto-lenker { justify-content: center; }
 /* Innlogging hos Google: Googles G står på hvit bunn (Googles retningslinjer), med tynn ramme og mørk tekst. Samme
    form og høyde som de andre knappene, og bunnen blir ikke mørk når man holder over. */
-.konto .knapp.konto-ikonknapp { display: flex; align-items: center; justify-content: center; gap: 10px; border-width: 1px; border-color: var(--linje); background: var(--kort); color: var(--blekk); padding-block: 15.5px; }
+.konto .knapp.konto-ikonknapp { display: flex; align-items: center; justify-content: center; gap: 10px; border-width: 1px; border-color: var(--kontur); background: var(--kort); color: var(--blekk); }
 .konto .knapp.konto-ikonknapp:hover { border-color: var(--blekk); background: var(--kort); color: var(--blekk); }
 .konto .konto-ikonknapp svg { flex: none; }
-/* Knapp nummer to i et skjema («Send meg en lenke i stedet»): bare teksten, så hovedknappen er det tydelige valget. */
-.konto .konto-annen { justify-self: center; padding: 4px 0 1px; border: 0; border-bottom: 1px solid currentColor; background: none; font: 600 16px/1.4 var(--sans); color: var(--knapp); cursor: pointer; }
+/* Knapp nummer to i et skjema («Send meg en lenke i stedet»): en understreket lenke, så hovedknappen er det tydelige
+   valget. Den er like høy som en trykkflate skal være. */
+.konto .konto-annen { justify-self: center; min-height: 44px; padding: 0; border: 0; background: none; font: 650 16px/1.4 var(--sans); color: var(--kobolt); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; cursor: pointer; }
 .konto .konto-annen:hover { color: var(--blekk); }
 .konto .konto-annen:disabled { opacity: .4; pointer-events: none; }
 /* Skillelinjen «eller» mellom skjemaet og Google. */
@@ -31,31 +32,35 @@
 .konto-ingress { margin-top: 14px; font-size: clamp(18px, 1.5vw, 21px); }
 .konto-ingress p + p { margin-top: 10px; }
 
-/* SKJEMAENE. Feltene er hvite som kortene, som e-postfeltet på forsiden. */
+/* SKJEMAENE. Feltene er hvite, med 10 px hjørner og kontur som søkefeltet, og etiketten over. */
 .konto-skjema { display: grid; gap: 18px; margin-top: 30px; }
 .konto section .konto-skjema { margin-top: 0; }
 .konto-rad { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 14px; }
-.konto-felt { display: grid; gap: 6px; font-size: 15px; font-weight: 600; }
-.konto-felt input, .konto-felt textarea { width: 100%; padding: 13px 20px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font: 400 16px/1.4 var(--sans); color: var(--blekk); }
-.konto-felt textarea { border-radius: 20px; resize: vertical; }
+.konto-felt { display: grid; gap: 6px; font-size: 15px; font-weight: 650; }
+.konto-felt input, .konto-felt textarea { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid var(--kontur); border-radius: 10px; background: var(--kort); font: 400 16px/1.4 var(--sans); color: var(--blekk); }
+.konto-felt input:hover, .konto-felt textarea:hover { border-color: var(--blekk); }
+.konto-felt textarea { resize: vertical; }
 .konto-felt small { font-size: 14px; font-weight: 400; color: var(--dus); }
 .konto-skjema .knapp { justify-self: start; }
-/* Den andre knappen på en side er en kontur, så det er tydelig hva som er hovedvalget. */
+/* Den andre knappen på en side er en kontur, så det er tydelig hva som er hovedvalget. Samme som .knapp.sekundaer. */
 .knapp.konto-kontur { background: none; color: var(--knapp); }
-.knapp.konto-kontur:hover { background: var(--knapp); color: var(--bunn); }
-.konto-feil, .konto-ok { padding: 12px 18px; border-radius: 16px; background: var(--kort); font-size: 15.5px; line-height: 1.45; }
-.konto-feil { border: 1.5px solid var(--tittelfarge); font-weight: 600; }
+.knapp.konto-kontur:hover { border-color: var(--knapp); background: var(--knapp); color: var(--knapptekst, #fff); }
+/* Svar på et skjema. En feil har rød kant og et utropstegn, så den ikke bare vises med farge. */
+.konto-feil, .konto-ok { padding: 12px 16px; border-radius: 10px; background: var(--flate); font-size: 15.5px; line-height: 1.45; }
+.konto-feil { display: flex; align-items: flex-start; gap: 10px; border: 1px solid #B3261E; background: var(--kort); font-weight: 600; }
+.konto-feil::before { content: "!"; display: grid; place-items: center; flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: #B3261E; color: #fff; font: 800 13px/1 var(--sans); }
 h1 + .konto-ok { margin-top: 24px; }
 .konto-lenker { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 30px; font-size: 16px; }
-.konto-loggut { margin-top: 48px; padding: 0 0 1px; border-width: 0 0 1px; background: none; font-size: 16px; cursor: pointer; }
-.konto-loggut:hover { color: var(--dus); }
+.konto-lenker .lenke { display: inline-flex; align-items: center; min-height: 44px; }
+.konto-loggut { min-height: 44px; margin-top: 48px; padding: 0; border: 0; background: none; font-size: 16px; font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; cursor: pointer; }
+.konto-loggut:hover { color: var(--kobolt); }
 
-/* BONDENS SIDE */
+/* BONDENS SIDE: droppene som rader med tynne linjer, ikke hvite kort. */
 .konto-bonde { max-width: 760px; }
-.konto-dropp li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 22px; border-radius: 20px; background: var(--kort); }
-.konto-dropp li + li { margin-top: 10px; }
+.konto-dropp li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--linje); }
+.konto-dropp li:first-child { border-top: 1px solid var(--linje); }
 .konto-dropp small { display: block; margin-top: 3px; font-size: 14.5px; color: var(--dus); }
-.konto-lapp { flex: none; padding: 6px 13px; border-radius: 999px; background: var(--bunn); font-size: 14px; font-weight: 700; }
+.konto-lapp { flex: none; padding: 5px 12px; border-radius: 6px; background: var(--flate); font-size: 14px; font-weight: 700; }
 
 @media (max-width: 900px) {
   .konto { padding-top: 36px; }

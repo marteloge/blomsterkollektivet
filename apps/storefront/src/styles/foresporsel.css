@@ -1,10 +1,9 @@
 /* FORESPØRSEL (/foresporsel), portert fra design/blaatrykk/foresporsel.css. Tre trinn: hva hun ønsker, hvem som får
-   spørsmålet, og sending. Butikkens utseende: bunnfargen, hvite kort, burgunder i overskriftene og i det som er valgt.
+   spørsmålet, og sending. Svev (2026-12-29): to spørsmål først, resten under «Flere ønsker». Felt med 10 px hjørner og
+   kontur, valg som .valgknapp (hake og kobolt kontur), kort i flyten uten skygge og én fylt knapp per trinn.
    Alt står under .fsp, så klassene ikke treffer andre sider når stilarkene er lastet sammen. */
 .fsp .visuelt-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.fsp .knapp.kontur { background: none; color: var(--knapp); }
-.fsp .knapp.kontur:hover { background: var(--knapp); color: var(--bunn); }
-.fsp button.lenke { padding: 0 0 1px; border: 0; border-bottom: 1px solid currentColor; background: none; font-size: inherit; cursor: pointer; }
+.fsp button.lenke { padding: 0; border: 0; background: none; font-size: inherit; cursor: pointer; }
 
 /* FREMDRIFTEN: tre runde tall med en strek mellom. Det man står på, er fylt. Det som er gjort, har hake. */
 .fsp .fremdrift { margin-top: 34px; }
@@ -12,103 +11,110 @@
 .fsp .fremdrift li { display: flex; align-items: center; flex: 1; }
 .fsp .fremdrift li:last-child { flex: none; }
 .fsp .fremdrift li:not(:last-child)::after { content: ""; flex: 1; height: 2px; margin: 0 14px; border-radius: 2px; background: var(--linje); }
-.fsp .fremdrift li.ferdig::after { background: var(--tittelfarge); }
+.fsp .fremdrift li.ferdig::after { background: var(--kobolt); }
 .fsp .fremdrift button { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0; border: 0; background: none; font-size: 16px; font-weight: 700; color: var(--dus); white-space: nowrap; cursor: pointer; }
 .fsp .fremdrift button:disabled { cursor: default; }
-.fsp .fremdrift .tall { display: grid; place-items: center; width: 38px; height: 38px; border: 2px solid var(--linje); border-radius: 50%; font: 400 19px/1 var(--serif); }
+.fsp .fremdrift .tall { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--kontur); border-radius: 50%; font: 650 16px/1 var(--sans); }
 .fsp .fremdrift [aria-current] button { color: var(--blekk); }
-.fsp .fremdrift [aria-current] .tall { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); }
+.fsp .fremdrift [aria-current] .tall { border-color: var(--kobolt); background: var(--kobolt); color: var(--knapptekst, #fff); }
 .fsp .fremdrift .ferdig button { color: var(--blekk); }
-.fsp .fremdrift .ferdig .tall { border-color: var(--tittelfarge); color: transparent; background: var(--kort) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235E1A2B' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 18px no-repeat; }
+/* Gjort: tallet byttes med en hake i kobolt. Tallet står for skjermlesere. */
+.fsp .fremdrift .ferdig .tall { position: relative; border-color: var(--kobolt); color: transparent; background: var(--kort); }
+.fsp .fremdrift .ferdig .tall::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center; font: 700 18px/1 system-ui, sans-serif; color: var(--kobolt); }
 .fsp .fremdrift .ferdig button:hover .navn { text-decoration: underline; text-underline-offset: 4px; }
-.fsp.sendt .fremdrift li::after { background: var(--tittelfarge); }
+.fsp.sendt .fremdrift li::after { background: var(--kobolt); }
 
 .fsp .trinn { padding-top: 46px; padding-bottom: 150px; }
 .fsp .trinn[hidden] { display: none; }
 .fsp .trinntopp { max-width: 720px; }
 /* Trinn 1 og 3 er én spalte midt på, under fremdriften. */
 .fsp #trinn1 .trinntopp, .fsp #trinn3 .trinntopp, .fsp .onske, .fsp .trinnbunn, .fsp .smal > div { max-width: 860px; margin-left: auto; margin-right: auto; }
-.fsp .trinntopp h1 { font-size: clamp(44px, 5.4vw, 76px); }
+.fsp .trinntopp .overlinje { margin-bottom: 12px; font-size: 13px; }
+.fsp .trinntopp h1 { font-size: clamp(38px, 4.6vw, 64px); }
 .fsp .trinntopp h1:focus { outline: none; }
-.fsp .trinntopp p { margin-top: 14px; font-size: 18px; color: var(--dus); }
-.fsp .trinntopp .lenke { color: var(--blekk); white-space: nowrap; }
+.fsp .trinntopp p:not(.overlinje) { margin-top: 14px; font-size: 18px; color: var(--dus); }
 
-/* TRINN 1: hvert spørsmål med nummer, og valgene som brikker, kort, fargeprøver og blomsterhoder. */
+/* TRINN 1: anledning og sted først. Resten ligger under «Flere ønsker», som åpnes og lukkes. */
 .fsp .onske { max-width: 860px; margin-top: 20px; }
 /* Overskriften flyter, så den oppfører seg som et vanlig element og ikke ligger i rammen til fieldset. */
-.fsp .sporsmal { margin: 48px 0 0; padding: 0; border: 0; min-width: 0; }
-.fsp .sporsmal legend { float: left; width: 100%; margin-bottom: 18px; display: flex; align-items: center; gap: 14px; padding: 0; font: 400 clamp(26px, 2.6vw, 34px)/1.1 var(--serif); color: var(--tittelfarge); }
+.fsp .sporsmal { margin: 32px 0 0; padding: 0; border: 0; min-width: 0; }
+.fsp .sporsmal legend { float: left; width: 100%; margin-bottom: 4px; padding: 0; font: 700 16px/1.35 var(--sans); color: var(--blekk); }
 .fsp .sporsmal > :not(legend) { clear: both; }
-.fsp .sporsmal legend .nr { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--flate); font-size: 17px; }
-.fsp .sporsmal .feltnavn:first-of-type { padding-top: 18px; margin-top: 0; }
-.fsp .feil { margin-top: 10px; font-size: 14.5px; font-weight: 700; color: #B3261E; }
+/* De to spørsmålene som må besvares, står større. */
+.fsp .sporsmal.hoved { margin-top: 40px; }
+.fsp .sporsmal.hoved .brikker { margin-top: 16px; }
+.fsp .sporsmal.hoved legend, .fsp .hovednavn { display: block; margin-bottom: 4px; font: var(--tittelvekt) clamp(24px, 2.4vw, 30px)/1.15 var(--serif); letter-spacing: var(--tittelspor); color: var(--tittelfarge); }
+.fsp .hovednavn { margin-bottom: 14px; }
+/* Feilen står ved feltet, med et utropstegn foran, så den ikke bare vises med farge. */
+.fsp .feil { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; font-size: 15px; font-weight: 700; color: #B3261E; }
+.fsp .feil::before, .fsp .feilsamlet::before { content: "!"; display: grid; place-items: center; flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: #B3261E; color: #fff; font: 800 13px/1 var(--sans); }
 .fsp .feil:empty { display: none; }
-.fsp .feilsamlet { font-size: 15px; font-weight: 700; color: #B3261E; }
+.fsp .feilsamlet { display: flex; align-items: flex-start; gap: 8px; font-size: 15px; font-weight: 700; color: #B3261E; }
 .fsp .feilsamlet:empty { display: none; }
-.fsp .feltnavn { display: block; margin: 18px 0 8px; font-size: 15px; font-weight: 700; }
-.fsp .tekstfelt { width: 100%; max-width: 420px; padding: 13px 18px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 16px; }
-.fsp textarea.tekstfelt { max-width: none; border-radius: 20px; resize: vertical; line-height: 1.5; margin-top: 18px; }
-.fsp .tekstfelt:focus { outline: none; border-color: var(--blekk); }
-.fsp .tekstfelt[aria-invalid] { border-color: #B3261E; }
+.fsp .feltnavn { display: block; margin: 14px 0 8px; font-size: 15px; font-weight: 700; }
+.fsp .sporsmal > .feltnavn:first-child { margin-top: 0; }
+/* Feltene: 10 px hjørner, kontur, minst 44 px høye. Fokus er den vanlige ringen i kobolt. */
+.fsp .tekstfelt { width: 100%; max-width: 420px; min-height: 48px; padding: 11px 14px; border: 1px solid var(--kontur); border-radius: 10px; background: var(--kort); font-size: 16px; }
+.fsp textarea.tekstfelt { max-width: none; resize: vertical; line-height: 1.5; }
+.fsp .tekstfelt:hover:not(:disabled) { border-color: var(--blekk); }
+.fsp .tekstfelt[aria-invalid] { border-color: #B3261E; box-shadow: inset 0 0 0 1px #B3261E; }
 .fsp .tekstfelt:disabled { opacity: .45; }
-.fsp .tekstfelt.liten { padding: 10px 14px; font-size: 15px; }
-.fsp .datorad { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+.fsp .tekstfelt.liten { min-height: 44px; padding: 9px 12px; font-size: 15px; }
+.fsp .datorad { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .fsp .datorad .tekstfelt { width: auto; }
 
-/* Brikkene: radioknapper og avkrysninger som piller. Den skjulte knappen får fokusringen gjennom brikken. */
-.fsp .brikker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+/* «Flere ønsker»: en linje over og under, og en pil som snur. Feltene står i siden også når delen er lukket. */
+.fsp .flere { margin-top: 40px; border-top: 1px solid var(--linje); border-bottom: 1px solid var(--linje); }
+.fsp .flere summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; font-size: 17px; font-weight: 700; color: var(--blekk); cursor: pointer; list-style: none; }
+.fsp .flere summary::-webkit-details-marker { display: none; }
+.fsp .flere summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px; border-right: 2px solid var(--kobolt); border-bottom: 2px solid var(--kobolt); rotate: 45deg; translate: 0 -3px; transition: rotate .2s ease; }
+.fsp .flere[open] summary::after { rotate: 225deg; translate: 0 3px; }
+.fsp .flere summary:hover { color: var(--kobolt); }
+.fsp .flere[open] { padding-bottom: 32px; }
+.fsp .flere > .sporsmal:first-of-type { margin-top: 8px; }
+
+/* Brikkene: radioknapper og avkrysninger med samme form som .valgknapp. Valgt har både hake og kobolt kontur.
+   Den skjulte knappen får fokusringen gjennom brikken. */
+.fsp .brikker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .fsp .brikke { position: relative; }
 .fsp .brikke input, .fsp .produkt input, .fsp .fargevalg input, .fsp .blomstvalg input, .fsp .sendtil input, .fsp .bryterrad input, .fsp .avkryss input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.fsp .brikke span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 15.5px; font-weight: 600; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
-.fsp .brikke span:hover { border-color: var(--blekk); }
-.fsp .brikke input:checked + span { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); }
-.fsp .brikke input:focus-visible + span, .fsp .produkt:has(input:focus-visible), .fsp .fargevalg input:focus-visible + .prove, .fsp .blomstvalg input:focus-visible + .blomsthode, .fsp .sendtil input:focus-visible + .boks, .fsp .bryterrad input:focus-visible + .spor, .fsp .avkryss input:focus-visible + .boks, .fsp .vedlegg:has(input:focus-visible) { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.fsp .brikke span, .fsp .fargevalg, .fsp .blomstnavn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 15px; border: 1px solid var(--kontur); border-radius: 999px; background: var(--kort); font: 650 14.5px/1.3 var(--sans); color: var(--blekk); cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.fsp .brikke span:hover, .fsp .fargevalg:hover, .fsp .blomstvalg:hover .blomstnavn { border-color: var(--kobolt); background: var(--flate); }
+.fsp .brikke input:checked + span, .fsp .fargevalg:has(input:checked), .fsp .blomstvalg input:checked ~ .blomstnavn { border-color: var(--kobolt); color: var(--kobolt); box-shadow: inset 0 0 0 1px var(--kobolt); }
+.fsp .brikke input:checked + span::before, .fsp .fargevalg:has(input:checked)::before, .fsp .blomstvalg input:checked ~ .blomstnavn::before { content: "✓"; font: 700 1em/1 system-ui, sans-serif; }
+.fsp .brikke input:focus-visible + span, .fsp .produkt:has(input:focus-visible), .fsp .fargevalg:has(input:focus-visible), .fsp .blomstvalg:has(input:focus-visible) .blomstnavn, .fsp .sendtil:has(input:focus-visible), .fsp .bryterrad input:focus-visible + .spor, .fsp .avkryss input:focus-visible + .boks, .fsp .vedlegg:has(input:focus-visible) { outline: 3px solid var(--kobolt); outline-offset: 3px; }
 .fsp .brikker.liten { gap: 6px; margin-top: 10px; }
-.fsp .brikker.liten .brikke span { min-height: 36px; padding: 0 13px; font-size: 14px; }
+.fsp .brikker.liten .brikke span, .fsp .farger.liten .fargevalg, .fsp .blomstvalg.liten .blomstnavn { padding: 8px 12px; font-size: 13.5px; }
 
-/* Produktene: kort med bilde. */
-.fsp .produktkort { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
-.fsp .produkt { position: relative; display: flex; flex-direction: column; border: 2px solid transparent; border-radius: 22px; background: var(--kort); overflow: hidden; cursor: pointer; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 18px 36px -24px color-mix(in srgb, var(--skygge) 40%, transparent); transition: border-color .15s ease, translate .2s ease; }
-.fsp .produkt:hover { translate: 0 -2px; }
-.fsp .produkt:has(input:checked) { border-color: var(--tittelfarge); }
+/* Produktene: kort med bilde, i flyten uten skygge. Valgt har kobolt kontur og hake. */
+.fsp .produktkort { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+.fsp .produkt { position: relative; display: flex; flex-direction: column; border: 1px solid var(--linje); border-radius: 16px; background: var(--kort); overflow: hidden; cursor: pointer; transition: border-color .15s ease; }
+.fsp .produkt:hover { border-color: var(--kobolt); }
+.fsp .produkt:has(input:checked) { border-color: var(--kobolt); box-shadow: inset 0 0 0 1px var(--kobolt); }
 .fsp .produktbilde { aspect-ratio: 4 / 3; overflow: hidden; background: var(--flate); }
 .fsp .produktbilde img { width: 100%; height: 100%; object-fit: cover; transition: scale .5s cubic-bezier(.2, .7, .2, 1); }
 .fsp .produkt:hover .produktbilde img { scale: 1.04; }
 .fsp .produktnavn { padding: 12px 16px 14px; font-size: 16px; font-weight: 700; line-height: 1.3; }
-.fsp .produkt .hake { position: absolute; right: 10px; top: 10px; width: 30px; height: 30px; border: 2px solid var(--kort); border-radius: 50%; background: color-mix(in srgb, var(--kort) 70%, transparent); }
-.fsp .produkt:has(input:checked) .hake { background: var(--tittelfarge) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.fsp .produkt .hake { position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--kort); border-radius: 50%; background: color-mix(in srgb, var(--kort) 70%, transparent); }
+.fsp .produkt:has(input:checked) .hake { background: var(--kobolt); }
+.fsp .produkt:has(input:checked) .hake::after { content: "✓"; font: 700 15px/1 system-ui, sans-serif; color: var(--knapptekst, #fff); }
 
-/* Fargene: runde prøver med navnet under. Valgt har en ring i burgunder rundt. */
-.fsp .farger { display: flex; flex-wrap: wrap; gap: 14px 10px; margin-top: 18px; }
-.fsp .fargevalg { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 66px; cursor: pointer; }
-.fsp .prove { width: 48px; height: 48px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1), 0 0 0 3px var(--bunn), 0 0 0 4px transparent; transition: box-shadow .15s ease; }
+/* Fargene: brikker med en liten prøve foran navnet. */
+.fsp .farger { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.fsp .farger.liten { gap: 6px; margin-top: 10px; }
+.fsp .fargevalg { position: relative; }
+.fsp .prove { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blekk) 25%, transparent); }
 .fsp .prove.sesong { background: conic-gradient(#F3A9BC, #F2C94C, #E8833A, #9567B0, #5677C4, #7FA36B, #F4E6C6, #F3A9BC); }
-.fsp .fargevalg input:checked + .prove { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1), 0 0 0 3px var(--bunn), 0 0 0 5.5px var(--tittelfarge); }
-.fsp .provenavn { font-size: 13px; font-weight: 600; line-height: 1.2; text-align: center; }
-.fsp .fargevalg input:checked ~ .provenavn { color: var(--tittelfarge); font-weight: 800; }
-.fsp .farger.liten { gap: 10px 4px; margin-top: 10px; }
-.fsp .farger.liten .fargevalg { width: 54px; }
-.fsp .farger.liten .prove { width: 34px; height: 34px; }
-.fsp .farger.liten .provenavn { font-size: 11.5px; }
 
-/* Blomstene: hodet i en rund flate, navnet under. */
-.fsp .blomster { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 16px 6px; margin-top: 18px; }
-.fsp .blomstvalg { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; text-align: center; }
-.fsp .blomsthode { display: grid; place-items: center; width: 84px; height: 84px; border: 2px solid transparent; border-radius: 50%; background: var(--flate); overflow: hidden; transition: border-color .15s ease, scale .2s ease; }
+/* Blomstene: brikker med et lite hode foran navnet, i trinn 1 og i filteret. */
+.fsp .blomster { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.fsp .blomstvalg { position: relative; display: inline-flex; cursor: pointer; }
+.fsp .blomsthode { position: absolute; left: 7px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--flate); overflow: hidden; pointer-events: none; z-index: 1; }
 .fsp .blomsthode img { width: 110%; max-width: none; }
 .fsp .blomsthode.foto img { width: 100%; height: 100%; object-fit: cover; }
-.fsp .blomsthode svg { width: 40%; height: 40%; color: var(--tittelfarge); }
-.fsp .blomstvalg:hover .blomsthode { scale: 1.05; }
-.fsp .blomstvalg input:checked + .blomsthode { border-color: var(--tittelfarge); box-shadow: 0 0 0 3px var(--flate); }
-.fsp .blomstnavn { font-size: 14px; font-weight: 600; line-height: 1.25; }
-.fsp .blomstvalg input:checked ~ .blomstnavn { color: var(--tittelfarge); font-weight: 800; }
-/* I filteret er blomstene brikker med et lite hode. */
-.fsp .blomstvalg.liten { flex-direction: row; gap: 0; }
-.fsp .blomstvalg.liten .blomsthode { position: absolute; left: 5px; top: 5px; width: 26px; height: 26px; border: 0; background: var(--flate); pointer-events: none; z-index: 1; }
-.fsp .blomstvalg.liten .blomstnavn { display: inline-flex; align-items: center; min-height: 36px; padding: 0 13px 0 36px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 14px; }
-.fsp .blomstvalg.liten input:checked ~ .blomstnavn { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); font-weight: 600; }
-.fsp .blomstvalg.liten input:checked + .blomsthode { box-shadow: none; }
-.fsp .blomstvalg.liten:hover .blomsthode { scale: 1; }
+.fsp .blomsthode svg { width: 60%; height: 60%; color: var(--kobolt); }
+.fsp .blomstnavn { padding-left: 44px; }
+.fsp .blomstvalg.liten .blomstnavn { padding-left: 42px; }
 
 /* Vedlegg. */
 .fsp .vedlegg { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 12px; padding: 0 18px; border: 1.5px dashed color-mix(in srgb, var(--blekk) 30%, var(--bunn)); border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer; }
@@ -118,7 +124,7 @@
 .fsp .vedlagt { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .fsp .vedlagt li { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 12px; background: var(--kort); font-size: 13px; }
 .fsp .vedlagt img { width: 36px; height: 36px; border-radius: 9px; object-fit: cover; }
-.fsp .trinnbunn { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 14px 24px; max-width: 860px; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--linje); }
+.fsp .trinnbunn { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 14px 24px; max-width: 860px; margin-top: 32px; }
 
 /* TRINN 2: filteret til venstre, bøndene til høyre. */
 .fsp .velger { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 44px; margin-top: 36px; }
@@ -143,34 +149,36 @@
 .fsp #antall b { color: var(--blekk); }
 .fsp .filterknapp { display: none; }
 .fsp .bondeliste { display: grid; gap: 16px; margin-top: 14px; }
-.fsp .ingentreff { padding: 22px; border: 1.5px dashed var(--linje); border-radius: 22px; color: var(--dus); }
+.fsp .ingentreff { padding: 22px; border: 1px dashed var(--kontur); border-radius: 16px; color: var(--dus); }
 
 /* Bondekortet: bildet, navnet og stedet, lappene om hvorfor de passer, det som ikke passer (dempet), svartiden, og «Send til». */
-.fsp .bondekort { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 22px; align-items: start; padding: 18px; border: 2px solid transparent; border-radius: 26px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 22px 46px -28px color-mix(in srgb, var(--skygge) 42%, transparent); transition: border-color .15s ease; }
-.fsp .bondekort.valgt { border-color: var(--tittelfarge); }
-.fsp .bondebilde { width: 120px; height: 120px; border-radius: 20px; overflow: hidden; background: var(--flate); }
+.fsp .bondekort { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 22px; align-items: start; padding: 18px; border: 1px solid var(--linje); border-radius: 16px; background: var(--kort); transition: border-color .15s ease; }
+.fsp .bondekort.valgt { border-color: var(--kobolt); box-shadow: inset 0 0 0 1px var(--kobolt); }
+.fsp .bondebilde { width: 120px; height: 120px; border-radius: 16px; overflow: hidden; background: var(--flate); }
 .fsp .bondebilde img { width: 100%; height: 100%; object-fit: cover; }
 .fsp .bondetekst { padding-top: 2px; }
 .fsp .bondetekst h3 { font-size: 30px; color: var(--blekk); }
 .fsp .hvemhvor { margin-top: 4px; font-size: 15px; color: var(--dus); }
 .fsp .hvemhvor b { color: var(--blekk); }
-.fsp .lapper { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.fsp .lapper li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px 5px 8px; border-radius: 999px; background: var(--flate); color: var(--tittelfarge); font-size: 13.5px; font-weight: 700; line-height: 1.3; }
+/* Lappene er fakta om bonden, ikke noe som kan trykkes: en liste med hake foran, uten pilleform. */
+.fsp .lapper { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; }
+.fsp .lapper li { display: inline-flex; align-items: center; gap: 6px; color: var(--kobolt); font-size: 14px; font-weight: 700; line-height: 1.35; }
 .fsp .lapper li::before { content: ""; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
 .fsp .lapper.ikke { margin-top: 6px; }
-.fsp .lapper.ikke li { padding-left: 11px; border: 1px dashed var(--linje); background: none; color: var(--dus); font-weight: 600; }
-.fsp .lapper.ikke li::before { display: none; }
+.fsp .lapper.ikke li { color: var(--dus); font-weight: 600; }
+.fsp .lapper.ikke li::before { content: "–"; width: auto; height: auto; background: none; -webkit-mask: none; mask: none; }
 .fsp .svartid { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 14px; font-size: 14px; color: var(--dus); }
 .fsp .svartid svg { width: 17px; height: 17px; }
 .fsp .svartid .lenke { color: var(--blekk); }
 /* «Send til»: en stor avkrysning til høyre. */
-.fsp .sendtil { position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px 0 12px; border: 1.5px solid var(--linje); border-radius: 999px; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; }
-.fsp .sendtil:hover { border-color: var(--blekk); }
-.fsp .sendtil .boks, .fsp .avkryss .boks { flex: none; width: 24px; height: 24px; border: 2px solid color-mix(in srgb, var(--blekk) 35%, var(--bunn)); border-radius: 7px; background: var(--kort); }
-.fsp .sendtil input:checked + .boks, .fsp .avkryss input:checked + .boks { border-color: var(--tittelfarge); background: var(--tittelfarge) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px no-repeat; }
-.fsp .valgt .sendtil { border-color: var(--tittelfarge); background: var(--flate); color: var(--tittelfarge); }
+.fsp .sendtil { position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px 0 12px; border: 1px solid var(--kontur); border-radius: 999px; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.fsp .sendtil:hover { border-color: var(--kobolt); }
+.fsp .sendtil .boks, .fsp .avkryss .boks { position: relative; flex: none; width: 24px; height: 24px; border: 1.5px solid var(--kontur); border-radius: 6px; background: var(--kort); }
+.fsp .sendtil input:checked + .boks, .fsp .avkryss input:checked + .boks { border-color: var(--kobolt); background: var(--kobolt); }
+.fsp .sendtil input:checked + .boks::after, .fsp .avkryss input:checked + .boks::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center; font: 700 15px/1 system-ui, sans-serif; color: var(--knapptekst, #fff); }
+.fsp .valgt .sendtil { border-color: var(--kobolt); box-shadow: inset 0 0 0 1px var(--kobolt); color: var(--kobolt); }
 .fsp .sendtil:has(input:disabled) { opacity: .4; cursor: not-allowed; }
-.fsp .sendtil:has(input:disabled):hover { border-color: var(--linje); }
+.fsp .sendtil:has(input:disabled):hover { border-color: var(--kontur); }
 
 /* Andre bønder: kollapset under listen. */
 .fsp .andre { margin-top: 40px; }
@@ -180,7 +188,7 @@
 .fsp .andre summary::after { content: ""; width: 10px; height: 10px; border-right: 2px solid; border-bottom: 2px solid; rotate: 45deg; translate: 0 -3px; transition: rotate .2s ease; }
 .fsp .andre[open] summary::after { rotate: 225deg; translate: 0 3px; }
 .fsp .andrelinje { margin-top: 4px; font-size: 15px; color: var(--dus); }
-.fsp .andre .bondekort { background: color-mix(in srgb, var(--kort) 65%, transparent); box-shadow: none; }
+.fsp .andre .bondekort { background: color-mix(in srgb, var(--kort) 65%, transparent); }
 
 /* STRIPEN nederst i trinn 2. */
 .fsp .stripe { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 14px 0 calc(14px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--kort) 94%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 -18px 40px -24px color-mix(in srgb, var(--skygge) 60%, transparent); }
@@ -199,7 +207,7 @@
 /* TRINN 3 */
 .fsp .smal .trinntopp, .fsp .smal > div { max-width: 860px; }
 .fsp .oversikt { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-top: 34px; }
-.fsp .kort { padding: 24px 26px; border-radius: 24px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 22px 46px -28px color-mix(in srgb, var(--skygge) 42%, transparent); }
+.fsp .kort { padding: 24px 26px; border: 1px solid var(--linje); border-radius: 16px; background: var(--kort); }
 .fsp .korthode { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .fsp .kort h2 { font-size: 28px; }
 .fsp .korthode .lenke { font-size: 14.5px; }
@@ -212,8 +220,8 @@
 .fsp .valgteliste img { flex: none; width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
 .fsp .valgteliste span { flex: 1; min-width: 0; }
 .fsp .valgteliste b { display: block; font-size: 16px; color: var(--blekk); }
-.fsp .fjern { flex: none; min-height: 36px; padding: 0 14px; border: 1px solid var(--linje); border-radius: 999px; background: none; font-size: 13.5px; font-weight: 700; cursor: pointer; }
-.fsp .fjern:hover { border-color: var(--blekk); }
+.fsp .fjern { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--kontur); border-radius: 999px; background: none; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.fsp .fjern:hover { border-color: var(--kobolt); color: var(--kobolt); }
 .fsp .ingenvalgt { margin-top: 14px; font-size: 15px; color: var(--dus); }
 .fsp .ingenvalgt[hidden] { display: none; }
 .fsp .kontakt { margin-top: 16px; padding: 28px 30px; }
@@ -221,9 +229,9 @@
 .fsp .felter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
 .fsp .felt label { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 700; }
 .fsp .felt label span { font-weight: 400; color: var(--dus); }
-.fsp .felt input { width: 100%; padding: 13px 18px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--bunn); font-size: 16px; }
-.fsp .felt input:focus { outline: none; border-color: var(--blekk); background: var(--kort); }
-.fsp .felt input[aria-invalid] { border-color: #B3261E; }
+.fsp .felt input { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid var(--kontur); border-radius: 10px; background: var(--kort); font-size: 16px; }
+.fsp .felt input:hover { border-color: var(--blekk); }
+.fsp .felt input[aria-invalid] { border-color: #B3261E; box-shadow: inset 0 0 0 1px #B3261E; }
 .fsp .avkryss { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 16px; font-size: 15.5px; cursor: pointer; }
 .fsp .sendrad { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--linje); }
 .fsp .smatekst { margin-top: 14px; font-size: 13.5px; color: var(--dus); text-align: right; }
@@ -238,8 +246,8 @@
 .fsp .kvittering h1:focus { outline: none; }
 .fsp .sendtlinje { margin-top: 12px; font-size: 18px; color: var(--dus); }
 .fsp .naa { display: grid; gap: 12px; margin-top: 34px; text-align: left; counter-reset: naa; }
-.fsp .naa li { position: relative; padding: 18px 22px 18px 70px; border-radius: 20px; background: var(--kort); counter-increment: naa; }
-.fsp .naa li::before { content: counter(naa); position: absolute; left: 20px; top: 18px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--flate); color: var(--tittelfarge); font: 400 17px/1 var(--serif); }
+.fsp .naa li { position: relative; padding: 18px 22px 18px 70px; border: 1px solid var(--linje); border-radius: 16px; background: var(--kort); counter-increment: naa; }
+.fsp .naa li::before { content: counter(naa); position: absolute; left: 20px; top: 18px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--flate); color: var(--kobolt); font: 650 16px/1 var(--sans); }
 .fsp .naa b { display: block; font-size: 17px; }
 .fsp .naa span { display: block; margin-top: 2px; font-size: 15px; color: var(--dus); }
 .fsp .naa span span { display: inline; margin: 0; color: var(--blekk); font-weight: 700; }
@@ -253,7 +261,7 @@
 .fsp .ark::backdrop { background: color-mix(in srgb, var(--blekk) 38%, transparent); }
 .fsp .ark header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 8px; }
 .fsp .ark h2 { font-size: 28px; }
-.fsp .steng { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--kort); font-size: 24px; line-height: 1; cursor: pointer; }
+.fsp .steng { width: 44px; height: 44px; border: 1px solid var(--linje); border-radius: 50%; background: var(--kort); font-size: 24px; line-height: 1; cursor: pointer; }
 .fsp .arkinni { flex: 1; overflow-y: auto; padding: 0 20px; }
 .fsp .arkinni .filterhode h2 { display: none; }
 .fsp .arkinni .filterhode { justify-content: flex-end; }
@@ -272,18 +280,15 @@
   .fsp .trinn { padding-top: 30px; padding-bottom: 130px; }
   .fsp .trinntopp h1 { font-size: 40px; }
   .fsp .trinntopp p { font-size: 16px; }
-  .fsp .sporsmal { padding-top: 36px; }
-  .fsp .sporsmal legend { font-size: 25px; }
+  .fsp .sporsmal.hoved { margin-top: 32px; }
+  .fsp .flere { margin-top: 32px; }
   .fsp .produktkort { grid-template-columns: 1fr 1fr; gap: 10px; }
   .fsp .produktnavn { padding: 10px 12px 12px; font-size: 14.5px; }
-  .fsp .farger { gap: 12px 4px; }
-  .fsp .fargevalg { width: calc((100% - 16px) / 5); }
-  .fsp .blomster { grid-template-columns: repeat(3, 1fr); }
-  .fsp .blomsthode { width: 72px; height: 72px; }
+  .fsp .tekstfelt { max-width: none; }
   .fsp .trinnbunn .knapp { width: 100%; text-align: center; }
   .fsp .velger { grid-template-columns: 1fr; margin-top: 22px; }
   .fsp .filter { display: none; }
-  .fsp .filterknapp { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--blekk); border-radius: 999px; background: var(--kort); font-size: 15px; font-weight: 700; cursor: pointer; }
+  .fsp .filterknapp { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--kontur); border-radius: 999px; background: var(--kort); font-size: 15px; font-weight: 700; cursor: pointer; }
   .fsp .filterknapp svg { width: 20px; height: 20px; }
   .fsp .trefftopp { position: sticky; top: 0; z-index: 10; margin: 0 -20px; padding: 8px 20px; background: color-mix(in srgb, var(--bunn) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
   .fsp .bondekort { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; padding: 14px; }
@@ -297,7 +302,7 @@
   .fsp #valgttall { font-size: 14px; }
   .fsp #valgttall b { display: block; font-size: 16px; }
   .fsp .stripeknapper .knapp { padding: 12px 18px; font-size: 15px; }
-  .fsp .stripeknapper .kontur { display: none; }
+  .fsp .stripeknapper .sekundaer { display: none; }
   .fsp .oversikt { grid-template-columns: 1fr; }
   .fsp .kort, .fsp .kontakt { padding: 20px; }
   .fsp .felter { grid-template-columns: 1fr; }
@@ -307,8 +312,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fsp .produkt, .fsp .produktbilde img, .fsp .blomsthode, .fsp .ark[open], .fsp .sendtmerke, .fsp .spor, .fsp .spor::after { animation: none; transition: none; }
-  .fsp .produkt:hover { translate: none; }
+  .fsp .produkt, .fsp .produktbilde img, .fsp .ark[open], .fsp .sendtmerke, .fsp .spor, .fsp .spor::after, .fsp .flere summary::after { animation: none; transition: none; }
 }
 
 /* Det som ikke er i skissen: en bonde uten portrett (forbokstaven), et sted som ikke ble funnet, og feilen fra

@@ -83,6 +83,8 @@ const hode = (dropp: Dropprad, medbonde: Medbondekart) => ({
   stenger_at: dropp.stenger_at,
   fase: fase(dropp),
   sendes: dropp.sendes,
+  // Frakten per bestilling, i kroner. Står også i listen: panelene på «Alle dropp» og forsiden viser den.
+  frakt: tall(dropp.frakt),
   tagger: dropp.tagger,
   levering: dropp.levering,
   // Hovedbonden eier droppet og er selgeren.
@@ -374,7 +376,6 @@ export async function lesDropp(
         }
       : null,
     enhet: dropp.enhet,
-    frakt: tall(dropp.frakt),
     toppbilde: toppbildet(dropp),
     rabattrinn: dropp.rabattrinn
       .flatMap((trinn) => (trinn ? [{ fra: trinn.fra, prosent: trinn.prosent }] : []))

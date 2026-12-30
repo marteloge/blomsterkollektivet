@@ -33,7 +33,8 @@ import { FormEvent, ReactNode, useEffect, useMemo, useRef, useState } from "reac
 const UTSEENDE: Appearance = {
   theme: "flat",
   variables: {
-    colorPrimary: "#5E1A2B",
+    // Følger --kobolt i blaatrykk.css. Stripe leser ikke CSS-variabler, så fargen står her og må byttes sammen med den.
+    colorPrimary: "#1746B6",
     colorBackground: "#FFFFFF",
     colorText: "#000000",
     colorDanger: "#B3402E",

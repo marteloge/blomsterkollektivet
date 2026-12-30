@@ -67,10 +67,16 @@
       "navn": "Kart over bøndene",
       "liste": "Bøndene",
       "ingenPasser": "Ingen bønder passer. Endre filteret.",
-      "lasterIkke": "Kartet kunne ikke lastes. Listen viser de samme bøndene.",
+      "lasterIkke": "Kartet lastet ikke. Bøndene står i listen.",
+      "provIgjen": "Prøv igjen",
       "kreditt": "Postnummer",
       "kart": "Kart",
       "tilListen": "Liste"
+    },
+    "prove": {
+      "tittel": "Prøvebønder",
+      "tekst": "De er bare med for å prøve butikken. De selger ikke.",
+      "merke": "Prøve"
     },
     "besok": {
       "tittel": "Nålen på kartet over bøndene",
@@ -107,7 +113,7 @@
     "seApentDropp": "Se åpent dropp",
     "seDroppene": "Se droppene",
     "taKontakt": "Ta kontakt",
-    "neste": "Neste: {tittel}, {dato}"
+    "seSkjer": "Se det som skjer"
   },
   "deler": {
     "tilbud": "Tilbud",

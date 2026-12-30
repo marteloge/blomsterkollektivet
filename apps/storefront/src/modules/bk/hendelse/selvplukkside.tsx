@@ -48,7 +48,7 @@ export default async function Selvplukkside({ bonde, dager }: { bonde: Bondeside
         <p className="ptekst">{t("under")}</p>
         <div className="hknapper">
           <Folgknapp variant="kontur" info={{ mal: { type: "bonde", handle: bonde.handle }, navn: bonde.merke }} />
-          <a className="knapp kontur ikon" href={kalenderadresse(bonde.handle)}>
+          <a className="knapp sekundaer ikon" href={kalenderadresse(bonde.handle)}>
             <Kalender />
             {t("leggIKalenderen")}
           </a>

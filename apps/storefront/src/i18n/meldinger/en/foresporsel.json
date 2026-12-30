@@ -7,16 +7,16 @@
     "navn": "Steps in the request",
     "1": "What you'd like",
     "2": "Choose growers",
-    "3": "Send"
+    "3": "Send",
+    "steg": "Step {nr} of 3"
   },
   "t1": {
     "tittel": "What would you like?",
-    "ingress": "Tell us what you have in mind. We'll show you the growers who can make it, and you choose who gets the request. Only the occasion and place are required.",
+    "ingress": "Choose the occasion and place. In the next step you choose who to ask.",
     "anledning": "What's the occasion?",
     "nar": "When?",
     "dato": "Date",
     "fleksibel": "Flexible",
-    "hvor": "Where?",
     "sted": "Postcode or place",
     "stedPlassholder": "For example 4010 or Stavanger",
     "levering": "How will you get the flowers?",
@@ -26,10 +26,11 @@
     "budsjett": "Roughly how much would you like to spend?",
     "mer": "Tell us a little more",
     "merPlassholder": "What do you have in mind? Style, how many, where the flowers will go.",
-    "neste": "Next: Choose growers",
+    "neste": "Choose growers",
     "feilAnledning": "Choose an occasion.",
     "feilSted": "Enter a postcode or place.",
-    "feilSamlet": "Fill in the occasion and place to continue."
+    "feilSamlet": "Fill in the occasion and place to continue.",
+    "flere": "More wishes (optional)"
   },
   "t2": {
     "tittel": "Choose who gets your request",

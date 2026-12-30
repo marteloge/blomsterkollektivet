@@ -1,5 +1,6 @@
 /* BESTILLINGENE (/admin/dropp/<dropp>/ordre for bonden, /konto/bestillinger for kunden). Bygger på bondens sider
-   (bonde.css) og kontosidene (konto.css): hvite kort på bunnfargen, lappene med status. Klassene har prefikset ordre-. */
+   (bonde.css) og kontosidene (konto.css): kort i flyten med en tynn linje rundt (Svev, 2026-12-29), og lappene med
+   status. Klassene har prefikset ordre-. */
 
 .ordre-side { max-width: 980px; }
 .ordre-side .bonde-tilbake { display: inline-block; margin-bottom: 22px; font-size: 15px; }
@@ -8,21 +9,21 @@
 .ordre-tall { margin-top: 8px; font-size: 15px; font-weight: 700; }
 .ordre-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .ordre-knapper .konto-ok, .ordre-knapper .konto-feil { flex-basis: 100%; }
-.ordre-sporsmal { display: grid; gap: 10px; max-width: 420px; padding: 16px 18px; border: 1.5px solid var(--tittelfarge, #1F4332); border-radius: 18px; background: var(--kort); font-size: 15.5px; }
+.ordre-sporsmal { display: grid; gap: 10px; max-width: 420px; padding: 16px 18px; border: 1px solid var(--kontur); border-radius: 16px; background: var(--kort); font-size: 15.5px; }
 .ordre-sporsmal div { display: flex; gap: 10px; }
 .ordre-under { margin-top: -6px; margin-bottom: 16px; font-size: 15px; color: var(--dus); }
 
 /* PLUKKLISTEN: en enkel tabell, lett å lese på papir. */
-.ordre-plukk table { width: 100%; max-width: 560px; border-collapse: collapse; background: var(--kort); border-radius: 18px; overflow: hidden; font-size: 16px; }
+.ordre-plukk table { width: 100%; max-width: 560px; border-collapse: collapse; font-size: 16px; }
+.ordre-plukk thead th { border-top: 1px solid var(--linje); }
 .ordre-plukk th, .ordre-plukk td { padding: 10px 18px; border-bottom: 1px solid var(--linje); text-align: right; }
 .ordre-plukk th:first-child { text-align: left; }
 .ordre-plukk thead th { font-size: 13.5px; font-weight: 700; color: var(--dus); }
 .ordre-plukk tbody th { font-weight: 600; }
-.ordre-plukk tr:last-child > * { border-bottom: 0; }
 
 /* PAKKELISTEN: ett kort per bestilling. */
 .ordre-liste { display: grid; gap: 12px; }
-.ordre-kort { padding: 20px 24px; border-radius: 22px; background: var(--kort); break-inside: avoid; }
+.ordre-kort { padding: 20px 24px; border: 1px solid var(--linje); border-radius: 16px; background: var(--kort); break-inside: avoid; }
 .ordre-kort[data-status="refundert"] { opacity: .65; }
 .ordre-hode { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .ordre-hode h3 { font: 700 19px/1.3 var(--sans); letter-spacing: 0; color: var(--blekk); }
@@ -32,7 +33,7 @@
 .ordre-varer { display: grid; gap: 4px; font-size: 15.5px; }
 .ordre-varer small { color: var(--dus); }
 .ordre-sum { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--linje); font-weight: 700; }
-.ordre-melding { margin-top: 12px; padding: 10px 14px; border-radius: 14px; background: var(--bunn); font-size: 15px; }
+.ordre-melding { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--flate); font-size: 15px; }
 .ordre-sendt { margin-top: 12px; font-size: 14.5px; color: var(--dus); }
 .ordre-handlinger { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linje); }
 .ordre-handlinger .konto-skjema { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 0; }
@@ -55,12 +56,13 @@
 
 /* KUNDENS BESTILLINGER på Min side. */
 .ordre-kunde { display: grid; gap: 12px; margin-top: 26px; }
-.ordre-kunde li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 18px; padding: 18px 22px; border-radius: 20px; background: var(--kort); }
+.ordre-kunde li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 18px; padding: 18px 22px; border: 1px solid var(--linje); border-radius: 16px; background: var(--kort); }
 .ordre-kunde h2 { margin: 0; font: 700 18px/1.3 var(--sans); letter-spacing: 0; color: var(--blekk); }
 .ordre-kunde p { font-size: 15px; color: var(--dus); }
-.ordre-lapp { justify-self: end; padding: 6px 13px; border-radius: 999px; background: var(--bunn); font-size: 14px; font-weight: 700; }
-.ordre-lapp[data-status="sendt"] { background: var(--tittelfarge); color: var(--bunn); }
-.ordre-kunde .lenke { grid-column: 1 / -1; justify-self: start; font-size: 15px; }
+/* Statusen er et merke, ikke noe som kan trykkes: små hjørner, ikke pilleform. */
+.ordre-lapp { justify-self: end; padding: 5px 12px; border-radius: 6px; background: var(--flate); font-size: 14px; font-weight: 700; }
+.ordre-lapp[data-status="sendt"] { background: var(--kobolt); color: var(--knapptekst, #fff); }
+.ordre-kunde .lenke { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
 .ordre-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 18px; font-size: 15.5px; }
 
 @media (max-width: 700px) {

@@ -1,7 +1,7 @@
 {
   "meta": {
     "tittelMedBonde": "{navn} från {bonde}",
-    "beskrivelse": "{tittel}. Skickas {sendes}."
+    "beskrivelse": "{tittel}. {sending}."
   },
   "liste": {
     "tittel": "Öppna drops — pluggplantor att förbeställa",
@@ -10,14 +10,12 @@
       "tittel": "Alla drops"
     },
     "del": {
-      "apne": "Öppna nu",
       "kommer": "Kommer"
     },
     "status": {
-      "apentIgjen": "Öppen nu · {dager, plural, =0 {sista dagen} one {# dag kvar} other {# dagar kvar}}",
       "bestillInnen": "Beställ senast {dato}",
       "sluttsalg": "Säljs till {dato} · bindande beställning",
-      "apner": "{dato} · Planera ditt brätte innan den öppnar"
+      "apner": "Öppnar {dato}"
     },
     "filter": {
       "omrade": "Filter",
@@ -114,6 +112,11 @@
         "tittel": "Allt skickas samlat",
         "tekst": "När det är dags att plantera. Pengarna går till odlaren."
       }
+    },
+    "prove": {
+      "merke": "Test",
+      "tittel": "Testdrops",
+      "tekst": "De här dropsen visar hur butiken fungerar. De är inte riktiga försäljningar och räknas inte med bland dropsen ovan."
     }
   },
   "forhandsvisning": {
@@ -136,23 +139,46 @@
     "apner": "Öppnar {dato}",
     "ikkeApnet": "Inte öppnad än",
     "sendes": "Skickas",
-    "sammeForsendelse": "Allt i dropen i samma försändelse",
     "frakt": "Frakt",
     "perBestilling": "Per beställning",
     "gratisAvbestilling": "Gratis avbokning fram till beställningsfristen.",
     "omDroppet": "Om droppet",
-    "hentes": "Kan hämtas hos {steder}.",
+    "hentes": "Hämtas",
     "hentesSted": "{navn} i {poststed}",
     "betalerTittel": "Du betalar när du beställer",
-    "betalerTekst": "Allt du beställer i dropen skickas i samma försändelse.",
-    "sendesTittel": "Skickas {sendes}",
+    "betalerTekst": "Kortet debiteras när du beställer.",
     "sendesTekst": "Pluggplantorna kommer med posten, redo att planteras ut när frosten är över.",
     "pluggTittel": "Vad är en plugg?",
     "pluggTekst": "En ung planta med egen rotklump, uppdriven i brätte.",
     "lesMer": "Läs mer",
     "fraBonde": "Från {bonde}",
     "seAltFra": "Se allt från {bonde}",
-    "feil": "Något gick fel. Försök igen."
+    "feil": "Något gick fel. Försök igen.",
+    "hentesMer": "Ingen frakt. Du väljer hämtning i kassan.",
+    "levering": "Leverans",
+    "medPosten": "Med posten. Allt i dropen kommer i samma försändelse.",
+    "pris": "Pris",
+    "fraPris": "Från {pris} per plugg",
+    "mengderabatt": "Lägre pris ju fler pluggar du tar.",
+    "merker": "Kännetecken",
+    "betalerFrist": "Kortet debiteras när du beställer. Du kan avboka gratis fram till {dato}.",
+    "betalerSlutt": "Kortet debiteras när du beställer. Beställningar i slutförsäljningen är bindande.",
+    "ellerHent": "Du kan också hämta dem själv, utan frakt.",
+    "prove": {
+      "merke": "Test.",
+      "tekst": "Den här dropen visar hur butiken fungerar. Det är inte en riktig försäljning."
+    },
+    "over": {
+      "apent": "Sista dag att beställa har passerat.",
+      "pakkes": "Dropen är stängd, och odlaren packar nu.",
+      "sendt": "Dropen är skickad.",
+      "tekst": "Den tar inte emot fler beställningar. Följ odlaren, så får du e-post när nästa drop öppnar."
+    },
+    "seAndre": "Se andra drops",
+    "utenDato": {
+      "tittel": "Datumet är inte satt än.",
+      "tekst": "Följ odlaren, så får du e-post när dropen öppnar."
+    }
   },
   "antall": {
     "plugger": "{antall, plural, one {# plugg} other {# pluggar}}",
@@ -265,6 +291,19 @@
       "lukk": "Stäng"
     }
   },
+  "panel": {
+    "frist": "Beställ senast",
+    "selgesTil": "Säljs till",
+    "apner": "Öppnar",
+    "sendes": "Skickas",
+    "levering": "Leverans",
+    "frakt": "Frakt",
+    "sorter": "Sorter",
+    "merkelapper": "Etiketter",
+    "forrige": "Föregående sorter",
+    "neste": "Nästa sorter",
+    "side": "Sida {nr} av {antall}"
+  },
   "kort": {
     "igjen": "{dager, plural, =0 {Sista dagen} one {# dag kvar} other {# dagar kvar}}",
     "apentNa": "Öppen nu",
@@ -274,9 +313,10 @@
     "se": "Se hela dropen",
     "fortsett": "Fortsätt med ditt brätte",
     "sorter": "{antall, plural, one {# sort} other {# sorter}}",
-    "sendesIPosten": "Skickas med posten",
     "seDroppet": "Se dropen",
-    "bindende": "Bindande beställning"
+    "bindende": "Bindande beställning",
+    "sendes": "Skickas {nar}",
+    "prove": "Test"
   },
   "plugg": {
     "omrade": "Vad är en plugg?",

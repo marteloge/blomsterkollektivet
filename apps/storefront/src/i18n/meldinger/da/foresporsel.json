@@ -7,16 +7,16 @@
     "navn": "Trin i forespørgslen",
     "1": "Hvad ønsker du",
     "2": "Vælg avlere",
-    "3": "Send"
+    "3": "Send",
+    "steg": "Trin {nr} af 3"
   },
   "t1": {
     "tittel": "Hvad ønsker du dig?",
-    "ingress": "Fortæl, hvad du forestiller dig. Så viser vi de avlere, der kan lave det, og du vælger, hvem der får spørgsmålet. Kun anledning og sted skal udfyldes.",
+    "ingress": "Vælg anledning og sted. I næste trin vælger du, hvem du vil spørge.",
     "anledning": "Hvad er anledningen?",
     "nar": "Hvornår?",
     "dato": "Dato",
     "fleksibel": "Fleksibel",
-    "hvor": "Hvor?",
     "sted": "Postnummer eller by",
     "stedPlassholder": "For eksempel 8000 eller Aarhus",
     "levering": "Hvordan får du blomsterne?",
@@ -26,10 +26,11 @@
     "budsjett": "Omtrent hvor meget vil du bruge?",
     "mer": "Fortæl lidt mere",
     "merPlassholder": "Hvad forestiller du dig? Stil, hvor mange, hvor blomsterne skal stå.",
-    "neste": "Næste: Vælg avlere",
+    "neste": "Vælg avlere",
     "feilAnledning": "Vælg en anledning.",
     "feilSted": "Skriv postnummer eller by.",
-    "feilSamlet": "Udfyld anledning og sted for at gå videre."
+    "feilSamlet": "Udfyld anledning og sted for at gå videre.",
+    "flere": "Flere ønsker (valgfrit)"
   },
   "t2": {
     "tittel": "Vælg, hvem der får forespørgslen",

@@ -2,6 +2,8 @@
 
 import { Tilbudstype } from "@lib/bk/bondeside-typer"
 import { erLand, Kartbonde, visKm } from "@lib/bk/kart-typer"
+import { droppadresse } from "@lib/bk/nettsted"
+import Link from "next/link"
 import { useFormatter, useTranslations } from "next-intl"
 import { CSSProperties } from "react"
 
@@ -104,6 +106,7 @@ export function Tilbudlapper({ bonde, valgte }: { bonde: Kartbonde; valgte: Tilb
 }
 
 // Droppene er per land (docs/norden.md). En svensk bondes dropp sendes bare i Sverige, og det står på kortet.
+// Merket er en lenke rett til droppet. Den ligger over lenken til bondens side, som dekker hele kortet.
 export function Droppmerke({ bonde }: { bonde: Kartbonde }) {
   const t = useTranslations("bonde.kart")
   const ts = useTranslations("dropp.sluttsalg")
@@ -122,7 +125,9 @@ export function Droppmerke({ bonde }: { bonde: Kartbonde }) {
   const bareI = bonde.land !== "NO" && erLand(bonde.land) ? ` · ${t("kort.bareI", { land: t(`land.${bonde.land}`) })}` : ""
   return (
     <p className="droppmerke">
-      {tekst}
+      <Link className="lenke" href={droppadresse(bonde.handle, bonde.dropp.handle)}>
+        {tekst}
+      </Link>
       {bareI}
     </p>
   )

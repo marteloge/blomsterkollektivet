@@ -1,0 +1,122 @@
+/* DROPPANELET (modules/bk/alledropp/dropppanel.tsx): ett dropp i full bredde, på «Alle dropp» og på forsiden.
+   Fra design/runde20/index.html, forslag E (Marte 2026-12-30). Blomsterhodene står som en bukett til venstre, og til
+   høyre står bonden stort, navnet på droppet, beskrivelsen, merkelappene, fire fakta og én knapp. Ingen skygge rundt
+   panelet: det står i flyten. Alt står under .dropppanel eller .panelliste, så ingenting treffer andre sider (se
+   AGENTS.md).
+
+   Panelet måler seg selv (container), ikke vinduet. Flaten er varm sand på «Alle dropp» (Marte: «La oss bare holde
+   varm sand»), den samme som NOYTRAL i modules/bk/alledropp/farger.ts, og papir på forsiden, der siden er fersken. */
+.dropppanelramme { container: dropppanel / inline-size; display: grid; min-width: 0; }
+.dropppanel { --p: clamp(22px, 4.6cqw, 58px); --dp-flate: #F3E3D3; --strek: color-mix(in srgb, var(--blekk) 15%, var(--dp-flate)); position: relative; display: grid; grid-template: "hoder bonde" auto "hoder tekst" auto / minmax(0, 1fr) minmax(0, 1fr); border-radius: 24px; background: var(--dp-flate); overflow: hidden; }
+.forside .dropppanel { --dp-flate: var(--papir); }
+
+/* BONDEN er det største i panelet (Marte: «Bonden størst»): portrett, navnet i overskriftsskriften, og stedet. Er
+   de flere, ligger portrettene litt over hverandre. Uten bilde står forbokstaven i ringen. */
+.dropppanel .dp-bonde { grid-area: bonde; align-self: end; display: flex; align-items: center; gap: 18px; padding: var(--p) var(--p) 0 calc(var(--p) * .5); }
+.dropppanel .dp-portretter { display: flex; flex: none; }
+.dropppanel .dp-portrett { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; overflow: hidden; background: var(--bunn); font: var(--tittelvekt) 40px/1 var(--serif); color: var(--tittelfarge); }
+.dropppanel .dp-portrett + .dp-portrett { margin-left: -28px; box-shadow: 0 0 0 2px var(--dp-flate); }
+.dropppanel .dp-portrett img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--fokus, 50% 50%); }
+.dropppanel .dp-bondenavn { display: block; font: var(--tittelvekt) clamp(26px, 4.2cqw, 48px)/1.02 var(--serif); letter-spacing: -.034em; color: var(--tittelfarge); text-wrap: balance; overflow-wrap: break-word; }
+.dropppanel .dp-sted { display: block; margin-top: 6px; font-size: 15px; line-height: 1.3; color: var(--dus); }
+
+/* TEKSTEN. Navnet på droppet er en liten overskrift i blekk, og lenken i det dekker hele panelet. Fokusringen står
+   rundt panelet. */
+.dropppanel .dp-tekst { grid-area: tekst; align-self: start; padding: 14px var(--p) var(--p) calc(var(--p) * .5); }
+.dropppanel:not(:has(.dp-bonde)) .dp-tekst { grid-row: 1 / -1; align-self: center; padding-top: var(--p); }
+.dropppanel :is(h2, h3) { margin: 0; font-size: clamp(21px, 2.5cqw, 29px); line-height: 1.12; letter-spacing: -.02em; color: var(--blekk); text-wrap: balance; overflow-wrap: break-word; }
+.dropppanel .dp-lenke::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.dropppanel .dp-lenke:focus-visible { outline: none; }
+.dropppanel:has(.dp-lenke:focus-visible) { outline: 3px solid var(--kobolt); outline-offset: 3px; }
+.dropppanel .dp-ingress { max-width: 30em; margin-top: 10px; font-size: clamp(16px, 1.5cqw, 18px); line-height: 1.5; }
+/* Merkelappene er bondens egne ord. De kan ikke trykkes, så de er en kontur og ikke en fylt pille. */
+.dropppanel .dp-merker { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+.dropppanel .dp-merker li { padding: 4px 11px 5px; border: 1px solid color-mix(in srgb, var(--blekk) 30%, var(--dp-flate)); border-radius: 999px; font-size: 13.5px; font-weight: 650; line-height: 1.3; }
+.dropppanel .dp-fakta { display: flex; flex-wrap: wrap; gap: 12px 30px; margin: 18px 0 0; padding: 14px 0; border-block: 1px solid var(--strek); }
+.dropppanel .dp-fakta dt { font-size: 13px; line-height: 1.3; color: var(--dus); }
+.dropppanel .dp-fakta dd { margin: 0; font-size: 16.5px; line-height: 1.3; font-weight: 750; }
+.dropppanel .dp-handling { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
+.dropppanel .dp-hast { font-size: 15px; font-weight: 700; }
+.dropppanel .dp-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Hele panelet er trykkflaten, så knappen svarer når man holder over det, eller har fokus på lenken. */
+.dropppanel:has(.dp-lenke:focus-visible) .knapp:not(.sekundaer) { border-color: var(--blekk); background: var(--blekk); }
+.dropppanel:has(.dp-lenke:focus-visible) .knapp.sekundaer { background: var(--knapp); color: var(--knapptekst, #fff); }
+
+/* HODENE (hodesider.tsx). Sidene ligger ved siden av hverandre i en rad som ruller vannrett og stopper på hver side.
+   Raden ligger over lenken som dekker panelet, så den kan sveipes. Flaten har en høyde også når teksten er kort. */
+.dropppanel .dp-hoder { grid-area: hoder; position: relative; display: grid; min-width: 0; min-height: min(38cqw, 440px); }
+.dropppanel .dp-sider { position: relative; z-index: 2; grid-area: 1 / 1; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.dropppanel .dp-sider::-webkit-scrollbar { display: none; }
+/* Hver side måler seg selv, så buketten kan være en fast del av bredden og likevel krympe når høyden ikke rekker.
+   Samme plass rundt hodene i alle dropp, også dem med én side, så hodene er like store i hele listen. */
+.dropppanel .dp-flate { flex: 0 0 100%; container-type: size; display: grid; place-items: center; padding: 0 clamp(24px, 4.5cqw, 52px) 44px; scroll-snap-align: center; scroll-snap-stop: always; }
+/* Buketten: bredden og formen (--b, --ar) og plassen til hvert hode (--x, --y, --w, --r) er regnet ut i bukett.ts.
+   Den svake skyggen ligger på selve hodet, så de som ligger over hverandre, skiller seg. */
+.dropppanel .dp-bukett { position: relative; width: min(calc(var(--b) * 1cqw), calc(96cqh * var(--ar))); aspect-ratio: var(--ar); }
+.dropppanel .dp-hode { position: absolute; left: var(--x); top: var(--y); width: var(--w); }
+.dropppanel .dp-hode img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; rotate: var(--r); filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--blekk) 10%, transparent)); transition: scale .3s cubic-bezier(.2, .8, .2, 1.3), rotate .3s cubic-bezier(.2, .8, .2, 1.3); }
+/* Navnet på sorten, når man holder over hodet: serien lite over navnet. Det tar ikke plass før det vises, så et langt
+   navn ved kanten ikke gir vannrett rulling. Lange navn brytes, og hodene ved kantene har navnet innenfor panelet
+   (.dp-v og .dp-h). Små hjørner, for lappen kan ikke trykkes. */
+.dropppanel .dp-navn { position: absolute; left: 50%; top: 62%; z-index: 1; display: none; flex-direction: column; align-items: center; width: max-content; max-width: 190px; padding: 6px 11px 7px; border: 1px solid var(--strek); border-radius: 8px; background: var(--papir); color: var(--blekk); font: 650 14.5px/1.2 var(--sans); text-align: center; translate: -50% 0; pointer-events: none; }
+.dropppanel .dp-v .dp-navn { left: 12%; translate: 0; }
+.dropppanel .dp-h .dp-navn { left: auto; right: 12%; translate: 0; }
+.dropppanel .dp-navn small { font: 650 10.5px/1.35 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--dus); }
+.dropppanel .dp-ingen { place-items: center; padding: var(--p); }
+.dropppanel .dp-ingen img { width: min(46%, 150px); opacity: .85; }
+
+/* Å BLA I HODENE. Prikkene viser hvor man er, og går rett til en side. Pilene er bare pilen, uten ring og strek, og
+   kommer fram når man holder over hodene eller når fokus står på dem. Ingen pil når det ikke er flere sider den veien.
+   Begge trenger skript og er skjult uten (html.js settes i app/(butikk)/layout.tsx): da ruller raden som den er. */
+.dropppanel .dp-prikker { position: absolute; left: 50%; bottom: 10px; z-index: 3; display: none; margin: 0; translate: -50%; }
+.dropppanel .dp-prikker button { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; }
+.dropppanel .dp-prikker button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--blekk) 28%, transparent); }
+.dropppanel .dp-prikker button[aria-current]::before { width: 11px; height: 11px; background: var(--kobolt); }
+.dropppanel .dp-pil { position: absolute; top: calc(50% - 22px); z-index: 3; display: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--kobolt); cursor: pointer; opacity: 0; translate: 0 -50%; transition: opacity .15s, color .15s; }
+.dropppanel .dp-forrige { left: 6px; }
+.dropppanel .dp-neste { right: 6px; }
+.dropppanel .dp-pil:focus-visible { opacity: 1; }
+.dropppanel .dp-pil[aria-disabled="true"] { visibility: hidden; }
+.dropppanel .dp-pil[aria-disabled="true"]:focus-visible { visibility: visible; opacity: .35; cursor: default; }
+.dropppanel :is(.dp-pil, .dp-prikker button):focus-visible { outline: 3px solid var(--kobolt); outline-offset: -3px; }
+html.js .dropppanel .dp-prikker { display: flex; }
+
+@media (hover: hover) and (pointer: fine) {
+  .dropppanel:hover .knapp:not(.sekundaer) { border-color: var(--blekk); background: var(--blekk); }
+  .dropppanel:hover .knapp.sekundaer { background: var(--knapp); color: var(--knapptekst, #fff); }
+  .dropppanel .dp-hode:hover { z-index: 2; }
+  .dropppanel .dp-hode:hover img { scale: 1.06; rotate: 0deg; }
+  .dropppanel .dp-hode:hover .dp-navn { display: flex; }
+  /* Berøringsskjermer har ikke pilene: der sveiper man. */
+  html.js .dropppanel .dp-pil { display: grid; }
+  .dropppanel .dp-hoder:hover .dp-pil { opacity: 1; }
+  .dropppanel .dp-pil:hover { color: var(--blekk); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dropppanel .dp-hode img, .dropppanel .dp-pil { transition: none; }
+}
+
+/* SMALT PANEL (mobil): bonden øverst, så hodene, så navnet på droppet og resten, alt midtstilt som buketten og
+   prikkene (Marte: «Tittelen kan kanskje stå over teksten nede?»). Knappen går i full bredde. */
+@container dropppanel (max-width: 700px) {
+  .dropppanel { grid-template: "bonde" auto "hoder" auto "tekst" auto / minmax(0, 1fr); }
+  .dropppanel .dp-bonde { align-self: auto; flex-direction: column; gap: 8px; padding: var(--p) var(--p) 0; text-align: center; }
+  .dropppanel .dp-portrett { width: 68px; height: 68px; font-size: 30px; }
+  .dropppanel .dp-portrett + .dp-portrett { margin-left: -20px; }
+  /* Flaten er så høy som buketten på første side trenger (--hb, --har), pluss plass til prikkene. Da er hodene like
+     store i alle dropp (34 % av bredden), og et dropp med tre hoder får ikke luft under seg. */
+  .dropppanel .dp-hoder { justify-self: center; width: min(100%, 420px); min-height: 0; height: calc(min(100cqw, 420px) * var(--hb) / 100 / var(--har) + 56px); margin-top: 12px; }
+  .dropppanel .dp-flate { padding: 0 0 40px; }
+  html.js .dropppanel .dp-pil { display: none; }
+  .dropppanel .dp-tekst, .dropppanel:not(:has(.dp-bonde)) .dp-tekst { grid-row: auto; align-self: auto; padding: 8px var(--p) var(--p); text-align: center; }
+  .dropppanel .dp-ingress { margin-inline: auto; }
+  .dropppanel .dp-merker { justify-content: center; }
+  /* Fire fakta står to og to. Er de tre, står den siste alene i full bredde. */
+  .dropppanel .dp-fakta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .dropppanel .dp-fakta > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .dropppanel .dp-handling { flex-direction: column; align-items: stretch; gap: 10px; }
+  .dropppanel .dp-handling .knapp { display: flex; }
+}
+
+/* FLERE PANELER: ett per rad, også når det er flere. */
+.panelliste { display: grid; gap: 20px; }

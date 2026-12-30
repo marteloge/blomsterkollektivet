@@ -67,10 +67,16 @@
       "navn": "Karta över odlarna",
       "liste": "Odlarna",
       "ingenPasser": "Inga odlare passar. Ändra filtret.",
-      "lasterIkke": "Kartan kunde inte laddas. Listan visar samma odlare.",
+      "lasterIkke": "Kartan laddades inte. Odlarna står i listan.",
+      "provIgjen": "Försök igen",
       "kreditt": "Postnummer",
       "kart": "Karta",
       "tilListen": "Lista"
+    },
+    "prove": {
+      "tittel": "Testodlare",
+      "tekst": "De är bara med för att testa butiken. De säljer inte.",
+      "merke": "Test"
     },
     "besok": {
       "tittel": "Nålen på kartan över odlarna",
@@ -107,7 +113,7 @@
     "seApentDropp": "Se öppen drop",
     "seDroppene": "Se dropsen",
     "taKontakt": "Kontakta",
-    "neste": "Nästa: {tittel}, {dato}"
+    "seSkjer": "Se vad som händer"
   },
   "deler": {
     "tilbud": "Erbjudanden",

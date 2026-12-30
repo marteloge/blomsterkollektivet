@@ -39,6 +39,12 @@ export function varmBunn(kart: Kartet) {
   }
 }
 
-// Fargene på nålene: burgunder med hvit kant, og en rosa ring rundt den som er valgt.
-export const NAL = "#5E1A2B"
-export const RING = "#F3A9BC"
+// Fargene i kartet. MapLibre kan ikke lese CSS-variabler, så nålene står som hex her og må følge blaatrykk.css for
+// hånd. NAL følger --kobolt: koboltblå nåler og klynger med hvit kant, og en lys koboltring rundt den som er valgt.
+// Før Svev (2026-12-29) var nålene burgunder.
+export const NAL = "#1746B6"
+export const RING = "#8FA8E6"
+
+// Blekket (navnene ved nålene og punktet for deg) leses fra --blekk når kartet lages. Den mørke fargen er ikke
+// endelig bestemt, og slik følger kartet med når den byttes.
+export const blekk = (element: Element) => getComputedStyle(element).getPropertyValue("--blekk").trim()

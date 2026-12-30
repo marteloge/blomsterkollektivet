@@ -2,15 +2,16 @@
 
 import { useTranslations } from "next-intl"
 import { useEffect, useRef, useState } from "react"
-import Velger, { Leser } from "./velger"
 
-// KAPITTELLINJEN: sidens egen meny, fra design/runde13/anbefalt/index.html. Den står fast øverst når toppen er rullet
-// forbi, viser hvilket kapittel man leser, og har velgeren, så man kan bytte side uten å gå til toppen.
-// På mobil står bare navnet på kapitlet man er i (.naa), og velgeren.
+// KAPITTELLINJEN på siden for bønder: sidens egen innholdsliste, fra design/runde13/anbefalt/index.html. Den står
+// fast øverst når toppen er rullet forbi, og viser hvilket kapittel man leser. Blir den for smal til alle lenkene,
+// ruller den sidelengs, og kapitlet man er i, står midt i den.
+// Forsiden har den ikke lenger, og velgeren «For deg med hage | For bønder» er tatt ut (Svev 5, «Én meny holder»):
+// menyen øverst har de samme lenkene, og «For bønder» står der.
 // Hvert kapittel er et element på siden med id-en som står her. Lenkene er vanlige ankerlenker og virker uten skript.
 export type Kapittel = { id: string; navn: string }
 
-export default function Kapittellinje({ kapitler, les }: { kapitler: Kapittel[]; les: Leser }) {
+export default function Kapittellinje({ kapitler }: { kapitler: Kapittel[] }) {
   const t = useTranslations("landing.kapitler")
   const [lest, settLest] = useState(kapitler[0].id)
   const rull = useRef<HTMLDivElement>(null)
@@ -48,7 +49,6 @@ export default function Kapittellinje({ kapitler, les }: { kapitler: Kapittel[];
     }
   }, [lest])
 
-  const naa = kapitler.find((k) => k.id === lest) ?? kapitler[0]
   return (
     <nav className="kapitler" id="kapitler" aria-label={t("etikett")}>
       <div className="kapittelrull" ref={rull}>
@@ -58,10 +58,6 @@ export default function Kapittellinje({ kapitler, les }: { kapitler: Kapittel[];
           </a>
         ))}
       </div>
-      <a className="naa" href={`#${naa.id}`}>
-        {naa.navn}
-      </a>
-      <Velger les={les} liten />
     </nav>
   )
 }

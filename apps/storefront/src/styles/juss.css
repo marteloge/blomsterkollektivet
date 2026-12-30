@@ -1,27 +1,37 @@
 /* VILKÅRENE OG PERSONVERNET (/vilkar, /personvern, /vilkar-for-bonder). Bygger på blaatrykk.css og toppen på «Om oss»
-   (kommer.css): smulene, en stor tittel og en ingress. Teksten står i lesbar bredde, med innholdslisten ved siden av
-   på store skjermer og over teksten på små. Alt står under .juss, så ingenting treffer andre sider. */
-.juss { padding-top: 28px; padding-bottom: 40px; }
-.juss h1 { margin-top: 30px; font-size: clamp(36px, 7vw, 72px); overflow-wrap: anywhere; }
+   (kommer.css): smulene, en stor tittel og en ingress. Svev (2026-12-29): teksten står i lesbar bredde (55–70 tegn
+   per linje, linjehøyde 1,6), med innholdslisten i flyten ved siden av på store skjermer og foldet sammen over
+   teksten på små. Ingen hvite bokser: luft og tynne linjer. Alt står under .juss, så ingenting treffer andre sider. */
+.juss { padding-top: 28px; padding-bottom: 64px; }
+/* Lenkene i smulene (bibliotek.css) får 44 px høyde å treffe. Luften rundt er trukket fra, så tittelen står der den sto. */
+.juss .bib-smuler { margin-bottom: 26px; }
+.juss .bib-smuler ol { align-items: center; row-gap: 0; }
+.juss .bib-smuler a { display: inline-flex; align-items: center; min-height: 44px; }
+.juss h1 { margin-top: 18px; font-size: clamp(38px, 5vw, 64px); overflow-wrap: anywhere; }
 .juss .gjelder { margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--dus); }
-.juss .oversatt { max-width: 680px; margin-top: 14px; padding: 12px 18px; border-radius: 16px; background: var(--kort); font-size: 15.5px; line-height: 1.45; }
-.juss .inn { max-width: 680px; margin-top: 18px; font-size: 19px; }
+.juss .oversatt { max-width: 560px; margin-top: 16px; padding: 12px 18px; border-radius: 10px; background: var(--flate); font-size: 15.5px; line-height: 1.5; }
+.juss .inn { max-width: 34em; margin-top: 18px; font-size: 20px; line-height: 1.55; }
 
-.jussoppsett { display: grid; grid-template-columns: 250px minmax(0, 700px); gap: 70px; align-items: start; margin-top: 56px; }
+.jussoppsett { display: grid; grid-template-columns: 250px minmax(0, 560px); gap: 80px; align-items: start; margin-top: 56px; }
 
-/* Innholdslisten står fast mens man leser, og kan rulles for seg når den er høyere enn skjermen. */
-.jussinnhold { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; padding: 22px 24px; border-radius: 22px; background: var(--kort); font-size: 15px; line-height: 1.35; }
-.jussinnhold h2 { font: 700 13px/1.2 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--dus); }
-.jussinnhold h2 + :is(ol, ul) { margin-top: 10px; }
-.jussinnhold :is(ol, ul) + h2 { margin-top: 22px; }
+/* Innholdslisten står fast mens man leser, og kan rulles for seg når den er høyere enn skjermen. Den står i flyten:
+   en tynn linje til venstre, ingen boks. */
+.jussinnhold { font-size: 15px; line-height: 1.35; }
+.jussinnhold.stor { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; padding: 2px 4px 4px 20px; border-left: 1px solid var(--linje); }
+.jussinnhold.liten { display: none; }
+.jussinnhold h2 { font: 750 12px/1.4 var(--sans); letter-spacing: .135em; text-transform: uppercase; color: var(--dus); }
+.jussinnhold h2 + :is(ol, ul) { margin-top: 6px; }
+.jussinnhold :is(ol, ul) + h2 { margin-top: 24px; }
 .jussinnhold :is(ol, ul) { list-style: none; }
-.jussinnhold li + li { margin-top: 8px; }
-.jussinnhold a:hover { color: var(--dus); }
+/* Lenkene får 44 px høyde å treffe, uten at listen blir luftigere enn i skissen. */
+.jussinnhold li a { display: flex; align-items: center; min-height: 44px; padding: 4px 0; font-weight: 600; color: var(--blekk); }
+.jussinnhold li a:hover { color: var(--kobolt); text-decoration: underline; text-underline-offset: .2em; }
 
+.jusstekst { font-size: 18px; line-height: 1.6; }
 .jusstekst section { scroll-margin-top: 24px; }
 .jusstekst section + section { margin-top: 56px; }
-.jusstekst h2 { font-size: clamp(28px, 3vw, 38px); }
-.jusstekst h3 { margin-top: 26px; font-size: 22px; }
+.jusstekst h2 { font-size: clamp(28px, 3vw, 36px); line-height: 1.12; }
+.jusstekst h3 { margin-top: 28px; font-size: 22px; }
 .jusstekst p, .jusstekst ul, .jusstekst dl, .jusstekst .jusstabell { margin-top: 14px; }
 .jusstekst h2 + p, .jusstekst h2 + ul, .jusstekst h2 + dl, .jusstekst h2 + .jusstabell { margin-top: 18px; }
 .jusstekst h3 + p { margin-top: 8px; }
@@ -29,33 +39,47 @@
 .jusstekst li + li { margin-top: 6px; }
 .jusstekst .lenke { overflow-wrap: anywhere; }
 
-/* Fakta for hver behandling: Hva, Hvorfor, Grunnlag, Hvem får det, Hvor lenge. */
-.jusstekst dl { display: grid; gap: 0; padding: 6px 24px; border-radius: 22px; background: var(--kort); }
+/* Fakta for hver behandling: Hva, Hvorfor, Grunnlag, Hvem får det, Hvor lenge. Par med tynne linjer. */
+.jusstekst dl { display: grid; gap: 0; border-top: 1px solid var(--linje); border-bottom: 1px solid var(--linje); }
 .jusstekst dl div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 14px 0; }
 .jusstekst dl div + div { border-top: 1px solid var(--linje); }
 .jusstekst dt { font-size: 15px; font-weight: 700; color: var(--dus); }
-.jusstekst dd { font-size: 16.5px; line-height: 1.5; }
+.jusstekst dd { font-size: 16.5px; line-height: 1.55; }
 
-.jusstabell { overflow-x: auto; border-radius: 22px; background: var(--kort); }
-.jusstabell table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.45; }
-.jusstabell :is(th, td) { padding: 12px 18px; text-align: left; vertical-align: top; }
-.jusstabell thead th { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--dus); }
-.jusstabell tbody tr { border-top: 1px solid var(--linje); }
-.jusstabell tbody th { font-weight: 600; }
+.jusstabell { overflow-x: auto; }
+.jusstabell table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.5; }
+.jusstabell :is(th, td) { padding: 12px 18px 12px 0; text-align: left; vertical-align: top; }
+.jusstabell thead th { font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--dus); }
+.jusstabell tr { border-bottom: 1px solid var(--linje); }
+.jusstabell tbody th { font-weight: 650; }
 
 @media (max-width: 900px) {
-  .jussoppsett { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 36px; }
-  .jussinnhold { position: static; max-height: none; }
+  .jussoppsett { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 32px; }
+  .jussinnhold.stor { display: none; }
+  /* På små skjermer er listen foldet sammen over teksten, lukket fra start. */
+  .jussinnhold.liten { display: block; border-top: 1px solid var(--linje); border-bottom: 1px solid var(--linje); }
+  .jussinnhold.liten summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; font-size: 17px; font-weight: 700; color: var(--blekk); cursor: pointer; list-style: none; }
+  .jussinnhold.liten summary::-webkit-details-marker { display: none; }
+  .jussinnhold.liten summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px; border-right: 2px solid var(--kobolt); border-bottom: 2px solid var(--kobolt); rotate: 45deg; translate: 0 -3px; transition: rotate .2s ease; }
+  .jussinnhold.liten details[open] summary::after { rotate: 225deg; translate: 0 3px; }
+  .jussinnhold.liten details[open] { padding-bottom: 16px; }
+  .jussinnhold.liten ol { margin-top: 0; }
+  .jussinnhold.liten ol + h2 { margin-top: 16px; }
+  .juss .inn { font-size: 18px; }
+  .jusstekst { font-size: 16.5px; }
   .jusstekst section + section { margin-top: 44px; }
-  .jusstekst dl { padding: 4px 18px; }
   .jusstekst dl div { grid-template-columns: 1fr; gap: 2px; padding: 12px 0; }
-  /* Tabellene blir kort: én rad per kort, med overskriften foran hver celle. */
-  .jusstabell { overflow: visible; background: none; }
+  /* Tabellene blir en liste: én rad per blokk, med overskriften foran hver celle. */
+  .jusstabell { overflow: visible; }
   .jusstabell thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .jusstabell :is(table, tbody, tr, th, td) { display: block; }
-  .jusstabell tbody tr { padding: 10px 0; border: 0; border-radius: 18px; background: var(--kort); }
-  .jusstabell tbody tr + tr { margin-top: 10px; }
-  .jusstabell :is(th, td) { padding: 4px 18px; }
+  .jusstabell tbody tr { padding: 10px 0; }
+  .jusstabell tbody tr:first-child { border-top: 1px solid var(--linje); }
+  .jusstabell :is(th, td) { padding: 3px 0; }
   .jusstabell tbody th { overflow-wrap: anywhere; }
   .jusstabell td::before { content: attr(data-navn) ": "; font-weight: 700; color: var(--dus); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jussinnhold.liten summary::after { transition: none; }
 }

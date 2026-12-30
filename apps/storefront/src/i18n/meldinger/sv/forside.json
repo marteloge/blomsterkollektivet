@@ -1,10 +1,4 @@
 {
-  "kapitler": {
-    "planter": "Blommorna",
-    "bonder": "Odlarna",
-    "dropp": "Drops",
-    "mer": "Mer än plantor"
-  },
   "topp": {
     "over": "Från norska blomsterodlare",
     "tittel": "Vem odlar <k>din favorit?</k>",
@@ -15,16 +9,8 @@
   },
   "planter": {
     "tittel": "Utforska blommorna",
-    "tekst": "Tryck på en blomma du gillar, så ser du vilken odlare som odlar den.",
     "tomt": "Växtbiblioteket fylls på nu. När sorterna är på plats ser du här vem som odlar dem.",
-    "sokEtikett": "Sök efter en blomma",
-    "sokPlassholder": "Till exempel {farge} eller {slekt}",
-    "farge": "Färg",
-    "alle": "Alla",
     "antall": "{antall, plural, one {# sort} other {# sorter}}",
-    "ligner": "{antall, plural, one {# sort} other {# sorter}} som liknar «{ord}»",
-    "ingenTreff": "Inga träffar",
-    "ingenPasser": "<b>Inga sorter passar «{ord}».</b> Prova en färg eller ett namn.",
     "hvemDyrker": "Vem odlar blomman",
     "dyrkesAv": "Odlas av",
     "iDroppet": "Beställ i dropen {navn}",
@@ -45,7 +31,6 @@
   },
   "bonder": {
     "tittel": "Möt odlarna",
-    "tekst": "Du handlar direkt av odlaren, och odlaren får pengarna.",
     "ingen": "De första odlarna är på väg. Här ser du dem när de har gjort sin sida.",
     "seAlle": "Se alla odlare",
     "seHva": "Se vad {merke} erbjuder",

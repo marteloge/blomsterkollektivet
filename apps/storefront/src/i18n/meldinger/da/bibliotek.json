@@ -18,13 +18,9 @@
     "antallValgt": "{antall, plural, one {# valgt} other {# valgte}}",
     "ingentingValgt": "Intet valgt",
     "fjernAlle": "Fjern alle",
-    "fjernAlleValg": "Fjern alle valg",
     "valgtNa": "Valgt:",
     "fjern": "Fjern {navn}",
     "fjernSok": "Fjern søgningen {q}",
-    "visning": "Visning",
-    "foto": "Foto",
-    "hoder": "Blomsterhoveder",
     "alle": "Alle",
     "vis": "Vis {antall, plural, one {# sort} other {# sorter}}",
     "ingenPasser": "Ingen sorter passer",
@@ -56,13 +52,18 @@
     "vaseliv": {
       "7": "Mindst en uge",
       "10": "Mindst ti dage"
-    }
+    },
+    "fargetelling": "Tallet tæller alle sorter med lidt af farven. Listen samler hver sort under hovedfarven.",
+    "ingenPasserSok": "Ingen sort, art eller avler begynder med «{q}». Prøv et andet ord, eller se alle sorterne.",
+    "ingenPasserValg": "Ingen sorter har alt, du har valgt.",
+    "visAlle": "Vis alle {antall} sorter",
+    "iHovedfarge": "{antall, plural, one {# sort} other {# sorter}} med {farge} som hovedfarve",
+    "visNavn": "Vis navne",
+    "skjulNavn": "Skjul navne"
   },
   "flis": {
     "bildeKommer": "Billede kommer",
-    "utenBilde": ", uden billede",
-    "dyrkesAv": "Dyrkes af {bonder}",
-    "ingenBonde": "Ingen avler endnu"
+    "utenBilde": ", uden billede"
   },
   "panel": {
     "teller": "{nr} af {antall}",
@@ -70,15 +71,11 @@
     "neste": "Næste sort",
     "lukk": "Luk",
     "serien": "{serie}-serien",
-    "blomst": "{cm} blomst",
-    "vaseliv": "{dager} dage i vase",
-    "hoyde": "{cm} høj",
     "kanBestillesAv": "Kan bestilles hos",
     "dyrkesAv": "Dyrkes af",
     "dyrkesOgsaAv": "Dyrkes også af",
     "bestillInnen": "Bestil senest {dato}.",
     "sluttsalg": "Det, der er tilbage, sælges til og med {dato}.",
-    "sendes": "Sendes {nar}.",
     "harIkkeApnet": "Dyrker den, men har ikke åbnet et drop.",
     "ingenBonde": "Ingen avler dyrker den endnu.",
     "ingenBondeFolg": "Følg sorten, så får du en e-mail, når den kan bestilles.",
@@ -196,31 +193,27 @@
     "omSlekten": "Om slægten {slekt}",
     "serie": "{serie}-serien",
     "latinsk": "Latinsk",
-    "merke": {
-      "blomst": "{blomst} blomst",
-      "liv": "{kulde} {levetid}",
-      "vaseliv": "{antall, plural, one {# dag} other {# dage}} i vase",
-      "vaselivSpenn": "{min}–{max} dage i vase",
-      "hoyde": "{hoyde} høj",
-      "blomstrer": "Blomstrer {nar}"
-    },
-    "kulde": {
-      "hardfor": "Hårdfør",
-      "halvhardfor": "Halvhårdfør",
-      "varmekjaer": "Varmekrævende"
-    },
     "kanBestillesAv": "Kan bestilles hos",
     "dyrkesAv": "Dyrkes af",
     "dyrkesOgsaAv": "Dyrkes også af",
     "bestillInnen": "Bestil senest {dato}.",
     "sluttsalg": "Det, der er tilbage, sælges til og med {dato}.",
     "stengt": "Droppet tager ikke imod bestillinger lige nu.",
-    "sendes": "Sendes {nar}.",
     "apner": "Droppet åbner {dato}.",
     "kommer": "Et drop kommer snart.",
     "harIkkeApnet": "Dyrker den, men har ikke åbnet et drop.",
     "ingenBonde": "Ingen avler dyrker den endnu.",
-    "ingenBondeFolg": "Følg sorten, så får du en mail, når den kan bestilles."
+    "ingenBondeFolg": "Følg sorten, så får du en mail, når den kan bestilles.",
+    "salg": {
+      "tittel": "Salg",
+      "apent": "Kan bestilles nu fra {antall, plural, one {# avler} other {# avlere}}.",
+      "planlagtDato": "Et drop med sorten åbner {dato}.",
+      "planlagt": "Et drop med sorten kommer snart.",
+      "stengt": "Droppet er udsolgt eller lukket for bestillinger.",
+      "avsluttet": "Det seneste drop med sorten er afsluttet.",
+      "ingen": "Ingen drops sælger sorten lige nu.",
+      "seDroppet": "Se i droppet"
+    }
   },
   "galleri": {
     "navn": "Billeder af {navn}",
@@ -252,7 +245,6 @@
     "bestillInnen": "Bestil senest {dato}",
     "apner": "Åbner {dato}",
     "kommer": "Kommer snart",
-    "sendes": "Sendes {nar}",
     "ingen": "Ingen drops sælger {navn} lige nu."
   },
   "faq": {
@@ -326,5 +318,13 @@
       "sporsmal": "Hvor stor er blomsten på {navn}?",
       "svar": "Blomsten på {navn} er {blomst}."
     }
+  },
+  "prove": {
+    "tittel": "Prøvedrops",
+    "merke": "Prøve",
+    "tekst": "Viser, hvordan butikken fungerer. Ikke et rigtigt salg."
+  },
+  "levering": {
+    "sendes": "Sendes {nar}."
   }
 }

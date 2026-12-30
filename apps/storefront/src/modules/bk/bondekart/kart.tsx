@@ -4,11 +4,13 @@ import { Kartbonde, Land, Punkt } from "@lib/bk/kart-typer"
 import type { GeoJSONSource, LngLatBounds, Map as Kartet } from "maplibre-gl"
 import { useTranslations } from "next-intl"
 import { RefObject, useEffect, useRef, useState } from "react"
-import { KARTSTIL, lastMaplibre, NAL, postkreditt, RING, varmBunn } from "./maplibre"
+import { blekk, KARTSTIL, lastMaplibre, NAL, postkreditt, RING, varmBunn } from "./maplibre"
 
 // KARTET over bøndene: nålene samles i klynger med et tall når de står tett. Et trykk på en klynge zoomer inn, et
 // trykk på en nål åpner kortet (Bondekart tegner det). Musen over et kort i listen gir nålen en ring, også når den
 // ligger i en klynge. Utsnittet viser alle treffene, eller deg og de fire nærmeste.
+// Laster ikke kartet (MapLibre, stilen eller flisene feiler, eller det har ikke lastet etter VENT), sier det fra med
+// feilet(). Bondekart lar da listen fylle plassen og viser «Prøv igjen».
 
 export type Treff = { bonde: Kartbonde; km: number | null }
 
@@ -24,7 +26,11 @@ type Props = {
   synlig: boolean
   smal: boolean
   kortRef: RefObject<HTMLElement | null>
+  feilet: () => void
 }
+
+// Så lenge kartet får på seg før det regnes som feilet. Stilen og de første flisene kommer som regel på et par sekunder.
+const VENT = 10000
 
 type Egenskaper = { id: string; navn: string }
 
@@ -55,7 +61,6 @@ export default function Kart(p: Props) {
   const kart = useRef<Kartet | null>(null)
   const ramme = useRef<(() => LngLatBounds) | null>(null)
   const [klar, settKlar] = useState(false)
-  const [feilet, settFeilet] = useState(false)
   // Det kartets egne hendelser trenger, alltid det siste.
   const siste = useRef(p)
   useEffect(() => {
@@ -91,6 +96,15 @@ export default function Kart(p: Props) {
   // Kartet lages én gang, etter at listen er tegnet.
   useEffect(() => {
     let avbrutt = false
+    let lastet = false
+    const feil = (grunn: unknown) => {
+      if (!avbrutt && !lastet) {
+        avbrutt = true
+        console.warn("Kartet kunne ikke lastes:", grunn)
+        siste.current.feilet()
+      }
+    }
+    const tidsfrist = setTimeout(() => feil("brukte for lang tid"), VENT)
     lastMaplibre()
       .then((ml) => {
         if (avbrutt || !flate.current) {
@@ -116,9 +130,28 @@ export default function Kart(p: Props) {
           new ml.AttributionControl({ compact: true, customAttribution: postkreditt(t("kartet.kreditt")) }),
           siste.current.smal ? "top-left" : "bottom-right"
         )
-        k.on("error", (e) => console.warn("Kartet:", e.error?.message))
+        // Kartet regnes som lastet når den første flisen med land og vann er kommet. «load» kommer allerede når stilen
+        // er lest, så med flisene blokkert ville kartet ellers stått som et tomt felt uten at noe sa fra.
+        k.on("sourcedata", (e) => {
+          if (!lastet && e.tile && e.source.type === "vector") {
+            lastet = true
+            clearTimeout(tidsfrist)
+          }
+        })
+        // Før det betyr en feil at stilen ikke kom, eller at flisene ikke kommer (blokkert eller nede). Én flis som
+        // mangler, er ikke nok: kartet står likevel. Etter at det har lastet, er feilen bare en flis.
+        let flisfeil = 0
+        k.on("error", (e) => {
+          const flis = "sourceId" in e || "tile" in e
+          if (lastet || (flis && ++flisfeil < 4)) {
+            console.warn("Kartet:", e.error?.message)
+          } else {
+            feil(e.error?.message)
+          }
+        })
         k.on("load", () => {
           varmBunn(k)
+          const tekst = blekk(k.getContainer())
           k.addSource("bonder", { type: "geojson", data: samling([]), cluster: true, clusterRadius: 46, clusterMaxZoom: 10 })
           k.addSource("valgt", { type: "geojson", data: samling([]) })
           k.addSource("meg", { type: "geojson", data: samling([]) })
@@ -127,7 +160,7 @@ export default function Kart(p: Props) {
             id: "meg",
             type: "circle",
             source: "meg",
-            paint: { "circle-color": "#000000", "circle-radius": 6, "circle-stroke-width": 3, "circle-stroke-color": "#FFFFFF" },
+            paint: { "circle-color": tekst, "circle-radius": 6, "circle-stroke-width": 3, "circle-stroke-color": "#FFFFFF" },
           })
           k.addLayer({
             id: "klynger",
@@ -138,7 +171,7 @@ export default function Kart(p: Props) {
               "circle-color": NAL,
               "circle-radius": ["step", ["get", "point_count"], 17, 4, 21, 8, 25],
               "circle-stroke-width": 4,
-              "circle-stroke-color": "rgba(255, 237, 224, .9)",
+              "circle-stroke-color": "rgba(255, 252, 247, .9)",
             },
           })
           k.addLayer({
@@ -152,7 +185,7 @@ export default function Kart(p: Props) {
               "text-size": 14,
               "text-allow-overlap": true,
             },
-            paint: { "text-color": "#FFEDE0" },
+            paint: { "text-color": "#FFFFFF" },
           })
           k.addLayer({
             id: "punkter",
@@ -175,7 +208,7 @@ export default function Kart(p: Props) {
               "text-anchor": "top",
               "text-optional": true,
             },
-            paint: { "text-color": "#000000", "text-halo-color": "#FFFFFF", "text-halo-width": 1.6 },
+            paint: { "text-color": tekst, "text-halo-color": "#FFFFFF", "text-halo-width": 1.6 },
           })
           k.addLayer({
             id: "valgtring",
@@ -230,14 +263,10 @@ export default function Kart(p: Props) {
           })
         }
       })
-      .catch((feil) => {
-        console.warn("Kartet kunne ikke lastes:", feil)
-        if (!avbrutt) {
-          settFeilet(true)
-        }
-      })
+      .catch(feil)
     return () => {
       avbrutt = true
+      clearTimeout(tidsfrist)
       kart.current?.remove()
       kart.current = null
     }
@@ -292,7 +321,7 @@ export default function Kart(p: Props) {
     k.easeTo({ center: [punkt.lon, punkt.lat], offset: [0, -(hoyde + 78) / 2], duration: 400 })
   }, [klar, p.apen, p.smal, p.kortRef])
 
-  const melding = feilet ? t("kartet.lasterIkke") : p.treff.length === 0 ? t("kartet.ingenPasser") : null
+  const melding = p.treff.length === 0 ? t("kartet.ingenPasser") : null
   return (
     <>
       <div className="kartflate" ref={flate} />

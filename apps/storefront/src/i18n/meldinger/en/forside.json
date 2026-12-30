@@ -1,10 +1,4 @@
 {
-  "kapitler": {
-    "planter": "The flowers",
-    "bonder": "The growers",
-    "dropp": "Drops",
-    "mer": "More than plants"
-  },
   "topp": {
     "over": "From Norwegian flower farmers",
     "tittel": "Who grows <k>your favourite?</k>",
@@ -15,16 +9,8 @@
   },
   "planter": {
     "tittel": "Explore the flowers",
-    "tekst": "Tap a flower you like to see which grower grows it.",
     "tomt": "The plant library is filling up now. Once the varieties are in, you will see here who grows them.",
-    "sokEtikett": "Search for a flower",
-    "sokPlassholder": "For example {farge} or {slekt}",
-    "farge": "Colour",
-    "alle": "All",
     "antall": "{antall, plural, one {# variety} other {# varieties}}",
-    "ligner": "{antall, plural, one {# variety} other {# varieties}} similar to «{ord}»",
-    "ingenTreff": "No matches",
-    "ingenPasser": "<b>No varieties match «{ord}».</b> Try a colour or a name.",
     "hvemDyrker": "Who grows the flower",
     "dyrkesAv": "Grown by",
     "iDroppet": "Order in the drop {navn}",
@@ -45,7 +31,6 @@
   },
   "bonder": {
     "tittel": "Meet the growers",
-    "tekst": "You buy straight from the grower, and the grower gets the money.",
     "ingen": "The first growers are on their way. You will see them here once they have made their page.",
     "seAlle": "See all growers",
     "seHva": "See what {merke} offers",

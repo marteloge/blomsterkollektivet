@@ -1,14 +1,13 @@
 /* PLANLEGG BRETTET (modules/bk/dropp/planlegg.tsx). Før droppet åpner, står «Lagre brettet» og «Tøm brettet» under
-   brettet på planflaten (planflate.css). Feltet er som feltene i forespørselen (foresporsel.css, .felt input). */
+   brettet på planflaten (planflate.css). Feltet er som feltene i Svev: 10 px radius og streken --kontur. */
 .planlegg { display: flex; flex-direction: column; }
 .planlegg-epost { display: grid; gap: 6px; margin-top: 16px; font-size: 14px; font-weight: 600; }
-.planlegg-epost input { width: 100%; padding: 12px 18px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--bunn); font-size: 16px; }
-.planlegg-epost input:focus-visible { outline: 2px solid var(--knapp); outline-offset: 2px; }
+.planlegg-epost input { width: 100%; min-height: 48px; padding: 12px 16px; border: 1px solid var(--kontur); border-radius: 10px; background: var(--kort); font-size: 16px; }
+.planlegg-epost input:focus-visible { border-color: var(--kobolt); outline: 3px solid var(--kobolt); outline-offset: 1px; }
 .planlegg-felle { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .planlegg-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; }
 .planlegg-knapper:empty { display: none; }
 .planlegg-knapper .knapp { flex: 1; padding: 12px 18px 13px; font-size: 15px; text-align: center; }
-.planlegg-knapper .knapp:hover { background: var(--knapp); color: var(--bunn); filter: brightness(1.15); }
 .planlegg .knapp:disabled { opacity: .45; cursor: default; }
 .planlegg-tom { margin-left: auto; padding: 4px 0; border: 0; background: none; font-size: 14px; font-weight: 600; color: var(--dus); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .planlegg-tom:hover { color: var(--blekk); }

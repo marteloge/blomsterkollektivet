@@ -7,10 +7,11 @@
 .folgknapp .hake, .folgknapp.folger .bjelle { display: none; }
 .folgknapp.folger .hake { display: block; animation: folghak .35s cubic-bezier(.2, 1.4, .4, 1); }
 @keyframes folghak { from { scale: .3; opacity: 0; } }
-.knapp.folgknapp.folger { background: var(--kort); border-color: var(--kort); color: var(--blekk); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
-.knapp.folgknapp.folger:hover { border-color: var(--blekk); }
-.knapp.kontur.folgknapp:not(.folger) { background: none; color: var(--knapp); }
-.knapp.kontur.folgknapp:not(.folger):hover { background: var(--knapp); color: var(--bunn); }
+/* Når hun følger, er knappen et valg som er på (som .valgknapp): haken og en kobolt kontur, uten fyll og uten skygge. */
+.knapp.folgknapp.folger { border-color: var(--kobolt); background: none; color: var(--kobolt); box-shadow: inset 0 0 0 1px var(--kobolt); }
+.knapp.folgknapp.folger:hover { background: var(--flate); color: var(--kobolt); }
+.knapp.sekundaer.folgknapp:not(.folger) { background: none; color: var(--knapp); }
+.knapp.sekundaer.folgknapp:not(.folger):hover { background: var(--knapp); color: var(--knapptekst, #fff); }
 .folgknapp[aria-busy="true"] { opacity: .6; cursor: progress; }
 .folgknapp.liten { min-height: 44px; padding: 0 18px 0 14px; border: 1.5px solid var(--knapp); border-radius: 999px; background: none; color: var(--knapp); font-size: 15px; font-weight: 700; cursor: pointer; gap: 8px; }
 .folgknapp.liten svg { width: 18px; height: 18px; }

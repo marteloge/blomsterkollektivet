@@ -5,7 +5,7 @@ import type { Map as Kartet, Marker } from "maplibre-gl"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 import { useEffect, useRef, useState } from "react"
-import { KARTSTIL, lastMaplibre, postkreditt, varmBunn } from "./maplibre"
+import { KARTSTIL, lastMaplibre, NAL, postkreditt, varmBunn } from "./maplibre"
 import "maplibre-gl/dist/maplibre-gl.css"
 import "styles/bondekart.css"
 
@@ -84,7 +84,8 @@ export default function BesokKart({ valgt, lagret }: Props) {
           "bottom-right"
         )
         k.on("load", () => varmBunn(k))
-        const nal = new ml.Marker({ color: "#5E1A2B" }).setLngLat([start.lon, start.lat]).addTo(k)
+        // Samme koboltblå nål som på /bonde (NAL følger --kobolt).
+        const nal = new ml.Marker({ color: NAL }).setLngLat([start.lon, start.lat]).addTo(k)
         nal.on("dragend", async () => {
           const { lat, lng } = nal.getLngLat()
           settMelding("")

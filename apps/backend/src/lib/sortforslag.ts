@@ -114,11 +114,14 @@ export async function lesForslagForBonde(container: MedusaContainer, bonde_id: s
 }
 
 // Artene bonden kan legge en ny sort under: alle som er godkjent, og de hun selv har foreslått.
+// levetid og bruk er med for forslagene til merkelapper i oppsettet og endringsskjemaet for et dropp.
 export async function lesValgbareArter(container: MedusaContainer, bonde_id: string) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data: arter } = await query.graph({
     entity: "planteart",
-    fields: ["id", "handle", "latinsk_navn", "navn", "status", "serier.navn", "sorter.id", "sorter.status"],
+    fields: [
+      "id", "handle", "latinsk_navn", "navn", "status", "levetid", "bruk", "serier.navn", "sorter.id", "sorter.status",
+    ],
     filters: { status: ["godkjent", "foreslatt"] },
   })
   const egne = new Set(await forslagsider(container, bonde_id))
@@ -133,6 +136,8 @@ export async function lesValgbareArter(container: MedusaContainer, bonde_id: str
       latinsk_navn: art.latinsk_navn,
       navn: art.navn,
       status: art.status as "godkjent" | "foreslatt",
+      levetid: art.levetid,
+      bruk: art.bruk,
       serier: art.serier.flatMap((serie) => (serie ? [serie.navn] : [])),
     }))
 }

@@ -1,22 +1,24 @@
 import { sortadresse } from "@lib/bk/nettsted"
-import { Fargegruppe, Oversiktssort, Visningsnavn } from "@lib/bk/typer"
-import { useFormatter, useTranslations } from "next-intl"
+import { Fargegruppe, Visningsnavn } from "@lib/bk/typer"
+import { useTranslations } from "next-intl"
 import { CSSProperties, memo, MouseEvent } from "react"
-import { cm, FARGER, fargetekst, sortfarger } from "./tekster"
-import { bondeneTil, erFoto, FREMME, hovedfarge, SAMLES_OVER, Visning } from "./utvalg"
+import { FARGER, sortfarger } from "./tekster"
+import { Bibliotekssort, FREMME, hovedfarge, SAMLES_OVER, Visning } from "./utvalg"
 
-// FLISENE (Foto) og HODENE (Hoder) i plantebiblioteket, med samme lenke til sortens side. Med JavaScript åpner et trykk
-// panelet i stedet (velg), og lenken er for å åpne sorten i en ny fane og for søkemotorene.
+// SORTSKORTENE i plantebiblioteket (Svev, designmalen #bibliotek): blomsterhodet på samme flate for alle, med luft
+// rundt, slektsnavnet lite og sortnavnet under. Ingen boks og ingen skygge, så formene får variere: en løvemunn står
+// høy og smal ved siden av en rund skabiosa. Med JavaScript åpner et trykk panelet i stedet (velg), og lenken er for å
+// åpne sorten i en ny fane og for søkemotorene.
 
 // Trykket på en sort (samme funksjon hele tiden), og sorten som er valgt (panelet står åpent for den).
 type Velgfunksjon = (handle: string, e: MouseEvent<HTMLAnchorElement>) => void
 type Velg = { velg: Velgfunksjon; valgt: string | null }
-// Én flis eller ett hode tegnes bare på nytt når sorten, plassen eller valget endres, så et filterbytte med 300 sorter
+// Ett kort tegnes bare på nytt når sorten, plassen eller valget endres, så et filterbytte med 300 sorter
 // bare rører dem som kommer og går.
-type Blomst = { sort: Oversiktssort; i: number; valgt: boolean; velg: Velgfunksjon }
+type Blomst = { sort: Bibliotekssort; i: number; valgt: boolean; velg: Velgfunksjon }
 
 // Bilder lenger ned enn de første radene lastes først når de nærmer seg skjermen.
-const LAT = { foto: 9, hoder: 20 }
+const LAT = 18
 
 // Prikken i fargevalgene og på flisen. To fargegrupper gir en delt prikk.
 export function Prikk({ grupper }: { grupper: string[] }) {
@@ -24,7 +26,7 @@ export function Prikk({ grupper }: { grupper: string[] }) {
   return <i className="prikk" style={{ "--f": farger["--t"], "--f2": farger["--t2"] } as CSSProperties} aria-hidden="true" />
 }
 
-// Handleposen: kan bestilles nå. Som ikon i tekst, eller i en burgunder skive på flisen og ved hodet.
+// Handleposen: kan bestilles nå. Som ikon i tekst, eller i en kobolt skive i hjørnet av bildet.
 export function Kanikon() {
   return <i className="kanikon" aria-hidden="true" />
 }
@@ -44,136 +46,65 @@ export function Plantenavn({ navn }: { navn: Visningsnavn }) {
   return navn.navn_latinsk ? <i lang="la">{navn.navn}</i> : <>{navn.navn}</>
 }
 
-const Flis = memo(function Flis({ sort, i, valgt, velg }: Blomst) {
+const Kort = memo(function Kort({ sort, i, valgt, velg }: Blomst) {
   const t = useTranslations("bibliotek")
-  const format = useFormatter()
-  const lat = i > LAT.foto ? "lazy" : undefined
-  const foto = sort.stilker && erFoto(sort.stilker) ? sort.stilker : null
-  const frilagt = sort.stilker && !foto ? sort.stilker : null
-  const bonder = bondeneTil(sort)
-  const storrelse = cm(sort.blomst_cm_min, sort.blomst_cm_max)
-  return (
-    <li className={foto ? "flis flis-hel" : "flis"} style={{ ...sortfarger(sort.fargegrupper), "--i": i } as CSSProperties}>
-      <a
-        className="flislenke"
-        href={sortadresse(sort.art.slekt.handle, sort.handle)}
-        data-sort={sort.handle}
-        data-nokkel={`sort:${sort.handle}`}
-        aria-current={valgt ? "true" : undefined}
-        onClick={(e) => velg(sort.handle, e)}
-      >
-        {foto && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="fbak" src={foto.url} alt="" loading={lat} decoding="async" />
-        )}
-        <span className="fbilde">
-          {frilagt ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className="fstilk" src={frilagt.url} alt="" loading={lat} decoding="async" />
-          ) : !foto && sort.portrett ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className="fstilk fhodestor" src={sort.portrett.url} alt="" loading={lat} decoding="async" />
-          ) : (
-            !foto && <Plassholder klasse="fstilk" tekst={t("flis.bildeKommer")} />
-          )}
-          {sort.stilker && sort.portrett && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className="fhode" src={sort.portrett.url} alt="" loading="lazy" decoding="async" />
-          )}
-        </span>
-        {sort.selges_i.length > 0 && (
-          <span className="kanmerke" title={t("kanBestilles")}>
-            <Kanikon />
-            <span className="skjult">{t("kanBestilles")}. </span>
-          </span>
-        )}
-        <span className="ftekst">
-          <b>
-            {sort.fullt_navn}
-            {!sort.stilker && !sort.portrett && <span className="skjult">{t("flis.utenBilde")}</span>}
-          </b>
-          <span className="fart">
-            <Plantenavn navn={sort.art} />
-          </span>
-          <span className="fom">
-            {sort.fargegrupper.length > 0 && <Prikk grupper={sort.fargegrupper} />}
-            {[fargetekst(t, format, sort), storrelse].filter(Boolean).join(" · ")}
-          </span>
-          <span className="fmer" aria-hidden="true">
-            {bonder.length
-              ? t("flis.dyrkesAv", { bonder: format.list(bonder.map((bonde) => bonde.merke), { type: "conjunction" }) })
-              : t("flis.ingenBonde")}
-          </span>
-        </span>
-      </a>
-    </li>
-  )
-})
-
-const Hode = memo(function Hode({ sort, i, valgt, velg }: Blomst) {
-  const t = useTranslations("bibliotek")
+  // Hodet først, for alle sortene skal ha samme slags bilde på samme flate. Bare uten hode står stilkene.
+  const bilde = sort.portrett ?? sort.stilker
+  const kan = sort.selges_i.length > 0
   return (
     <li style={{ "--i": i } as CSSProperties}>
       <a
-        className="treff"
+        className="sortskort"
         href={sortadresse(sort.art.slekt.handle, sort.handle)}
         data-sort={sort.handle}
         data-nokkel={`sort:${sort.handle}`}
         aria-current={valgt ? "true" : undefined}
         onClick={(e) => velg(sort.handle, e)}
       >
-        {sort.portrett ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={sort.portrett.url} alt="" loading={i > LAT.hoder ? "lazy" : undefined} decoding="async" />
-        ) : (
-          <Plassholder klasse="hodeplass" tekst={sort.fullt_navn} />
-        )}
-        <b className={sort.portrett ? undefined : "skjult"}>
-          {sort.fullt_navn}
-          <span className="skjult">, </span>
-          <span className="hart">
-            <Plantenavn navn={sort.art} />
-          </span>
-        </b>
-        {sort.selges_i.length > 0 && (
-          <span className="kan" title={t("kanBestilles")}>
-            <Kanikon />
-            <span className="skjult">, {t("kanBestilles").toLocaleLowerCase()}</span>
-          </span>
-        )}
-        {!sort.portrett && <span className="skjult">{t("flis.utenBilde")}</span>}
+        <span className="kbilde">
+          {bilde ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={bilde.url} alt="" loading={i > LAT ? "lazy" : undefined} decoding="async" />
+          ) : (
+            <Plassholder klasse="kplass" tekst={t("flis.bildeKommer")} />
+          )}
+          {kan && (
+            <span className="kan" title={t("kanBestilles")}>
+              <Kanikon />
+            </span>
+          )}
+        </span>
+        <span className="kslekt">
+          <Plantenavn navn={sort.art.slekt} />
+          <span className="skjult">: </span>
+        </span>
+        <b className="knavn">{sort.fullt_navn}</b>
+        {kan && <span className="skjult">, {t("kanBestilles").toLocaleLowerCase()}</span>}
+        {!bilde && <span className="skjult">{t("flis.utenBilde")}</span>}
       </a>
     </li>
   )
 })
 
-function Liste({ liste, visning, start, antall, velg }: { liste: Oversiktssort[]; visning: Visning; start: number; antall: number; velg: Velg }) {
-  if (visning === "foto") {
-    return (
-      <ul className="fliser">
-        {liste.map((sort, i) => (
-          <Flis key={sort.handle} sort={sort} i={start + i} valgt={velg.valgt === sort.handle} velg={velg.velg} />
-        ))}
-      </ul>
-    )
-  }
-  // Med få sorter blir hodene store, så klyngen fyller første skjerm.
-  const [bred, smal] = antall <= 18 ? [6, 3] : [9, 4]
+// Kortene i et rutenett. «Skjul navn» (visning hoder) tar bort navnene for øyet, så bare blomstene står igjen.
+// Skjermleseren får navnene uansett.
+function Liste({ liste, visning, start, velg }: { liste: Bibliotekssort[]; visning: Visning; start: number; velg: Velg }) {
   return (
-    <ul className="hodeklynge" style={{ "--per-bred": bred, "--per-smal": smal } as CSSProperties}>
+    <ul className={visning === "hoder" ? "kortene utennavn" : "kortene"}>
       {liste.map((sort, i) => (
-        <Hode key={sort.handle} sort={sort} i={start + i} valgt={velg.valgt === sort.handle} velg={velg.velg} />
+        <Kort key={sort.handle} sort={sort} i={start + i} valgt={velg.valgt === sort.handle} velg={velg.velg} />
       ))}
     </ul>
   )
 }
 
 // Treffene i valgt visning. Over SAMLES_OVER sorter samles de etter hovedfargen, og hver sort står én gang. De første
-// i hver farge står fremme, resten ligger i en <details> som virker uten JavaScript.
-export function Treffliste({ liste, visning, velg }: { liste: Oversiktssort[]; visning: Visning; velg: Velg }) {
+// i hver farge står fremme, resten ligger i en <details> som virker uten JavaScript. Tallet ved overskriften teller
+// etter hovedfargen og sier det, for fargefilteret teller alle med fargen (se TELLEREGLENE i utvalg.ts).
+export function Treffliste({ liste, visning, velg }: { liste: Bibliotekssort[]; visning: Visning; velg: Velg }) {
   const t = useTranslations("bibliotek")
   if (liste.length <= SAMLES_OVER) {
-    return <Liste liste={liste} visning={visning} start={0} antall={liste.length} velg={velg} />
+    return <Liste liste={liste} visning={visning} start={0} velg={velg} />
   }
   const fremme = FREMME[visning]
   let start = 0
@@ -192,15 +123,22 @@ export function Treffliste({ liste, visning, velg }: { liste: Oversiktssort[]; v
             <h2 id={`fb-${farge}`}>
               {farge !== "uten" && <Prikk grupper={[farge]} />}
               {farge === "uten" ? t("utvalg.andreFarger") : t(`verdi.farge.${farge as Fargegruppe}`)}{" "}
-              <small>{t("antallSorter", { antall: iFargen.length })}</small>
+              <small>
+                {farge === "uten"
+                  ? t("antallSorter", { antall: iFargen.length })
+                  : t("utvalg.iHovedfarge", {
+                      antall: iFargen.length,
+                      farge: t(`verdi.farge.${farge as Fargegruppe}`).toLocaleLowerCase(),
+                    })}
+              </small>
             </h2>
-            <Liste liste={iFargen.slice(0, fremme)} visning={visning} start={forst} antall={liste.length} velg={velg} />
+            <Liste liste={iFargen.slice(0, fremme)} visning={visning} start={forst} velg={velg} />
             {rest.length > 0 && (
               <details className="resten">
                 <summary>
                   <span className="pil">{t("utvalg.visFlere", { antall: rest.length })}</span>
                 </summary>
-                <Liste liste={rest} visning={visning} start={forst + fremme} antall={liste.length} velg={velg} />
+                <Liste liste={rest} visning={visning} start={forst + fremme} velg={velg} />
               </details>
             )}
           </section>

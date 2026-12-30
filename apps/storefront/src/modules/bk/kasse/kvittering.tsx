@@ -1,9 +1,10 @@
 import type { Kvittering as Data } from "@lib/bk/kasse-typer"
 import { bondeadresse, droppadresse } from "@lib/bk/nettsted"
 import type { Dropp } from "@lib/bk/typer"
+import { sendesetning } from "@modules/bk/dropp/levering"
 import { merkene } from "@modules/bk/felles/bondemerke"
 import { kr, stor } from "@modules/bk/felles/format"
-import { useFormatter, useTranslations } from "next-intl"
+import { useFormatter, useLocale, useTranslations } from "next-intl"
 import Link from "next/link"
 import { hoderPaBrett, Selger, Vilkar } from "./felles"
 
@@ -23,6 +24,7 @@ export default function Kvittering(props: {
   const { k, dropp, status } = props
   const t = useTranslations("kasse")
   const td = useTranslations("dropp")
+  const sprak = useLocale()
   const format = useFormatter()
   const merke = k.selger?.merke ?? ""
   const hoder = dropp ? hoderPaBrett(dropp, k.linjer) : []
@@ -40,7 +42,6 @@ export default function Kvittering(props: {
   const adresse = k.selger
     ? [k.selger.adresse, [k.selger.postnummer, k.selger.poststed].filter(Boolean).join(" ")].filter(Boolean).join(", ")
     : ""
-  const b = (del: React.ReactNode) => <b>{del}</b>
   const kort = k.betaling?.mate === "kort" ? k.betaling : null
   // Mengderabatten og rabattkodene står hver for seg. sum.rabatt er alle til sammen.
   const mengderabatt = Math.round((k.sum.rabatt - k.rabattkoder.reduce((s, r) => s + r.belop, 0)) * 100) / 100
@@ -71,21 +72,31 @@ export default function Kvittering(props: {
               ? t("kvittering.mottattKort", { merke, epost: k.epost })
               : t("kvittering.mottatt", { merke, epost: k.epost })}
         </p>
-        <p className="kasse-nummer">
-          <span>{t.rich("kvittering.nummer", { nummer: k.nummer, b })}</span>
-          <span>{t.rich("kvittering.lagtInn", { dato, b })}</span>
-          {kort ? (
-            <span>
-              {kort.lommebok
-                ? t.rich("kvittering.betaltMedLommebok", { lommebok: kort.lommebok, b })
-                : kort.merke && kort.siste4
-                  ? t.rich("kvittering.betaltMedKort", { kort: kort.merke, siste: kort.siste4, b })
-                  : t.rich("kvittering.betaltMedKortUten", { b })}
-            </span>
-          ) : (
-            k.test && <span>{t.rich("kvittering.betaltMed", { b })}</span>
+        {/* Fakta om bestillingen som par i <dl>: nummeret, dagen og hvordan den er betalt. */}
+        <dl className="kasse-nummer">
+          <div>
+            <dt>{t("kvittering.bestilling")}</dt>
+            <dd>{t("kvittering.nr", { nummer: k.nummer })}</dd>
+          </div>
+          <div>
+            <dt>{t("kvittering.lagtInn")}</dt>
+            <dd>{dato}</dd>
+          </div>
+          {(kort || k.test) && (
+            <div>
+              <dt>{t("kvittering.betalt")}</dt>
+              <dd>
+                {!kort
+                  ? t("kvittering.betaltTest")
+                  : kort.lommebok
+                    ? kort.lommebok
+                    : kort.merke && kort.siste4
+                      ? t("kvittering.betaltKort", { kort: kort.merke, siste: kort.siste4 })
+                      : t("kvittering.betaltKortUten")}
+              </dd>
+            </div>
           )}
-        </p>
+        </dl>
         {k.test && <span className="kasse-test">{t("kvittering.test")}</span>}
       </section>
 
@@ -95,7 +106,8 @@ export default function Kvittering(props: {
           {t("kvittering.naTekst", { merke })}
         </li>
         <li>
-          <b>{stor(k.dropp.sendes)}</b>
+          {/* Henting: tiden alene. Sending: «Sendes april 2027», eller bondens egen setning (dropp/levering.ts). */}
+          <b>{k.henting ? stor(k.dropp.sendes) : sendesetning(k.dropp.sendes, sprak, (nar) => td("kort.sendes", { nar }))}</b>
           {k.henting ? t("kvittering.hentesTekst", { navn: k.henting.navn }) : t("kvittering.sendesTekst")}
         </li>
         <li>
@@ -257,7 +269,7 @@ export default function Kvittering(props: {
           </Link>
         )}
         {k.selger && (
-          <Link className="knapp kontur" href={bondeadresse(k.selger.handle)}>
+          <Link className="knapp sekundaer" href={bondeadresse(k.selger.handle)}>
             {t("kvittering.seAlt", { merke })}
           </Link>
         )}

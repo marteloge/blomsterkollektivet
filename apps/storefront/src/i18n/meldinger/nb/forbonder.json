@@ -62,8 +62,8 @@
         "tekst": "Dropp, kurs, selvplukk og bryllup, ikke bare en handlekurv."
       }
     },
-    "virker": "Din egen side, følgere, kurs med påmelding, forespørsler og omtaler. Dropp kan settes opp.",
-    "kommer": "Betaling i kassen og for kurs, assistenten og salg til butikker."
+    "virker": "Din egen side, dropp, følgere, kurs med påmelding, forespørsler og omtaler. Assistenten med Premium.",
+    "kommer": "Ekte betaling i kassen, betaling for kurs og salg til butikker."
   },
   "synlighet": {
     "idag": "Du når dem som allerede følger deg på Instagram.",
@@ -107,8 +107,8 @@
         "tekst": "Kundene bestiller, og du ser tallene."
       }
     },
-    "status": "Dropp virker, betaling kommer",
-    "betaling": "Betalingen i kassen er ikke koblet på ennå, så ingen kan betale for et dropp i dag. Planen er at kunden betaler med Vipps, og at pengene går til ditt eget salgssted.",
+    "status": "Dropp virker, ekte betaling kommer",
+    "betaling": "Kunden betaler med kort, Apple Pay eller Google Pay, og pengene går rett til din egen konto hos Stripe. Betalingen er bygget og prøvd i testmodus, men ekte betaling er ikke slått på ennå.",
     "eksempel": {
       "dropp": "Vårdroppet",
       "tall": "214 plugger fra 38 kunder",
@@ -193,13 +193,13 @@
   "assistent": {
     "idag": "Du må inn på en PC for å se hva som er bestilt.",
     "tittel": "Spør fra åkeren",
-    "tekst": "Systemet er laget for bonden, ikke for skjermen. Planen er at du kobler din egen KI, som Claude eller ChatGPT, til butikken, og skriver eller snakker til den fra mobilen. Det er bygget, men ikke åpnet ennå, og kommer for Premium. Det som går ut til kundene, venter på at du godkjenner det.",
+    "tekst": "Systemet er laget for bonden, ikke for skjermen. Med Premium kobler du din egen KI, som Claude eller ChatGPT, til butikken, og skriver eller snakker til den fra mobilen. E-post til følgerne går ikke ut før du har sagt ja, og et dropp er fortsatt en søknad til oss.",
     "punkter": {
       "1": "Spør hva som er bestilt, og hva som skal pakkes.",
       "2": "Legg inn et kurs eller søk om et dropp med vanlige ord.",
       "3": "Se forespørslene og svar på omtalene."
     },
-    "status": "Bygget, ikke åpnet ennå",
+    "status": "Virker nå, med Premium",
     "premium": "Se hva Premium koster",
     "topp": "Assistenten din",
     "etikett": "Eksempel på en samtale med assistenten",
@@ -209,7 +209,7 @@
       "1": "Hvor mye er bestilt i vårdroppet?",
       "2": "214 plugger fra 38 kunder. Candy og Lavender går best. Fristen er om 12 dager.",
       "3": "Legg inn et såkurs lørdag 13. mars, åtte plasser.",
-      "4": "Kurset er lagt inn og venter på deg i admin.",
+      "4": "Kurset står på siden din. Følgerne får e-post når du sier ja.",
       "5": "Hva må pakkes denne uka?",
       "6": "Ingenting før april. Pakkelisten er klar når fristen er ute."
     },

@@ -1,7 +1,9 @@
 "use client"
 
+import { Valgbarart } from "@lib/bk/typer"
 import { useTranslations } from "next-intl"
-import { InputHTMLAttributes, ReactNode, useState } from "react"
+import { InputHTMLAttributes, ReactNode, useId, useState } from "react"
+import { merkelappforslag } from "./merkelappforslag"
 
 // Feltene som går igjen i søknaden, oppsettet og forslagene til plantebiblioteket.
 
@@ -70,6 +72,43 @@ export function Kryss({ hva, trykk }: { hva: string; trykk: () => void }) {
         <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
       </svg>
     </button>
+  )
+}
+
+// Forslagene til merkelapper, under feltet i oppsettet og i endringsskjemaet. sorter er sortene i droppet, og
+// levetiden og bruken slås opp på arten deres. Et trykk legger ordet til bakerst i feltet. Et ord som alt står der,
+// foreslås ikke igjen. Er det ingenting å foreslå, vises ingenting.
+export function Merkelappforslag(props: {
+  sorter: { art: string; sort: string }[]
+  arter: Valgbarart[]
+  tagger: string
+  endre: (tagger: string) => void
+}) {
+  const { sorter, arter, tagger, endre } = props
+  const t = useTranslations("admin.oppsett")
+  const id = useId()
+  const artene = new Map(arter.map((art) => [art.handle, art]))
+  // Samme sort kan stå to ganger i et dropp, én gang per bonde. Den teller bare én gang.
+  const unike = [...new Map(sorter.map((sort) => [`${sort.art}/${sort.sort}`, artene.get(sort.art)])).values()]
+  const finnes = new Set(tagger.split(",").map((del) => del.trim().toLowerCase()))
+  const ord = merkelappforslag(unike.map((art) => ({ levetid: art?.levetid ?? null, bruk: art?.bruk ?? [] })))
+    .map((nokkel) => t(`merkelappord.${nokkel}`))
+    .filter((ett) => !finnes.has(ett.toLowerCase()))
+  if (!ord.length) {
+    return null
+  }
+  // Komma og mellomrom bakerst tas bort først, så det ikke blir to komma etter hverandre.
+  const fra = tagger.replace(/[\s,]+$/, "")
+  const leggTil = (ett: string) => endre(fra ? `${fra}, ${ett}` : ett)
+  return (
+    <div className="bonde-merkelappforslag" role="group" aria-labelledby={id}>
+      <span id={id}>{t("merkelappforslag")}</span>
+      {ord.map((ett) => (
+        <button key={ett} type="button" aria-label={t("leggTilMerkelapp", { ord: ett })} onClick={() => leggTil(ett)}>
+          {ett}
+        </button>
+      ))}
+    </div>
   )
 }
 

@@ -75,6 +75,9 @@ type Dropphode = {
   stenger_at: string | null
   fase: Fase | null
   sendes: string
+  // Frakten per bestilling, i kroner.
+  frakt: number
+  // Merkelappene bonden har skrevet selv («Ettårige», «Snittblomster»).
   tagger: string[]
   levering: string[]
   // Hovedbonden eier droppet og er selgeren. Medbøndene selger sammen med hovedbonden.
@@ -158,7 +161,6 @@ export type Dropp = Dropphode & {
   // Stedene kunden kan hente hos i stedet for å få det sendt. Adressen står i kassen, ikke her.
   hentesteder: { navn: string; poststed: string }[]
   enhet: number
-  frakt: number
   toppbilde: Droppbilde | null
   rabattrinn: { fra: number; prosent: number }[]
   sorter: Droppsort[]
@@ -646,6 +648,9 @@ export type Valgbarart = {
   latinsk_navn: string
   navn: string | null
   status: "godkjent" | "foreslatt"
+  levetid: Levetid
+  // Verdiene i BRUK i plantebiblioteket.
+  bruk: string[]
   serier: string[]
 }
 

@@ -975,6 +975,59 @@ Det som må stå før kunden betaler, står fortsatt: hvem selgeren er, summen m
 
 Avvik fra skissen: etikettene står over kortfeltene, punktene om frist og henting er beholdt ord for ord, og selgerlinjen sier synlig at selgeren er næringsdrivende og at Blomsterkollektivet er markedsplassen. Droppsiden har fått delen «Om droppet» på mobil, med merkelappene og forklaringene som sto i toppen. Hvordan kassen er satt sammen nå, står i [kasse.md](kasse.md), «Utseendet etter runde 19».
 
+## Runde 20: slik vises et dropp i oversikten og på forsiden
+
+2026-12-29. Marte, om side 8 i designmalen («Ett dropp får hele bredden»): «Litt usikker.» Og: «kjør en designtest før vi implementerer. Du har lov til å tenke selv.»
+
+Testen står på `design/runde20/index.html` (`http://127.0.0.1:4173/runde20/` med `tools/forhandsvis.py`). Den har tre forslag og dagens visning, og kan byttes mellom ett dropp med 3 sorter, ett med 13, og to åpne dropp, i tre tilstander, på `/dropp` og forsiden, og i tre bredder. Ingenting i butikken er endret.
+
+- **A · Klyngen** er side 8 i malen: hodene store til venstre, én setning med frist, sending og frakt, og én knapp i full bredde.
+- **B · Sortene med navn** er mitt forslag: sortene står med hode, serie og navn, som kortene i plantebiblioteket. Fakta står i par, og bonden står med portrett.
+- **C · Foto ved siden av** beholder bildet bonden har valgt, i en egen rute. Teksten ligger aldri oppå det.
+
+Det jeg så: A er det sterkeste bildet med tre sorter, men med tretten blir det sju hoder uten navn. B viser fem sorter med navn og «+8». I C viser fotoet rosa blomster, mens droppet har gul, hvit og mørk rød. B er høyest på mobil.
+
+Anbefalingen min var B.
+
+**Marte valgte A:** «A - kan ha navn on hover. viser palletten.» Klyngen viser fargene i droppet, og navnet på sorten kommer fram når man holder over et hode. Skissen har fått det, og A er standardvalget der.
+
+**Bygget lokalt 2026-12-29,** som panelet øverst på «Alle dropp» og de åpne droppene på forsiden (`modules/bk/alledropp/dropppanel.tsx`, `styles/dropppanel.css`). Det erstatter toppen med foto på «Alle dropp» og de smale kortene på forsiden. Fotoet bonden har valgt, står fortsatt øverst på droppsiden. Bondens side har kortene som før.
+
+Avvik fra skissen: setningen har frist og sending, men ikke frakt, og linjen under har dagene som er igjen i stedet for «Fra 75 kr per plugg». Listen over dropp fra Medusa har ikke de to feltene. Navnet ved hover finnes bare med mus: på mobil går et trykk rett til droppet, og navnene står som skjult tekst for skjermlesere.
+
+**2026-12-30, Marte om A i butikken:** «Jeg er ikke helt overbevist.» Med de tre sortene som finnes, er panelet tre nesten like hoder med luft rundt og fire linjer tekst, og bonden er en linje i versaler. Skissen har fått **forslag D, klyngen med innhold:** hodene fra A, større og tettere og ut over kanten nederst, og teksten fra B (portrett, beskrivelse, fakta i par, knapp i vanlig bredde). D er ikke bygget, og ingenting er bestemt.
+
+**Bakgrunnen.** Marte: «Skal alle ha samme bakgrunn? Eller skal den settes etter "paletten" i droppet?» Kortene hadde farge etter droppet fra runde 17 (`kortfarge` i `farger.ts`), men panelet fra 2026-12-29 bruker den ikke og er fersken på «Alle dropp» og papir på forsiden. Skissen har fått valget «Bakgrunn»: lik for alle, første farge (regelen fra runde 17), sterkeste farge og snittet av fargene, alle med låsen fra runde 17 (L 0,91, metning høyst 0,04). Første farge gir Scoop kaki og sluker det gule hodet. Sterkeste farge gir rosa og løfter det hvite og det gule hodet. Snittet gir en mørkere fersken. Varme paletter havner i et smalt bånd, så to dropp får ofte nesten samme farge. Anbefalingen min er sterkeste farge, lik på begge sider. Ikke bestemt.
+
+**Tilfeldige dropp.** Skissen har «Ni tilfeldige» dropp fra plantebiblioteket, fra 3 til 45 sorter, og «Det største alene». Klyngen viser høyst tjue hoder. Ny regel: «fargen flest har», og valget «Styrke» (metning 0,04 eller 0,07). I 225 tilfeldige dropp får 186 rosa eller fersken, 20 gult, 18 blått eller lilla og 1 grønt, og av de store (13 sorter eller flere) får 88 av 100 rosa eller fersken. Paletten gir altså en egen flate til små dropp og dropp med én farge, og nesten alltid rosa til store og blandede.
+
+**Nøytral flate og tydeligere bonde.** Marte: «Jeg lurer på om bakgrunnsfargen kanskje skal være en litt mørkere tone enn bakgrunnsfargen på siden? Noe "nøytralt?» og «Om alle har lik farge bør kanskje bonden komme tydeligere frem?» Skissen har fått «Litt mørkere enn siden» (sidens farge med 3,5 % svart: #F3F0EC på «Alle dropp», #F3E1D3 på forsiden) og «Mørkere enn siden» (7 %), og valget «Bonden: Tydelig» med portrett på 64 px og navnet i overskriftsskriften. Flaten er da lik for alle dropp, og hodene er den eneste fargen. Ikke bestemt.
+
+**E: full bredde, mer om droppet.** Marte: «Bør et dropp kanskje ha full bredde med mulighet til litt mer info? Som tydelig navn, stor plass til bonde og litt info om innhold? Og litt tags», «De som har veldig mange sorter får veldig små hoder. Kanskje begrense og ha muligheten til å bla?» og «Skulle gjerne hatt en litt varmere bakgrunnsfage som ikke var så grå». Skissen har fått forslag E: ett dropp per rad, høyst sju hoder om gangen med piler som blar, bonden med stort portrett og én setning, stikkord for levetid og bruk (ordene fra filteret på «Alle dropp»), og en linje med antall sorter og slektene. Nye flater: «Varm sand» (#F3E3D3) og «Varm krem» (#F5E9D3). Stikkordene vises når minst halvparten av sortene har dem, og det krever at Medusa teller: listen har i dag bare hvilke verdier som finnes. Panelet er 520 til 550 px høyt på stor skjerm. Ikke bestemt.
+
+**Like store hoder, og å bla.** Marte: «Kan en ha blomsterhodene like store, men satt sammen organisk?» og «Kan du vise alternative måter å vise navigering mellom blomsterhodene på?» Skissen har fått en bukett der alle hodene er like store: de står på et sekskantet gitter rundt midten (sju hoder er ett i midten og seks rundt), ligger litt over hverandre, og er skjøvet og vridd litt. Den er standard i alle forslagene, og «Som før» viser de gamle oppsettene. I E er hodene 168 til 197 px uansett antall sorter. Å bla har fem måter i skissen: pille nederst med piler og teller, piler på sidene med prikker, bare prikker, tekstlenke («Viser 1–7 av 45 · Se flere sorter»), og en rad med ett lite hode per side. Prikkene er 26 px og små å treffe.
+
+**Bestemt 2026-12-30 for E.** Marte: «Tenker vi kan vise bare prikker. Og på mobil vil en scrolle på skjermen. På desktop kan pilene vise on hover? Ikke piler med strek under. Bare pilene. Liker det jeg ser nå!» og «Tenker vi dropper pris? Det vil jo variere veldig? Sett heller antall sorter der!» Altså: like store hoder i bukett, sju om gangen med fulle sider og resten på den siste, prikker som viser siden, sveip på mobil (en rad som ruller vannrett med scroll-snap), piler uten ring som kommer fram ved hover på PC, og fakta uten pris: frist, sending, frakt og antall sorter. Sortene listes ikke med navn i panelet: navnet finnes ved hover og på droppsiden. På forsiden er panelet hvitaktig (papir, #FFFCF7): «På forsiden må dropp ha en hvitaktig bakgrunn.» Flaten på «Alle dropp» (sand eller krem) og stikkordene er ikke bestemt. Ikke bygget.
+
+**Slektene, og bonden mot navnet på droppet.** Marte: «slektene - kan det ta mye plass? Kan det være en ide og heller ha filter? Evt et (i) som lister mer detaljer? … Kan jo bare gå inn på dropp» og «Usikker på om tittel er så viktig for det vil sikkert veldig ofte være miks av blomster så bondens navn og bilde er kanskje vel så viktig?» Slektslinjen nevner høyst tre slekter og teller resten, og tar én linje på stor skjerm og én eller to på mobil. Filteret finnes alt på «Alle dropp» (Sted, Kategori, Blomst og Farge, runde 17). Skissen har fått valget «Vekt (E)»: navnet på droppet størst (som før), jevnt, eller bonden størst. Anbefalingen min var å beholde slektslinjen uten (i) eller knapp, og «Jevnt». **Marte tok slektslinjen ut:** «Jeg vet med det jeg skal legge ut til våren så blir slekstlisten laaaaang.. ikek vits å bare vise 2-3-5 av de 20 jeg skal legge ut.» Panelet har stikkordene og antall sorter, og slektene finnes i filteret «Blomst» og på droppsiden. Vekten mellom bonden og navnet er ikke bestemt.
+
+**Mobil.** Marte: «På mobil ser det ikke så bra ut. Jeg lurer også på om høyresiden skal vises på toppen? Også må vo se på alignment. Nå venstrejusteres alt som ser litt rart ut?» Skissen har fått valget «Mobil (E)»: bonden og navnet øverst og alt midtstilt (standard), det samme venstrejustert, eller som før. Midtstilt følger buketten og prikkene, som alt sto midt på: portrettet over navnet, faktaene to og to, og knappen i full bredde. Hodene er 118 px på mobil i alle dropp. På PC står teksten fortsatt til venstre. Etter «Tittelen kan kanskje stå over teksten nede?» er standarden på mobil: bonden, hodene, navnet på droppet, og så resten. Ikke bestemt.
+
+**Trengs navnet på droppet?** Marte: «Kanskje tittl egentlig IKKE er så viktig?» og «Eller jo? Bør kanskje ha navn for å skille. Hmm.» Skissen har «Uten navnet på droppet» under «Vekt (E)» og «To fra samme bonde» under «Dropp». Med to dropp fra samme bonde og uten navn er det bare hodene, beskrivelsen og datoene som skiller dem. Anbefalingen min er «Bonden størst»: bonden som overskrift og navnet som en liten linje under. Ikke bestemt. Under bondens navn står bare stedet: setningen om bonden er tatt ut («trenger kanskje bare "stavanger" her?»).
+
+**Bestemt 2026-12-30, ettermiddag:** vekten er «Bonden størst» («Jeg liker det du foreslo sist»). Marte ba om en «hakket lysere bakgrunnsfarge» på «Alle dropp», og skissen har fått «Lys krem» (#FAF3E5) og «Lys sand» (#F9EFE5), halvveis mellom fargen og papiret. Stikkordene: butikken har både «Merkelapper» som bonden skriver selv (`dropp.tagger`, vist på droppsiden), og levetid og bruk regnet ut fra sortene (til filteret). Hvilke panelet skal vise, og hvilken flate det blir, er ikke bestemt.
+
+**Bestemt og bygget 2026-12-30:** «La oss bare holde varm sand», og merkelappene er bondens: «La det være bondens. Men at systemet foreslår merkelapper basert på det som er lagt til?» Forslag E er bygget i butikken (`modules/bk/alledropp/dropppanel.tsx`, `bukett.ts`, `hodesider.tsx`, `styles/dropppanel.css`): alle åpne dropp er paneler i full bredde på «Alle dropp» (varm sand) og på forsiden (papir), med bonden størst, sju hoder per side, prikker, piler på PC og sveip på mobil. I oppsettet foreslår butikken merkelapper ut fra sortene, og bonden trykker på dem hun vil ha. Skjermbilder av det bygde: `design/runde20/bygget-*.png`. Hva som er prøvd, står i loggen i [README.md](README.md), 2026-12-30.
+
+## Runde 21: to sammenligninger
+
+Laget 2026-12-30, etter at Marte ba om å få se «det forrige designet av plantebiblioteket vs det som er nå», og lurte på å ta Gloock tilbake i stedet for Newsreader. Begge ligger i [`../design/runde21/`](../design/runde21/):
+
+- [`index.html`](../design/runde21/index.html): plantebiblioteket slik det ligger ute (før Svev) mot slik det er lokalt, som skjermbilder side om side eller én om gangen.
+- [`skrift.html`](../design/runde21/skrift.html): sju sider i butikken med overskriftene i Newsreader og i Gloock.
+
+Ikke bestemt: hvilken utgave av plantebiblioteket, og hvilken skrift.
+
 ## Må bestemmes
 
 - Font. Marte er ikke fornøyd med Allo, se runde 6. Fargene fra runde 5 står
@@ -986,3 +1039,4 @@ Avvik fra skissen: etikettene står over kortfeltene, punktene om frist og henti
 - Egne bilder, se bildeoppskriften
 - Tone i tekstene. Alle tekster, priser og plantefakta i mockupene er plassholdere, også omtalen av Marte og Fjola
 - Bondens side og adressene. Se [sidekart.md](sidekart.md), «Spørsmål til Marte»
+

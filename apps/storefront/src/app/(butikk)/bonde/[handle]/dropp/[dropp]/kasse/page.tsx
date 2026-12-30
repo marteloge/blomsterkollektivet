@@ -5,6 +5,7 @@ import Betaling from "@modules/bk/kasse/betaling"
 import { Vilkar } from "@modules/bk/kasse/felles"
 import Kassebrett, { Summen } from "@modules/bk/kasse/kassebrett"
 import Leveringsskjema from "@modules/bk/kasse/leveringsskjema"
+import { sendesetning } from "@modules/bk/dropp/levering"
 import Bunn from "@modules/bk/felles/bunn"
 import Hode from "@modules/bk/felles/hode"
 import { Metadata } from "next"
@@ -52,10 +53,11 @@ export default async function Side({ params, searchParams }: Props) {
   if (kasse.apen_bestilling) {
     redirect(`/bestilling/${kasse.apen_bestilling.id}/legg-til?til=kasse`)
   }
-  const [mate, kunde, t, format, sprak] = await Promise.all([
+  const [mate, kunde, t, tk, format, sprak] = await Promise.all([
     kasse.klar ? hentBetalingsmate(kasse.region_id) : null,
     kasse.kunde.innlogget && !kasse.kunde.adresse ? hentKunde() : null,
     getTranslations("kasse"),
+    getTranslations("dropp.kort"),
     getFormatter(),
     getLocale(),
   ])
@@ -94,7 +96,13 @@ export default async function Side({ params, searchParams }: Props) {
           <h1>{tillegg ? t("tillegg.tittel") : t("tittel")}</h1>
           {tillegg && (
             <p className="kasse-ingress">
-              {t.rich("tillegg.ingress", { merke, nummer: tillegg.nummer, sendes: kasse.dropp.sendes, b: (del) => <b>{del}</b> })}
+              {t.rich("tillegg.ingress", {
+                merke,
+                nummer: tillegg.nummer,
+                // «Sendes april 2027», eller bondens egen setning (modules/bk/dropp/levering.ts).
+                sending: sendesetning(kasse.dropp.sendes, sprak, (nar) => tk("sendes", { nar })),
+                b: (del) => <b>{del}</b>,
+              })}
             </p>
           )}
           {sluttsalg && kasse.dropp.kan_bestilles && (

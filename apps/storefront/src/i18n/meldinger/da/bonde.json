@@ -67,10 +67,16 @@
       "navn": "Kort over avlerne",
       "liste": "Avlerne",
       "ingenPasser": "Ingen avlere passer. Ændr filteret.",
-      "lasterIkke": "Kortet kunne ikke indlæses. Listen viser de samme avlere.",
+      "lasterIkke": "Kortet blev ikke indlæst. Avlerne står i listen.",
+      "provIgjen": "Prøv igen",
       "kreditt": "Postnummer",
       "kart": "Kort",
       "tilListen": "Liste"
+    },
+    "prove": {
+      "tittel": "Testavlere",
+      "tekst": "De er kun med for at teste butikken. De sælger ikke.",
+      "merke": "Test"
     },
     "besok": {
       "tittel": "Nålen på kortet over avlerne",
@@ -107,7 +113,7 @@
     "seApentDropp": "Se åbent drop",
     "seDroppene": "Se drops",
     "taKontakt": "Kontakt",
-    "neste": "Næste: {tittel}, {dato}"
+    "seSkjer": "Se hvad der sker"
   },
   "deler": {
     "tilbud": "Tilbud",

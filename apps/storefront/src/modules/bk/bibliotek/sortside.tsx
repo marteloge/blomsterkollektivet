@@ -1,5 +1,6 @@
 import { absolutt, bondeadresse, droppadresse, slektsadresse, sortadresse } from "@lib/bk/nettsted"
-import { Droppbonde, Sortside } from "@lib/bk/typer"
+import { delProve, erProvedropp } from "@lib/bk/prove"
+import { Droppbonde, SelgesI, Sortside } from "@lib/bk/typer"
 import Brodsmuler from "@modules/bk/bibliotek/brodsmuler"
 import { artsfakta, hoydeFor } from "@modules/bk/bibliotek/fakta"
 import { Plantenavn } from "@modules/bk/bibliotek/fliser"
@@ -13,6 +14,8 @@ import {
   cm,
   fargetekst,
   Formaterer,
+  leveringslinje,
+  livsmerke,
   maneder,
   navnPa,
   Oversetter,
@@ -29,9 +32,10 @@ import Link from "next/link"
 import { ReactNode } from "react"
 import "styles/bibliotek-sort.css"
 
-// SORTSSIDEN (design/runde18/bibliotek-ny-sort.html): galleriet til venstre, navnet, merkene og bøndene til høyre.
-// Under: flere sorter i slekten som en klynge av blomsterhoder, om arten med alle faktaene, og spørsmål og svar.
-// Teksten søkemotorer og skjermlesere trenger, står under blomstene, som i skissen.
+// SORTSSIDEN (Svev, designmalen #sort): galleriet til venstre. Til høyre arten, navnet, faktaene som par i en <dl>,
+// og salget: salgsstatus styrer knappen (se Salg under). Under: flere sorter i slekten som en klynge av blomsterhoder,
+// om arten med resten av faktaene, og spørsmål og svar. Teksten søkemotorer og skjermlesere trenger, står under
+// blomstene, som i skissen.
 
 const ROLLER = ["stilker", "portrett", "plante", "bukett", "plugg", "annet"] as const
 type Rolle = (typeof ROLLER)[number]
@@ -60,39 +64,60 @@ const galleribilder = (t: Oversetter, sort: Sortside): Galleribilde[] =>
       }
     })
 
-// Merkene under navnet: bare det sorten og arten har verdi for. Kulde og vaseliv står bare når arten har dem.
-const merker = (t: Oversetter, format: Formaterer, sort: Sortside): ReactNode[] => {
+// Faktaene øverst, som par i en <dl> med tynne linjer (Svev: pilleformen betyr at noe kan trykkes): farge, blomsten,
+// livssyklus med kulden, vaseliv, høyde, blomstring, lys og bruk. Bare det sorten og arten har verdi for.
+const toppfakta = (t: Oversetter, format: Formaterer, sort: Sortside): [string, ReactNode][] => {
   const { art } = sort
-  const blomst = cm(sort.blomst_cm_min, sort.blomst_cm_max)
   const hoyde = hoydeFor(sort, art)
-  const hoydeTekst = cm(hoyde.hoyde_cm_min, hoyde.hoyde_cm_max)
-  const levetid = navnPa(t, "levetid", art.levetid)
   const vmin = art.vaseliv_dager_min ?? null
   const vmax = art.vaseliv_dager_max ?? null
   const blomstrer = maneder(format, art.blomstring_fra, art.blomstring_til)
   const farge = fargetekst(t, format, sort)
-  return [
-    farge && (
-      <>
-        <i className="prikk" aria-hidden="true" />
-        {farge}
-      </>
-    ),
-    blomst && t("sort.merke.blomst", { blomst }),
-    art.kulde
-      ? t("sort.merke.liv", { kulde: t(`sort.kulde.${art.kulde}`), levetid: levetid.toLowerCase() })
-      : levetid,
-    vmin !== null && vmax !== null && vmin !== vmax
-      ? t("sort.merke.vaselivSpenn", { min: vmin, max: vmax })
-      : (vmin ?? vmax) !== null && t("sort.merke.vaseliv", { antall: (vmin ?? vmax) as number }),
-    hoydeTekst && t("sort.merke.hoyde", { hoyde: hoydeTekst }),
-    blomstrer && t("sort.merke.blomstrer", { nar: blomstrer }),
-    ...art.lys.map((lys) => navnPa(t, "lys", lys)),
-    ...art.bruk.map((bruk) => navnPa(t, "bruk", bruk)),
-  ].filter(Boolean)
+  return (
+    [
+      [
+        t("fakta.farge"),
+        farge && (
+          <>
+            <i className="prikk" aria-hidden="true" />
+            {farge}
+          </>
+        ),
+      ],
+      [t("fakta.blomst"), cm(sort.blomst_cm_min, sort.blomst_cm_max)],
+      [t("fakta.levetid"), livsmerke(t, { levetid: art.levetid, kulde: art.kulde ?? null })],
+      [
+        t("fakta.vaseliv"),
+        (vmin ?? vmax) !== null &&
+          t("fakta.dager", { dager: vmin !== null && vmax !== null && vmin !== vmax ? `${vmin}–${vmax}` : String(vmin ?? vmax) }),
+      ],
+      [t("fakta.hoyde"), cm(hoyde.hoyde_cm_min, hoyde.hoyde_cm_max)],
+      [t("fakta.blomstrer"), blomstrer && stor(blomstrer)],
+      [t("fakta.lys"), art.lys.map((lys) => navnPa(t, "lys", lys)).join(", ")],
+      [t("fakta.bruk"), art.bruk.map((bruk) => navnPa(t, "bruk", bruk)).join(", ")],
+    ] as [string, ReactNode][]
+  ).filter(([, verdi]) => verdi)
 }
 
 type Dyrker = { bonde: Droppbonde; lenke: string; tekst: string }
+
+// SALGET: status for de ekte droppene (prøvedroppene er tatt ut før dette), med hver sin setning. Åpent: et dropp som
+// tar imot bestillinger nå. Planlagt: et dropp som kommer. Stengt: et åpent dropp som ikke tar imot flere bestillinger
+// (fasen er null etter stengetid, eller når det er utsolgt). Avsluttet: droppet pakkes eller er sendt. Ingen: ingen
+// dropp med sorten. Kjent tak: Medusa sier ikke om et åpent dropp er utsolgt eller bare stengt, så de deler setning.
+type Salg = "apent" | "planlagt" | "stengt" | "avsluttet" | "ingen"
+const erApent = (dropp: SelgesI) => dropp.status === "apent" && Boolean(dropp.fase)
+const erPlanlagt = (dropp: SelgesI) => dropp.status === "kommer" || dropp.status === "planlagt"
+const salgFor = (selgesI: SelgesI[]): Salg =>
+  selgesI.some(erApent)
+    ? "apent"
+    : selgesI.some(erPlanlagt)
+      ? "planlagt"
+      : selgesI.some((dropp) => dropp.status === "apent")
+        ? "stengt"
+        : selgesI.length
+          ? "avsluttet"
+          : "ingen"
 
 // «Kan bestilles av» er bøndene i et åpent dropp med sorten, nærmeste frist først. «Dyrkes av» er de andre: med et
 // dropp som kommer, eller som dyrker den uten dropp nå. Hver bonde står én gang, der hun er nærmest å kunne selge.
@@ -104,16 +129,12 @@ const dyrkere = (t: Oversetter, format: Formaterer, sort: Sortside, sprak: strin
     const lenke = droppadresse(dropp.bonde?.handle, dropp.dropp)
     const bonder = dropp.bonde ? [dropp.bonde, ...dropp.medbonder] : dropp.medbonder
     // Et åpent dropp tar imot bestillinger bare i en fase. Etter stengetid, før statusen er byttet, er fasen null.
-    if (dropp.status === "apent" && dropp.fase) {
+    if (erApent(dropp)) {
       const tekst = [
         dropp.fase === "sluttsalg" && dropp.stenger_at
           ? t("sort.sluttsalg", { dato: dato(dropp.stenger_at) })
           : dropp.frist_at && t("sort.bestillInnen", { dato: dato(dropp.frist_at) }),
-        // «April 2027» står midt i setningen: liten forbokstav, unntatt på engelsk, der månedene har stor.
-        dropp.sendes &&
-          t("sort.sendes", {
-            nar: sprak === "en" ? dropp.sendes : `${dropp.sendes.charAt(0).toLowerCase()}${dropp.sendes.slice(1)}`,
-          }),
+        dropp.sendes && leveringslinje(t, dropp.sendes, sprak),
       ]
         .filter(Boolean)
         .join(" ")
@@ -125,7 +146,7 @@ const dyrkere = (t: Oversetter, format: Formaterer, sort: Sortside, sprak: strin
     }
   }
   for (const dropp of sort.selges_i) {
-    const kommer = dropp.status === "kommer" || dropp.status === "planlagt"
+    const kommer = erPlanlagt(dropp)
     const stengt = dropp.status === "apent" && !dropp.fase
     if (!kommer && !stengt) {
       continue
@@ -150,13 +171,10 @@ const dyrkere = (t: Oversetter, format: Formaterer, sort: Sortside, sprak: strin
   return { apne: [...apne.values()], andre: [...andre.values()] }
 }
 
-function Dyrkerliste({ tittel, rader, kan }: { tittel: string; rader: Dyrker[]; kan?: boolean }) {
+function Dyrkerliste({ tittel, rader }: { tittel: ReactNode; rader: Dyrker[] }) {
   return (
     <>
-      <h2 className="smalltittel">
-        {kan && <i className="kanikon" aria-hidden="true" />}
-        {tittel}
-      </h2>
+      <h3 className="smalltittel">{tittel}</h3>
       <ul className="dyrkere">
         {rader.map(({ bonde, lenke, tekst }) => (
           <li key={bonde.handle}>
@@ -188,8 +206,9 @@ function Dyrkerliste({ tittel, rader, kan }: { tittel: string; rader: Dyrker[]; 
   )
 }
 
-// Alle faktaene om sorten og arten, i fast rekkefølge. Bare radene som har en verdi.
-const fakta = (t: Oversetter, format: Formaterer, sort: Sortside) =>
+// Faktaene om sorten og arten under «Om arten», i fast rekkefølge. Bare radene som har en verdi, og ikke de som
+// alt står øverst (toppfakta).
+const fakta = (t: Oversetter, format: Formaterer, sort: Sortside, utenom: Set<string>) =>
   (
     [
       [t("sort.latinsk"), <i key="latinsk" lang="la">{sort.art.latinsk_navn}</i>],
@@ -208,7 +227,7 @@ const fakta = (t: Oversetter, format: Formaterer, sort: Sortside) =>
       ],
       [t("fakta.foredler"), sort.serie?.foredler],
     ] as [string, ReactNode][]
-  ).filter(([, verdi]) => verdi)
+  ).filter(([navn, verdi]) => verdi && !utenom.has(navn))
 
 // Taxon med arten og slekten over seg, så svarmotorene ser hvor sorten hører hjemme.
 const taxon = (sort: Sortside, bilder: string[]) => {
@@ -241,13 +260,47 @@ const taxon = (sort: Sortside, bilder: string[]) => {
   }
 }
 
-export default async function Sortsiden({ sort }: { sort: Sortside }) {
+export default async function Sortsiden({ sort: hentet }: { sort: Sortside }) {
   const [t, format, sprak] = await Promise.all([getTranslations("bibliotek"), getFormatter(), getLocale()])
+  // Prøvedroppene (lib/bk/prove.ts) er ikke salg: de styrer ikke status og knapp, og spørsmålet om hvor sorten kan
+  // kjøpes, nevner dem ikke. De står for seg, merket «Prøve», uten frist, sending og nedtelling.
+  const delt = delProve(hentet.selges_i, erProvedropp)
+  const sort = { ...hentet, selges_i: delt.ekte }
   const { art } = sort
   const { slekt } = art
   const stilker = bildeMedRolle(sort.bilder, "stilker")
   const portrett = bildeMedRolle(sort.bilder, "portrett")
   const { apne, andre } = dyrkere(t, format, sort, sprak)
+  const prove: Dyrker[] = delt.prove.flatMap((dropp) =>
+    (dropp.bonde ? [dropp.bonde, ...dropp.medbonder] : dropp.medbonder).map((bonde) => ({
+      bonde,
+      lenke: droppadresse(dropp.bonde?.handle, dropp.dropp),
+      tekst: t("prove.tekst"),
+    }))
+  )
+  const topp = toppfakta(t, format, sort)
+  const salg = salgFor(sort.selges_i)
+  // Første åpne dropp har nærmeste frist (Medusa sorterer selges_i slik). Det er der «Se i droppet» fører.
+  const forsteApne = sort.selges_i.find(erApent)
+  const planlagt = sort.selges_i.filter(erPlanlagt)
+  const apner = planlagt
+    .map((dropp) => dropp.apner_at)
+    .filter((tid): tid is string => Boolean(tid))
+    .sort()[0]
+  const salgslinje = {
+    apent: t("sort.salg.apent", { antall: new Set(apne.map((rad) => rad.bonde.handle)).size }),
+    planlagt: apner
+      ? t("sort.salg.planlagtDato", { dato: format.dateTime(new Date(apner), { day: "numeric", month: "long" }) })
+      : t("sort.salg.planlagt"),
+    stengt: t("sort.salg.stengt"),
+    avsluttet: t("sort.salg.avsluttet"),
+    ingen: andre.length ? t("sort.salg.ingen") : t("sort.ingenBonde"),
+  }[salg]
+  const folg = {
+    mal: { type: "sort" as const, slekt: slekt.handle, handle: sort.handle },
+    navn: sort.fullt_navn,
+    bilde: portrett?.url ?? null,
+  }
 
   return (
     <div className="bibsort">
@@ -264,8 +317,7 @@ export default async function Sortsiden({ sort }: { sort: Sortside }) {
           <Galleri navn={sort.fullt_navn} bilder={galleribilder(t, sort)} />
 
           <div className="s1tekst">
-            <h1>{sort.fullt_navn}</h1>
-            <p className="sortserie">
+            <p className="overlinje">
               {[<Plantenavn key="art" navn={art} />, sort.serie && t("sort.serie", { serie: sort.serie.navn })]
                 .filter(Boolean)
                 .map((del, i) => (
@@ -275,31 +327,57 @@ export default async function Sortsiden({ sort }: { sort: Sortside }) {
                   </span>
                 ))}
             </p>
+            <h1>{sort.fullt_navn}</h1>
             {sort.omtale && <p className="omtale">{sort.omtale}</p>}
-            <ul className="merker">
-              {merker(t, format, sort).map((merke, i) => (
-                <li key={i}>{merke}</li>
-              ))}
-            </ul>
-            {apne.length > 0 && <Dyrkerliste tittel={t("sort.kanBestillesAv")} rader={apne} kan />}
-            {andre.length > 0 && (
-              <Dyrkerliste tittel={apne.length ? t("sort.dyrkesOgsaAv") : t("sort.dyrkesAv")} rader={andre} />
+            {topp.length > 0 && (
+              <dl className="data">
+                {topp.map(([navn, verdi]) => (
+                  <div key={navn}>
+                    <dt>{navn}</dt>
+                    <dd>{verdi}</dd>
+                  </div>
+                ))}
+              </dl>
             )}
-            {!apne.length && !andre.length && (
-              <p className="ingenbonde">
-                <b>{t("sort.ingenBonde")}</b> {t("sort.ingenBondeFolg")}
+
+            {/* SALGSSTATUS STYRER KNAPPEN. Åpent salg: bøndene med fristen og leveringslinjen, så én fylt «Se i
+                droppet», og «Følg» som kontur. Ellers er «Følg» den fylte hovedhandlingen. */}
+            <section className="salg" aria-labelledby="bibsort-salg">
+              <h2 id="bibsort-salg" className="bib-skjult">
+                {t("sort.salg.tittel")}
+              </h2>
+              <p className={`salgslinje salg-${salg}`}>
+                {salg === "apent" && <i className="kanikon" aria-hidden="true" />}
+                <b>{salgslinje}</b>
+                {salg !== "apent" && <> {t("sort.ingenBondeFolg")}</>}
               </p>
-            )}
-            <div className="handling">
-              <Folgknapp
-                variant="liten"
-                info={{
-                  mal: { type: "sort", slekt: slekt.handle, handle: sort.handle },
-                  navn: sort.fullt_navn,
-                  bilde: portrett?.url ?? null,
-                }}
-              />
-            </div>
+              {apne.length > 0 && <Dyrkerliste tittel={t("sort.kanBestillesAv")} rader={apne} />}
+              <div className="handling">
+                {forsteApne ? (
+                  <>
+                    <Link className="knapp" href={droppadresse(forsteApne.bonde?.handle, forsteApne.dropp)}>
+                      {t("sort.salg.seDroppet")} <span aria-hidden="true">→</span>
+                    </Link>
+                    <Folgknapp variant="kontur" info={folg} />
+                  </>
+                ) : (
+                  <Folgknapp variant="stor" info={folg} />
+                )}
+              </div>
+              {andre.length > 0 && (
+                <Dyrkerliste tittel={apne.length ? t("sort.dyrkesOgsaAv") : t("sort.dyrkesAv")} rader={andre} />
+              )}
+              {prove.length > 0 && (
+                <Dyrkerliste
+                  tittel={
+                    <>
+                      {t("prove.tittel")} <span className="provemerke">{t("prove.merke")}</span>
+                    </>
+                  }
+                  rader={prove}
+                />
+              )}
+            </section>
           </div>
         </div>
 
@@ -352,7 +430,7 @@ export default async function Sortsiden({ sort }: { sort: Sortside }) {
             )}
           </div>
           <dl className="sortfakta">
-            {fakta(t, format, sort).map(([navn, verdi]) => (
+            {fakta(t, format, sort, new Set(topp.map(([navn]) => navn))).map(([navn, verdi]) => (
               <div key={navn}>
                 <dt>{navn}</dt>
                 <dd>{verdi}</dd>

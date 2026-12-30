@@ -1,5 +1,6 @@
 import { hentBonder } from "@lib/bk/api"
 import { NETTSTED, sidedata } from "@lib/bk/nettsted"
+import { erProvebonde } from "@lib/bk/prove"
 import Brodsmuler from "@modules/bk/bibliotek/brodsmuler"
 import Bondeliste from "@modules/bk/felles/bondeliste"
 import Bunn from "@modules/bk/felles/bunn"
@@ -10,6 +11,7 @@ import { getTranslations } from "next-intl/server"
 import Link from "next/link"
 import "styles/bibliotek.css"
 import "styles/kommer.css"
+import "styles/om.css"
 
 // «Om oss»: hva Blomsterkollektivet er, hva som kommer, og bøndene som selger her. Ingen navngitte personer, bare bøndene slik de står i butikken.
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,7 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function OmOss() {
-  const [bonder, t, felles] = await Promise.all([hentBonder(), getTranslations("om"), getTranslations("felles")])
+  const [alle, t, felles] = await Promise.all([hentBonder(), getTranslations("om"), getTranslations("felles")])
+  // En prøvebonde (lib/bk/prove.ts) er ikke en av bøndene som selger her.
+  const bonder = alle.filter((bonde) => !erProvebonde(bonde.handle))
 
   return (
     <>
@@ -68,7 +72,8 @@ export default async function OmOss() {
         <section className="del">
           <h2>{t("brevTittel")}</h2>
           <p>{t("brevTekst")}</p>
-          <Link className="knapp" href="/#nyhetsbrev">
+          {/* Én fylt knapp på siden (søknaden). Nyhetsbrevet er det rolige alternativet. */}
+          <Link className="knapp sekundaer" href="/#nyhetsbrev">
             {t("meldPa")}
           </Link>
         </section>

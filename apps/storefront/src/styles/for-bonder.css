@@ -8,7 +8,7 @@
 .pitch [data-pitch] .kapittelhode::before { content: counter(pitch, decimal-leading-zero); display: block; margin-bottom: 16px; font: 400 clamp(44px, 4.4vw, 64px)/1 var(--serif); color: transparent; -webkit-text-stroke: 1.5px var(--trykk); }
 .pitch .tegnebrett .kapittelhode::before { -webkit-text-stroke-color: var(--bunn); }
 .pitch .idag { display: flex; align-items: baseline; gap: 10px; font-size: 16px; line-height: 1.45; color: var(--dus); }
-.pitch .idag b { flex: none; padding: 3px 10px 4px; border-radius: 999px; background: var(--flate); color: var(--blekk); font-size: 13px; }
+.pitch .idag b { flex: none; padding: 3px 9px 4px; border-radius: 6px; background: var(--flate); color: var(--blekk); font-size: 13px; }
 .pitch .idag + h2 { margin-top: 14px; }
 .pitch .tegnebrett .idag { color: var(--lys); }
 .pitch .tegnebrett .idag b { background: color-mix(in srgb, var(--bunn) 18%, transparent); color: var(--bunn); }
@@ -22,8 +22,8 @@
 .pitch :is(.lapper, .soyler) li:nth-child(4) { --i: 3; }
 .pitch :is(.lapper, .soyler) li:nth-child(5) { --i: 4; }
 .pitch :is(.lapper, .soyler) li:nth-child(6) { --i: 5; }
-/* «Eksempel» som en liten pille over det som er funnet på. */
-.pitch :is(.bondevisning, .bestillinger, .omtale, .foresporsel, .epost-kort, .maal, #skjer) .eksempel { display: inline-block; padding: 4px 11px 5px; border-radius: 999px; background: var(--bunn); color: var(--blekk); }
+/* «Eksempel» som et lite merke over det som er funnet på. Små hjørner: pilleformen er for det som kan trykkes (Svev). */
+.pitch :is(.bondevisning, .bestillinger, .omtale, .foresporsel, .epost-kort, .maal, #skjer) .eksempel { display: inline-block; padding: 4px 10px 5px; border-radius: 6px; background: var(--bunn); color: var(--blekk); }
 .pitch .bondevisning > .eksempel { margin-bottom: 10px; background: var(--kort); }
 
 /* 01 BUTIKKEN: lappene med det bonden gjør selv i dag, en pil, og siden i et vindu. Lappene strykes én og én når de
@@ -124,7 +124,6 @@ html.fester .pitch .soyler:not(.spiller) .soyle::before { scale: 0 1; }
 .pitch .tegnebrett h2, .pitch .bandtittel { color: var(--bunn); }
 .pitch .tegnebrett .kapittelhode > p { color: var(--lys); }
 .pitch .tegnebrett :focus-visible { outline-color: var(--bunn); }
-.pitch .tegnebrett .status { background: var(--bunn); }
 .pitch .tegnebrett :is(.epost-kort, .foresporsel, .omtale, .snartslutt) { color: var(--blekk); box-shadow: 0 26px 44px -24px rgb(0 0 0 / .5); }
 .pitch .tegnebrett :is(.epost-kort, .foresporsel, .omtale, .snartslutt) :focus-visible { outline-color: var(--blekk); }
 .pitch .brettpynt { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }

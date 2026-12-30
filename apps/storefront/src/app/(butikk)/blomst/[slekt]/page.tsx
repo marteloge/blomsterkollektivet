@@ -1,10 +1,12 @@
 import { hentOversikt, hentSlekt } from "@lib/bk/api"
 import { absolutt, sidedata, slektsadresse, sortadresse } from "@lib/bk/nettsted"
+import { delProve, erProvedropp } from "@lib/bk/prove"
 import { Slekt } from "@lib/bk/typer"
 import Brodsmuler from "@modules/bk/bibliotek/brodsmuler"
 import Droppene from "@modules/bk/bibliotek/droppene"
 import Feilmelding from "@modules/bk/bibliotek/feilmelding"
 import OmArtene from "@modules/bk/bibliotek/om-artene"
+import { skillProve } from "@modules/bk/bibliotek/skillprove"
 import { slektssporsmal, sorterISlekten } from "@modules/bk/bibliotek/sporsmal"
 import SporsmalOgSvar from "@modules/bk/bibliotek/sporsmal-og-svar"
 import StrukturertData from "@modules/bk/bibliotek/strukturert-data"
@@ -107,7 +109,10 @@ export default async function Slektsside(props: Props) {
     notFound()
   }
   const [t, format] = await Promise.all([getTranslations("bibliotek"), getFormatter()])
-  const sorter = oversikt?.filter((sort) => sort.art.slekt.handle === slekt.handle) ?? null
+  const sorter = oversikt ? skillProve(oversikt.filter((sort) => sort.art.slekt.handle === slekt.handle)) : null
+  // Prøvedroppene (lib/bk/prove.ts) står for seg under droppene, og spørsmålet om hvor slekten kan kjøpes, nevner dem
+  // ikke. Sortene får prøvedroppene skilt ut i prove_i (skillProve).
+  const dropp = delProve(slekt.selges_i, erProvedropp)
   const antall = alleSorter(slekt).length
   // Er navnet det latinske (også når navnet ikke er oversatt til språket), står det latinske navnet bare én gang,
   // som overskrift.
@@ -164,12 +169,12 @@ export default async function Slektsside(props: Props) {
         <Feilmelding tittel={slekt.navn} />
       )}
 
-      <Droppene selgesI={slekt.selges_i} navn={slekt.navn} />
+      <Droppene selgesI={dropp.ekte} prove={dropp.prove} navn={slekt.navn} />
 
       <OmArtene slekt={slekt} />
 
       <div className="bredde">
-        <SporsmalOgSvar par={slektssporsmal(t, format, slekt)} />
+        <SporsmalOgSvar par={slektssporsmal(t, format, { ...slekt, selges_i: dropp.ekte })} />
       </div>
 
       {strukturert(t, slekt).map((data) => (

@@ -1,6 +1,8 @@
 /* VURDERINGEN FRA KUNDEN (/vurdering/<lenke>, bolk 5). Hentet fra skissen design/blaatrykk/vurdering.css 2026-12-21,
    med bondens farger og skrift (.gard, bondeside.css). Alt står under .gard, så klassene ikke treffer andre sider.
-   E-postene i skissen er laget i backend (src/lib/epost/vurdering.ts) og står ikke her. */
+   E-postene i skissen er laget i backend (src/lib/epost/vurdering.ts) og står ikke her. Svev (2026-12-29): felt med
+   10 px hjørner og kontur, kort i flyten med en tynn linje og ingen skygge, og valg med hake og kontur. Fargen på det
+   som er valgt, er bondens (--tittelfarge), som resten av siden. */
 .gard .visuelt-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .gard [hidden] { display: none !important; }
 :where(.gard .vurderside fieldset) { min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -29,14 +31,14 @@
 .gard .navnskjema { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 12px; }
 .gard .navnskjema > div { flex: 1 1 180px; }
 .gard .navnskjema label { font-size: 14px; font-weight: 700; color: var(--blekk); }
-.gard .navnskjema .felt { margin-top: 4px; padding: 11px 16px; }
-.gard .navnskjema .knapp { padding: 12px 24px; }
+.gard .navnskjema .felt { margin-top: 4px; }
+.gard .navnskjema .knapp { padding: 11px 24px; }
 
-/* KORTENE: ett hvitt kort per ting som vurderes. */
+/* KORTENE: ett hvitt kort per ting som vurderes, i flyten med en tynn linje. Mangler det et svar, er kanten rød. */
 .gard #kortene { display: grid; gap: 22px; margin-top: 30px; }
-.gard .vkort { padding: 26px 28px 28px; border-radius: 26px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -28px color-mix(in srgb, var(--skygge) 40%, transparent); }
-.gard .vkort.mangler { box-shadow: 0 0 0 2px #B3261E; }
-.gard .vkort.hoppet-over { background: color-mix(in srgb, var(--kort) 55%, var(--bunn)); box-shadow: none; }
+.gard .vkort { padding: 26px 28px 28px; border: 1px solid var(--linje); border-radius: 16px; background: var(--kort); }
+.gard .vkort.mangler { border-color: #B3261E; box-shadow: inset 0 0 0 1px #B3261E; }
+.gard .vkort.hoppet-over { background: color-mix(in srgb, var(--kort) 55%, var(--bunn)); }
 .gard .vkort.hoppet-over .vbilde { opacity: .45; }
 .gard .vkorthode { display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 16px; }
 .gard .vbilde { display: grid; place-items: center; width: 76px; height: 76px; }
@@ -47,9 +49,11 @@
 .gard .vlapp { display: inline-block; padding: 3px 11px; border-radius: 999px; background: var(--bunn); font-size: 12.5px; font-weight: 700; }
 .gard .vnavn h2 { margin-top: 6px; font-size: clamp(26px, 3vw, 34px); color: var(--blekk); overflow-wrap: break-word; }
 .gard .vmeta { margin-top: 3px; font-size: 14px; color: var(--dus); }
-.gard .hoppknapp { padding: 9px 16px; border: 1px solid var(--linje); border-radius: 999px; background: none; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-.gard .hoppknapp:hover { border-color: var(--blekk); }
-.gard .hoppknapp[aria-pressed="true"] { border-color: var(--blekk); background: var(--kort); }
+/* «Hopp over» slås av og på, som .valgknapp: på har hake og kontur. */
+.gard .hoppknapp { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 16px; border: 1px solid var(--kontur); border-radius: 999px; background: none; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.gard .hoppknapp:hover { border-color: var(--tittelfarge); }
+.gard .hoppknapp[aria-pressed="true"] { border-color: var(--tittelfarge); box-shadow: inset 0 0 0 1px var(--tittelfarge); color: var(--tittelfarge); }
+.gard .hoppknapp[aria-pressed="true"]::before { content: "✓"; font: 700 1em/1 system-ui, sans-serif; }
 .gard .hoppet { margin-top: 14px; font-size: 15px; color: var(--dus); }
 .gard .vkropp { display: grid; gap: 24px; margin-top: 24px; }
 .gard .vkropp > fieldset > legend, .gard .tekstfelt label { margin-bottom: 10px; font-size: 15.5px; font-weight: 700; }
@@ -61,7 +65,7 @@
 .gard .stjernevalg label { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; color: var(--tittelfarge); cursor: pointer; }
 .gard .stjernevalg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .gard .stjernevalg svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; transition: scale .15s ease; }
-.gard .stjernevalg label:has(input:focus-visible) { outline: 2px solid var(--blekk); outline-offset: 0; }
+.gard .stjernevalg label:has(input:focus-visible) { outline: 3px solid var(--blekk); outline-offset: 0; }
 .gard .stjernevalg:has(input[value="1"]:checked) label:nth-child(-n+1) svg, .gard .stjernevalg:has(input[value="2"]:checked) label:nth-child(-n+2) svg, .gard .stjernevalg:has(input[value="3"]:checked) label:nth-child(-n+3) svg, .gard .stjernevalg:has(input[value="4"]:checked) label:nth-child(-n+4) svg, .gard .stjernevalg:has(input[value="5"]:checked) label:nth-child(-n+5) svg { fill: currentColor; }
 @media (hover: hover) {
   .gard .stjernevalg:hover svg { fill: none !important; }
@@ -71,44 +75,48 @@
 .gard .stjerneord { font-size: 16px; font-weight: 700; }
 .gard .kortfeil { margin-top: 8px; font-size: 14px; font-weight: 600; color: #B3261E; }
 
-/* HVA DET GJELDER (bare for bonden): brikker som kan krysses av. */
+/* HVA DET GJELDER (bare for bonden): brikker som kan krysses av, som .valgknapp. Valgt har hake og kontur. */
 .gard .brikkerad { display: flex; flex-wrap: wrap; gap: 8px; }
 .gard .aspekt { position: relative; cursor: pointer; }
 .gard .aspekt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.gard .aspekt span { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 8px 16px; border: 1.5px solid var(--linje); border-radius: 999px; font-size: 15px; font-weight: 700; }
-.gard .aspekt input:checked + span { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); }
-.gard .aspekt input:checked + span::before { content: "✓"; }
-.gard .aspekt input:focus-visible + span { outline: 2px solid var(--blekk); outline-offset: 2px; }
+.gard .aspekt span { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 9px 15px; border: 1px solid var(--kontur); border-radius: 999px; font-size: 15px; font-weight: 700; }
+.gard .aspekt span:hover { border-color: var(--tittelfarge); }
+.gard .aspekt input:checked + span { border-color: var(--tittelfarge); box-shadow: inset 0 0 0 1px var(--tittelfarge); color: var(--tittelfarge); }
+.gard .aspekt input:checked + span::before { content: "✓"; font: 700 1em/1 system-ui, sans-serif; }
+.gard .aspekt input:focus-visible + span { outline: 3px solid var(--blekk); outline-offset: 2px; }
 
 /* HVEM SKAL SE DET: tre valg som kort. */
 .gard .synvalg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .gard .synvalg label { position: relative; display: block; cursor: pointer; }
 .gard .synvalg input { position: absolute; left: 14px; top: 16px; width: 18px; height: 18px; margin: 0; accent-color: var(--tittelfarge); cursor: pointer; }
-.gard .synvalg span { display: block; height: 100%; padding: 12px 14px 13px 42px; border: 1.5px solid var(--linje); border-radius: 16px; line-height: 1.3; }
+.gard .synvalg span { display: block; height: 100%; padding: 12px 14px 13px 42px; border: 1px solid var(--kontur); border-radius: 16px; line-height: 1.3; }
 .gard .synvalg b { display: block; font-size: 15.5px; }
 .gard .synvalg small { display: block; margin-top: 3px; font-size: 13.5px; color: var(--dus); }
 .gard .synvalg input:checked + span { border-color: var(--tittelfarge); box-shadow: inset 0 0 0 1px var(--tittelfarge); background: color-mix(in srgb, var(--bunn) 45%, var(--kort)); }
-.gard .synvalg input:focus-visible + span { outline: 2px solid var(--blekk); outline-offset: 2px; }
+.gard .synvalg input:focus-visible + span { outline: 3px solid var(--blekk); outline-offset: 2px; }
 
 /* TEKSTEN: ett felt, eller to når hun velger «Begge». */
 .gard .tekster { display: grid; gap: 16px; }
 .gard .tekstfelt label { display: block; }
-.gard .tekstfelt textarea { display: block; width: 100%; padding: 14px 18px; border: 1.5px solid var(--linje); border-radius: 18px; background: var(--kort); font-size: 16px; line-height: 1.5; resize: vertical; }
-.gard .tekstfelt textarea:focus { outline: none; border-color: var(--blekk); }
+/* Feltene har 10 px hjørner og kontur, og den vanlige fokusringen. */
+.gard .tekstfelt textarea { display: block; width: 100%; min-height: 96px; padding: 11px 14px; border: 1px solid var(--kontur); border-radius: 10px; background: var(--kort); font-size: 16px; line-height: 1.5; resize: vertical; }
+.gard .tekstfelt textarea:hover { border-color: var(--blekk); }
 .gard .tekstfelt.privat textarea { border-style: dashed; background: color-mix(in srgb, var(--bunn) 35%, var(--kort)); }
 
 /* BILDENE */
 .gard .bildeinn { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
-.gard .bildeknapp { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border: 1.5px solid var(--knapp); border-radius: 999px; color: var(--knapp); font-size: 15px; font-weight: 700; cursor: pointer; }
+.gard .bildeknapp { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid var(--knapp); border-radius: 999px; color: var(--knapp); font-size: 15px; font-weight: 700; cursor: pointer; }
 .gard .bildeknapp svg { width: 20px; height: 20px; }
 .gard .bildeknapp:hover { background: var(--knapp); color: var(--kort); }
-.gard .filvelger:focus-visible + .bildeknapp { outline: 2px solid var(--blekk); outline-offset: 2px; }
+.gard .filvelger:focus-visible + .bildeknapp { outline: 3px solid var(--blekk); outline-offset: 2px; }
 .gard .bildehjelp { font-size: 14px; color: var(--dus); }
 .gard .bildeliste { display: flex; flex-wrap: wrap; gap: 8px; flex-basis: 100%; }
 .gard .bildeliste:empty { display: none; }
 .gard .bildeliste li { position: relative; width: 92px; height: 92px; }
 .gard .bildeliste img { width: 100%; height: 100%; border-radius: 14px; object-fit: cover; }
 .gard .fjern { position: absolute; right: -6px; top: -6px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--blekk); color: var(--bunn); font-size: 18px; line-height: 1; cursor: pointer; }
+/* Krysset er lite, men flaten man treffer er 44 px. */
+.gard .fjern::before { content: ""; position: absolute; inset: -7px; }
 
 /* PRØVEN: slik omtalen står på siden til bonden. Brukes også i kvitteringen. */
 .gard .slikvises { padding: 16px 18px 18px; border-radius: 18px; background: var(--bunn); }
@@ -131,7 +139,7 @@
 .gard .baremarte svg { flex: none; width: 20px; height: 20px; color: var(--tittelfarge); }
 
 /* KOM DEN FINT FRAM? En rad per sort, med tre små valg. */
-.gard .framkomst { margin-top: 22px; padding: 26px 28px 20px; border-radius: 26px; background: var(--kort); }
+.gard .framkomst { margin-top: 22px; padding: 26px 28px 20px; border: 1px solid var(--linje); border-radius: 16px; background: var(--kort); }
 .gard .framkomst > legend { float: left; width: 100%; }
 .gard .framtittel { display: block; margin-top: 6px; font: var(--tittelvekt) clamp(26px, 3vw, 34px)/1.04 var(--serif); color: var(--blekk); }
 .gard .framhjelp { clear: both; padding-top: 8px; font-size: 15px; color: var(--dus); }
@@ -142,17 +150,19 @@
 .gard .framvalg { display: flex; flex-wrap: wrap; gap: 6px; }
 .gard .framvalg label { position: relative; cursor: pointer; }
 .gard .framvalg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.gard .framvalg span { display: inline-block; padding: 7px 14px; border: 1.5px solid var(--linje); border-radius: 999px; font-size: 14.5px; font-weight: 700; }
-.gard .framvalg input:checked + span { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); }
-.gard .framvalg input:focus-visible + span { outline: 2px solid var(--blekk); outline-offset: 2px; }
+.gard .framvalg span { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 9px 15px; border: 1px solid var(--kontur); border-radius: 999px; font-size: 14.5px; font-weight: 700; }
+.gard .framvalg span:hover { border-color: var(--tittelfarge); }
+.gard .framvalg input:checked + span { border-color: var(--tittelfarge); box-shadow: inset 0 0 0 1px var(--tittelfarge); color: var(--tittelfarge); }
+.gard .framvalg input:checked + span::before { content: "✓"; font: 700 1em/1 system-ui, sans-serif; }
+.gard .framvalg input:focus-visible + span { outline: 3px solid var(--blekk); outline-offset: 2px; }
 .gard .framgalt { grid-column: 2; margin-top: 6px; }
 .gard .framgalt label { font-size: 14px; font-weight: 700; }
-.gard .framgalt .felt { margin-top: 4px; padding: 10px 16px; font-size: 15px; }
+.gard .framgalt .felt { margin-top: 4px; font-size: 15px; }
 
 /* SEND */
 .gard .sendrad { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 30px; }
 .gard .sendrad p { font-size: 14.5px; color: var(--dus); }
-.gard .sendrad .knapp { padding: 16px 44px; }
+.gard .sendrad .knapp { padding: 11px 36px; }
 .gard .feilsum { flex-basis: 100%; font-weight: 700; color: #B3261E; }
 .gard .feilsum:empty { display: none; }
 
@@ -163,8 +173,8 @@
 .gard .kvittering h2 { margin-top: 12px; font-size: clamp(40px, 5vw, 60px); }
 .gard .kvittering h2:focus { outline: none; }
 .gard .kvittingress { max-width: 620px; margin-top: 10px; font-size: 18px; }
-.gard .kvittdel { margin-top: 30px; padding: 22px 24px 24px; border-radius: 24px; background: var(--kort); }
-.gard .kvittdel.privat { border: 1.5px dashed var(--linje); background: color-mix(in srgb, var(--kort) 50%, var(--bunn)); }
+.gard .kvittdel { margin-top: 30px; padding: 22px 24px 24px; border: 1px solid var(--linje); border-radius: 16px; background: var(--kort); }
+.gard .kvittdel.privat { border: 1px dashed var(--kontur); background: color-mix(in srgb, var(--kort) 50%, var(--bunn)); }
 .gard .kvittdel h3 { font: 700 17px/1.3 var(--sans); color: var(--blekk); }
 .gard .kvitthjelp { margin-top: 4px; font-size: 14.5px; color: var(--dus); }
 .gard .kvittdel ul { display: grid; gap: 10px; margin-top: 14px; }
@@ -184,7 +194,7 @@
   .gard .vurderside { padding: 22px 0 80px; }
   .gard .vtopp h1 { font-size: clamp(40px, 11vw, 56px); }
   .gard #kortene { gap: 16px; }
-  .gard .vkort, .gard .framkomst { padding: 20px 18px 22px; border-radius: 22px; }
+  .gard .vkort, .gard .framkomst { padding: 20px 18px 22px; }
   .gard .vkorthode { grid-template-columns: 60px 1fr; gap: 12px; }
   .gard .vbilde { width: 60px; height: 60px; }
   .gard .hoppknapp { grid-column: 1 / -1; justify-self: start; }
@@ -204,10 +214,10 @@
 
 /* RAMMEN: lenken tilbake til bonden, og feltene som i følg-skjemaet. */
 .gard.vside { min-height: 100vh; }
-.gard .vtilbake { display: inline-block; font-size: 15px; font-weight: 600; color: var(--dus); }
+.gard .vtilbake { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--dus); }
 .gard .vtilbake:hover { color: var(--blekk); }
-.gard .vurderside .felt { width: 100%; padding: 14px 18px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--kort); color: var(--blekk); font: 16px var(--sans); }
-.gard .vurderside .felt:focus { outline: none; border-color: var(--blekk); }
+.gard .vurderside .felt { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid var(--kontur); border-radius: 10px; background: var(--kort); color: var(--blekk); font: 16px var(--sans); }
+.gard .vurderside .felt:hover { border-color: var(--blekk); }
 .gard .vurderside h2 { letter-spacing: var(--tittelspor, 0); }
 .gard .vnavn h2 { font: var(--tittelvekt, 400) clamp(26px, 3vw, 34px)/1.08 var(--serif); }
 .gard .kvittering h2 { font: var(--tittelvekt, 400) clamp(40px, 5vw, 60px)/1.05 var(--serif); color: var(--tittelfarge); }
@@ -216,9 +226,9 @@
 .gard .bildeliste li.laster::after { content: ""; position: absolute; inset: 0; border-radius: 14px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--kort) 60%, transparent), transparent); animation: vlast 1.2s linear infinite; }
 @keyframes vlast { from { background-position: -92px 0; } to { background-position: 92px 0; } }
 .gard .bildefeil { flex-basis: 100%; font-size: 14px; font-weight: 600; color: #B3261E; }
-.gard .vbeskjed { margin-top: 24px; padding: 14px 18px; border-radius: 16px; background: var(--kort); font-weight: 600; }
+.gard .vbeskjed { margin-top: 24px; padding: 14px 18px; border: 1px solid var(--linje); border-radius: 10px; background: var(--kort); font-weight: 600; }
 .gard .fjernetlapp { margin-top: 8px; font-size: 14px; color: #B3261E; }
 .gard .svarprove { margin-top: 10px; padding: 10px 14px; border-left: 3px solid var(--tittelfarge); border-radius: 0 12px 12px 0; background: var(--bunn); font-size: 15px; }
-.gard .avboks { margin-top: 30px; padding: 26px 28px; border-radius: 26px; background: var(--kort); }
+.gard .avboks { margin-top: 30px; padding: 26px 28px; border: 1px solid var(--linje); border-radius: 16px; background: var(--kort); }
 .gard .avboks h1 { font: var(--tittelvekt, 400) clamp(32px, 5vw, 46px)/1.08 var(--serif); color: var(--tittelfarge); }
 .gard .avboks p { margin: 14px 0 20px; }

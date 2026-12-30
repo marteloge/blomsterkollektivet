@@ -1,7 +1,7 @@
 {
   "meta": {
     "tittelMedBonde": "{navn} from {bonde}",
-    "beskrivelse": "{tittel}. Ships {sendes}."
+    "beskrivelse": "{tittel}. {sending}."
   },
   "liste": {
     "tittel": "Open drops — plug plants to pre-order",
@@ -10,14 +10,12 @@
       "tittel": "All drops"
     },
     "del": {
-      "apne": "Open now",
       "kommer": "Coming"
     },
     "status": {
-      "apentIgjen": "Open now · {dager, plural, =0 {last day} one {# day left} other {# days left}}",
       "bestillInnen": "Order by {dato}",
       "sluttsalg": "On sale until {dato} · orders are binding",
-      "apner": "{dato} · Plan your tray before it opens"
+      "apner": "Opens {dato}"
     },
     "filter": {
       "omrade": "Filters",
@@ -114,6 +112,11 @@
         "tittel": "Everything ships together",
         "tekst": "When it’s time to plant. The money goes to the grower."
       }
+    },
+    "prove": {
+      "merke": "Demo",
+      "tittel": "Demo drops",
+      "tekst": "These drops show how the shop works. They are not real sales and are not counted among the drops above."
     }
   },
   "forhandsvisning": {
@@ -136,23 +139,46 @@
     "apner": "Opens {dato}",
     "ikkeApnet": "Not open yet",
     "sendes": "Ships",
-    "sammeForsendelse": "Everything in the drop in one shipment",
     "frakt": "Shipping",
     "perBestilling": "Per order",
     "gratisAvbestilling": "Free cancellation until the deadline.",
     "omDroppet": "About the drop",
-    "hentes": "Can be picked up at {steder}.",
+    "hentes": "Pickup",
     "hentesSted": "{navn} in {poststed}",
     "betalerTittel": "You pay when you order",
-    "betalerTekst": "Everything you order in the drop ships in one shipment.",
-    "sendesTittel": "Ships {sendes}",
+    "betalerTekst": "Your card is charged when you order.",
     "sendesTekst": "The plugs arrive by post, ready to plant out once the frost is over.",
     "pluggTittel": "What is a plug?",
     "pluggTekst": "A young plant with its own root ball, grown in a tray.",
     "lesMer": "Read more",
     "fraBonde": "From {bonde}",
     "seAltFra": "See everything from {bonde}",
-    "feil": "Something went wrong. Please try again."
+    "feil": "Something went wrong. Please try again.",
+    "hentesMer": "No shipping cost. You choose pickup at checkout.",
+    "levering": "Delivery",
+    "medPosten": "By post. Everything in the drop comes in one shipment.",
+    "pris": "Price",
+    "fraPris": "From {pris} per plug",
+    "mengderabatt": "The more plugs you take, the lower the price.",
+    "merker": "Features",
+    "betalerFrist": "Your card is charged when you order. You can cancel for free until {dato}.",
+    "betalerSlutt": "Your card is charged when you order. Orders in the final sale are binding.",
+    "ellerHent": "You can also pick them up yourself, with no shipping cost.",
+    "prove": {
+      "merke": "Demo.",
+      "tekst": "This drop shows how the shop works. It is not a real sale."
+    },
+    "over": {
+      "apent": "The order deadline has passed.",
+      "pakkes": "The drop is closed, and the grower is packing now.",
+      "sendt": "The drop has shipped.",
+      "tekst": "It takes no more orders. Follow the grower to get an email when the next drop opens."
+    },
+    "seAndre": "See other drops",
+    "utenDato": {
+      "tittel": "The date is not set yet.",
+      "tekst": "Follow the grower to get an email when the drop opens."
+    }
   },
   "antall": {
     "plugger": "{antall, plural, one {# plug} other {# plugs}}",
@@ -265,6 +291,19 @@
       "lukk": "Close"
     }
   },
+  "panel": {
+    "frist": "Order by",
+    "selgesTil": "On sale until",
+    "apner": "Opens",
+    "sendes": "Ships",
+    "levering": "Delivery",
+    "frakt": "Shipping",
+    "sorter": "Varieties",
+    "merkelapper": "Tags",
+    "forrige": "Previous varieties",
+    "neste": "Next varieties",
+    "side": "Page {nr} of {antall}"
+  },
   "kort": {
     "igjen": "{dager, plural, =0 {Last day} one {# day left} other {# days left}}",
     "apentNa": "Open now",
@@ -274,9 +313,10 @@
     "se": "See the whole drop",
     "fortsett": "Continue your tray",
     "sorter": "{antall, plural, one {# variety} other {# varieties}}",
-    "sendesIPosten": "Sent by post",
     "seDroppet": "See the drop",
-    "bindende": "Orders are binding"
+    "bindende": "Orders are binding",
+    "sendes": "Ships {nar}",
+    "prove": "Demo"
   },
   "plugg": {
     "omrade": "What is a plug?",

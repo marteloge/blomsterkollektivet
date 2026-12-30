@@ -128,7 +128,7 @@ export function Folgknapp({ info, variant }: { info: Folgeinfo; variant: "stor" 
 
   const klasse = {
     stor: "knapp folgknapp",
-    kontur: "knapp kontur ikon folgknapp",
+    kontur: "knapp kontur sekundaer ikon folgknapp",
     liten: "folgknapp liten",
   }[variant]
   const tekst = folger ? t("knapp.folger") : variant === "stor" ? t("knapp.folgNavn", { navn: info.navn }) : t("knapp.folg")

@@ -1,6 +1,7 @@
 import { hentOversikt, hentSlekter } from "@lib/bk/api"
 import { absolutt, sidedata, slektsadresse, sortadresse } from "@lib/bk/nettsted"
 import Feilmelding from "@modules/bk/bibliotek/feilmelding"
+import { skillProve } from "@modules/bk/bibliotek/skillprove"
 import Slektrad from "@modules/bk/bibliotek/slektrad"
 import StrukturertData from "@modules/bk/bibliotek/strukturert-data"
 import { somListe } from "@modules/bk/bibliotek/tekster"
@@ -12,9 +13,9 @@ import { cookies } from "next/headers"
 import { cache } from "react"
 import "styles/bibliotek-oversikt.css"
 
-// PLANTEBIBLIOTEKET: /blomst, alle sortene som fliser (Foto) eller blomsterhoder (Hoder), med søk, filtre og panelet
-// for den valgte sorten (design/runde18/bibliotek-ny.html). Utvalget står i adressen og tegnes her første gang, så
-// siden kan leses uten JavaScript og av søkemotorene. Etterpå filtreres det i nettleseren (Utforsker).
+// PLANTEBIBLIOTEKET: /blomst, alle sortene som blomsterhoder med navn (Svev, designmalen #bibliotek), med søk, filtre
+// og panelet for den valgte sorten. Utvalget står i adressen og tegnes her første gang, så siden kan leses uten
+// JavaScript og av søkemotorene. Etterpå filtreres det i nettleseren (Utforsker). Prøvedroppene skilles ut her.
 
 type Props = { searchParams: Promise<Parametre> }
 
@@ -71,7 +72,7 @@ export default async function Plantebiblioteket(props: Props) {
   return (
     <div className="bibside">
       {sorter ? (
-        <Utforsker sorter={sorter} start={lesUtvalg(parametre)} husket={husket} sti="/blomst" slekt={null} />
+        <Utforsker sorter={skillProve(sorter)} start={lesUtvalg(parametre)} husket={husket} sti="/blomst" slekt={null} />
       ) : (
         <Feilmelding tittel={t("tittel")} />
       )}

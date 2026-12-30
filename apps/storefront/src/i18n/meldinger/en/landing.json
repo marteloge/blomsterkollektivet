@@ -1,14 +1,9 @@
 {
-  "hopp": "Skip to the chapters",
-  "velger": {
-    "etikett": "Who is the page for?",
-    "hage": "<l>For your </l>garden",
-    "bonde": "<l>For </l>flower farmers",
-    "bondeKort": "<l>For </l>growers"
-  },
+  "hopp": "Skip to the content",
   "topp": {
     "bonde": {
-      "tittel": "More time for the flowers",
+      "over": "For flower farmers",
+      "tittel": "More time for <k>the flowers</k>",
       "tekst": "Flowers take time. A web shop and a website should not take the rest. Here you sell under your own name, where flower people look.",
       "knapp": "See what you get"
     }

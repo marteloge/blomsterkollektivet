@@ -2,6 +2,7 @@ import { hentBonder } from "@lib/bk/api"
 import { slaOppPostnummer } from "@lib/bk/kart"
 import { kartadresse, lesKartfilter, tolkPostnummer } from "@lib/bk/kart-typer"
 import { absolutt, bondeadresse, NETTSTED, sidedata } from "@lib/bk/nettsted"
+import { delProve, erProvebonde } from "@lib/bk/prove"
 import StrukturertData from "@modules/bk/bibliotek/strukturert-data"
 import Bondekart from "@modules/bk/bondekart/bondekart"
 import Bunn from "@modules/bk/felles/bunn"
@@ -33,22 +34,26 @@ export default async function Bondene({ searchParams }: Props) {
   const filter = lesKartfilter(await searchParams)
   const post = tolkPostnummer(filter.post, filter.land)
   // Svarer ikke Medusa på postnummeret, vises listen uten «Nær meg», og nettleseren prøver igjen.
-  const [bonder, { tittel, beskrivelse }, punkt, sprak] = await Promise.all([
+  const [alle, { tittel, beskrivelse }, punkt, sprak] = await Promise.all([
     hentBonder(),
     tekster(),
     post ? slaOppPostnummer(post.land, post.nr).catch(() => undefined) : undefined,
     getLocale(),
   ])
+  // Prøvebøndene (lib/bk/prove.ts) teller ikke i antallet, i filtertallene eller i «Har åpent dropp nå», og er ikke
+  // nåler i kartet. De står for seg nederst i listen. Droppet deres er ikke salg, så det tas bort her.
+  const { ekte: bonder, prove } = delProve(alle, (bonde) => erProvebonde(bonde.handle))
 
   return (
     <>
       <Hode />
       <Bondekart
         bonder={bonder}
+        prove={prove.map((bonde) => ({ ...bonde, dropp: null }))}
         start={filter}
         startpost={post && punkt !== undefined ? { nokkel: `${post.land}${post.nr}`, punkt } : null}
       />
-      {/* Alle bøndene, alfabetisk, uansett filter. */}
+      {/* Alle bøndene, alfabetisk, uansett filter. Prøvebøndene er ikke med. */}
       <StrukturertData
         data={{
           "@type": "CollectionPage",

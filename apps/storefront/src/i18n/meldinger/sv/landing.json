@@ -1,14 +1,9 @@
 {
-  "hopp": "Hoppa till kapitlen",
-  "velger": {
-    "etikett": "Vem är sidan för?",
-    "hage": "<l>För dig med </l>trädgård",
-    "bonde": "<l>För </l>blomsterodlare",
-    "bondeKort": "<l>För </l>odlare"
-  },
+  "hopp": "Hoppa till innehållet",
   "topp": {
     "bonde": {
-      "tittel": "Mer tid till blommorna",
+      "over": "För blomsterodlare",
+      "tittel": "Mer tid till <k>blommorna</k>",
       "tekst": "Blommor tar tid. Webbutik och hemsida ska inte ta resten. Här säljer du under ditt eget namn, där blomsterfolk letar.",
       "knapp": "Se vad du får"
     }

@@ -96,6 +96,28 @@ export default async function JussSide({ side }: { side: Jussside }) {
   // Hver tekst hentes med t.rich på sin egen sti, så lenkene og <b> virker.
   const rik = (sti: string) => t.rich(`${side}.deler.${sti}`, merker)
   const andre = (Object.keys(JUSSADRESSER) as Jussside[]).filter((annen) => annen !== side)
+  // Innholdslisten står to ganger: fast ved siden av teksten på store skjermer, og foldet sammen over teksten på
+  // små. Den ene er alltid skjult med display: none, så skjermlesere og tastatur møter bare én. Slik virker begge
+  // uten JavaScript.
+  const liste = (
+    <>
+      <ol>
+        {deler.map((del) => (
+          <li key={del.id}>
+            <a href={`#${del.id}`}>{del.tittel}</a>
+          </li>
+        ))}
+      </ol>
+      <h2>{t("felles.lesOgsa")}</h2>
+      <ul>
+        {andre.map((annen) => (
+          <li key={annen}>
+            <Link href={JUSSADRESSER[annen]}>{t(`${annen}.tittel`)}</Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
 
   return (
     <>
@@ -114,23 +136,15 @@ export default async function JussSide({ side }: { side: Jussside }) {
         <p className="inn">{t(`${side}.inn`)}</p>
 
         <div className="jussoppsett">
-          <nav className="jussinnhold" aria-labelledby="jussinnhold">
+          <nav className="jussinnhold stor" aria-labelledby="jussinnhold">
             <h2 id="jussinnhold">{t("felles.innhold")}</h2>
-            <ol>
-              {deler.map((del) => (
-                <li key={del.id}>
-                  <a href={`#${del.id}`}>{del.tittel}</a>
-                </li>
-              ))}
-            </ol>
-            <h2>{t("felles.lesOgsa")}</h2>
-            <ul>
-              {andre.map((annen) => (
-                <li key={annen}>
-                  <Link href={JUSSADRESSER[annen]}>{t(`${annen}.tittel`)}</Link>
-                </li>
-              ))}
-            </ul>
+            {liste}
+          </nav>
+          <nav className="jussinnhold liten" aria-label={t("felles.innhold")}>
+            <details>
+              <summary>{t("felles.innhold")}</summary>
+              {liste}
+            </details>
           </nav>
 
           <div className="jusstekst">

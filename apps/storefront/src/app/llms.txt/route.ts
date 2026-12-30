@@ -1,13 +1,17 @@
 import { hentBonder, hentDroppliste, hentSlekter } from "@lib/bk/api"
 import { absolutt, bondeadresse, droppadresse, NETTSTED, slektsadresse } from "@lib/bk/nettsted"
+import { erProvebonde, erProvedropp } from "@lib/bk/prove"
 import { bondeneI } from "@modules/bk/felles/bondemerke"
 import { flere } from "@modules/bk/felles/format"
 import { EPOST } from "@modules/bk/felles/bunn"
 
 // En kort oversikt over butikken for språkmodeller (llmstxt.org): hva den er, hvordan adressene er bygget,
-// og lenker til plantebiblioteket, hver slekt, hver bonde og hvert dropp på forsiden.
+// og lenker til plantebiblioteket, hver slekt, hver bonde og hvert dropp på forsiden. Prøvebønder og prøvedropp
+// (lib/bk/prove.ts) er ikke med: en språkmodell skal ikke fortelle noen at de er til salgs.
 export async function GET() {
-  const [slekter, dropp, bonder] = await Promise.all([hentSlekter(), hentDroppliste(), hentBonder()])
+  const [slekter, alleDropp, alleBonder] = await Promise.all([hentSlekter(), hentDroppliste(), hentBonder()])
+  const dropp = alleDropp.filter((ett) => !erProvedropp(ett))
+  const bonder = alleBonder.filter((bonde) => !erProvebonde(bonde.handle))
   const blomst = absolutt("/blomst")
 
   const body = `# ${NETTSTED}

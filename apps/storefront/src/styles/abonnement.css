@@ -10,7 +10,7 @@
 .abo-ingress { max-width: 640px; margin-top: 8px; color: var(--dus); }
 .abo-liten { margin-top: 12px; font-size: 14px; color: var(--dus); }
 .abo-feil { margin-top: 12px; font-weight: 600; color: #B3402E; }
-.abo-kommer { display: inline-block; padding: 3px 9px; border: 1.5px dashed var(--dus); border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--dus); vertical-align: middle; white-space: nowrap; }
+.abo-kommer { display: inline-block; padding: 3px 9px; border: 1.5px dashed var(--dus); border-radius: 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--dus); vertical-align: middle; white-space: nowrap; }
 
 /* PRØVEN: et fylt kort med Pro-merket, øverst så hun ser det. */
 .abo-prove { position: relative; max-width: 760px; margin-top: 36px; padding: 30px 32px 28px; border-radius: 26px; background: var(--tittelfarge); color: var(--bunn); }

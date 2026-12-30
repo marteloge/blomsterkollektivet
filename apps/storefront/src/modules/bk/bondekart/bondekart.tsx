@@ -7,6 +7,7 @@ import {
   Kartbonde,
   kartadresse,
   Kartfilter,
+  LAND,
   Punkt,
   tolkPostnummer,
   TOMT_FILTER,
@@ -38,7 +39,8 @@ import Kart, { Treff } from "./kart"
 // Postnummeret som er slått opp: nøkkelen er landet og sifrene («NO4014»), punktet er null når det ikke finnes.
 export type Postoppslag = { nokkel: string; punkt: Punkt | null }
 
-type Props = { bonder: Kartbonde[]; start: Kartfilter; startpost: Postoppslag | null }
+// prove: prøvebøndene (lib/bk/prove.ts), uten dropp. De står for seg nederst i listen og teller ingen steder.
+type Props = { bonder: Kartbonde[]; prove: Kartbonde[]; start: Kartfilter; startpost: Postoppslag | null }
 
 const passer = (bonde: Kartbonde, f: Kartfilter) =>
   (!f.land || bonde.land === f.land) &&
@@ -52,7 +54,7 @@ const abonnerSmal = (endret: () => void) => {
   return () => mal.removeEventListener("change", endret)
 }
 
-export default function Bondekart({ bonder, start, startpost }: Props) {
+export default function Bondekart({ bonder, prove, start, startpost }: Props) {
   // Samme sortering på tjeneren og i nettleseren: uten språk sorterer de Æ, Ø og Å ulikt, og React tegner lista på nytt.
   const sprak = useLocale()
   const t = useTranslations("bonde.kart")
@@ -66,6 +68,14 @@ export default function Bondekart({ bonder, start, startpost }: Props) {
   const [mus, settMus] = useState<string | null>(null)
   const [vis, settVis] = useState<"liste" | "kart">("liste")
   const [arkApen, settArkApen] = useState(false)
+  // KARTET SOM IKKE LASTER (MapLibre eller flisene feiler, eller det tar for lang tid): listen fyller plassen, med en
+  // beskjed og «Prøv igjen». Et nytt forsøk lager kartet på nytt (ny nøkkel).
+  const [kartfeil, settKartfeil] = useState(false)
+  const [kartforsok, settKartforsok] = useState(0)
+  const provKartet = () => {
+    settKartfeil(false)
+    settKartforsok((n) => n + 1)
+  }
   const smal = useSyncExternalStore(abonnerSmal, () => matchMedia(SMAL).matches, () => false)
   const rot = useRef<HTMLElement>(null)
   const filterplass = useRef<HTMLDivElement>(null)
@@ -122,6 +132,26 @@ export default function Bondekart({ bonder, start, startpost }: Props) {
       filter.tilbud.includes(type) ? null : utvalg({ ...filter, tilbud: [...filter.tilbud, type] }).length,
     ])
   ) as Record<Tilbudstype, number | null>
+
+  // HVILKE VALG SOM VISES. Et valg uten treff vises ikke, men et som er valgt, vises alltid, så det kan tas bort.
+  // Land og «Har åpent dropp nå» telles blant alle bøndene, så raden ikke hopper når tilbudene endres. Tilbudene
+  // telles med filteret, som tallene på dem. Raden med tilbud kommer først når det er minst to å velge mellom.
+  const landMedBonder = LAND.filter((land) => bonder.some((bonde) => bonde.land === land))
+  const visLand =
+    landMedBonder.length > 1 || filter.land
+      ? LAND.filter((land) => landMedBonder.includes(land) || filter.land === land)
+      : []
+  const visApent = filter.apent || bonder.some((bonde) => !!bonde.dropp)
+  const medTreff = TILBUDSTYPER.filter((type) => (tall[type] ?? 0) > 0)
+  const visTilbud =
+    filter.tilbud.length || medTreff.length > 1
+      ? TILBUDSTYPER.filter((type) => filter.tilbud.includes(type) || (tall[type] ?? 0) > 0)
+      : []
+
+  // Prøvebøndene som passer filteret, etter navn. De er ikke med i tallene over.
+  const provetreff = prove
+    .filter((bonde) => passer(bonde, filter))
+    .sort((a, b) => a.merke.localeCompare(b.merke, sprak))
 
   // ADRESSEN følger filteret. Filtrerte adresser er «noindex, follow» med canonical til /bonde (siden selv).
   useEffect(() => {
@@ -214,7 +244,22 @@ export default function Bondekart({ bonder, start, startpost }: Props) {
   ]
 
   const aktive = filter.tilbud.length + Number(!!filter.land) + Number(filter.apent) + Number(!!naer)
-  const filterProps = { filter, endre, tall, gps: !!gps, postBrukt: !!postpunkt, ugyldig, status, posisjon, fjernNaer, nullstill }
+  const filterProps = {
+    filter,
+    endre,
+    land: visLand,
+    apent: visApent,
+    tilbud: visTilbud,
+    tall,
+    gps: !!gps,
+    postBrukt: !!postpunkt,
+    ugyldig,
+    status,
+    posisjon,
+    fjernNaer,
+    aktive,
+    nullstill,
+  }
 
   const lenke = (tekst: ReactNode) => (
     <Link className="lenke" href="/for-bonder">
@@ -287,8 +332,16 @@ export default function Bondekart({ bonder, start, startpost }: Props) {
         </button>
       </div>
 
-      <div className="delt" data-visning={vis}>
+      <div className="delt" data-visning={kartfeil ? "liste" : vis} data-kart={kartfeil ? "feil" : undefined}>
         <section className="liste" aria-label={t("kartet.liste")}>
+          {kartfeil && (
+            <div className="kartfeil" role="status">
+              <p>{t("kartet.lasterIkke")}</p>
+              <button type="button" className="knapp sekundaer" onClick={provKartet}>
+                {t("kartet.provIgjen")}
+              </button>
+            </div>
+          )}
           <div className="listetopp">
             <p className="antall" aria-live="polite">
               {antalltekst}
@@ -322,26 +375,61 @@ export default function Bondekart({ bonder, start, startpost }: Props) {
             <div className="ingen">
               <h2>{t("ingen.tittel")}</h2>
               <p>{t("ingen.tekst")}</p>
-              <div className="forslag">
+              {/* Bare veiene som gir treff. Nullstill står alltid sist. */}
+              <ul className="forslag">
                 {forslag.map(({ tekst, endring }) => {
                   const n = utvalg({ ...filter, ...endring }).length
-                  return (
-                    <button type="button" key={tekst} disabled={!n} onClick={() => endre(endring)}>
-                      {tekst} <span>{bondetall(n)}</span>
-                    </button>
-                  )
+                  return n ? (
+                    <li key={tekst}>
+                      <button type="button" className="lenke" onClick={() => endre(endring)}>
+                        {tekst}
+                      </button>{" "}
+                      <span>{bondetall(n)}</span>
+                    </li>
+                  ) : null
                 })}
-                <button type="button" onClick={nullstill}>
-                  {t("ingen.nullstill")} <span>{bondetall(bonder.length)}</span>
-                </button>
-              </div>
+                <li>
+                  <button type="button" className="lenke" onClick={nullstill}>
+                    {t("ingen.nullstill")}
+                  </button>{" "}
+                  <span>{bondetall(bonder.length)}</span>
+                </li>
+              </ul>
             </div>
+          )}
+          {provetreff.length > 0 && (
+            <section className="provebonder" aria-labelledby="bondekart-prove">
+              <h2 id="bondekart-prove" className="overlinje">
+                {t("prove.tittel")}
+              </h2>
+              <p>{t("prove.tekst")}</p>
+              <ul className="gardsliste">
+                {provetreff.map((bonde) => (
+                  <li key={bonde.handle} className="gardkort">
+                    <Gardbilde bonde={bonde} className="gardbilde" />
+                    <div className="gardinfo">
+                      <p className="provemerke">{t("prove.merke")}</p>
+                      <h3>
+                        <Link className="gardlenke" href={bondeadresse(bonde.handle)}>
+                          {bonde.merke}
+                        </Link>
+                      </h3>
+                      <p className="gardhvem">{hvemOgHva(bonde)}</p>
+                      <Stedlinje bonde={bonde} medLand={!filter.land} km={null} />
+                      <Tilbudlapper bonde={bonde} valgte={filter.tilbud} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
           <p className="mangler">{t.rich("mangler", { lenke, tips })}</p>
         </section>
 
-        <section className="kart" aria-label={t("kartet.navn")}>
+        <section className="kart" aria-label={t("kartet.navn")} hidden={kartfeil}>
           <Kart
+            key={kartforsok}
+            feilet={() => settKartfeil(true)}
             treff={treff}
             naer={naer}
             land={filter.land}
@@ -375,10 +463,12 @@ export default function Bondekart({ bonder, start, startpost }: Props) {
         </section>
       </div>
 
-      <button type="button" className="bytt" onClick={bytt}>
-        {vis === "kart" ? LISTEIKON : KARTIKON}
-        {vis === "kart" ? t("kartet.tilListen") : t("kartet.kart")}
-      </button>
+      {!kartfeil && (
+        <button type="button" className="bytt" onClick={bytt}>
+          {vis === "kart" ? LISTEIKON : KARTIKON}
+          {vis === "kart" ? t("kartet.tilListen") : t("kartet.kart")}
+        </button>
+      )}
 
       <dialog
         className="ark"

@@ -1,4 +1,5 @@
 import { Biblioteksbilde, Fargegruppe, Visningsnavn } from "@lib/bk/typer"
+import { sendetid } from "@modules/bk/dropp/levering"
 import { stor } from "@modules/bk/felles/format"
 import type { CSSProperties } from "react"
 import type { useFormatter, useTranslations } from "next-intl"
@@ -115,6 +116,17 @@ export const livsmerke = (t: Oversetter, art: { levetid: string; kulde: string |
   return art.kulde
     ? t("livsmerke", { kulde: navnPa(t, "kulde", art.kulde), levetid: levetid.toLocaleLowerCase() })
     : levetid
+}
+
+// LEVERINGSLINJEN: «Sendes april 2027.» Bonden skriver selv når droppet sendes (fritekst, på norsk). Noen skriver hele
+// setningen, som «Sendes ikke, dette er en prøve», og da ble det «Sendes sendes ikke …». Regelen for hva som er
+// bondens egen setning, står i modules/bk/dropp/levering.ts, og er den samme som på droppsiden og i kassen.
+export const leveringslinje = (t: Oversetter, sendes: string, sprak: string) => {
+  if (!sendes.trim()) {
+    return null
+  }
+  const tid = sendetid(sendes, sprak)
+  return "egen" in tid ? `${tid.egen}.` : t("levering.sendes", { nar: tid.nar })
 }
 
 export const stilkerAlt = (t: Oversetter, navn: string) => t("alt.stilker", { navn })

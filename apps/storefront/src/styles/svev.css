@@ -1,5 +1,6 @@
-/* FORSIDEN: menyen og toppen «Svev» (Marte 2026-12-29, modules/bk/forside/svev.tsx). Fra svev.css i Svev-pakken,
-   med samme klasser, mål og farger. Det som er endret, er for å bruke butikkens egne deler:
+/* FORSIDEN OG SIDEN FOR BØNDER: menyen og toppen «Svev» (Marte 2026-12-29, modules/bk/landing/svev.tsx). Fra
+   svev.css i Svev-pakken, med samme klasser og mål. Fargene er butikkens (blaatrykk.css), som er de samme som i
+   pakken. Det som er endret, er for å bruke butikkens egne deler:
    - Menyen er felles/hode.tsx (.hode, .logo, nav og «Meny» fra blaatrykk.css), ikke referansens egen. Under 900 px
      ligger lenkene bak «Meny» som på resten av butikken.
    - Menyen og toppen er to elementer med hver sin .svev, så overskriften kan stå i <main>. Høyden referansen gir
@@ -7,12 +8,14 @@
    - Toppkvisten (.svev__topp) står i menyen og henger ned i toppen.
    Alt står under .svev, så ingenting treffer andre sider når stilarket blir liggende (se AGENTS.md). */
 .svev {
-  --svev-kobolt: #1746b6;
-  --svev-blekk: #15274c;
-  --svev-fersken: #ffecdd;
+  --svev-kobolt: var(--kobolt);
+  --svev-blekk: var(--blekk);
+  --svev-fersken: var(--fersken);
   /* Høyden på menyen og på menyen og toppen til sammen. Enhetene regnes der variablene brukes, inne i .svev. */
   --svev-hode: clamp(4.75rem, 7.8cqw, 7.8rem);
-  --svev-hele: clamp(32rem, 60cqw, 60rem);
+  /* Menyen og toppen fyller vinduet (Marte 2026-12-30), så neste kapittel først kommer når man ruller. svh, så
+     adresselinjen på mobil ikke skyver knappen ut. Gulvet er det Svev hadde som minst, for lave vinduer. */
+  --svev-hele: max(32rem, 100svh);
   container: svev / inline-size;
   color-scheme: light;
   background: var(--svev-fersken);
@@ -23,7 +26,7 @@
 
 /* MENYEN står over <main> (z-index 1 i blaatrykk.css), så toppkvisten og den åpne menyen ligger over toppen. */
 .svevhode { position: relative; z-index: 2; isolation: isolate; }
-.svevhode .svev__topp { position: absolute; z-index: -1; top: -.6cqw; left: 30%; display: block; width: min(23.5%, 23.5rem); max-width: none; height: auto; pointer-events: none; user-select: none; }
+.svevhode .svev__topp { position: absolute; z-index: -1; top: -.6cqw; left: 30%; display: block; width: min(23.5%, 23.5rem); aspect-ratio: 449 / 184; pointer-events: none; }
 .svev .hode {
   min-height: var(--svev-hode);
   padding: .5rem max(3.5%, env(safe-area-inset-right)) .5rem max(3.5%, env(safe-area-inset-left));
@@ -47,15 +50,42 @@
   grid-template-columns: minmax(0, 1fr);
   min-height: calc(var(--svev-hele) - var(--svev-hode));
 }
-.svev__tegninger { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
-.svev__tegninger img { position: absolute; display: block; max-width: none; height: auto; }
-.svev__venstre {
-  left: max(-1.4%, -1.4rem);
-  bottom: -1%;
-  width: min(29.4%, 29.4rem);
-  clip-path: polygon(0 0, 79% 0, 79% 12%, 100% 16%, 100% 100%, 0 100%);
+/* Tegningene. Hvert stykke har målene fra originaltegningen, og blomstene i det har plassen sin i prosent av
+   stykket (.b-… i blaatrykk.css). Det som faller ut av toppen, klippes i kanten av den. */
+.svev__tegninger { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.svev__venstre, .svev__hoyre { position: absolute; display: block; }
+.svev__venstre { left: max(-1.4%, -1.4rem); bottom: -1%; width: min(29.4%, 29.4rem); aspect-ratio: 535 / 852; }
+.svev__hoyre { right: max(-4.6%, -4.6rem); bottom: -1%; width: min(35.7%, 35.7rem); aspect-ratio: 633 / 844; }
+/* HVER BLOMST FOR SEG. Stilkfestet den vrir seg rundt (--ox, --oy), hvor langt og hvilken vei den faller når man
+   ruller (--dx, --dy i prosent av blomsten selv, --rot), hvor sent den starter (--d, 0 til 1), og hvor mye og hvor
+   fort den vaier (--vai, --tid). Tallene er fra toppen før Svev 5 (design/blaatrykk/index.html). Saksen vaier ikke. */
+.svev .b-kosmos     { --ox: 6%;  --dx: -30%; --dy: 55%;  --rot: -18deg; --d: 0;   --vai: .9deg;  --tid: 8s; }
+.svev .b-knopp      { --ox: 2%;  --dx: -45%; --dy: 60%;  --rot: -26deg; --d: .1;  --vai: 1.6deg; --tid: 6s; }
+.svev .b-skabiosa   { --ox: 28%; --dx: -35%; --dy: 95%;  --rot: -14deg; --d: .05; --vai: 1.3deg; --tid: 7s; }
+.svev .b-blad-1     { --ox: 40%; --dx: -70%; --dy: 60%;  --rot: -24deg; --d: .14; --vai: 1.8deg; --tid: 5.5s; }
+.svev .b-blad-2     { --ox: 0%;  --dx: -50%; --dy: 130%; --rot: -12deg; --d: .18; --vai: 1.4deg; --tid: 6.5s; }
+.svev .b-erteblomst { --ox: 8%; --oy: 80%; --dx: -8%; --dy: -115%; --rot: -8deg; --d: .04; --vai: 1.2deg; --tid: 7.5s; }
+.svev .b-valmue     { --ox: 44%; --dx: 30%;  --dy: 55%;  --rot: 16deg;  --d: .08; --vai: 1.3deg; --tid: 6.5s; }
+.svev .b-revebjelle { --ox: 52%; --dx: 40%;  --dy: 45%;  --rot: 14deg;  --d: 0;   --vai: .8deg;  --tid: 8.5s; }
+.svev .b-kosmos-2   { --ox: 18%; --dx: 22%;  --dy: 95%;  --rot: 10deg;  --d: .12; --vai: 1.1deg; --tid: 7s; }
+.svev .b-saks       { --ox: 50%; --oy: 50%; --dx: 50%; --dy: 150%; --rot: 30deg; --d: .18; --vai: 0deg; }
+/* BEVEGELSEN. Blomstene vaier hele tiden (vai er fra blaatrykk.css, på rotate). Når man ruller, faller de ut én og
+   én over de første tre firedelene av vindushøyden, og teksten synker, krymper litt og toner ut. Fallet følger
+   rullingen (animation-timeline) og trenger ikke skript: det bruker translate og transform, så vaiingen går videre.
+   Nettlesere uten støtte får blomstene som vaier og en topp som står stille. Med «mindre bevegelse» står alt stille. */
+@media (prefers-reduced-motion: no-preference) {
+  .svev .blomst { animation: vai var(--tid, 7s) ease-in-out calc(var(--tid, 7s) * -.5) infinite alternate; }
+  @supports (animation-timeline: scroll()) {
+    .svev .blomst {
+      animation: vai var(--tid, 7s) ease-in-out calc(var(--tid, 7s) * -.5) infinite alternate, svev-fall ease-in-out both;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, calc(var(--d, 0) * 75svh) 75svh;
+    }
+    .svev__innhold { animation: svev-tekst-ut linear both; animation-timeline: scroll(root block); animation-range: 0 90svh; }
+  }
 }
-.svev__hoyre { right: max(-4.6%, -4.6rem); bottom: -1%; width: min(35.7%, 35.7rem); }
+@keyframes svev-fall { to { opacity: 0; translate: var(--dx, 0%) var(--dy, 0%); transform: rotate(var(--rot, 0deg)); } }
+@keyframes svev-tekst-ut { 65% { opacity: 0; } to { opacity: 0; translate: 0 12svh; scale: .93; } }
 
 .svev__innhold {
   display: flex;
@@ -82,24 +112,22 @@
   margin: 0;
   padding: 0;
   max-width: 47%;
-  color: var(--svev-blekk);
-  font-family: var(--font-newsreader), Georgia, serif;
-  font-weight: 475;
+  color: var(--tittelfarge);
+  /* Gloock, som resten av butikken (Marte 2026-12-30). Referansen har Newsreader, med andre linje i kursiv. */
+  font-family: var(--serif);
+  font-weight: 400;
   font-size: min(6.5cqw, 6.5rem);
-  font-optical-sizing: none;
-  font-variation-settings: "opsz" 60;
   font-synthesis: none;
   line-height: .97;
-  letter-spacing: -.042em;
+  letter-spacing: -.02em;
   text-wrap: balance;
 }
+/* Andre linje er like stor som første. I referansen var den større, fordi kursiven i Newsreader er smal: i Gloock
+   ble «favoritten din?» for bred og brøt i to. */
 .svev .svev__tittel em {
   display: block;
-  font-size: min(7.46cqw, 7.46rem);
-  font-weight: 455;
-  font-style: italic;
+  font-style: normal;
   line-height: 1.03;
-  letter-spacing: -.033em;
   color: var(--svev-kobolt);
 }
 .svev .svev__intro {
@@ -143,11 +171,11 @@
   .svev .logo { width: 32cqw; }
   .svevhode .svev__topp { left: 42%; width: 24%; }
 }
-/* Mobil: toppkvisten er borte, og sideblomstene vokser inn fra de nederste hjørnene. «Meny» er en pille her, ikke bare
-   ordet som i referansen, så logoen må gi plass til den helt ned til 320 px (150px: se .logo i blaatrykk.css). */
+/* Mobil: toppkvisten er borte, og sideblomstene vokser inn fra de nederste hjørnene. Logoen gir plass til «Meny»
+   helt ned til 320 px (150px: se .logo i blaatrykk.css). */
 @container svev (max-width: 38.75rem) {
   /* En container kan ikke spørre om seg selv, så variablene settes på barna. */
-  .svev .hode, .svev__ramme { --svev-hode: 4.5rem; --svev-hele: clamp(34.5rem, 141cqw, 42.125rem); }
+  .svev .hode, .svev__ramme { --svev-hode: 4.5rem; --svev-hele: max(34.5rem, 100svh); }
   .svev .hode { padding-inline: max(5.2%, env(safe-area-inset-left)) max(5.2%, env(safe-area-inset-right)); }
   .svev .logo { width: min(62cqw, 100cqw - 150px, 17.875rem); }
   .svevhode .svev__topp { display: none; }
@@ -156,7 +184,6 @@
   .svev__innhold { padding: 1.25rem 0 max(10.25rem, 29cqw); }
   .svev .svev__over { max-width: 89%; margin-bottom: 5.6cqw; }
   .svev .svev__tittel { max-width: 95%; font-size: min(12.3cqw, 4rem); }
-  .svev .svev__tittel em { font-size: min(14.35cqw, 4.5625rem); }
   .svev .svev__intro { margin-top: 5cqw; width: min(86%, 22.5rem); line-height: 1.48; }
   .svev a.svev__knapp { margin-top: 6cqw; max-width: 86%; }
 }

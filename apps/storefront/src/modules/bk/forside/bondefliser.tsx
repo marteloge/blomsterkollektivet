@@ -8,7 +8,7 @@ import Stempel from "./stempel"
 // FLISENE i «Møt bøndene», fra design/runde13/anbefalt/index.html: myk bølgekant (bolge-*.svg som maske), bildet,
 // stempelet med navnet, stedet, én setning og tilbudene som merker. Hele flisen går til siden til bonden: knappens
 // ::after dekker flisen. Holder man over, legger det seg et slør over bildet med «Se hva … tilbyr».
-// Sist står plassen til neste bonde («Er det deg?»): ikke en flis, bare en tegning, teksten og en lenke med pil.
+// Sist står plassen til neste bonde («Er det deg?»): ikke en flis, bare teksten og en lenke med pil.
 // Uten bilde står en tegnet blomst der bildet til en bonde skulle stått.
 // data-antall sier hvor mange bønder det er, så stilarket kan legge plassen ved siden av eller under dem.
 export default function Bondefliser({ bonder }: { bonder: Kartbonde[] }) {
@@ -53,7 +53,7 @@ export default function Bondefliser({ bonder }: { bonder: Kartbonde[] }) {
               </ul>
             )}
             <div className="kortfot">
-              <Link className="knapp kortlenke" href={bondeadresse(bonde.handle)}>
+              <Link className="knapp sekundaer kortlenke" href={bondeadresse(bonde.handle)}>
                 {t("seSiden", { merke: bonde.merke })}
               </Link>
             </div>
@@ -61,9 +61,6 @@ export default function Bondefliser({ bonder }: { bonder: Kartbonde[] }) {
         </li>
       ))}
       <li className="bkort bkort-neste">
-        <span className="kortbilde tegnet" aria-hidden="true">
-          <i className="m-anemone"></i>
-        </span>
         <div className="kortkropp">
           <h3>{t("neste.tittel")}</h3>
           <p className="sted">{t("neste.sted")}</p>

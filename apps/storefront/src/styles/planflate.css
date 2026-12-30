@@ -10,12 +10,13 @@
 .planflate .pf-flate { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 36px; align-items: start; margin-top: 28px; }
 .planflate .pf-om { margin-bottom: 14px; font-size: 15px; color: var(--dus); }
 
-/* Sortene. Flisen løfter seg når man holder over, og hodet vrir seg. */
+/* Sortene. Flisene står i flyten: en tynn linje, ingen skygge. Holder man over, løfter flisen seg, streken blir
+   kobolt, og hodet vrir seg. */
 .planflate .pf-sorter { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .planflate .pf-sorter li { display: grid; }
-.planflate :is(.pf-sort, .pf-pakke) { position: relative; width: 100%; height: 100%; border: 0; border-radius: 24px; background: var(--kort); color: var(--blekk); font: inherit; cursor: pointer; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 16px 30px -22px color-mix(in srgb, var(--skygge) 50%, transparent); transition: translate .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; }
-.planflate :is(.pf-sort, .pf-pakke):hover { translate: 0 -4px; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 14%, transparent), 0 24px 34px -22px color-mix(in srgb, var(--skygge) 70%, transparent); }
-.planflate :is(.pf-sort, .pf-pakke):focus-visible { outline: 2px solid var(--blekk); outline-offset: 3px; }
+.planflate :is(.pf-sort, .pf-pakke) { position: relative; width: 100%; height: 100%; border: 1px solid var(--linje); border-radius: 24px; background: var(--kort); color: var(--blekk); font: inherit; cursor: pointer; transition: translate .25s cubic-bezier(.2, .8, .2, 1), border-color .25s; }
+.planflate :is(.pf-sort, .pf-pakke):hover { translate: 0 -4px; border-color: var(--kobolt); }
+.planflate :is(.pf-sort, .pf-pakke):focus-visible { outline: 3px solid var(--kobolt); outline-offset: 3px; }
 .planflate .pf-sort { display: grid; justify-items: center; align-content: start; padding: 16px 10px; text-align: center; }
 .planflate .pf-sort > img, .planflate .pf-sort > .pf-utenbilde { width: 70%; aspect-ratio: 1; object-fit: contain; transition: scale .3s cubic-bezier(.2, .8, .2, 1.4), rotate .3s; }
 .planflate .pf-sort:hover > img, .planflate .pf-sort:focus-visible > img { scale: 1.14; rotate: -8deg; }
@@ -41,8 +42,9 @@
 .planflate .pf-pakke .pf-tall { top: 50%; translate: 0 -50%; }
 
 /* Brettet står fast ved siden av sortene. Seks plasser i bredden, to rader fra start og en ny rad når det trengs.
-   En fylt plass er en knapp som tar ut pluggen. Tomme plasser er stiplede hull. */
-.planflate .pf-panel { position: sticky; top: 20px; padding: 22px 22px 20px; border-radius: 28px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -24px color-mix(in srgb, var(--skygge) 36%, transparent); }
+   En fylt plass er en knapp som tar ut pluggen. Tomme plasser er stiplede hull. På stor skjerm står det i sin egen
+   spalte og ligger ikke over noe: en tynn linje. På mobil ligger det over sortene nederst og får skygge (under). */
+.planflate .pf-panel { position: sticky; top: 20px; padding: 22px 22px 20px; border: 1px solid var(--linje); border-radius: 28px; background: var(--kort); }
 .planflate .pf-panel h2 { font-size: 30px; line-height: 1.05; color: var(--blekk); }
 .planflate .pf-brett { display: grid; grid-template-columns: repeat(var(--rad, 6), minmax(0, 1fr)); gap: 8px 6px; margin-top: 14px; padding: 12px; border-radius: 20px; background: var(--bunn); }
 .planflate .pf-plass { display: block; aspect-ratio: 1; padding: 0; border: 1.5px dashed color-mix(in srgb, var(--blekk) 24%, transparent); border-radius: 50%; background: none; }
@@ -51,7 +53,7 @@
 .planflate button.pf-plass .pf-utenbilde { scale: 1; font-size: 15px; }
 .planflate button.pf-plass::after { content: "−"; position: absolute; right: -5px; top: -7px; width: 20px; height: 20px; border-radius: 50%; background: var(--kort); box-shadow: 0 1px 4px color-mix(in srgb, var(--skygge) 50%, transparent); font-size: 15px; font-weight: 700; line-height: 19px; color: var(--blekk); opacity: 0; transition: opacity .15s; }
 .planflate button.pf-plass:hover::after, .planflate button.pf-plass:focus-visible::after { opacity: 1; }
-.planflate button.pf-plass:focus-visible { outline: 2px solid var(--blekk); outline-offset: 2px; }
+.planflate button.pf-plass:focus-visible { outline: 3px solid var(--kobolt); outline-offset: 2px; }
 .planflate button.pf-plass.ny > * { animation: pf-sett .5s cubic-bezier(.2, 1.4, .4, 1) backwards; }
 @keyframes pf-sett { from { scale: .3; opacity: 0; } }
 .planflate .pf-linje { min-height: 1.4em; margin-top: 10px; font-size: 14.5px; line-height: 1.4; }
@@ -69,7 +71,7 @@
 .planklart .pk-steg b { display: block; color: var(--blekk); font-size: 17px; }
 /* E-posten, som den ekte (apps/backend/src/lib/epost/planlagt-brett.ts): overlinjen, emnet som overskrift, teksten,
    linjene, knappen og nederst hvorfor hun får den og lenken som sletter brettet. */
-.planklart .pk-epost { border-radius: 22px; background: var(--kort); overflow: hidden; box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 24px 50px -24px color-mix(in srgb, var(--skygge) 36%, transparent); }
+.planklart .pk-epost { border: 1px solid var(--linje); border-radius: 22px; background: var(--kort); overflow: hidden; }
 .planklart .pk-hode { padding: 12px 22px; border-bottom: 1px solid var(--linje); font-size: 13.5px; line-height: 1.5; }
 .planklart .pk-hode div { display: flex; gap: 12px; }
 .planklart .pk-hode dt { flex: none; color: var(--dus); }
@@ -83,7 +85,7 @@
 .planklart .pk-linjer { margin-top: 12px; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
 .planklart .pk-linjer td { padding: 4px 16px 4px 0; vertical-align: top; }
 .planklart .pk-linjer td + td { padding-right: 0; color: var(--dus); white-space: nowrap; }
-.planklart .pk-knapp { display: inline-block; margin-top: 18px; padding: 11px 22px; border-radius: 999px; background: var(--knapp); color: var(--bunn); font-size: 15px; font-weight: 600; }
+.planklart .pk-knapp { display: inline-block; margin-top: 18px; padding: 11px 22px; border-radius: 999px; background: var(--knapp); color: var(--knapptekst, #fff); font-size: 15px; font-weight: 650; }
 .planklart .pk-fot { padding: 12px 22px 15px; border-top: 1px solid var(--linje); font-size: 12.5px; line-height: 1.5; color: var(--dus); }
 .planklart .pk-fot p + p { margin-top: 6px; }
 
@@ -110,5 +112,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .planflate button.pf-plass.ny > * { animation: none; }
+  .planflate :is(.pf-sort, .pf-pakke):hover { translate: none; }
   .planflate :is(.pf-sort, .pf-pakke), .planflate .pf-sort > img { transition: none; }
 }

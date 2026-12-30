@@ -1,14 +1,9 @@
 {
-  "hopp": "Hopp til kapitlene",
-  "velger": {
-    "etikett": "Hvem er siden for?",
-    "hage": "<l>For deg med </l>hage",
-    "bonde": "<l>For </l>blomsterbønder",
-    "bondeKort": "<l>For </l>bønder"
-  },
+  "hopp": "Hopp til innholdet",
   "topp": {
     "bonde": {
-      "tittel": "Mer tid til blomstene",
+      "over": "For blomsterbønder",
+      "tittel": "Mer tid til <k>blomstene</k>",
       "tekst": "Blomster tar tid. Nettbutikk og nettside skal ikke ta resten. Her selger du under ditt eget navn, der blomsterfolk leter.",
       "knapp": "Se hva du får"
     }

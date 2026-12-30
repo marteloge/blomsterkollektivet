@@ -7,16 +7,16 @@
     "navn": "Steg i förfrågan",
     "1": "Vad önskar du",
     "2": "Välj odlare",
-    "3": "Skicka"
+    "3": "Skicka",
+    "steg": "Steg {nr} av 3"
   },
   "t1": {
     "tittel": "Vad önskar du dig?",
-    "ingress": "Berätta vad du tänker dig. Sedan visar vi odlarna som kan göra det, och du väljer vem som får frågan. Bara tillfälle och plats måste fyllas i.",
+    "ingress": "Välj tillfälle och plats. I nästa steg väljer du vem du vill fråga.",
     "anledning": "Vad är tillfället?",
     "nar": "När?",
     "dato": "Datum",
     "fleksibel": "Flexibel",
-    "hvor": "Var?",
     "sted": "Postnummer eller ort",
     "stedPlassholder": "Till exempel 111 22 eller Malmö",
     "levering": "Hur får du blommorna?",
@@ -26,10 +26,11 @@
     "budsjett": "Ungefär hur mycket vill du lägga?",
     "mer": "Berätta lite mer",
     "merPlassholder": "Vad tänker du dig? Stil, hur många, var blommorna ska stå.",
-    "neste": "Nästa: Välj odlare",
+    "neste": "Välj odlare",
     "feilAnledning": "Välj ett tillfälle.",
     "feilSted": "Skriv postnummer eller ort.",
-    "feilSamlet": "Fyll i tillfälle och plats för att gå vidare."
+    "feilSamlet": "Fyll i tillfälle och plats för att gå vidare.",
+    "flere": "Fler önskemål (valfritt)"
   },
   "t2": {
     "tittel": "Välj vem som får förfrågan",

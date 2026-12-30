@@ -5,7 +5,8 @@ import { Blomsterhode, Idag, Status } from "./deler"
 
 // 03 PLUGGPLANTER: det bonden ser i et dropp, hvor mye som er bestilt av hver sort, som søyler. De vokser første gang
 // de kommer til syne (pitchskript.tsx). Tallene er et eksempel, merket «Eksempel», og de samme som i samtalen i 05.
-// Dropp kan settes opp i dag, men betalingen i kassen er ikke koblet på. Det sier merket og linjen under.
+// Dropp kan settes opp i dag, og kortbetalingen med Stripe er bygget, men står i testmodus til ekte betaling slås på
+// (docs/betaling-i-kassen.md). Det sier merket og linjen under.
 
 // [blomsterhode, navnet på sorten, antall plugger]. Sortnavnene er egennavn og oversettes ikke.
 const SOYLER: [string, string, number][] = [

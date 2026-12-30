@@ -9,7 +9,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server"
 import Link from "next/link"
 import { CSSProperties, Suspense } from "react"
 import { kalenderadresse } from "@modules/bk/innebygd/adresser"
-import { lagAgenda } from "./agenda"
+import { Agendapunkt, lagAgenda } from "./agenda"
 import Besoket from "./besok"
 import Bilder from "./bilder"
 import Blomstene from "./blomstene"
@@ -116,21 +116,55 @@ export default async function Bondesiden({ bonde }: { bonde: BondesideOffentlig 
   const blomstbilde = bonde.blomstene.find((b) => b.portrett)?.portrett
   const forste = agenda[0]
   const apentNa = steder.some((s) => apenNa(s, na))
+
+  // NESTE HENDELSE (Svev): én rad øverst med dato og handling. Før stod samme dropp tre steder: knappen «Se åpent
+  // dropp», linjen «Neste: …» og høydepunktet. Et åpent dropp går først, med fristen. Ellers det første som skjer, eller
+  // det neste droppet når «Det skjer» er skjult. Det raden viser, står ikke igjen som høydepunkt.
+  const visDropp = viste.has("dropp")
+  const apent = visDropp ? apentDropp : undefined
+  // Punktene fra et dropp har id-en «dropp-<handle>-frist», «-stenger» eller «-apner» (agenda.ts).
+  const fraDroppet = (p: Agendapunkt | undefined, handle: string) =>
+    !!p && ["frist", "stenger", "apner"].some((hva) => p.id === `dropp-${handle}-${hva}`)
+  const nestePunkt = apent
+    ? agenda.find((p) => fraDroppet(p, apent.handle))
+    : viste.has("skjer")
+      ? forste
+      : visDropp
+        ? agenda.find((p) => p.type === "dropp")
+        : undefined
+  const handling = apent
+    ? { tekst: t("topp.seApentDropp"), til: "#dropp" }
+    : nestePunkt && nestePunkt.type !== "dropp"
+      ? { tekst: t("topp.seSkjer"), til: "#skjer" }
+      : visDropp
+        ? { tekst: t("topp.seDroppene"), til: "#dropp" }
+        : viste.has("kontakt")
+          ? { tekst: t("topp.taKontakt"), til: "#kontakt" }
+          : null
+  const neste = handling && {
+    handling,
+    dato: nestePunkt ? { iso: nestePunkt.dato, dag: nestePunkt.dag, maned: nestePunkt.maned } : null,
+    tittel: nestePunkt?.tittel ?? (apent ? t("deling.apentDropp", { navn: apent.navn }) : null),
+    meta: nestePunkt ? [nestePunkt.omDager, nestePunkt.nar].filter(Boolean).join(" · ") : null,
+  }
+
   const hoydepunkter: Hoydepunkt[] = [
-    ...(viste.has("dropp") && pa("dropp")
-      ? bonde.dropp.map((d) => {
-          const hode = d.hoder.find((h) => h.portrett)?.portrett
-          return {
-            nokkel: `dropp-${d.handle}`,
-            navn: d.navn,
-            til: "#dropp",
-            bilde: hode ? { src: hode.url, hode: true } : undefined,
-            ring: d.status === "apent" ? ("apent" as const) : ("snart" as const),
-            lapp: d.status === "apent" ? t("topp.apent") : t("topp.snart"),
-          }
-        })
+    ...(visDropp && pa("dropp")
+      ? bonde.dropp
+          .filter((d) => d.handle !== apent?.handle && !fraDroppet(nestePunkt, d.handle))
+          .map((d) => {
+            const hode = d.hoder.find((h) => h.portrett)?.portrett
+            return {
+              nokkel: `dropp-${d.handle}`,
+              navn: d.navn,
+              til: "#dropp",
+              bilde: hode ? { src: hode.url, hode: true } : undefined,
+              ring: d.status === "apent" ? ("apent" as const) : ("snart" as const),
+              lapp: d.status === "apent" ? t("topp.apent") : t("topp.snart"),
+            }
+          })
       : []),
-    ...(viste.has("skjer") && forste && pa("skjer")
+    ...(viste.has("skjer") && forste && forste !== nestePunkt && pa("skjer")
       ? [
           {
             nokkel: "skjer",
@@ -173,15 +207,6 @@ export default async function Bondesiden({ bonde }: { bonde: BondesideOffentlig 
         ]
       : []),
   ]
-
-  const handling =
-    apentDropp && viste.has("dropp")
-      ? { tekst: t("topp.seApentDropp"), til: "#dropp" }
-      : viste.has("dropp")
-      ? { tekst: t("topp.seDroppene"), til: "#dropp" }
-      : viste.has("kontakt")
-      ? { tekst: t("topp.taKontakt"), til: "#kontakt" }
-      : null
 
   // Fargene bonden har valgt, rett på rotelementet. Bare gyldige hex-farger slipper gjennom til stilen.
   const farger = side.utseende.farger
@@ -286,20 +311,7 @@ export default async function Bondesiden({ bonde }: { bonde: BondesideOffentlig 
         }}
       >
         <main>
-          <Topp
-            data={data}
-            oppsett={oppsett}
-            handling={handling}
-            neste={
-              viste.has("skjer") && forste
-                ? t("topp.neste", {
-                    tittel: forste.tittel,
-                    dato: format.dateTime(middag(forste.dato), { day: "numeric", month: "long" }),
-                  })
-                : null
-            }
-            hoydepunkter={hoydepunkter}
-          />
+          <Topp data={data} oppsett={oppsett} neste={neste} hoydepunkter={hoydepunkter} />
           <Snarvei
             merke={bonde.merke}
             lenker={midt.map((d) => ({ id: d, tekst: t(`deler.${d}`) }))}

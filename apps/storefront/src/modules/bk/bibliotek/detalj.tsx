@@ -1,17 +1,18 @@
 import { bondeadresse, droppadresse, sortadresse } from "@lib/bk/nettsted"
-import { Droppbonde, Oversiktssort, SelgesI } from "@lib/bk/typer"
+import { Droppbonde, SelgesI } from "@lib/bk/typer"
 import { merkene, utsnitt } from "@modules/bk/felles/bondemerke"
 import { Folgknapp } from "@modules/bk/folg/folgknapp"
-import { useFormatter, useTranslations } from "next-intl"
+import { useFormatter, useLocale, useTranslations } from "next-intl"
 import Link from "next/link"
+import { ReactNode } from "react"
 import { Kanikon, Plantenavn, Plassholder, Prikk } from "./fliser"
 import Kreditering from "./kreditering"
-import { cm, fargetekst, Formaterer, livsmerke, Oversetter, sortfarger } from "./tekster"
+import { cm, fargetekst, Formaterer, leveringslinje, livsmerke, Oversetter, sortfarger } from "./tekster"
 import { Utvalgslenke } from "./filtergrupper"
-import { erFoto, Utvalg } from "./utvalg"
+import { Bibliotekssort, erFoto, Utvalg } from "./utvalg"
 
 // DEN VALGTE SORTEN: panelet til høyre på stor skjerm og arket fra bunnen på mobil. Ett bilde med fast høyde, navnet,
-// artsnavnet og serien, faktaene, bøndene, og «Se hele sorten» og «Følg» fast nederst.
+// artsnavnet og serien, faktaene som par, bøndene, prøvedroppene for seg, og «Se hele sorten» og «Følg» fast nederst.
 
 // Bonden uten portrett får forbokstaven i sirkelen, som på droppkortene.
 function Ansikt({ bonde }: { bonde: Droppbonde }) {
@@ -27,57 +28,71 @@ function Ansikt({ bonde }: { bonde: Droppbonde }) {
   )
 }
 
-// Fakta som merker: farge, blomsten, livssyklus med kulden, vaseliv og høyde. Bare det som er kjent.
-export function Merker({ sort }: { sort: Oversiktssort }) {
+// Faktaene som par i en <dl> med tynne linjer (Svev: pilleformen betyr at noe kan trykkes). Farge, blomsten,
+// livssyklus med kulden, vaseliv og høyde. Bare det som er kjent.
+function Fakta({ sort }: { sort: Bibliotekssort }) {
   const t = useTranslations("bibliotek")
   const format = useFormatter()
-  const blomst = cm(sort.blomst_cm_min, sort.blomst_cm_max)
-  const hoyde = cm(sort.art.hoyde_cm_min, sort.art.hoyde_cm_max)
   const { vaseliv_dager_min: fra, vaseliv_dager_max: til } = sort.art
   const farge = fargetekst(t, format, sort)
-  return (
-    <ul className="merker">
-      {farge && (
-        <li>
+  const rader: [string, ReactNode][] = [
+    [
+      t("fakta.farge"),
+      farge && (
+        <>
           {sort.fargegrupper.length > 0 && <Prikk grupper={sort.fargegrupper} />}
           {farge}
-        </li>
-      )}
-      {blomst && <li>{t("panel.blomst", { cm: blomst })}</li>}
-      <li>{livsmerke(t, sort.art)}</li>
-      {(fra !== null || til !== null) && (
-        <li>{t("panel.vaseliv", { dager: fra !== null && til !== null && fra !== til ? `${fra}–${til}` : String(fra ?? til) })}</li>
-      )}
-      {hoyde && <li>{t("panel.hoyde", { cm: hoyde })}</li>}
-    </ul>
+        </>
+      ),
+    ],
+    [t("fakta.blomst"), cm(sort.blomst_cm_min, sort.blomst_cm_max)],
+    [t("fakta.levetid"), livsmerke(t, sort.art)],
+    [
+      t("fakta.vaseliv"),
+      (fra !== null || til !== null) &&
+        t("fakta.dager", { dager: fra !== null && til !== null && fra !== til ? `${fra}–${til}` : String(fra ?? til) }),
+    ],
+    [t("fakta.hoyde"), cm(sort.art.hoyde_cm_min, sort.art.hoyde_cm_max)],
+  ]
+  return (
+    <dl className="data">
+      {rader
+        .filter(([, verdi]) => verdi)
+        .map(([navn, verdi]) => (
+          <div key={navn}>
+            <dt>{navn}</dt>
+            <dd>{verdi}</dd>
+          </div>
+        ))}
+    </dl>
   )
 }
 
-const status = (t: Oversetter, format: Formaterer, dropp: SelgesI) => {
+const status = (t: Oversetter, format: Formaterer, dropp: SelgesI, sprak: string) => {
   const dato = (tid: string) => format.dateTime(new Date(tid), { day: "numeric", month: "long" })
   const linjer = [
     dropp.fase === "sluttsalg" && dropp.stenger_at
       ? t("panel.sluttsalg", { dato: dato(dropp.stenger_at) })
       : dropp.frist_at && t("panel.bestillInnen", { dato: dato(dropp.frist_at) }),
-    dropp.sendes && t("panel.sendes", { nar: `${dropp.sendes.charAt(0).toLocaleLowerCase()}${dropp.sendes.slice(1)}` }),
+    dropp.sendes && leveringslinje(t, dropp.sendes, sprak),
   ]
   return linjer.filter(Boolean).join(" ")
 }
 
 // Overskriften sier hva bøndene under den gjør: «Kan bestilles av» står bare over droppene som kan bestilles nå. De som
 // dyrker sorten uten, står under «Dyrkes også av», eller «Dyrkes av» når ingen kan ta imot bestilling.
-function Dyrkere({ sort }: { sort: Oversiktssort }) {
+// Prøvedroppene (lib/bk/prove.ts) står sist og for seg, merket «Prøve», uten frist og sending.
+function Dyrkere({ sort }: { sort: Bibliotekssort }) {
   const t = useTranslations("bibliotek")
   const format = useFormatter()
-  if (!sort.selges_i.length && !sort.dyrkes_av.length) {
-    return (
-      <p className="ingenbonde">
-        <b>{t("panel.ingenBonde")}</b> {t("panel.ingenBondeFolg")}
-      </p>
-    )
-  }
+  const sprak = useLocale()
   return (
     <>
+      {!sort.selges_i.length && !sort.dyrkes_av.length && (
+        <p className="ingenbonde">
+          <b>{t("panel.ingenBonde")}</b> {t("panel.ingenBondeFolg")}
+        </p>
+      )}
       {sort.selges_i.length > 0 && (
         <>
           <p className="smalltittel">
@@ -97,7 +112,7 @@ function Dyrkere({ sort }: { sort: Oversiktssort }) {
                     </span>
                     <span>
                       <b>{bonder.length ? merkene(format, bonder) : dropp.navn}</b>
-                      <span>{status(t, format, dropp)}</span>
+                      <span>{status(t, format, dropp, sprak)}</span>
                     </span>
                   </Link>
                 </li>
@@ -126,12 +141,39 @@ function Dyrkere({ sort }: { sort: Oversiktssort }) {
           </ul>
         </>
       )}
+      {sort.prove_i.length > 0 && (
+        <>
+          <p className="smalltittel">
+            {t("prove.tittel")} <span className="provemerke">{t("prove.merke")}</span>
+          </p>
+          <ul className="dyrkere">
+            {sort.prove_i.map((dropp) => {
+              const bonder = dropp.bonde ? [dropp.bonde, ...dropp.medbonder] : dropp.medbonder
+              return (
+                <li key={dropp.dropp}>
+                  <Link className="dyrker" href={droppadresse(dropp.bonde?.handle, dropp.dropp)}>
+                    <span className="ansikter">
+                      {bonder.map((bonde) => (
+                        <Ansikt key={bonde.handle} bonde={bonde} />
+                      ))}
+                    </span>
+                    <span>
+                      <b>{bonder.length ? merkene(format, bonder) : dropp.navn}</b>
+                      <span>{t("prove.tekst")}</span>
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      )}
     </>
   )
 }
 
 type Props = {
-  sort: Oversiktssort
+  sort: Bibliotekssort
   // «5 av 15» i listen som vises.
   nr: number
   antall: number
@@ -181,7 +223,7 @@ export default function Detalj({ sort, nr, antall, forrige, neste, lukk }: Props
           <Plantenavn navn={sort.art} />
           {sort.serie && ` · ${t("panel.serien", { serie: sort.serie.navn })}`}
         </p>
-        <Merker sort={sort} />
+        <Fakta sort={sort} />
         <Dyrkere sort={sort} />
       </div>
       {/* Knappene står fast nederst i panelet. De ligger utenfor teksten, så de kan klebe over hele høyden, også over

@@ -150,6 +150,7 @@ export default function Foresporsel({ start }: { start: Kandidater }) {
         {trinn === 2 && (
           <section className="trinn bredde" id="trinn2" aria-labelledby="t2tittel">
             <header className="trinntopp">
+              <p className="overlinje">{t("trinn.steg", { nr: 2 })}</p>
               <h1 id="t2tittel" tabIndex={-1} ref={(el) => void (tittel.current[2] = el)}>
                 {t("t2.tittel")}
               </h1>
@@ -224,11 +225,11 @@ export default function Foresporsel({ start }: { start: Kandidater }) {
               </p>
             </div>
             <div className="stripeknapper">
-              <button type="button" className="knapp kontur" onClick={() => ga(1)}>
+              <button type="button" className="knapp sekundaer" onClick={() => ga(1)}>
                 {t("t2.tilbake")}
               </button>
               <button type="button" className="knapp" disabled={!valgt.length} onClick={() => ga(3)}>
-                {t("t2.neste")}
+                {t("t2.neste")} <span aria-hidden="true">→</span>
               </button>
             </div>
           </div>
@@ -301,10 +302,16 @@ function Trinn1({
       settFeil({ ...nye, samlet: nye.anledning || nye.sted })
     }
   }, [svar.anledning, svar.sted, feil, settFeil])
+  // Markøren settes i feltet med feil, og hele spørsmålet rulles fram, så overskriften og feilmeldingen over
+  // valgene også synes. Ellers ruller nettleseren bare fram den skjulte radioknappen.
+  const visFeil = (felt: HTMLInputElement | null) => {
+    felt?.focus({ preventScroll: true })
+    felt?.closest(".sporsmal")?.scrollIntoView({ block: "nearest" })
+  }
   // Når hun sendes tilbake hit med feil, står markøren der feilen er.
   useEffect(() => {
     if (feil.samlet) {
-      ;(feil.anledning ? forsteAnledning : sted).current?.focus()
+      visFeil((feil.anledning ? forsteAnledning : sted).current)
     }
     // Bare idet feilen vises.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -315,24 +322,31 @@ function Trinn1({
       neste()
     } else {
       settFeil({ anledning: !svar.anledning, sted: !svar.sted.trim(), samlet: true })
-      ;(svar.anledning ? sted : forsteAnledning).current?.focus()
+      visFeil((svar.anledning ? sted : forsteAnledning).current)
     }
   }
+
+  // «Flere ønsker» står åpen når hun har fylt ut noe der, også når hun kommer tilbake fra trinn 2. Ingen av feltene
+  // der er påkrevd, så ingen feil kan skjule seg i en lukket del. Lukkes delen, står feltene i siden, bare skjult,
+  // og verdiene er i svar uansett.
+  const [flereApen, settFlereApen] = useState(
+    () =>
+      !!(svar.dato || svar.fleksibel || svar.levering.length || svar.produkter.length || svar.farger.length) ||
+      !!(svar.blomster.length || svar.budsjett || svar.tekst.trim())
+  )
 
   return (
     <section className="trinn bredde" id="trinn1" aria-labelledby="t1tittel">
       <header className="trinntopp">
+        <p className="overlinje">{t("trinn.steg", { nr: 1 })}</p>
         <h1 id="t1tittel" tabIndex={-1} ref={tittel}>
           {t("t1.tittel")}
         </h1>
         <p>{t("t1.ingress")}</p>
       </header>
       <form className="onske" noValidate onSubmit={(e) => (e.preventDefault(), videre())}>
-        <fieldset className="sporsmal" aria-describedby="anledningfeil">
-          <legend>
-            <span className="nr">1</span>
-            {t("t1.anledning")}
-          </legend>
+        <fieldset className="sporsmal hoved" aria-describedby="anledningfeil">
+          <legend>{t("t1.anledning")}</legend>
           <p className="feil" id="anledningfeil">
             {feil.anledning ? t("t1.feilAnledning") : ""}
           </p>
@@ -353,40 +367,8 @@ function Trinn1({
           </div>
         </fieldset>
 
-        <fieldset className="sporsmal">
-          <legend>
-            <span className="nr">2</span>
-            {t("t1.nar")}
-          </legend>
-          <div className="datorad">
-            <label className="visuelt-skjult" htmlFor="dato">
-              {t("t1.dato")}
-            </label>
-            <input
-              type="date"
-              id="dato"
-              className="tekstfelt"
-              min={iDag()}
-              value={svar.dato}
-              disabled={svar.fleksibel}
-              onChange={(e) => endre({ dato: e.target.value })}
-            />
-            <label className="brikke">
-              <input type="checkbox" checked={svar.fleksibel} onChange={(e) => endre({ fleksibel: e.target.checked })} />
-              <span>{t("t1.fleksibel")}</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset className="sporsmal" aria-describedby="stedfeil">
-          <legend>
-            <span className="nr">3</span>
-            {t("t1.hvor")}
-          </legend>
-          <p className="feil" id="stedfeil">
-            {feil.sted ? t("t1.feilSted") : ""}
-          </p>
-          <label className="feltnavn" htmlFor="sted">
+        <div className="sporsmal hoved">
+          <label className="hovednavn" htmlFor="sted">
             {t("t1.sted")}
           </label>
           <input
@@ -397,116 +379,132 @@ function Trinn1({
             placeholder={t("t1.stedPlassholder")}
             value={svar.sted}
             aria-invalid={feil.sted || undefined}
+            aria-describedby="stedfeil"
             onChange={(e) => endre({ sted: e.target.value })}
           />
-          <p className="feltnavn" id="leveringnavn">
-            {t("t1.levering")}
+          <p className="feil" id="stedfeil">
+            {feil.sted ? t("t1.feilSted") : ""}
           </p>
-          <div className="brikker" role="group" aria-labelledby="leveringnavn">
-            {LEVERING.map((l) => (
-              <label key={l} className="brikke">
-                <input
-                  type="checkbox"
-                  checked={svar.levering.includes(l)}
-                  onChange={(e) => kryss("levering", l, e.target.checked)}
-                />
-                <span>{t(`levering.${l}`)}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        </div>
 
-        <fieldset className="sporsmal">
-          <legend>
-            <span className="nr">4</span>
-            {t("t1.hva")}
-          </legend>
-          <div className="produktkort">
-            {PRODUKTER.map((p) => (
-              <label key={p} className="produkt">
-                <input
-                  type="checkbox"
-                  checked={svar.produkter.includes(p)}
-                  onChange={(e) => kryss("produkter", p, e.target.checked)}
-                />
-                <span className="produktbilde">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={produktbilde(p)} alt="" loading="lazy" />
-                </span>
-                <span className="produktnavn">{t(`produkt.${p}`)}</span>
-                <span className="hake" aria-hidden="true" />
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <fieldset className="sporsmal">
-          <legend>
-            <span className="nr">5</span>
-            {t("t1.farger")}
-          </legend>
-          <Fargevalg t={t} svar={svar} kryss={kryss} />
-        </fieldset>
-
-        {blomster.length > 0 && (
+        <details className="flere" open={flereApen} onToggle={(e) => settFlereApen(e.currentTarget.open)}>
+          <summary>{t("t1.flere")}</summary>
           <fieldset className="sporsmal">
-            <legend>
-              <span className="nr">6</span>
-              {t("t1.blomster")}
-            </legend>
-            <div className="blomster">
-              {[...blomster, null].map((b) => (
-                <Blomst key={b?.handle ?? OVERRASK} t={t} blomst={b} svar={svar} kryss={kryss} />
+            <legend>{t("t1.nar")}</legend>
+            <label className="visuelt-skjult" htmlFor="dato">
+              {t("t1.dato")}
+            </label>
+            <div className="datorad">
+              <input
+                type="date"
+                id="dato"
+                className="tekstfelt"
+                min={iDag()}
+                value={svar.dato}
+                disabled={svar.fleksibel}
+                onChange={(e) => endre({ dato: e.target.value })}
+              />
+              <label className="brikke">
+                <input type="checkbox" checked={svar.fleksibel} onChange={(e) => endre({ fleksibel: e.target.checked })} />
+                <span>{t("t1.fleksibel")}</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset className="sporsmal">
+            <legend>{t("t1.levering")}</legend>
+            <div className="brikker">
+              {LEVERING.map((l) => (
+                <label key={l} className="brikke">
+                  <input
+                    type="checkbox"
+                    checked={svar.levering.includes(l)}
+                    onChange={(e) => kryss("levering", l, e.target.checked)}
+                  />
+                  <span>{t(`levering.${l}`)}</span>
+                </label>
               ))}
             </div>
           </fieldset>
-        )}
 
-        <fieldset className="sporsmal">
-          <legend>
-            <span className="nr">{blomster.length ? 7 : 6}</span>
-            {t("t1.budsjett")}
-          </legend>
-          <div className="brikker">
-            {BUDSJETTER.map((b) => (
-              <label key={b} className="brikke">
-                <input
-                  type="radio"
-                  name="budsjett"
-                  value={b}
-                  checked={svar.budsjett === b}
-                  onChange={() => endre({ budsjett: b })}
-                />
-                <span>{t(`budsjett.${b}`)}</span>
-              </label>
-            ))}
+          <fieldset className="sporsmal">
+            <legend>{t("t1.hva")}</legend>
+            <div className="produktkort">
+              {PRODUKTER.map((p) => (
+                <label key={p} className="produkt">
+                  <input
+                    type="checkbox"
+                    checked={svar.produkter.includes(p)}
+                    onChange={(e) => kryss("produkter", p, e.target.checked)}
+                  />
+                  <span className="produktbilde">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={produktbilde(p)} alt="" loading="lazy" />
+                  </span>
+                  <span className="produktnavn">{t(`produkt.${p}`)}</span>
+                  <span className="hake" aria-hidden="true" />
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset className="sporsmal">
+            <legend>{t("t1.farger")}</legend>
+            <Fargevalg t={t} svar={svar} kryss={kryss} />
+          </fieldset>
+
+          {blomster.length > 0 && (
+            <fieldset className="sporsmal">
+              <legend>{t("t1.blomster")}</legend>
+              <div className="blomster">
+                {[...blomster, null].map((b) => (
+                  <Blomst key={b?.handle ?? OVERRASK} t={t} blomst={b} svar={svar} kryss={kryss} />
+                ))}
+              </div>
+            </fieldset>
+          )}
+
+          <fieldset className="sporsmal">
+            <legend>{t("t1.budsjett")}</legend>
+            <div className="brikker">
+              {BUDSJETTER.map((b) => (
+                <label key={b} className="brikke">
+                  <input
+                    type="radio"
+                    name="budsjett"
+                    value={b}
+                    checked={svar.budsjett === b}
+                    onChange={() => endre({ budsjett: b })}
+                  />
+                  <span>{t(`budsjett.${b}`)}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="sporsmal">
+            <label className="feltnavn" htmlFor="tekst">
+              {t("t1.mer")}
+            </label>
+            <textarea
+              id="tekst"
+              className="tekstfelt"
+              rows={4}
+              maxLength={3000}
+              placeholder={t("t1.merPlassholder")}
+              value={svar.tekst}
+              onChange={(e) => endre({ tekst: e.target.value })}
+            />
           </div>
-        </fieldset>
-
-        <fieldset className="sporsmal">
-          <legend>
-            <span className="nr">{blomster.length ? 8 : 7}</span>
-            {t("t1.mer")}
-          </legend>
-          <label className="visuelt-skjult" htmlFor="tekst">
-            {t("t1.mer")}
-          </label>
-          <textarea
-            id="tekst"
-            className="tekstfelt"
-            rows={4}
-            maxLength={3000}
-            placeholder={t("t1.merPlassholder")}
-            value={svar.tekst}
-            onChange={(e) => endre({ tekst: e.target.value })}
-          />
-        </fieldset>
+        </details>
 
         <div className="trinnbunn">
           <p className="feilsamlet" role="alert">
             {feil.samlet ? t("t1.feilSamlet") : ""}
           </p>
-          <button className="knapp">{t("t1.neste")}</button>
+          <button className="knapp">
+            {t("t1.neste")} <span aria-hidden="true">→</span>
+          </button>
         </div>
       </form>
     </section>
@@ -928,6 +926,7 @@ function Trinn3({
   return (
     <div>
       <header className="trinntopp">
+        <p className="overlinje">{t("trinn.steg", { nr: 3 })}</p>
         <h1 id="t3tittel" tabIndex={-1} ref={tittel}>
           {t("t3.tittel")}
         </h1>
@@ -1061,7 +1060,7 @@ function Trinn3({
           {feil.send ?? ""}
         </p>
         <div className="sendrad">
-          <button type="button" className="knapp kontur" onClick={() => ga(2)}>
+          <button type="button" className="knapp sekundaer" onClick={() => ga(2)}>
             {t("t2.tilbake")}
           </button>
           <button className="knapp" disabled={!valgte.length || sender}>
@@ -1113,7 +1112,7 @@ function Kvittering({
         </li>
       </ol>
       <p className="sendtbunn">
-        <Link className="knapp kontur" href="/dropp">
+        <Link className="knapp" href="/dropp">
           {t("sendt.droppene")}
         </Link>
       </p>

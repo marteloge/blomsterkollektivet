@@ -1,17 +1,17 @@
 import { hentBonder, hentDroppliste } from "@lib/bk/api"
 import { hentDyrkere, utvalgteBonder, utvalgteDropp } from "@lib/bk/forside"
 import { absolutt, NETTSTED } from "@lib/bk/nettsted"
-import { Droppflisene } from "@modules/bk/alledropp/droppflis"
+import { erProvebonde, erProvedropp } from "@lib/bk/prove"
+import { Dropppanelene } from "@modules/bk/alledropp/dropppanel"
 import StrukturertData from "@modules/bk/bibliotek/strukturert-data"
 import { EPOST } from "@modules/bk/felles/bunn"
 import Bondefliser from "@modules/bk/forside/bondefliser"
 import HvemDyrker from "@modules/bk/forside/hvem-dyrker"
 import Nyhetsbrev from "@modules/bk/forside/nyhetsbrev"
-import { Svevhode, Svevtopp } from "@modules/bk/forside/svev"
 import VilSkape from "@modules/bk/forside/vil-skape"
 import Landingsbunn from "@modules/bk/landing/bunn"
-import Kapittellinje from "@modules/bk/landing/kapittellinje"
 import Landingskript from "@modules/bk/landing/landingskript"
+import { Svevhode, Svevtopp } from "@modules/bk/landing/svev"
 import { getTranslations } from "next-intl/server"
 import Link from "next/link"
 import "styles/landing.css"
@@ -20,10 +20,14 @@ import "styles/forside.css"
 import "styles/svev.css"
 
 // FORSIDEN, for den som har hage. Fra design/runde13/anbefalt/index.html, med toppen «Svev» fra 2026-12-29
-// (forside/svev.tsx). Siden for blomsterbønder er /for-bonder: lenken står i menyen, og velgeren i kapittellinjen
-// går mellom de to. Klassene er de samme som i skissen, og stilen som bare gjelder her, står i styles/forside.css
-// under .forside og i styles/svev.css under .svev. Alt som ser ut som data, er data fra Medusa: sortene og
-// hvem som dyrker dem, bøndene og droppene. Hver del har en tom tilstand, for i starten finnes det få eller ingen.
+// (landing/svev.tsx). Siden for blomsterbønder er /for-bonder, og lenken dit står i menyen. Menyen er den eneste
+// raden med lenker: kapittellinjen og velgeren «For deg med hage | For bønder» er tatt ut (Svev 5, «Én meny holder»).
+// Klassene er de samme som i skissen, og stilen som bare gjelder her, står i styles/forside.css under .forside og i
+// styles/svev.css under .svev. Alt som ser ut som data, er data fra Medusa: sortene og hvem som dyrker dem, bøndene
+// og droppene. Hver del har en tom tilstand, for i starten finnes det få eller ingen.
+//
+// PRØVEDATA (lib/bk/prove.ts) er ikke salg og står ikke på forsiden: droppene og bøndene som er prøve, tas ut før
+// noe regnes ut, så «Se åpne dropp» aldri sender kunden til et prøvedropp. De vises for seg på /dropp og /bonde.
 
 // Nettstedet og hvem som står bak, for søkemotorene. Bare det vi vet: navnet, adressen og e-posten.
 const NETTSTEDET = {
@@ -48,17 +52,20 @@ const ORGANISASJONEN = {
 }
 
 export default async function Forside() {
-  const [alleDropp, alleBonder, dyrkere, t] = await Promise.all([
+  const [droppliste, bondeliste, dyrkere, t] = await Promise.all([
     hentDroppliste(),
     hentBonder(),
     hentDyrkere(),
     getTranslations("forside"),
   ])
+  const alleDropp = droppliste.filter((ett) => !erProvedropp(ett))
   const apent = alleDropp.some((ett) => ett.status === "apent")
   const dropp = utvalgteDropp(alleDropp)
-  const bonder = utvalgteBonder(alleBonder)
-  // Klyngen viser bare sortene med frilagt blomsterhode.
-  const sorter = dyrkere.filter((sort) => sort.portrett)
+  const bonder = utvalgteBonder(bondeliste.filter((bonde) => !erProvebonde(bonde.handle)))
+  // Klyngen viser bare sortene med frilagt blomsterhode. En prøvebonde står ikke som dyrker.
+  const sorter = dyrkere
+    .filter((sort) => sort.portrett)
+    .map((sort) => ({ ...sort, bonder: sort.bonder.filter((bonde) => !erProvebonde(bonde.handle)) }))
   // Rekkefølgen (Marte 2026-12-29): er et dropp åpent, står droppene først, for det er det man kan kjøpe nå, og
   // knappen i toppen går dit. Ellers står blomstene først, så siden ikke åpner med «Ingen dropp er åpne».
   const rekkefolge = apent
@@ -74,19 +81,17 @@ export default async function Forside() {
         aria-labelledby="h-planter"
       >
         <div className="bredde">
-          <header className="kapittelhode" data-vis="">
-            <h2 id="h-planter">{t("planter.tittel")}</h2>
-            <p>{t(sorter.length ? "planter.tekst" : "planter.tomt")}</p>
-          </header>
-          {sorter.length > 0 ? (
-            <HvemDyrker sorter={sorter} />
-          ) : (
-            <p className="tomlenke" data-vis="">
-              <Link className="pil" href="/blomst">
-                {t("planter.seBiblioteket")}
-              </Link>
-            </p>
-          )}
+          {/* Bare overskriften, og lenken til plantebiblioteket til høyre (Marte 2026-12-30). Søk og filter står der. */}
+          <div className="kapitteltopp">
+            <header className="kapittelhode" data-vis="">
+              <h2 id="h-planter">{t("planter.tittel")}</h2>
+              {sorter.length === 0 && <p>{t("planter.tomt")}</p>}
+            </header>
+            <Link className="pil" href="/blomst">
+              {t("planter.seBiblioteket")}
+            </Link>
+          </div>
+          {sorter.length > 0 && <HvemDyrker sorter={sorter} />}
         </div>
       </section>
     ),
@@ -101,7 +106,8 @@ export default async function Forside() {
           <div className="kapitteltopp">
             <header className="kapittelhode" data-vis="">
               <h2 id="h-bonder">{t("bonder.tittel")}</h2>
-              <p>{t(bonder.length ? "bonder.tekst" : "bonder.ingen")}</p>
+              {/* Bare når ingen bønder er der ennå. Med bønder står overskriften alene (Marte 2026-12-30). */}
+              {bonder.length === 0 && <p>{t("bonder.ingen")}</p>}
             </header>
             {bonder.length > 0 && (
               <Link className="pil" href="/bonde">
@@ -140,7 +146,7 @@ export default async function Forside() {
             </Link>
           </div>
           {dropp.length > 0 ? (
-            <Droppflisene dropp={dropp} />
+            <Dropppanelene dropp={dropp} />
           ) : (
             <div className="droppetom" data-vis="">
               <i className="m-knopp" aria-hidden="true"></i>
@@ -160,15 +166,15 @@ export default async function Forside() {
 
   return (
     <div className="landing forside">
-      <Svevhode />
+      <Svevhode hopp={`#${rekkefolge[0]}`} />
       <main>
-        <Svevtopp apent={apent} />
-        <Kapittellinje
-          les="hage"
-          kapitler={[
-            ...rekkefolge.map((id) => ({ id, navn: t(`kapitler.${id}`) })),
-            { id: "mer", navn: t("kapitler.mer") },
-          ]}
+        {/* Knappen går til droppene (#dropp) når et dropp er åpent, og ellers til blomstene (#planter)
+            (Marte 2026-12-29). Ingressen sier da at man kan bestille nå, ikke at man får beskjed. */}
+        <Svevtopp
+          over={t("topp.over")}
+          tittel={t.rich("topp.tittel", { k: (del) => <em>{del}</em> })}
+          intro={t(apent ? "topp.tekstApent" : "topp.tekst")}
+          knapp={{ tekst: t(apent ? "topp.knappApent" : "topp.knapp"), href: apent ? "#dropp" : "#planter", pil: "→" }}
         />
         {rekkefolge.map((id) => kapitler[id])}
         <VilSkape />

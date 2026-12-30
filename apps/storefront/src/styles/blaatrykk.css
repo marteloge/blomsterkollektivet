@@ -5,53 +5,88 @@
    Retning «Blåtrykk», 2026-12-17. Bygget på tegningene Marte la i Downloads (design/assets/blaatrykk/).
    Tegningene er trykket. Tekst, knapper og streker har egne farger. Se docs/design.md runde 12. */
 :root {
-  /* Skrift og farger er Martes valg fra lekepanelet 2026-12-17. */
-  --bunn: #FFEDE0;
-  --trykk: #1546BD;
-  --blekk: #000000;
-  --kort: #FFFFFF; /* flaten i droppkortene */
-  --skygge: color-mix(in srgb, var(--bunn) 35%, #8A5A3C); /* varm skygge under droppkortene, følger bunnfargen */
-  /* Avledet av tekstfargen og bunnen, så de følger med når fargene endres i lekepanelet (lek.js). */
-  --dus: color-mix(in srgb, var(--blekk) 68%, var(--bunn));
-  --linje: color-mix(in srgb, var(--blekk) 15%, var(--bunn));
-  --flate: color-mix(in srgb, var(--bunn) 88%, var(--tittelfarge));
-  --tittelfarge: #5E1A2B; /* burgunder. Var aubergine (#3B1F33) til 2026-12-18 */
-  --knapp: var(--tittelfarge); /* knappene har overskriftenes farge. Lekepanelet kan bytte farge og form, se .knapp */
+  /* SVEV (Marte 2026-12-29, designmalen i Downloads/Svev 5/designmal.css): fargene og skriften fra forsiden gjelder
+     hele butikken. Kobolt er logoen, tegningene, lenkene og hovedknappen. Blekk er meny og tekst.
+     Papir er bunnen i katalogen, og fersken er forsiden, siden for bønder og én utvalgt flate. Hvitt er felt og
+     det som ligger over siden. Før dette var bunnen fersken (#FFEDE0), teksten svart og overskriftene burgunder
+     (#5E1A2B) i Gloock. Bondens egen side har sine egne farger og skrifter (.gard i bondeside.css).
+     OVERSKRIFTENE ER I GLOOCK IGJEN (Marte 2026-12-30: «Liker Gloock mye bedre. Over alt egentlig der en nå bruker
+     newsreader»). Svev 5 har Newsreader. Gloock har én vekt og ingen kursiv, så frasen i <em> står rett, i kobolt.
+     OVERSKRIFTENE ER BURGUNDER (Marte 2026-12-29, valg B av tre prøvd lokalt): Svev 5 har dem i blekk, men
+     burgunderen fra før Svev er beholdt i --tittelfarge. Variabelen brukes også til små merker, rammer og ikoner
+     rundt om (sluttsalg, trinnene i kassen), så de følger overskriftene. */
+  --kobolt: #1746B6;
+  --fersken: #FFECDD;
+  --papir: #FFFCF7;
+  --kontur: #74839A; /* streken rundt søkefelt og valg */
+  --bunn: var(--papir);
+  --trykk: var(--kobolt);
+  --blekk: #15274C;
+  --kort: #FFFFFF; /* felt, kort og det som ligger over siden */
+  --skygge: color-mix(in srgb, var(--blekk) 62%, var(--bunn)); /* skyggen under det som ligger over siden */
+  --dus: #4E6077; /* støttetekst */
+  --linje: #D9DAD8; /* skillelinjer */
+  --flate: var(--fersken); /* en dempet flate på siden. På ferskensidene er den papir (under) */
+  --tittelfarge: #5E1A2B;
+  --knapp: var(--kobolt); /* hovedknappen. Sekundære valg er en kontur i samme farge, og lenker er understreket */
   --tittelvekt: 400;
   --tittelspor: -.005em;
   --serif: var(--font-gloock), Georgia, serif;
   --sans: var(--font-manrope), system-ui, sans-serif;
 }
+/* FERSKENSIDENE: forsiden (.forside) og siden for bønder (.pitch) har fersken i hele bredden, som toppen «Svev».
+   Variablene settes på <html>, så også <body> og bunnen av siden følger med. */
+/* main.pitch, ikke bare .pitch: bondens side har et avsnitt med klassen .pitch i toppen, og fikk ferskenbunnen
+   utenfor .gard (funnet 2026-12-30). */
+html:has(.forside, main.pitch) { --bunn: var(--fersken); --flate: var(--papir); --linje: color-mix(in srgb, var(--blekk) 16%, var(--fersken)); }
+/* De to sidene prøver en lysere fersken (Marte 2026-12-30: «litt for fersken»), 40 % av veien mot papir. */
+html:has(.forside, main.pitch) { --fersken: #FFF2E7; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; overflow-x: clip; }
-body { margin: 0; background: var(--bunn); color: var(--blekk); font: 400 18px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; transition: opacity .22s ease; }
+body { margin: 0; background: var(--bunn); color: var(--blekk); font: 500 18px/1.55 var(--sans); letter-spacing: -.012em; -webkit-font-smoothing: antialiased; font-synthesis: none; overflow-x: clip; transition: opacity .22s ease; }
 /* Lenkene i toppen hopper rett til droppene. Siden toner ut og inn rundt hoppet (klassen settes i index.html). */
 .hopper body { opacity: 0; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; padding: 0; }
-h1, h2, h3 { font: var(--tittelvekt) 1em/1.04 var(--serif); letter-spacing: var(--tittelspor); color: var(--tittelfarge); }
+h1, h2, h3 { font: var(--tittelvekt) 1em/1.06 var(--serif); letter-spacing: var(--tittelspor); color: var(--tittelfarge); }
+/* Én kort frase i en stor overskrift kan stå i kobolt, som «favoritten din?» i toppen på forsiden. Rett, ikke
+   kursiv: Gloock har ingen kursiv, og nettleseren skal ikke lage en. */
+:where(h1, h2) em { font-style: normal; color: var(--kobolt); }
 ul, ol { list-style: none; }
-button, input { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--blekk); outline-offset: 3px; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+:focus-visible { outline: 3px solid var(--kobolt); outline-offset: 3px; }
+/* Overlinjen: den lille linjen i versaler over en overskrift. */
+.overlinje { font: 750 12px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .135em; color: var(--kobolt); }
+/* Lenker i løpende tekst er understreket, så de skiller seg fra teksten også uten farge. Regelen har ingen vekt
+   (:where), så lenker med egen stil beholder den. */
+:where(p, dd) > a:where(:not([class])) { color: var(--kobolt); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+:where(p, dd) > a:where(:not([class])):hover { color: var(--blekk); }
 /* SIKRE SONER. Med viewport-fit=cover (app/(butikk)/layout.tsx) tegnes siden helt ut i kantene, også under hakket når
    telefonen ligger. Ytterrammene og det som står fast får derfor minst env(safe-area-inset-*) i innrykk. På en skjerm
    uten hakk er verdien 0, og polstringen er som før. */
 .bredde { max-width: 1240px; margin: 0 auto; padding: 0 max(40px, env(safe-area-inset-right)) 0 max(40px, env(safe-area-inset-left)); }
-.lenke { border-bottom: 1px solid currentColor; padding-bottom: 1px; font-weight: 600; }
-.lenke:hover, .hode nav a:hover { color: var(--dus); }
-/* Knappene er fylt, og blir en kontur når man holder over. Lekepanelet kan gjøre dem til bare kontur eller hvite som droppkortene (data-knapp settes på <html>). */
-.knapp { display: inline-block; padding: 15px 28px; border: 1.5px solid var(--knapp); border-radius: 999px; background: var(--knapp); color: var(--bunn); font-weight: 600; font-size: 16px; cursor: pointer; white-space: nowrap; }
-.knapp:hover { background: none; color: var(--knapp); }
-[data-knapp="kontur"] .knapp { background: none; color: var(--knapp); }
-[data-knapp="kontur"] .knapp:hover { background: var(--knapp); color: var(--bunn); }
-[data-knapp="hvit"] .knapp { border-color: var(--kort); background: var(--kort); color: var(--blekk); }
-[data-knapp="hvit"] .knapp:hover { border-color: var(--blekk); background: var(--kort); color: var(--blekk); }
+/* TRE NIVÅER (Svev): én fylt knapp for neste steg, en kontur for det rolige alternativet, og en understreket lenke
+   for det som er ekstra. Lenker går et sted, knapper gjør noe. */
+.lenke { color: var(--kobolt); font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; }
+.lenke:hover { color: var(--blekk); }
+.knapp { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 11px 22px; border: 1px solid var(--knapp); border-radius: 999px; background: var(--knapp); color: var(--knapptekst, #fff); font: 650 16px/1.3 var(--sans); letter-spacing: -.01em; text-align: center; cursor: pointer; white-space: nowrap; }
+.knapp:hover { border-color: var(--blekk); background: var(--blekk); color: var(--knapptekst, #fff); }
+.knapp.sekundaer { background: none; color: var(--knapp); }
+.knapp.sekundaer:hover { border-color: var(--knapp); background: var(--knapp); color: var(--knapptekst, #fff); }
+/* Et valg som kan slås av og på (filter, antall): streken og haken viser at det er valgt, ikke bare fargen. */
+.valgknapp { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 15px; border: 1px solid var(--kontur); border-radius: 999px; background: none; color: var(--blekk); font: 650 14px/1.3 var(--sans); cursor: pointer; white-space: nowrap; }
+.valgknapp:hover:not(:disabled) { border-color: var(--kobolt); background: var(--flate); }
+.valgknapp:is([aria-pressed="true"], [aria-checked="true"], [aria-current]) { border-color: var(--kobolt); color: var(--kobolt); box-shadow: inset 0 0 0 1px var(--kobolt); }
+.valgknapp:is([aria-pressed="true"], [aria-checked="true"], [aria-current])::before { content: "✓"; font: 700 1em/1 system-ui, sans-serif; }
+.valgknapp:disabled { border-color: transparent; background: #ECEEED; color: var(--dus); cursor: default; }
+@media (forced-colors: active) { .knapp, .valgknapp { border-color: ButtonText; } .valgknapp:is([aria-pressed="true"], [aria-checked="true"], [aria-current]) { outline: 2px solid Highlight; } }
 
 /* TEGNINGENE
    Hver blomst er sin egen fil (assets/blaatrykk/blomster/), brukt som maske og fylt med farge. Da kan hver ha sin egen farge og bevege seg for seg.
-   Et stykke er rammen rundt en gruppe, med samme mål som i originaltegningen. Plasseringen i prosent er regnet ut fra den. */
-.stykke { position: absolute; pointer-events: none; }
+   De brukes i engen nederst på siden (.eng) og som pynt på forsiden og siden for bønder. Plasseringen i prosent under
+   er fra originaltegningen, og overstyres der blomstene brukes. Toppen på forsiden og siden for bønder er «Svev»
+   (svev.css), der hver blomst vaier og faller ut for seg når man ruller. */
 .blomst {
   position: absolute; background: var(--farge, var(--trykk));
   -webkit-mask: var(--motiv) no-repeat center / contain; mask: var(--motiv) no-repeat center / contain;
@@ -71,91 +106,16 @@ button, input { font: inherit; color: inherit; }
 .b-valmue-2   { --motiv: url("/blaatrykk/blomster/valmue-2.svg");   --farge: var(--b-valmue-2, var(--trykk));   left: 22.2%; top: .2%;   width: 48.2%;  height: 55.6%; }
 .b-matrem     { --motiv: url("/blaatrykk/blomster/matrem.svg");     --farge: var(--b-matrem, var(--trykk));     left: 0;     top: 51.7%; width: 67.1%;  height: 48.6%; }
 
-/* TOPPEN fyller nøyaktig ett skjermbilde. Stykkene skaleres etter høyden, men blir aldri bredere enn andelen de har i originalen.
-   Innholdet ligger i .fast. Når siden kan bevege seg, står det fast mot skjermen mens resten ruller, og .toppen holder bare av plassen.
-   Da følger ikke stilkene med oppover, og det blir ingen rett kant der tegningen slutter. Blomstene faller ut av bildet, teksten løses opp på stedet,
-   og alt er borte når neste seksjon er på plass. */
-.toppen { position: relative; height: 100svh; min-height: 540px; }
-.fast { position: absolute; inset: 0; display: flex; flex-direction: column; }
-.fester .fast { position: fixed; inset: 0 0 auto; height: 100svh; }
-.fester .fast.ute { visibility: hidden; }
-.fast.falmet { pointer-events: none; }
-.lag { position: absolute; inset: 0; pointer-events: none; }
 main, .slutt { position: relative; z-index: 1; }
-.toppen .venstre { left: 0; bottom: 0; height: min(90.5%, 51.06vw); aspect-ratio: 534 / 852; }
-.toppen .topp { left: max(26%, 300px); top: 0; height: min(19.6%, 11.06vw); aspect-ratio: 449 / 184; } /* aldri over logoen */
-.toppen .hoyre { right: 0; bottom: 0; height: min(89.7%, 50.75vw); aspect-ratio: 632 / 844; }
-/* Hver blomst vaier litt hele tiden, i sin egen takt.
-   Når man ruller, går --rull fra 0 til 1 (settes i index.html). Hver blomst har sin egen retning (--dx, --dy, --rot) og starter litt etter den forrige (--d),
-   så de faller én og én, ned og ut til sin side, mens de vrir seg rundt stilkfestet (--ox, --oy). --pp er --rull gjort myk i begge ender. */
-.toppen .blomst {
-  --p: clamp(0, (var(--rull, 0) - var(--d, 0)) / (1 - var(--d, 0)), 1);
-  --pp: calc(var(--p) * var(--p) * (3 - 2 * var(--p)));
-  transform: translate(calc(var(--pp) * var(--dx, 0%)), calc(var(--pp) * var(--dy, 0%))) rotate(calc(var(--snu, 0deg) + var(--pp) * var(--rot, 0deg)));
-  opacity: calc(1 - var(--pp) * var(--pp));
-  animation: spire 1.2s cubic-bezier(.2, .7, .2, 1) calc(var(--n, 0) * 90ms) backwards, vai var(--tid, 7s) ease-in-out calc(var(--tid, 7s) * -.5) infinite alternate;
-}
+/* Blomstene vaier litt, hver i sin egen takt (--vai og --tid). */
 @keyframes vai { from { rotate: calc(var(--vai, 1deg) * -1); } to { rotate: var(--vai, 1deg); } }
-@keyframes spire { from { opacity: 0; scale: .9; translate: 0 5%; } }
-.toppen .b-kosmos     { --ox: 6%;  --dx: -30%; --dy: 55%;   --rot: -18deg; --d: 0;   --vai: .9deg;  --tid: 8s;   --n: 0; }
-.toppen .b-knopp      { --ox: 2%;  --dx: -45%; --dy: 60%;   --rot: -26deg; --d: .1;  --vai: 1.6deg; --tid: 6s;   --n: 2; }
-.toppen .b-skabiosa   { --ox: 28%; --dx: -35%; --dy: 95%;   --rot: -14deg; --d: .05; --vai: 1.3deg; --tid: 7s;   --n: 3; }
-.toppen .b-blad-1     { --ox: 40%; --dx: -70%; --dy: 60%;   --rot: -24deg; --d: .14; --vai: 1.8deg; --tid: 5.5s; --n: 1; }
-.toppen .b-blad-2     { --ox: 0%;  --dx: -50%; --dy: 130%;  --rot: -12deg; --d: .18; --vai: 1.4deg; --tid: 6.5s; --n: 4; }
-.toppen .b-erteblomst { --ox: 8%; --oy: 80%; --dx: -8%; --dy: -115%; --rot: -8deg; --d: .04; --vai: 1.2deg; --tid: 7.5s; --n: 2; }
-.toppen .b-valmue     { --ox: 44%; --dx: 30%;  --dy: 55%;   --rot: 16deg;  --d: .08; --vai: 1.3deg; --tid: 6.5s; --n: 1; }
-.toppen .b-revebjelle { --ox: 52%; --dx: 40%;  --dy: 45%;   --rot: 14deg;  --d: 0;   --vai: .8deg;  --tid: 8.5s; --n: 0; }
-.toppen .b-kosmos-2   { --ox: 18%; --dx: 22%;  --dy: 95%;   --rot: 10deg;  --d: .12; --vai: 1.1deg; --tid: 7s;   --n: 3; }
-.toppen .b-saks       { --ox: 50%; --oy: 50%; --dx: 50%; --dy: 150%; --rot: 30deg; --d: .18; --vai: 0deg; --n: 4; }
-/* HØYE SKJERMER: stykkene nederst blir ikke høyere enn bredden tillater, så feltet over dem står tomt og erteblomsten blir alene øverst.
-   Da kommer Martes snittblomster inn (assets/blaatrykk/snittblomster/), i tre trinn etter hvor høyt det ledige feltet er (--fri):
-   1. Fra 230 piksler: et stort georginehode beskåret mot overkanten, ved siden av erteblomsten, og en ranunkel og en tulipan nederst i midten.
-   2. Fra 340 piksler: også en pion lent inn fra venstre kant og et ranunkelhode beskåret mot høyre kant. I et lavere felt blir de for små.
-   3. Fra 520 piksler: også et asterhode øverst til venstre. De andre blir mindre og flytter seg, så alle får plass.
-   --rom er plassen under teksten. --s fordeler plassen som blir til overs i feltet (0 er helt nede ved stykkene, 1 helt oppe). --snu er vinkelen blomsten står i. */
+/* Martes snittblomster (assets/blaatrykk/snittblomster/). */
 .b-pion          { --motiv: url("/blaatrykk/snittblomster/pion.svg"); }
 .b-ranunkel      { --motiv: url("/blaatrykk/snittblomster/ranunkel.svg"); }
 .b-tulipan       { --motiv: url("/blaatrykk/snittblomster/tulipan.svg"); }
 .b-georgine-hode { --motiv: url("/blaatrykk/snittblomster/georgine-hode.svg"); }
 .b-aster-hode    { --motiv: url("/blaatrykk/snittblomster/aster-hode.svg"); }
 .b-ranunkel-hode { --motiv: url("/blaatrykk/snittblomster/ranunkel-hode.svg"); }
-.toppen .hoyt { display: none; inset: 0; --fri: calc(100svh - 51.06vw - 90px); --rom: calc((100svh - 490px) / 2 - 34px); }
-.toppen .hoyt .blomst { top: auto; left: auto; width: auto; height: var(--h); aspect-ratio: var(--ar); }
-.toppen .hoyt .feltet, .toppen .hoyt .svaert { display: none; }
-/* Georginehodet står i åpningen mellom erteblomsten og menyen (midten er 76,5vw − 108px, bredden høyst 38vw − 190px). Nesten halvparten ligger over kanten, så det kan være stort. */
-.toppen .hoyt .b-georgine-hode { --h: min(var(--fri) * 1.5, 38vw - 190px); --ar: 732 / 678; --ox: 50%; --oy: 0%; --snu: 8deg; top: calc(var(--h) * -.45); left: calc(76.5vw - 108px - var(--h) * .54); --dx: 20%; --dy: -80%; --rot: 14deg; --d: .08; --vai: .8deg; --tid: 8s; --n: 3; }
-/* Stilkene nederst står på hver sin side av midten av tekstspalten. */
-.toppen .hoyt .b-ranunkel { --h: min(var(--rom) * .86, 21vw); --ar: 529 / 901; bottom: 0; right: 53vw; --dx: -12%; --dy: 110%; --rot: -8deg; --d: .1; --vai: 1.1deg; --tid: 7s; --n: 3; }
-.toppen .hoyt .b-tulipan  { --h: min(var(--rom), 24vw);       --ar: 525 / 911; bottom: 0; left: 46vw;  --dx: 12%;  --dy: 110%; --rot: 8deg;  --d: .16; --vai: 1.3deg; --tid: 6s; --n: 4; }
-/* Pionen har stilkfestet i venstre kant og lener seg inn. Lent over fyller den 1,05 ganger sin egen høyde, hvorav 0,26 ligger lavere enn stilkfestet. */
-.toppen .hoyt .b-pion { --h: min(var(--fri) * .92, 34vw); --ar: 539 / 891; --snu: 58deg; --s: .3; left: calc(-1vw - var(--h) * .3025); bottom: calc(51.06vw + var(--h) * .26 + var(--s) * max(0px, var(--fri) - var(--h) * 1.05)); --dx: -90%; --dy: 30%; --rot: 30deg; --d: .06; --vai: 1deg; --tid: 7.5s; --n: 2; }
-/* Hodene i feltet er beskåret mot sidekanten: fire tideler ligger utenfor skjermen. */
-.toppen .hoyt .b-ranunkel-hode, .toppen .hoyt .b-aster-hode { --h: min(var(--fri) * .8, 30vw); --oy: 50%; bottom: calc(51.06vw + var(--s) * (var(--fri) - var(--h))); --dy: 50%; --vai: .8deg; }
-.toppen .hoyt .b-ranunkel-hode { --ar: 671 / 634; --ox: 100%; --snu: 10deg; --s: .5; right: calc(var(--h) * -.4); --dx: 70%;  --rot: -20deg; --d: .04; --tid: 7s;   --n: 4; }
-.toppen .hoyt .b-aster-hode    { --ar: 690 / 615; --ox: 0%;   --snu: 12deg; --s: 1;  left: calc(var(--h) * -.4);  --dx: -70%; --rot: 24deg;  --d: .12; --tid: 6.5s; --n: 1; }
-/* Grensene er --fri skrevet om til vinduets mål: --fri ≥ 230px er det samme som høyde ≥ 51,06vw + 320px. */
-@media (min-width: 901px) and (min-height: calc(51.06vw + 320px)) {
-  .toppen .hoyt { display: block; }
-  /* Her står teksten ved siden av bare den øverste delen av stykkene, der åpningen mellom dem er bredest. Spalten kan være bredere og skriften større. */
-  .toppen .midt > div { width: min(34vw, 520px); }
-  .toppen .midt h1 { font-size: clamp(34px, min(5.2vw, 8vh), 64px); }
-  .toppen .midt p { font-size: clamp(16px, 1.55vw, 19px); }
-}
-@media (min-width: 901px) and (min-height: calc(51.06vw + 430px)) { .toppen .hoyt .feltet { display: block; } }
-@media (min-width: 901px) and (min-height: calc(51.06vw + 610px)) {
-  .toppen .hoyt .svaert { display: block; }
-  .toppen .hoyt .b-pion { --h: min(var(--fri) * .52, 34vw); --s: .1; }
-  .toppen .hoyt .b-ranunkel-hode, .toppen .hoyt .b-aster-hode { --h: min(var(--fri) * .38, 28vw); }
-  .toppen .hoyt .b-ranunkel-hode { --s: .1; }
-}
-/* Smalere enn 1100 piksler er åpningen mellom erteblomsten og menyen for trang til georginehodet. Det vises bare på trinn 3, og da beskåret mot høyre kant, øverst i feltet. */
-@media (max-width: 1099px) { .toppen .hoyt .b-georgine-hode { display: none; } }
-@media (min-width: 901px) and (max-width: 1099px) and (min-height: calc(51.06vw + 610px)) {
-  .toppen .hoyt .b-georgine-hode { display: block; --h: min(var(--fri) * .38, 28vw); --ox: 100%; --oy: 50%; --snu: -14deg; top: auto; left: auto; right: calc(var(--h) * -.4); bottom: calc(51.06vw + var(--fri) - var(--h)); --dx: 70%; --dy: 50%; --rot: -24deg; }
-}
-/* Teksten flytter seg ikke. Den blir svakere, litt mindre og uskarp, og er borte før halve toppen er rullet forbi. */
-.toppen .midt > div { --t: clamp(0, var(--rull, 0) * 2.2, 1); opacity: calc(1 - var(--t)); transform: scale(calc(1 - var(--t) * .06)); filter: blur(calc(var(--t) * 10px)); }
-.toppen .hode { opacity: calc(1 - var(--rull, 0) * 2.2); }
 .hode { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px max(40px, env(safe-area-inset-right)) 0 max(40px, env(safe-area-inset-left)); }
 /* Åpen meny på smale skjermer ligger over det som kommer under toppen. */
 .hode:has(nav.apen) { z-index: 45; }
@@ -163,16 +123,10 @@ main, .slutt { position: relative; z-index: 1; }
 .logo { flex: none; display: flex; align-items: center; width: 260px; min-height: 44px; }
 .logo img { width: 100%; height: auto; }
 .hode nav { display: flex; align-items: center; gap: 32px; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.hode nav a:hover { color: var(--kobolt); }
 .hode nav [aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
 /* «Meny» vises bare på smale skjermer (under). Står under .hode: admin har en annen .menyknapp (siden.css). */
 .hode .menyknapp { display: none; }
-/* Teksten står midt i bredden, på linje med pillen nederst. Åpningen mellom tegningene (32–64 % av bredden) ligger
-   litt til venstre for midten, men teksten går klar av dem. */
-.midt { position: relative; z-index: 1; flex: 1; display: grid; place-items: center; padding: 5vh 0 3vh; text-align: center; }
-.midt > div { width: min(28%, 440px); }
-.midt h1 { font-size: clamp(34px, min(4.2vw, 8vh), 68px); text-wrap: balance; }
-.midt p { margin: 22px 0 30px; font-size: clamp(16px, 1.3vw, 19px); color: var(--dus); }
-.midt .valg { display: flex; flex-direction: column; align-items: center; gap: 18px; }
 
 /* OVERGANGER mellom seksjonene. --inn går fra 0 til 1 mens seksjonen kommer opp i bildet, --ut fra 0 til 1 mens den forlater det. Settes i index.html. */
 .js [data-overgang] { opacity: calc(var(--inn, 1) * (1 - var(--ut, 0))); transform: translateY(calc((1 - var(--inn, 1)) * 90px - var(--ut, 0) * 70px)); }
@@ -228,9 +182,6 @@ main, .slutt { position: relative; z-index: 1; }
 /* Flere bønder i samme dropp står ved siden av hverandre, og under hverandre når det blir trangt. */
 .dropptopp .droppbondene { display: flex; flex-wrap: wrap; gap: 12px 32px; }
 .ombonden + .ombonden { margin-top: 56px; }
-.tagger { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.tagger li { padding: 5px 12px; border: 1px solid var(--linje); border-radius: 999px; font-size: 14px; font-weight: 600; }
-.tagger li.levering { border-color: transparent; background: var(--flate); }
 
 /* DROPPSIDEN (dropp.html): siden for ett dropp. Øverst hva droppet er. Så butikken i to spalter: hyllene med ferdige pakker og enkeltsorter til venstre,
    og brettet med det man har valgt til høyre. Brettet følger med nedover. Kortene er hvite som droppkortene på forsiden.
@@ -239,7 +190,7 @@ main, .slutt { position: relative; z-index: 1; }
 /* Toppen: bildet bonden har valgt, dekker hele toppen i full bredde, også bak logoen (--hode er høyden på den).
    En flate i bunnfargen ligger over og duser bildet ned, så teksten kan stå oppå. Under står fristen, sendetiden og frakten. */
 .droppside .hode { z-index: 2; }
-.dropptopp { --hode: 56px; position: relative; margin-top: calc(-1 * var(--hode)); padding: calc(var(--hode) + 44px) 0 60px; }
+.dropptopp { --hode: 70px; position: relative; margin-top: calc(-1 * var(--hode)); padding: calc(var(--hode) + 44px) 0 60px; }
 .toppbilde { position: absolute; inset: 0; margin: 0; overflow: hidden; }
 .toppbilde img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); scale: var(--speil, 1) 1; }
 .toppbilde::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--bunn) 58%, transparent); }
@@ -250,14 +201,32 @@ main, .slutt { position: relative; z-index: 1; }
 /* Navnet kan være langt. Det brytes og deles heller enn å gå ut av skjermen. */
 .dropptopp h1 { margin-top: 20px; font-size: clamp(64px, 9vw, 132px); overflow-wrap: break-word; hyphens: auto; text-wrap: balance; }
 .ingress { max-width: 560px; margin-top: 16px; font-size: clamp(18px, 1.5vw, 21px); }
-.nokkel { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-bottom: 1px solid var(--linje); }
-.nokkel div { padding: 18px 20px 20px 0; }
+/* Kjennetegnene (ettårige, snittblomster, sendes i Norge) kan ikke trykkes. De står som en liten overlinje over navnet,
+   skilt med prikker, og ikke som piller: pilleformen betyr at noe kan velges. */
+/* Prikken står i mellomrommet foran hvert merke. Den første på hver linje havner utenfor kanten og klippes bort, så
+   en linje som brytes, aldri begynner med en prikk. */
+.droppmerker { display: flex; flex-wrap: wrap; column-gap: 1.5em; margin-top: 24px; overflow: hidden; }
+.droppmerker li { position: relative; }
+.droppmerker li::before { content: "·"; position: absolute; left: -.95em; }
+/* PRØVE: en linje helt øverst på siden til et prøvedropp (lib/bk/prove.ts), før menyen. */
+.provestripe { padding: 12px max(20px, env(safe-area-inset-right)) 12px max(20px, env(safe-area-inset-left)); background: var(--flate); font-size: 15px; line-height: 1.45; text-align: center; }
+.provestripe b { margin-right: .25em; }
+/* FAKTA: fristen, prisen, sendingen, frakten og hentingen som par i <dl>, så mange i bredden som får plass. Etiketten
+   står liten over verdien, forklaringen under. En tynn linje under parene, ingen piller. */
+.nokkel { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); column-gap: 32px; margin: 0; border-bottom: 1px solid var(--linje); }
+.nokkel div { padding: 18px 0 20px; }
 /* Kunden har alt en bestilling i droppet: det hun velger nå, legges til på den, uten ny frakt. */
 .tilleggsnotis { margin-top: 18px; padding: 14px 20px; border: 1.5px solid var(--tittelfarge); border-radius: 18px; font-size: 16px; }
 .tilleggsnotis button { margin-top: 6px; padding: 0 0 1px; border: 0; border-bottom: 1px solid currentColor; background: none; font: inherit; font-size: 14.5px; color: var(--dus); cursor: pointer; }
 .nokkel dt { font-size: 14px; color: var(--dus); }
-.nokkel dd { font-size: 19px; font-weight: 700; line-height: 1.35; }
-.nokkel dd.mer { font-size: 14.5px; font-weight: 400; color: var(--dus); }
+.nokkel dd { margin-top: 2px; font-size: 18px; font-weight: 700; line-height: 1.35; }
+.nokkel dd.mer { margin-top: 4px; font-size: 14px; font-weight: 400; line-height: 1.45; color: var(--dus); }
+/* SALGET ER OVER, og før åpning uten dato: hva som skjedde, og veien videre i stedet for kjøpet. En ferskenflate i
+   flyten, uten skygge. Én fylt knapp («Følg bonden»), resten kontur. */
+.droppslutt { margin-top: 24px; padding: 24px 28px 26px; border-radius: 20px; background: var(--flate); }
+.droppslutt p { max-width: 660px; font-size: 17px; line-height: 1.5; }
+.droppslutt b { display: block; margin-bottom: 4px; font: 400 28px/1.15 var(--serif); color: var(--tittelfarge); }
+.droppvalg { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
 /* Bare på mobil (se brytepunktet under): linjen under faktaraden, «Les mer» på ingressen og «Om droppet» nederst. */
 .faktaunder, .heleingress, .droppside .omdroppet { display: none; }
 /* Hyllene har hele bredden. Brettet ligger over siden som en skuff i høyre kant. Til høyre er det luft til fliken. */
@@ -266,17 +235,18 @@ main, .slutt { position: relative; z-index: 1; }
 .hyller section + section { margin-top: 60px; }
 .hyller h2, .ombonden h2 { font-size: clamp(32px, 3.2vw, 46px); }
 .under { max-width: 640px; margin-top: 8px; color: var(--dus); }
-/* Kortene er små, så mange får plass i høyden: fire sorter i bredden på en vanlig skjerm, og bare farge under navnet. Resten står i boksen med mer informasjon. */
+/* Kortene er små, så mange får plass i høyden: fire sorter i bredden på en vanlig skjerm, og bare farge under navnet. Resten står i boksen med mer informasjon.
+   De står i flyten på siden: en tynn linje rundt, ingen skygge. */
 .pakkeliste, .sortliste { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 16px; margin-top: 24px; }
 .pakkeliste { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
-.pakke, .sort { position: relative; min-width: 0; display: flex; flex-direction: column; padding: 14px 14px 16px; border-radius: 20px; background: var(--kort); box-shadow: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 18px 36px -22px color-mix(in srgb, var(--skygge) 34%, transparent); }
+.pakke, .sort { position: relative; min-width: 0; display: flex; flex-direction: column; padding: 14px 14px 16px; border: 1px solid var(--linje); border-radius: 20px; background: var(--kort); }
 /* Navnet er en knapp som åpner mer informasjon. Flaten dens dekker hele kortet, så bildet og teksten også kan trykkes.
    Valget av antall ligger over flaten. En liten «i» oppe i hjørnet viser at det er mer å lese. */
 .apne { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .apne::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
 .apne:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
 .apne:focus-visible { outline: none; }
-.apne:focus-visible::after { outline: 2px solid var(--blekk); outline-offset: 2px; }
+.apne:focus-visible::after { outline: 3px solid var(--kobolt); outline-offset: 2px; }
 .pakke::after, .sort::after { content: "i"; position: absolute; right: 10px; top: 10px; width: 22px; height: 22px; border: 1.5px solid var(--linje); border-radius: 50%; background: var(--kort); color: var(--dus); font: italic 600 13px/19px Georgia, serif; text-align: center; pointer-events: none; }
 .pakke:hover::after, .sort:hover::after { border-color: var(--blekk); color: var(--blekk); }
 /* Bildene har ulik form. Ruten er alltid kvadratisk, og bildet står midt i den. */
@@ -290,18 +260,29 @@ main, .slutt { position: relative; z-index: 1; }
 /* Pakken vises med de første blomstene, litt over hverandre. */
 .vifte { display: flex; padding: 0 0 8px 2.8%; }
 .vifte img { width: 20%; margin: 0 -2.8%; }
-/* Valg av antall: «Legg til», og så antall og pris mellom minus og pluss. Kontur i knappefargen. */
-.velg { position: relative; z-index: 1; display: flex; align-items: center; margin-top: auto; padding-top: 12px; }
-.leggtil, .teller { border: 1.5px solid var(--knapp); border-radius: 999px; background: var(--kort); color: var(--knapp); font-size: 14.5px; font-weight: 700; }
-.leggtil { flex: 1; display: flex; justify-content: space-between; gap: 8px; padding: 10px 14px; white-space: nowrap; cursor: pointer; }
+/* Valg av antall: «Legg til» med summen, og så antallet og summen sammen mellom minus og pluss. Kontur i knappefargen:
+   den fylte hovedhandlingen er «Til bestilling» i brettet. Alle trykkflater er minst 44 px. */
+.velg { position: relative; z-index: 1; display: flex; align-items: center; margin-top: auto; padding-top: 12px; container-type: inline-size; }
+.leggtil, .teller { min-height: 44px; border: 1.5px solid var(--knapp); border-radius: 999px; background: var(--kort); color: var(--knapp); font-size: 14.5px; font-weight: 700; }
+.leggtil { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; white-space: nowrap; cursor: pointer; }
 .leggtil span { font-weight: 600; }
 .leggtil:hover { background: var(--knapp); color: var(--kort); }
-.teller { position: relative; flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 3px; }
-.teller button { flex: none; width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
-.teller button:hover:not(:disabled) { background: var(--bunn); }
+.teller { position: relative; flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 1px; }
+/* Knappene er smalere enn 44 px for å gi plass til antallet på små kort, men trykkflaten (::after) er 44 × 44. */
+.teller button { position: relative; flex: none; width: 36px; height: 41px; border: 0; border-radius: 999px; background: none; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.teller button::after { content: ""; position: absolute; inset: -1.5px -4px; }
+.teller button:hover:not(:disabled) { background: var(--flate); }
 .teller button:disabled { opacity: .3; cursor: default; }
 .teller span { padding: 4px 0 5px; text-align: center; color: var(--blekk); font-size: 13px; font-weight: 600; line-height: 1.25; white-space: nowrap; }
 .teller span b { display: block; font-size: 14px; }
+/* På smale kort (to sorter i bredden på 320 px) får ikke antallet plass mellom minus og pluss. Da står antallet og
+   summen øverst, og minus og pluss deler bredden under, så ingenting går ut av kortet. */
+@container (width < 150px) {
+  .teller { display: grid; grid-template-columns: 1fr 1fr; padding: 4px 1px 1px; border-radius: 22px; }
+  .teller span { grid-column: 1 / -1; grid-row: 1; padding: 2px 4px 0; }
+  .teller button { width: auto; }
+  .leggtil { flex-wrap: wrap; justify-content: center; column-gap: 6px; white-space: normal; text-align: center; }
+}
 /* RABATTEN vises som en liten fylt lapp med prosenten: på rabattlinjen i brettet og i rabattstigen. */
 .pst { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--knapp); color: var(--kort); font-size: 12px; font-style: normal; font-weight: 700; line-height: 1.3; white-space: nowrap; }
 /* BRETTET er en skuff i høyre kant av vinduet, over siden. Tre nivåer, satt med data-brett på <html>:
@@ -324,10 +305,12 @@ html:not([data-brett="lukket"]) .brettflik { translate: 110% -50%; visibility: h
 .bretthode { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .brett h2 { font-size: 28px; white-space: nowrap; }
 /* «Se stort» og «Mindre» bytter mellom vanlig og full. Ikonet flytter skuffen mellom høyre kant og bunnen. «Skjul» lukker («Lukk» på mobil). */
-.brettvalg { display: flex; gap: 6px; }
-.brettvalg button { height: 34px; padding: 0 12px; border: 1px solid var(--linje); border-radius: 999px; background: none; color: var(--blekk); font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.brettvalg { display: flex; gap: 10px; }
+.brettvalg button { position: relative; height: 34px; padding: 0 12px; border: 1px solid var(--linje); border-radius: 999px; background: none; color: var(--blekk); font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; }
 .brettvalg button:hover { background: var(--bunn); }
 .brettvalg .ikon { width: 34px; padding: 0; }
+/* Knappene er 34 px høye for å holde hodet lavt, men trykkflaten er 44 px. Det samme for minus, pluss og krysset på linjene. */
+.brettvalg button::after, .linjer button::after { content: ""; position: absolute; inset: -5px; }
 .brettvalg svg { display: block; width: 20px; height: 20px; margin: auto; }
 /* Første gang skuffen glir ut, venter pluggen med å sprette inn til skuffen er på plass. */
 html.kommerut .hull.ny img, html.kommerut .hull.ny b { animation-delay: .4s; }
@@ -407,11 +390,12 @@ html[data-brett="full"] .pakkenavn { margin-top: 24px; font-size: 16px; }
 .linjer b { display: block; color: var(--blekk); }
 .belop { font-weight: 700; text-align: right; }
 .linjer small { display: block; margin-top: 3px; font-size: 13px; }
-.linjer button { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--dus); font-size: 18px; line-height: 1; cursor: pointer; }
+.linjer button { position: relative; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--dus); font-size: 18px; line-height: 1; cursor: pointer; }
+.linjer button::after { inset: -8px; }
 .linjer button:hover:not(:disabled) { background: var(--bunn); color: var(--blekk); }
 /* Antallet på linjen, med minus og pluss. */
-.linjevelg { display: flex; align-items: center; gap: 8px; margin-top: 5px; color: var(--blekk); font-size: 14px; }
-.linjevelg button { width: 26px; height: 26px; padding: 0 0 2px; border: 1px solid var(--linje); color: var(--blekk); font-size: 16px; }
+.linjevelg { display: flex; align-items: center; gap: 14px; margin-top: 5px; color: var(--blekk); font-size: 14px; }
+.linjevelg button { width: 28px; height: 28px; padding: 0 0 2px; border: 1px solid var(--kontur); color: var(--blekk); font-size: 16px; }
 .linjevelg button:disabled { opacity: .3; cursor: default; }
 .sum div { display: flex; justify-content: space-between; padding-top: 10px; font-size: 15px; }
 .sum .alt { font-size: 18px; font-weight: 700; }
@@ -425,7 +409,7 @@ html[data-brett="full"] .pakkenavn { margin-top: 24px; font-size: 16px; }
 .brett .knapp { width: 100%; margin-top: 18px; text-align: center; }
 .knapp:disabled { opacity: .4; pointer-events: none; }
 .smatt { margin-top: 12px; font-size: 13.5px; line-height: 1.45; color: var(--dus); text-align: center; }
-.praktisk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 120px; }
+.praktisk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 120px; padding-top: 32px; border-top: 1px solid var(--linje); }
 .praktisk h3 { font-size: 28px; }
 .praktisk p { margin-top: 10px; font-size: 16px; color: var(--dus); }
 .ombonden { display: flex; align-items: center; gap: 32px; margin-top: 100px; }
@@ -516,10 +500,8 @@ html:has(.kapselvalg) .bunn::after { content: ""; flex: none; height: 70px; }
 .js .slutt.inne .blomst { opacity: 1; scale: 1; translate: 0 0; }
 
 @media (max-width: 900px) {
-  body { font-size: 17px; }
+  body { font-size: 16px; }
   .bredde { padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); }
-  /* På mobil står teksten øverst og tegningene nederst. Erteblomsten øverst er tatt ut. */
-  .toppen { min-height: 620px; }
   .hode { padding: 18px max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); }
   /* Logoen og «Meny» skal stå på én linje helt ned til 320 px. Logoen er ett ord og kan ikke brytes, så den krymper
      når det blir trangt: 150px er polstringen (2 × 20), mellomrommet (12) og knappen (96 på det lengste språket).
@@ -527,10 +509,12 @@ html:has(.kapselvalg) .bunn::after { content: ""; flex: none; height: 70px; }
   .logo { width: min(190px, 100vw - 150px); }
   /* Lenkene i toppen ligger bak knappen «Meny», og åpner seg som et kort under den (menyknapp.tsx). */
   .hode { gap: 12px; }
-  .hode .menyknapp { display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px 9px; border: 1px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 15px; font-weight: 700; cursor: pointer; }
-  .hode .menystrek, .hode .menystrek::before { display: block; width: 14px; height: 1.5px; background: currentColor; }
-  .hode .menystrek { position: relative; margin-top: -4px; }
-  .hode .menystrek::before { content: ""; position: absolute; top: 5px; }
+  /* Bare ikonet og ordet, i kobolt, uten flate og kant (Marte 2026-12-30). Trykkflaten er 44 px høy. */
+  .hode .menyknapp { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 0 0 8px; border: 0; background: none; color: var(--kobolt); font-size: 16px; font-weight: 700; cursor: pointer; }
+  @media (hover: hover) { .hode .menyknapp:hover { color: var(--blekk); } }
+  .hode .menystrek, .hode .menystrek::before { display: block; width: 18px; height: 2px; border-radius: 1px; background: currentColor; }
+  .hode .menystrek { position: relative; margin-top: -6px; }
+  .hode .menystrek::before { content: ""; position: absolute; top: 6px; }
   .js .hode nav { position: absolute; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); top: 66px; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px; border-radius: 24px; background: var(--kort); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--skygge) 80%, transparent); font-size: 18px; }
   .js .hode nav.apen { display: flex; }
   .js .hode nav a { padding: 13px 16px; border-radius: 14px; }
@@ -542,13 +526,6 @@ html:has(.kapselvalg) .bunn::after { content: ""; flex: none; height: 70px; }
 }
 
 @media (max-width: 900px) {
-  .midt { place-items: start center; padding: 44px 20px 0; }
-  .midt > div { width: 100%; max-width: 440px; }
-  .midt h1 { font-size: clamp(36px, 10.5vw, 56px); }
-  .midt p { font-size: 18px; }
-  .toppen .topp { display: none; }
-  .toppen .venstre { height: min(65.4vw, 36%); }
-  .toppen .hoyre { height: min(62.8vw, 36%); }
   .scene { gap: 34px; padding: 60px 20px; }
   /* På mobil står pluggene under hverandre, med utsagnet midtstilt under hver plugg. */
   .pluggrad { grid-template-columns: 1fr; gap: 48px; max-width: 420px; }
@@ -567,8 +544,8 @@ html:has(.kapselvalg) .bunn::after { content: ""; flex: none; height: 70px; }
   .bunn { padding: 56px max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); }
   .bunn a, .bunn .kapsellenke { padding: 8px 0; } /* lenkene er lave, og trenger luft for å treffes med tommelen */
   /* Droppsiden: én spalte. Brettet er lukket, og en linje nederst på skjermen viser antall og sum og åpner det. */
-  /* Toppen er kort: tilbake, navnet, bonden, ingressen på to linjer og bildemerket. Taggene står i «Om droppet». */
-  .dropptopp { --hode: 43px; padding: calc(var(--hode) + 20px) 0 34px; }
+  /* Toppen er kort: tilbake, navnet, bonden, kjennetegnene, ingressen på to linjer og bildemerket. */
+  .dropptopp { --hode: 62px; padding: calc(var(--hode) + 20px) 0 34px; }
   .tilbake { margin-bottom: 26px; }
   .dropptopp .topptekst { display: flex; flex-direction: column; align-items: flex-start; }
   .dropptopp .tilbake { order: -2; min-height: 44px; margin-bottom: 4px; }
@@ -580,21 +557,25 @@ html:has(.kapselvalg) .bunn::after { content: ""; flex: none; height: 70px; }
   .dropptopp .ingress { margin-top: 10px; font-size: 17px; line-height: 1.45; }
   .dropptopp .ingress:not([data-hel]) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   .heleingress { display: block; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; color: var(--blekk); cursor: pointer; }
-  .dropptopp .tagger { display: none; }
-  /* Fakta: tre verdier på én rad. Forklaringene står i «Om droppet» nederst, hentestedene under raden. */
-  .nokkel { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 14px 0 12px; border-bottom: 0; }
+  .droppmerker { margin-top: 12px; }
+  /* Fakta: verdiene to i bredden. Forklaringene står i «Om droppet» nederst. */
+  .nokkel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; padding: 16px 0 14px; border-bottom: 0; }
   .nokkel div { padding: 0; }
   .nokkel dt { font-size: 13px; line-height: 1.3; }
   .nokkel dd { font-size: 17px; line-height: 1.3; overflow-wrap: break-word; }
   .nokkel dd.mer { display: none; }
   .faktaunder { display: grid; gap: 4px; padding-bottom: 14px; border-bottom: 1px solid var(--linje); font-size: 14px; line-height: 1.4; color: var(--dus); }
   .faktaunder:empty { padding-bottom: 0; }
+  .droppslutt { padding: 20px 20px 22px; }
+  .droppslutt b { font-size: 24px; }
+  .droppvalg > * { flex: 1 1 auto; }
   .droppside .omdroppet { display: block; margin-top: 70px; }
   .omdroppet h2 { font-size: 32px; }
-  .omdroppet .tagger { margin-top: 14px; }
-  .omdroppet dl { display: grid; gap: 14px; margin-top: 18px; font-size: 15.5px; }
-  .omdroppet dt { font-weight: 700; }
+  .omdroppet dl { display: grid; gap: 0; margin-top: 18px; border-top: 1px solid var(--linje); font-size: 15.5px; }
+  .omdroppet dl div { padding: 12px 0 14px; border-bottom: 1px solid var(--linje); }
+  .omdroppet dt { font-size: 13px; color: var(--dus); }
   .omdroppet dd { color: var(--dus); }
+  .omdroppet dd.verdi { font-weight: 700; color: var(--blekk); }
   .butikk { margin-top: 26px; }
   .hyller section + section { margin-top: 44px; }
   .hyller h2 { font-size: 30px; }
@@ -633,7 +614,7 @@ html:has(.kapselvalg) .bunn::after { content: ""; flex: none; height: 70px; }
   .brettflik, .brettslor, #brettplass { display: none; }
   html[data-brett="full"] .rute { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; padding: 14px; }
   html:not([data-brett="lukket"]) :is(.bunnlinje, #lek) { display: none; }
-  .praktisk { grid-template-columns: 1fr; gap: 26px; margin-top: 70px; }
+  .praktisk { grid-template-columns: 1fr; gap: 26px; margin-top: 70px; padding-top: 26px; }
   .ombonden { flex-direction: column; align-items: flex-start; gap: 20px; margin-top: 70px; }
   .droppside .bunn { padding-bottom: 100px; }
   .bunnlinje:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 14px max(20px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); border: 0; background: var(--kort); box-shadow: 0 -10px 30px -14px color-mix(in srgb, var(--skygge) 50%, transparent); color: var(--blekk); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
@@ -644,8 +625,6 @@ html:has(.kapselvalg) .bunn::after { content: ""; flex: none; height: 70px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .toppen .blomst { animation: none; transform: rotate(var(--snu, 0deg)); opacity: 1; }
-  .toppen .midt > div { opacity: 1; transform: none; filter: none; }
   .js [data-overgang] { opacity: 1; transform: none; }
   .js [data-vis], .js .slutt .blomst { opacity: 1; transform: none; scale: 1; translate: 0 0; transition: none; }
   .hull img, .hull b, .brettflik.dult { animation: none; }

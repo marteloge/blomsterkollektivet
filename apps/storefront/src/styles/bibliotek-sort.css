@@ -1,4 +1,5 @@
-/* SORTSSIDEN i plantebiblioteket (/blomst/<slekt>/<sort>), fra design/runde18/bibliotek-ny-sort.html og bibliotek.css.
+/* SORTSSIDEN i plantebiblioteket (/blomst/<slekt>/<sort>), i Svev (designmalen #sort): blomsten, faktaene som par i en
+   <dl> med tynne linjer, og hvem som dyrker den. Salgsstatus styrer knappen. Skygge bare på det som ligger over bildet.
    Alt står under .bibsort, for stilarket blir liggende lastet når kunden går videre til andre sider.
    Bevegelse er bare opasitet og transform. prefers-reduced-motion skrur den ned til toning. */
 .bibsort {
@@ -23,17 +24,32 @@
 /* TOPPEN: galleriet til venstre, teksten til høyre. */
 /* Sortens farge (--t og --t2 i style) på flaten bak frilagte bilder, som på flisen i oversikten. Flaten må stå på samme
    element som fargene, for en egenskap som bruker var() regnes ut der den står. */
-.bibsort .s1 { --gflate: linear-gradient(160deg, color-mix(in srgb, var(--t, #FFFFFF) 26%, var(--kort)) 30%, color-mix(in srgb, var(--t2, var(--t, #FFFFFF)) 26%, var(--kort))); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: center; margin-top: 14px; }
-.bibsort .s1tekst .sortserie { font-size: 14px; font-weight: 700; color: var(--dus); }
-.bibsort .s1tekst h1 { margin: 4px 0 16px; font-size: 48px; text-wrap: balance; overflow-wrap: break-word; }
-.bibsort .s1tekst h1 + .sortserie { margin: -10px 0 16px; }
-.bibsort .omtale { max-width: 560px; margin-bottom: 16px; font-size: 16px; }
+.bibsort .s1 { --gflate: linear-gradient(160deg, color-mix(in srgb, var(--t, #FFFFFF) 26%, var(--kort)) 30%, color-mix(in srgb, var(--t2, var(--t, #FFFFFF)) 26%, var(--kort))); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; margin-top: 24px; }
+.bibsort .s1tekst { padding-top: 8px; }
+.bibsort .s1tekst h1 { margin: 8px 0 16px; font-size: clamp(38px, 4.4vw, 60px); text-wrap: balance; overflow-wrap: break-word; }
+.bibsort .omtale { max-width: 560px; margin-bottom: 16px; font-size: 18px; }
+
+/* FAKTA som par i en <dl> med tynne linjer (Svev): navnet til venstre, verdien til høyre. Pilleformen er for det som
+   kan trykkes. */
+.bibsort .data { display: flex; flex-direction: column; margin-top: 8px; }
+.bibsort .data > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--linje); font-size: 15px; line-height: 1.4; }
+.bibsort .data dt { color: var(--dus); }
+.bibsort .data dd { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+
+/* SALGET: én setning for statusen, bøndene som selger, så knappene. Ved åpent salg er «Se i droppet» fylt og «Følg»
+   kontur. Ellers er «Følg» den fylte. */
+.bibsort .salg { margin-top: 32px; }
+.bibsort .salgslinje { font-size: 16px; line-height: 1.5; color: var(--blekk); text-wrap: pretty; }
+.bibsort .salgslinje b { font-weight: 700; }
+.bibsort .salgslinje .kanikon { margin-right: 8px; background: var(--kobolt); }
+.bibsort .salg .smalltittel { margin-top: 24px; }
+.bibsort .salg .handling { margin-top: 24px; gap: 12px; }
 
 /* GALLERIET: én fast ramme for alle bildene, så ingenting hopper når bildet byttes. Bildene ligger oppå hverandre. Det
    nye toner inn over det gamle, som står helt dekket under til toningen er ferdig og først da forsvinner. Hvert bilde har
    sin egen flate, så det nye dekker det gamle også der det er gjennomsiktig. */
-.bibsort .gramme { position: relative; height: clamp(380px, calc(100vh - 250px), 600px); overflow: hidden; border-radius: 30px; background: var(--gflate); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.bibsort .gramme:focus-visible { outline: 2.5px solid var(--blekk); outline-offset: 4px; }
+.bibsort .gramme { position: relative; height: clamp(380px, calc(100vh - 250px), 600px); overflow: hidden; border-radius: 16px; background: var(--gflate); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.bibsort .gramme:focus-visible { outline: 3px solid var(--kobolt); outline-offset: 4px; }
 .bibsort .gbilde { position: absolute; inset: 0; margin: 0; background: var(--gflate); opacity: 0; transition: opacity 0s linear .35s; }
 .bibsort .gbilde.na { z-index: 1; opacity: 1; transition: opacity .35s ease; }
 .bibsort .gbilde img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); -webkit-user-drag: none; }
@@ -47,7 +63,7 @@
 .bibsort .utenbilde small { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 3; -webkit-box-orient: vertical; font-size: clamp(10px, 12cqi, 16px); font-weight: 700; line-height: 1.15; color: var(--trykk); overflow-wrap: anywhere; hyphens: auto; }
 .bibsort .gramme .utenbilde { width: min(70%, 380px); }
 
-.bibsort .gpil { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--linje); border-radius: 50%; background: var(--kort); color: var(--blekk); box-shadow: var(--skygge-kort); translate: 0 -50%; cursor: pointer; }
+.bibsort .gpil { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--linje); border-radius: 50%; background: var(--kort); color: var(--blekk); box-shadow: var(--skygge-kort); translate: 0 -50%; cursor: pointer; }
 .bibsort .gpil:hover { border-color: var(--blekk); }
 .bibsort .gpil::before { content: ""; width: 18px; height: 9px; background: currentColor; -webkit-mask: var(--pilmaske) no-repeat center / contain; mask: var(--pilmaske) no-repeat center / contain; }
 .bibsort .gpil.forrige { left: 14px; }
@@ -59,25 +75,25 @@
 .bibsort .gkreditt .bib-kreditt { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13px; line-height: 20px; color: var(--dus); }
 .bibsort .gkreditt .bib-ki { display: inline-block; padding: 0 8px; border-radius: 999px; background: var(--flate); color: var(--blekk); font-weight: 600; white-space: nowrap; }
 .bibsort .gsma { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-.bibsort .gsmabilde { display: block; width: 72px; height: 72px; overflow: hidden; border: 2px solid transparent; border-radius: 16px; background: var(--gflate); }
+.bibsort .gsmabilde { display: block; width: 72px; height: 72px; overflow: hidden; border: 2px solid transparent; border-radius: 12px; background: var(--gflate); }
 .bibsort .gsmabilde img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); }
 .bibsort .gsmabilde.gfri img { object-fit: contain; padding: 6px; }
-.bibsort .gsmabilde[aria-current="true"] { border-color: var(--blekk); }
+.bibsort .gsmabilde[aria-current="true"] { border-color: var(--kobolt); }
 .bibsort .gsmabilde:not([aria-current="true"]):hover { border-color: var(--linje); }
 /* Uten skript blar ingenting: pilene og telleren er borte, og småbildene er lenker til bildene. */
 html:not(.js) .bibsort :is(.gpil, .gteller) { display: none; }
 
-/* MERKENE: fakta om sorten som piller. */
-.bibsort .merker { display: flex; flex-wrap: wrap; gap: 6px; }
-.bibsort .merker li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; background: var(--kort); font-size: 13.5px; font-weight: 600; line-height: 1.35; }
 .bibsort .prikk { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, var(--t, #FFFFFF) 50%, var(--t2, var(--t, #FFFFFF)) 50%); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .14); }
 
-/* BØNDENE: «Kan bestilles av» med handleposen, «Dyrkes av» uten. Bonde uten bilde: forbokstaven i sirkelen. */
-.bibsort .s1tekst .smalltittel { margin-top: 20px; }
+/* BØNDENE: «Kan bestilles av», «Dyrkes av» og prøvedroppene for seg. Bonde uten bilde: forbokstaven i sirkelen. */
+.bibsort .s1tekst .smalltittel { margin-top: 24px; }
 .bibsort .kanikon { display: inline-block; width: 15px; height: 15px; margin-right: 6px; vertical-align: -.2em; background: var(--tittelfarge); -webkit-mask: var(--posemaske) no-repeat center / contain; mask: var(--posemaske) no-repeat center / contain; }
-.bibsort .dyrkere { display: grid; gap: 2px; margin-top: 6px; }
-.bibsort .dyrker { display: flex; align-items: center; gap: 12px; margin: 0 -10px; padding: 8px 10px; border-radius: 18px; font-size: 14px; line-height: 1.35; color: var(--dus); }
-.bibsort .dyrker:hover { background: var(--kort); }
+/* PRØVE: merket ved prøvedroppene (lib/bk/prove.ts). En etikett, ikke en pille, så det ikke ser ut som et valg. */
+.bibsort .provemerke { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 4px; background: var(--flate); color: var(--blekk); font: 750 11px/1.5 var(--sans); text-transform: uppercase; letter-spacing: .1em; vertical-align: .1em; }
+.bibsort .dyrkere { display: grid; margin-top: 8px; border-top: 1px solid var(--linje); }
+.bibsort .dyrkere > li { border-bottom: 1px solid var(--linje); }
+.bibsort .dyrker { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 0; font-size: 14px; line-height: 1.4; color: var(--dus); }
+.bibsort .dyrker:hover b { color: var(--kobolt); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .bibsort .dyrker b { display: block; font: var(--tittelvekt) 20px/1.1 var(--serif); color: var(--blekk); }
 .bibsort .ansikt { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; background: var(--kort); }
 .bibsort .ansikt img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--fokus, 50% 50%); }
@@ -85,10 +101,10 @@ html:not(.js) .bibsort :is(.gpil, .gteller) { display: none; }
 /* Ingen bonde ennå: samme stiplede blå strek og blå, fete første linje som «Bilde kommer». Ingen tegning. */
 .bibsort .ingenbonde { margin-top: 20px; padding: 14px 18px 15px; border: 1.5px dashed color-mix(in srgb, var(--trykk) 45%, transparent); border-radius: 18px; font-size: 14.5px; line-height: 1.45; text-wrap: pretty; }
 .bibsort .ingenbonde b { display: block; margin-bottom: 2px; color: var(--trykk); }
-.bibsort .handling { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+.bibsort .handling { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
 
 /* FLERE SORTER: blomsterhodene i en klynge, som på forsiden. Navnet kommer fram ved peker og fokus. */
-.bibsort .naboer { margin-top: 50px; }
+.bibsort .naboer { margin-top: clamp(48px, 7vw, 96px); }
 .bibsort .sortklynge { --per: 9; display: flex; flex-wrap: wrap; justify-content: center; max-width: 1000px; margin: 0 auto; padding: 1.5% 2% 5%; }
 .bibsort .sortklynge > li { position: relative; width: calc(100% / var(--per) + 3%); margin: -1.4% -1.6%; transform: translateY(var(--y, 0%)); }
 .bibsort .sortklynge > li:nth-child(3n+1) { --r: -9deg; }
@@ -107,11 +123,12 @@ html:not(.js) .bibsort :is(.gpil, .gteller) { display: none; }
 .bibsort .treff:is(:hover, :focus-visible) img { transform: rotate(0deg) scale(calc(var(--s, 1) * 1.14)); }
 .bibsort .treff b:not(.bib-skjult) { position: absolute; left: 50%; top: calc(100% - 14px); z-index: 2; padding: 5px 11px 6px; border-radius: 10px; background: var(--kort); box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--skygge) 80%, transparent); font-size: 13px; line-height: 1.2; white-space: nowrap; opacity: 0; transform: translate(-50%, -6px); pointer-events: none; transition: opacity .15s, transform .2s; }
 .bibsort .treff:is(:hover, :focus-visible) b { opacity: 1; transform: translate(-50%, 0); }
-.bibsort .allesorter { margin-top: 10px; font-size: 16px; text-align: center; }
+.bibsort .allesorter { margin-top: 16px; font-size: 16px; text-align: center; }
+.bibsort .allesorter .lenke { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* OM ARTEN: teksten søkemotorene og skjermleserne trenger, med alle faktaene. */
-.bibsort .omarten { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; margin-top: 90px; padding-top: 36px; border-top: 1px solid var(--linje); }
-.bibsort .omarten h2 { font-size: 30px; }
+.bibsort .omarten { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; margin-top: clamp(48px, 7vw, 96px); padding-top: 36px; border-top: 1px solid var(--linje); }
+.bibsort .omarten h2 { font-size: clamp(32px, 3.4vw, 48px); }
 .bibsort .omarten h3 { margin-top: 24px; font-size: 22px; color: var(--blekk); }
 .bibsort .omarten p { max-width: 560px; margin-top: 12px; font-size: 16px; }
 .bibsort .omarten .dyrkerad { margin-top: 6px; white-space: pre-line; }
@@ -123,13 +140,13 @@ html:not(.js) .bibsort :is(.gpil, .gteller) { display: none; }
 @media (max-width: 900px) {
   .bibsort { padding-bottom: 80px; font-size: 16px; }
   .bibsort .s1 { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 6px; }
-  .bibsort .gramme { height: 360px; border-radius: 24px; }
+  .bibsort .gramme { height: 360px; }
   .bibsort .gsmabilde { width: 56px; height: 56px; border-radius: 12px; }
-  .bibsort .gpil { width: 36px; height: 36px; }
-  .bibsort .s1tekst h1 { margin-bottom: 12px; font-size: 32px; }
+  .bibsort .s1tekst { padding-top: 0; }
+  .bibsort .s1tekst h1 { margin-bottom: 12px; }
+  .bibsort .omtale { font-size: 16px; }
   .bibsort .sortklynge { --per: 4; }
-  .bibsort .omarten { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 60px; }
-  .bibsort .omarten h2 { font-size: 26px; }
+  .bibsort .omarten { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 
 /* Lave skjermer (320×568, iPhone 14 med verktøylinjene, 390×664): rammen blir lavere, så navnet på sorten synes
@@ -145,11 +162,6 @@ html:not(.js) .bibsort :is(.gpil, .gteller) { display: none; }
   .bibsort .sortklynge > li { width: calc(100% / var(--per)); margin: 0 0 10px; transform: none; }
   .bibsort .treff b:not(.bib-skjult) { position: static; display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; margin-top: -4px; padding: 0 3px; background: none; box-shadow: none; font-size: clamp(10.5px, 3vw, 11.5px); font-weight: 600; line-height: 1.25; text-align: center; white-space: normal; overflow-wrap: break-word; hyphens: auto; opacity: 1; transform: none; }
   .bibsort .treff:is(:hover, :focus-visible) b { transform: none; }
-}
-@media (pointer: coarse) {
-  .bibsort .gpil::after { content: ""; position: absolute; inset: -6px; }
-  .bibsort :is(.bib-smuler a, .allesorter .lenke) { position: relative; }
-  .bibsort :is(.bib-smuler a, .allesorter .lenke)::after { content: ""; position: absolute; inset: -12px -4px; }
 }
 
 /* Mindre bevegelse: bildene toner fortsatt (det er ikke bevegelse), men hodene i klyngen vrir og vokser ikke. */

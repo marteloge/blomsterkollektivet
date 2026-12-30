@@ -62,8 +62,8 @@
         "tekst": "Drops, kurser, självplock och bröllop, inte bara en kundvagn."
       }
     },
-    "virker": "Din egen sida, följare, kurser med anmälan, förfrågningar och omdömen. Drops kan läggas upp.",
-    "kommer": "Betalning i kassan och för kurser, assistenten och försäljning till butiker."
+    "virker": "Din egen sida, drops, följare, kurser med anmälan, förfrågningar och omdömen. Assistenten med Premium.",
+    "kommer": "Riktig betalning i kassan, betalning för kurser och försäljning till butiker."
   },
   "synlighet": {
     "idag": "Du når dem som redan följer dig på Instagram.",
@@ -107,8 +107,8 @@
         "tekst": "Kunderna beställer och du ser siffrorna."
       }
     },
-    "status": "Drops fungerar, betalning kommer",
-    "betaling": "Betalningen i kassan är inte inkopplad än, så ingen kan betala för en drop i dag. Planen är att kunden betalar direkt till dig.",
+    "status": "Drops fungerar, riktig betalning kommer",
+    "betaling": "Kunden betalar med kort, Apple Pay eller Google Pay, och pengarna går direkt till ditt eget konto hos Stripe. Betalningen är byggd och provad i testläge, men riktig betalning är inte påslagen än.",
     "eksempel": {
       "dropp": "Vårdropen",
       "tall": "214 plugg från 38 kunder",
@@ -193,13 +193,13 @@
   "assistent": {
     "idag": "Du måste sätta dig vid en dator för att se vad som är beställt.",
     "tittel": "Fråga från odlingen",
-    "tekst": "Systemet är gjort för odlaren, inte för skärmen. Planen är att du kopplar din egen AI, som Claude eller ChatGPT, till butiken och skriver eller pratar med den från mobilen. Det är byggt, men inte öppnat ännu, och kommer för Premium. Det som går ut till kunderna väntar på att du godkänner det.",
+    "tekst": "Systemet är gjort för odlaren, inte för skärmen. Med Premium kopplar du din egen AI, som Claude eller ChatGPT, till butiken och skriver eller pratar med den från mobilen. Mejl till följarna går inte ut förrän du har sagt ja, och en drop är fortfarande en ansökan till oss.",
     "punkter": {
       "1": "Fråga vad som är beställt och vad som ska packas.",
       "2": "Lägg in en kurs eller ansök om en drop med vanliga ord.",
       "3": "Se förfrågningarna och svara på omdömena."
     },
-    "status": "Byggt, inte öppnat ännu",
+    "status": "Fungerar nu, med Premium",
     "premium": "Se vad Premium kostar",
     "topp": "Din assistent",
     "etikett": "Exempel på ett samtal med assistenten",
@@ -209,7 +209,7 @@
       "1": "Hur mycket är beställt i vårdropen?",
       "2": "214 plugg från 38 kunder. Candy och Lavender går bäst. Sista dag att beställa är om 12 dagar.",
       "3": "Lägg in en såkurs lördag 13 mars, åtta platser.",
-      "4": "Kursen är inlagd och väntar på dig i admin.",
+      "4": "Kursen ligger på din sida. Följarna får mejl när du säger ja.",
       "5": "Vad ska packas den här veckan?",
       "6": "Ingenting före april. Packlistan är klar när sista dagen har passerat."
     },

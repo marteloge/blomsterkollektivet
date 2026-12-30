@@ -4,7 +4,7 @@ import { lagreUtkast, sendTilGodkjenning } from "@lib/bk/bonde"
 import { Bondetoppbilde, Sortforslag, Utkast, Valgbarart } from "@lib/bk/typer"
 import { useTranslations } from "next-intl"
 import { ChangeEvent, CSSProperties, FormEvent, PointerEvent, useState, useTransition } from "react"
-import { Kryss, Linje, Portrett, Sortnavn, Tall } from "./felter"
+import { Kryss, Linje, Merkelappforslag, Portrett, Sortnavn, Tall } from "./felter"
 import { BILDETYPER, lastOppBilde, useBildefeil } from "./last-opp-bilde"
 import Sortvelger, { Sortvalg } from "./sortvelger"
 
@@ -182,6 +182,7 @@ export default function Oppsett({ id, nokkel, start, sorter: startsorter, forsla
           <Linje tittel={t("oppsett.merkelapper")} hjelp={t("oppsett.merkelapperHjelp")}>
             <input value={tagger} onChange={(e) => settTagger(e.target.value)} />
           </Linje>
+          <Merkelappforslag sorter={utkast.varer} arter={arter} tagger={tagger} endre={settTagger} />
           <Linje tittel={t("oppsett.levering")} hjelp={t("oppsett.leveringHjelp")}>
             <input value={levering} onChange={(e) => settLevering(e.target.value)} />
           </Linje>
