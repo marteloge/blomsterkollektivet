@@ -1906,3 +1906,11 @@ Marte: «En endring - "537 sorter" -> vil heller ha søket der sånn at en kan h
 - **Ikke sett ute:** Medusa admin med nyansevelgeren og bondens skjema (trenger innlogging), et forslag sendt hele veien, Safari, Firefox og en ekte telefon.
 - **Husk:** last admin-fanen på nytt før en sort rettes. En fane fra før utlegget sender bare fargegrupper, og da settes nyansene på den sorten tilbake til gruppenes egne.
 - **Lokalt** ligger `/tmp/bk-utlegg-nyanser`, `/tmp/bk-utlegg-nyanser.log` og de to SQL-filene `/tmp/bk-forsjekk.sql` og `/tmp/bk-ettersjekk.sql` igjen.
+
+### 2026-12-30, etter utlegget: luft rundt skuffen
+
+Marte, med skjermbilde fra domenet: «jeg lurer på om vi må ha litt mer space etter logoen her. Kanskje også ha litt space mellom kanten og filter også, men ikke for mye.»
+
+- **Skuffen står 24 piksler under toppen med logoen** (den begynte rett under) **og 12 piksler inn fra venstrekanten**, med runde hjørner og tynn kant rundt hele. Når siden rulles, står den 12 piksler fra toppen og bunnen av vinduet. Innholdet i skuffen står fortsatt på linje med logoen (40 piksler). Fliken står i kanten som før. Bare CSS (`--luft` i `styles/bibliotek-oversikt.css`).
+- **Sett lokalt** (Chromium, 1440 og 1000): logoen slutter på 70 og skuffen begynner på 94, fra 12 til 368 piksler. Rullet: fra 12 til 888 i et vindu på 900. Lukket glir den helt ut (høyrekanten på 0), og fliken åpner den igjen. Søket og blomstene står som før. Ingen vannrett rulling.
+- **Ikke lagt ut.**

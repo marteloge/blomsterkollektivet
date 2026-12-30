@@ -189,10 +189,13 @@ html:has(.utforsker) { scrollbar-gutter: stable; }
 .bibside .filtermeny, .bibside .filterflik { display: none; }
 .bibside .valgtrad:empty { display: none; }
 @media (min-width: 901px) {
-  .bibside .utforsker { --menybredde: 328px; --kant: max(40px, env(safe-area-inset-left)); }
+  /* --luft er avstanden fra kanten av vinduet til skuffen, og fra toppen når siden er rullet. Litt, ikke mye (Marte
+     2026-12-30: «litt space mellom kanten og filter også, men ikke for mye», og mer luft under logoen). Innholdet i
+     skuffen står fortsatt på linje med logoen. */
+  .bibside .utforsker { --menybredde: 328px; --kant: max(40px, env(safe-area-inset-left)); --luft: 12px; }
   .bibside .arbeid { display: grid; grid-template-columns: 0 minmax(0, 1fr); }
   .bibside .arbeidinn { grid-column: 2; grid-row: 1; min-width: 0; }
-  .bibside .filtermeny { grid-column: 1; grid-row: 1; position: sticky; top: 0; z-index: 30; align-self: start; display: flex; flex-direction: column; box-sizing: border-box; width: calc(var(--menybredde) + var(--kant)); max-height: 100vh; max-height: 100dvh; margin-left: calc(-1 * var(--kant)); padding-left: var(--kant); border: 1px solid var(--linje); border-left: 0; border-radius: 0 24px 24px 0; background: var(--kort); visibility: hidden; transform: translateX(-100%); transition: transform .62s var(--flyt), visibility 0s .62s; }
+  .bibside .filtermeny { grid-column: 1; grid-row: 1; position: sticky; top: var(--luft); z-index: 30; align-self: start; display: flex; flex-direction: column; box-sizing: border-box; width: calc(var(--menybredde) + var(--kant) - var(--luft)); max-height: calc(100vh - 2 * var(--luft)); max-height: calc(100dvh - 2 * var(--luft)); margin: 24px 0 0 calc(var(--luft) - var(--kant)); padding-left: calc(var(--kant) - var(--luft)); border: 1px solid var(--linje); border-radius: 24px; background: var(--kort); visibility: hidden; transform: translateX(calc(-100% - var(--luft))); transition: transform .62s var(--flyt), visibility 0s .62s; }
   .bibside .utforsker[data-meny="apen"] .arbeid { grid-template-columns: var(--menybredde) minmax(0, 1fr); column-gap: 32px; }
   .bibside .utforsker[data-meny="apen"] .filtermeny { visibility: visible; transform: none; transition: transform .62s var(--flyt), visibility 0s; }
   .bibside .menytopp { display: flex; align-items: center; gap: 10px; padding: 14px 12px 6px 0; }
