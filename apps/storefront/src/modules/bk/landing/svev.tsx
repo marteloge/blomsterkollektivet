@@ -71,7 +71,7 @@ const stykke = (tegninger: Tegning[], side: -1 | 1) =>
     } as CSSProperties
     // Det som står utenfor sitt eget stykke, står inn mot midten, under teksten (skjules i lave vinduer, svev.css).
     const midt = tegning.x > 100 || tegning.x + tegning.b < 10
-    const klasse = `blomst tegning${tegning.mobil ? " pa-mobil" : ""}${midt ? " mot-midten" : ""}`
+    const klasse = `blomst tegning${tegning.liten ? " pa-liten" : ""}${tegning.mobil ? " pa-mobil" : ""}${midt ? " mot-midten" : ""}`
     return <i className={klasse} style={stil} key={tegning.motiv}></i>
   })
 

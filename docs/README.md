@@ -2090,3 +2090,14 @@ Marte om oppsettet sitt: «Liker det! men skulle gjerne hatt bildene noe større
 - **Sett lokalt** (Chromium): «For bønder» på 25 vindusstørrelser fra 901×700 til 2560×1300, på norsk, engelsk, svensk og dansk (100 kombinasjoner). Blekket i hver tegning er målt mot hver tekstlinje, bryteren, knappen, logoen og menyen: ingen tegning ligger nærmere tekst enn 11 piksler (engelsk, 1125×700), merkelappen aldri nærmere logoen, menyen eller bryteren enn 24. Ingen tegning kuttes under menyen. På fem telefonstørrelser står buketten og trillebåra med 20 til 99 piksler luft under knappen, og merkelappen er borte. Fallet ved rulling virker for alle tretten. Forsiden har kvisten og de ni blomstene sine som før. Ingen vannrett rulling og ingen feil i konsollen. `tsc` og eslint er grønne.
 - **Svakhet som står:** i lave vinduer (for eksempel 1366×650) er toppen høyere enn vinduet, så det nederste ligger under kanten til man ruller.
 - **Ikke sett:** Safari og Firefox, en ekte telefon, skjermleser. **Ikke lagt ut.**
+
+### 2026-12-30, sent: redusert utgave på mindre skjermer
+
+Marte sendte to skjermbilder av «For bønder» i smale, høye vinduer (omtrent 690×1045 og 1042×1045), der de tretten tegningene sto små nederst: «bør kanskje ha en redusert versjon på disse mindre skjermene?» Og like etter: «Altså færre, men større».
+
+- **Under 1120 piksler bredde står fem tegninger igjen**, de som står ytterst i hvert stykke: buketten og drivhuset til venstre, papirbuketten, hyssingen og trillebåra til høyre (`liten` i `jordet.ts`). Hatten, vannkanna, såbrettet, støvlene, høstekurven og de to saksene er borte der. Merkelappen henger fortsatt i menyen.
+- **Større:** stykkene er 40 og 47 prosent av bredden der, mot 29 og 36 (og 26 og 32 i forrige utgave). På 1042 piksler er buketten 258 piksler bred, omtrent som på stor skjerm. På 690 er den 171 mot 113.
+- **Erstatter** regelen fra tidligere i kveld om at stykkene var en tidel mindre under 1120 piksler. Den trengs ikke når støvlene og saksen ikke er med.
+- **Grensen er 1120 piksler**, den samme som ingressen allerede bytter bredde ved. Fra 1121 og opp vises alle tretten. Under 620 er det mobilutgaven med buketten og trillebåra.
+- **Sett lokalt** (Chromium): 21 vindusstørrelser fra 640×900 til 1728×1000 på fire språk (84 kombinasjoner), blekket målt mot teksten som før. Under 1120 står fem tegninger, og ingen av dem er blant de fire nærmeste målingene (på 690×1045 på norsk er det 109 piksler til teksten). Over 1120 står tolv i toppen og merkelappen i menyen, og ingen er nærmere tekst enn 18 piksler (engelsk, 1440×900). Merkelappen er aldri nærmere logoen, menyen eller bryteren enn 25. Mobil på fem størrelser som før. Ingen vannrett rulling og ingen feil i konsollen. `tsc` og eslint er grønne.
+- **Ikke sett:** Safari og Firefox, en ekte telefon eller et ekte nettbrett. **Ikke lagt ut.**

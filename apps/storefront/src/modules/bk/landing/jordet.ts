@@ -10,12 +10,14 @@
 // Det venstre stykket er smalt og høyt (535 × 852), det høyre litt bredere (633 × 844), og de ytterste 13 prosentene
 // av det høyre ligger utenfor vinduet. y kan gå ned til −16: så mye plass holder svev.css av over stykket i lave
 // vinduer. x kan gå over 100 og under 0: tegningen står da inn mot midten, under teksten. vai er hvor mye tegningen
-// vaier i grader: buketter rører seg, redskap nesten ikke. mobil: den ene tegningen i hvert stykke som står igjen på
-// mobil.
+// vaier i grader: buketter rører seg, redskap nesten ikke. liten: tegningene som står igjen under 1120 piksler bredde,
+// der det ikke er plass til alle (Marte 2026-12-30: «en redusert versjon på disse mindre skjermene»). Det er de som
+// står ytterst i hvert stykke, så de kan være større uten å nå teksten. mobil: den ene i hvert stykke som står igjen
+// på mobil.
 //
 // Flyttes en tegning, må den prøves mot teksten på flere bredder: såbrettet, saksene og støvlene står tett på
 // ingressen og knappen.
-export type Tegning = { motiv: Motiv; x: number; y: number; b: number; vai: number; mobil?: boolean }
+export type Tegning = { motiv: Motiv; x: number; y: number; b: number; vai: number; liten?: boolean; mobil?: boolean }
 export type Tegnesett = { venstre: Tegning[]; hoyre: Tegning[] }
 
 // Målene på hver tegning (viewBox i filen), så plassen er satt av før filen er lastet.
@@ -38,18 +40,18 @@ export type Motiv = keyof typeof MAL
 export const JORDET: Tegnesett = {
   venstre: [
     { motiv: "solhatt", x: -2.1, y: -15.8, b: 62.6, vai: 0.4 },
-    { motiv: "bukett", x: -4.7, y: 16.2, b: 61.8, vai: 0.8, mobil: true },
+    { motiv: "bukett", x: -4.7, y: 16.2, b: 61.8, vai: 0.8, liten: true, mobil: true },
     { motiv: "vannkanne", x: 46.5, y: 45, b: 54.3, vai: 0.3 },
-    { motiv: "drivhus", x: -4.7, y: 61.6, b: 67.5, vai: 0.15 },
+    { motiv: "drivhus", x: -4.7, y: 61.6, b: 67.5, vai: 0.15, liten: true },
     { motiv: "saa-brett", x: 68.3, y: 74.7, b: 56.2, vai: 0.2 },
     { motiv: "blomstersaks", x: 111.4, y: 70.6, b: 33.4, vai: 0 },
   ],
   hoyre: [
     { motiv: "hostekurv", x: 8.7, y: -14.9, b: 44.8, vai: 0.3 },
-    { motiv: "papirbukett", x: 37.1, y: 8.5, b: 51.8, vai: 0.8 },
-    { motiv: "hyssing", x: 42.1, y: 43.8, b: 32.3, vai: 0.2 },
+    { motiv: "papirbukett", x: 37.1, y: 8.5, b: 51.8, vai: 0.8, liten: true },
+    { motiv: "hyssing", x: 42.1, y: 43.8, b: 32.3, vai: 0.2, liten: true },
     { motiv: "stovler", x: -2.4, y: 61.5, b: 36.5, vai: 0.2 },
-    { motiv: "trillebar", x: 34.5, y: 68.5, b: 61.7, vai: 0.3, mobil: true },
+    { motiv: "trillebar", x: 34.5, y: 68.5, b: 61.7, vai: 0.3, liten: true, mobil: true },
     { motiv: "beskjaeringssaks", x: -25.6, y: 81.4, b: 28, vai: 0 },
   ],
 }
