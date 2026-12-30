@@ -1869,3 +1869,19 @@ Marte: «Jeg lurer på om jeg vil ha filteret helt inntil venstresiden som noe s
 - **Ikke sett:** Safari, Firefox, en ekte telefon, og skuffen med «redusert bevegelse» slått på. **Ikke lagt ut.**
 - **Livssyklus står over Plante i filteret** (Marte: «Livssyklus bør komme over plante i filter.»). Rekkefølgen er Farge, Vis bare, Livssyklus, Plante, Tåler kulde, Blomsten, Vaseliv, Dyrkes av, sett i skuffen på 1440 og i arket på 390. «Flerårig» og «Akeleie» sammen gir 7 sorter. `tsc` og eslint er grønne.
 - **Søket helt til høyre er ikke laget.** Marte spurte: «Bør søket stå heeel til høyre?» Svaret mitt: nei, la det stå til venstre over blomstene, ved siden av filtrene. Begrunnelsen står i svaret til henne og i [design.md](design.md) hvis hun velger det.
+
+### 2026-12-31, sent: søket på raden under, gjennomgang før utlegg
+
+Marte: «En endring - "537 sorter" -> vil heller ha søket der sånn at en kan ha litt space til logo. trenger kanskje ikke alle sorter der?» og «kan gå live med alt her».
+
+- **Én rad over blomstene:** søket står 28 piksler lenger ned (114 fra toppen, 86 før), så logoen har luft under seg. «Skjul navn» står til høyre på samme rad. «537 sorter» er borte fra raden: antallet vises bare når noe er valgt eller søkt («264 av 537 sorter»), og skjermleseren får det uansett. Blomstene begynner 28 piksler høyere enn før (251 mot 279). På slektssiden er antallet over blomstene borte på samme måte (det står i linjen under navnet). På mobil står søket øverst og antallet og «Skjul navn» på raden under. Sett på 1440 og 390.
+- **Uavhengig gjennomgang av filterendringene** før utlegg: ingen stoppere. Rettet etter den:
+  - Søkeordene lå per sortens adresse, så i de sju parene med lik adresse fikk den ene sorten den andres ord («floks» fant ikke floksen «Blushing Bride»). Nå per nøkkel. Sett: «floks blushing» gir floksen, «erteblomst blushing» erteblomsten.
+  - Teksten i «Finn plante» silte videre når feltet ble borte (listen kortere enn ni). Sett: «ri» og så «Toårig» gir de fem toårige plantene, uten melding.
+  - Under 1200 piksler kunne fliken åpne skuffen mens panelet sto åpent, så blomstene fikk under 200 piksler. Nå lukkes panelet først. Sett på 1000: panelet lukkes, skuffen åpnes, tre spalter.
+  - «Plante» sto som bare en overskrift når ingen plante hadde treff. Nå vises ikke gruppen da.
+  - «Vis nyansene» ble borte når listen åpnet, og fokuset med den. Nå heter den «Nyanser (22)» med en pil som snur, og står.
+  - Escape i «Finn plante» lukket hele skuffen. Nå tømmer den feltet først, og lukker skuffen neste gang. Sett.
+  - Fliken gled også med «redusert bevegelse», nyansene var 36 piksler høye på berøringsskjerm over 900 piksler (nå 44), og død kode i `settMeny` er fjernet.
+  - Ikke gjort: «lovemunn» finner ikke «Løvemunn» i «Finn plante». Det er likt søket over blomstene, som bare gjør å til a.
+- `tsc` og eslint er grønne, nøkkelsettene i `bibliotek.json` er like på fire språk, og konsollen er uten feil og advarsler.

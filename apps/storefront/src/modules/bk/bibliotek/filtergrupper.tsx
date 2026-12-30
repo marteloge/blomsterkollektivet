@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl"
 import { createContext, MouseEvent, ReactNode, useContext, useState, useSyncExternalStore } from "react"
 import { Kanikon, Prikk } from "./fliser"
 import { navnPa, NYANSER, Oversetter } from "./tekster"
-import { adresse, Filtrering, Gruppe, harValg, MENYGRUPPER, medVerdi, nullstilt, Telling, Utvalg } from "./utvalg"
+import { adresse, enkel, Filtrering, Gruppe, harValg, MENYGRUPPER, medVerdi, nullstilt, Telling, Utvalg } from "./utvalg"
 
 // VALGENE i menyen, i arket på mobil, raden med det som er valgt, og det tomme resultatet. Hvert valg er en lenke til
 // den nye adressen, så alt virker uten JavaScript. Med JavaScript byttes utvalget i nettleseren (ga).
@@ -176,12 +176,13 @@ function Slektsvalg({ utvalg, tall, filtrering, pre }: Gruppevalg) {
   const valgte = utvalg.valg.slekt ?? []
   const antall = tall.antall.slekt ?? {}
   const mulige = (tall.finnes.slekt ?? []).filter((verdi) => valgte.includes(verdi) || (antall[verdi] ?? 0) > 0)
-  const sok = finn.trim().toLocaleLowerCase("nb")
+  const medFelt = js && mulige.length > SOK_FRA
+  // Teksten gjelder bare mens feltet står der. Blir listen kort av et annet filter, er feltet borte, og da skal
+  // ikke det som sto i det, fortsette å sile. Gjort enkelt som i søket over blomstene (enkel i utvalg.ts).
+  const sok = medFelt ? enkel(finn.trim()) : ""
   // Begynnelsen på et ord i navnet: «ri» finner Risp, Ridderspore og Ringblomst. De valgte står alltid, øverst.
   const passer = (verdi: string) =>
-    filtrering
-      .navnPaSlekt(verdi)
-      .toLocaleLowerCase("nb")
+    enkel(filtrering.navnPaSlekt(verdi))
       .split(/\s+/)
       .some((ord) => ord.startsWith(sok))
   const vist = [
@@ -191,12 +192,20 @@ function Slektsvalg({ utvalg, tall, filtrering, pre }: Gruppevalg) {
   const ingen = Boolean(sok) && !mulige.some((verdi) => !valgte.includes(verdi) && passer(verdi))
   return (
     <>
-      {js && mulige.length > SOK_FRA && (
+      {medFelt && (
         <input
           className="finnvalg"
           type="search"
           value={finn}
           onChange={(e) => settFinn(e.target.value)}
+          // Escape tømmer feltet først. Uten tekst lukker den skuffen, som ellers. preventDefault sier fra til
+          // tastene i utforsker.tsx at denne er tatt hånd om: de lytter på samme dokument og kan komme etterpå.
+          onKeyDown={(e) => {
+            if (e.key === "Escape" && finn) {
+              e.preventDefault()
+              settFinn("")
+            }
+          }}
           placeholder={t("utvalg.finnSlekt")}
           aria-label={t("utvalg.finnSlekt")}
           autoComplete="off"

@@ -234,7 +234,7 @@ export type Ordbok = {
 }
 
 // Små bokstaver uten aksenter, så «rose» finner «Rosé». Søket og ordene gjøres enkle på samme måte (å blir a).
-const enkel = (tekst: string) =>
+export const enkel = (tekst: string) =>
   tekst
     .toLocaleLowerCase("nb")
     .normalize("NFD")
@@ -270,9 +270,10 @@ const fargenPasser = (sort: Bibliotekssort, valg: Valg) => {
 
 // Filtreringen for sortene på én side. Søkeordene for hver sort lages én gang.
 export const lagFiltrering = (alle: Bibliotekssort[], ord: Ordbok): Filtrering => {
+  // Nøkkelen er slekten og sorten sammen: to sorter med samme adresse i hver sin slekt skal ha hver sine ord.
   const sokeord = new Map(
     alle.map((sort) => [
-      sort.handle,
+      sortnokkel(sort),
       enkel(
         [
           sort.fullt_navn,
@@ -301,7 +302,7 @@ export const lagFiltrering = (alle: Bibliotekssort[], ord: Ordbok): Filtrering =
     if (!q) {
       return true
     }
-    const ordene = sokeord.get(sort.handle) ?? []
+    const ordene = sokeord.get(sortnokkel(sort)) ?? []
     return enkel(q)
       .split(ORDSKILLE)
       .filter(Boolean)
@@ -372,6 +373,10 @@ export const lagFiltrering = (alle: Bibliotekssort[], ord: Ordbok): Filtrering =
       }
       if (utvalg.valg[gruppe]?.length || (gruppe === "farge" && utvalg.valg.nyanse?.length)) {
         return true
+      }
+      // Plantene uten treff vises ikke i listen, så uten en eneste plante med treff ville bare overskriften stått.
+      if (gruppe === "slekt" && !Object.values(tall.antall.slekt ?? {}).some(Boolean)) {
+        return false
       }
       const finnes = tall.finnes[gruppe] ?? []
       if (DEFINISJONER[gruppe].bryter) {

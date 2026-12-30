@@ -129,7 +129,6 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
   const scene = useRef<HTMLDivElement>(null)
   const ark = useRef<HTMLElement>(null)
   const linje = useRef<HTMLButtonElement>(null)
-  const menyOpner = useRef<string | null>(null)
   const fokusForArk = useRef<HTMLElement | null>(null)
   const lukkeTid = useRef<ReturnType<typeof setTimeout>>(undefined)
   // Om panelet står på et punkt i historikken som ble lagt til da det ble åpnet (se ga).
@@ -188,21 +187,14 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
   // Under 1200 piksler er det ikke plass til skuffen, blomstene og panelet ved siden av hverandre.
   const trangt = () => innerWidth < 1200
 
-  const settMeny = (apen: boolean, { fokus = true, lagre = true } = {}) => {
+  // Åpner eller lukker skuffen og husker valget. Fokus går til overskriften i skuffen, eller tilbake til fliken.
+  const settMeny = (apen: boolean) => {
     flyt(() => settMenyvalg(apen ? "apen" : "lukket"))
-    if (lagre) {
-      husk(KAPSEL_MENY, apen ? "apen" : "lukket")
-    }
-    if (!fokus) {
-      return
-    }
+    husk(KAPSEL_MENY, apen ? "apen" : "lukket")
     if (apen) {
       document.getElementById("bib-menytittel")?.focus({ preventScroll: true })
     } else {
-      const knapp =
-        (menyOpner.current && rot.current?.querySelector<HTMLElement>(`[data-nokkel="${menyOpner.current}"]`)) ||
-        rot.current?.querySelector<HTMLElement>("[data-menyknapp]")
-      knapp?.focus({ preventScroll: true })
+      rot.current?.querySelector<HTMLElement>("[data-menyknapp]")?.focus({ preventScroll: true })
     }
   }
 
@@ -486,6 +478,10 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
       }
       const aktiv = document.activeElement
       if (e.key === "Escape") {
+        // I feltet «Finn plante» tømmer Escape teksten først (filtergrupper.tsx) og sier fra med preventDefault.
+        if (e.defaultPrevented) {
+          return
+        }
         if (na.arkApen) {
           lukkArkRef.current()
         } else if (na.menyApen && !na.smal && (aktiv?.closest("#bib-meny") || !na.harvalg)) {
@@ -546,7 +542,10 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
       data-menyknapp
       data-nokkel="menyknapp-flik"
       onClick={() => {
-        menyOpner.current = "menyknapp-flik"
+        // På en smalere skjerm er det ikke plass til skuffen og panelet samtidig, så panelet lukkes først.
+        if (!menyApen && trangt() && utvalgNa.current.sort) {
+          lukkValg()
+        }
         settMeny(!menyApen)
       }}
     >
@@ -576,9 +575,11 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
       {visning === "hoder" ? t("utvalg.visNavn") : t("utvalg.skjulNavn")}
     </Utvalgslenke>
   )
+  // Antallet står bare synlig når noe er valgt eller søkt («30 av 537 sorter»). Uten valg sier det bare hvor mange
+  // sorter biblioteket har, og det trengs ikke over blomstene (Marte 2026-12-31). Skjermleseren får det uansett.
   const visrad = (
     <div className="visrad">
-      <p className="antall" role="status">
+      <p className={harValg(utvalg) ? "antall" : "antall skjult"} role="status">
         {antallTekst}
       </p>
       {visbryter}
@@ -683,8 +684,10 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
           <div className="arbeidinn">
             {!slekt && (
               <div className="topp1">
-                <div className="sokerad">{sokefelt}</div>
-                {visrad}
+                <div className="sokerad">
+                  {sokefelt}
+                  {visrad}
+                </div>
               </div>
             )}
             {slekt && slekt.faner.length > 1 && (
