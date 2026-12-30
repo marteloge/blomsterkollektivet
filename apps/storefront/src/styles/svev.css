@@ -70,14 +70,9 @@
 .svev .b-kosmos-2   { --ox: 18%; --dx: 22%;  --dy: 95%;  --rot: 10deg;  --d: .12; --vai: 1.1deg; --tid: 7s; }
 .svev .b-saks       { --ox: 50%; --oy: 50%; --dx: 50%; --dy: 150%; --rot: 30deg; --d: .18; --vai: 0deg; }
 /* PÅ BLOMSTERJORDET: tegningene i toppen på siden for bønder (public/blaatrykk/jordet/, Marte 2026-12-30). Samme
-   to stykker som blomstene. Plassen er i prosent av stykket, og høyden følger tegningens egne mål. Redskapene
-   vaier nesten ikke: bare buketten og spaden, som henger, rører seg som blomstene. Saksen ligger stille. */
-.svev .j-bukett       { --motiv: url("/blaatrykk/jordet/bukett.svg");       left: -4%; top: 0;    width: 82%; aspect-ratio: 1086 / 1240; --ox: 30%; --dx: -35%; --dy: 50%;  --rot: -16deg; --d: 0;   --vai: 1deg;  --tid: 8s; }
-.svev .j-trillebar    { --motiv: url("/blaatrykk/jordet/trillebar.svg");    left: 2%;  top: 58%;  width: 84%; aspect-ratio: 1190 / 966;  --ox: 20%; --dx: -45%; --dy: 90%;  --rot: -10deg; --d: .1;  --vai: .3deg; --tid: 9s; }
-.svev .j-plantespade  { --motiv: url("/blaatrykk/jordet/plantespade.svg");  left: 62%; top: 40%;  width: 38%; aspect-ratio: 950 / 1042;  --ox: 80%; --oy: 10%; --dx: -60%; --dy: 120%; --rot: -28deg; --d: .16; --vai: 1.4deg; --tid: 6s; }
-.svev .j-vannkanne    { --motiv: url("/blaatrykk/jordet/vannkanne.svg");    left: 14%; top: 0;    width: 70%; aspect-ratio: 1166 / 1072; --ox: 60%; --dx: 35%;  --dy: 50%;  --rot: 16deg;  --d: 0;   --vai: .6deg; --tid: 8.5s; }
-.svev .j-stovler      { --motiv: url("/blaatrykk/jordet/stovler.svg");      left: 42%; top: 51%;  width: 44%; aspect-ratio: 868 / 1072;  --ox: 50%; --dx: 30%;  --dy: 95%;  --rot: 10deg;  --d: .1;  --vai: .3deg; --tid: 9s; }
-.svev .j-blomstersaks { --motiv: url("/blaatrykk/jordet/blomstersaks.svg"); left: -4%; top: 70%;  width: 42%; aspect-ratio: 1116 / 916;  --ox: 50%; --oy: 50%; --dx: 45%; --dy: 150%; --rot: 30deg;  --d: .18; --vai: 0deg; }
+   to stykker som blomstene. Hvilke tegninger, hvor de står og hvordan de rører seg, står som tall i
+   modules/bk/landing/jordet.ts og kommer hit som variabler på hver tegning. Høyden følger tegningens egne mål. */
+.svev .tegning { left: var(--x); top: var(--y); width: var(--b); aspect-ratio: var(--ar); }
 /* BEVEGELSEN. Blomstene vaier hele tiden (vai er fra blaatrykk.css, på rotate). Når man ruller, faller de ut én og
    én over de første tre firedelene av vindushøyden, og teksten synker, krymper litt og toner ut. Fallet følger
    rullingen (animation-timeline) og trenger ikke skript: det bruker translate og transform, så vaiingen går videre.
@@ -198,11 +193,12 @@
   .svev .svev__intro { margin-top: 5cqw; width: min(86%, 22.5rem); line-height: 1.48; }
   .svev a.svev__knapp { margin-top: 6cqw; max-width: 86%; }
   /* På blomsterjordet på mobil: blomster kan vokse inn fra hjørnene og kuttes av kanten, men en halv trillebår er
-     bare en halv trillebår. Her står to hele tegninger nederst, buketten og vannkanna, og resten er borte. */
-  .svev__jordet .svev__venstre { left: 4%; bottom: 1.25rem; width: min(38%, 10.5rem); aspect-ratio: 1086 / 1240; }
-  .svev__jordet .svev__hoyre { right: 4%; bottom: 1.25rem; width: min(42%, 11.5rem); aspect-ratio: 1166 / 1072; }
-  .svev__jordet :is(.j-bukett, .j-vannkanne) { left: 0; top: 0; width: 100%; }
-  .svev__jordet :is(.j-trillebar, .j-plantespade, .j-stovler, .j-blomstersaks) { display: none; }
+     bare en halv trillebår. Her står to hele tegninger nederst, én i hvert stykke (mobil i jordet.ts), og resten
+     er borte. Stykket får formen til tegningen som står igjen. */
+  .svev__jordet .svev__venstre { left: 4%; bottom: 1.25rem; width: min(38%, 10.5rem); aspect-ratio: var(--mobil-ar); }
+  .svev__jordet .svev__hoyre { right: 4%; bottom: 1.25rem; width: min(42%, 11.5rem); aspect-ratio: var(--mobil-ar); }
+  .svev__jordet .tegning { display: none; }
+  .svev__jordet .tegning.pa-mobil { display: block; left: 0; top: 0; width: 100%; }
 }
 @media (forced-colors: active) {
   .svev__tegninger, .svevhode .svev__topp { display: none; }

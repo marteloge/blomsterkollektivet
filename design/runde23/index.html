@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runde 23 · Tegningene på siden for bønder, og veien dit</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0 }
+  .r23 { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d2330; background: #f4f2ee; min-height: 100vh; padding-bottom: 64px }
+  .r23 .topp, .r23 section { padding: 24px 32px 0; max-width: 1500px; margin: 0 auto }
+  .r23 h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px }
+  .r23 h2 { font-size: 22px; margin: 32px 0 6px; padding-top: 24px; border-top: 1px solid #d9d4c9 }
+  .r23 h3 { font-size: 17px; margin: 0 }
+  .r23 p { margin: 0 0 8px; max-width: 70ch }
+  .r23 a { color: #1746b6 }
+  .r23 code { font-size: 13px; background: #ece8df; padding: 1px 5px; border-radius: 4px }
+  .r23 .merk { background: #fff7d6; border: 1px solid #e8d78a; border-radius: 8px; padding: 10px 14px; margin: 12px 0 4px; max-width: 80ch }
+  .r23 .rutenett { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 20px; margin-top: 16px }
+  .r23 .kort { background: #fff; border: 1px solid #d9d4c9; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column }
+  .r23 .kort header { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; padding: 10px 14px; background: #1746b6; color: #fff }
+  .r23 .kort header a { color: #fff; font-size: 14px }
+  .r23 .kort .bokstav { display: inline-block; min-width: 1.6em; font-weight: 700 }
+  .r23 .kort .bilder { display: grid; grid-template-columns: 1fr 23%; gap: 10px; padding: 10px; background: #ece8df; align-items: start }
+  .r23 .kort img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid #d9d4c9 }
+  .r23 .kort .tekst { padding: 10px 14px 14px; font-size: 15px }
+  .r23 .kort .tekst p { margin: 0 0 4px }
+  .r23 .kort .tekst .mot { color: #5b6070 }
+  @media (max-width: 700px) { .r23 .rutenett { grid-template-columns: 1fr } .r23 .topp, .r23 section { padding: 16px 16px 0 } }
+</style>
+</head>
+<body>
+<div class="r23">
+  <div class="topp">
+    <h1>Runde 23 · Tegningene på siden for bønder, og veien dit</h1>
+    <p>To ting å velge. Først hvilke tegninger som skal stå i toppen på «For bønder», satt sammen av de 32 tegningene i de to settene. Så hvordan en bonde som lander på forsiden, finner siden sin.</p>
+    <p class="merk">Bildene er skjermbilder av butikken på denne maskinen, på 1440 og 390 piksler. Lenkene «Se den levende» virker bare mens butikken kjører her (<code>localhost:8700</code>). Der ser du også bevegelsen når du ruller.</p>
+  </div>
+
+  <section>
+    <h2>1. Tegningene i toppen på «For bønder»</h2>
+    <p>Seks forslag. Du kan også blande: si for eksempel «B, men med vannkanna i stedet for glasset».</p>
+    <div class="rutenett">
+      <article class="kort">
+        <header><h3><span class="bokstav">A</span> Redskapene</h3><a href="http://localhost:8700/for-bonder?tegn=a">Se den levende</a></header>
+        <div class="bilder"><img src="tegn-a-1440.png" alt="Utgave A på stor skjerm"><img src="tegn-a-390.png" alt="Utgave A på mobil"></div>
+        <div class="tekst"><p>Bukett, trillebår, plantespade · vannkanne, støvler, blomstersaks.</p><p class="mot">Den du så først. Alt fra sett 1.</p></div>
+      </article>
+      <article class="kort">
+        <header><h3><span class="bokstav">B</span> Boden og sykkelen</h3><a href="http://localhost:8700/for-bonder?tegn=b">Se den levende</a></header>
+        <div class="bilder"><img src="tegn-b-1440.png" alt="Utgave B på stor skjerm"><img src="tegn-b-390.png" alt="Utgave B på mobil"></div>
+        <div class="tekst"><p>Merkelapp, papirbukett, blomsterbod · blomsterglass, høstekurv, blomstersykkel.</p><p class="mot">Handler om å selge. Passer teksten «Her selger du under ditt eget navn».</p></div>
+      </article>
+      <article class="kort">
+        <header><h3><span class="bokstav">C</span> Drivhuset</h3><a href="http://localhost:8700/for-bonder?tegn=c">Se den levende</a></header>
+        <div class="bilder"><img src="tegn-c-1440.png" alt="Utgave C på stor skjerm"><img src="tegn-c-390.png" alt="Utgave C på mobil"></div>
+        <div class="tekst"><p>Hånd som sår, frøpose, drivhus · blomst med rot, plantegaffel, såbrett, potter.</p><p class="mot">Handler om å dyrke pluggplanter. Hånden kommer inn fra kanten.</p></div>
+      </article>
+      <article class="kort">
+        <header><h3><span class="bokstav">D</span> Høsten</h3><a href="http://localhost:8700/for-bonder?tegn=d">Se den levende</a></header>
+        <div class="bilder"><img src="tegn-d-1440.png" alt="Utgave D på stor skjerm"><img src="tegn-d-390.png" alt="Utgave D på mobil"></div>
+        <div class="tekst"><p>Beskjæringssaks, blomsterbøtte, hyssing · solhatt, hagehansker, høstekurv.</p><p class="mot">Mest blomster av de seks. Ligger nærmest forsiden.</p></div>
+      </article>
+      <article class="kort">
+        <header><h3><span class="bokstav">E</span> Bonden</h3><a href="http://localhost:8700/for-bonder?tegn=e">Se den levende</a></header>
+        <div class="bilder"><img src="tegn-e-1440.png" alt="Utgave E på stor skjerm"><img src="tegn-e-390.png" alt="Utgave E på mobil"></div>
+        <div class="tekst"><p>Selebukse, forkle, støvler · solhatt, hagehansker, bukett.</p><p class="mot">Handler om personen. Lengst unna forsiden.</p></div>
+      </article>
+      <article class="kort">
+        <header><h3><span class="bokstav">F</span> To store</h3><a href="http://localhost:8700/for-bonder?tegn=f">Se den levende</a></header>
+        <div class="bilder"><img src="tegn-f-1440.png" alt="Utgave F på stor skjerm"><img src="tegn-f-390.png" alt="Utgave F på mobil"></div>
+        <div class="tekst"><p>Bukett · blomstersaks.</p><p class="mot">Roligst. Mest luft rundt teksten.</p></div>
+      </article>
+    </div>
+    <p style="margin-top:16px">Ikke brukt i noen av dem: valmue, løvemunn, georgine, skabiosa, erteblomst og matrem (rene blomster, som forsiden allerede har).</p>
+  </section>
+
+  <section>
+    <h2>2. Veien fra forsiden til «For bønder»</h2>
+    <p>Fire forslag, vist på forsiden. På «For bønder» står det samme med veien tilbake til butikken. I dag er veien «For bønder» i menyen og lenken i bunnen.</p>
+    <div class="rutenett">
+      <article class="kort">
+        <header><h3><span class="bokstav">1</span> Bryter i toppen</h3><a href="http://localhost:8700/?vei=a">Se den levende</a></header>
+        <div class="bilder"><img src="vei-a-1440.png" alt="Bryteren på stor skjerm"><img src="vei-a-390.png" alt="Bryteren på mobil"></div>
+        <div class="tekst"><p>«Kjøp planter | Selg planter» over overskriften, på begge sidene.</p><p class="mot">Synes med en gang, og dekker ingenting. Tar plass i toppen, og er borte når man har rullet.</p><p><a href="vei-a-bonde-1440.png">Slik står den på «For bønder»</a></p></div>
+      </article>
+      <article class="kort">
+        <header><h3><span class="bokstav">2</span> Knapp med tekst nede til høyre</h3><a href="http://localhost:8700/?vei=b">Se den levende</a></header>
+        <div class="bilder"><img src="vei-b-1440.png" alt="Knappen på stor skjerm"><img src="vei-b-390.png" alt="Knappen på mobil"></div>
+        <div class="tekst"><p>«Er du blomsterbonde?» med en liten spade. Står fast mens man ruller.</p><p class="mot">Sier rett ut hvem den er til. Ligger over tegningene i toppen og over innholdet lenger ned.</p><p><a href="vei-b-bonde-1440.png">Slik står den på «For bønder»</a></p></div>
+      </article>
+      <article class="kort">
+        <header><h3><span class="bokstav">3</span> Bare ikon nede til høyre</h3><a href="http://localhost:8700/?vei=c">Se den levende</a></header>
+        <div class="bilder"><img src="vei-c-1440.png" alt="Ikonet på stor skjerm"><img src="vei-c-390.png" alt="Ikonet på mobil"></div>
+        <div class="tekst"><p>Rund knapp med spaden. Teksten kommer når man peker på den.</p><p class="mot">Tar minst plass. Ingen skjønner at en spade betyr «for bønder» før de peker, og på mobil kan man ikke peke.</p></div>
+      </article>
+      <article class="kort">
+        <header><h3><span class="bokstav">4</span> Merkelappen</h3><a href="http://localhost:8700/?vei=d">Se den levende</a></header>
+        <div class="bilder"><img src="vei-d-1440.png" alt="Merkelappen på stor skjerm"><img src="vei-d-390.png" alt="Merkelappen på mobil"></div>
+        <div class="tekst"><p>Merkelappen fra sett 2 med «For bønder» skrevet på. Henger og vaier nede til høyre.</p><p class="mot">Den som ligner mest på resten av siden. Ligger over innholdet som knappen, og er høyere.</p><p><a href="vei-d-bonde-1440.png">Slik står den på «For bønder»</a></p></div>
+      </article>
+    </div>
+  </section>
+</div>
+</body>
+</html>

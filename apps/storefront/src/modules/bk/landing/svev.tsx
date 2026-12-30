@@ -1,7 +1,8 @@
 import Hode, { Hodelenke } from "@modules/bk/felles/hode"
 import { useTranslations } from "next-intl"
 import Link from "next/link"
-import { ReactNode } from "react"
+import { CSSProperties, ReactNode } from "react"
+import { MAL, Tegnesett, Tegning } from "./jordet"
 
 // TOPPEN «SVEV» (Marte 2026-12-29), på forsiden og på siden for bønder. Fra Svev-pakken: Svev-original.pdf er
 // fasiten på stor skjerm, og referanse.html og svev.css gir mål, farger og skrift. Klassene er de samme som i
@@ -36,19 +37,41 @@ export function Svevhode({ hopp, aktiv }: { hopp: string; aktiv?: Hodelenke }) {
   )
 }
 
-// TEGNINGENE i toppen. Forsiden har blomstene fra Svev. Siden for bønder har «På blomsterjordet» (Marte 2026-12-30:
-// «andre illustrasjoner på "for bønder" siden», strektegningene i public/blaatrykk/jordet/): det bonden har rundt
-// seg. Buketten lener seg inn fra venstre over trillebåra, og vannkanna, støvlene og saksen står til høyre.
-// Samme to stykker og samme bevegelser som blomstene (svev.css), så de to sidene fortsatt deler åpningen.
-const TEGNINGER = {
-  blomster: {
-    venstre: ["b-blad-1", "b-kosmos", "b-blad-2", "b-knopp", "b-skabiosa"],
-    hoyre: ["b-revebjelle", "b-valmue", "b-kosmos-2", "b-saks"],
-  },
-  jordet: {
-    venstre: ["j-bukett", "j-trillebar", "j-plantespade"],
-    hoyre: ["j-vannkanne", "j-stovler", "j-blomstersaks"],
-  },
+// TEGNINGENE i toppen. Forsiden har blomstene fra Svev, med plassen og bevegelsene i stilarkene (.b-…). Siden for
+// bønder har «På blomsterjordet» (Marte 2026-12-30: «andre illustrasjoner på "for bønder" siden»): et sett fra
+// jordet.ts, der plassen står som tall. Samme to stykker og samme bevegelser, så de to sidene deler åpningen.
+const BLOMSTER = {
+  venstre: ["b-blad-1", "b-kosmos", "b-blad-2", "b-knopp", "b-skabiosa"],
+  hoyre: ["b-revebjelle", "b-valmue", "b-kosmos-2", "b-saks"],
+}
+
+// Tegningene i ett stykke fra jordet.ts. side er −1 til venstre og 1 til høyre: den veien faller de når man ruller.
+// De øverste faller kortere enn de nederste, og hver starter litt etter den forrige (svev-fall i svev.css).
+const stykke = (tegninger: Tegning[], side: -1 | 1) =>
+  tegninger.map((tegning, i) => {
+    const [bredde, hoyde] = MAL[tegning.motiv]
+    const stil = {
+      "--motiv": `url("/blaatrykk/jordet/${tegning.motiv}.svg")`,
+      "--x": `${tegning.x}%`,
+      "--y": `${tegning.y}%`,
+      "--b": `${tegning.b}%`,
+      "--ar": `${bredde} / ${hoyde}`,
+      "--ox": "50%",
+      "--oy": tegning.henger ? "0%" : "100%",
+      "--dx": `${side * (30 + i * 8)}%`,
+      "--dy": `${tegning.y > 40 ? 95 : 55}%`,
+      "--rot": `${side * (12 + i * 6)}deg`,
+      "--d": i * 0.08,
+      "--vai": `${tegning.vai ?? 0.4}deg`,
+      "--tid": `${7 + (i % 3)}s`,
+    } as CSSProperties
+    return <i className={tegning.mobil ? "blomst tegning pa-mobil" : "blomst tegning"} style={stil} key={tegning.motiv}></i>
+  })
+
+// Målene til tegningen som står igjen på mobil, så stykket får samme form som den.
+const mobilmal = (tegninger: Tegning[]) => {
+  const [bredde, hoyde] = MAL[(tegninger.find((tegning) => tegning.mobil) ?? tegninger[0]).motiv]
+  return { "--mobil-ar": `${bredde} / ${hoyde}` } as CSSProperties
 }
 
 // tittel: overskriften, med frasen som skal stå på sin egen linje i <em>. Samme skrift og farge som resten.
@@ -59,26 +82,40 @@ export function Svevtopp(props: {
   tittel: ReactNode
   intro: string
   knapp: { tekst: string; href: string; pil: "→" | "↓" }
-  tegninger?: keyof typeof TEGNINGER
+  // Uten: blomstene fra Svev. Med: et sett fra jordet.ts.
+  tegninger?: Tegnesett
+  // MIDLERTIDIG (design/runde23/): bryteren mellom forsiden og siden for bønder, over den lille linjen.
+  bryter?: ReactNode
 }) {
-  const sett = props.tegninger ?? "blomster"
-  const { venstre, hoyre } = TEGNINGER[sett]
+  const sett = props.tegninger
   return (
     <section className="svev" aria-labelledby="tittel">
       <div className="svev__ramme">
-        <div className={`svev__tegninger svev__${sett}`} aria-hidden="true">
-          <span className="svev__venstre">
-            {venstre.map((tegning) => (
-              <i className={`blomst ${tegning}`} key={tegning}></i>
-            ))}
-          </span>
-          <span className="svev__hoyre">
-            {hoyre.map((tegning) => (
-              <i className={`blomst ${tegning}`} key={tegning}></i>
-            ))}
-          </span>
-        </div>
+        {sett ? (
+          <div className="svev__tegninger svev__jordet" aria-hidden="true">
+            <span className="svev__venstre" style={mobilmal(sett.venstre)}>
+              {stykke(sett.venstre, -1)}
+            </span>
+            <span className="svev__hoyre" style={mobilmal(sett.hoyre)}>
+              {stykke(sett.hoyre, 1)}
+            </span>
+          </div>
+        ) : (
+          <div className="svev__tegninger" aria-hidden="true">
+            <span className="svev__venstre">
+              {BLOMSTER.venstre.map((blomst) => (
+                <i className={`blomst ${blomst}`} key={blomst}></i>
+              ))}
+            </span>
+            <span className="svev__hoyre">
+              {BLOMSTER.hoyre.map((blomst) => (
+                <i className={`blomst ${blomst}`} key={blomst}></i>
+              ))}
+            </span>
+          </div>
+        )}
         <div className="svev__innhold">
+          {props.bryter}
           <p className="svev__over">{props.over}</p>
           <h1 className="svev__tittel" id="tittel">
             {props.tittel}

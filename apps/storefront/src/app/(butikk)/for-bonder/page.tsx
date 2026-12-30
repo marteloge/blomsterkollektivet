@@ -12,7 +12,9 @@ import Synlighet from "@modules/bk/forbonder/synlighet"
 import Landingsbunn from "@modules/bk/landing/bunn"
 import Kapittellinje from "@modules/bk/landing/kapittellinje"
 import Landingskript from "@modules/bk/landing/landingskript"
+import { JORDET } from "@modules/bk/landing/jordet"
 import { Svevhode, Svevtopp } from "@modules/bk/landing/svev"
+import { Bondebryter, Bondeknapp } from "@modules/bk/landing/tmp-bondevei"
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import "styles/landing.css"
@@ -36,11 +38,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return sidedata({ tittel: t("tittel"), beskrivelse: t("beskrivelse"), sti: "/for-bonder", bilde: null })
 }
 
-export default async function ForBonder() {
-  const [bonder, t, topp] = await Promise.all([
+// MIDLERTIDIG: ?tegn=a til f velger mellom forslagene til tegninger i toppen, og ?vei=a til d mellom forslagene til
+// veien over til forsiden (design/runde23/), til Marte har valgt.
+export default async function ForBonder({ searchParams }: { searchParams: Promise<{ tegn?: string; vei?: string }> }) {
+  const [bonder, t, topp, { tegn, vei }] = await Promise.all([
     hentBonder(),
     getTranslations("forbonder.kapitler"),
     getTranslations("landing.topp.bonde"),
+    searchParams,
   ])
   // Bonden som vises: den med et åpent dropp og bilde først, fordi den har mest å vise. En prøvebonde
   // (lib/bk/prove.ts) vises ikke som en ekte bonde: er hun den eneste, står eksemplet.
@@ -58,7 +63,8 @@ export default async function ForBonder() {
           tittel={topp.rich("tittel", { k: (del) => <em>{del}</em> })}
           intro={topp("tekst")}
           knapp={{ tekst: topp("knapp"), href: "#butikken", pil: "↓" }}
-          tegninger="jordet"
+          tegninger={JORDET[tegn ?? ""] ?? JORDET.a}
+          bryter={vei === "a" ? <Bondebryter side="bonde" /> : null}
         />
         <Kapittellinje kapitler={KAPITLER.map((id) => ({ id, navn: t(id) }))} />
         <Butikken bonde={bonde} />
@@ -70,6 +76,7 @@ export default async function ForBonder() {
         <KomIGang />
       </main>
       <Landingsbunn />
+      {vei === "b" || vei === "c" || vei === "d" ? <Bondeknapp side="bonde" utgave={vei} /> : null}
       <Landingskript />
       <Pitchskript />
     </div>

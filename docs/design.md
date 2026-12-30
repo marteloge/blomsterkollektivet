@@ -1044,6 +1044,14 @@ Bygget 2026-12-30, etter at Marte ville ha «flere nyanser av en farge … aprik
 
 Skjermbilder: [`../design/runde21/nyanser-sortside.png`](../design/runde21/nyanser-sortside.png) og [`../design/runde21/nyanser-panel.png`](../design/runde21/nyanser-panel.png).
 
+## Runde 23: tegningene på siden for bønder, og veien dit
+
+Skisser, 2026-12-30. Ingenting er valgt. Presentasjonen er [`../design/runde23/index.html`](../design/runde23/index.html) (`http://127.0.0.1:4173/runde23/`), med skjermbilder av butikken på 1440 og 390 piksler.
+
+- **Tegningene i toppen på «For bønder»** er strektegningene «På blomsterjordet», to sett på seksten (`~/Downloads/Blomsterkollektivet/Sett-1` og `Sett-2`). Seks forslag: A Redskapene, B Boden og sykkelen, C Drivhuset, D Høsten, E Bonden, F To store. Samme to stykker og samme bevegelser som blomstene på forsiden. På mobil står én hel tegning i hvert stykke.
+- **Veien fra forsiden til «For bønder»**: 1 bryter i toppen («Kjøp planter | Selg planter»), 2 knapp med tekst nede til høyre («Er du blomsterbonde?»), 3 bare ikon nede til høyre, 4 merkelappen fra sett 2 med «For bønder» på. På «For bønder» står det samme med veien tilbake.
+- **I koden** velges forslagene med `?tegn=a` til `f` og `?vei=a` til `d`. Det er midlertidig og merket «MIDLERTIDIG». Når Marte har valgt, står bare det valgte igjen.
+
 ## Må bestemmes
 
 - Font. Marte er ikke fornøyd med Allo, se runde 6. Fargene fra runde 5 står
