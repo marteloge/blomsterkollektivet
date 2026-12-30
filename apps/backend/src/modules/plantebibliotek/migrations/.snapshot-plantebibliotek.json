@@ -988,6 +988,22 @@
           "enumItems": [],
           "mappedType": "array"
         },
+        "nyanser": {
+          "name": "nyanser",
+          "type": "text[]",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": "'{}'",
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "array"
+        },
         "blomst_cm_min": {
           "name": "blomst_cm_min",
           "type": "integer",

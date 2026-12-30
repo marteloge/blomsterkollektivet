@@ -1,4 +1,4 @@
-import { Biblioteksbilde, Fargegruppe, Visningsnavn } from "@lib/bk/typer"
+import { Biblioteksbilde, Fargegruppe, Nyanse, Visningsnavn } from "@lib/bk/typer"
 import { sendetid } from "@modules/bk/dropp/levering"
 import { stor } from "@modules/bk/felles/format"
 import type { CSSProperties } from "react"
@@ -31,6 +31,52 @@ export const FARGEHEX: Record<Fargegruppe, string> = {
   brun: "#8A5A3C",
   svart: "#222222",
 }
+
+// NYANSENE: fargen til prikken og fargegruppen hver nyanse hører til, i rekkefølgen de vises i skjemaene (gruppe for
+// gruppe, fra lyst til mørkt). Samme liste som NYANSER i Medusa
+// (apps/backend/src/modules/plantebibliotek/models/felles.ts). Endres den ene, må den andre følge.
+// Navnene står i bibliotek.json under verdi.nyanse.
+export const NYANSER: Record<Nyanse, { gruppe: Fargegruppe; hex: string }> = {
+  hvit: { gruppe: "hvit", hex: FARGEHEX.hvit },
+  kremhvit: { gruppe: "hvit", hex: "#FBF3DC" },
+  champagne: { gruppe: "hvit", hex: "#F1DFC0" },
+  lysgul: { gruppe: "gul", hex: "#FBEFA5" },
+  gul: { gruppe: "gul", hex: FARGEHEX.gul },
+  gyllen: { gruppe: "gul", hex: "#E3A92B" },
+  fersken: { gruppe: "oransje", hex: "#FBD0B2" },
+  aprikos: { gruppe: "oransje", hex: "#F7B77A" },
+  oransje: { gruppe: "oransje", hex: FARGEHEX.oransje },
+  korall: { gruppe: "oransje", hex: "#F27E63" },
+  terrakotta: { gruppe: "oransje", hex: "#C9744F" },
+  lyserosa: { gruppe: "rosa", hex: "#FBD9E3" },
+  rosa: { gruppe: "rosa", hex: FARGEHEX.rosa },
+  laks: { gruppe: "rosa", hex: "#F7A58C" },
+  gammelrosa: { gruppe: "rosa", hex: "#D4979F" },
+  sterkrosa: { gruppe: "rosa", hex: "#E8558F" },
+  rod: { gruppe: "rod", hex: FARGEHEX.rod },
+  morkrod: { gruppe: "rod", hex: "#8E1B1F" },
+  burgunder: { gruppe: "rod", hex: "#6D1A2D" },
+  lavendel: { gruppe: "lilla", hex: "#C5B3E6" },
+  mauve: { gruppe: "lilla", hex: "#B48CA8" },
+  lilla: { gruppe: "lilla", hex: FARGEHEX.lilla },
+  morklilla: { gruppe: "lilla", hex: "#4B2A63" },
+  lysebla: { gruppe: "bla", hex: "#BCD4F0" },
+  bla: { gruppe: "bla", hex: FARGEHEX.bla },
+  morkbla: { gruppe: "bla", hex: "#263F7A" },
+  lime: { gruppe: "gronn", hex: "#C5DC7A" },
+  gronn: { gruppe: "gronn", hex: FARGEHEX.gronn },
+  bronse: { gruppe: "brun", hex: "#B07A3E" },
+  brun: { gruppe: "brun", hex: FARGEHEX.brun },
+  sjokolade: { gruppe: "brun", hex: "#4E2E22" },
+  svart: { gruppe: "svart", hex: FARGEHEX.svart },
+}
+export const NYANSENOKLER = Object.keys(NYANSER) as Nyanse[]
+// En nøkkel butikken ikke kjenner (en ny nyanse i Medusa før butikken er lagt ut), vises ikke.
+export const erNyanse = (nokkel: string): nokkel is Nyanse => nokkel in NYANSER
+// Nyansene til en sort. Har den ingen (et svar fra før feltet kom), er fargegruppene nyansene: hver gruppe er selv
+// en nyanse.
+export const nyanserFor = (sort: { nyanser?: string[]; fargegrupper: string[] }) =>
+  (sort.nyanser?.length ? sort.nyanser : sort.fargegrupper).filter(erNyanse)
 
 const hex = (gruppe: string | undefined) => (gruppe && gruppe in FARGEHEX ? FARGEHEX[gruppe as Fargegruppe] : null)
 

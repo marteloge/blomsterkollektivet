@@ -5,9 +5,9 @@ import { Folgknapp } from "@modules/bk/folg/folgknapp"
 import { useFormatter, useLocale, useTranslations } from "next-intl"
 import Link from "next/link"
 import { ReactNode } from "react"
-import { Kanikon, Plantenavn, Plassholder, Prikk } from "./fliser"
+import { fargefakta, Kanikon, Plantenavn, Plassholder } from "./fliser"
 import Kreditering from "./kreditering"
-import { cm, fargetekst, Formaterer, leveringslinje, livsmerke, Oversetter, sortfarger } from "./tekster"
+import { cm, Formaterer, leveringslinje, livsmerke, Oversetter, sortfarger } from "./tekster"
 import { Utvalgslenke } from "./filtergrupper"
 import { Bibliotekssort, erFoto, Utvalg } from "./utvalg"
 
@@ -34,17 +34,8 @@ function Fakta({ sort }: { sort: Bibliotekssort }) {
   const t = useTranslations("bibliotek")
   const format = useFormatter()
   const { vaseliv_dager_min: fra, vaseliv_dager_max: til } = sort.art
-  const farge = fargetekst(t, format, sort)
   const rader: [string, ReactNode][] = [
-    [
-      t("fakta.farge"),
-      farge && (
-        <>
-          {sort.fargegrupper.length > 0 && <Prikk grupper={sort.fargegrupper} />}
-          {farge}
-        </>
-      ),
-    ],
+    [t("fakta.farge"), fargefakta(t, format, sort)],
     [t("fakta.blomst"), cm(sort.blomst_cm_min, sort.blomst_cm_max)],
     [t("fakta.levetid"), livsmerke(t, sort.art)],
     [

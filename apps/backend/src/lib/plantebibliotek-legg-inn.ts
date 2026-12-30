@@ -4,7 +4,7 @@ import type { KULDE } from "../modules/plantebibliotek/models/felles"
 import { PLANTEBIBLIOTEK_MODULE } from "../modules/plantebibliotek"
 import type PlantebibliotekService from "../modules/plantebibliotek/service"
 import { leggInnPlanteartWorkflow } from "../workflows/plantebibliotek/legg-inn-planteart"
-import type { ArtInn } from "../workflows/plantebibliotek/skjema"
+import { medFarger, type ArtInn } from "../workflows/plantebibliotek/skjema"
 import { sorterISlekt } from "./plantebibliotek"
 import { lesFrilagt } from "./plantebibliotek-frilagt"
 
@@ -81,7 +81,12 @@ export const leggInnArter = async (container: MedusaContainer, arter: ArtMedFakt
       if (serie && !serieId.has(serie)) {
         throw new MedusaError(MedusaError.Types.INVALID_DATA, `${sort.handle} viser til serien ${serie}, som ikke står i ${art.handle}`)
       }
-      const lagret = await bibliotek.createPlantesorts({ ...sort, art_id: finnes.id, serie_id: serie ? serieId.get(serie) : null })
+      // Sorten går ikke gjennom skjemaet her, så fargene settes som der: fargegruppene følger nyansene.
+      const lagret = await bibliotek.createPlantesorts({
+        ...medFarger(sort),
+        art_id: finnes.id,
+        serie_id: serie ? serieId.get(serie) : null,
+      })
       try {
         await bibliotek.createPlantebildes(
           (bilder ?? []).map((bilde, i) => ({ ...bilde, frilagt: frilagt.get(bilde.url) ?? null, rekkefolge: i, sort_id: lagret.id }))

@@ -3,7 +3,7 @@ import { delProve, erProvedropp } from "@lib/bk/prove"
 import { Droppbonde, SelgesI, Sortside } from "@lib/bk/typer"
 import Brodsmuler from "@modules/bk/bibliotek/brodsmuler"
 import { artsfakta, hoydeFor } from "@modules/bk/bibliotek/fakta"
-import { Plantenavn } from "@modules/bk/bibliotek/fliser"
+import { fargefakta, Plantenavn } from "@modules/bk/bibliotek/fliser"
 import Galleri, { Galleribilde } from "@modules/bk/bibliotek/galleri"
 import { sortssporsmal } from "@modules/bk/bibliotek/sporsmal"
 import SporsmalOgSvar from "@modules/bk/bibliotek/sporsmal-og-svar"
@@ -72,18 +72,9 @@ const toppfakta = (t: Oversetter, format: Formaterer, sort: Sortside): [string, 
   const vmin = art.vaseliv_dager_min ?? null
   const vmax = art.vaseliv_dager_max ?? null
   const blomstrer = maneder(format, art.blomstring_fra, art.blomstring_til)
-  const farge = fargetekst(t, format, sort)
   return (
     [
-      [
-        t("fakta.farge"),
-        farge && (
-          <>
-            <i className="prikk" aria-hidden="true" />
-            {farge}
-          </>
-        ),
-      ],
+      [t("fakta.farge"), fargefakta(t, format, sort)],
       [t("fakta.blomst"), cm(sort.blomst_cm_min, sort.blomst_cm_max)],
       [t("fakta.levetid"), livsmerke(t, { levetid: art.levetid, kulde: art.kulde ?? null })],
       [

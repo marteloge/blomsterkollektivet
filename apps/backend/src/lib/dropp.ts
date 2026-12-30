@@ -11,6 +11,7 @@ import { renKode, virkerFra } from "./rabattkode"
 import { SYNLIGE_DROPP } from "../modules/dropp/models/felles"
 import { VALUTA } from "./butikk"
 import { lesNavnevisning, type Navnevisning } from "./navnevisning"
+import { nyanserFor } from "./nyanser"
 
 // DROPPENE slik butikken viser dem. Her leses det bare. Endringer gjøres i arbeidsflytene i src/workflows/dropp.
 
@@ -51,7 +52,7 @@ const DROPPFELT = [
   "varer.product.id",
   // Id-ene på sorten, arten og slekten trengs for å finne oversettelsene av navnene og fargen.
   "varer.plantesort.id", "varer.plantesort.handle", "varer.plantesort.navn", "varer.plantesort.fullt_navn",
-  "varer.plantesort.farge", "varer.plantesort.fargegrupper",
+  "varer.plantesort.farge", "varer.plantesort.fargegrupper", "varer.plantesort.nyanser",
   "varer.plantesort.art.id", "varer.plantesort.art.handle", "varer.plantesort.art.latinsk_navn",
   "varer.plantesort.art.navn", "varer.plantesort.art.levetid", "varer.plantesort.art.bruk",
   "varer.plantesort.art.slekt.id", "varer.plantesort.art.slekt.handle", "varer.plantesort.art.slekt.navn",
@@ -164,7 +165,7 @@ export async function lesForhandsvisning(
     ? await query.graph({
         entity: "plantesort",
         fields: [
-          "id", "handle", "navn", "fullt_navn", "farge", "fargegrupper", "status",
+          "id", "handle", "navn", "fullt_navn", "farge", "fargegrupper", "nyanser", "status",
           "art.id", "art.handle", "art.latinsk_navn", "art.navn",
           "art.slekt.id", "art.slekt.handle", "art.slekt.navn", "art.slekt.latinsk_navn",
           "serie.id", "serie.navn", "serie.omtale", "bilder.*",
@@ -223,6 +224,7 @@ export async function lesForhandsvisning(
               fullt_navn: s.fullt_navn,
               farge: vis.farge(s),
               fargegrupper: s.fargegrupper,
+              nyanser: nyanserFor(s),
               serie: s.serie?.navn ?? null,
               serieomtale: s.serie?.omtale ?? null,
               art: {
@@ -386,6 +388,7 @@ export async function lesDropp(
       fullt_navn: vare.plantesort.fullt_navn,
       farge: vis.farge(vare.plantesort),
       fargegrupper: vare.plantesort.fargegrupper,
+      nyanser: nyanserFor(vare.plantesort),
       serie: vare.plantesort.serie?.navn ?? null,
       serieomtale: vare.plantesort.serie?.omtale ?? null,
       art: {

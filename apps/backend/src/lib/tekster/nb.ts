@@ -323,6 +323,7 @@ export const nb = {
   "skjema.sammeBilde": "Det samme bildet står flere ganger",
   "skjema.skrivTillatelse": "Skriv hvem som har gitt tillatelsen",
   "skjema.velgArt": "Velg en art, eller legg til en ny",
+  "skjema.velgFarge": "Velg minst én farge",
 
   // Forespørslene (/foresporsel). Til bonden på hennes språk, kvitteringen og avslaget til kunden på hennes.
   "epost.foresporsel.emne": "Forespørsel fra {navn}: {anledning}",

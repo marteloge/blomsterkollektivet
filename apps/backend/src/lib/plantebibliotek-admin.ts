@@ -1,6 +1,7 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { lesOversettelser } from "../workflows/plantebibliotek/oversettelse"
+import { nyanserFor } from "./nyanser"
 
 // ARTENE slik administrator retter dem på siden Plantebibliotek: de godkjente artene med seriene og de godkjente
 // sortene, den norske teksten, og oversettelsene ved siden av. Det som venter, behandles under «Forslag».
@@ -16,7 +17,7 @@ export async function lesArterForAdmin(container: MedusaContainer, id?: string) 
       "slekt.handle", "slekt.navn",
       "serier.id", "serier.handle", "serier.navn", "serier.omtale", "serier.foredler", "serier.updated_at",
       "sorter.id", "sorter.handle", "sorter.navn", "sorter.fullt_navn", "sorter.andre_navn", "sorter.farge",
-      "sorter.fargegrupper", "sorter.blomst_cm_min", "sorter.blomst_cm_max", "sorter.hoyde_cm_min",
+      "sorter.fargegrupper", "sorter.nyanser", "sorter.blomst_cm_min", "sorter.blomst_cm_max", "sorter.hoyde_cm_min",
       "sorter.hoyde_cm_max", "sorter.egenskaper", "sorter.omtale", "sorter.status", "sorter.updated_at",
       "sorter.serie.id",
       "sorter.bilder.url", "sorter.bilder.rolle", "sorter.bilder.status", "sorter.bilder.rekkefolge",
@@ -87,6 +88,7 @@ export async function lesArterForAdmin(container: MedusaContainer, id?: string) 
             serie_id: sort.serie?.id ?? null,
             farge: sort.farge,
             fargegrupper: sort.fargegrupper,
+            nyanser: nyanserFor(sort),
             blomst_cm_min: sort.blomst_cm_min,
             blomst_cm_max: sort.blomst_cm_max,
             hoyde_cm_min: sort.hoyde_cm_min,

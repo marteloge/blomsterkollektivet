@@ -7,6 +7,7 @@ import { fase } from "./fase"
 import { tilHandle } from "./handle"
 import { lesMedbondekart, medbonderI } from "./medbonde"
 import { lesNavnevisning, type Navnevisning } from "./navnevisning"
+import { nyanserFor } from "./nyanser"
 import { feil } from "./tekster"
 
 // PLANTEBIBLIOTEKET slik butikken leser det: slekter, og sortene under dem. Adressene er /blomst/<slekt> og
@@ -251,7 +252,7 @@ export async function lesSlekt(container: MedusaContainer, handle: string, local
       "arter.vaseliv_dager_min", "arter.vaseliv_dager_max", "arter.omtale", "arter.dyrkerad", "arter.updated_at",
       "arter.serier.id", "arter.serier.handle", "arter.serier.navn", "arter.serier.omtale", "arter.serier.foredler",
       "arter.sorter.id", "arter.sorter.handle", "arter.sorter.navn", "arter.sorter.fullt_navn", "arter.sorter.farge",
-      "arter.sorter.fargegrupper", "arter.sorter.blomst_cm_min", "arter.sorter.blomst_cm_max",
+      "arter.sorter.fargegrupper", "arter.sorter.nyanser", "arter.sorter.blomst_cm_min", "arter.sorter.blomst_cm_max",
       "arter.sorter.hoyde_cm_min", "arter.sorter.hoyde_cm_max", "arter.sorter.egenskaper", "arter.sorter.status",
       "arter.sorter.updated_at", "arter.sorter.serie.handle", "arter.sorter.serie.navn",
       "arter.sorter.bilder.url", "arter.sorter.bilder.rolle", "arter.sorter.bilder.alt",
@@ -296,6 +297,7 @@ export async function lesSlekt(container: MedusaContainer, handle: string, local
           fullt_navn: sort.fullt_navn,
           farge: vis.farge(sort),
           fargegrupper: sort.fargegrupper,
+          nyanser: nyanserFor(sort),
           blomst_cm_min: sort.blomst_cm_min,
           blomst_cm_max: sort.blomst_cm_max,
           hoyde_cm_min: sort.hoyde_cm_min,
@@ -322,7 +324,7 @@ export async function lesOversikt(container: MedusaContainer, locale?: string) {
     query.graph({
       entity: "plantesort",
       fields: [
-        "id", "handle", "navn", "fullt_navn", "farge", "fargegrupper", "blomst_cm_min", "blomst_cm_max",
+        "id", "handle", "navn", "fullt_navn", "farge", "fargegrupper", "nyanser", "blomst_cm_min", "blomst_cm_max",
         "art.id", "art.handle", "art.latinsk_navn", "art.navn", "art.levetid", "art.kulde", "art.vaseliv_dager_min",
         "art.vaseliv_dager_max", "art.hoyde_cm_min", "art.hoyde_cm_max", "art.status",
         "art.slekt.id", "art.slekt.handle", "art.slekt.navn", "art.slekt.latinsk_navn",
@@ -359,6 +361,7 @@ export async function lesOversikt(container: MedusaContainer, locale?: string) {
           fullt_navn: sort.fullt_navn,
           farge: vis.farge(sort),
           fargegrupper: sort.fargegrupper,
+          nyanser: nyanserFor(sort),
           blomst_cm_min: sort.blomst_cm_min,
           blomst_cm_max: sort.blomst_cm_max,
           art: {
@@ -404,8 +407,8 @@ export async function lesSortoppslag(
   const { data } = await query.graph({
     entity: "plantesort",
     fields: [
-      "id", "handle", "navn", "fullt_navn", "andre_navn", "farge", "fargegrupper", "blomst_cm_min", "blomst_cm_max",
-      "hoyde_cm_min", "hoyde_cm_max", "egenskaper", "omtale", "updated_at", "serie_id",
+      "id", "handle", "navn", "fullt_navn", "andre_navn", "farge", "fargegrupper", "nyanser", "blomst_cm_min",
+      "blomst_cm_max", "hoyde_cm_min", "hoyde_cm_max", "egenskaper", "omtale", "updated_at", "serie_id",
       "art.id", "art.status", "art.handle", "art.latinsk_navn", "art.navn", "art.andre_navn", "art.familie",
       "art.levetid", "art.bruk", "art.lys", "art.hoyde_cm_min", "art.hoyde_cm_max", "art.planteavstand_cm",
       "art.blomstring_fra", "art.blomstring_til", "art.herdighet", "art.kulde", "art.vaseliv_dager_min",
@@ -429,8 +432,8 @@ export async function lesSortoppslag(
   const { data: arter } = await query.graph({
     entity: "planteart",
     fields: [
-      "sorter.id", "sorter.handle", "sorter.fullt_navn", "sorter.farge", "sorter.fargegrupper", "sorter.status",
-      "sorter.serie_id",
+      "sorter.id", "sorter.handle", "sorter.fullt_navn", "sorter.farge", "sorter.fargegrupper", "sorter.nyanser",
+      "sorter.status", "sorter.serie_id",
       "sorter.bilder.url", "sorter.bilder.rolle", "sorter.bilder.status", "sorter.bilder.rekkefolge",
     ],
     filters: { slekt_id: sort.art.slekt.id, status: "godkjent" },
@@ -458,6 +461,7 @@ export async function lesSortoppslag(
     andre_navn: sort.andre_navn,
     farge: vis.farge(sort),
     fargegrupper: sort.fargegrupper,
+    nyanser: nyanserFor(sort),
     blomst_cm_min: sort.blomst_cm_min,
     blomst_cm_max: sort.blomst_cm_max,
     hoyde_cm_min: sort.hoyde_cm_min,
@@ -480,6 +484,7 @@ export async function lesSortoppslag(
       fullt_navn: annen.fullt_navn,
       farge: vis.farge(annen),
       fargegrupper: annen.fargegrupper,
+      nyanser: nyanserFor(annen),
       portrett: portrettI(annen.bilder),
     })),
     antall_i_slekten: andre.length + 1,

@@ -317,6 +317,7 @@ export const en: Tekster = {
   "skjema.sammeBilde": "The same image is included more than once",
   "skjema.skrivTillatelse": "Write who gave permission",
   "skjema.velgArt": "Choose a species, or add a new one",
+  "skjema.velgFarge": "Choose at least one colour",
 
   // Requests (/foresporsel).
   "epost.foresporsel.emne": "Request from {navn}: {anledning}",

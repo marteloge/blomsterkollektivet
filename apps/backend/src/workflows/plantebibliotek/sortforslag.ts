@@ -20,10 +20,10 @@ import { BONDE_MODULE } from "../../modules/bonde"
 import { DROPP_MODULE } from "../../modules/dropp"
 import type DroppService from "../../modules/dropp/service"
 import { PLANTEBIBLIOTEK_MODULE } from "../../modules/plantebibliotek"
-import { BILDEROLLER, BRUK, FARGEGRUPPER, LEVETIDER, LYS } from "../../modules/plantebibliotek/models/felles"
+import { BILDEROLLER, BRUK, LEVETIDER, LYS } from "../../modules/plantebibliotek/models/felles"
 import type PlantebibliotekService from "../../modules/plantebibliotek/service"
 import type { Utkast } from "../dropp/skjema"
-import { cm, fraTil, handle, maaned, valgfri } from "./skjema"
+import { cm, fargefelt, fargesatt, fraTil, handle, maaned, valgfri } from "./skjema"
 
 // SORTER BØNDENE FORESLÅR. En bonde som ikke finner sorten sin i plantebiblioteket, legger den inn selv, med fakta
 // og bilder. Den ligger som et forslag til administrator har rettet og godkjent den. Først da vises den i butikken
@@ -34,7 +34,8 @@ const sortfakta = {
   // Navnet på serien, «Scoop». Finnes den ikke i arten, lages den.
   serie: valgfri(60),
   farge: z.string().trim().min(1).max(60),
-  fargegrupper: z.array(z.enum(FARGEGRUPPER)).min(1),
+  // Nyansene, eller fargegruppene fra et eldre skjema. Fargegruppene regnes ut av nyansene (fargesatt i skjema.ts).
+  ...fargefelt,
   blomst_cm_min: cm.nullable(),
   blomst_cm_max: cm.nullable(),
   hoyde_cm_min: cm.nullable(),
@@ -64,7 +65,7 @@ const riktigeMaal = <S extends z.ZodType<Record<string, unknown>>>(skjema: S) =>
     .refine(fraTil("blomst_cm_min", "blomst_cm_max"), norsk("skjema.blomstMinMax"))
     .refine(fraTil("hoyde_cm_min", "hoyde_cm_max"), norsk("skjema.hoydeMinMax"))
 
-const sortfaktaSkjema = riktigeMaal(z.object(sortfakta))
+const sortfaktaSkjema = fargesatt(riktigeMaal(z.object(sortfakta)), true)
 const artfaktaSkjema = riktigeMaal(z.object(artfakta))
 
 // Bonden må si hvor retten til bildet kommer fra, og hvem som skal krediteres. Andre bønder kan bruke bildet
@@ -98,7 +99,7 @@ export const sortforslagSkjema = z
 // Det administrator sender når hun godkjenner: fakta slik hun har rettet dem, med adressene.
 const godkjenningSkjema = z.object({
   handling: z.literal("godkjenn"),
-  sort: riktigeMaal(z.object({ ...sortfakta, handle, navn: z.string().trim().min(1).max(80) })),
+  sort: fargesatt(riktigeMaal(z.object({ ...sortfakta, handle, navn: z.string().trim().min(1).max(80) })), true),
   // Bare når arten er ny. Er slekten også ny, velger administrator navnet og adressen den får (Marte 2026-12-19).
   art: riktigeMaal(
     z.object({
@@ -464,6 +465,7 @@ const godkjennSortforslagStep = createStep(
         fullt_navn: sort.fullt_navn,
         farge: sort.farge,
         fargegrupper: sort.fargegrupper,
+        nyanser: sort.nyanser,
         blomst_cm_min: sort.blomst_cm_min,
         blomst_cm_max: sort.blomst_cm_max,
         hoyde_cm_min: sort.hoyde_cm_min,
@@ -799,7 +801,7 @@ async function tilbakeForRetting(container: MedusaContainer, forrige: ForRetting
 }
 
 const SORTFELT = [
-  "fullt_navn", "farge", "fargegrupper", "blomst_cm_min", "blomst_cm_max", "hoyde_cm_min", "hoyde_cm_max",
+  "fullt_navn", "farge", "fargegrupper", "nyanser", "blomst_cm_min", "blomst_cm_max", "hoyde_cm_min", "hoyde_cm_max",
   "egenskaper", "omtale",
 ] as const
 const ARTFELT = Object.keys(artfaktaUtenNavn) as (keyof typeof artfaktaUtenNavn)[]

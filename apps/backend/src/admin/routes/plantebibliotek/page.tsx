@@ -8,7 +8,6 @@ import {
   BRUK,
   ellerNull,
   Felt,
-  FARGEGRUPPER,
   LEVETID,
   LYS,
   Manedsfelt,
@@ -22,6 +21,7 @@ import {
   type Lys,
 } from "./felter"
 import { GYLDIG_ADRESSE, kall, somListe } from "./kall"
+import { nyansenavn, Nyansevalg, somNyanser, type Nyanse } from "./nyanser"
 import { Slekter } from "./slekter"
 
 // PLANTEBIBLIOTEKET: her behandler administrator sortene bøndene har foreslått. Bonden foreslår sorten i butikken,
@@ -36,6 +36,8 @@ type Sortfakta = {
   serie: string | null
   farge: string
   fargegrupper: Fargegruppe[]
+  // Fra API-et alltid med (de lagrede, ellers fargegruppene). I et forrige-forslag fra før nyansene kom, mangler det.
+  nyanser: string[]
   blomst_cm_min: number | null
   blomst_cm_max: number | null
   hoyde_cm_min: number | null
@@ -92,9 +94,10 @@ type AdminSortforslag = {
   }[]
 }
 
+// Fargegruppene sendes ikke: Medusa regner dem ut av nyansene.
 type Godkjenning = {
   handling: "godkjenn"
-  sort: Sortfakta & { handle: string; navn: string }
+  sort: Omit<Sortfakta, "fargegrupper" | "nyanser"> & { nyanser: Nyanse[]; handle: string; navn: string }
   art?: Artfakta & { handle: string; slekt?: { handle: string; navn: string } }
   bilder: { id: string; rolle: Bilderolle }[]
   portrett?: { url: string }
@@ -115,7 +118,7 @@ const SORTFELT: [keyof Sortfakta, string][] = [
   ["fullt_navn", "Navn"],
   ["serie", "Serie"],
   ["farge", "Farge"],
-  ["fargegrupper", "Fargegrupper"],
+  ["nyanser", "Nyanser"],
   ["blomst_cm_min", "Blomst fra (cm)"],
   ["blomst_cm_max", "Blomst til (cm)"],
   ["hoyde_cm_min", "Høyde fra (cm)"],
@@ -141,19 +144,32 @@ const ARTFELT: [keyof Artfakta, string][] = [
 const visVerdi = (verdi: unknown) =>
   Array.isArray(verdi) ? verdi.join(", ") || "Tomt" : verdi === null || verdi === undefined || verdi === "" ? "Tomt" : String(verdi)
 
+// Feltet slik det vises. Nyansene med navn. Et forslag fra før nyansene kom, har bare fargegrupper, og de er
+// nyansene det hadde (hver fargegruppe er selv en nyanse).
+const sortverdi = (sort: Partial<Sortfakta>, felt: keyof Sortfakta) =>
+  felt === "nyanser"
+    ? nyansenavn(sort.nyanser?.length ? sort.nyanser : sort.fargegrupper ?? []) || "Tomt"
+    : visVerdi(sort[felt])
+
 // Hva bonden endret da hun rettet forslaget: feltene som er annerledes, med det som sto der før.
 function Endringer({ forslag }: { forslag: AdminSortforslag }) {
   const forrige = forslag.forrige
   if (!forrige) {
     return null
   }
-  const sortendringer = SORTFELT.filter(([felt]) => visVerdi(forrige.sort[felt]) !== visVerdi(forslag.sort[felt]))
+  // Det som sto før, kan være lagret før nyansene kom. Da har det bare fargegrupper, og sorten kan ha fått nyanser
+  // av skriptet siden (fyll-nyanser). Det er ikke en endring bonden har gjort, så da sammenlignes fargegruppene.
+  const sortendringer = SORTFELT.filter(([felt]) =>
+    felt === "nyanser" && !forrige.sort.nyanser?.length
+      ? visVerdi(forrige.sort.fargegrupper) !== visVerdi(forslag.sort.fargegrupper)
+      : sortverdi(forrige.sort, felt) !== sortverdi(forslag.sort, felt)
+  )
   const artendringer = forrige.art
     ? ARTFELT.filter(([felt]) => visVerdi(forrige.art?.[felt]) !== visVerdi(forslag.art[felt]))
     : []
   const for_ = [
-    ...sortendringer.map(([felt, navn]) => ({ navn, verdi: forrige.sort[felt] })),
-    ...artendringer.map(([felt, navn]) => ({ navn, verdi: forrige.art?.[felt] })),
+    ...sortendringer.map(([felt, navn]) => ({ navn, verdi: sortverdi(forrige.sort, felt) })),
+    ...artendringer.map(([felt, navn]) => ({ navn, verdi: visVerdi(forrige.art?.[felt]) })),
   ]
   const bilderFor = forrige.bilder.map((bilde) => bilde.url)
   const bilderNa = forslag.bilder.map((bilde) => bilde.url)
@@ -172,7 +188,7 @@ function Endringer({ forslag }: { forslag: AdminSortforslag }) {
       )}
       {for_.map(({ navn, verdi }) => (
         <Felt key={navn} navn={navn}>
-          Før: {visVerdi(verdi)}
+          Før: {verdi}
         </Felt>
       ))}
       {nyeBilder + borteBilder > 0 && (
@@ -221,7 +237,7 @@ type Sortskjema = {
   handle: string
   serie: string
   farge: string
-  fargegrupper: Fargegruppe[]
+  nyanser: Nyanse[]
   blomst_cm_min: string
   blomst_cm_max: string
   hoyde_cm_min: string
@@ -253,7 +269,7 @@ const tilSortskjema = (sort: AdminSortforslag["sort"]): Sortskjema => ({
   handle: sort.handle,
   serie: sort.serie ?? "",
   farge: sort.farge,
-  fargegrupper: sort.fargegrupper,
+  nyanser: somNyanser(sort.nyanser),
   blomst_cm_min: somTekst(sort.blomst_cm_min),
   blomst_cm_max: somTekst(sort.blomst_cm_max),
   hoyde_cm_min: somTekst(sort.hoyde_cm_min),
@@ -357,6 +373,10 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
   const sortsadresse = `/blomst/${slektsadresse}/${sort.handle.trim()}`
 
   const godkjenn = async () => {
+    if (!sort.nyanser.length) {
+      toast.error("Velg minst én nyanse. Fargefilteret i butikken bygger på dem.")
+      return
+    }
     if (nySlekt) {
       if (!slektNavn.trim()) {
         toast.error("Slekten må ha et navn.")
@@ -387,7 +407,7 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
         fullt_navn: sort.fullt_navn.trim(),
         serie: ellerNull(sort.serie),
         farge: sort.farge.trim(),
-        fargegrupper: sort.fargegrupper,
+        nyanser: sort.nyanser,
         blomst_cm_min: somTall(sort.blomst_cm_min),
         blomst_cm_max: somTall(sort.blomst_cm_max),
         hoyde_cm_min: somTall(sort.hoyde_cm_min),
@@ -473,13 +493,7 @@ function Behandling({ forslag }: { forslag: AdminSortforslag }) {
             endre={endreSort("hoyde_cm_max")}
           />
         </div>
-        <Avkrysning
-          id={id("fargegrupper")}
-          navn="Fargegrupper"
-          valg={FARGEGRUPPER}
-          valgt={sort.fargegrupper}
-          endre={endreSort("fargegrupper")}
-        />
+        <Nyansevalg id={id("nyanser")} valgt={sort.nyanser} endre={endreSort("nyanser")} />
         <Tekstboks id={id("omtale")} navn="Omtale" verdi={sort.omtale} endre={endreSort("omtale")} />
       </div>
 
@@ -749,7 +763,7 @@ function Forslagskort({ forslag, apenFraStart }: { forslag: AdminSortforslag; ap
               /blomst/{forslag.art.slekt.handle}/{forslag.sort.handle}
             </Felt>
             <Felt navn="Farge">{forslag.sort.farge}</Felt>
-            <Felt navn="Fargegrupper">{forslag.sort.fargegrupper.map((f) => FARGEGRUPPER[f]).join(", ")}</Felt>
+            <Felt navn="Nyanser">{nyansenavn(forslag.sort.nyanser)}</Felt>
           </div>
           {forslag.merknad && <Felt navn="Beskjed til bonden">{forslag.merknad}</Felt>}
           {forslag.bilder.length > 0 && (

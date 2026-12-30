@@ -56,6 +56,7 @@ export default async function oppdaterScoopHoder({ container }: { container: Med
       fullt_navn: "Mascarpone Scoop",
       farge: "kremhvit",
       fargegrupper: ["hvit"],
+      nyanser: ["kremhvit"],
       blomst_cm_min: 6,
       blomst_cm_max: 7,
       status: "godkjent",

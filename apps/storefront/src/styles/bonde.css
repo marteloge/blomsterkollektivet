@@ -283,6 +283,28 @@ html:has(.bonde-dialog[open]) { overflow: hidden; }
 .bonde-pille:has(input:checked) { border-color: var(--tittelfarge); background: var(--tittelfarge); color: var(--bunn); }
 .bonde-pille:has(input:focus-visible) { outline: 2px solid var(--blekk); outline-offset: 2px; }
 .bonde-prikk { flex: none; width: 14px; height: 14px; border: 1px solid rgb(0 0 0 / .22); border-radius: 50%; }
+/* Fargene på sorten: de valgte nyansene i rekkefølge over paletten, gruppe for gruppe. */
+.bonde-forslag .bonde-nyansevalg { gap: 12px; }
+.bonde-forslag .bonde-nyansevalg .bonde-prikk { width: 16px; height: 16px; }
+.bonde-forslag .bonde-valgtenyanser { display: grid; gap: 8px; padding: 12px 14px; border-radius: 16px; background: var(--bunn); }
+.bonde-forslag .bonde-nyanseoverskrift { font-size: 14px; font-weight: 600; }
+.bonde-forslag .bonde-valgtenyanser p { margin: 0; font-size: 14px; color: var(--dus); }
+.bonde-forslag .bonde-valgtenyanser ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bonde-forslag .bonde-valgtenyanser li { display: inline-flex; align-items: center; gap: 8px; padding: 5px 6px 5px 12px; border: 1.5px solid var(--linje); border-radius: 999px; background: var(--kort); font-size: 15px; }
+.bonde-forslag .bonde-valgtenyanser .bonde-hovednyanse { border-color: var(--tittelfarge); }
+.bonde-forslag .bonde-nyansenavn { font-weight: 600; }
+.bonde-forslag .bonde-hovedmerke { padding: 2px 9px; border-radius: 999px; background: var(--tittelfarge); font-size: 12.5px; font-weight: 600; color: var(--bunn); }
+.bonde-forslag .bonde-valgtenyanser .bonde-tekstknapp { font-size: 13.5px; font-weight: 500; }
+.bonde-forslag .bonde-nyansekryss { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--blekk); cursor: pointer; }
+.bonde-forslag .bonde-nyansekryss svg { width: 14px; height: 14px; }
+.bonde-forslag .bonde-nyansekryss:hover { background: var(--bunn); }
+.bonde-forslag .bonde-nyansekryss:focus-visible, .bonde-forslag .bonde-valgtenyanser .bonde-tekstknapp:focus-visible { outline: 2px solid var(--blekk); outline-offset: 2px; }
+.bonde-forslag .bonde-palett { display: grid; gap: 10px; }
+.bonde-forslag .bonde-nyansegruppe { display: grid; grid-template-columns: 70px 1fr; align-items: start; gap: 10px; }
+.bonde-forslag .bonde-gruppenavn { padding-top: 9px; font-size: 13.5px; font-weight: 600; color: var(--dus); }
+.bonde-forslag .bonde-nyansegruppe .bonde-pille { padding: 7px 13px; font-size: 14.5px; }
+.bonde-forslag .bonde-hake { flex: none; width: 14px; height: 14px; margin-right: -3px; }
+.bonde-forslag .bonde-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Flaten bildene slippes på. Filfeltet ligger usynlig over hele flaten. */
 .bonde-slipp { position: relative; display: grid; justify-items: center; gap: 4px; padding: 26px 20px; border: 1.5px dashed color-mix(in srgb, var(--blekk) 35%, var(--kort)); border-radius: 20px; background: var(--bunn); text-align: center; cursor: pointer; }
 .bonde-slipp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
@@ -322,6 +344,8 @@ html:has(.bonde-dialog[open]) { overflow: hidden; }
   .bonde-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); border-radius: 0; }
   .bonde-dialoghode { padding: 16px 18px 10px; }
   .bonde-forslag { padding: 2px 18px 20px; }
+  .bonde-forslag .bonde-nyansegruppe { grid-template-columns: 1fr; gap: 6px; }
+  .bonde-forslag .bonde-gruppenavn { padding-top: 0; }
   .bonde-dialogbunn { padding: 14px 18px 16px; }
 }
 @media (max-width: 480px) {

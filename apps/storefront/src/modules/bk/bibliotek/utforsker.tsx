@@ -20,7 +20,7 @@ import Detalj from "./detalj"
 import { Fargerad, Grupper, StyringKontekst, Tomt, Utvalgslenke, Valgte } from "./filtergrupper"
 import { Plantenavn, Treffliste } from "./fliser"
 import { animer, maal, rolig, stopp, VARIGHET } from "./flyt"
-import { FARGER, KULDE, LEVETIDER } from "./tekster"
+import { FARGER, KULDE, LEVETIDER, NYANSENOKLER } from "./tekster"
 import {
   adresse,
   antallValgt,
@@ -135,6 +135,7 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
   const ordbok = useMemo(
     () => ({
       farge: Object.fromEntries(FARGER.map((farge) => [farge, t(`verdi.farge.${farge as "hvit"}`)])),
+      nyanse: Object.fromEntries(NYANSENOKLER.map((nyanse) => [nyanse, t(`verdi.nyanse.${nyanse}`)])),
       levetid: Object.fromEntries(LEVETIDER.map((levetid) => [levetid, t(`verdi.levetid.${levetid as "ettarig"}`)])),
       kulde: Object.fromEntries(KULDE.map((kulde) => [kulde, t(`verdi.kulde.${kulde as "hardfor"}`)])),
     }),

@@ -49,7 +49,7 @@ html:has(.utforsker) { scrollbar-gutter: stable; }
 .bibside .sok input::placeholder { color: var(--dus); }
 .bibside .sok input:focus-visible { outline-offset: 1px; }
 
-.bibside .prikk { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, var(--f) 50%, var(--f2) 50%); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .14); }
+.bibside .prikk { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--f); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .14); }
 .bibside .antall { font-size: 14px; font-weight: 550; color: var(--dus); font-variant-numeric: tabular-nums; }
 .bibside .smalltittel { font: 700 13px/1.3 var(--sans); letter-spacing: .02em; color: var(--dus); }
 
@@ -90,6 +90,11 @@ html:has(.utforsker) { scrollbar-gutter: stable; }
 .bibside .data dt { color: var(--dus); }
 .bibside .data dd { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-align: right; }
 .bibside .data + :is(.smalltittel, .ingenbonde) { margin-top: 24px; }
+/* Fargen: en prikk for hver nyanse (fliser.tsx, fargefakta), og nyansenavnene i dus skrift under teksten. */
+.bibside .data dd:has(.toner) { flex-wrap: wrap; justify-content: flex-end; }
+.bibside .toner { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+.bibside .fargetekst { display: flex; flex-direction: column; }
+.bibside .fargetekst small { font-size: 13px; font-weight: 400; color: var(--dus); }
 
 .bibside .dyrkere { display: grid; gap: 2px; margin-top: 6px; }
 .bibside .dyrker { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 0 -10px; padding: 8px 10px; border-radius: 16px; font-size: 14px; line-height: 1.35; color: var(--dus); }

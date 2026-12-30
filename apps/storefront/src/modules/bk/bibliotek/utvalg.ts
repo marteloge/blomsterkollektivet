@@ -1,5 +1,5 @@
 import { Droppbonde, Oversiktssort, SelgesI } from "@lib/bk/typer"
-import { FARGER, KULDE, LEVETIDER } from "./tekster"
+import { FARGER, KULDE, LEVETIDER, nyanserFor } from "./tekster"
 
 // UTVALGET på oversikten (/blomst) og slektssiden (/blomst/<slekt>): søket, filtrene, visningen og den valgte sorten.
 // Alt står i adressen, så et utvalg kan deles og virker uten JavaScript. Rene funksjoner, brukt både på tjeneren (første
@@ -181,8 +181,13 @@ export const antallValgt = (utvalg: Utvalg) =>
 
 export const harValg = (utvalg: Utvalg) => Boolean(utvalg.q) || antallValgt(utvalg) > 0
 
-// Ordene søket kjenner i tillegg til navnene i dataene: fargene, livssyklusen og kulden på språket som vises.
-export type Ordbok = { farge: Record<string, string>; levetid: Record<string, string>; kulde: Record<string, string> }
+// Ordene søket kjenner i tillegg til navnene i dataene: fargene, nyansene, livssyklusen og kulden på språket som vises.
+export type Ordbok = {
+  farge: Record<string, string>
+  nyanse: Record<string, string>
+  levetid: Record<string, string>
+  kulde: Record<string, string>
+}
 
 // Små bokstaver uten aksenter, så «rose» finner «Rosé». Søket og ordene gjøres enkle på samme måte (å blir a).
 const enkel = (tekst: string) =>
@@ -217,6 +222,7 @@ export const lagFiltrering = (alle: Bibliotekssort[], ord: Ordbok): Filtrering =
           sort.serie?.navn,
           sort.farge,
           ...sort.fargegrupper.map((gruppe) => ord.farge[gruppe]),
+          ...nyanserFor(sort).map((nyanse) => ord.nyanse[nyanse]),
           sort.art.slekt.navn,
           sort.art.slekt.latinsk_navn,
           sort.art.navn,

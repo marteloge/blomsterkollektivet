@@ -21,7 +21,12 @@ const Plantesort = model
     // Fargen med ord, «lys gul». Fargegruppene er de grove fargene den hører til, verdier fra FARGEGRUPPER.
     // Fargen kan oversettes. Uten oversettelse viser butikken fargegruppene på de andre språkene (lib/navnevisning.ts).
     farge: model.text().translatable().nullable(),
+    // Fargegruppene følger alltid nyansene (fargegrupperAv i felles.ts), så filteret og hovedfargen virker som før.
     fargegrupper: model.array().default([]),
+    // Nyansene, nøkler fra NYANSER i felles.ts («aprikos», «lavendel»), i rekkefølge: den første er hovedfargen.
+    // Ingen øvre grense. Tom bare for sorter fra før nyansene kom og som ennå ikke er fylt (scripts/fyll-nyanser.ts);
+    // da viser API-et fargegruppene som nyanser (lib/nyanser.ts).
+    nyanser: model.array().default([]),
     blomst_cm_min: model.number().nullable(),
     blomst_cm_max: model.number().nullable(),
     // Bare når sorten avviker fra arten. Ellers gjelder artens høyde.

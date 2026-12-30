@@ -1028,6 +1028,19 @@ Laget 2026-12-30, etter at Marte ba om å få se «det forrige designet av plant
 
 Ikke bestemt: hvilken utgave av plantebiblioteket, og hvilken skrift.
 
+## Runde 22: nyanser
+
+Bygget 2026-12-30, etter at Marte ville ha «flere nyanser av en farge … aprikos, lavendel, lilla, lyserosa, fersken», gjerne flere enn fire, og spurte: «Tenkte på sirkel i biblioteket så vises det bare 2. Kan en vise sirkler av alle tonene i stedet?» Hun ba meg ta valgene.
+
+- **En fast palett på 32 nyanser**, to til fem i hver av de ti fargegruppene, fra lyst til mørkt: hvit, kremhvit, champagne; lys gul, gul, gyllen; fersken, aprikos, oransje, korall, terrakotta; lyserosa, rosa, laks, gammelrosa, sterk rosa; rød, mørk rød, burgunder; lavendel, mauve, lilla, mørk lilla; lyseblå, blå, mørk blå; limegrønn, grønn; bronse, brun, sjokolade; svart. Fast liste og ikke fritekst, fordi en nyanse da kan søkes opp, oversettes og tegnes som en prikk. Fargene på prikkene står i `apps/storefront/src/modules/bk/bibliotek/tekster.ts`.
+- **Én prikk per nyanse**, i rekkefølge, uten tak, på sortssiden og i panelet i plantebiblioteket. Den delte prikken med to farger er borte. Fargeteksten («hvit med skjær av skjellrosa») står som før, og navnene på nyansene står små under når teksten ikke alt sier dem. Uten fargetekst (ofte på de andre språkene) er navnene teksten.
+- **Kortene i oversikten har ingen prikker.** De er holdt rene (hode, slekt, navn), slik Marte valgte i runde 21.
+- **Filteret er de ti fargene som før.** Nyansene finnes i søket i stedet: «aprikos», «lavendel», «kremhvit», og «apricot» på engelsk. Trettito valg i filteret ble for mye.
+- **Bonden velger nyanser i skjemaet** der hun før krysset av fargegrupper: paletten gruppe for gruppe, og over den listen med det hun har valgt, i den rekkefølgen hun trykket. Den første er «Hovedfarge», og hver av de andre har «Gjør til hovedfarge» og et kryss. Før ble rekkefølgen den faste i listen, så hun kunne ikke si hvilken farge som var hovedfargen.
+- **Sortene som fantes, har fått nyanser ut fra fargeteksten.** Fargegruppene er de samme som før på alle. 344 av 537 fikk en annen nyanse enn fargegruppens egen, og de står i [`kilder/nyanser-forslag-2026-12-30.md`](kilder/nyanser-forslag-2026-12-30.md) så de kan ses over.
+
+Skjermbilder: [`../design/runde21/nyanser-sortside.png`](../design/runde21/nyanser-sortside.png) og [`../design/runde21/nyanser-panel.png`](../design/runde21/nyanser-panel.png).
+
 ## Må bestemmes
 
 - Font. Marte er ikke fornøyd med Allo, se runde 6. Fargene fra runde 5 står

@@ -11,34 +11,39 @@ import { emitEventStep } from "@medusajs/medusa/core-flows"
 import { norsk } from "../../lib/tekster"
 import { valider } from "../../lib/valider"
 import { PLANTEBIBLIOTEK_MODULE } from "../../modules/plantebibliotek"
-import { FARGEGRUPPER } from "../../modules/plantebibliotek/models/felles"
 import type PlantebibliotekService from "../../modules/plantebibliotek/service"
 import { OVERSETTBARE } from "./oversettelse"
-import { cm, fraTil, valgfri } from "./skjema"
+import { cm, fargefelt, fargesatt, fraTil, valgfri } from "./skjema"
 
 // ADMINISTRATOR RETTER EN SORT som er godkjent: navnene, serien, fargen, målene, egenskapene og omtalen.
 // Fargen og omtalen her er de norske, oversettelsene rettes for seg. Adressen (handle) står fast: den står i lenker,
 // QR-koder, søknader og utkast. Bildene rettes ikke her.
 
-export const sortrettingSkjema = z
-  .object({
-    navn: z.string().trim().min(1).max(80),
-    fullt_navn: z.string().trim().min(2).max(80),
-    andre_navn: z.array(z.string().trim().min(1).max(60)).max(20),
-    // Serien må høre til samme art. Null tar sorten ut av serien.
-    serie_id: z.string().min(1).nullable(),
-    farge: valgfri(OVERSETTBARE.plantesort.farge),
-    // Filtrene i butikken bygger på fargegruppene, så en sort må ha minst én.
-    fargegrupper: z.array(z.enum(FARGEGRUPPER)).min(1),
-    blomst_cm_min: cm.nullable(),
-    blomst_cm_max: cm.nullable(),
-    hoyde_cm_min: cm.nullable(),
-    hoyde_cm_max: cm.nullable(),
-    egenskaper: z.array(z.string().trim().min(1).max(40)).max(12),
-    omtale: valgfri(OVERSETTBARE.plantesort.omtale),
-  })
-  .refine(fraTil("blomst_cm_min", "blomst_cm_max"), norsk("skjema.blomstMinMax"))
-  .refine(fraTil("hoyde_cm_min", "hoyde_cm_max"), norsk("skjema.hoydeMinMax"))
+// Nyansene setter fargegruppene (fargesatt i skjema.ts). En sort må ha minst én farge.
+export const sortrettingSkjema = fargesatt(
+  z
+    .object({
+      navn: z.string().trim().min(1).max(80),
+      fullt_navn: z.string().trim().min(2).max(80),
+      andre_navn: z.array(z.string().trim().min(1).max(60)).max(20),
+      // Serien må høre til samme art. Null tar sorten ut av serien.
+      serie_id: z.string().min(1).nullable(),
+      farge: valgfri(OVERSETTBARE.plantesort.farge),
+      ...fargefelt,
+      blomst_cm_min: cm.nullable(),
+      blomst_cm_max: cm.nullable(),
+      hoyde_cm_min: cm.nullable(),
+      hoyde_cm_max: cm.nullable(),
+      egenskaper: z.array(z.string().trim().min(1).max(40)).max(12),
+      omtale: valgfri(OVERSETTBARE.plantesort.omtale),
+    })
+    // Medusa gjør bare et rent objektskjema strengt av seg selv. Med fargesatt rundt må det sies her, så et
+    // feilskrevet felt fortsatt gir 400 og ikke bare blir borte.
+    .strict()
+    .refine(fraTil("blomst_cm_min", "blomst_cm_max"), norsk("skjema.blomstMinMax"))
+    .refine(fraTil("hoyde_cm_min", "hoyde_cm_max"), norsk("skjema.hoydeMinMax")),
+  true
+)
 
 type Retting = z.infer<typeof sortrettingSkjema> & { id: string }
 
@@ -66,6 +71,7 @@ const rettSortStep = createStep(
       serie_id: sort.serie?.id ?? null,
       farge: sort.farge,
       fargegrupper: sort.fargegrupper,
+      nyanser: sort.nyanser,
       blomst_cm_min: sort.blomst_cm_min,
       blomst_cm_max: sort.blomst_cm_max,
       hoyde_cm_min: sort.hoyde_cm_min,

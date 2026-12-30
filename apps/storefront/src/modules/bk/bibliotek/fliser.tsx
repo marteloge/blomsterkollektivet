@@ -1,8 +1,9 @@
 import { sortadresse } from "@lib/bk/nettsted"
 import { Fargegruppe, Visningsnavn } from "@lib/bk/typer"
+import { stor } from "@modules/bk/felles/format"
 import { useTranslations } from "next-intl"
 import { CSSProperties, memo, MouseEvent } from "react"
-import { FARGER, sortfarger } from "./tekster"
+import { FARGEHEX, FARGER, Formaterer, NYANSER, nyanserFor, Oversetter, somListe } from "./tekster"
 import { Bibliotekssort, FREMME, hovedfarge, SAMLES_OVER, Visning } from "./utvalg"
 
 // SORTSKORTENE i plantebiblioteket (Svev, designmalen #bibliotek): blomsterhodet på samme flate for alle, med luft
@@ -20,10 +21,45 @@ type Blomst = { sort: Bibliotekssort; i: number; valgt: boolean; velg: Velgfunks
 // Bilder lenger ned enn de første radene lastes først når de nærmer seg skjermen.
 const LAT = 18
 
-// Prikken i fargevalgene og på flisen. To fargegrupper gir en delt prikk.
+// Prikken for en fargegruppe i fargevalgene og over gruppene i oversikten. Ukjent gruppe står hvit.
 export function Prikk({ grupper }: { grupper: string[] }) {
-  const farger = sortfarger(grupper)
-  return <i className="prikk" style={{ "--f": farger["--t"], "--f2": farger["--t2"] } as CSSProperties} aria-hidden="true" />
+  const gruppe = grupper[0]
+  const hex = gruppe && gruppe in FARGEHEX ? FARGEHEX[gruppe as Fargegruppe] : FARGEHEX.hvit
+  return <i className="prikk" style={{ "--f": hex } as CSSProperties} aria-hidden="true" />
+}
+
+// Fargen i faktalisten på sortsiden og i panelet: én prikk for hver nyanse, i sortens rekkefølge, og teksten.
+// Prikkene er pynt; navnene står som tekst. Har sorten en egen fargetekst («hvit med gul midte»), står den, og
+// nyansenavnene står under i dus skrift når teksten ikke alt nevner dem alle. Uten fargetekst er navnene teksten.
+// null når sorten verken har tekst eller nyanser.
+export const fargefakta = (
+  t: Oversetter,
+  format: Formaterer,
+  sort: { farge: string | null; fargegrupper: string[]; nyanser?: string[] }
+) => {
+  const nyanser = nyanserFor(sort)
+  const navn = nyanser.map((nyanse) => t(`verdi.nyanse.${nyanse as "hvit"}`).toLowerCase())
+  const tekst = sort.farge ?? (navn.length ? somListe(format, navn) : null)
+  if (!tekst) {
+    return null
+  }
+  const liten = tekst.toLowerCase()
+  const under = sort.farge && navn.some((ord) => !liten.includes(ord)) ? stor(somListe(format, navn)) : null
+  return (
+    <>
+      {nyanser.length > 0 && (
+        <span className="toner" aria-hidden="true">
+          {nyanser.map((nyanse, i) => (
+            <i key={i} className="prikk" style={{ "--f": NYANSER[nyanse].hex } as CSSProperties} />
+          ))}
+        </span>
+      )}
+      <span className="fargetekst">
+        {stor(tekst)}
+        {under && <small>{under}</small>}
+      </span>
+    </>
+  )
 }
 
 // Handleposen: kan bestilles nå. Som ikon i tekst, eller i en kobolt skive i hjørnet av bildet.

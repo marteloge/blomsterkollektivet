@@ -83,7 +83,13 @@
 /* Uten skript blar ingenting: pilene og telleren er borte, og småbildene er lenker til bildene. */
 html:not(.js) .bibsort :is(.gpil, .gteller) { display: none; }
 
-.bibsort .prikk { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, var(--t, #FFFFFF) 50%, var(--t2, var(--t, #FFFFFF)) 50%); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .14); }
+/* Fargen i faktaene: en prikk for hver nyanse (fliser.tsx, fargefakta), og nyansenavnene i dus skrift under teksten.
+   Den tynne ringen innerst holder de lyse nyansene synlige på papiret. */
+.bibsort .data dd:has(.toner) { flex-wrap: wrap; justify-content: flex-end; }
+.bibsort .toner { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+.bibsort .prikk { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--f); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .14); }
+.bibsort .fargetekst { display: flex; flex-direction: column; }
+.bibsort .fargetekst small { font-size: 13px; font-weight: 400; color: var(--dus); }
 
 /* BØNDENE: «Kan bestilles av», «Dyrkes av» og prøvedroppene for seg. Bonde uten bilde: forbokstaven i sirkelen. */
 .bibsort .s1tekst .smalltittel { margin-top: 24px; }

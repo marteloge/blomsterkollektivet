@@ -315,6 +315,7 @@ export const da: Tekster = {
   "skjema.sammeBilde": "Det samme billede er med flere gange",
   "skjema.skrivTillatelse": "Skriv hvem der har givet tilladelsen",
   "skjema.velgArt": "Vælg en art, eller tilføj en ny",
+  "skjema.velgFarge": "Vælg mindst én farve",
 
   // Forespørgslerne (/foresporsel).
   "epost.foresporsel.emne": "Forespørgsel fra {navn}: {anledning}",

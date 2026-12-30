@@ -2,6 +2,7 @@ import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 import { z } from "@medusajs/framework/zod"
 import { lesNavnevisning } from "../../../../lib/navnevisning"
+import { nyanserFor } from "../../../../lib/nyanser"
 import { BRUK, FARGEGRUPPER, LEVETIDER } from "../../../../modules/plantebibliotek/models/felles"
 
 // GET /store/plantebibliotek/sorter
@@ -74,7 +75,8 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
     ? await query.graph({
         entity: "plantesort",
         fields: [
-          "id", "handle", "navn", "fullt_navn", "farge", "fargegrupper", "blomst_cm_min", "blomst_cm_max", "egenskaper",
+          "id", "handle", "navn", "fullt_navn", "farge", "fargegrupper", "nyanser", "blomst_cm_min", "blomst_cm_max",
+          "egenskaper",
           // Id-ene på arten og slekten trengs for å finne oversettelsene av navnene.
           "art.id", "art.handle", "art.latinsk_navn", "art.navn", "art.levetid",
           "art.slekt.id", "art.slekt.handle", "art.slekt.navn", "art.slekt.latinsk_navn",
@@ -97,6 +99,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
             {
               ...sort,
               farge: vis.farge(sort),
+              nyanser: nyanserFor(sort),
               art: { ...sort.art, ...vis.navn(sort.art), slekt: { ...sort.art.slekt, ...vis.navn(sort.art.slekt) } },
               bilder: sort.bilder.filter((bilde) => bilde?.status === "godkjent"),
             },

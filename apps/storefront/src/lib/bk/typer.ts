@@ -123,6 +123,7 @@ export type Droppsort = {
   // Fargen med ord. null når den ikke er oversatt til språket: vis fargegruppene.
   farge: string | null
   fargegrupper: string[]
+  nyanser?: string[]
   serie: string | null
   serieomtale: string | null
   art: { handle: string; latinsk_navn: string; slekt: { handle: string } & Visningsnavn } & Visningsnavn
@@ -217,6 +218,8 @@ export type Sorttreff = {
   fullt_navn: string
   farge: string | null
   fargegrupper: string[]
+  // Nyansene i rekkefølge, den første er hovedfargen. Valgfri, så butikken tåler et svar fra før feltet kom.
+  nyanser?: string[]
   blomst_cm_min: number | null
   blomst_cm_max: number | null
   egenskaper: string[]
@@ -269,6 +272,8 @@ export type Oversiktssort = {
   // Fargen med ord. null når den ikke er oversatt til språket: vis fargegruppene (fargetekst i bibliotek/tekster.ts).
   farge: string | null
   fargegrupper: string[]
+  // Nyansene i rekkefølge, den første er hovedfargen. Valgfri, så butikken tåler et svar fra før feltet kom.
+  nyanser?: string[]
   blomst_cm_min: number | null
   blomst_cm_max: number | null
   art: {
@@ -302,6 +307,8 @@ export type Sortoppslag = {
   andre_navn: string[]
   farge: string | null
   fargegrupper: string[]
+  // Nyansene i rekkefølge, den første er hovedfargen. Valgfri, så butikken tåler et svar fra før feltet kom.
+  nyanser?: string[]
   blomst_cm_min: number | null
   blomst_cm_max: number | null
   hoyde_cm_min: number | null
@@ -366,6 +373,8 @@ export type Slektssort = {
   fullt_navn: string
   farge: string | null
   fargegrupper: string[]
+  // Nyansene i rekkefølge, den første er hovedfargen. Valgfri, så butikken tåler et svar fra før feltet kom.
+  nyanser?: string[]
   blomst_cm_min: number | null
   blomst_cm_max: number | null
   hoyde_cm_min: number | null
@@ -559,6 +568,12 @@ export type Kodeutsending = {
 
 // Sorter bonden foreslår til plantebiblioteket. Administrator retter og godkjenner dem i Medusa-admin.
 export type Fargegruppe = "hvit" | "gul" | "oransje" | "rosa" | "rod" | "lilla" | "bla" | "gronn" | "brun" | "svart"
+// Nyansene til en sort (NYANSER i modules/bk/bibliotek/tekster.ts). Hver fargegruppe er også en nyanse.
+export type Nyanse =
+  | Fargegruppe
+  | "kremhvit" | "champagne" | "lysgul" | "gyllen" | "fersken" | "aprikos" | "korall" | "terrakotta"
+  | "lyserosa" | "laks" | "gammelrosa" | "sterkrosa" | "morkrod" | "burgunder" | "lavendel" | "mauve"
+  | "morklilla" | "lysebla" | "morkbla" | "lime" | "bronse" | "sjokolade"
 export type Levetid = "ettarig" | "toarig" | "flerarig"
 export type Bruk = "snittblomst" | "torkeblomst" | "bed" | "krukke" | "pollinator" | "spiselig"
 export type Lys = "sol" | "halvskygge" | "skygge"
@@ -571,6 +586,8 @@ export type Sortfakta = {
   serie: string | null
   farge: string
   fargegrupper: Fargegruppe[]
+  // Nyansene bonden har valgt, i den rekkefølgen hun valgte dem. Medusa regner ut fargegruppene av dem.
+  nyanser?: Nyanse[]
   blomst_cm_min: number | null
   blomst_cm_max: number | null
   // Bare når sorten avviker fra arten.

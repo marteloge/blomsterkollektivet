@@ -1,12 +1,13 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import BondePlantesort from "../links/bonde-plantesort"
+import { nyanserFor } from "./nyanser"
 
 // SORTENE BØNDENE HAR FORESLÅTT, slik bonden og administrator ser dem. Her leses det bare.
 // Endringer gjøres i arbeidsflytene i src/workflows/plantebibliotek/sortforslag.ts.
 
 const FORSLAGSFELT = [
-  "id", "handle", "navn", "fullt_navn", "farge", "fargegrupper", "blomst_cm_min", "blomst_cm_max",
+  "id", "handle", "navn", "fullt_navn", "farge", "fargegrupper", "nyanser", "blomst_cm_min", "blomst_cm_max",
   "hoyde_cm_min", "hoyde_cm_max", "egenskaper", "omtale", "status", "merknad", "created_at",
   "rettet_at", "forrige",
   "serie.navn",
@@ -75,6 +76,7 @@ export async function lesForslagForBonde(container: MedusaContainer, bonde_id: s
                 serie: rad.serie?.navn ?? null,
                 farge: rad.farge ?? "",
                 fargegrupper: rad.fargegrupper,
+                nyanser: nyanserFor(rad),
                 blomst_cm_min: rad.blomst_cm_min,
                 blomst_cm_max: rad.blomst_cm_max,
                 hoyde_cm_min: rad.hoyde_cm_min,
@@ -179,6 +181,7 @@ export async function lesForslagForAdmin(container: MedusaContainer) {
         serie: rad.serie?.navn ?? null,
         farge: rad.farge ?? "",
         fargegrupper: rad.fargegrupper,
+        nyanser: nyanserFor(rad),
         blomst_cm_min: rad.blomst_cm_min,
         blomst_cm_max: rad.blomst_cm_max,
         hoyde_cm_min: rad.hoyde_cm_min,

@@ -3,14 +3,16 @@
 import { foreslaSort, rettSortforslag } from "@lib/bk/bonde"
 import {
   Artfakta,
+  Fargegruppe,
   Forslagsbilde,
+  Nyanse,
   Sortfakta,
   Sortforslag,
   Sortinnsending,
   Sortretting,
   Valgbarart,
 } from "@lib/bk/typer"
-import { FARGEHEX } from "@modules/bk/bibliotek/tekster"
+import { NYANSENOKLER, NYANSER, nyanserFor } from "@modules/bk/bibliotek/tekster"
 import { stor } from "@modules/bk/felles/format"
 import { useFormatter, useTranslations } from "next-intl"
 import {
@@ -25,10 +27,12 @@ import {
   useState,
   useTransition,
 } from "react"
+import { flushSync } from "react-dom"
 import { Linje } from "./felter"
 import { BILDETYPER, lastOppBilde, useBildefeil } from "./last-opp-bilde"
+import { fargegrupperAv, somHovedfarge, taBortNyanse, veksleNyanse } from "./nyansevalg"
 import Sokevalg from "./sokevalg"
-import { BRUK, FARGEGRUPPER, LEVETID, LYS } from "./tekster"
+import { BRUK, LEVETID, LYS } from "./tekster"
 
 // SKJEMAET «LEGG TIL EN SORT», i en boks over siden (Marte 2026-12-19). Boksen åpnes fra søknaden og oppsettet,
 // som selv er skjemaer, og et skjema kan ikke ligge i et annet. Feltene peker derfor på et skjema som ikke finnes
@@ -79,7 +83,7 @@ function startFra(retting: Sortretting): Start {
           }
         : {}),
     },
-    valgt: { fargegrupper: sort.fargegrupper, art_bruk: art?.bruk ?? [], art_lys: art?.lys ?? [] },
+    valgt: { art_bruk: art?.bruk ?? [], art_lys: art?.lys ?? [] },
   }
 }
 
@@ -104,6 +108,9 @@ type Props = {
 
 export default function Sortforslagsskjema({ arter, navn = "", rett, ferdig, avbryt }: Props) {
   const start = rett ? startFra(rett.retting) : { verdier: {}, valgt: {} }
+  // Retter hun et forslag fra før nyansene kom, starter hun fra fargegruppene: hver gruppe er selv en nyanse.
+  const startnyanser = rett ? nyanserFor(rett.retting.sort) : []
+  const [nyanser, settNyanser] = useState<Nyanse[]>(startnyanser)
   const ingen = useId()
   const serieliste = useId()
   const tittel = useId()
@@ -141,6 +148,7 @@ export default function Sortforslagsskjema({ arter, navn = "", rett, ferdig, avb
     // Retter hun et forslag, er feltene fylt ut fra før. Da er det bare det hun har endret, som blir borte.
     const pabegynt =
       bilder.length !== (rett?.retting.bilder.length ?? 0) ||
+      nyanser.join() !== startnyanser.join() ||
       Array.from(boks.current?.elements ?? []).some(
         (felt) =>
           (felt instanceof HTMLInputElement &&
@@ -229,7 +237,9 @@ export default function Sortforslagsskjema({ arter, navn = "", rett, ferdig, avb
       fullt_navn: tekst("fullt_navn"),
       serie: tekst("serie") || null,
       farge: tekst("farge"),
-      fargegrupper: valgte("fargegrupper", FARGEGRUPPER),
+      // Fargegruppene sendes også, så skjemaet virker mot en Medusa fra før nyansene kom.
+      fargegrupper: fargegrupperAv(nyanser, (nyanse) => NYANSER[nyanse].gruppe),
+      nyanser,
       blomst_cm_min: tall("blomst_cm_min"),
       blomst_cm_max: tall("blomst_cm_max"),
       hoyde_cm_min: tall("hoyde_cm_min"),
@@ -240,8 +250,8 @@ export default function Sortforslagsskjema({ arter, navn = "", rett, ferdig, avb
         .filter(Boolean),
       omtale: tekst("omtale") || null,
     }
-    if (sort.fargegrupper.length === 0) {
-      settFeil(tf("feil.fargegruppe"))
+    if (nyanser.length === 0) {
+      settFeil(tf("feil.nyanse"))
       return
     }
     if (sort.egenskaper.length > 12 || sort.egenskaper.some((egenskap) => egenskap.length > 40)) {
@@ -468,14 +478,7 @@ export default function Sortforslagsskjema({ arter, navn = "", rett, ferdig, avb
             />
             <Felt tittel={tf("farge")} name="farge" required maxLength={60} placeholder={tf("fargePlassholder")} />
           </div>
-          <Avkrysninger
-            tittel={tf("fargegrupper")}
-            name="fargegrupper"
-            valg={FARGEGRUPPER}
-            ord={(verdi) => t(`fargegrupper.${verdi}`)}
-            prikker={FARGEHEX}
-            hjelp={tf("fargegrupperHjelp")}
-          />
+          <Nyansevalg valgte={nyanser} endre={settNyanser} />
           <details className="bonde-detaljer">
             <summary>{tf("flereOmSorten")}</summary>
             <div className="bonde-felter">
@@ -677,13 +680,12 @@ function Maned(props: { tittel: string; name: string }) {
   )
 }
 
-// Valgene står som piller som fylles når de er valgt. «prikker» gir hver pille en fargeprikk.
+// Valgene står som piller som fylles når de er valgt.
 function Avkrysninger<T extends string>(props: {
   tittel: string
   name: string
   valg: T[]
   ord: (verdi: T) => string
-  prikker?: Record<string, string>
   hjelp?: string
 }) {
   const ingen = useContext(Utenfor)
@@ -701,12 +703,143 @@ function Avkrysninger<T extends string>(props: {
               value={verdi}
               defaultChecked={start.valgt[props.name]?.includes(verdi)}
             />
-            {props.prikker && <span className="bonde-prikk" style={{ background: props.prikker[verdi] }} />}
             {props.ord(verdi)}
           </label>
         ))}
       </div>
       {props.hjelp && <small className="bonde-hjelp">{props.hjelp}</small>}
+    </fieldset>
+  )
+}
+
+// Paletten gruppe for gruppe, i rekkefølgen NYANSER står i.
+const NYANSEGRUPPER: { gruppe: Fargegruppe; nyanser: Nyanse[] }[] = []
+for (const nyanse of NYANSENOKLER) {
+  const { gruppe } = NYANSER[nyanse]
+  const siste = NYANSEGRUPPER[NYANSEGRUPPER.length - 1]
+  if (siste?.gruppe === gruppe) {
+    siste.nyanser.push(nyanse)
+  } else {
+    NYANSEGRUPPER.push({ gruppe, nyanser: [nyanse] })
+  }
+}
+
+const Hake = () => (
+  <svg className="bonde-hake" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+    <path d="M3 8.5 6.5 12 13 4.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+// Fargene på sorten (Marte 2026-12-30). Hun krysser av nyansene i paletten, og de havner i listen over i den
+// rekkefølgen hun trykket. Den første er hovedfargen. I listen kan hver tas bort eller gjøres til hovedfarge med ett
+// trykk. Avkrysningsrutene og knappene er vanlige skjemaelementer, så alt går med tastaturet. At en nyanse er valgt,
+// vises med en hake i tillegg til fyllet, og hovedfargen med ordet «Hovedfarge».
+function Nyansevalg({ valgte, endre }: { valgte: Nyanse[]; endre: (nyanser: Nyanse[]) => void }) {
+  const ingen = useContext(Utenfor)
+  const tb = useTranslations("bibliotek")
+  const tf = useTranslations("admin.sortforslag")
+  const id = useId()
+  // Knappen hun trykket på, forsvinner eller flytter seg. Listen tegnes på nytt med en gang (flushSync), og fokuset
+  // flyttes til elementet med nøkkelen «fokus» etterpå, så det ikke havner øverst i boksen.
+  const elementer = useRef(new Map<string, HTMLElement>())
+  const [melding, settMelding] = useState("")
+  const endreOgFlytt = (nyanser: Nyanse[], fokus: string) => {
+    flushSync(() => endre(nyanser))
+    elementer.current.get(fokus)?.focus()
+  }
+  const navn = (nyanse: Nyanse) => tb(`verdi.nyanse.${nyanse}`)
+  const husk = (nokkel: string) => (element: HTMLElement | null) => {
+    if (element) {
+      elementer.current.set(nokkel, element)
+    } else {
+      elementer.current.delete(nokkel)
+    }
+  }
+
+  return (
+    <fieldset className="bonde-valg bonde-nyansevalg">
+      <legend>{tf("nyanser")}</legend>
+      <small className="bonde-hjelp">{tf("nyanserHjelp")}</small>
+      <div className="bonde-valgtenyanser">
+        <span id={`${id}-valgte`} className="bonde-nyanseoverskrift">
+          {tf("valgteNyanser")}
+        </span>
+        {valgte.length ? (
+          <ol aria-labelledby={`${id}-valgte`}>
+            {valgte.map((nyanse, i) => (
+              <li key={nyanse} className={i === 0 ? "bonde-hovednyanse" : undefined}>
+                <span className="bonde-prikk" style={{ background: NYANSER[nyanse].hex }} aria-hidden="true" />
+                <span className="bonde-nyansenavn">{navn(nyanse)}</span>
+                {i === 0 ? (
+                  <span className="bonde-hovedmerke">{tf("hovedfarge")}</span>
+                ) : (
+                  <button
+                    type="button"
+                    className="bonde-tekstknapp"
+                    aria-label={tf("gjorTilHovedfargeNavn", { navn: navn(nyanse) })}
+                    onClick={() => {
+                      settMelding(tf("erHovedfarge", { navn: navn(nyanse) }))
+                      endreOgFlytt(somHovedfarge(valgte, nyanse), `liste-${nyanse}`)
+                    }}
+                  >
+                    {tf("gjorTilHovedfarge")}
+                  </button>
+                )}
+                <button
+                  ref={husk(`liste-${nyanse}`)}
+                  type="button"
+                  className="bonde-nyansekryss"
+                  aria-label={tf("taBortNyanse", { navn: navn(nyanse) })}
+                  onClick={() => {
+                    settMelding("")
+                    endreOgFlytt(taBortNyanse(valgte, nyanse), `palett-${nyanse}`)
+                  }}
+                >
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <path d="M5 5l10 10M15 5 5 15" strokeLinecap="round" />
+                  </svg>
+                </button>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p>{tf("ingenNyanser")}</p>
+        )}
+      </div>
+      <div className="bonde-palett">
+        {NYANSEGRUPPER.map(({ gruppe, nyanser }) => (
+          <div key={gruppe} className="bonde-nyansegruppe" role="group" aria-labelledby={`${id}-${gruppe}`}>
+            <span id={`${id}-${gruppe}`} className="bonde-gruppenavn">
+              {tb(`verdi.farge.${gruppe}`)}
+            </span>
+            <div className="bonde-valgliste">
+              {nyanser.map((nyanse) => {
+                const pa = valgte.includes(nyanse)
+                return (
+                  <label key={nyanse} className="bonde-pille">
+                    <input
+                      ref={husk(`palett-${nyanse}`)}
+                      form={ingen}
+                      type="checkbox"
+                      checked={pa}
+                      onChange={() => {
+                        endre(veksleNyanse(valgte, nyanse))
+                        settMelding("")
+                      }}
+                    />
+                    <span className="bonde-prikk" style={{ background: NYANSER[nyanse].hex }} aria-hidden="true" />
+                    {navn(nyanse)}
+                    {pa && <Hake />}
+                  </label>
+                )
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="bonde-skjult" role="status">
+        {melding}
+      </p>
     </fieldset>
   )
 }

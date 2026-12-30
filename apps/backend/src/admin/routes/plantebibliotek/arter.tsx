@@ -5,7 +5,6 @@ import {
   Avkrysning,
   BRUK,
   ellerNull,
-  FARGEGRUPPER,
   KULDE,
   LEVETID,
   LYS,
@@ -15,12 +14,12 @@ import {
   Tekstboks,
   Tekstfelt,
   type Bruk,
-  type Fargegruppe,
   type Kulde,
   type Levetid,
   type Lys,
 } from "./felter"
 import { kall, somListe } from "./kall"
+import { Nyansevalg, somNyanser } from "./nyanser"
 import { Oversettelser, type Oversatt } from "./oversettelser"
 
 // ARTENE i plantebiblioteket, med seriene og sortene under. Administrator retter den norske teksten og fakta her,
@@ -46,7 +45,8 @@ type AdminSort = {
   andre_navn: string[]
   serie_id: string | null
   farge: string | null
-  fargegrupper: Fargegruppe[]
+  // De lagrede nyansene, eller fargegruppene når sorten ikke har fått nyanser ennå (lib/nyanser.ts).
+  nyanser: string[]
   blomst_cm_min: number | null
   blomst_cm_max: number | null
   hoyde_cm_min: number | null
@@ -390,7 +390,7 @@ function Sortsskjema({ sort, serier }: { sort: AdminSort; serier: AdminSerie[] }
     navn: sort.navn,
     serie_id: sort.serie_id ?? "",
     farge: sort.farge ?? "",
-    fargegrupper: sort.fargegrupper,
+    nyanser: somNyanser(sort.nyanser),
     blomst_cm_min: somTekst(sort.blomst_cm_min),
     blomst_cm_max: somTekst(sort.blomst_cm_max),
     hoyde_cm_min: somTekst(sort.hoyde_cm_min),
@@ -409,8 +409,8 @@ function Sortsskjema({ sort, serier }: { sort: AdminSort; serier: AdminSerie[] }
       toast.error("Sorten må ha et fullt navn og et navn uten serie.")
       return
     }
-    if (!skjema.fargegrupper.length) {
-      toast.error("Velg minst én fargegruppe. Fargefilteret i butikken bygger på dem.")
+    if (!skjema.nyanser.length) {
+      toast.error("Velg minst én nyanse. Fargefilteret i butikken bygger på dem.")
       return
     }
     const blomstFra = tallEllerFeil("Blomst fra", skjema.blomst_cm_min)
@@ -425,7 +425,8 @@ function Sortsskjema({ sort, serier }: { sort: AdminSort; serier: AdminSerie[] }
       navn: skjema.navn.trim(),
       serie_id: skjema.serie_id || null,
       farge: ellerNull(skjema.farge),
-      fargegrupper: skjema.fargegrupper,
+      // Fargegruppene sendes ikke: Medusa regner dem ut av nyansene.
+      nyanser: skjema.nyanser,
       blomst_cm_min: blomstFra,
       blomst_cm_max: blomstTil,
       hoyde_cm_min: hoydeFra,
@@ -508,13 +509,7 @@ function Sortsskjema({ sort, serier }: { sort: AdminSort; serier: AdminSerie[] }
           endre={endre("hoyde_cm_max")}
         />
       </div>
-      <Avkrysning
-        id={id("fargegrupper")}
-        navn="Fargegrupper"
-        valg={FARGEGRUPPER}
-        valgt={skjema.fargegrupper}
-        endre={endre("fargegrupper")}
-      />
+      <Nyansevalg id={id("nyanser")} valgt={skjema.nyanser} endre={endre("nyanser")} />
       <Tekstboks id={id("omtale")} navn="Omtale" verdi={skjema.omtale} endre={endre("omtale")} maks={MAKS.sortsomtale} />
       <div>
         <Button size="small" disabled={lagring.isPending} onClick={lagre}>

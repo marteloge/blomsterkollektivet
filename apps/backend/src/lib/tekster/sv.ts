@@ -315,6 +315,7 @@ export const sv: Tekster = {
   "skjema.sammeBilde": "Samma bild finns med flera gånger",
   "skjema.skrivTillatelse": "Skriv vem som har gett tillståndet",
   "skjema.velgArt": "Välj en art eller lägg till en ny",
+  "skjema.velgFarge": "Välj minst en färg",
 
   // Förfrågningarna (/foresporsel).
   "epost.foresporsel.emne": "Förfrågan från {navn}: {anledning}",

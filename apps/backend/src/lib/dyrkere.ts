@@ -5,6 +5,7 @@ import { BONDE_MODULE } from "../modules/bonde"
 import type BondeService from "../modules/bonde/service"
 import { DROPPSTATUSER, SYNLIGE_DROPP } from "../modules/dropp/models/felles"
 import { lesNavnevisning } from "./navnevisning"
+import { nyanserFor } from "./nyanser"
 
 // HVEM DYRKER EN SORT. Her leses det bare. En bonde dyrker en sort når sorten står under «Det som vokser her» på siden
 // hennes (bondeside.blomstene, og delen er ikke skjult), eller når hun selger den i et dropp. I et dropp med flere
@@ -188,7 +189,7 @@ export async function lesDyrkere(container: MedusaContainer, locale?: string) {
         entity: "plantesort",
         fields: [
           // Id-ene på arten og slekten trengs for å finne oversettelsene av navnene.
-          "id", "handle", "fullt_navn", "farge", "fargegrupper",
+          "id", "handle", "fullt_navn", "farge", "fargegrupper", "nyanser",
           "art.id", "art.status", "art.slekt.id", "art.slekt.handle", "art.slekt.navn", "art.slekt.latinsk_navn",
           "bilder.url", "bilder.rolle", "bilder.status", "bilder.rekkefolge",
         ],
@@ -207,6 +208,7 @@ export async function lesDyrkere(container: MedusaContainer, locale?: string) {
       fullt_navn: sort.fullt_navn,
       farge: vis.farge(sort),
       fargegrupper: sort.fargegrupper,
+      nyanser: nyanserFor(sort),
       portrett: portrettI(sort.bilder),
       slekt: { handle: sort.art.slekt.handle, ...vis.navn(sort.art.slekt) },
       bonder: [...(dyrkere.get(sort.id) ?? new Map<string, Dropp | null>())]
