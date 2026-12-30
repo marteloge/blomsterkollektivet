@@ -4,18 +4,29 @@
 //
 // x, y og b er venstrekanten, toppen og bredden i prosent av stykket. Høyden følger tegningens egne mål. Det venstre
 // stykket er smalt og høyt (535 × 852), det høyre litt bredere (633 × 844), og de ytterste 13 prosentene av det høyre
-// ligger utenfor vinduet. y holdes fra 0 og opp: i lave vinduer når stykket helt opp til menyen, og det som stikker
-// over, kuttes. vai er hvor mye tegningen vaier i grader: blomster og det som henger, rører seg, redskap nesten
-// ikke. henger: tegningen vrir seg rundt toppen i stedet for bunnen. mobil: den ene tegningen i hvert stykke som
-// står igjen på mobil, hel.
+// ligger utenfor vinduet. y holdes fra omtrent 0 og opp: i lave vinduer når stykket helt opp til menyen, og det som
+// stikker over, kuttes. vai er hvor mye tegningen vaier i grader: blomster rører seg, redskap nesten ikke. henger:
+// tegningen vrir seg rundt toppen i stedet for bunnen. mobil: den ene tegningen i hvert stykke som står igjen på
+// mobil, hel.
 //
-// HARMONI (Marte 2026-12-30: «Mye er rotete satt sammen, du må se at det er harmoni i alt»). Tre regler for g, h og i:
-// - Samme strek. Tegningene er tegnet med ulik strektykkelse (7 til 13 enheter i filen), så bredden er regnet ut
-//   slik at streken blir like tykk på skjermen i alle, omtrent 2,6 til 3 piksler på 1440. Før var saksen dobbelt så
-//   kraftig som buketten, og hanskene halvparten.
-// - To i hvert stykke, én over og én under, med luft mellom, og omtrent like mye til venstre som til høyre.
-// - Tegninger som hører sammen: saks og bøtte, hatt og kurv.
-export type Tegning = { motiv: Motiv; x: number; y: number; b: number; vai?: number; henger?: boolean; mobil?: boolean }
+// HARMONI. Marte 2026-12-30 om de første rundene: «Mye er rotete satt sammen, du må se at det er harmoni i alt»,
+// «Alle alternativene var så firkanta», «Forsiden er mer organisk der de passer sammen bedre». Reglene for m, n og o:
+// - Som på forsiden: blomster vokser inn fra kantene og hjørnene og får kuttes av kanten. Tingene (bøtte, kurv,
+//   hatt, saks) står hele mellom dem. Ingen står rett opp og ned i sin egen rute: alt er vridd litt (vri).
+// - Tegningene griper inn i hverandre uten at strekene krysser. Plassene er prøvd ut med silhuettene på 1440 × 900.
+// - Omtrent samme strek. Tegningene er tegnet med ulik strektykkelse (7 til 13 enheter i filen), så bredden er
+//   regnet ut fra streken: 2,1 til 3,1 piksler på 1440, størst på det som bærer siden.
+export type Tegning = {
+  motiv: Motiv
+  x: number
+  y: number
+  b: number
+  // Hvor mye tegningen er vridd, i grader med klokka, rundt midten av underkanten (eller overkanten, med henger).
+  vri?: number
+  vai?: number
+  henger?: boolean
+  mobil?: boolean
+}
 export type Tegnesett = { navn: string; venstre: Tegning[]; hoyre: Tegning[] }
 
 // Målene på hver tegning (viewBox i filen), så plassen er satt av før filen er lastet.
@@ -55,58 +66,47 @@ export const MAL = {
 } as const
 export type Motiv = keyof typeof MAL
 
-// MIDLERTIDIG: forslagene Marte velger mellom (design/runde23/). g, h og i er andre runde, bygget på d og f, som hun
-// likte best i første. Når hun har valgt, står bare det ene igjen.
+// MIDLERTIDIG: forslagene Marte velger mellom (design/runde23/), tredje runde. Når hun har valgt, står bare det ene
+// igjen.
 export const JORDET: Record<string, Tegnesett> = {
-  g: {
-    navn: "Høsten, ryddet",
+  m: {
+    navn: "Fra jordet",
     venstre: [
-      { motiv: "beskjaeringssaks", x: 21.3, y: 0, b: 47, vai: 0 },
-      { motiv: "blomsterbotte", x: 14.2, y: 40.5, b: 78.5, vai: 0.8, mobil: true },
+      { motiv: "skabiosa", x: -12.7, y: -0.8, b: 77.2, vri: -9, vai: 1 },
+      { motiv: "beskjaeringssaks", x: 55.3, y: 1.8, b: 39.9, vri: 24, vai: 0 },
+      { motiv: "blomsterbotte", x: 25.1, y: 36.5, b: 82.4, vri: 3, vai: 0.6, mobil: true },
     ],
     hoyre: [
-      { motiv: "solhatt", x: 11.3, y: 0, b: 66.9, vai: 0.5 },
-      { motiv: "hostekurv", x: 8.4, y: 61, b: 72.4, vai: 0.4, mobil: true },
+      { motiv: "solhatt", x: 5.8, y: 4, b: 58.9, vri: -10, vai: 0.4 },
+      { motiv: "lovemunn", x: 43.3, y: 4, b: 50.2, vri: 9, vai: 1 },
+      { motiv: "hostekurv", x: 1.5, y: 62.7, b: 68.3, vri: 3, vai: 0.3, mobil: true },
     ],
   },
-  h: {
-    navn: "Buketten og saksen, fylt ut",
+  n: {
+    navn: "Buketten",
     venstre: [
-      { motiv: "bukett", x: 15.4, y: 0, b: 77.1, vai: 0.8, mobil: true },
-      { motiv: "blomstersaks", x: 30.7, y: 66.2, b: 61, vai: 0 },
+      { motiv: "bukett", x: 14.2, y: -1.1, b: 85.3, vri: 10, vai: 0.8, mobil: true },
+      { motiv: "georgine", x: -30.7, y: 52.9, b: 82.9, vri: -6, vai: 0.8 },
+      { motiv: "blomstersaks", x: 54.4, y: 70.1, b: 50.1, vri: -12, vai: 0 },
     ],
     hoyre: [
-      { motiv: "solhatt", x: 11.3, y: 0, b: 66.9, vai: 0.5, mobil: true },
-      { motiv: "hagehansker", x: 19.1, y: 55.2, b: 54.1, vai: 0.4 },
+      { motiv: "solhatt", x: 7.4, y: 2.6, b: 62.1, vri: -8, vai: 0.4, mobil: true },
+      { motiv: "matrem", x: 35.4, y: 40.5, b: 74.5, vri: 8, vai: 1 },
+      { motiv: "hagehansker", x: 2.3, y: 60.9, b: 43.2, vri: -10, vai: 0.3 },
     ],
   },
-  i: {
-    navn: "Blomster i alt",
+  o: {
+    navn: "Mest blomster",
     venstre: [
-      { motiv: "hyssing", x: 21.3, y: 0, b: 66.9, vai: 0.2 },
-      { motiv: "blomsterbotte", x: 14.2, y: 40.5, b: 78.5, vai: 0.8, mobil: true },
+      { motiv: "skabiosa", x: -12.7, y: -0.8, b: 77.2, vri: -9, vai: 1 },
+      { motiv: "valmue", x: 48.9, y: -0.8, b: 50.3, vri: 12, vai: 1.2 },
+      { motiv: "georgine", x: 18.5, y: 43.4, b: 86.7, vri: 5, vai: 0.7, mobil: true },
     ],
     hoyre: [
-      { motiv: "blomsterglass", x: 22, y: 0, b: 50, vai: 0.8 },
-      { motiv: "hostekurv", x: 8.4, y: 61, b: 72.4, vai: 0.4, mobil: true },
+      { motiv: "erteblomst", x: 6.2, y: 2, b: 51, vri: -6, vai: 1 },
+      { motiv: "lovemunn", x: 52.5, y: 0.8, b: 47.9, vri: 6, vai: 1 },
+      { motiv: "matrem", x: 30.7, y: 54.5, b: 71.4, vri: 3, vai: 0.8, mobil: true },
+      { motiv: "blomstersaks", x: 0, y: 75.8, b: 34.8, vri: 6, vai: 0 },
     ],
-  },
-  d: {
-    navn: "Høsten",
-    venstre: [
-      { motiv: "beskjaeringssaks", x: 10, y: 2, b: 46, vai: 0 },
-      { motiv: "blomsterbotte", x: 5, y: 38, b: 76, vai: 0.8, mobil: true },
-      { motiv: "hyssing", x: 58, y: 76, b: 40, vai: 0.2 },
-    ],
-    hoyre: [
-      { motiv: "solhatt", x: 12, y: 2, b: 64, vai: 0.5 },
-      { motiv: "hagehansker", x: 52, y: 37, b: 32, vai: 0.4 },
-      { motiv: "hostekurv", x: 0, y: 63, b: 68, vai: 0.3, mobil: true },
-    ],
-  },
-  f: {
-    navn: "To store",
-    venstre: [{ motiv: "bukett", x: 6, y: 14, b: 96, vai: 1, mobil: true }],
-    hoyre: [{ motiv: "blomstersaks", x: 2, y: 34, b: 80, vai: 0, mobil: true }],
   },
 }

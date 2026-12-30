@@ -37,8 +37,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return sidedata({ tittel: t("tittel"), beskrivelse: t("beskrivelse"), sti: "/for-bonder", bilde: null })
 }
 
-// MIDLERTIDIG: ?tegn=g, h, i, d eller f velger mellom forslagene til tegninger i toppen (design/runde23/), til Marte
-// har valgt.
+// MIDLERTIDIG: ?tegn=m, n eller o velger mellom forslagene til tegninger i toppen (design/runde23/), til Marte har
+// valgt.
 export default async function ForBonder({ searchParams }: { searchParams: Promise<{ tegn?: string }> }) {
   const [bonder, t, topp, { tegn }] = await Promise.all([
     hentBonder(),
@@ -63,7 +63,7 @@ export default async function ForBonder({ searchParams }: { searchParams: Promis
           tittel={topp.rich("tittel", { k: (del) => <em>{del}</em> })}
           intro={topp("tekst")}
           knapp={{ tekst: topp("knapp"), href: "#butikken", pil: "↓" }}
-          tegninger={JORDET[tegn ?? ""] ?? JORDET.g}
+          tegninger={JORDET[tegn ?? ""] ?? JORDET.m}
         />
         <Kapittellinje kapitler={KAPITLER.map((id) => ({ id, navn: t(id) }))} />
         <Butikken bonde={bonde} />

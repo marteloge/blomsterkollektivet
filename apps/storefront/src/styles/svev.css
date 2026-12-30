@@ -72,7 +72,9 @@
 /* PÅ BLOMSTERJORDET: tegningene i toppen på siden for bønder (public/blaatrykk/jordet/, Marte 2026-12-30). Samme
    to stykker som blomstene. Hvilke tegninger, hvor de står og hvordan de rører seg, står som tall i
    modules/bk/landing/jordet.ts og kommer hit som variabler på hver tegning. Høyden følger tegningens egne mål. */
-.svev .tegning { left: var(--x); top: var(--y); width: var(--b); aspect-ratio: var(--ar); }
+/* Vridningen (--vri) står på transform, vaiingen på rotate, begge rundt stilkfestet, så de ikke tar fra hverandre.
+   Fallet ved rulling fortsetter fra vridningen (--rot regnes fra den i svev.tsx). */
+.svev .tegning { left: var(--x); top: var(--y); width: var(--b); aspect-ratio: var(--ar); transform: rotate(var(--vri, 0deg)); }
 /* En blomst kan kuttes i toppen, en hatt kan ikke. I lave vinduer krymper stykkene, så de får plass under menyen. */
 .svev__jordet .svev__venstre { width: min(29.4%, 29.4rem, (var(--svev-hele) - var(--svev-hode) - 1.5rem) * 535 / 852); }
 .svev__jordet .svev__hoyre { width: min(35.7%, 35.7rem, (var(--svev-hele) - var(--svev-hode) - 1.5rem) * 633 / 844); }
@@ -200,11 +202,13 @@
   .svev .svev__tittel { max-width: 95%; font-size: min(12.3cqw, 4rem); }
   .svev .svev__intro { margin-top: 5cqw; width: min(86%, 22.5rem); line-height: 1.48; }
   .svev a.svev__knapp { margin-top: 6cqw; max-width: 86%; }
-  /* På blomsterjordet på mobil: blomster kan vokse inn fra hjørnene og kuttes av kanten, men en halv trillebår er
-     bare en halv trillebår. Her står to hele tegninger nederst, én i hvert stykke (mobil i jordet.ts), og resten
-     er borte. Stykket får formen til tegningen som står igjen. */
-  .svev__jordet .svev__venstre { left: 4%; bottom: 1.25rem; width: min(38%, 10.5rem); aspect-ratio: var(--mobil-ar); }
-  .svev__jordet .svev__hoyre { right: 4%; bottom: 1.25rem; width: min(42%, 11.5rem); aspect-ratio: var(--mobil-ar); }
+  /* På blomsterjordet på mobil: én tegning i hvert stykke (mobil i jordet.ts), og resten er borte. De to kommer inn
+     fra de nederste hjørnene som blomstene på forsiden, vridd som på stor skjerm, og bare så vidt over kanten:
+     en bøtte kan miste bunnen, men ikke halve seg. Stykket får formen til tegningen som står igjen, og blir aldri
+     høyere enn plassen under knappen (10.25rem i .svev__innhold over), så en høy tegning blir smalere på små skjermer. */
+  .svev__jordet :is(.svev__venstre, .svev__hoyre) { bottom: -.75rem; width: min(44%, 11.5rem, calc(max(9.75rem, 24svh) * var(--mobil-ar))); aspect-ratio: var(--mobil-ar); }
+  .svev__jordet .svev__venstre { left: -3%; }
+  .svev__jordet .svev__hoyre { right: -3%; }
   .svev__jordet .tegning { display: none; }
   .svev__jordet .tegning.pa-mobil { display: block; left: 0; top: 0; width: 100%; }
 }

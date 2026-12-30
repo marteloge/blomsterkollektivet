@@ -2049,3 +2049,15 @@ Marte: «velger 2.1. på punkt 1 er jeg litt usikker. Mulig jeg kanskje bør set
 - **`design/runde23/alle-tegninger.png`** viser alle 32 med nummer og navn, så Marte kan si hvilke hun liker best.
 - **Sett lokalt** (Chromium): G, H og I på 1440×900, 1024×768, 1280×720, 1366×650, 1440×700, 1728×1000 og 1920×1080 uten tegninger over teksten, utenfor siden eller oppe i menyen, og på 390 med to hele tegninger. Bryteren på forsiden og «For bønder» på 1440, 390 og 360, på norsk, engelsk, svensk og dansk (på 390). Et trykk går fra forsiden til «For bønder» og tilbake, og riktig side er fylt. Med Tab får lenken fokusring. Bryteren toner ut med resten av teksten når man ruller. Ingen vannrett rulling og ingen feil i konsollen. `tsc` og eslint er grønne.
 - **Ikke sett:** Safari og Firefox, en ekte telefon, skjermleser, høy kontrast. **Ikke lagt ut.** Bryteren kan legges ut alene, men da går tegningene i G med, siden den er standard nå.
+
+### 2026-12-30, kveld: tegningene i tredje runde, satt sammen som forsiden
+
+Marte om G, H og I: «Alle alternativene var så firkanta», og like etter: «Forsiden er mer organisk der de passer sammen bedre».
+
+- **Hva som var firkantet:** fire tegninger, rett opp og ned, i hvert sitt hjørne rundt teksten. På forsiden er blomstene én tegning som er delt opp, så delene griper inn i hverandre og vokser inn fra kantene.
+- **Tre nye forslag** bygget slik: M Fra jordet, N Buketten og O Mest blomster (`?tegn=m`, `n`, `o`, uten valg vises M). Blomstene fra sett 2 (skabiosa, georgine, valmue, løvemunn, erteblomst, matrem) vokser inn fra kantene og kuttes av dem, og bøtta, kurven, hatten, saksene og hanskene står hele mellom dem. G, H, I, D og F er tatt ut av koden.
+- **Tegningene kan vris** (`vri` i `jordet.ts`), og fallet ved rulling fortsetter fra vridningen.
+- **Plassene er prøvd ut med silhuettene**: et lite verktøy i nettleseren fylte hver tegning, la dem på 1440 × 900 og telte hvor de traff hverandre og teksten. I M og N treffer ingen. I O møter stilken på løvemunnen toppen av matremen, og saksen ligger helt inntil.
+- **På mobil** kommer én tegning inn fra hvert av de nederste hjørnene, vridd, i stedet for to som står i hver sin rute. Høyden følger plassen under knappen, så en høy tegning blir smalere på små skjermer.
+- **Sett lokalt** (Chromium): M, N og O på 1440×900, 1024×768, 1280×720, 1366×650, 1100×600, 1728×1000 og 1920×1080. Ingen ting kuttes i siden eller går opp i menyen, og ingen strek ligger over tekst (rammene rundt de vridde tegningene når tekstlinjene med opptil 23 piksler på noen bredder, sett på skjermbilder at streken ikke gjør det). På 390×844, 360×640, 320×568, 412×915 og 600×900 er det 10 til 102 piksler luft mellom knappen og tegningene. Fallet ved rulling virker med vridning. Ingen vannrett rulling og ingen feil i konsollen. `tsc` og eslint er grønne.
+- **Ikke sett:** Safari og Firefox, en ekte telefon. **Ikke lagt ut.**
