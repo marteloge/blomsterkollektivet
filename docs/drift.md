@@ -52,6 +52,17 @@ Det skjedde igjen samme dag kl. 11.53: en annen økt kjørte `docker compose up`
 - En egen mappe per utlegg hjelper ikke mot dette: bildene har samme navn på Mac-en uansett.
 - Sjekken etterpå må gjøres i **alle tre** containerne (`medusa`, `butikk`, `mcp`), med noe som bare finnes i den nye utgaven.
 
+**Bygget henger på «load metadata for docker.io/library/node».** 2026-12-30 sto `docker build` slik i 13 minutter. Docker Desktop var startet fra en agentøkt (`open -a Docker`). `curl` mot `registry-1.docker.io` svarte med en gang, men `docker manifest inspect node:22-bookworm-slim` hang også, så lenge `~/.docker/config.json` med `credsStore: desktop` var i bruk. Med en tom konfigurasjon svarte den på sju sekunder. Trolig ventet `docker-credential-desktop` på nøkkelringen. Bildene som trengs, er offentlige, så utlegget kan kjøres uten innlogging:
+
+```
+mkdir -p /tmp/docker-anon && echo '{}' > /tmp/docker-anon/config.json && ln -sfn ~/.docker/cli-plugins /tmp/docker-anon/cli-plugins
+DOCKER_CONFIG=/tmp/docker-anon DOCKER_HOST=unix://$HOME/.docker/run/docker.sock bash deploy/legg-ut.sh
+```
+
+Da tok utlegget tre minutter. Stopp et utlegg som henger, før du starter et nytt (`pkill -f deploy/legg-ut.sh`), og sjekk `docker compose ps` på tjeneren.
+
+**Prøvebønder.** `BK_PROVEBONDER` i `.env` på tjeneren er handlene til bøndene som bare finnes for å prøve butikken, skilt med komma (i dag `testgarden`). `compose.yml` sender den til butikken, som leser den når den starter. En endring krever `docker compose up -d butikk`.
+
 Nå tjenestene utenom Cloudflare:
 
 ```

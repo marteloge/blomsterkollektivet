@@ -1776,3 +1776,19 @@ Grenen `marteloge/alle-dropp-og-bibliotek`. Ikke lagt ut. Fem agenter bygde, tre
 - **Kassen lokalt:** brettet og summen stemmer (225 kr + 79 kr frakt = 304 kr, «Med posten. Sendes april 2027.»). «Gå videre» stoppes av Medusa med «Bonden har ikke lagt inn foretaket sitt ennå», så betalingssteget og Stripe-feltet er ikke sett lokalt. Ingen betaling er prøvd.
 - **Kjent fra gjennomgangen, ikke rettet:** droppsiden til et prøvedropp sier «Det er ikke et ekte salg», men brettet og kassen virker som før. Stripe står i testmodus, så ingen penger trekkes. Før ekte Stripe-nøkler må prøvedroppet bort, eller kassen stenges for prøvedropp. På bondens egen side er prøvedroppet ikke merket.
 - **Sjekker:** `tsc` 0 feil i butikken og Medusa, eslint 0 feil, `next build` grønn (alle sider lages per forespørsel, så `BK_PROVEBONDER` leses når butikken starter).
+
+### 2026-12-30, halv fire: Svev i hele butikken, droppanelet og Gloock er lagt ut
+
+- **Lagt ut på `bk-1` kl. 15.31–15.34** fra en ren kopi av `origin/main` ved `cc5805b` (`/tmp/bk-utlegg-panel-e`), etter at Marte sa ja. Grenen ble rebaset på `origin/main` (`85abfa2`) først, med én konflikt i loggen her, og pushet til `main`. Ingen andre la ut samtidig (`ps aux | grep legg-ut`: ingen), og bildene på tjeneren var fra `85abfa2`. Medusa og butikken er bygget på nytt, MCP er uendret. Ingen migrering.
+- **Bildene som lå ute**, står som `bk-medusa:for-panel-e`, `bk-butikk:for-panel-e` og `bk-mcp:for-panel-e`. `.env` slik den var, er `/opt/bk/.env.for-panel-e`.
+- **`BK_PROVEBONDER=testgarden`** er lagt i `/opt/bk/.env` på tjeneren, og `compose.yml` sender den til butikken. Butikken har den (`printenv` i containeren).
+- **Første forsøk hang i 13 minutter** på «load metadata for docker.io/library/node» og ble stoppet. Ingenting var endret på tjeneren da, bortsett fra at `compose.yml` var kopiert over. Årsaken står i [drift.md](drift.md), «Legge ut en ny utgave».
+- **Sett i containerne:** butikken har den nye koden (`dp-bukett` i 4 filer, `svev-fall` i 1, Gloock i 18, Newsreader i 0, og bare `svev.svg` i `public/svev`). Medusa har de nye feltene, og `GET /store/dropp` svarer med `frakt=79` for prøvedroppet.
+- **Sett på domenet:** `/`, `/dropp`, `/blomst`, `/for-bonder`, `/bonde`, `/om-oss`, `/priser`, `/sitemap.xml`, `/llms.txt`, bondens side, droppsiden, en slekt og en sort svarer 200. `/sprak` svarer 303 med `location: /`. Ingen feil i loggen til butikken og Medusa, og ingen feil i konsollen eller på nettet i Chromium.
+  - Forsiden på 1440 × 900 og 390 × 844: Gloock, toppen fyller vinduet (112 + 788 og 72 + 772), ti blomster som vaier, og ved 0,45 vindushøyder har kosmosen flyttet seg −20 % og 37 % og saksen 26 % og 78 %. «Utforsk blomstene» har lenken og 40 hoder, uten søk. Ingen vannrett rulling.
+  - «Dropp» i menyen lander øverst (`scrollY` 0) på begge bredder.
+  - `/dropp`: «Ingen åpne dropp nå», og prøvedroppet nederst under «Prøvedropp», merket «Prøve». Nettstedskartet (634 adresser) og `llms.txt` har ikke prøvedroppet og ikke Testgården. Knappen i toppen på forsiden er «Finn din favoritt» til `#planter`.
+  - `/blomst`: 537 sorter, uten synlig overskrift, alle bildene lastet. `/for-bonder`: toppen fyller vinduet, og «Virker nå, med Premium» står ved assistenten.
+- **Droppanelet vises ikke ute ennå.** Det eneste droppet i produksjon er prøvedroppet, og det står som en rad under «Prøvedropp». Panelet kommer når en ekte bonde har et åpent dropp. Det er sett lokalt, ikke på domenet.
+- **Ikke sett ute:** kassen og en betaling, sidene bak innlogging (forslagene til merkelapper), Safari, Firefox og en ekte telefon.
+- **Lokalt:** kopien av databasen (`bk_ny_fremside`) og lenken `apps/backend/.env` ligger igjen på Martes maskin.
