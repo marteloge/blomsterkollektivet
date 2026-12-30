@@ -18,8 +18,9 @@ export type Bibliotekssort = Oversiktssort & { prove_i: SelgesI[] }
 
 // Filtrene i den rekkefølgen de står i menyen. art er fanene på slektssiden og står ikke i menyen. nyanse står under
 // fargene, i samme gruppe (FARGE OG NYANSE under). slekt er planten slik kunden sier det: risp, kosmos, løvemunn
-// (Marte 2026-12-30: «velge i filteret å se alle "risp"»).
-export const GRUPPER = ["farge", "nyanse", "bestill", "slekt", "levetid", "kulde", "blomst", "vaseliv", "bonde", "art"] as const
+// (Marte 2026-12-30: «velge i filteret å se alle "risp"»). Livssyklusen står over planten (Marte 2026-12-31): den er
+// tre korte valg, og listen med plantene er lang.
+export const GRUPPER = ["farge", "nyanse", "bestill", "levetid", "slekt", "kulde", "blomst", "vaseliv", "bonde", "art"] as const
 export type Gruppe = (typeof GRUPPER)[number]
 export type Valg = Partial<Record<Gruppe, string[]>>
 

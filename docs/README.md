@@ -1867,3 +1867,5 @@ Marte: «Jeg lurer på om jeg vil ha filteret helt inntil venstresiden som noe s
   - 390: ingen flik og ingen skuff, linjen nederst åpner arket som før. Slektssiden: skuffen og fliken virker likt, uten søk.
   - Ingen vannrett rulling, ingen feil eller advarsler i konsollen. `tsc` og eslint er grønne.
 - **Ikke sett:** Safari, Firefox, en ekte telefon, og skuffen med «redusert bevegelse» slått på. **Ikke lagt ut.**
+- **Livssyklus står over Plante i filteret** (Marte: «Livssyklus bør komme over plante i filter.»). Rekkefølgen er Farge, Vis bare, Livssyklus, Plante, Tåler kulde, Blomsten, Vaseliv, Dyrkes av, sett i skuffen på 1440 og i arket på 390. «Flerårig» og «Akeleie» sammen gir 7 sorter. `tsc` og eslint er grønne.
+- **Søket helt til høyre er ikke laget.** Marte spurte: «Bør søket stå heeel til høyre?» Svaret mitt: nei, la det stå til venstre over blomstene, ved siden av filtrene. Begrunnelsen står i svaret til henne og i [design.md](design.md) hvis hun velger det.
