@@ -123,12 +123,14 @@
   text-wrap: balance;
 }
 /* Andre linje er like stor som første. I referansen var den større, fordi kursiven i Newsreader er smal: i Gloock
-   ble «favoritten din?» for bred og brøt i to. */
+   ble «favoritten din?» for bred og brøt i to. Hele overskriften har samme farge, burgunder: andre linje var kobolt
+   til Marte ba om én farge (2026-12-30: «bør ha burgunder på all tekst - ikke todelt»). Fargen må sies her, for
+   blaatrykk.css gjør <em> i overskrifter kobolt ellers i butikken. */
 .svev .svev__tittel em {
   display: block;
   font-style: normal;
   line-height: 1.03;
-  color: var(--svev-kobolt);
+  color: inherit;
 }
 .svev .svev__intro {
   margin: min(2.25cqw, 2.25rem) 0 0;

@@ -36,7 +36,7 @@ export function Svevhode({ hopp, aktiv }: { hopp: string; aktiv?: Hodelenke }) {
   )
 }
 
-// tittel: overskriften, med frasen som skal stå i kursiv og kobolt i <em>. Den får sin egen linje.
+// tittel: overskriften, med frasen som skal stå på sin egen linje i <em>. Samme skrift og farge som resten.
 // knapp: den ene handlingen i toppen. Den ruller ned på samme side og går gjennom next/link, så tilbakeknappen
 // virker når man har gått videre derfra (se felles/historievakt.tsx).
 export function Svevtopp(props: {
