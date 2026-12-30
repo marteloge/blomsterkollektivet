@@ -372,15 +372,23 @@ export const lagFiltrering = (alle: Bibliotekssort[], ord: Ordbok): Filtrering =
   return { treff, telling, synligeGrupper, navnPaBonde, navnPaSlekt, storsteSlekter }
 }
 
-const fargeplass = (sort: Bibliotekssort) => {
-  const plass = FARGER.indexOf(sort.fargegrupper[0])
-  return plass < 0 ? FARGER.length : plass
+// Fargene i den rekkefølgen listen viser dem. De kunden har valgt (en farge, eller fargen til en valgt nyanse), står
+// først: velger hun «Rosa», kommer sortene med rosa som hovedfarge øverst, og de som bare har litt rosa, etter under
+// sine hovedfarger (Marte 2026-12-30). Uten fargevalg er rekkefølgen den faste.
+export const fargerekke = (utvalg: Utvalg): string[] => {
+  const valgte = [...(utvalg.valg.farge ?? []), ...(utvalg.valg.nyanse ?? []).map(fargenTil)]
+  return [...FARGER.filter((farge) => valgte.includes(farge)), ...FARGER.filter((farge) => !valgte.includes(farge))]
 }
 
-export const ordne = (liste: Bibliotekssort[]) =>
+const fargeplass = (sort: Bibliotekssort, rekke: string[]) => {
+  const plass = rekke.indexOf(sort.fargegrupper[0])
+  return plass < 0 ? rekke.length : plass
+}
+
+export const ordne = (liste: Bibliotekssort[], rekke: string[] = FARGER) =>
   [...liste].sort(
     (a, b) =>
-      fargeplass(a) - fargeplass(b) ||
+      fargeplass(a, rekke) - fargeplass(b, rekke) ||
       Number(!(a.portrett || a.stilker)) - Number(!(b.portrett || b.stilker)) ||
       Number(a.fargegrupper.length > 1) - Number(b.fargegrupper.length > 1) ||
       SAMMENLIGN.compare(a.fullt_navn, b.fullt_navn)

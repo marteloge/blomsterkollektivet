@@ -138,7 +138,18 @@ function Liste({ liste, visning, start, velg }: { liste: Bibliotekssort[]; visni
 // Treffene i valgt visning. Over SAMLES_OVER sorter samles de etter hovedfargen, og hver sort står én gang. De første
 // i hver farge står fremme, resten ligger i en <details> som virker uten JavaScript. Tallet ved overskriften teller
 // etter hovedfargen og sier det, for fargefilteret teller alle med fargen (se TELLEREGLENE i utvalg.ts).
-export function Treffliste({ liste, visning, velg }: { liste: Bibliotekssort[]; visning: Visning; velg: Velg }) {
+// farger er rekkefølgen på fargene (fargerekke i utvalg.ts): de kunden har valgt, står først. Listen er ordnet likt.
+export function Treffliste({
+  liste,
+  visning,
+  velg,
+  farger = FARGER,
+}: {
+  liste: Bibliotekssort[]
+  visning: Visning
+  velg: Velg
+  farger?: string[]
+}) {
   const t = useTranslations("bibliotek")
   if (liste.length <= SAMLES_OVER) {
     return <Liste liste={liste} visning={visning} start={0} velg={velg} />
@@ -147,7 +158,7 @@ export function Treffliste({ liste, visning, velg }: { liste: Bibliotekssort[]; 
   let start = 0
   return (
     <>
-      {[...FARGER, "uten"].map((farge) => {
+      {[...farger, "uten"].map((farge) => {
         const iFargen = liste.filter((sort) => hovedfarge(sort) === farge)
         if (!iFargen.length) {
           return null

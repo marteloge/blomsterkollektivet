@@ -25,6 +25,7 @@ import {
   adresse,
   antallValgt,
   Bibliotekssort,
+  fargerekke,
   GRUPPER,
   harValg,
   Husket,
@@ -142,7 +143,8 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
     [t]
   )
   const filtrering = useMemo(() => lagFiltrering(sorter, ordbok), [sorter, ordbok])
-  const liste = useMemo(() => ordne(filtrering.treff(utvalg)), [filtrering, utvalg])
+  const farger = useMemo(() => fargerekke(utvalg), [utvalg])
+  const liste = useMemo(() => ordne(filtrering.treff(utvalg), farger), [filtrering, utvalg, farger])
   const tall = useMemo(() => filtrering.telling(utvalg), [filtrering, utvalg])
   const visning: Visning = utvalg.visning ?? husketVisning ?? "navn"
   const valgt = visSort ? sorter.find((sort) => sort.handle === visSort) ?? null : null
@@ -740,7 +742,12 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
             <div ref={scene} className={harvalg ? "treffscene harvalg" : "treffscene"}>
               <div className="treffene">
                 {liste.length ? (
-                  <Treffliste liste={liste} visning={visning} velg={{ velg: velgSort, valgt: harvalg ? utvalg.sort : null }} />
+                  <Treffliste
+                    liste={liste}
+                    visning={visning}
+                    velg={{ velg: velgSort, valgt: harvalg ? utvalg.sort : null }}
+                    farger={farger}
+                  />
                 ) : (
                   <Tomt utvalg={utvalg} filtrering={filtrering} />
                 )}
