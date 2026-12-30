@@ -2061,3 +2061,15 @@ Marte om G, H og I: «Alle alternativene var så firkanta», og like etter: «Fo
 - **På mobil** kommer én tegning inn fra hvert av de nederste hjørnene, vridd, i stedet for to som står i hver sin rute. Høyden følger plassen under knappen, så en høy tegning blir smalere på små skjermer.
 - **Sett lokalt** (Chromium): M, N og O på 1440×900, 1024×768, 1280×720, 1366×650, 1100×600, 1728×1000 og 1920×1080. Ingen ting kuttes i siden eller går opp i menyen, og ingen strek ligger over tekst (rammene rundt de vridde tegningene når tekstlinjene med opptil 23 piksler på noen bredder, sett på skjermbilder at streken ikke gjør det). På 390×844, 360×640, 320×568, 412×915 og 600×900 er det 10 til 102 piksler luft mellom knappen og tegningene. Fallet ved rulling virker med vridning. Ingen vannrett rulling og ingen feil i konsollen. `tsc` og eslint er grønne.
 - **Ikke sett:** Safari og Firefox, en ekte telefon. **Ikke lagt ut.**
+
+### 2026-12-30, kveld: Martes eget oppsett av tegningene
+
+Marte sendte et skjermbilde av et oppsett: «Hva om du kan lage noe slikt?» To hauger med tegninger som stiger fra midten nederst og ut mot kantene, med tomt i midten og øverst.
+
+- **Skissen er målt opp og bygget** som utgave P (`?tegn=p`, og det som vises uten valg). Hver av de elleve tegningene ble funnet i bildet (plass og størrelse), og lagt inn i toppen i samme forhold: 0,75 av arket hennes på en 1440 bred skjerm, venstre haug mot venstre kant og høyre haug mot høyre. Solhatt, bukett, vannkanne, drivhus, såbrett og blomstersaks til venstre. Papirbukett, hyssing, støvler, trillebår og beskjæringssaks til høyre. Ingen er vridd. Skissen ligger i `design/runde23/martes-skisse.png`.
+- **Såbrettet, saksene og støvlene står inn under teksten**, slik de gjør i skissen. Derfor kan en tegning nå stå utenfor sitt eget stykke (x over 100 eller under 0 i `jordet.ts`).
+- **Stykkene står på bunnen av toppen**, og hvor langt de stikker ut over siden, følger bredden. Før ble trillebåra skjøvet ut over høyrekanten når stykket krympet i lave vinduer, og hjulet mistet underkanten på høye, smale skjermer.
+- **På mobil** står buketten og trillebåra, én fra hvert hjørne.
+- **Sett lokalt** (Chromium): P på fjorten vindusstørrelser fra 640×900 til 2560×1300. Blekket i tegningene er målt mot hver tekstlinje, bryteren og knappen: ingen ligger nærmere enn 17 piksler (saksen, på 1100×600), ingen tegning kuttes i siden eller går opp i menyen. På fem telefonstørrelser er det 20 til 114 piksler luft under knappen. M, N og O er sett på nytt på tre størrelser etter endringen i stykkene. Ingen vannrett rulling og ingen feil i konsollen. `tsc` og eslint er grønne.
+- **Svakhet:** i lave vinduer (for eksempel 1366×650) er toppen høyere enn vinduet, så det nederste av drivhuset, såbrettet, støvlene og trillebåra ligger under kanten til man ruller. Slik er det for blomstene på forsiden også.
+- **Ikke sett:** Safari og Firefox, en ekte telefon. **Ikke lagt ut.**

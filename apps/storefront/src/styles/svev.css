@@ -75,9 +75,12 @@
 /* Vridningen (--vri) står på transform, vaiingen på rotate, begge rundt stilkfestet, så de ikke tar fra hverandre.
    Fallet ved rulling fortsetter fra vridningen (--rot regnes fra den i svev.tsx). */
 .svev .tegning { left: var(--x); top: var(--y); width: var(--b); aspect-ratio: var(--ar); transform: rotate(var(--vri, 0deg)); }
-/* En blomst kan kuttes i toppen, en hatt kan ikke. I lave vinduer krymper stykkene, så de får plass under menyen. */
-.svev__jordet .svev__venstre { width: min(29.4%, 29.4rem, (var(--svev-hele) - var(--svev-hode) - 1.5rem) * 535 / 852); }
-.svev__jordet .svev__hoyre { width: min(35.7%, 35.7rem, (var(--svev-hele) - var(--svev-hode) - 1.5rem) * 633 / 844); }
+/* En blomst kan kuttes i toppen, en hatt kan ikke. I lave vinduer krymper stykkene, så de får plass under menyen,
+   også det som står litt over stykket (y ned til −9 i jordet.ts: derav 1.09). Hvor langt stykket stikker ut over
+   siden, følger bredden (samme forhold som blomstene har på full bredde), så trillebåra ikke skyves ut når stykket
+   krymper. Stykkene står på bunnen av toppen og ikke litt under, så et hjul ikke mister underkanten. */
+.svev__jordet .svev__venstre { --stykke: min(29.4%, 29.4rem, (var(--svev-hele) - var(--svev-hode) - 1.5rem) * 535 / 852 / 1.09); left: calc(var(--stykke) * -.048); bottom: 0; width: var(--stykke); }
+.svev__jordet .svev__hoyre { --stykke: min(35.7%, 35.7rem, (var(--svev-hele) - var(--svev-hode) - 1.5rem) * 633 / 844 / 1.09); right: calc(var(--stykke) * -.129); bottom: 0; width: var(--stykke); }
 /* BEVEGELSEN. Blomstene vaier hele tiden (vai er fra blaatrykk.css, på rotate). Når man ruller, faller de ut én og
    én over de første tre firedelene av vindushøyden, og teksten synker, krymper litt og toner ut. Fallet følger
    rullingen (animation-timeline) og trenger ikke skript: det bruker translate og transform, så vaiingen går videre.

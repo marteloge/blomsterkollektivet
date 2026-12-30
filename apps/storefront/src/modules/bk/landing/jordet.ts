@@ -4,8 +4,9 @@
 //
 // x, y og b er venstrekanten, toppen og bredden i prosent av stykket. Høyden følger tegningens egne mål. Det venstre
 // stykket er smalt og høyt (535 × 852), det høyre litt bredere (633 × 844), og de ytterste 13 prosentene av det høyre
-// ligger utenfor vinduet. y holdes fra omtrent 0 og opp: i lave vinduer når stykket helt opp til menyen, og det som
-// stikker over, kuttes. vai er hvor mye tegningen vaier i grader: blomster rører seg, redskap nesten ikke. henger:
+// ligger utenfor vinduet. y kan gå ned til −9: så mye plass holder svev.css av over stykket i lave vinduer. x kan gå
+// over 100 og under 0: tegningen står da inn mot midten, under teksten. vai er hvor mye tegningen vaier i grader:
+// blomster rører seg, redskap nesten ikke. henger:
 // tegningen vrir seg rundt toppen i stedet for bunnen. mobil: den ene tegningen i hvert stykke som står igjen på
 // mobil, hel.
 //
@@ -66,9 +67,29 @@ export const MAL = {
 } as const
 export type Motiv = keyof typeof MAL
 
-// MIDLERTIDIG: forslagene Marte velger mellom (design/runde23/), tredje runde. Når hun har valgt, står bare det ene
-// igjen.
+// MIDLERTIDIG: forslagene Marte velger mellom (design/runde23/). m, n og o er tredje runde. p er Martes eget oppsett
+// (design/runde23/martes-skisse.png, «Hva om du kan lage noe slikt?»): to hauger som stiger fra midten nederst og ut
+// mot kantene, elleve tegninger, ingen vridd. Størrelsene og plassene er målt i skissen hennes og lagt inn i samme
+// forhold, 0,75 av arket hennes på en 1440 bred skjerm. Når hun har valgt, står bare det ene igjen.
 export const JORDET: Record<string, Tegnesett> = {
+  p: {
+    navn: "Martes oppsett",
+    venstre: [
+      { motiv: "solhatt", x: 11.8, y: -8, b: 54.3, vai: 0.4 },
+      { motiv: "bukett", x: 9.5, y: 19.8, b: 53.9, vai: 0.8, mobil: true },
+      { motiv: "vannkanne", x: 53.9, y: 44.7, b: 47.2, vai: 0.3 },
+      { motiv: "drivhus", x: 9.5, y: 59.4, b: 58.6, vai: 0.15 },
+      { motiv: "saa-brett", x: 73, y: 70.7, b: 48.9, vai: 0.2 },
+      { motiv: "blomstersaks", x: 110.6, y: 65.5, b: 29.1, vai: 0 },
+    ],
+    hoyre: [
+      { motiv: "papirbukett", x: 34.8, y: 14.5, b: 44.4, vai: 0.8 },
+      { motiv: "hyssing", x: 38.9, y: 44.7, b: 27.8, vai: 0.2 },
+      { motiv: "stovler", x: 0.9, y: 59.8, b: 31.3, vai: 0.2 },
+      { motiv: "trillebar", x: 32.5, y: 65.7, b: 52.9, vai: 0.3, mobil: true },
+      { motiv: "beskjaeringssaks", x: -18.9, y: 76.8, b: 23.9, vai: 0 },
+    ],
+  },
   m: {
     navn: "Fra jordet",
     venstre: [
