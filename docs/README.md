@@ -2128,3 +2128,14 @@ Marte: «blomsterkurven øverst til høyre kan vi ta bort». Og like etter: «fo
 - **Sett på domenet:** sidekartet har 102 slekter og 773 sorter, alle 875 sidene under `/blomst` gir 200, alle 773 hodene svarer som WebP, og de 40 kopiene til e-post som PNG. `/blomst` viser «773 sorter» uten ødelagte bilder i Chromium. Rose viser 16 sorter, Julerose 12 og Nellik 15. Juliet viser setningen om lisens, og Black Parrot viser 50 cm. Forsiden, `/dropp` og `api…/health` svarer 200.
 - **Ikke sett:** mobil, og sidene på svensk, dansk og engelsk.
 - **Sjekker før utlegget:** tsc uten feil i de to filene, eslint 0, og skriptet kjørt to ganger lokalt (andre gang: ingenting nytt). Alle 40 nye sortssidene svarte lokalt med sitt eget hode.
+
+### 2026-12-30, kvart over elleve om kvelden: tegningene på «For bønder» og bryteren er lagt ut
+
+Marte: «fornøyd!», «legg ut».
+
+- **Lagt ut 22.15–22.16 UTC fra `1784ee8`**, fra en ren kopi i `/tmp/bk-utlegg-jordet`, etter at blomster-økten hadde meldt at utlegget sitt fra `a5ca302` var ferdig. Bare `bk-butikk` er nytt (bygget 22.16.00 UTC). `bk-medusa` (22.11.03) og `bk-mcp` var uendret og ble ikke sendt. Ingen migrering. Utlegget tok 45 sekunder.
+- **Bildene som kjørte før**, er merket `for-jordet` (`bk-butikk` fra 22.12.52, `bk-medusa` fra 22.11.03, `bk-mcp` fra 2026-12-29).
+- **I butikk-containeren:** de tolv tegningene ligger i `public/blaatrykk/jordet/`, og den bygde koden har `svev__bryter`, `blaatrykk/jordet`, `pa-liten` og «Selg planter». Ingenting av det midlertidige (`tegn=`, `bondevei`) er med. Medusa-containeren har de seksten skriptene for blomsterhoder, også 741–780, som før. Ingen feil i butikkloggen.
+- **Sett på `https://blomsterkollektivet.no`** (Chromium): «For bønder» på 1440×900 og 1280×720 med elleve tegninger og merkelappen, på 1042×1045 og 690×1045 med fem, og på 390×844 med to og uten merkelapp. Blekket mot teksten målt som lokalt: nærmest er støvlene med 27 piksler på norsk og blomstersaksen med 18 på engelsk (1440×900). Bryteren på norsk, engelsk og dansk. Et trykk på «Selg planter» på forsiden går til `/for-bonder`, og «Kjøp planter» går tilbake. Språkbyttet sender til `/for-bonder` på domenet. Tegningene faller ut ved rulling. Forsiden har kvisten og de ni blomstene sine. Alle tegningene lastes, `/dropp`, `/blomst`, `/for-bonder` og `/` gir 200, og det var ingen feil i konsollen eller i nettet.
+- **Ikke sett:** Safari og Firefox, en ekte telefon eller et ekte nettbrett, svensk på domenet.
+- **Etter utlegget** pushet blomster-økten en ren loggcommit (`23163ca`, bare denne filen). Det som ligger ute, er `1784ee8`.
