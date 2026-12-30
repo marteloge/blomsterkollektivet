@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overskriftene: Newsreader eller Gloock</title>
+<style>
+  /* Runde 21, 2026-12-30: Marte liker Gloock på bondens side og lurer på å ta den tilbake i resten av butikken.
+     Siden viser de samme skjermbildene med hver skrift. Bildene er tatt lokalt i Chromium (localhost:8700), og
+     Gloock er lagt på i nettleseren med et stilark, ikke i butikken. */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F6F4F0; color: #15274C; font: 500 16px/1.5 system-ui, sans-serif; }
+  header, main { max-width: 1500px; margin: 0 auto; padding: 0 24px; }
+  header { padding-top: 32px; }
+  h1 { margin: 0 0 8px; font-size: 28px; }
+  h2 { margin: 0; font-size: 19px; }
+  p, li { max-width: 78ch; }
+  .valg { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin: 20px -24px 0; padding: 12px 24px; background: #F6F4F0; border-bottom: 1px solid #D9DAD8; }
+  .valg fieldset { display: flex; gap: 6px; margin: 0; padding: 0; border: 0; }
+  .valg legend { float: left; margin-right: 10px; padding: 8px 0; font-weight: 700; }
+  .valg label { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid #15274C; border-radius: 999px; cursor: pointer; }
+  .valg input { position: absolute; opacity: 0; }
+  .valg label:has(:checked) { background: #15274C; color: #fff; }
+  .valg label:has(:focus-visible) { outline: 3px solid #1746B6; outline-offset: 2px; }
+  section { margin-top: 36px; }
+  .par { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+  img { display: block; width: 100%; height: auto; border: 1px solid #D9DAD8; border-radius: 8px; background: #fff; }
+  body[data-bredde="390"] .par { grid-template-columns: repeat(2, minmax(0, 390px)); justify-content: start; }
+  body[data-vis="newsreader"] .par, body[data-vis="gloock"] .par { grid-template-columns: minmax(0, 1fr); }
+  body[data-bredde="390"][data-vis="newsreader"] .par, body[data-bredde="390"][data-vis="gloock"] .par { grid-template-columns: minmax(0, 390px); }
+  body[data-vis="newsreader"] .gloock, body[data-vis="gloock"] .newsreader { display: none; }
+  body[data-bredde="390"] section[data-bare="1440"] { display: none; }
+  .fakta { margin-top: 44px; padding: 20px 0 60px; border-top: 1px solid #D9DAD8; }
+  kbd { padding: 1px 6px; border: 1px solid #9aa3b5; border-radius: 4px; font: inherit; font-size: 14px; }
+</style>
+</head>
+<body data-vis="begge" data-bredde="1440">
+<header>
+  <h1>Overskriftene: Newsreader eller Gloock</h1>
+  <p>De samme sidene i butikken lokalt, med overskriftene i hver skrift. Alt annet er likt. Velg «Newsreader» eller
+    «Gloock» under «Vis», og bytt med <kbd>←</kbd> og <kbd>→</kbd> for å se forskjellen på stedet.</p>
+  <div class="valg">
+    <fieldset>
+      <legend>Vis</legend>
+      <label><input type="radio" name="vis" value="begge" checked>Side om side</label>
+      <label><input type="radio" name="vis" value="newsreader">Newsreader</label>
+      <label><input type="radio" name="vis" value="gloock">Gloock</label>
+    </fieldset>
+    <fieldset>
+      <legend>Bredde</legend>
+      <label><input type="radio" name="bredde" value="1440" checked>PC (1440)</label>
+      <label><input type="radio" name="bredde" value="390">Mobil (390)</label>
+    </fieldset>
+  </div>
+</header>
+<main id="sider"></main>
+<main>
+  <div class="fakta">
+    <h2>Det som er sikkert</h2>
+    <ul>
+      <li><b>Gloock er det som ligger ute i dag.</b> Butikken på nett har Gloock i overskriftene på alle sider unntatt
+        forsiden. Newsreader kom med Svev 2026-12-29: på forsiden er den lagt ut, på resten av sidene står den bare lokalt.</li>
+      <li><b>Bondens side har Gloock fordi siden står på «Klassisk».</b> Bonden velger selv mellom fire skrifter for
+        siden sin i admin, og «Klassisk» er Gloock.</li>
+      <li><b>Gloock har én vekt og ingen kursiv.</b> Linjen «favoritten din?» på forsiden og «blomstene» på siden for
+        bønder står derfor rett, ikke i kursiv, i Gloock-bildene. Newsreader har kursiv og alle vekter.</li>
+      <li><b>Gloock er bredere og har større kontrast mellom tykke og tynne streker.</b> Lange overskrifter tar mer plass,
+        og de små overskriftene (navnet på droppet i panelet, 21 til 29 px) blir tettere.</li>
+    </ul>
+    <h2 style="margin-top: 20px">Det som ikke er prøvd</h2>
+    <ul>
+      <li>Gloock er lagt på med et stilark i nettleseren for disse bildene. Størrelser, linjeavstand og bokstavavstand
+        er ikke tilpasset Gloock, bare vekten (400) og avstanden (-0,005em), som butikken hadde før.</li>
+      <li>En blanding er ikke vist: for eksempel Gloock i overskriftene og Newsreader bare i kursivlinjen i toppen.</li>
+    </ul>
+  </div>
+</main>
+<script>
+  const SIDER = [
+    ["forside-topp", "Forsiden, toppen", true],
+    ["forside-dropp", "Forsiden, droppene", true],
+    ["forside-bonder", "Forsiden, bøndene", false],
+    ["dropp", "Alle dropp", true],
+    ["blomst", "Plantebiblioteket", true],
+    ["droppside", "Droppsiden (Scoop)", false],
+    ["for-bonder", "For bønder, første kapittel", false],
+  ]
+  const rot = document.getElementById("sider")
+  const bilde = (navn, skrift, bredde) => `skrift-${navn}-${skrift}-${bredde}.jpg`
+  const tegn = () => {
+    const bredde = document.body.dataset.bredde
+    rot.innerHTML = SIDER.filter(([, , mobil]) => bredde === "1440" || mobil)
+      .map(
+        ([navn, tittel]) => `<section><h2>${tittel}</h2><div class="par">
+          <figure class="newsreader"><figcaption>Newsreader (nå, lokalt)</figcaption><img src="${bilde(navn, "newsreader", bredde)}" alt="${tittel} med Newsreader" loading="lazy"></figure>
+          <figure class="gloock"><figcaption>Gloock</figcaption><img src="${bilde(navn, "gloock", bredde)}" alt="${tittel} med Gloock" loading="lazy"></figure>
+        </div></section>`
+      )
+      .join("")
+  }
+  document.querySelectorAll(".valg input").forEach((felt) =>
+    felt.addEventListener("change", () => {
+      document.body.dataset[felt.name] = felt.value
+      if (felt.name === "bredde") tegn()
+    })
+  )
+  // Piltastene bytter mellom de to skriftene når én vises om gangen.
+  addEventListener("keydown", (e) => {
+    if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && document.body.dataset.vis !== "begge") {
+      const neste = document.body.dataset.vis === "newsreader" ? "gloock" : "newsreader"
+      document.querySelector(`.valg input[value="${neste}"]`).click()
+      e.preventDefault()
+    }
+  })
+  tegn()
+</script>
+</body>
+</html>

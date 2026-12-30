@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runde 21 · Plantebiblioteket: forrige mot nå</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0 }
+  .r21 { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d2330; background: #f4f2ee; min-height: 100vh }
+  .r21 .topp { padding: 24px 32px 8px; max-width: 1100px }
+  .r21 h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px }
+  .r21 h2 { font-size: 20px; margin: 0 0 12px }
+  .r21 p { margin: 0 0 8px }
+  .r21 .merk { background: #fff7d6; border: 1px solid #e8d78a; border-radius: 8px; padding: 10px 14px; margin: 12px 0 4px }
+  .r21 code { font-size: 13px; background: #ece8df; padding: 1px 5px; border-radius: 4px }
+  .r21 a { color: #1f4fae }
+
+  .r21 .styring { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center;
+    padding: 12px 32px; background: #f4f2eeee; border-bottom: 1px solid #d9d4c9; backdrop-filter: blur(6px) }
+  .r21 fieldset { border: 0; margin: 0; padding: 0; display: flex; align-items: center; gap: 8px }
+  .r21 legend { float: left; font-size: 13px; font-weight: 600; color: #5b6070; margin-right: 4px; padding: 0 }
+  .r21 .knapper { display: inline-flex; border: 1px solid #b9b2a3; border-radius: 999px; overflow: hidden; background: #fff }
+  .r21 .knapper label { position: relative; cursor: pointer; padding: 6px 14px; font-size: 14px; white-space: nowrap }
+  .r21 .knapper label + label { border-left: 1px solid #d9d4c9 }
+  .r21 .knapper input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer }
+  .r21 .knapper label:has(input:checked) { background: #1d2330; color: #fff }
+  .r21 .knapper label:has(input:focus-visible) { outline: 2px solid #1f4fae; outline-offset: -3px }
+  .r21 .samtidig { font-size: 14px; display: inline-flex; gap: 6px; align-items: center; cursor: pointer }
+  .r21 .bytt[hidden], .r21 .samtidig[hidden] { display: none }
+
+  .r21 .scene { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 32px }
+  .r21 .scene.enkel { grid-template-columns: 1fr }
+  .r21 .rute { min-width: 0; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: #fff;
+    border: 1px solid #d9d4c9 }
+  .r21 .rute[hidden] { display: none }
+  .r21 .rute-hode { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between;
+    padding: 10px 14px; color: #fff }
+  .r21 .rute-hode.forrige { background: #8a3b2e }
+  .r21 .rute-hode.na { background: #24508f }
+  .r21 .rute-hode strong { font-size: 17px }
+  .r21 .rute-hode span { font-size: 13px; opacity: .9 }
+  .r21 .rute-hode a { color: #fff; font-size: 13px }
+  .r21 .rull { height: calc(100vh - 170px); min-height: 420px; overflow-y: auto; overflow-x: hidden; background: #e7e3da }
+  .r21 .rull img { display: block; margin: 0 auto; width: 100%; height: auto; max-width: 100% }
+  .r21 .rull.mobil img { width: 390px }
+  .r21 .rull img[hidden] { display: none }
+
+  .r21 .tekst { padding: 8px 32px 48px; max-width: 1100px }
+  .r21 .tekst ul { margin: 0 0 20px; padding-left: 22px }
+  .r21 .tekst li { margin-bottom: 8px }
+  .r21 .tekst h3 { font-size: 16px; margin: 18px 0 6px }
+</style>
+</head>
+<body>
+<div class="r21">
+  <header class="topp">
+    <h1>Plantebiblioteket: forrige mot nå</h1>
+    <p>
+      Til venstre (eller «Forrige») er det som ligger ute i dag på
+      <a href="https://blomsterkollektivet.no/blomst">blomsterkollektivet.no/blomst</a>.
+      Til høyre (eller «Nå») er det nye designet slik det ser ut lokalt på
+      <a href="http://localhost:8700/blomst">localhost:8700/blomst</a>. Det nye er ikke lagt ut ennå.
+    </p>
+    <p class="merk">
+      <strong>Dette er skjermbilder, ikke levende sider.</strong> Begge sidene sender
+      <code>Content-Security-Policy: frame-ancestors 'self'</code>, så nettleseren nekter å vise dem inne i en
+      annen side (det ble bare en tom feilside da jeg prøvde). Bildene er tatt i Chromium 30. desember 2026, hele siden
+      fra topp til bunn. Vil du klikke rundt, bruk lenken «Åpne levende side» over hver side.
+    </p>
+  </header>
+
+  <form class="styring" id="styring" onsubmit="return false">
+    <fieldset>
+      <legend>Side</legend>
+      <span class="knapper">
+        <label><input type="radio" name="side" value="oversikt" checked>Oversikten</label>
+        <label><input type="radio" name="side" value="slekt">Én slekt: Zinnia</label>
+        <label><input type="radio" name="side" value="sort">Én sort: Oklahoma Salmon</label>
+      </span>
+    </fieldset>
+    <fieldset>
+      <legend>Bredde</legend>
+      <span class="knapper">
+        <label><input type="radio" name="bredde" value="1440" checked>PC 1440 px</label>
+        <label><input type="radio" name="bredde" value="390">Mobil 390 px</label>
+      </span>
+    </fieldset>
+    <fieldset>
+      <legend>Visning</legend>
+      <span class="knapper">
+        <label><input type="radio" name="visning" value="side" checked>Side om side</label>
+        <label><input type="radio" name="visning" value="enkel">Én om gangen</label>
+      </span>
+    </fieldset>
+    <fieldset class="bytt" id="bytt" hidden>
+      <legend>Vis</legend>
+      <span class="knapper">
+        <label><input type="radio" name="hvilken" value="forrige" checked>Forrige</label>
+        <label><input type="radio" name="hvilken" value="na">Nå</label>
+      </span>
+      <span style="font-size: 13px; color: #5b6070">(tast B bytter)</span>
+    </fieldset>
+    <label class="samtidig" id="samtidig"><input type="checkbox" id="rullSamtidig" checked> Rull begge samtidig</label>
+  </form>
+
+  <main class="scene" id="scene">
+    <section class="rute" id="ruteForrige" aria-label="Forrige">
+      <div class="rute-hode forrige">
+        <strong>Forrige (det som ligger ute i dag)</strong>
+        <span class="skala"></span>
+        <a class="levende" target="_blank" rel="noopener">Åpne levende side ↗</a>
+      </div>
+      <div class="rull"><img alt="Skjermbilde av siden som ligger ute i dag"></div>
+    </section>
+    <section class="rute" id="ruteNa" aria-label="Nå">
+      <div class="rute-hode na">
+        <strong>Nå (lokalt)</strong>
+        <span class="skala"></span>
+        <a class="levende" target="_blank" rel="noopener">Åpne levende side ↗</a>
+      </div>
+      <div class="rull"><img alt="Skjermbilde av den nye siden lokalt"></div>
+    </section>
+    <section class="rute" id="ruteEnkel" aria-label="Én om gangen" hidden>
+      <div class="rute-hode">
+        <strong></strong>
+        <span class="skala"></span>
+        <a class="levende" target="_blank" rel="noopener">Åpne levende side ↗</a>
+      </div>
+      <div class="rull">
+        <img data-kilde="forrige" alt="Skjermbilde av siden som ligger ute i dag">
+        <img data-kilde="na" alt="Skjermbilde av den nye siden lokalt" hidden>
+      </div>
+    </section>
+  </main>
+
+  <section class="tekst">
+    <h2>Forskjeller jeg ser i skjermbildene</h2>
+    <h3>Overalt</h3>
+    <ul>
+      <li>Bakgrunnen er ferskenfarget i dag, lys krem i det nye.</li>
+      <li>Overskriftene bruker skriften Gloock i dag og Newsreader i det nye. Brødteksten er Manrope på begge, men den
+        er svart i dag og mørk blå i det nye.</li>
+    </ul>
+    <h3>Oversikten</h3>
+    <ul>
+      <li>Toppen: i dag står «Plantebiblioteket» som en overskrift på samme linje som «537 sorter», bryteren
+        «Hoder | Foto», «Filtre»-knappen og søkefeltet. I det nye er det ingen synlig sideoverskrift: siden starter
+        rett under menyen med søkefelt og «Filtre»-knapp, og under dem «537 sorter» til venstre og lenken
+        «Skjul navn» til høyre.</li>
+      <li>Bryteren: i dag «Hoder | Foto». I det nye en tekstlenke «Vis navn / Skjul navn».</li>
+      <li>Kortene: i dag er hvert kort en avrundet boks med skygge, farget etter fargegruppen (hvit, gul, oransje,
+        lilla, blå, grønn …). Navnet står stort og venstrestilt med slekten under, og nederst en fargeprikk med
+        fargebeskrivelse og ofte blomsterstørrelse («Hvit med gul midte · 5–10 cm»). I det nye er det ingen boks og
+        ingen skygge: blomsten står fritt på bakgrunnen, slekten står i liten tekst over navnet, alt er midtstilt, og
+        fargebeskrivelsen er borte fra kortet.</li>
+      <li>Fargegruppene: i dag «Hvit · 115 sorter». I det nye «Hvit · 115 sorter med hvit som hovedfarge», med en strek
+        over hver gruppe. Det nye viser 12 sorter per gruppe før «Vis flere», i dag 10 («Vis 105 til» mot «Vis 103 til»
+        for hvit).</li>
+      <li>«Vis N til» er en ren tekstlenke med pil i dag, og en knapp med ramme rundt i det nye.</li>
+      <li>Filterpanelet: overskriftene i panelet er vanlig tekst i dag («Farge») og store bokstaver i det nye
+        («FARGE»). Det nye har en forklaring under fargene: «Tallet teller alle sorter med litt av fargen. Listen samler
+        hver sort under hovedfargen.»</li>
+      <li>Mobil: i dag står overskriften og «Hoder | Foto» øverst, og under søket en rad med runde fargeknapper med
+        navn under. I det nye kommer søkefeltet rett under logoen (ingen synlig «Plantebiblioteket»-overskrift øverst),
+        så «537 sorter» og «Skjul navn», og fargene som en rad med avlange knapper med antall i.</li>
+    </ul>
+    <h3>Én slekt (Zinnia)</h3>
+    <ul>
+      <li>I dag står «Zinnia» som en liten overskrift på én linje sammen med egenskapene som små knapper («9 sorter»,
+        «Snittblomst», «Bed», «Krukke», «Pollinatorvennlig») og «Følg», «Filtre» og «Hoder | Foto». I det nye er «Zinnia»
+        en stor overskrift, egenskapene står som en tekstlinje med prikker mellom («9 sorter · Snittblomst · Bed …»), og
+        «Følg» og «Filtre» ligger på en egen linje under.</li>
+      <li>«Dropp med Zinnia» er en liten etikett i dag og en stor overskrift i det nye.</li>
+      <li>Kortene er forskjellige på samme måte som i oversikten.</li>
+    </ul>
+    <h3>Én sort (Oklahoma Salmon)</h3>
+    <ul>
+      <li>I dag står fakta som små knapper under beskrivelsen («Varm lakserosa», «4–6 cm blomst», «Varmekjær ettårig»
+        …). I det nye står de som par i en liste ved siden av bildet: navn til venstre, verdi til høyre (Farge,
+        Blomst, Levetid, Vaseliv, Høyde, Blomstrer, Lys, Bruk).</li>
+      <li>Det nye har en liten etikett i store bokstaver over navnet: «ZINNIA · OKLAHOMA-SERIEN». I dag står
+        «Zinnia · Oklahoma-serien» i liten tekst under navnet.</li>
+      <li>«Ingen bonde dyrker den ennå» står i en ramme med en hvit «Følg»-knapp i dag. I det nye er det en tekstlinje
+        og en fylt blå knapp «Følg Oklahoma Salmon».</li>
+      <li>Faktatabellen lenger ned er lang i dag (Latinsk, Farge, Blomst, Egenskaper, Levetid, Bruk, Lys, Høyde,
+        Planteavstand, Blomstrer, Tåler kulde, Vaseliv, Familie, Serie, Foredler) og kortere i det nye (Latinsk,
+        Egenskaper, Planteavstand, Tåler kulde, Familie, Serie, Foredler), siden resten står øverst.</li>
+    </ul>
+
+    <h2>Verdt å vite</h2>
+    <ul>
+      <li>De to sidene har ikke nøyaktig de samme plantene. «Nå» henter fra den lokale databasen og «Forrige» fra
+        produksjon, så antall og rekkefølge kan avvike.</li>
+      <li>I det lokale skjermbildet av oversikten mangler noen få blomsterbilder (tomme ruter, for eksempel Golden
+        Delight og Camelot Lavender). Bildefilene finnes ikke lokalt. Det har ikke med designet å gjøre.</li>
+      <li>Ute i dag dekker kakebanneret «Greit med informasjonskapsler? Ja / Nei» litt av innholdet i skjermbildene.
+        Den lille runde «N»-en nede til venstre i det lokale er Next.js sitt utviklermerke, og den finnes ikke på den
+        ekte siden.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+  const kilder = { forrige: "https://blomsterkollektivet.no", na: "http://localhost:8700" }
+  const stier = { oversikt: "/blomst", slekt: "/blomst/zinnia", sort: "/blomst/zinnia/oklahoma-salmon" }
+  const navn = { forrige: "Forrige (det som ligger ute i dag)", na: "Nå (lokalt)" }
+  const styring = document.getElementById("styring")
+  const scene = document.getElementById("scene")
+  const ruteForrige = document.getElementById("ruteForrige")
+  const ruteNa = document.getElementById("ruteNa")
+  const ruteEnkel = document.getElementById("ruteEnkel")
+  const rullSamtidig = document.getElementById("rullSamtidig")
+
+  const valgt = n => styring.querySelector(`input[name="${n}"]:checked`).value
+  const fil = (kilde, side, bredde) => `${kilde}-${side}-${bredde}.jpg`
+
+  function settRute(rute, kilde, side, bredde) {
+    rute.querySelector("img").src = fil(kilde, side, bredde)
+    rute.querySelector(".levende").href = kilder[kilde] + stier[side]
+    rute.querySelector(".rull").classList.toggle("mobil", bredde === "390")
+  }
+
+  function visSkala() {
+    for (const rute of [ruteForrige, ruteNa, ruteEnkel]) {
+      const bilde = [...rute.querySelectorAll("img")].find(b => !b.hidden)
+      const skala = rute.querySelector(".skala")
+      if (rute.hidden || !bilde.naturalWidth) { skala.textContent = ""; continue }
+      skala.textContent = `vist i ${Math.round(bilde.clientWidth / bilde.naturalWidth * 100)} % størrelse`
+    }
+  }
+
+  function oppdater() {
+    const side = valgt("side"), bredde = valgt("bredde"), visning = valgt("visning"), hvilken = valgt("hvilken")
+    const enkel = visning === "enkel"
+    settRute(ruteForrige, "forrige", side, bredde)
+    settRute(ruteNa, "na", side, bredde)
+    for (const bilde of ruteEnkel.querySelectorAll("img")) {
+      bilde.src = fil(bilde.dataset.kilde, side, bredde)
+      bilde.hidden = bilde.dataset.kilde !== hvilken
+    }
+    ruteEnkel.querySelector(".rull").classList.toggle("mobil", bredde === "390")
+    ruteEnkel.querySelector(".levende").href = kilder[hvilken] + stier[side]
+    const hode = ruteEnkel.querySelector(".rute-hode")
+    hode.querySelector("strong").textContent = navn[hvilken]
+    hode.className = "rute-hode " + hvilken
+    scene.classList.toggle("enkel", enkel)
+    ruteForrige.hidden = enkel
+    ruteNa.hidden = enkel
+    ruteEnkel.hidden = !enkel
+    document.getElementById("bytt").hidden = !enkel
+    document.getElementById("samtidig").hidden = enkel
+    visSkala()
+  }
+
+  styring.addEventListener("change", oppdater)
+  for (const bilde of document.querySelectorAll(".rull img")) bilde.addEventListener("load", visSkala)
+  addEventListener("resize", visSkala)
+
+  // Rull begge rutene til samme høyde i side om side.
+  const rull = [ruteForrige, ruteNa].map(r => r.querySelector(".rull"))
+  let styrer = null
+  for (const [i, boks] of rull.entries()) {
+    boks.addEventListener("scroll", () => {
+      if (!rullSamtidig.checked || (styrer && styrer !== boks)) return
+      styrer = boks
+      rull[1 - i].scrollTop = boks.scrollTop
+      requestAnimationFrame(() => { styrer = null })
+    })
+  }
+
+  addEventListener("keydown", e => {
+    if (e.key.toLowerCase() !== "b" || valgt("visning") !== "enkel" || e.metaKey || e.ctrlKey) return
+    const neste = valgt("hvilken") === "forrige" ? "na" : "forrige"
+    styring.querySelector(`input[name="hvilken"][value="${neste}"]`).checked = true
+    oppdater()
+  })
+
+  oppdater()
+</script>
+</body>
+</html>

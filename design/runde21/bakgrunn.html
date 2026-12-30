@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runde 21 · Plantebiblioteket: flisene med bakgrunn, lysere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+  /* Skissen: flisene fra forrige plantebibliotek (origin/main, apps/storefront/src/styles/bibliotek-oversikt.css), med
+     Gloock i navnet og papirfargen som bunn. Alt står under .bakgrunn. */
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .bakgrunn [hidden] { display: none !important; }
+  .bakgrunn {
+    --papir: #FFFCF7;
+    --kort: #FFFFFF;
+    --blekk: #000000;
+    --dus: color-mix(in srgb, var(--blekk) 62%, var(--papir));
+    --linje: color-mix(in srgb, var(--blekk) 16%, var(--papir));
+    --skygge: color-mix(in srgb, var(--papir) 35%, #8A5A3C);
+    --skygge-kort: 0 1px 2px color-mix(in srgb, var(--skygge) 10%, transparent), 0 18px 36px -22px color-mix(in srgb, var(--skygge) 40%, transparent);
+    --serif: "Gloock", Georgia, serif;
+    --sans: "Manrope", system-ui, sans-serif;
+    min-height: 100vh;
+    background: var(--papir);
+    color: var(--blekk);
+    font: 500 16px/1.5 var(--sans);
+  }
+  .bakgrunn .bredde { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+  .bakgrunn h1, .bakgrunn h2 { margin: 0; font: 400 34px/1.1 var(--serif); }
+  .bakgrunn h2 { font-size: 26px; }
+  .bakgrunn p { margin: 0; }
+  .bakgrunn code { font-size: 13px; padding: 1px 5px; border-radius: 4px; background: color-mix(in srgb, var(--blekk) 6%, var(--papir)); }
+
+  .bakgrunn .hode { display: grid; gap: 14px; padding: 36px 0 22px; }
+  .bakgrunn .sitater { display: flex; flex-wrap: wrap; gap: 12px; }
+  .bakgrunn blockquote { flex: 1 1 360px; margin: 0; padding: 12px 18px; border-left: 3px solid #5E1A2B; background: var(--kort); border-radius: 0 12px 12px 0; font-size: 15px; }
+  .bakgrunn blockquote footer { margin-top: 4px; font-size: 13px; color: var(--dus); }
+  .bakgrunn .regel { max-width: 860px; font-size: 15px; color: var(--dus); }
+
+  /* KONTROLLENE: står fast øverst mens man ruller. */
+  .bakgrunn .kontroller { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--linje); background: color-mix(in srgb, var(--papir) 94%, transparent); backdrop-filter: blur(8px); }
+  .bakgrunn .kontroller .bredde { display: grid; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+  .bakgrunn .rad { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+  .bakgrunn fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; margin: 0; padding: 0; border: 0; }
+  .bakgrunn legend { float: left; margin-right: 6px; padding: 0; font-size: 12.5px; font-weight: 700; color: var(--dus); }
+  .bakgrunn .valg { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid var(--linje); border-radius: 999px; font-size: 13.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  .bakgrunn .valg input { position: absolute; opacity: 0; pointer-events: none; }
+  .bakgrunn .valg:hover { border-color: var(--blekk); }
+  .bakgrunn .valg:has(input:checked) { border-color: var(--blekk); background: var(--blekk); color: var(--papir); }
+  .bakgrunn .valg:has(input:focus-visible) { outline: 2px solid #3A5FCD; outline-offset: 2px; }
+  .bakgrunn .valg small { font-size: 11.5px; font-weight: 500; opacity: .7; }
+  .bakgrunn .sammenlign .valg { padding: 6px 16px; font-size: 14.5px; }
+  .bakgrunn .prikk { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--f) 50%, var(--f2) 50%); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .14); }
+  .bakgrunn .glidere { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; min-height: 30px; }
+  .bakgrunn .glider { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
+  .bakgrunn .glider input { width: 170px; accent-color: #5E1A2B; }
+  .bakgrunn .glider output { min-width: 44px; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .bakgrunn .forklaring { font-size: 13px; color: var(--dus); }
+  .bakgrunn .avkryss { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .bakgrunn .tast { font-size: 12px; color: var(--dus); }
+
+  /* FLISENE: som forrige versjon (.bibside .fliser og .flislenke). */
+  .bakgrunn .scene { padding-top: 22px; padding-bottom: 56px; }
+  .bakgrunn .antall { margin-bottom: 12px; font-size: 14px; font-weight: 700; color: var(--dus); }
+  .bakgrunn .ramme { margin: 0 auto; }
+  .bakgrunn .fliser { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .bakgrunn .flislenke { position: relative; display: flex; flex-direction: column; height: 100%; border-radius: 22px; background: var(--bg); box-shadow: var(--skygge-kort); }
+  .bakgrunn .fbilde { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 236px; padding: 20px 14px 0; border-radius: 22px 22px 0 0; }
+  .bakgrunn .fbilde img { width: 100%; height: 100%; padding: 8% 8% 4%; object-fit: contain; object-position: 50% 50%; filter: drop-shadow(0 10px 12px color-mix(in srgb, var(--skygge) 40%, transparent)); }
+  .bakgrunn .ftekst { display: grid; gap: 2px; padding: 10px 16px 14px; }
+  .bakgrunn .ftekst b { font: 400 20px/1.08 var(--serif); }
+  .bakgrunn .fart { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; font-weight: 600; color: color-mix(in srgb, var(--blekk) 78%, transparent); }
+  .bakgrunn .fom { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 13px; line-height: 1.45; color: color-mix(in srgb, var(--blekk) 65%, transparent); }
+  .bakgrunn .hex { display: none; margin-top: 4px; font: 500 10.5px/1.35 ui-monospace, Menlo, monospace; color: color-mix(in srgb, var(--blekk) 70%, transparent); }
+  .bakgrunn .vishex .hex { display: block; }
+  /* «Uten bakgrunn (nå)»: ingen boks, blomsten står rett på papiret. */
+  .bakgrunn .utenboks .flislenke { background: none; box-shadow: none; }
+
+  /* MOBIL: én 390 piksler bred spalte, to fliser i raden, med tallene fra forrige versjon under 900 piksler. */
+  .bakgrunn .mobil .ramme { width: 390px; max-width: 100%; padding: 16px 20px 24px; border: 1px solid var(--linje); border-radius: 28px; }
+  .bakgrunn .mobil .fliser { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .bakgrunn .mobil .fbilde { height: 180px; padding: 16px 10px 0; }
+  .bakgrunn .mobil .ftekst { padding: 8px 12px 12px; }
+  .bakgrunn .mobil .ftekst b { font-size: 17px; }
+  .bakgrunn .mobil :is(.fom, .fart) { font-size: 12px; }
+
+  .bakgrunn .observasjon { display: grid; gap: 12px; max-width: 860px; padding: 28px 0 64px; border-top: 1px solid var(--linje); }
+  .bakgrunn .merke { justify-self: start; padding: 3px 10px; border-radius: 999px; background: #5E1A2B; color: var(--papir); font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+  .bakgrunn .observasjon p { max-width: 780px; font-size: 15.5px; }
+  .bakgrunn .observasjon ul { margin: 0; padding-left: 20px; font-size: 15px; }
+
+  @media (max-width: 700px) {
+    .bakgrunn .bredde { padding: 0 20px; }
+    .bakgrunn .glider input { width: 130px; }
+  }
+</style>
+</head>
+<body>
+<div class="bakgrunn">
+  <header class="bredde hode">
+    <h1>Flisene med bakgrunn, men lysere</h1>
+    <div class="sitater">
+      <blockquote>
+        «Likte på en måte den gamle siden med bakgrunn, men på noen ble bakgrunnen for dominerende sånn at blomsten ikke
+        kom godt nok frem. Kan en teste at feks de mørke fargene blir enda lysere?»
+        <footer>Marte</footer>
+      </blockquote>
+      <blockquote>
+        «På blomsterbiblioteket så er det sikkert fint med farge på tiles, men ikke på bakgrunnen på siden.»
+        <footer>Marte</footer>
+      </blockquote>
+    </div>
+    <p class="regel">
+      Regelen i forrige versjon (den som ligger ute i dag): hver sort har én eller flere fargegrupper, og flisen får en
+      skrå overgang (160°) mellom de to første, der hver gruppes faste farge er blandet 26 % inn i hvitt
+      (<code>color-mix(in srgb, var(--t) 26%, #fff)</code>). Fargen hører altså til fargegruppen, ikke til sorten eller
+      bildet, så alle røde flisene er like. Siden står her på papirfargen <code>#FFFCF7</code> i alle valgene; bare
+      flisene får farge.
+    </p>
+  </header>
+
+  <form class="kontroller" id="kontroller" onsubmit="return false">
+    <div class="bredde">
+      <div class="rad">
+        <fieldset class="sammenlign">
+          <legend>Sammenlign</legend>
+          <label class="valg"><input type="radio" name="sammenlign" value="for">Som før</label>
+          <label class="valg"><input type="radio" name="sammenlign" value="valgt" checked>Valgt</label>
+          <span class="tast">(tast B bytter)</span>
+        </fieldset>
+        <fieldset>
+          <legend>Bakgrunn</legend>
+          <label class="valg"><input type="radio" name="modus" value="for">Som før</label>
+          <label class="valg"><input type="radio" name="modus" value="lysere">Lysere mørke</label>
+          <label class="valg"><input type="radio" name="modus" value="like">Alle like lyse</label>
+          <label class="valg"><input type="radio" name="modus" value="papir">Nær papir</label>
+          <label class="valg"><input type="radio" name="modus" value="uten">Uten bakgrunn (nå)</label>
+        </fieldset>
+      </div>
+      <div class="glidere">
+        <span class="forklaring" data-for="for">Fargene akkurat som i forrige versjon.</span>
+        <label class="glider" data-for="lysere">Terskel for lyshet (OKLCH L)
+          <input type="range" id="terskel" min="0.80" max="0.98" step="0.005">
+          <output id="terskelTall"></output>
+        </label>
+        <span class="forklaring" data-for="lysere">Bakgrunner mørkere enn terskelen løftes til den. Lysere står urørt.</span>
+        <label class="glider" data-for="like">Lyshet (L)
+          <input type="range" id="lyshet" min="0.80" max="0.99" step="0.005">
+          <output id="lyshetTall"></output>
+        </label>
+        <label class="glider" data-for="like">Metning høyst (C)
+          <input type="range" id="metning" min="0" max="0.10" step="0.002">
+          <output id="metningTall"></output>
+        </label>
+        <label class="glider" data-for="papir">Blandet mot papir
+          <input type="range" id="papir" min="0" max="100" step="1">
+          <output id="papirTall"></output>
+        </label>
+        <span class="forklaring" data-for="papir">Blandet i OKLab mot <code>#FFFCF7</code>.</span>
+        <span class="forklaring" data-for="uten">
+          Ingen boks: blomsten står rett på siden, som i det nye. Bare boksen er tatt bort; størrelsene er fortsatt de fra
+          forrige versjon.
+        </span>
+      </div>
+      <div class="rad">
+        <fieldset>
+          <legend>Rekkefølge</legend>
+          <label class="valg"><input type="radio" name="rekkefolge" value="morkest" checked>De mørkeste først</label>
+          <label class="valg"><input type="radio" name="rekkefolge" value="mettest">De mest mettede først</label>
+          <label class="valg"><input type="radio" name="rekkefolge" value="gruppe">Etter fargegruppe</label>
+          <label class="valg"><input type="radio" name="rekkefolge" value="blandet">Blandet</label>
+        </fieldset>
+        <fieldset>
+          <legend>Bredde</legend>
+          <label class="valg"><input type="radio" name="bredde" value="pc" checked>PC</label>
+          <label class="valg"><input type="radio" name="bredde" value="mobil">Mobil</label>
+        </fieldset>
+        <label class="avkryss"><input type="checkbox" id="vishex"> Vis hex før → etter</label>
+      </div>
+      <div class="rad">
+        <fieldset id="grupper">
+          <legend>Fargegruppe</legend>
+        </fieldset>
+      </div>
+    </div>
+  </form>
+
+  <main class="bredde scene" id="scene">
+    <p class="antall" id="antall"></p>
+    <div class="ramme">
+      <ul class="fliser" id="fliser"></ul>
+    </div>
+  </main>
+
+  <section class="bredde observasjon" id="observasjon">
+    <span class="merke">Min observasjon (skisseagenten)</span>
+    <h2>Hva jeg så</h2>
+    <p>
+      De dominerende bakgrunnene er de mørke, ikke de sterke: svart blir en grå flate uten kulør (#C6C6C6, OKLCH L .83),
+      så kommer rød (#EFCCC8, L .87), brun (L .88), blå (L .89) og lilla (L .90). Metningen er lav i alle gruppene
+      (C høyst .045), mens gul, rosa og oransje allerede ligger på L .93–.96, så det er mørket som får de mørke blomstene
+      (Black Button, Black Magic, Flamenco Black Moon, røde georginer) til å gli inn i flisen.
+    </p>
+    <p>
+      «Lysere mørke» med terskel .93 løfter akkurat disse fem gruppene opp til der oransje står og lar gul, rosa og hvit
+      være som før: rødt blir en lys rosa, blått et lyst himmelblått, og blomsten står tydelig foran, mens fargen fortsatt
+      synes. «Alle like lyse» gir nesten det samme, men gjør gul og rosa litt mørkere enn før; «Nær papir» bleker de lyse
+      også, og på 80 % er alle flisene nesten hvite. Grå (svart-gruppen) blir bare lysere grå uansett innstilling, fordi
+      den ikke har noen kulør å beholde.
+    </p>
+    <p>Innstillingene jeg ville startet fra, og som siden åpner med:</p>
+    <ul>
+      <li>Bakgrunn: «Lysere mørke», terskel L .93 (kuløren og metningen beholdes).</li>
+      <li>Hvis det fortsatt er for mye: «Alle like lyse» med L .94 og metning høyst .035.</li>
+    </ul>
+  </section>
+</div>
+
+<script src="bakgrunn-data.js"></script>
+<script>
+// Fargeregningen gjøres i OKLCH: sRGB-hex → lineær sRGB → OKLab → OKLCH og tilbake (Björn Ottossons matriser).
+// Farger utenfor sRGB får lavere metning til de passer (binærsøk), så kuløren og lysheten står.
+
+// Butikkens farge per fargegruppe i forrige versjon (FARGEHEX i apps/storefront/src/modules/bk/bibliotek/tekster.ts).
+const FARGEHEX = {
+  hvit: "#FFFFFF", gul: "#F2C94C", oransje: "#F2994A", rosa: "#F4A6C0", rod: "#C0392B",
+  lilla: "#8E6BBF", bla: "#4A78C2", gronn: "#5C9A5C", brun: "#8A5A3C", svart: "#222222",
+}
+const FARGER = ["hvit", "gul", "oransje", "rosa", "rod", "lilla", "bla", "gronn", "brun", "svart"]
+const FARGENAVN = {
+  hvit: "Hvit", gul: "Gul", oransje: "Oransje", rosa: "Rosa", rod: "Rød",
+  lilla: "Lilla", bla: "Blå", gronn: "Grønn", brun: "Brun", svart: "Svart",
+}
+const PAPIR = "#FFFCF7"
+
+// Innstillingene jeg ville startet fra (se nederst). Siden åpner med dem.
+const START = { modus: "lysere", terskel: 0.93, lyshet: 0.94, metning: 0.035, papir: 40 }
+
+const tilRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+const tilHex = (rgb) => "#" + rgb.map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, "0")).join("").toUpperCase()
+const lin = (v) => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+const gamma = (v) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)
+
+function tilOklab(hex) {
+  const [r, g, b] = tilRgb(hex).map(lin)
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
+  return [
+    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+  ]
+}
+
+// Lineær sRGB fra OKLab, uten klemming.
+function fraOklabLin([L, a, b]) {
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3
+  return [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ]
+}
+
+const iGamut = (rgb) => rgb.every((v) => v >= -1e-4 && v <= 1 + 1e-4)
+
+function tilOklch(hex) {
+  const [L, a, b] = tilOklab(hex)
+  return [L, Math.hypot(a, b), Math.atan2(b, a)]
+}
+
+function fraOklch([L, C, h]) {
+  const lab = (c) => [L, c * Math.cos(h), c * Math.sin(h)]
+  let rgb = fraOklabLin(lab(C))
+  if (!iGamut(rgb)) {
+    let lav = 0
+    let hoy = C
+    for (let i = 0; i < 24; i++) {
+      const midt = (lav + hoy) / 2
+      if (iGamut(fraOklabLin(lab(midt)))) {
+        lav = midt
+      } else {
+        hoy = midt
+      }
+    }
+    rgb = fraOklabLin(lab(lav))
+  }
+  return tilHex(rgb.map((v) => gamma(Math.min(1, Math.max(0, v)))))
+}
+
+// color-mix(in srgb, farge p%, hvitt): blandet i gammakodet sRGB, som nettleseren gjør.
+const blandSrgb = (hex, p, med) => {
+  const a = tilRgb(hex)
+  const b = tilRgb(med)
+  return tilHex(a.map((v, i) => v * p + b[i] * (1 - p)))
+}
+
+const PAPIRLAB = tilOklab(PAPIR)
+const blandOklab = (hex, p) => {
+  const lab = tilOklab(hex).map((v, i) => v * (1 - p) + PAPIRLAB[i] * p)
+  const rgb = fraOklabLin(lab)
+  return tilHex(rgb.map((v) => gamma(Math.min(1, Math.max(0, v)))))
+}
+
+// De to fargene i overgangen på en flis i forrige versjon.
+function forFarger(grupper) {
+  const t = FARGEHEX[grupper[0]] ?? FARGEHEX.hvit
+  const t2 = FARGEHEX[grupper[1]] ?? t
+  return [blandSrgb(t, 0.26, "#FFFFFF"), blandSrgb(t2, 0.26, "#FFFFFF")]
+}
+
+const tall = (x, d = 3) => x.toFixed(d).replace(/^0/, "")
+
+const SORTENE = SORTER.map(([navn, art, latinsk, bilde, grupper], i) => {
+  const farger = forFarger(grupper)
+  const lch = farger.map(tilOklch)
+  return {
+    navn, art, latinsk, bilde, grupper, farger, lch, i,
+    morkhet: Math.min(...lch.map((f) => f[0])),
+    metning: Math.max(...lch.map((f) => f[1])),
+  }
+})
+
+// En fast «tilfeldig» rekkefølge for «Blandet», så den er lik hver gang.
+const BLANDET = SORTENE.map((s) => [Math.sin(s.i * 9301 + 49297) * 233280 % 1, s]).sort((a, b) => a[0] - b[0]).map((x) => x[1])
+
+const tilstand = {
+  sammenlign: "valgt",
+  modus: START.modus,
+  terskel: START.terskel,
+  lyshet: START.lyshet,
+  metning: START.metning,
+  papir: START.papir,
+  rekkefolge: "morkest",
+  gruppe: "alle",
+}
+
+function regnUt(hex, lch) {
+  const [L, C, h] = lch
+  switch (tilstand.modus) {
+    case "lysere":
+      return L < tilstand.terskel ? fraOklch([tilstand.terskel, C, h]) : hex
+    case "like":
+      return fraOklch([tilstand.lyshet, Math.min(C, tilstand.metning), h])
+    case "papir":
+      return blandOklab(hex, tilstand.papir / 100)
+    default:
+      return hex
+  }
+}
+
+const skjema = document.getElementById("kontroller")
+const liste = document.getElementById("fliser")
+const scene = document.getElementById("scene")
+
+function lagFlis(s) {
+  const li = document.createElement("li")
+  li.className = "flis"
+  li.dataset.i = s.i
+  const t = FARGEHEX[s.grupper[0]] ?? FARGEHEX.hvit
+  const t2 = FARGEHEX[s.grupper[1]] ?? t
+  const artnavn = s.latinsk ? `<i lang="la">${s.art}</i>` : s.art
+  const grupper = s.grupper.map((g) => FARGENAVN[g].toLowerCase()).join(", ").replace(/^./, (c) => c.toUpperCase())
+  li.innerHTML = `
+    <div class="flislenke">
+      <span class="fbilde"><img src="../runde20/assets/bibliotek/${s.bilde}" alt="" loading="lazy" decoding="async"></span>
+      <span class="ftekst">
+        <b>${s.navn}</b>
+        <span class="fart">${artnavn}</span>
+        <span class="fom"><i class="prikk" style="--f: ${t}; --f2: ${t2}"></i>${grupper}</span>
+        <span class="hex"></span>
+      </span>
+    </div>`
+  return li
+}
+
+const FLISER = new Map(SORTENE.map((s) => [s.i, lagFlis(s)]))
+
+function rekkefolge() {
+  const alle = tilstand.rekkefolge === "blandet" ? BLANDET : [...SORTENE]
+  if (tilstand.rekkefolge === "morkest") {
+    alle.sort((a, b) => a.morkhet - b.morkhet || b.metning - a.metning)
+  } else if (tilstand.rekkefolge === "mettest") {
+    alle.sort((a, b) => b.metning - a.metning || a.morkhet - b.morkhet)
+  } else if (tilstand.rekkefolge === "gruppe") {
+    alle.sort((a, b) => FARGER.indexOf(a.grupper[0]) - FARGER.indexOf(b.grupper[0]) || a.morkhet - b.morkhet)
+  }
+  return tilstand.gruppe === "alle" ? alle : alle.filter((s) => s.grupper[0] === tilstand.gruppe)
+}
+
+function tegnRekkefolge() {
+  const sorter = rekkefolge()
+  liste.replaceChildren(...sorter.map((s) => FLISER.get(s.i)))
+  document.getElementById("antall").textContent =
+    `${sorter.length} av ${SORTENE.length} sorter` + (tilstand.gruppe === "alle" ? "" : `, første fargegruppe ${FARGENAVN[tilstand.gruppe].toLowerCase()}`)
+}
+
+function tegnFarger() {
+  const somFor = tilstand.sammenlign === "for"
+  const uten = !somFor && tilstand.modus === "uten"
+  scene.classList.toggle("utenboks", uten)
+  for (const s of SORTENE) {
+    const etter = somFor ? s.farger : s.farger.map((f, i) => regnUt(f, s.lch[i]))
+    const flis = FLISER.get(s.i)
+    flis.firstElementChild.style.setProperty("--bg", `linear-gradient(160deg, ${etter[0]} 30%, ${etter[1]})`)
+    flis.querySelector(".hex").textContent = uten
+      ? `${s.farger.join(" ")} → ingen`
+      : `${s.farger.join(" ")} → ${etter.join(" ")}`
+  }
+  for (const el of skjema.querySelectorAll("[data-for]")) {
+    el.hidden = el.dataset.for !== tilstand.modus
+  }
+  for (const [id, verdi] of [
+    ["terskel", tall(tilstand.terskel)],
+    ["lyshet", tall(tilstand.lyshet)],
+    ["metning", tall(tilstand.metning)],
+    ["papir", `${tilstand.papir} %`],
+  ]) {
+    document.getElementById(id + "Tall").textContent = verdi
+  }
+}
+
+// Valgene for fargegruppe, med antallet.
+const gruppevalg = document.getElementById("grupper")
+const valgMed = (verdi, innhold, antall, avkrysset) => {
+  const label = document.createElement("label")
+  label.className = "valg"
+  label.innerHTML = `<input type="radio" name="gruppe" value="${verdi}"${avkrysset ? " checked" : ""}>${innhold} <small>${antall}</small>`
+  return label
+}
+gruppevalg.append(valgMed("alle", "Alle", SORTENE.length, true))
+for (const g of FARGER) {
+  const antall = SORTENE.filter((s) => s.grupper[0] === g).length
+  if (antall) {
+    gruppevalg.append(valgMed(g, `<i class="prikk" style="--f: ${FARGEHEX[g]}; --f2: ${FARGEHEX[g]}"></i>${FARGENAVN[g]}`, antall, false))
+  }
+}
+
+// Kontrollene starter på START.
+skjema.elements.modus.value = tilstand.modus
+for (const id of ["terskel", "lyshet", "metning", "papir"]) {
+  document.getElementById(id).value = tilstand[id]
+}
+
+skjema.addEventListener("input", (e) => {
+  const el = e.target
+  if (el.type === "range") {
+    tilstand[el.id] = Number(el.value)
+    // Å dra i en glider er å se på det valget: «Valgt» slås på.
+    tilstand.sammenlign = "valgt"
+    skjema.elements.sammenlign.value = "valgt"
+    tegnFarger()
+  } else if (el.name === "modus") {
+    tilstand.modus = el.value
+    tilstand.sammenlign = "valgt"
+    skjema.elements.sammenlign.value = "valgt"
+    tegnFarger()
+  } else if (el.name === "sammenlign") {
+    tilstand.sammenlign = el.value
+    tegnFarger()
+  } else if (el.name === "rekkefolge" || el.name === "gruppe") {
+    tilstand[el.name] = el.value
+    tegnRekkefolge()
+  } else if (el.name === "bredde") {
+    scene.classList.toggle("mobil", el.value === "mobil")
+  } else if (el.id === "vishex") {
+    scene.classList.toggle("vishex", el.checked)
+  }
+})
+
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "b" || e.metaKey || e.ctrlKey || e.altKey) {
+    return
+  }
+  tilstand.sammenlign = tilstand.sammenlign === "for" ? "valgt" : "for"
+  skjema.elements.sammenlign.value = tilstand.sammenlign
+  tegnFarger()
+})
+
+tegnRekkefolge()
+tegnFarger()
+</script>
+</body>
+</html>
