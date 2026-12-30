@@ -73,6 +73,9 @@
    to stykker som blomstene. Hvilke tegninger, hvor de står og hvordan de rører seg, står som tall i
    modules/bk/landing/jordet.ts og kommer hit som variabler på hver tegning. Høyden følger tegningens egne mål. */
 .svev .tegning { left: var(--x); top: var(--y); width: var(--b); aspect-ratio: var(--ar); }
+/* En blomst kan kuttes i toppen, en hatt kan ikke. I lave vinduer krymper stykkene, så de får plass under menyen. */
+.svev__jordet .svev__venstre { width: min(29.4%, 29.4rem, (var(--svev-hele) - var(--svev-hode) - 1.5rem) * 535 / 852); }
+.svev__jordet .svev__hoyre { width: min(35.7%, 35.7rem, (var(--svev-hele) - var(--svev-hode) - 1.5rem) * 633 / 844); }
 /* BEVEGELSEN. Blomstene vaier hele tiden (vai er fra blaatrykk.css, på rotate). Når man ruller, faller de ut én og
    én over de første tre firedelene av vindushøyden, og teksten synker, krymper litt og toner ut. Fallet følger
    rullingen (animation-timeline) og trenger ikke skript: det bruker translate og transform, så vaiingen går videre.
@@ -101,6 +104,11 @@
   padding: min(2cqw, 2rem) 0 min(4.4cqw, 4.4rem);
   overflow-wrap: anywhere;
 }
+/* BRYTEREN mellom forsiden og siden for bønder, over den lille linjen. Siden man står på, er fylt. */
+.svev .svev__bryter { display: inline-flex; margin: 0 0 clamp(1.15rem, 2.2cqw, 2rem); padding: 3px; border: 1px solid var(--svev-kobolt); border-radius: 999px; letter-spacing: 0; }
+.svev .svev__bryter a { padding: .6rem 1.15rem; border-radius: 999px; color: var(--svev-kobolt); font-size: .875rem; font-weight: 600; line-height: 1.4; text-decoration: none; white-space: nowrap; }
+.svev .svev__bryter a[aria-current] { background: var(--svev-kobolt); color: var(--svev-fersken); }
+.svev .svev__bryter a:not([aria-current]):hover { text-decoration: underline; text-underline-offset: .2em; }
 .svev .svev__over {
   margin: 0 0 min(2.45cqw, 2.45rem);
   color: var(--svev-kobolt);
@@ -204,4 +212,5 @@
   .svev__tegninger, .svevhode .svev__topp { display: none; }
   .svev .logo { background: #ffecdd; forced-color-adjust: none; }
   .svev a.svev__knapp { border: 2px solid LinkText; }
+  .svev .svev__bryter a[aria-current] { outline: 2px solid LinkText; outline-offset: -2px; }
 }

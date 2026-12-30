@@ -20,7 +20,9 @@ import { MAL, Tegnesett, Tegning } from "./jordet"
 // Gloock og Manrope lastes i layouten (app/(butikk)/layout.tsx).
 
 // hopp: stedet på siden lenken «Hopp til innholdet» går til. aktiv: siden man står på, understreket i menyen.
-export function Svevhode({ hopp, aktiv }: { hopp: string; aktiv?: Hodelenke }) {
+// kvist: kvisten med erteblomster ved menyen. Den er tegnet med samme tykke strek som blomstene på forsiden, og står
+// ikke sammen med de tynnere tegningene på siden for bønder (Marte 2026-12-30: «hvorfor henger den ene blomsten igjen»).
+export function Svevhode({ hopp, aktiv, kvist = true }: { hopp: string; aktiv?: Hodelenke; kvist?: boolean }) {
   const t = useTranslations("landing")
   return (
     <>
@@ -28,9 +30,11 @@ export function Svevhode({ hopp, aktiv }: { hopp: string; aktiv?: Hodelenke }) {
         {t("hopp")}
       </a>
       <div className="svev svevhode">
-        <span className="svev__topp" aria-hidden="true">
-          <i className="blomst b-erteblomst"></i>
-        </span>
+        {kvist ? (
+          <span className="svev__topp" aria-hidden="true">
+            <i className="blomst b-erteblomst"></i>
+          </span>
+        ) : null}
         <Hode aktiv={aktiv} />
       </div>
     </>
@@ -74,19 +78,21 @@ const mobilmal = (tegninger: Tegning[]) => {
   return { "--mobil-ar": `${bredde} / ${hoyde}` } as CSSProperties
 }
 
+// side: hvem toppen er til. Bryteren over den lille linjen går mellom forsiden («Kjøp planter») og siden for bønder
+// («Selg planter»), så en bonde som lander på forsiden, finner siden sin (Marte 2026-12-30, runde 23).
 // tittel: overskriften, med frasen som skal stå på sin egen linje i <em>. Samme skrift og farge som resten.
 // knapp: den ene handlingen i toppen. Den ruller ned på samme side og går gjennom next/link, så tilbakeknappen
 // virker når man har gått videre derfra (se felles/historievakt.tsx).
 export function Svevtopp(props: {
+  side: "kunde" | "bonde"
   over: string
   tittel: ReactNode
   intro: string
   knapp: { tekst: string; href: string; pil: "→" | "↓" }
   // Uten: blomstene fra Svev. Med: et sett fra jordet.ts.
   tegninger?: Tegnesett
-  // MIDLERTIDIG (design/runde23/): bryteren mellom forsiden og siden for bønder, over den lille linjen.
-  bryter?: ReactNode
 }) {
+  const t = useTranslations("landing.bryter")
   const sett = props.tegninger
   return (
     <section className="svev" aria-labelledby="tittel">
@@ -115,7 +121,14 @@ export function Svevtopp(props: {
           </div>
         )}
         <div className="svev__innhold">
-          {props.bryter}
+          <nav className="svev__bryter" aria-label={t("etikett")}>
+            <Link href="/" aria-current={props.side === "kunde" ? "page" : undefined}>
+              {t("kjop")}
+            </Link>
+            <Link href="/for-bonder" aria-current={props.side === "bonde" ? "page" : undefined}>
+              {t("selg")}
+            </Link>
+          </nav>
           <p className="svev__over">{props.over}</p>
           <h1 className="svev__tittel" id="tittel">
             {props.tittel}

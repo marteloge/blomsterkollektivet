@@ -1048,9 +1048,13 @@ Skjermbilder: [`../design/runde21/nyanser-sortside.png`](../design/runde21/nyans
 
 Skisser, 2026-12-30. Ingenting er valgt. Presentasjonen er [`../design/runde23/index.html`](../design/runde23/index.html) (`http://127.0.0.1:4173/runde23/`), med skjermbilder av butikken på 1440 og 390 piksler.
 
-- **Tegningene i toppen på «For bønder»** er strektegningene «På blomsterjordet», to sett på seksten (`~/Downloads/Blomsterkollektivet/Sett-1` og `Sett-2`). Seks forslag: A Redskapene, B Boden og sykkelen, C Drivhuset, D Høsten, E Bonden, F To store. Samme to stykker og samme bevegelser som blomstene på forsiden. På mobil står én hel tegning i hvert stykke.
-- **Veien fra forsiden til «For bønder»**: 1 bryter i toppen («Kjøp planter | Selg planter»), 2 knapp med tekst nede til høyre («Er du blomsterbonde?»), 3 bare ikon nede til høyre, 4 merkelappen fra sett 2 med «For bønder» på. På «For bønder» står det samme med veien tilbake.
-- **I koden** velges forslagene med `?tegn=a` til `f` og `?vei=a` til `d`. Det er midlertidig og merket «MIDLERTIDIG». Når Marte har valgt, står bare det valgte igjen.
+- **Tegningene i toppen på «For bønder»** er strektegningene «På blomsterjordet», to sett på seksten (`~/Downloads/Blomsterkollektivet/Sett-1` og `Sett-2`). Samme to stykker og samme bevegelser som blomstene på forsiden. På mobil står én hel tegning i hvert stykke. Ikke valgt ennå.
+  - **Første runde**, seks forslag: A Redskapene, B Boden og sykkelen, C Drivhuset, D Høsten, E Bonden, F To store. Marte: «Mye er rotete satt sammen, du må se at det er harmoni i alt», sykkelen og pluggen med zinnia likte hun ikke, D var nærmest, og F likte hun også, «men ble litt tomt».
+  - **Andre runde**, tre forslag bygget på D og F: G Høsten, ryddet (beskjæringssaks, blomsterbøtte · solhatt, høstekurv), H Buketten og saksen, fylt ut (bukett, blomstersaks · solhatt, hagehansker), I Blomster i alt (hyssing, blomsterbøtte · blomsterglass, høstekurv).
+  - **Reglene for harmoni:** samme strektykkelse på skjermen i alle tegningene (de er tegnet med 7 til 13 enheter strek, så størrelsen regnes ut fra streken), to tegninger i hvert stykke med luft mellom, og omtrent like mye til venstre som til høyre.
+  - **Kvisten med erteblomster ved menyen** står bare på forsiden. Den har tykkere strek enn tegningene fra jordet.
+- **Veien fra forsiden til «For bønder»: bryteren er valgt** (Marte: «velger 2.1»). «Kjøp planter | Selg planter» står over den lille linjen i toppen på begge sidene, og siden man står på, er fylt. De tre andre forslagene (knapp med tekst, bare ikon og merkelapp nede til høyre) er tatt ut av koden.
+- **I koden** velges tegneforslagene med `?tegn=g`, `h`, `i`, `d` eller `f`. Det er midlertidig og merket «MIDLERTIDIG». Når Marte har valgt, står bare det valgte igjen.
 
 ## Må bestemmes
 

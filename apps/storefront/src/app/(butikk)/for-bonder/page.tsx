@@ -14,7 +14,6 @@ import Kapittellinje from "@modules/bk/landing/kapittellinje"
 import Landingskript from "@modules/bk/landing/landingskript"
 import { JORDET } from "@modules/bk/landing/jordet"
 import { Svevhode, Svevtopp } from "@modules/bk/landing/svev"
-import { Bondebryter, Bondeknapp } from "@modules/bk/landing/tmp-bondevei"
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import "styles/landing.css"
@@ -38,10 +37,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return sidedata({ tittel: t("tittel"), beskrivelse: t("beskrivelse"), sti: "/for-bonder", bilde: null })
 }
 
-// MIDLERTIDIG: ?tegn=a til f velger mellom forslagene til tegninger i toppen, og ?vei=a til d mellom forslagene til
-// veien over til forsiden (design/runde23/), til Marte har valgt.
-export default async function ForBonder({ searchParams }: { searchParams: Promise<{ tegn?: string; vei?: string }> }) {
-  const [bonder, t, topp, { tegn, vei }] = await Promise.all([
+// MIDLERTIDIG: ?tegn=g, h, i, d eller f velger mellom forslagene til tegninger i toppen (design/runde23/), til Marte
+// har valgt.
+export default async function ForBonder({ searchParams }: { searchParams: Promise<{ tegn?: string }> }) {
+  const [bonder, t, topp, { tegn }] = await Promise.all([
     hentBonder(),
     getTranslations("forbonder.kapitler"),
     getTranslations("landing.topp.bonde"),
@@ -56,15 +55,15 @@ export default async function ForBonder({ searchParams }: { searchParams: Promis
 
   return (
     <div className="landing">
-      <Svevhode hopp="#kapitler" aktiv="forBonder" />
+      <Svevhode hopp="#kapitler" aktiv="forBonder" kvist={false} />
       <main className="pitch">
         <Svevtopp
+          side="bonde"
           over={topp("over")}
           tittel={topp.rich("tittel", { k: (del) => <em>{del}</em> })}
           intro={topp("tekst")}
           knapp={{ tekst: topp("knapp"), href: "#butikken", pil: "↓" }}
-          tegninger={JORDET[tegn ?? ""] ?? JORDET.a}
-          bryter={vei === "a" ? <Bondebryter side="bonde" /> : null}
+          tegninger={JORDET[tegn ?? ""] ?? JORDET.g}
         />
         <Kapittellinje kapitler={KAPITLER.map((id) => ({ id, navn: t(id) }))} />
         <Butikken bonde={bonde} />
@@ -76,7 +75,6 @@ export default async function ForBonder({ searchParams }: { searchParams: Promis
         <KomIGang />
       </main>
       <Landingsbunn />
-      {vei === "b" || vei === "c" || vei === "d" ? <Bondeknapp side="bonde" utgave={vei} /> : null}
       <Landingskript />
       <Pitchskript />
     </div>

@@ -8,6 +8,11 @@
       "knapp": "See what you get"
     }
   },
+  "bryter": {
+    "etikett": "Buy or sell",
+    "kjop": "Buy plants",
+    "selg": "Sell plants"
+  },
   "kapitler": {
     "etikett": "Chapters"
   }

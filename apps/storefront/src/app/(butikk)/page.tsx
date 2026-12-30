@@ -12,7 +12,6 @@ import VilSkape from "@modules/bk/forside/vil-skape"
 import Landingsbunn from "@modules/bk/landing/bunn"
 import Landingskript from "@modules/bk/landing/landingskript"
 import { Svevhode, Svevtopp } from "@modules/bk/landing/svev"
-import { Bondebryter, Bondeknapp } from "@modules/bk/landing/tmp-bondevei"
 import { getTranslations } from "next-intl/server"
 import Link from "next/link"
 import "styles/landing.css"
@@ -52,9 +51,7 @@ const ORGANISASJONEN = {
   email: EPOST,
 }
 
-// MIDLERTIDIG: ?vei=a til d velger mellom forslagene til veien over til siden for bønder (design/runde23/).
-export default async function Forside({ searchParams }: { searchParams: Promise<{ vei?: string }> }) {
-  const { vei } = await searchParams
+export default async function Forside() {
   const [droppliste, bondeliste, dyrkere, t] = await Promise.all([
     hentDroppliste(),
     hentBonder(),
@@ -174,16 +171,15 @@ export default async function Forside({ searchParams }: { searchParams: Promise<
         {/* Knappen går til droppene (#dropp) når et dropp er åpent, og ellers til blomstene (#planter)
             (Marte 2026-12-29). Ingressen sier da at man kan bestille nå, ikke at man får beskjed. */}
         <Svevtopp
+          side="kunde"
           over={t("topp.over")}
           tittel={t.rich("topp.tittel", { k: (del) => <em>{del}</em> })}
           intro={t(apent ? "topp.tekstApent" : "topp.tekst")}
           knapp={{ tekst: t(apent ? "topp.knappApent" : "topp.knapp"), href: apent ? "#dropp" : "#planter", pil: "→" }}
-          bryter={vei === "a" ? <Bondebryter side="kunde" /> : null}
         />
         {rekkefolge.map((id) => kapitler[id])}
         <VilSkape />
       </main>
-      {vei === "b" || vei === "c" || vei === "d" ? <Bondeknapp side="kunde" utgave={vei} /> : null}
       <Landingsbunn>
         {/* Skjemaet har selv id="nyhetsbrev", så lenkene hit treffer det. */}
         <section className="bredde brev" aria-labelledby="h-brev">

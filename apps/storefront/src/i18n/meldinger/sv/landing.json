@@ -8,6 +8,11 @@
       "knapp": "Se vad du får"
     }
   },
+  "bryter": {
+    "etikett": "Köpa eller sälja",
+    "kjop": "Köp plantor",
+    "selg": "Sälj plantor"
+  },
   "kapitler": {
     "etikett": "Kapitel"
   }

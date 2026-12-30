@@ -4,9 +4,17 @@
 //
 // x, y og b er venstrekanten, toppen og bredden i prosent av stykket. Høyden følger tegningens egne mål. Det venstre
 // stykket er smalt og høyt (535 × 852), det høyre litt bredere (633 × 844), og de ytterste 13 prosentene av det høyre
-// ligger utenfor vinduet. vai er hvor mye tegningen vaier i grader: blomster og det som henger, rører seg, redskap
-// nesten ikke. henger: tegningen vrir seg rundt toppen i stedet for bunnen. mobil: den ene tegningen i hvert stykke som
+// ligger utenfor vinduet. y holdes fra 0 og opp: i lave vinduer når stykket helt opp til menyen, og det som stikker
+// over, kuttes. vai er hvor mye tegningen vaier i grader: blomster og det som henger, rører seg, redskap nesten
+// ikke. henger: tegningen vrir seg rundt toppen i stedet for bunnen. mobil: den ene tegningen i hvert stykke som
 // står igjen på mobil, hel.
+//
+// HARMONI (Marte 2026-12-30: «Mye er rotete satt sammen, du må se at det er harmoni i alt»). Tre regler for g, h og i:
+// - Samme strek. Tegningene er tegnet med ulik strektykkelse (7 til 13 enheter i filen), så bredden er regnet ut
+//   slik at streken blir like tykk på skjermen i alle, omtrent 2,6 til 3 piksler på 1440. Før var saksen dobbelt så
+//   kraftig som buketten, og hanskene halvparten.
+// - To i hvert stykke, én over og én under, med luft mellom, og omtrent like mye til venstre som til høyre.
+// - Tegninger som hører sammen: saks og bøtte, hatt og kurv.
 export type Tegning = { motiv: Motiv; x: number; y: number; b: number; vai?: number; henger?: boolean; mobil?: boolean }
 export type Tegnesett = { navn: string; venstre: Tegning[]; hoyre: Tegning[] }
 
@@ -47,46 +55,40 @@ export const MAL = {
 } as const
 export type Motiv = keyof typeof MAL
 
-// MIDLERTIDIG: seks forslag Marte velger mellom (design/runde23/). Når hun har valgt, står bare det ene igjen.
+// MIDLERTIDIG: forslagene Marte velger mellom (design/runde23/). g, h og i er andre runde, bygget på d og f, som hun
+// likte best i første. Når hun har valgt, står bare det ene igjen.
 export const JORDET: Record<string, Tegnesett> = {
-  a: {
-    navn: "Redskapene",
+  g: {
+    navn: "Høsten, ryddet",
     venstre: [
-      { motiv: "bukett", x: 5, y: 0, b: 80, vai: 1, mobil: true },
-      { motiv: "trillebar", x: 6, y: 57, b: 84, vai: 0.3 },
-      { motiv: "plantespade", x: 62, y: 40, b: 38, vai: 1.4, henger: true },
+      { motiv: "beskjaeringssaks", x: 21.3, y: 0, b: 47, vai: 0 },
+      { motiv: "blomsterbotte", x: 14.2, y: 40.5, b: 78.5, vai: 0.8, mobil: true },
     ],
     hoyre: [
-      { motiv: "vannkanne", x: 14, y: 0, b: 70, vai: 0.6, mobil: true },
-      { motiv: "stovler", x: 42, y: 51, b: 44, vai: 0.3 },
-      { motiv: "blomstersaks", x: -4, y: 70, b: 42, vai: 0 },
+      { motiv: "solhatt", x: 11.3, y: 0, b: 66.9, vai: 0.5 },
+      { motiv: "hostekurv", x: 8.4, y: 61, b: 72.4, vai: 0.4, mobil: true },
     ],
   },
-  b: {
-    navn: "Boden og sykkelen",
+  h: {
+    navn: "Buketten og saksen, fylt ut",
     venstre: [
-      { motiv: "merkelapp", x: 6, y: 2, b: 36, vai: 1.6, henger: true },
-      { motiv: "papirbukett", x: 46, y: 3, b: 46, vai: 1 },
-      { motiv: "blomsterbod", x: 5, y: 41, b: 90, vai: 0.2, mobil: true },
+      { motiv: "bukett", x: 15.4, y: 0, b: 77.1, vai: 0.8, mobil: true },
+      { motiv: "blomstersaks", x: 30.7, y: 66.2, b: 61, vai: 0 },
     ],
     hoyre: [
-      { motiv: "blomsterglass", x: 56, y: 0, b: 28, vai: 0.8 },
-      { motiv: "hostekurv", x: 4, y: 14, b: 50, vai: 0.4 },
-      { motiv: "blomstersykkel", x: 8, y: 47, b: 76, vai: 0.3, mobil: true },
+      { motiv: "solhatt", x: 11.3, y: 0, b: 66.9, vai: 0.5, mobil: true },
+      { motiv: "hagehansker", x: 19.1, y: 55.2, b: 54.1, vai: 0.4 },
     ],
   },
-  c: {
-    navn: "Drivhuset",
+  i: {
+    navn: "Blomster i alt",
     venstre: [
-      { motiv: "saafro", x: 0, y: 1, b: 54, vai: 0.8, henger: true },
-      { motiv: "fropose", x: 58, y: 12, b: 32, vai: 1 },
-      { motiv: "drivhus", x: 5, y: 43, b: 88, vai: 0.2, mobil: true },
+      { motiv: "hyssing", x: 21.3, y: 0, b: 66.9, vai: 0.2 },
+      { motiv: "blomsterbotte", x: 14.2, y: 40.5, b: 78.5, vai: 0.8, mobil: true },
     ],
     hoyre: [
-      { motiv: "blomst-med-rot", x: 40, y: 0, b: 36, vai: 1.2 },
-      { motiv: "plantegaffel", x: 4, y: 20, b: 30, vai: 1.4, henger: true },
-      { motiv: "saa-brett", x: 4, y: 58, b: 60, vai: 0.3, mobil: true },
-      { motiv: "potter", x: 64, y: 54, b: 23, vai: 0.3 },
+      { motiv: "blomsterglass", x: 22, y: 0, b: 50, vai: 0.8 },
+      { motiv: "hostekurv", x: 8.4, y: 61, b: 72.4, vai: 0.4, mobil: true },
     ],
   },
   d: {
@@ -100,19 +102,6 @@ export const JORDET: Record<string, Tegnesett> = {
       { motiv: "solhatt", x: 12, y: 2, b: 64, vai: 0.5 },
       { motiv: "hagehansker", x: 52, y: 37, b: 32, vai: 0.4 },
       { motiv: "hostekurv", x: 0, y: 63, b: 68, vai: 0.3, mobil: true },
-    ],
-  },
-  e: {
-    navn: "Bonden",
-    venstre: [
-      { motiv: "selebukse", x: 8, y: 0, b: 40, vai: 1.2, henger: true },
-      { motiv: "forkle", x: 44, y: 20, b: 52, vai: 1, henger: true },
-      { motiv: "stovler", x: 6, y: 60, b: 50, vai: 0.3, mobil: true },
-    ],
-    hoyre: [
-      { motiv: "solhatt", x: 14, y: 2, b: 60, vai: 0.5, mobil: true },
-      { motiv: "hagehansker", x: 50, y: 38, b: 34, vai: 0.4 },
-      { motiv: "bukett", x: -2, y: 50, b: 50, vai: 1 },
     ],
   },
   f: {

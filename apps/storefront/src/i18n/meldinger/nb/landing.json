@@ -8,6 +8,11 @@
       "knapp": "Se hva du får"
     }
   },
+  "bryter": {
+    "etikett": "Kjøpe eller selge",
+    "kjop": "Kjøp planter",
+    "selg": "Selg planter"
+  },
   "kapitler": {
     "etikett": "Kapitler"
   }
