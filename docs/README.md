@@ -1915,3 +1915,10 @@ Marte, med skjermbilde fra domenet: «jeg lurer på om vi må ha litt mer space 
 - **Sett lokalt** (Chromium, 1440 og 1000): logoen slutter på 70 og skuffen begynner på 94, fra 12 til 368 piksler. Rullet: fra 12 til 888 i et vindu på 900. Lukket glir den helt ut (høyrekanten på 0), og fliken åpner den igjen. Søket og blomstene står som før. Ingen vannrett rulling.
 - **Ikke lagt ut.**
 - **Overskriften i toppen er burgunder på begge linjer**, på forsiden og på `/for-bonder` (Marte: «"Hvem dyrker favoritten din?" bør ha burgunder på all tekst - ikke todelt. Samme på siden for bonden.»). Andre linje var kobolt. Én regel i `styles/svev.css`, for begge sidene bruker samme topp. Sett lokalt på 1440 og 390: begge linjene er `rgb(94, 26, 43)` på forsiden (norsk og engelsk) og på `/for-bonder` (norsk og svensk). **Ikke lagt ut.**
+
+### 2026-12-30, kl. 20.25 norsk tid: luften rundt skuffen og den burgunder overskriften er lagt ut
+
+- **Lagt ut på `bk-1` kl. 19.25–19.26 UTC** fra en ren kopi av `origin/main` ved `a88d0e7` (`/tmp/bk-utlegg-luft`), etter at Marte sa «ja, legg ut begge». `origin/main` sto på `ab7aa55` (loggen fra forrige utlegg), ingen andre la ut, og bildene på tjeneren var fra utlegget kl. 19.02. Bare butikken er bygget og sendt: «bk-medusa er uendret» og «bk-mcp er uendret», så Medusa ble ikke startet på nytt. Bildene som lå ute, er merket `for-luft`.
+- **Sett i containeren:** butikken har `--luft` i tre stilark og `svev__tittel em{color:inherit…}`.
+- **Sett på domenet** (Chromium, 1440 og 390): overskriften er `rgb(94, 26, 43)` på begge linjer på `/` og `/for-bonder`. På `/blomst` slutter logoen på 70 og skuffen begynner på 94, fra 12 til 368 piksler, med runde hjørner (24). Rullet står den fra 12 til 888 i et vindu på 900. Krysset lukker den helt ut, og fliken åpner den igjen. 537 kort, ingen vannrett rulling. `/`, `/for-bonder`, `/blomst`, `/blomst/risp` og `/dropp` svarer 200. Ingen feil eller advarsler i konsollen, og ingen feil i loggen til butikken.
+- **Ikke sett:** Safari, Firefox og en ekte telefon.
