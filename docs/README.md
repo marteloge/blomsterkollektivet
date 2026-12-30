@@ -1885,3 +1885,24 @@ Marte: «En endring - "537 sorter" -> vil heller ha søket der sånn at en kan h
   - Fliken gled også med «redusert bevegelse», nyansene var 36 piksler høye på berøringsskjerm over 900 piksler (nå 44), og død kode i `settMeny` er fjernet.
   - Ikke gjort: «lovemunn» finner ikke «Løvemunn» i «Finn plante». Det er likt søket over blomstene, som bare gjør å til a.
 - `tsc` og eslint er grønne, nøkkelsettene i `bibliotek.json` er like på fire språk, og konsollen er uten feil og advarsler.
+
+### 2026-12-30, kl. 20 norsk tid: nyansene, filteret og skuffen er lagt ut
+
+(Overskriftene over sier 2026-12-31 for det som ble gjort etter midnatt i samtalen. Klokka på tjeneren er fasiten her: utlegget gikk 2026-12-30 kl. 19.02–19.05 UTC.)
+
+- **Lagt ut på `bk-1`** fra en ren kopi av `origin/main` ved `76a026e` (`/tmp/bk-utlegg-nyanser`), etter at Marte sa «kan gå live med alt her». `origin/main` sto på `611cbc9` (det forrige utlegget), så grenen ble pushet rett til `main` uten rebase. Ingen andre la ut samtidig (`ps aux | grep legg-ut`: ingen), og bildene på tjeneren var fra forrige utlegg. Medusa og butikken er bygget på nytt, MCP er uendret (ingenting er endret i `apps/mcp`). Caddy ble startet på nytt av skriptet.
+- **Før utlegget:** kopi av databasen i `/opt/bk/backup/db-2026-12-30-for-nyanser.dump` (1,4 MB), bildene som lå ute merket `bk-medusa:for-nyanser`, `bk-butikk:for-nyanser` og `bk-mcp:for-nyanser`, og `.env` kopiert til `/opt/bk/.env.for-nyanser`. Lest i produksjon først: 537 sorter, alle godkjent, ingen uten fargegrupper, ingen ukjente fargegrupper, ingen forslag som venter.
+- **Migreringen og utfyllingen gikk av seg selv** da Medusa startet (loggen kl. 19.04): kolonnen `nyanser` lagt til, og «537 sorter, 537 uten nyanser. 537 fikk nyanser. 193 fikk bare fargegruppenes egne nyanser, 344 fikk andre», de samme tallene som lokalt. Etterpå i databasen: ingen sort uten nyanser, fargegruppene er lik gruppene til nyansene på alle 537, og skriptet er ført i `script_migrations`.
+- **Sett i containerne:** Medusa har `fyll-nyanser.js`, `nyanser.js` og `nyanser-fra-farge.js`. Butikken har `filterflik` i tre filer og «Finn plante» i meldingene, og ikke `menysok` (utgaven med søket i filteret).
+- **Sett på domenet** (`curl` og Chromium, 1440 og 390, norsk og engelsk):
+  - `/`, `/blomst`, `/blomst/risp`, en sort, tre adresser med filter, `/dropp`, `/bonde`, `/for-bonder`, `/om-oss`, `/sitemap.xml` og `/llms.txt` svarer 200. `/sprak` svarer 303 med `location: /`. `GET /store/plantebibliotek/oversikt` gir 537 sorter, ingen uten nyanser.
+  - `/blomst`: skuffen åpen fra venstrekanten, søket på 114 piksler fra toppen, 537 kort med 537 ulike nøkler. «Rosa» gir 264 med «Rosa, 143 sorter med rosa som hovedfarge» øverst og de fire nyansene under. «Lyserosa» gir 57. «ri» i «Finn plante» gir Ridderspore, Ringblomst og Risp, og «Risp» gir 12 sorter. «Blushing Bride» åpner som floks («1 av 2») og som erteblomst («2 av 2»). Krysset lukker skuffen og viser fliken, og fliken åpner den.
+  - `/blomst/risp/pastel-mixed`: seks prikker (aprikos, rosa, lavendel, hvit, lyseblå, gul).
+  - `/blomst?slekt=risp&nyanse=lavendel`: 2 sorter, «noindex, follow», kanonisk adresse `/blomst`.
+  - Mobil: arket har nyansene av den valgte fargen og plantelisten, ingen flik. Engelsk: «Colour → Life cycle → Plant», «Shades», «Find a plant», «Filters», og «Pale pink and peach» på sorten.
+  - Ingen feil eller advarsler i konsollen, og ingen svar med 400 eller høyere.
+- **Under utlegget** fikk den gamle butikken «fetch failed» mot Medusa i omtrent 30 sekunder (19.04.12–19.04.46), mens Medusa startet på nytt og migrerte. Etter 19.04.46 er loggene til Medusa og butikken uten feil.
+- **I produksjon står ikke «Vis bare» og «Dyrkes av» i filteret.** Det er riktig: det finnes ikke noe åpent dropp eller noen bonde utenom prøvebonden der, og en gruppe som ikke kan snevre inn noe, vises ikke.
+- **Ikke sett ute:** Medusa admin med nyansevelgeren og bondens skjema (trenger innlogging), et forslag sendt hele veien, Safari, Firefox og en ekte telefon.
+- **Husk:** last admin-fanen på nytt før en sort rettes. En fane fra før utlegget sender bare fargegrupper, og da settes nyansene på den sorten tilbake til gruppenes egne.
+- **Lokalt** ligger `/tmp/bk-utlegg-nyanser`, `/tmp/bk-utlegg-nyanser.log` og de to SQL-filene `/tmp/bk-forsjekk.sql` og `/tmp/bk-ettersjekk.sql` igjen.
