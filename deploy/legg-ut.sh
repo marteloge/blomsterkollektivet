@@ -49,6 +49,8 @@ send bk-butikk
 docker build --platform linux/arm64 -f deploy/mcp.Dockerfile -t bk-mcp .
 send bk-mcp
 ssh "$TJENER" "cd $MAPPE && docker compose up -d --wait --remove-orphans && docker image prune -f >/dev/null"
+# Bildene til å rulle tilbake med («for-…») tar opptil 1,2 GB per utlegg, så bare de nyeste blir stående.
+ssh "$TJENER" "bash -s" < deploy/rydd-bilder.sh
 if [ "$NY_CADDYFILE" -gt 0 ]; then
   ssh "$TJENER" "cd $MAPPE && docker compose restart caddy"
 fi
