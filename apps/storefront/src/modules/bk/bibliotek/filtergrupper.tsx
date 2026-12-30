@@ -160,13 +160,15 @@ function Nyansevalg({ utvalg, tall, filtrering, pre }: Gruppevalg) {
   )
 }
 
-// Så mange planter står fremme i filteret. Resten ligger bak «Vis flere», og feltet finner dem på navn.
-const SLEKTER_FREMME = 8
+// Feltet «Finn plante» står bare når listen er lengre enn dette. Kortere lister ses i ett blikk.
+const SOK_FRA = 8
 const ingenLytter = () => () => {}
 
-// PLANTEN (slekten): risp, kosmos, løvemunn (Marte 2026-12-30: «velge i filteret å se alle "risp"»). Biblioteket har
-// rundt 86, så de største står fremme og resten i en <details>, som virker uten JavaScript. Med JavaScript står et
-// felt over, som finner planten på navn blant alle. En plante uten treff med det som ellers er valgt, vises ikke.
+// PLANTEN (slekten): risp, kosmos, løvemunn (Marte 2026-12-30: «velge i filteret å se alle "risp"», og dagen etter:
+// «bør kanskje være en søk/multiselekt»). Biblioteket har rundt 86, så de står ikke som piller, men som en liste i en
+// boks som ruller, med et felt over som finner planten på navn. Flere kan velges: de valgte står øverst med hake.
+// Hver linje er en lenke, så listen virker uten JavaScript (da uten feltet). En plante uten treff med det som ellers
+// er valgt, vises ikke. Uten blomsterhode: åttiseks små bilder ble mer å lete i, ikke mindre.
 function Slektsvalg({ utvalg, tall, filtrering, pre }: Gruppevalg) {
   const t = useTranslations("bibliotek")
   const js = useSyncExternalStore(ingenLytter, () => true, () => false)
@@ -174,34 +176,22 @@ function Slektsvalg({ utvalg, tall, filtrering, pre }: Gruppevalg) {
   const valgte = utvalg.valg.slekt ?? []
   const antall = tall.antall.slekt ?? {}
   const mulige = (tall.finnes.slekt ?? []).filter((verdi) => valgte.includes(verdi) || (antall[verdi] ?? 0) > 0)
-  const storste = filtrering.storsteSlekter.slice(0, SLEKTER_FREMME)
-  const fremme = mulige.filter((verdi) => valgte.includes(verdi) || storste.includes(verdi))
-  const resten = mulige.filter((verdi) => !fremme.includes(verdi))
   const sok = finn.trim().toLocaleLowerCase("nb")
-  // Begynnelsen på et ord i navnet: «ri» finner Risp, Ridderspore og Ringblomst.
-  const funnet = sok
-    ? mulige.filter((verdi) =>
-        filtrering
-          .navnPaSlekt(verdi)
-          .toLocaleLowerCase("nb")
-          .split(/\s+/)
-          .some((ord) => ord.startsWith(sok))
-      )
-    : null
-  const knapp = (verdi: string) => (
-    <Valgknapp
-      key={verdi}
-      utvalg={utvalg}
-      gruppe="slekt"
-      verdi={verdi}
-      antall={antall[verdi] ?? 0}
-      pre={pre}
-      filtrering={filtrering}
-    />
-  )
+  // Begynnelsen på et ord i navnet: «ri» finner Risp, Ridderspore og Ringblomst. De valgte står alltid, øverst.
+  const passer = (verdi: string) =>
+    filtrering
+      .navnPaSlekt(verdi)
+      .toLocaleLowerCase("nb")
+      .split(/\s+/)
+      .some((ord) => ord.startsWith(sok))
+  const vist = [
+    ...mulige.filter((verdi) => valgte.includes(verdi)),
+    ...mulige.filter((verdi) => !valgte.includes(verdi) && (!sok || passer(verdi))),
+  ]
+  const ingen = Boolean(sok) && !mulige.some((verdi) => !valgte.includes(verdi) && passer(verdi))
   return (
     <>
-      {js && mulige.length > SLEKTER_FREMME && (
+      {js && mulige.length > SOK_FRA && (
         <input
           className="finnvalg"
           type="search"
@@ -213,23 +203,30 @@ function Slektsvalg({ utvalg, tall, filtrering, pre }: Gruppevalg) {
           spellCheck={false}
         />
       )}
-      {funnet ? (
-        funnet.length ? (
-          <div className="gvalg">{funnet.map(knapp)}</div>
-        ) : (
-          <p className="gforklaring">{t("utvalg.ingenSlekt", { q: finn.trim() })}</p>
-        )
-      ) : (
-        <>
-          <div className="gvalg">{fremme.map(knapp)}</div>
-          {resten.length > 0 && (
-            <details className="flerevalg">
-              <summary>{t("utvalg.visFlere", { antall: resten.length })}</summary>
-              <div className="gvalg">{resten.map(knapp)}</div>
-            </details>
-          )}
-        </>
+      {vist.length > 0 && (
+        <ul className="valgliste">
+          {vist.map((verdi) => {
+            const n = antall[verdi] ?? 0
+            return (
+              <li key={verdi}>
+                <Utvalgslenke
+                  className="listevalg"
+                  til={medVerdi(utvalg, "slekt", verdi)}
+                  nokkel={`${pre}-slekt:${verdi}`}
+                  aria-current={valgte.includes(verdi) ? "true" : undefined}
+                >
+                  <span className="vnavn">{filtrering.navnPaSlekt(verdi)}</span>
+                  <small>
+                    {n}
+                    <span className="skjult"> {t("utvalg.sorterSkjult", { antall: n })}</span>
+                  </small>
+                </Utvalgslenke>
+              </li>
+            )
+          })}
+        </ul>
       )}
+      {ingen && <p className="gforklaring">{t("utvalg.ingenSlekt", { q: finn.trim() })}</p>}
     </>
   )
 }

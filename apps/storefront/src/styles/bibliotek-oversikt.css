@@ -92,7 +92,20 @@ html:has(.utforsker) { scrollbar-gutter: stable; }
 .bibside .gundertittel { font-size: 13px; font-weight: 650; line-height: 1.4; color: var(--dus); }
 .bibside .valgknapp.nyansevalg { gap: 6px; padding: 7px 12px; font-size: 13px; }
 .bibside .valgknapp.nyansevalg .prikk { width: 12px; height: 12px; }
-/* Planten: feltet som finner den på navn, og resten bak «Vis flere» (en <details>, så den virker uten JavaScript). */
+/* Planten: feltet som finner den på navn, og listen i en boks som ruller. Linjene er lenker: navnet til venstre og
+   antallet til høyre, og hake og kobolt på dem som er valgt. «Vis nyansene» er en <details> (.flerevalg). */
+.bibside .valgliste { max-height: 238px; overflow: auto; overscroll-behavior: contain; margin: 0; padding: 4px; list-style: none; border: 1px solid var(--kontur); border-radius: 16px; scrollbar-width: thin; }
+.bibside .listevalg { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 12px; border-radius: 11px; color: var(--blekk); font-size: 14px; font-weight: 600; line-height: 1.3; text-decoration: none; }
+.bibside .listevalg:hover { background: var(--flate); }
+.bibside .listevalg:focus-visible { outline-offset: -2px; }
+.bibside .listevalg .vnavn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bibside .listevalg small { margin-left: auto; font-size: 12.5px; font-weight: 550; color: var(--dus); font-variant-numeric: tabular-nums; }
+.bibside .listevalg[aria-current] { color: var(--kobolt); }
+.bibside .listevalg[aria-current]::before { content: "✓"; font: 700 1em/1 system-ui, sans-serif; }
+.bibside .listevalg[aria-current] small { color: inherit; }
+@media (pointer: coarse) { .bibside .listevalg { min-height: 44px; } }
+/* SØKET I SPALTEN og raden over blomstene: begge vises bare når spalten står åpen på stor skjerm (lenger ned). */
+.bibside .menysok, .bibside .arbeidtopp { display: none; }
 .bibside .finnvalg { width: 100%; min-height: 44px; padding: 9px 16px; border: 1px solid var(--kontur); border-radius: 999px; background: var(--kort); color: var(--blekk); font: 400 14px/1.3 var(--sans); }
 .bibside .finnvalg::placeholder { color: var(--dus); }
 .bibside .flerevalg > summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--kobolt); font-size: 14px; font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; list-style: none; }
@@ -210,11 +223,20 @@ html:has(.utforsker) { scrollbar-gutter: stable; }
   .bibside .menyfot { padding: 8px 18px 12px 0; }
   .bibside .menyrull .gvalg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bibside .menyrull :is(.g-kulde, .g-bonde, .g-bestill) .gvalg { grid-template-columns: minmax(0, 1fr); }
-  .bibside .menyrull .g-slekt .gvalg { display: flex; }
-  .bibside .menyrull .g-slekt .valgknapp { flex: 1 1 auto; }
   .bibside .menyrull .valgknapp { justify-content: flex-start; min-width: 0; padding-left: 11px; padding-right: 11px; }
   .bibside .menyrull .valgknapp .vnavn { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .bibside .menyrull .valgknapp small { margin-left: auto; }
+  /* SØKET ØVERST I SPALTEN (Marte 2026-12-31: «søk starter rett under logo», «kanskje søk skal ligge i filter»).
+     Med spalten åpen står søket øverst i den, rett under logoen, og følger med når siden rulles, sammen med
+     filtrene. Raden over (søket og «Filtre») er da borte, så blomstene begynner høyere, med antallet og «Skjul
+     navn» over seg. Lukkes spalten med krysset, kommer raden med søket og «Filtre» tilbake. */
+  .bibside .utforsker:is([data-meny="apen"], [data-meny="standard"]:not([data-husket="lukket"])) .topp1,
+  html:not(.js) .bibside .topp1 { display: none; }
+  .bibside .utforsker:is([data-meny="apen"], [data-meny="standard"]:not([data-husket="lukket"])) :is(.menysok, .arbeidtopp),
+  html:not(.js) .bibside :is(.menysok, .arbeidtopp) { display: block; }
+  .bibside .menysok { margin: 16px 18px 6px 0; }
+  .bibside .arbeidtopp { padding-top: 16px; }
+  .bibside .arbeidtopp .visrad { margin-top: 0; min-height: 48px; }
 }
 html:not(.js) .bibside :is(.filtermeny .lukk, .menyknapp, .filterark, .arkbak) { display: none; }
 

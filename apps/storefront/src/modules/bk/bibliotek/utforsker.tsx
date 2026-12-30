@@ -591,6 +591,38 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
     </div>
   )
 
+  // Søket står to steder, og stilen viser ett av dem (bibliotek-oversikt.css): øverst i spalten med filtrene når den
+  // står åpen på stor skjerm, ellers i raden over blomstene. Samme tekst i begge (sok), hver sin id for etiketten.
+  const sokefelt = (id: string, klasse: string) => (
+    <form className={klasse} role="search" method="get" action={sti} onSubmit={sendSok}>
+      <label className="skjult" htmlFor={id}>
+        {t("sok.etikett")}
+      </label>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <path d="m15.5 15.5 5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+      <input
+        id={id}
+        name="q"
+        type="search"
+        value={sok}
+        onChange={(e) => settSok(e.target.value)}
+        placeholder={t("sok.plassholder")}
+        autoComplete="off"
+        spellCheck={false}
+        enterKeyHint="search"
+      />
+      {GRUPPER.filter((gruppe) => utvalg.valg[gruppe]?.length).map((gruppe) => (
+        <input key={gruppe} type="hidden" name={gruppe} value={utvalg.valg[gruppe]?.join(",")} />
+      ))}
+      {utvalg.visning && <input type="hidden" name="visning" value={utvalg.visning} />}
+      <button type="submit" className="skjult">
+        {t("sok.knapp")}
+      </button>
+    </form>
+  )
+
   const fane = slekt && slekt.faner.length > 1 ? slekt.faner.find((del) => del.handle === utvalg.valg.art?.[0]) : null
 
   return (
@@ -627,45 +659,23 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
             {visrad}
           </header>
         ) : (
-          <div className="bredde topp1">
-            {/* Sidenavnet står ikke på siden (Marte 2026-12-30): menyen sier hvor man er. Skjermlesere og søk får det. */}
+          <>
+            {/* Sidenavnet står ikke på siden (Marte 2026-12-30): menyen sier hvor man er. Skjermlesere og søk får det.
+                Det står utenfor raden under, for den skjules når søket står i spalten. */}
             <h1 className="skjult">{t("tittel")}</h1>
-            <div className="sokerad">
-              <form className="sok" role="search" method="get" action={sti} onSubmit={sendSok}>
-                <label className="skjult" htmlFor="bib-q">
-                  {t("sok.etikett")}
-                </label>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-                  <path d="m15.5 15.5 5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                </svg>
-                <input
-                  id="bib-q"
-                  name="q"
-                  type="search"
-                  value={sok}
-                  onChange={(e) => settSok(e.target.value)}
-                  placeholder={t("sok.plassholder")}
-                  autoComplete="off"
-                  spellCheck={false}
-                  enterKeyHint="search"
-                />
-                {GRUPPER.filter((gruppe) => utvalg.valg[gruppe]?.length).map((gruppe) => (
-                  <input key={gruppe} type="hidden" name={gruppe} value={utvalg.valg[gruppe]?.join(",")} />
-                ))}
-                {utvalg.visning && <input type="hidden" name="visning" value={utvalg.visning} />}
-                <button type="submit" className="skjult">
-                  {t("sok.knapp")}
-                </button>
-              </form>
-              {menyknapp("menyknapp-topp")}
+            <div className="bredde topp1">
+              <div className="sokerad">
+                {sokefelt("bib-q", "sok")}
+                {menyknapp("menyknapp-topp")}
+              </div>
+              {visrad}
             </div>
-            {visrad}
-          </div>
+          </>
         )}
 
         <div className="bredde arbeid">
           <aside className="filtermeny" id="bib-meny" aria-labelledby="bib-menytittel">
+            {!slekt && sokefelt("bib-q-meny", "sok menysok")}
             <div className="menytopp">
               <h2 id="bib-menytittel" tabIndex={-1}>
                 {t("utvalg.filtre")}
@@ -688,6 +698,8 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
           </aside>
 
           <div className="arbeidinn">
+            {/* Antallet og «Skjul navn» over blomstene når raden over er borte, altså når søket står i spalten. */}
+            {!slekt && <div className="arbeidtopp">{visrad}</div>}
             {slekt && slekt.faner.length > 1 && (
               <div className="fanerad">
                 <nav className="faner artfaner" aria-label={t("slekt.artene")}>

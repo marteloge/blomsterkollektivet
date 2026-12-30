@@ -235,8 +235,6 @@ export type Filtrering = {
   synligeGrupper: (utvalg: Utvalg, tall: Telling) => Gruppe[]
   navnPaBonde: (handle: string) => string
   navnPaSlekt: (handle: string) => string
-  // Slektene med flest sorter først. De største står fremme i filteret, resten bak «Vis flere».
-  storsteSlekter: string[]
 }
 
 // Fargene og nyansene prøves samlet (FARGE OG NYANSE over): ett treff i en av dem er nok.
@@ -315,10 +313,6 @@ export const lagFiltrering = (alle: Bibliotekssort[], ord: Ordbok): Filtrering =
   const bonder = new Map(alle.flatMap((sort) => bondeneTil(sort).map((bonde) => [bonde.handle, bonde.merke] as const)))
   const arter = new Map(alle.map((sort) => [sort.art.handle, sort.art.navn] as const))
   const slekter = new Map(alle.map((sort) => [sort.art.slekt.handle, sort.art.slekt.navn] as const))
-  const sorterISlekten = new Map<string, number>()
-  for (const sort of alle) {
-    sorterISlekten.set(sort.art.slekt.handle, (sorterISlekten.get(sort.art.slekt.handle) ?? 0) + 1)
-  }
   const iNavnerekke = (kart: Map<string, string>) =>
     [...kart.entries()].sort((a, b) => SAMMENLIGN.compare(a[1], b[1])).map(([handle]) => handle)
   const mulige: Record<Gruppe, string[]> = {
@@ -329,7 +323,6 @@ export const lagFiltrering = (alle: Bibliotekssort[], ord: Ordbok): Filtrering =
   }
   const navnPaBonde = (handle: string) => bonder.get(handle) ?? handle
   const navnPaSlekt = (handle: string) => slekter.get(handle) ?? handle
-  const storsteSlekter = [...mulige.slekt].sort((a, b) => (sorterISlekten.get(b) ?? 0) - (sorterISlekten.get(a) ?? 0))
 
   // Antallet med hver verdi gitt alt annet som er valgt, og verdiene som finnes blant sortene i det hele tatt
   // (et valg står alltid, så det kan tas bort).
@@ -369,7 +362,7 @@ export const lagFiltrering = (alle: Bibliotekssort[], ord: Ordbok): Filtrering =
       return finnes.length > 1
     })
 
-  return { treff, telling, synligeGrupper, navnPaBonde, navnPaSlekt, storsteSlekter }
+  return { treff, telling, synligeGrupper, navnPaBonde, navnPaSlekt }
 }
 
 // Fargene i den rekkefølgen listen viser dem. De kunden har valgt (en farge, eller fargen til en valgt nyanse), står
