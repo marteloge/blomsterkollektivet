@@ -1,5 +1,5 @@
-import { Droppbonde, Oversiktssort, SelgesI } from "@lib/bk/typer"
-import { FARGER, KULDE, LEVETIDER, nyanserFor } from "./tekster"
+import { Droppbonde, Nyanse, Oversiktssort, SelgesI } from "@lib/bk/typer"
+import { FARGER, KULDE, LEVETIDER, NYANSENOKLER, NYANSER, nyanserFor } from "./tekster"
 
 // UTVALGET på oversikten (/blomst) og slektssiden (/blomst/<slekt>): søket, filtrene, visningen og den valgte sorten.
 // Alt står i adressen, så et utvalg kan deles og virker uten JavaScript. Rene funksjoner, brukt både på tjeneren (første
@@ -16,8 +16,10 @@ export const VISNINGER: Visning[] = ["navn", "hoder"]
 // prøvebønder leses bare der. Et prøvedropp gjør altså ikke sorten «Kan bestilles nå».
 export type Bibliotekssort = Oversiktssort & { prove_i: SelgesI[] }
 
-// Filtrene i den rekkefølgen de står i menyen. art er fanene på slektssiden og står ikke i menyen.
-export const GRUPPER = ["farge", "bestill", "levetid", "kulde", "blomst", "vaseliv", "bonde", "art"] as const
+// Filtrene i den rekkefølgen de står i menyen. art er fanene på slektssiden og står ikke i menyen. nyanse står under
+// fargene, i samme gruppe (FARGE OG NYANSE under). slekt er planten slik kunden sier det: risp, kosmos, løvemunn
+// (Marte 2026-12-30: «velge i filteret å se alle "risp"»).
+export const GRUPPER = ["farge", "nyanse", "bestill", "slekt", "levetid", "kulde", "blomst", "vaseliv", "bonde", "art"] as const
 export type Gruppe = (typeof GRUPPER)[number]
 export type Valg = Partial<Record<Gruppe, string[]>>
 
@@ -65,6 +67,14 @@ export const bondeneTil = (sort: Bibliotekssort): Droppbonde[] => {
 
 const storsteBlomst = (sort: Bibliotekssort) => sort.blomst_cm_max ?? sort.blomst_cm_min
 
+// Nyansene i filteret: de som er finere enn selve fargen. «Rosa» som nyanse er fargevalget Rosa, så den står ikke to
+// ganger.
+export const FINNYANSER: string[] = NYANSENOKLER.filter((nyanse) => NYANSER[nyanse].gruppe !== nyanse)
+const fargenTil = (nyanse: string): string | undefined => NYANSER[nyanse as Nyanse]?.gruppe
+// Uten nyanser (et svar fra før feltet kom) er fargegruppene nyansene, som i nyanserFor.
+const harNyanse = (sort: Bibliotekssort, nyanse: string) =>
+  (sort.nyanser?.length ? sort.nyanser : sort.fargegrupper).includes(nyanse)
+
 type Definisjon = {
   // Ett valg som slås av og på (Kan bestilles nå).
   bryter?: boolean
@@ -75,6 +85,7 @@ type Definisjon = {
 
 export const DEFINISJONER: Record<Gruppe, Definisjon> = {
   farge: { verdier: FARGER, test: (sort, verdi) => sort.fargegrupper.includes(verdi) },
+  nyanse: { verdier: FINNYANSER, test: harNyanse },
   bestill: { bryter: true, verdier: ["1"], test: (sort) => sort.selges_i.length > 0 },
   levetid: { verdier: LEVETIDER, test: (sort, verdi) => sort.art.levetid === verdi },
   kulde: { verdier: KULDE, test: (sort, verdi) => sort.art.kulde === verdi },
@@ -92,6 +103,7 @@ export const DEFINISJONER: Record<Gruppe, Definisjon> = {
     verdier: VASELIV,
     test: (sort, verdi) => (sort.art.vaseliv_dager_min ?? sort.art.vaseliv_dager_max ?? 0) >= Number(verdi),
   },
+  slekt: { test: (sort, verdi) => sort.art.slekt.handle === verdi },
   bonde: { test: (sort, verdi) => bondeneTil(sort).some((bonde) => bonde.handle === verdi) },
   art: { test: (sort, verdi) => sort.art.handle === verdi },
 }
@@ -144,17 +156,30 @@ export const adresse = (sti: string, utvalg: Utvalg) => {
   return tekst ? `${sti}?${tekst}` : sti
 }
 
+// FARGE OG NYANSE er ett valg: en sort passer når den har en av de valgte fargene eller en av de valgte nyansene
+// (FARGEVALG i lagFiltrering). En nyanse er en del av fargen sin, så de to står aldri valgt samtidig: velger kunden
+// «Lyserosa» mens «Rosa» står på, snevres det inn til lyserosa, og velger hun «Rosa» etterpå, gjelder hele fargen
+// igjen. Slik blir det færre treff av å gå fra en farge til en nyanse av den, ikke like mange.
 // Et nytt filter gir nye treff, så den valgte sorten lukkes.
 export const medVerdi = (utvalg: Utvalg, gruppe: Gruppe, verdi: string): Utvalg => {
   const har = utvalg.valg[gruppe] ?? []
-  const nye = har.includes(verdi)
+  const pa = !har.includes(verdi)
+  const nye = !pa
     ? har.filter((annen) => annen !== verdi)
     : DEFINISJONER[gruppe].bryter || gruppe === "art"
       ? [verdi]
       : [...har, verdi]
-  const valg = { ...utvalg.valg, [gruppe]: nye }
-  if (!nye.length) {
-    delete valg[gruppe]
+  const valg: Valg = { ...utvalg.valg, [gruppe]: nye }
+  if (pa && gruppe === "farge") {
+    valg.nyanse = valg.nyanse?.filter((nyanse) => fargenTil(nyanse) !== verdi)
+  }
+  if (pa && gruppe === "nyanse") {
+    valg.farge = valg.farge?.filter((farge) => farge !== fargenTil(verdi))
+  }
+  for (const annen of GRUPPER) {
+    if (!valg[annen]?.length) {
+      delete valg[annen]
+    }
   }
   return { ...utvalg, valg, sort: null }
 }
@@ -209,6 +234,21 @@ export type Filtrering = {
   telling: (utvalg: Utvalg) => Telling
   synligeGrupper: (utvalg: Utvalg, tall: Telling) => Gruppe[]
   navnPaBonde: (handle: string) => string
+  navnPaSlekt: (handle: string) => string
+  // Slektene med flest sorter først. De største står fremme i filteret, resten bak «Vis flere».
+  storsteSlekter: string[]
+}
+
+// Fargene og nyansene prøves samlet (FARGE OG NYANSE over): ett treff i en av dem er nok.
+const FARGEVALG: readonly Gruppe[] = ["farge", "nyanse"]
+const fargenPasser = (sort: Bibliotekssort, valg: Valg) => {
+  const farger = valg.farge ?? []
+  const nyanser = valg.nyanse ?? []
+  return (
+    (!farger.length && !nyanser.length) ||
+    farger.some((farge) => DEFINISJONER.farge.test(sort, farge)) ||
+    nyanser.some((nyanse) => harNyanse(sort, nyanse))
+  )
 }
 
 // Filtreringen for sortene på én side. Søkeordene for hver sort lages én gang.
@@ -251,28 +291,45 @@ export const lagFiltrering = (alle: Bibliotekssort[], ord: Ordbok): Filtrering =
       .every((del) => ordene.some((ordet) => ordet.startsWith(del)))
   }
 
-  // Sortene som passer, uten å regne med gruppen unntak (for tellingen i den gruppen).
-  const treff = (utvalg: Utvalg, unntak: Gruppe | null = null) =>
-    alle.filter(
+  // Sortene som passer, uten å regne med gruppen unntak (for tellingen i den gruppen). Fargene og nyansene er ett
+  // valg, så tellingen i den ene regner heller ikke med den andre.
+  const treff = (utvalg: Utvalg, unntak: Gruppe | null = null) => {
+    const medFarge = !unntak || !FARGEVALG.includes(unntak)
+    return alle.filter(
       (sort) =>
         sokPasser(sort, utvalg.q) &&
+        (!medFarge || fargenPasser(sort, utvalg.valg)) &&
         GRUPPER.every((gruppe) => {
           const valgte = utvalg.valg[gruppe]
-          return gruppe === unntak || !valgte?.length || valgte.some((verdi) => DEFINISJONER[gruppe].test(sort, verdi))
+          return (
+            FARGEVALG.includes(gruppe) ||
+            gruppe === unntak ||
+            !valgte?.length ||
+            valgte.some((verdi) => DEFINISJONER[gruppe].test(sort, verdi))
+          )
         })
     )
+  }
 
   // Verdiene i gruppene uten faste verdier, i navnets rekkefølge.
   const bonder = new Map(alle.flatMap((sort) => bondeneTil(sort).map((bonde) => [bonde.handle, bonde.merke] as const)))
   const arter = new Map(alle.map((sort) => [sort.art.handle, sort.art.navn] as const))
+  const slekter = new Map(alle.map((sort) => [sort.art.slekt.handle, sort.art.slekt.navn] as const))
+  const sorterISlekten = new Map<string, number>()
+  for (const sort of alle) {
+    sorterISlekten.set(sort.art.slekt.handle, (sorterISlekten.get(sort.art.slekt.handle) ?? 0) + 1)
+  }
   const iNavnerekke = (kart: Map<string, string>) =>
     [...kart.entries()].sort((a, b) => SAMMENLIGN.compare(a[1], b[1])).map(([handle]) => handle)
   const mulige: Record<Gruppe, string[]> = {
     ...(Object.fromEntries(GRUPPER.map((gruppe) => [gruppe, DEFINISJONER[gruppe].verdier ?? []])) as Record<Gruppe, string[]>),
     bonde: iNavnerekke(bonder),
     art: iNavnerekke(arter),
+    slekt: iNavnerekke(slekter),
   }
   const navnPaBonde = (handle: string) => bonder.get(handle) ?? handle
+  const navnPaSlekt = (handle: string) => slekter.get(handle) ?? handle
+  const storsteSlekter = [...mulige.slekt].sort((a, b) => (sorterISlekten.get(b) ?? 0) - (sorterISlekten.get(a) ?? 0))
 
   // Antallet med hver verdi gitt alt annet som er valgt, og verdiene som finnes blant sortene i det hele tatt
   // (et valg står alltid, så det kan tas bort).
@@ -295,9 +352,13 @@ export const lagFiltrering = (alle: Bibliotekssort[], ord: Ordbok): Filtrering =
 
   // En gruppe som ikke kan snevre inn noe, vises ikke: bare én verdi blant sortene, eller en bryter som gjelder alle
   // eller ingen. Tåler kulde og Vaseliv kommer altså først når en sort har verdien. Har gruppen et valg, står den.
+  // Nyansene er ikke en gruppe for seg: de står under fargene, og fargene står også når bare en nyanse er valgt.
   const synligeGrupper = (utvalg: Utvalg, tall: Telling) =>
     MENYGRUPPER.filter((gruppe) => {
-      if (utvalg.valg[gruppe]?.length) {
+      if (gruppe === "nyanse") {
+        return false
+      }
+      if (utvalg.valg[gruppe]?.length || (gruppe === "farge" && utvalg.valg.nyanse?.length)) {
         return true
       }
       const finnes = tall.finnes[gruppe] ?? []
@@ -308,7 +369,7 @@ export const lagFiltrering = (alle: Bibliotekssort[], ord: Ordbok): Filtrering =
       return finnes.length > 1
     })
 
-  return { treff, telling, synligeGrupper, navnPaBonde }
+  return { treff, telling, synligeGrupper, navnPaBonde, navnPaSlekt, storsteSlekter }
 }
 
 const fargeplass = (sort: Bibliotekssort) => {

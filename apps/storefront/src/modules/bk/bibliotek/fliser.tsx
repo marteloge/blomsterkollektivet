@@ -3,7 +3,7 @@ import { Fargegruppe, Visningsnavn } from "@lib/bk/typer"
 import { stor } from "@modules/bk/felles/format"
 import { useTranslations } from "next-intl"
 import { CSSProperties, memo, MouseEvent } from "react"
-import { FARGEHEX, FARGER, Formaterer, NYANSER, nyanserFor, Oversetter, somListe } from "./tekster"
+import { erNyanse, FARGEHEX, FARGER, Formaterer, NYANSER, nyanserFor, Oversetter, somListe } from "./tekster"
 import { Bibliotekssort, FREMME, hovedfarge, SAMLES_OVER, Visning } from "./utvalg"
 
 // SORTSKORTENE i plantebiblioteket (Svev, designmalen #bibliotek): blomsterhodet på samme flate for alle, med luft
@@ -23,8 +23,9 @@ const LAT = 18
 
 // Prikken for en fargegruppe i fargevalgene og over gruppene i oversikten. Ukjent gruppe står hvit.
 export function Prikk({ grupper }: { grupper: string[] }) {
+  // En fargegruppe eller en nyanse: hver fargegruppe er selv en nyanse med samme farge på prikken.
   const gruppe = grupper[0]
-  const hex = gruppe && gruppe in FARGEHEX ? FARGEHEX[gruppe as Fargegruppe] : FARGEHEX.hvit
+  const hex = gruppe && erNyanse(gruppe) ? NYANSER[gruppe].hex : FARGEHEX.hvit
   return <i className="prikk" style={{ "--f": hex } as CSSProperties} aria-hidden="true" />
 }
 

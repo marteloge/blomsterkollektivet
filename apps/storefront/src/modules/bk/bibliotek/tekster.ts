@@ -87,7 +87,7 @@ export const sortfarger = (fargegrupper: string[]) => {
   return { "--t": forste, "--t2": hex(fargegrupper[1]) ?? forste } as CSSProperties & { "--t": string; "--t2": string }
 }
 
-const VERDIER = { farge: FARGER, levetid: LEVETIDER, bruk: BRUK, lys: LYS, kulde: KULDE }
+const VERDIER = { farge: FARGER, nyanse: NYANSENOKLER as string[], levetid: LEVETIDER, bruk: BRUK, lys: LYS, kulde: KULDE }
 export type Verdigruppe = keyof typeof VERDIER
 
 export const kjent = (liste: string[], verdi: string) => liste.includes(verdi)

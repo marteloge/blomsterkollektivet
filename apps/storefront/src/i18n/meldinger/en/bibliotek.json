@@ -30,6 +30,10 @@
     "sorterSkjult": "{antall, plural, one {variety} other {varieties}}",
     "visFlere": "Show {antall} more",
     "andreFarger": "Other colours",
+    "nyanser": "Shades",
+    "visNyanser": "Show shades ({antall})",
+    "finnSlekt": "Find a plant",
+    "ingenSlekt": "No plant starts with “{q}”.",
     "gruppe": {
       "farge": "Colour",
       "bestill": "Show only",
@@ -37,7 +41,8 @@
       "kulde": "Cold tolerance",
       "blomst": "Flower size",
       "vaseliv": "Vase life",
-      "bonde": "Grown by"
+      "bonde": "Grown by",
+      "slekt": "Plant"
     },
     "kuldehint": {
       "hardfor": "survives frost",

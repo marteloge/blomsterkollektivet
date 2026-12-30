@@ -1810,3 +1810,18 @@ Marte: «Kanskje en skal kunne legge til opp til 4 farger på en blomst? Og at e
 - **Ikke sett:** Medusa admin i nettleseren (trenger innlogging), et forslag sendt fra bondens skjema til Medusa, og Safari, Firefox og en ekte telefon. Skjemaene for rettingen i admin er prøvd direkte (ukjent felt avvises, nyansene setter gruppene, bare fargegrupper blir nyansene, ingen farge avvises), ikke over nettet.
 - **Ikke lagt ut.** Når det legges ut, bør admin-fanen lastes på nytt: en fane fra før utlegget sender bare fargegrupper, og da blir nyansene på sorten som rettes, satt tilbake til gruppenes egne.
 - **Usikre forslag** fra fargeteksten, til Marte å se over i [`kilder/nyanser-forslag-2026-12-30.md`](kilder/nyanser-forslag-2026-12-30.md): «mørk rosa» og «dyp rosa» er satt til sterk rosa, en flekk eller midte teller som en nyanse («lyseblå med mørk indigo flekk» ga lyseblå og mørk blå), og hovedfargen følger den gamle rekkefølgen på fargegruppene («hvit med skjær av skjellrosa» har lyserosa først).
+
+### 2026-12-30, natt: nyansene og planten i filteret
+
+Marte, etter å ha sett nyansene lokalt: «skulle gjerne sett nyansene i filteret også. Også skulle jeg gjerne kunne velge i filteret å se alle "risp" feks. Filter på "art"?»
+
+- **Nyansene i filteret**, under fargene, og **«Plante» som nytt filter** (slekten: risp, kosmos, løvemunn). Hvordan de virker og hvorfor, står i [design.md](design.md), runde 22. Adressen er `?nyanse=lyserosa,laks` og `?slekt=risp,kosmos`, og sider med dem er «noindex, follow» som de andre utvalgene. Bare butikken er endret (`modules/bk/bibliotek/utvalg.ts`, `filtergrupper.tsx`), ikke Medusa.
+- **Sett lokalt** (Chromium, 1440 og 390):
+  - Uten valg: «Vis nyansene (22)» under fargene, og «Plante» med et felt, åtte planter og «Vis 78 til».
+  - «Rosa» gir 264 sorter og de fire nyansene av rosa under. «Lyserosa» tar plassen til «Rosa»: 57. «Laks» i tillegg: 83. «Oransje» i tillegg: 193. «Rosa» igjen tar bort de to nyansene: 313 med oransje.
+  - «ri» i feltet finner Ridderspore, Ringblomst og Risp. «Risp» gir 12 sorter, alle risp. «Kosmos» i tillegg: 50. «xyz» gir «Fant ingen plante som begynner med «xyz».»
+  - `/blomst?slekt=risp&nyanse=lavendel` åpnet direkte: 2 sorter, begge valgene står på. Uten JavaScript (`curl`): samme 2 sorter, valgene er lenker, og feltet «Finn plante» står ikke (det trenger JavaScript).
+  - På engelsk: «Shades», «Plant», «Find a plant», «Show 28 more». På slektssiden `/blomst/risp` står ikke «Plante». I arket på mobil er nyansene 44 px høye, og det er ingen vannrett rulling. Ingen feil eller advarsler i konsollen.
+  - `tsc` og eslint er grønne, og nøkkelsettene i `bibliotek.json` er like på fire språk.
+- **Ikke sett:** svensk og dansk i nettleseren, Safari, Firefox og en ekte telefon.
+- **Ikke lagt ut.**

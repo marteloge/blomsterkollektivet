@@ -30,6 +30,10 @@
     "sorterSkjult": "{antall, plural, one {sort} other {sorter}}",
     "visFlere": "Visa {antall} till",
     "andreFarger": "Andra färger",
+    "nyanser": "Nyanser",
+    "visNyanser": "Visa nyanserna ({antall})",
+    "finnSlekt": "Hitta växt",
+    "ingenSlekt": "Hittade ingen växt som börjar på «{q}».",
     "gruppe": {
       "farge": "Färg",
       "bestill": "Visa bara",
@@ -37,7 +41,8 @@
       "kulde": "Tål kyla",
       "blomst": "Blomman",
       "vaseliv": "Hållbarhet i vas",
-      "bonde": "Odlas av"
+      "bonde": "Odlas av",
+      "slekt": "Växt"
     },
     "kuldehint": {
       "hardfor": "tål frost",

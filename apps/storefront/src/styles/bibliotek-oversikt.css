@@ -83,6 +83,20 @@ html:has(.utforsker) { scrollbar-gutter: stable; }
 /* Fargefilteret teller ikke som overskriftene i listen (TELLEREGLENE i utvalg.ts). Linjen sier det. */
 .bibside .gforklaring { max-width: 34em; font-size: 13px; line-height: 1.45; color: var(--dus); }
 .bibside .gvalg { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 8px; }
+/* Nyansene under fargene: samme valg, litt mindre, så de leses som en del av fargene og ikke som en gruppe til. */
+.bibside .nyanser { display: grid; gap: 6px; margin-top: 6px; }
+.bibside details.nyanser { display: block; margin-top: 0; }
+.bibside details.nyanser[open] { margin-top: 6px; }
+.bibside .gundertittel { font-size: 13px; font-weight: 650; line-height: 1.4; color: var(--dus); }
+.bibside .valgknapp.nyansevalg { gap: 6px; padding: 7px 12px; font-size: 13px; }
+.bibside .valgknapp.nyansevalg .prikk { width: 12px; height: 12px; }
+/* Planten: feltet som finner den på navn, og resten bak «Vis flere» (en <details>, så den virker uten JavaScript). */
+.bibside .finnvalg { width: 100%; min-height: 44px; padding: 9px 16px; border: 1px solid var(--kontur); border-radius: 999px; background: var(--kort); color: var(--blekk); font: 400 14px/1.3 var(--sans); }
+.bibside .finnvalg::placeholder { color: var(--dus); }
+.bibside .flerevalg > summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--kobolt); font-size: 14px; font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; list-style: none; }
+.bibside .flerevalg > summary::-webkit-details-marker { display: none; }
+.bibside .flerevalg > summary:hover { color: var(--blekk); }
+.bibside .flerevalg[open] > summary { display: none; }
 
 /* FAKTA som par i en <dl> med tynne linjer (Svev). Pilleformen er for det som kan trykkes. */
 .bibside .data { display: flex; flex-direction: column; }
@@ -167,6 +181,7 @@ html:has(.utforsker) { scrollbar-gutter: stable; }
   .bibside .menyrull .grupper { gap: 16px; }
   .bibside .menyrull .gvalg { gap: 6px; }
   .bibside .menyrull .valgknapp { padding: 8px 13px; font-size: 13.5px; }
+  .bibside .menyrull .valgknapp.nyansevalg { min-height: 36px; padding: 5px 10px; font-size: 13px; }
   .bibside .menyfot { padding: 6px 20px 10px; border-top: 1px solid var(--linje); font-size: 14px; }
   .bibside .menyfot .fjernalle { margin: 0; }
 }

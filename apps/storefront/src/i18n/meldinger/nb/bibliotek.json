@@ -30,6 +30,10 @@
     "sorterSkjult": "{antall, plural, one {sort} other {sorter}}",
     "visFlere": "Vis {antall} til",
     "andreFarger": "Andre farger",
+    "nyanser": "Nyanser",
+    "visNyanser": "Vis nyansene ({antall})",
+    "finnSlekt": "Finn plante",
+    "ingenSlekt": "Fant ingen plante som begynner med «{q}».",
     "gruppe": {
       "farge": "Farge",
       "bestill": "Vis bare",
@@ -37,7 +41,8 @@
       "kulde": "Tåler kulde",
       "blomst": "Blomsten",
       "vaseliv": "Vaseliv",
-      "bonde": "Dyrkes av"
+      "bonde": "Dyrkes av",
+      "slekt": "Plante"
     },
     "kuldehint": {
       "hardfor": "tåler frost",

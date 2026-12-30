@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl"
-import { createContext, MouseEvent, ReactNode, useContext } from "react"
+import { createContext, MouseEvent, ReactNode, useContext, useState, useSyncExternalStore } from "react"
 import { Kanikon, Prikk } from "./fliser"
-import { navnPa, Oversetter } from "./tekster"
+import { navnPa, NYANSER, Oversetter } from "./tekster"
 import { adresse, Filtrering, Gruppe, harValg, MENYGRUPPER, medVerdi, nullstilt, Telling, Utvalg } from "./utvalg"
 
 // VALGENE i menyen, i arket på mobil, raden med det som er valgt, og det tomme resultatet. Hvert valg er en lenke til
@@ -40,6 +40,10 @@ export const verdinavn = (t: Oversetter, filtrering: Filtrering, gruppe: Gruppe,
   switch (gruppe) {
     case "farge":
       return navnPa(t, "farge", verdi)
+    case "nyanse":
+      return navnPa(t, "nyanse", verdi)
+    case "slekt":
+      return filtrering.navnPaSlekt(verdi)
     case "levetid":
       return navnPa(t, "levetid", verdi)
     case "kulde":
@@ -73,9 +77,10 @@ function Valgknapp({
   const t = useTranslations("bibliotek")
   const pa = (utvalg.valg[gruppe] ?? []).includes(verdi)
   const nokkel = `${pre}-${gruppe}:${verdi}`
+  const klasse = gruppe === "nyanse" ? "valgknapp nyansevalg" : "valgknapp"
   const innhold = (
     <>
-      {gruppe === "farge" && <Prikk grupper={[verdi]} />}
+      {(gruppe === "farge" || gruppe === "nyanse") && <Prikk grupper={[verdi]} />}
       {gruppe === "bestill" && <Kanikon />}
       <span className="vnavn">
         {verdinavn(t, filtrering, gruppe, verdi)}
@@ -91,15 +96,141 @@ function Valgknapp({
   // kombinasjonen gir null treff. Valgt vises med hake og kontur (.valgknapp i blaatrykk.css).
   if (!pa && antall === 0) {
     return (
-      <span className="valgknapp av" aria-disabled="true" data-nokkel={nokkel}>
+      <span className={`${klasse} av`} aria-disabled="true" data-nokkel={nokkel}>
         {innhold}
       </span>
     )
   }
   return (
-    <Utvalgslenke className="valgknapp" til={medVerdi(utvalg, gruppe, verdi)} nokkel={nokkel} aria-current={pa ? "true" : undefined}>
+    <Utvalgslenke className={klasse} til={medVerdi(utvalg, gruppe, verdi)} nokkel={nokkel} aria-current={pa ? "true" : undefined}>
       {innhold}
     </Utvalgslenke>
+  )
+}
+
+type Gruppevalg = { utvalg: Utvalg; tall: Telling; filtrering: Filtrering; pre: string }
+
+// NYANSENE under fargene (Marte 2026-12-30: «skulle gjerne sett nyansene i filteret også»). Er en farge eller en
+// nyanse valgt, står nyansene i de fargene rett under, så listen følger det kunden ser på: «Rosa» gir lyserosa, laks,
+// gammelrosa og sterk rosa. Uten noe valgt ligger alle bak «Vis nyansene» (en <details>, så den virker uten
+// JavaScript): tjueto valg til ville skjøvet resten av filtrene ut av skjermen.
+// Fargen og nyansen er ett valg (FARGE OG NYANSE i utvalg.ts).
+function Nyansevalg({ utvalg, tall, filtrering, pre }: Gruppevalg) {
+  const t = useTranslations("bibliotek")
+  const valgte = utvalg.valg.nyanse ?? []
+  const farger = new Set([...(utvalg.valg.farge ?? []), ...valgte.map((nyanse) => NYANSER[nyanse as keyof typeof NYANSER]?.gruppe)])
+  const nyanser = (tall.finnes.nyanse ?? []).filter(
+    (nyanse) => !farger.size || farger.has(NYANSER[nyanse as keyof typeof NYANSER]?.gruppe)
+  )
+  if (!nyanser.length) {
+    return null
+  }
+  const valgene = (
+    <div className="gvalg">
+      {nyanser.map((verdi) => (
+        <Valgknapp
+          key={verdi}
+          utvalg={utvalg}
+          gruppe="nyanse"
+          verdi={verdi}
+          antall={tall.antall.nyanse?.[verdi] ?? 0}
+          pre={pre}
+          filtrering={filtrering}
+        />
+      ))}
+    </div>
+  )
+  if (!farger.size) {
+    return (
+      <details className="flerevalg nyanser">
+        <summary>{t("utvalg.visNyanser", { antall: nyanser.length })}</summary>
+        <div role="group" aria-label={t("utvalg.nyanser")}>
+          {valgene}
+        </div>
+      </details>
+    )
+  }
+  return (
+    <div className="nyanser" role="group" aria-labelledby={`${pre}-nyanse`}>
+      <p className="gundertittel" id={`${pre}-nyanse`}>
+        {t("utvalg.nyanser")}
+      </p>
+      {valgene}
+    </div>
+  )
+}
+
+// Så mange planter står fremme i filteret. Resten ligger bak «Vis flere», og feltet finner dem på navn.
+const SLEKTER_FREMME = 8
+const ingenLytter = () => () => {}
+
+// PLANTEN (slekten): risp, kosmos, løvemunn (Marte 2026-12-30: «velge i filteret å se alle "risp"»). Biblioteket har
+// rundt 86, så de største står fremme og resten i en <details>, som virker uten JavaScript. Med JavaScript står et
+// felt over, som finner planten på navn blant alle. En plante uten treff med det som ellers er valgt, vises ikke.
+function Slektsvalg({ utvalg, tall, filtrering, pre }: Gruppevalg) {
+  const t = useTranslations("bibliotek")
+  const js = useSyncExternalStore(ingenLytter, () => true, () => false)
+  const [finn, settFinn] = useState("")
+  const valgte = utvalg.valg.slekt ?? []
+  const antall = tall.antall.slekt ?? {}
+  const mulige = (tall.finnes.slekt ?? []).filter((verdi) => valgte.includes(verdi) || (antall[verdi] ?? 0) > 0)
+  const storste = filtrering.storsteSlekter.slice(0, SLEKTER_FREMME)
+  const fremme = mulige.filter((verdi) => valgte.includes(verdi) || storste.includes(verdi))
+  const resten = mulige.filter((verdi) => !fremme.includes(verdi))
+  const sok = finn.trim().toLocaleLowerCase("nb")
+  // Begynnelsen på et ord i navnet: «ri» finner Risp, Ridderspore og Ringblomst.
+  const funnet = sok
+    ? mulige.filter((verdi) =>
+        filtrering
+          .navnPaSlekt(verdi)
+          .toLocaleLowerCase("nb")
+          .split(/\s+/)
+          .some((ord) => ord.startsWith(sok))
+      )
+    : null
+  const knapp = (verdi: string) => (
+    <Valgknapp
+      key={verdi}
+      utvalg={utvalg}
+      gruppe="slekt"
+      verdi={verdi}
+      antall={antall[verdi] ?? 0}
+      pre={pre}
+      filtrering={filtrering}
+    />
+  )
+  return (
+    <>
+      {js && mulige.length > SLEKTER_FREMME && (
+        <input
+          className="finnvalg"
+          type="search"
+          value={finn}
+          onChange={(e) => settFinn(e.target.value)}
+          placeholder={t("utvalg.finnSlekt")}
+          aria-label={t("utvalg.finnSlekt")}
+          autoComplete="off"
+          spellCheck={false}
+        />
+      )}
+      {funnet ? (
+        funnet.length ? (
+          <div className="gvalg">{funnet.map(knapp)}</div>
+        ) : (
+          <p className="gforklaring">{t("utvalg.ingenSlekt", { q: finn.trim() })}</p>
+        )
+      ) : (
+        <>
+          <div className="gvalg">{fremme.map(knapp)}</div>
+          {resten.length > 0 && (
+            <details className="flerevalg">
+              <summary>{t("utvalg.visFlere", { antall: resten.length })}</summary>
+              <div className="gvalg">{resten.map(knapp)}</div>
+            </details>
+          )}
+        </>
+      )}
+    </>
   )
 }
 
@@ -121,23 +252,28 @@ export function Grupper({
       {filtrering.synligeGrupper(utvalg, tall).map((gruppe) => (
         <div className={`gruppe g-${gruppe}`} role="group" aria-labelledby={`${pre}-${gruppe}`} key={gruppe}>
           <p className="gtittel" id={`${pre}-${gruppe}`}>
-            {t(`utvalg.gruppe.${gruppe as Exclude<Gruppe, "art">}`)}
+            {t(`utvalg.gruppe.${gruppe as Exclude<Gruppe, "art" | "nyanse">}`)}
           </p>
           {/* Fargefilteret teller annerledes enn overskriftene i listen (TELLEREGLENE i utvalg.ts). Det står her. */}
           {gruppe === "farge" && <p className="gforklaring">{t("utvalg.fargetelling")}</p>}
-          <div className="gvalg">
-            {(tall.finnes[gruppe] ?? []).map((verdi) => (
-              <Valgknapp
-                key={verdi}
-                utvalg={utvalg}
-                gruppe={gruppe}
-                verdi={verdi}
-                antall={tall.antall[gruppe]?.[verdi] ?? 0}
-                pre={pre}
-                filtrering={filtrering}
-              />
-            ))}
-          </div>
+          {gruppe === "slekt" ? (
+            <Slektsvalg utvalg={utvalg} tall={tall} filtrering={filtrering} pre={pre} />
+          ) : (
+            <div className="gvalg">
+              {(tall.finnes[gruppe] ?? []).map((verdi) => (
+                <Valgknapp
+                  key={verdi}
+                  utvalg={utvalg}
+                  gruppe={gruppe}
+                  verdi={verdi}
+                  antall={tall.antall[gruppe]?.[verdi] ?? 0}
+                  pre={pre}
+                  filtrering={filtrering}
+                />
+              ))}
+            </div>
+          )}
+          {gruppe === "farge" && <Nyansevalg utvalg={utvalg} tall={tall} filtrering={filtrering} pre={pre} />}
         </div>
       ))}
     </div>
@@ -174,7 +310,7 @@ export function Valgte({ utvalg, filtrering }: { utvalg: Utvalg; filtrering: Fil
               nokkel={`fjern-${gruppe}:${verdi}`}
               aria-label={t("utvalg.fjern", { navn })}
             >
-              {gruppe === "farge" && <Prikk grupper={[verdi]} />}
+              {(gruppe === "farge" || gruppe === "nyanse") && <Prikk grupper={[verdi]} />}
               {navn}
               <i aria-hidden="true" />
             </Utvalgslenke>
@@ -199,7 +335,7 @@ export function Tomt({ utvalg, filtrering }: { utvalg: Utvalg; filtrering: Filtr
   for (const gruppe of MENYGRUPPER) {
     for (const verdi of utvalg.valg[gruppe] ?? []) {
       forslag.push({
-        // Bondens merke er et egennavn og beholder store bokstaver: «Uten Testgården», men «Uten rosa».
+        // Bondens merke er et egennavn og beholder store bokstaver: «Uten Testgården», men «Uten rosa» og «Uten risp».
         navn: t("utvalg.uten", {
           navn: gruppe === "bonde" ? verdinavn(t, filtrering, gruppe, verdi) : verdinavn(t, filtrering, gruppe, verdi).toLocaleLowerCase(),
         }),
