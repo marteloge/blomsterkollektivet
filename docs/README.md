@@ -2013,6 +2013,7 @@ Marte, med skjermbilde fra domenet: «jeg lurer på om vi må ha litt mer space 
 - **Sett på domenet:** sidekartet har 100 slekter og 733 sorter, alle 833 sidene under `/blomst` gir 200, alle 733 hodene svarer som WebP, og de 40 kopiene til e-post som PNG. `/blomst` viser «733 sorter» uten ødelagte bilder i Chromium. Tulipan viser 16 sorter, Narsiss 12 og Anemone 17. Forsiden, `/dropp` og `api…/health` svarer 200.
 - **Ikke sett:** mobil, og sidene på svensk, dansk og engelsk.
 - **Sjekker før utlegget:** tsc uten feil i de to filene, eslint 0, og skriptet kjørt to ganger lokalt (andre gang: ingenting nytt). Alle 40 nye sortssidene svarte lokalt med sitt eget hode.
+
 ### 2026-12-30, kveld: «På blomsterjordet» i toppen på siden for bønder
 
 Marte: «Jeg tenker at jeg vil ha andre illustrasjoner på "for bønder" siden. Jeg har en ny mappe i downloads med nye strektegninger.» Mappen er `~/Downloads/bondetegninger` («På blomsterjordet», 16 motiver som SVG og PNG, med en `LES-MEG.md` som foreslår buketten fra venstre og saksen fra høyre).
@@ -2108,3 +2109,22 @@ Marte: «blomsterkurven øverst til høyre kan vi ta bort». Og like etter: «fo
 
 - **Høstekurven er borte** fra toppen på «For bønder», og filen er slettet. Tolv tegninger er i bruk: elleve i toppen og merkelappen i menyen.
 - **Sett lokalt** (Chromium): 1440×900, 1280×720, 1125×800 og 1728×1000 med de elleve og merkelappen, 1024×768 og 690×1045 med de fem, 390×844 med de to. Blekket mot teksten som før: nærmest er støvlene med 27 piksler på 1440×900. Ingen feil i konsollen. `tsc` og eslint er grønne.
+
+### 2026-12-30, ca. kl. 23.15: 40 nye sorter fra pakken «Blomsterhoder-741-780»
+
+- Fra Marte: «ligger enda en mappe til deg i downloads».
+- **40 sorter i 3 arter**: 16 roser, 12 juleroser og 12 hagenelliker, alle forslag til biblioteket (nr. 723–762 i sortsoversikten). Derav 2 nye arter og 2 nye slekter (Rose og Julerose), og 5 nye serier: David Austin Wedding Roses, Wedding Party, Honeymoon, Harvington og Nobbio.
+- **Biblioteket har nå 773 sorter i 102 slekter.** Dataene står i `apps/backend/src/scripts/data/blomsterhoder-741-780.ts` og legges inn med `legg-inn-blomsterhoder-741-780.ts`.
+- **Snittrosene:** de åtte fra David Austin Wedding Roses (Juliet, Tess, Patience, Charity, Edith, Keira, Beatrice og Capability) selges ikke som planter. David Austin skriver at de dyrkes kommersielt i veksthus, og Alexandra Farms kaller seg lisensiert dyrker. Jeg spurte Marte, og hun valgte å legge dem ut med setningen «Dyrkes bare av lisensierte snittblomstprodusenter og selges ikke som plante.» i omtalen. De har egenskapen «snittrose», hagerosene «hagerose».
+- **Hvordan de er lagt inn:** alle rosene ligger under *Rosa x hybrida* med artsnavnet «Hagerose» (Store norske leksikon og Gartnerbutikken skriver «hageroser»). Julerosene ligger under *Helleborus x hybridus* med navnet «Hybridjulerose» (Asker museum). Nellikene ligger under hagenellik, som fantes.
+- **Researchen:** seks agenter. Kildene står i [kilder/blomsterhoder-741-780.md](kilder/blomsterhoder-741-780.md). Jeg leste gjennom alt de leverte, men åpnet ingen av kildesidene selv.
+- **Én sort er merket usikker:** nelliken «Peach Wonder». HilverdaFlorist oppgir fersken i fargefeltet, men undertittelen på samme side sier rent hvit. Fersken er valgt.
+- **Det som står tomt:** høyde på de åtte snittrosene og de åtte nellikene fra HilverdaFlorist (kildene gir ikke tall), blomststørrelse på seks hageroser og de fleste nellikene, og norsk herdighetssone for de to nye artene. Sortssiden viser da artens tall. For snittrosene betyr det at hagerosenes høyde (50–150 cm), blomstring (juni–september) og lys står på siden, selv om de dyrkes i veksthus.
+- **Rettet etter agentene:** artens omtale er skrevet om, fordi den bare handlet om snittrosene. Koden «Hilalvira» er tatt bort som søkeord på «Arandu», fordi den ser ut til å høre til en annen sort.
+- **Ikke avklart:** «Tutu» selges av noen som «Frostkiss Tutu», men siden lot seg ikke lese, så den står uten serie. Om julerosene fra Walters Gardens og nellikene fra HilverdaFlorist og Selecta er sortsbeskyttet, er ikke sjekket. Ingen side som ble lest, sa det.
+- **Forbudslisten:** rynkerose (*Rosa rugosa*) står på Miljødirektoratets liste. Ingen av de åtte hagerosene er oppgitt som rynkerose-hybrid i kildene, og foreldrene er kjent for tre av dem. Helleborus og Dianthus står ikke på listen.
+- **Black Parrot:** skriptet rettet høyden på tulipanen fra 50–51 til 50 cm, som var oversett i forrige pakke.
+- **Lagt ut på `bk-1` ca. kl. 23.13** fra `main` ved `a5ca302` (Medusa og butikken). Øktene i `Ny-fremside-og-logo` og `Stripe-og-betaling` fikk beskjed først. Kopi av databasen: `/opt/bk/backup/for-hoder780-2026-12-30.dump`. De forrige bildene ligger som `bk-medusa:for-hoder780` og `bk-butikk:for-hoder780`. Ingen migrering. Skriptet kjørt i containeren: 2 nye arter, 5 serier og 40 sorter. Alle 761 KI-hodene står som frilagt, og ingen sort står uten nyanser. Ingen feillinjer i loggene.
+- **Sett på domenet:** sidekartet har 102 slekter og 773 sorter, alle 875 sidene under `/blomst` gir 200, alle 773 hodene svarer som WebP, og de 40 kopiene til e-post som PNG. `/blomst` viser «773 sorter» uten ødelagte bilder i Chromium. Rose viser 16 sorter, Julerose 12 og Nellik 15. Juliet viser setningen om lisens, og Black Parrot viser 50 cm. Forsiden, `/dropp` og `api…/health` svarer 200.
+- **Ikke sett:** mobil, og sidene på svensk, dansk og engelsk.
+- **Sjekker før utlegget:** tsc uten feil i de to filene, eslint 0, og skriptet kjørt to ganger lokalt (andre gang: ingenting nytt). Alle 40 nye sortssidene svarte lokalt med sitt eget hode.
