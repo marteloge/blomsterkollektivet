@@ -69,10 +69,7 @@ const stykke = (tegninger: Tegning[], side: -1 | 1) =>
       "--vai": `${tegning.vai}deg`,
       "--tid": `${7 + (i % 3)}s`,
     } as CSSProperties
-    // Det som står utenfor sitt eget stykke, står inn mot midten, under teksten (skjules i lave vinduer, svev.css).
-    const midt = tegning.x > 100 || tegning.x + tegning.b < 10
-    const klasse = `blomst tegning${tegning.liten ? " pa-liten" : ""}${tegning.mobil ? " pa-mobil" : ""}${midt ? " mot-midten" : ""}`
-    return <i className={klasse} style={stil} key={tegning.motiv}></i>
+    return <i className={tegning.mobil ? "blomst tegning pa-mobil" : "blomst tegning"} style={stil} key={tegning.motiv}></i>
   })
 
 // Målene til tegningen som står igjen på mobil, så stykket får samme form som den.

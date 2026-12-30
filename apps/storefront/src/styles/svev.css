@@ -84,17 +84,12 @@
    to stykker som blomstene. Hvilke tegninger, hvor de står og hvordan de rører seg, står som tall i
    modules/bk/landing/jordet.ts og kommer hit som variabler på hver tegning. Høyden følger tegningens egne mål. */
 .svev .tegning { left: var(--x); top: var(--y); width: var(--b); aspect-ratio: var(--ar); }
-/* Hatten står over stykket (y ned til −16 i jordet.ts: derav 1.16), og skal ikke kuttes under menyen. I
-   lave vinduer krymper derfor stykkene, så alt får plass. Hvor langt stykket stikker ut over siden, følger bredden
-   (samme forhold som blomstene har på full bredde), så tegningene stikker like mye ut når stykket krymper.
-   Stykkene står på bunnen av toppen: hvor mye tegningene går ut over kantene, er bestemt i jordet.ts. */
-.svev__jordet .svev__venstre { --stykke: min(29.4%, 29.4rem, (var(--svev-hele) - var(--svev-hode) - .5rem) * 535 / 852 / 1.16); left: calc(var(--stykke) * -.048); bottom: 0; width: var(--stykke); }
-.svev__jordet .svev__hoyre { --stykke: min(35.7%, 35.7rem, (var(--svev-hele) - var(--svev-hode) - .5rem) * 633 / 844 / 1.16); right: calc(var(--stykke) * -.129); bottom: 0; width: var(--stykke); }
-/* De to saksene står inn mot midten, under ingressen. I lave vinduer fyller teksten hele høyden, og da er det ikke
-   plass til dem der. */
-@media (max-height: 42rem) {
-  .svev__jordet .tegning.mot-midten { display: none; }
-}
+/* En blomst kan kuttes under menyen, en bukett i papir kan ikke. Stykkene er derfor aldri høyere enn toppen: i lave
+   vinduer krymper de, så alt får plass. Hvor langt stykket stikker ut over siden, følger bredden (samme forhold som
+   blomstene har på full bredde), så tegningene stikker like mye ut når stykket krymper. Stykkene står på bunnen av
+   toppen: hvor mye tegningene går ut over kantene og under bunnen, er bestemt i jordet.ts. */
+.svev__jordet .svev__venstre { --stykke: min(29.4%, 29.4rem, (var(--svev-hele) - var(--svev-hode)) * 535 / 852); left: calc(var(--stykke) * -.048); bottom: 0; width: var(--stykke); }
+.svev__jordet .svev__hoyre { --stykke: min(35.7%, 35.7rem, (var(--svev-hele) - var(--svev-hode)) * 633 / 844); right: calc(var(--stykke) * -.129); bottom: 0; width: var(--stykke); }
 /* BEVEGELSEN. Blomstene vaier hele tiden (vai er fra blaatrykk.css, på rotate). Når man ruller, faller de ut én og
    én over de første tre firedelene av vindushøyden, og teksten synker, krymper litt og toner ut. Fallet følger
    rullingen (animation-timeline) og trenger ikke skript: det bruker translate og transform, så vaiingen går videre.
@@ -194,14 +189,6 @@
   .svev .hode nav { gap: 2cqw; }
   .svevhode .svev__topp { left: 30%; width: 20%; }
   .svev .svev__intro { width: 39%; }
-  /* Blomsterjordet i redusert utgave (Marte 2026-12-30): her blir tretten tegninger for små og for mange. Bare de
-     som står ytterst i hvert stykke, er igjen (liten i jordet.ts): buketten og drivhuset til venstre, papirbuketten,
-     hyssingen og trillebåra til høyre. Stykkene er til gjengjeld større. Ingen av de fem når inn til teksten: de
-     slutter 23 prosent inn fra venstre og begynner 75 prosent inn fra høyre, og ingressen står mellom 30 og 70.
-     Ingen står over stykket lenger, så høyden trenger ikke plassen som hatten tok. */
-  .svev__jordet .svev__venstre { --stykke: min(40%, (var(--svev-hele) - var(--svev-hode) - .5rem) * 535 / 852); }
-  .svev__jordet .svev__hoyre { --stykke: min(47%, (var(--svev-hele) - var(--svev-hode) - .5rem) * 633 / 844); }
-  .svev__jordet .tegning:not(.pa-liten) { display: none; }
 }
 @container svev (max-width: 57rem) {
   .svev .svev__over { letter-spacing: .1em; }

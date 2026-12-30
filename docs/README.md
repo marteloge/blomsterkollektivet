@@ -2157,3 +2157,12 @@ Marte: «fornøyd!», «legg ut».
 - **Sett på domenet:** sidekartet har 103 slekter og 813 sorter, alle 916 sidene under `/blomst` gir 200, alle 813 hodene svarer som WebP, og de 40 kopiene til e-post som PNG. `/blomst` viser «813 sorter» uten ødelagte bilder i Chromium. Geum viser 15 sorter, Purpursolhatt 17, Stjerneskjerm 10 og Storkenebb 8. Raven viser setningen om Fremmedartslista. Forsiden, `/dropp`, `/for-bonder` og `api…/health` svarer 200.
 - **Ikke sett:** mobil, og sidene på svensk, dansk og engelsk.
 - **Sjekker før utlegget:** tsc uten feil i de to filene, eslint 0, og skriptet kjørt to ganger lokalt (andre gang: ingenting nytt). Alle 40 nye sortssidene svarte lokalt med sitt eget hode.
+### 2026-12-30, halv tolv om kvelden: fem store tegninger i stedet for elleve små
+
+Marte, med skjermbilder av «For bønder» og forsiden slik de lå ute: «for bønder har fortsatt litt små ikoner. Liker bedre sånn som landingssiden er med større illustrasjonener.» Og like etter: «du kan kutte noen ting om det blir for mange».
+
+- **Fem tegninger står igjen**, de som sto ytterst i oppsettet hennes: buketten over drivhuset til venstre, papirbuketten over hyssingen og trillebåra til høyre. Merkelappen henger fortsatt i menyen. Hatten, vannkanna, såbrettet, støvlene og de to saksene er kuttet, og filene er slettet.
+- **Omtrent halvannen gang så store.** I vinduet hennes (1568×780) er buketten 392 piksler bred, mot rundt 220 før. På 1440×900 er den 402 mot 261. De går ut over sidekantene, og drivhuset og trillebåra går ned under bunnen (rundt en femdel av dem).
+- **Samme utgave på alle bredder over 620 piksler.** Den reduserte utgaven under 1120 piksler og regelen som skjulte saksene i lave vinduer, er borte: de trengs ikke når ingen tegning står inn mot teksten. Stykkene er aldri høyere enn toppen, så buketten kuttes ikke under menyen i lave vinduer.
+- **Sett lokalt** (Chromium): 19 vindusstørrelser fra 640×900 til 2560×1300 på norsk, engelsk, svensk og dansk (76 kombinasjoner), med blekket i tegningene målt mot teksten: ingen er nærmere enn 20 piksler (engelsk, 1000×640). Merkelappen er aldri nærmere logoen, menyen eller bryteren enn 25. Mobil på fire størrelser med buketten og trillebåra og 20 til 83 piksler luft under knappen. Ingen vannrett rulling og ingen feil i konsollen. `tsc` og eslint er grønne.
+- **Ikke sett:** Safari og Firefox, en ekte telefon eller et ekte nettbrett. **Ikke lagt ut:** på domenet ligger fortsatt utgaven med elleve tegninger (`1784ee8`).
