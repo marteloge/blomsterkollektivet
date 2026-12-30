@@ -2101,3 +2101,10 @@ Marte sendte to skjermbilder av «For bønder» i smale, høye vinduer (omtrent 
 - **Grensen er 1120 piksler**, den samme som ingressen allerede bytter bredde ved. Fra 1121 og opp vises alle tretten. Under 620 er det mobilutgaven med buketten og trillebåra.
 - **Sett lokalt** (Chromium): 21 vindusstørrelser fra 640×900 til 1728×1000 på fire språk (84 kombinasjoner), blekket målt mot teksten som før. Under 1120 står fem tegninger, og ingen av dem er blant de fire nærmeste målingene (på 690×1045 på norsk er det 109 piksler til teksten). Over 1120 står tolv i toppen og merkelappen i menyen, og ingen er nærmere tekst enn 18 piksler (engelsk, 1440×900). Merkelappen er aldri nærmere logoen, menyen eller bryteren enn 25. Mobil på fem størrelser som før. Ingen vannrett rulling og ingen feil i konsollen. `tsc` og eslint er grønne.
 - **Ikke sett:** Safari og Firefox, en ekte telefon eller et ekte nettbrett. **Ikke lagt ut.**
+
+### 2026-12-30, sent: høstekurven er tatt bort
+
+Marte: «blomsterkurven øverst til høyre kan vi ta bort». Og like etter: «fornøyd!», «legg ut».
+
+- **Høstekurven er borte** fra toppen på «For bønder», og filen er slettet. Tolv tegninger er i bruk: elleve i toppen og merkelappen i menyen.
+- **Sett lokalt** (Chromium): 1440×900, 1280×720, 1125×800 og 1728×1000 med de elleve og merkelappen, 1024×768 og 690×1045 med de fem, 390×844 med de to. Blekket mot teksten som før: nærmest er støvlene med 27 piksler på 1440×900. Ingen feil i konsollen. `tsc` og eslint er grønne.

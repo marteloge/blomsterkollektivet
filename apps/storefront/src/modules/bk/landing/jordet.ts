@@ -3,8 +3,8 @@
 // (design/runde23/martes-skisse.png, «Hva om du kan lage noe slikt?»): to hauger som stiger fra midten nederst og ut
 // mot kantene. Størrelsene og plassene er målt i skissen hennes og lagt inn i samme forhold, 0,86 av arket hennes på en
 // 1440 bred skjerm, og skjøvet rundt 40 piksler ut over hver side og under bunnen («noe større og at de kommer litt
-// mer ut av kanten»). Høstekurven øverst til høyre og merkelappen i menyen (svev.css) kom til etterpå («noen bilder
-// oppe også»).
+// mer ut av kanten»). Merkelappen i menyen (svev.css) kom til etterpå («noen bilder oppe også»). Høstekurven som sto
+// øverst til høyre en stund, tok Marte bort igjen.
 //
 // x, y og b er venstrekanten, toppen og bredden i prosent av stykket (svev.css). Høyden følger tegningens egne mål.
 // Det venstre stykket er smalt og høyt (535 × 852), det høyre litt bredere (633 × 844), og de ytterste 13 prosentene
@@ -26,7 +26,6 @@ export const MAL = {
   blomstersaks: [1116, 916],
   bukett: [1086, 1240],
   drivhus: [1070, 1066],
-  hostekurv: [1284, 890],
   hyssing: [986, 816],
   papirbukett: [988, 1222],
   "saa-brett": [1084, 956],
@@ -47,7 +46,6 @@ export const JORDET: Tegnesett = {
     { motiv: "blomstersaks", x: 111.4, y: 70.6, b: 33.4, vai: 0 },
   ],
   hoyre: [
-    { motiv: "hostekurv", x: 8.7, y: -14.9, b: 44.8, vai: 0.3 },
     { motiv: "papirbukett", x: 37.1, y: 8.5, b: 51.8, vai: 0.8, liten: true },
     { motiv: "hyssing", x: 42.1, y: 43.8, b: 32.3, vai: 0.2, liten: true },
     { motiv: "stovler", x: -2.4, y: 61.5, b: 36.5, vai: 0.2 },
