@@ -58,6 +58,7 @@ export default async function ForBonder() {
           tittel={topp.rich("tittel", { k: (del) => <em>{del}</em> })}
           intro={topp("tekst")}
           knapp={{ tekst: topp("knapp"), href: "#butikken", pil: "↓" }}
+          tegninger="jordet"
         />
         <Kapittellinje kapitler={KAPITLER.map((id) => ({ id, navn: t(id) }))} />
         <Butikken bonde={bonde} />

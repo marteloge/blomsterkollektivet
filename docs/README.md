@@ -2013,3 +2013,13 @@ Marte, med skjermbilde fra domenet: «jeg lurer på om vi må ha litt mer space 
 - **Sett på domenet:** sidekartet har 100 slekter og 733 sorter, alle 833 sidene under `/blomst` gir 200, alle 733 hodene svarer som WebP, og de 40 kopiene til e-post som PNG. `/blomst` viser «733 sorter» uten ødelagte bilder i Chromium. Tulipan viser 16 sorter, Narsiss 12 og Anemone 17. Forsiden, `/dropp` og `api…/health` svarer 200.
 - **Ikke sett:** mobil, og sidene på svensk, dansk og engelsk.
 - **Sjekker før utlegget:** tsc uten feil i de to filene, eslint 0, og skriptet kjørt to ganger lokalt (andre gang: ingenting nytt). Alle 40 nye sortssidene svarte lokalt med sitt eget hode.
+### 2026-12-30, kveld: «På blomsterjordet» i toppen på siden for bønder
+
+Marte: «Jeg tenker at jeg vil ha andre illustrasjoner på "for bønder" siden. Jeg har en ny mappe i downloads med nye strektegninger.» Mappen er `~/Downloads/bondetegninger` («På blomsterjordet», 16 motiver som SVG og PNG, med en `LES-MEG.md` som foreslår buketten fra venstre og saksen fra høyre).
+
+- **Toppen på `/for-bonder` har seks av tegningene** i stedet for blomstene fra forsiden: buketten øverst til venstre over trillebåra med blomster, plantespaden mellom dem, og vannkanna, støvlene og blomstersaksen til høyre. Kvisten med erteblomster øverst i menyen står som før, for den hører til toppen begge sidene deler. Forsiden er urørt.
+- **Samme bevegelser som blomstene:** tegningene faller ut hver sin vei når siden rulles. Redskapene vaier nesten ikke: bare buketten og spaden rører seg merkbart, og saksen ligger stille.
+- **På mobil står to hele tegninger** nederst, buketten og vannkanna. De fire andre vises ikke der: en blomst kan kuttes av kanten, en halv trillebår kan ikke.
+- **Filene:** de seks SVG-ene er kopiert til `apps/storefront/public/blaatrykk/jordet/` (258 kB til sammen, 115 kB pakket). De ti andre motivene (papirbukett, blomsterbøtte, såbrett, frøpose, hyssing, forkle, selebukse, valmue, løvemunn, blomst med rot) er ikke brukt og ikke kopiert. `Svevtopp` har fått valget `tegninger`, og plasseringen står i `styles/svev.css`.
+- **Sett lokalt** (Chromium): på 1440, 1728 og 1024 står alle seks innenfor rammen uten å dekke teksten. Midt i rullingen (340 piksler) har hver tegning flyttet seg hver sin vei og er halvt tonet ut. På 390, 360 og 600 står buketten og vannkanna hele under knappen. Ingen vannrett rulling, ingen feil i konsollen, og ingen filer som ikke lastes. `tsc` og eslint er grønne. Skjermbilder: `design/runde21/for-bonder-jordet-1440.png` og `for-bonder-jordet-390.png`.
+- **Ikke sett:** Safari og Firefox (fallet følger rullingen bare der nettleseren støtter det). **Ikke lagt ut.**

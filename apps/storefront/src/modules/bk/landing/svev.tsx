@@ -36,6 +36,21 @@ export function Svevhode({ hopp, aktiv }: { hopp: string; aktiv?: Hodelenke }) {
   )
 }
 
+// TEGNINGENE i toppen. Forsiden har blomstene fra Svev. Siden for bønder har «På blomsterjordet» (Marte 2026-12-30:
+// «andre illustrasjoner på "for bønder" siden», strektegningene i public/blaatrykk/jordet/): det bonden har rundt
+// seg. Buketten lener seg inn fra venstre over trillebåra, og vannkanna, støvlene og saksen står til høyre.
+// Samme to stykker og samme bevegelser som blomstene (svev.css), så de to sidene fortsatt deler åpningen.
+const TEGNINGER = {
+  blomster: {
+    venstre: ["b-blad-1", "b-kosmos", "b-blad-2", "b-knopp", "b-skabiosa"],
+    hoyre: ["b-revebjelle", "b-valmue", "b-kosmos-2", "b-saks"],
+  },
+  jordet: {
+    venstre: ["j-bukett", "j-trillebar", "j-plantespade"],
+    hoyre: ["j-vannkanne", "j-stovler", "j-blomstersaks"],
+  },
+}
+
 // tittel: overskriften, med frasen som skal stå på sin egen linje i <em>. Samme skrift og farge som resten.
 // knapp: den ene handlingen i toppen. Den ruller ned på samme side og går gjennom next/link, så tilbakeknappen
 // virker når man har gått videre derfra (se felles/historievakt.tsx).
@@ -44,23 +59,23 @@ export function Svevtopp(props: {
   tittel: ReactNode
   intro: string
   knapp: { tekst: string; href: string; pil: "→" | "↓" }
+  tegninger?: keyof typeof TEGNINGER
 }) {
+  const sett = props.tegninger ?? "blomster"
+  const { venstre, hoyre } = TEGNINGER[sett]
   return (
     <section className="svev" aria-labelledby="tittel">
       <div className="svev__ramme">
-        <div className="svev__tegninger" aria-hidden="true">
+        <div className={`svev__tegninger svev__${sett}`} aria-hidden="true">
           <span className="svev__venstre">
-            <i className="blomst b-blad-1"></i>
-            <i className="blomst b-kosmos"></i>
-            <i className="blomst b-blad-2"></i>
-            <i className="blomst b-knopp"></i>
-            <i className="blomst b-skabiosa"></i>
+            {venstre.map((tegning) => (
+              <i className={`blomst ${tegning}`} key={tegning}></i>
+            ))}
           </span>
           <span className="svev__hoyre">
-            <i className="blomst b-revebjelle"></i>
-            <i className="blomst b-valmue"></i>
-            <i className="blomst b-kosmos-2"></i>
-            <i className="blomst b-saks"></i>
+            {hoyre.map((tegning) => (
+              <i className={`blomst ${tegning}`} key={tegning}></i>
+            ))}
           </span>
         </div>
         <div className="svev__innhold">
