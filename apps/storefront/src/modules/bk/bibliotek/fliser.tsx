@@ -4,7 +4,7 @@ import { stor } from "@modules/bk/felles/format"
 import { useTranslations } from "next-intl"
 import { CSSProperties, memo, MouseEvent } from "react"
 import { erNyanse, FARGEHEX, FARGER, Formaterer, NYANSER, nyanserFor, Oversetter, somListe } from "./tekster"
-import { Bibliotekssort, FREMME, hovedfarge, SAMLES_OVER, Visning } from "./utvalg"
+import { Bibliotekssort, FREMME, hovedfarge, SAMLES_OVER, sortnokkel, Visning } from "./utvalg"
 
 // SORTSKORTENE i plantebiblioteket (Svev, designmalen #bibliotek): blomsterhodet på samme flate for alle, med luft
 // rundt, slektsnavnet lite og sortnavnet under. Ingen boks og ingen skygge, så formene får variere: en løvemunn står
@@ -93,10 +93,10 @@ const Kort = memo(function Kort({ sort, i, valgt, velg }: Blomst) {
       <a
         className="sortskort"
         href={sortadresse(sort.art.slekt.handle, sort.handle)}
-        data-sort={sort.handle}
-        data-nokkel={`sort:${sort.handle}`}
+        data-sort={sortnokkel(sort)}
+        data-nokkel={`sort:${sortnokkel(sort)}`}
         aria-current={valgt ? "true" : undefined}
-        onClick={(e) => velg(sort.handle, e)}
+        onClick={(e) => velg(sortnokkel(sort), e)}
       >
         <span className="kbilde">
           {bilde ? (
@@ -129,7 +129,7 @@ function Liste({ liste, visning, start, velg }: { liste: Bibliotekssort[]; visni
   return (
     <ul className={visning === "hoder" ? "kortene utennavn" : "kortene"}>
       {liste.map((sort, i) => (
-        <Kort key={sort.handle} sort={sort} i={start + i} valgt={velg.valgt === sort.handle} velg={velg.velg} />
+        <Kort key={sortnokkel(sort)} sort={sort} i={start + i} valgt={velg.valgt === sortnokkel(sort)} velg={velg.velg} />
       ))}
     </ul>
   )

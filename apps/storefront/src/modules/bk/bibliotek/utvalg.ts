@@ -56,6 +56,24 @@ const VASELIV = ["7", "10"]
 // En adresse til en bonde eller art: små bokstaver, tall og bindestrek, som i Medusa.
 const ADRESSE = /^[a-z0-9-]{1,80}$/
 
+// NØKKELEN til en sort i oversikten og i adressen: «?sort=floks.blushing-bride». Sortens egen adresse er bare unik
+// innen slekten: «Blushing Bride» finnes både som floks og som erteblomst, og sju slike par sto i biblioteket
+// 2026-12-31. Med bare sortens adresse som nøkkel kunne den andre i paret ikke åpnes i panelet. Punktum skiller, for
+// det står ikke i en adresse og trenger ikke kodes i en lenke.
+export const sortnokkel = (sort: { handle: string; art: { slekt: { handle: string } } }) =>
+  `${sort.art.slekt.handle}.${sort.handle}`
+const SORTNOKKEL = /^[a-z0-9-]{1,80}(\.[a-z0-9-]{1,80})?$/
+
+// Nøkkelen til sorten adressen peker på, eller null når den ikke finnes blant sortene. En lenke fra før nøkkelen kom,
+// har bare sortens adresse («?sort=blushing-bride») og gir den første med adressen, som før.
+export const kjentSort = (sorter: Bibliotekssort[], verdi: string | null) => {
+  if (!verdi) {
+    return null
+  }
+  const funnet = sorter.find((sort) => sortnokkel(sort) === verdi) ?? sorter.find((sort) => sort.handle === verdi)
+  return funnet ? sortnokkel(funnet) : null
+}
+
 const bondeneI = (dropp: SelgesI) => (dropp.bonde ? [dropp.bonde, ...dropp.medbonder] : dropp.medbonder)
 
 // Bøndene som har sorten: de som selger den i et dropp som kan bestilles nå, de som dyrker den uten, og til sist
@@ -130,7 +148,7 @@ export const lesUtvalg = (parametre: Parametre): Utvalg => {
     q: forste(parametre.q).slice(0, 60),
     valg,
     visning: VISNINGER.includes(visning as Visning) ? (visning as Visning) : null,
-    sort: ADRESSE.test(sort) ? sort : null,
+    sort: SORTNOKKEL.test(sort) ? sort : null,
   }
 }
 

@@ -33,9 +33,11 @@ import {
   KAPSEL_VISNING,
   lagFiltrering,
   lesHusket,
+  kjentSort,
   lesUtvalg,
   nullstilt,
   ordne,
+  sortnokkel,
   utenGruppe,
   Utvalg,
   Visning,
@@ -92,13 +94,15 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
   // Utgangspunktet. Tilbake fra en annen side (sorten, droppene) gjenoppretter Next siden slik den ble hentet første
   // gang, med det første utvalget i start og kapslene slik de var da. Adressen og kapslene er fasiten, så i nettleseren
   // leses de herfra. Ved første visning er de det samme som tjeneren leste, så tegningen blir lik (ingen hydreringsfeil).
+  // Den valgte sorten står som nøkkelen (sortnokkel), også når adressen er en lenke fra før nøkkelen kom.
   const [forste] = useState(() => {
     if (typeof window === "undefined") {
-      return { utvalg: start, husket }
+      return { utvalg: { ...start, sort: kjentSort(sorter, start.sort) }, husket }
     }
     const kaker = Object.fromEntries(document.cookie.split("; ").map((kake) => kake.split("=") as [string, string]))
+    const lest = lesUtvalg(Object.fromEntries(new URLSearchParams(location.search)))
     return {
-      utvalg: lesUtvalg(Object.fromEntries(new URLSearchParams(location.search))),
+      utvalg: { ...lest, sort: kjentSort(sorter, lest.sort) },
       husket: lesHusket(kaker[KAPSEL_VISNING], kaker[KAPSEL_MENY]),
     }
   })
@@ -147,8 +151,8 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
   const liste = useMemo(() => ordne(filtrering.treff(utvalg), farger), [filtrering, utvalg, farger])
   const tall = useMemo(() => filtrering.telling(utvalg), [filtrering, utvalg])
   const visning: Visning = utvalg.visning ?? husketVisning ?? "navn"
-  const valgt = visSort ? sorter.find((sort) => sort.handle === visSort) ?? null : null
-  const harvalg = Boolean(utvalg.sort && valgt && utvalg.sort === valgt.handle)
+  const valgt = visSort ? sorter.find((sort) => sortnokkel(sort) === visSort) ?? null : null
+  const harvalg = Boolean(utvalg.sort && valgt && utvalg.sort === sortnokkel(valgt))
   const antallTekst =
     liste.length === sorter.length
       ? t("antallSorter", { antall: sorter.length })
@@ -202,10 +206,12 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
   }
 
   // Bytter til et nytt utvalg: panelet åpnes, byttes eller lukkes, og blomstene glir.
-  const vis = (ny: Utvalg, nokkel?: string) => {
+  const vis = (onsket: Utvalg, nokkel?: string) => {
     const forrige = utvalgNa.current
     const fokus = nokkel ?? (document.activeElement as HTMLElement | null)?.dataset?.nokkel
-    const finnes = ny.sort !== null && sorter.some((sort) => sort.handle === ny.sort)
+    // Sorten kan komme fra adressen (tilbake i historikken), også fra en lenke fra før nøkkelen kom.
+    const ny = { ...onsket, sort: kjentSort(sorter, onsket.sort) }
+    const finnes = ny.sort !== null
     const apner = finnes && !forrige.sort
     const bytter = finnes && Boolean(forrige.sort) && forrige.sort !== ny.sort
     const lukker = !finnes && Boolean(forrige.sort)
@@ -229,7 +235,7 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
         ? panel.current.getBoundingClientRect().top - scene.current.getBoundingClientRect().top
         : null
     flyt(() => {
-      settUtvalg(finnes ? ny : { ...ny, sort: null })
+      settUtvalg(ny)
       if (bytter) {
         settVisSort(ny.sort)
       }
@@ -357,23 +363,23 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
   }
 
   // Samme funksjon hele tiden, så flisene som ikke endres, ikke tegnes på nytt.
-  const velgSort = useCallback((handle: string, e: MouseEvent<HTMLAnchorElement>) => {
+  const velgSort = useCallback((nokkel: string, e: MouseEvent<HTMLAnchorElement>) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
       return
     }
     e.preventDefault()
     const na = utvalgNa.current
-    if (na.sort === handle) {
+    if (na.sort === nokkel) {
       siste.current.ga({ ...na, sort: null })
     } else {
-      siste.current.ga({ ...na, sort: handle }, { erstatt: Boolean(na.sort) })
+      siste.current.ga({ ...na, sort: nokkel }, { erstatt: Boolean(na.sort) })
     }
   }, [])
 
   // Sorten før eller etter den valgte i listen som vises, rundt i ring.
   const nabo = (retning: 1 | -1): Utvalg => {
-    const i = liste.findIndex((sort) => sort.handle === utvalg.sort)
-    return liste.length ? { ...utvalg, sort: liste[(i + retning + liste.length) % liste.length].handle } : utvalg
+    const i = liste.findIndex((sort) => sortnokkel(sort) === utvalg.sort)
+    return liste.length ? { ...utvalg, sort: sortnokkel(liste[(i + retning + liste.length) % liste.length]) } : utvalg
   }
   const bla = (retning: 1 | -1) => ga(nabo(retning), { erstatt: true })
   const lukkValg = useCallback(() => siste.current.ga({ ...utvalgNa.current, sort: null }), [])
@@ -774,10 +780,10 @@ export default function Utforsker({ sorter, start, husket, sti, slekt }: Props) 
                 hidden={!valgt}
               >
                 {valgt && (
-                  <div className="dinn" key={valgt.handle}>
+                  <div className="dinn" key={sortnokkel(valgt)}>
                     <Detalj
                       sort={valgt}
-                      nr={liste.findIndex((sort) => sort.handle === valgt.handle) + 1}
+                      nr={liste.findIndex((sort) => sort === valgt) + 1}
                       antall={liste.length}
                       forrige={nabo(-1)}
                       neste={nabo(1)}
