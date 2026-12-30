@@ -21,8 +21,10 @@
 }
 /* Rullefeltet tar alltid plass, så toppen ikke flytter seg når siden blir kortere eller lengre av et filter. */
 html:has(.utforsker) { scrollbar-gutter: stable; }
-/* Én venstrekant for alt: toppen, overskriften, menyen og blomstene står innenfor samme ramme som logoen. */
-.bibside .bredde { max-width: 1440px; }
+/* Én venstrekant for alt: toppen, overskriften, menyen og blomstene står på linje med logoen, som står helt ute til
+   venstre uansett hvor bredt vinduet er. Siden bruker derfor hele bredden. Med en grense på 1440 sto alt 144 piksler
+   inn fra logoen på en skjerm på 1728, med tom plass til venstre for menyen (Marte 2026-12-31). */
+.bibside .bredde { max-width: none; }
 .bibside .skjult { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .bibside .dus { color: var(--dus); }
 /* Overskrifter som får fokus fra skriptet (tabindex="-1"), tegner ingen ramme. Det man tabber til selv, gjør det. */
@@ -185,17 +187,34 @@ html:has(.utforsker) { scrollbar-gutter: stable; }
   .bibside .menyfot { padding: 6px 20px 10px; border-top: 1px solid var(--linje); font-size: 14px; }
   .bibside .menyfot .fjernalle { margin: 0; }
 }
-@media (min-width: 1200px) {
-  .bibside .utforsker:is([data-meny="apen"], [data-meny="standard"]:not([data-husket="lukket"])) .arbeid { grid-template-columns: 284px minmax(0, 1fr); column-gap: 28px; }
-  .bibside .utforsker[data-meny="standard"]:not([data-husket="lukket"]) .filtermeny { visibility: visible; opacity: 1; transform: none; transition: transform .62s var(--flyt), opacity .3s ease .08s, visibility 0s; }
-  /* Fra 1200 piksler står menyen i flyten ved siden av blomstene: ingen skygge, bare en tynn linje (Svev). Under 1200
-     flyter den over blomstene og beholder skyggen. */
-  .bibside .filtermeny { border: 1px solid var(--linje); background: var(--bunn); box-shadow: none; }
-}
 /* Uten skript står menyen åpen ved siden av, så alle filtrene kan nås som lenker. Krysset og knappen trengs ikke da. */
 @media (min-width: 901px) {
   html:not(.js) .bibside .arbeid { grid-template-columns: 284px minmax(0, 1fr); column-gap: 28px; }
   html:not(.js) .bibside .filtermeny { visibility: visible; opacity: 1; transform: none; border: 1px solid var(--linje); background: var(--bunn); box-shadow: none; }
+}
+/* SPALTEN TIL VENSTRE, fra 1200 piksler (Marte 2026-12-31: «tar opp venstresiden uten å ha så mye dødplass»). Menyen er
+   ikke et kort lenger, men en spalte fra venstrekanten, på linje med logoen, i hele vinduets høyde, med en tynn linje
+   mot blomstene. Siden bruker hele bredden, så det ikke står tom plass til venstre for menyen på en bred skjerm, og
+   blomstene får flere spalter. Valgene fyller spalten: to like brede i hver rad, med navnet til venstre og antallet
+   til høyre, så høyrekanten ikke blir hakkete. Lange valg (kulde, bonde) står én i hver rad, og plantene fyller raden
+   sin etter lengden på navnet. Under 1200 piksler flyter menyen over blomstene som et kort, som før. */
+@media (min-width: 1200px) {
+  .bibside .utforsker { --menybredde: 328px; }
+  .bibside .utforsker:is([data-meny="apen"], [data-meny="standard"]:not([data-husket="lukket"])) .arbeid,
+  html:not(.js) .bibside .arbeid { grid-template-columns: var(--menybredde) minmax(0, 1fr); column-gap: 32px; }
+  .bibside .utforsker[data-meny="standard"]:not([data-husket="lukket"]) .filtermeny { visibility: visible; opacity: 1; transform: none; transition: transform .62s var(--flyt), opacity .3s ease .08s, visibility 0s; }
+  .bibside .filtermeny, html:not(.js) .bibside .filtermeny { top: 0; width: var(--menybredde); max-height: 100vh; max-height: 100dvh; border: 0; border-right: 1px solid var(--linje); border-radius: 0; background: none; box-shadow: none; }
+  .bibside .menytopp { padding: 10px 12px 6px 0; }
+  /* Fire piksler til venstre, så fokusrammen rundt et valg ikke klippes av rullefeltet. */
+  .bibside .menyrull { margin-left: -4px; padding: 6px 18px 16px 4px; }
+  .bibside .menyfot { padding: 8px 18px 12px 0; }
+  .bibside .menyrull .gvalg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bibside .menyrull :is(.g-kulde, .g-bonde, .g-bestill) .gvalg { grid-template-columns: minmax(0, 1fr); }
+  .bibside .menyrull .g-slekt .gvalg { display: flex; }
+  .bibside .menyrull .g-slekt .valgknapp { flex: 1 1 auto; }
+  .bibside .menyrull .valgknapp { justify-content: flex-start; min-width: 0; padding-left: 11px; padding-right: 11px; }
+  .bibside .menyrull .valgknapp .vnavn { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .bibside .menyrull .valgknapp small { margin-left: auto; }
 }
 html:not(.js) .bibside :is(.filtermeny .lukk, .menyknapp, .filterark, .arkbak) { display: none; }
 
