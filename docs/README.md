@@ -2166,3 +2166,13 @@ Marte, med skjermbilder av «For bønder» og forsiden slik de lå ute: «for b�
 - **Samme utgave på alle bredder over 620 piksler.** Den reduserte utgaven under 1120 piksler og regelen som skjulte saksene i lave vinduer, er borte: de trengs ikke når ingen tegning står inn mot teksten. Stykkene er aldri høyere enn toppen, så buketten kuttes ikke under menyen i lave vinduer.
 - **Sett lokalt** (Chromium): 19 vindusstørrelser fra 640×900 til 2560×1300 på norsk, engelsk, svensk og dansk (76 kombinasjoner), med blekket i tegningene målt mot teksten: ingen er nærmere enn 20 piksler (engelsk, 1000×640). Merkelappen er aldri nærmere logoen, menyen eller bryteren enn 25. Mobil på fire størrelser med buketten og trillebåra og 20 til 83 piksler luft under knappen. Ingen vannrett rulling og ingen feil i konsollen. `tsc` og eslint er grønne.
 - **Ikke sett:** Safari og Firefox, en ekte telefon eller et ekte nettbrett. **Ikke lagt ut:** på domenet ligger fortsatt utgaven med elleve tegninger (`1784ee8`).
+
+### 2026-12-31, ti over ett om natten: de fem store tegningene er lagt ut
+
+Marte: «Legg ut».
+
+- **Lagt ut 00.10–00.11 UTC fra `6951af8`**, fra en ren kopi i `/tmp/bk-utlegg-store`, rebaset på blomster-øktens `1ddf1ce`. Ingen andre utlegg kjørte. Bare `bk-butikk` er nytt (bygget 00.10.42 UTC). `bk-medusa` (22.30.41) og `bk-mcp` var uendret og ble ikke sendt. Ingen migrering. Utlegget tok ett minutt.
+- **Bildene som kjørte før**, er merket `for-store` (`bk-butikk` fra 22.32.29, `bk-medusa` fra 22.30.41, `bk-mcp` fra 2026-12-29).
+- **I butikk-containeren:** seks tegninger i `public/blaatrykk/jordet/` (bukett, drivhus, hyssing, merkelapp, papirbukett, trillebår). Den bygde koden har ingenting igjen av `pa-liten`, `mot-midten`, såbrettet eller hatten, og bryteren er med. Medusa-containeren har de sytten skriptene for blomsterhoder, også 781–820, som før. Ingen feil i butikkloggen.
+- **Sett på `https://blomsterkollektivet.no`** (Chromium): «For bønder» med de fem tegningene og merkelappen på 1568×780 (buketten er 395 piksler bred), 1440×900 (404), 1280×720, 1042×1045 og 690×1045, og med buketten og trillebåra på 390×844. Blekket mot teksten målt som lokalt: nærmest er hyssingen med 26 piksler på engelsk og 56 på norsk (1440×900). Et trykk på «Selg planter» på forsiden går til `/for-bonder`. Tegningene faller ut ved rulling. Forsiden har kvisten og de ni blomstene sine. `/`, `/for-bonder`, `/dropp` og `/blomst` gir 200, de fem tegningene lastes, og det var ingen feil i konsollen eller i nettet.
+- **Ikke sett:** Safari og Firefox, en ekte telefon eller et ekte nettbrett, svensk og dansk på domenet i denne runden.
