@@ -32,18 +32,29 @@ import type { Kartbonde } from "./kart-typer"
 import type { Kommende } from "./kommende"
 
 // Leser fra Blomsterkollektivets egne ruter i Medusa. Bare på serveren.
-// Ingenting mellomlagres (lager og frister skal være ferske), unntatt oversikten i plantebiblioteket (hentOversikt).
+// Ingenting mellomlagres (lager og frister skal være ferske), unntatt plantebiblioteket (ETT_MINUTT).
 // Språket sendes med hvert kall, så Medusa gir oversettelsene (plantebiblioteket) der de finnes.
 
 const sprakhode = async () => ({ "x-medusa-locale": MEDUSA_LOCALE[(await getLocale()) as Sprak] })
 
-const hent = async <T>(sti: string, query?: Record<string, string | number | undefined>) =>
-  sdk.client.fetch<T>(sti, { query, headers: await sprakhode(), cache: "no-store" })
+// Plantebiblioteket er likt for alle og endres bare når noe godkjennes, så svarene mellomlagres i ett minutt.
+// «Kan bestilles nå» og droppene som selger en sort kan altså henge etter så lenge når et dropp åpner eller stenger.
+// Uten dette spurte hver visning av /blomst og sidene under Medusa på nytt, og da en skraper hentet tusenvis av
+// filtervarianter 2027-01-01, gikk Medusa og butikken ned. Next skiller lageret på adressen og hodene, og språket står
+// i x-medusa-locale, så hvert språk har sitt eget svar. Bare svar med 200 lagres, så en ukjent slekt spør Medusa hver
+// gang. Ingen innlogging sendes med (sdk-en har ingen token på tjeneren).
+const ETT_MINUTT = { next: { revalidate: 60 } }
+
+const hent = async <T>(
+  sti: string,
+  query?: Record<string, string | number | undefined>,
+  mellomlagring: { cache: "no-store" } | typeof ETT_MINUTT = { cache: "no-store" }
+) => sdk.client.fetch<T>(sti, { query, headers: await sprakhode(), ...mellomlagring })
 
 // Gir null når Medusa svarer at det ikke finnes. Andre feil kastes videre.
-const hentEllerNull = async <T>(sti: string) => {
+const hentEllerNull = async <T>(sti: string, mellomlagring?: typeof ETT_MINUTT) => {
   try {
-    return await hent<T>(sti)
+    return await hent<T>(sti, undefined, mellomlagring)
   } catch (feil) {
     if (feil instanceof FetchError && feil.status === 404) {
       return null
@@ -177,28 +188,24 @@ export type Sok = {
 export const sokSorter = (sok: Sok) => hent<Sokesvar>("/store/plantebibliotek/sorter", sok)
 
 // Alle godkjente sortene i plantebiblioteket i ett svar, med det oversikten og slektssiden filtrerer på i nettleseren.
-// Svaret er stort og likt for alle, så det mellomlagres i ett minutt: «Kan bestilles nå» kan altså henge etter så lenge
-// når et dropp åpner eller stenger. Next skiller lageret på adressen og hodene, og språket står i x-medusa-locale, så
-// hvert språk har sitt eget svar. Ingen innlogging sendes med (sdk-en har ingen token på tjeneren).
+// Svaret er rundt 650 kB, godt under grensen på 2 MB for det Next mellomlagrer.
 export const hentOversikt = async () =>
-  (
-    await sdk.client.fetch<Bibliotekoversikt>("/store/plantebibliotek/oversikt", {
-      headers: await sprakhode(),
-      next: { revalidate: 60 },
-    })
-  ).sorter
+  (await hent<Bibliotekoversikt>("/store/plantebibliotek/oversikt", undefined, ETT_MINUTT)).sorter
 
 // Slektene i plantebiblioteket, med sortene sine. Bare slekter med minst én godkjent sort.
-export const hentSlekter = async () => (await hent<{ slekter: Slektkort[] }>("/store/plantebibliotek/slekter")).slekter
+export const hentSlekter = async () =>
+  (await hent<{ slekter: Slektkort[] }>("/store/plantebibliotek/slekter", undefined, ETT_MINUTT)).slekter
 
 export const hentSlekt = async (slekt: string) =>
-  (await hentEllerNull<{ slekt: Slekt }>(`/store/plantebibliotek/slekter/${encodeURIComponent(slekt)}`))?.slekt ?? null
+  (await hentEllerNull<{ slekt: Slekt }>(`/store/plantebibliotek/slekter/${encodeURIComponent(slekt)}`, ETT_MINUTT))
+    ?.slekt ?? null
 
 // Sortens side i butikken slår opp med slekt og sort. Null når sorten ikke finnes under den slekten.
 export const hentSortISlekt = async (slekt: string, sort: string) =>
   (
     await hentEllerNull<{ sort: SortISlekt }>(
-      `/store/plantebibliotek/slekter/${encodeURIComponent(slekt)}/${encodeURIComponent(sort)}`
+      `/store/plantebibliotek/slekter/${encodeURIComponent(slekt)}/${encodeURIComponent(sort)}`,
+      ETT_MINUTT
     )
   )?.sort ?? null
 

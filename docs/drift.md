@@ -114,6 +114,7 @@ Logger: `ssh bk-1 journalctl CONTAINER_NAME=bk-mcp-1 -n 100`.
    - SSL/TLS: «Full (strict)».
    - «Always Use HTTPS» er av og må forbli av. Ellers får ikke Caddy fornyet sertifikatet.
    - «Bot Fight Mode» er av og må forbli av. Ellers kan varsler fra Vipps bli stoppet senere.
+   - Egen regel under Security rules, «Filtersider og språkbytte: utfordring utenfor Norden» (lagt inn 2027-01-01, etter at en skraper tok ned siden): «Managed Challenge» på `/blomst…` med noe etter `?` og på `/sprak`, når besøket kommer fra et land utenfor Norge, Sverige, Danmark, Finland og Island, og ikke er et kall fra Next (`RSC`-hodet). Filtrene i `/blomst` bytter adresse i nettleseren uten å spørre tjeneren, så kunder som filtrerer, merker den ikke. Uttrykket: `((starts_with(http.request.uri.path, "/blomst") and http.request.uri.query ne "") or http.request.uri.path eq "/sprak") and not len(http.request.headers["rsc"]) > 0 and not ip.src.country in {"NO" "SE" "DK" "FI" "IS"}`.
 4. **Caddy.** Gjort 2026-12-20: startet med `COMPOSE_PROFILES=ute` i `.env` på tjeneren, og sertifikatene for `api` og `ny` kom på første forsøk.
 5. **Bytte til hoveddomenet.** Gjort 2026-12-20: rotdomenet og `www` peker til `bk-1`, og prøveadressen `ny` er fjernet. Skissen ligger fortsatt hos Vercel, men ingen adresse viser den. Vil vi tilbake, settes A-postene for rotdomenet og `www` til `216.198.79.1` og `216.198.79.65` igjen.
 
